@@ -7,7 +7,13 @@ import { ALL_DTT_ROUTES } from '@/config/menu'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
-const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
+const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
+    '/orders/package_center': '物流信息 > 包裹中心'
+}
+
+const STANDALONE_PATHS = new Set(['/print/pendingOrder'])
+
+const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.filter(item => !STANDALONE_PATHS.has(item.path)).map(item => {
     const modulePath = `/src/views/dtt/${item.viewKey}.vue`
     const loader = viewModules[modulePath]
     return {
@@ -16,9 +22,12 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
         alias: item.aliases || [],
         component: loader ? loader : PlaceholderPage,
         meta: {
-            title: item.title,
+            title: ROUTE_TITLE_OVERRIDES[item.path] || item.title,
             headerTitle: item.headerTitle,
             activeMenu: item.activeMenu || item.path,
+            ...(item.path === '/orders/local_life/order_list'
+                ? { breadcrumbs: [{ label: '订单管理' }, { label: '本地生活订单' }] }
+                : {}),
             slug: item.slug,
             viewKey: item.viewKey
         }
@@ -97,6 +106,17 @@ const subpageRoutes: RouteRecordRaw[] = [
         }
     },
     {
+        path: '/local_life/edit',
+        name: 'local_life_edit',
+        component: () => import('@/views/dtt/local_life/edit.vue'),
+        meta: {
+            title: '本地生活 > 添加商品',
+            activeMenu: '/orders/local_life/order_list',
+            slug: 'local_life_edit',
+            viewKey: 'local_life/edit'
+        }
+    },
+    {
         path: '/orders/order_detail',
         name: 'orders-order-detail',
         component: () => import('@/views/dtt/orders/order_detail.vue'),
@@ -111,6 +131,17 @@ const subpageRoutes: RouteRecordRaw[] = [
 ]
 
 const routes: RouteRecordRaw[] = [
+    {
+        path: '/print/pendingOrder',
+        name: 'print_pendingOrder',
+        component: () => import('@/views/dtt/print/pending_order.vue'),
+        meta: {
+            title: '打单平台',
+            activeMenu: '/print/pendingOrder',
+            slug: 'print_pendingOrder',
+            viewKey: 'print/pending_order'
+        }
+    },
     {
         path: '/',
         component: MainLayout,
