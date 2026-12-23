@@ -60,7 +60,7 @@
                 </div>
             </div>
 
-            <div class="adjust-bottom-bar">
+            <div class="adjust-bottom-bar sticky-bottom-bar">
                 <span>已选{{ selectedAdjustCount }}人，调整至</span>
                 <el-select v-model="targetVip" style="width: 160px">
                     <el-option label="VIP1(9.8折)" value="VIP1(9.8折)" />
@@ -203,6 +203,16 @@ function confirmAdjust() {
     align-items: center;
     gap: 12px;
     margin-bottom: 14px;
+}
+.sticky-bottom-bar {
+    position: fixed;
+    left: var(--dtt-sidebar-width, 220px);
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    border-radius: 0;
+    border-top: 1px solid #ebeef5;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
 }
 .adjust-bottom-bar {
     background: #fff;

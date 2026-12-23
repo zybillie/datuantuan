@@ -71,6 +71,33 @@
                             <el-checkbox :model-value="activeSkin === sk.key" @change="activeSkin = sk.key" />
                         </div>
                         <div class="skin-swatch" :style="{ background: sk.bg }" />
+                        <div class="skin-preview-row">
+                            <el-button link type="primary" size="small" @click.stop="openSkinPreview(sk)">预览</el-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <span class="row-label">批量水印设置</span>
+                <div class="row-content watermark-box">
+                    <div class="muted-tip watermark-tip">设置后对所有团购图片生效</div>
+                    <el-radio-group v-model="watermarkMode">
+                        <el-radio value="none">无水印原图</el-radio>
+                        <el-radio value="center">中央水印</el-radio>
+                        <el-radio value="full">全图水印</el-radio>
+                    </el-radio-group>
+                    <div class="watermark-line">
+                        <span class="watermark-label">水印文字</span>
+                        <el-input
+                            v-model="watermarkText"
+                            :disabled="watermarkMode === 'none'"
+                            maxlength="20"
+                            style="width: 300px"
+                        />
+                    </div>
+                    <div class="watermark-line watermark-notice">
+                        <span class="watermark-label">注意事项</span>
                     </div>
                 </div>
             </div>
@@ -80,6 +107,12 @@
             <el-button type="primary" @click="ElMessage.success('团购设置已保存')">保存设置</el-button>
             <el-button @click="ElMessage.info('已取消修改')">取消</el-button>
         </div>
+
+        <el-dialog v-model="skinPreviewVisible" :title="'皮肤预览 - ' + (previewSkin?.name || '')" width="360px">
+            <div class="skin-preview-mock" :style="{ background: previewSkin?.bg }">
+                <div class="skin-preview-name">{{ previewSkin?.name }}</div>
+            </div>
+        </el-dialog>
 
         <el-dialog v-model="catModalVisible" title="团购分类管理" width="520px">
             <el-table :data="categories" border style="width: 100%" max-height="380">
@@ -110,6 +143,15 @@ const showCategory = ref(true)
 const layoutStyle = ref<'top' | 'side'>('side')
 const activeSkin = ref('default')
 const catModalVisible = ref(false)
+const watermarkMode = ref<'none' | 'center' | 'full'>('none')
+const watermarkText = ref('')
+const skinPreviewVisible = ref(false)
+const previewSkin = ref<(typeof skins)[number] | null>(null)
+
+function openSkinPreview(sk: (typeof skins)[number]) {
+    previewSkin.value = sk
+    skinPreviewVisible.value = true
+}
 
 const categories = ref([
     { name: '未分类', count: 1 },
@@ -284,6 +326,43 @@ function deleteCategory(name: string) {
 .skin-swatch {
     height: 76px;
     border-radius: 4px;
+}
+.skin-preview-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+.skin-preview-mock {
+    height: 420px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.skin-preview-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+}
+.watermark-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.watermark-tip {
+    line-height: 24px;
+}
+.watermark-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.watermark-label {
+    font-size: 13px;
+    color: #303133;
+}
+.watermark-notice {
+    color: #909399;
 }
 .bottom-right-bar {
     background: #fff;

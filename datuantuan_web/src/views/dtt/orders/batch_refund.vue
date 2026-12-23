@@ -87,7 +87,7 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="商品信息" min-width="260">
+                <el-table-column label="商品信息" min-width="160">
                     <template #default="{ row }">
                         <div class="goods-cell">
                             <el-checkbox v-model="row.itemChecked" :disabled="row.refundStatus === '已退款'" />
@@ -101,7 +101,7 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="退款信息" width="205">
+                <el-table-column label="退款信息" width="195">
                     <template #default="{ row }">
                         <div class="refund-info-row">
                             <span>取消数量</span>
@@ -279,6 +279,12 @@ function goOrderDetail(row: BatchRefundOrder) {
 </script>
 
 <style scoped lang="scss">
+.dtt-page {
+    padding-right: 48px; /* 1440 下表格右缘收至右侧悬浮栏左侧，避免遮挡「操作」列 */
+}
+:deep(.el-table th .cell) {
+    white-space: nowrap;
+}
 .ktt-notice-banner {
     display: flex;
     align-items: flex-start;

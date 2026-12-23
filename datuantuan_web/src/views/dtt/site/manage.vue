@@ -21,7 +21,7 @@
                 </div>
                 <div class="site-category-right">
                     <el-button link @click="ElMessage.info('已展示全部分类')">更多 ∨</el-button>
-                    <el-button link @click="ElMessage.info('分类管理')">分类管理</el-button>
+                    <el-button link @click="openCategoryDialog">分类管理</el-button>
                 </div>
             </div>
 
@@ -85,7 +85,7 @@
                         </span>
                     </template>
                 </el-table-column>
-                <el-table-column prop="contact" label="提货点联系人" width="108" />
+                <el-table-column prop="contact" label="提货点联系人" width="124" />
                 <el-table-column prop="phone" label="联系人电话" width="115" />
                 <el-table-column prop="leader" label="负责团长" width="84">
                     <template #default="{ row }">{{ row.leader || '--' }}</template>
@@ -149,6 +149,29 @@
                 <div class="dialog-footer-center">
                     <el-button @click="dialogVisible = false">取消</el-button>
                     <el-button type="primary" @click="saveSite">确定</el-button>
+                </div>
+            </template>
+        </el-dialog>
+
+        <!-- 分类管理弹窗（原站弹窗截图未采集，按任务要求实现分类列表 + 新增/删除/保存） -->
+        <el-dialog v-model="categoryDialogVisible" title="分类管理" width="480px">
+            <div class="cat-manage-add-row">
+                <el-input v-model="newCategoryName" placeholder="请输入分类名称" maxlength="20" @keyup.enter="addCategory" />
+                <el-button type="primary" @click="addCategory">新增</el-button>
+            </div>
+            <el-table :data="categoryDraft.map(name => ({ name }))" border size="small" style="margin-top: 12px" max-height="360">
+                <el-table-column prop="name" label="分类名称" />
+                <el-table-column label="操作" width="100" align="center">
+                    <template #default="{ row }">
+                        <span v-if="row.name === '未分类'" class="cat-manage-default">默认</span>
+                        <el-button v-else link type="primary" @click="removeCategory(row.name)">删除</el-button>
+                    </template>
+                </el-table-column>
+            </el-table>
+            <template #footer>
+                <div class="dialog-footer-center">
+                    <el-button @click="categoryDialogVisible = false">取消</el-button>
+                    <el-button type="primary" @click="saveCategories">保存</el-button>
                 </div>
             </template>
         </el-dialog>
@@ -253,6 +276,45 @@ const pagedSites = computed(() => {
     const start = (page.value - 1) * pageSize.value
     return filteredSites.value.slice(start, start + pageSize.value)
 })
+
+const categoryDialogVisible = ref(false)
+const categoryDraft = ref<string[]>([])
+const newCategoryName = ref('')
+
+function openCategoryDialog() {
+    categoryDraft.value = categories.value.filter(c => c !== '全部')
+    if (!categoryDraft.value.includes('未分类')) categoryDraft.value.unshift('未分类')
+    newCategoryName.value = ''
+    categoryDialogVisible.value = true
+}
+
+function addCategory() {
+    const name = newCategoryName.value.trim()
+    if (!name) {
+        ElMessage.warning('请输入分类名称')
+        return
+    }
+    if (name === '全部' || categoryDraft.value.includes(name)) {
+        ElMessage.warning('分类名称已存在')
+        return
+    }
+    categoryDraft.value.push(name)
+    newCategoryName.value = ''
+}
+
+function removeCategory(name: string) {
+    categoryDraft.value = categoryDraft.value.filter(c => c !== name)
+}
+
+function saveCategories() {
+    categories.value = ['全部', ...categoryDraft.value]
+    if (!categories.value.includes(filters.category)) filters.category = '全部'
+    sites.value.forEach(s => {
+        if (!categoryDraft.value.includes(s.category)) s.category = '未分类'
+    })
+    categoryDialogVisible.value = false
+    ElMessage.success('分类已保存')
+}
 
 function onSelectionChange(rows: SiteItem[]) {
     selectedIds.value = rows.map(r => r.id)
@@ -366,6 +428,20 @@ function handleBatchInvalid() {
 </script>
 
 <style scoped lang="scss">
+.dtt-page {
+    padding-right: 66px; /* 为右侧悬浮「智能助手/通知」栏预留空间 */
+}
+:deep(.el-table th .cell) {
+    white-space: nowrap;
+}
+.cat-manage-add-row {
+    display: flex;
+    gap: 8px;
+}
+.cat-manage-default {
+    font-size: 12px;
+    color: #909399;
+}
 .site-header-title {
     font-size: 16px;
     font-weight: 600;

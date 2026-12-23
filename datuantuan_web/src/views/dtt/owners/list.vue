@@ -117,9 +117,17 @@
                     <el-table-column prop="exclusiveGrant" label="专属佣金发放" min-width="160" />
                     <el-table-column prop="exclusiveRate" label="团长专属佣金" min-width="160" />
                 </el-table>
+                <div class="ktt-pagination-bar">
+                    <span class="ktt-page-text">共有 0 条</span>
+                    <span class="ktt-page-text">每页</span>
+                    <el-select v-model="exclusivePageSize" size="small" style="width: 68px">
+                        <el-option v-for="s in [10, 20, 50]" :key="s" :label="String(s)" :value="s" />
+                    </el-select>
+                    <span class="ktt-page-text">条</span>
+                </div>
             </div>
 
-            <div class="exclusive-save-bar">
+            <div class="exclusive-save-bar sticky-bottom-bar">
                 <el-button type="primary" @click="saveExclusive">保存设置</el-button>
             </div>
         </template>
@@ -173,11 +181,11 @@
         </el-dialog>
 
         <!-- 3. 设置帮卖龙虎榜 -->
-        <el-dialog v-model="rankVisible" title="设置帮卖龙虎榜" width="580px">
+        <el-dialog v-model="rankVisible" title="设置帮卖龙虎榜" width="580px" class="rank-dialog">
             <div class="info-tip-box">
                 帮卖龙虎榜是一种帮卖奖励，可在设定周期内设置帮卖团长的可领取奖励的帮卖金额，从而激励帮卖团长更积极帮卖。
             </div>
-            <el-form :model="rankForm" label-width="110px">
+            <el-form :model="rankForm" label-width="130px" class="rank-form">
                 <el-form-item label="设置龙虎榜类型" required>
                     <el-radio-group v-model="rankForm.type">
                         <el-radio value="周期通用">周期通用</el-radio>
@@ -205,7 +213,7 @@
                             <div class="tier-head">在统计时间内帮卖金额</div>
                             <div v-for="(tier, idx) in rankForm.tiers" :key="idx" class="tier-row">
                                 <span>满</span>
-                                <el-input v-model="tier.threshold" placeholder="请输入" style="width: 110px">
+                                <el-input v-model="tier.threshold" placeholder="请输入" style="width: 140px">
                                     <template #append>元</template>
                                 </el-input>
                                 <span>得</span>
@@ -254,6 +262,7 @@ const exclusiveGroup = ref('全部')
 const page = ref(1)
 const pageSize = ref(10)
 const auditPageSize = ref(10)
+const exclusivePageSize = ref(10)
 
 const helperList = ref<any[]>([])
 const supplierList = ref<any[]>([])
@@ -380,6 +389,20 @@ function saveExclusive() {
     display: flex;
     justify-content: center;
     padding: 12px 0;
+}
+.rank-form :deep(.el-form-item__label) {
+    white-space: nowrap;
+}
+.sticky-bottom-bar {
+    position: fixed;
+    left: var(--dtt-sidebar-width, 220px);
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    background: #fff;
+    border-top: 1px solid #ebeef5;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+    padding: 12px 24px;
 }
 .info-tip-box {
     background: #ecf5ff;

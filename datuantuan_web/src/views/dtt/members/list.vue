@@ -86,7 +86,7 @@
                 <el-table-column prop="spend" label="消费总额" sortable width="96">
                     <template #default="{ row }">¥{{ row.spend.toFixed(2) }}</template>
                 </el-table-column>
-                <el-table-column prop="refund" label="退款金额" sortable width="96">
+                <el-table-column prop="refund" label="退款金额" width="96">
                     <template #default="{ row }">¥{{ row.refund.toFixed(2) }}</template>
                 </el-table-column>
                 <el-table-column prop="groupCount" label="跟团次数" sortable width="98" />
@@ -98,8 +98,8 @@
                         <div class="sub-muted">{{ row.lastViewTitle }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="points" label="可用积分" width="76" />
-                <el-table-column width="90">
+                <el-table-column prop="points" label="可用积分" width="90" />
+                <el-table-column width="104">
                     <template #header>
                         <span class="th-tip">
                             客户类型
@@ -403,6 +403,12 @@ function toggleBlock(row: MemberItem) {
 </script>
 
 <style scoped lang="scss">
+.dtt-page {
+    padding-right: 66px; /* 为右侧悬浮「智能助手/通知」栏预留空间 */
+}
+:deep(.el-table th .cell) {
+    white-space: nowrap;
+}
 .member-tabs {
     :deep(.el-tabs__header) {
         margin-bottom: 14px;
