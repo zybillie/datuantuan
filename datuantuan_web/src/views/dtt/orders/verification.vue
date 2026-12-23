@@ -232,7 +232,7 @@ const pageSize = ref(10)
 
 const filters = reactive({
     activityTitle: '',
-    logisticsType: '',
+    logisticsType: '全部物流方式',
     goodsName: '',
     dateRange: [] as string[]
 })

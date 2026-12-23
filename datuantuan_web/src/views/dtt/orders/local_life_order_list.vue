@@ -6,10 +6,16 @@
                     <el-input v-model="filters.goodsName" placeholder="请输入商品名称" clearable style="width: 180px" />
                 </el-form-item>
                 <el-form-item label="订单状态">
-                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 140px">
-                        <el-option label="待提货" value="待提货" />
-                        <el-option label="已完成" value="已完成" />
-                        <el-option label="已取消" value="已取消" />
+                    <el-select v-model="filters.orderStatus" placeholder="全部" style="width: 150px">
+                        <el-option label="全部" value="全部" />
+                        <el-option label="已支付，待发货" value="已支付，待发货" />
+                        <el-option label="已发货" value="已发货" />
+                        <el-option label="已收货" value="已收货" />
+                    </el-select>
+                </el-form-item>
+                <el-form-item label="下单时间">
+                    <el-select v-model="filters.timeRangePreset" placeholder="近3个月内" style="width: 150px">
+                        <el-option v-for="t in ['全部', '本日', '昨日', '本周', '近两周内', '近1个月内', '近3个月内', '自定义选择时间']" :key="t" :label="t" :value="t" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="订单编号">
@@ -134,7 +140,8 @@ const current = ref<OrderRecord | null>(null)
 
 const filters = reactive({
     goodsName: '',
-    orderStatus: '',
+    orderStatus: '全部',
+    timeRangePreset: '近3个月内',
     orderNo: '',
     dateRange: [] as string[]
 })
@@ -174,7 +181,8 @@ async function loadData() {
 function handleReset() {
     subTab.value = '全部'
     filters.goodsName = ''
-    filters.orderStatus = ''
+    filters.orderStatus = '全部'
+    filters.timeRangePreset = '近3个月内'
     filters.orderNo = ''
     filters.dateRange = []
     page.value = 1

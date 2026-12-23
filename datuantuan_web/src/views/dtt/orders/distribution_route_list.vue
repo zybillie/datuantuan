@@ -47,7 +47,7 @@
         <el-dialog v-model="form.visible" :title="form.id ? '编辑配送路线' : '创建配送路线'" width="520px">
             <el-form :model="form" label-width="100px">
                 <el-form-item label="路线名称" required>
-                    <el-input v-model="form.routeName" placeholder="如：崇川南片区早配线" />
+                    <el-input v-model="form.routeName" placeholder="请输入路线名称" />
                 </el-form-item>
                 <el-form-item label="包含提货点" required>
                     <el-select v-model="form.siteIds" multiple filterable placeholder="请选择路线包含的自提点" style="width: 100%">
@@ -55,13 +55,13 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="配送人员" required>
-                    <el-input v-model="form.driverName" placeholder="请输入司机/配送员姓名" />
+                    <el-input v-model="form.driverName" placeholder="请输入配送人员" />
                 </el-form-item>
                 <el-form-item label="联系电话" required>
-                    <el-input v-model="form.driverPhone" placeholder="请输入配送人员联系电话" />
+                    <el-input v-model="form.driverPhone" placeholder="请输入联系方式" />
                 </el-form-item>
                 <el-form-item label="备注">
-                    <el-input v-model="form.remark" type="textarea" :rows="2" placeholder="发车时间、车牌号或特殊说明" />
+                    <el-input v-model="form.remark" type="textarea" :rows="2" placeholder="请输入备注" />
                 </el-form-item>
             </el-form>
             <template #footer>

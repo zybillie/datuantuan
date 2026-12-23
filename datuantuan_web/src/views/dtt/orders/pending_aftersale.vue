@@ -28,17 +28,20 @@
                     <el-input v-model="filters.orderNo" placeholder="请输入订单编号" clearable style="width: 170px" />
                 </el-form-item>
                 <el-form-item label="订单状态">
-                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 130px">
-                        <el-option label="待发货" value="待发货" />
-                        <el-option label="部分提货" value="部分提货" />
-                        <el-option label="已发货" value="已发货" />
-                        <el-option label="已完成" value="已完成" />
+                    <el-select v-model="filters.orderStatus" placeholder="全部" style="width: 150px">
+                        <el-option v-for="st in ['全部', '已支付，待发货', '已发货', '部分发货', '已支付，待提货', '部分提货', '已提货', '已收货']" :key="st" :label="st" :value="st" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="售后类型">
-                    <el-select v-model="filters.aftersaleType" placeholder="请选择售后类型" clearable style="width: 140px">
+                    <el-select v-model="filters.aftersaleType" placeholder="全部" style="width: 120px">
+                        <el-option label="全部" value="全部" />
                         <el-option label="仅退款" value="仅退款" />
                         <el-option label="退货退款" value="退货退款" />
+                    </el-select>
+                </el-form-item>
+                <el-form-item label="排序方式">
+                    <el-select v-model="filters.sortBy" placeholder="按最近申请时间在上" style="width: 175px">
+                        <el-option v-for="so in ['按最近申请时间在上', '按最近申请时间在下', '按最近更新时间在上', '按最近更新时间在下']" :key="so" :label="so" :value="so" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="申请时间">
@@ -141,7 +144,7 @@
                     v-model:current-page="page"
                     v-model:page-size="pageSize"
                     :total="filteredList.length"
-                    :page-sizes="[10, 20, 50]"
+                    :page-sizes="[10, 20, 30, 40]"
                     layout="total, sizes, prev, pager, next"
                 />
             </div>
@@ -174,7 +177,7 @@ const list = ref<AftersaleRecord[]>([])
 const statusTab = ref('全部')
 const roleTab = ref('全部')
 const page = ref(1)
-const pageSize = ref(10)
+const pageSize = ref(20)
 const detailVisible = ref(false)
 const current = ref<AftersaleRecord | null>(null)
 
@@ -183,8 +186,9 @@ const filters = reactive({
     activityTitle: '',
     helpOwner: '',
     orderNo: '',
-    orderStatus: '',
-    aftersaleType: '',
+    orderStatus: '全部',
+    aftersaleType: '全部',
+    sortBy: '按最近申请时间在上',
     dateRange: [] as string[]
 })
 
@@ -238,8 +242,9 @@ function handleReset() {
     filters.activityTitle = ''
     filters.helpOwner = ''
     filters.orderNo = ''
-    filters.orderStatus = ''
-    filters.aftersaleType = ''
+    filters.orderStatus = '全部'
+    filters.aftersaleType = '全部'
+    filters.sortBy = '按最近申请时间在上'
     filters.dateRange = []
     page.value = 1
 }

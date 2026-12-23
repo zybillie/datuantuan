@@ -20,11 +20,8 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="订单状态">
-                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 130px">
-                        <el-option label="待发货" value="待发货" />
-                        <el-option label="待提货" value="待提货" />
-                        <el-option label="部分提货" value="部分提货" />
-                        <el-option label="已取消" value="已取消" />
+                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 150px">
+                        <el-option v-for="st in ['全部', '已支付，待发货', '已发货，待收货', '已支付，待提货', '部分提货', '已提货']" :key="st" :label="st" :value="st" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="团长名称">
@@ -118,7 +115,7 @@
                     v-model:current-page="page"
                     v-model:page-size="pageSize"
                     :total="filteredList.length"
-                    :page-sizes="[10, 20, 50]"
+                    :page-sizes="[10, 20, 50, 100]"
                     layout="total, sizes, prev, pager, next"
                 />
             </div>
@@ -180,7 +177,7 @@ const tasks = ref<BatchRefundTask[]>([])
 const selectedRows = ref<OrderRecord[]>([])
 const refundTab = ref('全部')
 const page = ref(1)
-const pageSize = ref(10)
+const pageSize = ref(20)
 const taskDrawerVisible = ref(false)
 
 const filters = reactive({
