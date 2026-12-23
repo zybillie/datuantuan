@@ -17,8 +17,7 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
         component: loader ? loader : PlaceholderPage,
         meta: {
             title: item.title,
-            groupTitle: item.groupTitle,
-            groupKey: item.groupKey,
+            activeMenu: item.activeMenu || item.path,
             slug: item.slug,
             viewKey: item.viewKey
         }
@@ -33,8 +32,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/groups/batch_move_category.vue'),
         meta: {
             title: '批量移动分类',
-            groupTitle: '核心经营',
-            groupKey: 'core',
+            activeMenu: '/groups',
             slug: 'groups',
             viewKey: 'groups/batch_move_category'
         }
@@ -45,8 +43,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/groups/detail.vue'),
         meta: {
             title: '活动详情',
-            groupTitle: '核心经营',
-            groupKey: 'core',
+            activeMenu: '/groups',
             slug: 'groups',
             viewKey: 'groups/detail'
         }
@@ -57,8 +54,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/data/group_data_funds.vue'),
         meta: {
             title: '团购数据统计',
-            groupTitle: '核心经营',
-            groupKey: 'core',
+            activeMenu: '/groups',
             slug: 'groups',
             viewKey: 'data/group_data_funds'
         }
@@ -69,8 +65,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/members/detail.vue'),
         meta: {
             title: '查看详情',
-            groupTitle: '团员与会员',
-            groupKey: 'members',
+            activeMenu: '/members/list',
             slug: 'members_detail',
             viewKey: 'members/detail'
         }
@@ -81,8 +76,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/data/crm_detail.vue'),
         meta: {
             title: '查看用户',
-            groupTitle: '团员与会员',
-            groupKey: 'members',
+            activeMenu: '/data/crm',
             slug: 'data_crm_detail',
             viewKey: 'data/crm_detail'
         }

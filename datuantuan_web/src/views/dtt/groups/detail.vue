@@ -122,7 +122,7 @@
           </div>
           <el-input
             v-model="newComment"
-            placeholder="添加留言（按回车发布）"
+            placeholder="添加留言"
             clearable
             class="comment-input"
             @keyup.enter="addComment"

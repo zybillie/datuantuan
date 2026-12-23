@@ -2,55 +2,72 @@
   <div class="groups-page">
     <!-- 顶部筛选区（严格对齐原站两行布局 + 操作行） -->
     <el-card shadow="never" class="filter-card">
-      <el-form :inline="true" class="filter-form">
-        <el-form-item label="团购类型">
-          <el-select v-model="query.type" style="width: 150px">
-            <el-option v-for="opt in groupTypeOptions" :key="opt" :label="opt" :value="opt" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="团购发布时间">
-          <el-select v-model="query.publishPreset" style="width: 110px">
-            <el-option v-for="opt in timePresetOptions" :key="opt" :label="opt" :value="opt" />
-          </el-select>
-          <el-date-picker
-            v-model="query.publishRange"
-            type="datetimerange"
-            range-separator="~"
-            start-placeholder="开始时间"
-            end-placeholder="结束时间"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            style="width: 260px; margin-left: 6px"
-          />
-        </el-form-item>
-        <el-form-item label="团购结束时间">
-          <el-select v-model="query.endPreset" style="width: 110px">
-            <el-option v-for="opt in timePresetOptions" :key="opt" :label="opt" :value="opt" />
-          </el-select>
-          <el-date-picker
-            v-model="query.endRange"
-            type="datetimerange"
-            range-separator="~"
-            start-placeholder="开始时间"
-            end-placeholder="结束时间"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            style="width: 260px; margin-left: 6px"
-          />
-        </el-form-item>
-        <el-form-item label="团购分类">
-          <el-select v-model="query.category" style="width: 150px">
-            <el-option v-for="c in groupCategoryOptions" :key="c" :label="c" :value="c" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="团购搜索">
-          <el-select v-model="query.status" style="width: 108px; margin-right: 6px">
-            <el-option v-for="st in groupStatusOptions" :key="st" :label="st" :value="st" />
-          </el-select>
-          <el-input v-model="query.keyword" placeholder="请输入团购名称搜索" clearable style="width: 210px" />
-        </el-form-item>
-        <el-form-item label="商品ID">
-          <el-input v-model="query.goodsId" placeholder="请输入商品ID搜索" clearable style="width: 200px" />
-        </el-form-item>
-      </el-form>
+      <div class="filter-rows">
+        <div class="filter-row">
+          <div class="filter-field">
+            <span class="filter-label">团购类型</span>
+            <el-select v-model="query.type" class="filter-select-sm">
+              <el-option v-for="opt in groupTypeOptions" :key="opt" :label="opt" :value="opt" />
+            </el-select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label">团购发布时间</span>
+            <div class="filter-combo">
+              <el-select v-model="query.publishPreset" class="filter-preset">
+                <el-option v-for="opt in timePresetOptions" :key="opt" :label="opt" :value="opt" />
+              </el-select>
+              <el-date-picker
+                v-model="query.publishRange"
+                type="datetimerange"
+                range-separator="~"
+                start-placeholder="开始时间"
+                end-placeholder="结束时间"
+                value-format="YYYY-MM-DD HH:mm:ss"
+                class="filter-daterange"
+              />
+            </div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label">团购结束时间</span>
+            <div class="filter-combo">
+              <el-select v-model="query.endPreset" class="filter-preset">
+                <el-option v-for="opt in timePresetOptions" :key="opt" :label="opt" :value="opt" />
+              </el-select>
+              <el-date-picker
+                v-model="query.endRange"
+                type="datetimerange"
+                range-separator="~"
+                start-placeholder="开始时间"
+                end-placeholder="结束时间"
+                value-format="YYYY-MM-DD HH:mm:ss"
+                class="filter-daterange"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-field">
+            <span class="filter-label">团购分类</span>
+            <el-select v-model="query.category" class="filter-select-sm">
+              <el-option v-for="c in groupCategoryOptions" :key="c" :label="c" :value="c" />
+            </el-select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label">团购搜索</span>
+            <div class="filter-combo">
+              <el-select v-model="query.status" class="filter-preset">
+                <el-option v-for="st in groupStatusOptions" :key="st" :label="st" :value="st" />
+              </el-select>
+              <el-input v-model="query.keyword" placeholder="请输入团购名称搜索" clearable class="filter-flex-input" />
+            </div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label">商品ID</span>
+            <el-input v-model="query.goodsId" placeholder="请输入商品ID搜索" clearable class="filter-flex-input" />
+          </div>
+        </div>
+      </div>
 
       <div class="filter-actions">
         <el-button type="success" @click="applyQuery">查询</el-button>
@@ -107,7 +124,7 @@
       </div>
     </el-card>
 
-    <!-- 次级工具栏：左「默认排序 + 共有 N 个团购」，右「批量移动分类 / 批量编辑 / 批量取消置顶 / 回收站」 -->
+    <!-- 次级工具栏：左「默认排序 + 共有 N 个团购」，右「批量移动分类 / 批量编辑 / 回收站」 -->
     <div class="list-toolbar">
       <div class="toolbar-left">
         <el-select v-model="sortBy" style="width: 150px">
@@ -124,7 +141,6 @@
           <el-button @click="goBatchMoveCategory">批量移动分类</el-button>
         </el-badge>
         <el-button :disabled="filteredGroups.length === 0" @click="openBatchEditDialog">批量编辑</el-button>
-        <el-button :disabled="pinnedIds.length === 0" @click="batchCancelTop">批量取消置顶</el-button>
         <el-button :type="showRecycle ? 'warning' : 'default'" @click="showRecycle = !showRecycle">
           {{ showRecycle ? '返回团购列表' : recycleCount > 0 ? `回收站 (${recycleCount})` : '回收站' }}
         </el-button>
@@ -144,7 +160,7 @@
 
         <div class="card-price-row">
           <span class="card-price">¥{{ formatCardPrice(item) }}</span>
-          <span class="card-time">{{ item.publishTime }}</span>
+          <span class="card-time">{{ formatRelativeCreateTime(item.publishTime) }}</span>
         </div>
 
         <div class="card-thumb-row" @click="goDetail(item)">
@@ -408,6 +424,24 @@ function formatCardPrice(item: DttGroupActivity) {
   return item.gmv > 0 ? Number(item.gmv).toFixed(2) : '1'
 }
 
+function formatRelativeCreateTime(publishTime: string) {
+  if (!publishTime) return '刚刚创建'
+  if (publishTime.endsWith('创建')) return publishTime
+  const parsed = new Date(publishTime.replace(' ', 'T')).getTime()
+  if (Number.isNaN(parsed)) return publishTime
+  const diffMs = Math.max(0, Date.now() - parsed)
+  const diffMin = Math.floor(diffMs / 60000)
+  if (diffMin < 1) return '刚刚创建'
+  if (diffMin < 60) return `${diffMin}分钟前创建`
+  const diffHour = Math.floor(diffMin / 60)
+  if (diffHour < 24) return `${diffHour}小时前创建`
+  const diffDay = Math.floor(diffHour / 24)
+  if (diffDay < 30) return `${diffDay}天前创建`
+  const diffMonth = Math.floor(diffDay / 30)
+  if (diffMonth < 12) return `${diffMonth}个月前创建`
+  return `${Math.floor(diffDay / 365)}年前创建`
+}
+
 function formatActualIncome(gmv: number) {
   const net = Number(gmv || 0) * 0.994
   return net.toFixed(2)
@@ -667,11 +701,6 @@ function confirmBatchEdit() {
   ElMessage.success(`已批量更新 ${batchEditIds.value.length} 个团购状态`)
 }
 
-function batchCancelTop() {
-  const count = pinnedIds.value.length
-  pinnedIds.value = []
-  ElMessage.success(`已批量取消置顶（${count} 个活动）`)
-}
 
 function restoreGroup(item: DttGroupActivity) {
   item.status = '进行中'
@@ -693,10 +722,52 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   flex-direction: column;
   gap: 14px;
 }
-.filter-form {
+.filter-rows {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
+  flex-direction: column;
+  gap: 12px;
+}
+.filter-row {
+  display: grid;
+  grid-template-columns: minmax(195px, 0.72fr) minmax(320px, 1.18fr) minmax(300px, 1.1fr);
+  gap: 12px 16px;
+  align-items: center;
+}
+.filter-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.filter-label {
+  font-size: 13px;
+  color: #4b5563;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.filter-select-sm {
+  flex: 1;
+  min-width: 110px;
+}
+.filter-combo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.filter-preset {
+  width: 88px;
+  flex-shrink: 0;
+}
+.filter-daterange {
+  flex: 1 !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+.filter-flex-input {
+  flex: 1;
+  min-width: 0;
 }
 .filter-actions {
   display: flex;
