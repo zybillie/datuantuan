@@ -1,3 +1,0 @@
-<el-form-item :label="t('${lowerColumnName}')" prop="${column.columnName}">
-    <el-input-number v-model="formData.${column.columnName}" clearable :placeholder="t('${lowerColumnName}Placeholder')"  class="input-width"  {RULE} />
-</el-form-item>
