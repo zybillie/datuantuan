@@ -18,6 +18,9 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
         meta: {
             title: item.title,
             activeMenu: item.activeMenu || item.path,
+            ...(item.path === '/orders/local_life/order_list'
+                ? { breadcrumbs: [{ label: '订单管理' }, { label: '本地生活订单' }] }
+                : {}),
             slug: item.slug,
             viewKey: item.viewKey
         }

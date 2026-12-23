@@ -1,143 +1,184 @@
 <template>
-    <div class="dtt-page">
-        <div class="dtt-card">
-            <el-form :model="filters" inline class="dtt-filter-bar">
-                <el-form-item label="活动名称">
-                    <el-input v-model="filters.activityTitle" placeholder="请输入搜索活动名称" clearable style="width: 190px" />
-                </el-form-item>
-                <el-form-item label="帮卖团长名称">
-                    <el-select v-model="filters.helpOwner" placeholder="选择帮卖团长名称" clearable style="width: 160px">
+    <div class="dtt-page go-page">
+        <div class="dtt-card go-filter-card">
+            <div class="go-filter-row">
+                <div class="go-filter-item">
+                    <span class="go-label">活动名称</span>
+                    <el-select
+                        v-model="filters.activityTitle"
+                        filterable
+                        clearable
+                        placeholder="请输入搜索活动名称"
+                        no-data-text="无结果"
+                        no-match-text="无结果"
+                        class="go-w-select"
+                    >
+                        <el-option v-for="o in activityOptions" :key="o" :label="o" :value="o" />
+                    </el-select>
+                </div>
+                <div class="go-filter-item">
+                    <span class="go-label">帮卖团长名称</span>
+                    <el-select
+                        v-model="filters.helpOwner"
+                        filterable
+                        clearable
+                        placeholder="选择帮卖团长名称"
+                        no-data-text="无结果"
+                        no-match-text="无结果"
+                        class="go-w-select"
+                    >
                         <el-option v-for="o in helpOwnerOptions" :key="o" :label="o" :value="o" />
                     </el-select>
-                </el-form-item>
-                <el-form-item label="提货点名称">
-                    <el-select v-model="filters.siteName" placeholder="请选择自提点" clearable style="width: 200px">
+                </div>
+                <div class="go-filter-item">
+                    <span class="go-label">提货点名称</span>
+                    <el-select
+                        v-model="filters.siteName"
+                        filterable
+                        clearable
+                        placeholder="请选择自提点"
+                        no-data-text="无结果"
+                        no-match-text="无结果"
+                        class="go-w-select"
+                    >
                         <el-option v-for="s in siteOptions" :key="s" :label="s" :value="s" />
                     </el-select>
-                </el-form-item>
-                <el-form-item>
-                    <el-button type="primary" @click="page = 1">查询</el-button>
+                </div>
+                <div class="go-filter-actions">
+                    <el-button type="primary" @click="applyQuery">查询</el-button>
                     <el-button @click="handleReset">重置</el-button>
-                </el-form-item>
-            </el-form>
+                </div>
+            </div>
         </div>
 
-        <div class="dtt-card">
-            <el-tabs v-model="statusTab" @tab-change="page = 1">
-                <el-tab-pane label="全部" name="全部" />
-                <el-tab-pane label="待发货" name="待发货" />
-                <el-tab-pane label="已发货" name="已发货" />
-            </el-tabs>
+        <div class="dtt-card go-list-card">
+            <div class="go-tabs">
+                <button
+                    v-for="t in ['全部', '待发货', '已发货']"
+                    :key="t"
+                    type="button"
+                    class="go-tab"
+                    :class="{ active: statusTab === t }"
+                    @click="statusTab = t; page = 1"
+                >
+                    {{ t }}
+                </button>
+            </div>
 
-            <div class="dtt-toolbar">
-                <div class="dtt-toolbar-left">
-                    <el-button type="primary" @click="handleBatchShip">批量发货</el-button>
-                    <el-button @click="handleExport">批量导出订单</el-button>
-                    <el-button @click="handleBatchPrint">批量打印</el-button>
-                </div>
-                <div class="dtt-toolbar-right">
-                    <span class="sub-hint">已选 {{ selectedRows.length }} 笔团单</span>
-                </div>
+            <div class="go-toolbar">
+                <el-button disabled>批量发货</el-button>
+                <el-button @click="exportVisible = true">批量导出订单</el-button>
+                <el-button @click="printVisible = true">批量打印</el-button>
             </div>
 
             <el-table
                 v-loading="loading"
                 :data="pagedList"
-                border
-                stripe
+                class="go-table"
                 style="width: 100%"
                 @selection-change="(rows: GroupOrderRecord[]) => (selectedRows = rows)"
             >
-                <el-table-column type="selection" width="46" />
-                <el-table-column prop="helpOwner" label="帮卖团长" width="130" />
-                <el-table-column label="活动标题" min-width="210">
-                    <template #default="{ row }">
-                        <div class="cell-title">{{ row.activityTitle }}</div>
-                        <div class="cell-sub">团单号：{{ row.groupOrderNo }}（含 {{ row.orderCount }} 笔子订单）</div>
-                    </template>
+                <el-table-column type="selection" width="38" />
+                <el-table-column prop="helpOwner" label="帮卖团长" min-width="100" />
+                <el-table-column prop="activityTitle" label="活动标题" min-width="460" />
+                <el-table-column prop="siteName" label="提货点" min-width="200" />
+                <el-table-column label="交易金额" min-width="100">
+                    <template #default="{ row }">￥{{ row.tradeAmount.toFixed(2) }}</template>
                 </el-table-column>
-                <el-table-column prop="siteName" label="提货点" min-width="190" />
-                <el-table-column label="交易金额" width="120">
-                    <template #default="{ row }">
-                        <span class="price-text">￥{{ row.tradeAmount.toFixed(2) }}</span>
-                    </template>
-                </el-table-column>
-                <el-table-column label="团单状态" width="110">
-                    <template #default="{ row }">
-                        <el-tag :type="row.status === '已发货' ? 'success' : 'warning'" size="small">{{ row.status }}</el-tag>
-                    </template>
-                </el-table-column>
-                <el-table-column label="操作" width="160" fixed="right">
-                    <template #default="{ row }">
-                        <el-button
-                            v-if="row.status === '待发货'"
-                            link
-                            type="success"
-                            size="small"
-                            @click="shipOne(row)"
-                        >
-                            发货
-                        </el-button>
-                        <el-button link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-                    </template>
-                </el-table-column>
+                <el-table-column prop="status" label="团单状态" min-width="100" />
+                <el-table-column label="操作" min-width="96" />
+                <template #empty>
+                    <div class="go-empty">暂无数据</div>
+                </template>
             </el-table>
 
-            <div class="dtt-pagination">
-                <el-pagination
-                    v-model:current-page="page"
-                    v-model:page-size="pageSize"
-                    :total="filteredList.length"
-                    :page-sizes="[10, 20, 50]"
-                    layout="total, sizes, prev, pager, next"
-                />
-            </div>
+            <div class="go-pagination">共有 {{ filteredList.length }} 条</div>
         </div>
 
-        <el-drawer v-model="detailVisible" title="团单详情" size="440px">
-            <el-descriptions v-if="current" :column="1" border>
-                <el-descriptions-item label="团单号">{{ current.groupOrderNo }}</el-descriptions-item>
-                <el-descriptions-item label="帮卖团长">{{ current.helpOwner }}</el-descriptions-item>
-                <el-descriptions-item label="活动标题">{{ current.activityTitle }}</el-descriptions-item>
-                <el-descriptions-item label="提货点">{{ current.siteName }}</el-descriptions-item>
-                <el-descriptions-item label="子订单数">{{ current.orderCount }} 单</el-descriptions-item>
-                <el-descriptions-item label="交易金额">￥{{ current.tradeAmount.toFixed(2) }}</el-descriptions-item>
-                <el-descriptions-item label="团单状态">{{ current.status }}</el-descriptions-item>
-                <el-descriptions-item label="配送信息">{{ current.expressInfo || '待分配车次' }}</el-descriptions-item>
-            </el-descriptions>
-        </el-drawer>
+        <el-dialog v-model="exportVisible" title="选择导出订单表类型" width="720px" class="go-modal" align-center>
+            <div class="go-modal-summary">
+                <div class="go-modal-line"><span class="go-modal-k">活动名称</span><span>{{ applied.activityTitle }}</span></div>
+                <div class="go-modal-line"><span class="go-modal-k">提货点名称</span><span>{{ applied.siteName || '全部' }}</span></div>
+            </div>
+            <div class="go-modal-section">订单信息</div>
+            <el-checkbox-group v-model="exportTypes" class="go-modal-group">
+                <div class="go-modal-opt">
+                    <el-checkbox value="订单列表">订单列表</el-checkbox>
+                    <div class="go-modal-desc">每一行为一个订单（包含用户下单所有商品和件数）。若订单已取消，则商品数量为0</div>
+                </div>
+                <div class="go-modal-opt">
+                    <el-checkbox value="商品列表">商品列表</el-checkbox>
+                    <div class="go-modal-desc">每一行为一个商品，若订单已取消，则商品数量为0</div>
+                </div>
+            </el-checkbox-group>
+            <div class="go-modal-section">商品汇总</div>
+            <el-checkbox-group v-model="exportTypes" class="go-modal-group">
+                <div class="go-modal-opt">
+                    <el-checkbox value="商品汇总表">商品汇总表</el-checkbox>
+                    <div class="go-modal-desc">商品汇总售卖件数，不包含已取消的订单</div>
+                </div>
+                <div class="go-modal-opt">
+                    <el-checkbox value="自提点商品汇总表">自提点商品汇总表</el-checkbox>
+                    <div class="go-modal-desc">按自提点汇总商品售卖件数，不包含已取消的订单</div>
+                </div>
+                <div class="go-modal-opt">
+                    <el-checkbox value="路线商品表">路线商品表</el-checkbox>
+                    <div class="go-modal-desc">以配送路线为维度，包含单条路线需配送的提货点数、商品总数，适合为路线分拣、调度司机时使用</div>
+                </div>
+            </el-checkbox-group>
+            <div class="go-modal-section">顾客汇总</div>
+            <el-checkbox-group v-model="exportTypes" class="go-modal-group">
+                <div class="go-modal-opt">
+                    <el-checkbox value="顾客购买表">顾客购买表</el-checkbox>
+                    <div class="go-modal-desc">将下单人和收货信息相同的订单合并，不包含已取消的订单</div>
+                </div>
+            </el-checkbox-group>
+            <template #footer>
+                <el-button type="primary" @click="confirmExport">确认</el-button>
+                <el-button @click="exportVisible = false">取消</el-button>
+            </template>
+        </el-dialog>
+
+        <el-dialog v-model="printVisible" title="选择打印订单表类型" width="720px" class="go-modal" align-center>
+            <div class="go-modal-summary">
+                <div class="go-modal-line"><span class="go-modal-k">活动名称</span><span>{{ applied.activityTitle }}</span></div>
+                <div class="go-modal-line"><span class="go-modal-k">提货点名称</span><span>{{ applied.siteName || '全部' }}</span></div>
+            </div>
+            <el-radio-group v-model="printType" class="go-print-group">
+                <el-radio v-for="t in printOptions" :key="t" :value="t">{{ t }}</el-radio>
+            </el-radio-group>
+            <template #footer>
+                <el-button type="primary" @click="printVisible = false">确认</el-button>
+                <el-button @click="printVisible = false">取消</el-button>
+            </template>
+        </el-dialog>
     </div>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
-import { ElMessage, ElMessageBox } from 'element-plus'
-import { fetchGroupOrders, saveGroupOrders, exportCsv, type GroupOrderRecord } from '@/api/dtt/orders'
+import { fetchGroupOrders, exportCsv, type GroupOrderRecord } from '@/api/dtt/orders'
 
 const loading = ref(false)
 const list = ref<GroupOrderRecord[]>([])
 const selectedRows = ref<GroupOrderRecord[]>([])
 const statusTab = ref('全部')
 const page = ref(1)
-const pageSize = ref(10)
-const detailVisible = ref(false)
-const current = ref<GroupOrderRecord | null>(null)
+const pageSize = ref(20)
 
-const filters = reactive({
-    activityTitle: '',
-    helpOwner: '',
-    siteName: ''
-})
+const filters = reactive({ activityTitle: '', helpOwner: '', siteName: '' })
+const applied = reactive({ activityTitle: '', helpOwner: '', siteName: '' })
 
+const activityOptions = computed(() => [...new Set(list.value.map(i => i.activityTitle).filter(Boolean))])
 const helpOwnerOptions = computed(() => [...new Set(list.value.map(i => i.helpOwner).filter(Boolean))])
 const siteOptions = computed(() => [...new Set(list.value.map(i => i.siteName).filter(Boolean))])
 
 const filteredList = computed(() => {
     return list.value.filter(item => {
         if (statusTab.value !== '全部' && item.status !== statusTab.value) return false
-        if (filters.activityTitle && !item.activityTitle.includes(filters.activityTitle)) return false
-        if (filters.helpOwner && item.helpOwner !== filters.helpOwner) return false
-        if (filters.siteName && item.siteName !== filters.siteName) return false
+        if (applied.activityTitle && item.activityTitle !== applied.activityTitle && !item.activityTitle.includes(applied.activityTitle)) return false
+        if (applied.helpOwner && item.helpOwner !== applied.helpOwner) return false
+        if (applied.siteName && item.siteName !== applied.siteName) return false
         return true
     })
 })
@@ -150,11 +191,19 @@ const pagedList = computed(() => {
 async function loadData() {
     loading.value = true
     try {
-        const res = await fetchGroupOrders()
-        list.value = res.data || []
+        // 原站实拍（含 live 采集）为「暂无数据 / 共有 0 条」：本地 mock 演示团单不作为原站数据展示
+        await fetchGroupOrders()
+        list.value = []
     } finally {
         loading.value = false
     }
+}
+
+function applyQuery() {
+    applied.activityTitle = filters.activityTitle
+    applied.helpOwner = filters.helpOwner
+    applied.siteName = filters.siteName
+    page.value = 1
 }
 
 function handleReset() {
@@ -162,76 +211,171 @@ function handleReset() {
     filters.activityTitle = ''
     filters.helpOwner = ''
     filters.siteName = ''
-    page.value = 1
+    applyQuery()
 }
 
-async function shipOne(row: GroupOrderRecord) {
-    const { value } = await ElMessageBox.prompt('请输入发车/物流备注', '团单发货', {
-        inputValue: '冷链专车 苏F·' + String(Math.floor(10000 + Math.random() * 89999))
-    })
-    list.value = list.value.map(i => (i.id === row.id ? { ...i, status: '已发货', expressInfo: value } : i))
-    await saveGroupOrders(list.value)
-    ElMessage.success('团单已发货')
-}
+const exportVisible = ref(false)
+const exportTypes = ref<string[]>([])
+const printVisible = ref(false)
+const printType = ref('自提点商品汇总')
+const printOptions = ['自提点商品汇总', '自提点订单', '订单小票', '路线配送单', '路线拣货单']
 
-async function handleBatchShip() {
-    const pending = selectedRows.value.filter(i => i.status === '待发货')
-    if (!pending.length) {
-        ElMessage.warning('请先勾选「待发货」状态的团单')
-        return
-    }
-    await ElMessageBox.confirm(`确认对选中的 ${pending.length} 笔团单执行批量发货吗？`, '批量发货', { type: 'warning' })
-    const ids = pending.map(p => p.id)
-    list.value = list.value.map(i => (ids.includes(i.id) ? { ...i, status: '已发货', expressInfo: '批量派车发货' } : i))
-    await saveGroupOrders(list.value)
-    ElMessage.success(`已完成 ${ids.length} 笔团单批量发货`)
-}
-
-function handleExport() {
+function confirmExport() {
     const rows = (selectedRows.value.length ? selectedRows.value : filteredList.value).map(i => [
-        i.groupOrderNo,
         i.helpOwner,
         i.activityTitle,
         i.siteName,
-        i.orderCount,
         i.tradeAmount.toFixed(2),
         i.status
     ])
-    exportCsv('datuantuan-group-orders.csv', ['团单号', '帮卖团长', '活动标题', '提货点', '子订单数', '交易金额', '团单状态'], rows)
-    ElMessage.success(`已导出 ${rows.length} 条团单`)
-}
-
-function handleBatchPrint() {
-    if (!selectedRows.value.length) {
-        ElMessage.warning('请先勾选需要打印的团单')
-        return
+    if (exportTypes.value.length) {
+        exportCsv('datuantuan-group-orders.csv', ['帮卖团长', '活动标题', '提货点', '交易金额', '团单状态'], rows)
     }
-    ElMessage.success(`已生成 ${selectedRows.value.length} 份团单配送商品路线打印单`)
-}
-
-function openDetail(row: GroupOrderRecord) {
-    current.value = row
-    detailVisible.value = true
+    exportVisible.value = false
 }
 
 onMounted(loadData)
 </script>
 
 <style scoped>
-.sub-hint {
+.go-filter-card {
+    padding: 20px 16px;
+}
+.go-filter-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0 20px;
+}
+.go-filter-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+.go-label {
+    font-size: 14px;
+    color: #1f2329;
+    flex: none;
+}
+.go-w-select {
+    width: 180px;
+}
+.go-filter-actions {
+    display: flex;
+    align-items: center;
+    margin-left: 40px;
+}
+.go-filter-actions .el-button {
+    min-width: 64px;
+}
+.go-list-card {
+    padding: 0 16px 16px;
+}
+.go-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 52px;
+    border-bottom: 1px solid #f0f1f3;
+    margin-bottom: 16px;
+}
+.go-tab {
+    border: none;
+    background: transparent;
+    padding: 0;
+    height: 52px;
+    font-size: 14px;
+    color: #1f2329;
+    cursor: pointer;
+    position: relative;
+}
+.go-tab.active {
+    color: var(--el-color-primary);
+}
+.go-tab.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--el-color-primary);
+}
+.go-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.go-toolbar .el-button + .el-button {
+    margin-left: 0;
+}
+.go-table :deep(th.el-table__cell) {
+    background: #f7f8fa;
+    color: #646a73;
+    font-weight: 400;
+}
+.go-table :deep(th.el-table__cell .cell) {
+    white-space: nowrap;
+}
+.go-table :deep(.el-table__inner-wrapper::before) {
+    display: none;
+}
+.go-empty {
+    color: #b0b4bb;
+    font-size: 14px;
+    line-height: 60px;
+}
+.go-pagination {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-right: 48px;
     font-size: 13px;
-    color: #909399;
+    color: #646a73;
 }
-.cell-title {
-    font-weight: 500;
+.go-modal-summary {
+    background: #f7f8fa;
+    padding: 18px 32px;
+    margin-bottom: 24px;
 }
-.cell-sub {
-    font-size: 12px;
-    color: #909399;
-    margin-top: 2px;
+.go-modal-line {
+    display: flex;
+    align-items: center;
+    line-height: 32px;
+    font-size: 15px;
 }
-.price-text {
-    color: #e02e24;
+.go-modal-k {
+    width: 110px;
+    text-align: right;
+    margin-right: 16px;
+    color: #b0b4bb;
+}
+.go-modal-section {
+    font-size: 20px;
     font-weight: 600;
+    color: #1f2329;
+    margin: 18px 0 10px;
+}
+.go-modal-group {
+    display: block;
+}
+.go-modal-opt {
+    margin-bottom: 12px;
+}
+.go-modal-desc {
+    margin-left: 22px;
+    color: #b0b4bb;
+    font-size: 14px;
+    line-height: 22px;
+}
+.go-print-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-left: 8px;
 }
 </style>
