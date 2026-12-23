@@ -331,16 +331,75 @@ function toggleStatus(row: DttGoodsItem) {
 // Shop edit
 const shopDialogVisible = ref(false)
 const qrDialogVisible = ref(false)
-const shopForm = reactive({ ...shopInfo.value })
+const shopForm = reactive({
+  ...shopInfo.value,
+  shareIntro: '',
+  deliveryRange: '',
+  pickupPoint: '',
+  orderTip: ''
+})
 function openShopEdit() {
   Object.assign(shopForm, shopInfo.value)
   shopDialogVisible.value = true
 }
 function saveShopEdit() {
-  shopInfo.value = { ...shopForm }
+  shopInfo.value = { ...shopInfo.value, shopName: shopForm.shopName, logistics: shopForm.logistics, notice: shopForm.notice }
   setShopInfo(shopInfo.value)
   shopDialogVisible.value = false
   ElMessage.success('店铺信息已更新')
+}
+
+// Add goods directly in mall (aligned with /mall/goods)
+const addGoodsDialogVisible = ref(false)
+const addGoodsForm = reactive({
+  title: '',
+  description: '',
+  category: '时令鲜果',
+  tags: '',
+  virtualSales: '',
+  price: 29.9,
+  stock: 100,
+  skuCode: '',
+  freightTemplate: '全国包邮'
+})
+function openAddMallGoods() {
+  Object.assign(addGoodsForm, {
+    title: '',
+    description: '',
+    category: categories.value[0] || '未分类',
+    tags: '',
+    virtualSales: '',
+    price: 29.9,
+    stock: 100,
+    skuCode: '',
+    freightTemplate: '全国包邮'
+  })
+  addGoodsDialogVisible.value = true
+}
+function confirmAddMallGoods() {
+  if (!addGoodsForm.title.trim()) {
+    ElMessage.warning('请输入商品名称')
+    return
+  }
+  const now = Date.now()
+  const item: DttGoodsItem = {
+    id: `gd-${now}`,
+    goodsId: addGoodsForm.skuCode.trim() || String(now).slice(-12),
+    title: addGoodsForm.title.trim(),
+    description: addGoodsForm.description.trim() || '店铺手动添加商品',
+    price: Number(addGoodsForm.price) || 0.01,
+    originalPrice: Number((Number(addGoodsForm.price) * 1.2).toFixed(2)),
+    spec: '标准装',
+    category: addGoodsForm.category || '未分类',
+    stock: Number(addGoodsForm.stock) || 0,
+    status: '销售中',
+    inMall: true,
+    isTop: false,
+    updatedAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+  }
+  persist([item, ...allGoods.value])
+  addGoodsDialogVisible.value = false
+  ElMessage.success('已手动添加商品至店铺')
 }
 
 // Import from library
