@@ -143,7 +143,7 @@ const EXTRA_DTT_ROUTES: Array<DttMenuItem & { activeMenu?: string }> = [
     { title: '通知设置', path: '/setting/inform', slug: 'setting_inform', viewKey: 'setting/inform' },
     { title: '店铺设置', path: '/setting/mall', slug: 'setting_mall', viewKey: 'setting/mall' },
     { title: '二维码设置', path: '/setting/code', slug: 'setting_code', viewKey: 'setting/code' },
-    { title: '账户管理', path: '/identity/license_detail', slug: 'identity_license_detail', viewKey: 'identity/license_detail' },
+    { title: '账号管理', path: '/identity/license_detail', slug: 'identity_license_detail', viewKey: 'identity/license_detail' },
     { title: '功能反馈', path: '/data/feedback_create', slug: 'data_feedback_create', viewKey: 'data/feedback_create' }
 ]
 

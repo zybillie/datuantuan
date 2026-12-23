@@ -1,11 +1,5 @@
 <template>
     <div class="dtt-page">
-        <div class="breadcrumb-bar">
-            <span class="crumb-link" @click="router.push('/data/crm')">团员运营</span>
-            <span class="crumb-sep">&gt;</span>
-            <span class="crumb-current">查看用户</span>
-        </div>
-
         <div class="dtt-card">
             <div class="detail-top-bar">
                 <div>
