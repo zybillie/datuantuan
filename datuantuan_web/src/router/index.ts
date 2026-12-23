@@ -25,12 +25,40 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
     }
 })
 
+// 独立二级详情页路由（不重复占用左侧菜单）
+const subpageRoutes: RouteRecordRaw[] = [
+    {
+        path: '/members/detail',
+        name: 'members_detail',
+        component: () => import('@/views/dtt/members/detail.vue'),
+        meta: {
+            title: '查看详情',
+            groupTitle: '团员与会员',
+            groupKey: 'members',
+            slug: 'members_detail',
+            viewKey: 'members/detail'
+        }
+    },
+    {
+        path: '/data/crm/detail',
+        name: 'data_crm_detail',
+        component: () => import('@/views/dtt/data/crm_detail.vue'),
+        meta: {
+            title: '查看用户',
+            groupTitle: '团员与会员',
+            groupKey: 'members',
+            slug: 'data_crm_detail',
+            viewKey: 'data/crm_detail'
+        }
+    }
+]
+
 const routes: RouteRecordRaw[] = [
     {
         path: '/',
         component: MainLayout,
         redirect: '/groups',
-        children: childrenRoutes
+        children: [...childrenRoutes, ...subpageRoutes]
     },
     {
         path: '/:pathMatch(.*)*',
