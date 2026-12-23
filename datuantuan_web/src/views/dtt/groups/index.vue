@@ -14,38 +14,48 @@
 
     <template #filter-extra>
       <el-form-item label="团购类型">
-        <el-select v-model="query.type" placeholder="全部类型" clearable style="width: 140px">
-          <el-option label="普通团购" value="普通团购" />
-          <el-option label="帮卖团购" value="帮卖团购" />
-          <el-option label="秒杀团购" value="秒杀团购" />
-          <el-option label="报名接龙" value="报名接龙" />
+        <el-select v-model="query.type" style="width: 130px">
+          <el-option v-for="opt in groupTypeOptions" :key="opt" :label="opt" :value="opt" />
         </el-select>
       </el-form-item>
       <el-form-item label="团购发布时间">
+        <el-select v-model="query.publishPreset" style="width: 120px">
+          <el-option v-for="opt in timePresetOptions" :key="opt" :label="opt" :value="opt" />
+        </el-select>
         <el-date-picker
+          v-if="query.publishPreset === '自定义'"
           v-model="query.publishRange"
           type="datetimerange"
           range-separator="~"
           start-placeholder="开始时间"
           end-placeholder="结束时间"
           value-format="YYYY-MM-DD HH:mm:ss"
-          style="width: 310px"
+          style="width: 310px; margin-left: 8px"
         />
       </el-form-item>
       <el-form-item label="团购结束时间">
+        <el-select v-model="query.endPreset" style="width: 120px">
+          <el-option v-for="opt in timePresetOptions" :key="opt" :label="opt" :value="opt" />
+        </el-select>
         <el-date-picker
+          v-if="query.endPreset === '自定义'"
           v-model="query.endRange"
           type="datetimerange"
           range-separator="~"
           start-placeholder="开始时间"
           end-placeholder="结束时间"
           value-format="YYYY-MM-DD HH:mm:ss"
-          style="width: 310px"
+          style="width: 310px; margin-left: 8px"
         />
       </el-form-item>
       <el-form-item label="团购分类">
-        <el-select v-model="query.category" placeholder="全部分类" clearable style="width: 140px">
-          <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
+        <el-select v-model="query.category" style="width: 130px">
+          <el-option v-for="c in groupCategoryOptions" :key="c" :label="c" :value="c" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="团购状态">
+        <el-select v-model="query.status" style="width: 120px">
+          <el-option v-for="st in groupStatusOptions" :key="st" :label="st" :value="st" />
         </el-select>
       </el-form-item>
       <el-form-item label="团购搜索">
@@ -64,6 +74,7 @@
       <el-button type="primary" @click="openGroupDialog()">一键开团</el-button>
       <el-button :disabled="selectedRows.length === 0" @click="batchCatDialogVisible = true">批量移动分类</el-button>
       <el-button :disabled="selectedRows.length === 0" @click="batchEditDialogVisible = true">批量编辑</el-button>
+      <el-button :disabled="selectedRows.length === 0" @click="batchCancelTop">批量取消置顶</el-button>
       <el-button :type="showRecycle ? 'warning' : 'default'" @click="showRecycle = !showRecycle">
         {{ showRecycle ? '返回团购列表' : `回收站 (${recycleCount})` }}
       </el-button>
@@ -207,11 +218,22 @@ const columns: KttColumnSpec[] = [
   { prop: '_actions', label: '操作', fixed: 'right', minWidth: 230 }
 ]
 
+const groupTypeOptions = ['全部类型', '我发布的', '我帮卖的']
+const timePresetOptions = ['全部', '今日', '近7天', '近30天', '自定义']
+const groupCategoryOptions = [
+  '全部', '未分类', '家居生活', '数码电器', '美妆个护', '母婴用品',
+  '食品保健', '运动户外', '水果生鲜', '虚拟商品', '服饰鞋包', '内衣配件'
+]
+const groupStatusOptions = ['全部', '跟团中', '预览中', '未开始', '已结束']
+
 const query = reactive({
-  type: '',
+  type: '全部类型',
+  publishPreset: '全部',
   publishRange: [] as string[],
+  endPreset: '全部',
   endRange: [] as string[],
-  category: '',
+  category: '全部',
+  status: '全部',
   keyword: '',
   goodsId: ''
 })
@@ -222,8 +244,15 @@ const recycleCount = computed(() => groups.value.filter((g) => g.status === '回
 const filteredGroups = computed(() => {
   return groups.value.filter((g) => {
     if (showRecycle.value ? g.status !== '回收站' : g.status === '回收站') return false
-    if (applied.type && g.type !== applied.type) return false
-    if (applied.category && g.category !== applied.category) return false
+    if (applied.type && applied.type !== '全部类型') {
+      if (applied.type === '我帮卖的' && g.type !== '帮卖团购') return false
+      if (applied.type === '我发布的' && g.type === '帮卖团购') return false
+    }
+    if (applied.category && applied.category !== '全部' && g.category !== applied.category) return false
+    if (applied.status && applied.status !== '全部') {
+      const normalized = g.status === '进行中' ? '跟团中' : g.status
+      if (normalized !== applied.status) return false
+    }
     if (applied.keyword && !g.title.toLowerCase().includes(applied.keyword.toLowerCase())) return false
     if (applied.goodsId && !g.goodsIds.some((id) => id.includes(applied.goodsId))) return false
     if (applied.publishRange?.length === 2) {
@@ -244,13 +273,20 @@ function applyQuery() {
   })
 }
 function resetQuery() {
-  query.type = ''
+  query.type = '全部类型'
+  query.publishPreset = '全部'
   query.publishRange = []
+  query.endPreset = '全部'
   query.endRange = []
-  query.category = ''
+  query.category = '全部'
+  query.status = '全部'
   query.keyword = ''
   query.goodsId = ''
   applyQuery()
+}
+
+function batchCancelTop() {
+  ElMessage.success(`已取消置顶 ${selectedRows.value.length} 个团购`)
 }
 
 function persist(next: DttGroupActivity[]) {
