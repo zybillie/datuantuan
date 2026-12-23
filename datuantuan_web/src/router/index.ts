@@ -25,6 +25,9 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.filter(item => !STANDALO
             title: ROUTE_TITLE_OVERRIDES[item.path] || item.title,
             headerTitle: item.headerTitle,
             activeMenu: item.activeMenu || item.path,
+            ...(item.path === '/orders/local_life/order_list'
+                ? { breadcrumbs: [{ label: '订单管理' }, { label: '本地生活订单' }] }
+                : {}),
             slug: item.slug,
             viewKey: item.viewKey
         }
