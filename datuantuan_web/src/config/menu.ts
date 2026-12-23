@@ -127,7 +127,7 @@ const EXTRA_DTT_ROUTES: Array<DttMenuItem & { activeMenu?: string }> = [
     { title: '本地生活 > 门店管理', path: '/local_life/store_list', slug: 'local_life_store_list', viewKey: 'local_life/store_list', activeMenu: '/orders/local_life/order_list' },
     { title: '本地生活 > 门店数据', path: '/local_life/store_statistics', slug: 'local_life_store_statistics', viewKey: 'local_life/store_statistics', activeMenu: '/orders/local_life/order_list' },
     { title: '供货商品库', path: '/supply/goods', slug: 'supply_goods', viewKey: 'supply/goods', activeMenu: '/goods_list' },
-    { title: '去进货', path: '/supply/purchase', slug: 'supply_purchase', viewKey: 'supply/purchase', activeMenu: '/goods_list' },
+    { title: '进货单', path: '/supply/purchase', slug: 'supply_purchase', viewKey: 'supply/purchase', activeMenu: '/goods_list' },
     { title: '进货管理', path: '/supply/manage', slug: 'supply_manage', viewKey: 'supply/manage', activeMenu: '/goods_list' },
     { title: '官方商品库 > 批量退款', path: '/supply_batch_refund', slug: 'supply_batch_refund', viewKey: 'supply/batch_refund', activeMenu: '/orders/batch_refund' },
     { title: '供货商 > 推单记录', path: '/orders/grouper/push_order_record', slug: 'orders_grouper_push_order_record', viewKey: 'orders/grouper_push_order_record', activeMenu: '/orders/order_list' },
