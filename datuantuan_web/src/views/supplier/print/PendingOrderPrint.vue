@@ -197,6 +197,15 @@
               <el-option label="按商品数量排序" value="按商品数量排序" />
               <el-option label="按订单金额排序" value="按订单金额排序" />
             </el-select>
+            <button
+              type="button"
+              class="sort-dir-btn"
+              :title="sortDir === 'desc' ? '降序' : '升序'"
+              @click="sortDir = sortDir === 'desc' ? 'asc' : 'desc'"
+            >
+              <span class="sort-caret up" :class="{ active: sortDir === 'asc' }">▲</span>
+              <span class="sort-caret down" :class="{ active: sortDir === 'desc' }">▼</span>
+            </button>
           </div>
         </div>
 
@@ -284,6 +293,7 @@ const selectedCount = ref(0)
 const selectedTemplate = ref('')
 const printMode = ref('按订单打印')
 const sortBy = ref('')
+const sortDir = ref<'asc' | 'desc'>('desc')
 const mergePrint = ref(false)
 const onlyMergeable = ref(false)
 const templateTipVisible = ref(false)
@@ -588,5 +598,29 @@ onMounted(loadData)
 .tpl-label {
   font-size: 13px;
   color: #333;
+}
+.sort-dir-btn {
+  width: 24px;
+  height: 30px;
+  border: 1px solid #dcdfe6;
+  border-radius: 3px;
+  background: #fff;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  padding: 0;
+
+  .sort-caret {
+    font-size: 7px;
+    line-height: 1;
+    color: #c0c4cc;
+
+    &.active {
+      color: #2d68f2;
+    }
+  }
 }
 </style>

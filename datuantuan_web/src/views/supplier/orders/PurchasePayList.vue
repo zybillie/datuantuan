@@ -5,25 +5,25 @@
       <div class="filter-row">
         <div class="filter-item">
           <label>团长</label>
-          <el-select v-model="filters.leader" filterable placeholder="全部" style="width: 165px">
+          <el-select v-model="filters.leader" filterable placeholder="全部" style="width: 130px">
             <el-option label="全部" value="全部" />
             <el-option label="没有更多了" value="__none__" disabled />
           </el-select>
         </div>
         <div class="filter-item">
           <label>商品</label>
-          <el-select v-model="filters.goods" filterable placeholder="全部" style="width: 165px">
+          <el-select v-model="filters.goods" filterable placeholder="全部" style="width: 130px">
             <el-option label="全部" value="全部" />
             <el-option label="没有更多了" value="__none__" disabled />
           </el-select>
         </div>
         <div class="filter-item">
           <label>日期</label>
-          <el-select v-model="filters.dateType" style="width: 102px">
+          <el-select v-model="filters.dateType" style="width: 114px">
             <el-option label="创单时间" value="创单时间" />
             <el-option label="支付时间" value="支付时间" />
           </el-select>
-          <el-select v-model="filters.datePreset" style="width: 96px">
+          <el-select v-model="filters.datePreset" style="width: 82px">
             <el-option v-for="o in DATE_PRESET_OPTS" :key="o" :label="o" :value="o" />
           </el-select>
           <el-date-picker
@@ -33,12 +33,12 @@
             start-placeholder="开始时间"
             end-placeholder="结束时间"
             value-format="YYYY-MM-DD"
-            style="width: 220px"
+            style="width: 205px"
           />
         </div>
         <div class="filter-item">
           <label>结算单号</label>
-          <el-input v-model="filters.settleSn" placeholder="请输入结算单号" style="width: 170px" clearable />
+          <el-input v-model="filters.settleSn" placeholder="请输入结算单号" style="width: 145px" clearable />
         </div>
         <div class="filter-actions">
           <el-button type="primary" color="#2d68f2" @click="handleSearch">查询</el-button>
@@ -189,15 +189,16 @@ onMounted(loadData)
 
 .filter-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 12px 16px;
+  gap: 10px;
 }
 
 .filter-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 
   label {
     font-size: 13px;

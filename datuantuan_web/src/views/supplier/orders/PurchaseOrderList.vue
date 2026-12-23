@@ -128,7 +128,7 @@
         <div class="filter-item filter-item-time">
           <label>时间</label>
           <div class="time-group">
-            <el-select v-model="filters.timeType" style="width: 105px">
+            <el-select v-model="filters.timeType" style="width: 114px; flex-shrink: 0">
               <el-option v-for="o in TIME_TYPE_OPTS" :key="o" :label="o" :value="o" />
             </el-select>
             <el-select v-model="filters.timePreset" style="width: 96px">
@@ -173,18 +173,18 @@
         class="sup-table"
         header-cell-class-name="sup-th"
       >
-        <el-table-column type="selection" width="42" />
-        <el-table-column prop="leaderOrderInfo" label="团长信息/活动/订单号" min-width="180" />
-        <el-table-column prop="groupNoWechat" label="跟团号/微信名" min-width="120" />
-        <el-table-column prop="goodsInfo" label="商品信息" min-width="170" />
-        <el-table-column prop="orderAmount" label="订单金额" width="100" />
-        <el-table-column prop="pushTime" label="推单时间" width="110" />
-        <el-table-column prop="payTime" label="支付时间" width="110" />
-        <el-table-column prop="logisticsInfo" label="物流信息" width="110" />
-        <el-table-column prop="orderStatus" label="订单状态" width="95" />
-        <el-table-column prop="payStatus" label="支付状态" width="95" />
-        <el-table-column prop="remark" label="备注" width="90" />
-        <el-table-column label="操作" width="80" />
+        <el-table-column type="selection" width="38" />
+        <el-table-column prop="leaderOrderInfo" label="团长信息/活动/订单号" min-width="155" />
+        <el-table-column prop="groupNoWechat" label="跟团号/微信名" min-width="102" />
+        <el-table-column prop="goodsInfo" label="商品信息" min-width="135" />
+        <el-table-column prop="orderAmount" label="订单金额" width="82" />
+        <el-table-column prop="pushTime" label="推单时间" width="86" />
+        <el-table-column prop="payTime" label="支付时间" width="86" />
+        <el-table-column prop="logisticsInfo" label="物流信息" width="86" />
+        <el-table-column prop="orderStatus" label="订单状态" width="80" />
+        <el-table-column prop="payStatus" label="支付状态" width="80" />
+        <el-table-column prop="remark" label="备注" width="68" />
+        <el-table-column label="操作" width="64" />
       </el-table>
 
       <div class="sup-pagination">
@@ -199,13 +199,44 @@
       </div>
     </div>
 
-    <!-- 公告「前往查看」弹窗 -->
-    <el-dialog v-model="phoneNoticeVisible" title="虚拟手机号升级通知" width="480px">
-      <p class="dialog-notice-p">
-        为保障消费者隐私安全，用户真实手机号将调整为「中间4位数字打码」展示，同时系统新增「虚拟手机号」供发货与联系使用。
-      </p>
+    <!-- 公告「前往查看」弹窗（对齐 purchase_order_list__main_popup_前往查看.png） -->
+    <el-dialog v-model="phoneNoticeVisible" width="540px" :show-close="true" class="phone-notice-dialog">
+      <template #header>
+        <div class="phone-notice-header">
+          <span class="shield-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path d="M12 2L4 5.5v6c0 5 3.4 9.6 8 10.5 4.6-.9 8-5.5 8-10.5v-6L12 2z" fill="#22c55e" />
+              <circle cx="12" cy="9.5" r="2.2" fill="#fff" />
+              <path d="M8.5 16c.5-2 1.8-3 3.5-3s3 1 3.5 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="phone-notice-title">用户手机号打码及新增虚拟号通知</span>
+        </div>
+      </template>
+      <div class="phone-notice-body">
+        <p class="pn-salutation">尊敬的团长：</p>
+        <p>您好！为保护消费者信息安全，维护消费者权益，根据相关法律法规要求，将对批量发货/导出订单功能导出的表格，及ERP用户通过API接口获取的用户手机号码进行调整。具体调整如下：</p>
+        <p class="pn-strong">1. 针对"团长及供货商通过批量发货/订单导出等功能"导出的订单表格，<span class="pn-orange">2026年3月26日后逐步调整：</span></p>
+        <p class="pn-orange">a. 表格增加虚拟手机号新字段。</p>
+        <p>b. 表格内用户真实手机号码，将进行脱敏处理，显示为"中间4位数字打码"的形式（例如：138****1234）。</p>
+        <p class="pn-strong">2. 针对"ERP通过API接口"拉取的信息，<span class="pn-orange">2026年4月8日后逐步调整：</span></p>
+        <p class="pn-orange">a. 订单相关API接口将增加虚拟手机号新字段。</p>
+        <p>b. 用户真实手机号将进行脱敏处理，仅显示为"中间4位数字打码"的形式（例如：138****1234）</p>
+        <p>为了不影响您正常的业务沟通，后续您可通过虚拟手机号电话联系团员提货、告知团员快递到达收货点等。"虚拟手机号"使用方法如下：</p>
+        <p><span class="pn-strong">1. 直接联系团员：</span>直接拨打虚拟号，听到语音提示<span class="pn-orange">输入姓名/地址后的4位分机号</span></p>
+        <p><span class="pn-strong">2. 发货：请务必复制完整的收件人信息</span><span class="pn-orange">[含中括号及4位数字]</span>，示例：</p>
+        <p>收件人：张三<span class="pn-orange">[2948]</span></p>
+        <p>手机号：16700000000</p>
+        <p>联系地址：北京市朝阳区百子湾路000号<span class="pn-orange">[2948]</span></p>
+        <p><span class="pn-strong">3. 拦截快递/核对快递：</span>若快递网点要求提供收件人联系方式，请直接<span class="pn-orange">提供虚拟号</span></p>
+        <p>如对虚拟号使用方法存在疑问，可点击查看 <a href="javascript:void(0)" class="pn-link" @click="phoneNoticeVisible = false">虚拟号使用教程</a>。</p>
+        <p>同时，如果您有使用ERP，建议您联系您的ERP供应商在2026年4月8日前做好功能改造。</p>
+        <p>感谢您的配合与支持！</p>
+      </div>
       <template #footer>
-        <el-button type="primary" color="#2d68f2" @click="phoneNoticeVisible = false">知道了</el-button>
+        <div class="phone-notice-footer">
+          <el-button type="primary" color="#2d68f2" @click="phoneNoticeVisible = false">知道了</el-button>
+        </div>
       </template>
     </el-dialog>
   </div>
@@ -447,22 +478,22 @@ onMounted(loadData)
 .filter-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px 16px;
+  gap: 10px 12px;
   align-items: center;
 }
 
 .filter-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 
-  label {
-    width: 78px;
-    flex-shrink: 0;
-    text-align: right;
+  > label {
     font-size: 12px;
     color: #333;
-    line-height: 1.3;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 56px;
+    text-align: right;
   }
 
   :deep(.el-input),
@@ -543,5 +574,49 @@ onMounted(loadData)
   line-height: 1.7;
   color: #333;
   margin: 0;
+}
+.phone-notice-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.phone-notice-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.phone-notice-body {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.75;
+
+  p {
+    margin: 0 0 6px;
+  }
+
+  .pn-salutation {
+    font-weight: 600;
+  }
+
+  .pn-strong {
+    font-weight: 600;
+  }
+
+  .pn-orange {
+    color: #f97316;
+  }
+
+  .pn-link {
+    color: #2d68f2;
+    text-decoration: none;
+  }
+}
+
+.phone-notice-footer {
+  display: flex;
+  justify-content: center;
 }
 </style>

@@ -164,6 +164,33 @@
 
       <!-- Tab 2: 提现记录 -->
       <template v-else>
+        <div class="withdraw-subbar">
+          <div class="withdraw-seg">
+            <button
+              type="button"
+              class="withdraw-seg-btn"
+              :class="{ active: withdrawChannel === 'wechat' }"
+              @click="handleWithdrawChannel('wechat')"
+            >
+              提现至微信零钱
+            </button>
+            <button
+              type="button"
+              class="withdraw-seg-btn"
+              :class="{ active: withdrawChannel === 'bank' }"
+              @click="handleWithdrawChannel('bank')"
+            >
+              提现至银行卡
+            </button>
+          </div>
+          <el-tooltip content="提现至微信零钱一般实时到账，提现至银行卡一般1-3个工作日到账" placement="top">
+            <span class="withdraw-tip">
+              提现到账时间说明
+              <el-icon><QuestionFilled /></el-icon>
+            </span>
+          </el-tooltip>
+        </div>
+
         <el-table
           v-loading="loading"
           :data="withdrawRows"
@@ -200,6 +227,11 @@ const TABS = ['收支明细', '提现记录']
 const FINANCE_TYPES = ['交易收入', '技术服务费', '退款', '退服务费', '其他']
 
 const activeTab = ref('收支明细')
+const withdrawChannel = ref<'wechat' | 'bank'>('wechat')
+const handleWithdrawChannel = (ch: 'wechat' | 'bank') => {
+  withdrawChannel.value = ch
+  loadWithdraw()
+}
 const loading = ref(false)
 const pageSize = ref(10)
 
@@ -412,7 +444,7 @@ onMounted(loadData)
   align-items: center;
   gap: 10px;
 
-  label {
+  > label {
     width: 58px;
     text-align: right;
     font-size: 13px;
@@ -514,5 +546,49 @@ onMounted(loadData)
   font-size: 12px;
   color: #606266;
   line-height: 1.6;
+}
+.withdraw-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.withdraw-seg {
+  display: inline-flex;
+}
+
+.withdraw-seg-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  background: #fff;
+  color: #333;
+  border: 1px solid #dcdfe6;
+  cursor: pointer;
+  margin-right: -1px;
+
+  &:first-child {
+    border-radius: 3px 0 0 3px;
+  }
+
+  &:last-child {
+    border-radius: 0 3px 3px 0;
+  }
+
+  &.active {
+    border-color: #2d68f2;
+    color: #2d68f2;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.withdraw-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #9ca3af;
+  cursor: pointer;
 }
 </style>

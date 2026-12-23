@@ -403,6 +403,7 @@ onMounted(async () => {
 
 .search-box {
   flex: 1;
+  min-width: 0;
   height: 30px;
   border: 1px solid #dcdfe6;
   border-radius: 3px;
@@ -427,6 +428,8 @@ onMounted(async () => {
 }
 
 .search-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   background: transparent;
   border: none;
   border-left: 1px solid #ebedf0;
@@ -441,6 +444,8 @@ onMounted(async () => {
 }
 
 .transfer-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   background: transparent;
   border: none;
   color: #2d68f2;

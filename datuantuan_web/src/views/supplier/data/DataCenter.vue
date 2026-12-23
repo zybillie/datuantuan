@@ -101,6 +101,9 @@
         </div>
         <div class="filter-item">
           <label>时间</label>
+          <el-select v-model="aftersaleFilter.timePreset" style="width: 96px">
+            <el-option v-for="o in AFTERSALE_TIME_PRESETS" :key="o" :label="o" :value="o" />
+          </el-select>
           <el-date-picker
             v-model="aftersaleFilter.timeRange"
             type="daterange"
@@ -129,15 +132,43 @@
         </div>
 
         <el-table v-loading="loading" :data="rows" border empty-text="暂无数据" header-cell-class-name="sup-th">
-          <el-table-column prop="index" label="序号" width="70" />
-          <el-table-column prop="leader" label="团长" min-width="140" />
-          <el-table-column prop="pushedCount" label="采购订单数 (已推单)" sortable min-width="135" />
-          <el-table-column prop="paidCount" label="采购订单数 (已支付)" sortable min-width="135" />
-          <el-table-column prop="paidAmount" label="采购订单金额 (已支付)" sortable min-width="145" />
-          <el-table-column prop="refundAmount" label="采购订单金额 (已退款)" sortable min-width="145" />
-          <el-table-column prop="refundCount" label="退款笔数" sortable width="110" />
-          <el-table-column prop="settleCreated" label="结算单数 (已创单)" sortable min-width="130" />
-          <el-table-column prop="settlePaid" label="结算单数 (已支付)" sortable min-width="130" />
+          <el-table-column prop="index" label="序号" width="68" />
+          <el-table-column prop="leader" label="团长" min-width="130" />
+          <el-table-column prop="pushedCount" sortable min-width="130">
+            <template #header>
+              <span class="th-2line"><span>采购订单数 <el-icon class="th-q"><QuestionFilled /></el-icon></span><span class="th-sub">(已推单)</span></span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="paidCount" sortable min-width="130">
+            <template #header>
+              <span class="th-2line"><span>采购订单数 <el-icon class="th-q"><QuestionFilled /></el-icon></span><span class="th-sub">(已支付)</span></span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="paidAmount" sortable min-width="140">
+            <template #header>
+              <span class="th-2line"><span>采购订单金额 <el-icon class="th-q"><QuestionFilled /></el-icon></span><span class="th-sub">(已支付)</span></span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="refundAmount" sortable min-width="140">
+            <template #header>
+              <span class="th-2line"><span>采购订单金额 <el-icon class="th-q"><QuestionFilled /></el-icon></span><span class="th-sub">(已退款)</span></span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="refundCount" sortable width="115">
+            <template #header>
+              <span class="th-inline">退款笔数 <el-icon class="th-q"><QuestionFilled /></el-icon></span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="settleCreated" sortable min-width="125">
+            <template #header>
+              <span class="th-2line"><span>结算单数 <el-icon class="th-q"><QuestionFilled /></el-icon></span><span class="th-sub">(已创单)</span></span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="settlePaid" sortable min-width="125">
+            <template #header>
+              <span class="th-2line"><span>结算单数 <el-icon class="th-q"><QuestionFilled /></el-icon></span><span class="th-sub">(已支付)</span></span>
+            </template>
+          </el-table-column>
         </el-table>
       </template>
 
@@ -152,9 +183,15 @@
           <el-table-column prop="index" label="序号" width="80" />
           <el-table-column prop="goodsName" label="商品名称" min-width="220" />
           <el-table-column prop="leader" label="团长" min-width="150" />
-          <el-table-column prop="salesCount" label="销售数量" sortable width="140" />
-          <el-table-column prop="salesAmount" label="销售金额" sortable width="140" />
-          <el-table-column prop="refundAmount" label="退款金额" sortable width="140" />
+          <el-table-column prop="salesCount" sortable width="150">
+            <template #header><span class="th-inline">销售数量 <el-icon class="th-q"><QuestionFilled /></el-icon></span></template>
+          </el-table-column>
+          <el-table-column prop="salesAmount" sortable width="150">
+            <template #header><span class="th-inline">销售金额 <el-icon class="th-q"><QuestionFilled /></el-icon></span></template>
+          </el-table-column>
+          <el-table-column prop="refundAmount" sortable width="150">
+            <template #header><span class="th-inline">退款金额 <el-icon class="th-q"><QuestionFilled /></el-icon></span></template>
+          </el-table-column>
         </el-table>
       </template>
 
@@ -192,7 +229,7 @@
             <span>退款总金额：￥{{ refundTotalYuan }}</span>
             <span>退款总笔数：{{ total }}</span>
           </div>
-          <el-button @click="ElMessage.warning('暂无售后明细可导出')">导出售后明细</el-button>
+          <el-button type="primary" color="#2d68f2" @click="ElMessage.warning('暂无售后明细可导出')">导出售后明细</el-button>
         </div>
 
         <el-table v-loading="loading" :data="rows" border empty-text="暂无数据" header-cell-class-name="sup-th">
@@ -210,6 +247,7 @@
         <el-select v-model="pageSize" size="small" style="width: 66px" @change="loadActiveTab">
           <el-option :value="10" label="10" />
           <el-option :value="20" label="20" />
+          <el-option :value="25" label="25" />
           <el-option :value="30" label="30" />
           <el-option :value="40" label="40" />
         </el-select>
@@ -222,7 +260,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { WarningFilled } from '@element-plus/icons-vue'
+import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
 import {
   queryDataCenterAftersales,
   queryDataCenterGoods,
@@ -240,6 +278,7 @@ const TABS = [
 
 type TabKey = typeof TABS[number]['key']
 
+const AFTERSALE_TIME_PRESETS = ['全部', '今日', '昨日', '近7天', '近30天']
 const TIME_OPTS = ['昨日', '近3天', '近7天', '本月', '自然月']
 
 const activeTab = ref<TabKey>('sales')
@@ -260,6 +299,7 @@ const aftersaleFilter = reactive({
   orderSn: '',
   settleSn: '',
   serviceSn: '',
+  timePreset: '全部',
   timeRange: [] as string[]
 })
 
@@ -291,6 +331,7 @@ const loadActiveTab = async () => {
 
 const handleTabChange = (key: TabKey) => {
   activeTab.value = key
+  pageSize.value = key === 'unpay' ? 25 : 10
   const found = TABS.find(t => t.key === key)
   if (found && typeof window !== 'undefined') {
     window.history.replaceState(null, '', window.location.pathname + found.hash)
@@ -321,6 +362,7 @@ const resetAftersale = () => {
   aftersaleFilter.orderSn = ''
   aftersaleFilter.settleSn = ''
   aftersaleFilter.serviceSn = ''
+  aftersaleFilter.timePreset = '全部'
   aftersaleFilter.timeRange = []
   loadActiveTab()
 }
@@ -468,5 +510,29 @@ onMounted(() => {
   .page-size-label {
     margin-left: 8px;
   }
+}
+.th-2line {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.35;
+  vertical-align: middle;
+
+  .th-sub {
+    font-size: 11px;
+    color: #606266;
+    font-weight: 400;
+  }
+}
+
+.th-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.th-q {
+  font-size: 12px;
+  color: #9ca3af;
+  vertical-align: -1px;
 }
 </style>
