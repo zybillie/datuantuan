@@ -1,11 +1,5 @@
 <template>
   <div class="group-funds-page">
-    <div class="breadcrumb-bar">
-      <el-button link @click="router.push('/groups')">团购管理</el-button>
-      <span>&gt;</span>
-      <span class="current">团购数据统计</span>
-    </div>
-
     <div class="activity-banner">
       <span class="banner-icon">团</span>
       <span class="banner-name">{{ activity.title }}</span>

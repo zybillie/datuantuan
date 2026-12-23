@@ -256,85 +256,62 @@ function hashSeed(str: string): number {
 }
 
 export function generateQrSvgDataUrl(seed: string): string {
-  const N = 25
-  const cell = 6
-  const margin = 12
-  const size = N * cell + margin * 2
-  const grid: boolean[][] = Array.from({ length: N }, () => Array(N).fill(false))
-  const reserved: boolean[][] = Array.from({ length: N }, () => Array(N).fill(false))
-
-  const drawFinder = (r0: number, c0: number) => {
-    for (let r = -1; r <= 7; r++) {
-      for (let c = -1; c <= 7; c++) {
-        const rr = r0 + r
-        const cc = c0 + c
-        if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue
-        reserved[rr][cc] = true
-        const isBorder = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6)
-        const isCore = r >= 2 && r <= 4 && c >= 2 && c <= 4
-        grid[rr][cc] = isBorder || isCore
-      }
-    }
-  }
-
-  drawFinder(0, 0)
-  drawFinder(0, N - 7)
-  drawFinder(N - 7, 0)
-
-  // Alignment pattern (5x5 at 18,18)
-  for (let r = -2; r <= 2; r++) {
-    for (let c = -2; c <= 2; c++) {
-      const rr = 18 + r
-      const cc = 18 + c
-      reserved[rr][cc] = true
-      grid[rr][cc] = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)
-    }
-  }
-
-  // Timing patterns
-  for (let i = 8; i < N - 8; i++) {
-    reserved[6][i] = true
-    grid[6][i] = i % 2 === 0
-    reserved[i][6] = true
-    grid[i][6] = i % 2 === 0
-  }
-
-  // Reserve center emblem area (5x5)
-  for (let r = 10; r <= 14; r++) {
-    for (let c = 10; c <= 14; c++) {
-      reserved[r][c] = true
-      grid[r][c] = false
-    }
-  }
-
+  const size = 180
+  const cx = size / 2
+  const cy = size / 2
   let state = hashSeed(seed || 'datuantuan')
-  for (let r = 0; r < N; r++) {
-    for (let c = 0; c < N; c++) {
-      if (reserved[r][c]) continue
-      state = (Math.imul(state, 1664525) + 1013904223) >>> 0
-      grid[r][c] = (state & 0x10000) !== 0
-    }
+  const nextRand = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0
+    return (state >>> 16) / 65536
   }
-
-  let rects = ''
-  for (let r = 0; r < N; r++) {
-    for (let c = 0; c < N; c++) {
-      if (grid[r][c]) {
-        const x = margin + c * cell
-        const y = margin + r * cell
-        rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="1"/>`
+  const finders = [
+    { x: cx - 44, y: cy - 42 },
+    { x: cx + 44, y: cy - 42 },
+    { x: cx - 44, y: cy + 42 }
+  ]
+  const inFinderOrBadge = (x: number, y: number) => {
+    for (const f of finders) {
+      if (Math.hypot(x - f.x, y - f.y) < 19) return true
+    }
+    if (Math.hypot(x - (cx + 42), y - (cy + 44)) < 19) return true
+    return false
+  }
+  let patterns = ''
+  const radii = [34, 41, 48, 55, 62, 69, 76]
+  for (const r of radii) {
+    const count = Math.round((2 * Math.PI * r) / 6.2)
+    for (let i = 0; i < count; i++) {
+      const a1 = (i / count) * Math.PI * 2
+      const x = cx + r * Math.cos(a1)
+      const y = cy + r * Math.sin(a1)
+      if (inFinderOrBadge(x, y)) continue
+      const rv = nextRand()
+      if (rv < 0.44) {
+        patterns += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.1"/>'
+      } else if (rv < 0.66) {
+        const a2 = ((i + 0.65) / count) * Math.PI * 2
+        const x2 = cx + r * Math.cos(a2)
+        const y2 = cy + r * Math.sin(a2)
+        if (!inFinderOrBadge(x2, y2)) {
+          patterns += '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#111827" stroke-width="3.6" stroke-linecap="round"/>'
+        }
       }
     }
   }
-
-  const center = size / 2
-  const svg = `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-  <rect width="${size}" height="${size}" rx="8" fill="#ffffff"/>
-  <g fill="#111827">${rects}</g>
-  <circle cx="${center}" cy="${center}" r="18" fill="#ffffff"/>
-  <circle cx="${center}" cy="${center}" r="15" fill="#07c160"/>
-  <path d="M${center - 6} ${center - 1} C${center - 6} ${center - 6} ${center} ${center - 7} ${center} ${center - 2} C${center} ${center - 7} ${center + 6} ${center - 6} ${center + 6} ${center - 1} C${center + 6} ${center + 4} ${center} ${center + 8} ${center} ${center + 8} C${center} ${center + 8} ${center - 6} ${center + 4} ${center - 6} ${center - 1} Z" fill="#fef08a"/>
-</svg>`
+  const finderSvg = finders
+    .map((f) => '<circle cx="' + f.x + '" cy="' + f.y + '" r="14" fill="#ffffff"/><circle cx="' + f.x + '" cy="' + f.y + '" r="11" fill="none" stroke="#111827" stroke-width="3.6"/><circle cx="' + f.x + '" cy="' + f.y + '" r="4.8" fill="#111827"/>')
+    .join('')
+  const bx = cx + 42
+  const by = cy + 44
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '">' +
+    '<rect width="' + size + '" height="' + size + '" rx="10" fill="#ffffff"/>' +
+    '<g fill="#111827">' + patterns + '</g>' + finderSvg +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="28" fill="#ffffff"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="24" fill="#07c160"/>' +
+    '<path d="M' + (cx - 9) + ' ' + (cy - 2) + ' C' + (cx - 9) + ' ' + (cy - 10) + ' ' + cx + ' ' + (cy - 11) + ' ' + cx + ' ' + (cy - 3) + ' C' + cx + ' ' + (cy - 11) + ' ' + (cx + 9) + ' ' + (cy - 10) + ' ' + (cx + 9) + ' ' + (cy - 2) + ' C' + (cx + 9) + ' ' + (cy + 6) + ' ' + cx + ' ' + (cy + 12) + ' ' + cx + ' ' + (cy + 12) + ' C' + cx + ' ' + (cy + 12) + ' ' + (cx - 9) + ' ' + (cy + 6) + ' ' + (cx - 9) + ' ' + (cy - 2) + ' Z" fill="#fef08a"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="15" fill="#ffffff"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="12.5" fill="#07c160"/>' +
+    '<path d="M' + (bx - 4.2) + ' ' + (by + 2.5) + ' C' + (bx - 4.2) + ' ' + (by + 5.5) + ' ' + (bx + 1.5) + ' ' + (by + 5.5) + ' ' + (bx + 1.5) + ' ' + (by + 2.2) + ' C' + (bx + 1.5) + ' ' + (by - 0.5) + ' ' + (bx - 1.5) + ' ' + (by - 0.5) + ' ' + (bx - 1.5) + ' ' + (by - 2.6) + ' C' + (bx - 1.5) + ' ' + (by - 5.5) + ' ' + (bx + 4.2) + ' ' + (by - 5.5) + ' ' + (bx + 4.2) + ' ' + (by - 2.4) + '" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>' +
+    '</svg>'
   return svgToDataUrl(svg)
 }
