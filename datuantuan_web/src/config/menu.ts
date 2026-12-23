@@ -1,5 +1,6 @@
 export interface DttMenuItem {
     title: string
+    headerTitle?: string
     path: string
     slug: string
     viewKey: string
@@ -12,6 +13,7 @@ export type DttSidebarEntry =
     | {
           kind: 'item'
           title: string
+          headerTitle?: string
           path: string
           slug: string
           viewKey: string
@@ -32,7 +34,7 @@ export type DttSidebarEntry =
  */
 export const DTT_SIDEBAR_MENUS: DttSidebarEntry[] = [
     { kind: 'item', title: '团购活动', path: '/groups', slug: 'groups', viewKey: 'groups/index', icon: 'CollectionTag' },
-    { kind: 'item', title: '我的店铺', path: '/mall', slug: 'mall', viewKey: 'mall/index', icon: 'Shop' },
+    { kind: 'item', title: '我的店铺', headerTitle: '店铺信息', path: '/mall', slug: 'mall', viewKey: 'mall/index', icon: 'Shop' },
     { kind: 'item', title: '商品库', path: '/goods_list', slug: 'goods_list', viewKey: 'goods/list', icon: 'Box' },
     {
         kind: 'submenu',
@@ -108,7 +110,7 @@ export const DTT_SIDEBAR_MENUS: DttSidebarEntry[] = [
         title: '数据中心',
         icon: 'DataAnalysis',
         children: [
-            { title: '数据分析', path: '/data/data_center_overview', slug: 'data_data_center_overview', viewKey: 'data/data_center_overview' },
+            { title: '数据分析', headerTitle: '数据中心', path: '/data/data_center_overview', slug: 'data_data_center_overview', viewKey: 'data/data_center_overview' },
             { title: '数据报表', path: '/data/report_form/report_list', slug: 'data_report_form_report_list', viewKey: 'data/report_list' }
         ]
     },
@@ -152,6 +154,7 @@ const SIDEBAR_ROUTES: Array<DttMenuItem & { activeMenu?: string }> = DTT_SIDEBAR
         ? [
               {
                   title: entry.title,
+                  headerTitle: entry.headerTitle,
                   path: entry.path,
                   slug: entry.slug,
                   viewKey: entry.viewKey,

@@ -1,499 +1,969 @@
 <template>
-  <KttListPage
-    ref="listRef"
-    spec-key="goods_list"
-    :filters="[]"
-    :toolbar-buttons="[]"
-    :columns="columns"
-    :rows="filteredGoods"
-    :selectable="true"
-    @selection-change="(rows) => (selectedRows = rows as DttGoodsItem[])"
-  >
-    <template #header-sub>
-      <span class="sub-count">您的商品库中已有 {{ allGoods.length }} 件商品</span>
-    </template>
+  <!-- 二级页：添加/修改商品 -->
+  <div v-if="viewMode === 'editGoods'" class="subpage-wrap">
+    <div class="ktt-alert-warn">
+      <el-icon><WarningFilled /></el-icon>
+      <span>温馨提示：修改商品库信息不会同步和影响线上已开团的商品的信息详情。</span>
+    </div>
 
-    <template #header-actions>
-      <el-button type="primary" @click="openGoodsDialog()">+手动添加商品</el-button>
-      <el-button @click="importDialogVisible = true">导入团购/店铺商品</el-button>
-    </template>
+    <div class="ktt-card subpage-card">
+      <div class="subpage-section-title">基本信息</div>
+      <el-form :model="goodsForm" label-width="100px" class="subpage-form">
+        <el-form-item label="商品名称" required>
+          <el-input
+            v-model="goodsForm.title"
+            maxlength="120"
+            show-word-limit
+            placeholder="请输入商品名称（商品标题组成：商品描述+规格）"
+          />
+        </el-form-item>
+        <el-form-item label="商品品类" required>
+          <div>
+            <el-button @click="ElMessage.info('已选择商品品类：生鲜/日用百货')">添加商品品类</el-button>
+            <div class="field-hint" style="margin-top: 6px">请根据添加商品正确选择商品品类，更符合商品规则，降低违规风险</div>
+          </div>
+        </el-form-item>
+        <el-form-item label="商品描述">
+          <el-input v-model="goodsForm.description" type="textarea" :rows="4" placeholder="请输入商品简介" />
+        </el-form-item>
+        <el-form-item label="商品图片" required>
+          <div>
+            <div class="upload-tile" @click="ElMessage.info('演示模式默认使用商品主图')">+添加图片</div>
+            <div class="field-hint" style="margin-top: 6px">建议尺寸：750X750像素，开团默认显示第一张图片，最多可添加9张，拖拽可调整顺序</div>
+          </div>
+        </el-form-item>
+        <el-form-item label="商品视频">
+          <div class="upload-tile upload-tile-video" @click="ElMessage.info('演示模式暂不上传视频')">添加视频</div>
+        </el-form-item>
+        <el-form-item label="商品分类">
+          <el-select v-model="goodsForm.category" style="width: 240px">
+            <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="商品标签">
+          <div class="inline-row">
+            <el-input
+              v-model="goodsForm.tagText"
+              placeholder="添加标签会有效提升购买，请选择标签，最多两个"
+              style="width: 360px"
+            />
+            <el-button link type="primary" @click="ElMessage.info('最多可选择两个商品标签')">新增标签</el-button>
+          </div>
+        </el-form-item>
+        <el-form-item label="商品价格" required>
+          <el-input v-model="goodsForm.price" placeholder="0.00" style="width: 220px" />
+        </el-form-item>
+        <el-form-item label="划线价">
+          <el-input v-model="goodsForm.originalPrice" placeholder="0.00" style="width: 220px" />
+        </el-form-item>
+        <el-form-item label="商品库存">
+          <el-input v-model="goodsForm.stock" placeholder="库存不填默认不限" style="width: 220px" />
+        </el-form-item>
+        <el-form-item label="成本价">
+          <el-input v-model="goodsForm.costPrice" placeholder="用于利润核算，仅团长可见" style="width: 240px" />
+        </el-form-item>
+        <el-form-item label="商品编码">
+          <el-input v-model="goodsForm.goodsCode" placeholder="分配给每个商品的唯一编码" style="width: 320px" />
+        </el-form-item>
+      </el-form>
+    </div>
 
-    <template #filter-extra>
-      <div class="category-bar">
-        <span class="bar-label">商品分类：</span>
-        <el-check-tag :checked="activeCategory === '全部'" @change="activeCategory = '全部'">全部</el-check-tag>
-        <el-check-tag
-          v-for="cat in categories"
-          :key="cat"
-          :checked="activeCategory === cat"
-          @change="activeCategory = cat"
-        >
-          {{ cat }}
-        </el-check-tag>
-        <el-button link type="primary" @click="categoryDialogVisible = true">分类管理</el-button>
+    <div class="subpage-footer">
+      <el-button type="primary" @click="saveGoods">确认</el-button>
+      <el-button @click="viewMode = 'list'">取消</el-button>
+    </div>
+  </div>
+
+  <!-- 主列表视图：/goods_list -->
+  <div v-else class="goods-page">
+    <div class="ktt-card">
+      <!-- 顶部标题栏 -->
+      <div class="card-top-bar">
+        <div class="goods-count-title">
+          您的商品库中已有 <span class="count-highlight">{{ allGoods.length }}</span> 件商品
+        </div>
+        <div class="card-top-actions">
+          <el-button type="primary" plain @click="openGoodsEditor()">+手动添加商品</el-button>
+          <el-button type="primary" @click="importDialogVisible = true">导入团购/店铺商品</el-button>
+        </div>
       </div>
-      <div class="filter-row">
-        <el-form-item label="价格区间：">
-          <el-select v-model="priceRange" style="width: 140px">
+
+      <!-- 筛选行 1：商品分类 -->
+      <div class="category-filter-row">
+        <div class="category-left">
+          <span class="filter-label">商品分类：</span>
+          <button
+            type="button"
+            class="cat-pill"
+            :class="{ active: activeCategory === '全部' }"
+            @click="activeCategory = '全部'"
+          >
+            全部
+          </button>
+          <button
+            v-for="cat in categories"
+            :key="cat"
+            type="button"
+            class="cat-pill"
+            :class="{ active: activeCategory === cat }"
+            @click="activeCategory = cat"
+          >
+            {{ cat }}
+          </button>
+        </div>
+        <button type="button" class="cat-manage-btn" @click="openCategoryManage">
+          <el-icon><Setting /></el-icon>
+          <span>分类管理</span>
+        </button>
+      </div>
+
+      <!-- 筛选行 2：价格区间 + 搜索 + 全部商品下拉 + 查询 + 重置（严格对齐原站顺序） -->
+      <div class="query-filter-row">
+        <div class="filter-item">
+          <span class="filter-label">价格区间：</span>
+          <el-select v-model="priceRange" style="width: 170px">
             <el-option v-for="opt in priceRangeOptions" :key="opt" :label="opt" :value="opt" />
           </el-select>
           <template v-if="priceRange === '自定义'">
-            <el-input-number v-model="minPrice" :min="0" :precision="2" :controls="false" placeholder="最低价" style="width: 100px; margin-left: 8px" />
+            <el-input-number v-model="minPrice" :min="0" :precision="2" :controls="false" placeholder="最低价" style="width: 96px" />
             <span class="sep">~</span>
-            <el-input-number v-model="maxPrice" :min="0" :precision="2" :controls="false" placeholder="最高价" style="width: 100px" />
+            <el-input-number v-model="maxPrice" :min="0" :precision="2" :controls="false" placeholder="最高价" style="width: 96px" />
           </template>
-        </el-form-item>
-        <el-form-item label="商品类型：">
-          <el-select v-model="goodsType" style="width: 150px">
+        </div>
+        <div class="filter-item">
+          <span class="filter-label">搜索：</span>
+          <el-input v-model="keyword" placeholder="请输入商品名称" clearable style="width: 190px" @keyup.enter="applyFilter" />
+          <el-select v-model="goodsType" style="width: 130px">
             <el-option label="全部商品" value="全部商品" />
             <el-option label="库存同步商品" value="库存同步商品" />
           </el-select>
-        </el-form-item>
-        <el-form-item label="搜索：">
-          <el-input v-model="keyword" placeholder="商品名称 / 描述 / 商品ID" clearable style="width: 240px" />
-        </el-form-item>
-        <el-form-item>
+        </div>
+        <div class="filter-btns">
           <el-button type="primary" @click="applyFilter">查询</el-button>
           <el-button @click="resetFilter">重置</el-button>
-        </el-form-item>
-      </div>
-    </template>
-
-    <template #cell-title="{ row }">
-      <div class="goods-info-cell">
-        <div class="goods-title">{{ row.title }}</div>
-        <div class="goods-prices">
-          <span class="price-now">¥{{ Number(row.price).toFixed(2) }}</span>
-          <span class="price-origin">￥{{ Number(row.originalPrice).toFixed(2) }}</span>
-          <el-tag v-if="row.inMall" size="small" type="success" effect="plain">已在店铺</el-tag>
         </div>
       </div>
-    </template>
 
-    <template #row-actions="{ row }">
-      <el-button link type="primary" size="small" @click="openGoodsDialog(row)">修改</el-button>
-      <el-button link type="primary" size="small" @click="duplicateGoods(row)">复制</el-button>
-      <el-button link type="danger" size="small" @click="deleteGoods([row.id])">删除</el-button>
-    </template>
-
-    <template #footer-left>
-      <el-button size="small" @click="listRef?.selectAll()">全选</el-button>
-      <el-button size="small" @click="listRef?.clearSelection()">取消全选</el-button>
-      <el-button size="small" :disabled="selectedRows.length === 0" @click="batchCatDialogVisible = true">批量分类</el-button>
-      <el-button size="small" type="danger" plain :disabled="selectedRows.length === 0" @click="batchDelete">批量删除</el-button>
-      <span class="selected-hint">已选 {{ selectedRows.length }} 件</span>
-      <el-button size="small" type="primary" :disabled="selectedRows.length === 0" @click="goCreateGroup">去开团</el-button>
-    </template>
-
-    <template #dialogs>
-      <!-- 新增/编辑商品弹窗 -->
-      <el-dialog v-model="goodsDialogVisible" :title="editingId ? '修改商品' : '手动添加商品'" width="600px" destroy-on-close>
-        <el-form ref="goodsFormRef" :model="goodsForm" :rules="goodsRules" label-width="100px">
-          <el-form-item label="商品名称" prop="title">
-            <el-input v-model="goodsForm.title" placeholder="请输入商品名称（商品标题组成：商品描述+规格）" />
-          </el-form-item>
-          <el-form-item label="商品简介" prop="description">
-            <el-input v-model="goodsForm.description" type="textarea" :rows="3" placeholder="请输入商品简介" />
-          </el-form-item>
-          <el-form-item label="商品标签">
-            <div style="display: flex; gap: 8px; width: 100%">
-              <el-input v-model="goodsForm.tags" placeholder="添加标签会有效提升购买，请选择标签，最多两个" />
-              <el-button @click="ElMessage.info('可直接在输入框填写最多两个标签，用逗号分隔')">新增标签</el-button>
+      <!-- 商品表格 -->
+      <el-table
+        ref="tableRef"
+        :data="pagedGoods"
+        border
+        class="ktt-table"
+        @selection-change="(rows: DttGoodsItem[]) => (selectedRows = rows)"
+      >
+        <el-table-column type="selection" width="44" align="center" />
+        <el-table-column label="商品信息" min-width="280">
+          <template #default="{ row }">
+            <div class="goods-info-cell">
+              <img :src="row.image || getGoodsThumb(row.goodsId, row.title)" :alt="row.title" class="goods-thumb" />
+              <div class="goods-info-text">
+                <div class="goods-title">{{ row.title }}</div>
+                <div class="goods-prices">
+                  <span class="price-now">¥{{ row.price }}</span>
+                  <span class="price-origin">￥{{ row.originalPrice }}</span>
+                </div>
+              </div>
             </div>
-          </el-form-item>
-          <el-form-item label="团购价(元)" prop="price">
-            <el-input-number v-model="goodsForm.price" :min="0.01" :precision="2" style="width: 180px" />
-          </el-form-item>
-          <el-form-item label="划线价(元)" prop="originalPrice">
-            <el-input-number v-model="goodsForm.originalPrice" :min="0.01" :precision="2" style="width: 180px" />
-          </el-form-item>
-          <el-form-item label="商品规格" prop="spec">
-            <el-input v-model="goodsForm.spec" placeholder="例如：5斤装 / 24包整箱" />
-          </el-form-item>
-          <el-form-item label="商品分类" prop="category">
-            <el-select v-model="goodsForm.category" style="width: 220px">
+          </template>
+        </el-table-column>
+        <el-table-column prop="description" label="描述" min-width="270">
+          <template #default="{ row }">
+            <div class="desc-clamp">{{ row.description }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="spec" label="规格" width="120" />
+        <el-table-column prop="category" label="分类" width="110" align="center" />
+        <el-table-column prop="stock" label="库存" width="90" align="center" />
+        <el-table-column label="操作" width="90" align="center">
+          <template #default="{ row }">
+            <div class="row-actions-vertical">
+              <button type="button" class="link-btn" @click="openGoodsEditor(row)">修改</button>
+              <button type="button" class="link-btn" @click="duplicateGoods(row)">复制</button>
+              <button type="button" class="link-btn" @click="deleteGoods([row.id])">删除</button>
+            </div>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <!-- 分页 -->
+      <div class="ktt-pagination">
+        <span>共有 {{ filteredGoods.length }} 条</span>
+        <span class="page-size-wrap">
+          每页
+          <el-select v-model="pageSize" size="small" style="width: 68px" @change="page = 1">
+            <el-option :value="10" label="10" />
+            <el-option :value="20" label="20" />
+            <el-option :value="50" label="50" />
+          </el-select>
+          条
+        </span>
+      </div>
+    </div>
+
+    <!-- 底部操作栏（严格对齐原站） -->
+    <div class="bottom-action-bar">
+      <div class="bottom-left">
+        <el-button type="primary" @click="selectAllRows">全选</el-button>
+        <el-button @click="clearSelection">取消全选</el-button>
+        <el-button @click="handleBatchCategory">批量分类</el-button>
+        <el-button @click="handleBatchDelete">批量删除</el-button>
+      </div>
+      <div class="bottom-right">
+        <span class="selected-text">已选 <strong class="count-highlight">{{ selectedRows.length }}</strong> 件</span>
+        <el-button type="primary" class="go-group-btn" @click="handleGoGroup">去开团</el-button>
+      </div>
+    </div>
+
+    <!-- 从团购/店铺导入商品弹窗（严格对齐 goods_list__2） -->
+    <el-dialog v-model="importDialogVisible" title="从团购/店铺导入商品" width="760px">
+      <div class="ktt-alert-warn">
+        <el-icon><WarningFilled /></el-icon>
+        <span>仅支持导入近6个月发布团购内的商品，已导入的商品不支持再次导入</span>
+      </div>
+
+      <div class="import-search-box">
+        <el-input v-model="importKeyword" placeholder="请输入商品名称" clearable>
+          <template #append>
+            <el-button @click="ElMessage.info('已刷新近6个月可导入团购商品')">搜索</el-button>
+          </template>
+        </el-input>
+      </div>
+
+      <el-table :data="importRows" border empty-text="暂无数据">
+        <el-table-column type="selection" width="44" align="center" />
+        <el-table-column prop="title" label="商品信息" min-width="200" />
+        <el-table-column prop="description" label="描述" min-width="180" />
+        <el-table-column prop="spec" label="规格" width="100" />
+        <el-table-column prop="stock" label="库存" width="80" align="center" />
+      </el-table>
+
+      <div class="import-total-line">共有 {{ importRows.length }} 条</div>
+
+      <template #footer>
+        <div class="import-modal-footer">
+          <div class="import-target-cat">
+            <span>将选中的商品添加到</span>
+            <el-select v-model="importTargetCategory" style="width: 150px">
               <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
             </el-select>
-          </el-form-item>
-          <el-form-item label="库存数量" prop="stock">
-            <el-input-number v-model="goodsForm.stock" :min="0" :step="10" placeholder="库存不填默认不限" style="width: 200px" />
-          </el-form-item>
-          <el-form-item label="商品成本(元)">
-            <el-input v-model="goodsForm.costPrice" placeholder="用于利润核算，仅团长可见" style="width: 240px" />
-          </el-form-item>
-          <el-form-item label="商品编码">
-            <el-input v-model="goodsForm.skuCode" placeholder="分配给每个商品的唯一编码" style="width: 240px" />
-          </el-form-item>
-          <el-form-item label="同步至店铺">
-            <el-switch v-model="goodsForm.inMall" active-text="同步上架到我的店铺" />
-          </el-form-item>
-        </el-form>
-        <template #footer>
-          <el-button @click="goodsDialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="saveGoods">确认</el-button>
-        </template>
-      </el-dialog>
-
-      <!-- 分类管理弹窗 -->
-      <el-dialog v-model="categoryDialogVisible" title="商品分类管理" width="460px">
-        <div class="cat-add-row">
-          <el-input v-model="newCategoryName" placeholder="输入新分类名称" @keyup.enter="addCategory" />
-          <el-button type="primary" @click="addCategory">添加分类</el-button>
+            <span>分类下</span>
+          </div>
+          <div class="import-modal-btns">
+            <el-button type="primary" @click="confirmImportFromGroup">确认添加</el-button>
+            <el-button @click="importDialogVisible = false">取消</el-button>
+          </div>
         </div>
-        <el-table :data="categories.map((name) => ({ name }))" size="small" border style="margin-top: 12px">
-          <el-table-column prop="name" label="分类名称" />
-          <el-table-column label="操作" width="100" align="center">
-            <template #default="{ row }">
-              <el-button link type="danger" size="small" :disabled="row.name === '未分类'" @click="removeCategory(row.name)">删除</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-      </el-dialog>
+      </template>
+    </el-dialog>
 
-      <!-- 批量分类弹窗 -->
-      <el-dialog v-model="batchCatDialogVisible" title="批量移动分类" width="400px">
-        <el-form label-width="90px">
-          <el-form-item label="目标分类">
-            <el-select v-model="batchTargetCategory" style="width: 220px">
-              <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
-            </el-select>
-          </el-form-item>
-        </el-form>
-        <template #footer>
-          <el-button @click="batchCatDialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="confirmBatchCategory">确定</el-button>
-        </template>
-      </el-dialog>
+    <!-- 分类管理弹窗 -->
+    <el-dialog v-model="categoryDialogVisible" title="分类管理" width="520px">
+      <div class="ktt-alert-warn">
+        <el-icon><WarningFilled /></el-icon>
+        <span>商品分类可以进行拖动排序</span>
+      </div>
+      <div class="cat-manage-list">
+        <div v-for="(cat, idx) in editableCategories" :key="idx" class="cat-manage-row">
+          <template v-if="editingCatIndex === idx">
+            <el-input v-model="editingCatValue" size="small" style="width: 220px" @keyup.enter="saveCatEdit(idx)" />
+            <button type="button" class="link-btn" @click="saveCatEdit(idx)">保存</button>
+          </template>
+          <template v-else>
+            <span>{{ cat }}</span>
+            <button type="button" class="link-btn" @click="startCatEdit(idx, cat)">编辑</button>
+          </template>
+        </div>
+      </div>
+      <template #footer>
+        <el-button type="primary" @click="confirmCategoryManage">确认</el-button>
+        <el-button @click="categoryDialogVisible = false">取消</el-button>
+      </template>
+    </el-dialog>
 
-      <!-- 导入团购/店铺商品弹窗 -->
-      <el-dialog v-model="importDialogVisible" title="导入团购/店铺商品" width="480px">
-        <el-alert type="info" :closable="false" title="当前示例店铺商品已同步至商品库，可点击下方按钮模拟从历史团购导入 1 条示范商品。" />
-        <template #footer>
-          <el-button @click="importDialogVisible = false">关闭</el-button>
-          <el-button type="primary" @click="mockImportFromGroup">导入示范商品</el-button>
-        </template>
-      </el-dialog>
-    </template>
-  </KttListPage>
+    <!-- 批量分类弹窗 -->
+    <el-dialog v-model="batchCatDialogVisible" title="批量分类" width="400px">
+      <el-form label-width="84px">
+        <el-form-item label="目标分类">
+          <el-select v-model="batchTargetCat" style="width: 100%">
+            <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button type="primary" @click="confirmBatchCategory">确认</el-button>
+        <el-button @click="batchCatDialogVisible = false">取消</el-button>
+      </template>
+    </el-dialog>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { ElMessage, ElMessageBox, type FormInstance } from 'element-plus'
-import KttListPage from '@/components/dtt/KttListPage.vue'
-import type { KttColumnSpec } from '@/types/kttSpec'
+import { computed, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { Setting, WarningFilled } from '@element-plus/icons-vue'
 import {
   getCategories,
   getGoodsList,
+  getGoodsThumb,
   setCategories,
   setGoodsList,
   type DttGoodsItem
 } from '@/api/dtt/coreData'
 
-const route = useRoute()
 const router = useRouter()
-const listRef = ref<InstanceType<typeof KttListPage>>()
-
+const viewMode = ref<'list' | 'editGoods'>('list')
 const allGoods = ref<DttGoodsItem[]>(getGoodsList())
 const categories = ref<string[]>(getCategories())
-const selectedRows = ref<DttGoodsItem[]>([])
-
 const activeCategory = ref('全部')
+
 const priceRangeOptions = ['全部', '0~5元', '5~20元', '20~100元', '100~500元', '大于500元', '自定义']
 const priceRange = ref('全部')
-const goodsType = ref('全部商品')
 const minPrice = ref<number | undefined>(undefined)
 const maxPrice = ref<number | undefined>(undefined)
 const keyword = ref('')
+const goodsType = ref('全部商品')
+
 const applied = reactive({
   priceRange: '全部',
-  goodsType: '全部商品',
   minPrice: undefined as number | undefined,
   maxPrice: undefined as number | undefined,
-  keyword: ''
+  keyword: '',
+  goodsType: '全部商品'
 })
 
-const columns: KttColumnSpec[] = [
-  { prop: 'title', label: '商品信息', minWidth: 240 },
-  { prop: 'description', label: '描述', minWidth: 260 },
-  { prop: 'spec', label: '规格', width: 130 },
-  { prop: 'category', label: '分类', width: 110 },
-  { prop: 'stock', label: '库存', width: 90, align: 'center' },
-  { prop: '_actions', label: '操作', fixed: 'right', minWidth: 150 }
-]
+const page = ref(1)
+const pageSize = ref(10)
+const selectedRows = ref<DttGoodsItem[]>([])
+const tableRef = ref<any>(null)
+
+function matchPrice(price: number): boolean {
+  switch (applied.priceRange) {
+    case '0~5元':
+      return price >= 0 && price <= 5
+    case '5~20元':
+      return price > 5 && price <= 20
+    case '20~100元':
+      return price > 20 && price <= 100
+    case '100~500元':
+      return price > 100 && price <= 500
+    case '大于500元':
+      return price > 500
+    case '自定义': {
+      const okMin = applied.minPrice == null || price >= applied.minPrice
+      const okMax = applied.maxPrice == null || price <= applied.maxPrice
+      return okMin && okMax
+    }
+    default:
+      return true
+  }
+}
 
 const filteredGoods = computed(() => {
-  return allGoods.value.filter((item) => {
-    if (activeCategory.value !== '全部' && item.category !== activeCategory.value) return false
-    if (applied.priceRange === '0~5元' && !(item.price >= 0 && item.price <= 5)) return false
-    if (applied.priceRange === '5~20元' && !(item.price > 5 && item.price <= 20)) return false
-    if (applied.priceRange === '20~100元' && !(item.price > 20 && item.price <= 100)) return false
-    if (applied.priceRange === '100~500元' && !(item.price > 100 && item.price <= 500)) return false
-    if (applied.priceRange === '大于500元' && !(item.price > 500)) return false
-    if (applied.priceRange === '自定义') {
-      if (applied.minPrice !== undefined && item.price < applied.minPrice) return false
-      if (applied.maxPrice !== undefined && item.price > applied.maxPrice) return false
-    }
-    if (applied.goodsType === '库存同步商品' && !item.inMall) return false
-    if (applied.keyword) {
-      const q = applied.keyword.toLowerCase()
-      const hit = item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q) || item.goodsId.includes(q)
-      if (!hit) return false
-    }
+  return allGoods.value.filter(g => {
+    if (activeCategory.value !== '全部' && g.category !== activeCategory.value) return false
+    if (!matchPrice(Number(g.price))) return false
+    if (applied.goodsType === '库存同步商品' && !g.inMall) return false
+    if (applied.keyword && !g.title.includes(applied.keyword)) return false
     return true
   })
 })
 
+const pagedGoods = computed(() => {
+  const start = (page.value - 1) * pageSize.value
+  return filteredGoods.value.slice(start, start + pageSize.value)
+})
+
 function applyFilter() {
   applied.priceRange = priceRange.value
-  applied.goodsType = goodsType.value
   applied.minPrice = minPrice.value
   applied.maxPrice = maxPrice.value
   applied.keyword = keyword.value.trim()
+  applied.goodsType = goodsType.value
+  page.value = 1
 }
 
 function resetFilter() {
   activeCategory.value = '全部'
   priceRange.value = '全部'
-  goodsType.value = '全部商品'
   minPrice.value = undefined
   maxPrice.value = undefined
   keyword.value = ''
+  goodsType.value = '全部商品'
   applyFilter()
 }
 
-// Add/Edit dialog
-const goodsDialogVisible = ref(false)
-const editingId = ref<string | null>(null)
-const goodsFormRef = ref<FormInstance>()
-const goodsForm = reactive({
-  title: '',
-  description: '',
-  price: 29.9,
-  originalPrice: 39.9,
-  spec: '标准装',
-  category: '时令鲜果',
-  stock: 100,
-  tags: '',
-  costPrice: '',
-  skuCode: '',
-  inMall: true
-})
-const goodsRules = {
-  title: [{ required: true, message: '请输入商品名称', trigger: 'blur' }],
-  price: [{ required: true, message: '请输入团购价', trigger: 'change' }]
-}
-
-function openGoodsDialog(row?: DttGoodsItem) {
-  if (row) {
-    editingId.value = row.id
-    Object.assign(goodsForm, {
-      title: row.title,
-      description: row.description,
-      price: row.price,
-      originalPrice: row.originalPrice,
-      spec: row.spec,
-      category: row.category,
-      stock: row.stock,
-      inMall: row.inMall
-    })
-  } else {
-    editingId.value = null
-    Object.assign(goodsForm, {
-      title: '',
-      description: '',
-      price: 29.9,
-      originalPrice: 39.9,
-      spec: '标准装',
-      category: categories.value[0] || '未分类',
-      stock: 100,
-      inMall: true
-    })
-  }
-  goodsDialogVisible.value = true
-}
-
-async function saveGoods() {
-  const valid = await goodsFormRef.value?.validate().catch(() => false)
-  if (!valid) return
-  const now = new Date().toISOString().slice(0, 19).replace('T', ' ')
-  if (editingId.value) {
-    allGoods.value = allGoods.value.map((g) =>
-      g.id === editingId.value ? { ...g, ...goodsForm, updatedAt: now } : g
-    )
-    ElMessage.success('商品修改成功')
-  } else {
-    const newItem: DttGoodsItem = {
-      id: `g_${Date.now()}`,
-      goodsId: String(1045388000000 + Math.floor(Math.random() * 900000)),
-      ...goodsForm,
-      status: '销售中',
-      isTop: false,
-      seckillPrice: null,
-      updatedAt: now
-    }
-    allGoods.value = [newItem, ...allGoods.value]
-    ElMessage.success('商品添加成功')
-  }
+function persist() {
   setGoodsList(allGoods.value)
-  goodsDialogVisible.value = false
+}
+
+function selectAllRows() {
+  pagedGoods.value.forEach(row => tableRef.value?.toggleRowSelection(row, true))
+}
+
+function clearSelection() {
+  tableRef.value?.clearSelection()
+}
+
+// 底部批量按钮（未选时严格按原站提示文案）
+const batchCatDialogVisible = ref(false)
+const batchTargetCat = ref('未分类')
+
+function handleBatchCategory() {
+  if (selectedRows.value.length === 0) {
+    ElMessage.warning('请选择商品')
+    return
+  }
+  batchCatDialogVisible.value = true
+}
+
+function confirmBatchCategory() {
+  const ids = new Set(selectedRows.value.map(r => r.id))
+  allGoods.value.forEach(g => {
+    if (ids.has(g.id)) g.category = batchTargetCat.value
+  })
+  persist()
+  batchCatDialogVisible.value = false
+  ElMessage.success('批量分类成功')
+}
+
+function handleBatchDelete() {
+  if (selectedRows.value.length === 0) {
+    ElMessage.warning('请先选择要删除的商品')
+    return
+  }
+  deleteGoods(selectedRows.value.map(r => r.id))
+}
+
+function handleGoGroup() {
+  if (selectedRows.value.length === 0) {
+    ElMessage.warning('请选择商品')
+    return
+  }
+  ElMessage.success(`已携带 ${selectedRows.value.length} 件商品前往开团`)
+  router.push('/groups')
 }
 
 function duplicateGoods(row: DttGoodsItem) {
   const copy: DttGoodsItem = {
     ...row,
-    id: `g_${Date.now()}`,
-    goodsId: String(1045388000000 + Math.floor(Math.random() * 900000)),
+    id: 'g_' + Date.now(),
+    goodsId: String(1045387000000 + Math.floor(Math.random() * 900000)),
     title: `${row.title}（副本）`,
     updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
   }
-  allGoods.value = [copy, ...allGoods.value]
-  setGoodsList(allGoods.value)
+  allGoods.value.unshift(copy)
+  persist()
   ElMessage.success('已复制商品')
 }
 
-async function deleteGoods(ids: string[]) {
-  await ElMessageBox.confirm(`确认删除选中的 ${ids.length} 件商品吗？`, '删除确认', { type: 'warning' })
-  allGoods.value = allGoods.value.filter((g) => !ids.includes(g.id))
-  setGoodsList(allGoods.value)
-  ElMessage.success('已删除')
+function deleteGoods(ids: string[]) {
+  ElMessageBox.confirm(`确定删除选中的 ${ids.length} 件商品吗？`, '提示', {
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
+    type: 'warning'
+  })
+    .then(() => {
+      const set = new Set(ids)
+      allGoods.value = allGoods.value.filter(g => !set.has(g.id))
+      persist()
+      ElMessage.success('删除成功')
+    })
+    .catch(() => {})
 }
 
-function batchDelete() {
-  if (!selectedRows.value.length) return
-  deleteGoods(selectedRows.value.map((r) => r.id))
+// 添加/修改商品二级页
+const editingId = ref<string | null>(null)
+const goodsForm = reactive({
+  title: '',
+  description: '',
+  category: '未分类',
+  tagText: '',
+  price: '',
+  originalPrice: '',
+  stock: '',
+  costPrice: '',
+  goodsCode: ''
+})
+
+function openGoodsEditor(row?: DttGoodsItem) {
+  if (row) {
+    editingId.value = row.id
+    goodsForm.title = row.title
+    goodsForm.description = row.description
+    goodsForm.category = row.category
+    goodsForm.tagText = (row.tags || []).join(' ')
+    goodsForm.price = String(row.price)
+    goodsForm.originalPrice = String(row.originalPrice)
+    goodsForm.stock = String(row.stock)
+    goodsForm.costPrice = row.costPrice != null ? String(row.costPrice) : ''
+    goodsForm.goodsCode = row.goodsCode || ''
+  } else {
+    editingId.value = null
+    goodsForm.title = ''
+    goodsForm.description = ''
+    goodsForm.category = '未分类'
+    goodsForm.tagText = ''
+    goodsForm.price = ''
+    goodsForm.originalPrice = ''
+    goodsForm.stock = ''
+    goodsForm.costPrice = ''
+    goodsForm.goodsCode = ''
+  }
+  viewMode.value = 'editGoods'
 }
 
-// Category manager
-const categoryDialogVisible = ref(false)
-const newCategoryName = ref('')
-function addCategory() {
-  const name = newCategoryName.value.trim()
-  if (!name) return
-  if (categories.value.includes(name)) {
-    ElMessage.warning('分类已存在')
+function saveGoods() {
+  if (!goodsForm.title.trim()) {
+    ElMessage.warning('请输入商品名称')
     return
   }
-  categories.value = [...categories.value, name]
-  setCategories(categories.value)
-  newCategoryName.value = ''
-  ElMessage.success('已添加分类')
-}
-function removeCategory(name: string) {
-  categories.value = categories.value.filter((c) => c !== name)
-  setCategories(categories.value)
-  allGoods.value = allGoods.value.map((g) => (g.category === name ? { ...g, category: '未分类' } : g))
-  setGoodsList(allGoods.value)
-  if (activeCategory.value === name) activeCategory.value = '全部'
-  ElMessage.success('已删除分类，原商品归入未分类')
+  const priceNum = Number(goodsForm.price) || 0
+  const originNum = Number(goodsForm.originalPrice) || priceNum
+  const stockNum = Number(goodsForm.stock) || 99
+  if (editingId.value) {
+    const target = allGoods.value.find(g => g.id === editingId.value)
+    if (target) {
+      target.title = goodsForm.title.trim()
+      target.description = goodsForm.description.trim()
+      target.category = goodsForm.category || '未分类'
+      target.price = priceNum
+      target.originalPrice = originNum
+      target.stock = stockNum
+      target.costPrice = goodsForm.costPrice ? Number(goodsForm.costPrice) : null
+      target.goodsCode = goodsForm.goodsCode.trim()
+    }
+  } else {
+    allGoods.value.unshift({
+      id: 'g_' + Date.now(),
+      goodsId: String(1045387000000 + Math.floor(Math.random() * 900000)),
+      title: goodsForm.title.trim(),
+      description: goodsForm.description.trim(),
+      price: priceNum,
+      originalPrice: originNum,
+      spec: '',
+      category: goodsForm.category || '未分类',
+      stock: stockNum,
+      status: '销售中',
+      inMall: false,
+      costPrice: goodsForm.costPrice ? Number(goodsForm.costPrice) : null,
+      goodsCode: goodsForm.goodsCode.trim(),
+      updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+    })
+  }
+  persist()
+  viewMode.value = 'list'
+  ElMessage.success(editingId.value ? '商品已修改' : '商品已添加')
 }
 
-// Batch category
-const batchCatDialogVisible = ref(false)
-const batchTargetCategory = ref(categories.value[0] || '未分类')
-function confirmBatchCategory() {
-  const ids = new Set(selectedRows.value.map((r) => r.id))
-  allGoods.value = allGoods.value.map((g) => (ids.has(g.id) ? { ...g, category: batchTargetCategory.value } : g))
-  setGoodsList(allGoods.value)
-  batchCatDialogVisible.value = false
-  ElMessage.success(`已将 ${ids.size} 件商品移动至「${batchTargetCategory.value}」`)
-}
-
-// Import mock
+// 导入团购/店铺商品弹窗
 const importDialogVisible = ref(false)
-function mockImportFromGroup() {
-  const item: DttGoodsItem = {
-    id: `g_${Date.now()}`,
-    goodsId: String(1045389000000 + Math.floor(Math.random() * 90000)),
-    title: '赣南脐橙 产地现摘果园直发 10斤家庭装',
-    description: '江西赣州核心产区直发，果肉脆嫩化渣，酸甜适口，坏果包赔。',
-    price: 39.9,
-    originalPrice: 56.0,
-    spec: '10斤家庭装',
-    category: '时令鲜果',
-    stock: 160,
-    status: '销售中',
-    inMall: false,
-    updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+const importKeyword = ref('')
+const importRows = ref<DttGoodsItem[]>([])
+const importTargetCategory = ref('未分类')
+
+function confirmImportFromGroup() {
+  if (importRows.value.length === 0) {
+    ElMessage.warning('暂无可导入的团购商品')
+    return
   }
-  allGoods.value = [item, ...allGoods.value]
-  setGoodsList(allGoods.value)
   importDialogVisible.value = false
-  ElMessage.success('已导入 1 件商品到商品库')
 }
 
-function goCreateGroup() {
-  const ids = selectedRows.value.map((r) => r.goodsId).join(',')
-  router.push({ path: '/groups', query: { createWithGoods: ids } })
+// 分类管理
+const categoryDialogVisible = ref(false)
+const editableCategories = ref<string[]>([])
+const editingCatIndex = ref<number | null>(null)
+const editingCatValue = ref('')
+
+function openCategoryManage() {
+  editableCategories.value = [...categories.value]
+  editingCatIndex.value = null
+  categoryDialogVisible.value = true
 }
 
-onMounted(() => {
-  const editGoodsId = String(route.query.editGoodsId || '')
-  if (editGoodsId) {
-    const target = allGoods.value.find((g) => g.goodsId === editGoodsId)
-    if (target) openGoodsDialog(target)
+function startCatEdit(idx: number, val: string) {
+  editingCatIndex.value = idx
+  editingCatValue.value = val
+}
+
+function saveCatEdit(idx: number) {
+  if (editingCatValue.value.trim()) {
+    editableCategories.value[idx] = editingCatValue.value.trim()
   }
-})
+  editingCatIndex.value = null
+}
+
+function confirmCategoryManage() {
+  categories.value = [...editableCategories.value]
+  setCategories(categories.value)
+  categoryDialogVisible.value = false
+  ElMessage.success('分类已保存')
+}
 </script>
 
 <style scoped lang="scss">
-.sub-count {
-  font-size: 13px;
-  color: #6b7280;
-}
-.category-bar {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.bar-label {
-  font-size: 13px;
-  color: #374151;
-}
-.filter-row {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.sep {
-  margin: 0 6px;
-  color: #9ca3af;
-}
-.goods-info-cell {
+.goods-page {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
+  padding-bottom: 64px;
 }
-.goods-title {
-  font-weight: 500;
-  color: #111827;
-  line-height: 1.4;
+
+.ktt-card {
+  background: #fff;
+  border-radius: 4px;
+  padding: 20px 24px;
+  border: 1px solid #f0f2f5;
 }
-.goods-prices {
+
+.card-top-bar {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.goods-count-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.count-highlight {
+  color: var(--el-color-primary);
+}
+
+.card-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 12px;
+}
+
+.category-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-label {
+  font-size: 13px;
+  color: #333;
+  white-space: nowrap;
+}
+
+.cat-pill {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 4px;
+  border: 1px solid var(--el-color-primary);
+  background: #fff;
+  color: var(--el-color-primary);
+  font-size: 13px;
+  cursor: pointer;
+
+  &.active {
+    background: var(--el-color-primary);
+    color: #fff;
+  }
+}
+
+.cat-manage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+  &:hover {
+    color: var(--el-color-primary);
+  }
+}
+
+.query-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 14px;
+  margin-bottom: 18px;
+}
+
+.filter-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sep {
+  color: #999;
+}
+
+.filter-btns {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
 }
+
+.goods-info-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.goods-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  border: 1px solid #f0f2f5;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.goods-info-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.goods-title {
+  font-size: 13px;
+  color: #1f2329;
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+.goods-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
 .price-now {
   color: #e02e24;
-  font-weight: 600;
-}
-.price-origin {
-  color: #9ca3af;
-  text-decoration: line-through;
-  font-size: 12px;
-}
-.selected-hint {
   font-size: 13px;
-  color: #6b7280;
+  font-weight: 500;
 }
-.cat-add-row {
+
+.price-origin {
+  color: #8c8c8c;
+  font-size: 12px;
+  text-decoration: line-through;
+}
+
+.desc-clamp {
+  font-size: 12px;
+  color: #595959;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.row-actions-vertical {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.ktt-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #595959;
+}
+
+.page-size-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bottom-action-bar {
+  position: fixed;
+  left: var(--dtt-sidebar-width, 200px);
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  background: #fff;
+  border-top: 1px solid #eceef2;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+.bottom-left,
+.bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selected-text {
+  font-size: 13px;
+  color: #333;
+  margin-right: 4px;
+}
+
+.go-group-btn {
+  min-width: 96px;
+}
+
+.ktt-alert-warn {
+  display: flex;
+  align-items: center;
   gap: 8px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #595959;
+  font-size: 13px;
+  margin-bottom: 14px;
+  .el-icon {
+    color: #f59e0b;
+    font-size: 15px;
+  }
+}
+
+.import-search-box {
+  margin-bottom: 14px;
+}
+
+.import-total-line {
+  text-align: right;
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-top: 10px;
+}
+
+.import-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.import-target-cat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #333;
+}
+
+.import-modal-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cat-manage-list {
+  border-top: 1px solid #f0f2f5;
+}
+
+.cat-manage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid #f0f2f5;
+  font-size: 13px;
+  color: #1f2329;
+}
+
+/* 二级页 */
+.subpage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 64px;
+}
+
+.subpage-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2329;
+  margin-bottom: 20px;
+}
+
+.subpage-form {
+  max-width: 900px;
+}
+
+.inline-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: #8c8c8c;
+  line-height: 1.5;
+}
+
+.upload-tile {
+  width: 96px;
+  height: 96px;
+  border: 1px dashed #d9d9d9;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #595959;
+  cursor: pointer;
+}
+
+.upload-tile-video {
+  width: 136px;
+  height: 86px;
+  color: #8c8c8c;
+}
+
+.subpage-footer {
+  position: fixed;
+  left: var(--dtt-sidebar-width, 200px);
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  background: #fff;
+  border-top: 1px solid #eceef2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 20;
 }
 </style>

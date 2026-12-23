@@ -213,7 +213,7 @@ const notices = [
 ]
 
 const activePath = computed(() => String(route.meta?.activeMenu || route.path))
-const pageTitle = computed(() => String(route.meta?.title || '团购活动'))
+const pageTitle = computed(() => String(route.meta?.headerTitle || route.meta?.title || '团购活动'))
 
 function handleAccountCommand(cmd: string) {
     if (cmd === 'logout') {
