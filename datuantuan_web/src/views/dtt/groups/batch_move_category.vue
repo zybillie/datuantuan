@@ -1,12 +1,5 @@
 <template>
   <div class="batch-move-page">
-    <!-- 顶部面包屑：团购分类 > 批量移动分类 -->
-    <div class="breadcrumb-bar">
-      <el-button link class="crumb-back" @click="router.push('/groups')">团购分类</el-button>
-      <span class="sep">&gt;</span>
-      <span class="current">批量移动分类</span>
-    </div>
-
     <!-- 筛选区：对齐原站 groups__2_91e097.png -->
     <el-card shadow="never" class="filter-card">
       <div class="category-row">

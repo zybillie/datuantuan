@@ -1,11 +1,5 @@
 <template>
   <div class="group-detail-page">
-    <div class="breadcrumb-bar">
-      <el-button link @click="router.push('/groups')">团购活动</el-button>
-      <span class="sep">&gt;</span>
-      <span class="current">活动详情</span>
-    </div>
-
     <!-- 不存在的团购 ID：明确展示空态/未找到提示并返回 -->
     <el-card v-if="!activity" shadow="never" class="not-found-card">
       <el-empty description="未找到该团购活动" :image-size="100">
@@ -25,7 +19,7 @@
             <el-tag size="small" type="danger" effect="plain">{{ activity.category || '快递' }}</el-tag>
           </div>
           <div class="meta-line">
-            <span>{{ activity.publishTime }} 发布</span>
+            <span>{{ formatRelativePublishDate(activity.publishTime) }} 发布</span>
             <span class="divider">|</span>
             <span class="status-text">{{ activity.status === '进行中' ? '跟团中' : activity.status }}</span>
             <span class="countdown" :class="{ ended: isEnded }">{{ countdownText }}</span>
@@ -199,6 +193,21 @@ onMounted(() => {
 onUnmounted(() => {
   if (timer !== undefined) window.clearInterval(timer)
 })
+
+function formatRelativePublishDate(publishTime: string): string {
+  if (!publishTime) return '今天'
+  const parsed = new Date(publishTime.replace(' ', 'T'))
+  if (Number.isNaN(parsed.getTime())) return publishTime
+  const now = new Date()
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  const pubStart = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()).getTime()
+  const diffDays = Math.floor((todayStart - pubStart) / 86400000)
+  if (diffDays <= 0) return '今天'
+  if (diffDays === 1) return '昨天'
+  if (diffDays === 2) return '前天'
+  if (diffDays < 30) return diffDays + '天前'
+  return publishTime.slice(0, 10)
+}
 
 const remainingMs = computed(() => {
   if (!activity.value) return 0
