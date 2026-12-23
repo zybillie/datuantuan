@@ -2,6 +2,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import MainLayout from '@/layout/dtt/MainLayout.vue'
+import { supplierTrackARoutes } from './supplierTrackA'
 import PlaceholderPage from '@/views/dtt/SpecDrivenPage.vue'
 import { ALL_DTT_ROUTES } from '@/config/menu'
 
@@ -60,6 +61,7 @@ const routes: RouteRecordRaw[] = [
         redirect: '/groups',
         children: [...childrenRoutes, ...subpageRoutes]
     },
+    ...supplierTrackARoutes,
     {
         path: '/:pathMatch(.*)*',
         redirect: '/groups'
