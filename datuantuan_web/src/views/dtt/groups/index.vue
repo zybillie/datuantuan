@@ -163,8 +163,11 @@
           <span class="card-time">{{ formatRelativeCreateTime(item.publishTime) }}</span>
         </div>
 
-        <div class="card-thumb-row" @click="goDetail(item)">
-          <img :src="getGroupCover(item)" :alt="item.title" class="card-thumb-img" />
+        <div class="card-thumb-row">
+          <img :src="getGroupCover(item)" :alt="item.title" class="card-thumb-img" @click="goDetail(item)" />
+          <div v-if="activeQrCardId === item.id" class="mobile-qr-float" @click.stop>
+            <img :src="getGroupQr(item)" alt="小程序码" class="mini-qr-img" />
+          </div>
         </div>
 
         <div class="card-stats">
@@ -191,22 +194,7 @@
           </el-tag>
 
           <div v-if="!showRecycle" class="card-actions">
-            <el-popover
-              placement="top-start"
-              :width="164"
-              trigger="click"
-              :teleported="true"
-              :offset="8"
-              popper-class="group-mobile-qr-popper"
-            >
-              <template #reference>
-                <el-button size="small">手机查看</el-button>
-              </template>
-              <div class="mini-qr-pop">
-                <img :src="getGroupQr(item)" alt="小程序码" class="mini-qr-img" />
-                <div class="mini-qr-tip">微信扫码打开团购</div>
-              </div>
-            </el-popover>
+            <el-button size="small" :class="{ 'qr-active-btn': activeQrCardId === item.id }" @click.stop="toggleMobileQr(item.id)">手机查看</el-button>
 
             <el-button size="small" @click="goOrders(item)">订单管理</el-button>
 
@@ -352,7 +340,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRouter, type RouteLocationRaw } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance } from 'element-plus'
 import {
@@ -388,6 +376,29 @@ const groupStatusOptions = ['全部', '跟团中', '预览中', '未开始', '�
 const allGoods = ref(getGoodsList())
 const groups = ref<DttGroupActivity[]>(getGroupList())
 const showRecycle = ref(false)
+const activeQrCardId = ref<string | null>(null)
+
+function toggleMobileQr(id: string) {
+  activeQrCardId.value = activeQrCardId.value === id ? null : id
+}
+
+function closeMobileQr() {
+  activeQrCardId.value = null
+}
+
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') activeQrCardId.value = null
+}
+
+onMounted(() => {
+  document.addEventListener('click', closeMobileQr)
+  document.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', closeMobileQr)
+  document.removeEventListener('keydown', handleKeydown)
+})
 const sortBy = ref('default')
 const pinnedIds = ref<string[]>([])
 const hiddenIds = ref<string[]>([])
@@ -821,7 +832,7 @@ async function hardDeleteGroup(item: DttGroupActivity) {
 }
 .group-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(480px, 512px));
   gap: 16px;
 }
 .group-card {
@@ -866,11 +877,31 @@ async function hardDeleteGroup(item: DttGroupActivity) {
 }
 .card-time {
   font-size: 12px;
-  color: #9ca3af;
+  color: #666666;
 }
 .card-thumb-row {
-  cursor: pointer;
+  position: relative;
   display: flex;
+  align-items: center;
+  min-height: 112px;
+}
+.mobile-qr-float {
+  position: absolute;
+  left: 136px;
+  top: -12px;
+  z-index: 30;
+  background: #ffffff;
+  border: 1px solid #ebeef5;
+  border-radius: 6px;
+  padding: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-active-btn {
+  border-color: #e02e24 !important;
+  color: #e02e24 !important;
 }
 .card-thumb-img {
   width: 108px;
@@ -931,10 +962,10 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   gap: 6px;
 }
 .mini-qr-img {
-  width: 132px;
-  height: 132px;
+  width: 116px;
+  height: 116px;
   display: block;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 .mini-qr-tip {
   font-size: 12px;

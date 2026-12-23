@@ -1,8 +1,8 @@
 <template>
-  <!-- 二级页：编辑店铺 -->
+  <!-- 二级页：编辑店铺（对齐 mall__2_53653a.png） -->
   <div v-if="viewMode === 'editShop'" class="subpage-wrap">
     <div class="subpage-breadcrumb">
-      <span class="crumb-link" @click="viewMode = 'list'">我的店铺</span>
+      <span class="crumb-link" @click="backToList">我的店铺</span>
       <span class="crumb-sep">&gt;</span>
       <span class="crumb-cur">编辑店铺</span>
     </div>
@@ -12,7 +12,19 @@
       <el-form :model="shopForm" label-width="100px" class="subpage-form">
         <el-form-item label="店铺头像">
           <div class="avatar-upload-box">
-            <img :src="SHOP_AVATAR_SVG" alt="店铺头像" class="avatar-preview" />
+            <template v-if="hasShopAvatar">
+              <img :src="SHOP_AVATAR_SVG" alt="店铺头像" class="avatar-preview" />
+              <button
+                type="button"
+                class="avatar-delete-btn"
+                title="删除头像"
+                aria-label="删除头像"
+                @click="hasShopAvatar = false"
+              >
+                ×
+              </button>
+            </template>
+            <div v-else class="upload-tile" style="width: 80px; height: 80px" @click="hasShopAvatar = true">+上传</div>
           </div>
         </el-form-item>
         <el-form-item label="店铺名称" required>
@@ -30,7 +42,7 @@
           </div>
         </el-form-item>
         <el-form-item label="店铺简介" required>
-          <el-input v-model="shopForm.notice" type="textarea" :rows="4" placeholder="请输入店铺简介" />
+          <el-input v-model="shopForm.notice" placeholder="请输入店铺简介" />
         </el-form-item>
         <el-form-item label="分享设置">
           <el-input
@@ -71,18 +83,12 @@
 
     <div class="subpage-footer">
       <el-button type="primary" @click="saveShopInfo">保存</el-button>
-      <el-button @click="viewMode = 'list'">取消</el-button>
+      <el-button @click="backToList">取消</el-button>
     </div>
   </div>
 
-  <!-- 二级页：添加/编辑店铺商品 -->
+  <!-- 二级页：添加/编辑店铺商品（对齐 mall__3_395541.png，顶栏显示「添加商品」，无内容区重复面包屑） -->
   <div v-else-if="viewMode === 'addGoods'" class="subpage-wrap">
-    <div class="subpage-breadcrumb">
-      <span class="crumb-link" @click="viewMode = 'list'">店铺信息</span>
-      <span class="crumb-sep">&gt;</span>
-      <span class="crumb-cur">{{ editingGoodsId ? '编辑商品' : '添加商品' }}</span>
-    </div>
-
     <div class="ktt-card subpage-card">
       <div class="subpage-section-title">基本信息</div>
       <el-form :model="goodsForm" label-width="100px" class="subpage-form">
@@ -156,7 +162,7 @@
 
     <div class="subpage-footer">
       <el-button type="primary" @click="saveMallGoods">确认</el-button>
-      <el-button @click="viewMode = 'list'">取消</el-button>
+      <el-button @click="backToList">取消</el-button>
     </div>
   </div>
 
@@ -251,21 +257,21 @@
         <el-button @click="handleBatchDelete">批量删除</el-button>
       </div>
 
-      <!-- 商品表格 -->
+      <!-- 商品表格（1440px 视口全列无裁切、避开右侧悬浮入口） -->
       <el-table
         ref="tableRef"
         :data="pagedMallGoods"
         border
-        class="ktt-table"
+        class="ktt-table mall-compact-table"
         @selection-change="(rows: DttGoodsItem[]) => (selectedRows = rows)"
       >
-        <el-table-column type="selection" width="44" align="center" />
-        <el-table-column label="序号" width="60" align="center">
+        <el-table-column type="selection" width="38" align="center" />
+        <el-table-column label="序号" width="48" align="center">
           <template #default="{ $index }">
             {{ (page - 1) * pageSize + $index + 1 }}
           </template>
         </el-table-column>
-        <el-table-column label="商品信息" min-width="250">
+        <el-table-column label="商品信息" min-width="210">
           <template #default="{ row }">
             <div class="goods-info-cell">
               <img :src="row.image || getGoodsThumb(row.goodsId, row.title)" :alt="row.title" class="goods-thumb" />
@@ -279,12 +285,12 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="description" label="描述" min-width="220">
+        <el-table-column prop="description" label="描述" min-width="170">
           <template #default="{ row }">
             <div class="desc-clamp">{{ row.description }}</div>
           </template>
         </el-table-column>
-        <el-table-column label="商品ID" width="145">
+        <el-table-column label="商品ID" width="126">
           <template #default="{ row }">
             <div class="id-cell">
               <span>{{ row.goodsId }}</span>
@@ -292,11 +298,11 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="spec" label="规格" min-width="110" />
-        <el-table-column prop="status" label="状态" width="82" align="center" />
-        <el-table-column prop="category" label="分类" width="96" align="center" />
-        <el-table-column prop="stock" label="库存" width="76" align="center" />
-        <el-table-column label="操作" width="136" align="center">
+        <el-table-column prop="spec" label="规格" width="60" />
+        <el-table-column prop="status" label="状态" width="68" align="center" />
+        <el-table-column prop="category" label="分类" width="78" align="center" />
+        <el-table-column prop="stock" label="库存" width="56" align="center" />
+        <el-table-column label="操作" width="118" align="center">
           <template #default="{ row }">
             <div class="row-actions-grid">
               <button type="button" class="link-btn" @click="toggleTop(row)">{{ row.isTop ? '取消置顶' : '置顶' }}</button>
@@ -325,7 +331,7 @@
       </div>
     </div>
 
-    <!-- 从商品库导入弹窗 -->
+    <!-- 从商品库导入弹窗（对齐 mall__4_e09cf3.png：全部 / 肉禽蛋奶 / 时令鲜果 / 休闲零食 / 粮油日用 / 花 / 未分类） -->
     <el-dialog v-model="importDialogVisible" width="960px" :show-close="true">
       <template #header>
         <span class="import-dialog-title">
@@ -345,7 +351,7 @@
             全部
           </button>
           <button
-            v-for="cat in allCategories"
+            v-for="cat in importModalCategories"
             :key="cat"
             type="button"
             class="cat-pill"
@@ -456,16 +462,14 @@
       </template>
     </el-dialog>
 
-    <!-- 设置秒杀时间弹窗 -->
+    <!-- 设置秒杀时间弹窗（对齐 mall__10_481447.png：单个日期时间选择框） -->
     <el-dialog v-model="seckillDialogVisible" title="设置秒杀时间" width="460px">
       <el-form label-width="84px">
         <el-form-item label="秒杀时间">
           <el-date-picker
             v-model="seckillTime"
-            type="datetimerange"
-            range-separator="~"
-            start-placeholder="请选择时间"
-            end-placeholder="结束时间"
+            type="datetime"
+            placeholder="请选择时间"
             value-format="YYYY-MM-DD HH:mm:ss"
             style="width: 100%"
           />
@@ -496,11 +500,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, inject, onBeforeUnmount, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Setting, WarningFilled } from '@element-plus/icons-vue'
 import {
-  getCategories,
   getGoodsList,
   getGoodsThumb,
   getShopInfo,
@@ -512,11 +515,14 @@ import {
   type DttShopInfo
 } from '@/api/dtt/coreData'
 
+const setDttHeaderTitle = inject<((t: string | null) => void) | undefined>('setDttHeaderTitle', undefined)
+
 const viewMode = ref<'list' | 'editShop' | 'addGoods'>('list')
 const shopInfo = ref<DttShopInfo>(getShopInfo())
 const allGoods = ref<DttGoodsItem[]>(getGoodsList())
-const allCategories = ref<string[]>(getCategories())
 const mallCategories = ref<string[]>(['时令鲜果', '粮油日用'])
+const importModalCategories = ['肉禽蛋奶', '时令鲜果', '休闲零食', '粮油日用', '花', '未分类']
+const hasShopAvatar = ref(true)
 
 const activeCategory = ref('全部')
 const statusFilter = ref('销售中')
@@ -527,6 +533,15 @@ const page = ref(1)
 const pageSize = ref(10)
 const selectedRows = ref<DttGoodsItem[]>([])
 const tableRef = ref<any>(null)
+
+function backToList() {
+  viewMode.value = 'list'
+  setDttHeaderTitle?.(null)
+}
+
+onBeforeUnmount(() => {
+  setDttHeaderTitle?.(null)
+})
 
 const mallGoods = computed(() => allGoods.value.filter(g => g.inMall))
 
@@ -578,7 +593,6 @@ function toggleShelf(row: DttGoodsItem) {
   ElMessage.success(row.status === '销售中' ? '商品已上架' : '商品已下架')
 }
 
-// 批量操作（未勾选时按原站提示「请选择商品」）
 const batchCatDialogVisible = ref(false)
 const batchTargetCat = ref('时令鲜果')
 
@@ -639,7 +653,9 @@ const shopForm = reactive<DttShopInfo>({ ...shopInfo.value })
 
 function openShopEdit() {
   Object.assign(shopForm, shopInfo.value)
+  hasShopAvatar.value = true
   viewMode.value = 'editShop'
+  setDttHeaderTitle?.(null)
 }
 
 function toggleLogistics() {
@@ -653,7 +669,7 @@ function saveShopInfo() {
   }
   shopInfo.value = { ...shopForm }
   setShopInfo(shopInfo.value)
-  viewMode.value = 'list'
+  backToList()
   ElMessage.success('店铺信息已保存')
 }
 
@@ -683,6 +699,7 @@ function openAddMallGoods(row?: DttGoodsItem) {
     goodsForm.stock = String(row.stock)
     goodsForm.goodsCode = row.goodsCode || ''
     goodsForm.shippingTemplate = row.shippingTemplate || '全国包邮'
+    setDttHeaderTitle?.('编辑商品')
   } else {
     editingGoodsId.value = null
     goodsForm.title = ''
@@ -694,6 +711,7 @@ function openAddMallGoods(row?: DttGoodsItem) {
     goodsForm.stock = ''
     goodsForm.goodsCode = ''
     goodsForm.shippingTemplate = '全国包邮'
+    setDttHeaderTitle?.('添加商品')
   }
   viewMode.value = 'addGoods'
 }
@@ -738,7 +756,7 @@ function saveMallGoods() {
     })
   }
   persistGoods()
-  viewMode.value = 'list'
+  backToList()
   ElMessage.success(editingGoodsId.value ? '商品已更新' : '商品已添加')
 }
 
@@ -828,24 +846,24 @@ function confirmCategoryManage() {
   ElMessage.success('分类已保存')
 }
 
-// 设置秒杀时间弹窗
+// 设置秒杀时间弹窗（单时间点）
 const seckillDialogVisible = ref(false)
 const seckillTarget = ref<DttGoodsItem | null>(null)
-const seckillTime = ref<string[]>([])
+const seckillTime = ref('')
 
 function openSeckill(row: DttGoodsItem) {
   seckillTarget.value = row
-  seckillTime.value = []
+  seckillTime.value = row.seckillTime || ''
   seckillDialogVisible.value = true
 }
 
 function saveSeckill() {
-  if (!seckillTime.value || seckillTime.value.length < 2) {
+  if (!seckillTime.value) {
     ElMessage.warning('请选择时间')
     return
   }
   if (seckillTarget.value) {
-    seckillTarget.value.seckillTime = `${seckillTime.value[0]} ~ ${seckillTime.value[1]}`
+    seckillTarget.value.seckillTime = seckillTime.value
     persistGoods()
   }
   seckillDialogVisible.value = false
@@ -858,12 +876,13 @@ function saveSeckill() {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding-right: 64px;
 }
 
 .ktt-card {
   background: #fff;
   border-radius: 4px;
-  padding: 20px 24px;
+  padding: 20px 20px;
   border: 1px solid #f0f2f5;
 }
 
@@ -1022,10 +1041,23 @@ function saveSeckill() {
   margin: 14px 0 12px;
 }
 
+.mall-compact-table {
+  :deep(.el-table__cell) {
+    padding: 8px 0;
+  }
+  :deep(.cell) {
+    padding: 0 8px;
+  }
+  :deep(th.el-table__cell .cell) {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+
 .goods-info-cell {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 
 .thumb-wrap {
@@ -1034,8 +1066,8 @@ function saveSeckill() {
 }
 
 .goods-thumb {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 4px;
   border: 1px solid #f0f2f5;
   object-fit: cover;
@@ -1062,9 +1094,9 @@ function saveSeckill() {
 }
 
 .goods-title {
-  font-size: 13px;
+  font-size: 12px;
   color: #1f2329;
-  line-height: 1.45;
+  line-height: 1.4;
   margin-bottom: 4px;
 }
 
@@ -1076,20 +1108,20 @@ function saveSeckill() {
 
 .price-now {
   color: #e02e24;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .price-origin {
   color: #8c8c8c;
-  font-size: 12px;
+  font-size: 11px;
   text-decoration: line-through;
 }
 
 .desc-clamp {
   font-size: 12px;
   color: #595959;
-  line-height: 1.5;
+  line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1125,6 +1157,7 @@ function saveSeckill() {
   font-size: 12px;
   cursor: pointer;
   padding: 0;
+  white-space: nowrap;
   &:hover {
     text-decoration: underline;
   }
@@ -1203,6 +1236,7 @@ function saveSeckill() {
   flex-direction: column;
   gap: 12px;
   padding-bottom: 64px;
+  padding-right: 64px;
 }
 
 .subpage-breadcrumb {
@@ -1239,11 +1273,37 @@ function saveSeckill() {
   max-width: 900px;
 }
 
+.avatar-upload-box {
+  position: relative;
+  display: inline-block;
+}
+
 .avatar-preview {
   width: 80px;
   height: 80px;
   border-radius: 6px;
   border: 1px solid #e5e7eb;
+  display: block;
+}
+
+.avatar-delete-btn {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: #8c8c8c;
+  color: #fff;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+  &:hover {
+    background: #595959;
+  }
 }
 
 .bg-upload-wrap {

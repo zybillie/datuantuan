@@ -196,7 +196,7 @@ const DEFAULT_GOODS: DttGoodsItem[] = [
     spec: '',
     category: '肉禽蛋奶',
     stock: 120,
-    status: '已下架',
+    status: '销售中',
     isTop: false,
     seckillPrice: null,
     inMall: true,
@@ -317,10 +317,10 @@ export function setCategories(list: string[]): void {
 }
 
 export function getGoodsList(): DttGoodsItem[] {
-  return loadMockData<DttGoodsItem[]>('core_goods_v2', DEFAULT_GOODS)
+  return loadMockData<DttGoodsItem[]>('core_goods_v3', DEFAULT_GOODS)
 }
 export function setGoodsList(list: DttGoodsItem[]): void {
-  saveMockData('core_goods_v2', list)
+  saveMockData('core_goods_v3', list)
 }
 
 export function getGroupList(): DttGroupActivity[] {

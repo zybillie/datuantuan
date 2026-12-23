@@ -58,7 +58,21 @@
         <div class="dtt-main">
             <header class="dtt-header">
                 <div class="dtt-header-left">
-                    <span class="dtt-page-title">{{ pageTitle }}</span>
+                    <nav v-if="headerBreadcrumbs.length > 0" class="dtt-header-breadcrumb" aria-label="breadcrumb">
+                        <template v-for="(crumb, idx) in headerBreadcrumbs" :key="crumb.label">
+                            <button
+                                v-if="crumb.to && idx < headerBreadcrumbs.length - 1"
+                                type="button"
+                                class="dtt-crumb-link"
+                                @click="router.push(crumb.to)"
+                            >
+                                {{ crumb.label }}
+                            </button>
+                            <span v-else class="dtt-crumb-current">{{ crumb.label }}</span>
+                            <span v-if="idx < headerBreadcrumbs.length - 1" class="dtt-crumb-sep">&gt;</span>
+                        </template>
+                    </nav>
+                    <span v-else class="dtt-page-title">{{ pageTitle }}</span>
                 </div>
 
                 <div class="dtt-header-right">
@@ -175,7 +189,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { DTT_SIDEBAR_MENUS } from '@/config/menu'
@@ -213,7 +227,22 @@ const notices = [
 ]
 
 const activePath = computed(() => String(route.meta?.activeMenu || route.path))
-const pageTitle = computed(() => String(route.meta?.headerTitle || route.meta?.title || '团购活动'))
+const headerTitleOverride = ref<string | null>(null)
+watch(
+    () => route.fullPath,
+    () => {
+        headerTitleOverride.value = null
+    }
+)
+provide('setDttHeaderTitle', (title: string | null) => {
+    headerTitleOverride.value = title
+})
+
+const pageTitle = computed(() => headerTitleOverride.value || String(route.meta?.headerTitle || route.meta?.title || '团购活动'))
+const headerBreadcrumbs = computed(() => {
+    const list = route.meta?.breadcrumbs as Array<{ label: string; to?: string }> | undefined
+    return Array.isArray(list) ? list : []
+})
 
 function handleAccountCommand(cmd: string) {
     if (cmd === 'logout') {
@@ -367,6 +396,36 @@ function handleAccountCommand(cmd: string) {
     font-size: 15px;
     font-weight: 500;
     color: #1f2329;
+}
+
+.dtt-header-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.dtt-crumb-link {
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: #606266;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover {
+        color: #e02e24;
+    }
+}
+
+.dtt-crumb-sep {
+    color: #c0c4cc;
+    font-size: 13px;
+}
+
+.dtt-crumb-current {
+    color: #1f2329;
+    font-weight: 600;
 }
 
 .dtt-header-right {

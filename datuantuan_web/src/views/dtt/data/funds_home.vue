@@ -1,6 +1,6 @@
 <template>
-  <!-- 二级页：对账中心（资产明细）或 发票管理（严格对齐 data_funds_home__1 / __2） -->
-  <div v-if="subView === 'bills' || subView === 'invoice'" class="finance-subpage">
+  <!-- 独立全屏二级页：对账中心（资产明细）或 发票管理（无左侧菜单、无资金中心顶栏，严格对齐 data_funds_home__1 / __2） -->
+  <div v-if="subView === 'bills' || subView === 'invoice'" class="finance-subpage-fullscreen">
     <div class="finance-topbar">
       <div class="finance-topbar-left">
         <div class="finance-logo">
@@ -45,15 +45,15 @@
         <div class="bills-filter-box">
           <div class="bills-filter-row">
             <span class="filter-label">日期选择</span>
-            <el-date-picker
-              v-model="billsQuery.dateRange"
-              type="datetimerange"
-              range-separator="~"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-              value-format="YYYY-MM-DD HH:mm:ss"
-              style="width: 340px"
-            />
+            <el-input
+              v-model="billsQuery.dateRangeText"
+              placeholder="开始日期 - 结束日期"
+              style="width: 310px"
+            >
+              <template #suffix>
+                <el-icon><Calendar /></el-icon>
+              </template>
+            </el-input>
             <el-button type="primary" @click="ElMessage.success('已刷新对账明细')">查询</el-button>
             <el-button @click="resetBillsQuery">重置</el-button>
             <button type="button" class="link-btn" @click="showAdvancedBills = !showAdvancedBills">
@@ -237,10 +237,9 @@
       </div>
     </div>
 
-    <!-- 资金明细右侧抽屉（对齐 data_funds_home__3） -->
+    <!-- 资金明细右侧抽屉（严格对齐 data_funds_home__3_9db087.png：空白内容区，无多余插画和文案） -->
     <el-drawer v-model="limitDrawerVisible" title="资金明细" size="480px">
       <div class="drawer-empty-bar" />
-      <el-empty description="暂无资金限制明细" />
     </el-drawer>
   </div>
 </template>
@@ -248,7 +247,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { InfoFilled, WarningFilled } from '@element-plus/icons-vue'
+import { Calendar, InfoFilled, WarningFilled } from '@element-plus/icons-vue'
 import { MINI_QR_SVG } from '@/api/dtt/coreData'
 
 const subView = ref<'home' | 'bills' | 'invoice'>('home')
@@ -260,13 +259,13 @@ const showAdvancedBills = ref(false)
 const invoiceTab = ref<'apply' | 'history'>('apply')
 
 const billsQuery = reactive({
-  dateRange: ['2026-12-23 00:00:00', '2026-12-23 23:59:59'] as string[],
+  dateRangeText: '2026-12-23 00:00:00 ~ 2026-12-23 23:59:59',
   orderNo: '',
   bizType: '全部'
 })
 
 function resetBillsQuery() {
-  billsQuery.dateRange = ['2026-12-23 00:00:00', '2026-12-23 23:59:59']
+  billsQuery.dateRangeText = '2026-12-23 00:00:00 ~ 2026-12-23 23:59:59'
   billsQuery.orderNo = ''
   billsQuery.bizType = '全部'
 }
@@ -453,21 +452,22 @@ function resetBillsQuery() {
   height: 44px;
   background: #f5f7fa;
   border-radius: 4px;
-  margin-bottom: 16px;
 }
 
-/* 对账中心 / 发票管理二级页 */
-.finance-subpage {
+/* 独立全屏对账中心 / 发票管理二级页（无左侧菜单和资金中心顶栏） */
+.finance-subpage-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow-y: auto;
   background: #f5f7fa;
-  min-height: calc(100vh - 96px);
-  border-radius: 4px;
 }
 
 .finance-topbar {
-  height: 54px;
+  height: 56px;
   background: #fff;
   border-bottom: 1px solid #eceef2;
-  padding: 0 28px;
+  padding: 0 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -477,21 +477,21 @@ function resetBillsQuery() {
 .finance-topbar-right {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
 }
 
 .finance-logo {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   color: #1f2329;
 }
 
 .logo-dot {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
   background: var(--el-color-primary);
   color: #fff;
@@ -540,16 +540,16 @@ function resetBillsQuery() {
 }
 
 .finance-body {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 20px 16px;
+  padding: 24px 16px 40px;
 }
 
 .finance-heading {
   font-size: 18px;
   font-weight: 600;
   color: #1f2329;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .finance-tab-bar {

@@ -33,6 +33,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/groups/batch_move_category.vue'),
         meta: {
             title: '批量移动分类',
+            breadcrumbs: [{ label: '团购活动', to: '/groups' }, { label: '批量移动分类' }],
             activeMenu: '/groups',
             slug: 'groups',
             viewKey: 'groups/batch_move_category'
@@ -44,6 +45,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/groups/detail.vue'),
         meta: {
             title: '活动详情',
+            breadcrumbs: [{ label: '团购活动', to: '/groups' }, { label: '活动详情' }],
             activeMenu: '/groups',
             slug: 'groups',
             viewKey: 'groups/detail'
@@ -55,6 +57,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/data/group_data_funds.vue'),
         meta: {
             title: '团购数据统计',
+            breadcrumbs: [{ label: '团购管理', to: '/groups' }, { label: '团购数据统计' }],
             activeMenu: '/groups',
             slug: 'groups',
             viewKey: 'data/group_data_funds'

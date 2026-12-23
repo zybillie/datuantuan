@@ -78,16 +78,16 @@
         </button>
       </div>
 
-      <!-- 12 列表格（1440px 视口内完整可见无裁切） -->
-      <el-table :data="pagedViolations" border class="ktt-table" empty-text="暂无数据">
-        <el-table-column prop="violationNo" label="违规编号" width="110" />
-        <el-table-column prop="targetType" label="处罚对象" width="76" align="center" />
-        <el-table-column label="团购名称" width="88">
+      <!-- 12 列表格（1440px 与 1920px 均全列可见、表头单行不折行） -->
+      <el-table :data="pagedViolations" border class="ktt-table violation-table" empty-text="暂无数据">
+        <el-table-column prop="violationNo" label="违规编号" width="96" />
+        <el-table-column prop="targetType" label="处罚对象" width="68" align="center" />
+        <el-table-column label="团购名称" width="76">
           <template #default="{ row }">
             <button type="button" class="link-btn" @click="router.push('/mall')">{{ row.groupName }}</button>
           </template>
         </el-table-column>
-        <el-table-column min-width="140">
+        <el-table-column min-width="124">
           <template #header>
             <span class="th-help">
               商品名称
@@ -98,8 +98,8 @@
           </template>
           <template #default="{ row }">{{ row.goodsName }}</template>
         </el-table-column>
-        <el-table-column prop="goodsId" label="商品ID" width="124" />
-        <el-table-column width="94">
+        <el-table-column prop="goodsId" label="商品ID" width="108" />
+        <el-table-column width="82">
           <template #header>
             <span class="th-help">
               处罚内容
@@ -110,16 +110,16 @@
           </template>
           <template #default="{ row }">{{ row.punishContent }}</template>
         </el-table-column>
-        <el-table-column prop="violationType" label="违规类型" min-width="136" />
-        <el-table-column prop="suggestion" label="整改建议" width="84" />
-        <el-table-column prop="limitStartTime" label="限制开始时间" width="104" />
+        <el-table-column prop="violationType" label="违规类型" min-width="120" />
+        <el-table-column prop="suggestion" label="整改建议" width="68" />
+        <el-table-column prop="limitStartTime" label="限制开始时间" width="96" />
         <el-table-column prop="limitEndTime" label="限制结束时间" width="96" />
-        <el-table-column label="处罚状态" width="80">
+        <el-table-column label="处罚状态" width="72">
           <template #default="{ row }">
             <span :class="['status-text', statusClass(row.status)]">{{ row.status }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="82" fixed="right">
+        <el-table-column label="操作" width="72">
           <template #default="{ row }">
             <div class="row-actions-vertical">
               <button type="button" class="link-btn" @click="openAppeal(row)">去申诉</button>
@@ -271,8 +271,8 @@ function submitAppeal() {
   ElMessage.success('申诉已提交')
 }
 
-function editGoods(_row: DttViolationItem) {
-  router.push('/goods_list')
+function editGoods(row: DttViolationItem) {
+  router.push({ path: '/goods_list', query: { editGoodsId: row.goodsId } })
 }
 </script>
 
@@ -281,12 +281,13 @@ function editGoods(_row: DttViolationItem) {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding-right: 64px;
 }
 
 .ktt-card {
   background: #fff;
   border-radius: 4px;
-  padding: 20px 24px;
+  padding: 18px 18px;
   border: 1px solid #f0f2f5;
 }
 
@@ -294,7 +295,7 @@ function editGoods(_row: DttViolationItem) {
   display: grid;
   grid-template-columns: repeat(3, max-content);
   row-gap: 14px;
-  column-gap: 28px;
+  column-gap: 24px;
   align-items: center;
 }
 
@@ -346,19 +347,41 @@ function editGoods(_row: DttViolationItem) {
   }
 }
 
+.violation-table {
+  font-size: 12px;
+
+  :deep(.el-table__cell) {
+    padding: 8px 0;
+  }
+
+  :deep(.cell) {
+    padding: 0 6px;
+    line-height: 1.45;
+  }
+
+  :deep(th.el-table__cell .cell) {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 0 5px;
+  }
+}
+
 .th-help {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
+  white-space: nowrap;
 }
 
 .help-icon {
   color: #8c8c8c;
-  font-size: 13px;
+  font-size: 12px;
+  flex-shrink: 0;
 }
 
 .status-text {
-  font-size: 13px;
+  font-size: 12px;
+  white-space: nowrap;
   &.is-warn {
     color: #f97316;
   }
@@ -384,6 +407,7 @@ function editGoods(_row: DttViolationItem) {
   font-size: 12px;
   cursor: pointer;
   padding: 0;
+  white-space: nowrap;
   &:hover {
     text-decoration: underline;
   }

@@ -299,8 +299,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Setting, WarningFilled } from '@element-plus/icons-vue'
 import {
@@ -312,6 +312,7 @@ import {
   type DttGoodsItem
 } from '@/api/dtt/coreData'
 
+const route = useRoute()
 const router = useRouter()
 const viewMode = ref<'list' | 'editGoods'>('list')
 const allGoods = ref<DttGoodsItem[]>(getGoodsList())
@@ -594,6 +595,26 @@ function saveCatEdit(idx: number) {
   }
   editingCatIndex.value = null
 }
+
+function checkEditGoodsQuery() {
+  const editGoodsId = String(route.query.editGoodsId || '').trim()
+  if (!editGoodsId) return
+  const matched = allGoods.value.find(g => g.goodsId === editGoodsId || g.id === editGoodsId)
+  if (matched) {
+    openGoodsEditor(matched)
+  }
+}
+
+onMounted(() => {
+  checkEditGoodsQuery()
+})
+
+watch(
+  () => route.query.editGoodsId,
+  () => {
+    checkEditGoodsQuery()
+  }
+)
 
 function confirmCategoryManage() {
   categories.value = [...editableCategories.value]
