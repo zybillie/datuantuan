@@ -25,12 +25,39 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
     }
 })
 
+const subpageRoutes: RouteRecordRaw[] = [
+    {
+        path: '/groups/detail/:id',
+        name: 'groups_detail',
+        component: () => import('@/views/dtt/groups/detail.vue'),
+        meta: {
+            title: '活动详情',
+            groupTitle: '核心经营',
+            groupKey: 'core',
+            slug: 'groups',
+            viewKey: 'groups/detail'
+        }
+    },
+    {
+        path: '/data/group_data/analysis/funds',
+        name: 'group_data_analysis_funds',
+        component: () => import('@/views/dtt/data/group_data_funds.vue'),
+        meta: {
+            title: '团购数据统计',
+            groupTitle: '核心经营',
+            groupKey: 'core',
+            slug: 'groups',
+            viewKey: 'data/group_data_funds'
+        }
+    }
+]
+
 const routes: RouteRecordRaw[] = [
     {
         path: '/',
         component: MainLayout,
         redirect: '/groups',
-        children: childrenRoutes
+        children: [...childrenRoutes, ...subpageRoutes]
     },
     {
         path: '/:pathMatch(.*)*',
