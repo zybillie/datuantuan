@@ -1,11 +1,5 @@
 <template>
   <div class="group-funds-page">
-    <div class="breadcrumb-bar">
-      <el-button link @click="router.push('/groups')">团购管理</el-button>
-      <span>&gt;</span>
-      <span class="current">团购数据统计</span>
-    </div>
-
     <div class="activity-banner">
       <span class="banner-icon">团</span>
       <span class="banner-name">{{ activity.title }}</span>
@@ -45,9 +39,6 @@
                 <span class="order-label">跟团订单数</span>
                 <span class="order-count">{{ activity.orderCount }}</span>
               </div>
-              <el-button link type="primary" @click="router.push({ path: '/orders/order_list', query: { activity_no: activity.id } })">
-                查看详情
-              </el-button>
             </div>
           </div>
         </el-tab-pane>

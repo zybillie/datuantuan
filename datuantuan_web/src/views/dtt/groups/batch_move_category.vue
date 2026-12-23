@@ -1,12 +1,5 @@
 <template>
   <div class="batch-move-page">
-    <!-- 顶部面包屑：团购分类 > 批量移动分类 -->
-    <div class="breadcrumb-bar">
-      <el-button link class="crumb-back" @click="router.push('/groups')">团购分类</el-button>
-      <span class="sep">&gt;</span>
-      <span class="current">批量移动分类</span>
-    </div>
-
     <!-- 筛选区：对齐原站 groups__2_91e097.png -->
     <el-card shadow="never" class="filter-card">
       <div class="category-row">
@@ -163,16 +156,11 @@ const statusOptions = ['全部', '跟团中', '预览中', '未开始', '已结�
 const allGoods = ref(getGoodsList())
 const groups = ref<DttGroupActivity[]>(getGroupList())
 
-const categoryTabs = computed(() => {
-  const extras = groups.value
-    .map((g) => g.category)
-    .filter((c) => c && !baseCategories.includes(c))
-  return ['全部', ...Array.from(new Set([...baseCategories, ...extras]))]
-})
+const categoryTabs = computed(() => [...baseCategories])
 
-const targetCategoryOptions = computed(() => categoryTabs.value.filter((c) => c !== '全部'))
+const targetCategoryOptions = computed(() => [...baseCategories])
 
-const activeCategory = ref('全部')
+const activeCategory = ref('未分类')
 const searchStatus = ref('全部')
 const searchKeyword = ref('')
 const appliedStatus = ref('全部')
@@ -185,7 +173,8 @@ const targetCategory = ref('水果生鲜')
 const filteredGroups = computed(() => {
   return groups.value.filter((g) => {
     if (g.status === '回收站') return false
-    if (activeCategory.value !== '全部' && (g.category || '未分类') !== activeCategory.value) {
+    const normalizedCat = baseCategories.includes(g.category) ? g.category : '未分类'
+    if (normalizedCat !== activeCategory.value) {
       return false
     }
     if (appliedStatus.value !== '全部') {
@@ -225,7 +214,7 @@ function applySearch() {
 }
 
 function resetSearch() {
-  activeCategory.value = '全部'
+  activeCategory.value = '未分类'
   searchStatus.value = '全部'
   searchKeyword.value = ''
   appliedStatus.value = '全部'
