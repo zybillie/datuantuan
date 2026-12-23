@@ -92,7 +92,7 @@
 
             <div class="dtt-toolbar">
                 <div class="dtt-toolbar-left">
-                    <el-button @click="logDrawerVisible = true">查看核销记录</el-button>
+                    <el-button @click="router.push('/orders/verification_record')">查看核销记录</el-button>
                     <el-button type="primary" plain @click="handleBatchVerify(true)">核销并打印</el-button>
                     <el-button type="primary" @click="handleBatchVerify(false)">批量核销</el-button>
                 </div>
@@ -158,26 +158,17 @@
                         <span v-else class="sub-text">已核完</span>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="130" fixed="right">
+                <el-table-column label="操作" width="240" fixed="right">
                     <template #default="{ row }">
-                        <el-button
-                            v-if="row.verifiedQty < row.quantity"
-                            link
-                            type="primary"
-                            size="small"
-                            @click="verifySingle(row, false)"
-                        >
-                            核销
-                        </el-button>
-                        <el-button
-                            v-if="row.verifiedQty < row.quantity"
-                            link
-                            type="success"
-                            size="small"
-                            @click="verifySingle(row, true)"
-                        >
-                            核销并打印
-                        </el-button>
+                        <div style="display: flex; flex-wrap: wrap; gap: 2px 8px;">
+                            <el-button v-if="row.verifiedQty < row.quantity" link type="primary" size="small" @click="verifySingle(row, false)">核销</el-button>
+                            <el-button v-if="row.verifiedQty < row.quantity" link type="success" size="small" @click="verifySingle(row, true)">核销并打印</el-button>
+                            <el-button link type="primary" size="small" @click="router.push({ path: '/orders/order_detail', query: { parent_order_sn: row.orderNo } })">查看详情</el-button>
+                            <el-button link type="primary" size="small" @click="openVerRefund(row)">退款</el-button>
+                            <el-button link type="danger" size="small" @click="openVerCancel(row)">取消订单</el-button>
+                            <el-button link type="primary" size="small" @click="openVerRemark(row)">增加备注</el-button>
+                            <el-button link type="primary" size="small" @click="openVerRecordModal(row)">核销记录</el-button>
+                        </div>
                     </template>
                 </el-table-column>
             </el-table>
@@ -205,11 +196,81 @@
                 <el-table-column prop="way" label="方式" width="90" />
             </el-table>
         </el-drawer>
+
+        <!-- 履约信誉提升指南抽屉 -->
+        <el-drawer v-model="guideDrawerVisible" title="履约信誉提升指南" size="460px">
+            <div style="line-height: 1.8; color: #606266; font-size: 14px">
+                <p>1. 引导团员在提货时出示核销码，扫码核销后订单将即时更新为已提货。</p>
+                <p>2. 也可提醒团员在小程序订单详情页点击「确认收货」，有助于提升团长履约信誉分与结算效率。</p>
+            </div>
+            <template #footer>
+                <el-button type="primary" @click="guideDrawerVisible = false">知道了</el-button>
+            </template>
+        </el-drawer>
+
+        <!-- 订单级核销记录弹窗 -->
+        <el-dialog v-model="rowLogModal.visible" title="核销记录" width="560px">
+            <el-table :data="rowLogModal.items" border empty-text="暂无核销记录">
+                <el-table-column prop="verifyTime" label="核销时间" width="160" />
+                <el-table-column prop="goodsName" label="商品" min-width="150" />
+                <el-table-column prop="verifyQty" label="数量" width="70" />
+                <el-table-column prop="way" label="方式" width="100" />
+            </el-table>
+            <div style="text-align: right; margin-top: 10px; font-size: 12px; color: #909399">
+                共有 {{ rowLogModal.items.length }} 条
+            </div>
+        </el-dialog>
+
+        <!-- 退款弹窗 -->
+        <el-dialog v-model="verRefund.visible" title="退款" width="500px">
+            <el-alert title="选择当前的退款方式，不会取消商品数量" type="info" show-icon :closable="false" style="margin-bottom: 12px" />
+            <el-form v-if="verRefund.order" label-width="100px">
+                <el-form-item label="退款金额（元）">
+                    <el-input-number v-model="verRefund.amount" :min="0.01" :max="verRefund.order.amount" :precision="2" />
+                </el-form-item>
+                <el-form-item label="退款备注">
+                    <el-input v-model="verRefund.reason" type="textarea" :rows="2" placeholder="请输入退款原因等信息" />
+                </el-form-item>
+            </el-form>
+            <template #footer>
+                <el-button @click="verRefund.visible = false">取消</el-button>
+                <el-button type="primary" @click="submitVerRefund">提交</el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 取消订单弹窗 -->
+        <el-dialog v-model="verCancel.visible" title="取消订单" width="440px">
+            <el-radio-group v-model="verCancel.mode">
+                <el-radio value="all">全部取消</el-radio>
+                <el-radio value="single">单品取消</el-radio>
+            </el-radio-group>
+            <template #footer>
+                <el-button @click="verCancel.visible = false">取消</el-button>
+                <el-button type="primary" @click="submitVerCancel">确认取消</el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 修改备注弹窗 -->
+        <el-dialog v-model="verRemark.visible" title="修改备注" width="480px">
+            <el-form label-position="top">
+                <el-form-item label="团长备注（团员可见）">
+                    <el-input v-model="verRemark.text" type="textarea" :rows="3" placeholder="请输入" />
+                </el-form-item>
+                <el-form-item label="私密备注（仅本团长可见）">
+                    <el-input v-model="verRemark.privateText" type="textarea" :rows="3" placeholder="请输入" />
+                </el-form-item>
+            </el-form>
+            <template #footer>
+                <el-button @click="verRemark.visible = false">取消</el-button>
+                <el-button type="primary" @click="submitVerRemark">确认</el-button>
+            </template>
+        </el-dialog>
     </div>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
     fetchOrders,
@@ -220,7 +281,13 @@ import {
     type VerificationLog
 } from '@/api/dtt/orders'
 
+const router = useRouter()
 const loading = ref(false)
+const guideDrawerVisible = ref(false)
+const rowLogModal = reactive({ visible: false, items: [] as VerificationLog[] })
+const verRefund = reactive({ visible: false, order: null as OrderRecord | null, amount: 0, reason: '' })
+const verCancel = reactive({ visible: false, order: null as OrderRecord | null, mode: 'all' as 'all' | 'single' })
+const verRemark = reactive({ visible: false, order: null as OrderRecord | null, text: '', privateText: '' })
 const orders = ref<OrderRecord[]>([])
 const logs = ref<VerificationLog[]>([])
 const selectedRows = ref<OrderRecord[]>([])
@@ -374,11 +441,67 @@ async function handleVerifyAll() {
 }
 
 function showConfirmWayDialog() {
+    guideDrawerVisible.value = true
+    return
+
     ElMessageBox.alert(
         '支持 3 种确认收货方式：1）团员出示核销码由团长扫码核销；2）团员在小程序订单详情主动点击确认收货；3）团长在 PC 后台商品核销页勾选批量核销。',
         '确认收货方式说明',
         { confirmButtonText: '知道了' }
     )
+}
+
+
+function openVerRecordModal(row: OrderRecord) {
+    rowLogModal.items = logs.value.filter(l => l.orderNo === row.orderNo)
+    rowLogModal.visible = true
+}
+
+function openVerRefund(row: OrderRecord) {
+    verRefund.order = row
+    verRefund.amount = row.amount
+    verRefund.reason = ''
+    verRefund.visible = true
+}
+
+async function submitVerRefund() {
+    if (!verRefund.order) return
+    const id = verRefund.order.id
+    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, refundAmount: verRefund.amount, aftersaleStatus: '已退款' } : o)))
+    verRefund.visible = false
+    await loadData()
+    ElMessage.success('退款已提交')
+}
+
+function openVerCancel(row: OrderRecord) {
+    verCancel.order = row
+    verCancel.mode = 'all'
+    verCancel.visible = true
+}
+
+async function submitVerCancel() {
+    if (!verCancel.order) return
+    const id = verCancel.order.id
+    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, orderStatus: '已取消' } : o)))
+    verCancel.visible = false
+    await loadData()
+    ElMessage.success('订单已取消')
+}
+
+function openVerRemark(row: OrderRecord) {
+    verRemark.order = row
+    verRemark.text = row.remark || ''
+    verRemark.privateText = ''
+    verRemark.visible = true
+}
+
+async function submitVerRemark() {
+    if (!verRemark.order) return
+    const id = verRemark.order.id
+    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, remark: verRemark.text.trim() } : o)))
+    verRemark.visible = false
+    await loadData()
+    ElMessage.success('备注已更新')
 }
 
 onMounted(loadData)

@@ -25,12 +25,34 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
     }
 })
 
+
+const subPageRoutes: RouteRecordRaw[] = [
+    {
+        path: '/orders/order_detail',
+        name: 'orders-order-detail',
+        component: () => import('@/views/dtt/orders/order_detail.vue'),
+        meta: { title: '订单详情', groupTitle: '订单', groupKey: 'orders' }
+    },
+    {
+        path: '/orders/verification_record',
+        name: 'orders-verification-record',
+        component: () => import('@/views/dtt/orders/verification_record.vue'),
+        meta: { title: '查看核销记录', groupTitle: '订单', groupKey: 'orders' }
+    },
+    {
+        path: '/orders/batch_refund/task_list',
+        name: 'orders-batch-refund-task-list',
+        component: () => import('@/views/dtt/orders/batch_refund_task_list.vue'),
+        meta: { title: '批量任务记录', groupTitle: '订单', groupKey: 'orders' }
+    }
+]
+
 const routes: RouteRecordRaw[] = [
     {
         path: '/',
         component: MainLayout,
         redirect: '/groups',
-        children: childrenRoutes
+        children: [...childrenRoutes, ...subPageRoutes]
     },
     {
         path: '/:pathMatch(.*)*',

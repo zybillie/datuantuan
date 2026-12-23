@@ -50,8 +50,8 @@
             <div class="dtt-toolbar">
                 <div class="dtt-toolbar-left">
                     <span class="selected-label">（已选择 {{ selectedRows.length }} 单）</span>
-                    <el-button type="danger" :disabled="!selectedRows.length" @click="openBatchRefundDialog">批量退款</el-button>
-                    <el-button @click="taskDrawerVisible = true">查看批量任务</el-button>
+                    <el-button type="success" :disabled="!selectedRows.length" @click="openBatchRefundDialog">批量退款</el-button>
+                    <el-button @click="router.push('/orders/batch_refund/task_list')">查看批量任务</el-button>
                 </div>
             </div>
 
@@ -77,10 +77,24 @@
                         <div class="cell-sub">{{ row.skuName }} × {{ row.quantity }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="退款信息" min-width="150">
+                <el-table-column label="退款信息" min-width="230">
                     <template #default="{ row }">
-                        <span v-if="row.refundAmount > 0" class="price-text">已退 ￥{{ row.refundAmount.toFixed(2) }}</span>
-                        <span v-else class="cell-sub">可退 ￥{{ row.amount.toFixed(2) }}</span>
+                        <div v-if="row.aftersaleStatus === '已退款'" class="price-text">已退 ￥{{ (row.refundAmount || row.amount).toFixed(2) }}</div>
+                        <div v-else style="display: flex; flex-direction: column; gap: 4px">
+                            <div style="display: flex; align-items: center; gap: 6px">
+                                <span style="font-size: 12px; color: #606266">取消数量</span>
+                                <el-input-number
+                                    v-model="cancelQtyMap[row.id]"
+                                    :min="1"
+                                    :max="Math.max(1, row.quantity)"
+                                    size="small"
+                                    style="width: 92px"
+                                />
+                            </div>
+                            <div style="font-size: 12px; color: #f56c6c">
+                                退款金额：￥{{ calcRowRefund(row).toFixed(2) }}
+                            </div>
+                        </div>
                     </template>
                 </el-table-column>
                 <el-table-column label="订单金额" width="110">
@@ -94,8 +108,16 @@
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="110" fixed="right">
+                <el-table-column label="操作" width="150" fixed="right">
                     <template #default="{ row }">
+                        <el-button
+                            link
+                            type="primary"
+                            size="small"
+                            @click="router.push({ path: '/orders/order_detail', query: { parent_order_sn: row.orderNo } })"
+                        >
+                            订单详情
+                        </el-button>
                         <el-button
                             v-if="row.aftersaleStatus !== '已退款'"
                             link
@@ -105,7 +127,6 @@
                         >
                             单笔退款
                         </el-button>
-                        <span v-else class="cell-sub">已退完</span>
                     </template>
                 </el-table-column>
             </el-table>
@@ -161,6 +182,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
     fetchOrders,
@@ -171,7 +193,9 @@ import {
     type BatchRefundTask
 } from '@/api/dtt/orders'
 
+const router = useRouter()
 const loading = ref(false)
+const cancelQtyMap = reactive<Record<string, number>>({})
 const list = ref<OrderRecord[]>([])
 const tasks = ref<BatchRefundTask[]>([])
 const selectedRows = ref<OrderRecord[]>([])
@@ -216,13 +240,20 @@ const pagedList = computed(() => {
     return filteredList.value.slice(start, start + pageSize.value)
 })
 
-const refundDialogTotal = computed(() => refundDialog.targets.reduce((s, i) => s + i.amount, 0))
+function calcRowRefund(row: OrderRecord) {
+    const qty = cancelQtyMap[row.id] || row.quantity || 1
+    const unit = row.amount / Math.max(1, row.quantity)
+    return unit * qty
+}
+
+const refundDialogTotal = computed(() => refundDialog.targets.reduce((s, i) => s + calcRowRefund(i), 0))
 
 async function loadData() {
     loading.value = true
     try {
         const [oRes, tRes] = await Promise.all([fetchOrders(), fetchBatchRefundTasks()])
         list.value = oRes.data || []
+        list.value.forEach(item => { if (!cancelQtyMap[item.id]) cancelQtyMap[item.id] = item.quantity || 1 })
         tasks.value = tRes.data || []
     } finally {
         loading.value = false

@@ -26,7 +26,7 @@
             </div>
 
             <el-form :model="filters" inline class="dtt-filter-bar order-filter-form">
-                <el-form-item v-if="channel !== 'mall'" label="团购来源">
+                <el-form-item v-if="channel !== 'mall'" label="活动类型">
                     <el-select v-model="filters.activitySource" placeholder="全部" style="width: 120px">
                         <el-option v-for="opt in activitySourceOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
@@ -133,25 +133,18 @@
             </div>
 
             <div class="dtt-toolbar">
-                <div class="dtt-toolbar-left">
-                    <template v-if="channel === 'mall'">
-                        <el-button size="small" @click="openReportDialog">查看已经生成订单报表</el-button>
-                        <el-button size="small" @click="handleBatchAction('打印电子面单')">打印电子面单</el-button>
-                        <el-button size="small" @click="handleBatchAction('发送通知')">发送通知</el-button>
-                        <el-button size="small" type="primary" plain @click="openBatchShipDialog('快递物流')">快递发货</el-button>
-                        <el-button size="small" @click="openBatchShipDialog('其他物流')">其他物流发货</el-button>
-                        <el-button size="small" @click="handleExport">批量导出订单</el-button>
-                        <el-button size="small" @click="handleBatchAction('批量打印')">批量打印</el-button>
-                        <el-button size="small" @click="openBatchRemarkDialog">批量备注</el-button>
-                        <el-button size="small" @click="handleBatchAction('自动打单')">自动打单</el-button>
-                        <el-button size="small" @click="handleApplyVirtualPhone">批量申请虚拟号</el-button>
-                    </template>
-                    <template v-else>
-                        <el-button type="primary" plain @click="handleExport">批量导出订单</el-button>
-                        <el-button @click="handleApplyVirtualPhone">批量申请虚拟号</el-button>
-                        <el-button @click="openBatchShipDialog('快递物流')">批量发货</el-button>
-                        <el-button @click="openBatchRemarkDialog">批量备注</el-button>
-                    </template>
+                <div class="dtt-toolbar-left" style="flex-wrap: wrap; gap: 6px; display: flex;">
+                    <el-button size="small" @click="router.push('/data/funds_home')">查看收入详情</el-button>
+                    <el-button size="small" @click="openReportDialog">查看已经生成订单报表</el-button>
+                    <el-button size="small" @click="handleBatchAction('打印电子面单')">打印电子面单</el-button>
+                    <el-button size="small" @click="handleBatchAction('发送通知')">发送通知</el-button>
+                    <el-button size="small" type="primary" plain @click="openBatchShipDialog('快递物流')">快递发货</el-button>
+                    <el-button size="small" @click="openBatchShipDialog('其他物流')">其他物流发货</el-button>
+                    <el-button size="small" @click="handleExport">批量导出订单</el-button>
+                    <el-button size="small" @click="handleBatchAction('批量打印')">批量打印</el-button>
+                    <el-button size="small" @click="openBatchRemarkDialog">批量备注</el-button>
+                    <el-button size="small" @click="handleBatchAction('自动打单')">自动打单</el-button>
+                    <el-button size="small" @click="handleApplyVirtualPhone">批量申请虚拟号</el-button>
                 </div>
                 <div class="dtt-toolbar-right">
                     <span class="selected-hint">已选 {{ selectedRows.length }} 单</span>
@@ -180,9 +173,16 @@
                         <div class="cell-sub">{{ row.nickname }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="收件人信息" min-width="170">
+                <el-table-column label="收件人信息" min-width="210">
                     <template #default="{ row }">
-                        <div>{{ row.receiverName }} {{ row.virtualPhone || row.receiverPhone }}</div>
+                        <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
+                            <span>{{ revealedRecv[row.id] ? row.receiverName : maskName(row.receiverName) }}</span>
+                            <el-button link type="primary" size="small" @click="revealedRecv[row.id] = !revealedRecv[row.id]">
+                                {{ revealedRecv[row.id] ? '隐藏' : '查看' }}
+                            </el-button>
+                            <el-tag type="success" size="small" effect="plain">虚拟号生效中</el-tag>
+                        </div>
+                        <div class="cell-sub">{{ row.virtualPhone || row.receiverPhone }}</div>
                         <div class="cell-sub">{{ row.siteName || row.address }}</div>
                     </template>
                 </el-table-column>
@@ -198,7 +198,13 @@
                         <div v-if="row.points" class="cell-sub">{{ row.points }} 积分</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="logisticsType" label="物流类型" width="100" />
+                <el-table-column label="物流类型" width="135">
+                    <template #default="{ row }">
+                        <div>{{ row.logisticsType }}</div>
+                        <div v-if="row.expressNo" class="cell-sub">{{ row.expressCompany }} {{ row.expressNo }}</div>
+                        <el-button link type="primary" size="small" @click="openAddLogistics(row)">添加物流信息</el-button>
+                    </template>
+                </el-table-column>
                 <el-table-column prop="remark" label="备注" min-width="120" show-overflow-tooltip>
                     <template #default="{ row }">{{ row.remark || '--' }}</template>
                 </el-table-column>
@@ -211,19 +217,24 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="150" fixed="right">
+                <el-table-column label="操作" width="220" fixed="right">
                     <template #default="{ row }">
-                        <el-button link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-                        <el-button
-                            v-if="row.orderStatus === '待发货'"
-                            link
-                            type="success"
-                            size="small"
-                            @click="openSingleShip(row)"
-                        >
-                            发货
-                        </el-button>
-                        <el-button link type="info" size="small" @click="openSingleRemark(row)">备注</el-button>
+                        <div style="display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center;">
+                            <el-button link type="primary" size="small" @click="goOrderDetail(row)">查看详情</el-button>
+                            <el-button link type="primary" size="small" @click="openVerifyModal(row)">核销</el-button>
+                            <el-dropdown trigger="click" @command="(cmd: 'cancel_goods' | 'only') => openRefundModal(row, cmd)">
+                                <el-button link type="primary" size="small">退款</el-button>
+                                <template #dropdown>
+                                    <el-dropdown-menu>
+                                        <el-dropdown-item command="cancel_goods">取消商品并退款</el-dropdown-item>
+                                        <el-dropdown-item command="only">仅退款</el-dropdown-item>
+                                    </el-dropdown-menu>
+                                </template>
+                            </el-dropdown>
+                            <el-button link type="primary" size="small" @click="copyOrderText(row)">复制订单</el-button>
+                            <el-button link type="danger" size="small" @click="openCancelModal(row)">取消订单</el-button>
+                            <el-button link type="primary" size="small" @click="openSingleRemark(row)">增加备注</el-button>
+                        </div>
                     </template>
                 </el-table-column>
             </el-table>
@@ -280,12 +291,116 @@
             </template>
         </el-dialog>
 
-        <!-- 备注弹窗 -->
-        <el-dialog v-model="remarkDialog.visible" title="订单备注" width="420px">
-            <el-input v-model="remarkDialog.text" type="textarea" :rows="3" placeholder="请输入订单备注信息" />
+        <!-- 修改备注弹窗（团长备注+私密备注双框） -->
+        <el-dialog v-model="remarkDialog.visible" title="修改备注" width="500px">
+            <el-form label-position="top">
+                <el-form-item label="团长备注（团员可见）">
+                    <el-input v-model="remarkDialog.text" type="textarea" :rows="3" placeholder="请输入" />
+                    <el-button size="small" style="margin-top: 6px" @click="ElMessage.info('已选择备注图片上传')">上传图片</el-button>
+                </el-form-item>
+                <el-form-item label="私密备注（仅本团长可见）">
+                    <el-input v-model="remarkDialog.privateText" type="textarea" :rows="3" placeholder="请输入" />
+                </el-form-item>
+            </el-form>
             <template #footer>
                 <el-button @click="remarkDialog.visible = false">取消</el-button>
-                <el-button type="primary" @click="confirmRemark">保存</el-button>
+                <el-button type="primary" @click="confirmRemark">确认</el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 添加物流信息弹窗 -->
+        <el-dialog v-model="logisticsModal.visible" title="添加物流信息" width="440px">
+            <el-form label-width="86px">
+                <el-form-item label="快递单号" required>
+                    <el-input v-model="logisticsModal.expressNo" placeholder="请输入" />
+                </el-form-item>
+                <el-form-item label="快递公司" required>
+                    <el-select v-model="logisticsModal.expressCompany" placeholder="请选择" style="width: 100%">
+                        <el-option label="顺丰速运" value="顺丰速运" />
+                        <el-option label="中通快递" value="中通快递" />
+                        <el-option label="圆通速递" value="圆通速递" />
+                        <el-option label="韵达快递" value="韵达快递" />
+                        <el-option label="京东物流" value="京东物流" />
+                    </el-select>
+                </el-form-item>
+            </el-form>
+            <template #footer>
+                <el-button @click="logisticsModal.visible = false">取消</el-button>
+                <el-button type="primary" @click="confirmAddLogistics">确认</el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 商品核销弹窗 -->
+        <el-dialog v-model="verifyModal.visible" title="商品核销" width="520px">
+            <div v-if="verifyModal.order">
+                <div style="margin-bottom: 10px; font-weight: 500">
+                    {{ verifyModal.order.goodsName }}（{{ verifyModal.order.skuName }}）
+                </div>
+                <el-form label-width="96px">
+                    <el-form-item label="核销数量">
+                        <el-input-number v-model="verifyModal.qty" :min="1" :max="Math.max(1, verifyModal.order.quantity - verifyModal.order.verifiedQty)" />
+                        <span style="margin-left: 8px; color: #909399; font-size: 12px">
+                            已核销 {{ verifyModal.order.verifiedQty }} / {{ verifyModal.order.quantity }}
+                        </span>
+                    </el-form-item>
+                </el-form>
+            </div>
+            <template #footer>
+                <el-button @click="verifyModal.visible = false">取消</el-button>
+                <el-button type="primary" @click="confirmVerify">确认核销</el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 退款 / 取消商品并退款弹窗 -->
+        <el-dialog v-model="refundModal.visible" :title="refundModal.mode === 'cancel_goods' ? '取消商品并退款' : '退款'" width="540px">
+            <el-alert
+                :title="refundModal.mode === 'cancel_goods' ? '选择当前的退款方式，将会返还跟团商品数量，返还的数量与您选择的取消数量一致' : '选择当前的退款方式，不会取消商品数量'"
+                type="info"
+                show-icon
+                :closable="false"
+                style="margin-bottom: 12px"
+            />
+            <el-form v-if="refundModal.order" label-width="110px">
+                <el-form-item label="全选">
+                    <el-checkbox v-model="refundModal.checked">
+                        {{ refundModal.order.goodsName }}（¥{{ refundModal.order.amount.toFixed(2) }} × {{ refundModal.order.quantity }}）
+                    </el-checkbox>
+                </el-form-item>
+                <el-form-item v-if="refundModal.mode === 'cancel_goods'" label="取消数量（件）">
+                    <el-input-number v-model="refundModal.cancelQty" :min="1" :max="refundModal.order.quantity" />
+                </el-form-item>
+                <el-form-item label="退款金额（元）">
+                    <el-input-number v-model="refundModal.amount" :min="0.01" :max="refundModal.order.amount" :precision="2" />
+                </el-form-item>
+                <el-form-item label="退款备注">
+                    <el-input v-model="refundModal.reason" type="textarea" :rows="2" placeholder="请输入退款原因等信息" />
+                </el-form-item>
+                <el-form-item label="合计">
+                    <strong style="color: #f56c6c">共退款¥{{ refundModal.checked ? refundModal.amount.toFixed(2) : '0.00' }}</strong>
+                </el-form-item>
+            </el-form>
+            <template #footer>
+                <el-button @click="refundModal.visible = false">取消</el-button>
+                <el-button type="primary" @click="confirmRefundModal">提交</el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 取消订单弹窗 -->
+        <el-dialog v-model="cancelModal.visible" title="取消订单" width="460px">
+            <el-form label-width="88px">
+                <el-form-item label="取消方式">
+                    <el-radio-group v-model="cancelModal.mode">
+                        <el-radio value="all">全部取消</el-radio>
+                        <el-radio value="single">单品取消</el-radio>
+                    </el-radio-group>
+                </el-form-item>
+                <el-form-item v-if="cancelModal.mode === 'single' && cancelModal.order" label="取消商品">
+                    <el-checkbox v-model="cancelModal.checked">{{ cancelModal.order.goodsName }} × {{ cancelModal.order.quantity }}</el-checkbox>
+                </el-form-item>
+            </el-form>
+            <template #footer>
+                <el-button @click="cancelModal.visible = false">取消</el-button>
+                <el-button type="primary" @click="confirmCancelOrder">确认取消</el-button>
             </template>
         </el-dialog>
     </div>
@@ -444,7 +559,8 @@ const shipDialog = reactive({
 const remarkDialog = reactive({
     visible: false,
     targetIds: [] as string[],
-    text: ''
+    text: '',
+    privateText: ''
 })
 
 function statusTagType(status: string) {
@@ -625,6 +741,125 @@ function showVirtualPhoneNotice() {
     ElMessageBox.alert('为保护消费者隐私，订单手机号默认展示为中间 4 位打码；需要联系收件人或打单时，可通过「批量申请虚拟号」获取 170 虚拟号。', '虚拟手机号说明', {
         confirmButtonText: '知道了'
     })
+}
+
+const revealedRecv = reactive<Record<string, boolean>>({})
+const logisticsModal = reactive({ visible: false, order: null as OrderRecord | null, expressNo: '', expressCompany: '' })
+const verifyModal = reactive({ visible: false, order: null as OrderRecord | null, qty: 1 })
+const refundModal = reactive({
+    visible: false,
+    mode: 'only' as 'only' | 'cancel_goods',
+    order: null as OrderRecord | null,
+    checked: true,
+    cancelQty: 1,
+    amount: 0,
+    reason: ''
+})
+const cancelModal = reactive({ visible: false, order: null as OrderRecord | null, mode: 'all' as 'all' | 'single', checked: true })
+
+function maskName(name: string) {
+    if (!name) return '--'
+    return name.slice(0, 1) + '*'.repeat(Math.max(1, name.length - 1))
+}
+
+function goOrderDetail(row: OrderRecord) {
+    router.push({ path: '/orders/order_detail', query: { parent_order_sn: row.orderNo } })
+}
+
+function openAddLogistics(row: OrderRecord) {
+    logisticsModal.order = row
+    logisticsModal.expressNo = row.expressNo || ''
+    logisticsModal.expressCompany = row.expressCompany || ''
+    logisticsModal.visible = true
+}
+
+async function confirmAddLogistics() {
+    if (!logisticsModal.order) return
+    if (!logisticsModal.expressNo.trim() || !logisticsModal.expressCompany) {
+        ElMessage.warning('请填写快递单号并选择快递公司')
+        return
+    }
+    const id = logisticsModal.order.id
+    await updateOrdersStore(all =>
+        all.map(o =>
+            o.id === id
+                ? { ...o, expressCompany: logisticsModal.expressCompany, expressNo: logisticsModal.expressNo.trim(), orderStatus: '已发货' }
+                : o
+        )
+    )
+    logisticsModal.visible = false
+    await loadData()
+    ElMessage.success('物流信息已添加')
+}
+
+function openVerifyModal(row: OrderRecord) {
+    verifyModal.order = row
+    verifyModal.qty = Math.max(1, row.quantity - row.verifiedQty)
+    verifyModal.visible = true
+}
+
+async function confirmVerify() {
+    if (!verifyModal.order) return
+    const id = verifyModal.order.id
+    const addQty = verifyModal.qty
+    await updateOrdersStore(all =>
+        all.map(o => {
+            if (o.id !== id) return o
+            const nextV = Math.min(o.quantity, o.verifiedQty + addQty)
+            return { ...o, verifiedQty: nextV, orderStatus: nextV >= o.quantity ? '已提货' : '部分提货' }
+        })
+    )
+    verifyModal.visible = false
+    await loadData()
+    ElMessage.success('商品核销成功')
+}
+
+function openRefundModal(row: OrderRecord, mode: 'only' | 'cancel_goods') {
+    refundModal.mode = mode
+    refundModal.order = row
+    refundModal.checked = true
+    refundModal.cancelQty = 1
+    refundModal.amount = row.amount
+    refundModal.reason = ''
+    refundModal.visible = true
+}
+
+async function confirmRefundModal() {
+    if (!refundModal.order) return
+    const id = refundModal.order.id
+    const amt = refundModal.amount
+    await updateOrdersStore(all =>
+        all.map(o => (o.id === id ? { ...o, refundAmount: amt, aftersaleStatus: '已退款' } : o))
+    )
+    refundModal.visible = false
+    await loadData()
+    ElMessage.success(refundModal.mode === 'cancel_goods' ? '已提交取消商品并退款' : '已提交仅退款')
+}
+
+async function copyOrderText(row: OrderRecord) {
+    const text = `订单号：${row.orderNo} | 活动：${row.activityTitle} | 商品：${row.goodsName} × ${row.quantity} | 收件人：${row.receiverName}`
+    try {
+        await navigator.clipboard.writeText(text)
+    } catch {
+        // ignore clipboard fallback
+    }
+    ElMessage.success('订单信息已复制')
+}
+
+function openCancelModal(row: OrderRecord) {
+    cancelModal.order = row
+    cancelModal.mode = 'all'
+    cancelModal.checked = true
+    cancelModal.visible = true
+}
+
+async function confirmCancelOrder() {
+    if (!cancelModal.order) return
+    const id = cancelModal.order.id
+    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, orderStatus: '已取消' } : o)))
+    cancelModal.visible = false
+    await loadData()
+    ElMessage.success('订单已取消')
 }
 
 onMounted(loadData)
