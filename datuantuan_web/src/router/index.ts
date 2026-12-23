@@ -17,6 +17,7 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
         component: loader ? loader : PlaceholderPage,
         meta: {
             title: item.title,
+            headerTitle: item.headerTitle,
             activeMenu: item.activeMenu || item.path,
             slug: item.slug,
             viewKey: item.viewKey
