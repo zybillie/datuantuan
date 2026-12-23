@@ -65,7 +65,7 @@
 
             <el-table :data="currentRows" border empty-text="暂无数据">
                 <el-table-column prop="supplierTitle" label="供货商/活动标题" min-width="150" />
-                <el-table-column prop="buyerInfo" label="跟团号/微信名/收件人信息" min-width="180" />
+                <el-table-column prop="buyerInfo" label="跟团号/微信名/收件人信息" min-width="210" class-name="nowrap-header" label-class-name="nowrap-header" />
                 <el-table-column prop="goodsInfo" label="商品信息" min-width="150" />
                 <el-table-column prop="orderAmount" label="订单金额" width="100" />
                 <el-table-column prop="logisticsInfo" label="物流信息" min-width="120" />
@@ -140,4 +140,5 @@ function handleReset() {
 .result-tabs :deep(.el-tabs__header) { margin-bottom: 12px; }
 .pager-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 14px; }
 .total-text { font-size: 13px; color: #606266; }
+:deep(.el-table th.nowrap-header .cell) { white-space: nowrap; }
 </style>
