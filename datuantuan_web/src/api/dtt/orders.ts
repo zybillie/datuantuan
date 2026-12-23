@@ -30,6 +30,8 @@ export interface OrderRecord {
     expressCompany?: string
     expressNo?: string
     remark: string
+    privateRemark?: string
+    activityNo?: string
     orderTime: string
     orderStatus: '待发货' | '已发货' | '待提货' | '部分提货' | '已提货' | '已完成' | '已取消'
     aftersaleStatus: '无售后' | '待退款' | '已退款'

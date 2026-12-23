@@ -266,7 +266,7 @@
                             </el-dropdown>
                             <el-button link type="primary" size="small" @click="copyOrderText(row)">复制订单</el-button>
                             <el-button link type="danger" size="small" @click="openCancelModal(row)">取消订单</el-button>
-                            <el-button link type="primary" size="small" @click="openSingleRemark(row)">备注</el-button>
+                            <el-button link type="primary" size="small" @click="openSingleRemark(row)">增加备注</el-button>
                             <el-button
                                 v-if="row.orderStatus === '待发货'"
                                 link
@@ -353,32 +353,34 @@
             </template>
         </el-dialog>
 
-        <!-- 商品核销弹窗（带表头与本次核销步进器） -->
+        <!-- 商品核销弹窗（原站 2 列：商品名称 ｜ 核销数量） -->
         <el-dialog v-model="verifyModal.visible" title="商品核销" width="600px">
-            <el-table v-if="verifyModal.order" :data="[verifyModal.order]" border>
-                <el-table-column label="商品信息" min-width="200">
+            <el-table v-if="verifyModal.order" :data="[verifyModal.order]" class="verify-table">
+                <el-table-column label="商品名称" min-width="300">
                     <template #default="{ row }">
-                        <div>{{ row.goodsName }}</div>
-                        <div class="cell-sub">{{ row.skuName }}</div>
+                        <span>{{ row.goodsName }}</span>
+                        <span class="verify-qty">+{{ row.quantity }}件</span>
+                        <span class="verify-sub">（已核销{{ row.verifiedQty }}件, 已取消{{ row.orderStatus === '已取消' ? row.quantity : 0 }}件）</span>
                     </template>
                 </el-table-column>
-                <el-table-column prop="quantity" label="总数" width="80" align="center" />
-                <el-table-column prop="verifiedQty" label="已核销" width="80" align="center" />
-                <el-table-column label="本次核销" width="150" align="center">
-                    <template #default="{ row }">
-                        <el-input-number
-                            v-model="verifyModal.qty"
-                            :min="1"
-                            :max="Math.max(1, row.quantity - row.verifiedQty)"
-                            size="small"
-                            style="width: 112px"
-                        />
+                <el-table-column label="核销数量" width="200">
+                    <template #default>
+                        <div class="verify-stepper">
+                            <span>本次核销：</span>
+                            <el-input-number
+                                v-model="verifyModal.qty"
+                                :min="1"
+                                :max="Math.max(1, (verifyModal.order?.quantity ?? 1) - (verifyModal.order?.verifiedQty ?? 0))"
+                                size="small"
+                                style="width: 100px"
+                            />
+                        </div>
                     </template>
                 </el-table-column>
             </el-table>
             <template #footer>
-                <el-button @click="verifyModal.visible = false">取消</el-button>
                 <el-button type="primary" @click="confirmVerify">确认核销</el-button>
+                <el-button @click="verifyModal.visible = false">取消</el-button>
             </template>
         </el-dialog>
 
@@ -477,6 +479,16 @@ const ACTIVITY_CODE_MAP: Record<string, string> = {
     'ACT-3001': '12月会员积分好礼兑换'
 }
 
+// /groups 卡片「订单」入口传入 activity_no=item.id（act_1 / act_2 …），映射到订单所属活动
+const GROUP_ACTIVITY_NO_MAP: Record<string, string> = {
+    act_1: '崇川新鲜草莓产地直发第12期',
+    act_2: '冬日暖心羊肉卷火锅专场'
+}
+
+function resolveActivityTitle(q: string): string | undefined {
+    return ACTIVITY_CODE_MAP[q] || GROUP_ACTIVITY_NO_MAP[q]
+}
+
 const quickTabs = ['全部', '待发货', '超过72小时未发货', '即将逾期发货', '已逾期发货']
 const quickTab = ref('全部')
 const subTab = ref('全部')
@@ -526,8 +538,9 @@ const siteOptions = computed(() => [...new Set(list.value.map(i => i.siteName).f
 function syncActivityNoFromRoute() {
     const q = String(route.query.activity_no || route.query.actNo || '').trim()
     activeActivityNo.value = q
-    if (q && ACTIVITY_CODE_MAP[q]) {
-        filters.activityTitle = ACTIVITY_CODE_MAP[q]
+    const mapped = q ? resolveActivityTitle(q) : undefined
+    if (mapped) {
+        filters.activityTitle = mapped
     }
     page.value = 1
 }
@@ -561,15 +574,12 @@ const filteredList = computed(() => {
     return list.value.filter(item => {
         if (activeActivityNo.value) {
             const q = activeActivityNo.value
-            const mappedTitle = ACTIVITY_CODE_MAP[q]
+            const mappedTitle = resolveActivityTitle(q)
             const actNoField = (item as OrderRecord & { activityNo?: string }).activityNo
             const matched =
                 actNoField === q ||
-                (mappedTitle && item.activityTitle === mappedTitle) ||
-                item.activityTitle === q ||
-                item.activityTitle.includes(q) ||
-                item.id === q ||
-                item.orderNo === q
+                (mappedTitle !== undefined && item.activityTitle === mappedTitle) ||
+                item.activityTitle === q
             if (!matched) return false
         }
 
@@ -1098,5 +1108,23 @@ onMounted(loadData)
 .total-text {
     font-size: 13px;
     color: #606266;
+}
+.verify-table :deep(th.el-table__cell) {
+    background: #f5f7fa;
+    color: #303133;
+    font-weight: 500;
+}
+.verify-qty {
+    margin-left: 10px;
+}
+.verify-sub {
+    margin-left: 6px;
+    color: #909399;
+}
+.verify-stepper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
 }
 </style>

@@ -203,6 +203,9 @@
                         <el-input v-model="remarkDialog.sellerRemark" type="textarea" :rows="3" placeholder="请输入" />
                         <el-button size="small" style="margin-top: 6px" @click="ElMessage.info('已选择备注图片上传')">上传图片</el-button>
                     </el-form-item>
+                    <el-form-item label="私密备注（仅本团长可见）">
+                        <el-input v-model="remarkDialog.privateRemark" type="textarea" :rows="3" placeholder="请输入" />
+                    </el-form-item>
                 </el-form>
                 <template #footer>
                     <el-button @click="remarkDialog.visible = false">取消</el-button>
@@ -294,7 +297,7 @@ const refundableAmount = computed(() => Math.max(0, order.value.amount - (order.
 
 const refundDialog = reactive({ visible: false, mode: 'only' as 'only' | 'cancel_goods', checked: true, cancelQty: 1, amount: 0, reason: '' })
 const recvDialog = reactive({ visible: false, name: '', phone: '', region: '', address: '', smartText: '' })
-const remarkDialog = reactive({ visible: false, sellerRemark: '' })
+const remarkDialog = reactive({ visible: false, sellerRemark: '', privateRemark: '' })
 const logisticsDialog = reactive({ visible: false, expressNo: '', expressCompany: '' })
 
 function nowTs() {
@@ -397,11 +400,12 @@ function saveRecv() {
 
 function openRemarkDialog() {
     remarkDialog.sellerRemark = order.value.remark || ''
+    remarkDialog.privateRemark = order.value.privateRemark || ''
     remarkDialog.visible = true
 }
 
 function saveRemark() {
-    order.value = { ...order.value, remark: remarkDialog.sellerRemark.trim() }
+    order.value = { ...order.value, remark: remarkDialog.sellerRemark.trim(), privateRemark: remarkDialog.privateRemark.trim() }
     opLogs.remark.unshift({
         operator: '团长',
         info: `更新团长备注：${order.value.remark || '无'}`,
