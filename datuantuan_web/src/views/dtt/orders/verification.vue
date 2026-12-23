@@ -4,7 +4,15 @@
         <div class="dtt-card">
             <el-form :model="filters" inline class="dtt-filter-bar">
                 <el-form-item label="活动名称">
-                    <el-input v-model="filters.activityTitle" placeholder="请输入搜索活动名称" clearable style="width: 190px" />
+                    <el-select
+                        v-model="filters.activityTitle"
+                        placeholder="请输入搜索活动名称"
+                        clearable
+                        filterable
+                        style="width: 210px"
+                    >
+                        <el-option v-for="act in activityOptions" :key="act" :label="act" :value="act" />
+                    </el-select>
                 </el-form-item>
                 <el-form-item label="物流类型">
                     <el-select v-model="filters.logisticsType" placeholder="全部物流方式" style="width: 140px">
@@ -50,7 +58,7 @@
                 </div>
             </div>
 
-            <el-table :data="visibleSkuStats" border stripe style="width: 100%">
+            <el-table :data="visibleSkuStats" border stripe style="width: 100%" empty-text="暂无数据">
                 <el-table-column prop="goodsName" label="商品名称" min-width="200" />
                 <el-table-column prop="skuName" label="规格名称" min-width="180" />
                 <el-table-column prop="totalQty" label="总数" width="110" />
@@ -107,6 +115,7 @@
                 border
                 stripe
                 style="width: 100%"
+                empty-text="暂无数据"
                 @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)"
             >
                 <el-table-column type="selection" width="46" :selectable="(row: OrderRecord) => row.verifiedQty < row.quantity" />
@@ -117,10 +126,16 @@
                         <div class="sub-text">{{ row.nickname }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="收件人信息" min-width="160">
+                <el-table-column label="收件人信息" min-width="195">
                     <template #default="{ row }">
-                        <div>{{ row.receiverName }} {{ row.receiverPhone }}</div>
-                        <div class="sub-text">{{ row.siteName }}</div>
+                        <div class="recv-row">
+                            <span>{{ revealedRecv[row.id] ? row.receiverName : maskName(row.receiverName) }}</span>
+                            <span>{{ revealedRecv[row.id] ? row.receiverPhone : maskPhone(row.virtualPhone || row.receiverPhone) }}</span>
+                            <el-button link type="primary" size="small" @click="revealedRecv[row.id] = !revealedRecv[row.id]">
+                                {{ revealedRecv[row.id] ? '隐藏' : '查看' }}
+                            </el-button>
+                        </div>
+                        <div class="sub-text">{{ row.siteName || row.address }}</div>
                     </template>
                 </el-table-column>
                 <el-table-column prop="remark" label="备注" min-width="110" show-overflow-tooltip>
@@ -138,10 +153,10 @@
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="商品信息" min-width="170">
+                <el-table-column label="商品信息" min-width="160">
                     <template #default="{ row }">
                         <div>{{ row.goodsName }}</div>
-                        <div class="sub-text">{{ row.skuName }}（已核 {{ row.verifiedQty }}/{{ row.quantity }}）</div>
+                        <div class="sub-text">{{ row.skuName }} × {{ row.quantity }}（已核 {{ row.verifiedQty }}）</div>
                     </template>
                 </el-table-column>
                 <el-table-column label="本次核销" width="120">
@@ -163,7 +178,7 @@
                         <div style="display: flex; flex-wrap: wrap; gap: 2px 8px;">
                             <el-button v-if="row.verifiedQty < row.quantity" link type="primary" size="small" @click="verifySingle(row, false)">核销</el-button>
                             <el-button v-if="row.verifiedQty < row.quantity" link type="success" size="small" @click="verifySingle(row, true)">核销并打印</el-button>
-                            <el-button link type="primary" size="small" @click="router.push({ path: '/orders/order_detail', query: { parent_order_sn: row.orderNo } })">查看详情</el-button>
+                            <el-button link type="primary" size="small" @click="openOrderDetail(row)">查看详情</el-button>
                             <el-button link type="primary" size="small" @click="openVerRefund(row)">退款</el-button>
                             <el-button link type="danger" size="small" @click="openVerCancel(row)">取消订单</el-button>
                             <el-button link type="primary" size="small" @click="openVerRemark(row)">增加备注</el-button>
@@ -173,29 +188,17 @@
                 </el-table-column>
             </el-table>
 
-            <div class="dtt-pagination">
+            <div class="dtt-pagination pager-row">
+                <span class="total-text">共有 {{ tabOrders.length }} 条</span>
                 <el-pagination
                     v-model:current-page="page"
                     v-model:page-size="pageSize"
                     :total="tabOrders.length"
-                    :page-sizes="[10, 20, 50]"
-                    layout="total, sizes, prev, pager, next"
+                    :page-sizes="[10, 20, 40]"
+                    layout="sizes, prev, pager, next"
                 />
             </div>
         </div>
-
-        <!-- 核销记录抽屉 -->
-        <el-drawer v-model="logDrawerVisible" title="商品核销记录" size="580px">
-            <el-table :data="logs" border stripe>
-                <el-table-column prop="verifyTime" label="核销时间" width="155" />
-                <el-table-column prop="orderNo" label="订单号" width="145" />
-                <el-table-column label="商品/规格" min-width="160">
-                    <template #default="{ row }">{{ row.goodsName }}（{{ row.skuName }}）</template>
-                </el-table-column>
-                <el-table-column prop="verifyQty" label="数量" width="60" />
-                <el-table-column prop="way" label="方式" width="90" />
-            </el-table>
-        </el-drawer>
 
         <!-- 履约信誉提升指南抽屉 -->
         <el-drawer v-model="guideDrawerVisible" title="履约信誉提升指南" size="460px">
@@ -221,17 +224,32 @@
             </div>
         </el-dialog>
 
-        <!-- 退款弹窗 -->
-        <el-dialog v-model="verRefund.visible" title="退款" width="500px">
+        <!-- 仅退款弹窗 -->
+        <el-dialog v-model="verRefund.visible" title="仅退款" width="580px">
             <el-alert title="选择当前的退款方式，不会取消商品数量" type="info" show-icon :closable="false" style="margin-bottom: 12px" />
-            <el-form v-if="verRefund.order" label-width="100px">
-                <el-form-item label="退款金额（元）">
-                    <el-input-number v-model="verRefund.amount" :min="0.01" :max="verRefund.order.amount" :precision="2" />
-                </el-form-item>
-                <el-form-item label="退款备注">
-                    <el-input v-model="verRefund.reason" type="textarea" :rows="2" placeholder="请输入退款原因等信息" />
-                </el-form-item>
-            </el-form>
+            <template v-if="verRefund.order">
+                <div class="refund-summary-bar">
+                    <span>可退¥{{ verRefundMax.toFixed(2) }}，可取消{{ verRefund.order.quantity }}件</span>
+                    <span>商品总额：¥{{ verRefund.order.amount.toFixed(2) }}</span>
+                    <span>实收：¥{{ verRefund.order.amount.toFixed(2) }}</span>
+                </div>
+                <el-form label-width="124px" class="nowrap-label-form">
+                    <el-form-item label="全选">
+                        <el-checkbox v-model="verRefund.checked">
+                            {{ verRefund.order.goodsName }}（{{ verRefund.order.skuName }}，¥{{ verRefund.order.amount.toFixed(2) }} × {{ verRefund.order.quantity }}）
+                        </el-checkbox>
+                    </el-form-item>
+                    <el-form-item label="退款金额（元）">
+                        <el-input-number v-model="verRefund.amount" :min="0.01" :max="Math.max(0.01, verRefundMax)" :precision="2" />
+                    </el-form-item>
+                    <el-form-item label="退款备注">
+                        <el-input v-model="verRefund.reason" type="textarea" :rows="2" placeholder="请输入退款原因等信息" />
+                    </el-form-item>
+                    <el-form-item label="合计">
+                        <strong style="color: #f56c6c">共退款¥{{ verRefund.checked ? verRefund.amount.toFixed(2) : '0.00' }}</strong>
+                    </el-form-item>
+                </el-form>
+            </template>
             <template #footer>
                 <el-button @click="verRefund.visible = false">取消</el-button>
                 <el-button type="primary" @click="submitVerRefund">提交</el-button>
@@ -283,20 +301,20 @@ import {
 
 const router = useRouter()
 const loading = ref(false)
-const guideDrawerVisible = ref(false)
-const rowLogModal = reactive({ visible: false, items: [] as VerificationLog[] })
-const verRefund = reactive({ visible: false, order: null as OrderRecord | null, amount: 0, reason: '' })
-const verCancel = reactive({ visible: false, order: null as OrderRecord | null, mode: 'all' as 'all' | 'single' })
-const verRemark = reactive({ visible: false, order: null as OrderRecord | null, text: '', privateText: '' })
 const orders = ref<OrderRecord[]>([])
 const logs = ref<VerificationLog[]>([])
 const selectedRows = ref<OrderRecord[]>([])
 const verifyInputs = reactive<Record<string, number>>({})
-const pickupTab = ref('待提货')
+const revealedRecv = reactive<Record<string, boolean>>({})
 const skuExpanded = ref(false)
-const logDrawerVisible = ref(false)
+const guideDrawerVisible = ref(false)
+const rowLogModal = reactive({ visible: false, items: [] as VerificationLog[] })
+const verRefund = reactive({ visible: false, order: null as OrderRecord | null, checked: true, amount: 0, reason: '' })
+const verCancel = reactive({ visible: false, order: null as OrderRecord | null, mode: 'all' as 'all' | 'single' })
+const verRemark = reactive({ visible: false, order: null as OrderRecord | null, text: '', privateText: '' })
+const pickupTab = ref('待提货')
 const page = ref(1)
-const pageSize = ref(10)
+const pageSize = ref(20)
 
 const filters = reactive({
     activityTitle: '',
@@ -305,20 +323,41 @@ const filters = reactive({
     dateRange: [] as string[]
 })
 
-const goodsOptions = computed(() => [...new Set(orders.value.map(i => i.goodsName).filter(Boolean))])
+const activityOptions = computed(() => [...new Set(orders.value.map(o => o.activityTitle).filter(Boolean))])
+const goodsOptions = computed(() => [...new Set(orders.value.map(o => o.goodsName).filter(Boolean))])
+
+const verRefundMax = computed(() => {
+    if (!verRefund.order) return 0
+    return Math.max(0, verRefund.order.amount - (verRefund.order.refundAmount || 0))
+})
+
+function maskName(name: string) {
+    if (!name) return '--'
+    return name.slice(0, 1) + '*'.repeat(Math.max(1, name.length - 1))
+}
+
+function maskPhone(phone: string) {
+    if (!phone) return '--'
+    if (phone.includes('*')) return phone
+    return phone.length >= 7 ? phone.slice(0, 3) + '****' + phone.slice(-4) : phone
+}
+
+function openOrderDetail(row: OrderRecord) {
+    const href = router.resolve({ path: '/orders/order_detail', query: { parent_order_sn: row.orderNo } }).href
+    window.open(href, '_blank')
+}
 
 const baseFilteredOrders = computed(() => {
     return orders.value.filter(o => {
-        if (o.orderStatus === '已取消') return false
-        if (filters.activityTitle && !o.activityTitle.includes(filters.activityTitle)) return false
+        if (filters.activityTitle && o.activityTitle !== filters.activityTitle) return false
         if (filters.logisticsType && filters.logisticsType !== '全部物流方式') {
-            const matchMap: Record<string, string[]> = {
-                快递发货: ['快递物流', '快递发货'],
-                顾客自提: ['团长自提', '顾客自提'],
-                同城配送: ['同城配送'],
-                其他: ['到店核销', '其他']
+            const logMap: Record<string, string[]> = {
+                '快递发货': ['快递物流', '快递发货'],
+                '顾客自提': ['团长自提', '顾客自提'],
+                '同城配送': ['同城配送'],
+                '其他': ['到店核销', '其他']
             }
-            const allowed = matchMap[filters.logisticsType] || [filters.logisticsType]
+            const allowed = logMap[filters.logisticsType] || [filters.logisticsType]
             if (!allowed.includes(o.logisticsType)) return false
         }
         if (filters.goodsName && o.goodsName !== filters.goodsName) return false
@@ -410,6 +449,16 @@ async function doVerify(targets: { row: OrderRecord; qty: number }[], way: Verif
 
 async function verifySingle(row: OrderRecord, withPrint: boolean) {
     const qty = Math.min(row.quantity - row.verifiedQty, Math.max(1, verifyInputs[row.id] || 1))
+    const actionLabel = withPrint ? '核销并打印' : '核销'
+    try {
+        await ElMessageBox.confirm(
+            `确认对订单 ${row.orderNo}（${row.goodsName} × ${qty}）执行「${actionLabel}」吗？`,
+            actionLabel,
+            { type: 'warning', confirmButtonText: '确定', cancelButtonText: '取消' }
+        )
+    } catch {
+        return
+    }
     await doVerify([{ row, qty }], withPrint ? '核销并打印' : '后台核销')
     ElMessage.success(withPrint ? `已核销 ${qty} 件并发送小票打印任务` : `已核销 ${qty} 件`)
 }
@@ -432,7 +481,15 @@ async function handleBatchVerify(withPrint: boolean) {
 async function handleVerifyAll() {
     const pending = baseFilteredOrders.value.filter(r => r.verifiedQty < r.quantity)
     if (!pending.length) return
-    await ElMessageBox.confirm(`确认将当前筛选下的 ${pending.length} 笔未核销订单全部核销吗？`, '全部核销', { type: 'warning' })
+    try {
+        await ElMessageBox.confirm(
+            `确认将当前筛选下的 ${pending.length} 笔未核销订单全部核销吗？`,
+            '全部核销',
+            { type: 'warning', confirmButtonText: '确定', cancelButtonText: '取消' }
+        )
+    } catch {
+        return
+    }
     await doVerify(
         pending.map(row => ({ row, qty: row.quantity - row.verifiedQty })),
         '批量核销'
@@ -442,15 +499,7 @@ async function handleVerifyAll() {
 
 function showConfirmWayDialog() {
     guideDrawerVisible.value = true
-    return
-
-    ElMessageBox.alert(
-        '支持 3 种确认收货方式：1）团员出示核销码由团长扫码核销；2）团员在小程序订单详情主动点击确认收货；3）团长在 PC 后台商品核销页勾选批量核销。',
-        '确认收货方式说明',
-        { confirmButtonText: '知道了' }
-    )
 }
-
 
 function openVerRecordModal(row: OrderRecord) {
     rowLogModal.items = logs.value.filter(l => l.orderNo === row.orderNo)
@@ -459,13 +508,18 @@ function openVerRecordModal(row: OrderRecord) {
 
 function openVerRefund(row: OrderRecord) {
     verRefund.order = row
-    verRefund.amount = row.amount
+    verRefund.checked = true
+    verRefund.amount = Math.max(0.01, row.amount - (row.refundAmount || 0))
     verRefund.reason = ''
     verRefund.visible = true
 }
 
 async function submitVerRefund() {
     if (!verRefund.order) return
+    if (!verRefund.checked) {
+        ElMessage.warning('请先勾选需要退款的商品')
+        return
+    }
     const id = verRefund.order.id
     await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, refundAmount: verRefund.amount, aftersaleStatus: '已退款' } : o)))
     verRefund.visible = false
@@ -519,9 +573,41 @@ onMounted(loadData)
     text-align: center;
     margin-top: 8px;
 }
+.recv-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
 .sub-text {
     font-size: 12px;
     color: #909399;
     margin-top: 2px;
+}
+.refund-summary-bar {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #fafafa;
+    border: 1px solid #ebeef5;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #303133;
+}
+.nowrap-label-form :deep(.el-form-item__label) {
+    white-space: nowrap;
+}
+.pager-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+.total-text {
+    font-size: 13px;
+    color: #606266;
 }
 </style>

@@ -1,8 +1,8 @@
 <template>
     <div class="dtt-page">
-        <!-- 顶部公告提示（严格对齐 ktt-spec） -->
+        <!-- 顶部公告提示（团购保留蓝条+黄条，店铺/积分仅保留黄色虚拟号通知） -->
         <div class="dtt-card order-notice-stack">
-            <el-alert v-if="channel !== 'mall'" type="info" :closable="false" show-icon>
+            <el-alert v-if="channel === 'group'" type="info" :closable="false" show-icon>
                 <template #title>
                     <span>「包裹中心」功能升级！追踪发货物流，处理异常运单更便捷！</span>
                     <el-button link type="primary" @click="router.push('/orders/package_center')">前往查看</el-button>
@@ -23,23 +23,34 @@
                 <el-radio-group v-model="quickTab" size="small" @change="handleSearch">
                     <el-radio-button v-for="tab in quickTabs" :key="tab" :value="tab" :label="tab" />
                 </el-radio-group>
+                <el-tag v-if="activeActivityNo" closable type="primary" size="small" @close="clearActivityNo">
+                    活动筛选：{{ activeActivityNo }}
+                </el-tag>
             </div>
 
             <el-form :model="filters" inline class="dtt-filter-bar order-filter-form">
-                <el-form-item v-if="channel !== 'mall'" label="活动类型">
+                <el-form-item v-if="channel === 'group'" label="活动类型">
                     <el-select v-model="filters.activitySource" placeholder="全部" style="width: 120px">
                         <el-option v-for="opt in activitySourceOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
-                <el-form-item v-if="channel !== 'mall'" label="供货团长">
+                <el-form-item v-if="channel === 'group'" label="供货团长">
                     <el-select v-model="filters.supplyOwner" placeholder="请选择供货团长" clearable style="width: 150px">
                         <el-option v-for="o in supplyOwnerOptions" :key="o" :label="o" :value="o" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="活动名称">
-                    <el-input v-model="filters.activityTitle" placeholder="请输入搜索活动名称" clearable style="width: 180px" />
+                    <el-select
+                        v-model="filters.activityTitle"
+                        placeholder="请输入搜索活动名称"
+                        clearable
+                        filterable
+                        style="width: 210px"
+                    >
+                        <el-option v-for="act in activityOptions" :key="act" :label="act" :value="act" />
+                    </el-select>
                 </el-form-item>
-                <el-form-item v-if="channel !== 'mall'" label="订单类型">
+                <el-form-item v-if="channel === 'group'" label="订单类型">
                     <el-select v-model="filters.orderType" placeholder="请选择订单类型" clearable style="width: 140px">
                         <el-option label="普通团购" value="普通团购" />
                         <el-option label="帮卖团购" value="帮卖团购" />
@@ -62,13 +73,35 @@
                         <el-option v-for="opt in logisticsTypeOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
+                <el-form-item label="自定义跟团号">
+                    <div class="range-input-group">
+                        <el-input v-model="filters.followNoMin" placeholder="起始跟团号" clearable style="width: 105px" />
+                        <span class="range-sep">-</span>
+                        <el-input v-model="filters.followNoMax" placeholder="结束跟团号" clearable style="width: 105px" />
+                    </div>
+                </el-form-item>
+                <el-form-item label="搜索">
+                    <div class="search-input-group">
+                        <el-input
+                            v-model="filters.keyword"
+                            placeholder="跟团号/手机号/微信名/姓名/商品"
+                            clearable
+                            style="width: 220px"
+                            @keyup.enter="handleSearch"
+                        />
+                        <el-button type="primary" plain @click="handleSearch">搜索</el-button>
+                    </div>
+                </el-form-item>
                 <el-form-item label="订单编号">
-                    <el-input v-model="filters.orderNo" placeholder="请输入订单编号/跟团号" clearable style="width: 170px" />
+                    <el-input v-model="filters.orderNo" placeholder="请输入订单编号" clearable style="width: 170px" />
                 </el-form-item>
                 <el-form-item label="商品">
-                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 160px">
-                        <el-option v-for="g in goodsOptions" :key="g" :label="g" :value="g" />
-                    </el-select>
+                    <div class="inline-with-link">
+                        <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 160px">
+                            <el-option v-for="g in goodsOptions" :key="g" :label="g" :value="g" />
+                        </el-select>
+                        <el-button link type="primary" @click="openGoodsDetailHint">详情</el-button>
+                    </div>
                 </el-form-item>
                 <el-form-item label="自提点">
                     <el-select
@@ -88,11 +121,6 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="下单时间">
-                    <el-select v-model="filters.timeRangePreset" placeholder="近3个月内" style="width: 150px">
-                        <el-option v-for="opt in timeRangePresetOptions" :key="opt" :label="opt" :value="opt" />
-                    </el-select>
-                </el-form-item>
-                <el-form-item v-if="filters.timeRangePreset === '自定义选择时间'" label="选择日期">
                     <el-date-picker
                         v-model="filters.dateRange"
                         type="daterange"
@@ -100,7 +128,7 @@
                         start-placeholder="开始时间"
                         end-placeholder="结束时间"
                         value-format="YYYY-MM-DD"
-                        style="width: 240px"
+                        style="width: 245px"
                     />
                 </el-form-item>
                 <el-form-item label="售后状态">
@@ -133,8 +161,12 @@
             </div>
 
             <div class="dtt-toolbar">
-                <div class="dtt-toolbar-left" style="flex-wrap: wrap; gap: 6px; display: flex;">
-                    <el-button size="small" @click="router.push('/data/funds_home')">查看收入详情</el-button>
+                <div v-if="channel === 'integral'" class="dtt-toolbar-left" style="flex-wrap: wrap; gap: 6px; display: flex;">
+                    <el-button size="small" @click="handleExport">批量导出订单</el-button>
+                    <el-button size="small" @click="handleApplyVirtualPhone">批量申请虚拟号</el-button>
+                </div>
+                <div v-else class="dtt-toolbar-left" style="flex-wrap: wrap; gap: 6px; display: flex;">
+                    <el-button v-if="channel === 'group'" size="small" @click="goIncomeDetail">查看收入详情</el-button>
                     <el-button size="small" @click="openReportDialog">查看已经生成订单报表</el-button>
                     <el-button size="small" @click="handleBatchAction('打印电子面单')">打印电子面单</el-button>
                     <el-button size="small" @click="handleBatchAction('发送通知')">发送通知</el-button>
@@ -156,6 +188,7 @@
                 :data="pagedList"
                 border
                 stripe
+                empty-text="暂无数据"
                 style="width: 100%"
                 @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)"
             >
@@ -233,42 +266,32 @@
                             </el-dropdown>
                             <el-button link type="primary" size="small" @click="copyOrderText(row)">复制订单</el-button>
                             <el-button link type="danger" size="small" @click="openCancelModal(row)">取消订单</el-button>
-                            <el-button link type="primary" size="small" @click="openSingleRemark(row)">增加备注</el-button>
+                            <el-button link type="primary" size="small" @click="openSingleRemark(row)">备注</el-button>
+                            <el-button
+                                v-if="row.orderStatus === '待发货'"
+                                link
+                                type="success"
+                                size="small"
+                                @click="openSingleShip(row)"
+                            >
+                                发货
+                            </el-button>
                         </div>
                     </template>
                 </el-table-column>
             </el-table>
 
-            <div class="dtt-pagination">
+            <div class="dtt-pagination pager-row">
+                <span class="total-text">共有 {{ filteredList.length }} 条</span>
                 <el-pagination
                     v-model:current-page="page"
                     v-model:page-size="pageSize"
                     :total="filteredList.length"
-                    :page-sizes="[10, 20, 50]"
-                    layout="total, sizes, prev, pager, next"
+                    :page-sizes="[10, 20, 40]"
+                    layout="sizes, prev, pager, next"
                 />
             </div>
         </div>
-
-        <!-- 订单详情抽屉 -->
-        <el-drawer v-model="detailVisible" title="订单详情" size="500px">
-            <el-descriptions v-if="currentOrder" :column="1" border>
-                <el-descriptions-item label="订单编号">{{ currentOrder.orderNo }}</el-descriptions-item>
-                <el-descriptions-item :label="channel === 'mall' ? '店铺名称' : '活动标题'">
-                    {{ channel === 'mall' ? currentOrder.shopName : currentOrder.activityTitle }}
-                </el-descriptions-item>
-                <el-descriptions-item label="所属团长">{{ currentOrder.ownerName }}（供货：{{ currentOrder.supplyOwner }}）</el-descriptions-item>
-                <el-descriptions-item label="跟团号/昵称">{{ currentOrder.followNo }} / {{ currentOrder.nickname }}</el-descriptions-item>
-                <el-descriptions-item label="收件人">{{ currentOrder.receiverName }} {{ currentOrder.receiverPhone }}</el-descriptions-item>
-                <el-descriptions-item label="虚拟号">{{ currentOrder.virtualPhone || '未申请' }}（{{ currentOrder.virtualPhoneStatus }}）</el-descriptions-item>
-                <el-descriptions-item label="自提点/地址">{{ currentOrder.siteName }} / {{ currentOrder.address }}</el-descriptions-item>
-                <el-descriptions-item label="商品信息">{{ currentOrder.goodsName }}（{{ currentOrder.skuName }}）× {{ currentOrder.quantity }}</el-descriptions-item>
-                <el-descriptions-item label="订单金额">￥{{ currentOrder.amount.toFixed(2) }}</el-descriptions-item>
-                <el-descriptions-item label="物流方式">{{ currentOrder.logisticsType }} {{ currentOrder.expressCompany || '' }} {{ currentOrder.expressNo || '' }}</el-descriptions-item>
-                <el-descriptions-item label="订单状态">{{ currentOrder.orderStatus }} / {{ currentOrder.aftersaleStatus }}</el-descriptions-item>
-                <el-descriptions-item label="备注">{{ currentOrder.remark || '--' }}</el-descriptions-item>
-            </el-descriptions>
-        </el-drawer>
 
         <!-- 发货弹窗 -->
         <el-dialog v-model="shipDialog.visible" :title="shipDialog.title" width="440px">
@@ -291,7 +314,7 @@
             </template>
         </el-dialog>
 
-        <!-- 修改备注弹窗（团长备注+私密备注双框） -->
+        <!-- 修改备注弹窗 -->
         <el-dialog v-model="remarkDialog.visible" title="修改备注" width="500px">
             <el-form label-position="top">
                 <el-form-item label="团长备注（团员可见）">
@@ -330,29 +353,37 @@
             </template>
         </el-dialog>
 
-        <!-- 商品核销弹窗 -->
-        <el-dialog v-model="verifyModal.visible" title="商品核销" width="520px">
-            <div v-if="verifyModal.order">
-                <div style="margin-bottom: 10px; font-weight: 500">
-                    {{ verifyModal.order.goodsName }}（{{ verifyModal.order.skuName }}）
-                </div>
-                <el-form label-width="96px">
-                    <el-form-item label="核销数量">
-                        <el-input-number v-model="verifyModal.qty" :min="1" :max="Math.max(1, verifyModal.order.quantity - verifyModal.order.verifiedQty)" />
-                        <span style="margin-left: 8px; color: #909399; font-size: 12px">
-                            已核销 {{ verifyModal.order.verifiedQty }} / {{ verifyModal.order.quantity }}
-                        </span>
-                    </el-form-item>
-                </el-form>
-            </div>
+        <!-- 商品核销弹窗（带表头与本次核销步进器） -->
+        <el-dialog v-model="verifyModal.visible" title="商品核销" width="600px">
+            <el-table v-if="verifyModal.order" :data="[verifyModal.order]" border>
+                <el-table-column label="商品信息" min-width="200">
+                    <template #default="{ row }">
+                        <div>{{ row.goodsName }}</div>
+                        <div class="cell-sub">{{ row.skuName }}</div>
+                    </template>
+                </el-table-column>
+                <el-table-column prop="quantity" label="总数" width="80" align="center" />
+                <el-table-column prop="verifiedQty" label="已核销" width="80" align="center" />
+                <el-table-column label="本次核销" width="150" align="center">
+                    <template #default="{ row }">
+                        <el-input-number
+                            v-model="verifyModal.qty"
+                            :min="1"
+                            :max="Math.max(1, row.quantity - row.verifiedQty)"
+                            size="small"
+                            style="width: 112px"
+                        />
+                    </template>
+                </el-table-column>
+            </el-table>
             <template #footer>
                 <el-button @click="verifyModal.visible = false">取消</el-button>
                 <el-button type="primary" @click="confirmVerify">确认核销</el-button>
             </template>
         </el-dialog>
 
-        <!-- 退款 / 取消商品并退款弹窗 -->
-        <el-dialog v-model="refundModal.visible" :title="refundModal.mode === 'cancel_goods' ? '取消商品并退款' : '退款'" width="540px">
+        <!-- 仅退款 / 取消商品并退款弹窗 -->
+        <el-dialog v-model="refundModal.visible" :title="refundModal.mode === 'cancel_goods' ? '取消商品并退款' : '仅退款'" width="600px">
             <el-alert
                 :title="refundModal.mode === 'cancel_goods' ? '选择当前的退款方式，将会返还跟团商品数量，返还的数量与您选择的取消数量一致' : '选择当前的退款方式，不会取消商品数量'"
                 type="info"
@@ -360,25 +391,32 @@
                 :closable="false"
                 style="margin-bottom: 12px"
             />
-            <el-form v-if="refundModal.order" label-width="110px">
-                <el-form-item label="全选">
-                    <el-checkbox v-model="refundModal.checked">
-                        {{ refundModal.order.goodsName }}（¥{{ refundModal.order.amount.toFixed(2) }} × {{ refundModal.order.quantity }}）
-                    </el-checkbox>
-                </el-form-item>
-                <el-form-item v-if="refundModal.mode === 'cancel_goods'" label="取消数量（件）">
-                    <el-input-number v-model="refundModal.cancelQty" :min="1" :max="refundModal.order.quantity" />
-                </el-form-item>
-                <el-form-item label="退款金额（元）">
-                    <el-input-number v-model="refundModal.amount" :min="0.01" :max="refundModal.order.amount" :precision="2" />
-                </el-form-item>
-                <el-form-item label="退款备注">
-                    <el-input v-model="refundModal.reason" type="textarea" :rows="2" placeholder="请输入退款原因等信息" />
-                </el-form-item>
-                <el-form-item label="合计">
-                    <strong style="color: #f56c6c">共退款¥{{ refundModal.checked ? refundModal.amount.toFixed(2) : '0.00' }}</strong>
-                </el-form-item>
-            </el-form>
+            <template v-if="refundModal.order">
+                <div class="refund-summary-bar">
+                    <span>可退¥{{ refundModalMax.toFixed(2) }}，可取消{{ refundModal.order.quantity }}件</span>
+                    <span>商品总额：¥{{ refundModal.order.amount.toFixed(2) }}</span>
+                    <span>实收：¥{{ refundModal.order.amount.toFixed(2) }}</span>
+                </div>
+                <el-form label-width="124px" class="nowrap-label-form">
+                    <el-form-item label="全选">
+                        <el-checkbox v-model="refundModal.checked">
+                            {{ refundModal.order.goodsName }}（{{ refundModal.order.skuName }}，¥{{ refundModal.order.amount.toFixed(2) }} × {{ refundModal.order.quantity }}）
+                        </el-checkbox>
+                    </el-form-item>
+                    <el-form-item v-if="refundModal.mode === 'cancel_goods'" label="取消数量（件）">
+                        <el-input-number v-model="refundModal.cancelQty" :min="1" :max="Math.max(1, refundModal.order.quantity)" />
+                    </el-form-item>
+                    <el-form-item label="退款金额（元）">
+                        <el-input-number v-model="refundModal.amount" :min="0.01" :max="Math.max(0.01, refundModalMax)" :precision="2" />
+                    </el-form-item>
+                    <el-form-item label="退款备注">
+                        <el-input v-model="refundModal.reason" type="textarea" :rows="2" placeholder="请输入退款原因等信息" />
+                    </el-form-item>
+                    <el-form-item label="合计">
+                        <strong style="color: #f56c6c">共退款¥{{ refundModal.checked ? refundModal.amount.toFixed(2) : '0.00' }}</strong>
+                    </el-form-item>
+                </el-form>
+            </template>
             <template #footer>
                 <el-button @click="refundModal.visible = false">取消</el-button>
                 <el-button type="primary" @click="confirmRefundModal">提交</el-button>
@@ -407,8 +445,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
     fetchOrders,
@@ -422,12 +460,22 @@ const props = defineProps<{
     channel: Exclude<OrderChannel, 'local_life'>
 }>()
 
+const route = useRoute()
 const router = useRouter()
 const loading = ref(false)
 const list = ref<OrderRecord[]>([])
 const selectedRows = ref<OrderRecord[]>([])
 const page = ref(1)
-const pageSize = ref(10)
+const pageSize = ref(20)
+const activeActivityNo = ref('')
+
+const ACTIVITY_CODE_MAP: Record<string, string> = {
+    'ACT-1001': '崇川新鲜草莓产地直发第12期',
+    'ACT-1002': '冬日暖心羊肉卷火锅专场',
+    'ACT-1003': '年货坚果礼盒提前囤',
+    'ACT-2001': '大团团自营生鲜店',
+    'ACT-3001': '12月会员积分好礼兑换'
+}
 
 const quickTabs = ['全部', '待发货', '超过72小时未发货', '即将逾期发货', '已逾期发货']
 const quickTab = ref('全部')
@@ -447,7 +495,6 @@ const orderStatusOptions = [
 const shipUrgencyOptions = ['全部', '超过72小时未发货', '已过承诺发货时间', '12小时内需要发货']
 const logisticsTypeOptions = ['全部', '无需物流', '快递发货', '顾客自提', '同城配送']
 const virtualPhoneStatusOptions = ['全部', '生效中', '已失效']
-const timeRangePresetOptions = ['全部', '本日', '昨日', '本周', '近两周内', '近1个月内', '近3个月内', '自定义选择时间']
 const aftersaleStatusOptions = ['全部', '已拒绝退款', '退款待处理', '待团长收货', '待团员处理', '已退款', '售后已撤销']
 
 const filters = reactive({
@@ -458,21 +505,74 @@ const filters = reactive({
     orderStatus: '全部',
     shipUrgency: '全部',
     logisticsType: '全部',
+    followNoMin: '',
+    followNoMax: '',
+    keyword: '',
     orderNo: '',
     goodsName: '',
     siteNames: [] as string[],
     virtualPhoneStatus: '全部',
-    timeRangePreset: '近3个月内',
     dateRange: [] as string[],
     aftersaleStatus: '全部'
 })
 
+const activityOptions = computed(() => [
+    ...new Set(list.value.map(i => (props.channel === 'mall' ? i.shopName : i.activityTitle)).filter(Boolean))
+])
 const supplyOwnerOptions = computed(() => [...new Set(list.value.map(i => i.supplyOwner).filter(Boolean))])
 const goodsOptions = computed(() => [...new Set(list.value.map(i => i.goodsName).filter(Boolean))])
 const siteOptions = computed(() => [...new Set(list.value.map(i => i.siteName).filter(Boolean))])
 
+function syncActivityNoFromRoute() {
+    const q = String(route.query.activity_no || route.query.actNo || '').trim()
+    activeActivityNo.value = q
+    if (q && ACTIVITY_CODE_MAP[q]) {
+        filters.activityTitle = ACTIVITY_CODE_MAP[q]
+    }
+    page.value = 1
+}
+
+watch(
+    () => [route.query.activity_no, route.query.actNo],
+    () => {
+        syncActivityNoFromRoute()
+    },
+    { immediate: true }
+)
+
+function clearActivityNo() {
+    activeActivityNo.value = ''
+    filters.activityTitle = ''
+    if (route.query.activity_no || route.query.actNo) {
+        const nextQuery = { ...route.query }
+        delete nextQuery.activity_no
+        delete nextQuery.actNo
+        router.replace({ query: nextQuery })
+    }
+    page.value = 1
+}
+
+function parseFollowNum(val: string): number | null {
+    const m = String(val || '').match(/\d+/)
+    return m ? Number(m[0]) : null
+}
+
 const filteredList = computed(() => {
     return list.value.filter(item => {
+        if (activeActivityNo.value) {
+            const q = activeActivityNo.value
+            const mappedTitle = ACTIVITY_CODE_MAP[q]
+            const actNoField = (item as OrderRecord & { activityNo?: string }).activityNo
+            const matched =
+                actNoField === q ||
+                (mappedTitle && item.activityTitle === mappedTitle) ||
+                item.activityTitle === q ||
+                item.activityTitle.includes(q) ||
+                item.id === q ||
+                item.orderNo === q
+            if (!matched) return false
+        }
+
         if (quickTab.value === '待发货' && item.orderStatus !== '待发货') return false
         if (['超过72小时未发货', '即将逾期发货', '已逾期发货'].includes(quickTab.value) && item.shipUrgency !== quickTab.value) return false
         if (subTab.value === '待退款' && item.aftersaleStatus !== '待退款') return false
@@ -480,11 +580,17 @@ const filteredList = computed(() => {
         if (subTab.value === '已取消' && item.orderStatus !== '已取消') return false
         if (subTab.value === '备注' && !item.remark) return false
 
-        if (filters.activitySource === '我发布的' && item.orderType === '帮卖团购') return false
-        if (filters.activitySource === '我帮卖的' && item.orderType !== '帮卖团购') return false
-        if (filters.supplyOwner && item.supplyOwner !== filters.supplyOwner) return false
-        if (filters.activityTitle && !item.activityTitle.includes(filters.activityTitle) && !item.shopName.includes(filters.activityTitle)) return false
-        if (filters.orderType && item.orderType !== filters.orderType) return false
+        if (props.channel === 'group') {
+            if (filters.activitySource === '我发布的' && item.orderType === '帮卖团购') return false
+            if (filters.activitySource === '我帮卖的' && item.orderType !== '帮卖团购') return false
+            if (filters.supplyOwner && item.supplyOwner !== filters.supplyOwner) return false
+            if (filters.orderType && item.orderType !== filters.orderType) return false
+        }
+
+        if (filters.activityTitle) {
+            const title = props.channel === 'mall' ? item.shopName : item.activityTitle
+            if (!title.includes(filters.activityTitle)) return false
+        }
         if (filters.orderStatus && filters.orderStatus !== '全部') {
             const statusMap: Record<string, string[]> = {
                 '已支付，待发货': ['待发货', '已支付，待发货'],
@@ -513,7 +619,30 @@ const filteredList = computed(() => {
             const allowed = logMap[filters.logisticsType] || [filters.logisticsType]
             if (!allowed.includes(item.logisticsType)) return false
         }
-        if (filters.orderNo && !item.orderNo.includes(filters.orderNo) && !item.followNo.includes(filters.orderNo)) return false
+        if (filters.followNoMin.trim() || filters.followNoMax.trim()) {
+            const num = parseFollowNum(item.followNo)
+            const minV = parseFollowNum(filters.followNoMin)
+            const maxV = parseFollowNum(filters.followNoMax)
+            if (num === null) return false
+            if (minV !== null && num < minV) return false
+            if (maxV !== null && num > maxV) return false
+        }
+        if (filters.keyword.trim()) {
+            const kw = filters.keyword.trim().toLowerCase()
+            const hay = [
+                item.followNo,
+                item.receiverPhone,
+                item.virtualPhone,
+                item.nickname,
+                item.receiverName,
+                item.goodsName,
+                item.orderNo
+            ]
+                .join(' ')
+                .toLowerCase()
+            if (!hay.includes(kw)) return false
+        }
+        if (filters.orderNo && !item.orderNo.includes(filters.orderNo.trim()) && !item.followNo.includes(filters.orderNo.trim())) return false
         if (filters.goodsName && item.goodsName !== filters.goodsName) return false
         if (filters.siteNames.length > 0 && !filters.siteNames.includes(item.siteName)) return false
         if (filters.virtualPhoneStatus && filters.virtualPhoneStatus !== '全部') {
@@ -528,7 +657,7 @@ const filteredList = computed(() => {
             const allowed = asMap[filters.aftersaleStatus] || [filters.aftersaleStatus]
             if (!allowed.includes(item.aftersaleStatus)) return false
         }
-        if (filters.timeRangePreset === '自定义选择时间' && filters.dateRange && filters.dateRange.length === 2) {
+        if (filters.dateRange && filters.dateRange.length === 2) {
             const d = item.orderTime.slice(0, 10)
             if (d < filters.dateRange[0] || d > filters.dateRange[1]) return false
         }
@@ -544,9 +673,6 @@ const pagedList = computed(() => {
 const validOrderCount = computed(() => filteredList.value.filter(i => i.orderStatus !== '已取消').length)
 const totalAmount = computed(() => filteredList.value.filter(i => i.orderStatus !== '已取消').reduce((s, i) => s + i.amount, 0))
 const totalRefund = computed(() => filteredList.value.reduce((s, i) => s + i.refundAmount, 0))
-
-const detailVisible = ref(false)
-const currentOrder = ref<OrderRecord | null>(null)
 
 const shipDialog = reactive({
     visible: false,
@@ -587,6 +713,7 @@ function handleSearch() {
 function handleReset() {
     quickTab.value = '全部'
     subTab.value = '全部'
+    activeActivityNo.value = ''
     filters.activitySource = '全部'
     filters.supplyOwner = ''
     filters.activityTitle = ''
@@ -594,21 +721,26 @@ function handleReset() {
     filters.orderStatus = '全部'
     filters.shipUrgency = '全部'
     filters.logisticsType = '全部'
+    filters.followNoMin = ''
+    filters.followNoMax = ''
+    filters.keyword = ''
     filters.orderNo = ''
     filters.goodsName = ''
     filters.siteNames = []
     filters.virtualPhoneStatus = '全部'
-    filters.timeRangePreset = '近3个月内'
-    filters.aftersaleStatus = '全部' 
-    filters.virtualPhoneStatus = ''
     filters.dateRange = []
-    filters.aftersaleStatus = ''
+    filters.aftersaleStatus = '全部'
     page.value = 1
 }
 
-function openDetail(row: OrderRecord) {
-    currentOrder.value = row
-    detailVisible.value = true
+function goIncomeDetail() {
+    const actNo = activeActivityNo.value || filters.activityTitle || 'ACT-1001'
+    router.push({ path: '/data/group_data/analysis/funds', query: { actNo } })
+}
+
+function openGoodsDetailHint() {
+    const target = filters.goodsName || '全部商品'
+    ElMessage.info(`当前筛选商品：${target}`)
 }
 
 function openSingleShip(row: OrderRecord) {
@@ -734,13 +866,13 @@ function handleBatchAction(actionName: string) {
 function openReportDialog() {
     ElMessageBox.alert('最近导出记录：暂无待下载的历史报表，点击「批量导出订单」可即时生成 CSV 报表。', '已生成订单报表', {
         confirmButtonText: '知道了'
-    })
+    }).catch(() => {})
 }
 
 function showVirtualPhoneNotice() {
     ElMessageBox.alert('为保护消费者隐私，订单手机号默认展示为中间 4 位打码；需要联系收件人或打单时，可通过「批量申请虚拟号」获取 170 虚拟号。', '虚拟手机号说明', {
         confirmButtonText: '知道了'
-    })
+    }).catch(() => {})
 }
 
 const revealedRecv = reactive<Record<string, boolean>>({})
@@ -757,13 +889,19 @@ const refundModal = reactive({
 })
 const cancelModal = reactive({ visible: false, order: null as OrderRecord | null, mode: 'all' as 'all' | 'single', checked: true })
 
+const refundModalMax = computed(() => {
+    if (!refundModal.order) return 0
+    return Math.max(0, refundModal.order.amount - (refundModal.order.refundAmount || 0))
+})
+
 function maskName(name: string) {
     if (!name) return '--'
     return name.slice(0, 1) + '*'.repeat(Math.max(1, name.length - 1))
 }
 
 function goOrderDetail(row: OrderRecord) {
-    router.push({ path: '/orders/order_detail', query: { parent_order_sn: row.orderNo } })
+    const href = router.resolve({ path: '/orders/order_detail', query: { parent_order_sn: row.orderNo } }).href
+    window.open(href, '_blank')
 }
 
 function openAddLogistics(row: OrderRecord) {
@@ -819,13 +957,17 @@ function openRefundModal(row: OrderRecord, mode: 'only' | 'cancel_goods') {
     refundModal.order = row
     refundModal.checked = true
     refundModal.cancelQty = 1
-    refundModal.amount = row.amount
+    refundModal.amount = Math.max(0.01, row.amount - (row.refundAmount || 0))
     refundModal.reason = ''
     refundModal.visible = true
 }
 
 async function confirmRefundModal() {
     if (!refundModal.order) return
+    if (!refundModal.checked) {
+        ElMessage.warning('请先勾选需要退款的商品')
+        return
+    }
     const id = refundModal.order.id
     const amt = refundModal.amount
     await updateOrdersStore(all =>
@@ -887,6 +1029,16 @@ onMounted(loadData)
     margin-bottom: 10px;
     margin-right: 12px;
 }
+.range-input-group,
+.search-input-group,
+.inline-with-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.range-sep {
+    color: #909399;
+}
 .order-sub-tabs :deep(.el-tabs__header) {
     margin-bottom: 12px;
 }
@@ -920,5 +1072,31 @@ onMounted(loadData)
 .price-text {
     font-weight: 600;
     color: #e02e24;
+}
+.refund-summary-bar {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #fafafa;
+    border: 1px solid #ebeef5;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #303133;
+}
+.nowrap-label-form :deep(.el-form-item__label) {
+    white-space: nowrap;
+}
+.pager-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+.total-text {
+    font-size: 13px;
+    color: #606266;
 }
 </style>
