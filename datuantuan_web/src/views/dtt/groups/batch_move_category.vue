@@ -1,8 +1,8 @@
 <template>
   <div class="batch-move-page">
-    <!-- 顶部面包屑：团购活动 > 批量移动分类 -->
+    <!-- 顶部面包屑：团购分类 > 批量移动分类 -->
     <div class="breadcrumb-bar">
-      <el-button link class="crumb-back" @click="router.push('/groups')">团购活动</el-button>
+      <el-button link class="crumb-back" @click="router.push('/groups')">团购分类</el-button>
       <span class="sep">&gt;</span>
       <span class="current">批量移动分类</span>
     </div>

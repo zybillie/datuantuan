@@ -176,8 +176,8 @@
 
           <div v-if="!showRecycle" class="card-actions">
             <el-popover
-              placement="top"
-              :width="176"
+              placement="top-start"
+              :width="164"
               trigger="click"
               :teleported="true"
               :offset="8"
@@ -860,8 +860,8 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   gap: 6px;
 }
 .mini-qr-img {
-  width: 144px;
-  height: 144px;
+  width: 132px;
+  height: 132px;
   display: block;
   border-radius: 6px;
 }
