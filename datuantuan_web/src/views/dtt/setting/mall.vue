@@ -1,86 +1,265 @@
 <template>
     <div class="dtt-page">
         <div class="dtt-card">
-            <h3 class="page-title">店铺设置</h3>
-            <div class="mall-tip">建议把长期售卖的商品加入店铺页，方便团员浏览下单</div>
+            <div class="mall-head">
+                <span class="setting-section-title">店铺设置</span>
+                <span class="muted-tip">建议把长期售卖的商品加入店铺页，方便团员浏览下单</span>
+            </div>
 
-            <el-form :model="form" label-width="150px" style="max-width: 680px; margin-top: 18px">
-                <el-form-item label="开启我的店铺">
-                    <el-switch v-model="form.enabled" />
-                </el-form-item>
+            <div class="mall-switch-row">
+                <span class="row-label">团长主页-个人信息底部</span>
+                <el-switch v-model="showShopEntry" />
+            </div>
 
-                <el-form-item label="团长主页展示入口">
-                    <el-checkbox v-model="form.showInProfileBottom">团长主页-个人信息底部</el-checkbox>
-                </el-form-item>
+            <div class="mall-preview-row">
+                <div class="preview-card" :class="{ active: styleMode === 'entry' }" @click="styleMode = 'entry'">
+                    <div class="preview-check">
+                        <el-checkbox :model-value="styleMode === 'entry'" @change="styleMode = 'entry'" />
+                    </div>
+                    <div class="phone-box">
+                        <div class="phone-header">
+                            <div class="p-avatar">团</div>
+                            <div class="p-info">
+                                <div class="p-name">我是大团团团长</div>
+                                <div class="p-sub">上海站</div>
+                            </div>
+                            <span class="p-sub-btn">+订阅</span>
+                        </div>
+                        <div class="p-badges">
+                            <span>会员权益 最高享9.6折</span>
+                            <span>积分商城 跟团赢积分</span>
+                        </div>
+                        <div class="p-shop-bar">
+                            <span>进店</span>
+                            <span>&gt;</span>
+                        </div>
+                        <div class="p-review">团员晒单 “版型确实很棒，两款都入了换...”</div>
+                    </div>
+                </div>
 
-                <el-form-item label="店铺名称">
-                    <el-input v-model="form.mallName" maxlength="24" show-word-limit placeholder="请输入店铺名称" style="width: 340px" />
-                </el-form-item>
+                <div class="preview-card" :class="{ active: styleMode === 'goods' }" @click="styleMode = 'goods'">
+                    <div class="preview-check">
+                        <el-checkbox :model-value="styleMode === 'goods'" @change="styleMode = 'goods'" />
+                    </div>
+                    <div class="phone-box">
+                        <div class="phone-header">
+                            <div class="p-avatar">团</div>
+                            <div class="p-info">
+                                <div class="p-name">我是大团团团长</div>
+                                <div class="p-sub">上海站</div>
+                            </div>
+                            <span class="p-sub-btn">+订阅</span>
+                        </div>
+                        <div class="p-badges">
+                            <span>会员权益 最高享9.6折</span>
+                            <span>积分商城 跟团赢积分</span>
+                        </div>
+                        <div class="p-review">团员晒单 “我的商品就是超级好好无2...”</div>
+                        <div class="p-goods-box">
+                            <div class="p-goods-head">
+                                <span>店铺好物</span>
+                                <span class="muted">进店 &gt;</span>
+                            </div>
+                            <div class="p-goods-grid">
+                                <div v-for="g in sampleGoods" :key="g.name" class="p-goods-item">
+                                    <div class="p-goods-thumb">{{ g.name.slice(0, 2) }}</div>
+                                    <div class="p-goods-name">{{ g.name }}</div>
+                                    <div class="p-goods-price">{{ g.price }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                <el-form-item label="店铺公告">
-                    <el-input v-model="form.notice" type="textarea" :rows="3" maxlength="120" show-word-limit style="width: 420px" />
-                </el-form-item>
-
-                <el-form-item label="商品默认排序">
-                    <el-radio-group v-model="form.sortMode">
-                        <el-radio label="manual">按手动排序</el-radio>
-                        <el-radio label="sales">按销量优先</el-radio>
-                        <el-radio label="newest">按最新上架</el-radio>
-                    </el-radio-group>
-                </el-form-item>
-
-                <el-form-item>
-                    <el-button type="primary" @click="save">保存设置</el-button>
-                    <el-button @click="cancel">取消</el-button>
-                </el-form-item>
-            </el-form>
+        <div class="bottom-right-bar">
+            <el-button type="primary" @click="ElMessage.success('店铺设置已保存')">保存设置</el-button>
+            <el-button @click="ElMessage.info('已取消修改')">取消</el-button>
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { dttRequest } from '@/api/dtt/request'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 
-const STORAGE_KEY = 'setting_mall'
-const defaultData = {
-    enabled: true,
-    showInProfileBottom: true,
-    mallName: '鲜果邻里严选常售店',
-    notice: '本店为常年热销复购好物专区，支持自提点自提与次日达配送。',
-    sortMode: 'manual'
-}
+const showShopEntry = ref(true)
+const styleMode = ref<'entry' | 'goods'>('entry')
 
-const form = reactive(loadMockData(STORAGE_KEY, defaultData))
-
-async function save() {
-    await dttRequest({ url: '/setting/mall/save', method: 'post', data: { ...form } }, () => {
-        saveMockData(STORAGE_KEY, JSON.parse(JSON.stringify(form)))
-        return true
-    })
-    ElMessage.success('店铺设置已保存')
-}
-
-function cancel() {
-    Object.assign(form, loadMockData(STORAGE_KEY, defaultData))
-    ElMessage.info('已取消修改')
-}
+const sampleGoods = [
+    { name: '进口香蕉好...', price: '¥19.9' },
+    { name: '佳沛新西兰...', price: '¥199.9' },
+    { name: '广西百香果...', price: '¥9.9' },
+    { name: '应季香梨甜...', price: '¥9.9' }
+]
 </script>
 
 <style scoped lang="scss">
-.page-title {
-    margin: 0 0 8px;
-    font-size: 16px;
+.mall-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.setting-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2329;
+}
+.muted-tip {
+    font-size: 12px;
+    color: #909399;
+}
+.mall-switch-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.row-label {
+    font-size: 13px;
+    color: #303133;
+}
+.mall-preview-row {
+    display: flex;
+    gap: 18px;
+}
+.preview-card {
+    width: 310px;
+    border: 1px solid #e4e7ed;
+    border-radius: 4px;
+    padding: 12px;
+    cursor: pointer;
+    &.active {
+        border-color: var(--el-color-primary);
+    }
+}
+.preview-check {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+.phone-box {
+    background: #f5f6f8;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.phone-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.p-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: #e4e7ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: 600;
 }
-.mall-tip {
+.p-info {
+    flex: 1;
+}
+.p-name {
     font-size: 13px;
-    color: #606266;
-    background: #fff7f6;
-    border: 1px solid #fadbd8;
+    font-weight: 600;
+    color: #1f2329;
+}
+.p-sub {
+    font-size: 11px;
+    color: #909399;
+}
+.p-sub-btn {
+    padding: 3px 10px;
+    border-radius: 3px;
+    background: var(--el-color-primary);
+    color: #fff;
+    font-size: 11px;
+}
+.p-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    span {
+        background: #f3eadb;
+        color: #7c5c2b;
+        padding: 6px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+    }
+}
+.p-shop-bar {
+    background: #fff;
+    padding: 10px 12px;
     border-radius: 6px;
-    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 500;
+}
+.p-review {
+    background: #fff;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #606266;
+}
+.p-goods-box {
+    background: #fff;
+    padding: 10px;
+    border-radius: 6px;
+}
+.p-goods-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    .muted {
+        font-weight: 400;
+        color: #909399;
+    }
+}
+.p-goods-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+.p-goods-thumb {
+    height: 44px;
+    border-radius: 4px;
+    background: #f5f7fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #606266;
+}
+.p-goods-name {
+    font-size: 10px;
+    color: #606266;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.p-goods-price {
+    font-size: 11px;
+    color: #f56c6c;
+    font-weight: 600;
+}
+.bottom-right-bar {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
 }
 </style>

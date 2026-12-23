@@ -1,82 +1,99 @@
 <template>
     <div class="dtt-page">
         <div class="dtt-card">
-            <el-table :data="pagedTasks" border stripe empty-text="暂无数据">
-                <el-table-column prop="createTime" label="操作时间" width="180" />
-                <el-table-column prop="id" label="任务编号" min-width="190" />
-                <el-table-column label="退款金额" width="140">
-                    <template #default="{ row }">¥{{ row.totalAmount.toFixed(2) }}</template>
+            <div class="task-breadcrumb">
+                <el-button link @click="router.push('/orders/batch_refund')">批量退款</el-button>
+                <span class="sep">&gt;</span>
+                <span class="current">批量退款记录</span>
+            </div>
+
+            <el-table :data="tasks" border style="width: 100%" empty-text="暂无数据">
+                <el-table-column prop="operatedAt" label="操作时间" width="180" />
+                <el-table-column prop="taskNo" label="任务编号" min-width="180" />
+                <el-table-column prop="refundAmount" label="退款金额" width="150" />
+                <el-table-column width="160">
+                    <template #header>
+                        <span class="th-with-tip">
+                            退款数量
+                            <el-tooltip content="该批量退款任务包含的订单/商品数量" placement="top">
+                                <span class="help-mark">?</span>
+                            </el-tooltip>
+                        </span>
+                    </template>
+                    <template #default="{ row }">{{ row.refundCount }}</template>
                 </el-table-column>
-                <el-table-column prop="count" label="退款数量" width="120" />
-                <el-table-column prop="operator" label="操作人" width="130" />
-                <el-table-column label="操作" width="120">
+                <el-table-column prop="operator" label="操作人" width="150" />
+                <el-table-column label="操作" width="120" align="center">
                     <template #default="{ row }">
-                        <el-button link type="primary" size="small" @click="openDetail(row)">查看详情</el-button>
+                        <el-button link type="primary" @click="ElMessage.info('查看任务：' + row.taskNo)">查看</el-button>
                     </template>
                 </el-table-column>
             </el-table>
 
-            <div class="pager-row">
-                <span class="total-text">共有 {{ tasks.length }} 条</span>
-                <el-pagination
-                    v-model:current-page="page"
-                    v-model:page-size="pageSize"
-                    :page-sizes="[10, 20, 40]"
-                    layout="sizes, prev, pager, next"
-                    :total="tasks.length"
-                />
+            <div class="ktt-pagination-bar">
+                <span class="ktt-page-text">共有 {{ tasks.length }} 条</span>
+                <span class="ktt-page-text">每页</span>
+                <el-select v-model="pageSize" size="small" style="width: 68px">
+                    <el-option v-for="s in [10, 20, 50, 100]" :key="s" :label="String(s)" :value="s" />
+                </el-select>
+                <span class="ktt-page-text">条</span>
             </div>
         </div>
-
-        <el-dialog v-model="detailVisible" title="批量退款任务详情" width="460px">
-            <el-descriptions v-if="currentTask" :column="1" border>
-                <el-descriptions-item label="任务编号">{{ currentTask.id }}</el-descriptions-item>
-                <el-descriptions-item label="操作时间">{{ currentTask.createTime }}</el-descriptions-item>
-                <el-descriptions-item label="退款数量">{{ currentTask.count }} 单</el-descriptions-item>
-                <el-descriptions-item label="退款金额">¥{{ currentTask.totalAmount.toFixed(2) }}</el-descriptions-item>
-                <el-descriptions-item label="执行状态">
-                    <el-tag :type="currentTask.status === '已完成' ? 'success' : 'warning'" size="small">{{ currentTask.status }}</el-tag>
-                </el-descriptions-item>
-                <el-descriptions-item label="操作人">{{ currentTask.operator }}</el-descriptions-item>
-                <el-descriptions-item label="退款原因">{{ currentTask.reason || '--' }}</el-descriptions-item>
-            </el-descriptions>
-            <template #footer>
-                <el-button type="primary" @click="detailVisible = false">关闭</el-button>
-            </template>
-        </el-dialog>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { fetchBatchRefundTasks, type BatchRefundTask } from '@/api/dtt/orders'
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 
-const tasks = ref<BatchRefundTask[]>([])
-const page = ref(1)
+const router = useRouter()
 const pageSize = ref(20)
-const detailVisible = ref(false)
-const currentTask = ref<BatchRefundTask | null>(null)
-
-const pagedTasks = computed(() => {
-    const start = (page.value - 1) * pageSize.value
-    return tasks.value.slice(start, start + pageSize.value)
-})
-
-function openDetail(row: BatchRefundTask) {
-    currentTask.value = row
-    detailVisible.value = true
-}
-
-onMounted(async () => {
-    const res = await fetchBatchRefundTasks()
-    tasks.value = res.data || []
-})
+const tasks = ref<Array<{ operatedAt: string; taskNo: string; refundAmount: string; refundCount: number; operator: string }>>([])
 </script>
 
-<style scoped>
-.dtt-page { padding: 16px; padding-right: 66px; } /* 1440/1920 下为右侧悬浮「智能助手/通知」栏预留空间，避免遮挡最右侧按钮与操作列 */
-.dtt-card { background: #fff; border-radius: 6px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-.breadcrumb-row { display: flex; align-items: center; margin-bottom: 14px; }
-.pager-row { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 16px; }
-.total-text { font-size: 13px; color: #606266; }
+<style scoped lang="scss">
+.task-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #606266;
+    .sep {
+        color: #c0c4cc;
+    }
+    .current {
+        color: #303133;
+        font-weight: 500;
+    }
+}
+.th-with-tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.help-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #c0c4cc;
+    color: #909399;
+    font-size: 11px;
+    line-height: 1;
+}
+.ktt-pagination-bar {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.ktt-page-text {
+    font-size: 13px;
+    color: #606266;
+}
 </style>

@@ -189,7 +189,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { DTT_SIDEBAR_MENUS } from '@/config/menu'
@@ -227,7 +227,18 @@ const notices = [
 ]
 
 const activePath = computed(() => String(route.meta?.activeMenu || route.path))
-const pageTitle = computed(() => String(route.meta?.title || '团购活动'))
+const headerTitleOverride = ref<string | null>(null)
+watch(
+    () => route.fullPath,
+    () => {
+        headerTitleOverride.value = null
+    }
+)
+provide('setDttHeaderTitle', (title: string | null) => {
+    headerTitleOverride.value = title
+})
+
+const pageTitle = computed(() => headerTitleOverride.value || String(route.meta?.headerTitle || route.meta?.title || '团购活动'))
 const headerBreadcrumbs = computed(() => {
     const list = route.meta?.breadcrumbs as Array<{ label: string; to?: string }> | undefined
     return Array.isArray(list) ? list : []

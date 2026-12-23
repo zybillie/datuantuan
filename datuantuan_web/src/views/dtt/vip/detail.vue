@@ -1,96 +1,103 @@
 <template>
     <div class="dtt-page">
-        <div class="dtt-card">
-            <div class="dtt-toolbar">
-                <div class="dtt-toolbar-left">
-                    <h3 class="page-title">会员管理</h3>
-                    <span class="summary-text">当前共有 {{ vipMemberTotal }} 位会员，{{ nonVipCount }} 位非会员</span>
+        <template v-if="!adjustMode">
+            <div class="dtt-card">
+                <div class="vip-header-bar">
+                    <span class="vip-summary">当前共有{{ vipMemberTotal }}位会员，{{ nonVipCount }}位非会员</span>
+                    <div class="vip-actions">
+                        <el-button type="primary" @click="adjustMode = true">调整会员</el-button>
+                        <el-button @click="openRules">修改规则</el-button>
+                    </div>
                 </div>
-                <div class="dtt-toolbar-right">
-                    <el-button @click="adjustVisible = true">调整会员</el-button>
-                    <el-button type="primary" @click="openRules">修改规则</el-button>
+
+                <el-table :data="levels" border style="width: 100%">
+                    <el-table-column prop="level" label="会员等级" width="180" />
+                    <el-table-column prop="growthRange" label="成长值" min-width="200" />
+                    <el-table-column prop="benefit" label="等级权益" min-width="200" />
+                    <el-table-column prop="count" label="人数" width="140" />
+                    <el-table-column label="操作" width="140">
+                        <template #default="{ row }">
+                            <el-button link type="primary" @click="openLevelDetail(row)">查看详情</el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </div>
+        </template>
+
+        <template v-else>
+            <div class="dtt-card">
+                <div class="adjust-top-row">
+                    <span class="adjust-title">当前共有{{ adjustMembers.length }}位成员</span>
+                    <el-tooltip content="手工调整会员等级后立即生效，按所选VIP等级享受对应折扣权益" placement="left">
+                        <span class="adjust-help">会员等级是如何调整的 <span class="help-mark">?</span></span>
+                    </el-tooltip>
+                </div>
+
+                <div class="adjust-filter-row">
+                    <el-select v-model="adjustFilterLevel" placeholder="筛选VIP等级" clearable style="width: 190px">
+                        <el-option v-for="lv in levels" :key="lv.level" :label="lv.level" :value="lv.level" />
+                    </el-select>
+                    <el-input v-model="adjustKeyword" placeholder="搜索微信昵称/备注" clearable style="width: 240px">
+                        <template #append>
+                            <el-button @click="ElMessage.info('已筛选')">查询</el-button>
+                        </template>
+                    </el-input>
+                </div>
+
+                <el-table
+                    :data="adjustMembers"
+                    border
+                    style="width: 100%"
+                    empty-text="暂无数据"
+                    @selection-change="rows => (selectedAdjustCount = rows.length)"
+                >
+                    <el-table-column type="selection" width="44" />
+                    <el-table-column prop="nickname" label="成员" min-width="240" />
+                </el-table>
+
+                <div class="ktt-pagination-bar">
+                    <span class="ktt-page-text">共有 {{ adjustMembers.length }} 条</span>
                 </div>
             </div>
 
-            <el-table :data="levels" border stripe style="width: 100%">
-                <el-table-column prop="level" label="会员等级" width="160">
-                    <template #default="{ row }">
-                        <el-tag :type="row.level === '非VIP' ? 'info' : 'danger'" effect="light">{{ row.level }}</el-tag>
-                    </template>
-                </el-table-column>
-                <el-table-column prop="growthRange" label="成长值" min-width="180" />
-                <el-table-column prop="benefit" label="等级权益" min-width="180" />
-                <el-table-column prop="count" label="人数" width="120" align="center" />
-                <el-table-column label="操作" width="140" align="center">
-                    <template #default="{ row }">
-                        <el-button link type="primary" @click="openLevelDetail(row)">查看详情</el-button>
-                    </template>
-                </el-table-column>
-            </el-table>
-        </div>
+            <div class="adjust-bottom-bar sticky-bottom-bar">
+                <span>已选{{ selectedAdjustCount }}人，调整至</span>
+                <el-select v-model="targetVip" style="width: 160px">
+                    <el-option label="VIP1(9.8折)" value="VIP1(9.8折)" />
+                    <el-option label="VIP2(9.5折)" value="VIP2(9.5折)" />
+                    <el-option label="VIP3(9.2折)" value="VIP3(9.2折)" />
+                    <el-option label="非VIP" value="非VIP" />
+                </el-select>
+                <el-button type="primary" @click="confirmAdjust">确认调整</el-button>
+                <el-button @click="adjustMode = false">退出调整</el-button>
+            </div>
+        </template>
 
-        <!-- 调整会员 -->
-        <el-dialog v-model="adjustVisible" title="调整会员" width="440px">
-            <el-form :model="adjustForm" label-width="92px">
-                <el-form-item label="团员昵称">
-                    <el-input v-model="adjustForm.nickname" placeholder="请输入团员微信昵称" />
-                </el-form-item>
-                <el-form-item label="目标等级">
-                    <el-select v-model="adjustForm.level" style="width: 100%">
-                        <el-option v-for="lv in levels" :key="lv.level" :label="lv.level" :value="lv.level" />
-                    </el-select>
-                </el-form-item>
-                <el-form-item label="调整备注">
-                    <el-input v-model="adjustForm.reason" placeholder="例如：核心社群老客手工升级" />
-                </el-form-item>
-            </el-form>
-            <template #footer>
-                <el-button @click="adjustVisible = false">取消</el-button>
-                <el-button type="primary" @click="submitAdjust">确认调整</el-button>
-            </template>
-        </el-dialog>
-
-        <!-- 修改规则 -->
-        <el-dialog v-model="rulesVisible" title="修改会员等级规则" width="560px">
+        <el-dialog v-model="rulesVisible" title="修改规则" width="540px">
             <el-table :data="ruleDraft" border>
                 <el-table-column prop="level" label="会员等级" width="100" />
-                <el-table-column label="成长值门槛">
+                <el-table-column label="成长值">
                     <template #default="{ row }">
                         <el-input v-model="row.growthRange" :disabled="row.level === '非VIP'" />
                     </template>
                 </el-table-column>
                 <el-table-column label="等级权益">
                     <template #default="{ row }">
-                        <el-input v-model="row.benefit" />
+                        <el-input v-model="row.benefit" :disabled="row.level === '非VIP'" />
                     </template>
                 </el-table-column>
             </el-table>
             <template #footer>
                 <el-button @click="rulesVisible = false">取消</el-button>
-                <el-button type="primary" @click="saveRules">保存规则</el-button>
+                <el-button type="primary" @click="saveRules">保存</el-button>
             </template>
-        </el-dialog>
-
-        <!-- 查看详情 -->
-        <el-dialog v-model="detailVisible" :title="`${selectedLevel?.level || ''} 会员详情`" width="520px">
-            <el-descriptions :column="2" border style="margin-bottom: 14px">
-                <el-descriptions-item label="成长值">{{ selectedLevel?.growthRange }}</el-descriptions-item>
-                <el-descriptions-item label="等级权益">{{ selectedLevel?.benefit }}</el-descriptions-item>
-            </el-descriptions>
-            <el-table :data="selectedLevelMembers" border empty-text="该等级下暂无会员">
-                <el-table-column prop="nickname" label="团员昵称" />
-                <el-table-column prop="reason" label="来源/备注" />
-                <el-table-column prop="updatedAt" label="更新时间" width="160" />
-            </el-table>
         </el-dialog>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { dttRequest } from '@/api/dtt/request'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 
 interface VipLevel {
     level: string
@@ -99,100 +106,132 @@ interface VipLevel {
     count: number
 }
 
-interface VipMemberRecord {
-    id: number
-    nickname: string
-    level: string
-    reason: string
-    updatedAt: string
-}
+const levels = ref<VipLevel[]>([
+    { level: 'VIP1', growthRange: '100 ~ 500', benefit: '9.8折', count: 0 },
+    { level: 'VIP2', growthRange: '500 ~ 1500', benefit: '9.5折', count: 0 },
+    { level: 'VIP3', growthRange: '1500以上', benefit: '9.2折', count: 0 },
+    { level: '非VIP', growthRange: '无', benefit: '不享折扣', count: 0 }
+])
 
-const LEVELS_KEY = 'vip_levels'
-const RECORDS_KEY = 'vip_member_records'
-
-const levels = ref<VipLevel[]>(
-    loadMockData<VipLevel[]>(LEVELS_KEY, [
-        { level: 'VIP1', growthRange: '100 ~ 500', benefit: '9.8折', count: 0 },
-        { level: 'VIP2', growthRange: '500 ~ 1500', benefit: '9.5折', count: 0 },
-        { level: 'VIP3', growthRange: '1500以上', benefit: '9.2折', count: 0 },
-        { level: '非VIP', growthRange: '无', benefit: '不享折扣', count: 0 }
-    ])
-)
-
-const records = ref<VipMemberRecord[]>(loadMockData<VipMemberRecord[]>(RECORDS_KEY, []))
-
-const vipMemberTotal = computed(() =>
-    levels.value.filter(l => l.level !== '非VIP').reduce((sum, item) => sum + item.count, 0)
-)
-const nonVipCount = computed(() => levels.value.find(l => l.level === '非VIP')?.count || 0)
-
-const adjustVisible = ref(false)
-const adjustForm = reactive({ nickname: '', level: 'VIP1', reason: '' })
-
-async function submitAdjust() {
-    if (!adjustForm.nickname.trim()) {
-        ElMessage.warning('请输入团员昵称')
-        return
-    }
-    const target = levels.value.find(l => l.level === adjustForm.level)
-    if (target) target.count += 1
-    records.value.unshift({
-        id: Date.now(),
-        nickname: adjustForm.nickname.trim(),
-        level: adjustForm.level,
-        reason: adjustForm.reason.trim() || '手动调整会员等级',
-        updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
-    })
-    await dttRequest({ url: '/vip/adjust', method: 'post', data: { ...adjustForm } }, () => {
-        saveMockData(LEVELS_KEY, levels.value)
-        saveMockData(RECORDS_KEY, records.value)
-        return true
-    })
-    adjustForm.nickname = ''
-    adjustForm.reason = ''
-    adjustVisible.value = false
-    ElMessage.success('会员等级已调整')
-}
+const adjustMode = ref(false)
+const adjustFilterLevel = ref('')
+const adjustKeyword = ref('')
+const adjustMembers = ref<Array<{ nickname: string }>>([])
+const selectedAdjustCount = ref(0)
+const targetVip = ref('VIP1(9.8折)')
 
 const rulesVisible = ref(false)
 const ruleDraft = ref<VipLevel[]>([])
 
+const vipMemberTotal = computed(() => levels.value.filter(l => l.level !== '非VIP').reduce((s, l) => s + l.count, 0))
+const nonVipCount = computed(() => levels.value.find(l => l.level === '非VIP')?.count || 0)
+
 function openRules() {
-    ruleDraft.value = levels.value.map(item => ({ ...item }))
+    ruleDraft.value = levels.value.map(l => ({ ...l }))
     rulesVisible.value = true
 }
 
-async function saveRules() {
-    levels.value = ruleDraft.value.map(item => ({ ...item }))
-    await dttRequest({ url: '/vip/rules', method: 'post', data: levels.value }, () => {
-        saveMockData(LEVELS_KEY, levels.value)
-        return true
-    })
+function saveRules() {
+    levels.value = ruleDraft.value.map(l => ({ ...l }))
     rulesVisible.value = false
     ElMessage.success('会员规则已保存')
 }
 
-const detailVisible = ref(false)
-const selectedLevel = ref<VipLevel | null>(null)
-const selectedLevelMembers = computed(() =>
-    records.value.filter(r => r.level === selectedLevel.value?.level)
-)
-
 function openLevelDetail(row: VipLevel) {
-    selectedLevel.value = row
-    detailVisible.value = true
+    ElMessage.info(row.level + ' 当前人数：' + row.count)
+}
+
+function confirmAdjust() {
+    if (!selectedAdjustCount.value) {
+        ElMessage.warning('请先选择需要调整的成员')
+        return
+    }
+    ElMessage.success('已将 ' + selectedAdjustCount.value + ' 位成员调整至 ' + targetVip.value)
+    adjustMode.value = false
 }
 </script>
 
 <style scoped lang="scss">
-.page-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
+.vip-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
 }
-.summary-text {
+.vip-summary {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2329;
+}
+.vip-actions {
+    display: flex;
+    gap: 10px;
+}
+.adjust-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.adjust-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2329;
+}
+.adjust-help {
     font-size: 13px;
     color: #606266;
-    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+.help-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #c0c4cc;
+    color: #909399;
+    font-size: 11px;
+    line-height: 1;
+}
+.adjust-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.sticky-bottom-bar {
+    position: fixed;
+    left: var(--dtt-sidebar-width, 220px);
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    border-radius: 0;
+    border-top: 1px solid #ebeef5;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+}
+.adjust-bottom-bar {
+    background: #fff;
+    border-radius: 8px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #303133;
+}
+.ktt-pagination-bar {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+.ktt-page-text {
+    font-size: 13px;
+    color: #606266;
 }
 </style>

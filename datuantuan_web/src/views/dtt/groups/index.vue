@@ -147,7 +147,7 @@
       </div>
     </div>
 
-    <!-- 卡片式列表（严格对齐原站 groups_live.png，无多余复选框与右上角 > ） -->
+    <!-- 卡片式列表（严格对齐原站 groups_live.png，无多余复选框；标题行最右端保留原站浅灰色 > 箭头） -->
     <div v-if="filteredGroups.length > 0" class="group-card-grid">
       <div v-for="item in filteredGroups" :key="item.id" class="group-card">
         <div class="card-top">
@@ -156,6 +156,8 @@
             <el-tag v-if="markedMap[item.id]" size="small" type="warning" effect="plain" style="margin-right: 4px">{{ markedMap[item.id] }}</el-tag>
             {{ item.title }}
           </span>
+          <!-- 原站卡片标题行最右端的浅灰色 > 箭头，点击同标题进入活动详情 -->
+          <span class="card-title-arrow" aria-hidden="true" @click="goDetail(item)"></span>
         </div>
 
         <div class="card-price-row">
@@ -851,6 +853,18 @@ async function hardDeleteGroup(item: DttGroupActivity) {
 .card-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-title-arrow {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-top: 1.5px solid #c0c4cc;
+  border-right: 1.5px solid #c0c4cc;
+  transform: rotate(45deg);
+  cursor: pointer;
 }
 .card-title {
   font-size: 15px;
@@ -860,7 +874,8 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   &:hover {
     color: #07c160;
   }
@@ -887,8 +902,8 @@ async function hardDeleteGroup(item: DttGroupActivity) {
 }
 .mobile-qr-float {
   position: absolute;
-  left: 136px;
-  top: -12px;
+  left: 132px;
+  top: -18px;
   z-index: 30;
   background: #ffffff;
   border: 1px solid #ebeef5;
@@ -962,8 +977,8 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   gap: 6px;
 }
 .mini-qr-img {
-  width: 116px;
-  height: 116px;
+  width: 132px;
+  height: 132px;
   display: block;
   border-radius: 4px;
 }

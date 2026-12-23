@@ -17,6 +17,7 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
         component: loader ? loader : PlaceholderPage,
         meta: {
             title: item.title,
+            headerTitle: item.headerTitle,
             activeMenu: item.activeMenu || item.path,
             slug: item.slug,
             viewKey: item.viewKey
@@ -63,6 +64,17 @@ const subpageRoutes: RouteRecordRaw[] = [
         }
     },
     {
+        path: '/orders/batch_refund/task_list',
+        name: 'orders_batch_refund_task_list',
+        component: () => import('@/views/dtt/orders/batch_refund_task_list.vue'),
+        meta: {
+            title: '批量退款记录',
+            activeMenu: '/orders/batch_refund',
+            slug: 'orders_batch_refund',
+            viewKey: 'orders/batch_refund_task_list'
+        }
+    },
+    {
         path: '/members/detail',
         name: 'members_detail',
         component: () => import('@/views/dtt/members/detail.vue'),
@@ -95,18 +107,6 @@ const subpageRoutes: RouteRecordRaw[] = [
         name: 'orders-verification-record',
         component: () => import('@/views/dtt/orders/verification_record.vue'),
         meta: { title: '查看核销记录', groupTitle: '订单', groupKey: 'orders' }
-    },
-    {
-        path: '/orders/batch_refund/task_list',
-        name: 'orders-batch-refund-task-list',
-        component: () => import('@/views/dtt/orders/batch_refund_task_list.vue'),
-        meta: { title: '批量退款记录', groupTitle: '订单', groupKey: 'orders' }
-    },
-    {
-        path: '/data/group_data/analysis/funds',
-        name: 'data-group-analysis-funds',
-        component: () => import('@/views/dtt/data/funds_home.vue'),
-        meta: { title: '收入详情', groupTitle: '数据', groupKey: 'data' }
     }
 ]
 
