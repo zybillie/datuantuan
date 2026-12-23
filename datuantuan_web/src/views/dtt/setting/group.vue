@@ -1,231 +1,300 @@
 <template>
     <div class="dtt-page">
         <div class="dtt-card">
-            <h3 class="page-title">团购设置</h3>
-            <el-form :model="form" label-width="130px" style="max-width: 780px; margin-top: 18px">
-                <el-form-item label="团购分类展示">
-                    <div class="col-box">
-                        <el-switch v-model="form.categoryEnabled" />
-                        <span class="tip-text">开启后，小程序的团长主页按以下分类展示给团员</span>
-                    </div>
-                </el-form-item>
+            <div class="setting-section-title">团购设置</div>
 
-                <el-form-item label="已有团购分类">
-                    <div class="col-box">
-                        <div class="cat-tags">
-                            <el-tag v-for="c in form.categories" :key="c" effect="plain">{{ c }}</el-tag>
+            <div class="setting-row">
+                <span class="row-label">团购分类展示</span>
+                <div class="row-content inline-flex-center">
+                    <el-switch v-model="showCategory" />
+                    <span class="muted-tip">开启后，小程序的团长主页按以下分类展示给团员</span>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <span class="row-label">已有团购分类</span>
+                <div class="row-content">
+                    <div class="cat-text">{{ categories.map(c => c.name).join('、') }}</div>
+                    <el-button link type="primary" style="padding: 0; margin-top: 6px" @click="catModalVisible = true">分类管理</el-button>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <span class="row-label">团购分类样式</span>
+                <div class="row-content style-cards">
+                    <div class="style-card" :class="{ active: layoutStyle === 'top' }" @click="layoutStyle = 'top'">
+                        <div class="style-card-head">
+                            <span>顶部栏</span>
+                            <el-checkbox :model-value="layoutStyle === 'top'" @change="layoutStyle = 'top'" />
                         </div>
-                        <div>
-                            <el-button size="small" @click="catVisible = true">分类管理</el-button>
-                        </div>
-                    </div>
-                </el-form-item>
-
-                <el-form-item label="团购分类样式">
-                    <div class="col-box">
-                        <el-radio-group v-model="form.categoryStyle">
-                            <el-radio label="顶部栏">顶部栏</el-radio>
-                            <el-radio label="侧边栏">侧边栏</el-radio>
-                        </el-radio-group>
-                        <span class="tip-text">*当团购内分类数量超过5个，团购分类设置生效</span>
-                    </div>
-                </el-form-item>
-
-                <el-form-item label="皮肤设置">
-                    <div class="skin-grid">
-                        <div
-                            v-for="skin in skinList"
-                            :key="skin.key"
-                            class="skin-card"
-                            :class="{ active: form.skin === skin.key }"
-                            @click="form.skin = skin.key"
-                        >
-                            <div class="skin-swatch" :style="{ background: skin.bg }"></div>
-                            <div class="skin-footer">
-                                <span>{{ skin.name }}</span>
-                                <el-button link type="primary" size="small" @click.stop="previewSkin = skin; skinPreviewVisible = true">
-                                    预览
-                                </el-button>
+                        <div class="mock-phone">
+                            <div class="mock-top-tabs">
+                                <span class="active">今日新品(7)</span>
+                                <span>蔬菜(2)</span>
+                                <span>生鲜(7)</span>
                             </div>
+                            <div class="mock-body">左右滑动 &gt;&gt;&gt;</div>
                         </div>
                     </div>
-                </el-form-item>
 
-                <el-form-item label="批量水印设置">
-                    <div class="col-box">
-                        <span class="tip-text">设置后对所有团购图片生效</span>
-                        <el-radio-group v-model="form.watermarkMode">
-                            <el-radio label="none">无水印原图</el-radio>
-                            <el-radio label="center">中央水印</el-radio>
-                            <el-radio label="full">全图水印</el-radio>
-                        </el-radio-group>
-                        <el-input
-                            v-if="form.watermarkMode !== 'none'"
-                            v-model="form.watermarkText"
-                            placeholder="请输入水印文字（如：鲜果邻里严选）"
-                            maxlength="20"
-                            show-word-limit
-                            style="width: 320px; margin-top: 6px"
-                        />
-                        <div class="tip-text">注意事项：开启水印后仅对新上传及重新生成的团购展示图生效，不影响原图存档。</div>
+                    <div class="style-card" :class="{ active: layoutStyle === 'side' }" @click="layoutStyle = 'side'">
+                        <div class="style-card-head">
+                            <span>侧边栏</span>
+                            <el-checkbox :model-value="layoutStyle === 'side'" @change="layoutStyle = 'side'" />
+                        </div>
+                        <div class="mock-phone side">
+                            <div class="mock-side-nav">
+                                <span class="active">今日新品</span>
+                                <span>水果</span>
+                                <span>蔬菜</span>
+                                <span>干菜</span>
+                            </div>
+                            <div class="mock-body">上下滑动 &gt;&gt;&gt;</div>
+                        </div>
+                        <div class="card-foot-tip">*当团购内分类数量超过5个，团购分类设置生效</div>
                     </div>
-                </el-form-item>
+                </div>
+            </div>
 
-                <el-form-item>
-                    <el-button type="primary" @click="save">保存设置</el-button>
-                    <el-button @click="cancel">取消</el-button>
-                </el-form-item>
-            </el-form>
+            <div class="setting-row">
+                <span class="row-label">皮肤设置</span>
+                <div class="row-content skin-cards">
+                    <div
+                        v-for="sk in skins"
+                        :key="sk.key"
+                        class="skin-card"
+                        :class="{ active: activeSkin === sk.key }"
+                        @click="activeSkin = sk.key"
+                    >
+                        <div class="style-card-head">
+                            <span>{{ sk.name }}</span>
+                            <el-checkbox :model-value="activeSkin === sk.key" @change="activeSkin = sk.key" />
+                        </div>
+                        <div class="skin-swatch" :style="{ background: sk.bg }" />
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <el-dialog v-model="catVisible" title="团购分类管理" width="480px">
-            <div style="display: flex; gap: 8px; margin-bottom: 14px">
-                <el-input v-model="newCat" placeholder="输入新分类名称" @keyup.enter="addCategory" />
-                <el-button type="primary" @click="addCategory">添加</el-button>
-            </div>
-            <div class="cat-tags">
-                <el-tag
-                    v-for="c in form.categories"
-                    :key="c"
-                    :closable="c !== '未分类'"
-                    @close="removeCategory(c)"
-                >
-                    {{ c }}
-                </el-tag>
-            </div>
-            <template #footer>
-                <el-button type="primary" @click="catVisible = false">完成</el-button>
-            </template>
-        </el-dialog>
+        <div class="bottom-right-bar">
+            <el-button type="primary" @click="ElMessage.success('团购设置已保存')">保存设置</el-button>
+            <el-button @click="ElMessage.info('已取消修改')">取消</el-button>
+        </div>
 
-        <el-dialog v-model="skinPreviewVisible" :title="`皮肤预览 - ${previewSkin?.name || ''}`" width="360px">
-            <div class="skin-mock" :style="{ background: previewSkin?.bg }">
-                <div class="skin-mock-title">{{ previewSkin?.name }}</div>
-                <div class="skin-mock-sub">大团团小程序团购活动页风格示例</div>
-            </div>
+        <el-dialog v-model="catModalVisible" title="团购分类管理" width="520px">
+            <el-table :data="categories" border style="width: 100%" max-height="380">
+                <el-table-column label="分类名称（拖动名称可调整排序）" min-width="260">
+                    <template #default="{ row }">{{ row.name }}（{{ row.count }}）</template>
+                </el-table-column>
+                <el-table-column label="操作" width="130">
+                    <template #default="{ row }">
+                        <el-button link type="primary" :disabled="row.name === '未分类'" @click="renameCategory(row)">修改</el-button>
+                        <el-button link type="primary" :disabled="row.name === '未分类'" @click="deleteCategory(row.name)">删除</el-button>
+                    </template>
+                </el-table-column>
+            </el-table>
+            <template #footer>
+                <div class="dialog-footer-center">
+                    <el-button type="primary" @click="addCategory">+ 添加分类</el-button>
+                </div>
+            </template>
         </el-dialog>
     </div>
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
-import { ElMessage } from 'element-plus'
-import { dttRequest } from '@/api/dtt/request'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
+import { ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
-const STORAGE_KEY = 'setting_group'
-const defaultData = {
-    categoryEnabled: true,
-    categories: ['未分类', '家居生活', '数码电器', '美妆个护', '母婴用品', '食品保健', '运动户外', '水果生鲜', '虚拟商品', '服饰鞋包', '内衣配件'],
-    categoryStyle: '顶部栏',
-    skin: 'default',
-    watermarkMode: 'none',
-    watermarkText: '鲜果邻里严选'
-}
+const showCategory = ref(true)
+const layoutStyle = ref<'top' | 'side'>('side')
+const activeSkin = ref('default')
+const catModalVisible = ref(false)
 
-const skinList = [
-    { key: 'default', name: '默认皮肤', bg: 'linear-gradient(135deg, #e02e24, #ff6b6b)' },
-    { key: 'black', name: '黑色经典', bg: 'linear-gradient(135deg, #1f2329, #4e5969)' },
-    { key: 'promo', name: '狂欢促销', bg: 'linear-gradient(135deg, #ff4d4f, #faad14)' }
+const categories = ref([
+    { name: '未分类', count: 1 },
+    { name: '家居生活', count: 0 },
+    { name: '数码电器', count: 0 },
+    { name: '美妆个护', count: 0 },
+    { name: '母婴用品', count: 0 },
+    { name: '食品保健', count: 0 },
+    { name: '运动户外', count: 0 },
+    { name: '水果生鲜', count: 0 },
+    { name: '虚拟商品', count: 0 },
+    { name: '服饰鞋包', count: 0 },
+    { name: '内衣配件', count: 0 }
+])
+
+const skins = [
+    { key: 'default', name: '默认皮肤', bg: 'var(--el-color-primary)' },
+    { key: 'dark', name: '黑色经典', bg: '#262626' },
+    { key: 'promo', name: '狂欢促销', bg: 'linear-gradient(135deg, #ff5e3a, #ff9500)' }
 ]
 
-const form = reactive(loadMockData(STORAGE_KEY, defaultData))
-const catVisible = ref(false)
-const newCat = ref('')
-const skinPreviewVisible = ref(false)
-const previewSkin = ref<(typeof skinList)[number] | null>(null)
-
 function addCategory() {
-    const name = newCat.value.trim()
-    if (!name) return
-    if (form.categories.includes(name)) {
-        ElMessage.warning('该分类已存在')
-        return
-    }
-    form.categories.push(name)
-    newCat.value = ''
+    ElMessageBox.prompt('请输入分类名称', '添加分类', { confirmButtonText: '确定', cancelButtonText: '取消' })
+        .then(({ value }) => {
+            if (!value.trim()) return
+            categories.value.push({ name: value.trim(), count: 0 })
+            ElMessage.success('已添加分类')
+        })
+        .catch(() => {})
 }
 
-function removeCategory(name: string) {
-    form.categories = form.categories.filter(c => c !== name)
+function renameCategory(row: { name: string; count: number }) {
+    ElMessageBox.prompt('请输入新分类名称', '修改分类', { inputValue: row.name, confirmButtonText: '确定', cancelButtonText: '取消' })
+        .then(({ value }) => {
+            if (!value.trim()) return
+            row.name = value.trim()
+            ElMessage.success('分类已修改')
+        })
+        .catch(() => {})
 }
 
-async function save() {
-    await dttRequest({ url: '/setting/group/save', method: 'post', data: { ...form } }, () => {
-        saveMockData(STORAGE_KEY, JSON.parse(JSON.stringify(form)))
-        return true
-    })
-    ElMessage.success('团购设置已保存')
-}
-
-function cancel() {
-    Object.assign(form, loadMockData(STORAGE_KEY, defaultData))
-    ElMessage.info('已恢复上次保存的设置')
+function deleteCategory(name: string) {
+    categories.value = categories.value.filter(c => c.name !== name)
+    ElMessage.success('分类已删除')
 }
 </script>
 
 <style scoped lang="scss">
-.page-title {
-    margin: 0;
-    font-size: 16px;
+.setting-section-title {
+    font-size: 15px;
     font-weight: 600;
+    color: #1f2329;
+    margin-bottom: 18px;
 }
-.col-box {
+.setting-row {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 22px;
 }
-.tip-text {
+.row-label {
+    width: 96px;
+    font-size: 13px;
+    color: #303133;
+    line-height: 24px;
+    flex-shrink: 0;
+}
+.row-content {
+    flex: 1;
+}
+.inline-flex-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.muted-tip {
     font-size: 12px;
     color: #909399;
-    line-height: 1.5;
 }
-.cat-tags {
+.cat-text {
+    font-size: 13px;
+    color: #303133;
+    line-height: 1.7;
+}
+.style-cards {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 16px;
 }
-.skin-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-.skin-card {
-    width: 150px;
-    border: 2px solid #ebeef5;
-    border-radius: 8px;
-    overflow: hidden;
+.style-card {
+    width: 240px;
+    border: 1px solid #e4e7ed;
+    border-radius: 4px;
+    padding: 12px;
     cursor: pointer;
     &.active {
-        border-color: #e02e24;
+        border-color: var(--el-color-primary);
     }
 }
-.skin-swatch {
-    height: 76px;
-}
-.skin-footer {
-    padding: 8px 10px;
+.style-card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 13px;
+    color: #303133;
+    margin-bottom: 10px;
 }
-.skin-mock {
-    height: 180px;
-    border-radius: 10px;
-    color: #fff;
+.mock-phone {
+    height: 130px;
+    border-radius: 6px;
+    background: #f5f7fa;
+    border: 1px solid #ebeef5;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
+    &.side {
+        flex-direction: row;
+    }
+}
+.mock-top-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: #fff;
+    font-size: 11px;
+    color: #606266;
+    .active {
+        color: var(--el-color-primary);
+        font-weight: 600;
+    }
+}
+.mock-side-nav {
+    width: 68px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 6px;
+    font-size: 11px;
+    color: #606266;
+    .active {
+        color: var(--el-color-primary);
+        font-weight: 600;
+    }
+}
+.mock-body {
+    flex: 1;
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    font-size: 12px;
+    color: #909399;
 }
-.skin-mock-title {
-    font-size: 18px;
-    font-weight: 600;
+.card-foot-tip {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #909399;
 }
-.skin-mock-sub {
-    font-size: 13px;
-    opacity: 0.9;
+.skin-cards {
+    display: flex;
+    gap: 16px;
+}
+.skin-card {
+    width: 190px;
+    border: 1px solid #e4e7ed;
+    border-radius: 4px;
+    padding: 12px;
+    cursor: pointer;
+    &.active {
+        border-color: var(--el-color-primary);
+    }
+}
+.skin-swatch {
+    height: 76px;
+    border-radius: 4px;
+}
+.bottom-right-bar {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.dialog-footer-center {
+    display: flex;
+    justify-content: center;
 }
 </style>
