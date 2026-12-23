@@ -1,296 +1,442 @@
 <template>
     <div class="dtt-page">
-        <div class="dtt-card">
-            <el-alert type="warning" :closable="false" show-icon>
-                <template #title>
-                    <div>1. 批量退款属高危操作，一旦处理成功，退款无法撤回，请谨慎操作。</div>
-                    <div>2. 已经退过款的订单不支持再次批量退款。</div>
-                </template>
-            </el-alert>
+        <div class="ktt-notice-banner">
+            <span class="ktt-notice-icon">!</span>
+            <div class="ktt-notice-lines">
+                <div>1.批量退款属高危操作，一旦处理成功，退款无法撤回，请谨慎操作。</div>
+                <div>2.已经退过款的订单不支持再次批量退款。</div>
+            </div>
         </div>
 
-        <div class="dtt-card">
-            <el-form :model="filters" inline class="dtt-filter-bar">
-                <el-form-item label="活动名称">
-                    <el-input v-model="filters.activityTitle" placeholder="请输入搜索活动名称" clearable style="width: 180px" />
-                </el-form-item>
-                <el-form-item label="商品名称">
-                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 170px">
-                        <el-option v-for="g in goodsOptions" :key="g" :label="g" :value="g" />
+        <div class="dtt-card ktt-filter-card">
+            <div class="refund-filter-row">
+                <div class="refund-filter-item">
+                    <span class="refund-label">活动名称</span>
+                    <el-select v-model="filters.activity" style="width: 240px">
+                        <el-option label="（店铺）我的好货" value="（店铺）我的好货" />
                     </el-select>
-                </el-form-item>
-                <el-form-item label="订单状态">
-                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 150px">
-                        <el-option v-for="st in ['全部', '已支付，待发货', '已发货，待收货', '已支付，待提货', '部分提货', '已提货']" :key="st" :label="st" :value="st" />
+                </div>
+                <div class="refund-filter-item">
+                    <span class="refund-label">商品名称</span>
+                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable style="width: 240px">
+                        <el-option label="邻里代取快递服务" value="邻里代取快递服务" />
                     </el-select>
-                </el-form-item>
-                <el-form-item label="团长名称">
-                    <el-select v-model="filters.ownerName" placeholder="请选择团长名称" clearable style="width: 150px">
-                        <el-option v-for="o in ownerOptions" :key="o" :label="o" :value="o" />
+                </div>
+                <div class="refund-filter-item">
+                    <span class="refund-label">订单状态</span>
+                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 240px">
+                        <el-option v-for="st in orderStatusOptions" :key="st" :label="st" :value="st" />
                     </el-select>
-                </el-form-item>
-                <el-form-item label="提货点名称">
-                    <el-select v-model="filters.siteNames" multiple collapse-tags placeholder="请选择自提点(最多20个）" clearable style="width: 210px">
+                </div>
+            </div>
+
+            <div class="refund-filter-row" style="margin-top: 14px">
+                <div class="refund-filter-item">
+                    <span class="refund-label">团长名称</span>
+                    <el-select v-model="filters.ownerName" placeholder="请选择团长名称" clearable style="width: 240px">
+                        <el-option label="鲜果邻里严选" value="鲜果邻里严选" />
+                    </el-select>
+                </div>
+                <div class="refund-filter-item">
+                    <span class="refund-label">
+                        提货点名称
+                        <el-tooltip content="最多可选择20个自提点" placement="top">
+                            <span class="help-mark">?</span>
+                        </el-tooltip>
+                    </span>
+                    <el-select v-model="filters.pickupSite" placeholder="请选择自提点(最多20个）" clearable style="width: 240px">
                         <el-option v-for="s in siteOptions" :key="s" :label="s" :value="s" />
                     </el-select>
-                </el-form-item>
-                <el-form-item>
+                </div>
+                <div class="refund-filter-item">
                     <el-button type="primary" @click="page = 1">查询</el-button>
-                </el-form-item>
-            </el-form>
+                </div>
+            </div>
         </div>
 
         <div class="dtt-card">
-            <el-tabs v-model="refundTab" @tab-change="page = 1">
+            <el-tabs v-model="activeTab" class="refund-tabs" @tab-change="page = 1">
                 <el-tab-pane label="全部" name="全部" />
                 <el-tab-pane label="待退款" name="待退款" />
                 <el-tab-pane label="已退款" name="已退款" />
             </el-tabs>
 
-            <div class="dtt-toolbar">
-                <div class="dtt-toolbar-left">
-                    <span class="selected-label">（已选择 {{ selectedRows.length }} 单）</span>
-                    <el-button type="danger" :disabled="!selectedRows.length" @click="openBatchRefundDialog">批量退款</el-button>
-                    <el-button @click="taskDrawerVisible = true">查看批量任务</el-button>
+            <div class="refund-toolbar">
+                <span class="selected-count">(已选择{{ selectedIds.length }}单)</span>
+                <div class="refund-toolbar-right">
+                    <el-button type="primary" @click="handleBatchRefund">批量退款</el-button>
+                    <el-button @click="goTaskList">查看批量任务</el-button>
                 </div>
             </div>
 
             <el-table
-                v-loading="loading"
-                :data="pagedList"
+                :data="pagedOrders"
                 border
-                stripe
                 style="width: 100%"
-                @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)"
+                empty-text="暂无数据"
+                @selection-change="onSelectionChange"
             >
-                <el-table-column type="selection" width="46" :selectable="(row: OrderRecord) => row.aftersaleStatus !== '已退款'" />
-                <el-table-column prop="ownerName" label="所属团长" width="110" />
+                <el-table-column type="selection" width="44" :selectable="row => row.refundStatus !== '已退款'" />
+                <el-table-column prop="ownerName" label="所属团长" width="125" />
                 <el-table-column label="跟团号/昵称" width="130">
                     <template #default="{ row }">
-                        <div>{{ row.followNo }}</div>
-                        <div class="cell-sub">{{ row.nickname }}</div>
+                        <div class="member-no">{{ row.followNo }}</div>
+                        <div class="member-row">
+                            <span class="member-avatar">{{ row.nickname.slice(0, 1) }}</span>
+                            <span>{{ row.nickname }}</span>
+                        </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="商品信息" min-width="190">
+                <el-table-column label="商品信息" min-width="160">
                     <template #default="{ row }">
-                        <div>{{ row.goodsName }}</div>
-                        <div class="cell-sub">{{ row.skuName }} × {{ row.quantity }}</div>
+                        <div class="goods-cell">
+                            <el-checkbox v-model="row.itemChecked" :disabled="row.refundStatus === '已退款'" />
+                            <div class="goods-thumb">{{ row.goodsName.slice(0, 2) }}</div>
+                            <div class="goods-meta">
+                                <div class="goods-name">{{ row.goodsName }}</div>
+                                <div class="goods-sub">
+                                    ¥{{ row.unitPrice }}/件 ×{{ row.qty }}件(已取消<span class="num-accent">{{ row.canceledQty }}</span>件，已退<span class="num-accent">¥{{ row.refundedAmount }}</span>)
+                                </div>
+                            </div>
+                        </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="退款信息" min-width="150">
+                <el-table-column label="退款信息" width="195">
                     <template #default="{ row }">
-                        <span v-if="row.refundAmount > 0" class="price-text">已退 ￥{{ row.refundAmount.toFixed(2) }}</span>
-                        <span v-else class="cell-sub">可退 ￥{{ row.amount.toFixed(2) }}</span>
+                        <div class="refund-info-row">
+                            <span>取消数量</span>
+                            <el-input-number
+                                v-model="row.cancelQty"
+                                :min="1"
+                                :max="row.qty"
+                                size="small"
+                                :disabled="row.refundStatus === '已退款'"
+                                style="width: 108px"
+                            />
+                        </div>
+                        <div class="refund-amount-line">退款金额 ¥{{ row.unitPrice * row.cancelQty }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="订单金额" width="110">
-                    <template #default="{ row }">￥{{ row.amount.toFixed(2) }}</template>
-                </el-table-column>
-                <el-table-column prop="orderStatus" label="订单状态" width="100" />
-                <el-table-column label="退款状态" width="100">
+                <el-table-column label="订单金额" width="130">
                     <template #default="{ row }">
-                        <el-tag :type="row.aftersaleStatus === '已退款' ? 'success' : row.aftersaleStatus === '待退款' ? 'warning' : 'info'" size="small">
-                            {{ row.aftersaleStatus === '无售后' ? '未退款' : row.aftersaleStatus }}
-                        </el-tag>
+                        <div>商品总价：¥{{ row.totalAmount }}</div>
+                        <div>实收：¥{{ row.paidAmount }}</div>
+                        <div>共计：{{ row.qty }}件</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="110" fixed="right">
+                <el-table-column label="订单状态" width="95" align="center">
                     <template #default="{ row }">
-                        <el-button
-                            v-if="row.aftersaleStatus !== '已退款'"
-                            link
-                            type="danger"
-                            size="small"
-                            @click="refundSingle(row)"
-                        >
-                            单笔退款
-                        </el-button>
-                        <span v-else class="cell-sub">已退完</span>
+                        <el-tag type="success" effect="light">{{ row.orderStatus }}</el-tag>
+                    </template>
+                </el-table-column>
+                <el-table-column label="退款状态" width="85" align="center">
+                    <template #default="{ row }">
+                        <span>{{ row.refundStatus || '-' }}</span>
+                    </template>
+                </el-table-column>
+                <el-table-column label="操作" width="90" align="center">
+                    <template #default="{ row }">
+                        <el-button link type="primary" @click="goOrderDetail(row)">订单详情</el-button>
                     </template>
                 </el-table-column>
             </el-table>
 
-            <div class="dtt-pagination">
-                <el-pagination
-                    v-model:current-page="page"
-                    v-model:page-size="pageSize"
-                    :total="filteredList.length"
-                    :page-sizes="[10, 20, 50, 100]"
-                    layout="total, sizes, prev, pager, next"
-                />
+            <div class="ktt-pagination-bar">
+                <span class="ktt-page-text">共有 {{ filteredOrders.length }} 条</span>
+                <span class="ktt-page-text">每页</span>
+                <el-select v-model="pageSize" size="small" style="width: 68px" @change="page = 1">
+                    <el-option v-for="s in [10, 20, 50, 100]" :key="s" :label="String(s)" :value="s" />
+                </el-select>
+                <span class="ktt-page-text">条</span>
             </div>
         </div>
-
-        <!-- 批量退款确认弹窗 -->
-        <el-dialog v-model="refundDialog.visible" title="确认批量退款" width="460px">
-            <el-alert
-                type="error"
-                :closable="false"
-                show-icon
-                :title="`本次将对 ${refundDialog.targets.length} 笔订单原路退回，共计 ￥${refundDialogTotal.toFixed(2)}，操作后无法撤回`"
-                style="margin-bottom: 14px"
-            />
-            <el-form label-width="85px">
-                <el-form-item label="退款原因">
-                    <el-input v-model="refundDialog.reason" type="textarea" :rows="3" placeholder="请输入批量退款原因（如：供应商缺货/团购取消）" />
-                </el-form-item>
-            </el-form>
-            <template #footer>
-                <el-button @click="refundDialog.visible = false">取消</el-button>
-                <el-button type="danger" @click="confirmBatchRefund">确认原路退款</el-button>
-            </template>
-        </el-dialog>
-
-        <!-- 批量任务抽屉 -->
-        <el-drawer v-model="taskDrawerVisible" title="批量退款任务记录" size="540px">
-            <el-table :data="tasks" border stripe>
-                <el-table-column prop="id" label="任务编号" width="150" />
-                <el-table-column prop="createTime" label="创建时间" width="155" />
-                <el-table-column prop="count" label="单数" width="65" />
-                <el-table-column label="退款总额" width="100">
-                    <template #default="{ row }">￥{{ row.totalAmount.toFixed(2) }}</template>
-                </el-table-column>
-                <el-table-column prop="reason" label="原因" min-width="140" show-overflow-tooltip />
-                <el-table-column prop="status" label="状态" width="80">
-                    <template #default="{ row }"><el-tag type="success" size="small">{{ row.status }}</el-tag></template>
-                </el-table-column>
-            </el-table>
-        </el-drawer>
     </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
-import {
-    fetchOrders,
-    updateOrdersStore,
-    fetchBatchRefundTasks,
-    saveBatchRefundTasks,
-    type OrderRecord,
-    type BatchRefundTask
-} from '@/api/dtt/orders'
+import { computed, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
-const loading = ref(false)
-const list = ref<OrderRecord[]>([])
-const tasks = ref<BatchRefundTask[]>([])
-const selectedRows = ref<OrderRecord[]>([])
-const refundTab = ref('全部')
-const page = ref(1)
-const pageSize = ref(20)
-const taskDrawerVisible = ref(false)
+interface BatchRefundOrder {
+    id: string
+    ownerName: string
+    followNo: number
+    nickname: string
+    activity: string
+    goodsName: string
+    unitPrice: number
+    qty: number
+    canceledQty: number
+    refundedAmount: number
+    cancelQty: number
+    totalAmount: number
+    paidAmount: number
+    orderStatus: string
+    refundStatus: '' | '待退款' | '已退款'
+    pickupSite: string
+    itemChecked: boolean
+}
+
+const router = useRouter()
+
+const orderStatusOptions = [
+    '全部',
+    '已支付，待发货',
+    '已发货，待收货',
+    '已支付，待提货',
+    '部分提货',
+    '已提货'
+]
+const siteOptions: string[] = []
 
 const filters = reactive({
-    activityTitle: '',
+    activity: '（店铺）我的好货',
     goodsName: '',
     orderStatus: '',
     ownerName: '',
-    siteNames: [] as string[]
+    pickupSite: ''
 })
 
-const refundDialog = reactive({
-    visible: false,
-    targets: [] as OrderRecord[],
-    reason: ''
-})
+const activeTab = ref('全部')
+const page = ref(1)
+const pageSize = ref(20)
+const selectedIds = ref<string[]>([])
 
-const goodsOptions = computed(() => [...new Set(list.value.map(i => i.goodsName).filter(Boolean))])
-const ownerOptions = computed(() => [...new Set(list.value.map(i => i.ownerName).filter(Boolean))])
-const siteOptions = computed(() => [...new Set(list.value.map(i => i.siteName).filter(Boolean))])
+const orders = ref<BatchRefundOrder[]>([
+    {
+        id: '261223-626891200031108',
+        ownerName: '鲜果邻里严选',
+        followNo: 1,
+        nickname: '呵呵',
+        activity: '（店铺）我的好货',
+        goodsName: '邻里代取快递服务',
+        unitPrice: 1,
+        qty: 1,
+        canceledQty: 0,
+        refundedAmount: 0,
+        cancelQty: 1,
+        totalAmount: 1,
+        paidAmount: 1,
+        orderStatus: '已支付',
+        refundStatus: '',
+        pickupSite: '',
+        itemChecked: false
+    }
+])
 
-const filteredList = computed(() => {
-    return list.value.filter(item => {
-        if (refundTab.value === '待退款' && item.aftersaleStatus === '已退款') return false
-        if (refundTab.value === '已退款' && item.aftersaleStatus !== '已退款') return false
-        if (filters.activityTitle && !item.activityTitle.includes(filters.activityTitle)) return false
+const filteredOrders = computed(() => {
+    return orders.value.filter(item => {
+        if (activeTab.value === '待退款' && item.refundStatus === '已退款') return false
+        if (activeTab.value === '已退款' && item.refundStatus !== '已退款') return false
         if (filters.goodsName && item.goodsName !== filters.goodsName) return false
-        if (filters.orderStatus && item.orderStatus !== filters.orderStatus) return false
         if (filters.ownerName && item.ownerName !== filters.ownerName) return false
-        if (filters.siteNames.length && !filters.siteNames.includes(item.siteName)) return false
+        if (filters.pickupSite && item.pickupSite !== filters.pickupSite) return false
         return true
     })
 })
 
-const pagedList = computed(() => {
+const pagedOrders = computed(() => {
     const start = (page.value - 1) * pageSize.value
-    return filteredList.value.slice(start, start + pageSize.value)
+    return filteredOrders.value.slice(start, start + pageSize.value)
 })
 
-const refundDialogTotal = computed(() => refundDialog.targets.reduce((s, i) => s + i.amount, 0))
-
-async function loadData() {
-    loading.value = true
-    try {
-        const [oRes, tRes] = await Promise.all([fetchOrders(), fetchBatchRefundTasks()])
-        list.value = oRes.data || []
-        tasks.value = tRes.data || []
-    } finally {
-        loading.value = false
-    }
+function onSelectionChange(rows: BatchRefundOrder[]) {
+    selectedIds.value = rows.map(r => r.id)
 }
 
-function openBatchRefundDialog() {
-    refundDialog.targets = [...selectedRows.value]
-    refundDialog.reason = ''
-    refundDialog.visible = true
-}
-
-function refundSingle(row: OrderRecord) {
-    refundDialog.targets = [row]
-    refundDialog.reason = ''
-    refundDialog.visible = true
-}
-
-async function confirmBatchRefund() {
-    if (!refundDialog.reason.trim()) {
-        ElMessage.warning('请填写退款原因')
+function handleBatchRefund() {
+    if (!selectedIds.value.length) {
+        ElMessage.warning('请先勾选需要退款的订单')
         return
     }
-    const ids = refundDialog.targets.map(t => t.id)
-    await updateOrdersStore(all =>
-        all.map(i =>
-            ids.includes(i.id)
-                ? { ...i, aftersaleStatus: '已退款', refundAmount: i.amount, orderStatus: '已取消' }
-                : i
-        )
-    )
-    const now = new Date()
-    const pad = (n: number) => String(n).padStart(2, '0')
-    const ts = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`
-    const nextTasks: BatchRefundTask[] = [
-        {
-            id: 'BRT-' + Date.now().toString().slice(-6),
-            createTime: ts,
-            count: ids.length,
-            totalAmount: refundDialogTotal.value,
-            reason: refundDialog.reason.trim(),
-            status: '已完成',
-            operator: '管理员'
-        },
-        ...tasks.value
-    ]
-    await saveBatchRefundTasks(nextTasks)
-    refundDialog.visible = false
-    selectedRows.value = []
-    ElMessage.success(`已完成 ${ids.length} 笔订单批量退款`)
-    await loadData()
+    ElMessageBox.confirm('确认对已勾选的 ' + selectedIds.value.length + ' 单执行批量退款？退款后无法撤回。', '批量退款确认', {
+        confirmButtonText: '确认退款',
+        cancelButtonText: '取消',
+        type: 'warning'
+    })
+        .then(() => {
+            orders.value.forEach(o => {
+                if (selectedIds.value.includes(o.id)) {
+                    o.refundStatus = '已退款'
+                    o.canceledQty = o.cancelQty
+                    o.refundedAmount = o.unitPrice * o.cancelQty
+                }
+            })
+            selectedIds.value = []
+            ElMessage.success('批量退款任务已提交')
+        })
+        .catch(() => {})
 }
 
-onMounted(loadData)
+function goTaskList() {
+    router.push('/orders/batch_refund/task_list')
+}
+
+function goOrderDetail(row: BatchRefundOrder) {
+    router.push({ path: '/orders/order_list', query: { orderNo: row.id } })
+}
 </script>
 
-<style scoped>
-.selected-label {
+<style scoped lang="scss">
+.dtt-page {
+    padding-right: 48px; /* 1440 下表格右缘收至右侧悬浮栏左侧，避免遮挡「操作」列 */
+}
+:deep(.el-table th .cell) {
+    white-space: nowrap;
+}
+.ktt-notice-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #fffbe6;
+    border: 1px solid #ffe58f;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #303133;
+}
+.ktt-notice-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: #faad14;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.ktt-filter-card {
+    padding: 18px 20px;
+}
+.refund-filter-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 28px;
+}
+.refund-filter-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.refund-label {
+    min-width: 82px;
+    text-align: right;
+    font-size: 13px;
+    color: #303133;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+}
+.help-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #c0c4cc;
+    color: #909399;
+    font-size: 11px;
+    line-height: 1;
+}
+.refund-tabs {
+    :deep(.el-tabs__header) {
+        margin-bottom: 12px;
+    }
+}
+.refund-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+.selected-count {
     font-size: 13px;
     color: #606266;
 }
-.cell-sub {
-    font-size: 12px;
-    color: #909399;
-    margin-top: 2px;
+.refund-toolbar-right {
+    display: flex;
+    gap: 10px;
 }
-.price-text {
-    color: #e02e24;
+.member-no {
+    font-size: 13px;
+    color: #303133;
+    margin-bottom: 4px;
+}
+.member-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.member-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
+    background: #fef0f0;
+    color: var(--el-color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
     font-weight: 600;
+}
+.goods-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.goods-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    background: #2f7cf6;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+.goods-name {
+    font-size: 13px;
+    color: #303133;
+    margin-bottom: 4px;
+}
+.goods-sub {
+    font-size: 12px;
+    color: #606266;
+}
+.num-accent {
+    color: #f56c6c;
+}
+.refund-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.refund-amount-line {
+    font-size: 12px;
+    color: #303133;
+}
+.ktt-pagination-bar {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.ktt-page-text {
+    font-size: 13px;
+    color: #606266;
 }
 </style>
