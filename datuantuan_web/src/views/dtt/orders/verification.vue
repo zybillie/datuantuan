@@ -96,7 +96,7 @@
             <el-table v-loading="loading" :data="pagedOrders" border stripe class="ver-compact-table" style="width: 100%" empty-text="暂无数据" @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)">
                 <el-table-column type="selection" width="36" :selectable="(row: OrderRecord) => row.verifiedQty < row.quantity" />
                 <el-table-column prop="activityTitle" label="活动名称" min-width="95" show-overflow-tooltip />
-                <el-table-column label="跟团号/昵称" width="74">
+                <el-table-column label="跟团号/昵称" width="82">
                     <template #default="{ row }">
                         <div>{{ row.followNo }}</div>
                         <div class="sub-text">{{ row.nickname }}</div>
@@ -539,6 +539,7 @@ onMounted(loadData)
 </script>
 
 <style scoped>
+.dtt-page { padding-right: 66px; } /* 1440/1920 下为右侧悬浮「智能助手/通知」栏预留空间，避免遮挡最右侧按钮与操作列 */
 .summary-title {
     font-size: 14px;
     color: #303133;

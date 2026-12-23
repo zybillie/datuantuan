@@ -31,7 +31,7 @@
             >
                 <el-table-column type="selection" width="36" />
                 <el-table-column prop="activityTitle" label="活动标题" min-width="115" />
-                <el-table-column prop="followNick" label="跟团号/昵称" width="92" />
+                <el-table-column prop="followNick" label="跟团号/昵称" width="104" />
                 <el-table-column label="收件人信息" min-width="150">
                     <template #default="{ row }">
                         <div>{{ row.receiverName }} {{ row.receiverPhone }}</div>
@@ -39,11 +39,11 @@
                     </template>
                 </el-table-column>
                 <el-table-column prop="orderTime" label="下单时间" width="110" />
-                <el-table-column label="订单金额" width="80">
+                <el-table-column label="订单金额" width="88">
                     <template #default="{ row }">¥{{ row.amount.toFixed(2) }}</template>
                 </el-table-column>
-                <el-table-column prop="logisticsType" label="物流类型" width="74" />
-                <el-table-column prop="orderStatus" label="订单状态" width="74" />
+                <el-table-column prop="logisticsType" label="物流类型" width="84" />
+                <el-table-column prop="orderStatus" label="订单状态" width="84" />
                 <el-table-column prop="verifySummary" label="核销记录" min-width="155" />
                 <el-table-column prop="verifyTime" label="核销时间" width="110" />
             </el-table>
@@ -140,7 +140,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.dtt-page { padding: 16px; }
+.dtt-page { padding: 16px; padding-right: 66px; } /* 1440/1920 下为右侧悬浮「智能助手/通知」栏预留空间，避免遮挡最右侧按钮与操作列 */
 .dtt-card { background: #fff; border-radius: 6px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
 .breadcrumb-row { display: flex; align-items: center; margin-bottom: 14px; }
 .filter-form { background: #fafafa; padding: 14px 12px 2px; border-radius: 4px; margin-bottom: 12px; }

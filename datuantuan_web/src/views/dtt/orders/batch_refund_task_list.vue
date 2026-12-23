@@ -74,7 +74,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.dtt-page { padding: 16px; }
+.dtt-page { padding: 16px; padding-right: 66px; } /* 1440/1920 下为右侧悬浮「智能助手/通知」栏预留空间，避免遮挡最右侧按钮与操作列 */
 .dtt-card { background: #fff; border-radius: 6px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
 .breadcrumb-row { display: flex; align-items: center; margin-bottom: 14px; }
 .pager-row { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 16px; }

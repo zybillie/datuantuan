@@ -175,7 +175,7 @@
                     </template>
                 </el-table-column>
                 <el-table-column prop="ownerName" label="所属团长" width="68" />
-                <el-table-column label="跟团号/昵称" width="76">
+                <el-table-column label="跟团号/昵称" width="82">
                     <template #default="{ row }">
                         <div>{{ row.followNo }}</div>
                         <div class="cell-sub">{{ row.nickname }}</div>
@@ -991,6 +991,7 @@ onMounted(loadData)
 </script>
 
 <style scoped>
+.dtt-page { padding-right: 66px; } /* 1440/1920 下为右侧悬浮「智能助手/通知」栏预留空间，避免遮挡最右侧按钮与操作列 */
 .order-notice-stack {
     display: flex;
     flex-direction: column;
