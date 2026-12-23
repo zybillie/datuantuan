@@ -1,10 +1,1 @@
-{
-  "navigationBarTitleText": "直播",
-  "disableScroll": true,
-  "enablePullDownRefresh": false,
-  "navigationStyle": "custom",
-  "navigationBarTextStyle": "white",
-  "componentPlaceholder": {
-    "f7": "view"
-  }
-}
+{"navigationBarTitleText":"直播","disableScroll":true,"enablePullDownRefresh":false,"navigationStyle":"custom","navigationBarTextStyle":"white","componentPlaceholder":{"f7":"view"},"usingComponents":{"hl":"../../$/co","hm":"../../$/dk","hc":"../../$/dr","hn":"../../$/dp","hk":"../../$/dm","ho":"../../$/dl","hp":"./a/a/a","hq":"../../$/ed","hg":"../../$/d5","hr":"../../$/c2","eu":"../../../e/dv/d","hs":"../../$/en","hf":"../../$/ef","f7":"../../../activityAsy/a/2/a","hh":"../../$/ec","bp":"../../../e/bf/a","g4":"../../a/c/a","ht":"../../$/dj","el":"../../../e/b5/c","g":"../../../e/bz/d","r":"../../../e/c2/a","a":"../../../e/bv/e"}}

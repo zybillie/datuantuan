@@ -3,6 +3,39 @@ if(wx.getSystemInfoSync().platform==='devtools'){
  var __MOCK__=require('./mock-data.js');
  // 本地模拟登录态：userinfo 存在时运行时跳过 /login 直接进入 signIn
  try{ if(!wx.getStorageSync('userinfo')){ wx.setStorageSync('userinfo',{uid:2757115208,uin:'2757115208',user_id:2757115208,nickname:'鲜果邻里严选',avatar:'https://avatar3.pddpic.com/a/Q0FvcklZRExlNnVlRU9LWWxqQ2pWdkorZGcwQkZZcUMyZz09djA0-1774665508?imageMogr2/thumbnail/100x',access_token:'local-mock',expire_stoarge:Date.now()+86400000}); } }catch(e){}
+ // 「切换团员/团长功能」状态回放：setting/common/modify 写入的 center_menu_mod 记到 storage，后续 personal_center 回放时带回；
+ // 团员模式(centerMenuMod=0)下菜单接口 display_type=2 没有抓到真实响应时，返回空列表，页面回落到内置团员默认菜单 iW
+ var __MOCK_MODE_KEY__='__mockCenterMenuMod';
+ var __mockBody__=function(d){ if(typeof d==='string'){ try{ d=JSON.parse(d); }catch(e){ d=null; } } return d&&typeof d==='object'?d:{}; };
+ var __mockReplay__=function(u,opts,data){
+  // 团购详情按 collection_activity_no 回放：请求的是抓包里「绿海果业仅限门店自提」那一团时，返回该团的真实响应
+  try{
+   var av=__MOCK__.__activity_variants__;
+   if(av){ var bs=typeof opts.data==='string'?opts.data:JSON.stringify(opts.data||{});
+    for(var ak in av){ if(bs.indexOf(ak)>=0 && av[ak][u]){ return JSON.parse(JSON.stringify(av[ak][u])); } } }
+  }catch(e){}
+  try{
+   var b=__mockBody__(opts.data);
+   if(u==='/api/ktt_gateway/user/setting/common/modify'){
+    var mv=b.center_menu_mod!==undefined?b.center_menu_mod:b.centerMenuMod;
+    if(mv!==undefined&&mv!==null&&mv!==''){ wx.setStorageSync(__MOCK_MODE_KEY__,Number(mv)); }
+    if(!data||typeof data!=='object'){ data={success:true,error_code:1000000,result:true}; }
+    else if(!data.result){ data.result=true; }
+    return data;
+   }
+   var mode=wx.getStorageSync(__MOCK_MODE_KEY__);
+   if(mode===''||mode===undefined||mode===null){ return data; }
+   mode=Number(mode);
+   if(u==='/api/ktt_gateway/user/info/personal_center'&&data&&data.result&&typeof data.result==='object'){ data.result.center_menu_mod=mode; }
+   if(u==='/api/ktt_gateway/personal_center/menu/query_menu_info/v2'&&mode!==1){
+    var dt=b.display_type!==undefined?b.display_type:b.displayType;
+    var cap=__MOCK__[u]&&__MOCK__[u].result;
+    var captainOnly=data&&data.result&&(data.result.menu_list||[]).some(function(x){return x&&x.menu_id===1;});
+    if(Number(dt)===2&&captainOnly){ data.result.menu_list=[]; data.result.welfare_menu_list=[]; }
+   }
+  }catch(e){}
+  return data;
+ };
  var __NATIVE_REQUEST__=wx.request;
  Object.defineProperty(wx,'request',{configurable:true,writable:true,value:function(opts){
   opts=opts||{};
@@ -13,7 +46,7 @@ if(wx.getSystemInfoSync().platform==='devtools'){
    else { var m=wx.getStorageSync('__mockMiss')||[]; if(m.indexOf(u)<0){m.push(u);wx.setStorageSync('__mockMiss',m);} }
   }catch(e){}
   var res={statusCode:200,header:{'content-type':'application/json'},errMsg:'request:ok',
-   data:hit?JSON.parse(JSON.stringify(__MOCK__[u])):{success:true,error_code:1000000,result:{}}};
+   data:__mockReplay__(u,opts,hit?JSON.parse(JSON.stringify(__MOCK__[u])):{success:true,error_code:1000000,result:{}})};
   setTimeout(function(){ if(opts.success)opts.success(res); if(opts.complete)opts.complete(res); },20);
   return {abort:function(){},onHeadersReceived:function(){},offHeadersReceived:function(){}};
  }});

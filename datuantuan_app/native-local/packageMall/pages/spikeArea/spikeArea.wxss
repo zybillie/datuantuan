@@ -1,0 +1,4 @@
+.fd2{background:linear-gradient(180deg,#ff7333,#ff9666);min-height:100vh;padding:36rpx 20rpx}
+.fd2 .t{color:#fff;font-size:32rpx;font-weight:700;height:40rpx;line-height:40rpx;margin:40rpx 0 20rpx;padding:0 12rpx}
+.fd2 .t:first-of-type{margin-top:0}
+.fd2 .lq{color:#fff;font-size:24rpx;line-height:1;margin-top:32rpx;opacity:.8;text-align:center}

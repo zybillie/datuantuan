@@ -1,11 +1,1 @@
-{
-  "componentPlaceholder": {
-    "bs": "view"
-  },
-  "navigationStyle": "custom",
-  "navigationBarTextStyle": "black",
-  "navigationBarBackgroundColor": "#FFFFFF",
-  "backgroundTextStyle": "dark",
-  "onReachBottomDistance": 50,
-  "enablePullDownRefresh": false
-}
+{"componentPlaceholder":{"bs":"view"},"navigationStyle":"custom","navigationBarTextStyle":"black","navigationBarBackgroundColor":"#FFFFFF","backgroundTextStyle":"dark","onReachBottomDistance":50,"enablePullDownRefresh":false,"usingComponents":{"el":"../../../e/b5/c","s":"../../../e/b4/h/b","d2":"../../../e/cs/a","eg":"../../../e/b4/k/b","t":"../../../e/b4/a/a","an":"../../../e/ep/b","bw":"../../../e/b4/f/c","bs":"../../../mainAsy/a/bt","cp":"../../$/cf","bp":"../../../e/bf/a","r":"../../../e/c2/a","a":"../../../e/bv/e"}}

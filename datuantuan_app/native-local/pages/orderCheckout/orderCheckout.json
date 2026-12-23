@@ -1,12 +1,1 @@
-{
-  "navigationStyle": "custom",
-  "navigationBarTextStyle": "black",
-  "navigationBarBackgroundColor": "#FFFFFF",
-  "backgroundTextStyle": "dark",
-  "onReachBottomDistance": 50,
-  "enablePullDownRefresh": false,
-  "navigationBarTitleText": "下单",
-  "componentPlaceholder": {
-    "a1": "view"
-  }
-}
+{"navigationStyle":"custom","navigationBarTextStyle":"black","navigationBarBackgroundColor":"#FFFFFF","backgroundTextStyle":"dark","onReachBottomDistance":50,"enablePullDownRefresh":false,"navigationBarTitleText":"下单","componentPlaceholder":{"a1":"view"},"usingComponents":{"el":"../../e/b5/c","b":"../$/ly","fw":"../$/ma","fx":"../$/l6","fr":"../$/l7","fl":"../$/lz","fs":"../$/l0","bn":"../../d/o/a","fy":"../$/lw","ft":"../$/mb","t":"../../e/b4/a/a","fz":"../$/l4","f0":"../$/l2","f1":"../$/mc","fu":"../$/l9","f2":"../$/cn","an":"../../e/ep/b","f3":"../$/de","a1":"../../mainAsy/a/d","f4":"../$/by","f5":"./a/a","g":"../../e/bz/d","fv":"../$/l8","r":"../../e/c2/a","a":"../../e/bv/e"}}

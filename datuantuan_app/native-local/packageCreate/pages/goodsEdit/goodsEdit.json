@@ -1,8 +1,1 @@
-{
-  "enablePullDownRefresh": false,
-  "navigationStyle": "custom",
-  "navigationBarTextStyle": "black",
-  "navigationBarBackgroundColor": "#FFFFFF",
-  "backgroundTextStyle": "dark",
-  "onReachBottomDistance": 50
-}
+{"enablePullDownRefresh":false,"navigationStyle":"custom","navigationBarTextStyle":"black","navigationBarBackgroundColor":"#FFFFFF","backgroundTextStyle":"dark","onReachBottomDistance":50,"usingComponents":{"el":"../../../e/b5/c","hv":"../../$/ew","ee":"../../../e/bx/a","g3":"../../$/ct","ld":"../../a/e/a","e":"../../../e/b1/b","t":"../../../e/b4/a/a","le":"../../a/k/a","lh":"../../a/r/a","an":"../../../e/ep/b","g":"../../../e/bz/d","lg":"../../a/m/b","li":"../../a/q/a","r":"../../../e/c2/a","a":"../../../e/bv/e"}}

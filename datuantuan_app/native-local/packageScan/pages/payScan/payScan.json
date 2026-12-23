@@ -1,6 +1,1 @@
-{
-  "backgroundTextStyle": "dark",
-  "navigationStyle": "custom",
-  "navigationBarTextStyle": "black",
-  "navigationBarBackgroundColor": "#FFFFFF"
-}
+{"backgroundTextStyle":"dark","navigationStyle":"custom","navigationBarTextStyle":"black","navigationBarBackgroundColor":"#FFFFFF","usingComponents":{"el":"../../../e/b5/c","q4":"../../a/a/a","ct":"./a/a","r":"../../../e/c2/a","a":"../../../e/bv/e"}}

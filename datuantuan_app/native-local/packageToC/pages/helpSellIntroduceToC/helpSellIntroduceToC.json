@@ -1,14 +1,1 @@
-{
-  "componentPlaceholder": {
-    "k": "view",
-    "en": "view",
-    "ea": "view",
-    "eb": "view"
-  },
-  "navigationStyle": "custom",
-  "navigationBarTextStyle": "black",
-  "navigationBarBackgroundColor": "#FFFFFF",
-  "backgroundTextStyle": "dark",
-  "onReachBottomDistance": 50,
-  "enablePullDownRefresh": false
-}
+{"componentPlaceholder":{"k":"view","en":"view","ea":"view","eb":"view"},"navigationStyle":"custom","navigationBarTextStyle":"black","navigationBarBackgroundColor":"#FFFFFF","backgroundTextStyle":"dark","onReachBottomDistance":50,"enablePullDownRefresh":false,"usingComponents":{"el":"../../../e/b5/c","e":"../../../e/b1/b","bp":"../../../e/bf/a","eu":"../../../e/dv/d","k":"../../../activityAsy/a/z","en":"../../../activityAsy/a/t","ea":"../../../activityAsy/a/d","t":"../../../e/b4/a/a","eb":"../../../mainAsy/a/bw","c":"../../../e/b4/e/a","r":"../../../e/c2/a","a":"../../../e/bv/e"}}

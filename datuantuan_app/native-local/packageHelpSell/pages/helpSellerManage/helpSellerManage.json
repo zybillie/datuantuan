@@ -1,14 +1,1 @@
-{
-  "navigationStyle": "custom",
-  "navigationBarTextStyle": "black",
-  "navigationBarBackgroundColor": "#FFFFFF",
-  "backgroundTextStyle": "dark",
-  "onReachBottomDistance": 50,
-  "enablePullDownRefresh": false,
-  "navigationBarTitleText": "",
-  "componentPlaceholder": {
-    "cs": "view",
-    "eb": "view",
-    "en": "view"
-  }
-}
+{"navigationStyle":"custom","navigationBarTextStyle":"black","navigationBarBackgroundColor":"#FFFFFF","backgroundTextStyle":"dark","onReachBottomDistance":50,"enablePullDownRefresh":false,"navigationBarTitleText":"","componentPlaceholder":{"cs":"view","eb":"view","en":"view"},"usingComponents":{"b4":"../../../e/p/a","el":"../../../e/b5/c","cs":"../../../mainAsy/a/ci","eu":"../../../e/dv/d","s":"../../../e/b4/h/b","oo":"./a/a","og":"../../c/f/a","nu":"../../c/d/a","k9":"../../$/e0","bw":"../../../e/b4/f/c","c":"../../../e/b4/e/a","e7":"../../../d/e/c","d2":"../../../e/cs/a","e":"../../../e/b1/b","eg":"../../../e/b4/k/b","an":"../../../e/ep/b","j":"../../../e/b6/b","t":"../../../e/b4/a/a","eb":"../../../mainAsy/a/bw","k7":"../../$/eb","en":"../../../activityAsy/a/t","r":"../../../e/c2/a","a":"../../../e/bv/e"}}

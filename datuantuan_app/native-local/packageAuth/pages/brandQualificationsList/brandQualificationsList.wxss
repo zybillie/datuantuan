@@ -1,0 +1,26 @@
+.a93{background-color:#fff;position:-webkit-sticky;position:sticky;width:100%;z-index:88}
+.a93 .tab-wrap{align-items:center;display:flex;padding:0 32rpx}
+.a93 .cq4{width:32rpx}
+.a93 .cq4,.a93 .cq5{flex-shrink:0;height:96rpx}
+.a93 .cq5{align-items:center;color:#58595b;display:flex;font-size:32rpx;line-height:1;position:relative}
+.a93 .cq5:not(:first-child){margin-left:48rpx}
+.a93 .cq5.lz{color:var(--theme-color-green,#07c160);font-weight:500}
+.a93 .cq5.lz::after{background-color:var(--theme-color-green,#07c160);bottom:0;content:"";height:4rpx;left:50%;position:absolute;transform:translateX(-50%);width:100%}
+.a30{background-color:#fff;margin-bottom:16rpx;padding:24rpx 32rpx 32rpx}
+.a30 .b4s{align-items:center;display:flex;justify-content:space-between;margin-bottom:24rpx}
+.a30 .b4s .baf{color:#151516;font-size:32rpx;font-weight:500;line-height:32rpx}
+.a30 .b4s .cq6{align-items:center;display:flex}
+.a30 .b4s .cq6 .b7{color:#9c9c9c;font-size:28rpx;line-height:28rpx}
+.a30 .b4s .cq6 .cq7{border-right:2rpx solid #9c9c9c;border-top:2rpx solid #9c9c9c;height:14rpx;margin-left:8rpx;transform:rotate(45deg);width:14rpx}
+.a30 .cqu{align-items:center;display:flex;font-size:28rpx;line-height:1;margin-bottom:24rpx}
+.a30 .cqu:last-child{margin-bottom:0}
+.a30 .cqu .cqv{color:#58595b}
+.a30 .cqu .cqw{color:rgba(0,0,0,.8)}
+.a30 .cqu .cq8{background-color:rgba(250,81,81,.12);border-radius:4rpx;color:#fa5151;font-size:24rpx;line-height:24rpx;margin-left:8rpx;padding:4rpx 8rpx}
+.fe{background-color:#fff;bottom:0;left:0;position:fixed;right:0;z-index:100}
+.fe .aya{justify-content:space-between;padding:24rpx}
+.fe .a0r,.fe .aya{align-items:center;display:flex}
+.fe .a0r{flex-direction:column;flex-shrink:0;width:140rpx}
+.fe .a0r .cq9{height:48rpx;width:48rpx}
+.fe .a0r .a0q{color:#9c9c9c;font-size:22rpx;line-height:22rpx;margin-top:8rpx}
+.fe .a1a{align-items:center;background-color:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;display:flex;font-size:34rpx;height:90rpx;justify-content:center;line-height:1;width:538rpx}
