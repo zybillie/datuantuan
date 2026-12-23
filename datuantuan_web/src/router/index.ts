@@ -64,6 +64,17 @@ const subpageRoutes: RouteRecordRaw[] = [
         }
     },
     {
+        path: '/orders/batch_refund/task_list',
+        name: 'orders_batch_refund_task_list',
+        component: () => import('@/views/dtt/orders/batch_refund_task_list.vue'),
+        meta: {
+            title: '批量退款记录',
+            activeMenu: '/orders/batch_refund',
+            slug: 'orders_batch_refund',
+            viewKey: 'orders/batch_refund_task_list'
+        }
+    },
+    {
         path: '/members/detail',
         name: 'members_detail',
         component: () => import('@/views/dtt/members/detail.vue'),
