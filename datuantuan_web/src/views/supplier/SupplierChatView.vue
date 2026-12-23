@@ -4,7 +4,7 @@
       <span class="sup-chat-title">聊天系统</span>
       <div class="sup-chat-user">
         <el-avatar :size="26">{{ account.nickName.slice(0, 1) }}</el-avatar>
-        <span>{{ account.nickName }}</span>
+        <el-icon :size="12" color="#999"><CaretBottom /></el-icon>
       </div>
     </header>
 
@@ -16,8 +16,18 @@
             <span class="sup-chat-shop-name">{{ account.nickName }}</span>
           </div>
           <div class="sup-chat-shop-tools">
-            <span>设置</span>
-            <span>移动端</span>
+            <div class="sup-chat-tool-item sup-chat-tool-setting">
+              <el-icon :size="15"><Setting /></el-icon>
+              <span>设置</span>
+              <div class="sup-chat-setting-tip">
+                <span class="sup-chat-tip-arrow" />
+                <span>PC端也支持团长消息设置啦</span>
+              </div>
+            </div>
+            <div class="sup-chat-tool-item">
+              <el-icon :size="15"><Iphone /></el-icon>
+              <span>移动端</span>
+            </div>
           </div>
         </div>
 
@@ -97,7 +107,7 @@ const filter = ref<'all' | 'unread'>('all')
 .sup-chat-user {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 13px;
 }
 
@@ -137,9 +147,45 @@ const filter = ref<'all' | 'unread'>('all')
 
 .sup-chat-shop-tools {
   display: flex;
-  gap: 10px;
-  font-size: 12px;
+  gap: 12px;
+  font-size: 11px;
   color: #666;
+}
+
+.sup-chat-tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  position: relative;
+}
+
+.sup-chat-setting-tip {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #141414;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.sup-chat-tip-arrow {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid #141414;
 }
 
 .sup-chat-tab-bar {

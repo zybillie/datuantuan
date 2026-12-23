@@ -11,14 +11,26 @@
       <div class="sup-hp-left">
         <div class="sup-hp-card">
           <div class="sup-hp-photo-empty">
-            <svg viewBox="0 0 140 110" width="120" height="94" aria-label="暂无图片">
-              <ellipse cx="70" cy="96" rx="44" ry="8" fill="#e6e9ef" />
-              <rect x="34" y="42" width="72" height="50" rx="6" fill="#d9dee7" />
-              <path d="M34 48l12-16h48l12 16z" fill="#e8ecf2" />
-              <path d="M52 44c4-14 32-14 36 0" fill="#2cc85b" />
-              <circle cx="58" cy="64" r="7" fill="#fff" />
-              <path d="M55 64l3 3 5-5" fill="none" stroke="#2cc85b" stroke-width="2" />
-              <path d="M64 20v-7M74 21l4-6M82 26l6-3" stroke="#2cc85b" stroke-width="2.5" stroke-linecap="round" />
+            <svg viewBox="0 0 160 120" width="136" height="102" aria-label="暂无图片">
+              <ellipse cx="80" cy="105" rx="46" ry="7" fill="#e6e9ef" />
+              <!-- 绿色提示线 -->
+              <path d="M68 24l-3-9M80 21V11M92 24l5-8" stroke="#1ec856" stroke-width="2.5" stroke-linecap="round" />
+              <!-- 纸箱主体 -->
+              <path d="M40 50h68l-4 48H44z" fill="#d9dfe8" />
+              <path d="M35 50l10-12h58l10 12z" fill="#eaedf3" />
+              <path d="M40 50l-8 8 8 2z" fill="#cfd6e2" />
+              <path d="M108 50l8 8-8 2z" fill="#cfd6e2" />
+              <!-- 纸箱前表面白色爱心 -->
+              <path d="M62 79c-5.5-4.5-9-7.5-9-11.2a4.8 4.8 0 0 1 9-2.4 4.8 4.8 0 0 1 9 2.4c0 3.7-3.5 6.7-9 11.2z" fill="#fff" />
+              <!-- 弯腰探入纸箱的绿衣小人 -->
+              <path d="M66 44c6-12 28-14 34-2l3 9H72z" fill="#1ec856" />
+              <!-- 悬挂在箱外的双腿与鞋 -->
+              <path d="M84 44c8 0 15 6 16 18l2 31h-9l-3-26-4 26h-9l2-34c0-9 1-15 5-15z" fill="#8b95a5" />
+              <ellipse cx="97" cy="95" rx="6" ry="3.2" fill="#e0a96d" />
+              <ellipse cx="83" cy="95" rx="6" ry="3.2" fill="#e0a96d" />
+              <!-- 周围装饰小点 -->
+              <circle cx="34" cy="40" r="2.2" fill="#cfd6e2" />
+              <circle cx="122" cy="70" r="2.5" fill="#d9dfe8" />
             </svg>
             <span>暂无图片</span>
           </div>
@@ -33,14 +45,35 @@
         <div class="sup-hp-card">
           <div class="sup-hp-goods-head">全部商品（0）</div>
           <div class="sup-hp-goods-empty">
-            <svg viewBox="0 0 140 120" width="110" height="94" aria-label="暂无商品">
-              <ellipse cx="70" cy="108" rx="40" ry="7" fill="#eef0f4" />
-              <rect x="36" y="44" width="52" height="58" rx="6" fill="#eef3fa" stroke="#cfd8e6" stroke-width="2" />
-              <path d="M48 44c0-10 28-10 28 0" fill="none" stroke="#9fb3cf" stroke-width="3" />
-              <path d="M62 76c-6-5-10-8-10-12a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 4-4 7-10 12z" fill="#c7d5e8" />
-              <circle cx="96" cy="40" r="9" fill="#ffd9b3" />
-              <path d="M88 52h16l4 24H84z" fill="#2cc85b" />
-              <path d="M90 76v28M102 76v28" stroke="#333" stroke-width="3.5" stroke-linecap="round" />
+            <svg viewBox="0 0 160 135" width="136" height="114" aria-label="暂无商品">
+              <ellipse cx="80" cy="124" rx="46" ry="6.5" fill="#eef1f6" />
+              <!-- 背景装饰小元素 -->
+              <circle cx="38" cy="46" r="2.5" fill="#d8e0ec" />
+              <path d="M118 38l5 5m0-5l-5 5" stroke="#d8e0ec" stroke-width="2" stroke-linecap="round" />
+              <circle cx="126" cy="76" r="2" fill="#cfd8e6" />
+              <!-- 左侧手提大购物袋 -->
+              <path d="M36 62h44l3 56H33z" fill="#f1f4f9" stroke="#cfd8e6" stroke-width="2" />
+              <path d="M48 62c0-13 20-13 20 0" fill="none" stroke="#b6c3d6" stroke-width="2.6" stroke-linecap="round" />
+              <!-- 购物袋白色/浅灰爱心图案 -->
+              <path d="M58 97c-7-5.5-11-9.2-11-13.8a6 6 0 0 1 11-3.2 6 6 0 0 1 11 3.2c0 4.6-4 8.3-11 13.8z" fill="#fff" stroke="#cfd8e6" stroke-width="1.5" />
+              <!-- 右侧提购物袋的绿裙女生 -->
+              <!-- 长发后摆 -->
+              <path d="M90 22c-6 2-9 10-7 22l4 4h14l5-6c2-11-3-22-16-20z" fill="#1e293b" />
+              <!-- 头部 -->
+              <circle cx="96" cy="30" r="8.5" fill="#ffd9bc" />
+              <path d="M88 28c2-8 14-9 17-1-4-3-11-2-17 1z" fill="#1e293b" />
+              <!-- 伸向左方提购物袋的手臂 -->
+              <path d="M91 45l-20 12" stroke="#ffd9bc" stroke-width="4.5" stroke-linecap="round" />
+              <!-- 叉腰右臂 -->
+              <path d="M103 45l8 12-6 9" fill="none" stroke="#ffd9bc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 绿色无袖连衣裙 -->
+              <path d="M89 42h15l5 39H83z" fill="#1ec856" />
+              <path d="M91 42l5 6 5-6" fill="#ffd9bc" />
+              <!-- 细长双腿与鞋子 -->
+              <line x1="92" y1="81" x2="90" y2="119" stroke="#ffd9bc" stroke-width="4.2" stroke-linecap="round" />
+              <line x1="101" y1="81" x2="104" y2="119" stroke="#ffd9bc" stroke-width="4.2" stroke-linecap="round" />
+              <ellipse cx="89" cy="121" rx="5" ry="2.5" fill="#334155" />
+              <ellipse cx="105" cy="121" rx="5" ry="2.5" fill="#334155" />
             </svg>
             <span>暂无商品</span>
           </div>

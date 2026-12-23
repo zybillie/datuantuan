@@ -1,13 +1,42 @@
 <template>
   <div class="sup-cs-page">
     <div class="sup-cs-shell">
-      <div class="sup-cs-top-tip">没有更早的消息了</div>
-      <div class="sup-cs-time">21:38</div>
+      <div class="sup-cs-msg-row">
+        <div class="sup-cs-bot-avatar" aria-label="官方客服机器人">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <rect width="40" height="40" rx="8" fill="#e9eef5" />
+            <ellipse cx="20" cy="21" rx="14" ry="12" fill="#fff" stroke="#cbd5e1" stroke-width="1" />
+            <rect x="10" y="15" width="20" height="10" rx="5" fill="#182230" />
+            <circle cx="15.5" cy="20" r="2.2" fill="#38e8ff" />
+            <circle cx="24.5" cy="20" r="2.2" fill="#38e8ff" />
+            <path d="M16 32h8l2 5H14z" fill="#d8e3f0" />
+            <rect x="17" y="33" width="6" height="3" rx="1.5" fill="#38bdf8" />
+          </svg>
+        </div>
+        <div class="sup-cs-bubble">
+          <div class="sup-cs-q">您好，为了快速解决您的疑问，请先确认您的身份?</div>
+          <a href="javascript:;" class="sup-cs-opt" @click.prevent="pickRole('团员')">我是团员，咨询跟团问题</a>
+          <a href="javascript:;" class="sup-cs-opt" @click.prevent="pickRole('团长')">我是团长，咨询开团问题</a>
+          <a href="javascript:;" class="sup-cs-opt" @click.prevent="pickRole('供货商')">我是供货商，咨询供货问题</a>
+        </div>
+      </div>
+
+      <div class="sup-cs-time">21:40</div>
 
       <div class="sup-cs-msg-row">
-        <div class="sup-cs-bot-avatar">🤖</div>
+        <div class="sup-cs-bot-avatar" aria-label="官方客服机器人">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <rect width="40" height="40" rx="8" fill="#e9eef5" />
+            <ellipse cx="20" cy="21" rx="14" ry="12" fill="#fff" stroke="#cbd5e1" stroke-width="1" />
+            <rect x="10" y="15" width="20" height="10" rx="5" fill="#182230" />
+            <circle cx="15.5" cy="20" r="2.2" fill="#38e8ff" />
+            <circle cx="24.5" cy="20" r="2.2" fill="#38e8ff" />
+            <path d="M16 32h8l2 5H14z" fill="#d8e3f0" />
+            <rect x="17" y="33" width="6" height="3" rx="1.5" fill="#38bdf8" />
+          </svg>
+        </div>
         <div class="sup-cs-bubble">
-          <div class="sup-cs-q">您好，为了快速解决您的疑问，请先确认您的身份？</div>
+          <div class="sup-cs-q">您好，为了快速解决您的疑问，请先确认您的身份?</div>
           <a href="javascript:;" class="sup-cs-opt" @click.prevent="pickRole('团员')">我是团员，咨询跟团问题</a>
           <a href="javascript:;" class="sup-cs-opt" @click.prevent="pickRole('团长')">我是团长，咨询开团问题</a>
           <a href="javascript:;" class="sup-cs-opt" @click.prevent="pickRole('供货商')">我是供货商，咨询供货问题</a>
@@ -20,7 +49,15 @@
 
       <div class="sup-cs-bottom">
         <div class="sup-cs-quick">
-          <button type="button" class="sup-cs-pill" @click="sendQuick('发订单给客服')">发订单给客服</button>
+          <button type="button" class="sup-cs-pill" @click="sendQuick('发订单给客服')">
+            <svg viewBox="0 0 16 16" width="14" height="14" class="sup-cs-pill-ico">
+              <rect x="2" y="1.5" width="12" height="13" rx="1.5" fill="none" stroke="#24b34b" stroke-width="1.3" />
+              <line x1="4.5" y1="5" x2="11.5" y2="5" stroke="#24b34b" stroke-width="1.2" />
+              <line x1="4.5" y1="8" x2="11.5" y2="8" stroke="#24b34b" stroke-width="1.2" />
+              <line x1="4.5" y1="11" x2="8.5" y2="11" stroke="#24b34b" stroke-width="1.2" />
+            </svg>
+            <span>发订单给客服</span>
+          </button>
           <button type="button" class="sup-cs-pill" @click="sendQuick('服务评价')">服务评价</button>
         </div>
         <div class="sup-cs-input-bar">
@@ -67,7 +104,7 @@ function sendInput() {
 }
 
 .sup-cs-shell {
-  width: 480px;
+  width: 440px;
   min-height: 100vh;
   background: #f5f5f5;
   display: flex;
@@ -76,25 +113,18 @@ function sendInput() {
   position: relative;
 }
 
-.sup-cs-top-tip {
-  text-align: center;
-  color: #999;
-  font-size: 13px;
-  margin-bottom: 18px;
-}
-
 .sup-cs-time {
   text-align: center;
   color: #999;
   font-size: 12px;
-  margin-bottom: 16px;
+  margin: 6px 0 18px;
 }
 
 .sup-cs-msg-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .sup-cs-bot-avatar {
@@ -105,8 +135,8 @@ function sendInput() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .sup-cs-bubble {
@@ -117,6 +147,7 @@ function sendInput() {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex: 1;
 }
 
 .sup-cs-q {
@@ -131,6 +162,13 @@ function sendInput() {
   color: #3a7afe;
   text-decoration: underline;
   font-size: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.sup-cs-opt:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .sup-cs-user-msg {
@@ -146,10 +184,11 @@ function sendInput() {
 .sup-cs-bottom {
   position: fixed;
   bottom: 0;
-  width: 480px;
+  width: 440px;
   background: #f5f5f5;
   padding: 8px 16px 12px;
   box-sizing: border-box;
+  border-top: 1px solid #ececec;
 }
 
 .sup-cs-quick {
@@ -166,6 +205,13 @@ function sendInput() {
   border-radius: 16px;
   font-size: 13px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sup-cs-pill-ico {
+  flex-shrink: 0;
 }
 
 .sup-cs-input-bar {

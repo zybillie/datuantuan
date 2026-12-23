@@ -3,9 +3,13 @@
     <header class="sup-hc-header">
       <div class="sup-hc-brand">
         <span class="sup-hc-logo">❤</span>
-        <span class="sup-hc-title">快团团供货商平台 · 帮助中心</span>
+        <div class="sup-hc-brand-text">
+          <span class="sup-hc-brand-name">快团团</span>
+          <span class="sup-hc-brand-sub">供货商版本</span>
+        </div>
+        <span class="sup-hc-sep">|</span>
+        <span class="sup-hc-title">帮助中心</span>
       </div>
-      <router-link to="/supplier/home" class="sup-hc-back">返回供货商后台</router-link>
     </header>
 
     <div class="sup-hc-body">
@@ -23,19 +27,22 @@
       </aside>
 
       <main class="sup-hc-main">
-        <h2 class="sup-hc-cat-title">{{ activeTab }}</h2>
-        <div class="sup-hc-list">
-          <div
-            v-for="(q, idx) in currentItems"
+        <div class="sup-hc-cat-head">
+          <h2 class="sup-hc-cat-title">{{ activeTab }}</h2>
+          <span class="sup-hc-total">共有 <em class="sup-hc-count">{{ currentItems.length }}</em> 条</span>
+        </div>
+        <ul class="sup-hc-list">
+          <li
+            v-for="q in currentItems"
             :key="q"
             class="sup-hc-item"
             :class="{ selected: selectedQuestion === q }"
             @click="selectedQuestion = q"
           >
-            <span class="sup-hc-num">{{ idx + 1 }}</span>
+            <span class="sup-hc-dot">•</span>
             <span class="sup-hc-q">{{ q }}</span>
-          </div>
-        </div>
+          </li>
+        </ul>
         <div v-if="selectedQuestion" class="sup-hc-detail">
           <div class="sup-hc-detail-title">{{ selectedQuestion }}</div>
           <div class="sup-hc-detail-meta">所属分类：{{ activeTab }} · 快团团供货商平台官方指引</div>
@@ -69,25 +76,26 @@ function selectTab(name: string) {
 <style scoped>
 .sup-hc-page {
   min-height: 100vh;
-  background: #f2f3f5;
+  background: #fff;
   color: #333;
   --el-color-primary: #3a7afe;
 }
 
 .sup-hc-header {
-  height: 56px;
+  height: 54px;
   background: #fff;
-  border-bottom: 1px solid #e8eaed;
+  border-bottom: 1px solid #f0f1f4;
   padding: 0 32px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 .sup-hc-brand {
+  width: 960px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .sup-hc-logo {
@@ -99,31 +107,48 @@ function selectTab(name: string) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 14px;
+}
+
+.sup-hc-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.sup-hc-brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #24b34b;
+}
+
+.sup-hc-brand-sub {
+  font-size: 10px;
+  color: #888;
+}
+
+.sup-hc-sep {
+  color: #dcdfe6;
+  margin: 0 4px;
 }
 
 .sup-hc-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-}
-
-.sup-hc-back {
-  color: #3a7afe;
-  text-decoration: none;
-  font-size: 13px;
+  color: #222;
 }
 
 .sup-hc-body {
-  max-width: 1080px;
-  margin: 20px auto;
+  width: 960px;
+  margin: 16px auto 40px;
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 16px;
+  grid-template-columns: 180px 1fr;
+  min-height: calc(100vh - 90px);
 }
 
 .sup-hc-sidebar {
-  background: #fff;
-  border-radius: 4px;
-  padding: 12px 0;
+  border-right: 1px solid #f0f1f4;
+  padding: 4px 0;
   display: flex;
   flex-direction: column;
 }
@@ -131,70 +156,81 @@ function selectTab(name: string) {
 .sup-hc-nav {
   border: none;
   background: transparent;
-  padding: 12px 20px;
+  padding: 13px 20px;
   text-align: left;
   font-size: 14px;
-  color: #555;
+  color: #333;
   cursor: pointer;
 }
 
 .sup-hc-nav.active {
-  background: #eef4ff;
+  background: #edf4ff;
   color: #3a7afe;
-  font-weight: 600;
-  border-right: 3px solid #3a7afe;
+  font-weight: 500;
+  border-right: 2px solid #3a7afe;
 }
 
 .sup-hc-main {
-  background: #fff;
-  border-radius: 4px;
-  padding: 24px 28px;
+  padding: 10px 36px;
+}
+
+.sup-hc-cat-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .sup-hc-cat-title {
-  margin: 0 0 16px;
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
+  color: #222;
+}
+
+.sup-hc-total {
+  font-size: 12px;
+  color: #999;
+}
+
+.sup-hc-count {
+  font-style: normal;
+  color: #3a7afe;
+  font-weight: 500;
 }
 
 .sup-hc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .sup-hc-item {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 4px;
+  align-items: flex-start;
+  gap: 8px;
   cursor: pointer;
   font-size: 13px;
+  color: #333;
+  line-height: 1.5;
 }
 
 .sup-hc-item:hover,
 .sup-hc-item.selected {
-  background: #f5f8ff;
   color: #3a7afe;
 }
 
-.sup-hc-num {
-  width: 20px;
-  height: 20px;
-  border-radius: 3px;
-  background: #eef4ff;
-  color: #3a7afe;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  flex-shrink: 0;
+.sup-hc-dot {
+  color: #999;
+  line-height: 1.4;
 }
 
 .sup-hc-detail {
-  margin-top: 20px;
-  padding: 16px;
+  margin-top: 22px;
+  padding: 14px 16px;
   background: #f8f9fb;
   border-radius: 4px;
   border-left: 3px solid #3a7afe;

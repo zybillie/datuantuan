@@ -93,6 +93,7 @@ export const HOME_FAQ_TABS: { name: string; items: string[] }[] = [
     "items": [
       "供货商平台是什么？",
       "供货商平台对于商家有什么价值？",
+      "供货商平台登录网址是什么？",
       "主体实名认证的时候，“新主体管理员”是什么意思？应该填谁的信息？后续是否可以变更？",
       "是否需要法人本人操作企业认证？",
       "如果公司为境外主体可以入驻吗？",
@@ -101,7 +102,7 @@ export const HOME_FAQ_TABS: { name: string; items: string[] }[] = [
       "哪些类目商品不支持报名活动呢？",
       "有哪些人可以看到这个平台？",
       "报名活动的商品会怎样展现给团长？",
-      "供货商平台入驻指南",
+      "如何入驻供货商平台？",
       "品牌资料提交审核总是不通过，是什么原因？"
     ]
   },
@@ -1257,7 +1258,7 @@ export interface DraftGoodsItem {
   sold_quantity: number
   status_text: string
   spec_text: string
-  goods_type: 'public' | 'private'
+  goods_type: 'public' | 'private' | ''
 }
 
 export const IMPORT_GOODS_LIST: ImportGoodsItem[] = [
@@ -1287,6 +1288,6 @@ export const INITIAL_DRAFT_LIST: DraftGoodsItem[] = [
     sold_quantity: 0,
     status_text: '编辑中',
     spec_text: '默认规格',
-    goods_type: 'public',
+    goods_type: '',
   },
 ]

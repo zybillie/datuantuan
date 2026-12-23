@@ -87,16 +87,23 @@
 
         <div class="sup-ge-row">
           <label class="sup-ge-label"><span class="req">*</span>商品分类</label>
-          <div class="sup-ge-field sup-cat-line">
-            <span>{{ currentCategory.category_name }}</span>
-            <a href="javascript:;" class="sup-link" @click.prevent="catModalVisible = true">修改分类</a>
+          <div class="sup-ge-field">
+            <div class="sup-cat-line">
+              <span>{{ currentCategory ? currentCategory.category_name : '未分类' }}</span>
+              <a href="javascript:;" class="sup-link" @click.prevent="catModalVisible = true">修改分类</a>
+            </div>
+            <div v-if="errors.category" class="sup-err">{{ errors.category }}</div>
           </div>
         </div>
 
         <div class="sup-ge-row">
           <label class="sup-ge-label"><span class="req">*</span>商品属性</label>
           <div class="sup-ge-field">
-            <div class="sup-prop-panel">
+            <template v-if="!currentCategory">
+              <div class="sup-prop-empty">请选择商品分类</div>
+              <div v-if="errors.properties" class="sup-err">{{ errors.properties }}</div>
+            </template>
+            <div v-else class="sup-prop-panel">
               <div class="sup-prop-grid">
                 <div v-for="prop in currentCategory.goods_property_list" :key="prop.name" class="sup-prop-item">
                   <label class="sup-prop-label">
@@ -150,10 +157,11 @@
         <div class="sup-ge-row">
           <label class="sup-ge-label"><span class="req">*</span>商品类型</label>
           <div class="sup-ge-field">
-            <el-radio-group v-model="form.goodsType">
+            <el-radio-group v-model="form.goodsType" class="sup-goods-type-group" @change="delete errors.goodsType">
               <el-radio label="public">公开商品</el-radio>
               <el-radio label="private">非公开商品</el-radio>
             </el-radio-group>
+            <div v-if="errors.goodsType" class="sup-err">{{ errors.goodsType }}</div>
           </div>
         </div>
       </div>
@@ -376,14 +384,15 @@ const defaultCat =
   categories.find((c) => c.category_name === '百货家清') ||
   categories[0]
 
-const currentCategoryId = ref<number>(defaultCat.category_id)
+const currentCategoryId = ref<number | null>(route.query.draft_id ? null : defaultCat.category_id)
 const tempCategoryId = ref<number>(defaultCat.category_id)
 const catModalVisible = ref(false)
 const priceCtrlInfoVisible = ref(false)
 const addAddrVisible = ref(false)
 
 const currentCategory = computed(() => {
-  return categories.find((c) => c.category_id === currentCategoryId.value) || categories[0]
+  if (currentCategoryId.value === null) return null
+  return categories.find((c) => c.category_id === currentCategoryId.value) || null
 })
 
 const addresses = ref<ReturnAddressItem[]>([...RETURN_ADDRESS_LIST])
@@ -435,10 +444,16 @@ function applyDraftIfPresent(draftId: unknown) {
   form.goodsName = draft.goods_name
   form.goodsDesc = draft.goods_desc
   form.images = [...draft.detail_gallery]
-  form.goodsType = draft.goods_type
+  currentCategoryId.value = null
+  form.goodsType = draft.goods_type || ''
   form.stock = String(draft.total_quantity)
   form.retailPrice = draft.retail_price
   form.goodsCode = draft.external_sku_id
+  errors.category = '商品分类 不能为空'
+  errors.properties = '商品属性 不能为空'
+  if (!form.goodsType) {
+    errors.goodsType = '商品类型 不能为空'
+  }
 }
 
 applyDraftIfPresent(route.query.draft_id)
@@ -477,6 +492,8 @@ function addCustomProp() {
 
 function applyCategory() {
   currentCategoryId.value = tempCategoryId.value
+  delete errors.category
+  delete errors.properties
   catModalVisible.value = false
 }
 
@@ -517,11 +534,21 @@ function validateAndSubmit(mode: 'publish' | 'draft') {
     errors.brandId = '品牌 不能为空'
     ok = false
   }
-  for (const prop of currentCategory.value.goods_property_list) {
-    if (prop.is_required && !String(form.properties[prop.name] || '').trim()) {
-      errors['prop_' + prop.name] = '请填写' + prop.name
-      ok = false
+  if (!currentCategory.value) {
+    errors.category = '商品分类 不能为空'
+    errors.properties = '商品属性 不能为空'
+    ok = false
+  } else {
+    for (const prop of currentCategory.value.goods_property_list) {
+      if (prop.is_required && !String(form.properties[prop.name] || '').trim()) {
+        errors['prop_' + prop.name] = '请填写' + prop.name
+        ok = false
+      }
     }
+  }
+  if (!form.goodsType) {
+    errors.goodsType = '商品类型 不能为空'
+    ok = false
   }
   if (!ok) {
     ElMessage.error('请完善必填项后再提交')
@@ -835,5 +862,19 @@ function validateAndSubmit(mode: 'publish' | 'draft') {
   background: #eef4ff;
   color: #3a7afe;
   font-weight: 600;
+}
+
+.sup-prop-empty {
+  font-size: 13px;
+  color: #666;
+  padding-top: 6px;
+}
+
+.sup-goods-type-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 4px;
 }
 </style>
