@@ -123,15 +123,15 @@ export const DTT_SIDEBAR_MENUS: DttSidebarEntry[] = [
  * 其余已实现的站内路由（从顶栏账号菜单/业务页内入口跳转，保留路由注册不破坏现有功能）
  */
 const EXTRA_DTT_ROUTES: Array<DttMenuItem & { activeMenu?: string }> = [
-    { title: '商品管理', path: '/local_life/list', slug: 'local_life_list', viewKey: 'local_life/list', activeMenu: '/orders/local_life/order_list' },
-    { title: '门店管理', path: '/local_life/store_list', slug: 'local_life_store_list', viewKey: 'local_life/store_list', activeMenu: '/orders/local_life/order_list' },
-    { title: '门店数据', path: '/local_life/store_statistics', slug: 'local_life_store_statistics', viewKey: 'local_life/store_statistics', activeMenu: '/orders/local_life/order_list' },
+    { title: '本地生活', path: '/local_life/list', slug: 'local_life_list', viewKey: 'local_life/list', activeMenu: '/orders/local_life/order_list' },
+    { title: '本地生活 > 门店管理', path: '/local_life/store_list', slug: 'local_life_store_list', viewKey: 'local_life/store_list', activeMenu: '/orders/local_life/order_list' },
+    { title: '本地生活 > 门店数据', path: '/local_life/store_statistics', slug: 'local_life_store_statistics', viewKey: 'local_life/store_statistics', activeMenu: '/orders/local_life/order_list' },
     { title: '供货商品库', path: '/supply/goods', slug: 'supply_goods', viewKey: 'supply/goods', activeMenu: '/goods_list' },
     { title: '去进货', path: '/supply/purchase', slug: 'supply_purchase', viewKey: 'supply/purchase', activeMenu: '/goods_list' },
     { title: '进货管理', path: '/supply/manage', slug: 'supply_manage', viewKey: 'supply/manage', activeMenu: '/goods_list' },
-    { title: '供货批量退款', path: '/supply_batch_refund', slug: 'supply_batch_refund', viewKey: 'supply/batch_refund', activeMenu: '/orders/batch_refund' },
-    { title: '推单记录', path: '/orders/grouper/push_order_record', slug: 'orders_grouper_push_order_record', viewKey: 'orders/grouper_push_order_record', activeMenu: '/orders/order_list' },
-    { title: '供货数据中心', path: '/orders/grouper/data_center', slug: 'orders_grouper_data_center', viewKey: 'orders/grouper_data_center', activeMenu: '/data/data_center_overview' },
+    { title: '官方商品库 > 批量退款', path: '/supply_batch_refund', slug: 'supply_batch_refund', viewKey: 'supply/batch_refund', activeMenu: '/orders/batch_refund' },
+    { title: '供货商 > 推单记录', path: '/orders/grouper/push_order_record', slug: 'orders_grouper_push_order_record', viewKey: 'orders/grouper_push_order_record', activeMenu: '/orders/order_list' },
+    { title: '供货商 > 数据中心', path: '/orders/grouper/data_center', slug: 'orders_grouper_data_center', viewKey: 'orders/grouper_data_center', activeMenu: '/data/data_center_overview' },
     { title: '客户画像', path: '/work_wechat/portrait', slug: 'work_wechat_portrait', viewKey: 'work_wechat/portrait', activeMenu: '/work_wechat' },
     { title: '话术库', path: '/work_wechat/quick_reply', slug: 'work_wechat_quick_reply', viewKey: 'work_wechat/quick_reply', activeMenu: '/work_wechat' },
     { title: '员工活码', path: '/work_wechat/live_code', slug: 'work_wechat_live_code', viewKey: 'work_wechat/live_code', activeMenu: '/work_wechat' },

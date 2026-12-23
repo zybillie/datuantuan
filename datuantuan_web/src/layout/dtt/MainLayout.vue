@@ -107,7 +107,7 @@
                 </div>
             </header>
 
-            <main class="dtt-content">
+            <main class="dtt-content" :class="{ 'dock-clearance': dockClearance }">
                 <router-view />
             </main>
         </div>
@@ -239,6 +239,26 @@ provide('setDttHeaderTitle', (title: string | null) => {
 })
 
 const pageTitle = computed(() => headerTitleOverride.value || String(route.meta?.headerTitle || route.meta?.title || '团购活动'))
+
+// 右侧悬浮「智能助手/通知」栏（right:16px，宽约 62px）会压住内容右缘；
+// 以下 PR #16 路由在 1440 宽下为内容区预留右侧间距，避免操作列/分页/按钮被遮挡。
+const DOCK_CLEARANCE_PATHS = new Set([
+    '/local_life/list',
+    '/local_life/edit',
+    '/local_life/store_list',
+    '/local_life/store_statistics',
+    '/supply_batch_refund',
+    '/supply/goods',
+    '/orders/grouper/data_center',
+    '/orders/grouper/push_order_record',
+    '/work_wechat',
+    '/work_wechat/index',
+    '/live/list',
+    '/orders/package_center',
+    '/orders/modify_address',
+    '/data/feedback_create'
+])
+const dockClearance = computed(() => DOCK_CLEARANCE_PATHS.has(route.path))
 const headerBreadcrumbs = computed(() => {
     const list = route.meta?.breadcrumbs as Array<{ label: string; to?: string }> | undefined
     return Array.isArray(list) ? list : []
@@ -468,6 +488,10 @@ function handleAccountCommand(cmd: string) {
     flex: 1;
     overflow-y: auto;
     padding: 16px 20px;
+}
+
+.dtt-content.dock-clearance {
+    padding-right: 86px;
 }
 
 .floating-dock {
