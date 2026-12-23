@@ -100,6 +100,7 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/data/crm_detail.vue'),
         meta: {
             title: '查看用户',
+            breadcrumbs: [{ label: '团员运营', to: '/data/crm' }, { label: '查看用户' }],
             activeMenu: '/data/crm',
             slug: 'data_crm_detail',
             viewKey: 'data/crm_detail'
