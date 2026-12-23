@@ -1,0 +1,6 @@
+.a4q{align-items:center;background-image:url("https://promotion.pddpic.com/promo/ktt/wx/cf81.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;display:flex;flex-direction:column;height:588rpx;justify-content:flex-start;line-height:1;padding-top:36rpx;width:592rpx}
+.a4r{color:#b98547;font-size:28rpx}
+.g5{color:#ff6722;font-family:ktt-number;font-size:96rpx;font-weight:700;line-height:1;margin-top:118rpx}
+.g5 .eo{font-size:56rpx;margin-right:3rpx}
+.a4s{color:#fff;font-size:24rpx;margin-top:88rpx;opacity:.6}
+.btn{height:96rpx;margin-top:40rpx;width:536rpx}

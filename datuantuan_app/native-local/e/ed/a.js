@@ -1,0 +1,1 @@
+(0,require("../../c").p)({externalClasses:["external-class"],options:{virtualHost:!0},p:{data:[3,{}]}});

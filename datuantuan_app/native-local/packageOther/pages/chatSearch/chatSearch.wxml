@@ -1,0 +1,25 @@
+<r style="display: contents">
+    <el usePlace title="{{title}}"></el>
+    <v class="byr">
+        <eg focus bindonSearch="handleSearch" exClsSearchClass="bys" placeholder="{{isB?'搜索快团团昵称/微信昵称/聊天记录':'搜索快团团昵称/微信昵称'}}" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+    </v>
+    <v class="fks" wx:if="{{isB&&conversations.length&&messageConversations.length}}">
+        <v bind:tap="selectedPanel" class="b2c" data-type="{{SEARCH_TAB_TYPE.member}}">
+            <text class="{{selected==SEARCH_TAB_TYPE.member?'lz':''}}">{{isB?'团员':'团长'}}</text>
+        </v>
+        <v bind:tap="selectedPanel" class="cl_" data-type="{{SEARCH_TAB_TYPE.messageHistory}}">
+            <text class="{{selected==SEARCH_TAB_TYPE.messageHistory?'lz':''}}">聊天记录</text>
+        </v>
+    </v>
+    <v class="search-list" wx:if="{{selected==SEARCH_TAB_TYPE.member&&conversations.length}}">
+        <s bind:loadMore="searchMoreList" hasMore="{{hasMoreLeaderGroup}}" loading="{{isLoading}}" noMoreBgColor="{{'#f0f0f0'}}" noMoreText="没有更多了" rootMargin="{{400}}">
+            <qi bind:tap="tapChatItem" chatItem="{{item}}" data-item="{{item}}" keyword="{{searchValue}}" wx:for="{{conversations}}"></qi>
+        </s>
+    </v>
+    <v class="search-list" wx:if="{{selected==SEARCH_TAB_TYPE.messageHistory&&messageConversations.length}}">
+        <s bind:loadMore="searchMoreList" hasMore="{{hasMoreMessage}}" loading="{{isLoading}}" noMoreBgColor="{{'#f0f0f0'}}" noMoreText="没有更多了" rootMargin="{{400}}">
+            <qi bind:tap="tapChatItem" chatItem="{{item}}" data-item="{{item}}" keyword="{{searchValue}}" wx:for="{{messageConversations}}"></qi>
+        </s>
+    </v>
+    <t></t>
+</r>

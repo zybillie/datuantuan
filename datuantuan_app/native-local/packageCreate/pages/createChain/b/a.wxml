@@ -1,0 +1,14 @@
+<p bind:close="cancel" show="{{show}}">
+    <v class="tb" slot="body">
+        <v class="tc">
+            <v catch:tap="nh" class="item" data-index="{{index}}" data-item="{{item}}" wx:for="{{options}}" wx:key="*this">
+                <v class="td" wx:if="{{item.icon}}">
+                    <image mode="aspectFit" src="{{item.icon}}"></image>
+                </v>
+                <text>{{item.text}}</text>
+            </v>
+        </v>
+        <v class="p5"></v>
+        <v bindtap="cancel" class="item _">取消</v>
+    </v>
+</p>

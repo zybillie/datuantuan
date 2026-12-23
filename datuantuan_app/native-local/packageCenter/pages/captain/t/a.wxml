@@ -1,0 +1,39 @@
+<scroll-view scrollX class="hlk">
+    <v class="tab-wrap {{isScrollTab?'hll':''}}">
+        <v bind:tap="handleChangeTab" class="tab-item" data-id="{{item.id}}" data-log="{{item.track}}" wx:for="{{tabList}}" wx:key="index">
+            <v class="hlm {{selectedSortTypeId===item.id?'a0l':''}}" wx:if="{{item.image}}">
+                <a externalStyle="{{item.style}}" src="{{item.image}}"></a>
+            </v>
+            <v class="a1f {{helpSellTabType=='all'&&selectedSortTypeId===item.id?'a0l':''}}" wx:else>{{item.name}}</v>
+        </v>
+        <v bind:tap="handleChangeHelpSellTab" class="tab-item" data-log="7556062" data-type="topic" wx:if="{{showTopic}}">
+            <v class="a1f a0l" wx:if="{{helpSellTabType=='topic'}}">
+                <a src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/a37b.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/5e43.png.slim.png'}}" vClass="hln"></a>
+            </v>
+            <v class="a1f" wx:else>
+                <a src="wx/c349" vClass="hln"></a>
+            </v>
+        </v>
+        <v bind:tap="handleChangeHelpSellTab" class="tab-item" data-log="7556063" data-type="helpSell" wx:if="{{isHelpSell&&!isAdmin}}">
+            <v class="a1f {{helpSellTabType=='helpSell'?'a0l':''}}">帮卖</v>
+        </v>
+        <v bind:tap="handleChangeHelpSellTab" class="tab-item" data-log="7556064" data-type="video" wx:if="{{showVideo}}">
+            <v class="a1f {{helpSellTabType=='video'?'a0l':''}}">视频</v>
+        </v>
+    </v>
+</scroll-view>
+<v class="hlo" wx:if="{{helpSellTabType=='all'&&selectedSortTypeId===SORT_ID.SALE}}">
+    <v bindtap="Dk" class="hlp {{saleTabKey===item.id?'hlq':''}}" data-id="{{item.id}}" data-log="{{item.track}}" wx:for="{{saleTabList}}" wx:key="index">{{item.name}}</v>
+</v>
+<e useNew log="9690474" observerClass="hlr" wx:if="{{helpSellTabType==='all'&&activityCategoryStatList.length>1&&selectedSortTypeId!==SORT_ID.DOUBLE_11}}">
+    <tg activeKey="{{activityCategory}}" bindchange="Dj" externalClass="b6k" scrollContentClass="hlu {{$isAcgTheme?'gc':''}}" tabKeyName="categoryId" tabs="{{activityCategoryStatList}}">
+        <v class="fyt {{item.categoryId===activityCategory?'hlv':''}}" slot="{{index}}" wx:for="{{activityCategoryStatList}}" wx:key="index"> {{item.categoryName}} </v>
+        <v class="hlw" slot="sort-after-content"></v>
+    </tg>
+    <v class="hls">
+        <v class="hlt"></v>
+        <v bind:tap="showGroupCatePanel" class="byw">
+            <a src="wx/d338"></a>
+        </v>
+    </v>
+</e>

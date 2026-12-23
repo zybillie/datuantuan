@@ -1,0 +1,11 @@
+<block wx:if="{{openType==='getPhoneNumber'&&($gray.forceSmsVerify||useSms)}}">
+    <v bindtap="ph" class="external-class" style="{{customStyle}}">
+        <slot></slot>
+    </v>
+    <v class="byi {{inModal?'z1':''}}" wx:if="{{showSmsVerifyDialog}}">
+        <cf bind:close="pi" bind:getPhoneNumber="getPhoneNumber"></cf>
+    </v>
+</block>
+<button bindgetphonenumber="getPhoneNumber" catchtap="btnTap" class="external-class" disabled="{{disabled}}" hoverClass="none" openType="{{openType}}" phoneNumberNoQuotaToast="{{false}}" style="{{customStyle}}" wx:else>
+    <slot></slot>
+</button>

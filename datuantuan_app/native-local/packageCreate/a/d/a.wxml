@@ -1,0 +1,4 @@
+<v class="b56">
+    <input bindblur="handleBlur" bindinput="handleInput" class="y4 input-class" placeholder="请输入" placeholderClass="v4 placeholder-class" type="{{type}}" value="{{value}}"></input>
+    <v class="v6" wx:if="{{suffixText}}">{{suffixText}}</v>
+</v>

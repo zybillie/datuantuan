@@ -1,0 +1,113 @@
+<r style="display: contents">
+    <el usePlace title="设置立享免单"></el>
+    <v class="de4">
+        <v class="b9e">
+            <v class="gr">立享免单可让下单用户拉人抢券，秒提复购</v>
+            <v bindtap="G0" class="a42">查看详情 <v class="c3k"></v>
+            </v>
+        </v>
+        <v class="af- dri">
+            <v class="cqj">
+                <v class="d_e">免单券类型</v>
+                <v class="b0c">
+                    <v bindtap="G1" class="arl" data-path="couponType" data-type="{{COUPON_TYPE.reduce}}">
+                        <m select="{{couponType===COUPON_TYPE.reduce}}"></m>
+                        <text class="c2o">满减券</text>
+                    </v>
+                    <v bindtap="G1" class="arl" data-path="couponType" data-type="{{COUPON_TYPE.normal}}">
+                        <m select="{{couponType===COUPON_TYPE.normal}}"></m>
+                        <text class="c2o">无门槛券</text>
+                    </v>
+                </v>
+            </v>
+            <v class="d_g">
+                <v class="d_e">免单券金额<text wx:if="{{couponType===COUPON_TYPE.normal}}">(券包金额建议小于商品最低价格)</text>
+                </v>
+                <v class="d_f" wx:if="{{couponType===COUPON_TYPE.reduce}}">每张券优惠力度均<text>92折</text>，券包金额建议小于商品最低价格</v>
+                <v bindtap="G1" class="dh d_i" data-path="couponPackAmount" data-type="10">
+                    <v class="d_h">
+                        <m select="{{couponPackAmount==='10'}}"></m>
+                    </v>
+                    <v class="bz6" wx:if="{{couponType===COUPON_TYPE.reduce}}">
+                        <text class="g5">10元券</text>：满62减5 <text>x1</text>、满37减3 <text>x1</text>、满25减2 <text>x1</text>
+                    </v>
+                    <v class="bz6" wx:else>
+                        <text class="g5">10元券</text>：3元 <text>x2</text>、2元 <text>x2</text>
+                    </v>
+                </v>
+                <v bindtap="G1" class="dh" data-path="couponPackAmount" data-type="20">
+                    <v class="d_h">
+                        <m select="{{couponPackAmount==='20'}}"></m>
+                    </v>
+                    <v class="bz6" wx:if="{{couponType===COUPON_TYPE.reduce}}">
+                        <text class="g5">20元券</text>：满62减5 <text>x1</text>、满50减4 <text>x1</text>、满37减3 <text>x3</text>、满25减2 <text>x1</text>
+                    </v>
+                    <v class="bz6" wx:else>
+                        <text class="g5">20元券</text>：5元 <text>x1</text>、4元 <text>x1</text>、3元 <text>x3</text>、2元 <text>x1</text>
+                    </v>
+                </v>
+                <v bindtap="G1" class="dh" data-path="couponPackAmount" data-type="30">
+                    <v class="d_h">
+                        <m select="{{couponPackAmount==='30'}}"></m>
+                    </v>
+                    <v class="bz6" wx:if="{{couponType===COUPON_TYPE.reduce}}">
+                        <text class="g5">30元券</text>：满62减5 <text>x2</text>、满50减4 <text>x2</text>、满37减3 <text>x2</text>、满25减2 <text>x3</text>
+                    </v>
+                    <v class="bz6" wx:else>
+                        <text class="g5">30元券</text>：5元 <text>x1</text>、4元 <text>x1</text>、3元 <text>x5</text>、2元 <text>x3</text>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="af-">
+            <v class="aga">
+                <v class="c8z">本团免单数量</v>
+                <input bindblur="G2" bindinput="G2" class="dlx" data-path="totalRewards" placeholder="请输入，最多可设置100个" placeholderStyle="color:#9C9C9C" type="number" value="{{totalRewards}}"></input>
+            </v>
+            <v class="aga">
+                <v class="c8z">免单券使用期限</v>
+                <input bindblur="G2" bindinput="G2" class="dlx" data-path="durationDays" placeholder="请输入，最多可设置30天" placeholderStyle="color:#9C9C9C" type="number" value="{{durationDays}}"></input>
+            </v>
+        </v>
+        <v class="af-">
+            <v class="cqj">
+                <v class="d_e">助力对象</v>
+                <v class="b0c">
+                    <v bindtap="G1" class="arl" data-path="assistType" data-type="{{ASSIST_TYPE.all}}">
+                        <m select="{{assistType===ASSIST_TYPE.all}}"></m>
+                        <v class="c2o">不限身份</v>
+                    </v>
+                    <v bindtap="G1" class="arl" data-path="assistType" data-type="{{ASSIST_TYPE.new}}">
+                        <m select="{{assistType===ASSIST_TYPE.new}}"></m>
+                        <v class="c2o">店新客<text>(从未跟团过你的用户)</text>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="af-">
+            <v class="aga d_j">
+                <v class="c8z">助力人数<text>(最多4人)</text>
+                </v>
+                <v class="d_k">
+                    <v bindtap="G3" class="d_l"></v>
+                    <v class="ka">{{assistCnt}}</v>
+                    <v bindtap="handleAdd" class="akt"></v>
+                </v>
+            </v>
+        </v>
+        <v class="af-">
+            <v class="ai3">规则说明</v>
+            <v class="u">
+                <v>1. 已发出的优惠券无法追回，团长需谨慎配置；</v>
+                <v>2.邀请对象点击分享链接并助力后，才计入成功人数；</v>
+                <v>3. 活动发布后，不可修改或删除，但可关闭，且关闭后不可重启；</v>
+                <v>4. <text>仅“订单金额≥免单券金额”的订单，团员才会有立享免单活动入口，建议团长参考团购商品价格设置“免单券金额”;</text>
+                </v>
+                <v>5. 活动时效和团购时效一致，但活动时效最长300天。活动发布300天后活动会自动关闭，且关闭后不可重启。活动发布300天内，如团购结束活动会结束，团购重启活动也会重启，且团员发起的未助力成功的活动可继续邀请好友助力领免单;</v>
+            </v>
+        </v>
+        <hw bind:cancel="handleCancel" bind:confirm="handleSubmit" cancelText="取消" okText="{{assistOrderFreeSn?'确认修改':'创建'}}" type="cancel-confirm"></hw>
+    </v>
+    <an id="_wxModal"></an>
+</r>

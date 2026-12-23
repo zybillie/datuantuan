@@ -1,0 +1,29 @@
+<r style="display: contents">
+    <el usePlace title="历史生成记录"></el>
+    <v class="daz">
+        <v class="da0">
+            <do enableFlex scrollWithAnimation scrollXAnchor wrapStyle="height: 60rpx;">
+                <v style="width: 32rpx;"></v>
+                <kt key="{{index}}" wx:for="{{TAB_LIST}}" wx:key="index">
+                    <v bindtap="switchTab" class="tab-item {{currentIdx===index?'lz':''}}" data-idx="{{index}}" data-tab="{{item.key}}" data-type="{{item.type}}" id="{{'tab'+index}}" style="{{index===TAB_LIST.length-1?'margin-right:0':''}}">
+                        <text>{{item.text}}</text>
+                    </v>
+                </kt>
+                <v style="width: 32rpx;"></v>
+            </do>
+        </v>
+        <v class="a9p" style="height: calc(100vh - {{navBarHeight}}px - 96rpx);" wx:if="{{schemeList.length<=0&&!schemeHasMore}}">
+            <v class="um"></v>
+            <v class="bl4"></v>
+            <v class="acs">没有可用的{{type===LINK_TYPE.GROUP_PASSWORD?'团口令':'链接'}}</v>
+            <v class="up"></v>
+        </v>
+        <v class="acj" wx:elif="{{schemeList.length>0}}">
+            <s bind:loadMore="loadMoreScheme" hasMore="{{schemeHasMore}}" noMoreText="">
+                <ks schemeData="{{item}}" wx:for="{{schemeList}}" wx:key="index"></ks>
+            </s>
+            <v class="c7i"></v>
+        </v>
+        <t></t>
+    </v>
+</r>

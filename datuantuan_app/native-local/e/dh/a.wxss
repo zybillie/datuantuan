@@ -1,0 +1,9 @@
+@keyframes loading-animation-recycle-view{0%{transform:rotate(0deg)}
+to{transform:rotate(1turn)}
+}.recycle-view{position:relative}
+.v4{opacity:0}
+.aqe{left:0;overflow:auto;position:absolute;right:0;top:0}
+.aqf{border:2rpx solid #07c160;border-radius:8rpx;color:#07c160;font-size:28rpx;height:60rpx;line-height:60rpx;margin:48rpx 0;text-align:center;width:176rpx}
+.ac0{align-items:center;display:flex;flex-direction:row;justify-content:center}
+.aqg{animation:loading-animation-recycle-view 1s linear 0s infinite;background-image:url(https://promotion.pddpic.com/promo/ktt/wx/b34d.png.slim.png);background-repeat:no-repeat;background-size:contain;height:30rpx;margin:0.18rpx 0 0.13rpx;width:30rpx}
+.aqh{color:#ccc;font-size:24rpx;line-height:24rpx;padding-left:14rpx}

@@ -1,0 +1,44 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bindback="handleBack" title="素材场景标签介绍"></el>
+    <v class="bk6">
+        <v class="t">什么是场景标签</v>
+        <v class="c6v">用户可将商品的素材按照分享场景进行分类，目前支持<text class="eg9">种草、实拍、好评、比价</text>四种标签。</v>
+        <v class="t">为什么要设置场景标签</v>
+        <v class="c6v"> 按场景对素材进行分类，团长可以更方便地管理自己的团购商品素材，在社群、朋友圈分享，吸引顾客下单。 向帮卖团长提供各种场景所使用的素材，帮卖团长可以更方便全面地分享商品，帮助帮卖团长更好宣传商品，提高销量。 </v>
+        <v class="eg_">
+            <v class="aiy" wx:for="{{sceneTagList}}">
+                <v class="b4s"></v>
+                <v id="init-card" wx:if="{{index===0}}"></v>
+                <v class="ch3">
+                    <j externalClass="h" src="{{item.avatar}}"></j>
+                    <v class="gn">
+                        <v class="j2">{{item.name}}</v>
+                        <v class="ee8" data-index="{{0}}">
+                            <v class="eg-">{{item.sceneTag}} <v class="d"></v>
+                            </v> {{item.content}} </v>
+                        <nd showSelect index="{{0}}" momentsResourceList="{{item.momentsResourceList}}"></nd>
+                        <v class="cxm">
+                            <v class="left">
+                                <v class="dlp" data-index="{{0}}"></v>
+                            </v>
+                            <v class="right">
+                                <v class="btn bvv">保存图文</v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <v class="eha">{{item.sceneTag}}</v>
+                <v class="ehb"> {{item.sceneTagDesc}} </v>
+            </v>
+        </v>
+        <v class="ch4"></v>
+        <t></t>
+        <v class="ha">
+            <v class="arp">
+                <v bindtap="handleConfirm" class="s-">{{bottomText}}</v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+</r>

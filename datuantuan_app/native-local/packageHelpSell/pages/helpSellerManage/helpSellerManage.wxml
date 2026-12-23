@@ -1,0 +1,297 @@
+<r style="display: contents">
+    <el usePlace title="团长管理"></el>
+    <v class="eu7" style="{{activeTab===TopTabType.OWN?'flex: 1;':''}}">
+        <v class="eu8">
+            <v bindtap="switchTab" class="tab-wrap" data-current-tab="{{TopTabType.OWN}}">
+                <v class="{{activeTab===TopTabType.OWN?'eu9':'tab-item'}}">我的帮卖团长<text>({{helpSellTotal}})</text>
+                </v>
+            </v>
+            <v bindtap="switchTab" class="tab-wrap" data-current-tab="{{TopTabType.ASSIST}}">
+                <v class="{{activeTab===TopTabType.ASSIST?'eu9':'tab-item'}}">我的供货团长<text>({{applyerTotal}})</text>
+                </v>
+            </v>
+        </v>
+        <block wx:if="{{activeTab===TopTabType.OWN}}">
+            <v class="eva">
+                <v bindtap="Jn" class="a2y">
+                    <b4 content="{{waitAuditCnt>999?'999+':waitAuditCnt}}">
+                        <v class="evb evd"></v>
+                    </b4>
+                    <v>团长审核</v>
+                </v>
+                <v bindtap="Cw" class="a2y">
+                    <v class="evb evc"></v>
+                    <v>帮卖介绍</v>
+                </v>
+                <v bindtap="handleSetRate" class="a2y">
+                    <b4 dot="{{freqShowStore[FREQUENCY_SHOW_KEY.setRecoRedPoint]}}">
+                        <v class="evb eve"></v>
+                    </b4>
+                    <e useNew log="5280700">
+                        <v>推荐赚佣金设置</v>
+                    </e>
+                    <block wx:if="{{freqShowStore.entryRecommendToast}}">
+                        <v class="gt" wx:if="{{recCommissionRate===0}}">快速增加帮卖团长</v>
+                        <v class="gt" wx:elif="{{recommendCommissionOrderAmt>0}}">点击查看收益情况</v>
+                    </block>
+                </v>
+                <v bindtap="Jj" class="a2y">
+                    <v class="evb evf"></v>
+                    <v>专属佣金</v>
+                </v>
+                <v bindtap="I5" class="a2y">
+                    <v class="evb evg"></v>
+                    <v>帮卖龙虎榜</v>
+                </v>
+                <v bindtap="Jq" class="a2y">
+                    <v class="evb evh"></v>
+                    <v>专属帮卖变更</v>
+                </v>
+                <v bindtap="Jr" class="a2y" wx:if="{{batchDeleteHelpSell}}">
+                    <v class="evb evi"></v>
+                    <v>批量取消</v>
+                </v>
+                <v bindtap="Js" class="a2y">
+                    <v class="evb evj"></v>
+                    <v>分组管理</v>
+                </v>
+                <v bindtap="Jx" class="a2y">
+                    <v class="evb evk"></v>
+                    <v>创建评测团</v>
+                </v>
+                <v bindtap="Jz" class="a2y" wx:if="{{showMigrationEntry}}">
+                    <v class="evb evl"></v>
+                    <v>{{migrationEntryName}}</v>
+                </v>
+            </v>
+            <v class="evm" wx:if="{{showPlanEntry}}">
+                <e useNew log="8451738">
+                    <v bindtap="JB" class="evn">
+                        <a src="wx/64a7" vClass="evo"></a>
+                        <v class="market-info">
+                            <v class="evp">团长运营</v>
+                            <v class="evq">精准运营分层召回</v>
+                        </v>
+                        <v class="bk4" wx:if="{{showReportIcon}}">有新动态</v>
+                    </v>
+                </e>
+                <e useNew log="7175131" wx:if="{{showWordMouth}}">
+                    <v bindtap="Jt" class="evn">
+                        <block wx:if="{{isUnlocked}}">
+                            <a src="wx/ed1b" vClass="evo"></a>
+                            <v class="market-info">
+                                <v class="evp">差评率</v>
+                                <v class="evq">当前差评率{{ngtiveScrRto}}%</v>
+                            </v>
+                        </block>
+                        <block wx:else>
+                            <a src="wx/98bf" vClass="evo"></a>
+                            <v class="market-info">
+                                <v class="evp">帮卖口碑</v>
+                                <v class="evq">待解锁 <v class="a2_"></v>
+                                </v>
+                            </v>
+                        </block>
+                    </v>
+                </e>
+                <e useNew log="7175132" wx:else>
+                    <v bindtap="Jv" class="evn">
+                        <a src="wx/654d" vClass="evo"></a>
+                        <v class="market-info">
+                            <v class="evp">帮卖评价</v>
+                            <v class="evq">提升好评解锁口碑</v>
+                        </v>
+                    </v>
+                </e>
+            </v>
+            <e useNew log="7175131" wx:elif="{{showWordMouth}}">
+                <v bindtap="Jt" class="eld a29">
+                    <block wx:if="{{isUnlocked}}">
+                        <v class="evs"></v>
+                        <v class="evr">
+                            <v>当前差评率：{{ngtiveScrRto}}%</v>
+                            <v class="evw">差评率越低越容易出单哦</v>
+                        </v>
+                    </block>
+                    <v class="evt" wx:else>
+                        <v class="evu">
+                            <v class="evv">帮卖口碑即将解锁</v>
+                            <v class="a2_"></v>
+                        </v>
+                        <v class="evw">解锁后将会获得更多权益哦</v>
+                    </v>
+                    <v class="ele">
+                        <text>去看看</text>
+                        <b4 pureText content="{{supplyNotReadNum>99?'99+':supplyNotReadNum}}" externalClass="bze" wx:if="{{supplyNotReadNum}}"></b4>
+                    </v>
+                </v>
+            </e>
+            <e useNew log="7175132" wx:else>
+                <v bindtap="Jv" class="eld">
+                    <v class="elf"></v>
+                    <v class="evr">
+                        <v>看看帮卖团长对你的评价</v>
+                        <v class="evw">好评越多越容易解锁帮卖口碑哦</v>
+                    </v>
+                    <v class="ele">
+                        <text>去看看</text>
+                        <b4 pureText content="{{supplyNotReadNum>99?'99+':supplyNotReadNum}}" externalClass="bze" wx:if="{{supplyNotReadNum}}"></b4>
+                    </v>
+                </v>
+            </e>
+            <v class="list-container">
+                <og showCargoGrade bind:onFilterChange="Jl" bind:onListChange="handleListChange" class="ek3" id="list-content" ownerUserNo="{{ownerUserNo}}" tracking="{{tracking}}"></og>
+                <t></t>
+            </v>
+            <v class="an9">
+                <v class="ha">
+                    <v bindtap="Jk" class="ewi">
+                        <v class="evb ewk"></v>
+                        <v class="ewj">管理帮卖团长</v>
+                    </v>
+                    <button bindtap="Jo" class="gx">邀请更多团长帮卖</button>
+                </v>
+                <t></t>
+            </v>
+        </block>
+        <block wx:elif="{{activeTab===TopTabType.ASSIST}}">
+            <v class="a97">
+                <v class="ev-">
+                    <v class="ewa">已获佣金</v>
+                    <v class="ewb">
+                        <v bindtap="navToDetail" class="ewc" data-type="{{AMOUNT_TYPE.HELP_SELL}}">
+                            <v class="ewd">
+                                <text>¥</text>{{helpSellCommIn}}</v>
+                            <v class="ewe">
+                                <text>帮卖佣金</text>
+                                <v class="duq"></v>
+                            </v>
+                        </v>
+                        <v bindtap="navToDetail" class="ewc" data-type="{{AMOUNT_TYPE.RECOMMEND}}">
+                            <v class="ewd">
+                                <text>¥</text>{{recHelpSellCommIn}}</v>
+                            <v class="ewe">
+                                <text>推荐佣金</text>
+                                <v class="duq"></v>
+                            </v>
+                        </v>
+                        <v bindtap="navToDetail" class="ewc" data-type="{{AMOUNT_TYPE.EXCLUSIVE}}">
+                            <v class="ewd">
+                                <text>¥</text>{{extSupplyCommIn}}</v>
+                            <v class="ewe">
+                                <text>专属佣金</text>
+                                <v class="duq"></v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <v bindtap="JE" class="ewp" wx:if="{{showMakeMoneyBar}}">
+                    <a mode="widthFix" src="wx/04fe" vClass="ewq"></a>
+                </v>
+            </v>
+            <v class="evx {{lhbAvatarList.length&&showMigrationInvite?'ev7':''}}" wx:if="{{lhbAvatarList.length||showMigrationInvite}}">
+                <scroll-view scrollWithAnimation scrollX bindscroll="gz" bindscrolltolower="gC" bindscrolltoupper="gB" bindtouchcancel="gH" bindtouchend="gH" bindtouchstart="gG" class="lhb-hot-scroll" lowerThreshold="20" scrollLeft="{{lhbHotAutoScrollLeft}}" upperThreshold="20">
+                    <v class="evy">
+                        <v bindtap="I6" class="evz" wx:if="{{showMigrationInvite}}">
+                            <v class="lhb-hot-left">
+                                <v class="ev0">帮卖迁移邀请</v>
+                                <v class="ev2">
+                                    <text>{{migrationInviteInfo.count>99?'99+':migrationInviteInfo.count}}</text>条待处理 <a src="wx/b064" vClass="right"></a>
+                                </v>
+                            </v>
+                            <v class="ev4">
+                                <j externalClass="ev3" src="{{migrationInviteInfo.avatar}}"></j>
+                                <v class="ev5">
+                                    <text class="ev6" wx:if="{{migrationInviteInfo.count>99}}">99+</text>
+                                    <text wx:else>{{migrationInviteInfo.count}}</text>
+                                </v>
+                            </v>
+                        </v>
+                        <v bindtap="Ik" class="evz" data-log="8696170" wx:if="{{lhbAvatarList.length}}">
+                            <v class="lhb-hot-left">
+                                <v class="ev0">
+                                    <a src="wx/cab9" vClass="ev1"></a>帮卖龙虎榜 </v>
+                                <v class="ev2">
+                                    <block wx:if="{{waitingRewardCount}}">
+                                        <text>{{waitingRewardCount}}</text>个即将开奖</block>
+                                    <block wx:elif="{{newAddAwardCnt}}">今日新增<text>{{newAddAwardCnt}}</text>个</block>
+                                    <block wx:elif="{{pkAwardCnt}}">
+                                        <text>{{pkAwardCnt}}</text>个正在PK</block>
+                                    <block wx:else>去冲榜拿大奖</block>
+                                    <a src="wx/b064" vClass="right"></a>
+                                </v>
+                            </v>
+                            <j externalClass="ev3" src="{{lhbAvatarList[0]}}" wx:if="{{lhbAvatarList.length}}"></j>
+                        </v>
+                        <e useNew log="7175133">
+                            <v bindtap="Ju" class="evz">
+                                <v class="lhb-hot-left">
+                                    <v class="ev0">
+                                        <a src="wx/c249" vClass="ev1"></a>评价团长 </v>
+                                    <v class="ev2" wx:if="{{helpNotReadNum}}">
+                                        <text>{{helpNotReadNum}}</text>个待回复 <a src="wx/b064" vClass="right"></a>
+                                    </v>
+                                    <v class="ev2" wx:else>去评价供货团长 <a src="wx/b064" vClass="right"></a>
+                                    </v>
+                                </v>
+                                <j externalClass="ev3" src="https://promotion.pddpic.com/promo/ktt/wx/6eb2.png.slim.png"></j>
+                            </v>
+                        </e>
+                    </v>
+                </scroll-view>
+                <v class="ev8" wx:if="{{lhbAvatarList.length&&showMigrationInvite}}">
+                    <v class="ev9 {{lhbHotAutoAnimating?'ev_':''}}" style="transform: translateX({{lhbHotIndicatorX}}rpx)"></v>
+                </v>
+            </v>
+            <e useNew log="7175133" wx:else>
+                <v bindtap="Ju" class="eld">
+                    <v class="elf"></v>
+                    <v class="evr">
+                        <v>去评价供货团长</v>
+                        <v class="evw">评价供货团长的服务好坏</v>
+                    </v>
+                    <v class="ele">
+                        <text>去看看</text>
+                        <b4 pureText content="{{helpNotReadNum>99?'99+':helpNotReadNum}}" externalClass="bze" wx:if="{{helpNotReadNum}}"></b4>
+                    </v>
+                </v>
+            </e>
+            <v class="byr">
+                <eg bindonSearch="handleSearch" exClsSearchClass="bys" placeholder="搜索供货团长昵称/备注" placeholderStyle="color: #9C9C9C" searchValue="{{searchKeyword}}"></eg>
+            </v>
+            <v bindtap="gy" class="eu_" data-log="8696568">{{showFilterSelector.limitText}} <v class="byw"></v>
+            </v>
+            <v class="eu-" wx:if="{{applyerInfo.list.length>0}}">
+                <s bind:loadMore="Ja" hasMore="{{applyerInfo.hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isSupplyLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
+                    <oo bind:handlePromotion="handlePromotion" bind:handleShowPublicPraise="cL" bind:onItemChoose="Jc" index="{{index}}" item="{{item}}" ownerUserNo="{{ownerUserNo}}" wx:for="{{applyerInfo.list}}" wx:key="index"></oo>
+                </s>
+                <t></t>
+            </v>
+            <v class="an9">
+                <v class="jr">
+                    <v bindtap="Jw" class="gx">管理供货团长</v>
+                </v>
+                <t></t>
+            </v>
+        </block>
+    </v>
+    <v class="tt" wx:if="{{activeTab===TopTabType.ASSIST&&!applyerInfo.list.length&&!applyerInfo.hasMore}}">
+        <bw bottomMarginRatio="5" hintText="{{activeTab===TopTabType.OWN?'暂无帮卖团长':'您暂时还没有供货团长'}}"></bw>
+    </v>
+    <eu newVersion bind:close="closeSharePanel" shareParams="{{shareParams}}" shareTrackingInfo="{{shareParams.shareScene===ShareScene.HELP_SELL_REC?null:shareTrackingInfo}}" show="{{showShare}}">
+        <v class="ewn" slot="top" wx:if="{{shareParams.shareScene===ShareScene.HELP_SELL_REC?false:showShare}}">邀请{{shareParams.shareScene===ShareScene.EXCLUCSIVE_HELP_SELL?'专属':'普通'}}帮卖</v>
+    </eu>
+    <cs refresh publicNumber="{{ACTION_PROP.HELP_TO_SELL_DIALOG}}" userNo="{{shareParams.ownerUserNo}}" wx:if="{{shareParams.shareScene===ShareScene.HELP_SELL_REC}}"></cs>
+    <an id="_wxModal"></an>
+    <include src="../../g/b/a.wxml"></include>
+    <e7 pageSn="{{pageSn}}"></e7>
+    <d2 show bind:cancel="Jo" bind:chooseChange="onChooseChange" haveBefore="{{needGuide}}" haveBeforeBorder="{{false}}" itemsClass="ewo" options="{{operateOptions}}" tips="{{operateTips}}" wx:if="{{showOperate}}">
+        <v class="ewl" slot="before" wx:if="{{needGuide}}"> 邀请新团长帮卖还可获得双重现金奖励哦<v bindtap="Jf" class="ewm">了解更多</v>
+        </v>
+    </d2>
+    <k7 isInvite bind:close="Jp" bind:handleShare="handleExclusiveShare" wx:if="{{showExclusiveInvite}}"></k7>
+    <eb bind:close="cL" publicPraiseInfo="{{publicPraiseInfo}}" showPublicPraisePopup="{{freqShowStore[FREQUENCY_SHOW_KEY.showPublicPraisePopup]}}" wx:if="{{showPublicPraise}}"></eb>
+    <nu bind:close="gy" bind:confirm="handleFilterConfirm" filterSelector="{{showFilterSelector}}" limitPriceText="帮卖佣金" wx:if="{{showFilterSelector.visible}}"></nu>
+    <k9 bind:close="cm" bind:promote="JC" weekReportData="{{weekReportData}}" wx:if="{{showWeekReportModal}}"></k9>
+    <en bind:close="Ck" bind:openRecommendHelpSellSharePanel="JD" owner="{{supplyUserInfo}}" recommendCommissionRate="{{supplyUserInfo.commissionRate}}" show="{{recommendHelpSellDialogVisible}}" wx:if="{{recommendHelpSellDialogVisible}}"></en>
+</r>

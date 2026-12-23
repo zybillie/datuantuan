@@ -1,0 +1,28 @@
+<p slow bind:close="handleClose" show="{{show}}" title="切换店铺营业状态">
+    <v class="rs" slot="body">
+        <v class="br4">
+            <v bind:tap="aeV" class="rt" data-value="{{MALL_STATUS.ACTIVE}}">
+                <m select="{{status===MALL_STATUS.ACTIVE}}"></m>
+                <v class="ru">
+                    <v class="lj">开始营业</v>
+                    <v class="dl">团长主页将显示店铺入口</v>
+                </v>
+            </v>
+            <v bind:tap="aeV" class="rt" data-value="{{MALL_STATUS.PAUSED}}">
+                <m select="{{status===MALL_STATUS.PAUSED}}"></m>
+                <v class="ru">
+                    <v class="lj">暂停营业</v>
+                    <v class="dl">团长主页将隐藏店铺入口</v>
+                </v>
+            </v>
+        </v>
+        <v class="rv">
+            <v class="rw">
+                <v bindtap="setMallBizStatus" class="lm">确定</v>
+            </v>
+            <t></t>
+        </v>
+        <t deltaHeight="138"></t>
+    </v>
+</p>
+<an id="_wxModal"></an>

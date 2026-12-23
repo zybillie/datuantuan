@@ -1,0 +1,1 @@
+(0,require("../../c").p)({externalClasses:["external-class"],p:{width:[1,0],src:[0,""],borderRadius:[1,8]}});

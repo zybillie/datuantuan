@@ -1,0 +1,49 @@
+<v class="hwx">
+    <v class="t">商城奖品</v>
+    <v class="ak1" wx:if="{{subList.prizeList&&subList.prizeList.length>0}}" wx:for="{{prizeList}}" wx:for-item="subList" wx:key="index">
+        <v class="h1">{{PRIZE_TYPE_DESC[subList.prizeType]}}</v>
+        <block wx:if="{{subList.prizeType===PRIZE_TYPE.GOODS}}">
+            <v class="b_0 age" wx:for="{{subList.prizeList}}" wx:for-index="pIdx" wx:for-item="prize" wx:key="pIdx">
+                <v class="abe">
+                    <v class="fs">
+                        <j externalClass="fj" mode="aspectFill" src="{{prize.goodsInfo.goodsImg}}"></j>
+                        <v class="agr">库存 {{prize.remainQuantity}}</v>
+                    </v>
+                    <v class="a3d">
+                        <v class="d0">{{prize.goodsInfo.goodsName}}</v>
+                        <v class="ai0" wx:if="{{prize.goodsInfo.goodsDesc}}">{{prize.goodsInfo.goodsDesc}}</v>
+                        <v class="hnh">
+                            <v class="u">
+                                <v class="hw0">{{prize.costPoints}}积分+{{prize.goodsInfo.restPriceYuan}}元</v>
+                                <v class="frz">¥{{prize.goodsInfo.priceInYuan}}</v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </block>
+        <block wx:else>
+            <v class="b_0" wx:for="{{subList.prizeList}}" wx:for-index="pIdx" wx:for-item="prize" wx:key="pIdx">
+                <v class="j0">
+                    <v class="akf">
+                        <v class="g5 {{prize.formatCouponAmount.length>=4?'j5':''}}">
+                            <text class="r0">¥</text>{{prize.formatCouponAmount}}</v>
+                        <v class="dl" wx:if="{{prize.prizeType===PRIZE_TYPE.CASH}}">{{PRIZE_TYPE_DESC[prize.prizeType]}}</v>
+                        <v class="dl" wx:else>满{{prize.formatCouponThreshold}}减{{prize.formatCouponAmount}}</v>
+                    </v>
+                    <v class="akm">
+                        <v class="dkj">
+                            <v class="condition-point">兑换需<text class="fmy">{{prize.costPoints}}</text>积分</v>
+                            <v class="hwy">有效期<text class="cuh">{{prize.availablePeriod}}</text>天</v>
+                        </v>
+                        <v class="_w"></v>
+                        <v class="ddy">
+                            <v class="limit-total">总计<text class="cuh">{{prize.prizeQuantity}}</text>张</v>
+                            <v class="hwz">剩余<text class="cuh">{{prize.remainQuantity}}</text>张</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </block>
+    </v>
+</v>

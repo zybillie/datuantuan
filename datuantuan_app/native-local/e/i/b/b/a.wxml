@@ -1,0 +1,11 @@
+<picker-view immediateChange bindchange="handleChange" class="bs_" value="{{selectedIdxs}}">
+    <picker-view-column>
+        <v class="bu4" wx:for="{{yearOptions}}" wx:key="index">{{item}}年</v>
+    </picker-view-column>
+    <picker-view-column>
+        <v class="bu4" wx:for="{{monthOptions}}" wx:key="index">{{item}}月</v>
+    </picker-view-column>
+    <picker-view-column>
+        <v class="bu4" wx:for="{{dayOptions}}" wx:key="index">{{item}}日</v>
+    </picker-view-column>
+</picker-view>

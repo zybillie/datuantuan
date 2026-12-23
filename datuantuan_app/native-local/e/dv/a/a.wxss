@@ -1,0 +1,17 @@
+.asl{bottom:240rpx;height:calc(100vh - 378rpx);justify-content:flex-end;left:0;position:fixed;width:100%;z-index:10005}
+.asl,.asl .asp{align-items:center;display:flex;flex-direction:column}
+.asl .asp{margin-bottom:48rpx}
+.asl .asp .t{color:#fff;font-size:32rpx;line-height:1}
+.asl .asp .asv{margin-top:32rpx;position:relative}
+.asl .asp .asv .bhw{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/a709.png.slim.png")}
+.asl .asp .asv .bhw,.asl .asp .asv .bvv{background-position:50%;background-repeat:no-repeat;background-size:contain;height:56rpx;position:absolute;right:-86rpx;top:128rpx;width:86rpx}
+.asl .asp .asv .bvv{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/ccb0.png.slim.png")}
+.asl .asp .asv .ah4{left:36rpx;position:absolute;top:114rpx;z-index:99}
+.asl .asp .asv .ah4 .bvw{align-items:center;background:#f5f5f5;border-radius:8rpx;display:flex;margin-bottom:8rpx;padding:8rpx 12rpx;width:448rpx}
+.asl .asp .asv .ah4 .bvw .bvx{align-items:center;color:#151516;display:flex;font-size:52rpx;font-weight:700;height:60rpx;line-height:1;width:100%}
+.asl .asp .asv .ah4 .bvw .bvx.bvy{font-size:32rpx;height:40rpx}
+.asl .asp .jr{justify-content:space-between;margin-top:32rpx;width:520rpx}
+.asl .asp .jr,.asl .asp .jr .b-{align-items:center;display:flex;height:90rpx}
+.asl .asp .jr .b-{background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;font-size:34rpx;justify-content:center;position:relative;width:248rpx}
+.asl .asp .jr .b-.as4{background:transparent;border:2rpx solid var(--theme-color-green,#07c160);color:var(--theme-color-green,#07c160)}
+.asl .asp .jr .b- .gr{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/d8ff.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:78rpx;left:124rpx;position:absolute;top:-86rpx;transform:translateX(-50%);width:328rpx;z-index:99}

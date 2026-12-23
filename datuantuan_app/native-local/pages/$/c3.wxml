@@ -1,0 +1,9 @@
+<v class="_5">
+    <v class="abq">
+        <v class="abr">¥</v>
+        <v class="{{isGroupBuyPriceTag?'abt':'abs'}}">{{groupPriceInYuan||minPrice}}{{needStartTag?'起':''}}</v>
+    </v>
+    <v class="_2" wx:if="{{needProvince}}">
+        <text class="{{isAndroid?'_3':''}}">立省¥{{spare}}{{needStartTag?'起':''}}</text>
+    </v>
+</v>

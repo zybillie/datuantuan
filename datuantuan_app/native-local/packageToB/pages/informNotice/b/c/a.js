@@ -1,0 +1,1 @@
+var e=require("../../../../../c");(0,e.p)({p:{smsBalanceInfo:[3,{}],curUserInfo:[3,{}],isSelf:[2,!1]},d:{},lifetimes:{attached(){this.handleConfirm=(0,e.t)(this.handleConfirm)}},m:{close(){this.t("close")},openBalanceExplainModal(){this.$showModal({content:"历史发送失败的短信条数会归还到账户余额",showCancel:!1,confirmText:"我知道了",isInPage:!0})},handleConfirm(){this.t("confirm")}}});

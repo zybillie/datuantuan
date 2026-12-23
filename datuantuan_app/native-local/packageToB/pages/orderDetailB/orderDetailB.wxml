@@ -1,0 +1,6 @@
+<r style="display: contents">
+    <v bind:touchend="$onPageViewTouchEnd">
+        <up id="mainContent" orderSn="{{orderSn}}"></up>
+    </v>
+    <an id="_wxModal"></an>
+</r>

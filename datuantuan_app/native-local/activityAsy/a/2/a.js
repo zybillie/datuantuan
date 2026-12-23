@@ -1,0 +1,1 @@
+(0,require("../../../c").p)({p:{fansCard:[3,{}]},m:{closeFansCardDialog(){this.t("close")}}});

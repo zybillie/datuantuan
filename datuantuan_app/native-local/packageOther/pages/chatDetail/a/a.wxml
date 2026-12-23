@@ -1,0 +1,16 @@
+<v class="fi">
+    <v class="l_">
+        <v class="e9">
+            <a mode="aspectFill" src="{{activityCardInfo.imgList[0]}}"></a>
+        </v>
+        <v class="dl">
+            <v class="t">{{activityCardInfo.title}}</v>
+            <v class="ep" wx:if="{{activityCardInfo.priceStr}}">
+                <text>¥</text>{{activityCardInfo.priceStr}}</v>
+        </v>
+    </v>
+    <v class="l-">
+        <text class="fhl">开团时间: {{activityCardInfo.timeStr}}</text>
+        <text catch:tap="send" class="fhp">发送</text>
+    </v>
+</v>

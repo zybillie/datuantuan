@@ -1,0 +1,38 @@
+<r style="display: contents">
+    <el usePlace title="效果预览"></el>
+    <block wx:if="{{informChat}}">
+        <v class="b1m">
+            <v class="ewy">
+                <j externalClass="h" src="{{avatar}}"></j>
+                <v class="ewz">
+                    <v class="ew0">{{nickName}}</v>
+                    <v class="ew1">{{customMsgContent}}</v>
+                </v>
+            </v>
+        </v>
+        <v class="ew2">
+            <v class="ew3">
+                <j externalClass="h" src="{{avatar}}"></j>
+                <v class="ew4">
+                    <v class="j2">{{nickName}}</v>
+                    <v class="ba4">{{customMsgContent}}</v>
+                </v>
+            </v>
+            <v class="ew3">
+                <j externalClass="h" src="{{avatar}}"></j>
+                <v class="ew4">
+                    <v class="j2">{{nickName}}</v>
+                    <v class="nd">
+                        <j externalClass="h" src="{{avatar}}"></j>
+                        <v class="ew5">
+                            <v class="ew6">{{nickName}}</v>
+                            <v class="ew7">加入我的团,享受品质好货</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </block>
+    <v class="ew8" wx:if="{{informNotice}}"></v>
+    <t></t>
+</r>

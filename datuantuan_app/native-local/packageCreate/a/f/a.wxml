@@ -1,0 +1,14 @@
+<p show slow bind:close="close" title="设置可得额外流量曝光">
+    <v class="dns" slot="body">
+        <v class="dnt">
+            <v class="t">快团团首页领券中心增加入口曝光</v>
+            <a src="wx/a444" vClass="dnu"></a>
+            <v class="t">首页团卡片增加强引导标签</v>
+            <a src="wx/699a" vClass="dnv"></a>
+        </v>
+        <v class="jr">
+            <v bindtap="close" class="btn">去设置</v>
+        </v>
+        <t></t>
+    </v>
+</p>

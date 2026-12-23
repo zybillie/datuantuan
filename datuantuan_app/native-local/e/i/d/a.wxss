@@ -1,0 +1,12 @@
+.btc{background-color:#fff;border-bottom:1px solid rgba(0,0,0,.03);width:100%}
+.btc,.btc .tab-item{display:flex;justify-content:center}
+.btc .tab-item{align-items:center;color:#58595b;font-size:28rpx;height:80rpx;line-height:32rpx;padding:0 24rpx;position:relative;width:33.33%}
+.btc .tab-item .btd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btc .tab-item .bte{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/55bf.png.slim.png");background-repeat:no-repeat;background-size:contain;flex-shrink:0;height:8rpx;margin-left:8rpx;width:14rpx}
+.btc .tab-item .bte.lz{transform:rotateZ(180deg)}
+.btc .tab-item .btf{bottom:10rpx;box-shadow:0 0 16rpx 0 rgba(0,0,0,.2);right:50%;transform:translate(60rpx,100%)}
+.btc .tab-item .btg{right:23rpx!important;top:-8rpx}
+.btc .tab-item .bth{background-color:#fff;border-radius:8rpx;position:relative;width:200rpx;z-index:10}
+.btc .tab-item .bth .bti{align-items:center;color:#58595b;display:flex;font-size:28rpx;height:84rpx;justify-content:center;width:100%}
+.btc .tab-item .bth .bti:not(:last-child){border-bottom:1px solid rgba(0,0,0,.03)}
+.btc .tab-item .bth .bti.lz{color:#07c160}

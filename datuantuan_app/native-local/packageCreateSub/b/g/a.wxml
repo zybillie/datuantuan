@@ -1,0 +1,32 @@
+<p bind:close="setDataBooleanChange" data-path="show" show="{{show}}" title="筛选">
+    <v class="eem" slot="body">
+        <scroll-view scrollY class="een">
+            <v class="c_a">时间</v>
+            <v class="a-m">
+                <cb bindchange="changeStartTime" value="{{startTimeStr}}">
+                    <v class="a6o eeq {{startTimeStr?'':'v4'}}"> {{startTimeStr?startTimeStr:'开始日期'}} </v>
+                </cb>
+                <v class="fl"></v>
+                <cb bindchange="changeEndTime" value="{{endTimeStr}}">
+                    <v class="a6o eeq {{endTimeStr?'':'v4'}}"> {{endTimeStr?endTimeStr:'结束时间'}} </v>
+                </cb>
+            </v>
+            <v class="c_a"> 标签 </v>
+            <s bind:loadMore="ku" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="transparent" noMoreText="">
+                <v class="ees" wx:for="{{list}}">
+                    <v class="eet">
+                        <v class="due">{{item.categoryName}}</v>
+                    </v>
+                    <v class="eeu">
+                        <v bindtap="handleSelect" class="f9 {{selectMap[label.labelId]?'gu':''}}" data-id="{{label.labelId}}" wx:for="{{item.labelVolist}}" wx:for-item="label">{{label.labelName}}</v>
+                    </v>
+                </v>
+            </s>
+        </scroll-view>
+        <v class="b4o">
+            <v bindtap="handleReset" class="eer btn">重置</v>
+            <v bindtap="handleFilter" class="uo btn">确定</v>
+        </v>
+        <t></t>
+    </v>
+</p>

@@ -1,0 +1,1 @@
+Component({methods:{onCancel(){this.triggerEvent("onCancel")},onConfirm(){this.triggerEvent("onConfirm",{isSuccess:!1})}}});

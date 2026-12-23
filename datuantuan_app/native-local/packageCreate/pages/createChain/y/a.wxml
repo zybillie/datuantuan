@@ -1,0 +1,3 @@
+<v class="b4w">
+    <ee noPreview bind:addImage="addThumbnail" bind:deleteGallery="deleteThumbnail" bind:onGalleryUrlChange="handleGalleryUrlChange" bind:onImgClick="showSelect" galleryUrl="{{list}}" grap="{{24}}" itemHeight="{{196}}" itemWidth="{{196}}" length="{{100}}"></ee>
+</v>

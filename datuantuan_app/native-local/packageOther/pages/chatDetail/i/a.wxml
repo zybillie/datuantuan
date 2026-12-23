@@ -1,0 +1,34 @@
+<p slow bind:close="close" show="{{showActivityDialog}}" title="请选择您要发送的团购">
+    <v class="hv4" slot="body">
+        <eg bind:onSearch="handleSearch" placeholder="搜索团购标题" placeholderStyle="color: #9C9C9C" searchValue="{{searchKeyWord}}"></eg>
+        <v class="bah" wx:if="{{activityList.length}}">
+            <scroll-view scrollY style="height: 816rpx">
+                <s bind:loadMore="loadMore" hasMore="{{hasMore}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{100}}">
+                    <v class="bee {{index===0?'acx':''}}" wx:for="{{activityList}}" wx:key="index">
+                        <v class="k3">
+                            <a src="{{item.thumbUrl}}" vClass="e_"></a>
+                        </v>
+                        <v class="ef">
+                            <v class="t">{{item.title}}</v>
+                            <v class="ei hvf" wx:if="{{item.activityStatus===ActivityStatus.DOING||item.status===ActivityStatus.DOING}}">正在跟团中</v>
+                            <v class="ei" wx:if="{{item.activityStatus===ActivityStatus.STOPPED||item.status===ActivityStatus.STOPPED}}">已结束</v>
+                            <v class="ei" wx:if="{{item.activityStatus===ActivityStatus.DELETE||item.status===ActivityStatus.DELETE}}">已删除</v>
+                            <v class="ei" wx:if="{{item.activityStatus===ActivityStatus.PREVIEW||item.status===ActivityStatus.PREVIEW}}">预览中</v>
+                            <v class="ei" wx:if="{{item.activityStatus===ActivityStatus.NOT_STARTED||item.status===ActivityStatus.NOT_STARTED}}">未开始</v>
+                            <v class="ep">
+                                <text>¥</text>{{item.priceString}}</v>
+                            <v catch:tap="handleSelectActivity" class="aq8" data-item="{{item}}">发送</v>
+                        </v>
+                    </v>
+                </s>
+                <v class="hv6"></v>
+            </scroll-view>
+        </v>
+        <v class="bov" wx:else>
+            <v class="c8m">
+                <v class="bl4"></v>
+                <v class="hv5">暂无团购</v>
+            </v>
+        </v>
+    </v>
+</p>

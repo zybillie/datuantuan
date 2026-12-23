@@ -1,0 +1,20 @@
+<r style="display: contents">
+    <el usePlace title="扫码核销"></el>
+    <v bind:touchend="$onPageViewTouchEnd" class="gty">
+        <v catch:tap="handleViewActivity" class="ed" wx:if="{{order}}">
+            <v class="cln">{{order.activityTitle}}</v>
+            <v class="ely"> 查看<v class="gp"></v>
+            </v>
+        </v>
+        <v class="a6h" wx:if="{{order}}">
+            <in bind:onOrderInfoChange="handleOrderInfoChange" bind:onSelectChange="handleSelectChange" canOperate="{{false}}" controlInfo="{{manageOrderInfo}}" info="{{order}}" isSiteCommission="{{isSiteCommission}}" item="{{order}}"></in>
+        </v>
+        <v class="s-">
+            <v class="d_w">
+                <v bind:tap="handleSubmit" class="aa"> {{selectedNumber?'确认核销('+selectedNumber+'个商品)':'请选择本次核销的商品'}} </v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <t deltaHeight="{{140}}"></t>
+</r>

@@ -1,0 +1,1 @@
+var e=require("../../../c");(0,e.p)({p:{show:[2,!1],pushReceiveShareInfo:[3,{}],pushHelpSellShareInfo:[3,{}]},d:{tracking:{panelImpr:8730463,toHelpSellBtn:8730464,toMemberBtn:8730465},hasTabBar:!1},lifetimes:{attached(){this.s({hasTabBar:(0,e.cZ)()})}},m:{handleBtnClick(a){var{elSn:l}=(0,e.g)(a);this.$click({page_el_sn:l})},close(){this.t("close")}}});

@@ -1,0 +1,12 @@
+<c bindclose="N3" showClose="{{false}}" wx:if="{{show}}">
+    <v class="ap5">
+        <v class="aw2">
+            <v class="t">{{title}}</v>
+            <v class="dd" wx:if="{{contentText}}">{{contentText}}</v>
+        </v>
+        <v class="ha">
+            <v bindtap="N3" class="a4p zx">取消</v>
+            <v bindtap="hL" class="a4p zw">确认</v>
+        </v>
+    </v>
+</c>

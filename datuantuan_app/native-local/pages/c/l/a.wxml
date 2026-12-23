@@ -1,0 +1,7 @@
+<e bind:onImpr="handleImpr">
+    <v class="gm">
+        <v class="left"></v>
+        <v class="h9"></v>
+        <v bind:tap="aeA" class="right">反馈与建议</v>
+    </v>
+</e>

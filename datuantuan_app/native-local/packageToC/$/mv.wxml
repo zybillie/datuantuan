@@ -1,0 +1,6 @@
+<v class="bso" wx:if="{{goodsInfo.skuIdList.length>1}}" wx:for="{{goodsInfo.categoryList}}" wx:key="*this">
+    <v class="bwk">{{item}}</v>
+    <v class="bwl">
+        <button bindtap="handleSelectSku" class="a-i {{specItem.isSelected?'lz':''}}" data-category="{{item}}" data-index="{{specIndex}}" disabled="{{specItem.isDisabled}}" wx:for="{{targetCategoryListMap[item]}}" wx:for-index="specIndex" wx:for-item="specItem" wx:key="specId"> {{specItem.name}} </button>
+    </v>
+</v>

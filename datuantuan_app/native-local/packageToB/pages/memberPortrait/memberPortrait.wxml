@@ -1,0 +1,55 @@
+<r style="display: contents">
+    <el usePlace title="团员信息"></el>
+    <v bind:touchend="$onPageViewTouchEnd" class="be5">
+        <block wx:if="{{hasFollerDetailAuth}}">
+            <include src="../../$/ku.wxml"></include>
+            <v class="aiy gm0">
+                <v class="item">
+                    <v class="lk">
+                        <text class="azy">¥</text>{{followStatData.orderAmount}}</v>
+                    <v class="lj">消费总额</v>
+                </v>
+                <v class="item">
+                    <v class="lk">
+                        <text class="azy">¥</text>{{followStatData.orderAmountBack}}</v>
+                    <v class="lj">退款金额</v>
+                </v>
+                <v class="item">
+                    <v class="lk">{{followStatData.orderCnt}}</v>
+                    <v class="lj">跟团次数</v>
+                </v>
+                <v class="item">
+                    <v class="lk">{{followStatData.visitCnt}}</v>
+                    <v class="lj">查看次数</v>
+                </v>
+                <v class="item">
+                    <v class="lk">{{followStatData.bringUserCnt}}</v>
+                    <v class="lj">带来人数</v>
+                </v>
+                <v class="item">
+                    <v class="lk gm1">{{followStatData.lastBuyTime}}</v>
+                    <v class="lj">最近购买时间</v>
+                </v>
+                <v class="item" wx:if="{{followStatData.mallPoint!==null}}">
+                    <v class="lk">{{followStatData.mallPoint}}</v>
+                    <v class="lj">可用积分</v>
+                </v>
+            </v>
+            <v class="aiy cow">
+                <v class="fym">
+                    <v bindtap="handleTabChange" class="tab-container" data-type="{{item.value}}" wx:for="{{tabList}}" wx:key="index">
+                        <v class="a97 {{activeTab===item.value?'lz':''}}">{{item.label}}</v>
+                    </v>
+                </v>
+                <cm activeTab="{{activeTab}}" followerUserNo="{{followerUserNo}}" isBlacklist="{{followerInfo.isBlacklist}}" wx:if="{{activeTab===ACTIVITY_TAB.value}}"></cm>
+                <t6 activeTab="{{activeTab}}" followerUserNo="{{followerUserNo}}" isCaptainSelf="{{isCaptainSelf}}" wxAvatar="{{followerInfo.avatar}}" wxNickname="{{followerInfo.nickName}}" wx:elif="{{activeTab===ORDER_TAB.value}}"></t6>
+                <t7 activeTab="{{activeTab}}" followerUserNo="{{followerUserNo}}" wx:elif="{{activeTab===COUPON_TAB.value}}"></t7>
+                <f0 activeTab="{{activeTab}}" followerUserNo="{{followerUserNo}}" wx:elif="{{activeTab===GOODS_TAB.value}}"></f0>
+            </v>
+        </block>
+    </v>
+    <include src="../../$/kv.wxml"></include>
+    <an id="_wxModal"></an>
+    <qc bind:close="setDataBooleanChange" bind:exclusiveCouponCreated="handleExclusiveCouponCreated" clickPageElSn="5446410" data-path="showCouponSetDialog" followerUserNo="{{followerUserNo}}" sceneType="{{EXCLUSIVE_COUPON_SCENE.member}}" wx:if="{{showCouponSetDialog}}"></qc>
+    <i canBgClose overDialog wxModal confirmOpenType="share" id="couponShareModel"></i>
+</r>

@@ -1,0 +1,6 @@
+<r style="display: contents">
+    <el usePlace title="视频播放"></el>
+    <v class="fot" style="height:calc(100vh - {{navBarHeight}}px)">
+        <video autoplay showMuteBtn class="e-" direction="{{0}}" id="my-video" objectFit="contain" showFullscreenBtn="{{false}}" src="{{videoUrl}}"></video>
+    </v>
+</r>

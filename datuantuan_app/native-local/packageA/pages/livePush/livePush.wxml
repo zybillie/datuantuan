@@ -1,0 +1,56 @@
+<r style="display: contents">
+    <v class="s7"></v>
+    <block wx:if="{{isFromObs}}">
+        <hk class="at" liveInfo="{{liveInfo}}" performance="{{performance}}" playUrlList="{{playUrlList}}" wx:if="{{status==='living'}}"></hk>
+    </block>
+    <g5 beginTime="{{beginTime}}" bindalertback="alertBack" bindpushed="pushed" id="pusher" pushedFlag="{{pushedFlag}}" pusherConfig="{{pusherConfig}}" realLiving="{{realLiving}}" start="{{start}}" wx:elif="{{(status==='ready'||status==='living')&&(!isBackground||isAndroid)}}"></g5>
+    <er bindback="back" bindendlive="end" isFromObs="{{isFromObs}}" onlineCount="{{onlineCount}}" organizer="{{organizer}}" realtimeCount="{{realtimeCount}}" roomId="{{start.roomId}}" status="{{status}}"></er>
+    <block wx:if="{{status==='living'&&realLiving}}">
+        <v class="b12"></v>
+        <v class="b13"></v>
+        <hf isB bind:hideGoodsListPanel="toggleGoodsList" bind:onEditSetting="handleEditActivity" bind:onIntroGoods="handleIntroGoods" introGoodsInfo="{{introGoodsInfo}}" isColoumTab="{{isColoumTab}}" liveInfo="{{liveInfo}}" liveShowActivityVolist="{{liveShowActivityVolist}}" show="{{showGoodsListPanel}}"></hf>
+        <hg isB bind:onShowGoodsList="toggleGoodsList" goodsCount="{{goodsCount}}" showEditTips="{{showEditTips}}"></hg>
+        <v bindtap="handleShowFansCardDialog" class="at6" wx:if="{{fansCard.cardUrl}}"></v>
+        <g8 bind:showSharePanel="showSharePanel" showShareTips="{{showShareTips}}" wx:if="{{canShare}}"></g8>
+        <g9 bindclosesummery="closeSummary" bindgetonline="getOnline" bindshowonline="showOnline" liveSummary="{{liveSummary}}" onlineCount="{{onlineCount}}" orderCount="{{orderCount}}" payed="{{payed}}" realtimeCount="{{realtimeCount}}"></g9>
+        <v bindtap="handleShowPacketDetail" class="b14" wx:if="{{liveCouponInfo.hadRedPacket&&liveCouponInfo.eventNo}}"></v>
+        <g6 bind:setLivePacket="handSetleLivePacket" bindchangeconfig="changeConfig" bindcloseconfig="closeConfig" bindopenconfig="openConfig" bindshowNotice="showNotice" bindshowforbid="showForbid" isFromObs="{{isFromObs}}" pusherConfig="{{pusherConfig}}" status="{{status}}"></g6>
+        <block wx:if="{{showShare}}">
+            <v bindtap="closeShare" class="b1y"></v>
+            <v class="b1z">
+                <v bindtap="closeShare" class="g0"></v>
+                <g externalClass="b10" src="{{imgUtil.getCDNImgURL('wx/baf9')}}"></g>
+                <v class="b11">分享到微信群</v>
+                <v class="h1">快喊你的小伙伴来直播间互动吧</v>
+                <button bindtap="showSharePanel" class="b-">立即分享</button>
+            </v>
+        </block>
+        <g7 isB bindshowuser="showUser" showId="{{start.showId}}"></g7>
+        <hi bind:close="handleEditActivity" bind:onRefresh="handleRefreshLiveConfig" fansCard="{{fansCard}}" kttShowId="{{liveInfo.showId}}" liveShowConfigVo="{{liveShowConfigVo}}" show="{{showActivityBindPanel}}"></hi>
+    </block>
+    <hh showConfirmModal="{{showConfirmModal}}"></hh>
+    <g_ bindclose="closeUserCard" showId="{{start.showId}}" userCardInfo="{{userCardInfo}}"></g_>
+    <ha bindcancelforbid="cancelForbid" bindclose="closeForbid" bindgetforbid="getForbid" forbidInfo="{{forbidInfo}}"></ha>
+    <hb bind:closeNotice="closeNotice" bindeditNoticeContext="editNoticeContext" bindshowNotice="showNotice" chooseNoticeVisible="{{chooseNoticeVisible}}" id="noticeContext"></hb>
+    <eu canShowShortLink externalLink supportPreview bind:close="hideSharePanel" externalLinkData="{{externalLinkData}}" preLoad="{{false}}" shareParams="{{shareParams}}" show="{{showSharePanel}}"></eu>
+    <hd bindalterUserLiveShowBillboard="alterUserLiveShowBillboard" bindclose="closeEditNotice" bindrefreshNotice="refreshNotice" currentEditeNotice="{{currentEditeNotice||currentNotice}}" livingNoticeVisible="{{livingNoticeVisible}}" wx:if="{{showEditeNotice}}"></hd>
+    <he bindchooseLivingStatus="chooseLivingStatus" show="{{showEditNoticeStatus}}"></he>
+    <v class="b1p {{showDelete?'b1n':''}}" wx:if="{{livingNoticeVisible&&status==='living'}}">
+        <v class="b1q" style="{{showDelete?'background:rgba(0, 0, 0, 0.7)':'opacity:0'}}">
+            <v class="b1r" style="{{willDelete?'color:rgba(255, 255, 255, 0.7)':''}}">
+                <g src="{{imgUtil.getCDNImgURL('wx/e6f5')}}"></g> 拖到此区域删除 </v>
+            <v class="b1s"></v>
+        </v>
+        <movable-area class="b1t">
+            <movable-view outOfBounds bind:tap="showEditNoticeStatus" bindchange="changeNoticePosition" bindtouchend="moveViewTouchEnd" bindtouchstart="moveViewTouchStart" class="b1u {{willDelete?'b1o':''}}" direction="all" x="{{noticeX}}" y="{{noticeY}}">
+                <hc item="{{currentNotice}}"></hc>
+            </movable-view>
+        </movable-area>
+        <v class="b1v" style="{{showDelete?'background:rgba(0, 0, 0, 0.7)':'opacity:0'}}"></v>
+    </v>
+    <an id="_wxModal"></an>
+    <f7 bind:close="handleShowFansCardDialog" fansCard="{{fansCard}}" wx:if="{{showFansCardDialog}}"></f7>
+    <g2 bind:close="handleShowPacketDetail" eventNo="{{liveCouponInfo.eventNo}}" showPacketDetailPanel="{{showPacketDetailPanel}}"></g2>
+    <hj bind:changeRedPacketRecord="changeRedPacketRecord" bind:close="closeRedPacketRecordPanel" bind:handleCreateNew="handleCreateNewPacket" kttShowId="{{liveInfo.showId}}" showRecordPanel="{{showRecordPanel}}"></hj>
+    <g1 bind:closeSetPanel="closeSetPanel" bind:createNewSuccss="createNewPacketSuccess" kttShowId="{{liveInfo.showId}}" wx:if="{{showRedPacketSet}}"></g1>
+</r>

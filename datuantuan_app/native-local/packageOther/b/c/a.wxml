@@ -1,0 +1,1 @@
+<image bind:longpress="hD" binderror="Pn" bindload="imgLoad" bindtap="handleviewImg" class="external-class" mode="{{mode}}" src="{{src}}" style="{{style}}"></image>

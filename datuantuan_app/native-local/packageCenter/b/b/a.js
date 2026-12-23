@@ -1,0 +1,1 @@
+var t=require("../../../c");(0,t.p)({p:{withdrawLimitAmount:[0,""],limitAmountYuan:[0,""],withdrawGuide5Text:[0,""],isAuditPass:[2,!1]},d:{},m:{openContact(){(0,t.es)()},agB(){(0,t.T)({pageName:"ktt_free_charge"})},agC(){(0,t.O)({url:t.L.modifyMallMobile})}}});

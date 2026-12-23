@@ -1,0 +1,129 @@
+<r style="display: contents">
+    <el title="帮卖团长管理"></el>
+    <block wx:if="{{helpSellerList.length||noHeleSellerList.length||helpSellSearchValue}}">
+        <v class="ey1" style="padding-top: {{navBarHeight}}px">
+            <oj bind:query="changeHelpData"></oj>
+            <v class="gk" wx:if="{{helpSellerList.length}}">
+                <v class="t">已有<text>{{helpSellerTotal}}人</text>帮卖，帮卖金额<text>¥{{helpSellTotalOrderAmt}}</text>
+                </v>
+                <v class="ey2" wx:if="{{activityCommentCount}}">
+                    <v class="d4">团长差评率：<text class="ey3">{{activityNegativeRate?activityNegativeRate+'%':'-'}}</text>（共{{activityCommentCount||'-'}}位帮卖团长评价）</v>
+                    <v bind:tap="gotoActivityComments" class="btn">去看看</v>
+                </v>
+                <v class="adi">
+                    <block wx:for="{{helpSellerList}}" wx:key="userNo">
+                        <v class="h9" wx:if="{{index!==0}}"></v>
+                        <v class="ey4">
+                            <v class="fo">
+                                <a catchtap="gotoCaptainPage" data-user-no="{{item.userNo}}" src="{{item.avatar}}" vClass="h" webp="{{false}}"></a>
+                                <v class="right">
+                                    <v class="alk">
+                                        <v class="dd">
+                                            <v class="ek9">
+                                                <text class="j2">{{item.nickname}}</text>
+                                                <text wx:if="{{item.remark}}">({{item.remark}})</text>
+                                            </v>
+                                            <a catch:tap="goToChat" data-user-no="{{item.userNo}}" src="wx/100e.png" vClass="adp" webp="{{false}}"></a>
+                                        </v>
+                                        <text class="kx" wx:if="{{item.helpSellAt}}">{{item.helpSellAt}} 发起帮卖</text>
+                                    </v>
+                                    <v bindtap="goToCommision" class="a42" data-index="{{index}}" wx:if="{{!isSecondActivity}}">
+                                        <v class="d"></v>
+                                    </v>
+                                </v>
+                            </v>
+                            <v class="agc">
+                                <v class="ai0">{{item.helpSellActivityName}}</v>
+                                <v class="ey5">
+                                    <v class="item">
+                                        <v class="g5">¥{{item.helpSellOrderAmt}}</v>
+                                        <v class="j2">销售额</v>
+                                    </v>
+                                    <v class="item">
+                                        <v class="g5">{{item.helpSellOrderCnt}}</v>
+                                        <v class="j2">订单数</v>
+                                    </v>
+                                    <v class="item">
+                                        <v class="g5">¥{{item.preHelpSellCommission}}</v>
+                                        <v class="j2">待发佣金</v>
+                                    </v>
+                                    <v class="item">
+                                        <v class="g5">¥{{item.helpSellCommission}}</v>
+                                        <v class="j2">已发佣金</v>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                    </block>
+                    <block wx:if="{{helpSellerListConfig.page>2||helpSellerListConfig.hasMore}}">
+                        <v bindtap="getHelpSellerList" class="ey6" wx:if="{{helpSellerListConfig.hasMore}}"> 加载更多 <v class="gp"></v>
+                        </v>
+                        <v class="ey6" wx:else>到底啦</v>
+                    </block>
+                </v>
+            </v>
+            <v class="gk" wx:else>
+                <v class="t">暂时还没有帮卖团长</v>
+                <v class="tt">
+                    <bw hintText="你暂时还没有帮卖团长"></bw>
+                </v>
+            </v>
+            <v class="gk epg" wx:if="{{noHeleSellerList.length}}">
+                <v class="t">还有<text>{{noHeleSellerTotal}}人</text>尚未开始帮卖</v>
+                <v class="ey7">
+                    <s bind:loadMore="getUnHelpSellerList" hasMore="{{noHelpSellerlistConfig.hasMore}}" loading="{{noHelpSellerlistConfig.loading}}" noMoreBgColor="#FFFFFF">
+                        <v class="aiy __{{($sceneUserNo&&$sceneUserNo===item.userNo||!$sceneUserNo&&userInfo.userNo===item.userNo||$sceneUserNo===item.userNo)&&'hide'}}" wx:for="{{noHeleSellerList}}" wx:key="userNo">
+                            <a catchtap="gotoCaptainPage" data-user-no="{{item.userNo}}" src="{{item.avatar}}" vClass="h" webp="{{false}}"></a>
+                            <v class="gn">
+                                <v class="d_a">
+                                    <text>{{item.nickname}}</text>
+                                    <text wx:if="{{item.remark}}">({{item.remark}})</text>
+                                </v>
+                                <a catch:tap="goToChat" data-user-no="{{item.userNo}}" src="wx/100e.png" vClass="adp" webp="{{false}}"></a>
+                            </v>
+                            <v bindtap="openSharePanel" class="gx" data-share-type="{{helpShareType.INVITE_FRIENDS}}">
+                                <text class="d4">邀TA帮卖</text>
+                            </v>
+                        </v>
+                    </s>
+                </v>
+            </v>
+            <t></t>
+        </v>
+        <v class="ha">
+            <v class="jr">
+                <button bindtap="navToMessageGroupSend" class="btn pl ey_" wx:if="{{showMessageGroupSendEntry}}">
+                    <e bind:onImpr="handleGroupSendBtnImpr" observerClass="ca2"></e>
+                    <v class="ey-" wx:if="{{!groupSendHintShown}}"></v> 群发消息 </button>
+                <button bindtap="openSharePanel" class="btn ey8" data-share-type="{{helpShareType.INVITE_BOTTOM}}"> 邀请更多团长帮卖 </button>
+            </v>
+            <t></t>
+        </v>
+    </block>
+    <v class="ey9" style="padding-top: {{navBarHeight}}px" wx:elif="{{!helpSellerListConfig.hasMore&&!noHelpSellerlistConfig.hasMore}}">
+        <v class="gp"></v>
+        <v class="lj">你暂时还没有帮卖团长</v>
+        <v bindtap="goToMembers" class="cy0">从团成员中设置帮卖团长</v>
+        <v bindtap="openSharePanel" class="cy0 aim" data-share-type="{{helpShareType.INVITE_EMPTY}}">
+            <v class="ccn"></v>
+            <text>分享到微信，邀请团长帮卖</text>
+        </v>
+    </v>
+    <eu showPreviewImg bind:close="closeSharePanel" shareParams="{{shareConfig}}" sharePosition="{{shareTrackingInfo.position}}" shareTrackingInfo="{{shareTrackingInfo}}" show="{{showShare}}">
+        <v class="fc">
+            <text>团长进入此链接即可帮卖，自动成为您的帮卖团长</text>
+            <text>本链接7天有效（{{expireTime}}过期）</text>
+        </v>
+    </eu>
+    <io bind:close="closeSecondConfirmDialog" bind:confirm="secondSubmit" wx:if="{{showConfirmDialog}}"></io>
+    <b0 bind:end="handleGuideStepsEnd" imgList="{{guideImgList}}" visible="{{needGuide}}"></b0>
+    <an id="_wxModal"></an>
+    <i overDialog wxModal bind:close="close" id="messageDialog">
+        <v class="eza">
+            <block wx:for="{{messageDialog.contentList}}">
+                <text class="ll" wx:if="{{item.point}}">{{item.text}}</text>
+                <block wx:else>{{item.text}}</block>
+            </block>
+        </v>
+    </i>
+</r>

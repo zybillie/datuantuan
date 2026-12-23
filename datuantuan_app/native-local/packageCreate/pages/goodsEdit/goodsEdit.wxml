@@ -1,0 +1,280 @@
+<r style="display: contents">
+    <el usePlace title="{{isModify?'编辑商品':'添加商品'}}"></el>
+    <v class="d6z">
+        <v class="deb" wx:if="{{disableMsg}}">{{disableMsg}}</v>
+        <v bindtap="handleEditItemClick" class="xe doc" data-edit-key="{{EditKey.goodsName}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="doh">
+                <v class="boe"> 商品名称 <text class="dok">*</text>
+                </v>
+                <v class="dol">
+                    <text>{{goodsInfo.goodsName.length||0}}</text>/120 (建议商品名称不超过28个字)</v>
+            </v>
+            <v class="d62" wx:if="{{disableEditGoodsMsg||!goodsInfo.goodsConfig[EditKey.goodsName][EditConfigKey.canEdit]}}">{{goodsInfo.goodsName}}</v>
+            <textarea autoHeight disableDefaultPadding bindblur="handleStandardBlur" bindinput="GW" class="d62 cut" data-maxlength="{{120}}" data-maxmessage="名称不能超过120个字符" data-path="goodsInfo.goodsName" maxlength="-1" placeholder="请输入商品名称（商品标题组成：商品描述+规格）" placeholderClass="c" value="{{goodsInfo.goodsName}}" wx:else></textarea>
+        </v>
+        <li bind:handleCheck="gw" bind:select="changeShowSelectCategoryPanel" canPassQualification="{{canPassQualification}}" checkType="{{qualificationCheckType}}" data-edit-key="{{EditKey.categoryInfo}}" data-message="{{disableEditGoodsMsg}}" missingQualificationAuditing="{{missingQualificationAuditing}}" qualificationMsg="{{qualificationMsg}}" showCategoryName="{{goodsInfo.showCategoryName}}"></li>
+        <v bindtap="handleEditItemClick" class="xe doc" data-edit-key="{{EditKey.picUrlList}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="dog">
+                <v class="doh">
+                    <v class="boe">商品图片<text class="dok">*</text>
+                    </v>
+                    <v class="dol">
+                        <text>{{goodsInfo.galleryUrl.length}}</text>/9 (长按拖拽可调整顺序)</v>
+                </v>
+                <v catchtap="handleGoToImgMarkSet" class="don" wx:if="{{goodsInfo.goodsConfig[EditKey.imgMarkEntry][EditConfigKey.canEdit]}}">
+                    <e bind:onImpr="GV"></e> {{goodsInfo.imageMark&&goodsInfo.imageMark.markId?'修改':'添加'}}图片装饰 </v>
+            </v>
+            <v class="dof">
+                <ee bind:addImage="handleAddImage" bind:changeImage="handleChangeImage" bind:deleteGallery="handleDeleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{goodsInfo.goodsConfig[EditKey.picUrlList][EditConfigKey.canEdit]&&!disableEditGoodsMsg}}" countOneLine="{{5}}" galleryUrl="{{goodsInfo.galleryUrl}}" grap="{{24}}" imgClass="doe" itemClass="dod" itemBorderRadius="{{6}}" itemHeight="{{118}}" itemWidth="{{118}}" length="{{9}}" markInfo="{{goodsInfo.imageMark}}"></ee>
+            </v>
+        </v>
+        <v bindtap="GT" class="xe" data-edit-key="{{EditKey.priceInYuan}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="boe">
+                <text wx:if="{{isSupplyChain||activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER&&commissionConfigType===COMMISSION_CONFIG_TYPE.FREE_PRICING}}">团购价(¥)</text>
+                <text wx:else>价格(¥)</text>
+                <text class="dok">*</text>
+            </v>
+            <v class="a-m">
+                <block wx:if="{{goodsInfo.needGoToMulSku}}">
+                    <v class="ll">
+                        <block wx:if="{{goodsInfo.priceInterval[0]!==goodsInfo.priceInterval[1]}}"> {{goodsInfo.priceInterval[0]}}-{{goodsInfo.priceInterval[1]}} </block>
+                        <block wx:else>{{goodsInfo.priceInterval[0]}}</block>
+                    </v>
+                    <v class="ds4" wx:if="{{isSupplyChain&&!goodsInfo.hasLimitPriceSku}}">
+                        <block wx:if="{{!goodsInfo.useSupplyChainPremiun}}">已设置自定义价格</block>
+                        <block wx:elif="{{goodsInfo.supplyChainPremiun===SUPPLY_CHAIN_PREMIUN}}">默认{{SUPPLY_CHAIN_PREMIUN}}%市场价，点击可修改</block>
+                        <block wx:else>已选{{goodsInfo.supplyChainPremiun}}%市场价</block>
+                    </v>
+                </block>
+                <block wx:else>
+                    <v>
+                        <v class="dr_ ll" wx:if="{{disableEditGoodsMsg||!goodsInfo.goodsConfig[EditKey.priceInYuan][EditConfigKey.canEdit]||canFreeSignUp||goodsInfo.skuList[0].scPriceLimitStatus||goodsInfo.supplierRestrict&&goodsInfo.supplierRestrict.isPriceRestrict}}">{{goodsInfo.skuList[0].priceInYuan}}</v>
+                        <input bindblur="GO" bindinput="L" class="a_e ll" data-max="500000" data-path="goodsInfo.skuList[0].priceInYuan" data-type="price" placeholder="请输入价格" placeholderClass="c" type="digit" value="{{goodsInfo.skuList[0].priceInYuan}}" wx:else></input>
+                    </v>
+                    <v class="ds4" wx:if="{{isSupplyChain}}">最高为市场价的{{maxSupplyChainPremiun}}%</v>
+                </block>
+            </v>
+        </v>
+        <v catchtap="showCategory" class="xe" data-edit-key="{{EditKey.category}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="boe">商品分类</v>
+            <v class="a-m">{{goodsInfo.displayCategoryName||goodsInfo.categoryName}}</v>
+            <v class="dom"></v>
+        </v>
+    </v>
+    <v class="d6z" wx:if="{{goodsPropTemplateList.length}}">
+        <lg bind:changeGoodsPropSelect="gt" categoryInfo="{{goodsInfo.categoryInfo}}" disableEditGoodsMsg="{{goodsInfo.goodsConfig[EditKey.categoryInfo][EditConfigKey.disableMessage]||disableEditGoodsMsg}}" disabled="{{disableEditGoodsMsg||!goodsInfo.goodsConfig[EditKey.categoryInfo][EditConfigKey.canEdit]||goodsInfo.isDroneRegulatedGoods}}" goodsPropDataMp="{{goodsPropDataMp}}" goodsPropTemplateList="{{goodsPropTemplateList}}" id="goods-property-list"></lg>
+    </v>
+    <v class="d6z">
+        <v bindtap="handleEditItemClick" class="xe doc" data-edit-key="{{EditKey.goodsDesc}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="doh">
+                <v class="boe">商品描述</v>
+                <v class="dol">
+                    <text>{{goodsInfo.goodsDesc.length||0}}</text>/{{PRODUCT_DES}}</v>
+            </v>
+            <textarea autoHeight disableDefaultPadding bindblur="handleStandardBlur" bindinput="GW" class="d62 cut" data-maxlength="{{PRODUCT_DES}}" data-path="goodsInfo.goodsDesc" disabled="{{!goodsInfo.goodsConfig[EditKey.goodsDesc][EditConfigKey.canEdit]||disableEditGoodsMsg}}" maxlength="-1" placeholder="请输入商品具体描述" placeholderClass="c" value="{{goodsInfo.goodsDesc}}"></textarea>
+        </v>
+        <v bindtap="handleEditItemClick" class="xe doc" data-edit-key="{{EditKey.video}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="doh">
+                <v class="boe">商品视频</v>
+                <v class="dol">
+                    <text>{{goodsInfo.videoList.length}}</text>/1</v>
+            </v>
+            <v class="d61" wx:if="{{goodsInfo.goodsConfig[EditKey.video][EditConfigKey.canEdit]||goodsInfo.videoList[0]}}">
+                <hv addHeight="{{118}}" addWidth="{{118}}" bind:add="appendVideoByUnique" bind:changeMediaInfo="changeMediaInfo" bind:ended="endedVideoByUnique" bind:onDelete="handleDeleteVideo" canEdit="{{goodsInfo.goodsConfig[EditKey.video][EditConfigKey.canEdit]&&!disableEditGoodsMsg}}" isPlaying="{{isPlaying}}" itemContent="{{goodsInfo.videoList[0]}}" videoType="{{2}}"></hv>
+            </v>
+        </v>
+        <v bindtap="GT" class="xe" data-edit-key="{{EditKey.skuInfoList}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="boe"> 规格 </v>
+            <v class="a-m">
+                <block wx:if="{{goodsInfo.needGoToMulSku}}">
+                    <v class="c2x">
+                        <v class="c2z" wx:for="{{goodsInfo.skuInfoList}}" wx:for-item="specItem" wx:key="parentName">
+                            <block wx:if="{{specItem.parentName&&specItem.parentName!=='默认规格'}}">{{specItem.parentName}}:</block>
+                            <block wx:for="{{specItem.specList}}" wx:for-index="idx" wx:for-item="specName" wx:key="idx">{{idx!==0?',':''}}{{specName.name}}</block>
+                        </v>
+                    </v>
+                    <v class="dom" wx:if="{{isSupplyChain||disableMsg}}"></v>
+                    <v catchtap="GU" class="don" data-edit-key="{{EditKey.skuInfoList}}" wx:elif="{{!disableEditGoodsMsg&&goodsInfo.goodsConfig[EditKey.canEditMultiSpecs][EditConfigKey.canEdit]}}">修改多规格</v>
+                </block>
+                <v class="c2x" wx:elif="{{isSupplyChain}}">
+                    <v class="dr_">{{goodsInfo.skuInfoList[0].specList[0]&&goodsInfo.skuInfoList[0].specList[0].name||''}}</v>
+                </v>
+                <block wx:else>
+                    <v bindtap="O" class="c2x" data-message="{{goodsInfo.disableEditSpecMsg}}">
+                        <v class="dr_" wx:if="{{goodsInfo.disableEditQuantityMsg||disableEditGoodsMsg||!goodsInfo.goodsConfig[EditKey.skuInfoList][EditConfigKey.canEdit]||skuPropertyList.length}}">{{goodsInfo.skuInfoList[0].specList[0].name}}</v>
+                        <input bindblur="GR" bindinput="L" class="a_e" data-path="goodsInfo.skuInfoList[0].specList[0].name" disabled="{{goodsInfo.disableEditSpecMsg||!goodsInfo.goodsConfig[EditKey.skuInfoList][EditConfigKey.canEdit]}}" placeholder="请输入尺寸，颜色等" placeholderClass="c" value="{{goodsInfo.skuInfoList[0].specList[0].name}}" wx:else></input>
+                    </v>
+                    <v data-add-new catchtap="GU" class="don" data-edit-key="{{EditKey.skuInfoList}}" wx:if="{{!disableEditGoodsMsg&&goodsInfo.goodsConfig[EditKey.canEditMultiSpecs][EditConfigKey.canEdit]&&goodsInfo.goodsConfig[EditKey.skuInfoList][EditConfigKey.canEdit]}}">添加多规格</v>
+                </block>
+            </v>
+        </v>
+        <v class="xe" wx:if="{{isSupplyChain&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+            <v class="boe">
+                <text class="bfw">进货价(¥)</text>
+            </v>
+            <v class="a-m">
+                <v class="c2x ll">
+                    <block wx:if="{{goodsInfo.costPriceLowYuan!==goodsInfo.costPriceHighYuan}}"> {{goodsInfo.costPriceLowYuan}}-{{goodsInfo.costPriceHighYuan}} </block>
+                    <block wx:else>{{goodsInfo.costPriceLowYuan}}</block>
+                </v>
+            </v>
+        </v>
+        <v class="xe" wx:elif="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER&&commissionConfigType===COMMISSION_CONFIG_TYPE.FREE_PRICING}}">
+            <v class="boe">
+                <text class="bfw">进货价(¥)</text>
+            </v>
+            <v class="a-m">
+                <v class="c2x ll">
+                    <v>
+                        <block wx:if="{{goodsInfo.costPriceYuanInterval[0]!==goodsInfo.costPriceYuanInterval[1]}}"> {{goodsInfo.costPriceYuanInterval[0]}}-{{goodsInfo.costPriceYuanInterval[1]}} </block>
+                        <block wx:else>{{goodsInfo.costPriceYuanInterval[0]}}</block>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v bindtap="GT" class="xe" data-edit-key="{{EditKey.totalQuantity}}" data-from="quantity" data-message="{{disableEditGoodsMsg}}">
+            <v class="boe"> 库存 </v>
+            <v class="a-m">
+                <block wx:if="{{goodsInfo.needGoToMulSku}}">
+                    <v class="c2x">
+                        <v> {{goodsInfo.skuList.length}}个规格， <text class="dr4 ll" wx:if="{{goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">库存同步</text>
+                            <block wx:else>
+                                <text wx:if="{{goodsInfo.quantityType===1}}">不限</text>
+                                <text wx:else>共{{goodsInfo.totalQuantity}}个</text>
+                            </block>
+                        </v>
+                        <v class="s- ll"> (<block wx:if="{{goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">本团已售</block>
+                            <block wx:else>已团</block>
+                            <text class="ll dyk">{{goodsInfo.totalSoldQuantity||0}}</text>件， <text wx:if="{{goodsInfo.totalReserveQuantity>0}}">支付中<text class="ll">{{goodsInfo.totalReserveQuantity||0}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsInfo.quantityType===1}}">不限</text>
+                            <text class="ll" wx:elif="{{goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">{{goodsInfo.quantity}}件</text>
+                            <text class="ll" wx:else>{{goodsInfo.totalQuantity-(goodsInfo.totalSoldQuantity||0)-(goodsInfo.totalReserveQuantity||0)}}件</text>) </v>
+                    </v>
+                    <v class="dom"></v>
+                </block>
+                <v class="c2x" wx:else>
+                    <input bindblur="handleTotalQuantityBlur" bindinput="GN" class="a_e" disabled="{{!goodsInfo.goodsConfig[EditKey.totalQuantity][EditConfigKey.canEdit]}}" placeholder="不限" placeholderClass="c" type="number" value="{{goodsInfo.skuList[0].quantityType===1?'':goodsInfo.skuList[0].totalQuantity}}" wx:if="{{!(goodsInfo.disableEditQuantityMsg||disableEditGoodsMsg)&&goodsInfo.goodsConfig[EditKey.totalQuantity][EditConfigKey.canEdit]}}"></input>
+                    <v class="modify-quantity-input" wx:else>
+                        <text class="dr4 ll" wx:if="{{goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">库存同步</text>
+                        <block wx:else>{{goodsInfo.quantityType===1?'不限':goodsInfo.totalQuantity}}</block>
+                    </v>
+                    <v class="s- ll" wx:if="{{goodsInfo.goodsId||goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}"> (<block wx:if="{{goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">本团已售</block>
+                        <block wx:else>已团</block>
+                        <text class="ll dyk">{{goodsInfo.skuList[0].soldQuantity||0}}</text>件， <text wx:if="{{goodsInfo.skuList[0].reserveQuantity>0}}">支付中<text class="ll">{{goodsInfo.skuList[0].reserveQuantity||0}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsInfo.skuList[0].quantityType===1}}">不限</text>
+                        <text class="ll" wx:elif="{{goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">{{goodsInfo.quantity}}件</text>
+                        <text class="ll" wx:else>{{goodsInfo.skuList[0].totalQuantity-goodsInfo.skuList[0].soldQuantity-goodsInfo.skuList[0].reserveQuantity}}件</text>) </v>
+                </v>
+            </v>
+        </v>
+        <v class="xe" wx:if="{{transportChargeByWeight}}">
+            <text class="boe">重量(kg)</text>
+            <v class="a-m">
+                <v class="dr_" wx:if="{{disableEditGoodsMsg}}">{{goodsInfo.weight||''}}</v>
+                <input bindblur="handleStandardBlur" bindinput="L" class="a_e" data-max="999.999" data-max-message="商品重量不能超过999.999kg" data-path="goodsInfo.weight" data-type="weight" placeholder="请输入商品重量(含包装)" placeholderClass="c" type="digit" value="{{goodsInfo.weight||null}}" wx:else></input>
+            </v>
+        </v>
+        <block wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER&&useLimitQuantity}}">
+            <v bindtap="GP" class="xe" wx:if="{{goodsInfo.needGoToMulSku}}">
+                <text class="bfw">本团可售</text>
+                <v class="c2x">
+                    <v> {{goodsInfo.skuList.length}}个规格， <text wx:if="{{goodsInfo.skuLimitQuantityInfo.quantityType===1}}">不限</text>
+                        <text wx:else>共{{goodsInfo.skuLimitQuantityInfo.limitQuantity}}个</text>
+                    </v>
+                    <v class="s- ll"> (已团<text class="ll">{{goodsInfo.skuLimitQuantityInfo.soldQuantity||0}}件</text>， <text wx:if="{{goodsInfo.skuLimitQuantityInfo.reserveQuantity>0}}">支付中<text class="ll">{{goodsInfo.skuLimitQuantityInfo.reserveQuantity}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsInfo.skuLimitQuantityInfo.quantityType===1}}">不限</text>
+                        <text class="ll" wx:else>{{goodsInfo.skuLimitQuantityInfo.limitQuantity-goodsInfo.skuLimitQuantityInfo.soldQuantity-goodsInfo.skuLimitQuantityInfo.reserveQuantity}}件</text>) </v>
+                </v>
+                <v class="dom"></v>
+            </v>
+            <v class="xe" wx:else>
+                <text class="bfw">本团可售</text>
+                <v class="c2x">
+                    <input bindblur="onSkuLimitQuantityInfoModifyBlur" bindinput="onSkuLimitQuantityInfoModifyInput" class="dr_ {{goodsInfo.goodsId?'ll':''}}" data-unique="{{item}}" placeholder="不限" placeholderClass="c" type="number" value="{{goodsInfo.skuList[0].skuLimitQuantity.quantityType===1?'':goodsInfo.skuList[0].skuLimitQuantity.limitQuantity}}"></input>
+                    <v class="s- ll" wx:if="{{goodsInfo.goodsId}}"> (已团<text class="ll">{{goodsInfo.skuList[0].skuLimitQuantity.soldQuantity||0}}件</text>， <text wx:if="{{goodsInfo.skuList[0].skuLimitQuantity.reserveQuantity>0}}">支付中<text class="ll">{{goodsInfo.skuList[0].skuLimitQuantity.reserveQuantity||0}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsInfo.skuList[0].skuLimitQuantity.quantityType===1}}">不限</text>
+                        <text class="ll" wx:else>{{goodsInfo.skuList[0].skuLimitQuantity.limitQuantity-goodsInfo.skuList[0].skuLimitQuantity.soldQuantity-goodsInfo.skuList[0].skuLimitQuantity.reserveQuantity}}件</text>) </v>
+                </v>
+            </v>
+        </block>
+        <v bindtap="handleEditItemClick" data-edit-key="{{EditKey.multiLimitBuyIndex}}" data-message="{{disableEditGoodsMsg}}">
+            <v bindtap="handleSelectBarClick" class="xe">
+                <v class="boe"> 可购数量 </v>
+                <v class="a-m">
+                    <text class="cyy dsg {{goodsInfo[EditKey.multiLimitBuyIndex][0]?'ll':''}} {{!goodsInfo.goodsConfig[EditKey.multiLimitBuyIndex][EditConfigKey.canEdit]?'d0a':''}}">{{LIMIT_BUY_MUTLI_OPTIONS[ goodsInfo[EditKey.multiLimitBuyIndex][0] ][ goodsInfo[EditKey.multiLimitBuyIndex][1] ]}}</text>
+                </v>
+                <v class="dom"></v>
+            </v>
+        </v>
+        <v bindtap="handleEditItemClick" class="dqb" data-edit-key="{{EditKey.goodsActivityType}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="dqc">
+                <v class="bfw">设置为秒杀商品</v>
+                <v class="c2x">
+                    <switch bindchange="FV" checked="{{goodsInfo.goodsActivityType===1}}" color="#07C160" disabled="{{disableEditGoodsMsg||activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}"></switch>
+                </v>
+            </v>
+            <v class="dqd" wx:if="{{goodsInfo.goodsActivityType===1}}">
+                <v class="cnc">
+                    <g3 bind:change="FX" customTextColor="#58595B" disabled="{{disableEditGoodsMsg||activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" showText="{{goodsInfo.showSpikeStartTime}}" value="{{goodsInfo.spikeStartTimeStr}}"></g3>
+                </v>
+                <v class="_w"></v>
+                <v class="bl_">
+                    <g3 bind:change="FW" customTextColor="#58595B" disabled="{{disableEditGoodsMsg||activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" showText="{{goodsInfo.showSpikeEndTime}}" value="{{goodsInfo.spikeEndTimeStr}}"></g3>
+                </v>
+            </v>
+        </v>
+        <v bindtap="handleEditItemClick" class="xe" data-edit-key="{{EditKey.marketPriceYuan}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="boe"> 划线价(¥) </v>
+            <v class="a-m">
+                <input bindblur="handleStandardBlur" bindinput="L" class="a_e" data-min="{{goodsInfo.priceInterval[1]}}" data-min-message="划线价建议高于商品价格" data-path="goodsInfo.marketPriceYuan" disabled="{{disableEditGoodsMsg||!goodsInfo.goodsConfig[EditKey.marketPriceYuan][EditConfigKey.canEdit]}}" placeholder="划线价建议高于商品价格" placeholderClass="c" type="digit" value="{{goodsInfo.marketPriceYuan}}"></input>
+            </v>
+        </v>
+        <v bindtap="GT" class="xe" data-edit-key="{{EditKey.costPriceInYuan}}" data-message="{{disableEditGoodsMsg}}" wx:if="{{!isSupplyChain&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+            <v class="boe">成本价(¥)</v>
+            <block wx:if="{{goodsInfo.needGoToMulSku}}">
+                <v class="a-m">
+                    <block wx:if="{{goodsInfo.realCostPriceInterval[0]!==goodsInfo.realCostPriceInterval[1]}}"> {{goodsInfo.realCostPriceInterval[0]}}-{{goodsInfo.realCostPriceInterval[1]}} </block>
+                    <block wx:elif="{{goodsInfo.realCostPriceInterval[0]!==''}}">{{goodsInfo.realCostPriceInterval[0]}}</block>
+                    <text class="c21" wx:else>用于利润核算，仅团长可见</text>
+                </v>
+                <v class="dom"></v>
+            </block>
+            <v class="a-m" wx:else>
+                <v class="dr_" wx:if="{{disableEditGoodsMsg||!goodsInfo.goodsConfig[EditKey.costPriceInYuan][EditConfigKey.canEdit]}}">{{goodsInfo.skuList[0].costPriceInYuan}}</v>
+                <input bindblur="handleCostPriceBlur" bindinput="handleCostPriceInput" class="a_e" data-path="goodsInfo.skuList[0].{{EditKey.costPriceInYuan}}" placeholder="用于利润核算，仅团长可见" placeholderClass="c" type="digit" value="{{goodsInfo.skuList[0][EditKey.costPriceInYuan]}}" wx:else></input>
+            </v>
+        </v>
+        <v bindtap="GT" class="xe" data-edit-key="{{EditKey.externalSkuId}}" data-message="{{disableEditGoodsMsg}}">
+            <v class="boe">商品编码</v>
+            <block wx:if="{{goodsInfo.needGoToMulSku}}">
+                <v class="a-m">
+                    <block wx:if="{{externalSkuIdUtil.getExternalIdNum(goodsInfo)}}"> 已设置{{externalSkuIdUtil.getExternalIdNum(goodsInfo)}}个 </block>
+                    <text class="c21" wx:else>用于供应链订单统计和追踪</text>
+                </v>
+                <v class="dom"></v>
+            </block>
+            <v class="a-m" wx:else>
+                <v class="dr_" wx:if="{{disableEditGoodsMsg||!goodsInfo.goodsConfig[EditKey.externalSkuId][EditConfigKey.canEdit]}}">{{goodsInfo.skuList[0].externalSkuId}}</v>
+                <input bindblur="handleStandardBlur" bindinput="L" class="a_e" data-maxlength="30" data-maxlength-message="商品编码最多30个字符" data-path="goodsInfo.skuList[0].{{EditKey.externalSkuId}}" placeholder="用于供应链订单统计和追踪" placeholderClass="c" value="{{goodsInfo.skuList[0][EditKey.externalSkuId]}}" wx:else></input>
+            </v>
+        </v>
+        <v class="xe">
+            <v class="boe">标签</v>
+            <v bindtap="gotoAddLabel" class="a-m" data-edit-key="{{EditKey.label}}">
+                <v class="dpl" wx:if="{{goodsInfo.labels.length}}">
+                    <v class="dpm" wx:for="{{goodsInfo.labels}}" wx:key="index">{{item}}</v>
+                </v>
+                <v class="c21" wx:else>添加标签会有效提升购买</v>
+            </v>
+            <v class="dom"></v>
+        </v>
+    </v>
+    <t deltaHeight="138"></t>
+    <v class="tl">
+        <v bindtap="handleConfirm" class="btn">
+            <block wx:if="{{isDeleteGoods}}">恢复</block>
+            <block wx:else>{{isModify?'保存':'确认添加'}}</block>
+        </v>
+        <t></t>
+    </v>
+    <ld bind:close="closeChangeCategoryModal" bind:submit="changeCategory" bind:update="queryCategory" categoryList="{{categoryList}}" goods="{{goodsInfo}}" showChangeCategory="{{showChangeCategory}}"></ld>
+    <le bind:close="handleItemCountPanelClose" bind:confirm="handleLimitBuyConfirm" bind:numChange="handleLimitBuyCntChange" bind:optChange="handleMultiLimitBuyOption" options="{{multiLimitBuyOptions}}" range="{{multiLimitBuyRange}}" show="{{showItemCountPanel}}" values="{{limitBuyValues}}"></le>
+    <lh bind:close="gs" bind:select="gq" categoryInfo="{{goodsInfo.categoryInfo}}" categoryScene="{{categoryScene}}" show="{{showSelectCategoryPanel}}" subActivityType="{{subActivityType}}"></lh>
+    <an id="_wxModal"></an>
+</r>

@@ -1,0 +1,105 @@
+<r style="display: contents">
+    <el usePlace title="团长介绍"></el>
+    <v class="be5">
+        <v class="dy">
+            <a resizeWidth="{{120}}" src="{{avatar}}" vClass="doe" webp="{{false}}"></a>
+            <v class="user-detail">
+                <v class="amt">
+                    <text class="g4">{{nickname}}</text>
+                    <text class="am1" wx:if="{{remark}}">({{remark}})</text>
+                </v>
+                <v class="coz" wx:if="{{tagList.length}}">
+                    <iy tagList="{{tagList}}"></iy>
+                </v>
+            </v>
+        </v>
+        <v class="b9l" wx:if="{{mainCategory.length}}">主营：<v class="b9m" wx:for="{{mainCategory}}" wx:key="cateName">{{item.cateName}}</v>
+        </v>
+        <v class="b9n b9r" wx:if="{{supplyRepuShowType===1&&supplyRepuInfo.subType}}">
+            <v class="bww">
+                <a mode="heightFix" src="{{MARK_OTHER_INFO[supplyRepuInfo.subType].icon}}" vClass="a3s" webp="{{false}}"></a>
+                <swiper autoplay circular vertical class="a8z" duration="300" easingFunction="easeInOutCubic" interval="3000">
+                    <swiper-item>
+                        <v class="b9t">已超越同期<text>{{MARK_OTHER_INFO[supplyRepuInfo.subType].rate}}</text>的团长</v>
+                    </swiper-item>
+                    <swiper-item>
+                        <v class="b9t">
+                            <a src="wx/016a" vClass="q3" webp="{{false}}"></a>已开启订单保护期 </v>
+                    </swiper-item>
+                </swiper>
+            </v>
+            <v class="b9o">
+                <v class="a81">
+                    <v class="b9p">
+                        <v class="b9q">72小时发货率:</v>
+                        <v class="gq">
+                            <text>{{supplyRepuInfo.shpRto}}</text>%</v>
+                    </v>
+                    <v class="b9p">
+                        <v class="b9q">好评率:</v>
+                        <v class="gq">
+                            <text>{{supplyRepuInfo.posEvalRto}}</text>%</v>
+                    </v>
+                    <v class="b9p">
+                        <v class="b9q">售后率排名:</v>
+                        <v class="gq">前<text>{{supplyRepuInfo.weightedCrtAfsRto}}</text>%</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="aiy" wx:if="{{baseList.length||coreList.length||serviceList.length}}">
+            <v class="esu">优势数据</v>
+            <v class="p3">
+                <block wx:if="{{baseList.length}}">
+                    <v class="t">基础数据</v>
+                    <v class="b9a">
+                        <v class="b9b" wx:for="{{baseList}}" wx:key="id">
+                            <v class="b9c">{{item.title}}</v>
+                            <v>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
+                        </v>
+                    </v>
+                </block>
+                <block wx:if="{{coreList.length}}">
+                    <v class="t">核心数据</v>
+                    <v class="b9a">
+                        <v class="b9b" wx:for="{{coreList}}" wx:key="id">
+                            <v class="b9c">{{item.title}}</v>
+                            <v>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
+                        </v>
+                    </v>
+                </block>
+                <block wx:if="{{serviceList.length}}">
+                    <v class="t">服务数据</v>
+                    <v class="b9a">
+                        <v class="b9b" wx:for="{{serviceList}}" wx:key="id">
+                            <v class="b9c">{{item.title}}</v>
+                            <v>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
+                        </v>
+                    </v>
+                </block>
+            </v>
+        </v>
+        <v class="esv" wx:if="{{activityFeeds.length}}">
+            <v class="cjy">团长爆团推荐</v>
+            <v class="cj3" wx:for="{{activityFeeds}}">
+                <j>
+                    <a mode="aspectFill" resizeWidth="288" src="{{item.cover}}" vClass="o8" webp="{{false}}"></a>
+                </j>
+                <v class="esw">
+                    <v class="t">{{item.activityTitle}}</v>
+                    <v>
+                        <v class="d1">{{item.timeSpan}}</v>
+                        <v class="ep">
+                            <text class="ay4">¥</text>
+                            <text class="abf">{{item.fmtPrice}}</text>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+    </v>
+</r>

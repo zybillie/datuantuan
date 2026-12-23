@@ -1,0 +1,15 @@
+<r style="display: contents">
+    <el back customBackHandle usePlace bindback="back" title="{{titleList[step]}}"></el>
+    <v wx:if="{{showAuthPage}}">
+        <v class="cyd" wx:if="{{step===0}}">为保证顺利提现，请务必使用和微信相同的实名信息</v>
+        <v class="gk">
+            <include src="b/b.wxml"></include>
+            <include src="../../a/a/a.wxml" wx:if="{{step===1&&faceResult===''}}"></include>
+            <include src="b/c.wxml"></include>
+            <include src="b/a.wxml"></include>
+            <include src="../../a/a/b.wxml" wx:if="{{step===3}}"></include>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+    <a1 bind:close="hideAuthSignProtocol" bind:success="X" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+</r>

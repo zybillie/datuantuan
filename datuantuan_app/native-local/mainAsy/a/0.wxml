@@ -1,0 +1,8 @@
+<v class="a5c">
+    <v class="a5d a04">{{hour}}</v>
+    <v class="a5e">时</v>
+    <v class="a5d a04">{{min}}</v>
+    <v class="a5e">分</v>
+    <v class="a5d a04">{{sec}}</v>
+    <v class="a5f">秒</v>
+</v>

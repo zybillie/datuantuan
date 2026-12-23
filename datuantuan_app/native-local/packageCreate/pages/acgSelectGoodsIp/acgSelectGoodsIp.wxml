@@ -1,0 +1,35 @@
+<r style="display: contents">
+    <el usePlace title="常用角色添加"></el>
+    <v class="b69">
+        <v class="byr" style="top: {{kttHeader.navBarHeight-1}}px">
+            <eg bind:onSearch="handleSearch" exClsSearchClass="ar4" placeholder="{{tabType===TAB_TYPE.ip?'搜索关键词':'搜索角色组名称'}}" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+        </v>
+        <s bind:loadMore="loadListData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" wx:if="{{listData.length||hasMore}}">
+            <v class="dua">
+                <v class="dp0" wx:for="{{listData}}" wx:key="index">
+                    <v bindtap="FQ" class="dp1" data-index="{{index}}">
+                        <v class="role-left">
+                            <v class="dp2">{{item.roleGroupName}}</v>
+                            <v class="dp3">{{item.roleNameStr}}</v>
+                        </v>
+                        <v class="ahu">使用</v>
+                    </v>
+                    <v class="cxm">
+                        <v bindtap="FR" class="by1" data-index="{{index}}">修改</v>
+                        <v bindtap="FS" class="by1" data-index="{{index}}">删除</v>
+                    </v>
+                </v>
+            </v>
+        </s>
+        <v class="jr" wx:if="{{tabType===TAB_TYPE.role}}">
+            <v bindtap="FP" class="a1a">
+                <v class="ax3"></v>添加常用角色组 </v>
+            <t></t>
+        </v>
+    </v>
+    <v class="tt" wx:if="{{!listData.length&&!isLoading&&!hasMore}}">
+        <bw hintText="{{searchValue?'暂无搜索结果':'暂无常用角色'}}" type="{{searchValue?'search':'default'}}"></bw>
+    </v>
+    <t deltaHeight="{{tabType===TAB_TYPE.role?138:0}}"></t>
+    <an id="_wxModal"></an>
+</r>

@@ -1,0 +1,9 @@
+<v class="f_9">
+    <v class="b5g">{{day}}</v>
+    <text>天</text>
+    <v class="b5g">{{hour}}</v>
+    <text>:</text>
+    <v class="b5g">{{min}}</v>
+    <text>:</text>
+    <v class="b5g">{{sec}}</v>
+</v>

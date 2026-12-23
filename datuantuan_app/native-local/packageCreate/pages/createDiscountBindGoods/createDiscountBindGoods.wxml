@@ -1,0 +1,52 @@
+<r style="display: contents">
+    <el usePlace title="{{context.pageTitle}}"></el>
+    <v class="sticky-area" style="top: {{kttHeader.navBarHeightRpx}}rpx;">
+        <v bindtap="searchClickTrack" class="t7">
+            <eg doesLiveSearch bind:onSearch="handleSearch" exClsSearchClass="du4" placeholder="搜索商品名称、规格" placeholderStyle="color: #9c9c9c"></eg>
+        </v>
+        <v class="d5t" wx:if="{{searchGoodsIndexList.length}}">
+            <v class="d5u">选择不参与{{context.discountName}}的商品</v>
+            <v class="d5v">新添加的商品默认参与{{context.discountName}}</v>
+        </v>
+    </v>
+    <v class="a4i">
+        <v class="d5w" wx:if="{{searchGoodsIndexList.length}}">
+            <v bindtap="handleSelect" class="dx8" data-idx="{{idx}}" wx:for="{{searchGoodsIndexList}}" wx:for-item="idx" wx:key="index">
+                <v class="d5x">
+                    <v class="ld {{goodsList[idx][context.ignoreKey]?'lz':''}}"></v>
+                </v>
+                <v class="abe">
+                    <j externalClass="fj" src="{{goodsList[idx].goodsCover}}"></j>
+                    <v class="dd">
+                        <v class="_a">{{goodsList[idx].goodsName}}</v>
+                        <v class="ai0" wx:if="{{goodsList[idx].goodsDesc}}">{{goodsList[idx].goodsDesc}}</v>
+                        <v class="d5y">
+                            <v class="ep">
+                                <block wx:if="{{goodsList[idx].priceInterval[0]!==goodsList[idx].priceInterval[1]}}">
+                                    <v class="azy">¥</v>
+                                    <v class="abf">{{goodsList[idx].priceInterval[0]}}-{{goodsList[idx].priceInterval[1]}}</v>
+                                </block>
+                                <block wx:elif="{{goodsList[idx].priceInterval[0]}}">
+                                    <v class="azy">¥</v>
+                                    <v class="abf">{{goodsList[idx].priceInterval[0]}}</v>
+                                </block>
+                                <v class="abf" wx:else>暂无</v>
+                            </v>
+                            <v class="d5z" wx:if="{{goodsList[idx].skuText}}">¥{{goodsList[idx].skuText}}</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="tt" wx:if="{{!searchGoodsIndexList.length}}">
+        <bw hintText="暂无搜索结果" type="search"></bw>
+    </v>
+    <t deltaHeight="162"></t>
+    <v class="dt1">
+        <v class="pg">
+            <v bindtap="submit" class="btn">确认({{selectGoodsCount}})</v>
+        </v>
+        <t></t>
+    </v>
+</r>

@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{},d:{},m:{cancel(){this.t("cancel")},confirm(){this.t("confirm")}}});

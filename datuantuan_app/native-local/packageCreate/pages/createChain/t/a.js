@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({d:{width:1,current:0},timeout:0,lifetimes:{ready(){this.s({width:20}),this.GH()},detached(){clearTimeout(this.timeout)}},m:{GH(){this.timeout=setTimeout(()=>{var{width:t}=this.data;this.s({width:Math.min(20+.8*t,100),current:Math.floor(t/40)}),this.GH()},1e3)}}});

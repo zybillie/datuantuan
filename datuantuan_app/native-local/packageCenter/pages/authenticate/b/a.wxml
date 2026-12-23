@@ -1,0 +1,16 @@
+<v class="upload-result" wx:if="{{step===1&&faceResult!==''}}">
+    <v class="cyq">
+        <v wx:if="{{faceResult==='faceFail'}}">
+            <a src="{{IMG_FAIR}}" vClass="cyr"></a>
+            <v class="cys">人脸识别失败</v>
+            <v class="cyt">{{faceErrorMsg}}</v>
+        </v>
+        <v wx:if="{{faceResult==='policeFail'}}">
+            <a src="{{IMG_FAIR}}" vClass="cyr"></a>
+            <v class="cys">认证失败</v>
+            <v class="cyt">{{faceErrorMsg}}</v>
+        </v>
+    </v>
+    <button bindtap="back" class="a">{{errorBack[faceResult]||'返回'}}</button>
+    <v bindtap="backFinance" class="cyv">返回我的资产</v>
+</v>

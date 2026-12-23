@@ -1,0 +1,1 @@
+var s=require("../../c"),e=require("./f4");(0,s.p)({externalClasses:["external-class"],p:{addressInfo:[3,{}],isRelativesAddr:[2,!1],isCustomAddress:[2,!1],smallSize:[2,!1]},d:{ADDRESS_INVALID_TYPE:e.A},m:{chooseAddress(){this.t("chooseAddress")},removeAddress(){this.t("removeAddress")}}});

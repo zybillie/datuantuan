@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="设置适用门店"></el>
+    <v class="tt" wx:if="{{showEmpty}}">
+        <bw hintText="没有可用门店">
+            <b9 bind:tap="handleAdd" exClsButtonClass="edn" text="新增门店"></b9>
+        </bw>
+    </v>
+    <block wx:else>
+        <v class="axx" wx:for="{{storeList}}">
+            <v>
+                <v class="edo">
+                    <v class="axz">{{item.storeName}}</v>
+                    <v class="edp">{{item.phoneNo}}</v>
+                </v>
+                <v class="edq">{{item.provinceName}}{{item.cityName}}{{item.districtName}}{{item.shippingAddress}}</v>
+            </v>
+            <v bindtap="handleEdit" class="zj" data-idx="{{index}}"></v>
+        </v>
+        <t deltaHeight="138"></t>
+        <v class="ha">
+            <v class="z">
+                <v bindtap="handleAdd" class="bm1 a76">+继续添加</v>
+                <v bindtap="handleConfirm" class="bm1 uo">确定(共{{storeList.length}}家)</v>
+            </v>
+            <t></t>
+        </v>
+    </block>
+    <include src="../../$/s.wxml"></include>
+    <an id="_wxModal"></an>
+</r>

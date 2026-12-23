@@ -1,0 +1,9 @@
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.b = void 0;
+exports.b = {
+    url: '/api/ktt_order_core/customer/ordering/create_free_order',
+    $s: true,
+    $c: true
+};

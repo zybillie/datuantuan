@@ -1,0 +1,1 @@
+var r=require("../$/a5"),e=require("../../c");(0,r.p)({onLoad(){(0,e.gt)("address",this.$query)}});

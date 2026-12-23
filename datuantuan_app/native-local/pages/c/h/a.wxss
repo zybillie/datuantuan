@@ -1,0 +1,23 @@
+.hau{height:240rpx;margin-bottom:-24rpx;padding:40rpx 32rpx;position:relative;width:100vw}
+.hau.hbt .ehq .ehx .eh0{background:hsla(0,0%,100%,.12);border:2rpx solid hsla(0,0%,100%,.5);border-radius:8rpx;color:#fff}
+.hau.hbu{background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.24) 25%,rgba(0,0,0,.7))}
+.hau .ehq{border-bottom:1px solid hsla(0,0%,100%,.12);justify-content:space-between;padding-bottom:24rpx}
+.hau .ehq,.hau .ehq .ehr{align-items:center;display:flex}
+.hau .ehq .ehr{font-size:28rpx;line-height:1}
+.hau .ehq .h{border-radius:8rpx;flex-shrink:0;height:72rpx;width:72rpx}
+.hau .ehq .ehv{color:#fff;font-size:32rpx;font-weight:500;line-height:1;margin-left:16rpx;max-width:280rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:break-all}
+.hau .ehq .ehx{align-items:center;display:flex}
+.hau .ehq .ehx,.hau .ehq .ehx .bj9{position:relative}
+.hau .ehq .ehx .c6t{align-items:center;background:hsla(0,0%,100%,.2);border:1px solid hsla(0,0%,100%,.5);border-radius:8rpx;color:#fff;display:flex;height:52rpx;justify-content:center;margin-left:16rpx;position:relative;width:52rpx}
+.hau .ehq .ehx .c6t .td{height:36rpx;width:36rpx}
+.hau .ehq .ehx .c6t .nl{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/9938.png.slim.png");background-repeat:no-repeat;background-size:contain;display:inline-block;height:18rpx;position:absolute;right:-6rpx;top:-6rpx;width:18rpx}
+.hau .ehq .ehx .eh0{align-items:center;background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;display:flex;font-size:26rpx;height:52rpx;justify-content:center;line-height:1;width:112rpx}
+.hau .ehq .ehx .eh0.oc{opacity:.3}
+.hau .ehq .ehx .eh0 .td{height:20rpx;margin-right:4rpx;width:20rpx}
+.hau .hay{justify-content:space-between;padding-top:24rpx}
+.hau .hay,.hau .hay .haz{align-items:center;display:flex}
+.hau .hay .haz{color:#fff;font-size:24rpx;line-height:28rpx}
+.hau .hay .haz .a6g{height:32rpx;margin-right:6rpx;width:32rpx}
+.hau .hay .ack,.hau .hay .g2r{align-items:center;display:flex}
+.hau .hay .ack{color:hsla(0,0%,100%,.7);font-size:24rpx;line-height:28rpx}
+.hau .hay ._w{background:hsla(0,0%,100%,.3);height:16rpx;margin:0 14rpx;width:2rpx}

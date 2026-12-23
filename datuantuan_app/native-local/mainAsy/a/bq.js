@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{cancel(){this.t("close")},confirm(){(0,t.O)({url:t.L.unAppointmentOrderList}),this.cancel()}}});

@@ -1,0 +1,24 @@
+<c useDefaultBg bind:close="handleCancel" closeType="inner" wx:if="{{ready}}">
+    <v class="hlh">
+        <v class="cj">邀请您绑定账号关系</v>
+        <v class="erk">
+            <v class="ctz">
+                <a mode="aspectFill" src="{{inviterAvatar}}" vClass="h"></a>
+                <v class="cbu hli">{{inviterNickname}}</v>
+            </v>
+            <a mode="aspectFit" src="bn/c3a959" vClass="ern"></a>
+            <v class="ctz">
+                <a mode="aspectFill" src="{{selfAvatarUrl}}" vClass="h"></a>
+                <v class="cbu">我</v>
+            </v>
+        </v>
+        <v class="f93">
+            <v class="ai2">1.绑定账号关系仅适用于帮卖关系迁移，不涉及别的场景应用；</v>
+            <v class="ai2">2.绑定关系后，原账号发起帮卖迁移，即可向原账号下所有帮卖团长发送对应迁移通知；</v>
+            <v class="ai2">3.迁移不涉及原账号帮卖关系之外的逻辑的调整，不影响管理员等关系；如原账号帮卖有专属帮卖佣金等设置，迁移至新账号需重新设置；</v>
+        </v>
+        <v bindtap="handleConfirm" class="lm">确认绑定</v>
+        <v bindtap="handleCancel" class="bu-">拒绝</v>
+    </v>
+</c>
+<wo bind:close="Dh" bind:confirm="Dh" nickname="{{inviterNickname}}" wx:if="{{showSuccess}}"></wo>

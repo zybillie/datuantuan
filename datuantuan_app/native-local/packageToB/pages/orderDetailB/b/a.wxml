@@ -1,0 +1,246 @@
+<template name="vipTag">
+    <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
+</template>
+<template name="chatBtn">
+    <g bindtap="n7" externalClass="e5" src="{{imgUtil.getCDNImgURL('wx/130b')}}" wx:if="{{showChatBtn}}"></g>
+</template>
+<import src="../../../../c/b2/b.wxml"></import>
+<el usePlace hiddenBorder="{{promiseDeadLine}}">
+    <vk isInHeader bind:onSwitch="setDataBooleanChange" canSwitch="{{item.subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS&&item.aggregateStatus!==ORDER_STATUS.SHIP}}" data-path="showChangeOrderStatusPanel" orderStatus="{{item.aggregateStatus}}" supplyAndPurchaseStatus="{{item.supplyAndPurchaseStatus}}"></vk>
+</el>
+<v class="gm">
+    <block wx:if="{{promiseDeadLine}}">
+        <v class="g6i" style="top: {{kttHeader.navbarHeight}}px">
+            <vk statusTips="{{promiseDeadLine}}"></vk>
+            <v class="g6r"></v>
+        </v>
+        <v class="g6j">
+            <vk statusTips="{{promiseDeadLine}}"></vk>
+        </v>
+    </block>
+    <v bindtap="Wk" class="h3y" wx:if="{{starGroupBar.visible}}">
+        <v class="cnl">发货超时，已赔付你的团员 {{starGroupBar.cost}} 元无门槛券</v>
+        <v class="h1q"></v>
+        <v class="ev"></v>
+    </v>
+    <v class="h3z" wx:if="{{freezeTipBarInfo.showFreezeTipBar&&item.subActivityType!==9}}">
+        <v class="h30"></v>
+        <v class="c39">{{freezeTipBarInfo.freezeTipLabel}}</v>
+        <v bindtap="Wj" class="h31"></v>
+    </v>
+    <v class="g6u" wx:if="{{item&&item.subActivityType===9}}">
+        <v class="g6w">
+            <v class="left">
+                <text class="g6x">付款凭证</text>
+                <g bindtap="clickPaymentTipsBtn" src="https://promotion.pddpic.com/promo/ktt/wx/a475.png.slim.png"></g>
+            </v>
+            <v bindtap="setDataBooleanChange" class="right" data-path="showCertificatePanel" wx:if="{{item.acgPaymentDetailList&&item.acgPaymentDetailList.length&&item.aggregateStatus===ORDER_STATUS.TO_PAY&&acgPaymentImageList&&acgPaymentImageList.length&&item.acgPaymentDetailList&&item.acgPaymentDetailList.length}}">
+                <v class="g6y g6z" wx:if="{{item.frontBillStatus===FrontBillStatus.needCertificate}}">凭证异常</v>
+                <v class="g6y" wx:elif="{{item.frontBillStatus===FrontBillStatus.needBill}}">凭证已识别</v>
+                <v class="g6y" wx:elif="{{item.frontBillStatus===FrontBillStatus.match}}">对账成功</v>
+                <v class="g6y g6z" wx:else>对账异常</v>
+                <v class="d"></v>
+            </v>
+        </v>
+        <v class="amw">
+            <v class="left" wx:if="{{acgPaymentImageList&&acgPaymentImageList.length<MAX_IMG_NUM}}">
+                <cr noPreview showAddBtn bind:addImage="addThumbnail" closeClass="idb" imgClass="doe" itemHeight="{{116}}" itemWidth="{{116}}" useDefaultUpload="{{false}}"></cr>
+            </v>
+            <scroll-view scrollX class="g6v">
+                <v class="list-container">
+                    <v class="boa" wx:for="{{acgPaymentImageList||[]}}">
+                        <cr noPreview bind:deleteGallery="deleteThumbnail" bind:onImgClick="previewGalleries" closeClass="idb" data="{{item}}" data-index="{{index}}" imgClass="doe" itemHeight="{{116}}" itemWidth="{{116}}" useDefaultUpload="{{false}}"></cr>
+                    </v>
+                </v>
+            </scroll-view>
+        </v>
+    </v>
+    <v class="fl" wx:if="{{item&&item.subActivityType===9}}"></v>
+    <v class="btj aiy">
+        <v class="h33" slot="header">
+            <v class="amm">{{item.expressName}}订单</v>
+            <v bind:tap="el" class="amn" wx:if="{{item.orderLogistics&&item.orderLogistics.length}}"> 查看物流 <v class="ev"></v>
+            </v>
+        </v>
+        <v class="h32"></v>
+        <gm showSecretRemark showPurchaseCancelRemark showMentionDetail showLogisticInfo customHeader canCopyRemark canCopyAddress canCallMentionPhone appointmentType="{{LOCAL_LIFE_COUPON_APPOINTMENT_TYPE.ORDER_B_DETAIL}}" bind:onModifySite="oh" bind:onToggleEditAddressDialog="em" bind:showModifyAddressPanel="changeModifyOrderAddressPanel" bind:showProductCodeInputDialog="showProductCodeInputDialog" bind:showRemarkDialog="showRemarkDialog" bind:toggleRealReceiveInfo="toggleRealReceiveInfo" bind:updateItem="updateListItem" bind:updateLogistics="ek" canCallPhone="{{operationControl.canCallPhone}}" canEditAddressInfo="{{operationControl.canEditAddressInfo}}" canEditMentionAddress="{{operationControl.canEditMentionAddress}}" canEditRemark="{{operationControl.canEditRemark}}" item="{{item}}" showPrivateBtn="{{operationControl.showPrivateBtn}}" showReceiveAddress="{{operationControl.showReceiveAddress}}" trackingData="{{trackingData}}"></gm>
+    </v>
+    <v class="fl"></v>
+    <v class="h34 aiy" wx:if="{{item.parentOrderSn}}">
+        <v class="h1s" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+            <v class="left">
+                <j externalClass="h" src="{{item.avatar}}"></j>
+                <v class="ahj">
+                    <v class="g4">{{item.nickName}}</v>
+                    <v class="e7_" wx:if="{{helpSellName}}"> ({{helpSellName}}帮卖订单) </v>
+                </v>
+            </v>
+            <v class="right">
+                <template is="vipTag" data="{{item:item}}"></template>
+                <template is="chatBtn" data="{{showChatBtn:showChatBtn}}"></template>
+            </v>
+        </v>
+        <v class="bun" wx:elif="{{item.displayType!==DISPLAY_TYPE.wheel}}">
+            <v class="alq">跟团号：<v class="ajo">{{item.participateNo}}</v>
+            </v>
+            <v class="e7_" wx:if="{{helpSellName}}"> ({{helpSellName}}帮卖订单) </v>
+        </v>
+        <v class="h35">
+            <v class="dy" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+                <j externalClass="h" src="{{item.avatar}}"></j>
+                <v class="ahj">
+                    <v class="g4">{{item.nickName}}</v>
+                    <v class="gcy" wx:if="{{item.buyerRemark}}">({{item.buyerRemark}})</v>
+                </v>
+                <template is="vipTag" data="{{item:item}}"></template>
+                <template is="chatBtn" data="{{showChatBtn:showChatBtn}}"></template>
+            </v>
+            <v class="h36">
+                <w0 item="{{item}}"></w0>
+            </v>
+            <wz item="{{item}}"></wz>
+        </v>
+        <v bind:tap="n4" class="vz">
+            <v class="dkl">
+                <v class="left"> {{item.payTimeStr}} </v>
+                <v class="right {{item.aggregateStatus===ORDER_STATUS.CANCEL?'ant':''}}">
+                    <v class="abh">共{{item.subActivityType!==9?item.totalGoodsQuantity:item.validGoodsQuantity}}件，</v>
+                    <v class="h2l">{{item.subActivityType===9?'应收':'实收'}}<v class="ajo">￥{{item.orderAmount}}</v>
+                    </v>
+                </v>
+            </v>
+            <v class="h37" wx:if="{{item.platformDiscountYuan>0}}"> 含平台补贴{{item.platformDiscountYuan}}元 </v>
+        </v>
+    </v>
+    <block wx:if="{{item.applicationInfoList&&item.applicationInfoList.length>0}}">
+        <v class="fl"></v>
+        <v class="h38">
+            <gt applicationInfoList="{{item.applicationInfoList}}"></gt>
+        </v>
+    </block>
+    <block wx:if="{{item.displayType!==DISPLAY_TYPE.wheel&&item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+        <v class="fl"></v>
+        <v bind:tap="We" class="ei0 aiy">
+            <v class="xz">
+                <text wx:if="{{item.displayType===DISPLAY_TYPE.mall}}">(店铺)</text>{{item.activityTitle}}</v>
+            <v class="btn">查看 <v class="d"></v>
+            </v>
+        </v>
+    </block>
+    <vp localServiceInfo="{{item.localServiceInfo}}" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer&&item.localServiceInfo}}"></vp>
+    <v class="fl"></v>
+    <v class="fhn aiy">
+        <v class="t"> 订单信息 </v>
+        <v class="ah-">
+            <v class="beq" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel&&item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+                <v class="left">跟团号：</v>
+                <v class="right">{{item.participateNo}}</v>
+            </v>
+            <v class="beq">
+                <v class="left">下单人：</v>
+                <v class="right">
+                    <g externalClass="f3x" src="{{item.avatar}}"></g>
+                    <v class="f3y">{{item.nickName}}</v>
+                    <g externalClass="ado" src="{{vipTagUrl}}" wx:if="{{vipTagUrl}}"></g>
+                </v>
+            </v>
+            <v class="beq">
+                <v class="left">订单编号：</v>
+                <v class="right"> {{item.parentOrderSn}} <v bind:tap="copyOrderSn" class="f3z" wx:if="{{item.parentOrderSn}}"> 复制 </v>
+                </v>
+            </v>
+            <v class="beq">
+                <v class="left">{{item.subActivityType===9?'下单时间：':'支付时间：'}}</v>
+                <v class="right">{{payTime}}</v>
+            </v>
+            <v class="beq" wx:if="{{receiptTime}}">
+                <v class="left">确认收货：</v>
+                <v class="right">{{receiptTime}}</v>
+            </v>
+            <v class="beq" wx:if="{{fmtAcgMergedNoListStr}}">
+                <v class="left">合并订单：</v>
+                <v class="right">原跟团号{{fmtAcgMergedNoListStr}}</v>
+            </v>
+        </v>
+    </v>
+    <block wx:if="{{isPurchaseOrder}}">
+        <v class="fl"></v>
+        <v class="aiy fhn f2t">
+            <v class="t h4b">
+                <v class="d4"> 采购单信息 </v>
+                <v bind:tap="Wf" class="right gcs" wx:if="{{purchaseOrder}}"> 查看 <v class="ev"></v>
+                </v>
+                <v class="right" wx:else>
+                    <text class="h4c">待采购</text>
+                </v>
+            </v>
+            <v class="ah-" wx:if="{{purchaseOrder}}">
+                <v class="beq" style="height: auto">
+                    <v class="left">订单编号：</v>
+                    <v class="right"> {{purchaseOrder.parentOrderSn}} <v bind:tap="copyOrderSn" class="f3z" data-order-sn="{{purchaseOrder.parentOrderSn}}" wx:if="{{purchaseOrder.parentOrderSn}}"> 复制 </v>
+                    </v>
+                </v>
+                <v class="beq">
+                    <v class="left">推单时间：</v>
+                    <v class="right">{{purchaseOrder.pushTime}}</v>
+                </v>
+                <v class="beq">
+                    <v class="left">支付时间：</v>
+                    <v class="right">{{purchaseOrder.purchasePayTime||'暂无'}}</v>
+                </v>
+                <v class="beq" style="height: auto" wx:if="{{displayLatest}}">
+                    <v class="left h39">采购记录：</v>
+                    <v class="right h39 h3_"> {{latestRecord.roleName}}[<text class="h4a">{{latestRecord.nickname}}</text>]于{{latestRecord.operateAt}}{{latestRecord.operateDesc}} <text bind:tap="Wh" class="h3-" wx:if="{{showViewMoreBtn}}">点击查看更多</text>
+                    </v>
+                </v>
+                <v class="beq" wx:if="{{purchaseOrder.afterSalesText}}">
+                    <v class="left">售后状态：</v>
+                    <v class="right">{{purchaseOrder.afterSalesText}}</v>
+                </v>
+            </v>
+        </v>
+    </block>
+    <block wx:if="{{orderSn&&operationControl.showOperationLog}}">
+        <v class="fl"></v>
+        <v class="aiy fhn f2t">
+            <v bind:tap="oy" class="t h4b">
+                <v class="d4"> 订单操作记录 </v>
+                <v class="right gcs"> 查看 <v class="ev"></v>
+                </v>
+            </v>
+        </v>
+    </block>
+    <v class="fl"></v>
+</v>
+<t></t>
+<v class="bis"></v>
+<v class="ha">
+    <gr showAfterSalesDetailBtn showCancelFirstLevel bind:cancel="Uf" bind:confirmAcgPaid="eG" bind:processRefund="eD" bind:refund="Ug" bind:showAfterSalesDetail="showAfterSalesDetail" item="{{item}}" operationControl="{{operationControl}}" showDetail="{{false}}" trackingData="{{trackingData}}"></gr>
+    <t></t>
+</v>
+<gq activityNo="{{item.activityNo}}" bind:close="em" bind:editSuccess="editSuccess" item="{{item}}" show="{{showEditAddressDialog}}" wx:if="{{showEditAddressDialog}}"></gq>
+<gp activityNo="{{item.activityNo}}" bind:close="ej" bind:submit="ei" orderSn="{{item.parentOrderSn}}" selfPickSiteNo="{{item.selfPickSiteNo}}" wx:if="{{mentionAddressDialogVisible}}"></gp>
+<ct bind:close="hideRemarkDialog" bind:submit="submitRemark" businessRemarkMediaList="{{item.businessRemarkMediaList}}" canEditPrivateRemark="{{operationControl.canEditPrivateRemark}}" isModify="{{!!item.businessNote}}" isSelectPrivateRemark="{{isSelectPrivateRemark}}" privateRemark="{{item.secretRemark}}" remark="{{item.businessNote}}" wx:if="{{remarkDialogVisible}}"></ct>
+<gs bind:hide="eq" bind:refund="er" bind:refundAndCancel="es" wx:if="{{chooseRefundDialogVisible}}"></gs>
+<c8 bind:close="be" bind:confirm="bb" item="{{item}}" wx:if="{{singleCancelDialogVisible}}"></c8>
+<go bind:cancel="eE" bind:confirm="ey" wx:if="{{confirmRefundDialogVisible}}"></go>
+<c9 afterFullRefund="{{cancelOrderDialogIsAfterFullRefund}}" bind:cancel="closeCancelOrderDialog" bind:confirm="handleCancelOrder" wx:if="{{cancelOrderDialogVisible}}"></c9>
+<c7 bind:cancelAll="bg" bind:cancelSingle="bf" bind:hide="ba" wx:if="{{chooseCancelDialogVisible}}"></c7>
+<w1 bind:close="Wi" recordList="{{recordList}}" show="{{showRecordsPanel}}"></w1>
+<w2 bindclose="Wj" freezeReason="{{freezeTipBarInfo.freezeReason}}" wx:if="{{showFreezeExplainDialog}}"></w2>
+<ot show bindclose="Wk" wx:if="{{showStarPromisePanel}}"></ot>
+<gu isB bind:close="changeModifyOrderAddressPanel" bind:reviewModifyAddress="eF" customModifyAddress="{{item.customModifyAddress}}" orderInfo="{{item}}" wx:if="{{showModifyOrderAddressPanel}}"></gu>
+<gv bind:close="eI" bind:success="eJ" parentOrderSn="{{item.parentOrderSn}}" subDroneOrderList="{{subDroneOrderList}}" wx:if="{{productCodeInputDialogVisible}}"></gv>
+<p bind:close="setDataBooleanChange" data-path="showCertificatePanel" show="{{showCertificatePanel}}" title="凭证详情">
+    <v class="g60" slot="body">
+        <scroll-view scrollY class="dd">
+            <vm canModify isB bind:onDelete="deleteThumbnailByUrl" frontBillStatus="{{item.frontBillStatus}}" list="{{item.acgPaymentDetailList}}"></vm>
+        </scroll-view>
+        <hw bindconfirm="Wm" okText="上传账单对账" wx:if="{{item.frontBillStatus!==FrontBillStatus.needCertificate}}"></hw>
+        <t wx:else></t>
+    </v>
+</p>
+<d2 haveBefore show showSelectIcon bind:chooseChange="Wl" bind:close="setDataBooleanChange" data-path="showChangeOrderStatusPanel" fontSize="32" haveBeforeBorder="{{false}}" options="{{changeOrderStatusOptions}}" selectCloseImmediately="{{false}}" title="修改订单状态" value="{{''+item.aggregateStatus}}" wx:if="{{showChangeOrderStatusPanel}}">
+    <v class="h4d" slot="before">注意：【已发货】不可改为【未支付】和【已支付】</v>
+</d2>
+<template is="orderBehavior" data="{{item:item,FrontBillStatus:FrontBillStatus}}"></template>

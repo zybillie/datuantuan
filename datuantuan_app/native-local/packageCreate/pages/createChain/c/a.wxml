@@ -1,0 +1,48 @@
+<p bind:close="handleClose" show="{{show}}">
+    <v class="uw" slot="body">
+        <v bindtap="handleSwitchTab" class="a1f" wx:if="{{showAutoBg}}">
+            <v class="tab-item {{tab==='auto'?'lz':''}}" data-tab="auto">智能背景</v>
+            <v class="tab-item {{tab==='custom'?'lz':''}}" data-tab="custom">自定义</v>
+            <v bindtap="handleClose" class="bq"></v>
+        </v>
+        <v class="a1f" wx:else>自定义背景 <v bindtap="handleClose" class="bq"></v>
+        </v>
+        <v class="a97" wx:if="{{tab==='auto'}}">
+            <image src="https://promotion.pddpic.com/promo/ktt/wx/1425.gif" style="width: 100%;height: 588rpx;"></image>
+            <v class="d7j">
+                <v class="hbf">
+                    <v class="t">开启智能背景<v class="hoa" wx:if="{{!autoBg}}">推荐</v>
+                    </v>
+                    <v class="dl">展示您上传的图片及视频，提升商品浏览效率及转化，详细展示细节</v>
+                </v>
+                <switch bindchange="Gz" checked="{{autoBg}}" color="#07C160"></switch>
+            </v>
+        </v>
+        <v class="a97" wx:else>
+            <scroll-view scrollY class="ux">
+                <v class="arz">
+                    <v bind:tap="chooseImg" class="uz u2">
+                        <v class="tq">
+                            <v class="u3"></v>
+                            <v class="u4">上传图片</v>
+                            <v class="gr">建议尺寸(750*400)</v>
+                        </v>
+                    </v>
+                    <v bindtap="GA" class="uz" data-index="{{index}}" wx:for="{{list}}" wx:key="*this">
+                        <image class="u0" mode="aspectFill" src="{{item}}"></image>
+                        <v class="dx">
+                            <m wx:if="{{imgIndex===index}}"></m>
+                        </v>
+                    </v>
+                </v>
+            </scroll-view>
+            <v class="ha">
+                <v class="z">
+                    <v bind:tap="handleConfirm" class="zw">确认使用</v>
+                </v>
+                <t></t>
+            </v>
+        </v>
+        <t></t>
+    </v>
+</p>

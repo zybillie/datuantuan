@@ -1,0 +1,78 @@
+<c bind:close="closeDialog" canBgClose="{{false}}" closeType="inner">
+    <v class="jy">
+        <block wx:if="{{backDialogInfo.type===BACK_DIALOG_MAP.COUPON}}">
+            <v class="t">你有该团购可用<text style="color:#FF6722;">优惠券</text>
+            </v>
+            <v class="jz">确定放弃优惠并退出吗?</v>
+            <v class="j0">
+                <v class="left">
+                    <v class="j1">
+                        <text class="j5">¥</text>
+                        <text class="j6">{{backDialogInfo.couponAmount}}</text>
+                    </v>
+                    <text class="j3">{{backDialogInfo.couponTitle}}</text>
+                </v>
+                <v class="right">
+                    <v class="j1">
+                        <a src="{{organizer.avatar}}" vClass="h"></a>
+                        <text class="j2">{{organizer.userName}}</text>
+                    </v>
+                    <text class="gr">限该团长团购可用</text>
+                    <v class="j3">
+                        <text>仅剩 </text>
+                        <q endTime="{{endTime}}" startTime="{{startTime}}" timeWrapStyle="j4"></q>
+                    </v>
+                </v>
+            </v>
+        </block>
+        <block wx:elif="{{backDialogInfo.type===BACK_DIALOG_MAP.ACTIVITY_COMING_TO_END}}">
+            <block wx:if="{{backDialogInfo.groupLabelList&&backDialogInfo.groupLabelList.length>0}}">
+                <v class="t">该团购在 <q endTime="{{endTime}}" startTime="{{startTime}}" timeWrapStyle="j9"></q> 后结束 </v>
+                <v class="jz">好评如潮, 确定放弃购买吗?</v>
+                <v class="j7">
+                    <v class="j8" wx:for="{{utils.getListBySlice(backDialogInfo.groupLabelList,4)}}" wx:key="index">{{utils.getLabelContent(item)}}</v>
+                </v>
+            </block>
+            <block wx:else>
+                <v class="t">该团购<text style="color:#FF6722;">即将结束</text>
+                </v>
+                <v class="jz" wx:if="{{pageViewCount}}">{{utils.getNumberContent(pageViewCount)}}人在抢，确定放弃购买吗? </v>
+                <v class="kb">
+                    <a src="wx/e10b" vClass="kc"></a>
+                    <q endTime="{{endTime}}" splitStyle="kf" stressStyle="ke" timeWrapStyle="kd"></q>
+                </v>
+            </block>
+        </block>
+        <block wx:elif="{{backDialogInfo.type===BACK_DIALOG_MAP.MEMBERS_MORE_THAN_THREE}}">
+            <block wx:if="{{backDialogInfo.groupLabelList&&backDialogInfo.groupLabelList.length>0}}">
+                <v class="t">该团购已获<text style="color:#FF6722;">{{utils.getNumberContent(backDialogInfo.groupCommentsNum)}}</text>个好评</v>
+                <v class="jz">好评如潮, 确定放弃购买吗?</v>
+                <v class="j7">
+                    <v class="j8" wx:for="{{utils.getListBySlice(backDialogInfo.groupLabelList,4)}}" wx:key="index">{{utils.getLabelContent(item)}}</v>
+                </v>
+            </block>
+            <block wx:else>
+                <v class="t">该团购有多人正在抢购</v>
+                <v class="jz">确定放弃购买吗?</v>
+                <v class="jv">
+                    <v class="e9">
+                        <a src="{{item}}" vClass="h" wx:for="{{backDialogInfo.defaultAvatarList}}" wx:key="*this"></a>
+                    </v>
+                    <v class="j_">
+                        <a src="wx/5658" vClass="j-"></a>
+                        <text class="ka">{{utils.getNumberContent(pageViewCount)}}</text>
+                        <text class="d4">人正在抢购</text>
+                    </v>
+                </v>
+            </block>
+        </block>
+        <block wx:else>
+            <v class="t">确认离开吗？</v>
+            <v class="dl">{{backDialogInfo.title}}</v>
+        </block>
+        <v class="jr">
+            <v bind:tap="closeDialog" class="kg">{{backDialogInfo.type===BACK_DIALOG_MAP.COUPON?'去使用':'留下逛逛'}}</v>
+            <v bind:tap="handleBack" class="jt">仍要退出</v>
+        </v>
+    </v>
+</c>

@@ -1,0 +1,13 @@
+<r style="display: contents">
+    <el usePlace title="自动回复设置"></el>
+    <v bind:tap="goToDetail" class="ack" data-id="{{item.id}}" wx:for="{{SETTING_LIST}}">
+        <v class="apx">
+            <v class="t"> {{item.title}} </v>
+            <v class="by2">
+                <text class="d4">{{REPLY_STATUS.ON===item.replyStatus?'已启用':'未启用 '}}</text>
+                <v class="d"></v>
+            </v>
+        </v>
+        <v class="dl">{{item.desc}}</v>
+    </v>
+</r>

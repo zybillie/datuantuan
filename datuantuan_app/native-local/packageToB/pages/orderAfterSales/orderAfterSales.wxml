@@ -1,0 +1,267 @@
+<r style="display: contents">
+    <el usePlace title="售后详情"></el>
+    <v class="grq">
+        <v class="after-sales-result" wx:if="{{fetchSuccess}}">
+            <v catch:tap="V1" class="b9e" wx:if="{{orderInfo.platformTakeBackAmount>0}}">
+                <v class="dd">依据活动规则，该笔订单已回收{{orderInfo.platformTakeBackAmountStr}}元。<text class="bxs">费用疑问?</text>
+                </v>
+            </v>
+            <v class="grr" wx:if="{{afterSalesDesc&&subActivityType!==9}}">本单{{afterSalesDesc}}，如对退款金额有疑问，可<text catchtap="VZ" class="cmk">查看钱款去向</text>
+            </v>
+            <v class="grs" wx:if="{{headerText}}">
+                <v class="df7">{{headerText}}</v>
+                <v class="h1" wx:if="{{subTitle}}"> {{subTitle}} <v bind:tap="iI" class="grt" wx:if="{{isB&&afterSalesInfo.afterSalesStatus===AFTER_SALES_STATUS.RETURN_GOODS_WAITING}}"></v>
+                </v>
+                <v class="gru" wx:if="{{isBeforeSixMonth&&isB}}">6个月前的订单</v>
+                <v class="h1" wx:if="{{!isB&&nextOperationExpireTime}}">
+                    <text>请在</text>
+                    <ug bind:onTimeEnd="handleCountDownEnd" endTime="{{nextOperationExpireTime}}"></ug>
+                    <text>内填写物流单号</text>
+                    <text>，</text>
+                    <text class="an6">超时未填写将关闭售后</text>
+                </v>
+                <v class="grv" wx:if="{{isB&&promiseAfterSale}}">
+                    <v class="ayf"></v>
+                    <v class="dx1"> {{promiseAfterSale}}售后 </v>
+                    <v catch:tap="iJ" class="dux"></v>
+                </v>
+                <v class="grw" wx:if="{{!isB&&afterSalesInfo.afterSalesStatus===AFTER_SALES_STATUS.RETURN_GOODS_WAITING&&afterSalesInfo.operationExtension.description}}">
+                    <o content="退货说明：{{afterSalesInfo.operationExtension.description}}" fontSizeRpx="{{26}}" lineHeightRpx="{{34}}"></o>
+                </v>
+                <v class="grx" wx:if="{{!isB&&afterSalesInfo.afterSalesStatus===AFTER_SALES_STATUS.REFUSE&&afterSalesInfo.operationExtension.description}}">
+                    <o fontSizeRpx="{{26}}" lineHeightRpx="{{34}}">
+                        <v slot="content" style="display:inline">
+                            <text class="gry">拒绝理由：</text>
+                            <v style="display:inline">{{afterSalesInfo.operationExtension.description}}</v>
+                        </v>
+                        <v slot="content-observer" style="display:inline">
+                            <text class="gry">拒绝理由：</text>
+                            <v style="display:inline">{{afterSalesInfo.operationExtension.description}}</v>
+                        </v>
+                    </o>
+                </v>
+            </v>
+            <uh afterSalesInfo="{{afterSalesInfo}}" bind:addReturnExpress="addReturnExpress" bind:clickPickUpCreate="clickPickUpCreate" bind:clickPickUpDetail="clickPickUpDetail" pickUpInfo="{{pickUpInfo}}" wx:if="{{!isB&&pickUpInfo.showPickUp}}"></uh>
+            <v class="grz" wx:if="{{showAfterSalesDetail}}">
+                <v class="gr1 ciu" wx:if="{{afterSalesInfo.returnGoodsLogisticsList.length||orderInfo.orderLogistics.length}}">
+                    <v class="t">物流信息</v>
+                    <v class="dd">
+                        <block wx:if="{{afterSalesInfo.returnGoodsLogisticsList.length}}">
+                            <v catch:tap="V2" class="gr2">
+                                <v class="gr3">退货物流</v>
+                                <v class="gr4"> 查看 <v class="ev"></v>
+                                </v>
+                            </v>
+                            <v catch:tap="V2" class="gr5">
+                                <v class="gr6" wx:for="{{afterSalesInfo.returnGoodsLogisticsList}}" wx:key="index">
+                                    <v class="gr7">
+                                        <v class="a27">
+                                            <v class="f1s">{{item.company||'无配送方'}}：</v>
+                                            <v class="zi">{{item.trackNo}}</v>
+                                        </v>
+                                        <v class="am2"></v>
+                                        <v catch:tap="V3" class="aj4" data-track-no="{{item.trackNo}}"></v>
+                                    </v>
+                                    <v class="gr8">
+                                        <v class="gr9">{{item.latestTrace&&item.latestTrace.statusName||'已发货'}}</v>
+                                        <v class="am2"></v>
+                                        <v class="gr_">
+                                            <v class="gr-">{{item.latestTrace&&item.latestTrace.description||'暂无物流信息'}}</v>
+                                            <v class="gsa" wx:if="{{item.latestTrace&&item.latestTrace.operationTime}}">{{item.latestTrace.operationTime}}</v>
+                                        </v>
+                                    </v>
+                                </v>
+                            </v>
+                        </block>
+                        <v class="gsb" wx:if="{{afterSalesInfo.returnGoodsLogisticsList.length&&orderInfo.orderLogistics.length}}"></v>
+                        <block wx:if="{{orderInfo.orderLogistics.length}}">
+                            <v catch:tap="V4" class="gr2">
+                                <v class="gr3">发货物流</v>
+                                <v catchtap="V5" class="zs" wx:if="{{afterSalesInfo.returnGoodsLogisticsList.length&&orderInfo.orderLogistics.length&&!orderLogisticsExpend}}"> 展开 <v class="hy"></v>
+                                </v>
+                                <v class="gr4" wx:else> 查看 <v class="ev"></v>
+                                </v>
+                            </v>
+                            <v catch:tap="V4" class="gr5" wx:if="{{orderLogisticsExpend||!afterSalesInfo.returnGoodsLogisticsList.length}}">
+                                <v class="gr6" wx:for="{{orderInfo.orderLogistics}}" wx:key="index">
+                                    <v class="gr7">
+                                        <v class="a27">
+                                            <v class="f1s">{{item.shippingCompany||'无配送方'}}：</v>
+                                            <v class="zi">{{item.shippingNo}}</v>
+                                        </v>
+                                        <v class="am2"></v>
+                                        <v catch:tap="V3" class="aj4" data-track-no="{{item.shippingNo}}"></v>
+                                    </v>
+                                    <v class="gr8" wx:if="{{isB?orderInfo.showExpressTraceConfigOn:!orderInfo.logisticTraceShowStatus}}">
+                                        <v class="gr9">{{item.showTrace?item.traceStatusName:'已发货'}}</v>
+                                        <v class="am2"></v>
+                                        <v class="gr_">
+                                            <v class="gr-">{{item.description||'暂无物流信息'}}</v>
+                                            <v class="gsa" wx:if="{{item.operationTime}}">{{item.operationTime}}</v>
+                                        </v>
+                                    </v>
+                                </v>
+                            </v>
+                        </block>
+                    </v>
+                </v>
+                <v class="after-sales-suggest-handle ciu" wx:if="{{afterSalesInfo.afterSalesStatus===AFTER_SALES_STATUS.HELP_SELL_AGREE&&isB&&subActivityType!==9}}">
+                    <v class="t">帮卖团长已同意</v>
+                    <v class="dd">
+                        <v class="ao5">
+                            <v class="d5p">退款金额：</v>
+                            <v class="cml aqw">￥{{afterSalesInfo.operationExtension.refundAmountStr}} </v>
+                        </v>
+                        <v class="ao5" wx:if="{{afterSalesInfo.operationExtension.description}}">
+                            <v class="d5p">退款说明：</v>
+                            <v class="cml">{{afterSalesInfo.operationExtension.description}}</v>
+                        </v>
+                        <v class="ao5">
+                            <v class="d5p">处理时间：</v>
+                            <v class="cml">{{afterSalesInfo.operationTimeStr}}</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="after-sales-suggest-handle ciu" wx:if="{{afterSalesInfo.afterSalesStatus===AFTER_SALES_STATUS.HELP_SELL_AGREE&&isB&&subActivityType===9}}">
+                    <v class="t">帮卖团长已同意</v>
+                    <v class="dd">
+                        <v class="ao5">
+                            <v class="d5p">申请商品：</v>
+                            <v class="cml">
+                                <v class="f1p" wx:for="{{afterSalesInfo.acgOperationExtension.subExtensions}}" wx:key="index">
+                                    <v class="f1q">{{item.goodsName}}<text wx:if="{{item.spec}}">({{item.spec}}x{{item.cancelNumber}}件)</text>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ao5" wx:if="{{afterSalesInfo.operationExtension.description}}">
+                            <v class="d5p">退款说明：</v>
+                            <v class="cml">{{afterSalesInfo.operationExtension.description}}</v>
+                        </v>
+                        <v class="ao5">
+                            <v class="d5p">处理时间：</v>
+                            <v class="cml">{{afterSalesInfo.operationTimeStr}}</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="f1o ciu" wx:if="{{subActivityType!==9}}">
+                    <v class="t">团员申请{{afterSalesInfo.applyType===REFUND_APPLY_TYPE.RETURN_GOODS?'退货退款':'退款'}}</v>
+                    <v class="dd">
+                        <v class="ao5">
+                            <v class="d5p">退款金额：</v>
+                            <v class="cml aqw">￥{{afterSalesInfo.applyExtension.refundAmountStr}}</v>
+                        </v>
+                        <v class="ao5" wx:if="{{afterSalesInfo.applyExtension.subExtensions&&afterSalesInfo.applyExtension.subExtensions.length>0}}">
+                            <v class="d5p">退款明细：</v>
+                            <v class="cml">
+                                <v class="f1p" wx:for="{{afterSalesInfo.applyExtension.subExtensions}}" wx:key="index">
+                                    <v class="f1q">{{item.goodsName}}<text wx:if="{{item.spec}}">({{item.spec}})</text>
+                                    </v>
+                                    <v class="f1r">退款￥{{item.refundGoodsAmountStr}}</v>
+                                </v>
+                                <v class="f1p" wx:if="{{afterSalesInfo.applyExtension.refundShippingAmount}}">
+                                    <v class="f1q">运费</v>
+                                    <v class="f1r"> 退款￥{{afterSalesInfo.applyExtension.refundShippingAmountStr}} </v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ao5" wx:if="{{afterSalesInfo.applyExtension.reason}}">
+                            <v class="d5p">申请原因：</v>
+                            <v class="cml">{{afterSalesInfo.applyExtension.reason}}</v>
+                        </v>
+                        <v class="ao5" wx:if="{{afterSalesInfo.applyExtension.description}}">
+                            <v class="d5p">补充说明：</v>
+                            <v class="cml">
+                                <v class="gdn">{{afterSalesInfo.applyExtension.description}}</v>
+                                <v class="gdo" wx:if="{{afterSalesInfo.applyExtension.imageList.length>0}}">
+                                    <v bind:tap="handleTapImg" class="e9" data-url="{{url}}" data-url-list="{{afterSalesInfo.applyExtension.imageList}}" wx:for="{{afterSalesInfo.applyExtension.imageList}}" wx:for-item="url" wx:key="index">
+                                        <j externalClass="uz" mode="aspectFill" src="{{url}}"></j>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ao5">
+                            <v class="d5p">申请时间：</v>
+                            <v class="cml">{{afterSalesInfo.applyTimeStr}}</v>
+                        </v>
+                        <v class="ao5" wx:if="{{orderInfo.payTimeStr}}">
+                            <v class="d5p">下单时间：</v>
+                            <v class="cml">{{orderInfo.payTimeStr}}</v>
+                        </v>
+                    </v>
+                    <v class="s-" wx:if="{{isB&&afterSalesInfo.starInfo&&afterSalesInfo.starInfo.showChatEntrance}}">
+                        <ul bind:end="iK" externalClass="gr0" parentOrderSn="{{afterSalesInfo.parentOrderSn}}" starInfo="{{afterSalesInfo.starInfo}}"></ul>
+                    </v>
+                </v>
+                <v class="f1o ciu" wx:if="{{subActivityType===9}}">
+                    <v class="t">团员申请撤排</v>
+                    <v class="dd">
+                        <v class="ao5" wx:if="{{afterSalesInfo.acgApplyExtension.subExtensions&&afterSalesInfo.acgApplyExtension.subExtensions.length>0}}">
+                            <v class="d5p">申请商品：</v>
+                            <v class="cml">
+                                <v class="f1p" wx:for="{{afterSalesInfo.acgApplyExtension.subExtensions}}" wx:key="index">
+                                    <v>{{item.goodsName}}<text style="color: #9C9C9C" wx:if="{{item.spec}}">({{item.spec}}共{{item.cancelNumber}}件)</text>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ao5" wx:if="{{afterSalesInfo.applyExtension.reason}}">
+                            <v class="d5p">申请原因：</v>
+                            <v class="cml">{{afterSalesInfo.applyExtension.reason}}</v>
+                        </v>
+                        <v class="ao5" wx:if="{{afterSalesInfo.applyExtension.description}}">
+                            <v class="d5p">补充说明：</v>
+                            <v class="cml">
+                                <v class="gdn">{{afterSalesInfo.applyExtension.description}}</v>
+                                <v class="gdo" wx:if="{{afterSalesInfo.applyExtension.imageList.length>0}}">
+                                    <v bind:tap="handleTapImg" class="e9" data-url="{{url}}" data-url-list="{{afterSalesInfo.applyExtension.imageList}}" wx:for="{{afterSalesInfo.applyExtension.imageList}}" wx:for-item="url" wx:key="index">
+                                        <j externalClass="uz" mode="aspectFill" src="{{url}}"></j>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ao5">
+                            <v class="d5p">申请时间：</v>
+                            <v class="cml">{{afterSalesInfo.applyTimeStr}}</v>
+                        </v>
+                        <v class="ao5" wx:if="{{orderInfo.payTimeStr}}">
+                            <v class="d5p">下单时间：</v>
+                            <v class="cml">{{orderInfo.payTimeStr}}</v>
+                        </v>
+                    </v>
+                    <v class="s-" wx:if="{{isB&&afterSalesInfo.starInfo&&afterSalesInfo.starInfo.showChatEntrance}}">
+                        <ul bind:end="iK" externalClass="gr0" parentOrderSn="{{afterSalesInfo.parentOrderSn}}" starInfo="{{afterSalesInfo.starInfo}}"></ul>
+                    </v>
+                </v>
+            </v>
+            <v class="f1i">
+                <v class="f1h">
+                    <v class="left">售后历史</v>
+                </v>
+                <ue TRACKING_DATA="{{TRACKING_DATA}}" canFold="{{showAfterSalesDetail}}" id="log-list" isB="{{isB}}" orderSn="{{orderSn}}"></ue>
+            </v>
+            <v class="fe">
+                <v class="gsc" wx:if="{{btnList.length}}">
+                    <v catch:tap="handleBtnClick" class="btn fh7 __{{btn.class}}" data-btn="{{btn}}" wx:for="{{btnList}}" wx:for-item="btn" wx:key="index">
+                        <v class="d-5" wx:if="{{btn.icon}}">
+                            <g externalClass="gsd" src="{{btn.icon}}"></g>
+                        </v>{{btn.title}} <v class="gse" wx:if="{{btn.isMore&&isSupplyOrderBtnInMoreBtnList}}"> 点击查看进货单 </v>
+                    </v>
+                </v>
+                <t></t>
+            </v>
+        </v>
+    </v>
+    <v class="zu">
+        <t></t>
+    </v>
+    <an id="_wxModal"></an>
+    <d2 show bind:cancel="F0" bind:chooseChange="F1" options="{{moreBtnList}}" wx:if="{{moreOperationPanelVisible}}"></d2>
+    <ui bind:close="V0" isB="{{isB}}" item="{{orderInfo}}" wx:if="{{refundProgressVisible}}"></ui>
+    <uk bind:close="iV" bind:onConfirmRefuseRefund="iW" parentOrderSn="{{orderSn}}" wx:if="{{refuseDialogVisible}}"></uk>
+    <um bind:close="iS" bind:onConfirmRefuseRefund="iT" parentOrderSn="{{orderSn}}" wx:if="{{refuseAcgDialogVisible}}"></um>
+    <un bind:close="iP" bind:onConfirmRefuseRefund="iQ" parentOrderSn="{{orderSn}}" wx:if="{{agreeAcgDialogVisible}}"></un>
+    <uj bind:close="i4" bind:onDrivingRefund="i4" item="{{orderInfo}}" wx:if="{{suggestRefundDialogVisible}}"></uj>
+    <d2 show bind:cancel="i1" bind:chooseChange="i2" options="{{refundBtnList}}" wx:if="{{chooseRefundDialogVisible}}"></d2>
+    <uf afterSalesInfo="{{afterSalesInfo}}" bind:close="iN" item="{{orderInfo}}" wx:if="{{copyAfterSalesPanelVisible}}"></uf>
+</r>

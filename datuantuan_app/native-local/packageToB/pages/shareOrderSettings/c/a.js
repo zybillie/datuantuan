@@ -1,0 +1,1 @@
+var e=require("../../../../c"),t=require("../../../c");(0,e.p)({p:{show:Boolean,activeType:String},d:{VALID_TIME_TYPE_DESC:t.e8,validTimeTypeList:[t.e7.IN_30_DAYS,t.e7.IN_14_DAYS,t.e7.IN_7_DAYS,t.e7.NO_LIMIT]},m:{close(){this.t("close")},onSelect(t){var{type:i}=(0,e.g)(t);this.t("change",{type:i}),this.close()}}});

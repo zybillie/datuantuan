@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=function(t){return void 0===t&&(t={}),(0,r.b)(e(e({url:"/api/ktt_gateway/business/follow/query_subscribe_hint"},t),{},{$e:!0,$c:!0,noRequestLog:!0}))};var e=require("../../@babel/runtime/w"),r=require("../../c");

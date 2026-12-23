@@ -1,0 +1,3 @@
+<button bindtap="showSharePanel" class="b-"></button>
+<v bindtap="showSharePanel" class="auc" wx:if="{{showTip&&_showTip}}">主播喊你分享直播啦，邀请好友一起来看</v>
+<v class="aud" wx:if="{{showTip&&_showTip}}"></v>

@@ -1,0 +1,1 @@
+var s=require("../../c");(0,s.p)({p:{},lifetimes:{attached(){this.t("onConfirmCommonToast")}},d:{showMask:!0},m:{handleClose(){this.t("close")},tU(){this.handleClose(),s.J.trigger(144,{pageType:"b",tabToShip:!0})},n1(){this.s({showMask:!1})}}});

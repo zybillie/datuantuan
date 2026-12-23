@@ -1,0 +1,92 @@
+<r style="display: contents">
+    <el>
+        <ni style="width: 100%"></ni>
+    </el>
+    <v wx:if="{{isEmpty}}">
+        <v class="ef-">
+            <v class="ega">
+                <bw>
+                    <v class="bm2">暂无内容</v>
+                    <v class="bm2">相册内容来自<block wx:if="{{xcNickname}}">【<text class="egi">{{xcNickname}}</text>】的</block>
+                        <block wx:else>你的</block>快团团App</v>
+                    <v bindtap="handleToXc" class="edn" data-log="5486384">立即添加</v>
+                </bw>
+            </v>
+        </v>
+        <v class="egb">
+            <v class="t">素材库使用说明</v>
+            <v class="cr-">
+                <v class="dh3">
+                    <a src="wx/adf0" vClass="hu"></a>
+                    <v class="egc">相册素材库（快团团App）能快捷辅助我在快团团做什么？</v>
+                </v>
+                <v class="ht">
+                    <v class="egd">一键开团：可使用相册素材库一键开团<v bindtap="handleView" class="ege"></v>
+                    </v>
+                    <v class="egd">朋友圈营销神器：团购可在相册素材库设置素材，团长和帮卖团长分享团时可用</v>
+                </v>
+            </v>
+            <v class="cr-">
+                <v class="dh3">
+                    <a src="wx/5a4b" vClass="hu"></a>
+                    <v class="egc">除此之外，快团团App还能为我做什么？</v>
+                </v>
+                <v class="ht">
+                    <v class="egd">团队开团素材共享</v>
+                    <v class="egd">开团素材快捷发布</v>
+                    <v class="egd">高效自动化发圈/好友</v>
+                    <v class="egd">快捷获取外网素材：微x相册，淘宝，京东，拼多多等电商平台，直接抓取可用等</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <block wx:else>
+        <v class="bk6 {{hideConfigChoose?'ef_':''}}">
+            <nj bind:onItemClick="handleItemClick" bind:onListChange="handleListChange" id="xcMaterialList" logs="{{logs}}" showPrice="{{showPrice}}" singular="{{singular}}" xcNickname="{{xcNickname}}"></nj>
+            <t></t>
+        </v>
+        <v class="ha">
+            <v bindtap="handleShowImportConfigPanel" class="egj" data-log="5581352" wx:if="{{!hideConfigChoose}}">
+                <v class="egk">设置<v catchtap="handleView" class="cl-" data-log="5397887"></v>
+                </v>
+                <v class="egl">导入为{{importConfig.desc}}</v>
+            </v>
+            <v class="arp">
+                <v class="ars">
+                    <v bindtap="handleAddMaterial" class="edn bm1" data-log="5597221">添加相册素材</v>
+                    <v bindtap="handleImport" class="hk bm1 {{chooseListLength?'':'c3u'}}" data-log="5397884"> {{importText||(isBackImport?'导入团购':'去开团')}}{{importText?'':'(已选'+chooseListLength+')'}} </v>
+                </v>
+            </v>
+            <t></t>
+        </v>
+    </block>
+    <p slow bind:close="setDataBooleanChange" data-path="showImportConfigPanel" show="{{showImportConfigPanel}}">
+        <v class="ego" slot="body">
+            <v class="t">设置<v class="m2">(团购内容和团购商品至少选择1项)</v>
+                <v bindtap="setDataBooleanChange" class="bq" data-path="showImportConfigPanel"></v>
+            </v>
+            <v class="config-list">
+                <v bindtap="handleConfigChoose" class="egp egq" data-config="imageContent">
+                    <m disabled="{{onlyMaterial}}" select="{{tempImportConfig.imageContentType}}"></m>
+                    <v class="bm_">
+                        <v class="egr">导入为团购内容（文字+图片）</v>
+                        <v class="egs">
+                            <v catchtap="handleConfigChoose" class="egt {{tempImportConfig.imageContentType===MediaType.POSTER?'cyy':''}}" data-config="imageContentType" data-type="{{MediaType.POSTER}}">大图样式</v>
+                            <v catchtap="handleConfigChoose" class="egt {{tempImportConfig.imageContentType===MediaType.THUMBNAIL?'cyy':''}}" data-config="imageContentType" data-type="{{MediaType.THUMBNAIL}}">小图样式</v>
+                        </v>
+                    </v>
+                </v>
+                <v bindtap="handleConfigChoose" class="egp" data-config="chooseGoods" wx:if="{{!onlyMaterial}}">
+                    <m disabled="{{onlyMaterial}}" select="{{tempImportConfig.chooseGoods}}"></m>
+                    <v class="bm_">
+                        <v class="egr">导入为团购商品</v>
+                    </v>
+                </v>
+            </v>
+            <v class="egu"></v>
+            <v bindtap="handleConfirmConfig" class="uo">确认</v>
+            <t></t>
+        </v>
+    </p>
+    <include src="../../b/a/a.wxml"></include>
+</r>

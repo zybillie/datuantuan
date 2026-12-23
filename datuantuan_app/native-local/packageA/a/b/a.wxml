@@ -1,0 +1,41 @@
+<v class="r5">
+    <v bindtap="handleSelectGoods" class="a8x">
+        <v class="byy">
+            <m select="{{isSelected}}"></m>
+            <v class="t byz">{{item.title}}</v>
+        </v>
+        <v catchtap="handleDetail" class="by0" wx:if="{{isPageItem}}">
+            <v class="im"></v>
+        </v>
+        <v class="byy" wx:elif="{{!isOnlyShow}}">
+            <v catchtap="handleMove" class="by1 {{isFirst?'ab':''}}" data-type="up">上移</v>
+            <v catchtap="handleMove" class="by1 {{isLast?'ab':''}}" data-type="down">下移</v>
+            <v catchtap="handleMove" class="by1 {{isFirst?'ab':''}}" data-type="top">置顶</v>
+        </v>
+    </v>
+    <v bindtap="handleClick" class="adc">
+        <v class="dh">
+            <v class="g5">
+                <text>¥</text>{{item.goodsInfo.fmtPrice}}</v>
+            <v class="by2">
+                <text class="e2" wx:if="{{item.status===ActivityStatus.PREVIEW}}">未发布</text>
+                <text class="e3" wx:elif="{{item.status===ActivityStatus.STOPPED}}">已结束</text>
+                <text class="e3" wx:elif="{{item.status===ActivityStatus.DELETE}}">已删除</text>
+                <text class="e4" wx:elif="{{item.status===ActivityStatus.NOT_STARTED}}">未开始</text>
+                <text wx:else>正在跟团中</text>
+            </v>
+        </v>
+        <v class="adg" wx:if="{{item.redPacketGroup||discountInfoList.length}}">
+            <v class="abm gz" wx:if="{{item.redPacketGroup}}"></v>
+            <v class="abm j0 {{couponItem.isFirstRedPacket?'by3':''}}" wx:for="{{discountInfoList}}" wx:for-item="couponItem" wx:key="index">{{couponItem.discountDesc}}</v>
+        </v>
+        <v class="e9" wx:if="{{item.displayImageList&&item.displayImageList.length}}">
+            <v class="sk" wx:for="{{item.displayImageList}}" wx:for-item="goodsImg" wx:key="index">
+                <j>
+                    <g lazyLoad externalClass="by4" mode="aspectFill" resizeWidth="318" src="{{goodsImg.picUrl}}"></g>
+                </j>
+                <g externalClass="ea" src="{{playIcon}}" wx:if="{{goodsImg.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&goodsImg.picUrl}}"></g>
+            </v>
+        </v>
+    </v>
+</v>

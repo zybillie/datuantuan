@@ -1,0 +1,44 @@
+<v bindtap="openConfig" class="iaw __status-{{status}}">
+    <v class="h4t" wx:if="{{newSetting}}">新</v>
+</v>
+<v bindtap="wj" class="k3 {{visibleMask?'h4':'t6'}}"></v>
+<v class="bu6 {{pusherConfig.visible?'h4':'t6'}}">
+    <block wx:if="{{!isFromObs}}">
+        <v bindtap="togglePosition" class="item">
+            <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/1f4b')}}"></g>
+            <v class="d4">切换镜头</v>
+        </v>
+        <v bindtap="toggleMirror" class="item">
+            <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/f537')}}" wx:if="{{pusherConfig.config.mirror}}"></g>
+            <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/d44c')}}" wx:else></g>
+            <v class="d4">{{pusherConfig.config.mirror?'关闭':'开启'}}镜像</v>
+        </v>
+        <v bindtap="toggleMic" class="item">
+            <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/1aec')}}" wx:if="{{pusherConfig.config.enableMic}}"></g>
+            <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/134f')}}" wx:else></g>
+            <v class="d4">{{pusherConfig.config.enableMic?'关闭':'打开'}}麦克风</v>
+        </v>
+        <v bindtap="toggleBeauty" class="item">
+            <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/e5bc')}}"></g>
+            <v class="d4">美颜</v>
+        </v>
+    </block>
+    <v bindtap="showForbid" class="item">
+        <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/2e46')}}"></g>
+        <v class="d4">禁言名单</v>
+    </v>
+    <v bindtap="showNotice" class="item iay">
+        <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/5728')}}"></g>
+        <v class="d4">公告贴片</v>
+    </v>
+    <v bindtap="wk" class="item">
+        <g externalClass="e_" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/f6b8.png.slim.png"></g>
+        <v class="d4">直播红包</v>
+        <v class="akv" wx:if="{{newBeauty}}">新</v>
+    </v>
+    <v bindtap="toLivingConfig" class="item">
+        <g externalClass="e_" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/bb65')}}"></g>
+        <v class="d4">直播设置</v>
+    </v>
+</v>
+<xd bind:changeBeauty="changeBeauty" visible="{{pusherConfig.visibleBeauty}}"></xd>

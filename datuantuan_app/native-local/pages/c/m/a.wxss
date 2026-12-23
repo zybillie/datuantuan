@@ -1,0 +1,16 @@
+page{min-height:100vh}
+.hca{height:100%;padding-top:138rpx}
+.hca,.hca .hcb{background:#fff}
+.hca .hcb{border-radius:12rpx;padding:50rpx 32rpx 30rpx;width:100%}
+.hca .hcb .alu{align-items:center;display:flex}
+.hca .hcb .alu .h{border-radius:8rpx;height:72rpx;width:72rpx}
+.hca .hcb .alu .gn{margin-left:12rpx}
+.hca .hcb .alu .gn .alw{color:#151516;display:block;font-size:28rpx;line-height:32rpx}
+.hca .hcb .alu .gn .beh{color:#9c9c9c;display:block;font-size:24rpx;line-height:24rpx;margin-top:12rpx}
+.hca .hcb .d0{color:#151516;font-size:36rpx;font-weight:700;line-height:48rpx;margin-top:26rpx}
+.hca .hcb .ai0,.hca .hcb .d0{display:block;word-break:break-all}
+.hca .hcb .ai0{color:#9c9c9c;font-size:26rpx;line-height:36rpx;margin-top:12rpx}
+.hca .hcb .fj{border-radius:8rpx;margin-top:32rpx;vertical-align:middle;width:686rpx}
+.hca .agy{color:#ff6722;display:flex;flex-direction:row;margin-top:24rpx}
+.hca .agy .ep{display:block;font-size:46rpx;font-weight:700;line-height:46rpx}
+.hca .agy .a62{font-size:32rpx}

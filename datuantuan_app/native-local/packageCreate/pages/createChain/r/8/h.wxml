@@ -1,0 +1,10 @@
+<template name="goodsWeight">
+    <v class="dot">
+        <text class="bfw">重量<text class="dz8">(kg)</text>
+        </text>
+        <v class="c2x">
+            <v class="dr_" wx:if="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditGoodsInfo]}}">{{goodsMap[item].weight||''}}</v>
+            <input bindblur="handleStandardBlur" bindinput="L" class="dr_" data-max="999.999" data-max-message="商品重量不能超过999.999kg" data-path="goodsMap.{{item}}.weight" data-type="weight" data-unique="{{item}}" placeholder="请输入商品重量(含包装)" placeholderClass="c" style="font-size: 30rpx" type="digit" value="{{goodsMap[item].weight||null}}" wx:else></input>
+        </v>
+    </v>
+</template>

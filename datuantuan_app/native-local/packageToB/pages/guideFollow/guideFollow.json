@@ -1,0 +1,8 @@
+{
+  "onReachBottomDistance": 50,
+  "enablePullDownRefresh": false,
+  "navigationStyle": "custom",
+  "backgroundTextStyle": "dark",
+  "navigationBarTextStyle": "black",
+  "navigationBarBackgroundColor": "#FFFFFF"
+}

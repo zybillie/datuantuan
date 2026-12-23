@@ -1,0 +1,38 @@
+<r style="display: contents">
+    <el usePlace title="地区选择"></el>
+    <v class="d6i">
+        <v class="ck-">
+            <v class="dfm" wx:for="{{metaList}}" wx:for-item="metaId" wx:key="*this">
+                <v bindtap="handleTapMeta" class="dfn" data-meta-id="{{metaId}}">
+                    <v class="r8">
+                        <m disabled="{{metaMap[metaId].checkStatus===CheckStatus.DISABLED}}" height="{{32}}" select="{{metaMap[metaId].checkStatus!==CheckStatus.UNSELECT}}" width="{{32}}"></m>
+                    </v> {{metaMap[metaId].metaName}} </v>
+                <v class="dfp">
+                    <v class="dfq" wx:for="{{metaMap[metaId].metaRegions}}" wx:for-item="regionId" wx:key="*this">
+                        <v catch:tap="handleTapRegion" class="r8" data-meta-id="{{metaId}}" data-region-id="{{regionId}}">
+                            <m useNewTheme disabled="{{regionMap[regionId].checkStatus===CheckStatus.DISABLED}}" height="{{32}}" select="{{regionMap[regionId].checkStatus!==CheckStatus.UNSELECT}}" width="{{32}}"></m>
+                        </v>
+                        <v catch:tap="handleTapRegionName" class="dfr" data-meta-id="{{metaId}}" data-region-id="{{regionId}}">
+                            <v>{{regionMap[regionId].regionName}}</v>
+                            <block wx:if="{{$gray.useMultiFreight&&!noMultiFreight}}">
+                                <v class="d6j __{{tools.getRegionNameCss(regionMap[regionId].regionName)}}"> ({{tools.getRegionSelectCityNum(regionMap[regionId],CheckStatus)}}/{{regionMap[regionId].cityNum}}) </v>
+                                <v class="d6k"></v>
+                            </block>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+        <v class="dfs bcp">
+            <v class="bk6">
+                <v bindtap="handleTapAll" class="b-c">
+                    <v class="r8">
+                        <m disabled="{{disabledAll}}" height="{{32}}" select="{{selectedAll}}" width="{{32}}"></m>
+                    </v> 全选 </v>
+                <v bindtap="handleSubmit" class="btn">确认</v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+</r>

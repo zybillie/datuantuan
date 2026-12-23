@@ -1,0 +1,1 @@
+var e=require("../../c");(0,e.p)({externalClasses:["popover-class","arrow-class"],eventHandler:void 0,p:{showArrow:[2,!0],bgClickable:[2,!1]},d:{},lifetimes:{attached(){this.eventHandler=e.J.listenOnce(212,()=>{setTimeout(()=>{this.hide()},0)})},detached(){this.eventHandler&&this.eventHandler()}},m:{hide(){this.t("close")},ru(){this.t("bgClick")}}});

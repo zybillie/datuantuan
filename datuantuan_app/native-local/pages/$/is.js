@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.m=void 0,exports.m={url:"/api/ktt_order_core/customer/batch_activity/ordering/create_order",$s:!0,$c:!0};

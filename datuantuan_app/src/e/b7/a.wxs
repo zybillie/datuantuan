@@ -1,0 +1,1 @@
+function a(a,b){if (!a || a[(""+'z-index')] !== 'auto' && typeof a[(""+'z-index')] !== 'number'){return('')} else {var c = a[(""+'z-index')];return('z-index: ' + (b ? c !== 'auto' ? a[(""+'z-index')] + 1:'auto':a[(""+'z-index')]))}};function b(b){return(a(b))};function c(b){return(a(b,true))};module.exports = ({getMaskIndex:b,getBodyIndex:c,});

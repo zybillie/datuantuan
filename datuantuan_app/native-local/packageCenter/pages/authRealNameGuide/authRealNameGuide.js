@@ -1,0 +1,1 @@
+var r=require("../../../c"),e=require("../../c");(0,r.f_)({pageProperties:e.y,methods:{onLoad(){(0,r.g2)()},BK(){(0,r.O)({url:r.L.finance,params:{show_auth_modal:1}})},forwardOfficialCustomer(){(0,r.es)()}}});

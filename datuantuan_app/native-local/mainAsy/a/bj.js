@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{activityNo:[0,""]},d:{show:!1,showNoticeModal:!0,hasMore:!0},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{close(){this.t("close")},confirm(){this.close(),this.t("go2Edit")}}});

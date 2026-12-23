@@ -1,0 +1,24 @@
+<p show="{{show}}">
+    <v class="gg8" slot="body">
+        <v class="t">选择商品 <v bindtap="onClose" class="bq"></v>
+        </v>
+        <eg doesLiveSearch bind:onSearch="handleSearch" cursorSpacing="{{0}}" placeholder="搜索商品" placeholderStyle="color: #9C9C9C"></eg>
+        <scroll-view scrollY class="ux">
+            <v bind:tap="handleTapSelectAllShowGoods" class="abe" wx:if="{{goodsSearchInput&&showGoodsIdMap!==null}}">
+                <v class="vr {{selectAllShowGoods?'lz':''}}"></v>
+                <v class="d0">全选以下商品</v>
+            </v>
+            <v bindtap="handleSelect" class="abe" data-index="{{index}}" data-sku-id="{{item.skuId}}" wx:if="{{showGoodsIdMap[item.skuId]}}" wx:for="{{selectedGoodsList}}" wx:key="skuId">
+                <v class="vr {{item.isGoodsSelected?'lz':''}}"></v>
+                <v class="d0">{{item.goodsName}}{{item.goodsSpec?'('+item.goodsSpec+')':''}}</v>
+            </v>
+        </scroll-view>
+        <v class="btn">
+            <v bindtap="handleSelectAll" class="c3w">
+                <v class="vr {{selectAllGoods?'lz':''}}"></v>
+                <text>全选</text>
+            </v>
+            <v bindtap="onConfirm" class="aa">确定({{selectAllGoods?'已全选':'已选'+selectedCount+'个'}})</v>
+        </v>
+    </v>
+</p>

@@ -1,0 +1,29 @@
+<v class="item external-class __{{size}}">
+    <v class="s6">
+        <v class="s7" wx:if="{{item.imageUrlList.length>0&&item.imageUrlList.length<=3}}">
+            <a lazyLoad externalStyle="{{item.imageUrlList.length===1?'width:100%;':''}}" mode="aspectFill" src="{{item.imageUrlList[0]}}" vClass="left"></a>
+            <v class="right" wx:if="{{item.imageUrlList.length===2}}">
+                <a lazyLoad externalStyle="height:100%;" mode="aspectFill" src="{{item.imageUrlList[1]}}" vClass="s8"></a>
+            </v>
+            <v class="right" wx:elif="{{item.imageUrlList.length>2}}">
+                <a lazyLoad mode="aspectFill" src="{{item.imageUrlList[1]}}" vClass="s8"></a>
+                <a lazyLoad mode="aspectFill" src="{{item.imageUrlList[2]}}" vClass="s8"></a>
+            </v>
+        </v>
+        <v class="s9" wx:elif="{{item.imageUrlList.length>3&&item.imageUrlList.length<=6}}">
+            <v class="s_">
+                <a lazyLoad externalStyle="{{tools.getImageUrlListFor(item.imageUrlList)>=3?'width:calc(33.3% - 3rpx)':'width:calc(50% - 2rpx)'}}" mode="aspectFill" src="{{item.imageUrlList[index]}}" vClass="s8" wx:for="{{tools.getImageUrlListFor(item.imageUrlList)}}" wx:for-item="imgItem"></a>
+            </v>
+            <v class="s_">
+                <a lazyLoad externalStyle="{{tools.getImageUrlListFor(item.imageUrlList)>=3||item.imageUrlList.length===5?'width:calc(33.3% - 3rpx)':'width:calc(50% - 2rpx)'}}" mode="aspectFill" src="{{item.imageUrlList[ index+( item.imageUrlList.length===5?2:tools.getImageUrlListFor(item.imageUrlList) ) ]}}" vClass="s8" wx:for="{{item.imageUrlList.length===5?3:tools.getImageUrlListFor(item.imageUrlList)}}" wx:for-item="imgItem"></a>
+            </v>
+        </v>
+        <v class="gn">
+            <v class="t">{{item.title}}</v>
+            <v class="dl">{{item.subTitle}}</v>
+            <v class="s-">
+                <v class="ta">{{fmtUpdatedAt}}发布</v>
+            </v>
+        </v>
+    </v>
+</v>

@@ -1,0 +1,46 @@
+<v catchtap="move" class="m8">
+    <e useNew log="8705581" wx:if="{{hotSuggestGuideEntry}}">
+        <v bindtap="m2" class="m9" data-log="8705581">
+            <v class="m_">近期热点全知道</v>
+            <v class="m-">看热点轻松打造爆品团</v>
+            <v class="d na"></v>
+        </v>
+    </e>
+    <e useNew bind:onImpr="handleImpr" data-type="createBlock">
+        <v class="nb {{withThreeSubTypes?'nn':''}}">
+            <block wx:for="{{openTypeList}}" wx:key="index">
+                <v class="nc {{item.subList.length===1?'':'nm'}}" wx:if="{{item.type===OPEN_TYPE.LIST}}">
+                    <e useNew bind:onImpr="handleImpr" data-type="{{subItem.type}}" wx:for="{{item.subList}}" wx:for-item="subItem" wx:key="type">
+                        <v bindtap="handleClick" class="nd" data-intercept-toast="{{subItem.interceptToast}}" data-type="{{subItem.type}}">
+                            <v class="nf" wx:if="{{subItem.type==13}}">新</v>
+                            <v class="ni">
+                                <a src="{{subItem.icon}}" vClass="gp __{{subItem.iconClass}}"></a>
+                            </v>
+                            <v class="nj">
+                                <v class="dl">{{subItem.desc}}</v>
+                                <v class="nk" wx:if="{{!withThreeSubTypes&&!!subItem.subInfo}}">{{subItem.subInfo}}</v>
+                            </v>
+                            <v class="d" wx:if="{{item.subList.length===1}}"></v>
+                        </v>
+                    </e>
+                </v>
+                <e useNew bind:onImpr="handleImpr" data-type="{{item.type}}" wx:else>
+                    <v bindtap="handleClick" class="nd ne" data-intercept-toast="{{item.interceptToast}}" data-type="{{item.type}}">
+                        <a src="wx/2a77" vClass="ng" wx:if="{{item.type===OPEN_TYPE.LOCAL_LIFE&&!!showCreateLocalLifeNewPoint}}"></a>
+                        <a src="{{item.cornerTag}}" vClass="nh" wx:if="{{item.cornerTag}}"></a>
+                        <v class="ni">
+                            <a src="{{item.icon}}" vClass="gp __{{item.iconClass}}"></a>
+                        </v>
+                        <v class="nj">
+                            <v class="dl">{{item.desc}}</v>
+                            <v class="nk" wx:if="{{!!item.subInfo}}">{{item.subInfo}}</v>
+                        </v>
+                        <v class="nl" wx:if="{{item.redPoint}}"></v>
+                        <v class="d"></v>
+                    </v>
+                </e>
+            </block>
+        </v>
+    </e>
+</v>
+<an id="_wxModal"></an>

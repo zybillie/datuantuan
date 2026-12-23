@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.g=function(u){return void 0===u&&(u={}),(0,r.b)(e(e({url:"/api/ktt_group/platform_subsidy/v2/subscribe_coupon/send"},u),{},{$c:!0}))};var e=require("../../@babel/runtime/w"),r=require("../../c");

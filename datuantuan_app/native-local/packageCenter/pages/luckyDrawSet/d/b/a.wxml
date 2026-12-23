@@ -1,0 +1,29 @@
+<p slow bind:close="hidePanel" show="{{show}}">
+    <v class="ibf" slot="body">
+        <v class="m6">
+            <v class="awl">{{title}}</v>
+            <v catch:tap="hidePanel" class="bq"></v>
+        </v>
+        <v class="br4">
+            <v bind:tap="handleStandardBlur" class="item" data-path="value" data-value="{{item.value}}" wx:for="{{options}}" wx:key="index">
+                <v class="d5p">
+                    <m class="r8" select="{{value===item.value}}"></m>
+                </v>
+                <v class="cml">
+                    <v class="lj">
+                        <picker bindchange="handleChangeRange" data-index="{{index}}" range="{{item.range}}" rangeKey="{{item.rangeKey}}" value="{{item.rangeValue}}" wx:if="{{item.range}}">
+                            <v class="bzn">{{item.range[item.rangeValue][item.rangeKey]}}<v class="d"></v>
+                            </v>
+                        </picker>{{item.label}} </v>
+                    <v class="dl">{{item.desc}}</v>
+                </v>
+            </v>
+        </v>
+        <v class="rv">
+            <v class="pg">
+                <v bindtap="handleConfirm" class="btn lm">确定</v>
+            </v>
+        </v>
+        <t></t>
+    </v>
+</p>

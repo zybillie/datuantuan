@@ -1,0 +1,1 @@
+var e=require("../../c");(0,e.p)({externalClasses:["external-class"],p:{chance:[1,0],status:[1,e.M.DOING],orderChance:[1,1]},d:{ActivityStatus:e.M,showIcon:!0},lifetimes:{attached(){this.t("fixedIconShow",{lwWidget:!0})}},m:{openLuckyWheel(){this.t("openLuckyWheel")},ac1(){this.s({showIcon:!1})}}});

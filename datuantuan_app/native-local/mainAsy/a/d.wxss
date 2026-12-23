@@ -1,0 +1,6 @@
+.a38{background:#fff;border-radius:16rpx;padding:40rpx;width:580rpx}
+.a38 .t{color:#151516;font-size:34rpx;font-weight:500;line-height:40rpx}
+.a38 .d4,.a38 .t{text-align:center}
+.a38 .d4{color:#58595b;font-size:30rpx;line-height:42rpx;margin-top:16rpx}
+.a38 .uo{background:#07c160;border-radius:8rpx;color:#fff;font-size:34rpx;height:90rpx;line-height:90rpx;margin-top:40rpx;text-align:center}
+.a38 .a39{color:#9c9c9c;font-size:30rpx;line-height:40rpx;margin-top:32rpx;text-align:center}

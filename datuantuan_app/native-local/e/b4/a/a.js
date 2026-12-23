@@ -1,0 +1,1 @@
+(0,require("../../../c").dY)({properties:{deltaHeight:{type:Number,value:0},cutHeight:{type:Number,value:0},bgColor:{type:String,value:"transparent"}},data:{},methods:{}});

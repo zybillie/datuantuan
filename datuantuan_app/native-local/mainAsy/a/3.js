@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({p:{bizToastData:[3,{},function(t){var s=t&&t.dataList||[];this.s({brandList:s.map(t=>({resourceSn:t.resourceSn,brandPicture:t.brandPicture,hotSell:t.isMustSell})).slice(0,6)})}]},d:{brandList:[]},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{close(){this.t("close")},tT(){this.close(),(0,t.O)({url:t.L.officeGoodsLibrary})}}});

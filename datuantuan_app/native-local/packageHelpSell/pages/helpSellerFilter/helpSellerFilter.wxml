@@ -1,0 +1,137 @@
+<r style="display: contents">
+    <el usePlace title="批量取消帮卖团长"></el>
+    <v class="w_">
+        <v bindtap="q1" class="tab-item {{viewUnbindHelpSellers?'':'lz'}}" data-path="viewUnbindHelpSellers" data-value="{{false}}">
+            <v class="a97">新增筛选</v>
+        </v>
+        <v data-value bindtap="q1" class="tab-item {{viewUnbindHelpSellers?'lz':''}}" data-path="viewUnbindHelpSellers">
+            <v class="a97">已解除关系团长</v>
+        </v>
+    </v>
+    <block wx:if="{{viewUnbindHelpSellers}}">
+        <v class="eut" wx:if="{{hasMore||unbindList[0].length}}">
+            <s bindloadMore="I2" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{300}}">
+                <v class="c_8">
+                    <v class="mn">
+                        <v class="euu">团长信息</v>
+                        <v class="euu">帮卖金额</v>
+                        <v class="euu">解除帮卖时间</v>
+                        <v class="euu">操作</v>
+                    </v>
+                    <v class="dju">
+                        <block wx:for="{{unbindList}}" wx:for-item="list" wx:key="*this">
+                            <v class="mk" wx:for="{{list}}" wx:key="userNo">
+                                <v class="mm">
+                                    <v class="h">
+                                        <a src="{{item.avatar}}" vClass="g3" webp="{{false}}"></a>
+                                    </v>
+                                    <v class="j">{{item.nickname}}</v>
+                                </v>
+                                <v class="mm">¥{{item.fmtHelpOrderAmt}}</v>
+                                <v class="mm">{{item.fmtOperateTime}}</v>
+                                <v bind:tap="I3" class="mm btn" data-index="{{index}}" data-unique="{{unique}}" data-user-no="{{item.userNo}}">撤回</v>
+                            </v>
+                        </block>
+                    </v>
+                </v>
+            </s>
+        </v>
+        <v class="tt" wx:else>
+            <bw hintText="暂无数据"></bw>
+        </v>
+    </block>
+    <block wx:else>
+        <v class="aiy">
+            <v class="nj">
+                <v class="t">批量取消帮卖团长</v>
+                <v class="dd">这是一项对帮卖团长筛选后批量取消的功能，可在某一时间段内根据所设置的条件对帮卖团长的能力进行筛选，筛选出来后可选择其中团长取消帮卖身份。</v>
+            </v>
+        </v>
+        <v class="aiy">
+            <v bindtap="IV" class="des">
+                <v class="b9f">筛选时间范围</v>
+                <v class="ep8">
+                    <v wx:if="{{activeTimeText}}">{{activeTimeText}}</v>
+                    <v class="v4" wx:else>请选择</v>
+                </v>
+                <v class="ep9 d"></v>
+            </v>
+        </v>
+        <v class="aiy">
+            <v class="b4s">
+                <text class="t">筛选条件</text>
+                <text class="lq">(请至少设置一项)</text>
+            </v>
+            <v class="ctr">
+                <v class="des">
+                    <v class="b9f">帮卖金额小于等于</v>
+                    <v class="ep8">
+                        <input bindblur="IX" bindinput="q1" class="setting-input" data-path="helpOrderAmt" placeholder="请输入" placeholderClass="v4" type="digit" value="{{helpOrderAmt}}"></input>
+                    </v>
+                    <v class="ep9">元</v>
+                </v>
+                <v class="des">
+                    <v class="b9f">推荐团长数小于等于</v>
+                    <v class="ep8">
+                        <input bindblur="IY" bindinput="q1" class="setting-input" data-path="recUserCnt" placeholder="请输入" placeholderClass="v4" type="number" value="{{recUserCnt}}"></input>
+                    </v>
+                    <v class="ep9">人</v>
+                </v>
+                <v class="des">
+                    <v class="b9f">成为帮卖团长天数大于等于</v>
+                    <v class="ep8">
+                        <input bindblur="IZ" bindinput="q1" class="setting-input" data-path="helpSellDay" placeholder="请输入" placeholderClass="v4" type="number" value="{{helpSellDay}}"></input>
+                    </v>
+                    <v class="ep9">天</v>
+                </v>
+            </v>
+        </v>
+        <v class="aiy">
+            <v class="b4s">
+                <text class="t">筛选条件规则</text>
+            </v>
+            <v class="ctr">
+                <v bindtap="I1" class="des">
+                    <v class="b9f">条件规则</v>
+                    <v class="ep8">
+                        <v class="{{helpSellDay?'v4':''}}" wx:if="{{CHECK_RULE_MAP[checkRuleType]}}">{{CHECK_RULE_MAP[checkRuleType]}}</v>
+                        <v class="v4" wx:else>请选择</v>
+                    </v>
+                    <v class="ep9 d"></v>
+                </v>
+            </v>
+        </v>
+        <v bindtap="I4" class="eus">
+            <m height="32" select="{{disableHelpSellRec}}" width="32"></m>
+            <v class="m2">不选中为我推荐团长的人</v>
+        </v>
+    </block>
+    <t deltaHeight="162"></t>
+    <v class="dt1" wx:if="{{!viewUnbindHelpSellers}}">
+        <v class="ha">
+            <v bindtap="handleConfirm" class="lm btn">确定</v>
+        </v>
+        <t></t>
+    </v>
+    <d2 haveBefore bind:close="setDataBooleanChange" bind:onValueChange="handleOperateChange" data-path="showOperatePanel" haveBeforeBorder="{{false}}" options="{{operatePanelOptions}}" show="{{showOperatePanel}}">
+        <v class="euo" slot="before">请选择筛选条件规则</v>
+    </d2>
+    <p overHeader slow bind:close="setDataBooleanChange" data-path="showTimePanel" show="{{showTimePanel}}">
+        <v class="eup" slot="body">
+            <v class="fo">
+                <v class="t">选择考察时间</v>
+                <v bindtap="setDataBooleanChange" class="bq" data-path="showTimePanel"></v>
+            </v>
+            <v class="br4">
+                <v class="euq">
+                    <v bindtap="q1" class="eur {{activeTimeIndex===index?'lz':''}}" data-path="activeTimeIndex" data-value="{{index}}" wx:for="{{timeSelectorList}}" wx:key="item">{{item.name}}</v>
+                </v>
+            </v>
+            <v class="ha">
+                <v bindtap="IW" class="lm btn">确认</v>
+            </v>
+            <t></t>
+        </v>
+    </p>
+    <an id="_wxModal"></an>
+</r>

@@ -1,0 +1,1 @@
+var t=require("../../@babel/runtime/a"),i=require("../../c"),e=t(t({},4,"您的店铺存在风险，请提交相关材料资质审核"),5,"您的资质审核被驳回，请修改后重新提交");(0,i.p)({p:{content:[0,""],type:[1,0,function(t){this.initData(t)}]},m:{initData(t){this.s({content:e[t]})},close(){this.t("close")},handleConfirm(){this.close(),(0,i.O)({url:i.L.riskCaptainReview})}},lifetimes:{attached(){this.t("onConfirmCommonToast")}}});

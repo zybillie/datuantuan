@@ -1,0 +1,50 @@
+<p slow bind:close="hide" show="{{show}}">
+    <v class="bk6" slot="body">
+        <v bindtap="hide" class="fp"></v>
+        <v class="t">添加标签</v>
+        <v class="afs h7">
+            <v class="bk-">
+                <v class="dl">已选标签(<text class="bla">{{currentList.length}}</text>/{{ADD_LIMIT}})</v>
+            </v>
+            <v class="ees">
+                <v class="f9" wx:for="{{currentList}}" wx:key="index"> {{item.labelName}} <v catchtap="onRemoveLabel" class="aft" data-index="{{index}}"></v>
+                </v>
+            </v>
+        </v>
+        <v class="afs c8o">
+            <scroll-view scrollY class="ble">
+                <v class="gb" wx:if="{{baseLabelList.length}}">
+                    <v class="blb">
+                        <v class="dl">推荐标签</v>
+                    </v>
+                    <v bindtap="onAddLabel" class="f9 {{item.using?'':'blc'}}" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{baseLabelList}}" wx:key="index"> {{item.labelName}} </v>
+                </v>
+                <v class="g2">
+                    <v class="blb" wx:if="{{userLabelList.length}}">
+                        <v class="dl">自定义标签</v>
+                        <v bindtap="toggleEditMode" class="bkq" wx:if="{{!readOnly}}">{{editMode?'完成':'管理'}}</v>
+                    </v>
+                    <v bindtap="showCreateDialog" class="f9 dr {{userLabelList.length?'':'bld'}}" wx:if="{{!readOnly}}">添加新标签</v>
+                    <v bindtap="onAddLabel" class="f9 {{item.using?'':'blc'}}" data-index="{{index}}" wx:for="{{userLabelList}}" wx:key="index"> {{item.labelName}} <v catchtap="onDelLabel" class="aft" data-label-name="{{item.labelName}}" wx:if="{{item.type===LIST_TYPE.USER&&editMode}}"></v>
+                    </v>
+                </v>
+            </scroll-view>
+        </v>
+        <v class="lf">
+            <v bindtap="submitLabel" class="btn">保存</v>
+        </v>
+        <t></t>
+    </v>
+</p>
+<c useDefaultBg bind:close="hideCreateDialog" closeType="inner" wx:if="{{isShowCreateDialog}}">
+    <v class="v2 create-label-dialog-container">
+        <v class="cj">添加新标签</v>
+        <v class="blf d27">
+            <input data-force-render focus bindblur="handleStandardBlur" bindinput="L" class="mz" cursorSpacing="130" data-maxlength="{{textLength}}" data-path="content" placeholder="请输入标签名称" placeholderClass="c" type="text" value="{{content}}"></input>
+            <v class="ka">{{content.length}}/{{textLength}}</v>
+        </v>
+        <v class="blg">
+            <v bindtap="submit" class="uo">确定</v>
+        </v>
+    </v>
+</c>

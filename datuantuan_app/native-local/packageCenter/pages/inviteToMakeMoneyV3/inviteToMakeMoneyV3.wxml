@@ -1,0 +1,206 @@
+<template name="bubble-item">
+    <v class="q">
+        <v class="cwu">
+            <a src="{{item.avatar}}"></a>
+        </v>
+        <v class="gn">
+            <v class="j2">{{item.nickName}}</v>
+            <v class="g5"> 已赚 <text>¥{{item.rewardStr}}</text>
+            </v>
+        </v>
+    </v>
+</template>
+<r style="display: contents">
+    <el showHeader="{{false}}"></el>
+    <v class="be5" wx:if="{{pageInited}}">
+        <v class="cbt">
+            <a bindtap="goRule" src="wx/5a09" vClass="b_4"></a>
+            <v class="c7f">快团团已发出奖金¥{{totalReward}}</v>
+            <b bindbubbleChange="handleBubbleChange" bubbleClass="f" bubbleList="{{bubbleList}}" turnIntervalTime="{{100000}}" wx:if="{{bubbleList.length>0}}">
+                <v class="g {{isSkuEternity?'n':''}}">
+                    <a src="{{curBubble.avatar}}" vClass="h" wx:if="{{!!curBubble.avatar}}"></a>
+                    <block wx:if="{{!!curBubble.avatarList}}">
+                        <v class="apc" wx:for="{{curBubble.avatarList}}">
+                            <a src="{{item}}" vClass="h"></a>
+                        </v>
+                    </block>
+                    <v class="i">
+                        <v class="k" wx:if="{{curBubble.bindTime}}">{{curBubble.nickname+' '+curBubble.timeStr}}前绑定了1位新团长</v>
+                        <v class="k" wx:if="{{curBubble.awardTime}}">{{curBubble.nickname+' '+curBubble.timeStr}}前赚了<text class="c8f">￥{{curBubble.predictBonus/100}}</text>
+                        </v>
+                        <v class="k" wx:if="{{curBubble.curMonthAwardCount}}">本月已有<text class="c8f">{{curBubble.curMonthAwardCount}}</text>人赚得奖励</v>
+                    </v>
+                </v>
+            </b>
+            <v class="c7c">
+                <v bindtap="goRule" class="c7d" data-section="one"></v>
+                <v bindtap="goRule" class="c7e" data-section="two"></v>
+            </v>
+        </v>
+        <block wx:if="{{hasBound===BOUND_STATUS.EMPTY}}">
+            <v class="c7g">
+                <v class="c7h">
+                    <v class="t">
+                        <v class="c7i"></v>
+                        <v class="d4">{{totalUserCnt}}名团长正在参与活动赚钱</v>
+                        <v class="c7j"></v>
+                    </v>
+                    <v class="c7k">
+                        <v class="h9" wx:if="{{bubblesLine1.length>0}}">
+                            <template is="bubble-item" data="{{item:item}}" wx:for="{{bubblesLine1}}" wx:key="index"></template>
+                        </v>
+                        <v class="h9" wx:if="{{bubblesLine2.length>0}}">
+                            <template is="bubble-item" data="{{item:item}}" wx:for="{{bubblesLine2}}" wx:key="index"></template>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="c7n"></v>
+            <a mode="widthFix" src="wx/d641" vClass="c7l"></a>
+            <a bindtap="clickMore" mode="widthFix" src="wx/c27e" vClass="c7m"></a>
+            <t deltaHeight="162"></t>
+        </block>
+        <block wx:if="{{hasBound===BOUND_STATUS.BOUNDED}}">
+            <v class="c7o">
+                <v class="c7p">
+                    <v class="b_6">
+                        <v bindtap="openReceivedRewardPanel" class="left">
+                            <v class="dl">已到账奖励 <v class="d"></v>
+                            </v>
+                            <v class="g5">¥<text>{{arrivedBonusStr}}</text>
+                            </v>
+                        </v>
+                        <v bindtap="openMonthRewardPanel" class="right">
+                            <v class="dl">{{displayMonth}}月预估新增奖励 <v class="d"></v>
+                            </v>
+                            <v class="g5">¥<text>{{mergedMonthBonusStr}}</text>
+                            </v>
+                        </v>
+                    </v>
+                    <v>每月月初结算上月奖励，自动打款到账户，数据次日更新</v>
+                </v>
+            </v>
+            <v class="c7q">
+                <v class="t">
+                    <v class="bk6">
+                        <text>提醒团长卖货，赚更多奖励</text>
+                        <a bindtap="goRule" data-section="one" src="wx/33e6"></a>
+                    </v>
+                    <v class="c7r">累计绑定: {{historyInviteTotal}}人，{{displayMonth}}月新增: {{monthInviteTotal}}人，已解绑: {{invalidInviteTotal}}人 <v bindtap="showSortRuleDialog" class="c7s"></v>
+                    </v>
+                </v>
+                <v class="h6" style="top: {{navBarHeight}}px">
+                    <v bindtap="switchTab" class="tab-item {{currentActiceBoundListMemberType===item?'lz':''}}" data-type="{{item}}" wx:for="{{TABS}}" wx:key="index">
+                        <v class="by5">
+                            <v class="dl"> {{BOUND_LIST_MEMBER_TYPE[item].text}} <v class="c7t" wx:if="{{currentActiceBoundListMemberType===item&&currentActiceBoundListTotal>=0}}">({{currentActiceBoundListTotal}})</v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <v class="list-container">
+                    <s bind:loadMore="loadMoreInviteActivityDetailV2" hasMore="{{hasMore}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{200}}" wx:if="{{list.length>0}}">
+                        <v class="ack" wx:for="{{list}}" wx:key="index">
+                            <v class="gn">
+                                <v class="c7u">
+                                    <v class="cwu">
+                                        <a src="{{item.userInfo.avatar}}"></a>
+                                    </v>
+                                    <v class="right">
+                                        <v class="j2">
+                                            <text>{{item.userInfo.nickname}}</text>
+                                            <v bindtap="goChat" class="e5" data-user-no="{{item.userInfo.userNo}}"></v>
+                                        </v>
+                                        <v class="c70" wx:if="{{isIneffectType}}">
+                                            <v class="c71 __{{item.ineffectiveProtectState.type}}"> {{item.ineffectiveProtectState.tag}} </v>
+                                        </v>
+                                        <v class="c7v" wx:if="{{!isIneffectType}}">{{displayMonth}}月预估奖励：<text>¥{{item.totalBonusStr}}</text>
+                                        </v>
+                                    </v>
+                                </v>
+                                <v class="c7w">
+                                    <v class="c79">
+                                        <button class="btn c7x" data-invite-action="{{inviteAction.LEARNING_ENTER}}" openType="share"> 分享课程 </button>
+                                        <button bind:tap="handleTabShare" class="btn c7_" wx:if="{{!isExpiredType}}"> 提醒卖货 </button>
+                                    </v>
+                                    <v class="c7y">有效期至:{{item.expireTimeStr}}</v>
+                                </v>
+                            </v>
+                            <v class="c7z" wx:if="{{isIneffectType}}">
+                                <v class="c70">
+                                    <v class="c72"> {{item.ineffectiveProtectState.text}} </v>
+                                </v>
+                            </v>
+                            <v bindtap="openMissionPanel" class="ah-" data-mission-data="{{item}}" wx:if="{{isEffective&&item.taskStr}}">
+                                <v>{{item.taskStr}}<text wx:if="{{item.taskAmountStr}}">{{item.taskAmountStr}}</text>
+                                </v>
+                                <v class="d"></v>
+                            </v>
+                        </v>
+                    </s>
+                    <v class="tt" wx:else>
+                        <bw hintText="{{'暂无'+BOUND_LIST_MEMBER_TYPE[currentActiceBoundListMemberType].text+'的绑定'}}" type="order"></bw>
+                    </v>
+                </v>
+                <t deltaHeight="162"></t>
+            </v>
+        </block>
+        <v class="tl">
+            <v class="aut">新团长: 历史未有过售出订单且未被绑定的用户 <block wx:if="{{hasBound===BOUND_STATUS.BOUNDED}}">
+                    <a src="wx/1148" vClass="c77"></a>
+                    <text bindtap="switchShowFindNewOwners" class="c76">如何发掘新团长</text>
+                    <a src="wx/8778" vClass="c78"></a>
+                </block>
+            </v>
+            <v class="by5">
+                <button bind:tap="handleTabShare" class="btn c73">
+                    <v class="lq">方式1</v> 直接邀请新团长 </button>
+                <e bind:onImpr="handleinviteHelpSellBtnImpr">
+                    <button bind:tap="handleInviteHelpSell" class="btn c73">
+                        <v class="lq">方式2</v> 推荐供货给新团长 </button>
+                </e>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <ka bind:close="closeMissionPanel" bind:innerTabShare="innerTabShare" displayMonth="{{displayMonth}}" missionData="{{missionPanelData}}" show="{{showMissionPanel}}"></ka>
+    <kb bind:close="closeMonthRewardPanel" displayMonth="{{displayMonth}}" show="{{showMonthRewardPanel}}"></kb>
+    <kc bind:close="closeReceivedRewardPanel" show="{{showReceivedRewardPanel}}"></kc>
+    <al bind:close="_hideInviteSuccessDialog" bind:onInviteMore="showInviteSharePanel" bizToastData="{{_latestBindInfo}}" wx:if="{{_inviteSuccessDialogVisible}}"></al>
+    <eu newVersion bind:close="hideInviteSharePanel" shareParams="{{shareParams}}" show="{{inviteSharePanelVisible}}"></eu>
+    <c bind:close="hideSortRuleDialog" showClose="{{false}}" wx:if="{{sortRuleDialogVisible}}">
+        <v class="c74">
+            <v class="t">新团长状态说明</v>
+            <scroll-view scrollY class="arz">
+                <v class="b7f">1.已生效</v>
+                <v class="dd"> 新团长产生过有效的订单，则视为已生效的绑定 </v>
+                <v class="b7f">2.未生效</v>
+                <v class="dd"> 新团长未产生过有效的订单，则视为未生效的绑定 </v>
+                <v class="b7f c75">保护期</v>
+                <v class="dd"> 每个新团长自绑定日起，有7天的保护期，保护期期间不会被别人抢绑；保护期内，新团长若产生有效订单则永久不会被其他人抢绑 </v>
+                <v class="b7f c75">非保护期</v>
+                <v class="dd"> 新团长过了7天保护期后，仍然未产生订单，则处于非保护期。非保护期内团长随时可能被他人抢绑，但只要产生过有效订单则永久不会被其他人抢绑 </v>
+                <v class="b7f">3.已失效</v>
+                <v class="dd"> 产生过有效订单的新团长，绑定90天后视为已失效，不再贡献奖励 </v>
+                <v class="b7f">4.已解绑</v>
+                <v class="dd"> 未产生过有效订单的新团长，绑定7天后可被其他人抢绑，被抢绑后与你解除绑定；绑定90天后仍无订单，也会自动与你解除绑定 </v>
+                <v class="v4"></v>
+            </scroll-view>
+            <v bind:tap="hideSortRuleDialog" class="fp"> 知道了 </v>
+        </v>
+    </c>
+    <p bind:close="switchShowFindNewOwners" show="{{showFindNewOwners}}" title="如何发掘新团长？ ">
+        <v class="c7-" slot="body">
+            <v class="c8b">
+                <text class="c8c">1.以下6种类型更容易发展为有潜力的新团长哦</text>
+                <v>
+                    <text class="c8c">2.发送邀请链接的同时，也可以分享给TA行业案例，以方便其更好更快得了解快团团优势 </text>
+                    <text bindtap="clickMore" class="c8d">查看行业案例</text>
+                    <a src="wx/6d26" vClass="c8e"></a>
+                </v>
+            </v>
+            <a mode="widthFix" src="wx/78c8" vClass="c8a"></a>
+            <hw bindconfirm="switchShowFindNewOwners" okText="知道了" type="confirm"></hw>
+        </v>
+    </p>
+    <an id="_wxModal"></an>
+</r>

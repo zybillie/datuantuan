@@ -1,0 +1,33 @@
+<v class="hnw">
+    <v class="fo">
+        <text class="t">设置会员等级及权益</text>
+        <v catchtap="getRecommendLevel" class="right" wx:if="{{canRecommend}}">
+            <icon color="#07C160" size="{{18}}" type="success" wx:if="{{useRecommend}}"></icon>
+            <v class="gu" wx:else></v>
+            <text>使用智能推荐分组</text>
+        </v>
+        <v class="gir" wx:elif="{{isReset}}">设置多个等级可激励用户消费</v>
+    </v>
+    <v class="hnx __{{'vip-'+item.level}}" wx:for="{{vipList}}" wx:key="index">
+        <v catchtap="decreaseVIPLevel" class="bq" wx:if="{{index===vipList.length-1&&vipList.length!==1}}">
+            <a src="wx/9e8f.png"></a>
+        </v>
+        <v class="j2">VIP{{index+1}}</v>
+        <v class="nd">
+            <v class="vy jv">
+                <text>达到</text>
+                <input bindblur="E0" bindinput="setVIPValue" class="y4 hny" data-index="{{index}}" placeholder="请输入" placeholderClass="c" type="number" value="{{item.groupValue}}"></input>
+                <text class="epg">成长值</text>
+            </v>
+            <v class="vy an2">
+                <text>享</text>
+                <input bindblur="E1" bindinput="setVIPDiscount" class="y4 hnz" data-index="{{index}}" placeholder="{{index?'请输入':'如9.9'}}" placeholderClass="c" type="digit" value="{{item.discount}}"></input>
+                <text class="epg">折</text>
+            </v>
+        </v>
+    </v>
+    <v catchtap="addVIPLevel" class="hn0" wx:if="{{vipList.length<10}}">
+        <a src="wx/4560.png"></a>
+        <text>新增会员等级</text>
+    </v>
+</v>

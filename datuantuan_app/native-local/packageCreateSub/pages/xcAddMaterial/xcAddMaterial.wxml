@@ -1,0 +1,38 @@
+<r style="display: contents">
+    <el usePlace title="添加素材"></el>
+    <v class="d6z">
+        <textarea autoHeight bindblur="handleStandardBlur" bindinput="L" bindtap="standardLogClick" class="ai0" data-log="5511280" data-path="momentsDesc" maxlength="1500" placeholder="请输入商品描述（选填）" value="{{momentsDesc}}"></textarea>
+        <ng customPlay antiOptionRouteType="{{4}}" antiOptionType="{{23}}" bind:onMediaChange="handleMediaChange" countOneLine="{{3}}" grap="{{24}}" itemHeight="{{190}}" itemWidth="{{190}}" length="{{10}}" list="{{momentsResourceList}}" logs="{{logs}}"></ng>
+        <v class="ok">
+            <v class="f9 efy" wx:for="{{addLabelList}}" wx:key="index">
+                <v class="ef1">{{item.labelName}}</v>
+                <v bindtap="handleDelete" class="g0" data-index="{{index}}"></v>
+            </v>
+        </v>
+        <v class="cxm">
+            <v class="f9 ef2" wx:if="{{focus||labelValue}}">
+                <input bindconfirm="handleLabelConfirm" bindinput="handleInputLabel" class="v3" cursorSpacing="58" focus="{{focus}}" value="{{labelValue}}"></input>
+                <v bindtap="handleLabelConfirm" class="c32">完成</v>
+            </v>
+            <block wx:else>
+                <v bindtap="handleToInput" class="f9 eau">
+                    <v class="ax3"></v>
+                    <v>添加搜索标签</v>
+                </v>
+                <block wx:if="{{lastLabelList.length}}">
+                    <v class="f9 efz ef0" wx:if="{{usedLastLabel}}">已用上次标签</v>
+                    <v bindtap="handleAddLast" class="f9 efz" wx:else>使用上次标签</v>
+                </block>
+            </block>
+        </v>
+        <v class="ef3" wx:if="{{matchList.length}}">
+            <v bindtap="handleAddCreatedLabel" class="f9 ef4" data-index="{{index}}" wx:for="{{matchList}}" wx:key="index">{{item.preMatchName}}<text>{{labelValue}}</text>{{item.lastMatchName}}</v>
+        </v>
+        <v bindtap="handleToLabel" class="gu" wx:if="{{labelVolist.length}}">
+            <v>选择已有标签</v>
+            <v class="d"></v>
+        </v>
+    </v>
+    <hw bindconfirm="handAddMaterial" data-log="5511286" okText="确认添加"></hw>
+    <an id="_wxModal"></an>
+</r>

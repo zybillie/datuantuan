@@ -1,0 +1,55 @@
+<v class="h1r">
+    <v class="fo">
+        <v class="awl">
+            <v class="h1t">跟团号：</v>
+            <v class="h1u">{{item.participateNo}}</v>
+            <v class="c2f" wx:if="{{item.helpSellNickName}}">(<v class="e7_">{{item.helpSellNickName}}</v>的帮卖订单)</v>
+        </v>
+        <v class="awm">
+            <c0 status="{{item.aggregateStatus}}"></c0>
+        </v>
+    </v>
+    <e useNew bind:onImpr="handleImpr">
+        <v class="fjl">
+            <v class="fqc">
+                <j externalClass="g3" mode="aspectFill" src="{{item.avatar}}"></j>
+            </v>
+            <v class="fpf"> {{item.nickName}} </v>
+            <v catch:tap="n8" class="ef">
+                <v class="ek">{{item.activityTitle}}</v>
+                <v class="ev"></v>
+            </v>
+        </v>
+    </e>
+    <v class="alz">
+        <scroll-view enableFlex scrollX class="amb" wx:if="{{item.subOrderList&&item.subOrderList.length>1}}">
+            <v class="amd" wx:for="{{item.subOrderList}}" wx:for-item="order" wx:key="index">
+                <v class="alb">
+                    <j externalClass="fj" mode="aspectFill" src="{{order.thumbUrl}}"></j>
+                </v>
+                <v class="ai0">
+                    <text>{{order.goodsName}}</text>
+                    <text wx:if="{{order.goodsSpecification}}">({{order.goodsSpecification||''}})</text>
+                </v>
+            </v>
+            <v class="amc"></v>
+        </scroll-view>
+        <v class="ama" wx:else>
+            <v class="alb">
+                <j externalClass="fj" mode="aspectFill" src="{{item.subOrderList[0].thumbUrl}}"></j>
+            </v>
+            <v class="ai0">
+                <text>{{item.subOrderList[0].goodsName}}</text>
+                <text wx:if="{{item.subOrderList[0].goodsSpecification}}">({{item.subOrderList[0].goodsSpecification||''}})</text>
+            </v>
+        </v>
+        <v class="al1">
+            <v class="al2">￥{{item.payAmountStr}}</v>
+        </v>
+    </v>
+    <v class="f2x">
+        <v class="h14">
+            <v catch:tap="handleAfterSales" class="h15 btn">{{isExpress?'去发货':'去处理'}}</v>
+        </v>
+    </v>
+</v>

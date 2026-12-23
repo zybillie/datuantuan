@@ -1,0 +1,1 @@
+var t=require("../../../../../c");(0,t.p)({p:{poster:[0,""]},lifetimes:{attached(){this.downloadPoster=(0,t.t)(this.downloadPoster)}},m:{close(){this.t("close")},downloadPoster(){var{poster:s}=this.data;s&&(0,t.Q)(s)}}});

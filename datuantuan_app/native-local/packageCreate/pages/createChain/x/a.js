@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{title:[0,""],content:[0,""],confirmText:[0,"确认"]},m:{confirm(){this.t("confirm")},cancel(){this.t("close")}}});

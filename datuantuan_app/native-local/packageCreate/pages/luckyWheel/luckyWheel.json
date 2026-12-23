@@ -1,0 +1,13 @@
+{
+  "componentPlaceholder": {
+    "e1": "view",
+    "e2": "view",
+    "e3": "view"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "black",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 50,
+  "enablePullDownRefresh": false
+}

@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{captainData:[3,{}]},m:{confirm(){this.t("confirm")},close(){this.t("close")}}});

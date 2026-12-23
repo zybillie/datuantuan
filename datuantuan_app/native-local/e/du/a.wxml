@@ -1,0 +1,39 @@
+<v bindtap="closeDialog" class="ata {{shareCard.imageUrls.length>1?'asm':''}} {{$isAcgTheme?'gc':''}}">
+    <v class="atc">分享卡片预览</v>
+    <dd bindanimationfinish="animationfinish" bindchange="change" current="{{currentIndex}}" duration="300" externalStyle="width: 100%; height: {{swiperHeight}}px" nextMargin="{{previousmargin}}rpx" previousMargin="{{previousmargin}}rpx" scaleDepth="{{depth}}">
+        <de wx:for="{{shareCard.shareImages}}" wx:key="name">
+            <v class="atb">
+                <v class="atd" style="--ktt-i: {{index}}">
+                    <v class="h_" id="__img-list-wrap-{{index}}">
+                        <v class="h-">
+                            <a src="wx/7896" vClass="ia"></a>
+                            <v class="t">快团团</v>
+                        </v>
+                        <v class="ic">{{shareCard.title}}</v>
+                        <a bind:onError="lr" src="{{item.url}}" vClass="id"></a>
+                        <v class="ie"></v>
+                        <v class="if">
+                            <a src="wx/9c61" vClass="ia"></a>
+                            <v class="t">小程序</v>
+                        </v>
+                        <v class="ig" style="opacity: {{currentIndex===index?0:alphaDepth}}"></v>
+                        <button bind:tap="lt" class="ib" data-current-index="{{imageUrlsIndex}}" data-share-type="custom" data-type="{{type||'multiShareTemplate'}}" openType="share"></button>
+                        <block wx:if="{{showUseLabel}}">
+                            <a lazyLoad src="{{imgUtil.getCDNImgURL('wx/c842')}}" vClass="ate" wx:if="{{item.lastUse}}"></a>
+                            <a lazyLoad src="{{imgUtil.getCDNImgURL('wx/4bb9')}}" vClass="ate" wx:elif="{{item.recommandUse}}"></a>
+                        </block>
+                    </v>
+                </v>
+            </v>
+        </de>
+    </dd>
+    <v class="as6" wx:if="{{shareCard.imageUrls.length>1}}">
+        <v class="ly {{currentIndex===index?'lz':''}}" wx:for="{{shareCard.imageUrls}}" wx:key="*this"></v>
+    </v>
+    <v class="ati" wx:else></v>
+    <v catch:tap="afW" class="atj" wx:if="{{shareSaveImgSize}}">
+        <m exClsUnselectedIconClass="atk" select="{{saveImgSelect}}"></m>
+        <text>下载团购前{{shareSaveImgSize}}张图片到相册</text>
+    </v>
+    <button bind:tap="lt" class="b-" data-current-index="{{imageUrlsIndex}}" data-multi-share-position="bottomGreenBtn" data-share-type="custom" data-type="{{type||'multiShareTemplate'}}" openType="share" style="background:{{$isAcgTheme?'#7B4EFF':subjectColor}}"> 立即分享 </button>
+</v>

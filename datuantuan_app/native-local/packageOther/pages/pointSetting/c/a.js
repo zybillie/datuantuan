@@ -1,0 +1,1 @@
+var e=require("../../../../c"),i=require("../../../c");(0,e.p)({p:{prizeList:[4,[]]},d:{PRIZE_TYPE_DESC:i.b1,PRIZE_TYPE:i.b0},lifetimes:{attached(){},detached(){}},m:{}});

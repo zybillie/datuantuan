@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{loadError:[2,!1],loginFail:[2,!1],listData:[4,[]],isLoading:[2,!1],hasMore:[2,!1],newcomerStraInfo:[3,{}]},m:{vQ(){this.t("reload")},navToRecommendedLeader(e){var{log:o}=(e.currentTarget||{}).dataset||{};this.t("navToRecommendedLeader",{log:o})},goToNewcomerStrategy(){this.t("goToNewcomerStrategy")},goToCreate(){this.t("goToCreate")}}});

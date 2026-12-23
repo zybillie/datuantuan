@@ -1,0 +1,8 @@
+<c useDefaultBg bind:close="close" closeType="inner">
+    <v class="hj0">
+        <v class="cj">该类目需要资质</v>
+        <v class="eml">个人主体无法提供类目资质，后续开团可能受限；更换为个体工商户或企业需重新提交审核，预计等待7-15个工作日。</v>
+        <v bind:tap="close" class="lm">去选个体工商户/企业</v>
+        <v bind:tap="continuePersonalAuth" class="co4">仍以个人身份入驻</v>
+    </v>
+</c>

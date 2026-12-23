@@ -1,0 +1,83 @@
+<r style="display: contents">
+    <el usePlace title="需用户填写信息"></el>
+    <v class="edv">
+        <v class="ck- d24" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">
+            <v class="eb8 d26">
+                <v class="eb9"> 公开信息 <v class="dl">以下信息可自定义命名，该信息会公开展示在跟团记录中</v>
+                </v>
+            </v>
+            <v class="eb- ed1">
+                <v class="edy">
+                    <v class="custom-info-item" wx:for="{{signUpCustomInfoList}}" wx:key="index">
+                        <v bindtap="setDataBooleanChange" class="a-m" data-path="signUpCustomInfoList[{{index}}].isSelected">
+                            <v class="{{item.isSelected?'ecf':'ece'}}"></v>
+                            <v class="dd">
+                                <v class="ed3">
+                                    <v class="ic">{{item.name}}</v>
+                                    <v class="ecm" wx:if="{{item.isCustom}}">
+                                        <v catchtap="handleEditSignUpCustom" class="ed4" data-index="{{index}}">修改</v>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="ck- d24">
+            <v class="eb8 d26 edx">
+                <v class="eb9">
+                    <block wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">非公开信息</block>
+                    <block wx:else>可选信息</block>
+                </v>
+                <v bindtap="showCustomPanel" class="eb_" wx:if="{{!$isGroupAdmin}}">
+                    <v class="d5s"></v>
+                    <v>添加自定义项</v>
+                </v>
+            </v>
+            <v class="eb- ed1">
+                <v class="ed2" wx:if="{{customLoading}}"></v>
+                <v class="edy" wx:else>
+                    <v class="custom-info-item" wx:for="{{customInfoList}}" wx:key="index">
+                        <v bindtap="handleToggleCustom" class="a-m" data-index="{{index}}">
+                            <v class="{{item.isSelected?'ecf':'ece'}}"></v>
+                            <v class="dd">
+                                <v class="ed3">
+                                    <v class="ic">{{item.name}}</v>
+                                    <v class="ecm" wx:if="{{item.isCustom}}">
+                                        <v catchtap="handleMoveCustom" class="ed4 {{index===specialCustomLength?'b':''}}" data-index="{{index}}" data-up="{{1}}">上移</v>
+                                        <v class="ed5"></v>
+                                        <v catchtap="handleMoveCustom" class="ed4 {{index===customInfoList.length-1?'b':''}}" data-index="{{index}}" data-up="{{0}}">下移</v>
+                                        <block wx:if="{{!$isGroupAdmin}}">
+                                            <v class="ed5"></v>
+                                            <v catchtap="handleDeleteCustom" class="ed4" data-index="{{index}}">删除</v>
+                                            <v class="ed5"></v>
+                                            <v catchtap="handleEditCustom" class="ed4" data-index="{{index}}">修改</v>
+                                        </block>
+                                    </v>
+                                </v>
+                                <block wx:if="{{item.type===CUSTOM_TYPE.OPTION&&item.optionList}}">
+                                    <v class="ed6" wx:for="{{item.optionList}}" wx:for-item="optionName" wx:key="index">{{optionName}}</v>
+                                </block>
+                                <v class="ed6" wx:if="{{item.type===CUSTOM_TYPE.PICTURE}}">{{item.isHidden?'图片非公开，':''}}用户需上传1-3张图片</v>
+                            </v>
+                            <v class="d1k" wx:if="{{!item.isSelected&&item.required}}">(不选可能无法联系到跟团用户)</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="ed7" wx:if="{{!$isGroupAdmin}}">
+                    <v bindtap="showConfirmResetCustomDialog" class="ed8">重置</v>
+                </v>
+            </v>
+        </v>
+        <v class="ed9">请勿违法违规收集个人信息</v>
+        <v class="c8j">
+            <button bindtap="handleSubmitUserExtraInfo" class="lm">确定</button>
+        </v>
+    </v>
+    <m4 bind:close="setDataBooleanChange" bind:submit="handleModifySignUpCustom" canEditType="{{false}}" data-path="isShowSignUpAddCustomDialog" editingCustomIndex="{{editingSignUpCustomIndex}}" editingCustomItem="{{editingSignUpCustomItem}}" wx:if="{{isShowSignUpAddCustomDialog}}"></m4>
+    <m4 bind:close="hideAddCustomDialog" bind:submit="handleAddCustom" editingCustomIndex="{{editingCustomIndex}}" editingCustomItem="{{editingCustomItem}}" wx:if="{{isShowAddCustomDialog}}"></m4>
+    <m6 bind:close="hideAddCustomDialog" bind:submit="handleAddCustom" editingCustomIndex="{{editingCustomIndex}}" editingCustomItem="{{editingCustomItem}}" wx:if="{{isShowAddCustomOptionDialog}}"></m6>
+    <m7 bind:close="hideAddCustomDialog" bind:submit="handleAddCustom" editingCustomIndex="{{editingCustomIndex}}" editingCustomItem="{{editingCustomItem}}" wx:if="{{isShowAddCustomPictureDialog}}"></m7>
+    <m5 bind:close="hideConfirmResetCustomDialog" bind:confirm="handleResetCustom" wx:if="{{isShowConfirmResetCustomDialog}}"></m5>
+</r>

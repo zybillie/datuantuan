@@ -1,0 +1,22 @@
+<r style="display: contents">
+    <el usePlace title="注销账号需处理订单"></el>
+    <v class="lq">为了避免注销账号后团员投诉问题无法追溯，需要您处理完以下订单才可注销账号，订单处理完后列表次日更新。</v>
+    <v class="tt" wx:if="{{hasDataStatus===0}}">
+        <g externalClass="dd" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/9948.png.slim.png"></g>
+    </v>
+    <v bind:touchend="$onPageViewTouchEnd" wx:else>
+        <v class="tab-wrap" style="top: {{kttHeader.navBarHeight}}px" wx:if="{{hasDataStatus===1}}">
+            <v bind:tap="handleTapTab" class="tab-item {{currentTab.type===item.type?'lz':''}}" data-tab="{{item}}" wx:for="{{TAB_LIST}}" wx:key="type">
+                <v class="a97">{{item.content}}</v>
+            </v>
+        </v>
+        <s bind:loadMore="loadMoreOrderList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreText="{{list.length>0?'没有更多了':''}}" rootMargin="{{1000}}">
+            <b2 bind:updateListItem="updateListItem" bind:updateListItemWithData="updateListItemWithData" index="{{index}}" item="{{item}}" itemWrapClass="item-wrap" wx:for="{{list}}" wx:key="parentOrderSn"></b2>
+        </s>
+        <v class="fm9" wx:if="{{!list.length&&!isLoading}}">
+            <bw hintText="暂无相关订单~" type="order"></bw>
+        </v>
+    </v>
+    <t></t>
+    <an id="_wxModal"></an>
+</r>

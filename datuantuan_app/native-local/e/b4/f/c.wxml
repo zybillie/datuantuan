@@ -1,0 +1,13 @@
+<v class="acb ex-cls-external-class">
+    <v style="flex: {{topMarginRatio}};"></v>
+    <v class="bus">
+        <a mode="widthFix" src="{{url||iconUrlMap[type]}}" vClass="k1"></a>
+        <v class="m2" wx:if="{{hintText}}">{{hintText}}</v>
+        <block wx:elif="{{title}}">
+            <v class="t">{{title}}</v>
+            <v class="dd">{{content}}</v>
+        </block>
+        <slot></slot>
+    </v>
+    <v style="flex: {{bottomMarginRatio}};"></v>
+</v>

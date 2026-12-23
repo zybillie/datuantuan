@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{vipLevel:[1,0]},d:{},m:{close(){this.t("close")}}});

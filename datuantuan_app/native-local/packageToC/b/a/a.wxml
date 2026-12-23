@@ -1,0 +1,18 @@
+<v bindtap="changeSelect" class="gyb" data-selected="{{data.siteNo}}">
+    <m select="{{selectAddress[data.siteNo]}}"></m>
+    <v class="dd">
+        <a catchtap="previewMentionCover" data-url-index="{{0}}" data-url-list="{{data.imageList}}" mode="aspectFill" src="{{data.imageList[0]||'https://promotion.pddpic.com/promo/ktt/wx/e188.png.slim.png'}}" vClass="gyc"></a>
+        <v class="gio">
+            <v class="j2">{{data.siteName}}</v>
+            <v class="ah-" wx:if="{{!hideAddressDetail}}">{{data.provinceName}}{{data.cityName}}{{data.districtName}}{{data.shippingAddress}}</v>
+            <v class="euw" wx:if="{{data.receiveName||data.mobile}}">联系人: {{data.receiveName}} {{data.mobile}}</v>
+            <v class="frt">
+                <v class="a01">
+                    <v class="gyd" wx:if="{{showNearestTag}}">距离最近</v>
+                    <v class="ffz" wx:if="{{showLastTag}}">上次选择</v>
+                </v>
+                <v class="bo4" wx:if="{{data.distanceStr}}">{{data.distanceStr}}</v>
+            </v>
+        </v>
+    </v>
+</v>

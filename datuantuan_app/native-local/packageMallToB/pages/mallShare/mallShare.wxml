@@ -1,0 +1,38 @@
+<r style="display: contents">
+    <el usePlace title="店铺分享设置"></el>
+    <v class="a2d">
+        <v class="ff-">
+            <v class="t">店铺分享文案</v>
+            <v class="dd">
+                <textarea fixed bindblur="handleStandardBlur" bindinput="handleStandardBlur" class="ff9" data-maxlength="{{maxlength}}" data-path="shareText" placeholder="输入店铺简介，跟大家介绍一下你的店铺~~" placeholderStyle="color: #9C9C9C;font-size: 30rpx;" value="{{shareText}}"></textarea>
+                <v class="ff_">{{shareText.length}}/{{maxlength}}</v>
+            </v>
+        </v>
+        <v class="ff-">
+            <v class="t">
+                <text>店铺分享图片</text>
+                <v class="fga">仅支持上传1张或{{MAX_IMG_NUM}}张</v>
+            </v>
+            <v class="fs">
+                <ee bind:addImage="addThumbnail" bind:deleteGallery="deleteThumbnail" bind:onGalleryUrlChange="handleGalleryUrlChange" galleryUrl="{{imageList}}" grap="{{24}}" itemClass="dtf" itemHeight="{{212}}" itemWidth="{{212}}" length="{{MAX_IMG_NUM}}"></ee>
+            </v>
+        </v>
+        <t></t>
+        <v class="ha">
+            <v class="bh2">不足{{MAX_IMG_NUM}}张时，以第一张作为分享图</v>
+            <v class="c9h">
+                <v bindtap="handlePreview" class="fgb">保存并预览</v>
+                <v bindtap="handleConfirm" class="uo">保存</v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <c showClose="{{false}}" wx:if="{{showPreviewImg}}">
+        <v class="fgc">
+            <a mode="widthFix" src="wx/0b0f" vClass="fgd"></a>
+            <v class="dvg">{{shareText||'我发现了'+shopName+'有超好的商品，推荐给你~'}}</v>
+            <a mode="widthFix" resizeWidth="630" src="{{previewImgUrl}}" vClass="fge"></a>
+            <v bindtap="Pl" class="a37"></v>
+        </v>
+    </c>
+</r>

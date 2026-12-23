@@ -1,0 +1,10 @@
+<v class="kk" wx:if="{{showSuprisePacket||showFirstCoupon}}">
+    <v bind:tap="openSuperiseRedpacket" class="de {{redPacketInfo.hasValidCoupon?'awy':''}}" wx:if="{{showSuprisePacket}}">
+        <v class="d_g"> 惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}} </v>
+        <v class="eiy">{{redPacketInfo.canReceiveCoupon?'领取':'已领'}}</v>
+    </v>
+    <v bind:tap="openFirstRedpacket" class="de {{validFirstCoupon?'awy':''}}" wx:if="{{showFirstCoupon}}">
+        <v class="d_g hd7">新人立减{{mallCouponVO.couponAmountDesc||0}}元</v>
+        <v class="eiy">{{validFirstCoupon?'已领':'领取'}}</v>
+    </v>
+</v>

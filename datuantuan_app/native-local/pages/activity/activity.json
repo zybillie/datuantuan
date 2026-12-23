@@ -1,0 +1,30 @@
+{
+  "componentPlaceholder": {
+    "cs": "view",
+    "en": "view",
+    "ao": "view",
+    "dw": "view",
+    "dx": "view",
+    "ea": "view",
+    "ev": "view",
+    "e0": "view",
+    "e1": "view",
+    "e2": "view",
+    "e3": "view",
+    "e5": "view",
+    "e6": "view",
+    "d": "view",
+    "e9": "view",
+    "e_": "view",
+    "a1": "view",
+    "et": "view",
+    "fb": "view"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "black",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 50,
+  "enablePullDownRefresh": true,
+  "handleWebviewPreload": "manual"
+}

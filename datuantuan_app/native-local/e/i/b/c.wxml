@@ -1,0 +1,37 @@
+<template name="customDateItem">
+    <v bindtap="nN" class="bs8 {{activeKey===key?'lz':''}}" data-key="{{key}}">
+        <text class="bs9" wx:if="{{value}}">{{value}}</text>
+        <text class="v4" wx:else>{{placeholder}}</text>
+    </v>
+</template>
+<p slow bind:close="close" customIndex="{{customIndex}}" show="{{show}}" title="选择日期">
+    <v class="bs5" slot="body" wx:if="{{hasShowed}}">
+        <v class="bs6">
+            <v class="ww">
+                <v bindtap="selectDefaultTime" class="wx {{selectedDefaultDateItem&&item.type===selectedDefaultDateItem.type&&!isCustomTime?'lz':''}}" data-index="{{index}}" wx:for="{{defaultDateOptions}}" wx:key="index">{{item.title}}</v>
+            </v>
+            <v class="wy">
+                <v class="bs7">
+                    <v class="t">自定义</v>
+                    <v bindtap="nM" class="xt"></v>
+                </v>
+                <v class="ad3">
+                    <template is="customDateItem" data="{{placeholder:'开始日期',key:'startDate',value:startDate,activeKey:dataPicker.visible?dataPicker.activeKey:''}}"></template>
+                    <v class="w5">
+                        <v></v>
+                    </v>
+                    <template is="customDateItem" data="{{placeholder:'结束日期',key:'endDate',value:endDate,activeKey:dataPicker.visible?dataPicker.activeKey:''}}"></template>
+                </v>
+            </v>
+            <v class="bs_" wx:if="{{dataPicker.visible}}">
+                <v class="bs-">{{limitedTime?'日期跨度不能超过180天':''}}</v>
+                <cb bindchange="nO" initDateStr="{{dataPicker.initVal}}"></cb>
+            </v>
+            <v class="bta" wx:else></v>
+        </v>
+        <v class="btb">
+            <v bindtap="submitDate" class="lf">确定</v>
+        </v>
+        <t wx:if="{{!hasTabBar}}"></t>
+    </v>
+</p>

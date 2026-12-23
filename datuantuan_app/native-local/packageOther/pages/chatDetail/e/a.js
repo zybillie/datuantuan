@@ -1,0 +1,1 @@
+var e=require("../../../../c");require("../../../../n/bh/a"),(0,e.p)({p:{isSubscribed:[2,!1],messageItem:[3,{}]},d:{},m:{handleClick(){var r=(0,e.k)(this.data.messageItem,"message.info.data.richText.clickAction.params")||{},{webKey:s,search:a}=r;if(!s)return this.$error({msg:"kttInfoTextRiskTipCard no webKey"});(0,e.O)({url:s+"?"+a})}}});

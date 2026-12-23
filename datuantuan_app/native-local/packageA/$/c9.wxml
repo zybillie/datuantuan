@@ -1,0 +1,24 @@
+<v catchtap="handleNavToActivity" class="can-sell-act {{noMarginTop?'ac2':''}}">
+    <slot></slot>
+    <co item="{{item}}" showStarActivityTag="{{item.showStarActivityTag}}"></co>
+    <v class="ac3" wx:if="{{btnUtil.showBtns(item)}}">
+        <v class="ac4">
+            <v class="ac5" wx:if="{{item.helpSellCopyActivity&&item.helpSellCopyActivity.alreadyHelpSellCount}}">
+                <text>{{item.helpSellCopyActivity.alreadyHelpSellCount}}</text>位团长正在帮卖</v>
+        </v>
+        <v class="jr" wx:if="{{item.isCopyHelpSell}}">
+            <block wx:if="{{item.canCopyHelpSell}}">
+                <v catchtap="afj" class="ac6 rl" data-activity-no="{{item.activityNo}}" data-log="{{trackingData.editHelpSell}}" data-log-activity_no="{{item.activityNo}}" data-log-ktt_idx="{{index}}" data-log-request_id="{{item.requestId}}">
+                    <e bind:onImpr="onImpr" data-log="{{trackingData.editHelpSell}}" data-log-activity_no="{{item.activityNo}}" data-log-ktt_idx="{{index}}" data-log-request_id="{{item.requestId}}"> 编辑后帮卖 </e>
+                </v>
+                <v catchtap="afk" class="ac6 ac7" data-activity-no="{{item.activityNo}}" data-activity-src="{{activitySrc}}" data-log="{{trackingData.directHelpSell}}" data-log-activity_no="{{item.activityNo}}" data-log-ktt_idx="{{index}}" data-log-request_id="{{item.requestId}}" wx:if="{{item.canOneCreateHelpSell}}">
+                    <e bind:onImpr="onImpr" data-log="{{trackingData.directHelpSell}}" data-log-activity_no="{{item.activityNo}}" data-log-ktt_idx="{{index}}" data-log-request_id="{{item.requestId}}"> 一键帮卖 </e>
+                </v>
+            </block>
+            <v catch:tap="afi" class="ac6 ac8" wx:if="{{item.alreadyCopyHelpSell}}"> 前往我的帮卖团 </v>
+        </v>
+    </v>
+    <v class="ac_" wx:else></v>
+</v>
+<aa isHelpSell bind:close="hideAuthPhoneDialog" bind:success="bn" showAuthPhoneInfo="{{showAuthPhoneInfo}}" wx:if="{{showAuthPhoneDialog}}"></aa>
+<a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>

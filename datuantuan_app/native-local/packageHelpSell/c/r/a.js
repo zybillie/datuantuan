@@ -1,0 +1,1 @@
+var a=require("../../../c");(0,a.p)({p:{tabBarList:[4,[]],selectTabKey:[0,""],style:[0,""]},m:{changeTab(e){var{tab:t,index:b}=(0,a.g)(e);this.t("onChangeTab",{tab:t,index:b})}}});

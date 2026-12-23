@@ -1,0 +1,10 @@
+<c useDefaultBg bind:close="close" showClose="{{false}}">
+    <v class="hno">
+        <v class="d5t">
+            <v class="d5u" wx:if="{{vipLevel!==0}}">你最新的会员等级为：VIP{{vipLevel}}</v>
+            <v class="hnp" wx:if="{{vipLevel===0}}">团长近期优化了会员规则，完成任务成为团长会员，可享受更多折扣</v>
+            <v class="hnp" wx:else>团长近期优化了会员规则，完成任务提升等级享受更多折扣</v>
+        </v>
+        <v bind:tap="close" class="bh3">知道了</v>
+    </v>
+</c>

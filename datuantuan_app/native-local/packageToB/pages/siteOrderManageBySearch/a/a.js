@@ -1,0 +1,1 @@
+Component({properties:{manageParentOrderList:{type:Array,value:[]},showActivity:{type:Boolean,value:!0},hasGroupOrder:{type:Boolean,value:!1}},methods:{handleClose(){this.triggerEvent("onClose")},handleConfirm(){this.triggerEvent("onConfirm")},move(){}}});

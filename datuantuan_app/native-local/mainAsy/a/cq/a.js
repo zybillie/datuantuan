@@ -1,0 +1,1 @@
+var s=require("../../../c");(0,s.p)({p:{show:[2,!1],pullNewDataDialog:[3,{}]},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{close(){this.t("close")},vD(){this.t("close"),(0,s.O)({url:s.L.redPacket,params:{obtain:!0,from_pull_new_success:1}})}}});

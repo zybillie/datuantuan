@@ -1,0 +1,6 @@
+<v class="hcw">
+    <v class="hcz"></v>
+    <v class="t">兑换成功</v>
+    <v class="dd">转发到群聊，通知团长你已兑换，尽快发货</v>
+    <button bind:tap="gotoShare" class="b-" openType="share">分享到群聊</button>
+</v>

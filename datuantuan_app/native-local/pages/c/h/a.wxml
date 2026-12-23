@@ -1,0 +1,38 @@
+<v class="hau {{activityTopBgUrl?isDefaultBg?'hbt':'hbu':''}}">
+    <v class="ehq">
+        <v class="ehr">
+            <g bindtap="j2" externalClass="h" resizeWidth="120" src="{{organizer.avatar}}"></g>
+            <v class="ehv">{{organizer.userName}}</v>
+        </v>
+        <v class="ehx">
+            <v class="bj9" wx:if="{{!isB}}">
+                <bp needPendingAfterFollow bind:onSubscribeChange="handleSubscribeChange" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0" userNo="{{organizer.userNo}}">
+                    <v class="eh0 {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'oc':''}}">
+                        <g externalClass="td" src="{{imgUtil.getCDNImgURL('wx/e541')}}" wx:if="{{!( hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></g>
+                        <v>
+                            <e useNew bind:onImpr="CN">{{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}}</e>
+                        </v>
+                    </v>
+                </bp>
+                <i8 bind:onSubscribeChange="handleSubscribeChange" bind:updateSubscribeRedpacketInfo="updateSubscribeRedpacketInfo" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" position="top" storageKey="{{followToastActivityKey}}" subscribeChange="{{subscribeChange}}" userNo="{{organizer.userNo}}" wx:if="{{organizer.userNo&&pageLoadFinish}}"></i8>
+            </v>
+            <v bind:tap="goToChat" class="c6t" wx:if="{{!noChat}}">
+                <g externalClass="td" src="{{imgUtil.getCDNImgURL('wx/4148')}}"></g>
+                <v class="nl" wx:if="{{chatRedPointValue}}"></v>
+            </v>
+        </v>
+    </v>
+    <v class="hay">
+        <v class="haz">
+            <g externalClass="a6g" src="{{imgUtil.getCDNImgURL('wx/9b99')}}"></g> 官方保障 </v>
+        <v class="g2r">
+            <v class="ack"> 高额佣金 </v>
+            <v class="_w"></v>
+            <v class="ack"> 品牌货源 </v>
+            <v class="_w"></v>
+            <v class="ack"> 假一罚三 </v>
+            <v class="_w"></v>
+            <v class="ack"> 极速售后 </v>
+        </v>
+    </v>
+</v>

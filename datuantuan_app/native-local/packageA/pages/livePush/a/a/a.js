@@ -1,0 +1,1 @@
+var t=require("../../../../../c");(0,t.p)({p:{show:[2,!1]},d:{options:[{text:"编辑",operation:"edite"},{text:"替换",operation:"replace"},{text:"停用",operation:"stop"}]},m:{nh(e){var{item:i,index:o}=(0,t.g)(e);this.t("chooseLivingStatus",{item:i,index:o})},cancel(){this.t("chooseLivingStatus",{item:{operation:"close"}})}}});

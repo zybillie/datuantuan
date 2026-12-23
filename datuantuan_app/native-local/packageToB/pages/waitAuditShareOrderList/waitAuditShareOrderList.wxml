@@ -1,0 +1,61 @@
+<r style="display: contents">
+    <el usePlace title="晒单审核"></el>
+    <v class="audit-list">
+        <v class="gx2">
+            <v bindtap="showActivitySelectPanel" class="gx3">
+                <v class="gx4">
+                    <text wx:if="{{selectedActivity.displayType===DISPLAY_TYPE.mall}}">(店铺)</text>{{selectedActivity.activityTitle}}</v>
+                <v class="gx6"></v>
+            </v>
+            <v bindtap="showDateSelectPanel" class="gx3">
+                <v class="gx4 {{selectedDate.isCustomDate&&selectedDate.startDateStr!==selectedDate.endDateStr?'gx5':''}}">
+                    <v wx:if="{{!selectedDate.isCustomDate}}">{{selectedDate.displayLabel}}</v>
+                    <block wx:else>
+                        <v>{{selectedDate.startDateStr}}</v>
+                        <v wx:if="{{selectedDate.startDateStr!==selectedDate.endDateStr}}">~{{selectedDate.endDateStr}}</v>
+                    </block>
+                </v>
+                <v class="gx6"></v>
+            </v>
+        </v>
+        <v bindtap="handleClickSearchInput">
+            <eg bindonSearch="handleSearchComments" exClsSearchAreaClass="epl" exClsSearchClass="bys" placeholder="搜索跟团号/手机号/姓名" placeholderStyle="color: #9C9C9C"></eg>
+        </v>
+        <v class="gx7" style="top: {{kttHeader.navBarHeight}}px;">
+            <v bindtap="handleSwitchFilter" class="gx8 {{item.active?'lz':''}}" data-type="{{item.type}}" wx:for="{{filterConfigs}}" wx:key="index">
+                <text>{{item.label}}</text>
+                <text class="gx9" wx:if="{{commentsNum[item.type]}}">({{commentsNum[item.type]}})</text>
+            </v>
+        </v>
+        <s bindloadMore="loadCommentsList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" rootMargin="100" wx:if="{{commentsList.length}}">
+            <ip canForwardDetail bind:onSelect="handleSelect" bindoperation="handleDealOrderComments" data-idx="{{index}}" isSelected="{{selectOrderMap[item.commentsInfo.commentsId]}}" item="{{item}}" showCheckbox="{{activeTab!==FILTER_TYPE.ALL}}" wx:for="{{commentsList}}" wx:key="index"></ip>
+        </s>
+        <block wx:if="{{commentsList.length&&activeTab!==FILTER_TYPE.ALL}}">
+            <t deltaHeight="138"></t>
+            <v class="aya">
+                <v class="jr">
+                    <v catch:tap="handleSelectAll" class="gx_">
+                        <m select="{{isSelectAll}}"></m>
+                        <text>选前20个</text>
+                    </v>
+                    <block wx:if="{{activeTab===FILTER_TYPE.WILL_AUDIT}}">
+                        <v catch:tap="batchHandleReject" class="btn gx-">不采纳</v>
+                        <v catch:tap="batchHandleAccept" class="btn">采纳</v>
+                    </block>
+                    <v catch:tap="batchHandleDelete" class="btn b34" wx:else>删除<text wx:if="{{selectOrderNum}}">({{selectOrderNum}})</text>
+                    </v>
+                </v>
+                <t></t>
+            </v>
+        </block>
+    </v>
+    <v class="tt" wx:if="{{firstLoaded&&!commentsList.length}}">
+        <bw hintText="暂无晒单" type="order"></bw>
+    </v>
+    <bx bindchangeActivity="handleChangeActivity" bindclose="hideActivitySelectPanel" selectActivity="{{selectedActivity}}" show="{{activitySelectPanelVisible}}"></bx>
+    <rd bindconfirm="handleChangeDate" bindhide="hideDateSelectPanel" show="{{dateSelectPanelVisible}}"></rd>
+    <an id="_wxModal"></an>
+    <include src="../../$/dx.wxml"></include>
+    <include src="../../$/dz.wxml"></include>
+    <iw bindclose="closeAcceptSuccessDialog" shareInfo="{{acceptSuccessShareInfo}}" useAward="{{hasPrize&&couponSelected}}" wx:if="{{acceptSuccessDialog.visible}}"></iw>
+</r>

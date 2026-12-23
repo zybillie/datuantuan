@@ -1,0 +1,153 @@
+<p bind:close="hide" data-close-type="bg" maskBgColor="rgba(0,0,0,0.7)" show="{{show}}">
+    <v class="{{$isAcgTheme?'gc':''}}" slot="body" wx:if="{{supportPreview}}">
+        <df bind:closeShareImage="hide" bind:currentIndex="rT" bind:onTapShare="rQ" shareCard="{{shareParams.multiShareParams.shareCard||shareParams}}" shareSaveImgSize="{{shareSaveImgSize}}" show="{{show}}" showUseLabel="{{showUseLabel}}" subjectColor="{{subjectColor}}" type="{{type}}" wx:if="{{currentPanelItem===PanelItem.shareCard&&show}}"></df>
+        <slot name="out-panel"></slot>
+        <dk bind:close="hide" bind:confirm="r1" copyLinkItems="{{copyLinkList}}" wx:if="{{showCopyLinkPanel&&currentPanelItem===PanelItem.shortLink}}"></dk>
+        <di bind:close="hide" collectionActivityNo="{{collectionActivityNo}}" organizer="{{organizer}}" supplyInfo="{{supplyInfo}}" track="7446289" wx:if="{{!relatedMmpMoments&&currentPanelItem===PanelItem.material}}"></di>
+        <dh activityNo="{{collectionActivityNo||shareInfo.activityNo||shareParams.collectionActivityNo}}" bind:copyPasswordFinish="copyPasswordFinish" goodsId="{{shareParams.goodsId||shareInfo.goodsId}}" hasHelpSellBtn="{{hasHelpSellBtn}}" shareParams="{{shareParams}}" sharedUserNo="{{sharedUserNo||shareInfo.sharedUserNo||shareParams.sharedUserNo}}" wx:if="{{wordPassword&&currentPanelItem===PanelItem.wordPassword}}"></dh>
+        <v class="ats">
+            <v class="aub"></v>
+            <a bindlongpress="saveImage" mode="widthFix" src="{{imageUrl}}" vClass="att" wx:if="{{show&&showPreviewImg&&imageUrl}}"></a>
+            <slot name="top"></slot>
+            <scroll-view scrollX class="atm">
+                <v class="atu share-items-class" style="width: {{itemNum*136+40}}rpx">
+                    <v class="atx" wx:if="{{showShareCard}}">
+                        <button bindtap="{{customMessageShare||PanelItem.shareCard!==currentPanelItem?'rP':'onTapShare'}}" class="aty at2 {{currentPanelItem===PanelItem.shareCard?'atq':''}}" data-current-index="{{currentIndex}}" data-info="{{dataShareInfo}}" data-scene="{{shareParams.shareScene}}" data-share-position="{{sharePosition||'sharepanel'}}" data-share-type="custom" data-share-way="card" data-type="{{type}}" openType="{{customMessageShare||PanelItem.shareCard!==currentPanelItem?'':'share'}}">
+                            <a vClass="at3"></a>
+                        </button>
+                        <v class="d4 {{PanelItem.shareCard===currentPanelItem?'at0':''}}">分享到微信</v>
+                    </v>
+                    <v bindtap="createPoster" class="atx" wx:if="{{!noTimeline}}">
+                        <v class="aty {{currentPanelItem===PanelItem.sharePoster?'atq':''}}">
+                            <v class="at4"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.sharePoster===currentPanelItem?'at0':''}}">
+                            <e useNew log="{{TRACKING.posterSharePageElSn}}">分享海报</e>
+                        </v>
+                    </v>
+                    <v bindtap="rR" class="atx" wx:if="{{acgPosterShare}}">
+                        <v class="aty {{currentPanelItem===PanelItem.acgPosterShare?'atq':''}}">
+                            <v class="at5"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.acgPosterShare===currentPanelItem?'at0':''}}">
+                            <e useNew log="{{TRACKING.posterSharePageElSn}}">余量图</e>
+                        </v>
+                    </v>
+                    <v bindtap="r6" class="atx" wx:if="{{showAddFansPoster}}">
+                        <v class="aty {{currentPanelItem===PanelItem.fansPoster?'atq':''}}">
+                            <v class="at6"></v>
+                            <v class="atz">新</v>
+                        </v>
+                        <v class="d4 {{currentPanelItem===PanelItem.fansPoster?'at0':''}}">
+                            <e useNew log="{{TRACKING.addFansPosterEle}}">加粉海报</e>
+                        </v>
+                    </v>
+                    <v bindtap="rW" class="atx" wx:if="{{canShowShortLink&&showShortLink}}">
+                        <v class="aty {{currentPanelItem===PanelItem.shortLink?'atq':''}}">
+                            <v class="atn"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.shortLink===currentPanelItem?'at0':''}}">
+                            <e useNew log="{{TRACKING.shortLinkPageElSn}}">复制链接</e>
+                        </v>
+                    </v>
+                    <v bind:tap="r3" class="atx" wx:if="{{wordPassword}}">
+                        <v class="aty {{currentPanelItem===PanelItem.wordPassword?'atq':''}}">
+                            <v class="ato"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.wordPassword===currentPanelItem?'at0':''}}">
+                            <e useNew log="{{TRACKING.activityMaterialElsn}}">分享口令</e>
+                        </v>
+                        <v class="at1 {{!relateInfo.showEntry&&!showActivityMaterial&&canShowShortLink?'left':''}}" wx:if="{{!sharePanelGroupPasswordTip}}"></v>
+                    </v>
+                    <v bindtap="forwardRelateWechatPage" class="atx" wx:if="{{relateInfo.showEntry}}">
+                        <v class="aty {{currentPanelItem===PanelItem.officialAccount?'atq':''}}">
+                            <v class="at7"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.officialAccount===currentPanelItem?'at0':''}}">
+                            <e useNew log="{{TRACKING.insertPublicAcountPageElSn}}">插入公众号</e>
+                        </v>
+                    </v>
+                    <v bind:tap="r4" class="atx" wx:if="{{showActivityMaterial}}">
+                        <v class="aty {{currentPanelItem===PanelItem.material?'atq':''}}">
+                            <v class="atp"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.material===currentPanelItem?'at0':''}}">
+                            <e useNew log="{{TRACKING.activityMaterialElsn}}">本团素材</e>
+                        </v>
+                    </v>
+                </v>
+            </scroll-view>
+            <slot></slot>
+            <v class="s-" wx:if="{{!hasTabBar}}"></v>
+        </v>
+    </v>
+    <v class="{{$isAcgTheme?'gc':''}}" slot="body" wx:else>
+        <df bind:closeShareImage="hide" bind:currentIndex="rT" bind:onTapShare="rQ" shareCard="{{shareParams.multiShareParams.shareCard}}" shareSaveImgSize="{{shareSaveImgSize}}" show="{{show}}" wx:if="{{shareParams.multiShareParams.shareCard}}"></df>
+        <dk bind:close="hide" bind:confirm="r1" copyLinkItems="{{copyLinkList}}" wx:if="{{showCopyLinkPanel&&currentPanelItem===PanelItem.shortLink}}"></dk>
+        <dh activityNo="{{collectionActivityNo||shareInfo.activityNo||shareParams.collectionActivityNo}}" bind:copyPasswordFinish="copyPasswordFinish" goodsId="{{shareParams.goodsId||shareInfo.goodsId}}" hasHelpSellBtn="{{hasHelpSellBtn}}" shareParams="{{shareParams}}" sharedUserNo="{{sharedUserNo||shareInfo.sharedUserNo||shareParams.sharedUserNo}}" wx:if="{{wordPassword&&currentPanelItem===PanelItem.wordPassword}}"></dh>
+        <slot name="out-panel"></slot>
+        <v class="atl">
+            <a bindlongpress="saveImage" mode="widthFix" src="{{imageUrl}}" vClass="att" wx:if="{{show&&showPreviewImg&&imageUrl}}"></a>
+            <slot name="top"></slot>
+            <scroll-view scrollX class="atm">
+                <v class="atu share-items-class" style="width: {{itemNum*136+40}}rpx">
+                    <v class="atx" wx:if="{{showShareCard}}">
+                        <button bindtap="{{customMessageShare?'rP':'onTapShare'}}" class="aty at2" data-current-index="{{currentIndex}}" data-info="{{dataShareInfo}}" data-scene="{{shareParams.shareScene}}" data-share-position="{{sharePosition||'sharepanel'}}" data-share-type="custom" data-share-way="card" data-type="{{type}}" openType="{{customMessageShare?'':'share'}}">
+                            <a vClass="at3"></a>
+                        </button>
+                        <v class="d4">分享到微信</v>
+                    </v>
+                    <v bindtap="createPoster" class="atx" wx:if="{{!noTimeline}}">
+                        <v class="aty">
+                            <v class="at4"></v>
+                        </v>
+                        <v class="d4">
+                            <e log="{{TRACKING.posterSharePageElSn}}">分享海报</e>
+                        </v>
+                    </v>
+                    <v bindtap="rR" class="atx" wx:if="{{acgPosterShare}}">
+                        <v class="aty {{currentPanelItem===PanelItem.acgPosterShare?'atq':''}}">
+                            <v class="at5"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.acgPosterShare===currentPanelItem?'at0':''}}">
+                            <e useNew log="{{TRACKING.posterSharePageElSn}}">余量图</e>
+                        </v>
+                    </v>
+                    <v bindtap="rW" class="atx" wx:if="{{canShowShortLink&&showShortLink}}">
+                        <v class="aty {{currentPanelItem===PanelItem.shortLink?'atq':''}}">
+                            <v class="atn"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.shortLink===currentPanelItem?'at0':''}}">
+                            <e log="{{TRACKING.shortLinkPageElSn}}">复制链接</e>
+                        </v>
+                    </v>
+                    <v bind:tap="r3" class="atx" wx:if="{{wordPassword}}">
+                        <v class="aty {{currentPanelItem===PanelItem.wordPassword?'atq':''}}">
+                            <v class="ato"></v>
+                        </v>
+                        <v class="d4 {{PanelItem.wordPassword===currentPanelItem?'at0':''}}">
+                            <e useNew log="{{TRACKING.activityMaterialElsn}}">分享口令</e>
+                        </v>
+                        <v class="at1 {{!relateInfo.showEntry&&canShowShortLink?'left':''}}" wx:if="{{!sharePanelGroupPasswordTip}}"></v>
+                    </v>
+                    <v bindtap="forwardRelateWechatPage" class="atx" wx:if="{{relateInfo.showEntry}}">
+                        <v class="aty">
+                            <v class="at7"></v>
+                        </v>
+                        <v class="d4">
+                            <e log="{{TRACKING.insertPublicAcountPageElSn}}">插入公众号</e>
+                        </v>
+                    </v>
+                </v>
+            </scroll-view>
+            <slot></slot>
+            <v class="p5"></v>
+            <v bindtap="hide" class="u6" data-close-type="btn">取消</v>
+            <v class="s-" wx:if="{{!hasTabBar}}"></v>
+        </v>
+    </v>
+</p>
+<dg bind:generatePoster="generatePoster" bind:generatePosterFail="generatePosterFail" imageData="{{imageData}}" show="{{showCanvas}}" trackShareType="sharePanel" wx:if="{{showCanvas}}"></dg>
+<h alwaysFmtMomentsInfo="{{alwaysFmtMomentsInfo}}" bind:closeShareImage="closeShareImage" bind:save="saveImage" dataShareInfo="{{dataShareInfo}}" id="share-image" momentsForWxVolist="{{shareParams.multiShareParams.sharePoster.momentsForWxVolist.length&&showMmpMoments?shareParams.multiShareParams.sharePoster.momentsForWxVolist:momentsForWxVolist}}" multiShareImages="{{shareParams.multiShareParams.sharePoster.imageUrls||shareParams}}" newVersion="{{newVersion}}" posterTitleText="{{posterTitleText}}" shareImage="{{shareImage}}" shareParams="{{shareParams}}" shareRouterPosition="{{sharePosition}}" show="{{showShareImage&&( !(supportPreview&&PanelItem.sharePoster!==currentPanelItem)||!(supportPreview&&PanelItem.acgPosterShare!==currentPanelItem) )}}" subjectColor="{{subjectColor}}" supportPreview="{{supportPreview}}" type="{{type}}" useWxShareImageMenu="{{useWxShareImageMenu}}" wx:if="{{!resetShareImage||show}}"></h>
+<dj bind:close="r5" wx:if="{{showPwdCopyGuide}}"></dj>
+<dl bind:close="r7" shareParams="{{shareParams}}" type="{{type}}" wx:if="{{currentPanelItem===PanelItem.fansPoster}}"></dl>

@@ -1,0 +1,174 @@
+<template name="goodsImg">
+    <v class="sk">
+        <j>
+            <g externalClass="o8" mode="aspectFill" src="{{subOrder.thumbUrl||DEFAULT_GOODS_IMG}}"></g>
+        </j>
+        <v class="ft8" wx:if="{{subOrder.cancelStatus}}"></v>
+    </v>
+</template>
+<template name="chatBtn">
+    <v catch:tap="callCaptain" class="e5" wx:if="{{showCall}}">
+        <v class="ak- {{rightSide?'h8t':''}}" wx:if="{{showCallHint}}"> 点击可联系团长 <v catch:tap="closeCallHint" class="ala"></v>
+        </v>
+    </v>
+</template>
+<template name="gift-order">
+    <v class="fub">
+        <v class="fud {{giftOrder.crudeStatus===GIFT_ORDER_STATUS.FAIL?'fuc':''}}" wx:if="{{giftOrder.thumbUrl}}">
+            <j>
+                <g externalClass="fue" mode="aspectFill" src="{{giftOrder.thumbUrl}}"></g>
+            </j>
+        </v>
+        <v class="fuf {{giftOrder.crudeStatus===GIFT_ORDER_STATUS.FAIL?'fuc':''}}">
+            <v class="fug">
+                <text class="fuh">赠品</text> {{giftOrder.goodsName}} </v>
+            <v class="fui"> 共{{giftOrder.goodsNumber}}件 </v>
+        </v>
+        <v class="fuj">
+            <text wx:if="{{giftOrder.crudeStatus===GIFT_ORDER_STATUS.FAIL}}">赠品发放失败</text>
+        </v>
+    </v>
+</template>
+<v class="cjf aiy">
+    <v class="h1s" wx:if="{{orderInfo.displayType===DISPLAY_TYPE.localLifeServer}}">
+        <block wx:if="{{orderInfo.activityNo}}">
+            <v catchtap="q4" class="left">
+                <j externalClass="h" src="{{orderInfo.ownerAvatar}}"></j>
+                <v class="ahj">
+                    <v class="g4">{{orderInfo.ownerNickName}}</v>
+                </v>
+            </v>
+            <v class="right">
+                <template is="chatBtn" data="{{showCall:showCall,showCallHint:showCallHint,rightSide:true}}"></template>
+            </v>
+        </block>
+    </v>
+    <v class="h8u" wx:else>
+        <v class="ft3">
+            <v catchtap="q4" class="left" wx:if="{{orderInfo.activityNo}}">
+                <g externalClass="tj" src="{{orderInfo.ownerAvatar}}"></g>
+                <text class="aki">{{orderInfo.ownerNickName}}</text>
+                <template is="chatBtn" data="{{showCall:showCall,showCallHint:showCallHint}}"></template>
+            </v>
+            <v bind:tap="goToActivity" class="right" wx:if="{{orderInfo.activityNo&&orderInfo.displayType!==DISPLAY_TYPE.wheel}}">
+                <v class="cln" wx:if="{{orderInfo.displayType===DISPLAY_TYPE.mall}}">{{orderInfo.ownerNickName}}的小店</v>
+                <v class="cln" wx:else>{{orderInfo.activityTitle}}</v>
+                <v class="ft5"></v>
+            </v>
+        </v>
+        <v bindtap="handleFansCard" class="h8v" wx:if="{{hasFansCard}}">
+            <g externalClass="h8w" src="https://promotion.pddpic.com/promo/ktt/wx/bc47.png.slim.png"></g>
+            <v class="cck">扫码添加团长</v>
+            <v class="ft5"></v>
+        </v>
+    </v>
+    <v catch:tap="goToActivity" class="ft6">
+        <v class="ft7" wx:for="{{orderInfo.subOrderList}}" wx:for-item="subOrder" wx:key="subOrderSn">
+            <v class="al-" wx:if="{{orderInfo.displayType===DISPLAY_TYPE.localLifeServer}}">
+                <template is="goodsImg" data="{{subOrder:subOrder}}"></template>
+                <v class="anh {{subOrder.cancelStatus?'ant':''}}">
+                    <v class="bnk">
+                        <v class="ayt" wx:if="{{orderInfo.subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">兑换券</v>
+                        <text class="d0">{{subOrder.goodsName}}</text>
+                    </v>
+                    <v class="ep">
+                        <text>￥</text>{{subOrder.goodsAmountStr}}</v>
+                </v>
+            </v>
+            <block wx:else>
+                <v class="abe">
+                    <template is="goodsImg" data="{{subOrder:subOrder}}"></template>
+                    <v class="anh {{subOrder.cancelStatus?'ant':''}}">
+                        <v class="bnk">
+                            <v class="bnl" wx:if="{{subOrder.hasTierPrice}}"></v>
+                            <v class="ayt" wx:if="{{orderInfo.subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">兑换券</v>
+                            <text class="d0">{{subOrder.goodsName}}</text>
+                        </v>
+                        <v class="bsr" wx:if="{{subOrder.goodsSpecification.length}}">{{subOrder.goodsSpecification||''}}</v>
+                        <v class="bn5"> 共{{subOrder.goodsNumber}}件 <v class="ft-" wx:if="{{orderUtils.getGoodsNumberDetail(subOrder,orderInfo.aggregateStatus===ORDER_STATUS.CANCEL,SHIPPING_STATUS)}}"> {{orderUtils.getGoodsNumberDetail(subOrder,orderInfo.aggregateStatus===ORDER_STATUS.CANCEL,SHIPPING_STATUS)}} </v>
+                        </v>
+                        <v class="ep">
+                            <text>￥</text>{{subOrder.goodsAmountStr}}</v>
+                    </v>
+                </v>
+                <v class="fua" wx:if="{{giftOrderMap[subOrder.subOrderSn]}}">
+                    <template is="gift-order" data="{{ giftOrder:giftOrderMap[subOrder.subOrderSn] }}"></template>
+                </v>
+            </block>
+        </v>
+    </v>
+    <v class="fuk {{orderInfo.aggregateStatus===ORDER_STATUS.CANCEL&&'ant'}}">
+        <v class="bz6" wx:if="{{orderInfo.subActivityType!==SUB_ACTIVITY_TYPE.ACG_GOODS}}">
+            <v class="dl">商品金额</v>
+            <text class="g5">￥{{orderInfo.goodsAmountStr}}</text>
+        </v>
+        <v class="bz6 an0" wx:if="{{orderInfo.subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS&&acgCancelAmount}}">
+            <v class="dl">已取消商品金额</v>
+            <text class="g5">-{{totalCancelNumber}}件，￥{{acgCancelAmount}}</text>
+        </v>
+        <v class="bz6 f14" wx:if="{{shippingAmountStr>0}}">
+            <v class="dl">运费</v>
+            <text class="g5">￥{{shippingAmountStr}}</text>
+        </v>
+        <v class="bz6 f14" wx:if="{{serviceAmountStr>0}}">
+            <v class="dl">运费</v>
+            <text class="g5">￥{{serviceAmountStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{merchantFirstOrderDiscountStr>0}}">
+            <v class="dl">
+                <v class="any an3"></v> 新人立减 </v>
+            <text class="g5">-￥{{merchantFirstOrderDiscountStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{merchantAssistOrderDiscountStr>0}}">
+            <v class="dl">
+                <v class="any an3"></v> 助力优惠 </v>
+            <text class="g5">-￥{{merchantAssistOrderDiscountStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{merchantNoThresholdCouponStr>0}}">
+            <v class="dl">
+                <v class="anz an3"></v> 无门槛券 </v>
+            <text class="g5">-￥{{merchantNoThresholdCouponStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{merchantGoodsCouponStr>0}}">
+            <v class="dl">
+                <v class="anz an3"></v> 无门槛券 </v>
+            <text class="g5">-￥{{merchantGoodsCouponStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{merchantFullReductionCouponStr>0}}">
+            <v class="dl">
+                <v class="anz an3"></v> 满减券 </v>
+            <text class="g5">-￥{{merchantFullReductionCouponStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{merchantFullReductionDiscountStr>0}}">
+            <v class="dl">
+                <v class="anu an3"></v> 满减优惠 </v>
+            <text class="g5">-￥{{merchantFullReductionDiscountStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{merchantMultiDiscountStr>0}}">
+            <v class="dl">
+                <v class="anv an3"></v> 多件多折 </v>
+            <text class="g5">-￥{{merchantMultiDiscountStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{merchantMemberDiscountStr>0}}">
+            <v class="dl">
+                <v class="anw an3"></v> 会员折扣 </v>
+            <text class="g5">-￥{{merchantMemberDiscountStr}}</text>
+        </v>
+        <v class="bz6 an2" wx:if="{{platformDiscountAmountStr>0}}">
+            <v class="dl">
+                <v class="anx an3"></v> 红包优惠 </v>
+            <text class="g5">-￥{{platformDiscountAmountStr}}</text>
+        </v>
+    </v>
+    <v class="dlw {{orderInfo.aggregateStatus===ORDER_STATUS.CANCEL&&'ant'}}">
+        <text class="vz">共{{orderInfo.subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS?orderInfo.validGoodsQuantity:orderInfo.goodsNumber}}件</text>
+        <text class="h8x" wx:if="{{orderInfo.discountAmount}}">，总优惠<text class="h8y">￥{{discountAmountStr}}</text>
+        </text>
+        <text class="j2">
+            <block wx:if="{{orderInfo.subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}">应付:</block>
+            <block wx:else>实际支付:</block>
+        </text>
+        <text class="al2">
+            <text class="ful">￥</text>{{orderInfo.orderAmountStr}}</text>
+    </v>
+</v>

@@ -1,0 +1,19 @@
+<r style="display: contents">
+    <v class="flc">
+        <el usePlace title="编辑分组"></el>
+        <v class="fld">
+            <v class="fle"> 已有分组 </v>
+            <v bind:tap="showEditGroupAction" class="a1a">
+                <a src="wx/f2cb.png" vClass="co1"></a>
+                <v class="ezx"> 添加分组 </v>
+            </v>
+        </v>
+        <v class="flf" wx:if="{{item.groupId}}" wx:for="{{quickReplyGroupVolist}}" wx:key="*this">
+            <v class="flg"> {{item.groupName}} </v>
+            <v bind:tap="showEditGroupAction" class="flh" data-item="{{item}}"> 编辑 </v>
+            <v bind:tap="deleteGroup" class="flh" data-item="{{item}}"> 删除 </v>
+        </v>
+        <t></t>
+    </v>
+    <j_ bind:close="closeEditGroupAction" bind:refreshGroup="refreshGroup" bind:tap="closeEditGroupAction" isModify="{{isModify}}" selectedGroup="{{selectedGroup}}" wx:if="{{editGroupShow}}"></j_>
+</r>

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.g=void 0,exports.g={url:"/api/ktt_gameplay/order/group/check/join",$e:!0,$c:!0};

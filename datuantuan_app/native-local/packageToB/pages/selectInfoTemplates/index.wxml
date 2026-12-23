@@ -1,0 +1,83 @@
+<r style="display: contents">
+    <el usePlace title="选择消息模板"></el>
+    <v class="gu5">
+        <v class="gu6" wx:if="{{receiveInformTemplate&&receiveInformTemplate.customTemplateId}}">
+            <v bindtap="handleSelect" data-template-id="{{receiveInformTemplate.customTemplateId}}" data-type="receive">
+                <v class="l_">
+                    <v class="gu {{receiveInformTemplate.customTemplateId===selectedTemplateId?'lz':''}}"></v>
+                    <v class="t">{{receiveInformTemplate.title}}</v>
+                </v>
+            </v>
+            <v class="dl" wx:if="{{receiveInformTemplate.example}}">{{receiveInformTemplate.example}}</v>
+        </v>
+        <v class="gu6">
+            <v bindtap="handleSelect" data-template-id="{{pickUpInformTemplate.customTemplateId}}" data-type="pickUp">
+                <v class="l_">
+                    <v class="gu {{pickUpInformTemplate.customTemplateId===selectedTemplateId?'lz':''}}"></v>
+                    <v class="t">{{pickUpInformTemplate.title}}</v>
+                </v>
+                <v class="ah-">
+                    <v bindtap="handleShowPickUpTimeDialog" class="h7" wx:if="{{expressType===expressTypeConstant.mention}}">
+                        <v class="bru">选择提货时间</v>
+                        <v class="gu7">
+                            <text class="c7y">{{pickUpTimeText}}</text>
+                            <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="dl" wx:if="{{pickUpInformTemplate.example}}">{{pickUpInformTemplate.example}}</v>
+        </v>
+        <v class="gu6">
+            <v bindtap="handleSelect" data-template-id="{{delayInformTemplate.customTemplateId}}" data-type="delayInform">
+                <v class="l_">
+                    <v class="gu {{delayInformTemplate.customTemplateId===selectedTemplateId?'lz':''}}"></v>
+                    <v class="t">{{delayInformTemplate.title}}</v>
+                </v>
+                <v class="ah-">
+                    <v bindtap="handleShowDialog" class="h7" wx:if="{{expressType===expressTypeConstant.mention}}">
+                        <v class="bru">预计到货时间</v>
+                        <v class="gu7">
+                            <text class="c7y">{{dealyDeliverText}}</text>
+                            <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="dl" wx:if="{{delayInformTemplate.example}}">{{delayInformTemplate.example}}</v>
+        </v>
+        <v class="custom-template-container">
+            <e bind:onImpr="onCustomTemplateImpr" data-template-id="{{item.customTemplateId}}" wx:for="{{customTemplateList}}" wx:key="customTemplateId">
+                <v class="gu6">
+                    <v bindtap="handleSelect" data-index="{{index}}" data-template-id="{{item.customTemplateId}}" data-type="{{TEMPLATE_TYPE.CUSTOM}}">
+                        <v class="l_">
+                            <v class="gu {{item.customTemplateId===selectedTemplateId?'lz':''}}"></v>
+                            <v class="t ad2">{{item.title}}</v>
+                            <v class="cl5" wx:if="{{!$isGroupAdmin}}">
+                                <v catchtap="handleEditCustomTemplate" class="btn ap2" data-item="{{item}}">修改</v>
+                                <v catchtap="handleDeleteCustomTemplate" class="btn b34" data-item="{{item}}">删除</v>
+                            </v>
+                        </v>
+                    </v>
+                    <v class="dl" wx:if="{{item.example}}">
+                        <text class="{{idx===1?'d1':''}}">{{item.example}}</text>
+                    </v>
+                </v>
+            </e>
+        </v>
+        <e bind:onImpr="onAddCustomTemplateBtnImpr" wx:if="{{noticeChannel===NOTIFACTION_TYPE.SERVICE&&customTemplateList.length<CUSTOM_TEMPLATE_LIMIT&&!$isGroupAdmin}}">
+            <button bindtap="handleCreateCustomTemplate" class="gu8">
+                <v class="ax3"></v>
+                <v>添加自定义模板</v>
+            </button>
+        </e>
+        <t deltaHeight="{{140}}"></t>
+        <v bindtap="submit" class="ckr">
+            <v class="gu9">确定</v>
+            <t></t>
+        </v>
+    </v>
+    <u9 noYearWithNoon bind:close="handleClosePickUpTimeDialog" bind:submit="handleSubmitPickUpTime" dialogScrollViewHeight="{{pickUpScrollViewHeight}}" endDate="{{endDate}}" isCustomTime="{{isCustomTimePickUp}}" quickSelectTime="{{pickUpTimeText}}" show="{{showPickUpTimeDialog}}" showCustomTime="{{showCustomTime}}" startDate="{{startDate}}" timeList="{{pickUpTimeList}}" title="{{PICK_UP_TITLE}}"></u9>
+    <u9 noYearWithNoon bind:close="handleCloseDialog" bind:submit="handleSubmitSelectedTime" dialogScrollViewHeight="{{deliverScrollViewHeight}}" endDate="{{delayEndDate}}" isCustomTime="{{isCustomTimeDelayPickUp}}" quickSelectTime="{{dealyDeliverText}}" show="{{showTimeDialog}}" showCustomTime="{{showDelayCustomTime}}" startDate="{{delayStartDate}}" timeList="{{delayTimeList}}" title="{{DELAY_TITLE}}"></u9>
+    <u8 bindclose="hideCustomTemplateDialog" bindsubmit="handleOperateCustomTemplate" editType="{{curCustomTemplateEditType}}" templateContent="{{templateContent}}" templateName="{{templateName}}" wx:if="{{customTemplateDialogVisible}}"></u8>
+</r>

@@ -1,0 +1,19 @@
+<v class="ck0">
+    <v class="t">开启会员功能，仅需3步</v>
+    <v class="ct-">
+        <v class="cr- {{step===1?'cuc':''}}">
+            <v class="cua">1</v>
+            <v class="cub">设置成长值</v>
+        </v>
+        <v class="d"></v>
+        <v class="cr- {{step===2?'cuc':''}}">
+            <v class="cua">2</v>
+            <v class="cub">设置会员等级权益</v>
+        </v>
+        <v class="d"></v>
+        <v class="cr- {{step===3?'cuc':''}}">
+            <v class="cua">3</v>
+            <v class="cub">预览分组</v>
+        </v>
+    </v>
+</v>

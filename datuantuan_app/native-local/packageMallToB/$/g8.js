@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.S=void 0,exports.S={UNKNOWN:-1,DEFAULT:0,FRESH:1,CLOTHE:2};

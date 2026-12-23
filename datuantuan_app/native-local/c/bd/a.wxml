@@ -1,0 +1,1 @@
+<fh bind:close="d3" bind:confirm="d2" groupGuideShareInfo="{{groupGuideShareInfo}}" type="{{guideType}}" wx:if="{{showGroupGuideDialog}}"></fh>

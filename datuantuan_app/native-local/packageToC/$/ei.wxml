@@ -1,0 +1,23 @@
+<v bindtap="close" class="ax4" wx:if="{{showPreview}}">
+    <v class="sku-header" style="top: {{kttHeader.statusBarHeight}}px; height: {{kttHeader.navBarHeight-kttHeader.statusBarHeight}}px"> {{curIdx+1}}/{{total}} </v>
+    <swiper bindchange="handleChange" class="ax5" current="{{curIdx}}">
+        <swiper-item wx:if="{{showGoodsImg}}">
+            <g showMenuByLongpress externalClass="ax6" mode="aspectFill" src="{{goodsImg}}" webp="{{false}}"></g>
+            <v class="ax-">左右滑动查看角色</v>
+        </swiper-item>
+        <swiper-item wx:for="{{goodsInfo.skuIdList}}" wx:for-item="skuId" wx:key="index">
+            <g showMenuByLongpress externalClass="ax6" mode="aspectFill" src="{{skuMap[skuId].thumbUrl||goodsImg}}" webp="{{false}}"></g>
+            <v class="ax7">
+                <v class="ax8">
+                    <v class="ax9"></v>
+                    <v class="ax_">{{skuMap[skuId].skuName}}</v>
+                </v>
+            </v>
+            <v class="ep">
+                <text>¥</text>{{skuMap[skuId].priceInYuan}}</v>
+        </swiper-item>
+    </swiper>
+    <v class="aya">
+        <slot name="bottom"></slot>
+    </v>
+</v>

@@ -1,0 +1,12 @@
+.ba6{align-items:center;background-color:#fff;border-radius:8px;display:flex;flex-direction:column;line-height:1;padding-bottom:40rpx;width:580rpx}
+.ba6 .att{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/92f9.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:282rpx;margin-bottom:54rpx;width:580rpx}
+.ba6 .t{color:#151516;font-size:38rpx;font-weight:700;margin-bottom:24rpx}
+.ba6 .dl{color:#9c9c9c;font-size:28rpx;font-weight:400;margin-bottom:56rpx}
+.ba6 .btn{background-color:#07c160;border-radius:4px;color:#fff;height:90rpx;line-height:90rpx;text-align:center;width:500rpx}
+.ba7{width:588rpx}
+.ba7 .t{color:#fff;font-size:32rpx;font-weight:500;line-height:1;margin-bottom:32rpx;text-align:center}
+.ba7 .ba8{height:360rpx;margin-bottom:40rpx;width:588rpx}
+.ba7 .s-{display:flex;justify-content:space-between}
+.ba7 .s- .btn{border-radius:4px;height:90rpx;line-height:90rpx;text-align:center;width:282rpx}
+.ba7 .s- .btn.ba9{background-color:initial;border:1px solid #07c160;color:#07c160}
+.ba7 .s- .btn.ba_{background-color:#07c160;color:#fff}

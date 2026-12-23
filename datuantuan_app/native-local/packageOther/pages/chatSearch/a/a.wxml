@@ -1,0 +1,9 @@
+<v class="hwh">
+    <j externalClass="h" src="{{chatItem.avatar}}"></j>
+    <v class="f6">
+        <v class="j">
+            <wt exClsHighlight="a4t" keyword="{{keyword}}" text="{{chatItem.nickname}}"></wt>
+        </v>
+        <v class="ev" wx:if="{{hasRightArrow}}"></v>
+    </v>
+</v>

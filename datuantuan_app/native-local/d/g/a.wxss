@@ -1,0 +1,30 @@
+.m8 .m9{align-items:center;background-color:#fff;background-image:url("https://promotion.pddpic.com/promo/ktt/wx/6b4b.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;border-radius:16rpx;display:flex;height:96rpx;margin:0 auto 16rpx;padding:0 24rpx 0 72rpx;width:702rpx}
+.m8 .m9 .m_{color:#151516;flex-grow:1;font-size:30rpx;line-height:1}
+.m8 .m9 .m-{color:#9c9c9c;font-size:26rpx;line-height:1;margin-right:16rpx}
+.m8 .d{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/bcdc.png.slim.png");background-repeat:no-repeat;background-size:contain;height:20rpx;position:absolute;right:24rpx;width:12rpx}
+.m8 .d.na{position:static}
+.m8 .nb{align-items:center;display:flex;flex-direction:column;width:750rpx}
+.m8 .nb .nc,.m8 .nb .nd{align-items:center;display:flex;width:702rpx}
+.m8 .nb .nd{background-color:#fff;border-radius:16rpx;height:152rpx;margin-bottom:16rpx;position:relative}
+.m8 .nb .nd.ne{padding-right:52rpx}
+.m8 .nb .nd .nf{background:#fa5151;border-radius:16rpx 0 16rpx 0;color:#fff;font-size:20rpx;line-height:32rpx;padding:0 8rpx}
+.m8 .nb .nd .nf,.m8 .nb .nd .ng{height:32rpx;left:0;position:absolute;top:0}
+.m8 .nb .nd .ng{width:62rpx}
+.m8 .nb .nd .nh{height:94rpx;position:absolute;right:0;top:0;width:94rpx}
+.m8 .nb .nd .ni{flex-shrink:0;padding-left:36rpx;width:128rpx}
+.m8 .nb .nd .ni .gp{display:block;height:64rpx;width:64rpx}
+.m8 .nb .nd .nj{flex-grow:1}
+.m8 .nb .nd .nj .dl{color:#151516;font-size:32rpx;font-weight:700;line-height:48rpx}
+.m8 .nb .nd .nj .nk{color:#9c9c9c;font-size:24rpx;line-height:40rpx;margin-top:4rpx}
+.m8 .nb .nd .nl{background-color:#ff6722;border-radius:50%;height:18rpx;position:absolute;right:60rpx;width:18rpx}
+.m8 .nb .nm{box-shadow:none;flex-wrap:wrap;height:auto;justify-content:space-between;margin-bottom:0!important}
+.m8 .nb .nm .nd{margin-bottom:16rpx;width:344rpx}
+.m8 .nb .nm .d{right:26rpx}
+.m8 .nn .nd{background-color:#fff}
+.m8 .nn .nd .ni{padding-left:32rpx;width:124rpx}
+.m8 .nn .nm .nd{align-items:center;display:flex;height:124rpx;justify-content:center;margin-left:24rpx;padding-right:4rpx;width:224rpx}
+.m8 .nn .nm .nd:first-child{margin-left:0}
+.m8 .nn .nm .nd .nj{flex-grow:0}
+.m8 .nn .nm .nd .nj .dl{font-size:28rpx;line-height:28rpx}
+.m8 .nn .nm .nd .ni{margin-right:8rpx;padding:0;width:auto}
+.m8 .nn .nm .nd .ni .gp{height:40rpx;width:40rpx}

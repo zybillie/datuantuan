@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.c=void 0;var e=require("../../c");exports.c=(0,e._)(function(){return(0,e.b)({url:"/api/ktt_gateway/ws_user/check_mmxc",$c:!0,$s:!0}).catch(e.e)});

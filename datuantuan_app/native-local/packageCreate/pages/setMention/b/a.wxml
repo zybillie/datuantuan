@@ -1,0 +1,9 @@
+<v bindtap="handleClick" class="hrb">
+    <v class="left">
+        <block wx:if="{{show&&showSelectAll}}">
+            <v class="{{isAll?'hrd':'hrc'}}"></v>
+            <v class="fc5">全选</v>
+        </block>
+    </v>
+    <v class="right"> 已选{{len}}项 </v>
+</v>

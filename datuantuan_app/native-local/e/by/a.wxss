@@ -1,0 +1,21 @@
+@keyframes loading-center-animation{0%{transform:translate(-50%,-50%) rotateZ(0deg)}
+100%{transform:translate(-50%,-50%) rotateZ(1turn)}
+}.aeg,.aeg .aeh{height:100%;position:relative;width:100%}
+.aeg .aeh{z-index:-1}
+.aeg .aeh::before{background-color:rgba(0,0,0,.6);bottom:0;content:"";left:0;position:absolute;right:0;top:0;z-index:102}
+.aeg .aeh::after{animation:loading-center-animation 1s linear 0s infinite;background-image:url("https://promotion.pddpic.com/promo/ktt/wx/70b8.png.slim.png");background-repeat:no-repeat;background-size:contain;content:"";height:48rpx;left:50%;position:absolute;top:50%;transform:translate(-50%,-50%);width:48rpx;z-index:103}
+.aei{display:inline-block;vertical-align:top;z-index:0}
+.aei,.aei .aej,.aei .aek{height:100%;width:100%}
+.aei .aek{align-items:center;border:2rpx dashed rgba(0,0,0,.16);border-radius:4rpx;display:flex;flex-direction:column;justify-content:center}
+.aei .aek .ael{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/0c0b.png.slim.png");background-repeat:no-repeat;background-size:contain;height:68rpx;width:68rpx}
+.aei .aek .aem{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/5a5b.png.slim.png");height:44rpx;width:44rpx}
+.aei .aek .aen{color:hsla(0,0%,61%,.8);font-size:28rpx;line-height:28rpx;margin-top:8rpx}
+.aei .aek .aeo{font-size:24rpx;line-height:24rpx}
+.bq{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/549a.png.slim.png");background-repeat:no-repeat;background-size:contain;height:32rpx;right:0;top:0;transform:translate(50%,-50%);width:32rpx}
+.aep,.bq{position:absolute}
+.aep{align-items:center;background-color:rgba(0,0,0,.5);border-radius:0 0 4rpx 4rpx;bottom:0;color:#fff;display:flex;font-size:24rpx;height:44rpx;justify-content:center;left:0;line-height:44rpx;width:100%}
+.aep.aeq{background-color:rgba(0,0,0,.4);height:32rpx}
+.fs{border-radius:4rpx;position:relative}
+.fs,.fs.aer::before{height:100%;width:100%}
+.fs.aer::before{background-color:rgba(0,0,0,.03);content:"";display:block;left:0;pointer-events:none;position:absolute;top:0}
+.aef{border-radius:4rpx;height:100%;width:100%}

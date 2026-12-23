@@ -1,0 +1,7 @@
+<v class="hx0">
+    <v class="fqg"> {{record.displayDate}} </v>
+    <v class="b8c">
+        <v class="ddj">收入￥{{record.dayReceiveAmt}}</v>
+    </v>
+    <v class="observer"></v>
+</v>

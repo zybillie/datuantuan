@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=void 0,exports.q={url:"/api/ktt_group/platform_subsidy/v2/budget_info/query",$c:!0,$e:!0};

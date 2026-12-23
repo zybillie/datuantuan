@@ -1,0 +1,22 @@
+<r style="display: contents">
+    <v class="ah5">
+        <v class="tt" wx:if="{{!listData.length&&!loading}}">
+            <a src="wx/bd48.png" vClass="e_"></a>
+            <v class="d4">暂无投诉处理</v>
+        </v>
+    </v>
+    <el usePlace title="团员投诉处理"></el>
+    <v class="fk4" style="top: {{kttHeader.navBarHeight-1}}px;">
+        <v bindtap="onTabChange" class="tab-item" data-type="{{item.type}}" wx:for="{{tabs}}" wx:key="type">
+            <v class="a98 {{item.type===activeTab?'lz':''}}">{{item.title}}</v>
+        </v>
+    </v>
+    <v class="list-container">
+        <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreText="" rootMargin="{{300}}">
+            <v bindtap="Qc" class="ack" data-item="{{item}}" wx:for="{{listData}}" wx:key="complaintId">
+                <qw endTime="{{item.leftTime}}" itemData="{{item}}" status="{{activeTab}}"></qw>
+            </v>
+        </s>
+    </v>
+    <t></t>
+</r>

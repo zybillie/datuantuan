@@ -1,0 +1,10 @@
+<c bind:close="close" closeType="inner">
+    <v class="gm">
+        <v class="t">{{categoryId?'编辑分类':'添加新分类'}}</v>
+        <v class="fd9">
+            <input bindblur="changeCategory" bindinput="changeCategory" class="j2" cursorSpacing="100" maxlength="30" placeholder="请输入分类名称" placeholderClass="c" value="{{categoryName}}"></input>
+            <v class="dl">{{categoryName.length}}/10</v>
+        </v>
+        <v bindtap="addCategory" class="btn">确定</v>
+    </v>
+</c>

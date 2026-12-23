@@ -1,0 +1,7 @@
+<c useDefaultBg bind:close="close" showClose="{{false}}">
+    <v class="hs0">
+        <v class="t">专属佣金说明</v>
+        <v class="azn">按照帮卖团购金额的百分比给帮卖团长不同的专属佣金，可以实现帮卖团长差异化收入。例如：设置帮卖佣金1%，专属佣金2%，帮卖团长销售100元，可得到佣金为100*1%+100*2%=3元佣金。仅针对帮卖团生效。</v>
+        <button bindtap="close" class="lm">知道了</button>
+    </v>
+</c>

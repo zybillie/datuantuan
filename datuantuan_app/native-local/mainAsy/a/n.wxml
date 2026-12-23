@@ -1,0 +1,9 @@
+<i overDialog showClose bind:close="close" contentClass="lt" highLightClass="a4l" id="beHelpSellDialog" wrapClass="a4k">
+    <v>恭喜您已经成为<text class="ll">{{customA}}</text>{{customB}}的帮卖团长，赶快前往帮卖吧</v>
+    <v class="a4m">
+        <v class="h" wx:for="{{avatars}}">
+            <a src="{{item}}" vClass="m4"></a>
+        </v>
+        <v class="j">{{nickNames}}</v>
+    </v>
+</i>

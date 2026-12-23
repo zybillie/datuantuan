@@ -1,0 +1,1 @@
+Component({properties:{isSetAdmin:{type:Boolean,value:!0},item:{type:Object,value:{}},curUserNo:{type:String,value:""},index:{type:Number,value:0}},methods:{handleItemClick(e){var t=e.currentTarget.dataset.item||{};this.triggerEvent("handleItemClick",{item:t,index:this.data.index})}}});

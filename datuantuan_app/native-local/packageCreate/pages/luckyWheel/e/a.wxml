@@ -1,0 +1,54 @@
+<c bind:close="close" closeType="inner">
+    <v class="hpq">
+        <v class="dnc">
+            <text class="t">设置奖品预览(仅团长可见)</text>
+        </v>
+        <v class="ak3">
+            <v class="bc" wx:for="{{list}}" wx:key="index">
+                <v class="c_a">
+                    <v class="hpr">{{item.prizeLevelText}}</v>
+                    <v class="t" wx:if="{{item.prizeType===PRIZE_TYPE.coupon}}">无门槛券：{{item.couponAmountYuan}}元</v>
+                    <v class="t" wx:elif="{{item.prizeType===PRIZE_TYPE.full}}">满减券：满{{item.couponMinAmountYuan}}减{{item.couponAmountYuan}}</v>
+                    <v class="t" wx:elif="{{item.prizeType===PRIZE_TYPE.self||item.prizeType===PRIZE_TYPE.goods}}">{{item.redeemName}}</v>
+                </v>
+                <v class="ct7">
+                    <text>奖品数量:</text>
+                    <text wx:if="{{item.prizeType===PRIZE_TYPE.self||item.prizeType===PRIZE_TYPE.goods}}">共{{item.totalQuantity}}份，已送出{{item.wonQuantity||0}}份</text>
+                    <text wx:else>共{{item.totalQuantity}}张，已送出{{item.wonQuantity||0}}张</text>
+                </v>
+                <v class="ct7">
+                    <text>中奖概率:</text>
+                    <text>{{item.winRate}}%</text>
+                </v>
+                <v class="ct7" wx:if="{{item.couponDurationDays}}">
+                    <text>使用期限:</text>
+                    <text>中奖后{{item.couponDurationDays}}天内</text>
+                </v>
+                <v class="ct7" wx:if="{{item.redeemDays}}">
+                    <text>兑换期限:</text>
+                    <text>中奖后{{item.redeemDays}}天内</text>
+                </v>
+                <v class="ct7" wx:if="{{item.redeemWxId}}">
+                    <text>兑换微信:</text>
+                    <text>{{item.redeemWxId}}</text>
+                </v>
+                <block wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">
+                    <v class="ct7">
+                        <text>兑换方式:</text>
+                        <text>团长自行发货</text>
+                    </v>
+                    <v class="ct7">
+                        <text>物流方式:</text>
+                        <text>{{expressText}}</text>
+                    </v>
+                </block>
+                <v class="ct7 hps" wx:if="{{item.prizePics&&item.prizePics.length}}">
+                    <text>奖品图片:</text>
+                    <v bind:tap="previewPrizePic" class="m4" data-pics="{{item.prizePics}}">
+                        <a src="{{item.prizePics[0].url}}" vClass="bm"></a>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+</c>

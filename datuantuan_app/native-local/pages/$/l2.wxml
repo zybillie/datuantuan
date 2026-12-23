@@ -1,0 +1,90 @@
+<template name="timeCount">
+    <v class="dp {{small?'bok':''}}" wx:if="{{item.endTime}}"> ( <a src="wx/11f8" vClass="bol"></a>
+        <block wx:if="{{item.endTimeDay}}">仅剩{{item.endTimeDay}}天</block>
+        <q endTime="{{item.endTime}}" secAccuracy="1" timeWrapStyle="bhf" wx:else></q>) </v>
+</template>
+<v class="bn6" wx:if="{{skuGoodsList.length}}">
+    <v class="a61 {{relativesSkuGoodsList.length?'bn7':''}}">
+        <v class="bn8" wx:if="{{relativesSkuGoodsList.length}}">
+            <v class="bn9">
+                <v class="dl">寄给</v>
+                <v class="j2 {{addrName?'':'bn_'}}">{{addrName||''}}</v>
+                <v class="dl">的商品</v>
+            </v>
+        </v>
+        <dp bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" data-list-name="skuGoodsList" displayType="{{displayType}}" givingGoods="{{orderingSkuGivingGoodsMap[item.skuId]}}" goods="{{item}}" goodsInfo="{{goodsMap[item.goodsId]}}" groupBuyParams="{{groupBuyParams}}" index="{{index}}" skuInfo="{{goodsMap[item.goodsId].skuMap[item.skuId]}}" subActivityType="{{subActivityType}}" wx:for="{{skuGoodsList}}" wx:key="goodsId"></dp>
+    </v>
+    <v class="a61 bn7" wx:if="{{relativesSkuGoodsList.length}}">
+        <v class="bn8">
+            <v class="bn9">
+                <v class="dl">寄给</v>
+                <v class="j2">{{relativesAddressInfo.name||''}}</v>
+                <v class="dl">的商品</v>
+            </v>
+        </v>
+        <dp bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" data-list-name="relativesSkuGoodsList" displayType="{{displayType}}" givingGoods="{{orderingSkuGivingGoodsMap[item.skuId]}}" goods="{{item}}" goodsInfo="{{goodsMap[item.goodsId]}}" groupBuyParams="{{groupBuyParams}}" index="{{index}}" skuInfo="{{goodsMap[item.goodsId].skuMap[item.skuId]}}" subActivityType="{{subActivityType}}" wx:for="{{relativesSkuGoodsList}}" wx:key="goodsId"></dp>
+    </v>
+    <v class="al2 {{expand||couponNum===1?'bn-':''}}" wx:if="{{isZeroSignUpActivity||useOrderAmountVO}}">
+        <v class="boa">
+            <text>商品总价</text>
+            <text>¥{{orderAmountVO.goodsAmount||0}}</text>
+        </v>
+        <block wx:if="{{displayPromotionList.length>1}}">
+            <v bindtap="l2" class="boh">
+                <text class="boi">优惠</text>
+                <v class="boj">
+                    <text class="dd">已选最佳优惠<text style="margin-left:8rpx;font-weight:bold;">-¥{{orderAmountVO.couponPriceYuan}}</text>
+                    </text>
+                    <template is="timeCount" data="{{item:displayEndTimeInfo}}" wx:if="{{!expand}}"></template>
+                    <a src="wx/6348" vClass="d" wx:if="{{expand}}"></a>
+                    <a src="wx/e747" vClass="d" wx:else></a>
+                </v>
+            </v>
+            <v class="a7y" wx:if="{{expand}}">
+                <v class="boa bof" key="index" wx:for="{{displayPromotionList}}">
+                    <v class="bog">
+                        <v class="bob">
+                            <a mode="aspectFit" src="{{item.icon}}" vClass="boc"></a>
+                            <text>{{item.displayName}}</text>
+                        </v>
+                        <template is="timeCount" data="{{item:item,small:true}}"></template>
+                    </v>
+                    <text>-¥{{item.discountYuan}}</text>
+                </v>
+            </v>
+        </block>
+        <v class="boh" wx:elif="{{displayPromotionList.length===1}}">
+            <text class="boi">优惠</text>
+            <v class="boj">
+                <a mode="aspectFit" src="{{displayPromotionList[0].icon}}" vClass="gp"></a>
+                <v class="dd">
+                    <text>{{displayPromotionList[0].displayName}}</text>
+                    <template is="timeCount" data="{{ item:displayPromotionList[0] }}"></template>
+                    <text style="margin-left:8rpx;">-¥{{orderAmountVO.couponPriceYuan}}</text>
+                </v>
+            </v>
+        </v>
+        <v class="boa" wx:if="{{orderAmountVO.shippingAmount>0}}">
+            <v class="bod">
+                <text class="boe">运费</text>
+                <text class="m2" wx:if="{{shipAmountDesc}}">({{shipAmountDesc}})</text>
+            </v>
+            <text>¥{{orderAmountVO.shippingAmountYuan}}</text>
+        </v>
+        <v class="boa" wx:elif="{{acgExpressInfo.acgExpressType===3}}">
+            <v class="bod">
+                <text class="boe">运费</text>
+            </v>
+            <text class="an6">后续补邮，运费金额请与团长自行协商</text>
+        </v>
+        <v class="boa" wx:if="{{orderAmountVO.servicePrice>0}}">
+            <text class="bod">同城配送运费</text>
+            <text>¥{{orderAmountVO.servicePriceYuan}}</text>
+        </v>
+        <v class="vz">
+            <text class="ka">共{{numberSum}}件</text>
+            <text class="dl">{{subActivityType===9?'应付':'实际支付'}}</text>
+            <text class="g5">¥{{orderAmountVO.orderAmount||0}}</text>
+        </v>
+    </v>
+</v>

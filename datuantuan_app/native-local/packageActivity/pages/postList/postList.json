@@ -1,0 +1,13 @@
+{
+  "componentPlaceholder": {
+    "ip": "view",
+    "iu": "view",
+    "ir": "view"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "black",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 50,
+  "enablePullDownRefresh": false
+}

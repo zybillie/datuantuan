@@ -1,0 +1,18 @@
+<r style="display: contents">
+    <el hideHeader usePlace useTitleLogo v2 showHeader="{{false}}"></el>
+    <v class="g4d">
+        <e useNew log="{{tracking.serachArea}}">
+            <eg bind:onSearch="handleSearch" exClsSearchClass="ar4 a9d" focus="{{focus}}" onBlurSearch="{{false}}" placeholder="搜索商品名" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+        </e>
+        <v class="g2y" wx:if="{{searchHistoryList.length}}">
+            <v class="baf">
+                <text class="d4">历史搜索</text>
+                <a bindtap="clearSearchHistory" src="wx/7640" vClass="dnk"></a>
+            </v>
+            <v class="dd">
+                <v bindtap="handleWordSearch" class="item" data-value="{{item}}" wx:for="{{searchHistoryList}}" wx:key="*this"> {{item}} </v>
+            </v>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+</r>

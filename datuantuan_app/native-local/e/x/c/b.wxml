@@ -1,0 +1,12 @@
+<v class="btw" wx:if="{{tagPositionType===TAG_POSITION_TYPE.NameLeft}}">
+    <a mode="heightFix" src="{{item.imgUrl}}" vClass="btx" wx:if="{{item.imgUrl}}" wx:for="{{tagList}}" wx:key="index"></a>
+</v>
+<v class="bty {{isScrollX?'bt3':'bt4'}}" wx:elif="{{tagPositionType===TAG_POSITION_TYPE.NameBottom}}">
+    <v class="btx {{tagScene===TAG_SCENE.GroupDetail?'btz':''}}" wx:for="{{tagList}}" wx:key="index">
+        <v class="bt1" style="{{item.style||''}}" wx:if="{{item.labelType===1}}">
+            <a mode="heightFix" src="{{item.iconUrl}}" vClass="bt2" wx:if="{{item.iconUrl}}"></a>
+            <text>{{item.text}}</text>
+        </v>
+        <a mode="heightFix" src="{{item.imgUrl}}" vClass="bt0" wx:if="{{item.labelType===2}}"></a>
+    </v>
+</v>

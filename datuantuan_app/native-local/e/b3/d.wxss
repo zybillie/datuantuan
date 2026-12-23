@@ -1,0 +1,7 @@
+.ktt-swiper__window{overflow:hidden;position:relative}
+.aew{height:100%;position:relative;width:100%}
+.aex,.aey{display:flex;flex-direction:row}
+.aey{align-items:flex-end;bottom:20rpx;justify-content:center;left:0;pointer-events:none;position:absolute;right:0;top:0;z-index:2}
+.aez{bottom:0;flex-direction:column;left:auto;right:20rpx;top:0}
+.ae0{border-radius:50%;height:16rpx;margin:0 8rpx;width:16rpx}
+.aez .ae0{margin:8rpx 0}

@@ -1,0 +1,7 @@
+.a1q{position:relative}
+.a1q .a1r,.a1q .desc-all{text-align:justify;white-space:normal;word-break:break-all}
+.a1q .a1r{-webkit-line-clamp:2;-webkit-box-orient:vertical;display:-webkit-box;overflow:hidden;text-overflow:ellipsis}
+.a1q .desc-hidden{color:transparent;left:0;position:absolute;right:0;text-align:justify;top:0;white-space:normal;word-break:break-all;z-index:-1}
+.aoo{align-items:center;color:#9c9c9c;display:flex}
+.aoo .d{height:24rpx;margin-left:4rpx;transform:rotate(90deg);width:24rpx}
+.aoo .d.zt{transform:rotate(270deg)}

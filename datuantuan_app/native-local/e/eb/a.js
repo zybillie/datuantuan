@@ -1,0 +1,1 @@
+var a=require("../../c");(0,a.p)({externalClasses:["tag-list-class"],p:{tagList:[4,[]],isCard:[2,!1],isV1:[2,!1]},d:{},lifetimes:{attached(){}},m:{handleClick(s){var{index:t}=(0,a.g)(s),{jumpUrl:i}=this.data.tagList[t]||{};i&&!this.data.isCard&&(0,a.O)({url:i})}}});

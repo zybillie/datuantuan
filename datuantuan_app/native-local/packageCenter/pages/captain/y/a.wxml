@@ -1,0 +1,7 @@
+<c useDefaultBg bind:close="close" showClose="{{false}}">
+    <v class="yo">
+        <v class="t">会员权益调整中</v>
+        <v class="dfa"> 会员权益将在团长调整后再次开启详情请咨询团长 </v>
+    </v>
+    <v bind:tap="close" class="lm"> 知道了 </v>
+</c>

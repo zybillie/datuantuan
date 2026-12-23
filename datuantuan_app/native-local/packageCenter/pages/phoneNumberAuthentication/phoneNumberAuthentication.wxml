@@ -1,0 +1,61 @@
+<r style="display: contents">
+    <el usePlace title="手机号实名报备"></el>
+    <v class="v1"> 根据《中华人民共和国反电信网络诈骗法》相关规定，通讯运营商要求在使用手机号加密通信时，手机号必须先向运营商进行实名报备，否则无法拨通。报备信息长期有效，以后再使用该手机号加密呼出时无需重复报备
+</v>
+    <v class="crv" wx:if="{{showContactTelAuthentication}}">
+        <v class="crw">
+            <v class="cry">联系电话</v>
+            <f3 focus bindblur="Es" bindinput="Es" data-type="phoneNo" disabled="{{!contactCanEdit}}" initValue="{{mobileDes}}" inputType="input" inputareaClass="c-8" placeholder="请输入联系电话" placeholderStyle="color: #9c9c9c" switchType="typing" type="number"></f3>
+            <v class="c-9" wx:if="{{contactCertInfoLableStatus===2}}">报备成功</v>
+            <v class="c-_" wx:if="{{contactCertInfoLableStatus===1}}">报备失败</v>
+        </v>
+        <v class="c--">
+            <a src="wx/7289" vClass="daa"></a>
+            <v class="dab"> 以下信息需填写办理手机号时的机主信息 </v>
+        </v>
+        <v class="crw">
+            <v class="cry">姓名</v>
+            <f3 focus bindblur="Es" bindinput="Es" data-type="name" initValue="{{contactCertInfo.name}}" inputType="input" inputareaClass="ash" placeholder="请填写手机号实名的机主姓名" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
+        </v>
+        <v class="crw">
+            <v class="cry">身份证号</v>
+            <f3 focus bindblur="Es" bindinput="Es" data-type="identifyCardNo" initValue="{{contactCertInfo.identifyCardNo}}" inputType="input" inputareaClass="ash" placeholder="请填写手机号实名的机主身份证号" placeholderStyle="color: #9c9c9c" switchType="typing" type="idcard"></f3>
+        </v>
+        <v class="azh">
+            <v class="cr4">人脸信息<text>(请上传手机号实名的机主免冠照片)</text>
+            </v>
+            <v class="e9">
+                <cr noProcessUrl addTitle="添加图片" bind:onImgChange="handleImgChange" data="{{contactCertPhoto}}" data-type="contactCertPhoto" itemHeight="{{116}}" itemWidth="{{116}}"></cr>
+            </v>
+        </v>
+    </v>
+    <v class="crv" wx:if="{{showAfterTelAuthentication}}">
+        <v class="crw">
+            <v class="cry">售后电话</v>
+            <f3 focus bindblur="Et" bindinput="Et" data-type="phoneNo" disabled="{{!afterCanEdit}}" initValue="{{afterSaleMobileDes}}" inputType="input" inputareaClass="c-8" placeholder="请输入售后电话" placeholderStyle="color: #9c9c9c" switchType="typing" type="number"></f3>
+            <v class="c-9" wx:if="{{afterCertInfoLableStatus===2}}">报备成功</v>
+            <v class="c-_" wx:if="{{afterCertInfoLableStatus===1}}">报备失败</v>
+        </v>
+        <v class="c--">
+            <a src="wx/7289" vClass="daa"></a>
+            <v class="dab"> 以下信息需填写办理手机号时的机主信息 </v>
+        </v>
+        <v class="crw">
+            <v class="cry">姓名</v>
+            <f3 focus bindblur="Et" bindinput="Et" data-type="name" initValue="{{afterCertInfo.name}}" inputType="input" inputareaClass="ash" placeholder="请填写手机号实名的机主姓名" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
+        </v>
+        <v class="crw">
+            <v class="cry">身份证号</v>
+            <f3 focus bindblur="Et" bindinput="Et" data-type="identifyCardNo" initValue="{{afterCertInfo.identifyCardNo}}" inputType="input" inputareaClass="ash" placeholder="请填写手机号实名的机主身份证号" placeholderStyle="color: #9c9c9c" switchType="typing" type="idcard"></f3>
+        </v>
+        <v class="azh">
+            <v class="cr4">人脸信息<text>(请上传手机号实名的机主免冠照片)</text>
+            </v>
+            <v class="e9">
+                <cr isRect noProcessUrl addTitle="添加图片" bind:onImgChange="handleImgChange" data="{{afterCertPhoto}}" data-type="afterCertPhoto" itemHeight="{{116}}" itemWidth="{{116}}"></cr>
+            </v>
+        </v>
+    </v>
+    <v bind:tap="Eu" class="a4p">提交</v>
+    <t></t>
+</r>

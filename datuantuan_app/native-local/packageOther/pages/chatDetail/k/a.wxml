@@ -1,0 +1,16 @@
+<v class="bj9" wx:if="{{($gray.locationSubscribeMessage?lockSubStatusVal!==SUBSCRIBE_STATUS.ACCEPT||!isSubscribed:!isSubscribed)&&needShow}}">
+    <v class="bno">
+        <a src="{{groupCommanderInfo.convInfo.avatar}}" vClass="gp"></a>
+        <v class="d4">一键订阅</v>
+        <a src="{{subscribeConfig[subscribeHint].textEmoji}}" vClass="hv8"></a>
+        <v class="d4" style="{{!subscribeConfig[subscribeHint].text?'margin-left: -32rpx;':''}}">{{subscribeConfig[subscribeHint].text||'获取通知'}}</v>
+    </v>
+    <v class="hv_">
+        <e bind:onImpr="CN">
+            <bp needPendingAfterFollow bind:onSubscribeChange="handleSubscribeChange" bind:updateLockSubStatus="updateLockSubStatus" followTrackingEle="{{followTrackingEle}}" isFollow="{{isSubscribed}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0" userNo="{{groupCommanderInfo.convUid}}">
+                <v class="fn {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'oc':'ee'}}"> {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}} </v>
+            </bp>
+        </e>
+        <a bind:tap="P1" src="wx/5fa0.png" vClass="hv9"></a>
+    </v>
+</v>

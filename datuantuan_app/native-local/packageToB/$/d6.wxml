@@ -1,0 +1,72 @@
+<template name="third">
+    <v class="aqx third-progress">
+        <v class="aqy">
+            <v class="aqz {{step>=3?'lz':''}}">3</v>
+        </v>
+        <v class="aq1">
+            <v class="t">
+                <text class="xz {{step>=3?'lz':''}}">到账成功</text>
+                <text class="d1" wx:if="{{time}}">{{time}}</text>
+            </v>
+            <v class="d4" wx:if="{{text}}"> {{text}} </v>
+        </v>
+    </v>
+</template>
+<template name="second">
+    <v class="aqx second-progress">
+        <v class="aqy">
+            <v class="aqz {{step>=2?'lz':''}}">2</v>
+            <v class="aq0 {{step>2?'lz':''}}"></v>
+        </v>
+        <v class="aq1">
+            <v class="t">
+                <text class="xz {{step>=2?'lz':''}}">微信处理中</text>
+                <text class="d1" wx:if="{{time}}">{{time}}</text>
+            </v>
+            <v class="d4" wx:if="{{step>=2}}"> 快团团已将退款资金交给微信支付处理，通常情况下，退款会原路退还至团员支付账户，微信零钱会在20分钟内到账，银行卡会在1-3个工作日内到账。 </v>
+        </v>
+    </v>
+</template>
+<template name="first">
+    <v class="aqx first-progress">
+        <v class="aqy">
+            <v class="aqz lz">1</v>
+            <v class="aq0 {{step>1?'lz':''}}"></v>
+        </v>
+        <v class="aq1">
+            <v class="t">
+                <text class="xz lz">团长同意退款</text>
+                <text class="d1" wx:if="{{time}}">{{time}}</text>
+            </v>
+            <v class="d4"> 快团团将会提交微信处理 </v>
+        </v>
+    </v>
+</template>
+<p slow bind:close="close" show="{{show}}" title="退款明细及进度">
+    <v class="aqm" slot="body">
+        <scroll-view scrollY class="scroll-container">
+            <v class="aqp" wx:for="{{refundList}}" wx:key="index">
+                <v class="aqq">
+                    <v bindtap="triggerClick" class="aqr" data-index="{{index}}">
+                        <v class="ry"> 退款：<text class="{{item.currentStepNo<3?'aqw':''}}">￥{{item.refundAmountStr}}</text>
+                            <text class="aqs" wx:if="{{item.platformTakeBackAmount&&item.selected}}">（已扣除{{item.platformTakeBackAmountStr}}元）</text>
+                        </v>
+                        <v class="aqt" wx:if="{{!item.selected}}">{{item.showTime}}</v>
+                        <v class="aqu {{item.currentStepNo<3?'aqw':''}}"> {{item.showText}} <v class="aq2 {{item.selected?'h4':''}}"></v>
+                        </v>
+                    </v>
+                    <v class="aqv" wx:if="{{item.selected}}">
+                        <template is="first" data="{{time:item.refundStartTime,step:item.currentStepNo}}"></template>
+                        <template is="second" data="{{time:item.refundingTime,step:item.currentStepNo}}"></template>
+                        <template is="third" data="{{time:item.refundTime,text:item.refundDesc,step:item.currentStepNo}}"></template>
+                    </v>
+                </v>
+                <v class="fl"></v>
+            </v>
+        </scroll-view>
+        <v class="fe">
+            <v bindtap="close" class="aq3">返回</v>
+        </v>
+        <t bgColor="white"></t>
+    </v>
+</p>

@@ -1,0 +1,23 @@
+<v change:prop="{{countdownWxs.propObserver}}" class="countdown-container" prop="{{timeData}}">
+    <v class="dp time-wrap-style" id="time-count-down">
+        <text class="font-text pre-style" wx:if="{{preText}}">{{preText}}</text>
+        <block wx:if="{{hasDay}}">
+            <text class="a1y day-style day-stress-style"></text>
+            <text class="day-style day-split-style">天</text>
+        </block>
+        <block wx:if="{{!onlyShowDay}}">
+            <block wx:if="{{!hideHour}}">
+                <text class="a1z stress-style"></text>
+                <text class="_w split-style">:</text>
+            </block>
+            <text class="a10 stress-style"></text>
+            <text class="_w split-style">:</text>
+            <text class="a11 stress-style"></text>
+            <block wx:if="{{secAccuracy}}">
+                <text class="_w split-style">.</text>
+                <text class="a12 stress-style"></text>
+            </block>
+        </block>
+        <text class="font-text after-style" wx:if="{{afterText}}">{{afterText}}</text>
+    </v>
+</v>

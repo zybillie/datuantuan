@@ -1,0 +1,16 @@
+<r style="display: contents">
+    <el usePlace title="{{title}}"></el>
+    <v class="byr">
+        <eg bindonSearch="handleSearch" exClsSearchClass="bys" placeholder="搜索快团团昵称/微信昵称/聊天记录" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+    </v>
+    <qi hasRightArrow bind:tap="tapChatItem" chatItem="{{chatItem}}" data-user-no="{{userNo}}"></qi>
+    <v class="fkt">相关聊天记录</v>
+    <s bind:loadMore="loadMessageList" hasMore="{{hasMoreMessageList}}" loading="{{isLoading}}" noMoreBgColor="{{'#f0f0f0'}}" noMoreText="没有更多了" rootMargin="{{400}}">
+        <ox bind:tap="tapChatItem" conversation="{{item}}" data-item="{{item}}" data-user-no="{{userNo}}" idx="{{idx}}" keyword="{{searchValue}}" wx:for="{{conversations}}"></ox>
+    </s>
+    <v class="acr" wx:if="{{!conversations.length}}">
+        <a src="wx/16e9.png" vClass="epk"></a>
+        <text>在“聊天记录”中搜索</text>
+    </v>
+    <t></t>
+</r>

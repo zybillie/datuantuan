@@ -1,0 +1,1 @@
+var r=require("../../@babel/runtime/w");(0,require("../../c").p)({m:{showModal(e){return this.$showModal(r(r({},e),{},{id:"_inner_wx_modal"}))}}});

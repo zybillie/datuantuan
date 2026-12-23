@@ -1,0 +1,21 @@
+<r style="display: contents">
+    <el usePlace title="{{isIntroduce?'个人介绍':'帮卖必看'}}"></el>
+    <v class="g2m">
+        <v class="j2" wx:if="{{isIntroduce&&textImg.length}}">{{nickname}}的简介</v>
+        <block wx:for="{{textImg}}" wx:key="index">
+            <v class="g2f" wx:if="{{item.type===IntroMediaType.DESCRIBE}}">
+                <text class="b7">{{item.contentList[0]}}</text>
+            </v>
+            <v class="g2f" wx:elif="{{item.type===IntroMediaType.POSTER}}">
+                <g bindtap="handlePreviewPoster" data-src="{{item.contentList[0]}}" externalClass="g2h" mode="widthFix" resizeMaxWidth="{{972}}" src="{{item.contentList[0]}}"></g>
+            </v>
+            <v class="g2f g2n" wx:elif="{{item.type===IntroMediaType.THUMBNAIL}}">
+                <g bindtap="handlePreviewImage" data-index="{{index}}" data-src="{{imgItem}}" externalClass="g2j" mode="aspectFill" resizeWidth="{{306}}" src="{{imgItem}}" wx:for="{{item.contentList}}" wx:for-index="imgIndex" wx:for-item="imgItem" wx:key="*this"></g>
+                <v class="g2j" wx:if="{{(item.contentList.length+1)%3===0}}"></v>
+            </v>
+        </block>
+    </v>
+    <v class="tt" wx:if="{{!isLoading&&!textImg.length}}">
+        <bw hintText="{{isIntroduce?'暂无个人介绍':'暂无帮卖必看'}}" type="search"></bw>
+    </v>
+</r>

@@ -1,0 +1,18 @@
+<r style="display: contents">
+    <el noHideTitleWithTop usePlace showHeader="{{false}}" title="供货团长开团定时通知"></el>
+    <v class="bwr"></v>
+    <v class="b50">
+        <v class="a8x">
+            <text class="left">hi，团长好</text>
+            <v bind:tap="_j" class="right" wx:if="{{isSubscribed}}">已订阅</v>
+        </v>
+        <v class="dl">以下是你订阅的供货团长近期刚开的团购（已过滤帮卖过的团购）</v>
+    </v>
+    <s reload bind:loadMore="loadMoreListData" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreText="{{listData.length>1&&!loadMoreError?'没有更多了':''}}" rootMargin="{{2000}}">
+        <v class="b6j">
+            <cn bind:updateFeedsItem="cp" canCreateModifyGroup="{{canCreateModifyGroup}}" index="{{index}}" item="{{item}}" recChainSrc="{{srcAttr.recChainSrc}}" recUniversalSrc="{{srcAttr.recUniversalSrc}}" subChainSrc="{{srcAttr.subChainSrc}}" subUniversalSrc="{{srcAttr.subUniversalSrc}}" trackingData="{{tracking}}" wx:for="{{listData}}" wx:key="activityNo"></cn>
+        </v>
+    </s>
+    <bw exClsExternalClass="a9p" hintText="您暂时还没有可帮卖的团" type="search" wx:if="{{!isLoading&&!hasMore&&!listData.length}}"></bw>
+    <an id="_wxModal"></an>
+</r>

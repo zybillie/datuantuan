@@ -1,0 +1,137 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bindback="back" title="多规格设置"></el>
+    <v class="v1">
+        <v class="dd">多规格设置教程</v>
+        <v bind:tap="gotoSetSpecTutorial" class="ea0">点击查看</v>
+    </v>
+    <v class="eap">
+        <v class="eaq" wx:if="{{editConfig.showEditSkuInfo}}">
+            <v class="d-y">
+                <v class="baf">选择常用规格类型</v>
+                <v bindtap="gotoManageSpec" class="bkx" wx:if="{{!$isGroupAdmin&&!isPowerBank}}">管理</v>
+            </v>
+            <v class="d-2">
+                <v class="d-3">
+                    <block wx:if="{{!hideDefaultSpecs}}">
+                        <v bindtap="handleSpecClick" class="dnj" data-idx="{{idx}}" data-type="pre" wx:for="{{predefinedSpecVos}}" wx:for-index="idx" wx:for-item="spec" wx:key="specName">
+                            <v class="f9">{{spec.specName}}</v>
+                        </v>
+                    </block>
+                    <v bindtap="handleSpecClick" class="dnj" data-idx="{{idx}}" wx:if="{{showMoreTemplete?true:idx<5}}" wx:for="{{customizeSpecVos}}" wx:for-index="idx" wx:for-item="spec" wx:key="specName">
+                        <v class="f9">{{spec.specName}}</v>
+                    </v>
+                    <v class="ear dnj" wx:if="{{customizeSpecVos.length>5}}">
+                        <v bindtap="toggleShowMoreTemplete" class="eas {{showMoreTemplete?'eat':''}}">{{showMoreTemplete?'收起':'更多'}}</v>
+                    </v>
+                </v>
+                <v bind:tap="gotoAddSpec" class="a1a" wx:if="{{!customizeSpecVos.length&&!isPowerBank}}">添加常用规格</v>
+            </v>
+        </v>
+        <mu isEdit bind:addSpecAttr="addDetailSku" bind:getSpecList="handleGetSpecList" bind:onImageSet="handleSetSpecImage" bind:specAttrDelete="handleSpecAttrDelete" bind:specAttrEdit="handleSpecAttrEdit" bind:specEdit="handleSpecEdit" class="ds8" data-idx="{{index}}" disableEditSpecMsg="{{disableEditSpecMsg}}" enablePicture="{{index===0}}" id="specTemplete{{index}}" isPowerBank="{{isPowerBank}}" prePath="skuInfoList[{{index}}]" specInfo="{{item}}" wx:for="{{skuInfoList}}" wx:key="index">
+            <v class="jr" wx:if="{{!isPowerBank||item.parentName!==BATTERY_CAPACITY}}">
+                <v bindtap="handleSortSpec" class="co6" data-index="{{index}}">
+                    <a src="wx/0b1b" vClass="d-5"></a>排序 </v>
+                <v bindtap="delteSpec" class="dph" data-index="{{index}}">
+                    <a src="wx/572c" vClass="d-5"></a>删除 </v>
+            </v>
+        </mu>
+        <v bindtap="addSpec" class="d71" wx:if="{{skuInfoList.length<skuLimitCount&&!isPowerBank}}">
+            <v class="aar"></v>
+            <text class="d72">添加新规格</text>
+        </v>
+        <v class="d-6 {{!editConfig.showEditSkuInfo?'acx':''}}" wx:if="{{specList.length>0}}">
+            <v class="d-y d-z" wx:if="{{editConfig.showEditSkuInfoTitle}}">
+                <v class="d-0">详细规格</v>
+                <v bindtap="handleBatchSet" class="d-x" wx:if="{{specList.length>1&&editConfig.showBatSetEntry}}">批量设置</v>
+            </v>
+            <v class="d-7">
+                <v class="t">{{specList[0].showParentName}}</v>
+                <block wx:if="{{editConfig.showEditSkuInfoTitle}}">
+                    <v bind:tap="setDataBooleanChange" class="dx" data-path="useGoodsIdentifier" wx:if="{{editConfig.showExternalSkuId}}">
+                        <m class="un-limit-switch" select="{{useGoodsIdentifier}}"></m>
+                        <text>显示商品编码</text>
+                    </v>
+                </block>
+                <v bindtap="handleBatchSet" class="d-x" wx:elif="{{specList.length>1&&editConfig.showBatSetEntry}}">批量设置</v>
+            </v>
+            <v class="d-8">
+                <v class="d-9">
+                    <v class="d-_ ds9" wx:if="{{editConfig.showSpecNameCol}}">规格</v>
+                    <v class="e3z ds9 eai">价格<text class="ll">*</text>
+                    </v>
+                    <v class="spec-cost-price ds9 eai" wx:if="{{editConfig.showCostPrice}}">成本价</v>
+                    <v class="eaj ds9 eai">库存</v>
+                    <v class="eal ds9">图片</v>
+                </v>
+                <v class="dju" wx:for="{{specList}}" wx:for-index="skuIndex" wx:for-item="skuItem" wx:key="specKey">
+                    <v class="c__">
+                        <v class="d--" wx:if="{{!editConfig.showSpecNameCol}}">{{skuItem.showSpecName}}</v>
+                        <v class="eab">
+                            <v class="d-_ ds9" wx:if="{{editConfig.showSpecNameCol}}">{{skuItem.showSpecName}}</v>
+                            <v bindtap="{{skuItem.scPriceLimitStatus?'handleLimitToast':''}}" class="e3z ds9 eaa {{!editConfig.canEditPrice||skuItem.scPriceLimitStatus?'ab':''}}">
+                                <f3 customInput focus bindblur="handlePriceWrappedStandardBlur" bindinput="L" class="eac" cursorSpacing="{{56}}" data-index="{{skuIndex}}" data-path="specList[{{skuIndex}}].priceInYuan" data-type="price" disabled="{{!editConfig.canEditPrice||skuItem.scPriceLimitStatus}}" inputValue="{{skuItem.priceInYuan}}" placeholder="请输入" placeholderStyle="color:#9C9C9C" type="digit"></f3>
+                            </v>
+                            <v class="spec-cost-price ds9 eaa {{!editConfig.canEditCostPrice?'ab':''}}" wx:if="{{editConfig.showCostPrice}}">
+                                <f3 customInput focus bindblur="handleCostPriceBlur" bindinput="handleCostPriceInput" class="eac" cursorSpacing="{{56}}" data-path="specList[{{skuIndex}}].costPriceInYuan" disabled="{{!editConfig.canEditCostPrice}}" inputValue="{{skuItem.costPriceInYuan}}" placeholder="请输入" placeholderStyle="color:#9C9C9C" type="digit"></f3>
+                            </v>
+                            <v bindtap="O" class="eaj ds9 eaa {{!!disableEditQuantityMsg||!editConfig.canEditQuantity?'ab':''}}" data-message="{{disableEditQuantityMsg}}">
+                                <f3 customInput focus bindblur="handleQuantityChange" bindinput="handleQuantityChange" class="eac" cursorSpacing="{{56}}" data-index="{{skuIndex}}" disabled="{{!!disableEditQuantityMsg||!editConfig.canEditQuantity}}" inputValue="{{skuItem.quantityType===1?'':skuItem.totalQuantity}}" placeholder="不限" placeholderStyle="color:#9C9C9C" type="number"></f3>
+                            </v>
+                            <v bindtap="addImgData" class="ean ds9 eao" data-disable="{{!editConfig.canEditImage}}" data-index="{{skuIndex}}" wx:if="{{!skuItem.galleryItem.url}}"></v>
+                            <v class="eam" wx:else>
+                                <a lazyLoad bindtap="handleEditThumbUrl" data-disable="{{!editConfig.canEditImage}}" data-index="{{skuIndex}}" src="{{skuItem.galleryItem.url}}" vClass="ean ds9"></a>
+                            </v>
+                        </v>
+                        <v bindtap="handleAttributeClick" class="ead" data-index="{{skuIndex}}" wx:if="{{skuPropertyList.length}}">
+                            <v class="eae">规格属性<text>*</text>
+                            </v>
+                            <v class="eaf">
+                                <text class="eag" wx:if="{{skuUtil.getUnfilledSkuPropery(skuItem.skuPropertyList,skuPropertyList,goodsPropDataMp)}}">{{skuUtil.getUnfilledSkuPropery(skuItem.skuPropertyList,skuPropertyList,goodsPropDataMp)}}项必填未填写</text>
+                                <text class="eah" wx:else>{{skuItem.skuPropertyList&&skuItem.skuPropertyList.length?'已填写':'未填写'}}</text>
+                                <v class="ev"></v>
+                            </v>
+                        </v>
+                        <v class="eab" wx:if="{{useGoodsIdentifier&&editConfig.showExternalSkuId}}">
+                            <v bind:touchstart="handleExternalSkuIdClick" class="spec-identifier ds9 eaa {{skuItem.warningExternalSkuId?'dnd':''}}" data-index="{{skuIndex}}">
+                                <f3 customInput focus bindblur="handleStandardBlur" bindinput="L" class="eac" cursorSpacing="{{56}}" data-index="{{skuIndex}}" data-maxlength="30" data-maxlength-message="商品编码最多30个字符" data-path="specList[{{skuIndex}}].externalSkuId" inputValue="{{skuItem.externalSkuId}}" placeholder="商品编码" placeholderStyle="color:#9C9C9C"></f3>
+                            </v>
+                        </v>
+                        <v class="dq3" wx:if="{{skuItem.soldQuantity||skuItem.reserveQuantity}}"> 已{{isMallGoods?'售':'团'}}<text class="ll">{{skuItem.soldQuantity||0}}</text>件，<text wx:if="{{skuItem.reserveQuantity>0}}">支付中<text class="ll">{{skuItem.reserveQuantity||0}}</text>件，</text>可{{isMallGoods?'售':'团'}}<text class="ll" wx:if="{{skuItem.quantityType===1}}">不限</text>
+                            <text class="ll" wx:else>{{skuItem.totalQuantity-skuItem.soldQuantity-skuItem.reserveQuantity}}</text>件 </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+        <v class="ha">
+            <v bindtap="onConfirm" class="daw">完成</v>
+            <t></t>
+        </v>
+    </v>
+    <d2 bind:cancel="setDataBooleanChange" bind:chooseChange="onChooseChange" data-path="chooseMaskVisible" options="{{operateList}}" show="{{chooseMaskVisible}}"></d2>
+    <k_ bind:close="setDataBooleanChange" bind:confirm="handleSpecAdd" data-path="showAddSpecDialog" showDialog="{{showAddSpecDialog}}"></k_>
+    <an id="_wxModal"></an>
+    <p slow bind:close="closeSortPanel" show="{{showSortPanel}}" title="规格分类" titleClass="eav">
+        <v class="eaw" slot="sup-title">（长按拖动 <a src="wx/613a" vClass="eax"></a>可调整顺序） </v>
+        <v class="eay" slot="body">
+            <scroll-view scrollY class="eaz">
+                <movable-area bindtouchend="handleTouchEnd" class="dud" style="height: {{sortSpecList.length*itemHeight}}px;">
+                    <movable-view bindchange="handleChange" class="category-item {{targetName===item.name&&dragging?'p0':''}}" damping="{{40}}" direction="vertical" disabled="{{!dragging}}" style="height: {{itemHeight}}px;" y="{{item.y}}" wx:for="{{sortSpecList}}" wx:key="name">
+                        <v class="cate-name">{{item.name}}</v>
+                        <v bindtouchstart="handleDragStart" class="dlh" data-index="{{index}}" data-name="{{item.name}}">
+                            <v class="cpe"></v>
+                        </v>
+                    </movable-view>
+                </movable-area>
+            </scroll-view>
+            <v class="pg">
+                <v bindtap="closeSortPanel" class="by1">取消</v>
+                <v bindtap="handleSortSave" class="by1 x4">保存</v>
+            </v>
+            <t></t>
+        </v>
+    </p>
+    <my batchSkuInfoList="{{batchSkuInfoList}}" bind:close="setDataBooleanChange" bind:confirm="handleConfirmBatchSet" data-path="showBatchSetDialog" disableEditQuantityMsg="{{disableEditQuantityMsg}}" editConfig="{{editConfig}}" goodsPropDataMp="{{goodsPropDataMp}}" quantitySynchronize="{{quantitySynchronize}}" skuPropertyList="{{skuPropertyList}}" wx:if="{{showBatchSetDialog}}"></my>
+    <mw bind:close="setDataBooleanChange" bind:submit="handleAddSpecFeatures" curSkuPropMap="{{curSkuPropMap}}" data-path="showAddSpecFeaturesPanel" goodsPropDataMp="{{goodsPropDataMp}}" skuPropertyList="{{skuPropertyList}}" wx:if="{{showAddSpecFeaturesPanel}}"></mw>
+    <mx batterySpecItem="{{batterySpecItem}}" bind:handleAdd="handleAddFixedSpecAttr" bind:handleClose="setDataBooleanChange" data-path="showAddFixedSpecPanel" selectedFixedSpecMap="{{selectedFixedSpecMap}}" wx:if="{{showAddFixedSpecPanel}}"></mx>
+</r>

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=function(t){return void 0===t&&(t={}),(0,r.b)(e({url:"/api/ktt_group/activity_feeds/query_hot_feeds",$c:!0,$s:!0},t))};var e=require("../../@babel/runtime/w"),r=require("../../c");

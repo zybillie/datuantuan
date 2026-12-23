@@ -1,0 +1,11 @@
+.badge{font-weight:400}
+.u7{display:inline-block;position:relative}
+.u8{right:0;top:0}
+.u8,.u9{position:absolute}
+.u9{right:18rpx;top:18rpx;transform:translate(100%,-100%)}
+.u_{position:absolute;right:0;top:0;transform:translate(100%,-50%)}
+.ly{background-color:#fa5151;border:1px solid #fff;border-radius:20rpx;height:20rpx;width:20rpx}
+.ly.u9{right:10rpx;top:10rpx}
+.ly.u_{transform:translate(50%,-50%)}
+.ka{align-items:center;background-color:#fa5151;border:1px solid #fff;border-radius:36rpx;color:#fff;display:flex;font-size:24rpx;height:36rpx;justify-content:center;line-height:1;min-width:36rpx;padding:6rpx 10rpx;text-align:center;white-space:nowrap}
+.d4{border-bottom-left-radius:0;font-size:20rpx}

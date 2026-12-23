@@ -1,0 +1,51 @@
+<r style="display: contents">
+    <el usePlace title="批量设置专属佣金"></el>
+    <v class="gk">
+        <v class="t-">
+            <v>点击复制链接，前往PC端批量设置佣金更方便~</v>
+            <v class="o5">
+                <v bindtap="Kv" class="ga">复制链接</v>
+            </v>
+        </v>
+        <v bindtap="Kt" class="e0u">
+            <v class="di8">我的帮卖团长</v>
+            <v class="e0v bz0">分组：{{selectGroupName||'全部分组'}}</v>
+            <v class="eux"></v>
+        </v>
+        <v wx:if="{{listData.length>0||hasMore}}">
+            <s bind:loadMore="loadMoreData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="">
+                <oh showCheckbox bind:changeSelect="changeSelect" index="{{index}}" isSelected="{{selectedMap[item.userNo]}}" item="{{item}}" wx:for="{{listData}}" wx:key="index"></oh>
+            </s>
+        </v>
+    </v>
+    <v class="tt" wx:if="{{!listData.length&&!hasMore&&!isLoading}}">
+        <bw hintText="该分组暂无数据"></bw>
+    </v>
+    <v class="aya">
+        <v class="an9">
+            <v bindtap="handleSelectAll" class="b-c">
+                <m select="{{isSelectAll}}"></m>
+                <text>全选</text>
+            </v>
+            <v bindtap="handleBatchSet" class="btn aa">批量设置(已选{{selectedNum}})</v>
+        </v>
+        <t></t>
+    </v>
+    <t deltaHeight="138"></t>
+    <p slow bind:close="handleClose" show="{{showFilterPanel}}" title="请选择分组">
+        <v class="eem" slot="body">
+            <scroll-view scrollY class="arc">
+                <v bindtap="Ku" class="arl" data-id="{{null}}">
+                    <v class="d_e">全部分组</v>
+                    <v class="vr" wx:if="{{!selectGroupId}}"></v>
+                </v>
+                <v bindtap="Ku" class="arl" data-id="{{item.groupId}}" wx:for="{{groupList}}" wx:key="index">
+                    <v class="d_e">{{item.groupName}}</v>
+                    <v class="vr" wx:if="{{selectGroupId===item.groupId}}"></v>
+                </v>
+                <t></t>
+            </scroll-view>
+        </v>
+    </p>
+    <nt bind:close="handleClose" bind:confirm="handleConfirm" data-path="showBatchSetModal" inputRate="{{inputRate}}" maxExtraRate="{{maxExtraRate}}" title="批量设置专属佣金比例" wx:if="{{showBatchSetModal}}"></nt>
+</r>

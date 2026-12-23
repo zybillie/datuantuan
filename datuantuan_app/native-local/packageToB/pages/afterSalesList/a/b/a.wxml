@@ -1,0 +1,31 @@
+<v class="amy">
+    <v class="customer-remark fsm" wx:if="{{item.buyerMemo}}">
+        <v class="am0">
+            <text class="h-0">团员备注：</text>
+            <text class="ezy">{{item.buyerMemo}}</text>
+        </v>
+        <v class="am2"></v>
+        <v bindtap="oi" class="aj4"></v>
+    </v>
+    <v bindtap="{{canEditRemark?'showRemarkDialog':''}}" class="owner-remark fsm" data-is-private="{{false}}">
+        <v class="am0">
+            <text class="h-0">团长备注：</text>
+            <text class="{{item.businessNote?'ezy':''}}">{{item.businessNote||'暂无'}}</text>
+        </v>
+        <block wx:if="{{canEditRemark}}">
+            <v class="am2"></v>
+            <v class="zj"></v>
+        </block>
+    </v>
+    <c_ businessRemarkMediaList="{{item.businessRemarkMediaList}}"></c_>
+    <v data-is-private bind:tap="{{canEditRemark?'showRemarkDialog':''}}" class="fsm" wx:if="{{item.secretRemark}}">
+        <v class="am0">
+            <text class="h-0">团长私密备注：</text>
+            <text class="{{item.secretRemark?'ezy':''}}">{{item.secretRemark}}</text>
+        </v>
+        <block wx:if="{{canEditRemark}}">
+            <v class="am2"></v>
+            <v class="zj"></v>
+        </block>
+    </v>
+</v>

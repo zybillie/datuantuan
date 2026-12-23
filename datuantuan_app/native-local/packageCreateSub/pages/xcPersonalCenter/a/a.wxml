@@ -1,0 +1,29 @@
+<v class="ch2">
+    <nb bind:onFilter="handleFilter" bind:onSearch="handleSearch" logs="{{logs}}" userNo="{{userNo}}"></nb>
+</v>
+<bw hintText="未找到“{{keyWords}}”相关素材" type="search" wx:if="{{keyWords&&!loading&&!hasMore&&!goodsList.length}}"></bw>
+<s bind:loadMore="loadMoreData" bind:onSearch="handleSearch" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="#ffffff" wx:else>
+    <v class="abe" wx:for="{{goodsList}}" wx:for-index="goodsListIndex" wx:key="id">
+        <nc externalClass="h" src="{{avatar}}" width="84"></nc>
+        <v bindtap="handleToDetail" class="hrj" data-id="{{item.id}}" data-log="5605578">
+            <v class="ef6 adg">
+                <v catch:tap="goToShopHome" class="ait"> {{nickName}} </v>
+                <v class="qb" wx:if="{{item.goodsInfo.maxPriceYuan}}">
+                    <block wx:if="{{item.goodsInfo.minPriceYuan===item.goodsInfo.maxPriceYuan}}"> ￥{{item.goodsInfo.maxPriceYuan}} </block>
+                    <block wx:else> ￥{{item.goodsInfo.minPriceYuan}}-{{item.goodsInfo.maxPriceYuan}} </block>
+                </v>
+                <v class="hrk" wx:if="{{item.content}}">
+                    <n content="{{item.content}}" line="7"></n>
+                </v>
+            </v>
+            <nd momentsResourceList="{{item.momentsResourceList}}"></nd>
+            <v class="ef6 hrl">
+                <v>{{item.publishAtShowTime}}发布</v>
+                <v class="c5z">
+                    <v catchtap="handleTrans" class="bm1 hrm {{item.hasTrans?'b':''}}" data-has-trans="{{item.hasTrans}}" data-id="{{item.id}}" data-log="5605574" wx:if="{{!isSelf}}">{{item.hasTrans?'已经转存':'转存相册'}}</v>
+                    <v catchtap="handleDownload" class="bm1 hrn" data-index="{{goodsListIndex}}" data-log="5605575">保存图文</v>
+                </v>
+            </v>
+        </v>
+    </v>
+</s>

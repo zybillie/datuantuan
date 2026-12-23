@@ -1,0 +1,21 @@
+<r style="display: contents">
+    <el backgroundColor="{{backgroundColor}}" showHeader="{{false}}" showHeaderTitleColor="#fff" title="{{resourceName}}" titleColor="#fff"></el>
+    <g externalClass="bwr" externalStyle="background-color:{{backgroundColor}}" src="{{headImageUrl}}"></g>
+    <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreText="" observerBgColor="{{backgroundColor}}" rootMargin="{{300}}">
+        <v class="b6j" style="background-color:{{backgroundColor}}" wx:if="{{!pageLoading}}">
+            <v class="item-wrap" wx:for="{{listData}}">
+                <e useNew bind:onImpr="handleItemImpr" data-goods-id="{{item.goodsId}}">
+                    <vi bottomSize="small" item="{{item}}" ownerUserNo="{{ownerUserNo}}" tracking="{{itemTracking}}" type="{{type}}"></vi>
+                </e>
+            </v>
+        </v>
+    </s>
+    <t bgColor="{{backgroundColor}}" deltaHeight="{{type==='b'?140:0}}"></t>
+    <v class="ha" wx:if="{{type==='b'}}">
+        <v class="fi7">
+            <button bind:tap="rightNowShare" class="btn"> 一键分享 </button>
+        </v>
+        <t></t>
+    </v>
+    <eu canShowShortLink externalLink newVersion supportPreview bind:close="hideShare" externalLinkData="{{externalLinkData}}" shareParams="{{shareParams}}" show="{{showShare}}"></eu>
+</r>

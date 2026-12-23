@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=function(){return(0,e.b)({url:"/api/ktt_group/generic_ability/query_city_info_by_ip",$e:!0,$c:!0}).catch(e.e)};var e=require("../../c");

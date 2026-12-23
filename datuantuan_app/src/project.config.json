@@ -1,0 +1,14 @@
+{
+  "appid": "wxe46b7dae5491c7ee",
+  "projectname": "datuantuan(ktt-reverse)",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "libVersion": "3.5.0"
+}

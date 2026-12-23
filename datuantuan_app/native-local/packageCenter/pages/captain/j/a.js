@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{helpInfo:[3,{}]},m:{Da(){this.t("confirm")},close(){this.t("close")}}});

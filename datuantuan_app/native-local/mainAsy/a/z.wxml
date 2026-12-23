@@ -1,0 +1,36 @@
+<c bind:close="close" closeType="inner">
+    <v class="dd {{bizToastData.length>1?'a45':''}}">
+        <v class="t">
+            <a src="wx/dc4d" vClass="gp"></a>开播提醒 </v>
+        <v class="a46">您预约的直播开始了，快去看看吧</v>
+        <block wx:if="{{bizToastData.length===1}}">
+            <v class="a47">
+                <v class="a48">
+                    <bs size="112" statusStyle="font-size: 20rpx; height: 28rpx;border-radius: 0 0 16rpx 16rpx;" style="position: absolute;"></bs>
+                    <a src="{{bizToastData[0].avatar}}" vClass="a49"></a>
+                </v>
+                <v class="alw">{{bizToastData[0].nickname}}</v>
+            </v>
+            <v bind:tap="tQ" class="btn" data-live-info="{{bizToastData[0]}}">
+                <e useNew log="8493699">进入直播间</e>
+            </v>
+        </block>
+        <v class="a4_" wx:else>
+            <scroll-view scrollY class="ux">
+                <v class="a5a" wx:for="{{bizToastData}}">
+                    <v class="left">
+                        <v class="a48">
+                            <bs size="84" statusStyle="font-size: 20rpx; height: 28rpx;border-radius: 0 0 14rpx 14rpx;" style="position: absolute;"></bs>
+                            <a src="{{item.avatar}}" vClass="a49"></a>
+                        </v>
+                        <v class="amt">{{item.nickname}}</v>
+                    </v>
+                    <v bind:tap="tQ" class="a5b" data-live-info="{{item}}">
+                        <e useNew log="8493699">进入直播间</e>
+                    </v>
+                </v>
+                <v class="a4-"></v>
+            </scroll-view>
+        </v>
+    </v>
+</c>

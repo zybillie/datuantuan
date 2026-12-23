@@ -1,0 +1,99 @@
+<r style="display: contents">
+    <el usePlace title="精选供货团长"></el>
+    <v class="es8" wx:if="{{showPageData}}">
+        <v class="es9 {{!promoterTitle?'es_':''}}">
+            <v class="es-" wx:if="{{promoterTitle}}">
+                <v>{{promoterTitle}}</v>
+            </v>
+        </v>
+        <e useNew bind:onImpr="listImpr">
+            <v class="eta" style="padding-bottom: {{!applied?138:0}}rpx;">
+                <v class="c7g" wx:if="{{promoterAvatar}}">
+                    <v class="etb">
+                        <a src="{{promoterAvatar}}" vClass="etc" webp="{{false}}"></a>
+                    </v>
+                    <v class="etd">
+                        <v>{{promoterNickname}}</v>
+                        <v class="abm">团长</v>
+                    </v>
+                    <v class="ete" wx:if="{{promoterDesc}}">
+                        <v class="etf"></v>
+                        <v>“{{promoterDesc}}”</v>
+                    </v>
+                </v>
+                <block wx:if="{{!applied}}">
+                    <v bindtap="toggleSelect" class="ack" data-user-no="{{item.userNo}}" wx:for="{{list}}" wx:key="userNo">
+                        <v class="left">
+                            <e useNew bind:onImpr="selectBtnImpr">
+                                <m select="{{selectMap[item.userNo]}}"></m>
+                            </e>
+                        </v>
+                        <v class="right">
+                            <a src="{{item.avatar}}" vClass="eia" webp="{{false}}"></a>
+                            <v class="ct7">
+                                <v class="j2">
+                                    <v class="d4">{{item.nickname}}</v>
+                                </v>
+                                <v class="ah-">
+                                    <v class="h9" wx:for="{{item.statData}}" wx:for-item="el" wx:key="index">{{el.title}}: <text>{{el.data}}</text>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </block>
+                <block wx:else>
+                    <v class="ack" wx:for="{{afterApplyList}}" wx:key="userNo">
+                        <v class="right">
+                            <a src="{{item.avatar}}" vClass="eia" webp="{{false}}"></a>
+                            <v class="ct7">
+                                <v class="j2">
+                                    <v class="d4">{{item.nickname}}</v>
+                                    <v class="abm" wx:if="{{resultMap[item.userNo]===STATUS.SUCCESS}}">已成为帮卖团长</v>
+                                    <v class="abm etg" wx:else>待成为帮卖团长</v>
+                                </v>
+                                <v class="ah-">
+                                    <v class="h9" wx:for="{{item.statData}}" wx:for-item="el" wx:key="index">{{el.title}}: <text>{{el.data}}</text>
+                                    </v>
+                                </v>
+                            </v>
+                            <e useNew bind:onImpr="goHelpSellImpr" wx:if="{{resultMap[item.userNo]===STATUS.SUCCESS}}">
+                                <v bindtap="goHelpSell" class="btn" data-user-no="{{item.userNo}}">去帮卖</v>
+                            </e>
+                        </v>
+                    </v>
+                </block>
+                <e useNew bind:onImpr="reporterImpr">
+                    <v bindtap="goReporter" class="eth">投诉与建议</v>
+                </e>
+            </v>
+        </e>
+        <block wx:if="{{!applied}}">
+            <t></t>
+            <v class="fe">
+                <e useNew bind:onImpr="bottomImpr">
+                    <v class="awb">
+                        <v bindtap="toggleSelectAll" class="bix">
+                            <m select="{{currentSelectCount>0&&currentSelectCount>=list.length}}"></m>
+                            <v class="d4">全选</v>
+                        </v>
+                        <v bindtap="submit" class="btn">一键申请帮卖({{currentSelectCount}}/{{list.length}})</v>
+                    </v>
+                </e>
+                <t></t>
+            </v>
+        </block>
+        <block wx:elif="{{hasSupplyUser}}">
+            <t></t>
+            <v class="fe">
+                <v class="awb">
+                    <v bind:tap="handleForwardCanHelpSell" class="btn uo">前往可帮卖的团</v>
+                </v>
+                <t></t>
+            </v>
+        </block>
+    </v>
+    <an id="_wxModal"></an>
+    <e7 pageSn="{{pageSn}}" wx:if="{{!needNvford}}"></e7>
+    <d bind:close="C" cntLimitNum="{{cntLimit}}" supplyCntNum="{{supplyCnt}}" wx:if="{{showSupplyLimitModal}}"></d>
+</r>

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.D=void 0;var e=require("./h4"),r=require("./h6"),t=require("../../c");exports.D={title:r.D,path:t.L.captain,imageUrl:e.D};

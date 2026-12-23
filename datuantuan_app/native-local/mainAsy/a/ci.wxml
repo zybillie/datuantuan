@@ -1,0 +1,51 @@
+<block wx:if="{{subscribeInfo.guideContent}}">
+    <slot wx:if="{{!hasSubscribed||showBar&&showBarLimited}}"></slot>
+    <v class="external-class" wx:if="{{publicNumber.action===ACTION.BAR&&showBar&&showBarLimited&&isBrandHeader}}">
+        <v bind:tap="subscribe" class="baz  public-bg">
+            <v class="ba0">{{subscribeInfo.guideContent}}</v>
+            <v class="ba1 button-class">
+                <e useNew bind:onImpr="vi">{{text.displayText(subscribeInfo.action,ACTION_TYPE,null,isSubscribed)}}</e>
+            </v>
+            <e useNew bind:onImpr="vj">
+                <v catchtap="handleClose" class="ba2" data-log="7854239"></v>
+            </e>
+        </v>
+    </v>
+    <v class="external-class" wx:elif="{{publicNumber.action===ACTION.BAR&&showBar&&showBarLimited}}">
+        <v bind:tap="subscribe" class="acd container-class" style="{{guideContainerStyle}}">
+            <v class="ba0 text-class">{{subscribeInfo.guideContent}}</v>
+            <v class="ba1 button-class">
+                <e useNew bind:onImpr="vi">{{text.displayText(subscribeInfo.action,ACTION_TYPE,null,isSubscribed)}}</e>
+            </v>
+            <e useNew bind:onImpr="vj">
+                <v catchtap="handleClose" class="ba2 delete-class" data-log="7854239"></v>
+            </e>
+        </v>
+    </v>
+    <c showClose="{{false}}" wx:if="{{publicNumber.action===ACTION.DIALOG&&!( hasSubscribed&&(locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}">
+        <v catchtap="move" class="ba3 {{newStyle?'bax':''}}">
+            <v bindtap="close" class="bq"></v>
+            <e useNew bind:onImpr="vi" wx:if="{{newStyle}}">
+                <v bindtap="subscribe" class="bay"></v>
+            </e>
+            <block wx:else>
+                <v class="aw2" style="{{subscribeInfo.mockDialog?'margin-bottom:40rpx;':''}}">
+                    <v class="ba4">{{subscribeInfo.guideTitle}}</v>
+                    <v class="gr {{subscribeInfo.mockDialog?'dn':''}}">{{subscribeInfo.guideContent}}</v>
+                    <v class="alu" wx:if="{{subscribeInfo.mockDialog}}">
+                        <g lazyLoad externalClass="h" src="{{captainInfo.avatar}}"></g>
+                        <v class="j"> {{formate.ellipsisStr(captainInfo.nickName,10)}} </v>
+                    </v>
+                </v>
+                <v class="ha">
+                    <v bindtap="subscribe" class="lf" data-subscribe-type="dialog">
+                        <e useNew bind:onImpr="vi"> {{text.displayText(subscribeInfo.action,ACTION_TYPE,1)}} </e>
+                    </v>
+                </v>
+            </block>
+        </v>
+    </c>
+</block>
+<ej subscribeBarClass="ba5" wx:elif="{{showData&&publicNumber.action===ACTION.BAR&&publicNumber.pageName==='ktt_newpersonal'}}"></ej>
+<bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{locationSubscribeMessage}}" useExternal="0"></bp>
+<ek bind:changeSubscribeGuide="changeSubscribeGuide" guideSrc="{{imgUtil.getCDNImgURL('wx/4c7a')}}" id="authRejectSubscribeGuide" show="{{showRejectGuide}}"></ek>

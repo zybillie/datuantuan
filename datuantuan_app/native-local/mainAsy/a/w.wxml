@@ -1,0 +1,34 @@
+<c useDefaultBg bind:close="close" closeType="inner">
+    <v class="a4v">
+        <v class="t">口碑等级预警</v>
+        <v class="lq">及时关注数据，防止 <a src="{{womLvlImg}}"></a>降级 </v>
+        <v class="a4w">
+            <v class="a4x a4y">
+                <v class="a4z a40">口碑指标</v>
+                <v class="a4z">当前数据</v>
+                <v class="a4z">{{womLvlText}}要求</v>
+            </v>
+            <v class="a4x" wx:if="{{needShpRto}}">
+                <v class="a4z a40">72小时发货率</v>
+                <v class="a4z a41">{{shpRto}}%</v>
+                <v class="a4z">≥{{needShpRto}}%</v>
+            </v>
+            <v class="a4x" wx:if="{{needWeightedCrtAfsRto}}">
+                <v class="a4z a40">售后率排名</v>
+                <v class="a4z a41">前{{weightedCrtAfsRto}}%</v>
+                <v class="a4z">前{{needWeightedCrtAfsRto}}%</v>
+            </v>
+            <v class="a4x" wx:if="{{needNgtiveScrRto}}">
+                <v class="a4z a40">团长差评率</v>
+                <v class="a4z a41">{{ngtiveScrRto}}%</v>
+                <v class="a4z">≤{{needNgtiveScrRto}}%</v>
+            </v>
+            <v class="a4x" wx:if="{{needScrCnt}}">
+                <v class="a4z a40">评论数</v>
+                <v class="a4z a41">{{scrCnt}}条</v>
+                <v class="a4z">≥{{needScrCnt}}条</v>
+            </v>
+        </v>
+        <v bindtap="tP" class="a42">前往查看</v>
+    </v>
+</c>

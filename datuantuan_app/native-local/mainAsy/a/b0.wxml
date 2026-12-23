@@ -1,0 +1,24 @@
+<p slow bind:close="close" show="{{show}}" title="请选择团购">
+    <v class="tp" slot="body" wx:if="{{hasShowed}}">
+        <v class="a9m" wx:if="{{showSelectedTab}}">
+            <v bind:tap="handleTapTab" class="a9n {{item.id===selectedTab?'lz':''}}" data-item="{{item}}" wx:for="{{FILTER_TAB_LIST}}" wx:key="id"> {{item.text}} </v>
+        </v>
+        <scroll-view scrollWithAnimation scrollY class="scroll-container" scrollTop="{{scrollTop}}">
+            <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="没有更多了" rootMargin="{{100}}">
+                <v class="tq">
+                    <v bindtap="uc" class="tr" data-item="{{item}}" wx:for="{{activityList}}" wx:key="index">
+                        <v class="j2">
+                            <v class="l_"> {{item.displayType===DISPLAY_TYPE.mall?'(店铺)':''}}{{item.activityTitle}} </v>
+                            <v class="d1" wx:if="{{item.createAt}}"> {{item.createAt}}发布 <v class="a9o" wx:if="{{toRefundMap[item.activityNo]>0}}"> 待处理 </v>
+                            </v>
+                        </v>
+                        <v wx:if="{{item.id===selectActivity.id}}">
+                            <v class="gu"></v>
+                        </v>
+                    </v>
+                </v>
+            </s>
+            <t></t>
+        </scroll-view>
+    </v>
+</p>

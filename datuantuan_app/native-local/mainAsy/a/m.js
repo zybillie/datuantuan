@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{invitor:[0,""]},m:{close(){this.t("close")}},lifetimes:{attached(){this.t("onConfirmCommonToast")}}});

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=void 0,exports.q={url:"/api/ktt_order_core/customer/ordering/query_promise_info_on_order_page",auth:!1,$s:!0,$c:!0};

@@ -1,0 +1,102 @@
+<r style="display: contents">
+    <v bind:touchend="$onPageViewTouchEnd" class="be5">
+        <el usePlace title="商品核销"></el>
+        <v class="gs8" wx:if="{{!isAll}}">
+            <v class="fwn" wx:if="{{activityType===allActivityType.DISTRIBUTION||canShowExpressSelector}}">
+                <v bind:tap="openChangeOrderMask" class="tab-item" wx:if="{{activityType===allActivityType.DISTRIBUTION}}">
+                    <v class="btd">{{selectActivity.label||'全部团长订单'}}</v>
+                    <v class="aq2"></v>
+                </v>
+                <v bind:tap="openExpressSelector" class="tab-item" wx:if="{{canShowExpressSelector}}">
+                    <v class="btd">{{selectExpress.displayName}}</v>
+                    <v class="aq2"></v>
+                </v>
+            </v>
+            <v bind:tap="XW" class="gs9" wx:if="{{isSiteCommission}}">
+                <v class="ge2">{{selectExpress.siteName}}</v>
+                <v class="gs_"></v>
+            </v>
+            <v class="gs4" wx:if="{{collectionNo}}">
+                <ur activityNo="{{collectionNo}}" bind:allConfirm="XQ" bind:confirm="handleGoodsSelector" id="goodsSelectorComp" isSiteCommission="{{isSiteCommission}}" trackingData="{{trackingData.goodsSelector}}"></ur>
+            </v>
+        </v>
+        <v class="fwv">
+            <by bind:onSearch="handleSearch" inputClass="search-input" searchClass="aea" searchValue="{{searchValue}}"></by>
+        </v>
+        <v class="cgv">
+            <v bind:tap="handleChangeNav" class="gta" data-value="{{item}}" wx:for="{{navList}}" wx:key="index">
+                <v class="cgw {{selectedNavKey===item?'cgx':''}}"> {{orderNavInfo[item].name}}<text wx:if="{{selectedNavKey===item}}">{{orderNavInfo[item].count}}</text>
+                </v>
+            </v>
+        </v>
+        <v class="cgy" wx:if="{{isAll}}">
+            <v bind:tap="triggerExpressType" class="left">
+                <v class="r8">
+                    <m select="{{expressMention}}"></m>
+                </v>
+                <v class="d4">仅展示自提订单</v>
+                <v class="bc6"></v>
+            </v>
+            <v bind:tap="triggerOrderSort" class="right">
+                <v class="av9">
+                    <b1 bind:showTimePanel="showTimePanel" changeTimePanelVisible="{{changeTimePanelVisible}}" endDateStr="{{endDateStr}}" filterList="{{['TIME']}}" startDateStr="{{startDateStr}}" tabItemClass="giy" tabsClass="gs-" timeLabel="{{timeLabel}}"></b1>
+                </v>
+                <v class="av9">
+                    <v class="lj">下单时间</v>
+                    <v class="ad6">
+                        <v class="ad7 zt {{orderSort==='asc'?'lz':''}}"></v>
+                        <v class="ad7 x1 {{orderSort==='desc'?'lz':''}}"></v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <uy></uy>
+        <v class="list-container" wx:if="{{firstLoaded&&orderList.length>0}}">
+            <v class="aj6">
+                <s bind:loadMore="loadListData" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="">
+                    <v class="ach" wx:for="{{orderList}}" wx:for-item="list" wx:key="index">
+                        <in bind:onOrderInfoChange="handleOrderInfoChange" bind:onSelectChange="handleSelectChange" canForwardActivity="{{isAll}}" controlInfo="{{tools.getSelectOrder(selectOrderMap,item.parentOrderSn)}}" info="{{item}}" isSiteCommission="{{isSiteCommission}}" item="{{item}}" wx:for="{{list}}" wx:key="parentOrderSn"></in>
+                    </v>
+                </s>
+            </v>
+        </v>
+        <v class="tt" wx:else>
+            <bw hintText="暂无订单" type="order"></bw>
+        </v>
+        <t deltaHeight="{{164}}"></t>
+        <v class="ha">
+            <v class="cy6">
+                <block wx:if="{{isAll}}">
+                    <v bindtap="handleShowConfirmDialog" class="d66">
+                        <v class="e_">
+                            <v class="badge {{selectedNumber<10?'dij':''}}" wx:if="{{selectedNumber}}">{{selectedNumber}}</v>
+                        </v>
+                        <v class="qrcode-text">标记提货</v>
+                    </v>
+                    <v bindtap="XU" class="awb">
+                        <v class="cjw"></v>
+                        <v class="qrcode-text">生成核销码</v>
+                        <v catch:tap="empty" class="q" wx:if="{{bottomBubbleVisible}}"> 生成核销码后引导团员扫码核销 <v bind:tap="XZ" class="g0"></v>
+                            <v class="ad7"></v>
+                        </v>
+                    </v>
+                </block>
+                <block wx:else>
+                    <v bindtap="XU" class="d66" wx:if="{{!isSiteCommission}}">
+                        <v class="e_ bar"></v>
+                        <v class="qrcode-text">生成核销码</v>
+                    </v>
+                    <v bindtap="handleShowConfirmDialog" class="awb {{!isSiteCommission?'':'gtb'}}"> {{selectedNumber?'确认核销('+selectedNumber+'个商品)':'请选择本次核销的商品'}} </v>
+                </block>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <ut showSiteCancelNumber activityNo="{{collectionNo}}" bind:change="onAddressSiteChange" bind:close="closeChangeCommissionSiteDrawer" selectAddress="{{selectExpress}}" show="{{changeCommissionSiteDrawerVisible}}" wx:if="{{isSiteCommission&&!isAll}}"></ut>
+    <io bind:onClose="handleCloseConfirmDialog" bind:onConfirm="handleSubmit" goodsInfoMap="{{goodsInfoMap}}" hasGroupOrder="{{hasGroupOrder}}" manageOrderInfo="{{manageOrderInfo}}" manageParentOrderList="{{manageParentOrderList}}" showActivity="{{isAll}}" wx:if="{{showConfirmDialog}}"></io>
+    <uw activityNo="{{collectionNo}}" bind:onClose="XR" bind:onConfirm="XS" wx:if="{{showConfirmAllDialog}}"></uw>
+    <ux activityNo="{{collectionNo}}" bind:cancel="XV" show="{{isShowCodeMenuPanel}}" wx:if="{{ready}}"></ux>
+    <us activityNo="{{collectionNo}}" bind:changeActivityNo="changeActivityNo" bind:close="closeChangeOrderMask" selectActivity="{{selectActivity}}" show="{{showChangeOrderMask}}" wx:if="{{activityType===allActivityType.DISTRIBUTION}}"></us>
+    <uo showSiteCancelNumber activityNo="{{collectionNo}}" bind:change="onExpressChange" bind:close="closeExpressSelector" expressList="{{expressList}}" helpSellActivityNo="{{helpSellActivityNo}}" id="expressSelectorComp" selectExpress="{{selectExpress}}" show="{{showExpressSelector}}" wx:if="{{canShowExpressSelector&&collectionNo}}"></uo>
+    <b3 bind:changeTime="handleChangeTime" bind:close="e8" id="change-time-panel" show="{{changeTimePanelVisible}}"></b3>
+</r>

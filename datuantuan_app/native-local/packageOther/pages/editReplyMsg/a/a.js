@@ -1,0 +1,1 @@
+var e=require("../../../../c");(0,e.p)({p:{isModify:Boolean,remark:[0,""]},m:{close(){this.t("close")},changeValue(t){var a=t.detail.value;this.s({remark:t.detail.value}),a.length>=50&&(0,e.h)({title:"备注最多可输入50个字",icon:"none"})},submit:(0,e.t)(function(){this.t("submit",{remark:this.data.remark})})}});

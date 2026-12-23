@@ -1,0 +1,15 @@
+<c bind:close="close" closeType="inner">
+    <v class="y6">
+        <v class="t">设置备注</v>
+        <v class="gn" wx:if="{{followerInfo.avatar}}">
+            <j externalClass="h" src="{{followerInfo.avatar}}"></j>
+            <v class="j2">{{followerInfo.nickName}}</v>
+        </v>
+        <v class="y7">
+            <input focus bind:blur="L" bind:input="handleStandardBlur" class="y8" cursorSpacing="100" data-maxlength="8" data-maxlength-message="最多可以输入8个字符" data-path="text" placeholder="请输入备注" placeholderClass="y9" type="text" value="{{text}}"></input>
+            <v class="h9">
+                <text>{{text.length}}</text>/8</v>
+        </v>
+        <v bindtap="onConfirm" class="x4">确定</v>
+    </v>
+</c>

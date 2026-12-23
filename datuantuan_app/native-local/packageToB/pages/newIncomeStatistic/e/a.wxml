@@ -1,0 +1,7 @@
+<c bind:close="close" showClose="{{false}}">
+    <v class="a6f">
+        <v class="t">{{title}}</v>
+        <v class="dd">{{content}}</v>
+        <v bindtap="close" class="btn"> 知道了 </v>
+    </v>
+</c>

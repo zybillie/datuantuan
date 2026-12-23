@@ -1,0 +1,5 @@
+<v bindtap="handleClick" class="doo">
+    <v class="dop ll">设置首单优惠促进新团员下单，收获好口碑</v>
+    <v class="dop">查看案例 <v class="d d7"></v>
+    </v>
+</v>

@@ -1,0 +1,10 @@
+<c bind:close="close" closeType="inner">
+    <v class="y2">
+        <v class="t">{{title}}分类</v>
+        <v class="y3">
+            <input bind:blur="oX" bind:input="lC" class="y4" cursorSpacing="120" maxlength="{{MAX_LENGTH+30}}" placeholder="请输入分类名称" placeholderClass="c" value="{{inputValue}}"></input>
+            <v class="y5">{{inputValue.length}}/{{MAX_LENGTH}}</v>
+        </v>
+        <v bind:tap="confirm" class="lm">确认{{title}}</v>
+    </v>
+</c>

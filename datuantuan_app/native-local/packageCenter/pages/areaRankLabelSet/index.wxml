@@ -1,0 +1,183 @@
+<template name="sale-tag">
+    <a mode="heightFix" src="{{helpSellTag}}" vClass="cw7"></a>
+</template>
+<template name="mouth-tag">
+    <v class="a29">
+        <a mode="heightFix" src="{{wordMouthInfo.iconUrl}}" vClass="a3s"></a>
+    </v>
+</template>
+<r style="display: contents">
+    <el showHeader="{{false}}" title="设置标签"></el>
+    <v class="cwb"></v>
+    <v class="cwc">
+        <v class="cwd"></v>
+        <v class="cwe"></v>
+        <v class="cwf">
+            <a src="{{avatar}}" vClass="h"></a>
+            <v class="j">{{nickname}}</v>
+            <v class="cwg" wx:if="{{currentTagList.length>0||curLevel.level&&showCaptLevelToC||wordMouthInfo.markId&&wordMouthInfo.status===PUBLIC_PRAISR_STATUS.HAD_RECEIVE}}">
+                <v class="ok" wx:if="{{wordMouthInfo.markId&&wordMouthInfo.status===PUBLIC_PRAISR_STATUS.HAD_RECEIVE}}">
+                    <template is="mouth-tag" data="{{wordMouthInfo:wordMouthInfo}}"></template>
+                </v>
+                <v class="ok" wx:if="{{curLevel.level&&showCaptLevelToC}}">
+                    <template is="sale-tag" data="{{helpSellTag:helpSellTag}}"></template>
+                </v>
+                <v class="ok" wx:for="{{currentTagList}}" wx:key="index">
+                    <b_ item="{{item}}"></b_>
+                </v>
+            </v>
+            <v class="cwh" wx:else>未设置团长标签</v>
+        </v>
+        <v class="cwo ck-" wx:if="{{commonTip}}">{{commonTip}}</v>
+        <v class="area-rank-block ck-">
+            <v class="cwi">
+                <v class="cwj">区域排名标签</v>
+                <v class="cwk">选择后将对外展示，彰显实力 <a bind:tap="BA" src="wx/d87e.png"></a>
+                </v>
+            </v>
+            <v bind:tap="handleSelect" class="cwl cw3 {{index===0?'cwm':'cwn'}}" data-disable="{{!item.labelText}}" data-type="{{item.rankLabelType}}" wx:for="{{labels}}" wx:key="index">
+                <v class="e7h">
+                    <b_ item="{{item}}" wx:if="{{item.labelText}}"></b_>
+                    <v class="a02" wx:else>
+                        <v class="cw4" wx:if="{{item.rankLabelType==RANK_TYPE.PROVINCE}}">
+                            <text wx:if="{{isCalculating}}">数据统计中，上月省排名会在统计结束后发布</text>
+                            <text wx:elif="{{!isCalculating&&!province}}">在下方设置地址后，下月初可查看省排名</text>
+                            <text wx:elif="{{!isCalculating&&province}}">省排名可于下月初查看</text>
+                        </v>
+                        <v class="cw4" wx:if="{{item.rankLabelType==RANK_TYPE.CITY}}">
+                            <text wx:if="{{isCalculating}}">数据统计中，上月市排名会在统计结束后发布</text>
+                            <text wx:elif="{{!isCalculating&&!city}}">在下方设置地址后，下月初可查看市排名</text>
+                            <text wx:elif="{{!isCalculating&&city}}">市排名可于下月初查看</text>
+                        </v>
+                    </v>
+                </v>
+                <v class="gu {{item.rankLabelType===currentSelectedRank?'lz':''}} {{!item.labelText?'ab':''}}"></v>
+            </v>
+            <v class="cwp">
+                <v class="bs7">
+                    <v class="left">本月排名预测</v>
+                    <v class="right">
+                        <v bind:tap="Bw" class="cwz">
+                            <v class="cw1" wx:if="{{!province}}">设置地址，查看排名</v>
+                            <v class="cw0"></v>
+                            <v class="cw2" wx:if="{{province}}">
+                                <text>{{province}}</text>
+                                <text wx:if="{{city}}">{{city}}</text>
+                                <text wx:if="{{district}}">{{district}}</text>
+                            </v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </v>
+                <v class="cwq" wx:if="{{isLast2HoursOfThisMonth}}">为倡导公平公正的氛围,月末最后2小时不更新实时排名</v>
+                <block wx:if="{{!useSimpleData}}">
+                    <v class="cw9" wx:if="{{predRankDetailList.length>1}}">
+                        <v bindtap="Bt" class="cw_ {{item.type===showPredRankType?'cw-':''}}" data-target-type="{{item.type}}" wx:for="{{predRankDetailList}}"> {{item.text}} </v>
+                    </v>
+                    <v class="cwr">
+                        <v class="cws cwx">
+                            <v class="cwt b50">团长</v>
+                            <v class="cwt {{item.isSelf?'a4t':''}}" wx:for="{{predRankMap[showPredRankType]||[]}}" wx:key="index">
+                                <a src="{{item.avatar}}" vClass="cwu"></a> {{item.nickname}} <v class="cwv" wx:if="{{item.isSelf}}">我</v>
+                            </v>
+                        </v>
+                        <v class="cws">
+                            <v class="cwt b50">排名</v>
+                            <v class="cwt {{item.isSelf?'a4t':''}}" wx:for="{{predRankMap[showPredRankType]||[]}}" wx:key="index"> {{item.rankPreview}} <v class="cv9 cv_" wx:if="{{item.trendType===RANK_TREND.FAIR}}"></v>
+                                <v class="cv9 zt" wx:elif="{{item.trendType===RANK_TREND.UP}}"></v>
+                                <v class="cv9 x1" wx:elif="{{item.trendType===RANK_TREND.DOWN}}"></v>
+                            </v>
+                        </v>
+                        <v class="cws cwy">
+                            <v class="cwt b50">当月销售额</v>
+                            <v class="cwt {{item.isSelf?'a4t':''}}" wx:for="{{predRankMap[showPredRankType]||[]}}" wx:key="index"> {{item.gmvPreview}} <v class="cww" wx:if="{{item.gmvDiff}}">(还差{{item.gmvDiff}})</v>
+                            </v>
+                        </v>
+                    </v>
+                </block>
+                <v class="cv4" wx:elif="{{predRank.length>0}}">
+                    <v class="cv5" wx:for="{{predRank}}" wx:key="index">
+                        <v class="cv6">
+                            <v class="t r7">{{item.region}}：</v>
+                            <v class="cv8">{{item.curRank}}</v>
+                            <v class="cv9 cv_" wx:if="{{item.trendType===RANK_TREND.FAIR}}"></v>
+                            <v class="cv9 zt" wx:elif="{{item.trendType===RANK_TREND.UP}}"></v>
+                            <v class="cv9 x1" wx:elif="{{item.trendType===RANK_TREND.DOWN}}"></v>
+                        </v>
+                        <v class="cv7" wx:if="{{!isLast2HoursOfThisMonth&&item.curGmvDiff}}">
+                            <v class="t">交易额距前1位还差：</v>
+                            <v class="cv8">{{item.curGmvDiff}}</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="cw8" wx:if="{{rankOptionVisible&&viewCaptainRank}}">
+                <v class="switch-name">个人中心是否展示排名</v>
+                <switch bindchange="BD" checked="{{!!showRankOption}}" color="#07C160" style="zoom: 0.7"></switch>
+            </v>
+        </v>
+        <v class="mouth-rank-block ck-" wx:if="{{wordMouthInfo.markId}}">
+            <v class="cwi">
+                <v class="cwj"> 帮卖口碑 <v bindtap="BE" class="cw5"> 查看规则 <v class="ev"></v>
+                    </v>
+                </v>
+                <v class="cwk">根据发货、售后等指标综合计算，每日更新</v>
+            </v>
+            <v class="cwl cw3">
+                <v class="word-left-part">
+                    <template is="mouth-tag" data="{{wordMouthInfo:wordMouthInfo}}"></template>
+                </v>
+                <v class="cw6">
+                    <block wx:if="{{wordMouthInfo.status!==PUBLIC_PRAISR_STATUS.HAD_RECEIVE}}"> 未解锁 <v class="a3e"></v>
+                    </block>
+                </v>
+            </v>
+        </v>
+        <v class="sell-rank-block ck-" wx:if="{{curLevel.level}}">
+            <v class="cwi">
+                <v class="cwj"> 带货等级 <v bindtap="goToCargoGrade" class="cw5"> 查看规则 <v class="ev"></v>
+                    </v>
+                </v>
+                <v class="cwk">根据卖货能力综合打分，每日更新</v>
+            </v>
+            <v bind:tap="BF" class="cwl cw3">
+                <template is="sale-tag" data="{{helpSellTag:helpSellTag}}"></template>
+                <v class="gu {{saleTagSelected?'lz':''}}"></v>
+            </v>
+        </v>
+        <v class="cap-age-block ck-" wx:if="{{ageLabelContent.tagOptId}}">
+            <v class="cwi">
+                <v class="cwj"> 团长年限荣誉 </v>
+                <v class="cwk">根据团长经验及年限获得标签</v>
+            </v>
+            <v bind:tap="BG" class="cwl cw3">
+                <b_ item="{{ageLabelContent}}"></b_>
+                <v class="gu {{ageLabelSelected?'lz':''}}"></v>
+            </v>
+        </v>
+        <v class="other-tags-block ck-" wx:if="{{currentTagLength>1}}">
+            <v class="cwi">
+                <v class="cwj"> 其他标签 <v class="cw5">(可多选)</v>
+                </v>
+                <v class="cwk">汇总从活动等渠道获得的标签</v>
+            </v>
+            <block wx:for="{{TAG_ITEMS}}" wx:for-item="tagKey" wx:key="index">
+                <v bind:tap="Bz" class="cwl cw3" data-idx="{{index}}" data-tag-key="{{tagKey}}" wx:for="{{tagMap[tagKey]}}">
+                    <v class="e7h">
+                        <b_ item="{{item}}"></b_>
+                    </v>
+                    <v class="gu {{item.hasChoose?'lz':''}}"></v>
+                </v>
+            </block>
+        </v>
+        <v class="cv-"></v>
+        <t></t>
+        <v class="cwa">
+            <v bind:tap="submit" class="hk">确认</v>
+            <t></t>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+    <jg bind:close="Bx" bind:confirm="By" maxModifyCnt="{{maxModifyCnt}}" modifiableCnt="{{modifiableCnt}}" wx:if="{{showAddressConfirmDialog}}"></jg>
+    <jh bind:close="Bs" kttHeader="{{kttHeader}}" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.noPositionGuideMask]}}"></jh>
+</r>

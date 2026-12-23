@@ -1,0 +1,5 @@
+<scroll-view bindscroll="sk" enableFlex="{{enableFlex}}" id="tabs" scrollLeft="{{scrollLeft}}" scrollTop="{{scrollTop}}" scrollWithAnimation="{{scrollWithAnimation}}" scrollX="{{scrollX}}" scrollY="{{scrollY}}" style="{{(enableFlex?'display: flex;':'')+wrapStyle}}" throttle="{{false}}">
+    <v id="tabs-wrap" style="{{(enableFlex?'display: flex;':'')+wrapStyle}}">
+        <slot></slot>
+    </v>
+</scroll-view>

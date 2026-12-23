@@ -1,0 +1,1 @@
+(0,require("../../c").p)({externalClasses:["external-class","mask-class","img-class"],p:{src:[0,""],mode:[0,"scaleToFill"]},m:{}});

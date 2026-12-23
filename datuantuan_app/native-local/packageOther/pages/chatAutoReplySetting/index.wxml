@@ -1,0 +1,18 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bindback="back" title="{{curKey==='1'?'离线自动回复':'首句欢迎语'}}"></el>
+    <v class="fjf">
+        <p6 bind:emitData="PM" contentPlaceHolder="你好，我暂时不在线，一会再和你联系。" contentTitle="离线回复内容" id="auto-reply" initData="{{initDataObj[SCENE.AUTO_REPLY]}}" ownerUserNo="{{ownerUserNo}}" replyScene="{{SCENE.AUTO_REPLY}}" wx:if="{{curKey==='1'}}"></p6>
+        <p6 bind:emitData="PM" contentPlaceHolder="您好，欢迎光临，客服排队等待中，请耐心等待5min，若联系不到可以添加下方微信二维码。" contentTitle="首句欢迎内容" id="first" initData="{{initDataObj[SCENE.FIRST]}}" ownerUserNo="{{ownerUserNo}}" replyScene="{{SCENE.FIRST}}" wx:elif="{{curKey==='2'}}"></p6>
+        <v class="hk">
+            <v class="fjg" wx:if="{{initDataObj[curKey].replyStatus===2}}">
+                <v bind:tap="handleStop" class="u6">停用</v>
+                <v bind:tap="handleSubmit" class="x4" data-type="save">保存</v>
+            </v>
+            <v class="fjg" wx:else>
+                <v bind:tap="handleSubmit" class="x4" data-type="saveAndStart">保存并启用</v>
+            </v>
+            <t default="{{16}}" style="width: 100%"></t>
+        </v>
+        <t default="{{0}}"></t>
+    </v>
+</r>

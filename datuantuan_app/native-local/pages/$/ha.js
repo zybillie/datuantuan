@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.g=void 0;var e=require("../../c"),r=require("./hb"),t=require("./hc"),u=require("./kj");exports.g=(0,e._)(function(){return(0,e.f)((0,e.b)(u.q).catch(e.e),function(e){var{result:{hasMoments:u=!1}={}}=e||{};return u?[r.m[0],t.x,r.m[1]]:r.m})});

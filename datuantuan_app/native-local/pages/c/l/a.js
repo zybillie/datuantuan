@@ -1,0 +1,1 @@
+var e=require("../../../c");(0,e.p)({p:{collectionActivityNo:[0,""],ownerUserNo:[0,""]},m:{aeA(){var{collectionActivityNo:i,ownerUserNo:o}=this.data;this.$click({page_el_sn:3316431}),(0,e.O)({url:e.L.feedBack,params:{collection_activity_no:i,owner_user_no:o}})},handleImpr(){this.$impr({page_el_sn:3316431})}}});

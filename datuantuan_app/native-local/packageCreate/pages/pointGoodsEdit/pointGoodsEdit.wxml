@@ -1,0 +1,132 @@
+<r style="display: contents">
+    <el usePlace title="{{isModify?'编辑':'新增'}}实物奖品"></el>
+    <v class="b11">
+        <v class="t">填写奖品信息</v>
+        <v bindtap="handleGoToGoodsLibrary" class="ea9" wx:if="{{!isModify}}">从商品库选择</v>
+    </v>
+    <v class="d6z">
+        <v class="xe">
+            <v class="boe">
+                <text>名称</text>
+                <text class="dok">*</text>
+            </v>
+            <v class="c2w">
+                <input bindblur="handleEditBlurByKey" bindinput="handleEditInputByKey" class="a_e" data-edit-key="goodsName" disabled="{{confirmDialogConfig.visible}}" placeholder="请输入商品名称" placeholderClass="c" value="{{goodsInfo.goodsName}}"></input>
+            </v>
+        </v>
+        <li bind:handleCheck="gw" bind:select="changeShowSelectCategoryPanel" canPassQualification="{{canPassQualification}}" checkType="{{qualificationCheckType}}" missingQualificationAuditing="{{missingQualificationAuditing}}" qualificationMsg="{{qualificationMsg}}" showCategoryName="{{goodsInfo.showCategoryName}}"></li>
+        <v class="xe">
+            <v class="boe">商品描述</v>
+            <v class="c2w">
+                <textarea autoHeight disableDefaultPadding bindblur="handleEditBlurByKey" bindinput="handleEditInputByKey" class="c2y" cursorSpacing="10" data-edit-key="goodsDesc" maxlength="{{maxlength}}" placeholder="请输入商品描述" placeholderStyle="color: #9c9c9c" value="{{goodsInfo.goodsDesc}}"></textarea>
+            </v>
+        </v>
+        <v class="xe dp5">
+            <v class="c_a">
+                <v class="a9s">商品图片 <text class="dp9">{{goodsInfo.galleryUrl.length}}</text>
+                    <text class="dp8">/9</text>
+                </v>
+            </v>
+            <ee bind:addImage="handleAddImage" bind:changeImage="handleChangeImage" bind:deleteGallery="handleDeleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" countOneLine="{{5}}" galleryUrl="{{goodsInfo.galleryUrl}}" grap="{{24}}" imgClass="doe" itemClass="dod" itemBorderRadius="{{6}}" itemHeight="{{118}}" itemWidth="{{118}}" length="{{9}}"></ee>
+        </v>
+        <v class="xe dp5">
+            <v class="c_a">
+                <v class="a9s">商品视频 <text class="dp9">{{goodsInfo.videoList.length}}</text>
+                    <text class="dp8">/1</text>
+                </v>
+            </v>
+            <hv addHeight="{{118}}" addWidth="{{118}}" bind:add="appendVideoByUnique" bind:onDelete="handleDeleteVideo" isPlaying="{{isPlaying}}" itemContent="{{goodsInfo.videoList[0]}}" videoType="{{2}}"></hv>
+        </v>
+        <v class="xe">
+            <v class="boe">
+                <text>原价</text>
+                <text class="dz8">(¥)</text>
+                <text class="dok">*</text>
+            </v>
+            <v class="c2w">
+                <f3 data-need-preview focus bindblur="handleEditBlurByKey" bindinput="handleEditInputByKey" cursorSpacing="{{10}}" data-edit-key="priceInYuan" initValue="{{goodsInfo.priceInYuan}}" inputType="input" inputareaClass="a_e" placeholder="请输入原价" placeholderStyle="color: #9c9c9c" style="width: 100%" switchType="typing" type="digit"></f3>
+            </v>
+        </v>
+        <v class="xe ea_">
+            <v class="boe">
+                <text>兑换优惠</text>
+                <text class="dok">*</text>
+            </v>
+            <v class="c2w">
+                <v class="ea-">
+                    <v class="bvw">
+                        <text>用</text>
+                        <v class="ckq">
+                            <f3 data-need-preview focus bindblur="handleEditBlurByKey" bindinput="handleEditInputByKey" cursorSpacing="{{10}}" data-edit-key="costPoints" initValue="{{goodsInfo.costPoints}}" inputType="input" inputareaClass="a_e" placeholder="请输入" placeholderStyle="color: #9c9c9c" style="width: 100%" switchType="typing" type="number"></f3>
+                        </v>
+                        <text>积分</text>
+                    </v>
+                    <v bindtap="handleCouponAmountYuanClick" class="bvw {{isModify?'b':''}}">
+                        <text>抵扣</text>
+                        <v class="ckq">
+                            <text wx:if="{{isModify}}">{{goodsInfo.couponAmountYuan}}</text>
+                            <f3 data-need-preview focus bindblur="handleEditBlurByKey" bindinput="handleEditInputByKey" cursorSpacing="{{10}}" data-edit-key="couponAmountYuan" disabled="{{isModify}}" initValue="{{goodsInfo.couponAmountYuan}}" inputType="input" inputareaClass="a_e" placeholder="请输入" placeholderStyle="color: #9c9c9c" style="width: 100%" switchType="typing" type="digit" wx:else></f3>
+                        </v>
+                        <text>元</text>
+                    </v>
+                </v>
+                <v class="eba" wx:if="{{pointGoodsEditUtil.getRuleDesc(rulePreview)}}"> 团员可使用 <text>{{pointGoodsEditUtil.getRuleDesc(rulePreview)}}</text> 兑换 </v>
+            </v>
+        </v>
+        <v class="xe ebb">
+            <v class="boe">
+                <text>库存</text>
+                <text class="dok">*</text>
+            </v>
+            <v class="c2w">
+                <v class="ebc">
+                    <f3 data-force-render focus bindblur="handleEditBlurByKey" bindinput="handleEditInputByKey" cursorSpacing="{{10}}" data-edit-key="prizeQuantity" initValue="{{goodsInfo.prizeQuantity}}" inputType="input" inputareaClass="a_e" placeholder="请输入库存" placeholderStyle="color: #9c9c9c" style="width: 100%" switchType="typing" type="number"></f3>
+                </v>
+                <v class="ebd" wx:if="{{isModify}}"> 已兑换{{goodsInfo.exchangedQuantity}}件，可发放{{goodsInfo.prizeQuantity-goodsInfo.exchangedQuantity||0}}件 </v>
+            </v>
+        </v>
+        <v class="xe" wx:if="{{isChargeByWeight}}">
+            <v class="boe">
+                <text>重量</text>
+                <text class="dz8">(kg)</text>
+            </v>
+            <v class="c2w">
+                <f3 data-need-preview focus bindblur="handleEditBlurByKey" bindinput="handleEditInputByKey" cursorSpacing="{{10}}" data-edit-key="weightInKg" initValue="{{goodsInfo.weightInKg}}" inputType="input" inputareaClass="a_e" placeholder="含包装，不填默认为0" placeholderStyle="color: #9c9c9c" style="width: 100%" switchType="typing" type="digit"></f3>
+            </v>
+        </v>
+        <v class="xe">
+            <v class="boe">
+                <text>使用期限</text>
+                <text class="dok">*</text>
+            </v>
+            <v bindtap="handleEditPhysicalAvailablePeriod" class="c2w {{isModify?'b':''}}">
+                <text wx:if="{{isModify}}">{{goodsInfo.physicalAvailablePeriod}}</text>
+                <f3 data-need-preview focus bindblur="handleEditBlurByKey" bindinput="handleEditInputByKey" cursorSpacing="{{10}}" data-edit-key="physicalAvailablePeriod" disabled="{{isModify}}" initValue="{{goodsInfo.physicalAvailablePeriod}}" inputType="input" inputareaClass="a_e" placeholder="请输入期限" placeholderStyle="color: #9c9c9c" switchType="typing" type="digit" wx:else></f3>
+                <text>天内</text>
+            </v>
+        </v>
+        <v class="xe">
+            <v class="boe">
+                <text>上架时间</text>
+                <text class="dok">*</text>
+            </v>
+            <v class="c2w">
+                <v class="dd" wx:if="{{goodsInfo.prizeStartTime}}">
+                    <g3 bind:change="onPrizeStartTimeChange" customTextColor="#58595b" data-path="goodsInfo.prizeStartTime" startTime="{{defaultStartTime}}" value="{{goodsInfo.prizeStartTime}}"></g3>
+                </v>
+                <v class="c" wx:else>请输入上架时间</v>
+                <v class="d"></v>
+            </v>
+        </v>
+    </v>
+    <v class="drv" wx:if="{{goodsPropTemplateList.length}}">
+        <lg bind:changeGoodsPropSelect="gt" categoryInfo="{{goodsInfo.categoryInfo}}" disabled="{{goodsInfo.isDroneRegulatedGoods}}" goodsPropDataMp="{{goodsPropDataMp}}" goodsPropTemplateList="{{goodsPropTemplateList}}" id="goods-property-list"></lg>
+    </v>
+    <t deltaHeight="152"></t>
+    <v class="tl">
+        <v bindtap="handleSubmit" class="btn">{{isModify?'保存':'确认添加'}}</v>
+        <t></t>
+    </v>
+    <lh bind:close="gs" bind:select="gq" categoryInfo="{{goodsInfo.categoryInfo}}" categoryScene="{{categoryScene}}" show="{{showSelectCategoryPanel}}" subActivityType="{{subActivityType}}"></lh>
+    <an id="_wxModal"></an>
+</r>

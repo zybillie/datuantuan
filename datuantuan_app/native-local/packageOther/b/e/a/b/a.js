@@ -1,0 +1,1 @@
+var e=require("../../../../../c");require("../../../../../n/bh/a"),(0,e.p)({p:{messageItem:[3,{}]},d:{},m:{Pt(){var{messageItem:a}=this.data,t=(0,e.k)(a,"info.data.button.clickAction.params")||{},{webKey:r,search:s}=t;(0,e.O)({url:r+"?"+s})}}});

@@ -1,0 +1,36 @@
+<r style="display: contents">
+    <el usePlace title="选择小区"></el>
+    <v bindtap="showDistrictSelector" class="dwy">
+        <v class="dwz">
+            <v catch:tap="showCitySelector" class="df3">{{cityName}}</v>
+            <v class="ev {{showSelectCity?'':'ae2'}}"></v>
+            <v>{{currentDistrict.region_name}}</v>
+            <v class="ev" wx:if="{{currentDistrict.region_name}}"></v>
+        </v>
+    </v>
+    <e longObserver useNew bind:onEnter="handleCloseAdd" bind:onLeave="handleShowAdd" data-path="showAdd" intersectionRatio="0.1">
+        <v class="t7">
+            <eg bind:onSearch="handKeyWordSearch" exClsSearchClass="dw0" placeholder="搜索小区名称" placeholderStyle="color: #9C9C9C" searchValue="{{keyWord}}"></eg>
+        </v>
+    </e>
+    <v class="dwx" style="top: {{kttHeader.navBarHeightRpx}}rpx;" wx:if="{{showAdd}}">
+        <v bindtap="handleAddCommunity" class="ve dww">没有我的小区？点击手动添加小区</v>
+    </v>
+    <v class="dw1">
+        <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{200}}">
+            <v bindtap="handleSelect" class="dw2" data-idx="{{index}}" wx:for="{{list}}">
+                <v class="b9a">
+                    <v class="j2">{{item.communityName}}</v>
+                    <v class="ah-">{{item.shippingAddress}}</v>
+                </v>
+                <v class="ev"></v>
+            </v>
+        </s>
+    </v>
+    <block wx:if="{{!loading&&!hasMore}}">
+        <v bindtap="handleAddCommunity" class="dw4 dww" wx:if="{{!list.length}}">没有我的小区？点击手动添加小区</v>
+        <v bindtap="handleAddCommunity" class="dw3 dww" wx:elif="{{!showAdd}}">没有我的小区？点击手动添加小区</v>
+    </block>
+    <include src="../../$/s.wxml"></include>
+    <an id="_wxModal"></an>
+</r>

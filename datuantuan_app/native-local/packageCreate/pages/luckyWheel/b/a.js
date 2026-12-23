@@ -1,0 +1,1 @@
+var e=require("../../../../c"),r=require("../../../c");(0,e.p)({externalClasses:["title-class"],b:[r.d5],p:{setted:[2,!1],freeLotteryNumber:[0,""],orderAddNumber:[0,""],prizeLimitNumber:[0,""]}});

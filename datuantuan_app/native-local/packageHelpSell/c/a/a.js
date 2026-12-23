@@ -1,0 +1,1 @@
+var e=require("../../../c");(0,e.p)({p:{showPromisePanel:[2,!1],qrCodeUrl:[0,""]},d:{},m:{handleClose(){this.t("onClose")},handlePreviewImage(){var{qrCodeUrl:e}=this.data;wx.previewImage({current:e,urls:[e]})},Hz(){(0,e.Q)(this.data.qrCodeUrl).catch(e.e)}}});

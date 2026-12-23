@@ -1,0 +1,27 @@
+<r style="display: contents">
+    <v class="fli">
+        <el usePlace title="编辑快捷回复"></el>
+        <v class="flj" style="height: calc(100vh - {{kttHeader.navBarHeightRpx}}rpx)">
+            <scroll-view enableFlex scrollY class="fll">
+                <v bind:tap="selectGroupAction" class="flo" data-item="{{item}}" wx:if="{{item.groupId}}" wx:for="{{quickReplyGroupVolist}}" wx:key="*this">
+                    <v class="flp {{item.groupId===selectedGroup.groupId?'h7':''}}"> {{item.groupName}} </v>
+                </v>
+                <v bind:tap="jumpToEditGroup" class="flm">
+                    <v class="fln">编辑</v>
+                    <v class="flk"></v>
+                </v>
+            </scroll-view>
+            <scroll-view enableFlex scrollY class="flq">
+                <v bind:tap="editMsgAction" class="flf" data-item="{{item}}" wx:for="{{selectedGroup.quickReplyMessageVolist}}" wx:key="*this">
+                    <v class="flg"> {{item.messageContent}} </v>
+                    <v class="flk"></v>
+                </v>
+                <v bind:tap="editMsgAction" class="a1a">
+                    <a src="wx/f2cb.png" vClass="co1"></a>
+                    <v class="ezx"> 添加快捷回复 </v>
+                </v>
+            </scroll-view>
+        </v>
+    </v>
+    <j_ bind:close="closeEditGroupAction" bind:tap="closeEditGroupAction" wx:if="{{editGroupShow}}"></j_>
+</r>

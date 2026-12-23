@@ -1,0 +1,54 @@
+<r style="display: contents">
+    <el hideHeader hideHome showHeader="{{false}}" usePlace="{{!hadAcgTag}}"></el>
+    <block wx:if="{{hadAcgTag}}">
+        <v class="e5i"></v>
+        <g bindtap="handleToAcgGoodsIntr" externalClass="a0r" src="https://promotion.pddpic.com/promo/ktt/wx/cfbd.png.slim.png"></g>
+        <e useNew log="9796447">
+            <g bindtap="LC" externalClass="e5j" src="https://promotion.pddpic.com/promo/ktt/wx/3a89.gif"></g>
+        </e>
+        <v bindtap="handleShowAll" class="dp-" wx:if="{{!showAllType}}">其他团购类型 <g externalClass="e5k" src="https://promotion.pddpic.com/promo/ktt/wx/525a.png.slim.png"></g>
+        </v>
+    </block>
+    <block wx:else>
+        <ej></ej>
+        <v class="kc"></v>
+        <v class="b9e">请选择开团类型</v>
+        <v class="e5l">
+            <g bindtap="Lz" externalClass="c2s" src="https://promotion.pddpic.com/promo/ktt/wx/2083.png.slim.png"></g>
+            <g bindtap="lM" externalClass="e5m" src="https://promotion.pddpic.com/promo/ktt/wx/1a4d.png.slim.png" wx:if="{{newbieEntranceMap[ENTRANCE_TYPE.NEW_BIZ]}}"></g>
+        </v>
+        <e useNew log="9435899" observerClass="e5n" wx:if="{{showPointEntry}}">
+            <g bindtap="EU" src="https://promotion.pddpic.com/promo/ktt/wx/7c41.png.slim.png"></g>
+        </e>
+    </block>
+    <v class="e5o {{!hadAcgTag?'e5p':''}}" wx:if="{{showAllType||!hadAcgTag}}">
+        <o7 bind:createAcgGoods="LD" hasAcgPermission="{{hasAcgPermission}}" hasCommunityPublicPlus="{{hasCommunityPublicPlus}}" hotSuggestGuideEntry="{{hotSuggestGuideEntry}}" mallCheckType="{{mallCheckType}}" openTypeList="{{openTypeList}}" withThreeSubTypes="{{withThreeSubTypes}}"></o7>
+    </v>
+    <v bindtap="handleViewBanRule" class="e5t">《快团团禁发商品及信息管理规范》</v>
+    <v class="cy5" wx:if="{{showAuthTips}}">
+        <v>完成实名认证，解锁全部功能</v>
+        <v bindtap="LF" class="cru">去认证</v>
+    </v>
+    <e7 pageSn="{{pageSn}}"></e7>
+    <p useCustomClose show="{{hadNewbieGuideEntry}}" showClose="{{false}}" title="请选择">
+        <v class="e5q" slot="body">
+            <v bindtap="LB" class="e5r">
+                <g src="https://promotion.pddpic.com/promo/ktt/wx/ca39.png.slim.png"></g>
+                <v class="e5s">我是新手，体验开团</v>
+                <v class="ewg"></v>
+            </v>
+            <v bindtap="LA" class="e5r">
+                <g src="https://promotion.pddpic.com/promo/ktt/wx/fa28.png.slim.png"></g>
+                <v class="e5s">我有经验，自己开团</v>
+                <v class="ewg"></v>
+            </v>
+        </v>
+    </p>
+    <c bind:close="LD" closeType="act" wx:if="{{showAcgWxQrCodeDialog}}">
+        <e useNew log="9796679">
+            <v class="e5u">
+                <g externalClass="e5v" showMenuByLongpress="" src="{{acgWxQrCode}}"></g>
+            </v>
+        </e>
+    </c>
+</r>

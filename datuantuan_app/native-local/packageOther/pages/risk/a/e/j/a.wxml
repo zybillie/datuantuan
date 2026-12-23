@@ -1,0 +1,23 @@
+<v bindtouchcancel="onSliderEnd" bindtouchend="onSliderEnd" bindtouchmove="onSliderMove" bindtouchstart="onSliderStart">
+    <v class="ib5">
+        <v class="m4">
+            <image bindload="handleImageLoad" class="__image-bg" src="{{sliderImgBg}}"></image>
+            <div class="iej">
+                <image class="aef" src="{{sliderImgItem}}" style="transform: rotateZ({{rotateDeg}}deg)"></image>
+            </div>
+        </v>
+        <v class="iek">
+            <block wx:if="{{!moving&&!error}}"> 拖动圆形滑块完成旋转拼图 </block>
+            <v class="iem" wx:if="{{!moving&&!error}}"></v>
+            <v class="ien {{error?'fmy':''}}" style="width: {{slideBgWidth}}px" wx:if="{{moving||error}}"></v>
+        </v>
+        <v class="tq">
+            <movable-area class="__wrapper-size">
+                <movable-view class="iel" direction="horizontal" style="font-size: 0;" x="0">
+                    <image class="btn" id="rotate_slider_block" src="https://promotion.pddpic.com/vgt/rotate_{{error?'red':'green'}}.png"></image>
+                </movable-view>
+            </movable-area>
+        </v>
+        <v catch:tap="onRefresh" class="gp et7"></v>
+    </v>
+</v>

@@ -1,0 +1,6 @@
+<r style="display: contents">
+    <el usePlace title="选择标签"></el>
+    <hw bind:cancel="handleCancel" bind:confirm="handleConfirm" okText="确定({{selectCount}})" type="cancel-confirm">
+        <nh bind:onSelectChange="handleSelectChange" id="xcLabelList" initSelectMap="{{selectMap}}" slot="main" wx:if="{{isInit}}"></nh>
+    </hw>
+</r>

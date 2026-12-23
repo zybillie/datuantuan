@@ -1,0 +1,216 @@
+<template name="gift-order">
+    <v class="fub">
+        <v class="fud {{giftOrder.crudeStatus===GIFT_ORDER_STATUS.FAIL?'fuc':''}}" wx:if="{{giftOrder.thumbUrl}}">
+            <j>
+                <a mode="aspectFill" src="{{giftOrder.thumbUrl}}" vClass="fue"></a>
+            </j>
+        </v>
+        <v class="fuf {{giftOrder.crudeStatus===GIFT_ORDER_STATUS.FAIL?'fuc':''}}">
+            <v class="fug">
+                <text class="fuh">赠品</text> {{giftOrder.goodsName}} </v>
+            <v class="fui"> 共{{giftOrder.goodsNumber}}件 </v>
+        </v>
+        <v class="fuj">
+            <text wx:if="{{giftOrder.crudeStatus===GIFT_ORDER_STATUS.FAIL}}">赠品发放失败</text>
+        </v>
+    </v>
+</template>
+<r style="display: contents">
+    <el usePlace hiddenBorder="{{!orderInfoLoadError&&(orderInfo.hasPreparingGift||promiseDeadLine)}}" title="{{!orderInfoLoadError?'':'订单详情'}}">
+        <vk isInHeader orderStatus="{{orderInfo.aggregateStatus}}" wx:if="{{!orderInfoLoadError}}"></vk>
+    </el>
+    <v class="tt" wx:if="{{orderInfoLoadError}}">
+        <e bind:onImpr="handleLoadErrorImpr">
+            <bw hintText="{{errorInfo.hintText}}" type="{{errorInfo.type}}">
+                <v catch:tap="handleManualTryAgain" class="aqf" wx:if="{{errorInfo.showReload}}"> 刷新 </v>
+            </bw>
+        </e>
+    </v>
+    <v bind:touchend="$onPageViewTouchEnd" wx:else>
+        <block wx:if="{{orderInfo.hasPreparingGift||promiseDeadLine}}">
+            <v class="g6i" style="top: {{kttHeader.navbarHeight}}px">
+                <vk preTips="{{!orderInfo.hasPreparingGift&&promiseDeadLine&&orderInfo.isPreSell?'预售':''}}" statusTips="{{orderInfo.hasPreparingGift?'赠品发放中，请稍后查看':promiseDeadLine?promiseDeadLine:''}}"></vk>
+                <v class="g6r"></v>
+            </v>
+            <v class="g6j">
+                <vk preTips="{{!orderInfo.hasPreparingGift&&promiseDeadLine&&orderInfo.isPreSell?'预售':''}}" statusTips="{{orderInfo.hasPreparingGift?'赠品发放中，请稍后查看':promiseDeadLine?promiseDeadLine:''}}"></vk>
+            </v>
+        </block>
+        <v class="be0" wx:if="{{orderInfo.ownerUserNo}}">
+            <cs bind:clickSubscribeButton="clickSubscribeButton" bind:hiddenNewSubscribeGuide="hiddenNewSubscribeGuide" bind:onCompleteSbuscribe="onCompleteSbuscribe" bind:subscribeSuccess="subscribeSuccess" id="publicNumberGuide" orderSn="{{orderSn}}" publicNumber="{{ACTION_PROP.ORDER_DETAIL_NORMAL_SUBSCRIBE}}" refresh="{{orderInfo.ownerUserNo}}" subscribeScene="{{ACTION_PROP.ORDER_DETAIL_NORMAL_SUBSCRIBE}}" userNo="{{orderInfo.ownerUserNo}}"></cs>
+        </v>
+        <block wx:if="{{orderInfo.subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">
+            <vo orderInfo="{{orderInfo}}"></vo>
+            <v class="bf4"></v>
+        </block>
+        <e useNew bind:onImpr="handleAssistOrderImpr" wx:if="{{assistOrderFreeContent.hasEntrance}}">
+            <v bindtap="onAssistOrderFree" class="g6k">
+                <a src="wx/c5c8" vClass="g6l" wx:if="{{assistOrderFreeContent.receivedReward}}"></a>
+                <v class="g6m" wx:elif="{{assistOrderFreeContent.activityEnd}}">
+                    <a src="wx/c06a" vClass="g6n"></a>
+                    <v class="g6o">领免单活动已结束</v>
+                    <v class="g6p">查看详情</v>
+                    <a src="wx/ad3f.png" vClass="g6q"></a>
+                </v>
+                <a src="wx/fc45" vClass="g6l" wx:elif="{{assistOrderFreeContent.hasAssistOnGoing}}"></a>
+                <a src="wx/fa8f" vClass="g6l" wx:else></a>
+            </v>
+            <v class="bf4"></v>
+        </e>
+        <v class="g6u" wx:if="{{orderInfo&&orderInfo.subActivityType===9}}">
+            <v class="g6w">
+                <v class="left">
+                    <text class="g6x">付款凭证</text>
+                    <a bindtap="clickPaymentTipsBtn" src="wx/a475" vClass="azm"></a>
+                </v>
+                <v bindtap="setDataBooleanChange" class="right" data-path="showCertificatePanel" wx:if="{{orderInfo.aggregateStatus===ORDER_STATUS.TO_PAY&&acgPaymentImageList&&acgPaymentImageList.length&&orderInfo.acgPaymentDetailList&&orderInfo.acgPaymentDetailList.length}}">
+                    <v class="g6y g6z" wx:if="{{orderInfo.frontBillStatus===FrontBillStatus.needCertificate}}">凭证异常</v>
+                    <v class="g6y g6z" wx:elif="{{orderInfo.frontBillStatus===FrontBillStatus.notMatch}}">对账异常</v>
+                    <v class="g6y" wx:elif="{{orderInfo.frontBillStatus===FrontBillStatus.needBill}}">凭证已识别</v>
+                    <v class="g6y" wx:elif="{{orderInfo.frontBillStatus===FrontBillStatus.match}}">对账成功</v>
+                    <v class="d"></v>
+                </v>
+            </v>
+            <v class="amw">
+                <v class="left" wx:if="{{acgPaymentImageList&&acgPaymentImageList.length<MAX_IMG_NUM}}">
+                    <cr noPreview showAddBtn bind:addImage="addThumbnail" closeClass="idb" imgClass="doe" itemHeight="{{116}}" itemWidth="{{116}}" useDefaultUpload="{{false}}"></cr>
+                </v>
+                <scroll-view scrollX class="g6v">
+                    <v class="list-container">
+                        <v class="boa" wx:for="{{acgPaymentImageList||[]}}">
+                            <cr noPreview bind:deleteGallery="deleteThumbnail" bind:onImgClick="previewGalleries" closeClass="idb" data="{{item}}" data-index="{{index}}" imgClass="doe" itemHeight="{{116}}" itemWidth="{{116}}" useDefaultUpload="{{false}}"></cr>
+                        </v>
+                    </v>
+                </scroll-view>
+            </v>
+        </v>
+        <v class="bf4" wx:if="{{orderInfo&&orderInfo.subActivityType===9}}"></v>
+        <r6 bind:handleAcgNickname="handleAcgNicknameDialog" bind:handleModifyAddress="handleModifyAddress" bind:handleShowVirtualPhone="handleShowVirtualPhone" bind:onShowModifyAddress="changeModifyOrderAddressPanel" bind:remark="showRemarkDialog" bind:scanCode="showCustomerCode" customModifyAddress="{{orderInfo.customModifyAddress}}" messageInfo="{{noteMessage}}" orderInfo="{{orderInfo}}" wx:if="{{fetchSuccess}}"></r6>
+        <v class="bf4"></v>
+        <r7 bind:callCaptain="goToChat" bind:closeCallHint="handleCloseCallHint" bind:handleFansCard="handleFansCard" hasFansCard="{{fansCardList.length}}" orderInfo="{{orderInfo}}" showCallHint="{{showCallHint}}" wx:if="{{fetchSuccess}}"></r7>
+        <v class="bf4"></v>
+        <block wx:if="{{orderInfo.applicationInfoList&&orderInfo.applicationInfoList.length>0}}">
+            <v class="btk">
+                <gt applicationInfoList="{{orderInfo.applicationInfoList}}"></gt>
+            </v>
+            <v class="bf4"></v>
+        </block>
+        <block wx:if="{{orderInfo.subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">
+            <ow isLocalLiving externalClass="axh" goodsId="{{firstGoodsId}}" wx:if="{{orderInfo.displayType===DISPLAY_TYPE.localLifeServer}}"></ow>
+            <ow activityNo="{{collectionActivityNo}}" externalClass="axh" wx:else></ow>
+        </block>
+        <vp localServiceInfo="{{orderInfo.localServiceInfo}}" splitLineColor="#f5f5f5" splitLinePosition="bottom" wx:if="{{orderInfo.displayType===DISPLAY_TYPE.localLifeServer&&orderInfo.localServiceInfo}}"></vp>
+        <c5 bind:close="onLocalLifeCouponAppointmentClose" bind:update="updatePageInfo" parentOrderSn="{{orderInfo.parentOrderSn}}" wx:if="{{isShowLocalLifeCouponAppointmentPopup}}"></c5>
+        <vn bind:sync="syncUserInfo" fmtAcgMergedNoListStr="{{fmtAcgMergedNoListStr}}" orderInfo="{{orderInfo}}" vipTagUrl="{{vipTagUrl}}"></vn>
+        <v class="bf4"></v>
+        <block wx:if="{{hasOperationLogEntry}}">
+            <v bindtap="switchOperationLogPanel" class="g63">
+                <text class="t">操作记录</text>
+                <v class="bq_">查看 <v class="ft5"></v>
+                </v>
+            </v>
+            <v class="bf4"></v>
+        </block>
+        <f6 TRACKING_INFO="{{TRACKING_INFO}}" collectionActivityNo="{{collectionActivityNo}}" externalClass="no-radius-wrapper" recSceneKey="{{REC_SCENE_KEY.orderDetail}}" wx:if="{{fetchSuccess}}"></f6>
+        <v class="ha" wx:if="{{fetchSuccess}}">
+            <v class="cy6">
+                <v class="am_">
+                    <v catch:tap="showMoreBtn" class="am-" wx:if="{{moreBtnList.length>0}}"> 更多 <bq bind:close="hideMoreBtn" popoverClass="of" wx:if="{{showMoreBtnList}}">
+                            <v catch:tap="doNothing" class="og">
+                                <v catch:tap="handleBtnClick" class="oh" data-btn="{{btn}}" wx:for="{{moreBtnList}}" wx:for-item="btn" wx:key="index"> {{btn.title}} </v>
+                            </v>
+                        </bq>
+                    </v>
+                    <v class="ana">
+                        <v catch:tap="handleBtnClick" class="bm1 __{{btn.class||''}}" data-btn="{{btn}}" wx:for="{{btnList}}" wx:for-item="btn" wx:key="index">
+                            <e useNew log="{{btn.log}}" observerClass="a1u">
+                                <v class="anb" wx:if="{{btn.showPostRewardIcon&&(orderInfo.postRewardAmountYuan||pointConfig.commentsPoint)}}"></v> {{btn.title}} </e>
+                            <block wx:if="{{btn.showPostRewardIcon&&!hidePostRewardTip&&(orderInfo.postRewardAmountYuan||pointConfig.commentsPoint)}}">
+                                <v class="anc" wx:if="{{orderInfo.postRewardAmountYuan}}">
+                                    <e useNew bind:onImpr="handlePostRewardTipImpr" observerClass="and">
+                                        <v>{{orderInfo.postRewardAmountYuan}}元晒单奖励待领取</v>
+                                        <v catchtap="closePostRewardTip" class="bq"></v>
+                                    </e>
+                                </v>
+                                <v class="anc" wx:else>
+                                    <v class="and">
+                                        <v>{{pointConfig.commentsPoint}}积分待领取</v>
+                                        <v catchtap="closePostRewardTip" class="bq"></v>
+                                    </v>
+                                </v>
+                                <v class="ane"></v>
+                            </block>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <t></t>
+        </v>
+        <t deltaHeight="92"></t>
+    </v>
+    <dv bind:close="hideSubscribeGuide" bind:subscribe="subscribeMessage" wx:if="{{subscribeGuideVisible}}"></dv>
+    <pa bind:hiddenNewSubscribeGuide="hiddenNewSubscribeGuide" limitsLineNumber="{{orderTemplateList.length}}" wx:if="{{touchAllGuideDialog}}"></pa>
+    <eu useWxShareImageMenu bind:close="hideSharePanel" noTimeline="{{isMallOrder||isPointOrder||isLocalLifeServerOrder}}" preLoad="{{false}}" shareParams="{{shareParams}}" shareTrackingInfo="{{bottomBarShareTrackingInfo}}" show="{{sharePanelVisible}}"></eu>
+    <vq bind:close="hideEvaluatePanel" evaluateData="{{evaluateData}}" orderSn="{{orderInfo.parentOrderSn}}" ownerUserNo="{{orderInfo.ownerUserNo}}" show="{{evaluatePanelVisible&&!showPublicNumberDialog}}" wx:if="{{evaluatePanelVisible}}"></vq>
+    <ct bind:close="hideRemarkDialog" bind:submit="updateRemark" isModify="{{!!orderInfo.buyerMemo}}" remark="{{orderInfo.buyerMemo}}" wx:if="{{remarkDialogVisible}}"></ct>
+    <cs useCaptainSubscribe bind:closeDialog="closeDialog" captainInfo="{{captainInfo}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" orderSn="{{orderSn}}" publicNumber="{{publicNumber}}" refresh="{{showPublicNumberDialog}}" userNo="{{orderInfo.ownerUserNo}}" wx:if="{{orderInfo.ownerUserNo&&showPublicNumberDialog}}"></cs>
+    <include src="../../../e/db/a.wxml"></include>
+    <an id="_wxModal"></an>
+    <o1 bind:close="closeRepeatSubscribe" bind:repeatSubscribe="repeatSubscribe" subscribeTimes="{{subscribeTimes}}" wx:if="{{repeatSubcribeShow}}"></o1>
+    <c bind:close="hideCustomerCode" closeType="inner" wx:if="{{customerCodeVisible}}">
+        <v class="g6s">
+            <a showImgLoading mode="aspectFit" src="{{customerCodeImg}}" vClass="e_"></a>
+        </v>
+    </c>
+    <i customWXContentSlot overDialog wxModal id="confirmLocallifeModal">
+        <v class="ank">
+            <v class="anl">为保障您的权益，请<text>确认享受服务后兑换</text>，兑换后的权益问题请联系团长</v>
+            <v class="anm">
+                <j externalClass="ann" src="{{orderInfo.subOrderList[0].thumbUrl||DEFAULT_GOODS_IMG}}"></j>
+                <v class="ano">
+                    <v class="anp">{{orderInfo.subOrderList[0].goodsName}}</v>
+                    <v class="anq">共{{orderInfo.subOrderList[0].goodsNumber}}件</v>
+                    <v class="anr">¥{{orderInfo.subOrderList[0].goodsAmountStr}}</v>
+                </v>
+            </v>
+        </v>
+    </i>
+    <c3 id="orderReceiveModal"></c3>
+    <gu bind:close="changeModifyOrderAddressPanel" customModifyAddress="{{orderInfo.customModifyAddress}}" orderInfo="{{orderInfo}}" wx:if="{{showModifyOrderAddressPanel}}"></gu>
+    <p bind:close="setDataBooleanChange" data-path="showCertificatePanel" show="{{showCertificatePanel}}" title="凭证详情">
+        <v class="g60" slot="body">
+            <scroll-view scrollY class="dd">
+                <vm canModify bind:onDelete="deleteThumbnailByUrl" frontBillStatus="{{orderInfo.frontBillStatus}}" list="{{orderInfo.acgPaymentDetailList}}"></vm>
+            </scroll-view>
+            <hw bindconfirm="addThumbnail" okText="上传凭证"></hw>
+        </v>
+    </p>
+    <c7 bind:cancelAll="bg" bind:cancelSingle="bf" bind:hide="ba" subActivityType="{{orderInfo.subActivityType}}" wx:if="{{chooseCancelDialogVisible}}"></c7>
+    <c8 toC bind:close="be" bind:confirm="bb" item="{{orderInfo}}" wx:if="{{singleCancelDialogVisible}}"></c8>
+    <c9 afterFullRefund="{{false}}" bind:cancel="closeCancelOrderDialog" bind:confirm="handleCancelOrder" subActivityType="{{orderInfo.subActivityType}}" wx:if="{{cancelOrderDialogVisible}}"></c9>
+    <p show bind:close="closeFansCardPanel" title="扫码添加团长" wx:if="{{showFansCardPanel}}">
+        <v class="g61" slot="body">
+            <scroll-view scrollY class="g62">
+                <v bindtap="previewFansCard" class="dxt" data-index="{{index}}" wx:for="{{fansCardList}}" wx:key="index">
+                    <a src="{{item.fansCard.cardUrl}}" vClass="m1"></a>
+                    <v class="eot">
+                        <v class="bkt">{{item.fansCard.cardName}}</v>
+                        <v class="eou">{{item.fansCard.cardDesc}}</v>
+                    </v>
+                    <v class="a1a">添加团长</v>
+                </v>
+            </scroll-view>
+            <t></t>
+        </v>
+    </p>
+    <cw activityNo="{{collectionActivityNo}}" bind:close="handleAcgNicknameDialog" bind:modify="modifyAcgNickname" nickname="{{orderInfo.acgExclusiveNickName}}" wx:if="{{showOrderNicknameDialog}}"></cw>
+    <vl bind:onClose="switchOperationLogPanel" orderSn="{{orderInfo.parentOrderSn}}" wx:if="{{showOperationLogPanel}}"></vl>
+    <c bind:close="handleShowVirtualPhone" closeType="inner" wx:if="{{showVirtualPhoneDialog}}">
+        <v class="g64">
+            <v class="g65">取件可能需要虚拟号</v>
+            <v class="g66">若团长通过"批量导出"方式发货，商品包裹会通过虚拟号码发货，取件可出示虚拟号</v>
+            <v class="g66">{{orderInfo.receiverMobileVirtualNumber}}-{{orderInfo.receiverMobileVirtualExtensionNumber}}</v>
+            <v bindtap="handleShowVirtualPhone" class="g67">我知道了</v>
+        </v>
+    </c>
+</r>

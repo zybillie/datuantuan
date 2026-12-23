@@ -1,0 +1,20 @@
+<r style="display: contents">
+    <el usePlace title="推荐佣金支出详情"></el>
+    <v class="e0q">
+        <s bind:loadMore="Kq" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}">
+            <v class="e0r" wx:for="{{listData}}" wx:key="index">
+                <j externalClass="h" src="{{item.avatar}}"></j>
+                <v class="bkw">
+                    <v class="j2">{{item.nickname}}</v>
+                    <v class="c2f">
+                        <v class="e0s">帮卖金额 <text>¥{{item.recommendOrderAmtYuan}}</text>
+                        </v>
+                        <v class="e0s">推荐佣金 <text>¥{{item.recommendAmtYuan}}</text>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </s>
+        <t></t>
+    </v>
+</r>

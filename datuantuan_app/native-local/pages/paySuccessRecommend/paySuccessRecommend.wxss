@@ -1,0 +1,26 @@
+.bj8{height:96rpx;width:96rpx}
+.gk{align-items:center;background:#fff;display:flex;flex-direction:column;margin-bottom:16rpx;padding-bottom:24rpx;width:100%}
+.t{color:#151516;font-size:40rpx;font-weight:500;height:40rpx;line-height:40rpx;margin-top:40rpx;text-align:center}
+.bj9{background:#f7f7f7;border-radius:8rpx;height:72rpx;margin-top:24rpx;width:580rpx}
+.bj9 .j{color:#58595b;font-size:28rpx;line-height:normal;margin-left:8rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:392rpx}
+.bj_{background-color:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;font-size:26rpx;height:48rpx;justify-content:center;margin-left:24rpx;width:84rpx}
+.bj9,.bj_{align-items:center;display:flex}
+.bj9{flex-direction:row;justify-content:flex-start;padding:12rpx}
+.bj9 .h{border-radius:4rpx;height:48rpx;width:48rpx}
+.bj-{align-items:center;display:flex;flex-direction:row;height:44rpx;justify-content:center;margin-top:20rpx;width:100%}
+.bj- .g3{border-radius:8rpx;height:44rpx;width:44rpx}
+.bj- .j{color:#58595b;font-size:28rpx;line-height:28rpx;margin-left:8rpx}
+.h1{color:#9c9c9c;font-size:24rpx;height:24rpx;line-height:24rpx;margin-top:58rpx}
+.b-{margin-top:24rpx;position:relative;width:580rpx}
+.b- .bgw{background-color:var(--theme-color-green,#07c160);color:#fff;height:90rpx;line-height:90rpx;text-align:center;width:100%}
+.b- .bgw,.bka{border-radius:8rpx}
+.bka{align-items:center;background:#f7f7f7;display:flex;flex-direction:row;height:104rpx;justify-content:flex-start;margin-top:24rpx;padding:12rpx;width:702rpx}
+.bka .fj{border-radius:8rpx;height:80rpx;width:80rpx}
+.bka .tg{display:flex;flex-direction:column;justify-content:space-between;margin-left:12rpx;width:434rpx}
+.bka .d0{color:#151516;font-size:28rpx;height:28rpx;line-height:28rpx;max-width:414rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bka .a67{align-items:center;color:#9c9c9c;display:flex;flex-direction:row;font-size:24rpx;height:24rpx;line-height:24rpx;margin-top:12rpx}
+.bka .bkb{height:28rpx;margin-right:2px;width:20rpx}
+.bka .a68{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:390rpx}
+.bka .aii{align-items:center;border:2rpx solid rgba(7,193,96,.5);border-radius:8rpx;color:var(--theme-color-green,#07c160);display:flex;font-size:26rpx;height:50rpx;justify-content:center;margin-left:24rpx;width:136rpx}
+.be0{width:100vw}
+.bkc{border-radius:0!important}

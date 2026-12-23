@@ -1,0 +1,1 @@
+var e=require("../../../c");(0,e.p)({p:{nextManager:[3,{}],isExchange:[2,!1]},d:{PROTOCOL_NAME:e.cv,PROTOCOL_TYPE:e.a6},m:{handleClose(){this.t("close")},rB(){(0,e.a5)(e.a6.ktt_helpsell)},Fo(){this.t("deleteManager")}}});

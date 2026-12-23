@@ -1,0 +1,75 @@
+<r style="display: contents">
+    <el usePlace title="{{showPageData&&couponSceneId?'扫码领优惠':'超值优惠券'}}"></el>
+    <block wx:if="{{showPageData}}">
+        <v class="g30" style="width: 100vw;height:100vh; background-image:url({{couponSceneBg.bg}});background-size: contain;background-repeat: no-repeat; " wx:if="{{receiveStatus===RECEIVE_STATUS.canReceive&&couponSceneId}}">
+            <v class="g31">
+                <v class="g32">请输入领券密码</v>
+                <input bindblur="bindCodeInputBlur" bindinput="bindCodeChange" class="dsc" cursorSpacing="10" maxlength="30" placeholder="请输入密码" placeholderStyle="color:#9C9C9C;font-size:30rpx;line-height:36rpx;text-align:center" type="text" value="{{inputCode}}"></input>
+                <v bindtap="handleReceive" class="ca">立即领取</v>
+            </v>
+        </v>
+        <e useNew log="{{trackingData.receiveEleImpr}}" wx:elif="{{receiveStatus===RECEIVE_STATUS.canReceive}}">
+            <v class="g3w">
+                <v class="dcq">
+                    <v bindtap="handleToCaptain" class="ahj">
+                        <j externalClass="h" src="{{ownerAvatar}}"></j>
+                        <v class="j2">{{ownerNickName}}</v>
+                    </v>
+                    <v class="dl">送您一张超值优惠券</v>
+                    <v bindtap="handleReceive" class="vv">
+                        <v class="g5">
+                            <text>¥</text>{{resCouponVolist[0].couponAmountYuan}}</v>
+                        <v class="g3z">
+                            <text wx:if="{{resCouponVolist[0].isNormal}}">无门槛优惠券</text>
+                            <text wx:else>满{{resCouponVolist[0].couponThresholdYuan}}可用</text>
+                        </v>
+                    </v>
+                    <v class="g3x" wx:if="{{isDc}}"></v>
+                    <v bindtap="handleReceive" class="g3y">立即领取</v>
+                </v>
+            </v>
+        </e>
+        <v class="c1_" wx:else>
+            <v class="g0z">
+                <v class="fo {{$gray.doubleEleActivitiesRedPacket?'bgd':''}}">
+                    <v class="m3">
+                        <j externalClass="h" src="{{ownerAvatar}}"></j>
+                        <text class="bxk">{{ownerNickName}} </text>
+                    </v>
+                </v>
+                <v class="g01 {{index===0?'a6a':''}}" wx:for="{{resCouponVolist}}" wx:key="index">
+                    <v class="left">
+                        <v class="g5">
+                            <text>¥</text>{{item.couponAmountYuan}}</v>
+                        <text class="lj" wx:if="{{item.isNormal}}">无门槛</text>
+                        <text class="lj" wx:else>满{{item.couponThresholdYuan}}可用</text>
+                    </v>
+                    <v class="right">
+                        <v class="b6f">
+                            <v class="g02">超值优惠券</v>
+                            <v class="gn" wx:if="{{item.expireTime}}">{{item.expireTime}}前可使用</v>
+                            <v class="gn">仅限“<text>{{ownerNickName}}</text>”团购使用</v>
+                        </v>
+                        <v class="m">
+                            <a src="wx/4e4f" vClass="g03" wx:if="{{receiveStatus===RECEIVE_STATUS.received}}"></a>
+                            <a src="wx/12c9" vClass="g03" wx:else></a>
+                            <v bindtap="handleToCaptain" class="g04" wx:if="{{receiveStatus===RECEIVE_STATUS.received}}">去使用</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <block wx:if="{{ownerUserNo}}">
+                <f6 customHotFeedsHeader bind:loaded="handleHotSellLoaded" externalClass="g05" ownerUserNo="{{ownerUserNo}}">
+                    <v class="g06" slot="header">
+                        <v class="ia"></v>
+                        <v class="t">团长的爆款好货</v>
+                    </v>
+                </f6>
+                <v class="tt" wx:if="{{hotSellLoaded&&!hasHotSellActs}}">
+                    <bw hintText="暂无团购"></bw>
+                </v>
+            </block>
+        </v>
+    </block>
+    <t></t>
+</r>

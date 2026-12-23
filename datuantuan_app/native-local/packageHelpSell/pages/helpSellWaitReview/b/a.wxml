@@ -1,0 +1,39 @@
+<v class="ctl {{showOperate?'hss':''}}">
+    <v bindtap="{{showSelect?'handleItem':''}}" class="b91">
+        <v class="b0c" wx:if="{{showSelect}}">
+            <v class="vr {{isSelected?'es2':''}}"></v>
+        </v>
+        <v class="h5">
+            <v catchtap="handleToCaptain" class="ur">
+                <j externalClass="h" src="{{item.avatar}}"></j>
+            </v>
+            <v class="bkw">
+                <v class="ahj">
+                    <v class="aiz">{{item.nickname}}</v>
+                    <a bind:tap="goToCargoGrade" src="{{LEVEL_TO_ARROW[item.curCaptLevel.level]}}" vClass="cw7" webp="{{false}}" wx:if="{{item.curCaptLevel.level}}"></a>
+                </v>
+                <v class="f2z">
+                    <v class="ea5">团成员<text>{{item.followerCntStr}}</text>
+                    </v>
+                    <v class="ea5">开团次<text>{{item.activityCntStr}}</text>
+                    </v>
+                    <v class="ea5">跟团人次<text>{{item.followActivityCntStr}}</text>
+                    </v>
+                </v>
+                <v class="hst" wx:if="{{item.inviteNickname||item.remark}}">
+                    <v class="b5j" wx:if="{{item.inviteNickname}}">
+                        <a src="wx/2d87.png" vClass="hsu" webp="{{false}}"></a>
+                        <v class="hsv">{{item.inviteNickname}}</v>
+                    </v>
+                    <v class="am1" wx:if="{{item.remark}}">备注：{{item.remark}}</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="hsw" wx:if="{{showOperate}}">
+        <v class="hsx">{{item.time}}申请<text wx:if="{{item.cancelHelpSellTag}}">(取消过关系)</text>
+        </v>
+        <v bindtap="handleReject" class="by1 hsy">驳回</v>
+        <v bindtap="handlePass" class="by1 hsz">通过</v>
+    </v>
+</v>

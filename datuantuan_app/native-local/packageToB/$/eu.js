@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({externalClasses:["external-class"],p:{item:[3,{},function(){this.formatTime()}],size:[0,""]},d:{fmtUpdatedAt:""},m:{formatTime(){this.s({fmtUpdatedAt:(0,t.ao)(this.data.item.updatedAt||0)})}}});

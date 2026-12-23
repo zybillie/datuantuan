@@ -1,0 +1,21 @@
+<v class="e9 {{!!groupHeadBackgroundNewVersion?'s3':''}}">
+    <g externalClass="{{isBrand?'a2j':'a2k'}} {{isOfficialAccount?'a2o':''}}" mode="aspectFill" src="{{thumbBgUrl}}" wx:if="{{thumbBgUrl}}"></g>
+    <d_ followGroupOrderChainList="{{followGroupOrderChainList}}"></d_>
+    <g bindtap="tp" data-path="topBg" data-value="{{activityTopBgUrl}}" externalClass="{{isBrand?'a2j':'a2k'}} {{isOfficialAccount?'a2o':''}}" mode="aspectFill" src="{{activityTopBgUrl}}" wx:if="{{isBrand||isOfficialAccount||groupHeadBackgroundList.length==1}}"></g>
+    <block wx:else>
+        <swiper autoplay circular enableFlex bindchange="bindchange" class="a2l" interval="{{5000}}">
+            <swiper-item wx:for="{{groupHeadBackgroundList}}" wx:key="index">
+                <e useNew log="9388368">
+                    <g bindtap="tp" data-item="{{item}}" data-path="oldHeadBG" externalClass="a2k" mode="aspectFill" resizeMaxWidth="1029" src="{{item.imageUrl}}"></g>
+                </e>
+            </swiper-item>
+        </swiper>
+        <v class="a2q" wx:if="{{!groupHeadBackgroundNewVersion}}">
+            <v class="a2r {{current==index?'a2s':''}}" wx:for="{{groupHeadBackgroundList}}"></v>
+        </v>
+        <v class="a2m" wx:if="{{groupHeadBackgroundNewVersion&&groupHeadBackgroundList.length>1}}">
+            <text>{{current+1+'/'+groupHeadBackgroundList.length}} </text>
+        </v>
+    </block>
+</v>
+<d3 activityPrice="{{activityPrice}}" bind:close="mz" bind:goToGoods="selectGoods" bind:submit="submit" currentImg="{{currentImg}}" goodsImgList="{{goodsImgList}}" goodsList="{{goodsList}}" selectedSkuId="{{current}}" title="{{title}}" wx:if="{{showPreview}}"></d3>

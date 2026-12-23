@@ -1,0 +1,21 @@
+<import src="../../../../c/b2/b.wxml"></import>
+<v class="ads item-wrap-class">
+    <gk item="{{item}}"></gk>
+    <v class="hd8">
+        <vm isB frontBillStatus="{{item.frontBillStatus}}" list="{{item.acgPaymentDetailList}}"></vm>
+    </v>
+    <v class="btl">
+        <v class="g5">¥{{item.orderAmount}}</v>
+        <gr showAfterSalesDetailBtn showCancelFirstLevel showDetailFirstLevel bind:cancel="a_" bind:confirmAcgPaid="eG" bind:processRefund="eD" bind:refund="ep" bind:showAfterSalesDetail="showAfterSalesDetail" bind:toDetail="en" enableMoreBtnCount="3" item="{{item}}" operationControl="{{operationControl}}" trackingData="{{trackingData}}"></gr>
+    </v>
+</v>
+<ct bind:close="hideRemarkDialog" bind:submit="submitRemark" canEditPrivateRemark="{{operationControl.canEditPrivateRemark}}" isModify="{{!!item.businessNote}}" isSelectPrivateRemark="{{isSelectPrivateRemark}}" privateRemark="{{item.secretRemark}}" remark="{{item.businessNote}}" wx:if="{{remarkDialogVisible}}"></ct>
+<c9 afterFullRefund="{{cancelOrderDialogIsAfterFullRefund}}" bind:cancel="closeCancelOrderDialog" bind:confirm="handleCancelOrder" wx:if="{{cancelOrderDialogVisible}}"></c9>
+<go bind:cancel="eE" bind:confirm="ey" wx:if="{{confirmRefundDialogVisible}}"></go>
+<gs bind:hide="eq" bind:refund="er" bind:refundAndCancel="es" wx:if="{{chooseRefundDialogVisible}}"></gs>
+<gp activityNo="{{item.activityNo}}" bind:close="ej" bind:submit="ei" orderSn="{{item.parentOrderSn}}" selfPickSiteNo="{{item.selfPickSiteNo}}" wx:if="{{mentionAddressDialogVisible}}"></gp>
+<gq bind:close="em" bind:editSuccess="editSuccess" item="{{item}}" show="{{showEditAddressDialog}}" wx:if="{{showEditAddressDialog}}"></gq>
+<c7 bind:cancelAll="bg" bind:cancelSingle="bf" bind:hide="ba" wx:if="{{chooseCancelDialogVisible}}"></c7>
+<c8 bind:close="be" bind:confirm="bb" item="{{item}}" wx:if="{{singleCancelDialogVisible}}"></c8>
+<gu isB bind:close="changeModifyOrderAddressPanel" bind:reviewModifyAddress="eF" customModifyAddress="{{item.customModifyAddress}}" orderInfo="{{item}}" wx:if="{{showModifyOrderAddressPanel}}"></gu>
+<template is="orderBehavior" data="{{item:item,FrontBillStatus:FrontBillStatus}}"></template>

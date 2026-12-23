@@ -1,0 +1,7 @@
+.hq9{margin-top:20rpx}
+.hq9,.ibt{display:flex;height:60rpx}
+.ibt{align-items:center;background:rgba(0,0,0,.03);border-radius:8rpx;color:#58595b;font-size:28rpx;justify-content:center;line-height:60rpx;min-width:104rpx;padding:0 24rpx}
+.ibt:first-of-type{margin-left:24rpx}
+.ibt .a0n{height:28rpx;margin-right:8rpx;width:28rpx}
+.ibt image,.ibt text{flex-shrink:0}
+.ibu{height:60rpx;visibility:hidden;width:1px}

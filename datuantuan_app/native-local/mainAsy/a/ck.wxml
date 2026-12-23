@@ -1,0 +1,16 @@
+<c bind:close="close" canBgClose="{{false}}" closeType="inner" showClose="{{showClose}}">
+    <v class="ba6" wx:if="{{dialogType===DIALOG_TYPE.SUPPLY_GROUP_NOTICE}}">
+        <v class="att"></v>
+        <v class="t">供货团长开团通知服务升级</v>
+        <v class="dl"> 开团必通知，推送频次自定义</v>
+        <v bindtap="vm" class="btn">我要升级</v>
+    </v>
+    <v class="ba7" wx:elif="{{dialogType===DIALOG_TYPE.SUBSCRIBE_GUIDE}}">
+        <v class="t">服务升级教程</v>
+        <g lazyLoad externalClass="ba8" mode="aspectFill" src="{{imgUtil.getCDNImgURL('wx/eb46.gif')}}"></g>
+        <v class="s-">
+            <v bindtap="vn" class="btn ba9">下次再说</v>
+            <v bindtap="handleContinue" class="btn ba_">继续</v>
+        </v>
+    </v>
+</c>

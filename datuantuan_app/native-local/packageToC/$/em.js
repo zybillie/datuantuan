@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{},d:{},m:{subscribe:function(){this.t("subscribe"),this.t("close")}}});

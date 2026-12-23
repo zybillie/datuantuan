@@ -1,0 +1,8 @@
+<v class="dze">
+    <v class="b8-">报名设置</v>
+</v>
+<v class="dz3 {{isChainSettingBlockExpended?'':'dz4'}}">
+    <include src="../j/a.wxml"></include>
+    <include src="../j/c.wxml"></include>
+    <include src="../j/b.wxml"></include>
+</v>

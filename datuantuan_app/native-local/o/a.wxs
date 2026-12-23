@@ -1,0 +1,1 @@
+function a(a,b){a = a / 100;return(parseFloat((a || 0).toFixed(2) || 0))};function b(a,b){a=undefined===a?'':a;return(a.length > b ? a.substring(0,b) + '...':a)};module.exports.formatPrice = a;module.exports.ellipsisStr = b;

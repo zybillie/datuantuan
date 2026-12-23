@@ -1,0 +1,6 @@
+<movable-area bindtouchend="handleTouchEnd" style="width: {{(itemWidth+grap)*countOneLine}}rpx; height: {{lineCount*itemHeight+grap*(lineCount-1)}}rpx">
+    <movable-view bindchange="handleChange" bindlongpress="handleDragStart" class="item-class aed {{index<countOneLine?'aee':''}} {{targetUrl===galleryItem.url&&draging?'p0':''}}" damping="{{40}}" data-index="{{index}}" data-url="{{galleryItem.url}}" direction="all" disabled="{{galleryItem.type===ADD_TYPE||!draging}}" style="width: {{itemWidth}}rpx;height: {{itemHeight}}rpx;" x="{{galleryItem.x}}" y="{{galleryItem.y}}" wx:for="{{list}}" wx:for-item="galleryItem" wx:key="url">
+        <v class="bjb" wx:if="{{galleryItem.url&&!galleryItem.isDefault}}"></v>
+        <cr noPreview addBgImg="{{addBgImg}}" addTitle="{{addTitle}}" bind:addImage="addImage" bind:changeImage="changeImage" bind:deleteGallery="deleteGallery" bind:onImgClick="previewGalleries" canEdit="{{canEdit&&!draging&&!galleryItem.isDefault}}" data="{{galleryItem}}" data-index="{{index}}" externalClass="close-class img-class" hideAddBtn="{{hideAddBtn||draging}}" itemBorderRadius="{{itemBorderRadius}}" itemHeight="{{itemHeight}}" itemWidth="{{itemWidth}}" markInfo="{{index===0?markInfo:null}}" noGrayBg="{{noGrayBg}}" useDefaultUpload="{{false}}"></cr>
+    </movable-view>
+</movable-area>

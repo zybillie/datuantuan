@@ -1,0 +1,10 @@
+.bxf{background:#fff;border-radius:16rpx;margin-left:auto;margin-right:auto;margin-top:16rpx;position:relative;width:702rpx}
+.bxf .bxg{align-items:center;display:flex;flex-wrap:nowrap;padding-bottom:24rpx;padding-top:12rpx}
+.bxf .bxg,.bxf .t{padding-left:24rpx}
+.bxf .t{color:#9c9c9c;display:block;font-size:22rpx;padding-top:24rpx}
+.bxf .bxh{align-items:center;display:flex;flex-direction:column;margin-right:16rpx;position:relative;width:130rpx}
+.bxf .bxh .bxi{background:rgba(7,193,96,.08);border:2rpx solid #07c160;border-radius:8rpx;height:88rpx;left:50%;position:absolute;top:-8rpx;transform:translateX(-50%);width:88rpx;z-index:2}
+.bxf .bxh .bxi .d{height:32rpx;position:absolute;right:-2rpx;top:-2rpx;width:32rpx}
+.bxf .bxh .bxj{border-radius:7.2rpx;height:72rpx!important;width:72rpx!important}
+.bxf .bxh .bxk{color:#58595b;font-size:22rpx;line-height:1.5;margin-top:10rpx;overflow:hidden;text-align:center;text-overflow:ellipsis;white-space:nowrap;width:130rpx}
+.bxf .bxh .bxk.lz{color:#07c160}

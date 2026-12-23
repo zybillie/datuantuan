@@ -1,0 +1,1 @@
+var a=require("../../../../c");(0,a.p)({p:{shareMarketingSn:[0,""],discountAmount:[1,0]},m:{CY(){var{shareMarketingSn:r}=this.data;(0,a.O)({url:a.L.fissionCouponLanding,params:{share_marketing_sn:r}})}}});

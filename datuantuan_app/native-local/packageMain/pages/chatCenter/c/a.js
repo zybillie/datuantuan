@@ -1,0 +1,1 @@
+var s=require("../../../../c");(0,s.p)({externalClasses:["custom-chat-detail"],p:{conversation:[3,{}],idx:[1,0],keyword:[0,""],noDisturbUserList:[4,[]],userTags:[4,[]],role:[0,""]},d:{MESSAGE_TYPE:s.h_,SCENE_TAG:s.h$,SCENE_TAG_MAP:s.i0},m:{Ln(){this.t("onClickChat",{conversation:this.data.conversation})}}});

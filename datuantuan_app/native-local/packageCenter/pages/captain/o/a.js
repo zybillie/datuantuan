@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{couponInfo:[3,{}]},m:{close(){this.t("close")}}});

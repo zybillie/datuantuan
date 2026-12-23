@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{show:[2,!1],recordList:[4,[]]},m:{close(){this.t("close")}}});

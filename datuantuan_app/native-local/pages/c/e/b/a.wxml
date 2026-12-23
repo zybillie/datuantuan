@@ -1,0 +1,49 @@
+<v class="h_5" style="{{tagWithFold||!finishCalc&&tagListWithWrap?'height: 36rpx;overflow: hidden;':''}}" wx:if="{{tagList.length}}">
+    <bu tagList="{{tagList}}"></bu>
+    <v bind:tap="ael" class="c9o h_6" wx:if="{{tagWithFold||!finishCalc&&tagListWithWrap}}"></v>
+</v>
+<v class="{{finishCalc?'h_y':'h_1'}} {{tagList.length?'h_0':'h_z'}}" wx:if="{{tagList.length&&introTextPreview&&isInitStatus}}">
+    <v bind:tap="handleToHelpSell" class="h_3 __ellipsis-1">{{(showHelpSellSection?'帮卖介绍：':'团长介绍：')+introTextPreview}}</v>
+    <v class="h_p h_2" wx:if="{{!finishCalc}}">
+        <v class="e0o">
+            <v class="b9x" id="calc-title">{{introTextPreview}}</v>
+        </v>
+    </v>
+    <block wx:if="{{!isHelpSell&&(showHelpSellSection||showSupplyIntro)}}">
+        <v catchtap="e9" class="b9y" data-tracking="{{trackingInfo.applyRecommendHelpSellEle}}" wx:if="{{!(noBtn||isSelf)}}">申请帮卖</v>
+        <v catchtap="showApplyToast" class="b9y" wx:elif="{{helpSellApplyIsUnderReview}}">申请中</v>
+    </block>
+</v>
+<v class="h_x {{finishCalc?'h_y':'h_1'}} {{tagList.length?'h_0':'h_z'}}" wx:elif="{{showCaptainIntro&&!showSupplyIntro&&showToggle}}">
+    <v bind:tap="handleToHelpSell" class="h_4  __ellipsis-1">{{(showHelpSellSection?'帮卖介绍：':'团长介绍：')+introTextPreview}}</v>
+    <v class="h_p h_2" wx:if="{{!finishCalc}}">
+        <v class="e0o">
+            <v class="b9x" id="calc-title">{{introTextPreview}}</v>
+        </v>
+    </v>
+    <v bind:tap="aen" class="c9o" wx:if="{{showToggle&&(showCaptainIntro||showSupplyIntro)}}"></v>
+</v>
+<v class="h_p {{tagList.length?'h_0':'h_z'}}" wx:elif="{{introTextPreview}}">
+    <v class="h_q">
+        <v class="t">{{showHelpSellSection?'帮卖介绍':'团长介绍'}} </v>
+        <block wx:if="{{!isHelpSell&&(showHelpSellSection||showSupplyIntro)}}">
+            <v catchtap="e9" class="b9y" data-tracking="{{trackingInfo.applyRecommendHelpSellEle}}" wx:if="{{!(noBtn||isSelf)}}">申请帮卖</v>
+            <v catchtap="showApplyToast" class="b9y" wx:elif="{{helpSellApplyIsUnderReview}}">申请中</v>
+        </block>
+    </v>
+    <v class="e0o">
+        <v bind:tap="handleToHelpSell" class="b9x {{showToggle?' h_r s_':'h_w'}}">
+            <block wx:if="{{showMoreBtn&&!showToggle}}">
+                <v class="a1t"></v>
+                <v class="h_s">
+                    <text class="h_t">...</text>
+                    <text class="h_u">更多</text>
+                    <v class="h_v"></v>
+                </v>
+            </block>
+            <v class="__{{finishCalc&&(tagWithFold||showToggle)?elipsisLine:''}}" id="calc-title">{{introTextPreview}}</v>
+        </v>
+        <v bind:tap="aen" class="c9o" wx:if="{{showToggle&&(showCaptainIntro||showSupplyIntro)}}"></v>
+    </v>
+</v>
+<ea isFromApplyHelpSell bind:close="bC" bind:submit="submitApplyHelpSellDialog" organizer="{{captainData}}" wx:if="{{auditHelpSell}}"></ea>

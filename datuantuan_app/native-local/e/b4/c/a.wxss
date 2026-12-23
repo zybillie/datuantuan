@@ -1,0 +1,6 @@
+.r8{position:relative}
+.r8,.r8 .atk{box-sizing:border-box}
+.r8 .atk{background-color:#fff;border:2rpx solid rgba(0,0,0,.16);border-radius:50%;left:0;position:absolute;top:0}
+.r8 .atk.b{background-color:#ededed;border-color:#e5e5e5}
+.r8 .bnh{background-color:#fff;background-image:url(https://promotion.pddpic.com/promo/ktt/wx/0d31.png.slim.png);background-repeat:no-repeat;background-size:contain;border-radius:50%;box-sizing:border-box;left:0;position:absolute;top:0}
+.r8 .bnh.b{background-image:url(https://promotion.pddpic.com/promo/ktt/wx/5849.png.slim.png)}

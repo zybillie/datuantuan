@@ -1,0 +1,3 @@
+<v bind:tap="tl" id="tab-item-wrap">
+    <slot></slot>
+</v>

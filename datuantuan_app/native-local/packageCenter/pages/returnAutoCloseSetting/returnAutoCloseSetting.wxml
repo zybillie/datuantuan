@@ -1,0 +1,10 @@
+<r style="display: contents">
+    <el usePlace title="退货设置"></el>
+    <e useNew log="{{tracking.setBtn}}" observerClass="dd4">
+        <v class="left">
+            <v class="t">团员7天未上传退货单号关闭售后</v>
+            <v class="dl">仅针对功能开启后同意退货的售后单生效</v>
+        </v>
+        <switch bindtap="handleSwitch" checked="{{isSelected}}" color="#07C160" style="scale: 0.88"></switch>
+    </e>
+</r>

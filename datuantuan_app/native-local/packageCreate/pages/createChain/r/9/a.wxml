@@ -1,0 +1,9 @@
+<v bindtap="handleSettingIgnoreVip" class="dot d0q" wx:if="{{vipOpend&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER&&activityType!==SHRAE_HELP_SELL}}">
+    <text class="bfw">会员折扣范围设置</text>
+    <v class="dym">
+        <text class="cyy" wx:if="{{vipDiscountGoodsRangeType===VIP_DISCOUNT_GOODS_RANGE_TYPE.ALL}}">{{isLotteryChain?'抽奖商品参与会员折扣':'全部商品参与会员折扣'}}</text>
+        <text class="cyy" wx:elif="{{vipDiscountGoodsRangeType===VIP_DISCOUNT_GOODS_RANGE_TYPE.NO}}">{{isLotteryChain?'抽奖商品不参与会员折扣':'全部商品均不参与会员折扣'}}</text>
+        <text class="cyy" wx:else>部分商品参与会员折扣</text>
+        <v class="d"></v>
+    </v>
+</v>

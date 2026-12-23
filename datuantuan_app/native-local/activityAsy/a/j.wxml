@@ -1,0 +1,75 @@
+<c bind:close="closeDialog" showClose="{{false}}" wx:if="{{!showShareImage}}">
+    <v class="bk">
+        <v class="bo">
+            <v class="bp">{{fillLogistics?'恭喜抽中'+prizeLevelText+'等奖':'领取成功'}}</v>
+        </v>
+        <v bindtap="closeDialog" class="bq"></v>
+        <block wx:if="{{prizeInfo.prizeType===LW_PRIZE_TYPE.CUSTOM_PRIZE}}">
+            <v class="br">
+                <v class="bs">获得<text class="bt">{{prizeInfo.customPrize.customPrizeName}}</text>
+                </v>
+            </v>
+            <v class="bv">
+                <v class="bw" wx:if="{{prizeInfo.customPrize.redeemCode}}">兑换码：{{prizeInfo.customPrize.redeemCode}}</v>
+                <v class="bl" wx:if="{{prizeInfo.customPrize.prizePics[0]}}">
+                    <a src="{{prizeInfo.customPrize.prizePics[0]}}" vClass="bm"></a>
+                </v>
+                <v class="bx">请保存图片后<text class="by">{{shelfLife}}</text>天内联系团长兑换</v>
+                <v class="bz">团长微信号：{{wxId}}<v bindtap="k2" class="b0">复制</v>
+                </v>
+                <v class="b1"></v>
+            </v>
+            <v class="b_">
+                <v bindtap="k1" class="cb">保存中奖图片</v>
+            </v>
+        </block>
+        <block wx:elif="{{prizeInfo.prizeType===LW_PRIZE_TYPE.PHYSICAL_PRIZE}}">
+            <v class="br">
+                <v class="bs">{{fillLogistics?'':'已'}}获得<text class="bt">{{prizeInfo.goodsPrize.goodsPrizeName}}</text>
+                </v>
+            </v>
+            <v class="bn" wx:if="{{prizeInfo.goodsPrize.prizePics[0]}}">
+                <a src="{{prizeInfo.goodsPrize.prizePics[0]}}" vClass="bm"></a>
+            </v>
+            <v class="bv" wx:if="{{!fillLogistics}}">
+                <v>{{prizeInfo.goodsPrize.prizeStatus===PHYSICAL_PRIZE_STATUS.SUCCESS?'可在跟团订单中查看奖品发放情况':'请联系团长提供收货信息'}}</v>
+            </v>
+            <v class="b_ b9">
+                <v catchtap="k0" class="cb" wx:if="{{fillLogistics&&prizeInfo.goodsPrize.prizeStatus===PHYSICAL_PRIZE_STATUS.LOGISTICS}}">{{prizeInfo.goodsPrize.prizeStatus===PHYSICAL_PRIZE_STATUS.LOGISTICS?'填写物流信息':'立即领取'}}</v>
+                <block wx:else>
+                    <button plain bindtap="share" class="b-" data-type="luckyWheel" openType="share" type="primary" wx:if="{{!selfMock}}"> 炫耀一下 </button>
+                    <v bindtap="rotate" class="ca">再抽一次</v>
+                </block>
+            </v>
+        </block>
+        <block wx:else>
+            <v class="br">
+                <v class="bs">获得<text class="bt">{{amountText}}元</text>{{prizeInfo.prizeType===LW_PRIZE_TYPE.CASH_COUPON?couponText:'满减优惠券'}}</v>
+            </v>
+            <v class="o">
+                <v class="b2">
+                    <v class="b3">
+                        <v>¥</v>
+                        <v class="b4">{{amountText}}</v>
+                    </v>
+                    <v class="b5">{{couponText}}</v>
+                </v>
+                <v class="detail-panel">
+                    <v class="b8">{{timeText}}后过期</v>
+                    <v class="b7">可在该团长的团购中使用</v>
+                </v>
+            </v>
+            <v class="b_">
+                <button plain bindtap="share" class="b-" data-type="luckyWheel" openType="share" type="primary" wx:if="{{!selfMock}}"> 炫耀一下 </button>
+                <v bindtap="rotate" class="ca">再抽一次</v>
+            </v>
+        </block>
+    </v>
+</c>
+<h bind:closeShareImage="closeShareImage" bind:save="saveImage" shareImage="{{shareImage}}" show="{{showShareImage}}"></h>
+<i overDialog bind:cancel="k3" bind:confirm="k4" cancelText="再想想" confirmText="确认" wx:if="{{showDetainmentModal}}">
+    <v class="cc">
+        <v class="cd">物流信息未提交，确认离开？</v>
+        <v class="ce">请在团购结束前填写物流信息，否则奖品失效；离开后可在【转盘-我的奖品】中填写物流信息</v>
+    </v>
+</i>

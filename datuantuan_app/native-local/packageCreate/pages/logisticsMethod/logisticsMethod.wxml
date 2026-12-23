@@ -1,0 +1,56 @@
+<r style="display: contents">
+    <el usePlace title="{{useMallTemplate?'店铺':''}}物流方式"></el>
+    <v class="d9v">
+        <v bindtap="goToSetNoShipping" class="d9w" wx:if="{{nonDyRegionCnt>0}}">
+            <v class="d9x">您已设置{{nonDyRegionCnt}}个不配送地区</v>
+            <v class="d9y">查看</v>
+        </v>
+        <v class="d97" wx:if="{{isNearbyGroup}}">
+            <v class="d9z">
+                <v class="d90">
+                    <v class="t">请选择物流方式</v>
+                </v>
+            </v>
+            <v>
+                <include src="b/c.wxml"></include>
+                <include src="b/a.wxml"></include>
+            </v>
+        </v>
+        <block wx:else>
+            <v class="d9z">
+                <v class="d90">
+                    <v>
+                        <v class="t">请选择物流方式</v>
+                        <v class="d93" wx:if="{{canSelectMultiLogistics}}">可同时选择快递/同城配送/顾客自提</v>
+                    </v>
+                    <e useNew bindtap="forwardTeach" data-log="8677669" log="8677669" observerClass="d91" wx:if="{{showLogisticsIntr}}"> 了解物流方式 <v class="d92" wx:if="{{showFirstSetToast}}">点击了解选择更适配您生意的物流方式</v>
+                    </e>
+                </v>
+            </v>
+            <v class="d94">
+                <include src="b/a.wxml"></include>
+                <include src="b/b.wxml"></include>
+                <include src="b/c.wxml"></include>
+                <include src="b/d.wxml"></include>
+            </v>
+        </block>
+    </v>
+    <v class="c8j">
+        <button bindtap="handleSubmit" class="lm">确定</button>
+    </v>
+    <c bind:close="setDataBooleanChange" closeType="inner" data-path="showGuidancePopup" wx:if="{{showGuidancePopup}}">
+        <v class="d98">
+            <v class="t">温馨提示</v>
+            <v class="d95">快递订单</v>
+            <v class="d99">发货后请上传物流单号</v>
+            <v class="d95">同城配送订单</v>
+            <v class="d99">团长配送时请引导团员扫码核销或确认收货</v>
+            <v class="d95">顾客自提订单</v>
+            <v class="d99">团员取货时请引导团员扫码核销或确认收货</v>
+            <v class="d95">无需物流订单</v>
+            <v class="d99">交易完成后请引导团员确认收货</v>
+            <v bindtap="handleGoNext" class="uo" data-path="8688517">我知道了</v>
+            <v bindtap="handleNoAgain" class="d9_" data-log="8690805">不再提醒</v>
+        </v>
+    </c>
+</r>

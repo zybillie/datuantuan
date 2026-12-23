@@ -1,0 +1,174 @@
+<template name="hotSearch">
+    <v class="g22">
+        <v bindtap="handleWordSearch" class="g23" data-ext="{{item}}" data-referral="{{scene}}" data-request-id="{{item.requestId}}" data-type="hotWord" data-value="{{item.word}}" mark:log="7198598" mark:logIndex="{{item.index}}" mark:logRequest_id="{{item.requestId}}" wx:for="{{list}}" wx:key="index">
+            <e useNew bind:onImpr="bh" class="t7" observerClass="b9j">
+                <v class="g24" style="{{hotWordUtil.getHotWordColor(index)}}">{{index+1}}</v>
+                <v class="g25" wx:if="{{item.specialHotWordsType}}"></v>
+                <block wx:else>
+                    <v class="d4">{{item.word}}</v>
+                    <v class="lj" wx:if="{{item.hotNew}}">新</v>
+                    <v class="lj" wx:elif="{{item.hot}}">热</v>
+                </block>
+            </e>
+            <v class="b6f">
+                <v class="g26">{{item.searchHeatLabel}}</v>
+            </v>
+        </v>
+    </v>
+</template>
+<r style="display: contents">
+    <v bind:touchend="$onPageViewTouchEnd" class="g2s">
+        <el hideHeader usePlace v2 showHeader="{{false}}" useTitleLogo="{{!titleImage}}">
+            <v class="ay" wx:if="{{titleImage}}">
+                <a mode="heightFix" src="{{titleImage}}" vClass="ia"></a>
+            </v>
+        </el>
+        <v class="g3d">
+            <v bindtap="Ny" class="g3e">
+                <text wx:if="{{searchType===SEARCH_TYPE.group}}">团购</text>
+                <text wx:elif="{{searchType===SEARCH_TYPE.associate}}">社群</text>
+                <text wx:elif="{{searchType===SEARCH_TYPE.topic}}">专题</text>
+                <a src="{{!showPopover?'wx/de2e':'wx/6d3f'}}" vClass="g3f"></a>
+                <bq arrowClass="oe" bind:close="Nx" popoverClass="of" wx:if="{{showPopover}}">
+                    <v catch:tap="emptyFunction" class="og {{from===searchPageFromEnum.captain?'e1t':''}}">
+                        <v catch:tap="Nz" class="ao_ {{searchType===SEARCH_TYPE.group?'lz':''}}" data-type="{{SEARCH_TYPE.group}}">团购</v>
+                        <v catch:tap="Nz" class="ao- {{searchType===SEARCH_TYPE.associate?'lz':''}}" data-type="{{SEARCH_TYPE.associate}}">社群</v>
+                        <v catch:tap="Nz" class="ao- {{searchType===SEARCH_TYPE.topic?'lz':''}}" data-type="{{SEARCH_TYPE.topic}}" wx:if="{{from===searchPageFromEnum.captain}}">专题</v>
+                    </v>
+                </bq>
+                <a src="wx/6e9b" vClass="h9"></a>
+            </v>
+            <eg isPlaceHolderAlignLeft showScrollPlaceholder bind:input="handleSearchInput" bind:onSearch="handleSearch" exClsSearchClass="ar4 a9d" focus="{{focus}}" id="search-index" onBlurSearch="{{false}}" placeholder="{{searchType===SEARCH_TYPE.group?'搜索团购标题':searchType===SEARCH_TYPE.associate?'输入社群名':'输入专题'}}" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}" wordList="{{searchType!==SEARCH_TYPE.group||!(from===searchPageFromEnum.index||from===searchPageFromEnum.captain)?[]:searchScrollWord}}"></eg>
+        </v>
+        <block wx:if="{{searchType===SEARCH_TYPE.group||searchType===SEARCH_TYPE.topic}}">
+            <v class="byr {{ifShowBorder?'h4':'ae2'}}" style="top: {{kttHeader.navBarHeightRpx}}rpx" wx:if="{{associatedWordList.length}}">
+                <v class="g2t" style="padding-bottom: {{kttHeader.navBarHeightRpx+112}}rpx;">
+                    <e useNew bind:onImpr="bh" bindtap="handleWordSearch" data-log="7436491" data-original-keyword="{{searchValue}}" data-request-id="{{associatedWord.requestId}}" data-type="associatedWord" data-value="{{associatedWord.word}}" observerClass="g2u" wx:for="{{associatedWordList}}" wx:for-item="associatedWord">
+                        <v>
+                            <block wx:for="{{associatedWord.list}}" wx:for-index="pointIndex">
+                                <text class="ll" wx:if="{{pointIndex!==0}}">{{associatedWord.value}}</text>
+                                <text>{{item}}</text>
+                            </block>
+                        </v>
+                        <v class="j-" wx:if="{{associatedWord.hot}}">近期热搜</v>
+                    </e>
+                    <t></t>
+                </v>
+            </v>
+            <v class="g2v" style="{{from===searchPageFromEnum.captain?'background-image: linear-gradient(180deg, #FFFFFF 21%, #F6F6F6 88%);':''}}" wx:if="{{!searchValue||jumpUrl}}">
+                <v class="g2y" wx:if="{{searchHistoryList.length}}">
+                    <e log="{{trackingInfo.captainHisSearch}}" wx:if="{{from===searchPageFromEnum.captain}}"></e>
+                    <v class="baf">
+                        <text class="d4">历史搜索</text>
+                        <a bindtap="clearSearchHistory" src="wx/7640" vClass="dnk"></a>
+                    </v>
+                    <v class="dd">
+                        <v bindtap="handleWordSearch" class="item" data-referral="{{SEARCH_SCENE.homepageIndexHistory}}" data-value="{{item}}" wx:for="{{searchHistoryList}}" wx:key="*this"> {{item}} </v>
+                    </v>
+                </v>
+                <block wx:if="{{from===searchPageFromEnum.captain}}">
+                    <v class="g3c" wx:if="{{hotWords[0]&&hotWords[0].length}}">
+                        <e useNew log="{{trackingInfo.captainRank}}">
+                            <v class="d8v">
+                                <a mode="widthFix" src="wx/3f09" vClass="cr4"></a>
+                            </v>
+                            <v class="fdn">
+                                <v bind:tap="goToActivity" class="item" data-activityno="{{item.linkParam}}" wx:for="{{hotWords[0]}}">
+                                    <v class="left">
+                                        <v class="eol" style="background-color:{{index>2?'#F4F4F4':RANK_BG_COLOR[index]}};color: {{index>2?'#58595B':'#fff'}}">{{index+1}}</v>
+                                        <v class="t">{{item.content}}</v>
+                                        <v class="a5t" wx:if="{{index<3}}"></v>
+                                    </v>
+                                    <v class="d"></v>
+                                </v>
+                            </v>
+                        </e>
+                    </v>
+                </block>
+                <v class="g2y" wx:if="{{recommendSearchWordList.length||guessWordsList.length}}">
+                    <v class="baf">
+                        <text class="d4">猜你想搜</text>
+                        <v class="g2w">
+                            <block wx:if="{{guessWordVisible}}">
+                                <block wx:if="{{guessWordsList.length}}">
+                                    <a bindtap="Zm" src="wx/864d" vClass="gh8"></a>
+                                    <v class="fl"></v>
+                                </block>
+                                <a bindtap="setDataBooleanChange" data-path="guessWordVisible" src="wx/94a8" vClass="g2x"></a>
+                            </block>
+                            <block wx:else>
+                                <text>已隐藏</text>
+                                <a bindtap="setDataBooleanChange" data-path="guessWordVisible" src="wx/e658" vClass="g2x btn-visible-hidden"></a>
+                            </block>
+                        </v>
+                    </v>
+                    <v class="g27" wx:if="{{guessWordVisible}}">
+                        <block wx:if="{{guessWordPage<=1}}">
+                            <a bindtap="Zn" data-link="{{item.link}}" mode="heightFix" src="{{item.searchWordImage}}" vClass="g28" wx:for="{{recommendSearchWordList}}"></a>
+                        </block>
+                        <e useNew bindtap="handleWordSearch" class="g29" data-log="8170837" data-log-word="{{item.word}}" data-request-id="{{item.requestId}}" data-type="guessWord" data-value="{{item.word}}" log="8170837" mark:logRequest_id="{{item.requestId}}" observerClass="g2_" wx:for="{{guessWordsList}}" wx:key="word">{{item.word}}</e>
+                    </v>
+                    <v style="margin-bottom: 42rpx" wx:else></v>
+                </v>
+                <pd externalClass="e6i" pageElSn="9747352" pageSectionSn="9747343" wx:if="{{showOftenBuyTopingList}}"></pd>
+                <v class="{{hotSearchHelpSellWordList.length&&hotSearchWordList.length?'g2-':''}}">
+                    <v class="g3a b94" wx:if="{{hotSearchHelpSellWordList.length}}">
+                        <v class="g20">
+                            <v class="ah5"></v>
+                            <v bindtap="handleChange" class="gh8" data-key="hotSearchHelpSellWordList" wx:if="{{from===searchPageFromEnum.index}}">换一批</v>
+                            <template is="hotSearch" data="{{list:hotSearchHelpSellWordList,SEARCH_SCENE:SEARCH_SCENE,hotWordUtil:hotWordUtil,scene:SEARCH_SCENE.homepageB}}"></template>
+                        </v>
+                    </v>
+                    <v class="g3b b94" wx:if="{{hotSearchWordList.length}}">
+                        <v class="g20">
+                            <v class="ah5"></v>
+                            <v bindtap="handleChange" class="gh8" data-key="hotSearchWordList" wx:if="{{from===searchPageFromEnum.index}}">换一批</v>
+                            <template is="hotSearch" data="{{list:hotSearchWordList,SEARCH_SCENE:SEARCH_SCENE,hotWordUtil:hotWordUtil,scene:SEARCH_SCENE.homepageC}}"></template>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </block>
+        <v class="g3n" wx:if="{{searchType===SEARCH_TYPE.associate&&showFollowList}}">
+            <v class="g2v" wx:if="{{searchHistoryList.length&&groupList.length>0&&!searchValue}}">
+                <v class="g2z">
+                    <v class="baf">
+                        <text class="d4">历史搜索</text>
+                        <a bindtap="clearSearchHistory" src="wx/7640" vClass="dnk"></a>
+                    </v>
+                    <v class="dd">
+                        <v bindtap="handleWordSearch" class="item" data-referral="{{SEARCH_SCENE.homepageIndexHistory}}" data-value="{{item}}" wx:for="{{searchHistoryList}}" wx:key="*this"> {{item}} </v>
+                    </v>
+                </v>
+            </v>
+            <v class="h1" wx:if="{{groupList.length>0&&!searchValue}}">发现社群</v>
+            <s bind:loadMore="Zv" exClsNoMoreClass="f1a" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="{{groupList.length>0?'没有更多了':''}}" rootMargin="{{300}}" wx:if="{{groupList.length>0}}">
+                <v class="p6">
+                    <v bindtap="handleItemClick" class="g3g {{item.isTop?'c51':''}}" data-item="{{item}}" wx:for="{{groupList}}" wx:key="index">
+                        <v class="a48 {{item.isLiveShowNow?'g3h':''}}">
+                            <bs style="position: absolute;" wx:if="{{item.isLiveShowNow}}"></bs>
+                            <a src="{{item.avatar}}" vClass="a49"></a>
+                        </v>
+                        <v class="g3i">
+                            <v class="g3j">
+                                <v class="amt">{{item.nickName||''}}</v>
+                                <a src="wx/297a" vClass="adj" wx:if="{{item.isEnterpriseTagUser}}"></a>
+                                <a mode="heightFix" src="{{imgUtil.getCDNImgURL(item.vipTagBg)}}" vClass="ado" wx:if="{{item.vipTagBg}}"></a>
+                                <cp externalClass="g5u" organizer="{{item}}"></cp>
+                            </v>
+                            <v class="g3k" wx:if="{{item.followerCount>=0}}"> 成员数{{item.followerCountStr||'0'}} </v>
+                        </v>
+                        <v class="g3l">
+                            <a src="wx/376c" vClass="g3m"></a>
+                        </v>
+                    </v>
+                </v>
+            </s>
+            <v class="g3o" wx:if="{{searchValue&&groupList.length===0}}">
+                <a src="wx/9ab5" vClass="bl4"></a>
+                <text>暂无搜索结果</text>
+            </v>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+</r>

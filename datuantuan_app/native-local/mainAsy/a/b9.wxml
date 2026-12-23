@@ -1,0 +1,22 @@
+<c useDefaultBg bind:close="close" showClose="{{false}}">
+    <v class="a-g">
+        <v class="t">
+            <text>是否{{subActivityType===9&&toC?'撤排':'取消'}}<text class="dj">{{selectedCancelNumber}}</text>件商品</text>
+        </v>
+        <v class="a_-" wx:if="{{subActivityType===9&&toC}}">商品撤排后不可恢复，请谨慎操作</v>
+        <v class="a_-" wx:else>商品取消后将归还库存，无法核销</v>
+        <scroll-view scrollY class="a-h">
+            <v class="a-i" wx:for="{{selectedCancelSubOrder}}" wx:key="subOrderSn">
+                <v class="a-j"> {{item.goodsName}} <text wx:if="{{item.goodsSpecification}}">({{item.goodsSpecification}})</text>
+                </v>
+                <v class="aqr">
+                    <text>{{subActivityType===9&&toC?'撤排':'取消'}}{{item.operateCancelNumber}}件</text>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="s-">
+            <button bindtap="close" class="_">取消</button>
+            <button bindtap="submit" class="aa">确定</button>
+        </v>
+    </v>
+</c>

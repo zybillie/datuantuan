@@ -1,0 +1,1 @@
+<c2 bind:close="closeProfileDialog" bind:fail="profileFail" bind:success="profileSuccess" isModal="{{profileDialogIsModal}}" scene="{{profileScene}}" text="{{profileText}}" title="{{profileTitle}}" wx:if="{{showProfilePickDlg}}"></c2>

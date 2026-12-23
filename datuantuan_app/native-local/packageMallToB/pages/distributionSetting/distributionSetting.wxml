@@ -1,0 +1,43 @@
+<r style="display: contents">
+    <el usePlace title="帮卖分销设置"></el>
+    <v class="a6o">
+        <v class="lj">
+            <v class="t">帮卖分销</v>
+            <v class="a_-">开启后，可设置店铺商品为可帮卖商品、设置佣金，让更多人帮你卖货；也可帮卖他人的商品，丰富货品，赚取佣金。</v>
+        </v>
+        <switch disabled bindchange="handleDistributionChange" bindtap="NZ" checked="{{distributionOn}}" class="deu" color="#07C160" type="switch"></switch>
+    </v>
+    <v class="fec" wx:if="{{distributionOn}}">
+        <v class="e_8">
+            <v class="t">佣金说明</v>
+            <v class="a_-">*交易服务费由供货团长支付</v>
+        </v>
+        <v class="fed">
+            <v class="t">佣金类型：固定佣金</v>
+            <v class="a_-">你设置商品售价和佣金比例后，帮卖团长卖出你的收益=售价-佣金，帮卖团长获得相应佣金。</v>
+        </v>
+        <v class="fed">
+            <v class="t">佣金发放方式：实时结款</v>
+            <v class="a_-">帮卖团长每每卖出1单，就能立即获得1笔帮卖佣金。</v>
+        </v>
+        <v class="fed">
+            <v class="t">设置佣金比例</v>
+            <v class="a_-">编辑商品时，可设置佣金比例；批量管理多个商品时，可批量设置佣金比例。</v>
+        </v>
+    </v>
+    <v class="ha" wx:if="{{activityNo&&distributionOn&&!noRequest}}">
+        <v class="cy6">
+            <v bindtap="handleShareBtnClick" class="lf">邀请帮卖</v>
+        </v>
+        <t></t>
+    </v>
+    <i overHeader bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="确定" contentClass="fd1" title="确定关闭帮卖分销吗？" wx:if="{{showConfirmForShutdown}}">
+        <v class="dd" wx:if="{{helpSellGoodsCount>0||supplyGoodsCount>0}}">
+            <v class="fee" wx:if="{{helpSellGoodsCount>0}}">帮卖商品{{helpSellGoodsCount}}个，关闭后将下架商品</v>
+            <v class="fee" wx:if="{{supplyGoodsCount>0}}">被帮卖商品{{supplyGoodsCount}}个，关闭后将不支持帮卖</v>
+        </v>
+    </i>
+    <eu bindclose="hideSharePanel" preLoad="{{false}}" shareParams="{{$shareInfoPosterMap[$shareConfig.type]}}" show="{{sharePanelShown}}"></eu>
+    <an id="_wxModal"></an>
+    <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+</r>

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "直播",
+  "disableScroll": true,
+  "enablePullDownRefresh": false,
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "componentPlaceholder": {
+    "f7": "view"
+  }
+}

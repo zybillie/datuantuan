@@ -1,0 +1,9 @@
+<oj bind:query="changeHelpData"></oj>
+<s bind:loadMore="fo" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{listData.length||hasMore}}">
+    <v class="hs7" wx:for="{{listData}}" wx:key="index">
+        <on showRadio bind:changeStatus="changeSelectStatus" curSelected="{{!!curSelectMap[item.userNo]}}" hasSelected="{{( item.groupId&&item.groupId!==-1||statusMap[item.userNo] )&&statusMap[item.userNo]!==STATUS.DEL}}" index="{{index}}" item="{{item}}"></on>
+    </v>
+</s>
+<v class="acr" wx:else>
+    <bw hintText="暂未找到该帮卖团长" type="search"></bw>
+</v>

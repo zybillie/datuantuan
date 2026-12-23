@@ -1,0 +1,1 @@
+var e=require("../../../../../c");(0,e.p)({b:[e.du],externalClasses:["wrap-style"],options:{addGlobalClass:!0},p:{},d:{secAccuracy:1},m:{aH(){return[{endTime:{time:this.data.endTime,callback:()=>{this.t("onTimeEnd")}}}]}}});

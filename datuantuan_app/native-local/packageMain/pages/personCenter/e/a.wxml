@@ -1,0 +1,45 @@
+<template name="menuItem">
+    <v bindtap="Nr" class="b4v" data-menu-id="{{item.menuId}}">
+        <e useNew log="{{ENTRANCE_MAP_ITEM.elsn}}" needObserve="{{!!ENTRANCE_MAP_ITEM.elsn}}" observerClass="ht3">
+            <b4 content="{{redPointInfo&&(redPointInfo.type===BADGE_TYPE.RED_TOAST||redPointInfo.type===BADGE_TYPE.NUM)&&(redPointInfo.value>99?'99+':redPointInfo.value)}}" dot="{{redPointInfo&&redPointInfo.type===BADGE_TYPE.DOT}}">
+                <g src="{{ENTRANCE_MAP_ITEM.icon}}" wx:if="{{item.menuId===GOODS_SQUARE_ID||item.menuId===GOODS_SQUARE_SIMPLE_ID}}"></g>
+                <g src="{{item.icon||ENTRANCE_MAP_ITEM.icon}}" wx:else></g>
+            </b4>
+            <v class="dop">{{item.title||ENTRANCE_MAP_ITEM.title}}</v>
+        </e>
+    </v>
+</template>
+<v class="ck-">
+    <v class="dd-">
+        <v class="awl">{{userStatisticData.centerMenuMod===CENTER_MENU_MOD_TYPE.CUSTOMER?'团员':'团长'}}功能</v>
+        <v class="awm" wx:if="{{!isProxy}}">
+            <v bindtap="switchMenuMode" class="ht6">
+                <v class="ht7"></v>切换{{userStatisticData.centerMenuMod===CENTER_MENU_MOD_TYPE.CUSTOMER?'团长':'团员'}}功能</v>
+        </v>
+    </v>
+    <v class="hub" wx:if="{{menuList&&menuList.length}}">
+        <template is="menuItem" data="{{item:item,redPointInfo:redPointMap[item.menuId],ENTRANCE_MAP_ITEM:ENTRANCE_MAP[item.menuId],BADGE_TYPE:BADGE_TYPE,showGoodsSquareTag:showGoodsSquareTag,GOODS_SQUARE_ID:GOODS_SQUARE_ID,GOODS_SQUARE_SIMPLE_ID:GOODS_SQUARE_SIMPLE_ID}}" wx:for="{{menuList}}" wx:key="index"></template>
+    </v>
+    <e useNew log="10324303" observerClass="ht8" wx:if="{{pickUpNumber&&userStatisticData.centerMenuMod===CENTER_MENU_MOD_TYPE.CUSTOMER}}">
+        <v bind:tap="Nw" class="ht9">
+            <g externalClass="ht_" src="https://promotion.pddpic.com/promo/ktt/wx/87d41e.png.slim.png"></g>
+            <v class="ht-">您有<text>{{pickUpNumber}}个</text>订单待取件，请尽快取件</v>
+            <v class="hua">查看</v>
+        </v>
+    </e>
+</v>
+<v class="huc" wx:if="{{welfareMenuList.length>0}}">
+    <v class="t">
+        <v class="xz">福利中心</v>
+    </v>
+    <v class="hud">
+        <scroll-view enableFlex scrollX bindscroll="Nt" bindscrolltolower="Nv" bindscrolltoupper="Nu" class="scroll-container" showScrollbar="{{false}}">
+            <template is="menuItem" data="{{item:item,redPointInfo:redPointMap[item.menuId],ENTRANCE_MAP_ITEM:ENTRANCE_MAP[item.menuId],BADGE_TYPE:BADGE_TYPE}}" wx:for="{{welfareMenuList}}" wx:key="index"></template>
+        </scroll-view>
+    </v>
+    <v class="zu">
+        <v class="hue" wx:if="{{welfareMenuList.length>5}}">
+            <v class="huf" style="transform: translateX({{welfareScrollProgress}}%)"></v>
+        </v>
+    </v>
+</v>

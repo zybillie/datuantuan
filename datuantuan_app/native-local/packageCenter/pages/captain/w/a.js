@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{},d:{lookNum:5},lifetimes:{attached(){var s=Math.floor(5e4*Math.random());this.s({lookNum:s<5?5:s}),this.$impr({page_el_sn:9397898})}},m:{close(){this.t("close")},Dm(){this.$click({page_el_sn:9397899}),this.t("close",{isBuy:!0})}}});

@@ -1,0 +1,13 @@
+<r style="display: contents">
+    <el usePlace title="引导团员关注"></el>
+    <v class="glw">
+        <v class="glx">引导订阅用户关注“快团团+”公众号</v>
+        <v class="gly">关注后即可收到开团提醒</v>
+        <v class="glz">
+            <g externalClass="h" src="{{userInfo.avatar}}"></g>
+            <v class="j2">{{userInfo.nickName}}</v>
+        </v>
+        <v bind:tap="handleSaveQRCode" class="x4"> 保存图片，发送给团员 </v>
+    </v>
+    <dg bind:generatePoster="generatePoster" bind:generatePosterFail="generatePosterFail" height="{{864}}" imageData="{{imageData}}" show="{{showCanvas}}" trackShareType="scanCode" width="{{718}}" wx:if="{{showCanvas}}"></dg>
+</r>

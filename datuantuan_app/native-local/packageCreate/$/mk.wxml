@@ -1,0 +1,8 @@
+<v class="bt7">
+    <v bindtap="o_" class="bt5 {{richTextAble?'bt6':''}}" wx:if="{{value&&richTextAble&&!showTextArea}}">
+        <rich-text nodes="{{richText}}"></rich-text>
+    </v>
+    <textarea autoHeight disableDefaultPadding bindblur="onChange" bindfocus="onFocus" bindinput="onInput" bindlinechange="handleTextAreaLineChange" class="bt5" focus="{{focused}}" maxlength="{{maxLength}}" placeholder="{{placeholder}}" placeholderClass="xb" value="{{value}}" wx:else></textarea>
+    <v class="bt8">
+        <v class="bt9">{{value.length}}</v>/{{maxLength}} </v>
+</v>

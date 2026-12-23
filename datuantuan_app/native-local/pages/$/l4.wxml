@@ -1,0 +1,35 @@
+<v class="bom">
+    <v class="bon" wx:if="{{expressList.length>1}}">
+        <v class="t">请选择合适的物流方式</v>
+        <v class="boo" style="grid-template-columns:repeat({{expressList.length}}, 1fr)">
+            <v catchtap="c4" class="y_ {{expressType===item.expressType?'lz':''}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{expressList}}" wx:key="index"> {{item.expressName}} </v>
+        </v>
+    </v>
+    <v class="bop" style="margin-bottom: {{gapHeightRpx}}rpx" wx:if="{{expressType===EXPRESS_TYPE.express&&showAddressSelector}}">
+        <e useNew bind:onImpr="handleAddressImpr">
+            <fk addressInfo="{{selfAddressInfo}}" bindchooseAddress="chooseAddress" smallSize="{{smallSize}}"></fk>
+        </e>
+        <block wx:if="{{supportBuyForRelatives&&relativesAddressInfo}}">
+            <v class="h9"></v>
+            <e useNew bind:onImpr="l4">
+                <fk isRelativesAddr addressInfo="{{relativesAddressInfo}}" bind:chooseAddress="l5" bind:removeAddress="removeRelativesAddress" smallSize="{{smallSize}}"></fk>
+            </e>
+        </block>
+    </v>
+    <v class="bou" style="margin-bottom: {{gapHeightRpx}}rpx" wx:elif="{{expressType===EXPRESS_TYPE.mention}}">
+        <f9 addressInfoVo="{{addressInfoVo}}" bind:changeMentionAddress="changeMentionAddress" smallSize="{{smallSize}}" subActivityType="{{subActivityType}}"></f9>
+    </v>
+    <v class="boq" style="margin-bottom: {{gapHeightRpx}}rpx" wx:elif="{{expressType===EXPRESS_TYPE.local&&(cityDeliveryDesc||intraCityDeliveryCostDesc)}}">
+        <v class="bor" wx:if="{{smallSize}}"> 配送说明：{{cityDeliveryDesc}}<text wx:if="{{intraCityDeliveryCostDesc}}">
+                <block wx:if="{{cityDeliveryDesc}}">（{{intraCityDeliveryCostDesc}}）</block>
+                <block wx:else>{{intraCityDeliveryCostDesc}}</block>
+            </text>
+        </v>
+        <block wx:else>
+            <v class="t">配送说明</v>
+            <v class="bos" wx:if="{{cityDeliveryDesc}}">{{cityDeliveryDesc}}</v>
+            <v class="bot" wx:if="{{intraCityDeliveryCostDesc}}"> {{intraCityDeliveryCostDesc}} </v>
+        </block>
+    </v>
+    <v class="bov" wx:elif="{{expressList.length>1}}"></v>
+</v>

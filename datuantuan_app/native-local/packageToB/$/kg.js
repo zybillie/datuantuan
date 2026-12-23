@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.f=void 0;var e=require("../../c");exports.f=(0,e._)(function(t){return(0,e.b)({url:"/api/ktt_shop/shop_query/query_help_sell_status",$s:!0,$c:!0,data:{activityNo:t,needsGoodsStatistics:!0,needsQueryHadHelpSellGoods:!0}}).catch(e.e)});

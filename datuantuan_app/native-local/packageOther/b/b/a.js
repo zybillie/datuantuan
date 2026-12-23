@@ -1,0 +1,1 @@
+var e=require("../../../c");(0,e.p)({externalClasses:["external-class"],p:{orderInfo:[3,{}]},d:{DEFAULT_GOODS_IMG:(0,e.ed)()},m:{}});

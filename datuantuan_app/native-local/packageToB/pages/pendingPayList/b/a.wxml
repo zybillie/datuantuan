@@ -1,0 +1,13 @@
+<v bind:tap="handleSelect" class="h74">
+    <v class="dx">
+        <m disabled="{{disabled}}" select="{{select}}"></m>
+    </v>
+    <v class="user-detail">
+        <v class="h75">
+            <g externalClass="a48" src="{{noticeInfo.avatar}}"></g>
+            <v class="amt">{{noticeInfo.nickname}}</v>
+            <v catch:tap="goToChat" class="hx9" data-user-no="{{noticeInfo.userNo}}" wx:if="{{noticeInfo.userNo}}"></v>
+        </v>
+        <v catch:tap="sendNotice" class="eyx {{disabled?'ab':''}}">催付款</v>
+    </v>
+</v>

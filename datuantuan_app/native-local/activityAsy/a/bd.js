@@ -1,0 +1,1 @@
+var _=require("../../c"),O={SHARE_POINT_POP_GROUPER:7871773,SHARE_POINT_POP_SHARER:7871377,COPY_TEXT_BUTTON:7871789,KNOW_BUTTON:7871387};(0,_.p)({p:{pointShareData:[3]},d:{POINT_SHARE_LOG:O},m:{ak(){this.t("close")},aj(){var{pointShareData:_}=this.data;this.$click({page_el_sn:1===_.role?O.COPY_TEXT_BUTTON:O.KNOW_BUTTON}),this.t("confirm")}}});

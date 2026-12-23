@@ -1,0 +1,14 @@
+<p overHeader bind:close="closeDialog" show="{{show}}">
+    <v class="bnd" slot="body">
+        <v class="bne">
+            <v class="t">选择{{title}}</v>
+            <v bindtap="closeDialog" class="bq"></v>
+        </v>
+        <scroll-view scrollY class="bnf">
+            <v bindtap="selectOptionItem" class="bng" data-value="{{item}}" wx:for="{{displayOptionList}}" wx:key="index">
+                <v class="dd">{{item}}</v>
+                <v class="bnh" wx:if="{{value===item}}"></v>
+            </v>
+        </scroll-view>
+    </v>
+</p>

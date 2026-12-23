@@ -1,0 +1,1 @@
+var e=require("../../../../c");(0,e.p)({p:{noticeInfo:[3,{}],select:[2,!1],disabled:[2,!1]},d:{},m:{handleSelect(){var{userNo:e}=this.data.noticeInfo;this.t("onselect",{userNo:e})},sendNotice(){var{userNo:e}=this.data.noticeInfo;this.t("onsendNotice",{userNo:e})},goToChat(){var{userNo:t}=this.data.noticeInfo;(0,e.Y)({toUserNo:t})}}});

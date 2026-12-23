@@ -1,0 +1,15 @@
+<movable-area class="ao" style="top: {{navBarHeight}}px; height: calc(100vh - {{navBarHeight}}px - 316rpx - constant(safe-area-inset-bottom)); height: calc(100vh - {{navBarHeight}}px - 316rpx - env(safe-area-inset-bottom));" wx:if="{{showLiveWindow}}">
+    <movable-view animation="{{false}}" bind:tap="kO" bind:touchstart="kQ" bindchange="kP" bindtouchend="kR" class="aq" direction="all" x="{{movableX}}" y="{{movableY}}">
+        <a mode="aspectFill" src="{{liveInfo.liveCover}}" vClass="ap" wx:if="{{showCover}}"></a>
+        <f bind:onPlay="kL" bind:onPlayend="close" bind:onvideoDecodeFail="kN" class="at" playUrlList="{{liveInfo.playUrlList}}" wx:if="{{liveInfo.playUrlList.length}}"></f>
+        <block wx:if="{{!hideStatus}}">
+            <v catchtap="close" class="ar">
+                <v class="as"></v>
+            </v>
+            <v class="au">
+                <a mode="widthFix" src="wx/3707.gif" vClass="av"></a>
+                <v class="aw">直播中</v>
+            </v>
+        </block>
+    </movable-view>
+</movable-area>

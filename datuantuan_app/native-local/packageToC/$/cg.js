@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{tabsIndex:[1,0],tabKey:[0,""]},lifetimes:{attached(){var{tabsIndex:t,tabKey:a}=this.data;this.t("onAttached",{tabsIndex:t,tabKey:a})},detached(){var{tabsIndex:t,tabKey:a}=this.data;this.t("onDetached",{tabsIndex:t,tabKey:a})}}});

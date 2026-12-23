@@ -1,0 +1,1 @@
+var a=require("../../c");(0,a.p)({externalClasses:["wrap-class","star-class","text-class"],p:{value:[1,0],onlyLook:[2,!1]},d:{MAX_STAR_NUMBER:5,COMMENTS_LEVEL_MAP:{0:"",1:"非常差",2:"很差",3:"一般",4:"很好",5:"非常好"}},m:{afX(s){if(!this.data.onlyLook){var e=(0,a.g)(s,"value");this.t("onValueChange",e)}}}});

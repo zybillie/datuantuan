@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="{{cancelMark?'批量取消标记':isMarkGroup?'我标记的团购':'允许团长继续设置帮卖团'}}"></el>
+    <s reload bind:loadMore="loadMoreList" hasMore="{{listHasMore}}" loadMoreError="{{listLoadMoreError}}" loading="{{listLoading}}" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{list.length||listHasMore||listLoadMoreError}}">
+        <v bindtap="handleClick" class="ack" data-id="{{item.goodsInfo.goodsId}}" data-index="{{index}}" data-is-corona-group="{{item.isCoronaGroup}}" data-no="{{item.collectionActivityNo}}" data-participate-count="{{item.participateCount}}" wx:for="{{list}}" wx:key="collectionActivityNo">
+            <hz activityNo="{{item.collectionActivityNo}}" bindmoreOperate="d5" data-item="{{item}}" index="{{index}}" isActive="{{item.isActive}}" isFeedsEditing="{{cancelMark}}" item="{{item}}" showShare="{{false}}" viewGroupbalance="{{viewGroupbalance}}" viewSupplyInfo="{{viewSupplyInfo}}"></hz>
+        </v>
+    </s>
+    <v class="tt" wx:elif="{{!listLoading}}">
+        <bw hintText="暂无团购"></bw>
+    </v>
+    <block wx:if="{{isMarkGroup}}">
+        <v class="aya">
+            <v class="jr">
+                <block wx:if="{{cancelMark}}">
+                    <v bindtap="handleSelectAll" class="b0c">
+                        <m select="{{selectAll}}"></m>
+                        <text>选择当前页</text>
+                    </v>
+                    <v bindtap="handleBatchCancel" class="btn {{selectNum===0?'bk0':''}}">取消标记<text wx:if="{{selectNum}}">(已选{{selectNum}})</text>
+                    </v>
+                </block>
+                <v bindtap="setDataBooleanChange" class="btn dnp" data-path="cancelMark" wx:else>批量取消标记</v>
+            </v>
+            <t></t>
+        </v>
+        <t deltaHeight="138"></t>
+    </block>
+    <fe bind:cancel="closeChooseMask" bind:chooseChange="onChooseChange" disabledMap="{{groupOptDisabledMap}}" options="{{operateList}}" show="{{chooseMaskVisible}}" showBottomArea="{{false}}"></fe>
+    <an id="_wxModal"></an>
+</r>

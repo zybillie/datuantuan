@@ -1,0 +1,1 @@
+(0,require("../../../../../c").p)({p:{show:[2,!1],hide:[2,!1],navBarHeight:[1,0],isDiscoverTab:[2,!1],needJumpActivity:[2,!1]},m:{onTransitionEnd(){this.t("hide")}}});

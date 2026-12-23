@@ -1,0 +1,1 @@
+var e=require("../../../../c"),i=require("../../../c");(0,e.p)({p:{list:[4,[]]},d:{COUPON_STATUS:i.dB,COUPON_USEFUL_ARR:i.dC},m:{handleEdit(i){var{index:t}=(0,e.g)(i),d=this.data.list[t];this.t("onEdit",{data:d})},handleClick(i){var{eventNo:t="",index:d}=(0,e.g)(i);this.t("handleClick",{eventNo:t,index:d})}}});

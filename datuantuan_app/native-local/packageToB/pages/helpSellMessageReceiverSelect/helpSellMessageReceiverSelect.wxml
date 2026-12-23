@@ -1,0 +1,55 @@
+<r style="display: contents">
+    <el usePlace title="{{pageTitle}}"></el>
+    <v class="ad1">
+        <v bindtap="changeLabelPanel" class="gl3 {{layerType?'gl4':''}}" wx:if="{{showFilterEntry}}">{{layerType?layerLabel:'按标签筛选'}} <v class="c9k"></v>
+        </v>
+        <v catchtap="switchTab" class="tab-item" data-tab="{{HELP_TAB.amountDown}}">
+            <v class="j2 {{helpActiveTab===HELP_TAB.amountUp||helpActiveTab===HELP_TAB.amountDown?'ad4':''}}">帮卖金额</v>
+            <v class="ad6">
+                <v class="ad7 ad8 {{helpActiveTab===HELP_TAB.amountUp?'ad9':''}}"></v>
+                <v class="ad7 ad_ {{helpActiveTab===HELP_TAB.amountDown?'ad-':''}}"></v>
+            </v>
+        </v>
+        <v catchtap="switchTab" class="tab-item" data-tab="{{HELP_TAB.memberDown}}">
+            <v class="j2 {{helpActiveTab===HELP_TAB.memberUp||helpActiveTab===HELP_TAB.memberDown?'ad4':''}}">成员数</v>
+            <v class="ad6">
+                <v class="ad7 ad8 {{helpActiveTab===HELP_TAB.memberUp?'ad9':''}}"></v>
+                <v class="ad7 ad_ {{helpActiveTab===HELP_TAB.memberDown?'ad-':''}}"></v>
+            </v>
+        </v>
+    </v>
+    <s bind:loadMore="getNextPage" hasMore="{{helpSellInfo.hasMore}}" loading="{{helpSellInfo.loading}}" noMoreText="没有更多了" observerBgColor="#f0f0f0" rootMargin="{{2000}}" wx:if="{{helpSellInfo.list.length>0||helpSellInfo.hasMore}}">
+        <nv useCheckBox bind:onItemChoose="handleItemChoose" index="{{index}}" isSelected="{{selectMap[item.userNo]}}" item="{{item}}" wx:for="{{helpSellInfo.list}}" wx:key="index"></nv>
+    </s>
+    <v class="tt" wx:elif="{{!helpSellInfo.loadin}}">
+        <bw hintText="暂无数据"></bw>
+    </v>
+    <v class="ha">
+        <v class="eo8">
+            <v bindtap="handleSelectAll" class="b-c">
+                <m select="{{allSelected}}"></m>
+                <v class="lj">快选{{selectedCountLimit}}</v>
+            </v>
+            <v bindtap="handleReset" class="bm1 etn">清除已选</v>
+            <v bindtap="handleConfirm" class="bm1 eto">确认(已选{{selectedLen}})</v>
+        </v>
+        <t></t>
+    </v>
+    <t></t>
+    <ce bind:emitter="selectMapObserver" depsAry="{{[selectMap]}}"></ce>
+    <p slow bind:close="closeLabelPanel" show="{{showFilterLabelPanel}}" title="按标签筛选">
+        <v class="br4" slot="body">
+            <v bindtap="changeLayerType" class="f9" data-index="{{index}}" wx:for="{{LAYER_LIST}}" wx:key="index">
+                <v class="hkm">
+                    <v class="lj">{{item.label}}</v>
+                    <v class="ef1">{{item.desc}}</v>
+                </v>
+                <m select="{{selectLayerType===item.type}}"></m>
+            </v>
+            <v class="jr">
+                <v bindtap="handleChangeType" class="btn">确定</v>
+            </v>
+            <t></t>
+        </v>
+    </p>
+</r>

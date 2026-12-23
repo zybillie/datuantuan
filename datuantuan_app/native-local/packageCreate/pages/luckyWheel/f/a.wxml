@@ -1,0 +1,8 @@
+<v bind:tap="setValue" class="fl1" data-value="{{style}}" wx:for="{{wheelStyleList}}" wx:for-item="style" wx:key="*this">
+    <m select="{{wheelStyle===style}}"></m>
+    <a src="{{WHEEL_STYLE_MAP[style].logo}}" vClass="hpt"></a>
+    <v class="dd">
+        <v class="j2">{{WHEEL_STYLE_MAP[style].name}}</v>
+        <v class="lq">{{WHEEL_STYLE_MAP[style].tip}}</v>
+    </v>
+</v>

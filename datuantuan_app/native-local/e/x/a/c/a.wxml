@@ -1,0 +1,1 @@
+<d2 bind:cancel="hide" bind:chooseChange="onChooseChange" options="{{options}}" show="{{show}}"></d2>

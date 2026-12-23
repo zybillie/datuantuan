@@ -1,0 +1,3 @@
+<v bind:transitionend="kA" class="ac {{showBall?'ae':'af'}}" style="left: {{pointA.x-68}}px; top: {{pointA.y+8}}px; transform: translateX({{diffVertical}}px); {{animateContainer}}">
+    <v class="ad" style="transform: translateY({{diffColumn}}px); {{animateBall}}"></v>
+</v>

@@ -1,0 +1,1 @@
+var t=require("../../c");require("../../n/bh/a"),(0,t.p)({p:{bizToastData:[3,{}]},d:{},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{close(){this.t("close")},subscribe(){var s=(0,t.k)(this.data.bizToastData,"jumpUrl");(0,t.O)({url:t.L.web,params:{src:s}}),this.t("close")}}});

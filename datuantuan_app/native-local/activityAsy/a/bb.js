@@ -1,0 +1,1 @@
+var e=require("../../c");require("../../n/bh/a"),(0,e.p)({p:{item:[3,{}],url:[0,""]},d:{showMask:!0},m:{handlePreviewImage(){var{url:r="",item:i={}}=this.data,{imgUrlList:a=[]}=i;e.w.previewImage({urls:a,current:r}).catch(e=>{})},imgLoadFinish(){this.s({showMask:!1})}}});

@@ -1,0 +1,9 @@
+<c overHeader canBgClose="{{false}}" showClose="{{false}}">
+    <v class="gk">
+        <v bind:tap="handleClose" class="a70"></v>
+        <v class="m1">
+            <a src="{{qrCode}}"></a>
+        </v>
+        <v bind:tap="t4" class="a71">保存二维码</v>
+    </v>
+</c>

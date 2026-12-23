@@ -1,0 +1,79 @@
+<v class="idd" wx:if="{{inited}}">
+    <v class="baf">
+        <v class="a6j">
+            <v>使用凭证</v>
+            <v class="bai" wx:if="{{isShiJuanBao&&couponStatus===COUPON_STATUS.TO_BE_USED&&hasCoupon&&couponCode&&shijuanbaoInfo.showCountDown}}">
+                <cx bind:end="rk" endTime="{{shijuanbaoInfo.expireAt}}" externalClass="kd"></cx>
+                <text>后更新</text>
+            </v>
+        </v>
+        <v class="ecr">请及时兑换核销，兑换后的权益问题需联系团长处理</v>
+    </v>
+    <v class="bki" wx:if="{{couponStatus===COUPON_STATUS.TO_BE_USED}}">
+        <block wx:if="{{hasCoupon}}">
+            <v class="bar" wx:if="{{qrcode}}">
+                <v class="bap" wx:if="{{isKttCode}}">
+                    <v>请提醒商家使用</v>
+                    <v class="at3"></v>
+                    <v class="a4t">微信扫一扫</v>
+                    <v>核销</v>
+                </v>
+                <a src="{{qrcode}}" vClass="cjw"></a>
+            </v>
+            <v class="bat" wx:if="{{numberVoucher}}">
+                <v class="bau">核销码：</v>
+                <v class="ide">
+                    <text>{{numberVoucher}}</text>
+                    <v class="idf"></v>
+                    <v bindtap="handleCopy" class="ga" data-code="{{numberVoucher}}">
+                        <v class="a1u">复制</v>
+                    </v>
+                </v>
+            </v>
+            <block wx:elif="{{couponCode}}">
+                <block wx:if="{{isShiJuanBao}}">
+                    <v class="idj" wx:if="{{shijuanbaoInfo.showCountDown}}">
+                        <v class="bau">券码：</v>
+                        <v class="bal">{{couponCode}}</v>
+                        <v bindtap="handleCopy" class="ga">
+                            <v class="a1u">复制</v>
+                        </v>
+                    </v>
+                    <v class="idh" wx:else>
+                        <v class="cx"></v>
+                        <v class="dl">券码已过期，请刷新重新获取</v>
+                        <v bindtap="rj" class="aix">刷新</v>
+                    </v>
+                </block>
+                <v class="bat" wx:else>
+                    <v class="bau">券码：</v>
+                    <v class="ide">
+                        <text>{{couponCode}}</text>
+                        <v class="idf"></v>
+                        <v bindtap="handleCopy" class="ga">
+                            <v class="a1u">复制</v>
+                        </v>
+                    </v>
+                </v>
+            </block>
+            <v class="ej-" wx:if="{{expireTimeStr}}">{{expireTimeStr}}后过期</v>
+        </block>
+        <v class="idh" wx:else>
+            <v class="idi"></v>
+            <v class="dl">券码生成中</v>
+            <v bindtap="sh" class="aix" wx:if="{{!autoRefreshing&&canRefresh}}">刷新</v>
+        </v>
+    </v>
+    <v class="bki" wx:else>
+        <v class="bat b" wx:if="{{couponCode}}">
+            <v class="bau">券码：</v>
+            <v class="ide">
+                <text>{{couponCode}}</text>
+            </v>
+        </v>
+        <v class="{{!couponCode?'idg':'b2w'}}">{{COUPON_STATUS_DESC[couponStatus]}}</v>
+    </v>
+    <v class="der">
+        <c6 appointmentTime="{{orderInfo.appointmentTime}}" appointmentType="{{LOCAL_LIFE_COUPON_APPOINTMENT_TYPE.ORDER_C_DETAIL}}" externalClass="idk" parentOrderSn="{{orderInfo.parentOrderSn}}"></c6>
+    </v>
+</v>

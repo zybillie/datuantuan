@@ -1,0 +1,1 @@
+var r=require("../../c");(0,require("../../../c").p)({p:{goodsInfo:[3,{}],groupName:[0,"团"]},d:{GOODS_MATERIAL_TYPE:r.h}});

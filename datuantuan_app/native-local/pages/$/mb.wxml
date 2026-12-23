@@ -1,0 +1,28 @@
+<template name="timeAndRecord">
+    <v class="bru" wx:if="{{endTime&&!timeout}}"> 订单将在 <cx bindend="mo" endTime="{{endTime}}"></cx> 后自动关闭 </v>
+    <v class="bru" wx:else>订单已超时，请重新下单支付</v>
+    <v class="brv" wx:if="{{avatarList&&avatarList.length>0&&salesTip}}">
+        <v class="brw">
+            <v class="h" wx:for="{{avatarList}}" wx:key="index">
+                <j src="{{item}}"></j>
+            </v>
+        </v>
+        <v class="go">{{salesTip}}</v>
+    </v>
+</template>
+<i overDialog show bind:cancel="cancel" bind:confirm="confirm" cancelText="残忍放弃" confirmText="继续支付" contentClass="lt">
+    <v class="bpd">
+        <v class="bgt">真的要放弃付款吗？</v>
+        <v class="bah" wx:if="{{orderActivityList.length>0}}">
+            <v class="tr" wx:for="{{orderActivityList}}" wx:key="index">
+                <j externalClass="eg" src="{{item.thumbnailUrl}}"></j>
+                <v class="brx">
+                    <template is="timeAndRecord" data="{{ endTime:endTime,timeout:timeout,...waitToPaySaleTipMap[item.activityNo] }}"></template>
+                </v>
+            </v>
+        </v>
+        <v class="bry" wx:else>
+            <template is="timeAndRecord" data="{{endTime:endTime,timeout:timeout,avatarList:defaultAvatarList,salesTip:salesTip}}"></template>
+        </v>
+    </v>
+</i>

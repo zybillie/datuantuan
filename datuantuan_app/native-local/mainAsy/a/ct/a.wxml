@@ -1,0 +1,8 @@
+<c bind:close="handleClose" closeType="inner">
+    <v bindtap="handleClose" class="bxp">
+        <a src="wx/746f" vClass="bxw"></a>
+        <v class="ka">{{completedTaskNum}}项</v>
+        <v class="bxx">获得<v class="a59">{{modalReward}}</v>
+            <text class="a4o">元</text>红包</v>
+    </v>
+</c>

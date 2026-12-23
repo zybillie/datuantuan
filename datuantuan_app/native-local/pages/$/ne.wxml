@@ -1,0 +1,13 @@
+<v class="hc9">
+    <v class="c_a">
+        <text class="b48" wx:if="{{itemInfo.required}}">*</text>
+        <text>{{idx+1}}.</text>
+        <text wx:if="{{itemInfo.type===SIGN_UP_INFO_TYPE.MUL_RADIO}}">(多选)</text>
+        <text wx:if="{{itemInfo.type===SIGN_UP_INFO_TYPE.RADIO}}">(单选)</text>
+        <text>{{itemInfo.name}}</text>
+        <text wx:if="{{itemInfo.hide&&showHideText}}">(不公开)</text>
+    </v>
+    <v class="a-m">
+        <slot></slot>
+    </v>
+</v>

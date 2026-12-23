@@ -1,0 +1,1 @@
+var e=require("../../c");require("../../n/bh/a"),(0,e.p)({p:{bizToastData:[3,{}]},lifetimes:{attached(){this.t("onConfirmCommonToast"),this.$impr({page_el_sn:8493698})}},d:{},m:{close(){this.t("close")},tQ(i){this.close(),this.$click({page_el_sn:8493699});var{liveInfo:t}=(0,e.g)(i);(0,e.O)({url:e.L.liveRoom,params:{live_show_id:t.kttShowId,live_extra_id:t.externalSourceId}})}}});

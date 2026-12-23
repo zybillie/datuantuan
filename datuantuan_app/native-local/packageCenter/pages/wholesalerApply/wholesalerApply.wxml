@@ -1,0 +1,232 @@
+<r style="display: contents">
+    <el usePlace showHomeTip="{{false}}" title="批发商申请资料填写"></el>
+    <block wx:if="{{inited}}">
+        <v class="tt" wx:if="{{status===COMMIT_STATUS.PASS}}">
+            <bw hintText="您的申请已通过，无需再次填写申请" type="order"></bw>
+        </v>
+        <v class="ckv" style="height: calc(100vh - {{kttHeader.navBarHeight}}px);" wx:elif="{{hasSubmitSuccess||status===COMMIT_STATUS.NO_REVIEWED}}">
+            <v class="apm"></v>
+            <v class="del">提交成功</v>
+            <v class="vn dem">已接收到你的材料，我们将尽快处理</v>
+            <v catchtap="back" class="ck4">返回</v>
+        </v>
+        <block wx:else>
+            <v class="dd8">
+                <v class="v1">
+                    <a src="wx/bf1b"></a>
+                </v>
+                <v class="dd_">
+                    <v class="dd-">一、团长资质部分</v>
+                    <v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>1.团长本人手持身份证, 需在货物前的照片(必填)</text>
+                                <text class="def">*</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="添加身份证" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.idCardImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/6cdd.png.slim.png" galleryUrl="{{idCardImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.idCardImages].max}}"></kv>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>2.团长本人手持营业执照在自家门店前照片(必填)</text>
+                                <text class="def">*</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.licenseImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/4b02.png.slim.png" galleryUrl="{{licenseImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.licenseImages].max}}"></kv>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>3.实体店门面照片(必填)</text>
+                                <text class="def">*</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.facadeImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/be93.png.slim.png" galleryUrl="{{facadeImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.facadeImages].max}}"></kv>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>4.团长店面、仓库租赁合同(必填)</text>
+                                <text class="def">*</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.contractImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/ea77.png.slim.png" galleryUrl="{{contractImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.contractImages].max}}"></kv>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>5.与品牌方的关系证明、签约合同</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.signContractImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/9dc9.png.slim.png" galleryUrl="{{signContractImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.signContractImages].max}}"></kv>
+                                    <v class="deg">示例图说明：此项为强证明，填写可提高审核通过率</v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>6.团长本人与员工办公环境照片，仓库打包图片商品图片</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.environmentImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/1382.png.slim.png" galleryUrl="{{environmentImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.environmentImages].max}}"></kv>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <v class="dd_">
+                    <v class="dd-" style="height: 84rpx">二、团购证明</v>
+                    <v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>1.近期主要售卖商品进货单据(必填)</text>
+                                <text class="def">*</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.receiptImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/4a48.png.slim.png" galleryUrl="{{receiptImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.receiptImages].max}}"></kv>
+                                    <v class="deg">示例图说明：可提供与供货商的沟通记录、付款截图、商品购买合同等，请确保原图、清晰，要求最好体现团长信息、商品信息、日期(请提供完整材料，如材料不完整，可能会因此导致申诉不通过）</v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>2.社群聊天售货截图(必填)</text>
+                                <text class="def">*</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.communityChatImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/bf81.png.slim.png" galleryUrl="{{communityChatImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.communityChatImages].max}}"></kv>
+                                    <v class="deg">示例图说明：可展示群成员数量、群内聊天记录、团购沟通过程，越多越好。</v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>3.用户收货相关凭证</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.harvestImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/255a.png.slim.png" galleryUrl="{{harvestImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.harvestImages].max}}"></kv>
+                                    <v class="deg">示例图说明：如用户收货后晒单截图、晒单好评等</v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>4.自提商品货物交付现场照片</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.deliveryImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/947e.png.slim.png" galleryUrl="{{deliveryImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.deliveryImages].max}}"></kv>
+                                    <v class="deg">示例图说明：如司机送达货品照片、团长在居民群发的到货照片等。可提供当天用户手机订单页面现场提货照片（几单，手机订单+相应货物）</v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>5.虚拟商品核销截图</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.virtualGoodsSellImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/255a.png.slim.png" galleryUrl="{{virtualGoodsSellImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.virtualGoodsSellImages].max}}"></kv>
+                                    <v class="deg">示例图说明：如课程截图、核销凭证、使用记录、发货证明</v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <v class="dd_">
+                    <v class="dd-" style="height: 84rpx">三、交易部分(近15天)</v>
+                    <v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>1.履约证明(必填)</text>
+                                <text class="def">*</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.fulfillmentImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/83d4.png.slim.png" galleryUrl="{{fulfillmentImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.fulfillmentImages].max}}"></kv>
+                                    <v class="deg">示例图说明：可上传大额物流单号的截图、与物流配送方结算证明及其他可以证明履约的相关材料</v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>2.会计对账单(请确保原图、清晰)</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.billImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/6f6c.png.slim.png" galleryUrl="{{billImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.billImages].max}}"></kv>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="ded">
+                            <v class="dee">
+                                <text>3.涉及大金额的付款截图和沟通记录</text>
+                            </v>
+                            <v class="bn2">
+                                <v class="amw">
+                                    <kv addTitle="上传图片" bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" data-type="{{UPLOAD_MAP.payChatImages}}" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/d403.png.slim.png" galleryUrl="{{payChatImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{UPLOAD_CONFIG_MAP[UPLOAD_MAP.payChatImages].max}}"></kv>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <v class="dd_">
+                    <v class="dd-" style="height: 84rpx">四、团长自定义备注</v>
+                    <v class="aia">
+                        <v class="deh">
+                            <textarea autoHeight bindblur="onInput" bindinput="onInput" class="dei" cursorSpacing="{{100}}" maxlength="200" placeholder="请输入文案内容" placeholderClass="b4a" value="{{note}}"></textarea>
+                            <v class="dej">
+                                <text>{{note.length||'0'}}</text>/200</v>
+                        </v>
+                    </v>
+                </v>
+                <v catchtap="toggleProtocol" class="dit">
+                    <m select="{{protocolSelected}}"></m>
+                    <v class="diu">我已阅读并同意</v>
+                    <v catchtap="read" class="gw">《特别条款》</v>
+                </v>
+                <t></t>
+            </v>
+            <v class="dek">
+                <v bindtap="preSubmit" class="hk">提交</v>
+                <t></t>
+            </v>
+        </block>
+        <c bind:close="closeSubmitConfirmDialog" closeType="inner" wx:if="{{showSubmitConfirm}}">
+            <v class="div">
+                <v class="b0j">批发商申请确认</v>
+                <v class="b0e">
+                    <v class="gn">
+                        <text>申请账号: </text>
+                        <a src="{{avatar}}"></a>
+                        <text class="j2">{{nickName}}</text>
+                    </v>
+                    <v class="lq">
+                        <text>注: 批发商</text>
+                        <text class="an6">无帮卖功能和店铺功能，</text>
+                        <text>认证成功后</text>
+                        <text class="an6">不可再回退到普通团长身份</text>
+                    </v>
+                </v>
+                <v class="diw">
+                    <v bind:tap="closeSubmitConfirmDialog" class="_ btn">取消</v>
+                    <v bind:tap="submit" class="hk btn">确认申请</v>
+                </v>
+            </v>
+        </c>
+    </block>
+</r>

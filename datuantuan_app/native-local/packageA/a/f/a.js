@@ -1,0 +1,1 @@
+(0,require("../../../c").p)({p:{showPanel:[2,!1],selectList:[4,[]],goodsMap:[3,{}],isOnlyShow:[2,!1]},m:{handleSelectGoods(e){this.t("handleSelectGoods",e.detail)},handleMove(e){this.t("handleMove",e.detail)},hidePanel(){this.t("hidePanel")}}});

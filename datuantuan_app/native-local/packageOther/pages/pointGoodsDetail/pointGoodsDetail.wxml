@@ -1,0 +1,59 @@
+<r style="display: contents">
+    <el showHeader="{{false}}" usePlace="{{false}}"></el>
+    <v class="fnc">
+        <swiper autoplay circular bindchange="handleChangeSwiper" class="kr">
+            <swiper-item class="l0" wx:for="{{pointGoodsInfoWithSkuVo.picUrlList}}" wx:key="item">
+                <a bindtap="previewImage" data-index="{{index}}" data-item="{{item}}" src="{{item}}" vClass="aco"></a>
+            </swiper-item>
+        </swiper>
+        <v class="fnd" wx:if="{{pointGoodsInfoWithSkuVo.picUrlList.length}}"> {{curGoodsPicIndex+1}}/{{pointGoodsInfoWithSkuVo.picUrlList.length}} </v>
+    </v>
+    <v class="fne">
+        <v class="fnf">
+            <v class="fng">
+                <v class="qb">
+                    <text class="acl">¥</text>
+                    <text class="dj">{{currPayPriceYuan}}</text>
+                    <text class="fnh" wx:if="{{exchangePoint}}">+{{exchangePoint}}积分</text>
+                </v>
+                <v class="fni">¥{{pointGoodsInfoWithSkuVo.priceYuan}}</v>
+            </v>
+            <v class="fnj">已兑{{exchangeQuantity}}份</v>
+        </v>
+        <v class="fnk" wx:if="{{authResult.canCreateOrder}}">
+            <v class="fnl">已兑换抵扣券，可直接下单</v>
+        </v>
+        <v class="fnm">{{pointGoodsInfoWithSkuVo.goodsName}}</v>
+    </v>
+    <v class="z_">
+        <v class="fnn">商品详情</v>
+        <v class="fno" wx:if="{{pointGoodsInfoWithSkuVo.goodsDesc}}">{{pointGoodsInfoWithSkuVo.goodsDesc}}</v>
+        <v class="fnp" wx:if="{{pointGoodsInfoWithSkuVo.videoList.length}}">
+            <k cover="{{item.cover}}" url="{{item.videoUrl}}" wx:for="{{pointGoodsInfoWithSkuVo.videoList}}" wx:key="index"></k>
+        </v>
+        <v class="fnq" wx:if="{{pointGoodsInfoWithSkuVo.formatPicUrlList.length}}">
+            <a mode="widthFix" src="{{item}}" wx:for="{{pointGoodsInfoWithSkuVo.formatPicUrlList}}" wx:key="index"></a>
+        </v>
+    </v>
+    <v class="z_">
+        <d5 goodsPropertyList="{{pointGoodsInfoWithSkuVo.goodsPropertyList}}" wx:if="{{pointGoodsInfoWithSkuVo.goodsPropertyList.length}}"></d5>
+    </v>
+    <v class="zu">
+        <t></t>
+    </v>
+    <v class="tl">
+        <v bindtap="handleConfirm" class="btn {{disableConfirmBtn?'b':''}}">{{confirmBtnText}}</v>
+        <t></t>
+    </v>
+    <c bindclose="hideExchangeAwardDialog" showClose="{{false}}" wx:if="{{exchangeAwardDialogVisible}}">
+        <v class="fnr">
+            <v class="t">确认使用<text>{{exchangePoint}}积分</text>兑换该商品吗？</v>
+            <v class="dl"> 兑换后将发放一张{{pointGoodsInfoWithSkuVo.priceYuan}}元的商品抵扣券，券后购买仅需<text>{{currPayPriceYuan}}元</text>
+            </v>
+            <v class="cl5">
+                <v bindtap="hideExchangeAwardDialog" class="btn u6">再想想</v>
+                <v bindtap="handleExchangeAward" class="btn lm">兑换并购买</v>
+            </v>
+        </v>
+    </c>
+</r>

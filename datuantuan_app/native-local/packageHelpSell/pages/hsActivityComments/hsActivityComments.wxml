@@ -1,0 +1,43 @@
+<r style="display: contents">
+    <el usePlace title="团长评价"></el>
+    <v bind:touchend="$onPageViewTouchEnd" class="b69">
+        <v bind:tap="gotoActivity" class="aiy ex- fi">
+            <v class="d90">
+                <v class="ek">{{activityInfo.activityTitle}}</v>
+                <v class="ek-">
+                    <v class="dkf">差评率<text>{{activityBadCommentRate}}</text>
+                    </v>
+                </v>
+            </v>
+            <v class="d5y">
+                <v class="di">¥</v>
+                <v>{{activityInfo.goodsPriceRangeYuan}}</v>
+            </v>
+            <v class="eby" wx:if="{{activityInfo.goodsPicList.length}}">
+                <v class="fs" wx:for="{{activityInfo.goodsPicList}}" wx:for-item="picItem" wx:key="index">
+                    <j externalClass="uz">
+                        <a mode="aspectFill" resizeWidth="{{222}}" src="{{picItem.picUrl}}" vClass="uz" webp="{{false}}"></a>
+                    </j>
+                    <a src="{{playIcon}}" vClass="ea" webp="{{false}}" wx:if="{{picItem.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&picItem.picUrl}}"></a>
+                </v>
+            </v>
+            <v class="eya">
+                <v class="eyb">
+                    <v>实际收入<text>¥{{activityInfo.actualIncomeYuan}}</text>
+                    </v>
+                    <v>退款金额<text>¥{{activityInfo.totalRefundAmountYuan}}</text>
+                    </v>
+                </v>
+                <v class="eyb">
+                    <v>已跟团<text>{{activityInfo.participateCount}}人</text>
+                    </v>
+                    <v>取消团购<text>{{activityInfo.cancelCount}}人</text>
+                    </v>
+                    <v>浏览<text>{{activityInfo.visitCount}}人</text>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <n0 bind:activityLoad="handleActivityLoad" class="eo6" id="commentList" supplyActivityNo="{{supplyActivityNo}}"></n0>
+    </v>
+</r>

@@ -1,0 +1,14 @@
+<r style="display: contents">
+    <el usePlace title="店优惠记录"></el>
+    <v class="c28">
+        <s bind:loadMore="queryDiscountRecord" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{recordList.length}}">
+            <v class="l7" wx:for="{{recordList}}" wx:key="index">
+                <j9 discountItem="{{item}}"></j9>
+            </v>
+        </s>
+        <t></t>
+    </v>
+    <v class="tt" wx:if="{{!isLoading&&!recordList.length}}">
+        <bw hintText="暂无优惠记录"></bw>
+    </v>
+</r>

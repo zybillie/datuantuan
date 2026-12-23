@@ -1,0 +1,32 @@
+<template name="listItem">
+    <v bind:tap="uf" class="gm">
+        <v class="a9s">
+            <v class="left">
+                <v class="a9t"> {{item.operatorNickName}}{{item.operation}} </v>
+                <v class="a9u" wx:if="{{item.operateTimeStr}}"> {{item.operateTimeStr}} </v>
+            </v>
+            <v class="right">
+                <v class="a9v {{!isFold&&'h4'}}" wx:if="{{index===0&&canFold&&operationList.length>1}}"></v>
+            </v>
+        </v>
+        <v class="a9w" wx:if="{{item.subOperationList.length>0||item.imageList.length>0}}">
+            <v class="b7" wx:if="{{item.subOperationList.length>0}}">
+                <v wx:for="{{item.subOperationList}}" wx:for-item="subOperation" wx:key="operation"> {{subOperation.operation}} </v>
+            </v>
+            <v class="a9x" wx:if="{{item.imageList.length>0}}">
+                <v bind:tap="handleTapImg" class="e9" data-url="{{url}}" data-url-list="{{item.imageList}}" wx:for="{{item.imageList}}" wx:for-item="url" wx:key="*this">
+                    <j externalClass="uz" mode="aspectFill" src="{{url}}"></j>
+                </v>
+            </v>
+        </v>
+    </v>
+</template>
+<v class="gm wrap-class {{operationList.length>0?'':'a9p'}}">
+    <v class="a9q {{hasDividingLine?'a9r':''}}" wx:for="{{operationList}}" wx:key="operateTime">
+        <template is="listItem" data="{{item:item,index:index,canFold:canFold,operationList:operationList,isFold:isFold}}" wx:if="{{!canFold}}"></template>
+        <block wx:else>
+            <template is="listItem" data="{{item:item,index:index,canFold:canFold,operationList:operationList,isFold:isFold}}" wx:if="{{isFold&&index===0}}"></template>
+            <template is="listItem" data="{{item:item,index:index,canFold:canFold,operationList:operationList,isFold:isFold}}" wx:elif="{{!isFold}}"></template>
+        </block>
+    </v>
+</v>

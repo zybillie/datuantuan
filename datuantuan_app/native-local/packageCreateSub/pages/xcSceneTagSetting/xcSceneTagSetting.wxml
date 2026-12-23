@@ -1,0 +1,4 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bindback="handleBack" title="本团素材精选"></el>
+    <nk activityNo="{{activityNo}}" bind:onSceneTagChange="handleSceneTagChange" isPanel="{{false}}" xcList="{{xcSenceTagSettingList}}"></nk>
+</r>

@@ -1,0 +1,26 @@
+<v class="ads">
+    <v bindtap="goToActivity" class="ek" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+        <v class="t">{{item.activityTitle}}</v>
+        <v class="ah-" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}"> 查看活动 <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/c032')}}"></g>
+        </v>
+    </v>
+    <v class="adq {{item.aggregateStatus===ORDER_STATUS.CANCEL?'h2k':''}}">
+        <v class="cg8">
+            <v class="h2m">
+                <v class="f4c">{{item.participateNo}}</v>
+                <v class="fqc">
+                    <j externalClass="g3" src="{{wxAvatar}}"></j>
+                </v>
+                <v class="fpf">{{wxNickname}}</v>
+                <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
+            </v>
+            <c0 status="{{item.aggregateStatus}}"></c0>
+        </v>
+        <v class="eie">
+            <wy item="{{item}}"></wy>
+        </v>
+    </v>
+    <v class="gfy">
+        <gm showMentionDetail showReceiveAddress bind:toggleRealReceiveInfo="toggleRealReceiveInfo" item="{{item}}"></gm>
+    </v>
+</v>

@@ -1,0 +1,44 @@
+<template name="rangeItem">
+    <v class="c0z">
+        <a src="{{avatar}}" vClass="g3"></a>
+    </v>
+    <v class="amt">{{nick_name}}</v>
+    <v class="history-cost">{{fmtCostAmount}}元</v>
+</template>
+<v class="hna __{{'vip-'+vipLevel}}">
+    <v class="fo">
+        <v class="awl">
+            <block wx:if="{{!vipLevel||vipLevel===-1}}">
+                <v class="hnb hnc">{{vipLevel===-1?'黑名单':'非会员'}}</v>
+                <v class="dj_">不享受优惠</v>
+            </block>
+            <block wx:else>
+                <v class="hnb">VIP{{vipLevel}}</v>
+                <v class="dj_" wx:if="{{memberNum}}">成长值{{scoreThreshold}}，享{{discount}}折</v>
+                <v class="dj_" wx:else>达到{{scoreThreshold}}成长值，可享{{discount}}折</v>
+            </block>
+        </v>
+        <v class="awm">
+            <block wx:if="{{memberNum}}">
+                <v bindtap="Ek" class="f1">查看更多</v>
+                <v class="d7"></v>
+            </block>
+            <block wx:else>
+                <v class="f1">暂无团员</v>
+                <v class="d7 t6"></v>
+            </block>
+        </v>
+    </v>
+    <v class="dd" wx:if="{{memberNum}}">
+        <v class="hnd">
+            <v class="hne" wx:for="{{topMembersList}}" wx:key="index">
+                <a src="{{item.avatar}}" vClass="c3x"></a>
+            </v>
+            <v class="hnf">
+                <text>共</text>
+                <text class="hng">{{memberNum}}</text>
+                <text>位团员</text>
+            </v>
+        </v>
+    </v>
+</v>

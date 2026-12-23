@@ -1,0 +1,10 @@
+<c bind:close="close" closeType="inner">
+    <v class="hxy">
+        <v class="t">{{title}}</v>
+        <v class="dsc">
+            <input bindinput="lC" class="y4" maxlength="15" placeholder="输入收款码名称" placeholderClass="c" type="text" value="{{inputValue}}"></input>
+            <v class="y5">{{inputValue.length}}/15</v>
+        </v>
+        <v bind:tap="confirm" class="lm">{{confirmText}}</v>
+    </v>
+</c>

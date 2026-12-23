@@ -1,0 +1,24 @@
+<r style="display: contents">
+    <el usePlace title="视频权限"></el>
+    <v class="dh1">
+        <v class="left">
+            <v class="t">允许下载团购中的视频</v>
+            <v class="dl">开启后，用户可下载您发布的所有团购中的视频</v>
+        </v>
+        <switch bindtap="handleSwitch" checked="{{isSelected}}" color="#07C160" style="scale: 0.88"></switch>
+    </v>
+    <block wx:if="{{isSelected}}">
+        <v class="baf">如何保存视频</v>
+        <v class="dh2">
+            <a mode="widthFix" src="wx/666f.png" vClass="ba8"></a>
+            <v class="dh3 dh4">在团详页面长按视频</v>
+            <a mode="widthFix" src="wx/b94e.png" vClass="ba8"></a>
+            <v class="dh3 dh5">点击「下载视频」保存</v>
+        </v>
+        <v class="baf">注意事项</v>
+        <v class="dh6">
+            <v class="dh7">1.是否允许他人下载视频由团购发布者决定；</v>
+            <v class="dh7">2.若帮卖大团长开启了视频下载权限，则其复制帮卖团和分享帮卖团内的视频都可下载；若帮卖大团长未开启视频下载权限，则其复制帮卖团和分享帮卖团的视频都不可下载。</v>
+        </v>
+    </block>
+</r>

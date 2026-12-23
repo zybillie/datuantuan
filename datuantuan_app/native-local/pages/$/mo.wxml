@@ -1,0 +1,15 @@
+<c showClose bind:close="closeDialog" closeType="inner">
+    <v class="bk">
+        <v class="br">
+            <a catch:tap="qC" mode="widthFix" src="{{url}}" vClass="{{orderChance?'':'bvi'}}"></a>
+        </v>
+        <v class="o">
+            <v class="bvj">{{firstTitle}}</v>
+            <v class="bvk">{{secondTitle}}</v>
+        </v>
+        <v class="b_">
+            <v bindtap="rotate" class="ca">{{buttonText}}</v>
+        </v>
+        <v bind:tap="qD" class="bvl" wx:if="{{noChance&&showMyPrizeEntry}}">我的奖品</v>
+    </v>
+</c>

@@ -1,0 +1,20 @@
+<v bindtap="handleChangeSelect" class="ek0">
+    <v class="r8" wx:if="{{showCheckbox}}">
+        <m select="{{isSelected}}"></m>
+    </v>
+    <v catchtap="{{showCheckbox?'':'gotoCaptainPage'}}" class="h">
+        <j externalClass="h" src="{{item.avatar}}"></j>
+    </v>
+    <v class="bpd">
+        <v class="j2">{{item.nickname}}</v>
+        <v class="ek1">成员<text>{{item.followerCnt}}</text>
+        </v>
+        <v class="c2f">已帮卖<text>¥{{item.helpSellOrderAmt}}</text>(共{{item.helpSellOrderCnt}}单)</v>
+        <v class="c7v">专属佣金发放: <text class="ek2">¥{{item.extCommAmtYuan}}</text>
+        </v>
+        <v class="c7v">团长专属佣金: <text class="ek2">{{item.extraRate||0}}%</text>
+        </v>
+    </v>
+    <v bindtap="setDataBooleanChange" class="dn8" data-path="showBatchSetModal" wx:if="{{showExtraRateBtn}}">设置佣金</v>
+</v>
+<nt bind:close="setDataBooleanChange" bind:confirm="handleConfirm" data-path="showBatchSetModal" inputRate="{{item.extraRate||''}}" maxExtraRate="{{maxExtraRate}}" wx:if="{{showBatchSetModal}}"></nt>

@@ -1,0 +1,5 @@
+.a_7{display:flex;flex-flow:column nowrap;justify-content:center;padding:34rpx 0}
+.a_7 .a6j{color:#151516;font-size:32rpx;font-weight:400;height:32rpx;line-height:32rpx;text-align:center}
+.a_7 .a_8{display:flex;flex-flow:row nowrap;justify-content:center;margin-top:16rpx}
+.a_7 .a_8 .a_9{border-radius:4rpx;height:40rpx;margin-right:12rpx;width:40rpx}
+.a_7 .a_8 .j2{color:#58595b;font-size:28rpx;font-weight:400;height:40rpx;line-height:40rpx}

@@ -1,0 +1,25 @@
+<p show bind:close="closeDialog" title="操作记录">
+    <v class="glm" slot="body">
+        <scroll-view scrollY class="list-container">
+            <s bind:loadMore="loadListData" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{100}}">
+                <v class="grl" wx:for="{{logList}}" wx:key="index">
+                    <v class="idl">
+                        <v class="idm">{{item.operationDesc}}</v>
+                        <v class="a9u">{{item.operationTime}}</v>
+                    </v>
+                    <v class="idn">
+                        <v class="ido" wx:if="{{item.subOperationList[0]}}"> {{item.subOperationList[0].operation}} </v>
+                        <v class="b21" wx:if="{{item.fromRemarkMediaList&&item.fromRemarkMediaList.length>0}}">
+                            <text class="lj"></text>
+                            <c_ businessRemarkMediaList="{{item.fromRemarkMediaList}}"></c_>
+                        </v>
+                        <v class="ido" wx:if="{{item.subOperationList[1]}}"> {{item.subOperationList[1].operation}} </v>
+                        <v class="b21" wx:if="{{item.endRemarkMediaList&&item.endRemarkMediaList.length>0}}">
+                            <c_ businessRemarkMediaList="{{item.endRemarkMediaList}}"></c_>
+                        </v>
+                    </v>
+                </v>
+            </s>
+        </scroll-view>
+    </v>
+</p>

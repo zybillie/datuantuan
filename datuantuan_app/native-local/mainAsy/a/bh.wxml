@@ -1,0 +1,7 @@
+<c showClose="{{false}}" style="{{loadedNum>=2?'':'display: none'}}">
+    <v bind:longpress="t0" bindtap="handleTap" class="aia">
+        <v bindtap="close" class="bq" wx:if="{{showClose}}"></v>
+        <a showMenuByLongpress bind:imgLoadFinish="tV" mode="widthFix" src="{{frontFixedParam.bgUrl}}" vClass="a5z" wx:if="{{frontFixedParam.bgUrl}}"></a>
+        <a showMenuByLongpress bind:imgLoadFinish="tV" externalStyle="{{frontFixedParam.contentStyle}}" src="{{contentUrl}}" vClass="a50" wx:if="{{contentUrl}}"></a>
+    </v>
+</c>

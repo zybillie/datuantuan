@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=void 0,exports.q={url:"/api/ktt/general/share/ticket/info",method:"GET",$c:!0,auth:!1};

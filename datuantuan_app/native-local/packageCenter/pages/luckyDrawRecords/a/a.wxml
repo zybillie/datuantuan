@@ -1,0 +1,47 @@
+<v class="hmg">
+    <v class="b4s">
+        <text class="baf">抽奖记录</text>
+        <v class="ctq">
+            <text>{{lotteryStatsData.winCnt}}</text>/{{lotteryStatsData.participateCnt}}人已中奖</v>
+        <v bindtap="handleShowOp" class="b8c" wx:if="{{canFetchDrawRecord}}">
+            <v>{{currentOp.name}}</v>
+            <v class="dlp {{showOp?'hmh':''}}"></v>
+        </v>
+        <v class="cxm" wx:if="{{showOp}}">
+            <v bindtap="handleSelect" class="by1" data-index="{{index}}" wx:for="{{OP_INFO}}" wx:key="index">{{item.name}}</v>
+        </v>
+    </v>
+    <v class="ctr">
+        <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" externalClass="hmi" placeholder="搜索兑换码/序号" placeholderStyle="color: #9C9C9C" searchValue="{{searchKeyword}}" wx:if="{{(listData.length||searchKeyword)&&currentOp.type===OP_TYPE.WIN}}"></cq>
+        <block wx:if="{{listData.length}}">
+            <v class="l7 {{index===0?'uh':''}}" wx:for="{{listData}}" wx:key="recordSn">
+                <v class="left">
+                    <v class="aic" wx:if="{{currentOp.type===OP_TYPE.WIN}}">{{item.serialNo||''}}</v>
+                    <v class="h">
+                        <a src="{{item.userInfo.avatar}}"></a>
+                    </v>
+                    <v class="j">{{item.userInfo.nickname}}</v>
+                    <v class="d1" wx:if="{{drawMethod===1}}">{{item.createdAtStr}}</v>
+                    <v class="d1" wx:elif="{{drawMethod===2}}">(抽奖码：{{item.lotteryCode}})</v>
+                </v>
+                <v class="right">
+                    <block wx:if="{{showController.isCustomPrize( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}">
+                        <v class="f6">
+                            <v class="bd {{item.customPrize.prizeStatus===PRIZE_STATUS.verify?'hmj':''}}">{{item.customPrize.customPrizeName}}</v>
+                            <v class="ct0" wx:if="{{item.customPrize.prizeStatus===PRIZE_STATUS.verify}}">已核销</v>
+                        </v>
+                        <v class="bw">兑换码：{{item.customPrize.redeemCode}}</v>
+                    </block>
+                    <v class="bd" wx:elif="{{showController.isReductionCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}"> 满{{item.couponPrize.minAmountYuan}}减{{item.couponPrize.discountAmountYuan}}(满减券) </v>
+                    <v class="bd" wx:elif="{{showController.isNormalCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}"> {{item.couponPrize.discountAmountYuan}}元(无门槛券) </v>
+                    <v class="hmk" wx:else>未中奖</v>
+                </v>
+            </v>
+            <v bindtap="loadMore" class="am-" wx:if="{{hasMore}}">查看更多</v>
+        </block>
+        <v class="tt" wx:elif="{{!loading}}">
+            <bw exClsExternalClass="acb" hintText="{{currentOp.type===OP_TYPE.DRAW?'暂无抽奖记录':searchKeyword?'暂无搜索结果':'暂无中奖记录'}}" type="order"></bw>
+            <v class="hml"></v>
+        </v>
+    </v>
+</v>

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.C=void 0,exports.C={UNSET:-1,COMMISSION_RATE:1,FREE_PRICING:2};

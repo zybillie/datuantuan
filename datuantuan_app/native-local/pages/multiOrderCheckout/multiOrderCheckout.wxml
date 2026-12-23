@@ -1,0 +1,58 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bindback="openBackDialog" title="{{pageDisplayInfo.title}}"></el>
+    <v class="gk">
+        <block wx:if="{{showAddressSelector||commonExpressCustomList.length>0}}">
+            <fk addressInfo="{{selfAddressInfo}}" bindchooseAddress="chooseAddress" externalClass="bjf" wx:if="{{hasLogisticsActivity&&showAddressSelector}}"></fk>
+            <fl addressInfo="{{selfAddressInfo}}" bind:chooseAddress="chooseAddress" bind:inputChange="handleCustomInput" data-custom-list-path="commonExpressCustomList" displayCustomList="{{commonExpressCustomList}}" headTitleClass="bjg" showAddressSelector="{{showAddressSelector}}" wx:else></fl>
+        </block>
+        <fv bind:update="dP" realNameCardInfo="{{realNameCardInfo}}" wx:if="{{needIdCard}}"></fv>
+        <v style="width: 100%; height: 24rpx;" wx:else></v>
+        <fp activityInfo="{{activityMap[item.activityNo]}}" activityItem="{{item}}" bind:changeMentionAddress="changeMentionAddress" bind:countChange="handleCountChange" bind:customImgChange="handleCustomImgChange" bind:customInput="handleCustomInput" bind:openCustomSelectPanel="openCustomSelectPanel" bind:openExpressChoosePanel="openExpressChoosePanel" bind:openPromotionDisplayPanel="openPromotionDisplayPanel" bind:openRemarkEditPanel="openRemarkEditPanel" data-activity-idx="{{index}}" data-activity-no="{{item.activityNo}}" data-custom-list-path="activityMap.{{item.activityNo}}.displayCustomList" id="validActivity{{index}}" wx:for="{{validActivityList}}" wx:key="index"></fp>
+        <v class="bjh" wx:if="{{invalidActivityList.length>0}}">以下商品无法合并支付</v>
+        <e log="{{tracking.INVALID_ACTIVITY_LIST}}" wx:if="{{invalidActivityList.length>0}}">
+            <e log="{{tracking.INVALID_ACTIVITY_ITEM}}" wx:for="{{invalidActivityList}}" wx:key="index">
+                <fp disabled activityInfo="{{activityMap[item.activityNo]}}" activityItem="{{item}}"></fp>
+            </e>
+        </e>
+        <v class="bjk">
+            <bn checked="{{kttIsAgree}}" isB="{{false}}" wrapStyle="padding: 24rpx"></bn>
+        </v>
+        <v class="bjl">
+            <v class="bjm" wx:if="{{hasLadderPriceGoods}}"></v>
+            <t></t>
+        </v>
+        <v class="bjn">
+            <v class="gr" wx:if="{{hasLadderPriceGoods}}">本订单含参与阶梯价优惠商品，截团后为您退还阶梯价差价</v>
+            <bn bind:checkboxChange="checkboxChange" checked="{{kttIsAgree}}" isB="{{false}}" wrapStyle="padding: 24rpx"></bn>
+            <e useNew log="{{tracking.BOTTOM_PAY_BAR}}">
+                <v class="bjo">
+                    <v class="avd">
+                        <block wx:if="{{useOrderAmountVO&&orderAmountVO.orderAmount}}">
+                            <v class="bjp">
+                                <text>实际支付：</text>
+                                <text class="di">¥</text>
+                                <text class="g5">{{orderAmountVO.orderAmount||0}}</text>
+                            </v>
+                            <v class="bjq" wx:if="{{orderAmountVO.couponPriceYuan>0}}">
+                                <text>已优惠¥{{orderAmountVO.couponPriceYuan}}</text>
+                            </v>
+                        </block>
+                    </v>
+                    <v bindtap="submit" class="lf {{needIdCard&&!realNameCardInfo.cardSnapshotId||!useOrderAmountVO||!orderAmountVO.orderAmount?'b':''}}">{{pageDisplayInfo.payBtn}}</v>
+                </v>
+            </e>
+            <t></t>
+        </v>
+        <v catchtap="cX" class="bjt" wx:if="{{showDisableOperateMask}}"></v>
+    </v>
+    <fm bindchange="handleExpressTypeChange" bindclose="closeExpressChoosePanel" expressList="{{expressChoosePanel.data.expressList}}" expressType="{{expressChoosePanel.data.expressType}}" show="{{expressChoosePanel.show}}"></fm>
+    <fn bindchange="handleRemarkChange" bindclose="closeRemarkEditPanel" buyerMemo="{{remarkEditPanel.data.buyerMemo}}" show="{{remarkEditPanel.show}}"></fn>
+    <fo bindclose="closePromotionDisplayPanel" displayPromotionList="{{promotionDisplayPanel.data.displayPromotionList}}" show="{{promotionDisplayPanel.show}}" totalPromotionPriceYuan="{{promotionDisplayPanel.data.totalPromotionPriceYuan}}"></fo>
+    <fs bind:close="closeCustomSelectPanel" bind:selectOptionItem="selectOptionItem" optionList="{{customSelectPanel.curCustomItem.optionList}}" show="{{customSelectPanel.show}}" title="{{customSelectPanel.curCustomItem.name}}" value="{{customSelectPanel.curCustomItem.value}}"></fs>
+    <fq activityList="{{paySuccessPop.activityList}}" bind:close="forwardOrderListToC" tracking="{{tracking}}" wx:if="{{paySuccessVisible}}"></fq>
+    <fr bind:close="closePayTimeoutPop" wx:if="{{payTimeoutVisible}}"></fr>
+    <ft bind:closeOrder="closeOrderToPay" bind:goDetail="goDetailToPay" bind:reCheckout="reCheckoutToPay" bind:rePay="rePayToPay" endTime="{{waitToPayEndTime}}" orderActivityList="{{waitToPayPop.orderActivityList}}" waitToPaySaleTipMap="{{waitToPaySaleTipMap}}" wx:if="{{waitToPayPop.show}}"></ft>
+    <an id="_wxModal"></an>
+    <a1 bind:close="hideAuthSignProtocol" bind:success="X" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+    <fu id="riskBigAmountPanel" totalAmountYuan="{{orderAmountVO.orderAmount}}"></fu>
+</r>

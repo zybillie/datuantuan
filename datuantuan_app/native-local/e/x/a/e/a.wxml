@@ -1,0 +1,7 @@
+<i bind:cancel="cancel" bind:confirm="confirm" cancelText="否" confirmText="是">
+    <v class="yo">
+        <v class="t">是否继续操作退款</v>
+        <v class="gn">取消订单并没有自动退款</v>
+        <v class="gn">需要您手动操作</v>
+    </v>
+</i>

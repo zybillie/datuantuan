@@ -1,0 +1,144 @@
+<r style="display: contents">
+    <el usePlace title="设置帮卖龙虎榜"></el>
+    <v class="er2">
+        <v class="t-">
+            <v class="dd">如需导出获奖名单数据，请前往快团团电脑端操作</v>
+            <v catch:tap="handleCopyPcLink" class="er3">复制网址</v>
+        </v>
+        <v class="amj">
+            <v class="er4">
+                <v class="er5">
+                    <v>帮卖龙虎榜</v>
+                    <v bindtap="handleShowIntr" class="d4w"></v>
+                </v>
+                <a bindtap="handleShowOp" src="wx/c346.png" vClass="dlp" webp="{{false}}"></a>
+                <v class="cxm" wx:if="{{showOp}}">
+                    <v bindtap="handleCancel" class="by1 u6" wx:if="{{status===REWARD_STATUS.start||status===REWARD_STATUS.unStart}}">取消设置</v>
+                    <v bindtap="handleLookAll" class="by1">历史龙虎榜</v>
+                </v>
+            </v>
+            <block wx:if="{{status===REWARD_STATUS.unStart}}">
+                <a src="wx/c8c3.png" vClass="b2u" webp="{{false}}"></a>
+                <v class="am6">待开始</v>
+            </block>
+            <block wx:elif="{{status===REWARD_STATUS.start}}">
+                <a src="wx/f5d4.png" vClass="b2u" webp="{{false}}"></a>
+                <v class="am6">进行中</v>
+            </block>
+            <block wx:elif="{{status===REWARD_STATUS.cacnel}}">
+                <a src="wx/616a.png" vClass="b2u" webp="{{false}}"></a>
+                <v class="am6">已取消</v>
+            </block>
+            <block wx:elif="{{canGrant}}">
+                <a src="wx/3bab.png" vClass="b2u" webp="{{false}}"></a>
+                <v class="am6">已开奖，请发放</v>
+            </block>
+            <block wx:elif="{{status}}">
+                <a src="wx/3bab.png" vClass="b2u" webp="{{false}}"></a>
+                <v class="am6">已结束，奖励结算中</v>
+            </block>
+        </v>
+        <v class="br1">
+            <v class="b6">奖励规则</v>
+            <v class="beq" wx:if="{{isGroupLhb}}">
+                <v class="esb">生效团购</v>
+                <v class="b7">{{activityTitle}}</v>
+            </v>
+            <v class="beq">
+                <v class="esb">统计时间</v>
+                <v class="b7">{{startTimeDesc}}-{{endTimeDesc}}</v>
+            </v>
+            <v class="els">
+                <v class="esb">奖励方式</v>
+                <v class="er6">
+                    <v class="er7">统计时间内帮卖金额</v>
+                    <v class="er8" wx:if="{{index<3||showAll}}" wx:for="{{rewardList}}" wx:key="index"> {{index+1}}.达到<text>¥{{item.ladderAmountYuan}}</text>{{index===0?'可得':'可升级为'}}<text>{{item.ladderAward}}</text>
+                    </v>
+                    <v bindtap="handleShowAll" class="c8n" wx:if="{{!showAll&&rewardList.length>3}}">
+                        <v>展开全部</v>
+                        <v class="er9"></v>
+                    </v>
+                </v>
+            </v>
+            <v class="beq">
+                <v class="esb">领奖微信</v>
+                <v class="b7">{{ownerWxAccount}}</v>
+            </v>
+            <v class="els" wx:if="{{remark}}">
+                <v class="esb">备注信息</v>
+                <v class="er6">
+                    <v class="er7">{{remark}}</v>
+                </v>
+            </v>
+            <v class="els" wx:if="{{qrCode}}">
+                <v class="esb">微信二维码</v>
+                <v class="er6">
+                    <a bindtap="previewImg" mode="aspectFill" resizeWidth="{{174}}" src="{{qrCode}}" vClass="m4" webp="{{false}}"></a>
+                </v>
+            </v>
+            <v class="beq" wx:if="{{prohibitActivityNoList.length}}">
+                <v class="esb">不参与的团</v>
+                <v class="b7">已设置{{prohibitActivityNoList.length}}个</v>
+            </v>
+        </v>
+        <v class="br1" wx:if="{{amountList.length}}">
+            <v class="b6">
+                <v class="t">可发放的团长 <a bindtap="setDataBooleanChange" data-path="showQuestionDialog" src="wx/6c3a" vClass="cvy" webp="{{false}}"></a>
+                </v>
+                <v class="dl">本期龙虎榜可发放的团长明细如下，已发放开奖通知</v>
+            </v>
+            <s bind:loadMore="loadRewardList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="">
+                <v class="c2f" wx:for="{{amountListReverse}}" wx:for-item="amountItem" wx:key="index">
+                    <v class="er_">
+                        <v class="elu">{{index+1}}.帮卖金额达到{{amountItem.ladderAmountYuan}}元</v>
+                        <v class="er-">
+                            <text>{{amountItem.indexTotal}}</text>位团长</v>
+                    </v>
+                    <v class="esa" wx:for="{{amountMap[amountItem.ladderAmountYuan]}}" wx:key="index">
+                        <v bindtap="handleToHelpSell" class="h" data-user-no="{{item.userNo}}">
+                            <j externalClass="h" src="{{item.avatar}}"></j>
+                        </v>
+                        <v class="aiz">
+                            <v class="g4">{{item.nickname}}</v>
+                        </v>
+                        <v class="group-amount">{{item.gmvYuan}}元</v>
+                    </v>
+                </v>
+            </s>
+        </v>
+        <t></t>
+        <v class="s-">
+            <v class="jr">
+                <block wx:if="{{status===REWARD_STATUS.start||status===REWARD_STATUS.unStart}}">
+                    <v bindtap="handleModify" class="btn">修改</v>
+                    <button bindtap="handleShare" class="btn b-">分享</button>
+                </block>
+                <block wx:else>
+                    <block wx:if="{{rewardIsCash&&(status===REWARD_STATUS.close||status===REWARD_STATUS.end)}}">
+                        <button bindtap="handleShare" class="btn">分享</button>
+                        <v bindtap="{{canGrant?'handleToPay':''}}" class="btn b- {{canGrant?'':'b'}}">立即发奖</v>
+                    </block>
+                    <button bindtap="handleShare" class="btn b- dnq" wx:else>分享</button>
+                </block>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <c bind:close="handleCloseShareModal" showClose="{{false}}" wx:if="{{showShareModal}}">
+        <v class="ci5">
+            <a src="wx/3bab.png" vClass="apm" webp="{{false}}"></a>
+            <v class="cvo">龙虎榜设置成功</v>
+            <button bindtap="handleShare" class="b-">分享</button>
+        </v>
+    </c>
+    <c bind:close="setDataBooleanChange" data-path="showQuestionDialog" showClose="{{false}}" wx:if="{{showQuestionDialog}}">
+        <v class="esd">
+            <v class="t">帮卖金额 = 活动统计期间的帮卖订单金额 - 后续产生的退款</v>
+            <v class="dl">获奖团长按帮卖金额排序，数据每日更新</v>
+            <v bindtap="setDataBooleanChange" class="uo" data-path="showQuestionDialog">我知道了</v>
+        </v>
+    </c>
+    <od bind:close="handleShowIntr" isGroupLhb="{{isGroupLhb}}" showSetBtn="{{false}}" wx:if="{{showLhbPanel}}"></od>
+    <eu newVersion noTimeline bind:close="hideSharePanel" shareParams="{{shareParams}}" show="{{showSharePanel}}"></eu>
+    <an id="_wxModal"></an>
+</r>

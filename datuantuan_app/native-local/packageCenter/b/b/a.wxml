@@ -1,0 +1,56 @@
+<v class="cs_">
+    <v class="j2">温馨提示</v>
+    <v class="gk">
+        <v class="dd">
+            <v class="ky">1.</v>
+            <v class="by0">技术服务费全网最低，仅千分之六（特殊场景可能有调整，具体以执行费率为准），而且您还可享受快团团提供的技术服务费返还奖励，<v bindtap="agB" class="a42">点击查看</v>返还奖励详情</v>
+        </v>
+        <v class="dd">
+            <v class="ky">2.</v>
+            <v class="by0">微信零钱提现0手续费，每天限额{{withdrawLimitAmount||3000}}，到账时间以微信支付处理时间为准</v>
+        </v>
+        <v class="dd">
+            <v class="ky">3.</v>
+            <v class="by0">银行卡极速到账期间{{limitAmountYuan?'，零钱累计额度'+limitAmountYuan:''}}，为了保障您的账户资金安全，建议使用银行卡提现</v>
+        </v>
+        <v class="dd">
+            <v class="ky">4.</v>
+            <v class="by0">
+                <v>银行卡提现全面升级资金风控系统</v>
+                <v class="ct1">
+                    <v class="ly"></v>
+                    <v class="ct2">账号安全情况下，提现可以免手机验证</v>
+                </v>
+                <v class="ct1">
+                    <v class="ly"></v>
+                    <v class="ct2">如果检测到账户有风险，提现需验证手机号，账户资金安全更有保证</v>
+                </v>
+            </v>
+        </v>
+        <v class="dd">
+            <v class="ky">5.</v>
+            <v class="by0">{{withdrawGuide5Text}}</v>
+        </v>
+        <v class="dd">
+            <v class="ky">6.</v>
+            <v class="by0">
+                <v>提现手机号为银行卡预留手机号，解绑手机号为实名认证手机号(若主体为企业则为管理员手机号)</v>
+                <v class="ct1">
+                    <v class="ly"></v>
+                    <v class="ct2">若提现手机号变更，则需解绑银行卡后重新绑卡</v>
+                </v>
+                <v class="ct1">
+                    <v class="ly"></v>
+                    <v class="ct2">若实名认证手机号变更，则需提交 <button bindtap="agC" class="ct3" wx:if="{{isAuditPass}}"> 变更手机号 </button>
+                        <block wx:else>变更手机号</block>，若原手机号已失效，则<button bindtap="openContact" class="ct3"> 联系客服 </button>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="dd">
+            <v class="ky">7.</v>
+            <v class="by0">手续费补贴，大额提现申请，认证和绑定对公帐号等有疑问可<button bindtap="openContact" class="ct3"> 联系客服 </button>
+            </v>
+        </v>
+    </v>
+</v>

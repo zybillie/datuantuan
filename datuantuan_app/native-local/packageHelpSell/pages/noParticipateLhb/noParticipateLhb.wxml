@@ -1,0 +1,11 @@
+<r style="display: contents">
+    <el usePlace title="不参与龙虎榜的团"></el>
+    <block wx:if="{{feedsList.length}}">
+        <cn bind:handleShare="handleShare" bind:updateFeedsItem="updateFeedsItem" canCreateModifyGroup="{{canCreateModifyGroup}}" index="{{index}}" item="{{item}}" wx:for="{{feedsList}}" wx:key="index"></cn>
+        <t></t>
+    </block>
+    <v class="tt" wx:elif="{{!isLoading}}">
+        <bw hintText="暂无数据"></bw>
+    </v>
+    <eu bind:close="hideShare" shareInfo="{{shareInfo}}" shareTrackingInfo="{{shareTrackingInfo}}" show="{{showShare}}"></eu>
+</r>

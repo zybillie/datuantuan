@@ -1,0 +1,15 @@
+<p slow bind:close="close" show="{{show}}" title="选择自提点">
+    <v class="br4" slot="body">
+        <s bind:loadMore="loadList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="没有更多了" rootMargin="{{300}}">
+            <v class="h79">
+                <v bindtap="handleChange" class="h7_" data-site-info="{{item}}" wx:for="{{siteList}}" wx:key="index">
+                    <v class="j2">{{item.siteName}}</v>
+                    <v class="ni">
+                        <v class="bnh" wx:if="{{item.siteNo===selectedSiteNo}}"></v>
+                    </v>
+                </v>
+            </v>
+        </s>
+        <t></t>
+    </v>
+</p>

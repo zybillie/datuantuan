@@ -1,0 +1,1 @@
+var t=require("../../../c");(0,t.p)({p:{bizToastData:[3,{}]},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{handleClose(){this.t("close")},vy(){this.handleClose(),this.$showToast({title:"可在【个人中心-团长管理-我的供货团长】页面重新查看邀请通知",icon:"none",duration:3e3})},vz(){this.handleClose(),(0,t.fL)("ktt_help_sell_invite")}}});

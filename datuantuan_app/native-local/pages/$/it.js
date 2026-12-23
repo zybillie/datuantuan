@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.p=void 0,exports.p={url:"/api/ktt_gameplay/giveaway/prepare_giveaway_order",$e:!0,$c:!0,$s:!0};

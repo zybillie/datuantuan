@@ -1,0 +1,46 @@
+<r style="display: contents">
+    <el usePlace title="店铺设置"></el>
+    <v class="deo">
+        <v class="dep">
+            <v class="deq">长期售卖的产品更适合加进店铺中，方便用户浏览和下单</v>
+        </v>
+        <v class="der">
+            <v class="left">
+                <v class="t">店铺营业状态</v>
+                <v class="dl">营业时团长主页显示店铺入口</v>
+            </v>
+            <v bind:tap="toggleMallStatusPanelShow" class="right">
+                <v class="am6">{{mallBizStatus===MALL_STATUS.PAUSED?'暂停营业':'正在营业'}}</v>
+                <v class="d"></v>
+            </v>
+        </v>
+        <v class="bpd" wx:if="{{mallBizStatus===MALL_STATUS.ACTIVE}}">
+            <v class="b4s">店铺入口展示</v>
+            <v class="des">
+                <v class="det">
+                    <v class="setting-label">团长主页-个人信息底部</v>
+                    <switch disabled bindtap="handleSwitchChange" checked="{{mallPhpEntEnable}}" class="deu" color="#07C160" data-key="mallPhpEntEnable"></switch>
+                </v>
+                <v bind:tap="slectEntranceStyle" class="item" data-status="{{0}}" wx:if="{{mallPhpEntEnable}}">
+                    <v bind:ds class="left">
+                        <v class="vr">
+                            <m select="{{mallPhpEntLayout===0}}"></m>
+                        </v>
+                    </v>
+                    <a src="wx/a00b" vClass="dev"></a>
+                </v>
+                <v bind:tap="slectEntranceStyle" class="item" data-status="{{1}}" wx:if="{{mallPhpEntEnable}}">
+                    <v class="left">
+                        <v class="vr">
+                            <m select="{{mallPhpEntLayout===1}}"></m>
+                        </v>
+                    </v>
+                    <a src="wx/f4bc" vClass="dew"></a>
+                </v>
+            </v>
+        </v>
+    </v>
+    <t></t>
+    <an id="_wxModal"></an>
+    <kw bind:close="toggleMallStatusPanelShow" bind:succeed="setMallBizStatus" mallBizStatus="{{mallBizStatus}}" show="{{showMallStatusPanel}}"></kw>
+</r>

@@ -1,0 +1,50 @@
+<r style="display: contents">
+    <el usePlace title="团员运营"></el>
+    <v class="gkh">
+        <v class="gr">批量给潜力团员发券，刺激团员下单</v>
+        <v bindtap="goToTeachLanding" class="btn">查看玩法</v>
+    </v>
+    <g externalClass="cmo" src="https://promotion.pddpic.com/promo/ktt/wx/69bd.png.slim.png" wx:if="{{hasCreatePlanStatus===0}}"></g>
+    <v class="fo">
+        <v class="gkg">
+            <v class="t">选择推荐人群，创建运营计划</v>
+            <v bindtap="navToCrmHistory" class="c-c">运营记录<v class="gkf"></v>
+            </v>
+        </v>
+        <v class="elc">数据更新于{{updateTime}}</v>
+    </v>
+    <v class="gki">
+        <v class="gkj" wx:for="{{userGroupDigestList}}" wx:key="index">
+            <v class="gkl">
+                <g src="{{item.imgUrl}}"></g>
+            </v>
+            <v class="gkk">
+                <v class="gkm">
+                    <v class="j2">{{item.userGroupName}}</v>
+                    <v class="dl">{{item.userGroupDesc}}</v>
+                </v>
+                <v class="gkn">
+                    <v class="c3v" wx:if="{{item.userCount}}">
+                        <v class="gko">
+                            <v class="c3x" wx:for="{{item.userAvatarUrl}}" wx:for-index="avatarIndex" wx:for-item="avatarItem" wx:key="avatarIndex">
+                                <g src="{{avatarItem}}"></g>
+                            </v>
+                        </v>
+                        <v class="gkp">共{{item.userCount}}人</v>
+                    </v>
+                    <v class="gkq" wx:else>暂无相应团员</v>
+                    <v bindtap="navToMemberDetail" class="ah-" data-user-group-sn="{{item.userGroupSn}}" wx:if="{{item.userCount}}"> 查看详情 <v class="gkf"></v>
+                    </v>
+                </v>
+            </v>
+            <v bindtap="handleSelectUserGroup" class="r8" data-user-count="{{item.userCount}}" data-user-group-sn="{{item.userGroupSn}}">
+                <m disabled="{{!item.userCount}}" exClsUnselectedIconClass="gkr" exClsUnselectedIconDisabledClass="gks" select="{{item.selected}}"></m>
+            </v>
+        </v>
+    </v>
+    <t deltaHeight="{{140+24}}"></t>
+    <v class="cy5">
+        <button bindtap="navToCreateProject" class="lm {{!hasSelectedUserGroup?'b':''}}"> 创建运营计划 </button>
+        <t></t>
+    </v>
+</r>

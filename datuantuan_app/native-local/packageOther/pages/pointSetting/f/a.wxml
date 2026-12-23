@@ -1,0 +1,79 @@
+<c useDefaultBg bind:close="close" showClose="{{false}}">
+    <v class="div">
+        <v class="t" wx:if="{{targetKey==='pointPerYuan'||targetKey==='subscribePoint'||targetKey==='signInPoint'||targetKey==='commentsPoint'||targetKey==='shareAfterOrderPoint'}}">修改团员积分获得方式</v>
+        <v class="t" wx:elif="{{targetKey==='prizeLimitPerDay'}}">修改团员积分使用限制</v>
+        <v class="aw2" wx:if="{{targetKey==='pointPerYuan'}}">
+            <v class="hw7">每消费1元</v>
+            <v class="hw8"> 奖励 <v class="feh">
+                    <input bindblur="ahk" bindinput="onValueChange" class="hw9" placeholder="请输入" type="number" value="{{value}}"></input>
+                    <v class="v6">积分</v>
+                </v>
+            </v>
+        </v>
+        <v class="aw2" wx:elif="{{targetKey==='subscribePoint'}}">
+            <v class="hw7">首次订阅</v>
+            <v class="hw8"> 奖励 <v class="feh">
+                    <input bindblur="ahk" bindinput="onValueChange" class="hw9" placeholder="请输入" type="number" value="{{value}}"></input>
+                    <v class="v6">积分</v>
+                </v>
+            </v>
+        </v>
+        <block wx:elif="{{targetKey==='shareAfterOrderPoint'}}">
+            <v class="aw2">
+                <v class="hw7">获得积分设置</v>
+                <v class="hw8">
+                    <v class="feh">
+                        <input bindblur="ahk" bindinput="onValueChange" class="hw9" placeholder="请输入" type="number" value="{{value}}"></input>
+                        <v class="v6">积分</v>
+                    </v>
+                </v>
+            </v>
+            <v class="bz0">分享条件设置</v>
+            <v bindtap="handleSelect" class="arl" data-type="{{0}}">
+                <v class="bix">
+                    <m select="{{shareType===0}}"></m>
+                </v>
+                <v class="cqj">团员跟团后将卡片<text>分享至群聊</text>，群内任意成员<text>点击卡片</text>后可获得积分</v>
+            </v>
+            <v bindtap="showMaterial" class="hw_">
+                <a src="wx/ba49"></a>保存团员宣传素材 </v>
+            <v bindtap="handleSelect" class="arl" data-type="{{1}}">
+                <v class="bix">
+                    <m select="{{shareType===1}}"></m>
+                </v>
+                <v class="cqj">团员跟团后分享跟团卡片，可获得积分</v>
+            </v>
+        </block>
+        <v class="aw2" wx:elif="{{targetKey==='prizeLimitPerDay'}}">
+            <v class="hw7">每位团员每天最多</v>
+            <v class="hw8">
+                <v class="feh">
+                    <input bindblur="ahk" bindinput="onValueChange" class="hw9" placeholder="请输入" type="number" value="{{value}}"></input>
+                    <v class="v6">次奖品</v>
+                </v>
+            </v>
+        </v>
+        <v class="aw2" wx:elif="{{targetKey==='commentsPoint'}}">
+            <v class="hw7">收货后晒单</v>
+            <v class="hw8"> 奖励 <v class="feh">
+                    <input bindblur="ahk" bindinput="onValueChange" class="hw9" placeholder="请输入" type="number" value="{{value}}"></input>
+                    <v class="v6">积分</v>
+                </v>
+            </v>
+        </v>
+        <v class="aw2" wx:elif="{{targetKey==='signInPoint'}}">
+            <v class="hw7">每日打卡团长主页</v>
+            <v class="hw8">
+                <v class="feh">
+                    <input bindblur="ahk" bindinput="onValueChange" class="hw9" placeholder="请输入" type="number" value="{{value}}"></input>
+                    <v class="v6">积分</v>
+                </v>
+            </v>
+        </v>
+        <v class="z">
+            <v bindtap="close" class="a76">取消</v>
+            <v bindtap="handleConfirm" class="uo">确定</v>
+        </v>
+    </v>
+</c>
+>

@@ -1,0 +1,47 @@
+.ap5{background:rgba(0,0,0,.8);height:100%;justify-content:center;top:0}
+.ap5,.asl{align-items:center;display:flex;flex-direction:column;left:0;opacity:0;position:fixed;transition:opacity .3s;visibility:hidden;width:100%;z-index:10005}
+.asl{bottom:336rpx;height:calc(100vh - 378rpx);justify-content:flex-end}
+.asl.asm .asn.aso{margin-bottom:47rpx}
+.asl .asp{margin-bottom:48rpx}
+.asq{opacity:1;visibility:visible}
+.ass{color:#fff;font-size:30rpx;line-height:30rpx;text-align:center}
+.ass.ast{margin-bottom:48rpx}
+.asp{align-items:center;display:flex;flex-direction:column;justify-content:center;width:100%}
+.asp .bq{align-self:flex-end;height:48rpx;margin:40rpx 116rpx 20rpx 0;width:48rpx}
+.asp .asn{align-items:center;display:flex;height:48rpx;justify-content:center;margin-bottom:12px;position:relative;width:100%}
+.asp .asn.aso{height:auto;margin-bottom:48rpx}
+.asp .asn .asu{height:48rpx;position:absolute;right:116rpx;top:0;width:48rpx}
+.asp .asv{flex-direction:row;position:relative;width:100%}
+.asp .asv,.asp .asv .asw{display:flex;justify-content:center}
+.asp .asv .asw{align-items:center;background-color:#bfbfbf;border-radius:8rpx;color:#58595b;flex-direction:column;font-size:14px;height:100%;position:absolute;right:0;text-align:center;top:50%;transform:translateY(-50%);width:44rpx}
+.asp .asv .asw .asx{height:26rpx;width:18rpx}
+.asp .asy{flex-direction:row}
+.asp .asy,.asp .asy .gk{display:flex;justify-content:center}
+.asp .asy .gk{align-items:center;align-items:stretch;overflow:hidden;position:relative;transition:transform .25s ease}
+.asp .asy .gk .h_{background-color:#fff;border-radius:12rpx;padding:30rpx;width:520rpx}
+.asp .asy .gk .h_ .t{-webkit-box-orient:vertical;-webkit-line-clamp:3;color:#010102;display:-webkit-box;font-size:28rpx;line-height:40rpx;margin-bottom:30rpx;max-height:120rpx;overflow:hidden;text-overflow:ellipsis;word-break:break-all}
+.asp .asy .gk .h_ .id{border-radius:4rpx;height:536rpx;width:100%}
+.asp .asy .gk .h_ .ux .si{display:flex;flex-wrap:wrap;justify-content:space-between}
+.asp .asy .gk .h_ .ux .si .as0{border-radius:4rpx;height:225rpx;margin-bottom:10rpx;width:225rpx}
+.asp .asy .gk .as1{align-items:center;background-color:#bfbfbf;border-radius:8rpx;color:#58595b;display:flex;flex-direction:column;font-size:14px;height:100%;justify-content:center;text-align:center;width:44rpx}
+.asp .asy .gk .as1 .asx{height:26rpx;width:18rpx}
+.asp .as2{display:flex;font-size:34rpx;height:90rpx;justify-content:space-between;margin:24rpx auto 0;width:520rpx}
+.asp .as2 :nth-child(2){margin-left:24rpx}
+.asp .as2 .as3{align-items:center;background:var(--theme-color-green,#07c160);color:#fff;display:flex;justify-content:center;width:302rpx}
+.asp .as2 .as3,.asp .as2 .as4{border-radius:8rpx;flex:1;height:90rpx}
+.asp .as2 .as4{background:transparent;border:1px solid var(--theme-color-green,#07c160);color:var(--theme-color-green,#07c160);line-height:90rpx;text-align:center}
+.asp .as5{display:flex;font-size:34rpx;height:90rpx;justify-content:space-between;margin:24rpx auto 0;width:520rpx}
+.asp .as5 :first-child{align-items:center;border:1px solid var(--theme-color-green,#07c160);border-radius:8rpx;color:var(--theme-color-green,#07c160);display:flex;flex:1;height:90rpx;justify-content:center;width:302rpx}
+.asp .as5 :last-child{background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;flex:1;height:90rpx;line-height:90rpx;text-align:center}
+.asp .as5 :nth-child(2){margin-left:24rpx}
+.asp .as6{align-items:center;display:flex;justify-content:center;padding:24rpx}
+.asp .as6 .ly{background-color:hsla(0,0%,100%,.4);border-radius:50%;height:12rpx;margin-right:8rpx;width:12rpx}
+.asp .as6 .ly.lz{background-color:#fff}
+.asp .as6 .ly:last-child{margin-right:0}
+.asp .as7{align-items:center;background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;font-size:34rpx;height:90rpx;justify-content:center;margin:0 auto}
+.asp .as7,.asp .as8{display:flex;width:520rpx}
+.asp .as8{flex-wrap:nowrap;justify-content:space-between}
+.asp .as8 .btn{align-items:center;border-radius:8rpx;display:flex;flex:1;font-family:PingFangSC-Regular;font-size:34rpx;height:90rpx;justify-content:center;line-height:34rpx}
+.asp .as8 .as9{background:var(--theme-color-green,#07c160);color:#fff}
+.asp .as8 .as_{border:2rpx solid var(--theme-color-green,#07c160);color:var(--theme-color-green,#07c160)}
+.asp .as8 .as-{margin-left:24rpx}

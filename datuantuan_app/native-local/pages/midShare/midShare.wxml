@@ -1,0 +1,4 @@
+<r style="display: contents">
+    <v class="a4c"></v>
+    <eu bind:close="hideShare" canShowShortLink="{{canShowShortLink}}" newVersion="{{newVersion}}" noTimeline="{{noTimeline}}" relateInfo="{{shareRelateInfo}}" shareInfo="{{shareInfo}}" shareParams="{{shareParams}}" shareTrackingInfo="{{shareTrackingInfo}}" show="{{showShare}}" supportPreview="{{supportPreview}}"></eu>
+</r>

@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="已删除{{goodsName}}"></el>
+    <v class="fo" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+        <eg bind:onSearch="handleSearch" exClsSearchClass="t7 d50" placeholder="搜索{{goodsName}}名称" placeholderStyle="color: #9c9c9c" searchValue="{{searchKey}}"></eg>
+        <scroll-view enableFlex scrollX class="w_" wx:if="{{tabList.length>1||tabList[0]&&tabList[0]!==defaultCategoryKey}}">
+            <v class="d51"></v>
+            <v bind:tap="handleTabChange" class="tab-item {{activeTabIndex===index?'lz':''}}" data-index="{{index}}" wx:for="{{tabList}}" wx:key="*this"> {{item.categoryName}} <v class="ak1">({{item.goodsNumber}})</v>
+            </v>
+            <v class="d51"></v>
+        </scroll-view>
+    </v>
+    <s bind:loadMore="loadMore" hasMore="{{tabList[activeTabIndex].hasMore}}" loadMoreError="{{tabList[activeTabIndex].loadMoreError}}" loading="{{tabList[activeTabIndex].loading}}" rootMargin="{{300}}" wx:if="{{tabList[activeTabIndex].list.length}}">
+        <v class="d5w">
+            <v bind:tap="gotoGoodsDetail" class="dx8 {{index===0?'uh':''}}" data-index="{{index}}" wx:for="{{tabList[activeTabIndex].list}}" wx:key="*this">
+                <dp goodsInfo="{{item}}"></dp>
+                <v class="d52">
+                    <v class="d53" wx:if="{{item.isGoodsBlocked}}">商品屏蔽中</v>
+                    <v class="d54">
+                        <v catch:tap="handleGoodsRestore" class="bcz" data-index="{{index}}" data-log="6708838">恢复</v>
+                        <v catch:tap="gotoGoodsDetail" class="bcz" data-index="{{index}}" data-log="6708839" wx:if="{{!isSignUpActivity}}">查看详情</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </s>
+    <v class="tt" wx:elif="{{(!hasMore||!tabList.length)&&!loading}}">
+        <bw hintText="{{searchKey?'暂无搜索结果':'暂无删除'+goodsName}}" type="{{searchKey?'search':'order'}}"></bw>
+    </v>
+    <t></t>
+</r>

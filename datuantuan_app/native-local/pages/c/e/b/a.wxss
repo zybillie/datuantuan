@@ -1,0 +1,30 @@
+.h_p .h_q{align-items:center;display:flex;flex-direction:row;height:44rpx;justify-content:space-between}
+.h_p #calc-title{white-space:nowrap}
+.h_p .t{color:rgba(88,89,91,.85);font-size:26rpx;font-weight:500}
+.h_p .e0o{align-items:center;display:flex;justify-content:space-between;padding-top:12rpx;width:100%}
+.h_p .e0o .b9x{color:rgba(88,89,91,.7);flex-shrink:1;font-size:26rpx;line-height:36rpx;max-width:100%;white-space:pre-wrap}
+.h_p .e0o .b9x.h_r{width:600rpx}
+.h_p .e0o .a1t{float:right;height:80rpx}
+.h_p .e0o .h_s{align-items:center;clear:both;color:rgba(7,193,96,.7);display:flex;flex-direction:row;float:right;font-size:24rpx;font-weight:400;height:24rpx;justify-content:flex-end;line-height:36rpx;position:relative;text-align:right;top:-1px}
+.h_p .e0o .h_s .h_t{color:rgba(88,89,91,.7);display:inline-block;font-size:24rpx}
+.h_p .e0o .h_s .h_u{margin-left:24rpx}
+.h_p .e0o .h_s .h_v{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/e018.png.slim.png");background-repeat:no-repeat;background-size:contain;display:inline-block;height:32rpx;margin-left:8rpx;width:18rpx}
+.h_p .e0o .s_{height:36rpx;overflow:hidden}
+.h_p .e0o .h_w{max-height:108rpx;overflow:hidden}
+.__ellipsis-1{white-space:nowrap}
+.__ellipsis-1,.__ellipsis-3{overflow:hidden;text-overflow:ellipsis}
+.__ellipsis-3{-webkit-line-clamp:3;-webkit-box-orient:vertical;display:-webkit-box;white-space:normal;word-break:break-all}
+.h_x .c9o{margin-top:12rpx}
+.b9y{border:1px solid rgba(7,193,96,.32);border-radius:8rpx;color:#07c160;flex-shrink:0;font-size:24rpx;justify-content:center;margin-left:12rpx;width:108rpx}
+.b9y,.h_y{align-items:center;display:flex;flex-direction:row;height:44rpx}
+.h_y{justify-content:space-between;overflow:hidden;width:100%}
+.h_z{margin-top:12rpx}
+.h_0{margin-top:24rpx}
+.h_1{height:44rpx;overflow:hidden;position:relative}
+.h_1 .h_2{opacity:0}
+.h_1 .b9y{background-color:#fff;position:absolute;right:0;top:0}
+.h_3,.h_4{color:rgba(88,89,91,.7);font-size:24rpx;font-weight:400;line-height:44rpx}
+.h_4{width:622rpx}
+.c9o{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/bff9.png");background-repeat:no-repeat;background-size:contain;flex-shrink:0;height:20rpx;margin-left:8rpx;width:40rpx}
+.h_5{align-items:flex-start;display:flex;flex-direction:row;justify-content:space-between;margin-top:12rpx}
+.h_5 .h_6{margin-top:6rpx}

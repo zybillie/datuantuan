@@ -1,0 +1,5 @@
+<v class="wrap-style icv">
+    <block wx:if="{{day>0}}"> {{day}}天{{hour}}小时 </block>
+    <block wx:else>
+        <block wx:if="{{hour>0}}">{{hour}}小时</block>{{min}}分{{sec}}秒 </block>
+</v>

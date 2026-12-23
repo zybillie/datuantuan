@@ -1,0 +1,4 @@
+<v class="m1 {{isFansCardListInValid?'hob':''}}">{{msg}}</v>
+<v class="hoc">
+    <ee noPreview useDefaultUpload addBgImg="{{addBgImg}}" antiOptions="{{antiOptions}}" bind:onGalleryUrlChange="handleGalleryUrlChange" galleryUrl="{{list}}" grap="{{24}}" isRect="{{false}}" itemHeight="{{160}}" itemWidth="{{160}}" length="{{$gray.residentialDistrict.maxWechatCardNumber||5}}"></ee>
+</v>

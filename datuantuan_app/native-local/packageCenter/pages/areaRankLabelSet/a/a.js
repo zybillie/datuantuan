@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{modifiableCnt:[1,0],maxModifyCnt:[1,0]},m:{handleClose(){this.t("close")},handleConfirm(){this.t("close"),this.t("confirm")}}});

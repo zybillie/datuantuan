@@ -1,0 +1,50 @@
+<c bind:close="closeDialog" closeType="act" showClose="{{isExperSuccess}}">
+    <g bindtap="lM" externalClass="bl5" src="https://promotion.pddpic.com/promo/ktt/wx/fd8e.png.slim.png" wx:if="{{isExperSuccess}}"></g>
+    <v class="mv" wx:else>
+        <v bindtap="closeDialog" class="bq"></v>
+        <v class="j2">{{shareGoodsInfo.isModify?'修改团购成功！':waitCopyMaterialNum?'开团成功，快去邀请下单吧':'开团成功！'}}</v>
+        <v class="dl">
+            <block wx:if="{{copyMaterialNum}}">复制晒单到我的团 (已复制{{copyMaterialNum}}条)</block>
+            <block wx:elif="{{waitCopyMaterialNum}}"> 复制晒单更能提高下单哦<text bindtap="lN" class="bl7">去复制</text>
+            </block>
+            <block wx:elif="{{SUB_ACTIVITY_TYPE.TEST===subActivityType}}">赶快邀请你的帮卖参团测评吧</block>
+            <block wx:elif="{{isReOpen}}">立即分享告知帮卖和团员吧</block>
+            <block wx:else>赶快邀请团员下单购买吧</block>
+        </v>
+        <v class="bl-" wx:if="{{displayType===SHARE_DISPLAY_TYPE.PER_IMAGE||displayType===SHARE_DISPLAY_TYPE.MUL_IMAGE}}">
+            <v class="bma" wx:if="{{displayType===SHARE_DISPLAY_TYPE.PER_IMAGE}}">
+                <v class="bmb">
+                    <g externalClass="e_" lazyLoad="{{false}}" mode="aspectFill" resizeWidth="{{498}}" src="{{imageList[0]}}"></g>
+                </v>
+                <v class="ek">{{shareGoodsInfo.title}}</v>
+            </v>
+            <v class="bmc" wx:else>
+                <v class="bmd"></v>
+                <v class="bme">
+                    <g class="bmf" externalClass="bmg" lazyLoad="{{false}}" mode="aspectFill" resizeWidth="{{255}}" src="{{item}}" wx:for="{{imageList}}" wx:key="index"></g>
+                </v>
+                <v class="ek">{{shareGoodsInfo.title}}</v>
+            </v>
+        </v>
+        <v class="dd" wx:else>
+            <g externalClass="e_" lazyLoad="{{false}}" mode="aspectFit" resizeWidth="{{195}}" src="{{imageList[0]}}" wx:if="{{imageList[0]}}"></g>
+            <v class="right">
+                <v class="ai0">{{shareGoodsInfo.title}}</v>
+                <v class="ep">
+                    <text class="azy">￥</text>
+                    <text class="ka">{{shareGoodsInfo.minYuan}}</text>
+                    <block wx:if="{{shareGoodsInfo.minYuan!==shareGoodsInfo.maxYuan}}">
+                        <text class="ka">-</text>
+                        <text class="azy">￥</text>
+                        <text class="ka">{{shareGoodsInfo.maxYuan}}</text>
+                    </block>
+                </v>
+                <v class="bl_">{{shareGoodsInfo.endTime}}</v>
+            </v>
+        </v>
+        <button bindtap="lK" class="btn" data-share-position="{{SHARE_POSITION.CREATE_ACTIVITY_SUCCESS}}" openType="share"> {{SUB_ACTIVITY_TYPE.TEST===subActivityType?'立即分享，邀请帮卖测评':isReOpen?'立即分享':'立即分享，邀请好友参团'}} <v class="bmi" wx:if="{{maxActivitySubsidyAmount>0}}"> 大促补贴直降{{maxActivitySubsidyAmount}}元 </v>
+        </button>
+        <v class="bmj" wx:if="{{showTransMomentsRemind}}">已转存供货团长的素材<text bind:tap="lL">去使用</text>
+        </v>
+    </v>
+</c>

@@ -1,0 +1,1 @@
+var a=require("../../$/a5"),e=require("../../../c");(0,a.p)({pageProperties:{page_sn:0,page_name:""},data:{},onLoad(){(0,e.gt)("todayStarCaptains",this.$query)}});

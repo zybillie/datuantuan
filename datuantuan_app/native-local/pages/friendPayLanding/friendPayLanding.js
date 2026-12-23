@@ -1,0 +1,1 @@
+var e=require("../$/a5"),r=require("../c"),a=require("../../c");(0,e.p)({pageProperties:r.a4,data:{},onLoad(e){(0,a.gt)("friendPayLanding",e)}});

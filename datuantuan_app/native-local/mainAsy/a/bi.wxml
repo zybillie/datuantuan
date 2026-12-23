@@ -1,0 +1,44 @@
+<c bind:close="close" showClose="{{false}}">
+    <v class="a6r">
+        <v class="a6s">
+            <v class="a6u">
+                <text wx:if="{{isCreate||isRestart}}">当前有红包补贴可使用</text>
+                <text wx:else>恭喜获得红包补贴</text>
+            </v>
+            <v class="g5">
+                <text class="ka">{{subsidyInfo.remainBudgetAmountDesc}}</text>
+                <text class="azy">元</text>
+            </v>
+            <v class="hi">开团即可使用，系统帮你默认设置</v>
+            <v bindtap="close" class="a6t"></v>
+        </v>
+        <v class="a6v">
+            <v class="vy">
+                <v class="lj">单个红包金额：</v>
+                <v class="dd">{{subsidyInfo.packetAmountDesc}}元</v>
+            </v>
+            <v class="vy">
+                <v class="lj">红包个数：</v>
+                <v class="dd">{{subsidyInfo.packetNum}}个</v>
+            </v>
+            <v class="vy">
+                <v class="lj">预计花费：</v>
+                <v class="dd">{{subsidyInfo.spendAmountDesc}}元<text>(余额{{subsidyInfo.remainBudgetAmountDesc}}元)</text>
+                </v>
+            </v>
+        </v>
+        <v class="a6w">
+            <v bind:tap="t1" class="a6x jq">
+                <text wx:if="{{isCreate}}">使用红包，发布团购</text>
+                <text wx:elif="{{isRestart}}">使用红包，开启团购</text>
+                <text wx:else>使用红包去开团</text>
+            </v>
+            <v bind:tap="t2" class="a6x a6y">
+                <text wx:if="{{isCreate}}">暂时不用红包，发布团购</text>
+                <text wx:elif="{{isRestart}}">暂时不用红包，开启团购</text>
+                <text wx:else>暂时不用红包，去开团</text>
+            </v>
+        </v>
+    </v>
+    <v class="abi">红包设置可在[团购设置]-[快团团红包]内修改</v>
+</c>

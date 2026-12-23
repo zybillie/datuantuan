@@ -1,0 +1,71 @@
+<v class="a0v {{isLast?'huk':''}} {{info.goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE?'e92':''}}">
+    <v class="gk">
+        <view wx:if="{{info.goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE}}">
+            <cx bind:end="handleSpikeStart" endTime="{{info.spikeStartTime}}" wx:if="{{notStart}}"></cx>
+            <cx bind:end="handleSpikeEnd" endTime="{{info.spikeEndTime}}" wx:elif="{{!isSpikeEnd}}"></cx>
+        </view>
+        <v class="a0w">
+            <nc src="{{info.imgUrl||defaultGoodsImg}}" width="168"></nc>
+            <text class="bvm" wx:if="{{isSolding&&info.topRank}}">已置顶</text>
+        </v>
+        <v class="dd">
+            <v class="fzd" wx:if="{{mallHelpSellGoodsType===MALL_HELP_SELL_GOODS_TYPE.SUPPLY||mallHelpSellGoodsType===MALL_HELP_SELL_GOODS_TYPE.HELP_SELL}}">
+                <v class="c2f">
+                    <v class="left {{mallHelpSellGoodsType===MALL_HELP_SELL_GOODS_TYPE.SUPPLY?'hum':''}}">{{mallHelpSellGoodsType===MALL_HELP_SELL_GOODS_TYPE.SUPPLY?'可':''}}帮卖</v>
+                    <v class="right {{info.fmtCommisionAmount.length>11?'j5':''}}">佣金¥{{info.fmtCommisionAmount||0}}</v>
+                </v>
+            </v>
+            <v class="adg {{mallHelpSellGoodsType===MALL_HELP_SELL_GOODS_TYPE.SUPPLY||mallHelpSellGoodsType===MALL_HELP_SELL_GOODS_TYPE.HELP_SELL?'hul':''}}">
+                <v class="huo" wx:if="{{info.goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE||info.promoInfo}}">
+                    <block wx:if="{{info.goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE}}">
+                        <v class="by3 huq" wx:if="{{notStart}}">即将秒杀</v>
+                        <v class="by3 hur" wx:elif="{{isSpikeEnd}}">秒杀结束</v>
+                        <v class="by3 hus" wx:else>正在秒杀</v>
+                    </block>
+                    <v class="by3 hup {{info.goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE?'':'d_'}}" wx:if="{{info.promoInfo}}">{{info.promoInfo.promotionEventName}}</v>
+                </v>
+                <v class="j2">{{info.goodsName||''}}</v>
+                <v class="dl" wx:if="{{info.goodsDesc}}">{{info.goodsDesc||''}}</v>
+                <v class="dsl" wx:if="{{info.skuInfoList}}">
+                    <v class="d9d" wx:for="{{info.skuInfoList}}" wx:key="index">
+                        <text class="ag5" wx:if="{{item.parentName&&item.parentName!=='默认规格'}}">{{item.parentName}}:</text>
+                        <text class="ag5">{{item.specs}}</text>
+                    </v>
+                </v>
+                <v class="abb">
+                    <text class="hut">ID:{{info.goodsId}}</text>
+                    <v catchtap="copyGoodsId" class="ga" data-goods-id="{{info.goodsId}}">复制</v>
+                </v>
+                <v class="agp">库存 {{info.quantityType===1?'不限':info.quantity||0}}</v>
+                <v class="ct1">
+                    <v class="tm">
+                        <text class="au_">￥</text>
+                        <text class="ep">{{info.fmtPrice}}</text>
+                    </v>
+                    <v class="_z" wx:if="{{info.fmtMarketPrice}}">{{info.fmtMarketPrice}}</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="e1j">
+        <v class="d53" wx:if="{{info.isGoodsBlocked&&!isSolding}}">商品屏蔽中</v>
+        <v class="hun">
+            <v catchtap="handleOn" class="bm1" wx:if="{{!isSolding}}">
+                <v class="d4">上架</v>
+            </v>
+            <v catchtap="handleActionClick" class="dlp" wx:if="{{isSolding}}"></v>
+            <v catchtap="handleInviteShareClick" class="bm1" wx:if="{{isSolding&&mallHelpSellGoodsType===MALL_HELP_SELL_GOODS_TYPE.SUPPLY}}">
+                <v class="d4">邀请帮卖</v>
+            </v>
+            <v catchtap="handleEdit" class="bm1">
+                <v class="d4">编辑</v>
+            </v>
+            <v catchtap="handleDelete" class="bm1" wx:if="{{!isSolding}}">
+                <v class="d4">删除</v>
+            </v>
+            <v catchtap="handleShareClick" class="bm1" wx:if="{{isSolding}}">
+                <v class="d4">分享</v>
+            </v>
+        </v>
+    </v>
+</v>

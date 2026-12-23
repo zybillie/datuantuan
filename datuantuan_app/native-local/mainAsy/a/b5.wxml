@@ -1,0 +1,124 @@
+<p slow bind:close="close" show="{{show}}" title="修改订单信息">
+    <v slot="body">
+        <scroll-view scrollY class="a_c">
+            <v class="xc" wx:if="{{item.isReceiver}}">
+                <v class="yp">
+                    <a src="wx/898c" vClass="yq"></a>
+                    <v class="yr" wx:if="{{!canParseAddress}}">
+                        <button bindtap="uT" class="yt">粘贴并识别</button>
+                        <text class="gr">按示例复制地址后点此按钮, 将自动填充以下信息</text>
+                    </v>
+                    <v class="ys" wx:if="{{canParseAddress}}">
+                        <textarea disableDefaultPadding bindblur="uP" bindfocus="handleFocus" class="yu" cursorSpacing="40" placeholder="粘贴地址信息，自动识别拆分姓名，电话和地址" value="{{addressText}}"></textarea>
+                        <v class="yv">
+                            <v bindtap="uQ" class="btn">清除</v>
+                            <v bindtap="parseAddressText" class="btn yw">识别</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="y1"></v>
+                <v class="xe">
+                    <v class="xf">收货人</v>
+                    <input alwaysEmbed bindfocus="uz" bindinput="uB" class="{{isNameError?' xh a_h':'a_h'}}" cursorSpacing="50" id="name" name="inputName" placeholder="请输入收货人姓名" placeholderStyle="color:#9C9C9C;font-size:30rpx;line-height:36rpx" type="text" value="{{curAddress.name}}"></input>
+                </v>
+                <v class="xe">
+                    <v class="xf">联系电话</v>
+                    <input alwaysEmbed bindfocus="uz" bindinput="uC" class="{{isMobileError?' xh a_i':'a_i'}}" cursorSpacing="50" id="mobile" name="inputMobile" placeholder="请输入联系电话" placeholderStyle="color:#9C9C9C;font-size:30rpx;line-height:36rpx" type="number" value="{{curAddress.mobile}}"></input>
+                </v>
+                <v class="xe">
+                    <v class="xf">省市区</v>
+                    <v class="a_e">
+                        <v catchtap="ui" class="xj">
+                            <v class="{{alreadyChooseDistrict?'xk':' xk a_j'}}">
+                                <v wx:if="{{districtAddress.hasSelectedDistrict}}">
+                                    <text>{{districtAddress.provinceName}}</text>
+                                    <text class="xl">{{districtAddress.cityName}}</text>
+                                    <text class="xl">{{districtAddress.districtName}}</text>
+                                </v>
+                                <v wx:else>
+                                    <text class="a_f">{{districtAddress.selectTitle}}</text>
+                                </v>
+                            </v>
+                            <a src="wx/73b1" vClass="a_1"></a>
+                        </v>
+                    </v>
+                </v>
+                <v class="xe xo">
+                    <v class="xf">详细地址</v>
+                    <v class="xg">
+                        <v class="xp">
+                            <textarea autoHeight disableDefaultPadding bindblur="uF" bindfocus="handleFocus" bindinput="uD" cursorSpacing="138" id="addressDetail" placeholder="请输入详细地址" placeholderStyle="color:#9C9C9C;" value="{{curAddress.address}}"></textarea>
+                            <v class="xr">
+                                <v class="xs" wx:if="{{showClearBtn}}">
+                                    <v catchtap="ur" class="xt"></v>
+                                </v>
+                                <v catchtap="uo" class="xu">
+                                    <v class="xv"></v>
+                                    <v class="xw">定位</v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="a_v" wx:if="{{customItem.type!==CUSTOM_TYPE.PICTURE}}" wx:for="{{item.customList}}" wx:for-item="customItem" wx:key="index">
+                <v class="a_w">{{customItem.name}}</v>
+                <v class="custom-info-item">
+                    <input alwaysEmbed bindinput="ug" class="mz" cursorSpacing="50" data-index="{{index}}" data-name="{{customItem.name}}" maxlength="99" placeholder="请输入内容" placeholderStyle="color: #9c9c9c;" type="{{item.type===CUSTOM_TYPE.PHONE?'number':'text'}}" value="{{customItem.value}}"></input>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="x6" wx:if="{{regionsSelectVisible&&editAddressWindowVisible}}">
+            <v class="yc">
+                <v catchtap="o7" class="yd">取消</v>
+                <v catchtap="uu" class="ye">确认</v>
+            </v>
+            <picker-view bindchange="o8" class="x7" indicatorStyle="height: 38px;" value="{{[curAddress.provinceIndex,curAddress.cityIndex,curAddress.districtIndex]}}">
+                <picker-view-column>
+                    <v style="line-height: 38px; text-align: center" wx:for="{{provinces}}" wx:key="regionId"> {{item.regionName}} </v>
+                </picker-view-column>
+                <picker-view-column>
+                    <v style="line-height: 38px; text-align: center" wx:for="{{cities}}" wx:key="regionId"> {{item.regionName}} </v>
+                </picker-view-column>
+                <picker-view-column>
+                    <v style="line-height: 38px; text-align: center" wx:for="{{districts}}" wx:key="regionId"> {{item.regionName}} </v>
+                </picker-view-column>
+            </picker-view>
+        </v>
+        <v catchtouchmove="preventTouchMove" class="yh" wx:if="{{showLocationAuth}}">
+            <v class="yk">
+                <v class="t">定位服务未开启，请在设置中开启“定位服务”</v>
+                <v class="z">
+                    <v catchtap="uw" class="yl ym">暂不</v>
+                    <v catchtap="ux" class="yl yn">去设置</v>
+                </v>
+            </v>
+        </v>
+        <v class="{{regionsSelectVisible?'a_z':''}}"></v>
+        <v class="s-">
+            <v class="pg">
+                <v catchtap="close" class="a_t" data-impr-time="{{imprTime}}">取消</v>
+                <v catchtap="uH" class="a_s" data-impr-time="{{imprTime}}"> 保存 </v>
+            </v>
+            <t wx:if="{{!hasTabBr}}"></t>
+        </v>
+    </v>
+</p>
+<p bind:close="um" show="{{addressSelectVisible&&editAddressWindowVisible}}" title="请选择位置">
+    <scroll-view scrollY class="x_" slot="body">
+        <v catchtap="un" class="yb" data-index="{{index}}" wx:for="{{nearbyPOIs}}" wx:key="address">
+            <v class="x-">{{item.thumb_address}}</v>
+            <v class="ya">{{item.address}}</v>
+        </v>
+        <t></t>
+    </scroll-view>
+</p>
+<c bind:close="uO" closeType="inner" wx:if="{{showPermissionDialog}}">
+    <v class="yx">
+        <text class="t">请允许系统获取剪贴板内容</text>
+        <text class="jz">用于智能识别并自动填充地址信息</text>
+        <button bindtap="uS" class="yy" data-pcode="2">始终允许</button>
+        <button bindtap="uS" class="yz" data-pcode="1">仅本次允许</button>
+        <text bindtap="uS" class="y0" data-pcode="0">不允许</text>
+    </v>
+</c>

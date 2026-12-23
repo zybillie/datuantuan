@@ -1,0 +1,49 @@
+<r style="display: contents">
+    <el usePlace title="团长专属佣金"></el>
+    <v class="gk">
+        <v class="h-">
+            <v class="t">专属佣金分析</v>
+            <v bindtap="IQ" class="dl">
+                <v>专属佣金说明</v>
+                <v class="eul"></v>
+            </v>
+        </v>
+        <v class="eum">
+            <v class="a-p">
+                <v class="vy">
+                    <v class="dj">
+                        <text class="eo">¥</text>{{totalExtCommAmtYuan}}</v>
+                    <v class="lj">佣金支出</v>
+                </v>
+                <v class="vy">
+                    <v class="dj">
+                        <text class="eo">¥</text>{{totalHelpSellAmtYuan}}</v>
+                    <v class="lj">已帮卖</v>
+                </v>
+                <v class="vy">
+                    <v class="dj">{{totalSetExtRateCnt}}</v>
+                    <v class="lj">已设置佣金人数</v>
+                </v>
+            </v>
+        </v>
+        <oj bind:query="changeHelpData" trackingData="{{trackingData}}"></oj>
+        <v class="tab-wrap">
+            <v bindtap="handleChangeTab" class="tab-item {{activeTab===item.key?'eqw':''}}" data-type="{{item.key}}" wx:for="{{TAB_LIST}}" wx:key="index">{{item.name}}</v>
+        </v>
+        <v class="eun" wx:if="{{listData.length>0||hasMore}}">
+            <s bind:loadMore="fo" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
+                <oh showExtraRateBtn bind:setExtraBonus="IU" index="{{index}}" item="{{item}}" maxExtraRate="{{maxExtraRate}}" wx:for="{{listData}}" wx:key="index"></oh>
+            </s>
+            <v class="aya">
+                <v bindtap="IT" class="_ awb">批量设置佣金比例</v>
+                <t></t>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <v class="tt" wx:if="{{!listData.length&&!hasMore}}">
+        <bw hintText="暂未找到该帮卖团长" type="search"></bw>
+    </v>
+    <oi bindclose="IR" wx:if="{{extraBonusDescDialogVisible}}"></oi>
+    <an id="_wxModal"></an>
+</r>

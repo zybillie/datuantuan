@@ -1,0 +1,35 @@
+<p overHeader slow bindclose="close" show="{{show}}" title="{{'选择日期'}}">
+    <v class="wu" slot="body">
+        <v class="wv">
+            <v class="w7" wx:if="{{timeTypeOptions.length>0}}">
+                <v class="w8">
+                    <v catch:tap="RO" class="w9" data-option="{{item}}" wx:for="{{timeTypeOptions}}" wx:key="type">
+                        <m select="{{item.type===selectedTimeType}}" style="margin-right: 16rpx;"></m> {{item.title}} </v>
+                </v>
+            </v>
+            <v class="ww">
+                <v bindtap="selectDefaultTime" class="wx date-item-class {{item.selected&&!isCustomDate?' lz date-item-active-class':''}}" data-index="{{index}}" wx:for="{{dateOptions}}" wx:key="type"> {{item.title}} </v>
+            </v>
+            <v class="wy" wx:if="{{showCustomDate}}">
+                <v class="t">自定义日期:</v>
+                <v class="wz">
+                    <v class="w0 {{startDateStr&&isCustomDate?'lz':''}}">
+                        <cb bindchange="changeStartDate" value="{{startDateStr}}">
+                            <v class="cus" style="color: {{isCustomDate?'#ffffff':'#9c9c9c'}}"> {{isCustomDate?startDateStr:'开始日期'}} </v>
+                        </cb>
+                    </v>
+                    <v class="w5"></v>
+                    <v class="w1 {{endDateStr&&isCustomDate?'lz':''}}">
+                        <cb bind:change="changeEndDate" value="{{endDateStr}}">
+                            <v class="cus" style="color: {{isCustomDate?'#ffffff':'#9c9c9c'}}"> {{isCustomDate?endDateStr:'结束日期'}} </v>
+                        </cb>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="w6">
+            <button bindtap="submitDate" class="lf">{{confirmBtnText||'确定'}}</button>
+        </v>
+        <t></t>
+    </v>
+</p>

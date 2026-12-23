@@ -1,0 +1,65 @@
+<r style="display: contents">
+    <el hiddenBorder noHideTitleWithTop showHeader="{{false}}" showHomeTip="{{false}}">
+        <v capture-catch:tap="goToSearch" wx:if="{{searchSticky}}">
+            <cq btnSlot smallSize backStyle="background-color: rgba(0,0,0,0.03);" externalClass="g39 g3_" placeholder="搜索商品名" placeholderStyle="color: #9C9C9C"></cq>
+        </v>
+        <v class="g0m" wx:else>
+            <v class="rr">本地生活</v>
+            <v class="ly"></v>
+            <v bind:tap="selectCity" class="df3">{{cityName}}</v>
+            <a src="wx/35d6" vClass="hy"></a>
+        </v>
+    </el>
+    <v class="ah5" style="background-image:url({{backgroundImg}})"></v>
+    <v class="dd">
+        <v class="g0e" wx:if="{{hasOnlineResource}}"></v>
+        <v class="fy7" wx:else></v>
+        <v bind:tap="goToSearch" class="byr">
+            <v class="e4u">
+                <v class="left">
+                    <v class="epk"></v>
+                    <v class="v4"> 搜索商品名 </v>
+                </v>
+                <v class="g3-">搜索</v>
+            </v>
+            <e longObserver bind:onEnter="handleUnStickySearchWrap" bind:onLeave="handleStickySearchWrap" observerClass="g38" rootTop="{{-kttHeader.navBarHeightRpx}}"></e>
+        </v>
+        <v class="g0f" wx:if="{{hasOnlineResource}}">
+            <e useNew log="{{tracking.resourceBlock}}">
+                <vf entranceImageUrl="{{entranceImageUrl}}" goodsList="{{fmtTopGoodsList}}" ownerUserNo="{{ownerUserNo}}" resourceList="{{resourceList}}" tracking="{{tracking}}"></vf>
+            </e>
+        </v>
+        <v class="da0 {{sticky?'b51':''}}" id="__tabs-wrap" style="top:{{kttHeader.navBarHeight-1}}px;">
+            <ve isHelpSeller bind:loadSubTab="loadWithParams" bind:loadWithParams="loadWithParams" bind:onLocationCity="handleCityLocation" bind:onStickyChange="handleStickyChange" id="localLivingCategoryTabs" rootTopDiff="{{-32}}" showDistrictSelect="{{false}}"></ve>
+        </v>
+        <v class="g0g">
+            <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="{{listData.length>0&&!loadMoreError?'没有更多了':''}}" rootMargin="{{300}}" styles="position:relative;">
+                <v class="abd" id="__goods-list">
+                    <v class="g4a" wx:for="{{waterFallLayout.columns}}" wx:for-item="colName">
+                        <h0 colName="{{colName}}" item="{{item}}" wx:if="{{item._waterFallColumn===colName}}" wx:for="{{listData}}"></h0>
+                    </v>
+                </v>
+            </s>
+            <v class="tt" wx:if="{{listData.length===0&&!hasMore}}">
+                <v class="acr">
+                    <a src="wx/9245" vClass="bl4"></a>
+                    <v class="acs">暂无商品</v>
+                </v>
+            </v>
+            <t deltaHeight="{{200}}"></t>
+        </v>
+    </v>
+    <v class="ha">
+        <v class="fi7">
+            <v bind:tap="goToBOrderList" class="fi8">
+                <a src="wx/7a9b" vClass="gp"></a>
+                <text class="t">订单</text>
+            </v>
+            <button bind:tap="rightNowShare" class="btn" loading="{{shareLoading}}" style="{{shareLoading?'opacity:0.5':''}}"> 分享赚佣金 </button>
+        </v>
+        <t></t>
+    </v>
+    <an id="_wxModal"></an>
+    <eu canShowShortLink externalLink newVersion supportPreview bind:close="hideShare" externalLinkData="{{externalLinkData}}" shareParams="{{shareParams}}" show="{{showShare}}"></eu>
+    <a1 bind:close="hideAuthSignProtocol" bind:success="X" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+</r>

@@ -1,0 +1,21 @@
+.dd{background-color:#fff;border-radius:12rpx;padding:40rpx;width:580rpx}
+.dd.a45{padding:40rpx 0 0}
+.t{align-items:center;color:#151516;display:flex;font-size:34rpx;font-weight:700;justify-content:center}
+.t .gp{height:50rpx;margin-right:12rpx;width:48rpx}
+.a46{color:#58595b;font-size:26rpx;line-height:1;margin-top:24rpx;text-align:center}
+.a47{align-items:center;display:flex;flex-direction:column;justify-content:center;margin-top:40rpx}
+.a47 .a48{border-radius:8rpx;box-sizing:initial;flex-shrink:0;position:relative}
+.a47 .a48,.a47 .a48 .a49{height:112rpx;width:112rpx}
+.a47 .a48 .a49{border-radius:16rpx}
+.a47 .alw{color:#151516;font-size:30rpx;line-height:1;margin-top:24rpx}
+.a4_ .ux{max-height:420rpx;min-height:256rpx}
+.a4_ .a4-{height:1px}
+.a4_ .a5a{align-items:center;display:flex;justify-content:space-between;margin:32rpx 32rpx 48rpx}
+.a4_ .a5a:last-child{margin-bottom:0}
+.a4_ .a5a .left{align-items:center;display:flex}
+.a4_ .a5a .a48{font-size:0;position:relative}
+.a4_ .a5a .a49{border-radius:14rpx;height:84rpx;width:84rpx}
+.a4_ .a5a .amt{color:#151516;font-size:30rpx;line-height:32rpx;margin-left:20rpx;max-width:234rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:break-all}
+.a4_ .a5a .a5b{flex-shrink:0;font-size:26rpx;height:50rpx;width:162rpx}
+.a4_ .a5a .a5b,.btn{align-items:center;background:#07c160;border-radius:8rpx;color:#fff;display:flex;justify-content:center}
+.btn{font-size:34rpx;height:90rpx;margin-top:40rpx}

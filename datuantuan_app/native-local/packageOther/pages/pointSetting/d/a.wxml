@@ -1,0 +1,15 @@
+<v class="hw2">
+    <v class="t">积分规则</v>
+    <v class="ak1">
+        <v class="h1">团员积分获得方式</v>
+        <v class="b_0">每消费<text class="ka">1</text>元，奖励<text class="ka">{{pointPerYuan}}</text>积分</v>
+        <v class="b_0">首次订阅，奖励<text class="ka">{{subscribePoint}}</text>积分</v>
+        <v class="b_0">{{shareConditionType===1?'跟团后分享':'跟团后分享至群聊'}}，奖励<text class="ka">{{shareAfterOrderPoint}}</text>积分</v>
+        <v class="b_0" wx:if="{{canSetCommentsPoint}}">收货后晒单，奖励<text class="ka">{{commentsPoint}}</text>积分</v>
+        <v class="b_0">每日打卡团长主页，奖励<text class="ka">{{signInPoint}}</text>积分</v>
+    </v>
+    <v class="ak1">
+        <v class="h1">团员积分使用限制</v>
+        <v class="b_0">每天每位团员最多兑换<text class="ka">{{prizeLimitPerDay}}</text>次奖品</v>
+    </v>
+</v>

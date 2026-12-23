@@ -1,0 +1,27 @@
+<r style="display: contents">
+    <el usePlace title="店铺公告"></el>
+    <v class="ffw">
+        <a src="wx/c768" vClass="ffx"></a>
+        <v class="dd">
+            <v class="ty" wx:for="{{list}}" wx:key="index">
+                <v class="d1">{{item.onlineDate}}</v>
+                <v class="ffy">
+                    <v class="left">
+                        <v class="t">
+                            <v class="ffz" wx:if="{{index===0}}">上新</v>
+                            <text>{{item.title}}</text>
+                        </v>
+                        <v class="dl">{{item.description}}</v>
+                    </v>
+                    <v bindtap="handleClick" class="a4p" data-idx="{{index}}">{{item.btnText||'去看看'}}</v>
+                </v>
+                <v class="ly"></v>
+                <v class="h9"></v>
+            </v>
+        </v>
+    </v>
+    <px bindclose="closeDialog" bindconfirm="O4" config="{{customShareDialogConfigObj}}" data-key="showCustomShareDialog" show="{{showCustomShareDialog}}"></px>
+    <px bindcancel="O5" bindclose="closeDialog" bindconfirm="O6" config="{{mallEntranceDialogConfigObj}}" data-key="showMallEntranceDialog" show="{{showMallEntranceDialog}}"></px>
+    <dg bind:generatePoster="generatePoster" bind:generatePosterFail="generatePosterFail" imageData="{{imageData}}" wx:if="{{showCanvas}}"></dg>
+    <h bind:save="saveImage" shareImage="{{shareImage}}" show="{{showShareImage}}"></h>
+</r>

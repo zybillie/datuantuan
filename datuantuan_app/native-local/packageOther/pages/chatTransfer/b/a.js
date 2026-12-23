@@ -1,0 +1,1 @@
+var t=require("../../../../c");(0,t.p)({p:{show:[2,!1],priorityType:[1,-1,function(t,e){this.s({selectId:t})}]},d:{selectId:1},m:{select(e){var{selectId:s}=this.data,{item:i}=(0,t.g)(e);i.id!==s&&(this.s({selectId:i.id}),this.t("changeData",{dataPath:"pageData.priorityType",val:i.id})),this.s({show:!1})}}});

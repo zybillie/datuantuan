@@ -1,0 +1,66 @@
+<r style="display: contents">
+    <el usePlace title="物流管理"></el>
+    <v class="gbc">
+        <v class="ghy">
+            <g externalClass="gmd" src="{{shipCompanyInfo.logoUrl}}"></g>
+            <v class="fv9">
+                <v class="item">
+                    <v>物流公司：</v>
+                    <v class="zh">{{companyName||'无配送方'}}</v>
+                </v>
+                <v class="item" style="justify-content: space-between">
+                    <v style="display: flex; align-items: center">
+                        <v>物流单号：</v>
+                        <v class="gme">{{shippingNo}}</v>
+                    </v>
+                    <v bind:tap="copyTransportNum" class="c-0">复制</v>
+                </v>
+                <v class="item">
+                    <v>物流电话：</v>
+                    <v bind:tap="call" class="fh2">{{shipCompanyInfo.phone}}</v>
+                </v>
+                <v class="item" style="justify-content: space-between" wx:if="{{courierMobile}}">
+                    <v style="display: flex; align-items: center">
+                        <v>快递员：</v>
+                        <v class="gme">{{courier}}</v>
+                    </v>
+                    <v bind:tap="callUp" class="gmf">拨打电话</v>
+                </v>
+            </v>
+        </v>
+        <v bindtap="gotoOrderDetail" class="adq">
+            <v class="w2"> 订单编号<text class="gmg">{{orderSn}}</text>
+            </v>
+            <v class="gmh"> 查看 <v class="gmi"></v>
+            </v>
+        </v>
+        <block wx:if="{{finishLoading}}">
+            <v class="gba" wx:if="{{logisticsInfoList.length}}">
+                <v class="csa" wx:if="{{!foldLogistics||index===0}}" wx:for="{{logisticsInfoList}}" wx:key="index">
+                    <v class="gmj">
+                        <v class="gmk {{index===0?'gmn':''}}"></v>
+                        <v class="gml" wx:if="{{logisticsInfoList.length>1&&index===0}}">
+                            <v class="ly"></v>
+                        </v>
+                        <v class="gmm" wx:else></v>
+                        <v class="gmo" wx:if="{{logisticsInfoList.length-1!==index&&!foldLogistics}}"></v>
+                    </v>
+                    <v class="tg">
+                        <v class="gn {{logisticsInfoList.length>1&&index===0?'gmp':''}}">{{item.description}}</v>
+                        <v class="d1">{{item.fmtOperationTime}}</v>
+                    </v>
+                </v>
+                <v bind:tap="handleFoldLogistics" class="gmq"> {{foldLogistics?'展开':'收起'}} <v class="gp {{foldLogistics?'ccw':''}}"></v>
+                </v>
+            </v>
+            <v class="tt" wx:else>
+                <bw hintText="{{status===1?'物流信息尚未更新':'暂不支持快递公司的查询'}}"></bw>
+            </v>
+        </block>
+        <v class="gmr" wx:if="{{activityNo}}">
+            <t5 activityNo="{{activityNo}}" trackingData="{{tracking}}"></t5>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+    <t></t>
+</r>

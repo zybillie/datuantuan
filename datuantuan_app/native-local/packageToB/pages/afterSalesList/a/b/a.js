@@ -1,0 +1,1 @@
+var a=require("../../../../../c");require("../../../../../n/bh/a"),(0,a.p)({p:{item:[3,{}],canEditRemark:[2,!1]},d:{},m:{oi(){var{item:i}=this.data;this.$click({page_el_sn:3461812}),(null==i?void 0:i.buyerMemo)&&(0,a.P)({data:i&&i.buyerMemo})},showRemarkDialog(i){var{isPrivate:e}=(0,a.g)(i),{canEditRemark:r}=this.data;r&&this.t("showRemarkDialog",{isPrivate:e})}}});

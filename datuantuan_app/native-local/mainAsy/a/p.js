@@ -1,0 +1,1 @@
+var e=require("../../c");(0,e.p)({p:{extendNum:[1,0]},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{cancel(){this.t("close")},confirm(){(0,e.O)({url:e.L.starManageCenter}),this.cancel()}}});

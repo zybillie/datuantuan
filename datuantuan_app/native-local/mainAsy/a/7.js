@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{qrCodeUrl:[0,""],width:[1,900],height:[1,1200],type:[1,0],showClose:[2,!0],isPressScan:[2,!1],qrCodeContainer:[2,!1]},d:{loaded:!1,qrCodeContainerUrl:"https://promotion.pddpic.com/promo/ktt/wx/4f5d.png.slim.png"},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{close(){this.t("close")},tV(){this.s({loaded:!0,width:262,height:260})}}});

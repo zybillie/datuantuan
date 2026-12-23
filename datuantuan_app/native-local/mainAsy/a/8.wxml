@@ -1,0 +1,21 @@
+<c showClose bind:close="close" closeType="inner">
+    <v class="a52">
+        <v class="t">消息订阅升级</v>
+        <v class="dl">以下团长需要重新订阅</v>
+        <v class="a4m">
+            <v bind:tap="goToCaptain" class="item" data-item="{{item}}" wx:for="{{fmtCaptainList}}">
+                <g lazyLoad externalClass="h" src="{{item.avatar}}"></g>
+                <v class="j2">{{item.nickname}}</v>
+            </v>
+            <v class="item" wx:if="{{remainAmount}}">
+                <g lazyLoad externalClass="h" src="https://promotion.pddpic.com/promo/ktt/wx/cddc.png.slim.png"></g>
+                <v class="j2" style="color:#9C9C9C;">等{{remainAmount}}位</v>
+            </v>
+        </v>
+        <e useNew log="{{tracking.reSubcribe}}">
+            <v bindtap="handleSubscribe" class="btn">重新一键订阅</v>
+        </e>
+        <v bind:tap="af0" class="ah-">查看详情</v>
+    </v>
+</c>
+<bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0"></bp>

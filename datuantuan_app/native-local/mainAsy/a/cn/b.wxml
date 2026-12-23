@@ -1,0 +1,21 @@
+<e useNew log="{{isIndex?7992841:7992889}}" wx:if="{{fifthGameRank.hasSupplyEntry&&fifthGameRank.status===30}}">
+    <v bindtap="n8" class="bw6 bw7 wrap-class">
+        <v class="c7v" wx:if="{{fifthGameRank.leaderSalesData.diffGmvYuan||fifthGameRank.leaderSalesData.currBonusYuan||fifthGameRank.leaderSalesData.nextStageBonusYuan}}">
+            <block wx:if="{{!fifthGameRank.hasAdmissionTicket}}">
+                <text>再卖</text>
+                <text class="bw8 a5d">¥</text>
+                <text class="bw- bw8 dj">{{fifthGameRank.leaderSalesData.diffGmvYuan}}</text>
+                <text class="bw_">即可解锁活动入场券</text>
+            </block>
+            <block wx:elif="{{fifthGameRank.leaderSalesData.nextStageBonusYuan===0}}">奖金涨至<text class="bw8 dj bw-">{{fifthGameRank.leaderSalesData.currBonusYuan}}</text>,恭喜您全部解锁！</block>
+            <block wx:else>
+                <text>再卖</text>
+                <text class="bw8 a5d">¥</text>
+                <text class="bw- bw8 dj">{{fifthGameRank.leaderSalesData.diffGmvYuan}}</text>
+                <text class="bw_">奖金涨至</text>
+                <text class="bw8 a5d">¥</text>
+                <text class="bw- bw8 dj">{{fifthGameRank.leaderSalesData.nextStageBonusYuan}}</text>
+            </block>
+        </v>
+    </v>
+</e>

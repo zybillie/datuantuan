@@ -1,0 +1,15 @@
+<v class="akd {{item.status===COUPON_STATUS.END?'had-end':''}}" wx:for="{{list}}" wx:key="index">
+    <v class="left">
+        <v class="t">新人首单立减{{item.couponAmountDesc}}元</v>
+        <v class="ko hq8">有效期{{item.duration}}天，{{COUPON_USEFUL_ARR[item.usableRange].text}}</v>
+        <v class="ko">领取进度{{item.couponReceivedNum}}/{{item.couponTotalNum}}</v>
+    </v>
+    <v class="right">
+        <text class="had-end" wx:if="{{item.status===COUPON_STATUS.END}}">已结束</text>
+        <text bindtap="handleClick" class="nr" data-event-no="{{item.eventNo}}" data-index="{{index}}" wx:elif="{{item.status===COUPON_STATUS.GOING}}">结束</text>
+        <block wx:elif="{{item.isNotStart}}">
+            <text bindtap="handleEdit" class="nr bhw" data-event-no="{{item.eventNo}}" data-index="{{index}}">修改</text>
+            <text bindtap="handleClick" class="nr" data-event-no="{{item.eventNo}}" data-index="{{index}}">删除</text>
+        </block>
+    </v>
+</v>

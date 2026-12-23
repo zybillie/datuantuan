@@ -1,0 +1,21 @@
+<template name="replyContent">
+    <block wx:if="{{replyInfo.replyUserInfo&&(replyInfo.replyUserInfo.avatar||replyInfo.replyUserInfo.nickName)}}">
+        <v class="gh" wx:if="{{replyInfo.replyUserInfo.avatar}}">
+            <j externalClass="h" src="{{replyInfo.replyUserInfo.avatar}}"></j>
+        </v>
+        <text class="j" wx:if="{{replyInfo.replyUserInfo.nickName}}">{{replyInfo.replyUserInfo.nickName}}</text>
+        <v class="gi">
+            <v>团长</v>
+        </v>
+        <text> ：</text>
+    </block>{{replyInfo.replyContent}}</template>
+<v class="gg {{useBubbleTheme?'gj':''}}" wx:if="{{replyInfo&&replyInfo.replyContent}}">
+    <o color="#58595B" fontSizeRpx="{{28}}" lineHeightRpx="{{44}}">
+        <v slot="content" style="display:inline">
+            <template is="replyContent" data="{{replyInfo:replyInfo}}"></template>
+        </v>
+        <v slot="content-observer" style="display:inline">
+            <template is="replyContent" data="{{replyInfo:replyInfo}}"></template>
+        </v>
+    </o>
+</v>

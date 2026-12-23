@@ -1,0 +1,32 @@
+<v class="z2">
+    <v class="b9d">
+        <v class="t">赠品</v>
+        <v class="z">
+            <v bindtap="handleEdit" class="bm1">编辑</v>
+            <v bindtap="handleDelete" class="bm1">删除</v>
+        </v>
+    </v>
+    <v class="r5">
+        <v class="sk" wx:if="{{goodsInfo.goodsCover}}">
+            <j>
+                <g lazyLoad externalClass="un" resizeWidth="180" src="{{goodsInfo.goodsCover}}"></g>
+            </j>
+        </v>
+        <v class="age">
+            <v class="_a">{{goodsInfo.goodsName}}</v>
+            <v class="agp">
+                <text class="dtb">库存{{goodsInfo.quantityType===1?'不限':goodsInfo.totalQuantity}}</text>
+                <text class="dtb" wx:if="{{goodsInfo.soldQuantity}}">已售{{goodsInfo.soldQuantity}}</text>
+                <text class="dtb" wx:if="{{goodsInfo.reserveQuantity}}">预占{{goodsInfo.reserveQuantity}}</text>
+                <text class="dtb">可售{{goodsInfo.quantityType===1?'不限':goodsInfo.quantity}}</text>
+            </v>
+            <v class="ep">
+                <v>¥<text class="e9z">0</text>
+                </v>
+                <v class="_z" wx:if="{{goodsInfo.marketPriceYuan}}">
+                    <v class="a62">¥</v>{{goodsInfo.marketPriceYuan}} <v class="_0"></v>
+                </v>
+            </v>
+        </v>
+    </v>
+</v>

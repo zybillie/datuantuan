@@ -1,0 +1,11 @@
+<movable-area class="ao" style="height: calc(100vh - {{navBarHeight}}px - 368rpx - constant(safe-area-inset-bottom)); height: calc(100vh - {{navBarHeight}}px - 368rpx - env(safe-area-inset-bottom));display:{{visible?'block':'none'}};">
+    <movable-view animation="{{false}}" bind:tap="aej" bind:touchstart="kQ" bindchange="kP" bindtouchend="kR" class="aq" direction="all" style="width:{{newW}}rpx;height:{{newH}}rpx;" x="{{movableX}}" y="{{movableY}}">
+        <video autoplay loop muted bindtimeupdate="onTimeUpdate" class="b4b" controls="{{false}}" enablePlayGesture="{{false}}" enableProgressGesture="{{false}}" objectFit="cover" showBottomProgress="{{false}}" showCenterPlayBtn="{{false}}" showFullscreenBtn="{{false}}" showPlayBtn="{{false}}" src="{{videoInfo.url}}" style="width:{{newW}}rpx;height:{{newH}}rpx;">
+            <g externalClass="s7" mode="aspectFill" src="{{videoInfo.coverUrl}}" wx:if="{{showCover}}"></g>
+            <v catch:tap="aei" class="h_o"></v>
+            <e useNew bind:onImpr="aeh">
+                <v class="fe">商品讲解</v>
+            </e>
+        </video>
+    </movable-view>
+</movable-area>

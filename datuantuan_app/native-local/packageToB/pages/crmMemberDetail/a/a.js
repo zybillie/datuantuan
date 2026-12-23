@@ -1,0 +1,1 @@
+Component({properties:{item:{type:Object,value:{}},curUserNo:{type:String,value:""}},data:{},methods:{gotoChat(){this.triggerEvent("gotoChat")},handleItemClick(){this.triggerEvent("itemClick")}}});

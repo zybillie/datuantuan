@@ -1,0 +1,1 @@
+var e=require("../../$/a5"),r=require("../../../c");(0,e.p)({pageProperties:{page_sn:0,page_name:""},data:{},onLoad(){(0,r.gt)("helpSellAutoCheckPreview",this.$query)}});

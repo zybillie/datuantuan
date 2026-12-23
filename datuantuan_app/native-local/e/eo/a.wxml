@@ -1,0 +1,5 @@
+<v bind:tap="copyPasswordFinish" class="a33 {{$isAcgTheme?'gc':''}}" wx:if="{{shareParams.sharePwdScene!==SHARE_PWD_SCENE.PTK}}">
+    <v catch:tap="tI" class="a34" data-type="{{2}}"></v>
+    <v catch:tap="tI" class="alu" data-type="{{1}}"></v>
+    <v catch:tap="tJ" class="a35" style="{{hasHelpSellBtn?'margin-bottom:40rpx':''}}"></v>
+</v>

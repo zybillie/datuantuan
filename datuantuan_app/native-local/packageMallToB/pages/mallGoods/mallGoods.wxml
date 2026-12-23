@@ -1,0 +1,92 @@
+<r style="display: contents">
+    <el title="店铺商品"></el>
+    <v class="feq" style="padding-top: {{kttHeader.navBarHeight}}px;">
+        <v class="fer" style="top: {{kttHeader.navBarHeight}}px;">
+            <v class="search-title">
+                <eg bind:onSearch="handleSearch" exClsSearchClass="du4" inputClass="search-input" placeholder="搜索商品名称" placeholderStyle="color: #9C9C9C"></eg>
+            </v>
+            <v bindtap="Oh" class="fes">
+                <v class="fet" data-type="{{GOODS_STATUS.SOLDING}}">
+                    <v class="feu {{selectTab===GOODS_STATUS.SOLDING?'h7':''}}" data-type="{{GOODS_STATUS.SOLDING}}">销售中</v>
+                </v>
+                <v class="fet" data-type="{{GOODS_STATUS.SOLDOUT}}">
+                    <v class="feu {{selectTab===GOODS_STATUS.SOLDOUT?'h7':''}}" data-type="{{GOODS_STATUS.SOLDOUT}}">已下架</v>
+                </v>
+            </v>
+            <v bindtap="Oi" class="fev" wx:if="{{showMallHelpSellTab}}">
+                <v class="feu {{helpSellTabType===HELP_SELL_STATUS.ALL?'h7':''}}" data-type="{{HELP_SELL_STATUS.ALL}}">全部</v>
+                <v class="feu {{helpSellTabType===HELP_SELL_STATUS.PUBLISHED?'h7':''}}" data-type="{{HELP_SELL_STATUS.PUBLISHED}}">我发布的</v>
+                <v class="feu {{helpSellTabType===HELP_SELL_STATUS.HELP_SELL?'h7':''}}" data-type="{{HELP_SELL_STATUS.HELP_SELL}}">我帮卖的</v>
+            </v>
+        </v>
+        <v class="list-container" wx:if="{{isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].isInit:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].isInit}}">
+            <bw content="{{selectTab===GOODS_STATUS.SOLDING?'快去添加吧':''}}" hintText="{{selectTab===GOODS_STATUS.SOLDING?'':'还没有下架的商品'}}" title="{{selectTab===GOODS_STATUS.SOLDING?'还没有销售中的商品哦':''}}" type="goods" wx:if="{{(isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs.length===1:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs.length===1)&&!(isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs[0].list.length:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs[0].list.length)}}"></bw>
+            <block wx:else>
+                <mk activityNo="{{activityNo}}" allTabsList="{{isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs}}" bind:onChangeTab="handleChangeTab" bind:onTabBarListChange="handleTabBarListChange" data-index="{{tabsBarMap[selectTab]}}" kttHeader="{{kttHeader}}" selectTabKey="{{isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].selectTabKey:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].selectTabKey}}" soldType="{{isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].soldType:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].soldType}}" tabs="{{isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs}}"></mk>
+                <v class="{{showMallHelpSellTab?'fex':'abd'}}" style="padding-top: {{kttHeader.navBarHeightRpx+96}}rpx;margin-top:-{{kttHeader.navBarHeightRpx+96}}rpx">
+                    <scroll-view scrollX scrollY class="few {{isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].selectTabKey!==tabItem.tabKey:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].selectTabKey!==tabItem.tabKey?'ae2':''}}" scrollTop="{{tabItem.top}}" wx:if="{{isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].isInit:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].isInit}}" wx:for="{{isSearch?searchTabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs:tabBarList[helpSellTabType][ tabsBarMap[selectTab] ].tabs}}" wx:for-index="listIndex" wx:for-item="tabItem" wx:key="tabKey">
+                        <s bind:loadMore="loadData" data-index="{{tabsBarMap[selectTab]}}" data-list-index="{{listIndex}}" exClsNoMoreClass="bux" hasMore="{{tabItem.hasMore}}" loading="{{tabItem.loading}}" noMoreBgColor="#ffffff" noMoreText="没有更多了">
+                            <v bindtap="handleSelectedChange" class="abe" data-goods-id="{{item.goodsId}}" wx:for="{{tabItem.list}}" wx:key="goodsId">
+                                <m class="dyv" select="{{selectListMap[item.goodsId]}}"></m>
+                                <pw activityNo="{{activityNo}}" bind:callActionPanel="OK" bind:callSharePanel="handleShowSharePanel" bind:onGoodsDelete="handleDelete" bind:onGoodsEdit="handleGoodsEdit" bind:onSetTop="handleSetTop" bind:onShelfOff="Oq" bind:onShelfOn="Op" bind:onUnsetTop="handleUnsetTop" class="a0v" data-goods-index="{{index}}" data-index="{{tabsBarMap[selectTab]}}" data-list-index="{{listIndex}}" info="{{item}}" isLast="{{index===tabItem.list.length-1}}" isSolding="{{selectTab===GOODS_STATUS.SOLDING}}" tabs="{{tabLists.tabs}}" transportChargeByWeight="{{transportChargeByWeight}}"></pw>
+                            </v>
+                        </s>
+                        <t default="{{114}}"></t>
+                    </scroll-view>
+                </v>
+            </block>
+        </v>
+        <v class="footer-container">
+            <v class="ha" wx:if="{{!hasSelectGoods}}">
+                <v bindtap="handleImportGoods" class="btn-library bm1">从商品库导入</v>
+                <v bindtap="handleAddGoods" class="edn bm1">添加商品</v>
+            </v>
+            <v class="fey" wx:else>
+                <v bindtap="Os" class="fe1">
+                    <m class="fez" select="{{isSelectAll}}"></m> 全选 </v>
+                <v class="fe0">
+                    <v bindtap="Or" class="a76 fe2">取消</v>
+                    <v bindtap="Ou" class="fe3 fe2">批量管理</v>
+                </v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <d2 bind:cancel="Ot" bind:chooseChange="rK" disabledMap="{{disabledMap}}" options="{{operateList}}" show="{{showBatchPanel}}"></d2>
+    <d2 bind:cancel="OL" bind:chooseChange="handleItemActionConfirm" options="{{actionList}}" show="{{showItemActionPanel}}"></d2>
+    <p slow bind:close="OD" show="{{showBatchModifyCategary}}" showGrayBottomLine="{{false}}" title="批量分类">
+        <v class="fe4" slot="body">
+            <scroll-view scrollX scrollY class="fe5">
+                <v class="fe6">
+                    <v bindtap="OG" class="fe7 {{batchSelectTabName===item?'h7':''}}" data-value="{{item}}" wx:if="{{item.tabKey!==allTabKey}}" wx:for="{{batchTabs}}" wx:key="tabKey">{{item}}</v>
+                    <v bindtap="OE" class="fe7 fe8">添加分类</v>
+                </v>
+            </scroll-view>
+            <v bindtap="OI" class="fe9">
+                <v class="fe_">确定</v>
+            </v>
+            <t></t>
+        </v>
+    </p>
+    <c bind:close="OF" closeType="inner" wx:if="{{showAddCategary}}">
+        <v class="fe-">
+            <v class="t">添加分类</v>
+            <v class="dd">
+                <input bindblur="handleStandardBlur" bindinput="L" class="fe7" data-path="addCategaryName" placeholder="请输入分类名称" placeholderClass="c" value="{{addCategaryName}}"></input>
+            </v>
+            <v bindtap="OJ" class="uo">确定</v>
+        </v>
+    </c>
+    <i overHeader showClose bindclose="Oy" contentClass="fd1" title="批量设置商品帮卖" wx:if="{{showBatchModifyGoodHelpSell}}">
+        <v class="o">
+            <v class="fee">已选择{{selectedCnt}}件商品，请输入商品佣金比例，设置后商品将允许帮卖</v>
+            <v class="ckq">
+                <input bindinput="OA" id="batch-help-sell-input" placeholder="请输入" type="digit" value="{{batchHelpSellProportion}}"></input>% </v>
+            <v bindtap="Oz" class="b-">确定</v>
+        </v>
+    </i>
+    <eu bindclose="hideSharePanel" preLoad="{{false}}" shareParams="{{$shareInfoPosterMap.default}}" show="{{sharePanelShown&&$shareConfig.type==='default'}}" type="default"></eu>
+    <eu supportPreview useWxShareImageMenu bind:sharePosterbtnAction="sharePosterbtnAction" bindclose="hideSharePanel" preLoad="{{false}}" shareParams="{{shareParams}}" show="{{chooseShareVisible}}" type="mallMultiGoodShare"></eu>
+    <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+    <an id="_wxModal"></an>
+</r>

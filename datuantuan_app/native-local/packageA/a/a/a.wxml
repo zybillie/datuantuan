@@ -1,0 +1,36 @@
+<v class="byq">
+    <v class="bun">
+        <v class="byr">
+            <eg bind:onSearch="handleSearch" exClsSearchClass="{{showCategory?'byt':'bys'}}" placeholder="搜索团名称" placeholderStyle="color: #9C9C9C"></eg>
+            <v bind:tap="b3" class="byu" wx:if="{{showCategory}}">
+                <v class="byv">{{categoryName}}</v>
+                <v class="byw"></v>
+            </v>
+        </v>
+        <v class="tab-wrap">
+            <v catchtap="handleChangeTab" class="tab-item {{activeTab===item.type?'a0l':''}}" data-key="activeTab" data-type="{{item.type}}" wx:for="{{TAB_LIST}}" wx:key="type">{{item.name}}</v>
+        </v>
+        <v class="second-tab">
+            <v catchtap="handleChangeTab" class="byx {{secondActiveTab===item.type?'lz':''}}" data-key="secondActiveTab" data-type="{{item.type}}" wx:for="{{SECOND_TAB}}" wx:key="type">{{item.name}}</v>
+        </v>
+    </v>
+    <s bind:loadMore="loadMoreActivity" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{listData.length}}">
+        <gx isPageItem bind:handleSelectGoods="handleSelectGoods" isSelected="{{selectMap[item]}}" item="{{goodsMap[item]}}" wx:for="{{listData}}" wx:key="index"></gx>
+    </s>
+    <v class="s-">
+        <v class="jr">
+            <v catchtap="oH" class="left">
+                <v class="dj">已选<text>{{selectList.length}}</text>个团购</v>
+                <v class="im"></v>
+            </v>
+            <v catchtap="handleSubmit" class="btn">确认选择</v>
+        </v>
+        <t></t>
+    </v>
+    <t></t>
+</v>
+<v class="tt" wx:if="{{!listData.length&&!isLoading}}">
+    <bw hintText="暂无团购"></bw>
+</v>
+<gw noShowNum activityCategory="{{activityCategory}}" activityCategoryStatList="{{activityCategoryStatList}}" bind:close="b3" bind:handleSelectCate="vY" showGroupCatePanel="{{showGroupCatePanel}}"></gw>
+<gy bind:handleMove="handleMove" bind:handleSelectGoods="handleSelectGoods" bind:hidePanel="hidePanel" goodsMap="{{goodsMap}}" selectList="{{selectList}}" showPanel="{{showPanel}}"></gy>

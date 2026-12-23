@@ -1,0 +1,31 @@
+<p overHeader bind:close="cancel" disableScroll="{{disableScroll}}" show="{{show}}" showGrayBottomLine="{{showGrayBottomLine}}" slow="{{slow}}" title="{{title}}">
+    <v class="vm items-class" slot="body">
+        <v wx:if="{{haveBefore}}">
+            <slot name="before"></slot>
+            <v class="p5" wx:if="{{haveBeforeBorder}}"></v>
+        </v>
+        <scroll-view scrollY class="tc">
+            <v catch:tap="nh" class="item" data-disable="{{item.disable}}" data-idx="{{index}}" data-key="{{item.key}}" wx:for="{{list}}" wx:key="key">
+                <v class="item-wrap" style="{{item.height?'height: '+item.height+'rpx;':''}} justify-content: {{item.justifyContent||'center'}}; padding-left: {{item.paddingLeft||0}}rpx; color: {{item.color||'#000'}};{{disabledMap[item.key]?'color: #9c9c9c;':''}};font-size: {{fontSize}}rpx">
+                    <a externalStyle="width: {{item.preIcon.width}}rpx; margin-right: {{item.preIcon.marginRight}}rpx" mode="widthFix" src="{{item.preIcon.src}}" vClass="gp" wx:if="{{item.preIcon}}"></a>
+                    <v class="aku" wx:if="{{item.title===tipsKey||item.showRedPoint}}"></v>
+                    <text>{{item.title}}</text>
+                    <v class="akv" wx:if="{{item.dotTip}}">{{item.dotTip}}</v>
+                    <text class="vn" wx:if="{{tips[index]}}">({{tips[index]}})</text>
+                    <v class="h1" wx:if="{{item.subtitle}}">{{item.subtitle}}</v>
+                </v>
+                <v class="vr" wx:if="{{showSelectIcon&&value===item.key}}"></v>
+            </v>
+        </scroll-view>
+        <block wx:if="{{selectCloseImmediately}}">
+            <block wx:if="{{showCancel}}">
+                <v class="p5"></v>
+                <v bindtap="cancel" class="item-wrap" wx:if="{{showCancel}}">取消</v>
+            </block>
+        </block>
+        <v bindtap="confirm" class="akx" wx:else>
+            <v class="aky">确定</v>
+        </v>
+        <t bgColor="#fff" wx:if="{{showBottomArea}}"></t>
+    </v>
+</p>

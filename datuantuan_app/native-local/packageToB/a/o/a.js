@@ -1,0 +1,1 @@
+var e=require("../../c"),t=require("../../../c");(0,t.p)({p:{buyersListMap:[3,{}],key:String},d:{GROUP_STATUS:e.G},m:{handleLoadMore(){this.t("onLoadMore")},ahJ(e){var{index:i,item:o}=(0,t.g)(e);o.noticeCount>=o.maxNoticeCount||this.t("onCheckboxChange",{index:i,checked:o.checked})}}});

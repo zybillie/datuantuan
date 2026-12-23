@@ -1,0 +1,14 @@
+<i bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="确认">
+    <v class="yo">
+        <v class="t">{{selectTab===MENTION_RATE_TYPE.GOODS?'设置所有商品的自提点佣金':'设置所有自提点管理员佣金'}}</v>
+        <v class="gn">
+            <input bindblur="Gw" bindinput="inputChange" class="gq" cursorSpacing="250" placeholder="{{selectTab===MENTION_RATE_TYPE.GOODS?'请输入商品的佣金比例':'请输入给自提点管理员的佣金比例'}}" placeholderClass="aam" type="digit" value="{{rate}}"></input>
+            <text>%</text>
+        </v>
+        <v class="dl">
+            <v class="hre">1. 交易服务费由你进行支付;</v>
+            <v class="hre">2. 用户支付成功后，你和自提点管理员立即收到货款和对应的佣金;</v>
+            <v class="hre">3. 如果发生退款，将连同你的货款和自提点管理员收到的佣金一起退还给用户;</v>
+        </v>
+    </v>
+</i>

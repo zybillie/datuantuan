@@ -1,0 +1,10 @@
+<c useDefaultBg bind:close="handleClose" closeType="inner">
+    <v class="emi">
+        <v class="cj">确认发起迁移？</v>
+        <v class="h1">目标迁入账号：</v>
+        <a mode="aspectFill" src="{{targetProfile}}" vClass="emj"></a>
+        <v class="j">{{targetName}}</v>
+        <v class="dl">发起后将通知全部帮卖团长，仅能发起一次，各帮卖团长同意后则关系迁移成功</v>
+        <v bindtap="handleConfirm" class="lm">确认发起</v>
+    </v>
+</c>

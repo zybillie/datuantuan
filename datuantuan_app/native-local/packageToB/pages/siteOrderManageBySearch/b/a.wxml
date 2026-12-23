@@ -1,0 +1,18 @@
+<v class="btc">
+    <block wx:for="{{filterList}}" wx:for-item="filterType" wx:key="index">
+        <v bindtap="showSiteSelectPanel" class="tab-item" wx:if="{{filterType===FILTER_TYPE.SITE}}">
+            <v class="btd"> {{selectedSite.siteName}} </v>
+            <v class="bte {{siteSelectPanelVisible?'lz':''}}"></v>
+        </v>
+        <v bindtap="showTimePanel" class="tab-item" wx:if="{{filterType===FILTER_TYPE.TIME}}">
+            <v class="btd">
+                <text wx:if="{{timeLabel}}">{{timeLabel}}</text>
+                <v class="fwo" wx:elif="{{startDateStr||endDateStr}}">
+                    <v class="cnc">{{startDateStr}}-</v>
+                    <v class="bl_">{{endDateStr}}</v>
+                </v>
+            </v>
+            <v class="bte {{changeTimePanelVisible?'lz':''}}"></v>
+        </v>
+    </block>
+</v>

@@ -1,0 +1,21 @@
+<c bind:close="close" showClose="{{false}}">
+    <v class="de {{redPacketType===RED_PACKET_TYPE.subscribe?'dr':''}}">
+        <a catchtap="close" src="wx/a0bf" vClass="{{doubleEleActivitiesRedPacket?'df':'bq'}}"></a>
+        <v class="{{doubleEleActivitiesRedPacket?' dg ds':'dg'}} ">
+            <v class="t" wx:if="{{!doubleEleActivitiesRedPacket}}">恭喜获得</v>
+            <v class="dh">
+                <v class="dt">
+                    <text class="di">￥</text>
+                    <text class="dj">{{maxAmount}}</text>
+                </v>
+            </v>
+            <v class="dk" wx:if="{{redPacketType===RED_PACKET_TYPE.exclusive&&couponThresholdDesc}}">满{{couponThresholdDesc}}元可用</v>
+            <v class="dl {{redPacketType===RED_PACKET_TYPE.subscribe?'dn':''}}" wx:if="{{!doubleEleActivitiesRedPacket}}">
+                <text class="dm">{{userName}}</text>
+                <text>团购活动内下单立减</text>
+            </v>
+            <v class="do" wx:if="{{isHelpSell}}">订单满足一定金额可用</v>
+            <v catchtap="usePacket" class="btn"> 立即使用 </v>
+        </v>
+    </v>
+</c>

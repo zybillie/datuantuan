@@ -1,0 +1,9 @@
+<v class="aq9">
+    <v class="alu">
+        <a src="{{supplyInfo.supplyAvatar||organizer.avatar}}" vClass="h"></a>
+        <v class="amt">{{supplyInfo.supplyUserName||organizer.userName}}</v>
+    </v>
+    <v class="dd">{{supplyInfo.supplyUserNo?'暂未提供图文素材':'你暂未提供图文素材，素材可批量分享社群和朋友圈，也可同步帮卖团长'}}</v>
+    <v catch:tap="handleBtnClick" class="btn {{reminded?'ab':''}}">{{util.getTitle(supplyInfo.supplyUserNo,reminded)}}</v>
+</v>
+<v bind:tap="close" class="ap9" wx:if="{{showBottomArea}}"></v>

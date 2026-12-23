@@ -1,0 +1,39 @@
+<r style="display: contents">
+    <el usePlace title="{{title}}"></el>
+    <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}">
+        <v class="bzt" wx:for="{{list}}">
+            <v class="bzu">
+                <v class="ddt">
+                    <block wx:if="{{item.couponThreshold}}">满{{item.couponThresholdYuan}}元减{{item.couponAmountYuan}}元</block>
+                    <block wx:else>{{item.couponAmountYuan}}元无门槛</block>
+                    <v class="ddu {{item.status===0?'':'ej'}}">{{item.status===0?'进行中':'已结束'}}</v>
+                </v>
+                <v class="ddv">{{item.createdTimeStr}}</v>
+            </v>
+            <v class="bzj">
+                <v class="ah-">
+                    <v class="g5">{{item.totalNum}}</v>
+                    <v class="dl">红包总数</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">{{item.sendNum}}</v>
+                    <v class="dl">已领红包</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">{{item.usedNum}}</v>
+                    <v class="dl">已用红包</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">
+                        <text class="a8m">¥</text>{{item.orderAmountYuan}}</v>
+                    <v class="dl">促进下单</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">{{item.proportion}}</v>
+                    <v class="dl">产出比</v>
+                </v>
+            </v>
+        </v>
+    </s>
+    <t></t>
+</r>

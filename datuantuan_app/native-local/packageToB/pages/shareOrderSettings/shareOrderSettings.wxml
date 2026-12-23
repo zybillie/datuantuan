@@ -1,0 +1,65 @@
+<r style="display: contents">
+    <el usePlace title="{{TITLE[settingType]}}"></el>
+    <block wx:if="{{settingType===SETTING_TYPE.AWARDS}}">
+        <u_></u_>
+        <v class="gwz">
+            <v class="gw0">
+                <v class="b11">晒单奖励</v>
+                <v class="h1">奖励由您决定是否发放，请放心设置</v>
+            </v>
+            <v class="gw1">
+                <v bindtap="handleSwitchShareOrderPrizeConfig" class="gw2 b9j" data-type="{{SHARE_ORDER_PRIZE_TYPE.NO_PRIZE}}">
+                    <v class="gw3">
+                        <v class="gw5">
+                            <v class="gw6 {{shareOrderPrizeType===SHARE_ORDER_PRIZE_TYPE.NO_PRIZE?'lz':''}}"></v>
+                            <v class="gw7">暂不设置奖励</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="gw2">
+                    <v bindtap="handleSwitchShareOrderPrizeConfig" class="gw3 gw4" data-type="{{SHARE_ORDER_PRIZE_TYPE.HAS_PRIZE}}">
+                        <v class="gw5">
+                            <v class="gw6 {{shareOrderPrizeType===SHARE_ORDER_PRIZE_TYPE.HAS_PRIZE?'lz':''}}"></v>
+                            <v class="gw7">奖励无门槛优惠券</v>
+                        </v>
+                        <v class="gw8">
+                            <input bindconfirm="handleSubmitConfigs" bindinput="handleInputShareOrderPrize" class="gw9" placeholder="请输入" placeholderClass="xb" type="digit" value="{{shareOrderPrizeYuan}}"></input>
+                            <v class="gw_">元</v>
+                        </v>
+                    </v>
+                    <v bindtap="toggleValidTimeSettingPanel" class="gw-">
+                        <v class="gxa">奖励有效期</v>
+                        <v class="ddo">{{VALID_TIME_TYPE_DESC[validTimeType]}} <v class="c9o"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </block>
+    <v class="gwt" wx:if="{{settingType===SETTING_TYPE.LIMIT}}">
+        <v class="gwu">
+            <v class="gwv">评价文字</v>
+            <v class="gww">
+                <picker bindchange="handleChangeCommentsLimit" range="{{COMMENTS_LIMIT_OPTIONS}}" rangeKey="text" value="{{commentsLimitIndex}}">
+                    <v class="gwx">{{COMMENTS_LIMIT_OPTIONS[commentsLimitIndex].text}}</v>
+                </picker>
+                <v class="gwy"></v>
+            </v>
+        </v>
+        <v class="gwu">
+            <v class="gwv">评价图片</v>
+            <v class="gww">
+                <picker bindchange="handleChangePicLimit" range="{{PIC_LIMIT_OPTIONS}}" rangeKey="text" value="{{picLimitIndex}}">
+                    <v class="gwx">{{PIC_LIMIT_OPTIONS[picLimitIndex].text}}</v>
+                </picker>
+                <v class="gwy"></v>
+            </v>
+        </v>
+    </v>
+    <t deltaHeight="{{164}}"></t>
+    <v class="cy5">
+        <v bindtap="handleSubmitConfigs" class="lm">保存设置</v>
+        <t></t>
+    </v>
+    <va activeType="{{validTimeType}}" bindchange="handleValidTimeTypeChange" bindclose="toggleValidTimeSettingPanel" show="{{showValidTimeSettingPanel}}"></va>
+</r>

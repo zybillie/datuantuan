@@ -1,0 +1,44 @@
+<r style="display: contents">
+    <el customHomeHandle bind:showHeaderChange="headerChange" bindhome="handleHome" customHomeText="回到明星团" showHeader="{{false}}">
+        <v class="fo" style="width: {{menuLeftRpx||564}}rpx" wx:if="{{activityList.length&&!isFromNewcomerStrategy}}">
+            <a catchtap="handleShare" src="wx/7f40" vClass="fd" webp="{{false}}"></a>
+        </v>
+    </el>
+    <v class="e1x">
+        <v class="e1y" style="background-image: url('{{STAR_SHARE_INFO[rewardType].backImg}}')"></v>
+        <v class="tab-wrap" style="top: {{kttHeader.navBarHeight}}px" wx:if="{{!isFromNewcomerStrategy}}">
+            <v bindtap="changeTab" class="tab-item {{item.key===rewardType?'a0l':''}}" data-key="{{item.key}}" wx:for="{{tabList}}" wx:key="index">{{item.name}}</v>
+        </v>
+        <v class="e1z" id="feeds-list" wx:if="{{activityList.length||hasMore}}">
+            <s bind:loadMore="xX" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreText="">
+                <or bUserNo="{{bUserNo}}" bind:updateFeedsItemEvent="fO" canCreateModifyGroup="{{canCreateModifyGroup}}" index="{{index}}" item="{{item}}" tracking="{{tracking}}" wx:for="{{activityList}}" wx:key="index"></or>
+            </s>
+            <t deltaHeight="{{canAllOneCreateHelpSell?138:0}}"></t>
+            <v class="cph" wx:if="{{canAllOneCreateHelpSell}}">
+                <v bind:tap="xY" class="ac9">一键帮卖所有团</v>
+                <t></t>
+            </v>
+        </v>
+    </v>
+    <block wx:if="{{!loading&&!hasMore&&!activityList.length}}">
+        <v class="tt">
+            <bw type="shoppingCard">
+                <v class="bm2">恭喜您已帮卖所有的榜单团购！</v>
+                <v class="e10">请明天再来查看新的团购吧~</v>
+            </bw>
+        </v>
+        <t deltaHeight="24"></t>
+    </block>
+    <eu newVersion bind:close="u" shareParams="{{shareParams}}" show="{{$shareConfig.show}}"></eu>
+    <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+    <c bind:close="xZ" closeType="inner" wx:if="{{showCreateResultModal}}">
+        <v class="cpm">
+            <v class="cpn">一键帮卖结果</v>
+            <v class="cpo">
+                <block wx:if="{{notHelpSellCount}}">
+                    <text>{{notHelpSellCount}}</text>个团购无法一键帮卖，</block>
+                <text>{{totalHelpSellCount}}</text>个团购已成功帮卖 </v>
+            <v bindtap="xZ" class="ac9 cpi">知道了</v>
+        </v>
+    </c>
+</r>

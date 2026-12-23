@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({p:{bizToastData:[3,{},function(t){var{currBonus:r=0,rewardAuth:s=!1}=t;this.s({currBonus:r,rewardAuth:s})}]},d:{rewardAuth:!1,currBonus:0},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{handleClose(){this.t("close")},tM(){this.handleClose(),(0,t.O)({url:t.L.summerRankActivity})}}});

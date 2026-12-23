@@ -1,0 +1,115 @@
+<v class="auf {{transparent?'aup':''}} {{shoppingCartVisible?'ej':''}} {{isB?'auq':''}} auh">
+    <v class="aug"></v>
+    <v class="aui">
+        <v bind:tap="goActivityOwnerHome" class="auj" wx:if="{{showCaptainEntry}}">
+            <g externalClass="auk" src="https://promotion.pddpic.com/promo/ktt/wx/d82d.png.slim.png"></g>
+            <v class="aut">主页</v>
+        </v>
+        <v bind:tap="goToMyOrderListOfActivity" class="auj {{isLocalLivingActivity?'aur':''}}" wx:if="{{showOrderEntry}}">
+            <g externalClass="auk" src="https://promotion.pddpic.com/promo/ktt/wx/1d48.png.slim.png"></g>
+            <v class="aut">订单</v>
+        </v>
+        <v class="avz" wx:if="{{showShopCartEntry}}">
+            <v bind:tap="toggleShoppingCart" class="auj shop-cart-external-class auw">
+                <g externalClass="auk" src="https://promotion.pddpic.com/promo/ktt/wx/7b44.png.slim.png"></g>
+                <v class="aut">购物车</v>
+                <v class="__count-tag count-tag-external-calss {{totalCount?'':'auu'}} {{totalCount>99?'auv':''}}">{{totalCount>99?'99+':totalCount}}</v>
+            </v>
+        </v>
+        <v bind:tap="handleAcgSchedule" class="auj" wx:if="{{isAcgActivity&&!isB}}">
+            <g externalClass="auk" src="https://promotion.pddpic.com/promo/ktt/wx/e1a5.png.slim.png"></g>
+            <v class="aut">排表</v>
+        </v>
+        <block wx:if="{{status===ActivityStatus.DOING}}">
+            <v bindtap="handleSubmit" class="aux {{hasDoubleElevenActivity?'avw':''}} {{isAcgActivity?'avx':''}}" style="{{recMoreisDisableBtn?'opacity:0.55':''}}" wx:if="{{isActivityC}}">
+                <v class="avy" wx:if="{{hasDoubleElevenActivity}}"></v>
+                <v class="auz" wx:if="{{participateCount>=6&&avatarPool&&avatarPool.length>0&&!recMoreisDisableBtn&&!tools.isOverMaxLength(couponPrice?payPrice:currentPrice,couponPrice)}}">
+                    <dm avatarPool="{{avatarPool}}" collectionActivityNo="{{collectionActivityNo}}" maxLoopNums="6" showAnimation="{{showAnimation}}"></dm>
+                </v>
+                <v class="aum {{participateCount<6?'au0':''}}">
+                    <v class="au9" wx:if="{{totalCount}}">
+                        <v class="au-" wx:if="{{minPrice&&needsCheckMinPrice&&currentPrice<minPrice}}">
+                            <dn price="{{currentPrice}}"></dn>
+                        </v>
+                        <block wx:else>
+                            <v class="au_" wx:if="{{couponPrice}}">券后</v>
+                            <v class="au-">
+                                <dn price="{{couponPrice?payPrice:currentPrice}}"></dn>
+                            </v>
+                            <v class="ava" wx:if="{{couponPrice}}">共优惠¥{{couponPrice}}</v>
+                        </block>
+                    </v>
+                    <v class="au9" wx:elif="{{beforePayPrice}}">
+                        <v class="au_">券后</v>
+                        <v class="au-">
+                            <dn price="{{beforePayPrice/100}}"></dn>
+                        </v>
+                    </v>
+                    <v class="au1">
+                        <v class="aun {{totalCount||beforePayPrice?'j5':''}} ">
+                            <e useNew bind:onImpr="se">
+                                <block wx:if="{{isAcgActivity}}">跟团下单</block>
+                                <block wx:elif="{{couponPrice&&totalCount}}">立即抢购</block>
+                                <text class="{{submitButtonText==='选商品跟团'&&( hotSaleCnt||tools.isLess24Hr(endTime,serverTime) )?'auo':''}}" wx:else>{{submitButtonText}}</text>
+                            </e>
+                        </v>
+                        <block wx:if="{{!isAcgActivity}}">
+                            <v class="au4" wx:if="{{hotSaleCnt}}"> 今日热卖{{tools.getFmtSaleStr(hotSaleCnt)}}件 </v>
+                            <v class="au3 au6" wx:elif="{{tools.isLess24Hr(endTime,serverTime)}}"> 还剩 <q bind:activityStop="handleActivityEnd" endTime="{{endTime}}" secAccuracy="1" timeWrapStyle="au7"></q>
+                            </v>
+                            <block wx:elif="{{participateCount>=3}}">
+                                <v class="au3" wx:if="{{totalCount}}">
+                                    <text class="ka">{{tools.getFmtSaleStr(participateCount)}}</text>人跟团 </v>
+                                <v class="au4" wx:elif="{{beforePayPrice}}"> {{tools.getFmtSaleStr(participateCount)}}人跟团 </v>
+                            </block>
+                        </block>
+                    </v>
+                    <v class="au2" wx:if="{{!totalCount&&participateCount>=3&&!recMoreisDisableBtn&&!beforePayPrice}}"> {{tools.getFmtSaleStr(participateCount)}}人已跟团 </v>
+                </v>
+            </v>
+            <v bindtap="handleSubmit" class="avb {{hasDoubleElevenActivity?'avw':''}} {{isAcgActivity?'avx':''}}" wx:else>
+                <v class="avy" wx:if="{{hasDoubleElevenActivity}}"></v>
+                <v class="avc" wx:elif="{{orderTagAtmosphereInfo}}">{{orderTagAtmosphereInfo}}</v>
+                <v class="avj" wx:if="{{ableRecMoreActivity}}">
+                    <e useNew log="8579443">查看更多好团</e>
+                </v>
+                <block wx:else>
+                    <v class="avd {{couponPrice?'ave':''}}" wx:if="{{showTotalAmount}}">
+                        <block wx:if="{{minPrice&&needsCheckMinPrice&&currentPrice<minPrice}}">
+                            <v class="b5"> ¥{{currentPrice}} </v>
+                            <v class="avh">起购价¥{{minPrice}}</v>
+                        </block>
+                        <block wx:else>
+                            <v class="avf" wx:if="{{couponPrice}}">券后</v>
+                            <v class="b5"> ¥{{couponPrice?payPrice:currentPrice}} </v>
+                            <v class="avg" wx:if="{{couponPrice}}">({{hasDoubleElevenActivity?'立减':'已优惠'}}¥{{couponPrice}})</v>
+                        </block>
+                    </v>
+                    <v class="avj">
+                        <e useNew bind:onImpr="se">
+                            <block wx:if="{{isAcgActivity}}">跟团下单</block>
+                            <block wx:elif="{{hasDoubleElevenActivity||couponPrice}}">立即抢购</block>
+                            <block wx:else>{{submitButtonText}}</block>
+                        </e>
+                    </v>
+                </block>
+            </v>
+        </block>
+        <v bind:tap="{{lessThan3Minutes?'':'subscribeActivityStart'}}" class="avb" wx:else>
+            <v class="avk">
+                <v class="avl">距开始</v>
+                <q notStart bind:activityStart="handleActivityStart" endTime="{{endTime}}" startTime="{{startTime}}" stressStyle="_n" timeWrapStyle="avm"></q>
+            </v>
+            <v class="avn {{lessThan3Minutes?'avp':''}}">
+                <v class="avo" wx:if="{{lessThan3Minutes}}">未开始</v>
+                <v class="avq {{isSubscribed?'avr':''}}" wx:else>
+                    <v class="avt {{isSubscribed?'has-remind-info':''}}">
+                        <v class="avv" wx:if="{{!isSubscribed}}"></v>
+                        <v class="avu">{{isSubscribed?'已提醒':'提醒我'}}</v>
+                    </v>
+                    <text class="avs" wx:if="{{isB}}">{{subscribedNum}}人已订阅</text>
+                </v>
+            </v>
+        </v>
+    </v>
+</v>

@@ -1,0 +1,79 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bind:back="handleBack" title="{{createOrModify?groupId?groupId===-1?'未分组':'编辑分组':'新建分组':'分组管理'}}"></el>
+    <v class="byq" wx:if="{{!createOrModify}}">
+        <v class="euv" wx:if="{{allGroupList.length}}">
+            <v class="euw">
+                <v class="t">帮卖团长分组</v>
+                <v data-create bindtap="openSelectPanel" class="bld">新建分组</v>
+            </v>
+            <v bindtap="goGroupDetail" class="p6" data-index="{{index}}" wx:for="{{allGroupList}}" wx:key="index">
+                <v class="aiz">{{item.groupName}}</v>
+                <v class="a34">
+                    <v class="c3v">{{item.total}}名成员</v>
+                    <v class="eux"></v>
+                </v>
+            </v>
+        </v>
+        <v class="euy" wx:else>
+            <v class="k1"></v>
+            <v class="bm2">尚未将帮卖团长分组管理</v>
+            <v data-create bindtap="openSelectPanel" class="bld">新建分组</v>
+        </v>
+        <t></t>
+    </v>
+    <block wx:else>
+        <v class="duo">
+            <v class="dl">分组名称</v>
+            <input bindinput="changeGroupName" class="cx1" disabled="{{groupId===-1}}" maxlength="20" placeholder="请输入分组名称，最多20字" placeholderClass="euz" value="{{groupName}}"></input>
+        </v>
+        <v class="c3y">
+            <v class="eu0">
+                <v class="l4">分组成员({{total+newAddList.length-deleteCount}})</v>
+                <v bindtap="openSelectPanel" class="eu1" wx:if="{{groupId!==-1}}">添加成员</v>
+            </v>
+            <block wx:if="{{groupId!==-1}}">
+                <s bind:loadMore="loadGroupMembers" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}">
+                    <v class="eu2" wx:if="{{!statusMap[item.userNo]||statusMap[item.userNo]!==STATUS.DEL}}" wx:for="{{groupMembersList}}" wx:key="index">
+                        <on item="{{item}}"></on>
+                        <v bindtap="deleteGrouped" class="b34" data-index="{{index}}">删除</v>
+                    </v>
+                </s>
+                <block wx:if="{{!hasMore}}">
+                    <v class="eu2" wx:for="{{newAddList}}" wx:key="index">
+                        <on item="{{item}}"></on>
+                        <v bindtap="deleteNewAdd" class="b34" data-index="{{index}}">删除</v>
+                    </v>
+                </block>
+            </block>
+            <ol bind:onChange="handleSelectChange" curSelectMap="{{curSelectMap}}" id="selectUnGroupHelpSellList" statusMap="{{statusMap}}" wx:else></ol>
+        </v>
+        <v class="tt" wx:if="{{!(total+newAddList.length-deleteCount)}}">
+            <bw hintText="暂无成员"></bw>
+        </v>
+        <t deltaHeight="138"></t>
+        <v class="cy5">
+            <v class="jr">
+                <v bindtap="handleSetMemberGroup" class="btn hk eu3" wx:if="{{groupId===-1}}">设置分组(已选{{curSelectSize}})</v>
+                <block wx:else>
+                    <v bindtap="openDeleteModal" class="dph" wx:if="{{groupId}}">删除</v>
+                    <v bindtap="submit" class="btn hk {{groupId?'':'eu3'}}">保存</v>
+                </block>
+            </v>
+            <t></t>
+        </v>
+    </block>
+    <ok bind:cancel="closeModal" bind:confirm="delete" cancelText="再想想" content="删除后不可恢复，请谨慎操作" title="确定删除这个分组吗" wx:if="{{showDeleteModal}}"></ok>
+    <ok bind:cancel="closeModal" bind:confirm="back" content="退出后，将无法保存编辑内容" title="确定要退出吗？" wx:if="{{showBackModal}}"></ok>
+    <om bind:close="closeModal" bind:submit="selectSeller" id="select-panel" show="{{showSelectPanel}}" statusMap="{{statusMap}}"></om>
+    <p slow bind:close="setDataBooleanChange" data-path="showGroupListPanel" show="{{showGroupListPanel}}" title="请选择分组">
+        <v class="eu4" slot="body">
+            <scroll-view scrollY class="arz">
+                <v bind:tap="handleChangeTargetGroupId" class="group-item" data-id="{{item.groupId}}" wx:if="{{item.groupName!=='未分组'}}" wx:for="{{allGroupList}}">
+                    <m select="{{targetGroupId===item.groupId}}"></m>
+                    <v class="aiz">{{item.groupName}}</v>
+                </v>
+            </scroll-view>
+            <hw bindconfirm="handleChooseGroup" okText="确定" type="confirm"></hw>
+        </v>
+    </p>
+</r>

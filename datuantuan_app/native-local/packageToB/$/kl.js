@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.a=void 0,exports.a={url:"/api/ktt_order/customer/after_sales/detail_v2",$c:!0,$s:!0};

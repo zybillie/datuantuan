@@ -1,0 +1,3 @@
+<v id="check-main">
+    <slot></slot>
+</v>

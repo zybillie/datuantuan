@@ -1,0 +1,208 @@
+<r style="display: contents">
+    <el usePlace title="{{isBrand?'企业介绍':pageTitle}}"></el>
+    <v>
+        <v class="w_" style="top: {{kttHeader.navBarHeightRpx}}rpx;" wx:if="{{tabList.length>1}}">
+            <v bind:tap="handleTabSelect" class="tab-item" data-value="{{item}}" wx:for="{{tabList}}" wx:key="index">
+                <v class="a97 {{item===currentTab?'lz':''}}">{{TAB_MAP[item].label}}</v>
+            </v>
+        </v>
+        <v class="g13" wx:if="{{currentTab===TAB.HELPSELL}}">
+            <v class="dy">
+                <v class="b9i">
+                    <a src="{{captainData.avatar}}" vClass="bsk"></a>
+                    <v class="b9j">
+                        <v class="b9k"> {{captainData.userName}} </v>
+                        <v class="b9l" wx:if="{{captainData.mainCategory.length}}">主营：<v class="b9m" wx:for="{{captainData.mainCategory}}" wx:key="cateName">{{item.cateName}}</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="b9n b9r" wx:if="{{supplyRepuInfo.subType&&supplyRepuInfo.marked}}">
+                    <v class="bww">
+                        <a mode="heightFix" src="{{MARK_OTHER_INFO[supplyRepuInfo.subType].icon}}" vClass="a3s"></a>
+                        <swiper autoplay circular vertical class="a8z" duration="300" easingFunction="easeInOutCubic" interval="3000">
+                            <swiper-item>
+                                <v class="b9t">已超越同期<text>{{MARK_OTHER_INFO[supplyRepuInfo.subType].rate}}</text>的团长</v>
+                            </swiper-item>
+                            <swiper-item>
+                                <v class="b9t">
+                                    <a src="wx/016a" vClass="q3"></a>已开启订单保护期 </v>
+                            </swiper-item>
+                        </swiper>
+                    </v>
+                    <v catchtap="{{isHelpSell?'':'handleToHelpSell'}}" class="b9o">
+                        <v class="a81" data-user-no="{{captainData.userNo}}">
+                            <v class="b9p">
+                                <v class="b9q">72小时发货率:</v>
+                                <v class="gq">
+                                    <text>{{supplyRepuInfo.shpRto}}</text>%</v>
+                            </v>
+                            <v class="b9p">
+                                <v class="b9q">好评率:</v>
+                                <v class="gq">
+                                    <text>{{supplyRepuInfo.posEvalRto}}</text>%</v>
+                            </v>
+                            <v class="b9p">
+                                <v class="b9q">售后率排名:</v>
+                                <v class="gq">前<text>{{supplyRepuInfo.weightedCrtAfsRto}}</text>%</v>
+                            </v>
+                        </v>
+                        <v class="hky" wx:if="{{!isHelpSell}}"></v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="aiy a3z" wx:if="{{currentTab===TAB.HELPSELL&&(baseList.length||coreList.length||serviceList.length)}}">
+            <v class="esu">优势数据</v>
+            <v class="p3">
+                <block wx:if="{{baseList.length}}">
+                    <v class="t">基础数据</v>
+                    <v class="b9a">
+                        <v class="b9b" wx:for="{{baseList}}" wx:key="id">
+                            <v class="b9c">{{item.title}}</v>
+                            <v>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
+                        </v>
+                    </v>
+                </block>
+                <block wx:if="{{coreList.length}}">
+                    <v class="t">核心数据</v>
+                    <v class="b9a">
+                        <v class="b9b" wx:for="{{coreList}}" wx:key="id">
+                            <v class="b9c">{{item.title}}</v>
+                            <v>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
+                        </v>
+                    </v>
+                </block>
+                <block wx:if="{{serviceList.length}}">
+                    <v class="t">服务数据</v>
+                    <v class="b9a">
+                        <v class="b9b" wx:for="{{serviceList}}" wx:key="id">
+                            <v class="b9c">{{item.title}}</v>
+                            <v>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
+                        </v>
+                    </v>
+                </block>
+            </v>
+        </v>
+        <v bindtap="handleQrClick" class="aiy g1_" wx:if="{{currentTab===TAB.HELPSELL&&showXcQR}}">
+            <v class="t">相册素材</v>
+            <v class="buj g2c">
+                <v class="qr-left-part">
+                    <v class="g1-">微信扫描二维码关注我，轻松看货传图</v>
+                    <v class="g1-">关注后可在“快团团”App中查看</v>
+                </v>
+                <v class="g2a">
+                    <a src="wx/8717" vClass="g2b"></a> 点击查看 </v>
+            </v>
+        </v>
+        <v class="aiy e0o {{currentTab===TAB.SELF?'g2d':''}}" style="{{currentTab===TAB.SELF?FULL_HEIGHT:''}}">
+            <v wx:if="{{isBrand}}">
+                <v class="f8f">
+                    <v class="g11">
+                        <v class="oj">
+                            <v class="om"> {{captainData.userName}}<text wx:if="{{item.remark}}">({{item.remark}})</text>
+                            </v>
+                            <a src="wx/297a" vClass="adj"></a>
+                        </v>
+                        <v class="c0j" wx:if="{{captainData.position}}">
+                            <v class="c0k"></v>
+                            <v class="d4">{{captainData.position}}</v>
+                        </v>
+                    </v>
+                    <v class="g12" wx:if="{{!isSelf}}">
+                        <bp bind:onSubscribeChange="handleSubscribeChange" isFollow="{{captainData.subscribed}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0" userNo="{{userNo}}">
+                            <v class="oc {{captainData.subscribed&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'co2':'ee'}}">
+                                <v class="co1" wx:if="{{!( captainData.subscribed&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></v>
+                                <text>{{captainData.subscribed&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}}</text>
+                            </v>
+                        </bp>
+                    </v>
+                </v>
+                <v class="g10"></v>
+            </v>
+            <v class="c0z" wx:elif="{{currentTab===TAB.SELF}}">
+                <v class="bhv">
+                    <a src="{{captainData.avatar}}" vClass="h"></a>
+                    <v class="amt">{{captainData.userName}}</v>
+                </v>
+                <v class="g12" wx:if="{{!isSelf}}">
+                    <bp bind:onSubscribeChange="handleSubscribeChange" isFollow="{{captainData.subscribed}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0" userNo="{{userNo}}">
+                        <v class="oc j5 {{captainData.subscribed&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'co2':'ee'}}">
+                            <v class="co1" wx:if="{{!( captainData.subscribed&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></v>
+                            <text>{{captainData.subscribed&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}}</text>
+                        </v>
+                    </bp>
+                </v>
+            </v>
+            <v class="g2e" wx:else> 团长简介 </v>
+            <v class="c10">
+                <block wx:for="{{currentTab===TAB.SELF?selfTextImg:textImg}}">
+                    <v class="g2f" wx:if="{{item.type===IntroMediaType.DESCRIBE}}">
+                        <text class="b7">{{item.contentList[0]}}</text>
+                    </v>
+                    <v class="g2f" wx:elif="{{item.type===IntroMediaType.POSTER}}">
+                        <a bindtap="handlePreviewPoster" data-src="{{item.contentList[0]}}" mode="widthFix" resizeMaxWidth="{{972}}" src="{{item.contentList[0]}}" vClass="g2h"></a>
+                    </v>
+                    <v class="g2f g2g" wx:elif="{{item.type===IntroMediaType.THUMBNAIL}}">
+                        <a bindtap="handlePreviewImage" data-index="{{index}}" data-src="{{imgItem}}" mode="aspectFill" resizeWidth="{{306}}" src="{{imgItem}}" vClass="g2i g2j" wx:for="{{item.contentList}}" wx:for-index="imgIndex" wx:for-item="imgItem" wx:key="*this"></a>
+                        <v class="g2j" wx:if="{{(item.contentList.length+1)%3===0}}"></v>
+                    </v>
+                    <v class="g2f iw" wx:if="{{item.type===IntroMediaType.VIDEO}}">
+                        <k bind:onPlayEnded="playEnded" bind:onPlayVideo="playVideo" cover="{{item.cover}}" data-idx="{{index}}" playing="{{currentPlayingIdx===index}}" url="{{item.contentList[0]}}"></k>
+                    </v>
+                    <v class="g2f" wx:if="{{item.type===IntroMediaType.LABEL}}">
+                        <v class="f9" wx:for="{{item.contentList}}" wx:key="*this">{{item}}</v>
+                    </v>
+                </block>
+            </v>
+        </v>
+        <v class="g2k" wx:if="{{tabList.length>1}}"></v>
+        <t deltaHeight="138"></t>
+    </v>
+    <v class="ha">
+        <v class="edm" wx:if="{{tabList.length>1}}">团长介绍仅团员可见，帮卖介绍仅团长可见</v>
+        <v class="pg" wx:if="{{isPreviewModify}}">
+            <v bindtap="handleToEdit" class="btn u6">返回修改</v>
+            <v bindtap="handleSubmit" class="btn lm">发布</v>
+        </v>
+        <v class="pg" wx:elif="{{isSelf}}">
+            <v bindtap="handleToEdit" class="btn u6">编辑</v>
+            <button class="btn lm" data-sn="{{trackingData.bSelfShareEle}}" data-type="{{captainIntroScene}}" openType="share" wx:if="{{currentTab===TAB.SELF}}">
+                <e bind:onImpr="handleImpr" data-sn="{{trackingData.bSelfShareEle}}"> 分享 </e>
+            </button>
+            <v bindtap="handleShare" class="btn lm" wx:else>分享</v>
+        </v>
+        <e bind:onImpr="handleImpr" data-sn="{{trackingData.lookActSelfEle}}" data-sn2="{{trackingData.cSelfShareEle}}" wx:elif="{{currentTab===TAB.SELF}}">
+            <v class="pg">
+                <v bindtap="handleViewGroup" class="btn u6" data-tracking="{{trackingData.lookActSelfEle}}">看看TA的团购</v>
+                <button class="btn lm" data-sn="{{trackingData.cSelfShareEle}}" data-type="{{captainIntroScene}}" openType="share"> 分享给好友 </button>
+            </v>
+        </e>
+        <v class="pg" wx:elif="{{showApplyHelpSell||isApplying}}">
+            <v bindtap="handleViewGroup" class="btn u6" data-tracking="{{trackingData.lookActEle}}">查看团购</v>
+            <v bindtap="e9" class="btn lm" data-tracking="{{trackingData.applyBtnEle}}" wx:if="{{showApplyHelpSell}}">申请成为帮卖团长</v>
+            <v class="btn lm b" wx:else>申请中</v>
+        </v>
+        <v class="pg" wx:elif="{{isHelpSell}}">
+            <block wx:if="{{canRec&&!hideRecommendBtn}}">
+                <v bindtap="handleViewGroup" class="btn u6">去帮卖</v>
+                <v bindtap="showRecommendHelpSellDialog" class="btn lm" data-path="recommendHelpSellDialogVisible">推荐团长赚佣金</v>
+            </block>
+            <v bindtap="handleViewGroup" class="btn lm" wx:else>去帮卖</v>
+        </v>
+        <v class="pg" wx:else>
+            <v bindtap="handleViewGroup" class="btn lm" data-tracking="{{trackingData.lookActEle}}">查看团购</v>
+        </v>
+        <t></t>
+    </v>
+    <ea isFromApplyHelpSell bind:close="bC" bind:submit="handleApplyHelpSellSubmit" organizer="{{captainData}}" wx:if="{{auditHelpSell}}"></ea>
+    <en bind:close="setDataBooleanChange" bind:openRecommendHelpSellSharePanel="handleShareRecommend" data-path="recommendHelpSellDialogVisible" owner="{{captainData}}" recommendCommissionRate="{{recCommRate}}" show="{{recommendHelpSellDialogVisible}}" wx:if="{{recommendHelpSellDialogVisible}}"></en>
+    <eu newVersion bind:close="hideSharePanel" shareParams="{{shareParams}}" show="{{showSharePanel}}" type="{{shareParams.shareScene}}"></eu>
+    <eb bind:close="handleShowPublicPraise" publicPraiseInfo="{{supplyRepuInfo}}" wx:if="{{showPublicPraise}}"></eb>
+    <c bind:close="close" showClose="{{false}}" wx:if="{{showXcDialog}}">
+        <a mode="widthFix" src="{{xcInfo.qrCode}}" vClass="ak0"></a>
+        <v bindtap="saveImg" class="akz"> 保存图片 </v>
+    </c>
+</r>

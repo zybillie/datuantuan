@@ -1,0 +1,1 @@
+var e=require("../../../../c");require("../../../../n/bh/a");var t=require("../../../c");(0,e.p)({b:[t.aQ],p:{show:[2,!1],statusMap:[3,{}]},m:{close(){this.t("close")},submit(){var{curSelectMap:t,curSelectSize:c}=this.data;c<=0?(0,e.h)({title:"请选择帮卖团长",icon:"none"}):(this.s({curSelectMap:{},curSelectSize:0}),this.t("submit",{curSelectMap:t}))}}});

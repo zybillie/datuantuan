@@ -1,0 +1,17 @@
+.btn{align-items:center;background:#07c160;border-radius:12rpx;color:#fff;display:flex;font-size:34rpx;height:90rpx;justify-content:center;line-height:34rpx;margin-top:40rpx;width:580rpx}
+.btn.akz{width:500rpx}
+.ak0{background:#fff;border-radius:16rpx;flex-direction:column;padding:40rpx 0;width:580rpx}
+.ak0,.ak0 .t{align-items:center;display:flex}
+.ak0 .t{color:#151516;font-size:34rpx;font-weight:700;line-height:46rpx}
+.ak0 .t image{height:40rpx;margin-right:4rpx;width:40rpx}
+.ak0 .t text{color:#ff6722}
+.ak0 .ak1{color:#58595b;font-size:30rpx;line-height:42rpx;margin-top:18rpx}
+.ak0 .ak2{height:604rpx;margin-top:32rpx;width:502rpx}
+.ak3,.ak3 .t{text-align:center}
+.ak3 .t{color:#fff;font-size:32rpx;font-weight:700;line-height:32rpx}
+.ak3 .e_{display:block;margin-top:32rpx;width:580rpx}
+.ak3 .wz{color:#fff;flex-wrap:nowrap;font-size:30rpx;justify-content:center;line-height:30rpx;margin-top:36rpx}
+.ak3 .wz,.ak3 .wz .ak4{align-items:center;display:flex}
+.ak3 .wz .ak4{margin-left:8rpx}
+.ak3 .wz .yw{color:#07c160}
+.ak3 .wz .d{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/020d.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:cover;height:30rpx;width:30rpx}

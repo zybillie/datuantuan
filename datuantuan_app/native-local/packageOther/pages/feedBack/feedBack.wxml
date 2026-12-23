@@ -1,0 +1,117 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bindback="handleBack" title="{{pageText.pageTitle||'反馈与建议'}}"></el>
+    <v bind:touchend="$onPageViewTouchEnd" class="cb8">
+        <block wx:if="{{activeType.title}}">
+            <v class="fl8" wx:if="{{submitSuccess}}">
+                <v class="fl9"></v>
+                <v class="apm"></v>
+                <v class="cvo">提交成功!</v>
+                <v class="cvp">感谢您的建议，我们将持续为您改进</v>
+                <v bindtap="handleComplete" class="lm">完成</v>
+                <e useNew bind:onImpr="handleListEntryImpr">
+                    <v bindtap="forwardFeedBackList" class="fl-"> 查看反馈记录 <v class="ev"></v>
+                    </v>
+                </e>
+                <v class="fl_"></v>
+            </v>
+            <block wx:else>
+                <v class="flu" wx:if="{{allowOrderSelect}}">
+                    <v class="b4s">
+                        <v class="baf">
+                            <block wx:if="{{!selectOrderInfo.parentOrderSn}}">选择</block> 你要{{pageText.typeKeyWord}}的订单 </v>
+                        <v bindtap="openOrderSelectPanel" class="flv" wx:if="{{selectOrderInfo.parentOrderSn}}">
+                            <v class="dzj"></v> 更换订单 </v>
+                    </v>
+                    <qm externalClass="a6h" orderInfo="{{selectOrderInfo}}" wx:if="{{selectOrderInfo.parentOrderSn}}"></qm>
+                    <v class="flw" wx:else>
+                        <v bindtap="openOrderSelectPanel" class="flx">去选订单</v>
+                    </v>
+                </v>
+                <v bindtap="switchComplaintReasonPanel" class="des" wx:if="{{activeType.code===FEED_BACK_CODE_MAP.SERVICE_COMPLAINT}}">
+                    <v class="b9f">投诉原因</v>
+                    <v class="ep8">
+                        <v wx:if="{{activeTimeText}}">{{activeTimeText}}</v>
+                        <v class="v4" wx:else>{{selectedComplaintReason||'请选择'}}</v>
+                    </v>
+                    <v class="ep9 d"></v>
+                </v>
+                <v class="bs7">
+                    <v class="t">{{pageText.descTitle}}</v>
+                    <v class="flz">{{feedBackDesc.length}}/{{MAX_DESC_LEN}}</v>
+                </v>
+                <v class="dd">
+                    <v class="fl0" wx:if="{{subTypes&&subTypes.length}}">
+                        <v bindtap="handleSubTypeChange" class="fl1 {{activeSubType.code===item.code?'lz':''}}" data-type-info="{{item}}" wx:for="{{subTypes}}" wx:key="index"> {{item.subType}} </v>
+                    </v>
+                    <v class="aq6">
+                        <textarea autoHeight disableDefaultPadding bindblur="handleDescChange" bindinput="handleDescChange" class="aq7" cursorSpacing="{{80}}" maxlength="{{MAX_DESC_LEN}}" placeholder="{{pageText.descPlaceholder}}" placeholderClass="b4a" value="{{feedBackDesc}}"></textarea>
+                    </v>
+                    <ee addTitle="相关截图" bind:addImage="addThumbnail" bind:deleteGallery="deleteThumbnail" bind:onGalleryUrlChange="handleGalleryUrlChange" galleryUrl="{{imageUrls}}" grap="{{24}}" imgClass="doe" itemClass="img-item-class" itemBorderRadius="{{8}}" itemHeight="{{212}}" itemWidth="{{212}}"></ee>
+                </v>
+                <v class="bs7">
+                    <v class="t"> 联系方式 <text class="fly">(选填，便于我们与您联系)</text>
+                    </v>
+                </v>
+                <v class="fl2">
+                    <v class="fl3">
+                        <v class="fl4">联系人</v>
+                        <v class="fl5">
+                            <f3 customInput focus bindinput="handleContactChange" cursorSpacing="{{12}}" data-key="contact" inputValue="{{contact}}" inputareaClass="fl6" maxlength="{{20}}" placeholder="请输入我们称呼您的方式" placeholderStyle="color:#9c9c9c"></f3>
+                        </v>
+                    </v>
+                    <v class="fl3">
+                        <v class="fl4">联系电话</v>
+                        <v class="fl5">
+                            <f3 customInput focus bindinput="handleContactChange" cursorSpacing="{{12}}" data-key="mobile" inputValue="{{mobile}}" inputareaClass="fl6" maxlength="{{30}}" placeholder="请输入您的联系电话" placeholderStyle="color:#9c9c9c"></f3>
+                        </v>
+                    </v>
+                </v>
+                <e useNew bind:onImpr="handleListEntryImpr" wx:if="{{false}}">
+                    <v bindtap="forwardFeedBackList" class="fl7"> 查看反馈记录 <v class="ev"></v>
+                    </v>
+                </e>
+                <v class="zu">
+                    <t></t>
+                </v>
+                <v class="fe">
+                    <e useNew log="{{tracking.SUBMIT_BTN}}">
+                        <v bindtap="submit" class="lf">提交</v>
+                    </e>
+                    <t></t>
+                </v>
+            </block>
+        </block>
+        <block wx:else>
+            <v class="fma">选择反馈的问题类型</v>
+            <v class="fmb">
+                <v bindtap="handleTypeChange" class="fl1" data-type-info="{{item}}" wx:for="{{feedBackTypes}}" wx:key="index">
+                    <v class="dl5">
+                        <v class="mb">{{item.title}}</v>
+                        <v class="fmc">{{item.desc}}</v>
+                    </v>
+                    <v class="ev"></v>
+                </v>
+            </v>
+            <v class="fmd">
+                <v bindtap="forwardFeedBackList" class="a2y">反馈记录</v>
+                <v bindtap="forwardOfficialCustomer" class="a2y">官方客服</v>
+            </v>
+            <t></t>
+        </block>
+        <ql activityNo="{{activityNo}}" bindclose="closeOrderSelectPanel" bindconfirm="onSelectOrderChange" preSelectedOrderSn="{{selectOrderInfo.parentOrderSn}}" show="{{showOrderSelectPanel}}" typeKeyWord="{{pageText.typeKeyWord}}"></ql>
+        <an id="_wxModal"></an>
+    </v>
+    <p slow bind:close="switchComplaintReasonPanel" show="{{showComplaintReasonPanel}}" title="选择投诉原因" wx:if="{{activeType.code===FEED_BACK_CODE_MAP.SERVICE_COMPLAINT}}">
+        <v class="fme" slot="body">
+            <scroll-view scrollY style="height: 70vh;">
+                <block wx:for="{{reasonVOList}}">
+                    <v class="t"> {{item.category}} </v>
+                    <v class="item-wrap">
+                        <v bind:tap="handleSelectComplaintReason" class="item" data-item="{{subItem}}" wx:for="{{item.reasonList}}" wx:for-item="subItem"> {{subItem.reason}} </v>
+                    </v>
+                </block>
+            </scroll-view>
+            <t></t>
+        </v>
+    </p>
+</r>

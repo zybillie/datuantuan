@@ -1,0 +1,32 @@
+<c bind:close="closeDialog" showClose="{{false}}" styles="top: 20%;  transform: translate(-50%, 0);" wx:if="{{lwStatus!==2}}">
+    <v class="luckywheelcontainer">
+        <v bind:tap="closeDialog" class="ax"></v>
+        <v class="ay">
+            <v class="az">{{lwStatus==1&&times==0?'去下单获得抽奖机会':lwShowStatus[lwStatus]}}</v>
+        </v>
+        <v bind:tap="kY" class="a1" wx:if="{{selfMock||!simulation}}">{{selfMock?'奖品预览':'我的奖品'}}</v>
+        <v class="a3">
+            <v class="a7">
+                <v class="a5" style="transform: rotate({{wheelTransformDegree}}deg)"></v>
+                <v bind:tap="kU" class="a8"></v>
+                <v class="a9 {{freeze?'a_':''}}" style="transform: rotate({{wheelDeg}}deg)">
+                    <v class="a-">
+                        <v class="{{wheelCount==4?'bb':'ba'}}" wx:for="{{prizeListOrigin}}" wx:key="index">
+                            <v class="bc" style="transform: rotate({{360/prizeListOrigin.length*index}}deg)">
+                                <g externalClass="be" src="{{imgUtil.getCDNImgURL(item.background)}}"></g>
+                                <v class="{{wheelCount==4?'bf':'bg'}}" style="color: {{item.icon.color}}" wx:if="{{item.icon.text}}"> {{item.icon.text}} </v>
+                                <g externalClass="{{wheelCount==4?'bh':'bi'}}" src="{{imgUtil.getCDNImgURL(item.icon)}}" wx:else></g>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <v class="a4"></v>
+            </v>
+            <v bind:tap="kU" class="a6">
+                <v class="bj">拥有{{times}}次</v>
+                <slot name="bottom"></slot>
+            </v>
+        </v>
+        <v bindtap="kU" class="a2" wx:if="{{simulation}}"></v>
+    </v>
+</c>

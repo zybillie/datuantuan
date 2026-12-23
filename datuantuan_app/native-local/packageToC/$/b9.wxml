@@ -1,0 +1,12 @@
+<v class="uc" wx:if="{{orderUserCnt>2&&showOldFollow}}">
+    <v class="ud">
+        <v class="ue {{index==0?'uh':''}}" wx:for="{{orderUserAvatarList}}" wx:key="index">
+            <a src="{{item.avatar}}" vClass="uf ug"></a>
+        </v>
+        <v class="ui">
+            <v class="uj"> 已有 </v>
+            <v class="uk"> {{orderUserCnt}} </v>
+            <v class="uj"> 个社群好友购买 </v>
+        </v>
+    </v>
+</v>

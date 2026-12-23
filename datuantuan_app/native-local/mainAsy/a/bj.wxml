@@ -1,0 +1,9 @@
+<c bind:close="close" showClose="{{false}}" wx:if="{{showNoticeModal}}">
+    <v class="a5p">
+        <v class="abi">该品牌有新增商品，是否自动添加至团购内？</v>
+        <v class="a6z">
+            <v bind:tap="close" class="btn u6">否</v>
+            <v bind:tap="confirm" class="btn lm">是</v>
+        </v>
+    </v>
+</c>

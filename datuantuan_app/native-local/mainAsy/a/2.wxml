@@ -1,0 +1,29 @@
+<c useDefaultBg bind:close="handleClose" showClose="{{false}}">
+    <v class="a4c">
+        <v bind:tap="handleClose" class="g0"></v>
+        <block wx:if="{{canShare&&userList.length===1}}">
+            <v class="a5h">
+                <a src="{{userList[0].avatar}}" vClass="h"></a>{{userList[0].userName}}看过你的团购 </v>
+            <v class="a5i"> 他在{{userList[0].timeSpan}}查看<text class="dj">{{userList[0].visitCnt}}</text>次，快通知他抢购 </v>
+        </block>
+        <block wx:else>
+            <v class="t">
+                <text class="dj">{{visitUserCnt}}</text>个团员看过你的团购 </v>
+            <v class="abi">他们很感兴趣，{{canShare?'快通知他们抢购吧':'快去看看吧'}}</v>
+            <v class="a5j">
+                <block wx:if="{{maxScrollCnt}}">
+                    <v class="a5k apx"></v>
+                    <v class="a5k s-"></v>
+                </block>
+                <v bind:transitionend="scroll" class="a5l {{isRepeat&&needCicle?'a5m':''}}" style="transform: translateY(-{{scrollHeight}}px);">
+                    <v class="a5n"></v>
+                    <v class="a5o" wx:for="{{userList}}">
+                        <a src="{{item.avatar}}" vClass="h"></a>
+                        <v class="amt">{{item.visitLog}}<text class="dj">{{item.visitCnt}}</text>次</v>
+                    </v>
+                </v>
+            </v>
+        </block>
+        <button bind:tap="handleClick" class="btn" openType="{{canShare?'share':''}}">{{canShare?'分享团购':'立即查看'}}</button>
+    </v>
+</c>

@@ -1,0 +1,7 @@
+.a4c{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/8fa7.png.slim.png");background-size:contain;height:644rpx;position:relative;width:586rpx}
+.a4c.a4d{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/6e2a.png.slim.png")}
+.g0{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/0de2.png.slim.png");background-repeat:no-repeat;background-size:contain;height:48rpx;right:0;top:-80rpx;width:48rpx}
+.btn,.g0{position:absolute}
+.btn{bottom:32rpx;height:100rpx;left:32rpx;right:32rpx}
+.a4e{align-items:baseline;color:#ee5f45;display:flex;font-size:40rpx;font-weight:700;justify-content:center;position:absolute;top:262rpx;width:100%}
+.a4e .ka{font-size:84rpx}

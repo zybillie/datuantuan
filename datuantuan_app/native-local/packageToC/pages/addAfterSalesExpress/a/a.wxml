@@ -1,0 +1,8 @@
+<c bind:close="close" closeType="inner">
+    <v class="v2">
+        <v class="cj">匹配到以下快递，请选择</v>
+        <scroll-view scrollY class="list-container">
+            <v bindtap="confirm" class="gh6" data-item="{{item}}" wx:for="{{companyList}}" wx:key="index">{{item.company}}</v>
+        </scroll-view>
+    </v>
+</c>

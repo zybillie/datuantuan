@@ -1,0 +1,67 @@
+<r style="display: contents">
+    <el usePlace title="复制已有团"></el>
+    <v class="search-view-container" style="top: {{kttHeader.navBarHeight}}px" wx:if="{{showSearch}}">
+        <eg bind:onSearch="handleSearch" inputClass="search-input" placeholder="搜索团购标题" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+    </v>
+    <v class="m2" wx:if="{{filterScene===FILTER_SCENE.supply||filterScene===FILTER_SCENE.onlyMaterial}}">仅复制图文素材，不影响该团已有商品/设置</v>
+    <v wx:if="{{releaseList.length}}">
+        <s bind:loadMore="loadRelease" hasMore="{{hasMore}}" isLoading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
+            <v class="tr {{item.activityStatus===ActivityStatus.STOPPED||item.activityStatus===ActivityStatus.DELETE?'dw5':''}}" wx:for="{{releaseList}}" wx:key="collectionActivityNo">
+                <v class="t">
+                    <v class="dw6 dw7" wx:if="{{item.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">抽奖</v>
+                    <v class="dw6" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.TEST}}">测评</v>
+                    <v class="dw6" wx:elif="{{item.isSignUpGroup}}">报名</v>
+                    <v class="dw6" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">卡券</v>
+                    <v class="dw6" wx:elif="{{item.subActivityType===subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC}}">小区</v>
+                    <v class="dw6" wx:elif="{{item.isPreSell}}">预售</v>
+                    <v class="cln">{{item.activityTitle}}</v>
+                </v>
+                <v class="dw8">
+                    <v class="ep">
+                        <text class="azy">￥</text>
+                        <text class="ka">{{item.fmtPrice}}</text>
+                    </v>
+                    <text class="c7y">{{item.timeSpan}}</text>
+                </v>
+                <v class="dw9">
+                    <a lazyLoad mode="aspectFill" src="{{imageItem.picUrl}}" vClass="dw_" wx:for="{{item.imageUrls||[]}}" wx:for-item="imageItem" wx:key="*this"></a>
+                </v>
+                <v class="dw-">
+                    <text wx:if="{{item.activityStatus===ActivityStatus.DOING}}">正在跟团中</text>
+                    <text class="cm8" wx:elif="{{item.activityStatus===ActivityStatus.NOT_STARTED}}">未开始</text>
+                    <text class="dxa" wx:elif="{{item.activityStatus===ActivityStatus.PREVIEW}}">未发布</text>
+                    <text wx:elif="{{item.activityStatus===ActivityStatus.STOPPED}}">已结束</text>
+                    <text wx:else>已删除</text>
+                </v>
+                <v bind:tap="copyHistoryOrder" class="btn" data-activity-info="{{item}}"> 复制开团 </v>
+            </v>
+        </s>
+    </v>
+    <v class="tt" wx:if="{{!releaseList.length&&isFinishLoad}}">
+        <bw hintText="{{searchValue?'暂无搜索结果':'暂时还没有发布的团购'}}" type="search"></bw>
+    </v>
+    <c bind:close="handleCloseCopyTypeDialog" closeType="inner" wx:if="{{showCopyTypeDialog}}">
+        <v class="dxb">
+            <v class="dxc">复制团购确认</v>
+            <v class="dxd">选择复制的团购类型为【{{SUB_TYPE_TEXT[selectSubType]}}】，当前新建团为【{{SUB_TYPE_TEXT[curSubType]}}】，请选择复制方式</v>
+            <v class="dxe">
+                <v bindtap="handleSelectCopyType" class="dxf" data-copy="select">
+                    <v class="dxg">
+                        <v class="c_a">复制为{{SUB_TYPE_TEXT[selectSubType]}}</v>
+                        <v class="dxh">跳转复制为{{SUB_TYPE_TEXT[selectSubType]}}</v>
+                    </v>
+                    <m select="{{selectedCopyType==='select'}}"></m>
+                </v>
+                <v bindtap="handleSelectCopyType" class="dxf" data-copy="cur">
+                    <v class="dxg">
+                        <v class="c_a">复制为{{SUB_TYPE_TEXT[curSubType]}}</v>
+                        <v class="dxh">复制团购内容，并切换为{{SUB_TYPE_TEXT[curSubType]}}</v>
+                    </v>
+                    <m select="{{selectedCopyType==='cur'}}"></m>
+                </v>
+            </v>
+            <v bindtap="handleConfirmCopyType" class="dxi">确认</v>
+        </v>
+    </c>
+    <an id="_wxModal"></an>
+</r>

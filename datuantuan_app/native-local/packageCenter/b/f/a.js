@@ -1,0 +1,1 @@
+var t=require("../../../c"),p=require("../../c");(0,t.p)({p:{step:[1,1]},d:{},attached(){this.onImpr()},m:{onImpr(){var t,{step:e}=this.data;1===e?t=p.t.imprStep1:2===e?t=p.t.imprStep2:3===e&&(t=p.t.imprStep3),t&&this.$impr({page_el_sn:t})}}});

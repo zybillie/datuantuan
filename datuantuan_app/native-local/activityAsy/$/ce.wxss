@@ -1,0 +1,1 @@
+.q{opacity:0;position:relative;transition:opacity .4s}.q.h4{opacity:1}.vh{overflow:hidden;position:relative;transform:translateY(100%)}.vh.h4{animation:scrollUp 3s}@keyframes scrollUp{0%{transform:translateY(100%)}20%{transform:translateY(0)}80%{transform:translateY(0)}100%{transform:translateY(-100%)}}

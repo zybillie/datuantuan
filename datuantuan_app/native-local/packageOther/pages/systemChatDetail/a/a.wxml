@@ -1,0 +1,65 @@
+<p bind:close="lW" show="{{show}}">
+    <v class="l3" slot="body">
+        <v class="fo">
+            <v class="l4">变更明细</v>
+            <v class="mc">{{modifyRecordObject.operateTimeStr}}</v>
+            <v bind:tap="lW" class="l5">
+                <v class="g0"></v>
+            </v>
+        </v>
+        <scroll-view scrollY class="l6">
+            <v class="l7" wx:if="{{modifyRecordObject.addGoodsDiffList.length}}">
+                <v class="l8">
+                    <v class="ly"></v>
+                    <v class="mb">新增商品</v>
+                </v>
+                <v class="md">
+                    <v class="hxs" style="margin-top: 8rpx" wx:for="{{modifyRecordObject.addGoodsDiffList}}" wx:key="index">{{item.goodsName}}</v>
+                    <v class="hxq" wx:if="{{modifyRecordObject.hadMoreAddGoodsRecord}}">...</v>
+                </v>
+            </v>
+            <v class="l7" wx:if="{{modifyRecordObject.addSkuDiffList.length}}">
+                <v class="l8">
+                    <v class="ly"></v>
+                    <v class="mb">新增商品规格</v>
+                </v>
+                <v class="md">
+                    <v wx:for="{{modifyRecordObject.addSkuDiffList}}" wx:key="index">
+                        <v class="hxr">{{item.goodsName}}</v>
+                        <v class="hxs" style="margin-top: 8rpx" wx:for="{{item.skuDiffList}}" wx:for-item="skuitem" wx:key="index">{{skuitem.skuChangeStr}}</v>
+                        <v class="hxq" wx:if="{{item.hasMoreSkuRecord}}">...</v>
+                    </v>
+                </v>
+            </v>
+            <v class="l7" wx:if="{{modifyRecordObject.modifyPriceDiffList.length}}">
+                <v class="l8">
+                    <v class="ly"></v>
+                    <v class="mb">商品供货价变更</v>
+                </v>
+                <v class="md" wx:for="{{modifyRecordObject.modifyPriceDiffList}}" wx:key="index">
+                    <v class="hxr">{{item.goodsName}}</v>
+                    <v class="mj dha">
+                        <v class="mn mk">
+                            <v class="hxt">规格</v>
+                            <v class="mo"></v>
+                            <v class="hxu">变更前</v>
+                            <v class="mo"></v>
+                            <v class="hxu">变更后</v>
+                        </v>
+                        <v class="mk " wx:for="{{item.skuDiffList}}" wx:for-item="skuDiffItem">
+                            <v class="hxt">{{skuDiffItem.specNameListStr||'未设置'}}</v>
+                            <v class="mo"></v>
+                            <v class="hxu">{{skuDiffItem.oldPriceStr}}</v>
+                            <v class="mo"></v>
+                            <v class="hxu yw">{{skuDiffItem.newPriceStr}}</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <t></t>
+        </scroll-view>
+        <v class="hxv">
+            <v bind:tap="Qi" class="d-m"> 修改团 </v>
+        </v>
+    </v>
+</p>

@@ -1,0 +1,42 @@
+<r style="display: contents">
+    <v>
+        <v class="ea3">
+            <el usePlace title="团首单优惠"></el>
+            <mz></mz>
+            <v class="fo">
+                <v>
+                    <v class="t">团首单优惠</v>
+                    <v class="dl">仅限新团员进入该团购时支持领取</v>
+                </v>
+                <v bindtap="resetCoupon" class="ea4" wx:if="{{couponList.length===0&&noStartCouponList.length===0}}">创建</v>
+            </v>
+            <v class="kk">
+                <v class="d_g">
+                    <v class="ah-">
+                        <v class="ka">{{couponReceivedNum}}</v>
+                        <v class="ea5">领取人数</v>
+                    </v>
+                    <v class="ah-">
+                        <v class="ka">{{couponUsedNum}}</v>
+                        <v class="ea5">使用人数</v>
+                    </v>
+                </v>
+                <v class="a7y" wx:if="{{noStartCouponList.length>0}}">
+                    <ed bind:handleClick="handleDeleteDiscount" bind:onEdit="handleEdit" list="{{noStartCouponList}}"></ed>
+                </v>
+                <v class="a7y" wx:if="{{couponList.length>0}}">
+                    <ed bind:handleClick="handleEndDiscount" bind:onEdit="handleEdit" list="{{couponList}}"></ed>
+                </v>
+                <v class="ea8" wx:if="{{hadEndCouponList.length&&!isPackUp}}">
+                    <ed list="{{hadEndCouponList}}"></ed>
+                </v>
+            </v>
+            <block wx:if="{{hadEndCouponList.length>0}}">
+                <v bindtap="toggleShowHadEndList" class="ea6" wx:if="{{isPackUp}}">有{{hadEndCouponList.length}}个已结束优惠，点击查看</v>
+                <v bindtap="toggleShowHadEndList" class="ea7" wx:else>点击收起</v>
+            </block>
+        </v>
+        <t></t>
+    </v>
+    <an id="_wxModal"></an>
+</r>

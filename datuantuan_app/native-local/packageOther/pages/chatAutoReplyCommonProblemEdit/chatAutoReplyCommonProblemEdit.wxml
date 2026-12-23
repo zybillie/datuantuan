@@ -1,0 +1,19 @@
+<r style="display: contents">
+    <el usePlace title="{{faqId?'修改常见问题':'添加常见问题'}}"></el>
+    <v class="fje">
+        <v class="t">问题</v>
+        <input bindinput="PK" class="y4" placeholder="{{question.length?'':'请输入问题（10字以内）'}}" value="{{question}}"></input>
+        <v class="fl"></v>
+        <v class="t">回复</v>
+        <textarea autoHeight bindinput="PJ" class="aq7" maxlength="210" placeholder="请输入自动回复内容" value="{{answer}}"></textarea>
+        <v class="y5">{{answer.length}}/200</v>
+    </v>
+    <v class="hk">
+        <v class="jr">
+            <v bind:tap="handleCancel" class="u6">{{showDelete?'移除':'取消'}}</v>
+            <v bind:tap="handleSubmit" class="x4">保存</v>
+        </v>
+        <t default="{{16}}" style="width: 100%"></t>
+    </v>
+    <t default="{{0}}"></t>
+</r>

@@ -1,0 +1,14 @@
+<r style="display: contents">
+    <el usePlace title="会员卡"></el>
+    <v class="acj" wx:if="{{vipInfoList.length||hasMore}}">
+        <s bind:loadMore="Bl" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="transform" noMoreText="" rootMargin="{{400}}">
+            <v class="cvs" wx:for="{{vipInfoList}}" wx:key="index">
+                <ja ownerAvatar="{{item.ownerAvatar}}" ownerNickname="{{item.ownerNickname}}" ownerUserNo="{{item.ownerUserNo}}" vipBaseInfo="{{item.vipBaseInfo}}"></ja>
+            </v>
+        </s>
+    </v>
+    <v class="tt" wx:else>
+        <bw hintText="暂无会员卡" type="goods"></bw>
+    </v>
+    <t deltaHeight="24"></t>
+</r>

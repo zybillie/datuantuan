@@ -1,0 +1,44 @@
+<r style="display: contents">
+    <v class="ah5"></v>
+    <el usePlace title="我要申诉"></el>
+    <v class="fky">
+        <v class="fo">
+            <v class="t">申请材料</v>
+            <v bindtap="showHeaderHint" class="fkz">
+                <v class="eul"></v>
+                <v class="cm7">最多可上传9个材料</v>
+            </v>
+        </v>
+        <v class="amw" wx:if="{{canEdit||imageList.length}}">
+            <ee noGrayBg useDefaultUpload addTitle="上传材料" bind:onGalleryUrlChange="P2" canEdit="{{canEdit}}" countOneLine="{{4}}" galleryUrl="{{imageList}}" grap="{{24}}" imgClass="att" isRect="{{false}}" itemHeight="{{152}}" itemWidth="{{152}}"></ee>
+        </v>
+    </v>
+    <v class="fk0">
+        <v class="t">申诉说明</v>
+        <textarea bindinput="P4" bindlinechange="HB" class="aq7 {{canEdit?'':'fk1'}}" disabled="{{!canEdit}}" maxlength="{{200}}" placeholder="{{canEdit?'请输入申诉说明':''}}" placeholderClass="v4" style="line-height: {{textareaLayout.lineHeight}}rpx;height: {{textareaHeight}}rpx" value="{{comment}}">
+            <v class="b59" wx:if="{{canEdit}}">{{comment.length}}/200</v>
+        </textarea>
+    </v>
+    <t></t>
+    <v class="ha" wx:if="{{canEdit}}">
+        <v class="ak4">
+            <v bindtap="submit" class="btn"> 提交 </v>
+        </v>
+        <t></t>
+    </v>
+    <i customWXContentSlot overDialog wxModal id="submit-confirm">
+        <v class="fk2">
+            <v wx:if="{{lastChance}}">
+                <v class="b0j">是否确认提交</v>
+                <v> 本次为<text class="a4t">最后一次</text>申诉，请核对好相关信息再进行提交 </v>
+            </v>
+            <v wx:else>是否确认提交，提交后不可修改</v>
+        </v>
+    </i>
+    <c bind:close="P3" closeType="inner" wx:if="{{showHeaderHint}}">
+        <v class="ak3">
+            <v class="t">申诉材料说明</v>
+            <v class="dd"> {{hintText}} </v>
+        </v>
+    </c>
+</r>

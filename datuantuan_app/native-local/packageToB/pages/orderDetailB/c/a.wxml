@@ -1,0 +1,16 @@
+<p slow bind:close="close" show="{{show}}" title="采购记录">
+    <scroll-view scrollY class="br4" slot="body">
+        <v class="h4e">
+            <v class="mn">
+                <v class="h4g ex2">操作人</v>
+                <v class="h4g h4f">操作信息</v>
+                <v class="h4g dl_">操作时间</v>
+            </v>
+            <v class="djt" wx:for="{{recordList}}" wx:key="index">
+                <v class="ex2">{{item.nickname}}</v>
+                <v class="h4g h4f">{{item.operateDesc}}</v>
+                <v class="h4g dl_">{{item.operateAt}}</v>
+            </v>
+        </v>
+    </scroll-view>
+</p>

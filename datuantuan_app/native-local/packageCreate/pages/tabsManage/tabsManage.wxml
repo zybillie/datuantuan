@@ -1,0 +1,65 @@
+<r style="display: contents">
+    <el usePlace title="分类管理"></el>
+    <v class="edr">
+        <v class="bun {{opStatus!==OP_STATUS.INIT&&opStatus!==OP_STATUS.BATCH?'c48':''}}" style="top: {{navBarHeight}}px">
+            <block wx:if="{{opStatus===OP_STATUS.INIT}}">
+                <v class="t">商品分类</v>
+                <v bindtap="handleBatchClass" class="by1">批量分类</v>
+                <v bindtap="handleSortOrder" class="by1">调整顺序</v>
+            </block>
+            <block wx:elif="{{opStatus===OP_STATUS.BATCH}}">
+                <v class="t">批量分类</v>
+                <v bindtap="handleQuitBatch" class="by1" wx:if="{{showQuitBtn}}">退出操作</v>
+            </block>
+            <block wx:else>
+                <v class="t">调整顺序 <v class="c49">长按拖拽可移动顺序</v>
+                </v>
+                <v bindtap="handleSubmitSort" class="by1">完成</v>
+            </block>
+        </v>
+        <movable-area bindtouchend="handleTouchEnd" class="tab-container" style="height: {{sortTabs.length*itemHeight}}px;" wx:if="{{opStatus===OP_STATUS.SORT}}">
+            <movable-view bindchange="handleChange" class="tab-item eds {{targetId===item.tabId&&dragging?'p0':''}}" damping="{{40}}" direction="vertical" disabled="{{!dragging}}" style="height: {{itemHeight}}px;" y="{{item.y}}" wx:for="{{sortTabs}}" wx:key="tabId">
+                <v class="ahj">
+                    <v class="a0o">{{item.tabName}}</v>({{item.doingSize}}) </v>
+                <v bindtouchstart="handleDragStart" class="dlh" data-id="{{item.tabId}}" data-index="{{index}}" wx:if="{{!item.disable}}">
+                    <v class="cpe"></v>
+                </v>
+            </movable-view>
+        </movable-area>
+        <block wx:else>
+            <v class="tab-wrap" wx:for="{{tabs}}" wx:for-item="tabKey" wx:key="index">
+                <v class="tab-item">
+                    <v bindtap="handleChangeExpand" class="ahj" data-tab-key="{{tabKey}}">
+                        <v class="a0o">{{tabsMap[tabKey].tabName}}</v>({{tabsMap[tabKey].doingSize}}) </v>
+                    <block wx:if="{{opStatus===OP_STATUS.INIT&&!tabsMap[tabKey].disable}}">
+                        <v bindtap="handleShowModifyModal" class="bhw" data-tab-key="{{tabKey}}">修改</v>
+                        <v class="h9"></v>
+                    </block>
+                    <v bindtap="handleChangeExpand" class="c0b" data-tab-key="{{tabKey}}">
+                        <v class="bn- {{tabsMap[tabKey].isExpand?'':'edt'}}"></v>
+                    </v>
+                </v>
+                <v class="a61" wx:if="{{tabsMap[tabKey].isExpand}}">
+                    <v bindtap="handleSelectGoods" class="adc" data-unique="{{unique}}" wx:for="{{tabsMap[tabKey].doingList}}" wx:for-item="unique" wx:key="index">
+                        <m class="bix" select="{{selectedMap[unique]}}" wx:if="{{opStatus===OP_STATUS.BATCH}}"></m>
+                        <v class="abe {{opStatus===OP_STATUS.BATCH?'edu':''}}">
+                            <j externalClass="fj" src="{{goodsMap[unique].goodsCover}}"></j>
+                            <v class="adg">
+                                <v class="d0">{{goodsMap[unique].goodsName}}</v>
+                                <v class="ep">¥{{goodsMap[unique].fmtPrice}}</v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </block>
+        <hw bindconfirm="handleConfirm" okText="更换分类为" wx:if="{{opStatus===OP_STATUS.BATCH}}"></hw>
+        <t wx:else></t>
+    </v>
+    <ld showChangeCategory bind:close="handleChangeCategoryModal" bind:submit="changeCategory" bind:update="queryCategory" categoryList="{{categoryList}}" wx:if="{{showChangeCategory}}"></ld>
+    <la bind:close="handleCloseModifyModal" bind:edit="handleModifyName" categoryId="{{modifyTabKey}}" categoryName="{{tabsMap[modifyTabKey].tabName}}" wx:if="{{showAddCategory}}"></la>
+    <i overDialog wxModal id="promotionChangeModal">
+        <v>所选商品包含活动商品（秒杀/拼团/助力/阶梯价），更换普通商品分类后活动<text>自动失效</text>
+        </v>
+    </i>
+</r>

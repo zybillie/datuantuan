@@ -1,0 +1,53 @@
+<r style="display: contents">
+    <el usePlace title="商品编辑"></el>
+    <v class="d6z">
+        <v class="deb" wx:if="{{rectificationMeasure}}">
+            <rich-text class="lk" nodes="{{rectificationMeasure}}"></rich-text>
+        </v>
+        <v class="xe doc">
+            <v class="doh">
+                <v class="boe"> 商品名称 <text class="dok">*</text>
+                </v>
+                <v class="dol">
+                    <text>{{goodsInfo.goodsName.length||0}}</text>/120 (建议商品名称不超过28个字)</v>
+            </v>
+            <textarea autoHeight disableDefaultPadding bindblur="handleStandardBlur" bindinput="L" class="d62 cut" data-maxlength="{{120}}" data-maxmessage="名称不能超过120个字符" data-path="goodsInfo.goodsName" maxlength="-1" placeholder="请输入商品名称（商品标题组成：商品描述+规格）" placeholderClass="c" value="{{goodsInfo.goodsName}}"></textarea>
+        </v>
+        <li bind:handleCheck="gw" bind:select="changeShowSelectCategoryPanel" canPassQualification="{{canPassQualification}}" checkType="{{qualificationCheckType}}" missingQualificationAuditing="{{missingQualificationAuditing}}" qualificationMsg="{{qualificationMsg}}" showCategoryName="{{goodsInfo.showCategoryName}}"></li>
+        <lg bind:changeGoodsPropSelect="gt" categoryInfo="{{goodsInfo.categoryInfo}}" disabled="{{goodsInfo.isDroneRegulatedGoods}}" goodsPropDataMp="{{goodsPropDataMp}}" goodsPropTemplateList="{{goodsPropTemplateList}}" id="goods-property-list"></lg>
+        <v bindtap="handleEditItemClick" class="xe doc">
+            <v class="dog">
+                <v class="doh">
+                    <v class="boe">商品图片<text class="dok">*</text>
+                    </v>
+                    <v class="dol">
+                        <text>{{goodsInfo.galleryUrl.length}}</text>/9 (长按拖拽可调整顺序)</v>
+                </v>
+            </v>
+            <v class="dof">
+                <ee useDefaultUpload bind:onGalleryUrlChange="handleGalleryUrlChange" countOneLine="{{5}}" galleryUrl="{{goodsInfo.galleryUrl}}" grap="{{24}}" imgClass="doe" itemClass="dod" itemBorderRadius="{{6}}" itemHeight="{{118}}" itemWidth="{{118}}" length="{{9}}" markInfo="{{goodsInfo.imageMark}}"></ee>
+            </v>
+        </v>
+        <v bindtap="handleEditItemClick" class="xe doc">
+            <v class="doh">
+                <v class="boe">商品视频</v>
+                <v class="dol">
+                    <text>{{goodsInfo.videoList.length}}</text>/1</v>
+            </v>
+            <v class="d61">
+                <hv addHeight="{{118}}" addWidth="{{118}}" bind:add="appendVideoByUnique" bind:onDelete="handleDeleteVideo" isPlaying="{{isPlaying}}" itemContent="{{goodsInfo.videoList[0]}}" videoType="{{2}}"></hv>
+            </v>
+        </v>
+        <v bindtap="handleEditItemClick" class="xe doc">
+            <v class="doh">
+                <v class="boe">商品描述</v>
+                <v class="dol">
+                    <text>{{goodsInfo.goodsDesc.length||0}}</text>/{{PRODUCT_DES}}</v>
+            </v>
+            <textarea autoHeight disableDefaultPadding bindblur="handleStandardBlur" bindinput="L" class="d62 cut" data-maxlength="{{PRODUCT_DES}}" data-path="goodsInfo.goodsDesc" maxlength="-1" placeholder="请输入商品具体描述" placeholderClass="c" value="{{goodsInfo.goodsDesc}}"></textarea>
+        </v>
+    </v>
+    <hw bind:confirm="handleConfirm" okText="确认修改" type="confirm"></hw>
+    <lh bind:close="gs" bind:select="gq" categoryInfo="{{goodsInfo.categoryInfo}}" categoryScene="{{categoryScene}}" show="{{showSelectCategoryPanel}}" subActivityType="{{subActivityType}}"></lh>
+    <an id="_wxModal"></an>
+</r>

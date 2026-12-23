@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.G=void 0,exports.G={NORMAL:0,SPIKE:1};

@@ -1,0 +1,81 @@
+<r style="display: contents">
+    <el usePlace title="团员专属红包"></el>
+    <v class="g1">
+        <v class="c3i">
+            <v class="ctq">
+                <v class="a8x">
+                    <v class="t">创建团员专属红包</v>
+                    <v class="dl">红包定向发送给团员，下单立减</v>
+                </v>
+                <v catchtap="lookDetail" class="b9s">
+                    <v class="c3j">历史记录</v>
+                    <v class="c3k"></v>
+                </v>
+            </v>
+            <v class="h5">
+                <v class="tab-wrap">
+                    <v catchtap="changeTab" class="tab-item" data-type="{{EXCLUSIVE_COUPON_TYPE.normal}}">
+                        <v class="a1f {{couponType===EXCLUSIVE_COUPON_TYPE.normal?'a0l':''}}">无门槛红包</v>
+                    </v>
+                    <v catchtap="changeTab" class="tab-item" data-type="{{EXCLUSIVE_COUPON_TYPE.reduce}}">
+                        <v class="a1f {{couponType===EXCLUSIVE_COUPON_TYPE.reduce?'a0l':''}}">满减红包</v>
+                    </v>
+                </v>
+                <v class="af-">
+                    <v class="ash">
+                        <v class="j2">选择团员</v>
+                        <v catchtap="navToSelect" class="b0c">
+                            <v class="gn c3n" wx:if="{{packetUserList.length}}">已选择{{packetUserList.length}}人</v>
+                            <v class="gn" wx:else>请选择</v>
+                            <v class="gu"></v>
+                        </v>
+                    </v>
+                    <v class="ash">
+                        <v class="j2">红包个数</v>
+                        <v class="ckq">
+                            <text class="c3p">每人</text>
+                            <input bindblur="changeUserLimitBlur" bindinput="changeUserLimit" class="ctk" placeholder="请输入" placeholderClass="c" type="number" value="{{userLimit}}"></input>
+                            <text>个</text>
+                        </v>
+                    </v>
+                    <v class="ash" wx:if="{{couponType===EXCLUSIVE_COUPON_TYPE.normal}}">
+                        <v class="j2">单个金额(元)</v>
+                        <input bindblur="changeAmountBlur" bindinput="changeAmount" class="dd c3l" placeholder="请输入金额" placeholderClass="c" type="digit" value="{{componAmount}}"></input>
+                    </v>
+                    <v class="ash" wx:else>
+                        <v class="j2">单个金额(元)</v>
+                        <v class="ah4">
+                            <v class="ckq">
+                                <text class="kn">满</text>
+                                <input bindblur="changeThresholdBlur" bindinput="changeThreshold" class="ctk" placeholder="请输入" placeholderClass="c" type="digit" value="{{couponThreshold}}"></input>
+                                <text>元</text>
+                            </v>
+                            <v class="ckq c3o">
+                                <text class="kn">减</text>
+                                <input bindblur="changeAmountBlur" bindinput="changeAmount" class="ctk" placeholder="请输入" placeholderClass="c" type="digit" value="{{componAmount}}"></input>
+                                <text>元</text>
+                            </v>
+                        </v>
+                    </v>
+                    <v class="ash">
+                        <v class="j2">有效期(天)</v>
+                        <input bindblur="changePeriodBlur" bindinput="changePeriod" class="dd c3m" placeholder="请输入天数(领取后开始算)" placeholderClass="c" type="number" value="{{couponPeriod}}"></input>
+                    </v>
+                </v>
+                <v class="c3q">共{{packetUserList.length}}个，总计：<text>¥</text>
+                    <text class="dj">{{payAmount}}</text>
+                </v>
+            </v>
+        </v>
+        <include src="../../a/d/a.wxml"></include>
+        <v class="ctv">
+            <include src="../../a/h/a.wxml"></include>
+        </v>
+        <v class="c3r">
+            <v bindtap="handleSendPacket" class="btn">发送红包</v>
+            <t></t>
+        </v>
+    </v>
+    <j7 isExclusivePacket bind:cancel="cancelPacketModal" bind:submit="lS" couponRange="{{couponRange}}" everyNumber="{{userLimit}}" oneAmount="{{componAmount}}" packetNum="{{packetUserList.length}}" totalAmount="{{payAmount}}" wx:if="{{showConfirmRedPacketModal}}"></j7>
+    <ca bind:cancel="openPacketModal" bind:confirm="aQ" wx:if="{{showCouponControlModal}}"></ca>
+</r>

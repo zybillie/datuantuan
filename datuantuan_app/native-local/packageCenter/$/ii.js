@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.d=function(t){return void 0===t&&(t={}),(0,e.b)({url:"/api/ktt_group/activity_topic/delete",$c:!0,$e:!1,data:t})};var e=require("../../c");

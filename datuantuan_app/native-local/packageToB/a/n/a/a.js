@@ -1,0 +1,1 @@
+var e=require("../../../../c");(0,e.p)({p:{list:[4,[]],selectedId:[0,""]},m:{close(){this.t("onClose")},select(t){var{item:s}=(0,e.g)(t);this.t("onSelect",s.id)}}});

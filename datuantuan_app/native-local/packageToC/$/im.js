@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.s=function(r){return void 0===r&&(r={}),(0,t.b)(e(e({url:"/api/ktt_group/activity/subscribe/not_started_activity"},r),{},{$e:!0,$c:!0,$s:!0})).then(function(e){return void 0===e&&(e={}),e.result})};var e=require("../../@babel/runtime/w"),t=require("../../c");

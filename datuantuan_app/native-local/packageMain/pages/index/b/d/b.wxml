@@ -1,0 +1,16 @@
+<v class="hq9">
+    <e useNew log="7354991">
+        <v class="ibr" style="width: 100vw;">
+            <scroll-view enableFlex scrollWithAnimation scrollX scrollLeft="{{innerScrollLeft}}" style="display:flex;height:60rpx;">
+                <e useNew bind:onImpr="onImpr" data-cate-id="{{item.cateId}}" wx:for="{{list}}" wx:key="index">
+                    <v bindtap="onItemClick" class="ibt {{active===item.cateId?'category-item-active':''}}" data-cate-id="{{item.cateId}}" data-index="{{index}}" id="item-{{index}}" style="{{active===item.cateId?item.activeTabStyle:item.tabStyle}}">
+                        <g externalClass="a0n" externalStyle="{{item.iconStyle||''}}" src="{{item.icon}}" wx:if="{{item.icon}}"></g>
+                        <g externalStyle="{{item.textImgStyle}}" src="{{item.textImg}}" wx:if="{{item.textImg}}"></g>
+                        <text style="{{item.textStyle}}" wx:else>{{item.cateName}}</text>
+                    </v>
+                </e>
+                <v class="ibu">1</v>
+            </scroll-view>
+        </v>
+    </e>
+</v>

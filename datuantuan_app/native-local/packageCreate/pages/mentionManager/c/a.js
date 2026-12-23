@@ -1,0 +1,1 @@
+var e=require("../../../../c");(0,e.p)({p:{item:[3,{}],curUserNo:[0,""],index:[1,0]},m:{handleSetManager(t){var{item:i}=(0,e.g)(t);this.t("setManager",{item:i,index:this.data.index})}}});

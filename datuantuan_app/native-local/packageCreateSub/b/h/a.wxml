@@ -1,0 +1,6 @@
+<v class="ar1">
+    <eg isPlaceHolderAlignLeft noBtn bind:onSearch="handleSearch" class="zv" data-log="{{logs.searchInputClick}}" exClsSearchAreaClass="eev" exClsSearchClass="aea" placeholder="{{placeholder}}" placeholderStyle="color: #9C9C9C" searchValue="{{keyWords}}"></eg>
+    <v bindtap="Kt" class="dlu {{isFilter?'lz':''}}" data-log="{{logs.btnFilterClick}}">筛选</v>
+</v>
+<m_ bind:onFilter="handleFilter" show="{{showFilterPanel}}" userNo="{{userNo}}" wx:if="{{userNo}}"></m_>
+<na bind:onFilter="handleFilter" show="{{showFilterPanel}}" wx:else></na>

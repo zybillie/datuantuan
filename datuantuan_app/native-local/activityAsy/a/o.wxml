@@ -1,0 +1,57 @@
+<v bindtap="handleTap" class="dv">
+    <v class="dw">
+        <v catch:tap="handleSelect" class="dx" wx:if="{{showCheckbox}}">
+            <m select="{{isSelected}}"></m>
+        </v>
+        <j externalClass="h" src="{{item.userInfo.avatar}}"></j>
+        <v class="dy">
+            <v class="dz">
+                <v class="j">{{item.userInfo.nickName}}</v>
+                <a catchtap="goChat" src="wx/2bb9" vClass="e5" wx:if="{{!!showChatEntry}}"></a>
+            </v>
+            <v class="d1" wx:if="{{item.commentTime}}">{{item.commentTime}}</v>
+        </v>
+        <v class="d2 __stage-{{item.auditState}}" wx:if="{{showState}}">{{FILTER_STATUS_TEXT[item.auditState]}}</v>
+    </v>
+    <v class="d3">
+        <v class="d4" wx:if="{{showExpendBtn}}">
+            <n showArrow content="{{item.commentsInfo.doc}}" expendClass="d8"></n>
+        </v>
+        <v class="d4 {{textCollapse?'d5':''}}" wx:else> {{item.commentsInfo.doc}} <v class="d6" wx:if="{{textCollapse&&showMoreTip}}">查看全文 <v class="d7"></v>
+            </v>
+        </v>
+        <v class="d9 {{item.commentsInfo.elementsInfo.length%3?'':'d_'}}" wx:if="{{item.commentsInfo.elementsInfo&&item.commentsInfo.elementsInfo.length}}">
+            <v class="d-" style="width:{{mediaWidthRpx}}rpx;height:{{mediaWidthRpx}}rpx;margin-right:{{mediaGapRpx}}rpx;" wx:for="{{item.commentsInfo.elementsInfo}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">
+                <block wx:if="{{subItem.type===ELEMENTS_TYPE.AUDIO}}">
+                    <k bind:onPlayEnded="playEnded" bind:onPlayVideo="playVideo" cover="{{subItem.coverUrl}}" playing="{{isFromVideoSwiper?'':videoPlaying}}" url="{{subItem.url}}" wx:if="{{canPreviewMedia&&!(customPreview&&canCustomPreview)}}"></k>
+                    <block wx:else>
+                        <a lazyLoad catchtap="{{customPreview&&canCustomPreview?'k6':''}}" data-media-idx="{{subIndex}}" externalStyle="width:{{mediaWidthRpx}}rpx;height:{{mediaWidthRpx}}rpx;" mode="aspectFill" resizeWidth="372" src="{{subItem.coverUrl||DEFAULT_VIDEO_COVER}}" webp="{{false}}"></a>
+                        <v class="ea"></v>
+                    </block>
+                </block>
+                <a lazyLoad catchtap="{{customPreview&&canCustomPreview?'k6':'handlePreviewImage'}}" data-elements-info="{{item.commentsInfo.elementsInfo}}" data-media-idx="{{subIndex}}" data-src="{{subItem.url}}" externalStyle="width:{{mediaWidthRpx}}rpx;height:{{mediaWidthRpx}}rpx;" mode="aspectFill" resizeWidth="372" src="{{subItem.url}}" webp="{{false}}" wx:else></a>
+            </v>
+        </v>
+    </v>
+    <l replyInfo="{{item.replyInfo}}" useBubbleTheme="{{!(showActivityEntry&&item.groupInfo&&item.groupInfo.activityNo&&item.groupInfo.activityTitle)&&replyUseBubbleTheme}}" wx:if="{{showReplyInfo&&item.replyInfo&&item.replyInfo.replyContent}}"></l>
+    <e useNew bind:onImpr="onImpr" data-tracking-sn="{{activityCardSn}}" wx:if="{{showActivityEntry&&item.groupInfo&&item.groupInfo.activityNo&&item.groupInfo.activityTitle}}">
+        <v catchtap="forwardActivity" class="ed">
+            <a mode="aspectFill" src="{{item.groupInfo.hdImgUrl}}" vClass="eg"></a>
+            <v class="eh">
+                <v class="ek">{{item.groupInfo.activityTitle}}</v>
+                <v class="em">
+                    <text class="eo">¥</text>
+                    <text class="ep">{{item.groupInfo.goodsPriceYuanRange}}</text>
+                    <text class="eq" wx:if="{{item.groupInfo.participateCount}}">已团{{item.groupInfo.participateCount}}</text>
+                </v>
+            </v>
+            <v class="ei">
+                <text class="e2" wx:if="{{item.groupInfo.activityStatus===ActivityStatus.PREVIEW}}">未发布</text>
+                <text class="e3" wx:elif="{{item.groupInfo.activityStatus===ActivityStatus.STOPPED}}">已结束</text>
+                <text class="e4" wx:elif="{{item.groupInfo.activityStatus===ActivityStatus.NOT_STARTED}}">未开始</text>
+                <text wx:else>正在跟团中</text>
+            </v>
+            <v class="ev"></v>
+        </v>
+    </e>
+</v>

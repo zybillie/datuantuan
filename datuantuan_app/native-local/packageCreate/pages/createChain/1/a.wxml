@@ -1,0 +1,22 @@
+<p show slow bind:close="hidePanel" title="会员折扣设置">
+    <v class="ho_" slot="body">
+        <v class="h9 a5b" wx:if="{{!helpSellDiscountEnable}}">
+            <v>帮卖小团全局会员设置未开启</v>
+            <v bindtap="GM" class="ho-">前往设置<v class="asx"></v>
+            </v>
+        </v>
+        <v class="{{helpSellDiscountEnable?'':'ab'}}">
+            <v bindtap="setDataBooleanChange" class="h9" data-path="vipDiscountDisable">
+                <v>本团可享受会员折扣</v>
+                <m disabled="{{!helpSellDiscountEnable}}" select="{{!vipDiscountDisable&&helpSellDiscountEnable}}"></m>
+            </v>
+            <v bindtap="setDataBooleanChange" class="h9" data-path="vipDiscountDisable">
+                <v>本团不可享受会员折扣</v>
+                <m disabled="{{!helpSellDiscountEnable}}" select="{{vipDiscountDisable&&helpSellDiscountEnable}}"></m>
+            </v>
+        </v>
+        <v bindtap="handleConfirm" class="uo" wx:if="{{helpSellDiscountEnable}}">确定</v>
+        <v bindtap="GM" class="uo" wx:else>前往设置</v>
+        <t></t>
+    </v>
+</p>

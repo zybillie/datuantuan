@@ -1,0 +1,19 @@
+<v class="hxn">
+    <v class="dh3">开启积分商城，仅需3步</v>
+    <v class="ht">
+        <v class="fiv {{currentStep===1?'lz':''}}">
+            <v class="cua">1</v>
+            <v class="hxo">设置积分规则</v>
+        </v>
+        <v class="cr_"></v>
+        <v class="fiw {{currentStep===2?'lz':''}}">
+            <v class="cua">2</v>
+            <v class="hxo">设置商城奖品</v>
+        </v>
+        <v class="cr_"></v>
+        <v class="fi0 {{currentStep===3?'lz':''}}">
+            <v class="cua">3</v>
+            <v class="hxo">预览配置</v>
+        </v>
+    </v>
+</v>

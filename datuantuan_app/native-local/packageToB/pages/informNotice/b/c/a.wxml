@@ -1,0 +1,25 @@
+<c bind:close="close" canBgClose="{{false}}" closeType="inner">
+    <v class="ak3">
+        <v class="cj">短信确认</v>
+        <v class="dt3">
+            <v class="bq3 ghc">
+                <v class="lj">预计发送：</v>
+                <v class="ghb">
+                    <v>
+                        <text class="gg-">{{smsBalanceInfo.expectSmsCnt}}</text>条</v>
+                </v>
+            </v>
+            <v class="bq3 ghd">
+                <v class="ghb">
+                    <g externalClass="h" src="{{curUserInfo.avatar}}"></g>
+                    <v class="amt">{{curUserInfo.nickName}}</v>
+                    <v class="gxe">账户余额：<text class="ghe">
+                            <text class="gg-">{{smsBalanceInfo.balanceSmsCnt}}</text>条</text>
+                    </v>
+                    <v catchtap="openBalanceExplainModal" class="d3_" wx:if="{{isSelf}}"></v>
+                </v>
+            </v>
+        </v>
+        <v bindtap="handleConfirm" class="ban">确认</v>
+    </v>
+</c>

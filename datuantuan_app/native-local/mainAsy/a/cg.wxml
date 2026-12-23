@@ -1,0 +1,118 @@
+<template name="tip">
+    <v class="lq">
+        <v class="aio"></v>
+        <text>请及时兑换核销，兑换后的权益问题需联系团长处理</text>
+    </v>
+</template>
+<c bind:close="handleClose" closeType="inner">
+    <v class="ak3">
+        <v class="t">券码</v>
+        <block wx:if="{{couponInfo.couponStatus===COUPON_STATUS.TO_BE_USED}}">
+            <block wx:if="{{couponInfo.hasCoupon}}">
+                <v class="baj" wx:if="{{couponInfo.isShiJuanBao}}">
+                    <v class="adg">
+                        <v class="fj">
+                            <j mode="aspectFill" src="{{goodsInfo.img}}"></j>
+                        </v>
+                        <v class="d0">{{goodsInfo.goodsName}}</v>
+                        <v class="qb">¥{{goodsInfo.priceYuan}}</v>
+                    </v>
+                    <block wx:if="{{couponInfo.shijuanbaoInfo.showCountDown}}">
+                        <v class="bak">
+                            <v class="bal">{{couponInfo.couponCode}}</v>
+                            <v class="aut">
+                                <v class="bai" wx:if="{{couponInfo.couponStatus===COUPON_STATUS.TO_BE_USED&&couponInfo.hasCoupon&&couponInfo.couponCode&&couponInfo.shijuanbaoInfo.showCountDown}}">
+                                    <cx bind:end="rk" endTime="{{couponInfo.shijuanbaoInfo.expireAt}}" externalClass="kd"></cx>
+                                    <text>后更新</text>
+                                </v>
+                                <v class="fl"></v>
+                                <v>仅自己可见</v>
+                            </v>
+                            <template is="tip" data></template>
+                        </v>
+                        <v bindtap="handleCopy" class="ban">复制券码</v>
+                    </block>
+                    <block wx:else>
+                        <v class="bam">
+                            <v class="cx"></v>
+                            <v class="dl">券码已过期，请刷新重新获取</v>
+                        </v>
+                        <v bindtap="rj" class="ban">刷新券码</v>
+                    </block>
+                </v>
+                <v class="bao" wx:else>
+                    <v class="bap" wx:if="{{couponInfo.qrCode&&couponInfo.isKttCode}}">
+                        <v>请提醒商家使用</v>
+                        <v class="at3"></v>
+                        <v class="a4t">微信扫一扫</v>
+                        <v>核销</v>
+                    </v>
+                    <v class="baq">
+                        <v class="adg">
+                            <v class="fj">
+                                <j mode="aspectFill" src="{{goodsInfo.img}}"></j>
+                            </v>
+                            <v class="d0">{{goodsInfo.goodsName}}</v>
+                            <v class="qb">¥{{goodsInfo.priceYuan}}</v>
+                        </v>
+                        <v class="jn">
+                            <block wx:if="{{couponInfo.qrCode}}">
+                                <a src="{{couponInfo.qrCode}}" vClass="bar" wx:if="{{couponInfo.qrCode}}"></a>
+                                <v class="bas" style="height: 40rpx;" wx:if="{{couponInfo.couponCode||couponInfo.expireTimeStr}}"></v>
+                                <v class="bas" style="height: 32rpx;" wx:else></v>
+                            </block>
+                            <v bindtap="handleCopy" class="bat" data-code="{{couponInfo.numberVoucher}}" wx:if="{{couponInfo.numberVoucher}}">
+                                <v class="bau">核销码：</v>
+                                <v class="bal">{{couponInfo.numberVoucher}}</v>
+                                <v class="ga"></v>
+                            </v>
+                            <v bindtap="handleCopy" class="bat" wx:if="{{couponInfo.couponCode}}">
+                                <v class="bau">券号：</v>
+                                <v class="bal">{{couponInfo.couponCode}}</v>
+                                <v class="ga"></v>
+                            </v>
+                            <v class="aut" wx:if="{{couponInfo.couponCode}}">
+                                <block wx:if="{{couponInfo.expireTimeStr}}">
+                                    <v>{{couponInfo.expireTimeStr}}后过期</v>
+                                    <v class="fl"></v>
+                                </block>
+                                <v>仅自己可见</v>
+                            </v>
+                            <v class="aut bav" wx:elif="{{couponInfo.expireTimeStr}}">
+                                <block wx:if="{{couponInfo.expireTimeStr}}">
+                                    <v>{{couponInfo.expireTimeStr}}后过期</v>
+                                    <v class="fl"></v>
+                                </block>
+                                <v>仅自己可见</v>
+                            </v>
+                            <v class="baw" wx:else>
+                                <v class="d4">仅自己可见</v>
+                            </v>
+                        </v>
+                        <template is="tip" data></template>
+                    </v>
+                </v>
+            </block>
+        </block>
+        <v class="bao" wx:else>
+            <v class="baq">
+                <v class="adg">
+                    <v class="fj">
+                        <j mode="aspectFill" src="{{goodsInfo.img}}"></j>
+                    </v>
+                    <v class="d0">{{goodsInfo.goodsName}}</v>
+                    <v class="qb">¥{{goodsInfo.priceYuan}}</v>
+                </v>
+                <v class="jn">
+                    <v class="bat b" wx:if="{{couponInfo.couponCode}}">
+                        <v class="bau">券号：</v>
+                        <v class="bal">{{couponInfo.couponCode}}</v>
+                    </v>
+                    <v class="aut b">
+                        <v>{{COUPON_STATUS_DESC[couponInfo.couponStatus]}}</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+</c>

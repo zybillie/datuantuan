@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{orderGroupInfo:[3,{}]},m:{close(){this.t("subscribe")},gotoShare(){this.t("gotoShare")}}});

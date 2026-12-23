@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.g=function(t){return void 0===t&&(t={}),(0,r.b)(e(e({url:"/api/ktt_gateway/user/setting/common/query/v2"},t),{},{$s:!0,$c:!0}))};var e=require("../../@babel/runtime/w"),r=require("../../c");

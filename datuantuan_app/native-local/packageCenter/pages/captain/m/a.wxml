@@ -1,0 +1,9 @@
+<c useDefaultBg bind:close="close">
+    <v class="hlc">
+        <a src="{{captainData.avatar}}"></a>
+        <v class="gn">
+            <v class="j">{{captainData.nickName||captainData.userName||''}}</v>邀请你成为管理员 </v>
+        <v bind:tap="confirm" class="lm">接受邀请</v>
+        <v bind:tap="close" class="fp">暂不接受，先看看</v>
+    </v>
+</c>

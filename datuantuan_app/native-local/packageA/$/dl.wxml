@@ -1,0 +1,73 @@
+<v class="ah7 h4 {{focus?'ah8':''}}" style="transform: translateY({{focus&&keyboardHeight>0?'-'+keyboardHeight+'px) translateY(60rpx':'0'}})">
+    <block wx:if="{{curNotice}}">
+        <v class="ah9" wx:if="{{curNotice.actionType==='A'}}">
+            <block wx:for="{{curNotice.detail_message}}" wx:key="index">
+                <text wx:if="{{item.text_type==='space'}}">&nbsp;</text>
+                <text style="color: {{item.font_color}};" wx:else>{{util.formatName(item.text)}}</text>
+            </block>
+        </v>
+        <v class="v1" data-notice="{{curNotice}}" wx:elif="{{curNotice.actionType==='B'}}">
+            <a src="{{curNotice.goods_info.thumb_url}}" vClass="ah_"></a>
+            <v class="ah-">
+                <v class="aia">
+                    <block wx:for="{{curNotice.detail_message}}" wx:key="index">
+                        <text wx:if="{{item.text_type==='space'}}">&nbsp;</text>
+                        <text style="color: {{item.font_color}};" wx:else>{{item.text}}</text>
+                    </block>
+                </v>
+                <v class="d0">{{curNotice.goods_info.goods_name}}</v>
+            </v>
+            <button class="aib" openType="share" wx:if="{{curNotice.type==='group_open'&&curNotice.isMe}}"> 去分享 </button>
+            <v class="aib" data-notice="{{curNotice}}" wx:elif="{{curNotice.buy_btn_text}}">{{curNotice.buy_btn_text}} </v>
+            <v class="aic" wx:if="{{curNotice.goods_info.goods_order}}">{{curNotice.goods_info.goods_order}}</v>
+        </v>
+        <v class="v1" wx:elif="{{curNotice.actionType==='C'}}">
+            <a src="{{curNotice.icon_url}}" vClass="aid"></a>
+            <v class="aie">
+                <v class="aif">
+                    <block wx:for="{{curNotice.detail_message_line1}}" wx:key="index">
+                        <text wx:if="{{item.text_type==='space'}}">&nbsp;</text>
+                        <text style="color: {{item.font_color}};" wx:else>{{item.text}}</text>
+                    </block>
+                </v>
+                <v class="aig">
+                    <block wx:for="{{curNotice.detail_message_line2}}" wx:key="index">
+                        <text wx:if="{{item.text_type==='space'}}">&nbsp;</text>
+                        <text style="color: {{item.font_color}};" wx:else>{{item.text}}</text>
+                    </block>
+                </v>
+            </v>
+        </v>
+        <v class="ah9" wx:elif="{{curNotice.actionType==='subscribe'||curNotice.actionType==='enter'}}">
+            <text class="ah1">{{util.formatName(curNotice.nickname)}}</text>
+            <text>&nbsp;</text>
+            <text>{{curNotice.content}}</text>
+        </v>
+    </block>
+</v>
+<scroll-view scrollWithAnimation scrollY bindscroll="TT" catchtouchmove="tu" class="ahz" scrollTop="{{scrollTop}}" style="transform: translateY({{focus&&keyboardHeight>0?'-'+keyboardHeight+'px) translateY(60rpx':'0'}})">
+    <v class="item ah0 ah1">公告：{{isB?'快团团倡导绿色直播环境，严禁出现任何违法违规、色情暴力、赌博欺诈、骚扰诋毁等不良行为，违禁者视严重程度处罚。传递正能量，从你我做起！':'欢迎来到直播间！快团团倡导绿色直播环境，请确认拍下的购买链接与实际商品一致，在右下角“购物袋”选购商品，谨防上当受骗。'}}</v>
+    <v class="item __{{item.type}}" wx:for="{{chatListTotal}}" wx:key="index">
+        <text class="ah2" wx:if="{{item.type=='gift'}}">{{util.formatName(item.nickname)}} {{item.chat_message}}</text>
+        <block wx:elif="{{item.type==='order'}}">
+            <text class="aih">{{item.content}}</text>
+            <text>&nbsp;</text>
+            <v bindtap="buy" class="aii" data-info="{{item}}" wx:if="{{!isB}}">去购买</v>
+        </block>
+        <block wx:elif="{{item.type==='share'}}">
+            <text class="ah1">{{util.formatName(item.nickname)}}</text>
+            <text>{{item.content}}</text>
+            <text>&nbsp;</text>
+            <button class="b-" openType="share">去分享</button>
+        </block>
+        <v bindtap="showUser" class="ahy" data-item="{{item}}" wx:else>
+            <text class="ah1">{{util.formatName(item.nickname)}}:</text>
+            <text>{{item.chat_message}}</text>
+        </v>
+    </v>
+</scroll-view>
+<v catchtap="afp" class="ah3" wx:if="{{!isB}}">{{placeholder}}</v>
+<v class="ah4" style="transform: translateY({{focus?-keyboardHeight+'px':'calc(100rpx + '+keyboardHeight+'px)'}})" wx:if="{{!isB}}">
+    <input adjustPosition="{{false}}" bindblur="onBlur" bindconfirm="sendMsg" bindfocus="onFocus" bindinput="onInput" bindkeyboardheightchange="handleKeyboardChange" class="ah6" confirmType="send" focus="{{focus}}" placeholder="{{placeholder}}" placeholderClass="xb" type="text" value="{{inputVal}}"></input>
+    <v class="ah5"></v>
+</v>

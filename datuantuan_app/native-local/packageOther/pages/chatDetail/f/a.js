@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{isSubscribed:[2,!1]},d:{},lifetimes:{attached(){}},m:{handleSubscribe(){this.data.isSubscribed||this.t("subscribe")}}});

@@ -1,0 +1,37 @@
+<r style="display: contents">
+    <el usePlace title="商品库分类管理"></el>
+    <v class="be5">
+        <v class="fo" wx:if="{{!isSorting}}">
+            <v class="l4">已有分类</v>
+            <v bindtap="handleChangeSort" class="a1a" wx:if="{{categories.length>1}}">调整顺序</v>
+        </v>
+        <v class="fo" wx:else>
+            <v class="l4">调整顺序</v>
+            <v bindtap="handleSortSubmit" class="a1a hk">完成</v>
+        </v>
+        <movable-area bindtouchend="handleTouchEnd" class="dud" style="height: {{categories.length*itemHeight}}px;" wx:if="{{categories.length}}">
+            <movable-view bindchange="handleChange" class="category-item {{targetId===item.tabKey&&dragging?'p0':''}}" damping="{{40}}" direction="vertical" disabled="{{!isSorting||!dragging}}" style="height: {{itemHeight}}px;" y="{{item.y}}" wx:for="{{categories}}" wx:key="tabKey">
+                <v class="a-4">
+                    <v class="due">{{item.value}}</v>({{item.goodsMaterialCount}}) </v>
+                <v bindtouchstart="handleDragStart" class="dlh" data-id="{{item.tabKey}}" data-index="{{index}}" wx:if="{{isSorting}}">
+                    <v class="cpe"></v>
+                </v>
+                <v class="duf" wx:elif="{{!item.isSysDefault}}">
+                    <v bindtap="handleDelete" class="dug b34" data-value="{{index}}">删除</v>
+                    <v class="h9"></v>
+                    <v bindtap="handleEdit" class="dug ap2" data-index="{{index}}">修改</v>
+                </v>
+            </movable-view>
+        </movable-area>
+        <v class="dui" wx:elif="{{!isLoading}}"> 您还没有添加任何分类 </v>
+    </v>
+    <v class="duh" wx:if="{{!isSorting}}">
+        <lp bind:onRecommendChoose="handleRecommendChoose" categories="{{categories}}" recommend="{{recommend}}"></lp>
+    </v>
+    <hw bind:cancel="handleAdd" cancelText="添加分类({{categories.length>0?categories.length:0}}/{{max}})" type="cancel" wx:if="{{!isSorting}}"></hw>
+    <t wx:else></t>
+    <la bind:add="handleRecommendChoose" bind:close="closeAddDialog" bind:edit="fetchEdit" categoryId="{{editCategorie.tabKey}}" categoryName="{{editCategorie.value}}" editCategorie="{{editCategorie}}" wx:if="{{showAddCategory}}"></la>
+    <i bind:cancel="closeDeleteDialog" bind:confirm="handleOnDelete" cancelText="取消" confirmText="确定" contentClass="lt" wx:if="{{showDeleteCategory}}">
+        <v class="dl">确定删除<text>“{{deleteCategorie.value}}”</text>这个分类吗</v>
+    </i>
+</r>

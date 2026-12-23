@@ -1,0 +1,99 @@
+<template name="mention-item">
+    <v bind:tap="Vm" data-disabled="{{disabled}}" data-site-info="{{item}}">
+        <v class="h22">
+            <v class="lj">自提点:</v>
+            <v class="dd">{{item.siteName}}</v>
+        </v>
+        <v class="h22">
+            <v class="lj">详细地址:</v>
+            <v class="dd"> {{item.provinceName+item.cityName+item.districtName+item.shippingAddress}} </v>
+        </v>
+        <v class="h22" wx:if="{{item.receiveName}}">
+            <v class="lj">提货联系人:</v>
+            <v class="dd">{{item.receiveName}}</v>
+        </v>
+        <v class="h22" wx:if="{{item.mobile}}">
+            <v class="lj">提货电话:</v>
+            <v class="dd">{{item.mobile}}</v>
+        </v>
+        <v class="h22">
+            <v class="lj">分类:</v>
+            <v class="dd">{{item.categoryName||'未分类'}}</v>
+        </v>
+        <v class="h22" wx:if="{{item.imageList.length>0}}">
+            <v class="lj">图片：</v>
+            <v class="dd">
+                <a catchtap="previewMentionCover" data-url-index="{{index}}" data-url-list="{{item.imageList}}" mode="aspectFill" src="{{imageItem}}" vClass="h23" wx:for="{{item.imageList}}" wx:for-item="imageItem" wx:key="index"></a>
+            </v>
+        </v>
+    </v>
+    <v class="ha">
+        <v>
+            <v bind:tap="Vn" class="captian-info-container" data-index="{{index}}" wx:if="{{mentionManagerEnabled&&!disabled&&item.siteManagerUserNo}}">
+                <v class="alu">
+                    <v class="h24">自提点管理员：</v>
+                    <v class="gh">
+                        <a resizeWidth="{{40}}" src="{{item.siteManagerAvatar}}" vClass="h"></a>
+                    </v>
+                    <v class="alw">{{item.siteManagerNickname}}</v>
+                    <a lazyLoad src="{{imgUtil.getCDNImgURL('wx/06c4')}}" vClass="ev"></a>
+                </v>
+            </v>
+        </v>
+        <v class="pg">
+            <v bindtap="Vn" data-index="{{index}}" wx:if="{{mentionManagerEnabled&&!disabled&&!item.siteManagerUserNo}}">
+                <v class="a1a">
+                    <v class="ba4">设置自提点管理员</v>
+                </v>
+            </v>
+            <v bind:tap="Vl" class="enable-address btn" data-item="{{item}}" wx:if="{{disabled}}"> 恢复 </v>
+            <block wx:else>
+                <v bind:tap="Vk" class="disable-address btn" data-item="{{item}}"> 作废 </v>
+                <v bind:tap="Vh" class="edit-address btn" data-site-no="{{item.siteNo}}"> 修改 </v>
+            </block>
+        </v>
+    </v>
+</template>
+<v class="h2x">
+    <eg bind:onSearch="handleSearch" exClsSearchClass="aea" placeholder="搜索自提点名称" placeholderStyle="color: #9C9C9C"></eg>
+    <v class="category-tab">
+        <m1 bind:forward="Vg" bind:select="handleCategoryClick" selectCategoryId="{{selectCategoryId}}" tabs="{{categoryList}}" wx:if="{{categoryList.length>0}}"></m1>
+    </v>
+    <v class="h2z" wx:if="{{addressList.length||loading}}">
+        <s bind:loadMore="loadMentionAddress" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{200}}">
+            <v>
+                <v class="h20" wx:for="{{addressList}}" wx:key="siteNo">
+                    <template is="mention-item" data="{{...{item:item,index:index,mentionManagerEnabled:mentionManagerEnabled,disabled:false}}}"></template>
+                </v>
+            </v>
+        </s>
+    </v>
+    <v class="bcn" wx:if="{{addressList.length&&disabledAddressList.length}}"></v>
+    <v class="h21" wx:if="{{disabledAddressList.length>0}}">
+        <v bind:tap="Vp" class="h28" wx:if="{{!showDisabledAddress}}"> 点击查看已作废自提点 <a vClass="hy d"></a>
+        </v>
+        <block wx:else>
+            <s bind:loadMore="Vr" hasMore="{{hasMoreDisabledAddress}}" loading="{{loadingDisabled}}" noMoreText="" rootMargin="{{200}}">
+                <v>
+                    <v class="h20 b" wx:for="{{disabledAddressList}}" wx:key="siteNo">
+                        <template is="mention-item" data="{{...{item:item,index:index,disabled:true}}}"></template>
+                    </v>
+                </v>
+            </s>
+            <v bind:tap="Vq" class="h28"> 收起已作废自提点 <a vClass="x0 d"></a>
+            </v>
+        </block>
+    </v>
+    <v class="tt" wx:if="{{!addressList.length&&!disabledAddressList.length&&!loading}}">
+        <bw exClsExternalClass="ex0" hintText="暂无数据" type="default"></bw>
+    </v>
+    <t deltaHeight="{{138+24}}"></t>
+    <v class="fe">
+        <v bind:tap="addMentionAddress" class="h26">
+            <a src="{{imgUtil.getCDNImgURL('wx/b58e')}}" vClass="h27"></a>
+            <text>新增自提点</text>
+        </v>
+        <t></t>
+    </v>
+</v>
+<an id="_wxModal"></an>

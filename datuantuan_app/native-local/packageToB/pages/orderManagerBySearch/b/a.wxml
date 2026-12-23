@@ -1,0 +1,20 @@
+<c useDefaultBg bind:close="handleClose" closeType="inner">
+    <v class="div">
+        <v class="fo">
+            <v class="t">核销所有商品</v>
+            <v class="gr">将核销当前团所有商品，请确认后操作</v>
+        </v>
+        <scroll-view scrollY class="acj">
+            <s bind:loadMore="X5" hasMore="{{hasMore}}" loading="{{isFetching}}" noMoreText="">
+                <v class="ack" wx:for="{{goodsList}}" wx:key="skuId">
+                    <v class="j2">{{item.showName}}</v>
+                    <v class="g5">+{{item.goodsNumberToVerify}}件</v>
+                </v>
+            </s>
+        </scroll-view>
+        <v class="ha">
+            <v bindtap="handleConfirm" class="lm {{canConfirm?'h6u':''}}">确认核销<text wx:if="{{leftTime}}">({{leftTime}})</text>
+            </v>
+        </v>
+    </v>
+</c>

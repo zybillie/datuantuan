@@ -1,0 +1,5 @@
+.gm{background:#fff;border-radius:16rpx;padding:48rpx 32rpx;text-align:center}
+.gm .gp{height:280rpx;width:280rpx}
+.gm .d4{color:#151516;font-size:34rpx;font-weight:700;line-height:46rpx;margin-top:24rpx}
+.gm .dl{color:#58595b;font-size:30rpx;line-height:42rpx;margin-top:20rpx}
+.gm .btn{height:90rpx;margin-top:48rpx;width:516rpx}

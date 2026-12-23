@@ -1,0 +1,1 @@
+var e=require("../../../../c"),r=require("../../../c");(0,e.p)({p:{},d:{},m:{close(){this.t("close")},onImpr(){this.$impr({page_el_sn:r.bT.adjustRuleDialog})}}});

@@ -1,0 +1,61 @@
+<c bind:close="handleClose" showClose="{{false}}">
+    <v class="dd">
+        <v bind:tap="handleClose" class="g0"></v>
+        <v class="a7d">
+            <v class="h a7h">
+                <a src="{{bizToastData.feed.participantList[0].avatar||defaultAvatar[0]}}" vClass="a7e"></a>
+            </v>
+            <v class="h a7g">
+                <a src="{{bizToastData.feed.participantList[1].avatar||defaultAvatar[1]}}" vClass="a7e"></a>
+            </v>
+            <v class="h a7f">
+                <a src="{{bizToastData.feed.participantList[2].avatar||defaultAvatar[2]}}" vClass="a7e"></a>
+            </v>
+        </v>
+        <v class="a7i" wx:if="{{bizToastData.feed.participateCount}}"> {{bizToastData.feed.participateCount}}人跟团成功 </v>
+        <v class="a7i" wx:elif="{{bizToastData.feed.visitCount}}"> {{bizToastData.feed.visitCount}}人正在浏览 </v>
+        <block wx:if="{{!!bizToastData.order.discountAmount}}">
+            <v class="t"> 订单待支付，已享优惠<text class="a7j">{{formate.formatPrice(bizToastData.order.discountAmount)}}元</text>
+            </v>
+            <v class="jz">
+                <cx endTime="{{bizToastData.order.expireTime}}" externalClass="a7w"></cx> 后订单取消 </v>
+        </block>
+        <v class="t" wx:else>订单待支付, <cx endTime="{{bizToastData.order.expireTime}}" externalClass="a7v"></cx>后取消 </v>
+        <v class="a7k a7l" wx:if="{{bizToastData.order.subOrderList.length===1}}">
+            <v class="a7s">
+                <a src="{{bizToastData.order.subOrderList[0].thumbUrl||DEFAULT_GOODS_IMGS}}" vClass="a7t"></a>
+                <v class="a7u"></v>
+            </v>
+            <v class="a7m">
+                <v class="j2">{{bizToastData.order.subOrderList[0].goodsName}}</v>
+                <v class="ahc">{{bizToastData.order.subOrderList[0].goodsSpecification}}</v>
+                <v class="a7n" wx:if="{{bizToastData.order.subOrderList[0].goodsNumber}}">
+                    <text>共{{bizToastData.order.subOrderList[0].goodsNumber}}件，需支付</text>
+                    <text class="ep">¥{{formate.formatPrice(bizToastData.order.orderAmount)}}</text>
+                </v>
+            </v>
+        </v>
+        <v class="a7k a7o" wx:else>
+            <scroll-view scrollX class="goodsScroll">
+                <v class="a7q">
+                    <v class="a7r" wx:for="{{bizToastData.order.subOrderList}}" wx:key="key">
+                        <v class="a7s">
+                            <a src="{{item.thumbUrl||DEFAULT_GOODS_IMGS}}" vClass="a7t"></a>
+                            <v class="a7u"></v>
+                        </v>
+                        <v class="j2">{{item.goodsName}}</v>
+                        <v class="dj">+{{item.goodsNumber}}件</v>
+                    </v>
+                </v>
+            </scroll-view>
+            <v class="a7m">
+                <v class="a7n {{bizToastData.order.orderAmount>99999?'a7p':''}}">¥<text class="ep">{{formate.formatPrice(bizToastData.order.orderAmount)}}</text>
+                </v>
+                <v class="vz">
+                    <v wx:if="{{total}}">共{{total}}件</v>
+                </v>
+            </v>
+        </v>
+        <v bind:tap="goToOrderDetail" class="btn">去支付</v>
+    </v>
+</c>

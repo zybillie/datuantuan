@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{endTime:[1]},d:{ended:!1},m:{confirm(){this.data.ended&&this.t("concatService"),this.close()},close(){this.t("close")},end(){this.s({ended:!0})}}});

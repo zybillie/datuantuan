@@ -1,0 +1,8 @@
+.gm{background-color:#fff;border-radius:24rpx;padding:40rpx;width:100%}
+.gm .t{align-items:center;display:flex;justify-content:center;margin-bottom:34rpx}
+.gm .t .bx3{height:56rpx;margin-right:16rpx;width:56rpx}
+.gm .t .bx4{color:#151516;font-size:44rpx;font-weight:500}
+.gm .bx5{margin-bottom:16rpx;width:100%}
+.gm .bx5 text{color:#151516;font-size:28rpx;line-height:48rpx}
+.gm .lm{margin-top:22rpx}
+.gm .bxo{background:#07c160;border-radius:8rpx;color:#fff;font-size:34rpx;height:90rpx;line-height:90rpx;text-align:center;width:500rpx}

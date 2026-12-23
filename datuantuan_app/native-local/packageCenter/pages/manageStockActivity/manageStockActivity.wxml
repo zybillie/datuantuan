@@ -1,0 +1,16 @@
+<r style="display: contents">
+    <el usePlace title="库存不足的团"></el>
+    <v wx:if="{{listData.length||hasMore}}">
+        <s bind:loadMore="loadActivityData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
+            <v bindtap="handleClick" class="ack" data-activity-no="{{item.activityNo}}" data-index="{{index}}" wx:for="{{listData}}" wx:key="activityNo">
+                <hz activityNo="{{item.activityNo}}" bind:moreOperate="d5" data-item="{{item}}" index="{{index}}" item="{{item}}" showShare="{{false}}" viewGroupbalance="{{viewGroupbalance}}" viewSupplyInfo="{{viewSupplyInfo}}"></hz>
+            </v>
+        </s>
+        <t></t>
+    </v>
+    <v class="tt" wx:elif="{{!isLoading}}">
+        <bw hintText="暂无库存不足的团"></bw>
+    </v>
+    <fe bind:cancel="closeChooseMask" bind:chooseChange="onChooseChange" disabledMap="{{groupOptDisabledMap}}" options="{{operateList}}" show="{{chooseMaskVisible}}" showBottomArea="{{false}}"></fe>
+    <an id="_wxModal"></an>
+</r>

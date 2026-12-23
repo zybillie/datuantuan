@@ -1,0 +1,23 @@
+<v class="ads">
+    <gk showActivity bind:onTapWrap="en" helpSellName="{{item.helpSellNickname}}" item="{{item}}"></gk>
+    <gl bind:onTapWrap="en" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" item="{{item}}"></gl>
+    <v class="bml">
+        <v class="gf8">
+            <g externalClass="h63" src="https://promotion.pddpic.com/promo/ktt/wx/414e.png.slim.png"></g>
+            <text class="j" wx:if="{{item.receiverName}}">{{item.receiverName}}</text>
+            <text bindtap="{{canCallPhone&&item.isRealReceiveInfo?'call':''}}" class="a6_" data-phone="{{item.receiverMobile}}" wx:if="{{item.receiverMobile}}">{{item.receiverMobile}}</text>
+            <text class="h64" wx:if="{{item.customModifyAddress.applyModifyAddressStatus===1}}">已通过</text>
+            <v class="h64 h65" wx:elif="{{item.customModifyAddress.applyModifyAddressStatus===2}}">已驳回</v>
+        </v>
+        <v class="gio">{{item.receiveAddress}}</v>
+        <v class="aj1">
+            <v class="am2"></v>
+            <v bindtap="toggleRealReceiveInfo" class="aj2 {{item.isRealReceiveInfo?'aj3':''}}" data-index="{{index}}" wx:if="{{operationControl.showPrivateBtn}}"></v>
+            <v bindtap="of" class="aj4"></v>
+        </v>
+    </v>
+    <v class="h66" wx:if="{{item.customModifyAddress.applyModifyAddressStatus===0}}">
+        <v class="review-desc">团员申请修改收货地址，请及时审核</v>
+        <v bindtap="handleModifyAddress" class="ctc">审核</v>
+    </v>
+</v>

@@ -1,0 +1,1 @@
+var e=require("../$/a5"),a=require("../../c");(0,e.p)({pageProperties:{page_sn:0,page_name:""},data:{},onLoad(){(0,a.gt)("captain",this.$query)}});

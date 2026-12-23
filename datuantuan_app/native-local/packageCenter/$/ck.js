@@ -1,0 +1,1 @@
+var e=require("./f8");(0,require("../../c").p)({p:{oneAmount:[0,""],packetNum:[0,""],totalAmount:[0,""],everyNumber:[0,""],isFromMall:[2,!1],isExclusivePacket:[2,!1],isRandomRed:[2,!1],showRange:[2,!1],rangeText:[0,""],couponRange:[0,""]},d:{COUPON_RANGE:e.C},m:{submit(){this.t("submit")},cancel(){this.t("cancel")}}});

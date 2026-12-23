@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.g=void 0;var e=require("../../c"),t=require("./j5");exports.g=(0,e._)(function(){return(0,e.f)((0,e.b)({url:"/api/ktt_gateway/business/activity/user_config",$e:!0,$c:!0}).then(e=>{var{maxExtraRate:t,maxRecRate:r}=e.result||{};return{maxExtraRate:t/1e3,maxRecRate:r/1e3}}).catch(e.e),function(e){return e||t.M})});

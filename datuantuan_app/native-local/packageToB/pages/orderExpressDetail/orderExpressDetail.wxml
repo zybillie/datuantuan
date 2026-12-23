@@ -1,0 +1,42 @@
+<r style="display: contents">
+    <el usePlace title="物流列表"></el>
+    <v class="f4r">
+        <v class="f4s" wx:if="{{expressList.length>0}}">
+            <v class="t">订单物流</v>
+            <s bind:loadMore="loadExpressList" hasMore="{{expressHasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{100}}">
+                <v class="boo">
+                    <v class="y_" wx:for="{{expressList}}" wx:key="index">
+                        <sc bind:modify="handleModifyExpress" bind:select="handleExpendTrack" canEdit="{{canEdit}}" hideTrace="{{hideTrace}}" index="{{index}}" item="{{item}}" selectedKey="{{selectTrackKey}}" showExpendBar="{{hasHotSellActs||!onlyOne}}" showQuantity="{{expressList.length>1}}"></sc>
+                    </v>
+                </v>
+            </s>
+        </v>
+        <v class="fl" wx:if="{{expressList.length>0&&subOrderList.length>0}}"></v>
+        <v class="ft6" wx:if="{{subOrderList.length>0}}">
+            <v class="t" style="border-bottom: 2rpx solid rgba(0, 0, 0, 0.03)"> 商品物流 </v>
+            <s bind:loadMore="loadSubOrderList" hasMore="{{orderHasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{400}}">
+                <v class="abd">
+                    <v class="ft7" wx:for="{{subOrderList}}" wx:key="index">
+                        <v class="adg">
+                            <v class="alb">
+                                <g quality="{{100}}" src="{{item.subOrderGoodsInfo.thumbUrl}}"></g>
+                            </v>
+                            <v class="a57">
+                                <v class="d0"> {{item.subOrderGoodsInfo.goodsName}} </v>
+                                <v class="a-o" wx:if="{{item.subOrderGoodsInfo.goodsSpecification}}"> {{item.subOrderGoodsInfo.goodsSpecification}} </v>
+                                <v class="bn5"> +{{item.subOrderGoodsInfo.goodsNumber}}件 </v>
+                            </v>
+                        </v>
+                        <v class="gsi">
+                            <v class="gsj" wx:for="{{item.trackInfoList}}" wx:for-item="track" wx:key="index">
+                                <sc bind:modify="handleModifyExpress" bind:select="handleExpendTrack" canEdit="{{canEdit}}" hideTrace="{{hideSubTrace}}" index="{{index}}" item="{{track}}" selectedKey="{{selectTrackKey}}" showExpendBar="{{activityFeedList.length>0||!onlyOne}}" showQuantity="{{item.trackInfoList.length>1}}"></sc>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </s>
+        </v>
+        <f6 customLoad TRACKING_INFO="{{TRACKING_INFO}}" collectionActivityNo="{{activityNo}}" externalClass="f4t" id="hot-sell-block" show="{{hasHotSellActs}}"></f6>
+        <t wx:if="{{!hasHotSellActs}}"></t>
+    </v>
+</r>

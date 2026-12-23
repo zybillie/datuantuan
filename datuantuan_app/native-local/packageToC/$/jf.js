@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.f=void 0,exports.f={url:"/api/vancouver/friend_pay_prepay",$e:!0};

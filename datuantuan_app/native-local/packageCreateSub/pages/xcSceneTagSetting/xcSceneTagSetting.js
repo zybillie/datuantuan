@@ -1,0 +1,1 @@
+var e=require("../../../c"),a=require("../../$/a5"),t=require("../../c"),i=require("../../$/j");(0,a.p)({pageProperties:t.o,mixins:[i.f,e.hh],handleBack(){(0,e.dy)()},data:{activityNo:""},onLoad(){var{activityNo:e}=this.$query;this.setData({activityNo:e}),this.loadFeaturedMaterial({needParent:!1,activityNo:e})},handleSceneTagChange(){(0,e.dy)({delta:2})}});

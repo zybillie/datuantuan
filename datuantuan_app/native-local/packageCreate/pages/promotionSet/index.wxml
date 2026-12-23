@@ -1,0 +1,46 @@
+<r style="display: contents">
+    <el usePlace showHomeTip="{{false}}" title="创建团首单优惠"></el>
+    <v class="ebe">
+        <v class="ebf">
+            <mz></mz>
+            <v class="ebg">
+                <v bindtap="changeExtraTrafficImprDialog" class="b91">
+                    <v class="ebh"> 团首单优惠 </v>
+                    <v class="dms">
+                        <v class="b0t"></v> 设置可得额外流量曝光 <v class="cqr"></v>
+                    </v>
+                </v>
+                <v class="ebi"> 仅限新团员进入该团购时支持领取 </v>
+            </v>
+            <v class="ebj">
+                <v class="ebn">首单立减<v class="d4h">(¥)</v>
+                </v>
+                <input autoFocus bindblur="discountMoneyChange" bindinput="discountMoneyChange" class="ebl" placeholder="请输入金额" placeholderClass="c" type="digit" value="{{couponAmount}}"></input>
+            </v>
+            <v class="ebj">
+                <v class="ebn">可享优惠人数</v>
+                <input bindblur="discountPeopleChange" bindinput="discountPeopleChange" class="ebm" placeholder="请输入人数" placeholderClass="c" type="number" value="{{couponTotalNum}}"></input>
+            </v>
+            <v class="ebj">
+                <v class="ebn">优惠有效期</v>
+                <input bindblur="handleStandardBlur" bindinput="L" class="ebm" data-max="{{$gray.mallEventLimit.durationMax}}" data-max-message="有效期最长为7天" data-min="0" data-min-message="有效期最短为1天" data-path="duration" data-range-min="1" data-type="number" placeholder="最长为{{$gray.mallEventLimit.durationMax}}天" placeholderClass="c" type="number" value="{{duration}}"></input>
+            </v>
+            <picker bindchange="handleUsefulChange" range="{{usefulArr}}" rangeKey="text" value="{{index}}">
+                <v class="ebo">
+                    <v class="ebp"> 优惠使用范围 </v>
+                    <v class="ebq {{usefulArr[index]&&usefulArr[index].text?' clv ebs':'ebr'}}"> {{usefulArr[index]&&usefulArr[index].text}} <v class="asx"></v>
+                    </v>
+                </v>
+            </picker>
+        </v>
+        <v class="ebt">
+            <v class="ebu"></v>
+            <v>设置新人首单优惠，领取范围更广，有助新人转化</v>
+            <v bindtap="handleSet" class="ebv">去设置</v>
+        </v>
+    </v>
+    <v class="tl">
+        <v bindtap="submit" class="btn">确认(预计成本{{tools.stdFormatPrice(couponAmount*couponTotalNum*100)}}元)</v>
+    </v>
+    <mg bind:close="changeExtraTrafficImprDialog" wx:if="{{showExtraTrafficImprDialog}}"></mg>
+</r>

@@ -1,0 +1,24 @@
+<v class="r5">
+    <v class="sk">
+        <j>
+            <g lazyLoad externalClass="un" resizeWidth="160" src="{{goodsInfo.goodsCover||defaultImg}}"></g>
+        </j>
+        <lb goodsInfo="{{goodsInfo}}"></lb>
+    </v>
+    <v class="age">
+        <v class="z_">
+            <v class="_a">{{goodsInfo.goodsName}}</v>
+            <v class="_i" wx:if="{{goodsInfo.goodsDesc}}">{{goodsInfo.goodsDesc}}</v>
+            <v class="ag8" wx:if="{{goodsInfo.totalSoldQuantity}}">
+                <v class="ag9">已团{{goodsInfo.totalSoldQuantity}}</v>
+            </v>
+        </v>
+        <v class="aha">
+            <v class="ep" wx:if="{{goodsInfo.priceInterval[0]&&goodsInfo.priceInterval[0]!=='0'}}">￥<block wx:if="{{goodsInfo.priceInterval[0]!==goodsInfo.priceInterval[1]}}"> {{goodsInfo.priceInterval[0]}}-{{goodsInfo.priceInterval[1]}} </block>
+                <block wx:else>{{goodsInfo.priceInterval[0]}}</block>
+            </v>
+            <v class="_v" wx:if="{{goodsInfo.selectSkuName}}">/{{goodsInfo.selectSkuName}}</v>
+            <v bindtap="handleClick" class="dn8">{{btnText}}</v>
+        </v>
+    </v>
+</v>

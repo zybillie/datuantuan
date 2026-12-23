@@ -1,0 +1,14 @@
+<b bindbubbleChange="handleBubbleChange" bubbleClass="f" bubbleList="{{bubbleList}}" turnIntervalTime="{{bubbleList.length<=5?1000:0}}">
+    <v class="g {{isSkuEternity?'n':''}}">
+        <a src="{{curBubble.avatar}}" vClass="h" wx:if="{{!!curBubble.avatar}}"></a>
+        <v class="i">
+            <v class="k" wx:if="{{curBubble.userInfo.isSameGroup}}">本群好友{{curBubble.userInfo.nickname}}{{curBubble.timeStr}}前{{typeText[curBubble.actionType]}}</v>
+            <v class="k l" wx:elif="{{curBubble.actionType===BUBBLE_ACTION_TYPE.POSTER_ORDER}}">{{curBubble.bizText}}</v>
+            <v class="k" wx:elif="{{curBubble.actionType===BUBBLE_ACTION_TYPE.SUBSCRIBE}}">{{curBubble.bizText}}</v>
+            <block wx:elif="{{!curBubble.userInfo.isSameGroup}}">
+                <v class="j" wx:if="{{curBubble.cutNickName||curBubble.nickname}}">{{curBubble.cutNickName||curBubble.nickname}}</v>
+                <v class="m">{{curBubble.timeStr}}前{{curBubble.actionStr}}</v>
+            </block>
+        </v>
+    </v>
+</b>

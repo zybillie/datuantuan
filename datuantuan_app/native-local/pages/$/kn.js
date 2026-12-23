@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.g=void 0,exports.g={url:"/api/origenes/address/{address_id}",method:"GET",$e:!0,noDataLog:!0};

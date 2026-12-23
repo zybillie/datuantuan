@@ -1,0 +1,45 @@
+.r5{background-color:rgba(0,0,0,.03);border-radius:8rpx;margin-top:40rpx;padding:24rpx}
+.r5.haa,.r5.hab{margin-top:32rpx;padding:24rpx 22rpx 28rpx}
+.r5.haa .eii,.r5.hab .eii{height:56rpx;margin-right:12rpx;width:56rpx}
+.r5.haa .eii .fj,.r5.hab .eii .fj{height:56rpx;width:56rpx}
+.r5.haa .d0,.r5.hab .d0{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:414rpx}
+.r5 .ai0{align-items:center;display:flex;justify-content:flex-start}
+.r5 .eii{border-radius:4rpx;flex-shrink:0;margin-right:20rpx;overflow:hidden}
+.r5 .eii,.r5 .eii .fj{height:130rpx;width:130rpx}
+.r5 .d0{-webkit-line-clamp:2;-webkit-box-orient:vertical;display:-webkit-box;flex-grow:1;font-size:30rpx;line-height:1.5;overflow:hidden;text-align:left;text-overflow:ellipsis;white-space:normal;word-break:break-all}
+.r5 .aha{align-items:center;display:flex;flex-wrap:wrap}
+.r5 .aha .abq{align-items:flex-end;color:#ff6722;display:flex;flex-direction:row;font-family:ktt-number;font-weight:700;height:26rpx;line-height:1;margin-right:4rpx}
+.r5 .aha .abq .abr{font-size:18rpx;line-height:22rpx}
+.r5 .aha .abq .abs{font-size:28rpx}
+.r5 .aha ._2{align-items:center;border:2rpx solid rgba(255,103,34,.5);border-radius:4rpx;box-sizing:border-box;color:#ff722c;display:flex;font-size:22rpx;height:32rpx;justify-content:center;margin-top:-2rpx;padding:0rpx 4rpx}
+.r5 .aha ._2 text{font-family:ktt-number}
+.r5 .agc{display:flex;flex-direction:column;height:130rpx;justify-content:space-between;padding:4rpx 0}
+.r5 .hac{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/644f.png.slim.png");background-repeat:no-repeat;background-size:contain;height:252rpx;margin-top:50rpx;position:relative;width:482rpx}
+.r5 .akf,.r5 .akm{color:#58595b;font-size:24rpx;height:100%;position:absolute;top:44rpx}
+.r5 .akf .b_f,.r5 .akm .b_f{font-size:28rpx;line-height:30rpx;margin-top:4rpx}
+.r5 .akf .had,.r5 .akm .had{font-size:24rpx}
+.r5 .akf{left:0;text-align:right;width:114rpx}
+.r5 .akm{right:0;text-align:left;width:118rpx}
+.r5 .b6r{align-items:center;color:#fff;display:flex;flex-direction:column;font-size:24rpx;font-weight:700;left:50%;line-height:1;position:absolute;top:-10rpx;transform:translateX(-50%);width:136rpx}
+.r5 .b6r .had{font-size:26rpx}
+.r5 .hae{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/41bc.png.slim.png");background-repeat:no-repeat;background-size:contain;font-weight:400;height:126rpx;padding-top:22rpx;position:relative;text-align:center;width:136rpx}
+.r5 .hae .b_f{font-size:32rpx;font-weight:700;margin-top:6rpx}
+.r5 .ko{background-color:#ff6722;border-radius:20rpx;display:inline-block;margin-top:56rpx;padding:4rpx 12rpx}
+.r5 .qb{color:#ff6722;font-family:ktt-number;font-size:48rpx;margin-top:4rpx}
+.hak{background-color:#fff;border-radius:16rpx;line-height:1;padding:48rpx 32rpx;position:relative;text-align:center;width:580rpx}
+.hak .ll{color:#ff6722;font-weight:700;margin:0 4rpx}
+.hak .hal{color:#fff;font-size:30rpx;position:absolute;top:-16rpx;transform:translateY(-100%);width:100%}
+.hak .hal,.hak .hal .ham{align-items:center;display:flex;justify-content:center}
+.hak .hal .ham{margin-right:12rpx}
+.hak .hal .g47{border:1px solid #fff;border-radius:8rpx;height:48rpx;margin-left:-20rpx;width:48rpx}
+.hak .t{color:#151516;font-size:34rpx;font-weight:700}
+.hak .han{margin:20rpx auto 32rpx;text-align:center}
+.hak .han .a02{background-color:rgba(7,193,96,.1);border-radius:4rpx;color:var(--theme-color-green,#07c160);display:inline-block;font-size:24rpx;padding:4rpx}
+.hak .fq{background-color:rgba(255,103,34,.16);border-radius:11rpx;height:16rpx;margin:80rpx auto 40rpx;position:relative;width:452rpx}
+.hak .fq .hao{background-color:#ff6722;border-radius:11rpx;bottom:0;left:0;min-width:24rpx;position:absolute;top:0}
+.hak .fq .hap{background-color:rgba(0,0,0,.8);border-radius:4rpx;color:#fff;font-size:24rpx;padding:8rpx;position:absolute;right:0;top:-14rpx;transform:translate(50%,-100%);white-space:nowrap}
+.hak .fq .hap:after{border:6rpx solid transparent;border-top-color:rgba(0,0,0,.8);bottom:0;content:"";height:0;left:50%;position:absolute;transform:translate(-50%,100%);width:0}
+.hak .hai{margin-top:40rpx}
+.hak .hai .haj{background:#07c160;border-radius:8rpx;color:#fff;font-size:34rpx;padding:28rpx}
+.hak .hai .haj,.hak .haq{line-height:1;text-align:center}
+.hak .haq{color:#58595b;font-size:26rpx;margin-top:24rpx}

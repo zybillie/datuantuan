@@ -1,0 +1,20 @@
+<block wx:if="{{!isLoading}}">
+    <e log="{{TRACKING.ADD_MATERIAL}}" wx:if="{{arrUtil.concat(formatMomentsInfoList,parentGroupMomentsList).length===0&&(isSelf||isAdmin)&&!isHelpSellAct}}">
+        <v bind:tap="aeb" class="h9_">
+            <v class="left">
+                <g externalClass="d21" src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/d4eb.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/24e2.png.slim.png'}}"></g> 添加精选素材 </v>
+            <v class="right"> {{isHelpSellActivity?'增加帮卖优势,提高开团销量':'可将素材批量分享社群及朋友圈'}} <v class="ev"></v>
+            </v>
+        </v>
+    </e>
+    <v bind:tap="ad_" class="h9-" wx:elif="{{arrUtil.concat(formatMomentsInfoList,parentGroupMomentsList).length>0&&(isSelf||isAdmin||isHelpSellGroup||isHelpSellAct)}}">
+        <e useNew bind:onImpr="aec">
+            <v class="b50"> 本团精选素材({{arrUtil.concat(formatMomentsInfoList,parentGroupMomentsList).length}}) <v class="right">
+                    <v class="h_a">{{arrUtil.getFirstMomentsItem(formatMomentsInfoList,parentGroupMomentsList).momentsDesc.content}}</v>
+                    <g lazyLoad externalClass="h_b" mode="aspectFill" quality="{{50}}" resizeWidth="198" src="{{arrUtil.getFirstMomentsItem(formatMomentsInfoList,parentGroupMomentsList).coverUrl||imgUtil.getCDNImgURL('wx/02f7')}}"></g>
+                    <v class="ev"></v>
+                </v>
+            </v>
+        </e>
+    </v>
+</block>

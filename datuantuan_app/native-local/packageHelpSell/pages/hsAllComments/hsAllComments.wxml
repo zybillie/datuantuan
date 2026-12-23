@@ -1,0 +1,69 @@
+<r style="display: contents">
+    <el usePlace title="团长评价"></el>
+    <v bind:touchend="$onPageViewTouchEnd" class="b69">
+        <v class="d5t" style="top: {{kttHeader.navBarHeightRpx-1}}rpx">
+            <v class="eyc">
+                <v class="bj3">差评率取最近60天评价，系统自动剔除恶意评价跟刷评</v>
+            </v>
+        </v>
+        <e useNew log="7175128" wx:if="{{supplyNotReadNum}}">
+            <v bindtap="handleToReplayMessage" class="cl_" data-log="7175128">
+                <text>{{supplyNotReadNum}}条新消息</text>
+            </v>
+        </e>
+        <n0 class="aiy eo6" id="commentList"></n0>
+        <hw bindcancel="handleInviteComment" bindconfirm="handleSpecialInvite" cancelText="直接分享邀评" okText="定向专属邀评" type="cancel-confirm" wx:if="{{helpSellList.length}}"></hw>
+        <hw bindconfirm="handleInviteComment" okText="直接分享邀评" wx:else></hw>
+    </v>
+    <c bind:close="setDataBooleanChange" closeType="inner" data-path="showInviteCommentDialog" wx:if="{{showInviteCommentDialog}}">
+        <v class="eyd">
+            <v class="eye"></v>
+            <v class="aia">
+                <v class="d4" wx:if="{{statData.isTopLvl}}">请继续保持差评率低于2%，可保持</v>
+                <v class="d4" wx:else>差评率低于{{statData.ngtiveScrRtoThreshold}}%则有机会解锁</v>
+                <v class="d4">认证标签 <a mode="heightFix" src="{{statData.womLvlIcon||defaultIcon}}" vClass="eyf" webp="{{false}}"></a>
+                </v>
+            </v>
+            <button bindtap="handleShowShare" class="eyg">立即邀请</button>
+            <v class="gr">*系统会自动剔除恶意差评与刷评，请多多邀请帮卖团长评价</v>
+        </v>
+    </c>
+    <eu newVersion bind:close="u" shareParams="{{shareParams}}" show="{{$shareConfig.show}}"></eu>
+    <p slow bind:close="handleSpecialInvite" show="{{showSpecialInvitePanel}}" title="定向专属邀评" titleClass="bk_">
+        <v bindtap="setDataBooleanChange" class="eye" data-path="showIntrDialog" slot="sup-title"></v>
+        <v class="dd" slot="body">
+            <v class="eyh">您还差{{commentsCntDiff}}条评价有机会解锁口碑，以下是60天内未评价的帮卖团长(共{{noCommentsHsellCnt}}个）</v>
+            <scroll-view scrollY class="vc">
+                <s bind:loadMore="queryInviteHsellList" hasMore="{{hasMore}}" loading="{{isloading}}" noMoreText="" rootMargin="{{200}}">
+                    <v bindtap="changeSelect" class="group-item" data-is-invited="{{item.isInvited}}" data-user-no="{{item.userNo}}" wx:for="{{helpSellList}}">
+                        <m select="{{selectMap[item.userNo]}}"></m>
+                        <v class="ur">
+                            <j externalClass="h" maskClass="{{item.isInvited?'bjb':''}}" src="{{item.avatar}}"></j>
+                            <v class="eyi" wx:if="{{item.isInvited}}">已邀评</v>
+                        </v>
+                        <v class="a34">
+                            <v class="aiz {{item.isInvited?'eyj':''}}">{{item.nickname}}</v>
+                            <v class="elu">近60天帮卖金额： <text>¥{{item.hsellOrderAmt60d}}</text>
+                            </v>
+                        </v>
+                    </v>
+                </s>
+            </scroll-view>
+            <v class="aya">
+                <v bindtap="handleAllSelect" class="c3w">
+                    <m select="{{selectAll}}"></m>
+                    <text>全选</text>
+                </v>
+                <v bindtap="handleSendInvite" class="awb">定向专属邀评({{selectSize}}人)</v>
+            </v>
+        </v>
+    </p>
+    <c bind:close="setDataBooleanChange" closeType="inner" data-path="showIntrDialog" wx:if="{{showIntrDialog}}">
+        <v class="byi">
+            <v class="eyk">定向专属邀评</v>
+            <v class="eyl">发送定向专属邀评后，未评价的帮卖团长将收到邀评消息，评价转化率更高哦</v>
+            <a src="wx/0d4c.png" vClass="eym"></a>
+            <v bindtap="setDataBooleanChange" class="eyg" data-path="showIntrDialog">我知道了</v>
+        </v>
+    </c>
+</r>

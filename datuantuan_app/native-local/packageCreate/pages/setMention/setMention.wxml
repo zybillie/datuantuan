@@ -1,0 +1,111 @@
+<r style="display: contents">
+    <el usePlace title="设置{{nickname}}"></el>
+    <block wx:if="{{searchKey||categoryList.length||!utils.isEmptyList(mentionHasMore,mentionInfoList,supplyHasMore,supplyInfoList)}}">
+        <v class="eb7">
+            <v class="t7">
+                <eg bind:onSearch="handleMentionSearch" exClsSearchClass="dw0" placeholder="搜索{{nickname}}名称" placeholderStyle="color: #9C9C9C" searchValue="{{searchKey}}"></eg>
+            </v>
+            <v class="ck- ecc">
+                <v class="eb8">
+                    <v class="eb9">我的{{nickname}}</v>
+                    <v bindtap="gotoAddMention" class="eb_" wx:if="{{!$isGroupAdmin}}">
+                        <v class="d5s"></v>
+                        <v>添加{{nickname}}</v>
+                    </v>
+                </v>
+                <v class="category-tab">
+                    <m1 bind:select="handleCategoryClick" id="category-tab" selectCategoryId="{{selectCategoryId}}" tabs="{{categoryList}}" wx:if="{{categoryList.length>0}}"></m1>
+                </v>
+                <block wx:if="{{!utils.isEmptyList(mentionHasMore,mentionInfoList,supplyHasMore,supplyInfoList)}}">
+                    <v class="eb-">
+                        <s bind:loadMore="loadMentionData" hasMore="{{mentionHasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{200}}">
+                            <v bindtap="handleToggleMentionCheck" class="ecd" data-site-no="{{item.siteNo}}" wx:if="{{expendAll||index<3}}" wx:for="{{mentionInfoList}}" wx:key="index">
+                                <v class="{{selectedMention[item.siteNo]?'ecf':'ece'}}"></v>
+                                <v class="a-m">
+                                    <v class="ecg">
+                                        <v class="ech">{{item.siteName}}</v>
+                                        <v class="eci">{{item.shippingAddress}}</v>
+                                        <v class="ecj" wx:if="{{item.receiveName}}">联系人：{{item.receiveName}}{{item.mobile}}</v>
+                                        <v class="alu" wx:if="{{item.siteManagerUserNo&&(mentionManagerEnabled||showSiteManagerUserNo)}}">
+                                            <v>自提点管理员：</v>
+                                            <v class="gh">
+                                                <a resizeWidth="{{40}}" src="{{item.siteManagerAvatar}}" vClass="h" webp="{{false}}"></a>
+                                            </v>
+                                            <v class="alw">{{item.siteManagerNickname}}</v>
+                                        </v>
+                                        <v class="eck" wx:if="{{item.imageList&&item.imageList.length}}">
+                                            <a catchtap="previewMentionCover" data-url-index="{{index}}" data-url-list="{{item.imageList}}" mode="aspectFill" src="{{imageItem}}" vClass="ecl" wx:for="{{item.imageList}}" wx:for-item="imageItem" wx:key="index"></a>
+                                        </v>
+                                    </v>
+                                    <v catchtap="gotoEditMention" class="ecm" data-site-no="{{item.siteNo}}" wx:if="{{!$isGroupAdmin}}"></v>
+                                </v>
+                            </v>
+                        </s>
+                    </v>
+                    <v bindtap="setDataBooleanChange" class="d2q {{expendAll?'af7':''}}" data-path="expendAll" wx:if="{{mentionInfoList.length>3&&(isHelpSellDirectOpen||isCopyHelpsell)}}">
+                        <block wx:if="{{expendAll}}">收起</block>
+                        <block wx:else>展开剩余{{total-3}}个</block>
+                    </v>
+                    <block wx:if="{{isCopyHelpsell||isHelpSellDirectOpen}}">
+                        <v class="eb8" style="border-top: 2rpx solid #f4f4f4">
+                            <v class="eb9">供货团长自提点</v>
+                        </v>
+                        <v class="eb-">
+                            <v class="mention-info-list">
+                                <s bind:loadMore="loadSupplyData" hasMore="{{supplyHasMore}}" loading="{{helpSellLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{scene!=='oneClickBatch'}}">
+                                    <v bindtap="handleToggleMentionCheck" class="ecd" data-site-no="{{item.siteNo}}" wx:for="{{supplyInfoList}}" wx:key="index">
+                                        <v class="{{selectedMention[item.siteNo]?'ecf':'ece'}}"></v>
+                                        <v class="a-m">
+                                            <v class="ecg">
+                                                <v class="ech">{{item.siteName}}</v>
+                                                <v class="eci">{{item.shippingAddress}}</v>
+                                                <v class="ecj">联系人：{{item.receiveName}}{{item.mobile}}</v>
+                                                <v class="eck" wx:if="{{item.imageList}}">
+                                                    <a catchtap="previewMentionCover" data-url-index="{{index}}" data-url-list="{{item.imageList}}" mode="aspectFill" src="{{imageItem}}" vClass="ecl" wx:for="{{item.imageList}}" wx:for-item="imageItem" wx:key="index"></a>
+                                                </v>
+                                            </v>
+                                        </v>
+                                    </v>
+                                </s>
+                                <v bindtap="handleChaneChooseParent" class="ecd" data-path="chooseParent" style="padding-bottom: 12rpx" wx:else>
+                                    <v class="{{chooseParent?'ecf':'ece'}}"></v>
+                                    <v class="a-m">
+                                        <v class="ecg">
+                                            <v class="ech">使用本专题供货团长设置的自提点</v>
+                                        </v>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                    </block>
+                </block>
+            </v>
+        </v>
+        <v class="tt" wx:if="{{utils.isEmptyList(mentionHasMore,mentionInfoList,supplyHasMore,supplyInfoList)}}">
+            <bw hintText="暂无搜索结果" type="search"></bw>
+        </v>
+        <block wx:if="{{!utils.isEmptyList(mentionHasMore,mentionInfoList,supplyHasMore,supplyInfoList)}}">
+            <v class="ecn" wx:if="{{(isCopyHelpsell||isHelpSellDirectOpen)&&showHelpSellTip}}"></v>
+            <t deltaHeight="162"></t>
+            <v class="dt1">
+                <v class="eco" wx:if="{{(isCopyHelpsell||isHelpSellDirectOpen)&&showHelpSellTip}}"> 选择的自提点是团员去取货的自提点哦，别选错了 <v bindtap="handleHelpSellTipClose" class="bq"></v>
+                </v>
+                <v class="c8j">
+                    <v class="ecp">
+                        <m0 bind:onClick="handleToggleSelectAllMention" chooseParent="{{chooseParent}}" mentionInfoList="{{mentionInfoList}}" selectCategoryId="{{selectCategoryId}}" selectedMention="{{selectedMention}}" showSelectAll="{{!isNearbyGroup}}" supplyInfoList="{{supplyInfoList}}"></m0>
+                    </v>
+                    <v bindtap="submitData" class="lm {{confirmDisabled?'b':''}}" wx:if="{{isHelpSellDirectOpen}}"> 确定并帮卖 <v class="lq" wx:if="{{showTip}}">已勾选您上次所选自提点 <v catchtap="setDataBooleanChange" class="fp" data-path="showTip"></v>
+                        </v>
+                    </v>
+                    <v bindtap="submitData" class="lm {{confirmDisabled?'b':''}}" wx:else>确定</v>
+                </v>
+                <t></t>
+            </v>
+        </block>
+    </block>
+    <v class="tt" wx:else>
+        <bw hintText="没有可用{{nickname}}">
+            <v bindtap="gotoAddMention" class="a1a">添加{{nickname}}</v>
+        </bw>
+    </v>
+</r>

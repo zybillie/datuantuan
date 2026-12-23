@@ -1,0 +1,1 @@
+var i=require("../../../c");(0,i.p)({p:{item:[3,{}],colName:[0,""]},m:{goToLocalLivingActivity(){var{item:t}=this.data;(0,i.O)({url:i.L.localLivingActivity,params:{goods_id:t.goodsId,owner_user_no:this.$getCurrentUserNo()}})}}});

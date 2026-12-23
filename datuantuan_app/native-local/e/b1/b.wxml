@@ -1,0 +1,7 @@
+<v class="observer aet observer-class" wx:if="{{useNew}}">
+    <slot></slot>
+</v>
+<block wx:else>
+    <v class="observer observer-class"></v>
+    <slot></slot>
+</block>

@@ -1,0 +1,1 @@
+<ee noPreview bind:addImage="handleAddImage" bind:deleteGallery="handleDelete" bind:onGalleryUrlChange="handleGalleryUrlChange" galleryUrl="{{imgList}}" grap="{{grap}}" hideAddBtn="{{false}}" isRect="{{isRect}}" itemBorderRadius="{{4}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{length}}"></ee>

@@ -1,0 +1,62 @@
+<p bind:close="hide" show="{{show}}">
+    <v class="gm" slot="body">
+        <v class="fo">
+            <v class="t">{{item.subActivityType===9&&toC?'选择要撤排的商品':'选择商品'}}</v>
+            <v bindtap="hide" class="bq">
+                <v class="aqn r_"></v>
+                <v class="aqn aqo"></v>
+            </v>
+        </v>
+        <scroll-view scrollY class="abd">
+            <v class="a-k" wx:if="{{item.subActivityType!==9}}">
+                <eh canFold isB isRefund item="{{item}}" parentOrderSn="{{item.parentOrderSn}}" wrapClass="a-l"></eh>
+            </v>
+            <v class="suborder-list-wrap">
+                <v bindtap="u7" class="abe {{subOrder.availableCancelNumber<=0?'a-w':''}}" data-index="{{index}}" wx:for="{{subOrderMapList}}" wx:for-item="subOrder" wx:key="subOrderSn">
+                    <v class="r8 {{subOrder.isSelected?'lz':''}} {{subOrder.availableCancelNumber<=0?'b':''}}"></v>
+                    <v class="a-m">
+                        <v class="left">
+                            <v class="adg {{subOrder.availableCancelNumber<=0?'ant':''}}">
+                                <v class="a-n">
+                                    <v class="a-o {{subOrder.isSelected?'a5d':''}}">
+                                        <text>{{subOrder.goodsName}}</text>
+                                        <text wx:if="{{subOrder.goodsSpecification}}">({{subOrder.goodsSpecification}})</text>
+                                    </v>
+                                    <v class="dj">+{{subOrder.goodsNumber}}件</v>
+                                </v>
+                                <v class="a-p" wx:if="{{item.subActivityType!==9}}">
+                                    <block wx:if="{{subOrder.verificationNumber!==subOrder.goodsNumber}}">
+                                        <text class="a-q" wx:if="{{subOrder.verificationNumber>0}}">已核销{{subOrder.verificationNumber}}件</text>
+                                        <text class="a-q" wx:if="{{subOrder.verificationNumber>0&&subOrder.needVerificationNumber>0}}">，</text>
+                                        <text class="a-q" wx:if="{{subOrder.needVerificationNumber>0}}">待核销{{subOrder.needVerificationNumber}}件</text>
+                                    </block>
+                                    <text class="a-q" wx:else>已全部核销</text>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="right">
+                            <v class="a-t">
+                                <button catchtap="u9" class="aks" data-index="{{index}}" data-type="{{OPERATION_TYPE.MINUS}}" disabled="{{subOrder.operateCancelNumber<=1}}" hoverClass="a-v"></button>
+                                <v class="akr {{subOrder.availableCancelNumber<=0?'ab':''}}"> {{subOrder.operateCancelNumber}} </v>
+                                <button catchtap="u9" class="a-u" data-index="{{index}}" data-type="{{OPERATION_TYPE.PLUS}}" disabled="{{subOrder.operateCancelNumber>=subOrder.availableCancelNumber}}" hoverClass="a-v"></button>
+                            </v>
+                            <v class="a-r" wx:if="{{subOrder.cancelStatus===SUBORDER_CANCEL_STATUS.CANCELLED}}"> 已全部取消 </v>
+                            <v class="a-r" wx:elif="{{subOrder.alreadyCancelNumber}}"> 已取消{{subOrder.alreadyCancelNumber}}件 </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="ha">
+            <v bindtap="handleSelectAll" class="azs">
+                <v class="a-x {{isSelectedAllDisable?'b':isSelectedAll?'lz':''}}"></v>
+                <v class="lj">全选</v>
+            </v>
+            <v class="azw">
+                <v class="a-y">共{{selectedCancelNumber}}件</v>
+                <button bindtap="confirm" class="aa" disabled="{{disableConfirm}}"> {{disableConfirm?'请选择商品':item.subActivityType===9&&toC?'确认撤排':'确认取消'}} </button>
+            </v>
+        </v>
+    </v>
+</p>
+<ei bind:close="closeConfirmDialog" bind:submit="u6" selectedCancelSubOrder="{{selectedCancelSubOrder}}" subActivityType="{{item.subActivityType}}" toC="{{toC}}" wx:if="{{confirmDialogVisible}}"></ei>

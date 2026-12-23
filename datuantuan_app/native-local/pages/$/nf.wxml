@@ -1,0 +1,51 @@
+<template name="timeCount">
+    <v class="dp {{small?'bok':''}}" wx:if="{{item.endTime}}"> ( <g externalClass="bol" src="https://promotion.pddpic.com/promo/ktt/wx/11f8.png.slim.png"></g>
+        <block wx:if="{{item.endTimeDay}}">仅剩{{item.endTimeDay}}天</block>
+        <q endTime="{{item.endTime}}" secAccuracy="1" timeWrapStyle="bhf" wx:else></q>) </v>
+</template>
+<v class="hc_" wx:if="{{displayPromotionList.length>0||shippingFeeList.length>0}}">
+    <v class="hc-" wx:if="{{displayPromotionList.length>0}}">
+        <e useNew bind:onImpr="onImpr" bindtap="mF" observerClass="hda">
+            <v class="hdb">优惠</v>
+            <block wx:if="{{displayPromotionList.length>1}}">
+                <v class="hcv">已选最佳优惠</v>
+                <v class="hdc">
+                    <text>-¥</text>
+                    <text class="azy">{{totalPromotionPriceYuan}}</text>
+                </v>
+            </block>
+            <block wx:else>
+                <v class="gzs" style="background-image:url({{displayPromotionList[0].icon}});" wx:if="{{displayPromotionList[0].icon}}"></v>
+                <v class="hcv">{{displayPromotionList[0].displayName}}</v>
+                <v class="hdc">
+                    <text>-¥</text>
+                    <text class="azy">{{displayPromotionList[0].discountYuan}}</text>
+                </v>
+            </block>
+            <template is="timeCount" data="{{item:displayEndTimeInfo}}" wx:if="{{!showPromotionDetail}}"></template>
+            <v class="{{showPromotionDetail?'x0':'hy'}}"></v>
+        </e>
+        <v class="fp2" wx:if="{{showPromotionDetail&&displayPromotionList.length>0}}">
+            <v class="hck" wx:for="{{displayPromotionList}}" wx:key="index">
+                <v class="hdd">
+                    <v class="gzs" style="background-image:url({{item.icon}});" wx:if="{{item.icon}}"></v>
+                    <text class="hde">{{item.displayName}}</text>
+                    <template is="timeCount" data="{{item:item,small:true}}"></template>
+                </v>
+                <v class="ep">-¥<text class="azy">{{item.discountYuan}}</text>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="hdf" wx:if="{{displayPromotionList.length>0&&shippingFeeList.length>0}}"></v>
+    <v class="hdg" wx:if="{{shippingFeeList.length}}">
+        <v class="hck" wx:for="{{shippingFeeList}}" wx:key="index">
+            <v class="hdd">
+                <text class="hde">{{item.displayName}}</text>
+                <text class="m2" wx:if="{{item.shipAmountDesc}}">{{item.shipAmountDesc}}</text>
+            </v>
+            <v class="ep">¥<text class="azy">{{item.priceYuan}}</text>
+            </v>
+        </v>
+    </v>
+</v>

@@ -1,0 +1,31 @@
+<r style="display: contents">
+    <el usePlace title="历史记录"></el>
+    <v class="c28 {{isGroupLhbTab?'group-lhb':''}}">
+        <include src="../../g/c/a.wxml"></include>
+        <s bind:loadMore="loadMyReward" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="">
+            <v bindtap="handleToDetail" class="l7" data-act-id="{{item.awardActId}}" wx:for="{{lhbList}}" wx:key="index">
+                <v class="c3b">
+                    <block wx:if="{{isGroupLhbTab}}">
+                        <v class="dl">
+                            <v class="cz_">{{item.activityTitle}}</v>
+                        </v>
+                        <v class="dl d1">活动时间：{{item.startTime}}-{{item.endTime}}</v>
+                    </block>
+                    <block wx:else>
+                        <v class="dl">第{{item.term}}期龙虎榜</v>
+                        <v class="dl d1">活动时间：{{item.startTime}}-{{item.endTime}}</v>
+                    </block>
+                </v>
+                <v class="by2 b2h" wx:if="{{item.status===0}}">未开始</v>
+                <v class="by2 esi" wx:elif="{{item.status===1}}">进行中</v>
+                <v class="by2" wx:elif="{{item.status===3}}">已取消</v>
+                <v class="by2" wx:else>已结束</v>
+                <v class="c3c"></v>
+            </v>
+        </s>
+    </v>
+    <v class="tt" wx:if="{{!lhbList.length&&!hasMore}}">
+        <bw hintText="当前暂无帮卖龙虎榜"></bw>
+    </v>
+    <hw bind:confirm="handleCreateNew" okDisable="{{!lhbList.length&&isLoading}}" okText="创建"></hw>
+</r>

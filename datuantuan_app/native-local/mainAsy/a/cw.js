@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{subscribeTimes:[1,0],totalTimes:[1,2]},m:{close(){this.t("close")},repeatSubscribe(){this.t("repeatSubscribe")}}});

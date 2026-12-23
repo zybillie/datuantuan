@@ -1,0 +1,1 @@
+Component({properties:{categoryId:{type:String,value:""},categoryName:{type:String,value:""},title:{type:String,value:""},desc:{type:String,value:""}},methods:{close(){this.triggerEvent("close")},deleteCategory(){var{categoryId:e}=this.data;this.triggerEvent("onDelete",{value:e})}}});

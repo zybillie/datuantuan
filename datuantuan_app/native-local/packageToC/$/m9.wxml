@@ -1,0 +1,18 @@
+<v class="ghm">
+    <v class="g0-"> 支付成功 </v>
+    <v class="g1a"> 再邀请{{orderGroupInfo.remainGroupNum}}人参与拼团，成团即可获得商品 </v>
+    <v class="g1b">
+        <v class="g1c">时间剩余</v>
+        <v class="g1d">
+            <cz endTime="{{orderGroupInfo.expireTime}}" secAccuracy="1"></cz>
+        </v>
+    </v>
+    <v class="g1e">
+        <v class="g1f" style="{{orderGroupInfo.joinGroupUsers[index]?'background: url('+orderGroupInfo.joinGroupUsers[index].avatar+'); background-size: contain; display:block':'border: 2rpx dotted #979797'}}" wx:for="{{orderGroupInfo.totalGroupNum}}" wx:key="index">
+            <v class="g1g" wx:if="{{orderGroupInfo.joinGroupUsers[index]}}"></v>
+            <v class="g1h" wx:if="{{index===0}}">团长</v>
+            <v class="c1o" wx:if="{{!orderGroupInfo.joinGroupUsers[index]}}"></v>
+        </v>
+    </v>
+    <button bind:tap="gotoShare" class="g1i" openType="share">立即邀请好友</button>
+</v>

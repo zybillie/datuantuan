@@ -1,0 +1,1 @@
+(0,require("../../../c").p)({p:{show:[2,!1],title:[0,""],contentText:[0,""]},m:{N3(){this.t("close")},hL(){this.t("close"),this.t("confirm")}}});

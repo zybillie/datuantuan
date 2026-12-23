@@ -1,0 +1,66 @@
+<r style="display: contents">
+    <el usePlace title="发放奖励"></el>
+    <v class="be5">
+        <v class="tab-container" style="top: {{navBarHeight}}px">
+            <v bindtap="switchTab" class="a1f {{curTabKey===PAY_TYPE.UNPAY?'lz':''}}" data-target="{{PAY_TYPE.UNPAY}}">
+                <v class="by5"> 待支付 </v>
+            </v>
+            <v bindtap="switchTab" class="a1f {{curTabKey===PAY_TYPE.PAID?'lz':''}}" data-target="{{PAY_TYPE.PAID}}">
+                <v class="by5"> 已支付 </v>
+            </v>
+        </v>
+        <v class="list-container" wx:if="{{list.length>0}}">
+            <s bind:loadMore="onLoadMore" hasMore="{{hasMore}}" noMoreText="{{list.length>0?'没有更多了':''}}" rootMargin="{{1000}}">
+                <v bindtap="handleSelect" class="ack" data-user-no="{{item.userNo}}" wx:for="{{list}}" wx:key="index">
+                    <v class="eyt" wx:if="{{curTabKey===PAY_TYPE.UNPAY}}">
+                        <m select="{{selectedMap[item.userNo]}}"></m>
+                    </v>
+                    <v class="zt" style="margin-left: {{curTabKey===PAY_TYPE.UNPAY?'51rpx':0}}">
+                        <v class="dy">
+                            <a mode="aspectFill" src="{{item.avatar}}" vClass="h" webp="{{false}}"></a>
+                            <v class="j">{{item.nickname}}</v>
+                        </v>
+                        <v class="eyu">帮卖金额¥{{item.helpSellGmvStr}}</v>
+                    </v>
+                    <v class="x1">{{curTabKey===PAY_TYPE.UNPAY?'待':'已'}}支付金额<text>¥</text>
+                        <text class="g5">{{item.rewardAmountStr}}</text>
+                    </v>
+                </v>
+            </s>
+        </v>
+        <v class="tt" wx:elif="{{!hasMore}}">
+            <bw bottomMarginRatio="0" hintText="暂无{{curTabKey===PAY_TYPE.UNPAY?'待':'已'}}支付奖励"></bw>
+        </v>
+        <t deltaHeight="{{138}}"></t>
+        <v class="tl" wx:if="{{curTabKey===PAY_TYPE.UNPAY}}">
+            <v class="gm">
+                <v bindtap="handleSelectAll" class="left">
+                    <m select="{{isSelectedAll}}"></m>
+                    <v class="eyv">选前{{MAX_SELECT}}单</v>
+                </v>
+                <v class="right">
+                    <v class="eyw">总计：<v class="g5">¥<text>{{totalPayAmountStr}}</text>
+                        </v>
+                    </v>
+                    <v bindtap="handlePay" class="eyx">去支付</v>
+                </v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <p slow bind:close="closeUnablePayPanel" show="{{showUnablePayPanel}}">
+        <v class="eyy" slot="body">
+            <v class="eyz">暂无法支付以下<text>{{invalidUserList.length}}</text>位团长奖励 <v bindtap="closeUnablePayPanel" class="bq"></v>
+            </v>
+            <scroll-view scrollY class="ey0">
+                <v class="boa" wx:for="{{invalidUserList}}" wx:key="index">
+                    <j externalClass="h" src="{{item.avatar}}"></j>
+                    <v class="j2">{{item.nickName}}</v>
+                </v>
+            </scroll-view>
+            <v bindtap="handlePay" class="btn" data-type="invalid" wx:if="{{showInvalidPayBtn}}">支付剩余奖励<text>¥{{remainPayAmountStr}}</text>
+            </v>
+            <t></t>
+        </v>
+    </p>
+</r>

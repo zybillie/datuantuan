@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.P=void 0,exports.P={WECHAT:"WEXIN",MALL_BALANCE:"MALL_BALANCE_PAY",FRIEND_PAY:"FRIEND_PAY"};

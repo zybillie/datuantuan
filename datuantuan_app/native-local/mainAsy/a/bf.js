@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({p:{},d:{},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{li(){(0,t.a5)(t.a6.ktt_star_panelty)},tY:(0,t._)(function(){var a=this;return(0,t.f)((0,t.f8)([t.a6.ktt_star_panelty]),function(t){t?a.cancel():a.$showToast({title:"签署协议失败，请重试"})})}),cancel(){this.t("close")}}});

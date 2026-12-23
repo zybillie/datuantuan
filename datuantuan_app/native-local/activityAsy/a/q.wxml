@@ -1,0 +1,55 @@
+<v bindtap="lb" class="fv" wx:if="{{total||isB&&collectionActivityNo&&waitCopyMaterialNum}}">
+    <e useNew bind:onImpr="lc">
+        <v class="fx">
+            <v class="fz">团员晒单</v>
+            <block wx:if="{{total}}">
+                <v class="f0">({{total}})</v>
+                <v class="f1">查看全部 <v class="f2"></v>
+                </v>
+            </block>
+        </v>
+        <block wx:if="{{showBody}}">
+            <v class="f3" wx:if="{{total}}">
+                <v class="f4" wx:for="{{postOrderList}}" wx:key="index">
+                    <v class="f5">
+                        <j externalClass="h" src="{{item.userInfo.avatar}}"></j>
+                        <v class="f6">
+                            <v class="j">{{item.userInfo.nickName}}</v>
+                            <v class="d1">{{item.commentTime}}</v>
+                        </v>
+                    </v>
+                    <v class="d3">{{item.commentsInfo.doc}}</v>
+                </v>
+            </v>
+            <v class="f_" wx:elif="{{isB&&collectionActivityNo&&waitCopyMaterialNum}}">
+                <v class="f-">暂无团员晒单，可选择复制{{waitCopyMaterialNum}}条其他团员晒单(仅团长可见)</v>
+                <v class="ga">去复制</v>
+            </v>
+        </block>
+    </e>
+</v>
+<v bindtap="le" class="fv" wx:if="{{postPicList.length}}">
+    <v class="fx fy">
+        <v class="fz">精选晒图</v>
+        <v class="f1">查看全部 <v class="f2"></v>
+        </v>
+    </v>
+    <v class="gd">
+        <v class="ge" wx:for="{{postPicList}}" wx:key="index">
+            <g externalClass="gf" mode="aspectFill" resizeWidth="246" src="{{item.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON?item.coverUrl:item.url}}"></g>
+            <v class="ea" wx:if="{{img.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON}}"></v>
+        </v>
+    </v>
+</v>
+<e useNew log="{{isB?9148477:9148475}}" wx:if="{{labelList.length}}">
+    <v class="fv fw">
+        <v bindtap="ld" class="fx fy">
+            <v class="fz">该团购所属团长主页晒单</v>
+            <v class="f1">查看全部 <v class="f2"></v>
+            </v>
+        </v>
+        <v class="gb {{$isAcgTheme?'gc':''}}">
+            <v class="f9" wx:for="{{labelList}}" wx:key="index">{{item.labelName}} ({{item.count}})</v>
+        </v>
+    </v>
+</e>

@@ -1,0 +1,31 @@
+<r style="display: contents">
+    <el usePlace title="消息接收人"></el>
+    <block wx:if="{{isLoaded}}">
+        <v class="fm_ fnb" wx:if="{{onlineDivideList.length}}">
+            <v bind:tap="forwardChatMemberSetting" class="fm-" data-type="{{ROLE_TYPE.ONLINE_DIVIDE}}">
+                <v class="left">
+                    <v class="t">消息接收人</v>
+                    <v class="dl">当您设置的接收人在线时，将接收到团员消息</v>
+                </v>
+                <v class="right"> 共{{onlineDivideList.length}}人 <a src="wx/e78a.png" vClass="e_"></a>
+                </v>
+            </v>
+            <v class="fna">
+                <a src="{{item.avatar}}" vClass="h" wx:for="{{onlineDivideList}}" wx:key="userNo"></a>
+            </v>
+        </v>
+        <v class="fm_" wx:if="{{offlineList.length}}">
+            <v bind:tap="forwardChatMemberSetting" class="fm-" data-type="{{ROLE_TYPE.OFFLINE}}">
+                <v class="left">
+                    <v class="t">离线消息接收人</v>
+                    <v class="dl">团长和管理员均不在小程序及pc端聊天环境时时，消息将分配给您设置的人</v>
+                </v>
+                <v class="right"> 共{{offlineList.length}}人 <a src="wx/e78a.png" vClass="e_"></a>
+                </v>
+            </v>
+            <v class="fna">
+                <a src="{{item.avatar}}" vClass="h" wx:for="{{offlineList}}" wx:key="userNo"></a>
+            </v>
+        </v>
+    </block>
+</r>

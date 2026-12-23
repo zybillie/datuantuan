@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({p:{bizToastData:[3,{}]},d:{},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{handleConfirm(){this.t("close"),(0,t.O)({url:t.L.helpSellRewardList})},handleClose(){this.t("close")}}});

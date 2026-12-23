@@ -1,0 +1,36 @@
+<r style="display: contents">
+    <el usePlace title="交易详情"></el>
+    <v class="fqa">
+        <v class="fqb">
+            <v class="fjl">
+                <v class="fqc">
+                    <j externalClass="h" src="{{recordDetail.avatar}}"></j>
+                </v>
+                <v class="fqd"> {{recordDetail.nickName}} </v>
+                <v class="ej5"> +{{recordDetail.orderAmount}} </v>
+            </v>
+            <v class="adq">
+                <v class="dd">
+                    <v class="alk">付款备注</v>
+                    <v class="all">{{recordDetail.buyerMemo||'暂无'}}</v>
+                </v>
+                <v class="dd">
+                    <v class="alk">付款方</v>
+                    <v class="all">{{recordDetail.nickName}}</v>
+                </v>
+                <v class="dd">
+                    <v class="alk">收款码</v>
+                    <v class="all">{{recordDetail.codeName}}</v>
+                </v>
+                <v class="dd">
+                    <v class="alk">收款码编号</v>
+                    <v class="all">{{recordDetail.payCode}}</v>
+                </v>
+                <v class="dd">
+                    <v class="alk">支付时间</v>
+                    <v class="all">{{recordDetail.payTime}}</v>
+                </v>
+            </v>
+        </v>
+    </v>
+</r>

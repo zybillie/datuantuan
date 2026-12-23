@@ -1,0 +1,1 @@
+(0,require("../../c").p)({d:{},p:{options:[4,[]],tips:[4,[]]},observers:{},lifetimes:{},m:{nh:function(t){this.t("chooseChange",{idx:t.currentTarget.dataset.idx,formId:t.detail.formId})},cancel:function(){this.t("cancel")},doNothing(){}}});

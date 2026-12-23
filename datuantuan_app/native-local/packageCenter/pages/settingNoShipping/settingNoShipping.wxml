@@ -1,0 +1,46 @@
+<r style="display: contents">
+    <el usePlace title="不配送地区"></el>
+    <v class="dfk">
+        <v class="dfl">
+            <v class="gp"></v>
+            <v>设置成功后，所有团购均不支持下单配送至所选地区；帮卖团将沿用该供货团长设置的不配送地区</v>
+        </v>
+        <v class="ck-">
+            <v class="dfm" wx:for="{{metaList}}" wx:for-item="metaId" wx:key="*this">
+                <v bindtap="handleTapMeta" class="dfn" data-meta-id="{{metaId}}">
+                    <v class="r8">
+                        <m select="{{metaMap[metaId].checkStatus===CheckStatus.SELECTED}}"></m>
+                    </v>
+                    <v class="dfo"> {{metaMap[metaId].metaName}} </v>
+                </v>
+                <v class="dfp">
+                    <v class="dfq" wx:for="{{metaMap[metaId].metaRegions}}" wx:for-item="regionId" wx:key="*this">
+                        <v bindtap="handleTapRegion" class="r8" data-meta-id="{{metaId}}" data-region-id="{{regionId}}">
+                            <m select="{{regionMap[regionId].checkStatus===CheckStatus.SELECTED}}"></m>
+                        </v>
+                        <v bindtap="handleTapRegionDetail" class="dfr" data-meta-id="{{metaId}}" data-region-id="{{regionId}}"> {{regionMap[regionId].regionName}}({{regionMap[regionId].selectedCityCount||0}}/{{cityMap[regionId].children.length}}) <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="v4" wx:if="{{noShippingText}}"></v>
+        <t></t>
+        <v class="dfs bcp">
+            <v class="dft {{isFold?'dfw':''}}" wx:if="{{noShippingText}}">
+                <scroll-view scrollY class="d4">
+                    <v class="dfu">{{noShippingText}}</v>
+                </scroll-view>
+                <v bindtap="togggleList" class="dfv"></v>
+            </v>
+            <v class="bk6">
+                <v bindtap="handleTapAll" class="b-c">
+                    <v class="r8">
+                        <m select="{{isSelectAll}}"></m>
+                    </v> 全选 </v>
+                <v bindtap="handleSubmit" class="btn">确定</v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+</r>

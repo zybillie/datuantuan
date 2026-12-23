@@ -1,0 +1,9 @@
+<movable-area bindtouchend="handleTouchEnd" style="width: 100%; height: {{lineCount*itemHeight}}rpx">
+    <movable-view bindchange="handleChange" class="movable-item-class eds {{dragTargetKey===data.key&&draging?'p0':''}}" damping="{{40}}" data-index="{{index}}" data-key="{{data.key}}" direction="all" disabled="{{!enableDrag||data.disabled||!draging}}" style="width: 100%;height: {{itemHeight}}rpx" x="{{data.x}}" y="{{data.y}}" wx:for="{{sortList}}" wx:for-item="data" wx:key="key">
+        <v class="item">
+            <v class="j2">{{data.name}}({{data.groupMemberCnt}})</v>
+            <v bind:touchstart="handleDragStart" class="cpe" data-index="{{index}}" data-key="{{data.key}}" wx:if="{{enableDrag}}"></v>
+            <v bindtap="handleModify" class="hro" data-index="{{index}}" wx:else>修改</v>
+        </v>
+    </movable-view>
+</movable-area>

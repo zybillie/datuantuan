@@ -1,0 +1,1 @@
+var r=require("../../c");(0,r.p)({p:{afterDiscountPriceYuan:[0,""],orderPriceYuan:[0,""],skuPrice:[1,0],skuNum:[1,1],fontSizeRpx:[1,32]},observers:{"skuPrice, skuNum":function(u,e){this.s({skuTotalPriceYuan:r.N.price(u*e||0,100)})}},d:{skuTotalPriceYuan:""}});

@@ -1,0 +1,29 @@
+<c bind:close="close" showClose="{{false}}">
+    <v class="gz {{showActivitySkin?'hb':''}} {{isSuperise?doubleEleActivitiesRedPacket?' g9 g_':'g9':''}} {{redPacketType===RED_PACKET_TYPE.subscribe?'g-':''}}">
+        <v class="g0">
+            <a catchtap="close" src="wx/a0bf" vClass="bq"></a>
+        </v>
+        <v class="g1" wx:if="{{redPacketType===RED_PACKET_TYPE.exclusive}}">
+            <v class="g2">
+                <a src="{{captainData.avatar}}" vClass="g3"></a>
+                <v class="g4">{{captainData.nickName}}</v>
+            </v>
+            <v class="dd">“我送你一个专属红包快来领取吧”</v>
+        </v>
+        <block wx:else>
+            <v class="t {{showActivitySkin?'g6':''}}" wx:if="{{isSuperise}}"></v>
+        </block>
+        <v catchtap="lk" class="g7 {{showActivitySkin?'hd':''}}">
+            <a src="wx/dfc2" vClass="g8 hc" wx:if="{{showActivitySkin}}"></a>
+            <block wx:elif="{{isSuperise}}">
+                <a src="wx/520b" vClass="g8" wx:if="{{!doubleEleActivitiesRedPacket}}"></a>
+            </block>
+            <a src="wx/afba" vClass="g8" wx:else></a>
+        </v>
+        <v class="ha">
+            <text wx:if="{{isSuperise}}">领取后<block wx:if="{{redPacketInfo.durationType===2}}">{{redPacketInfo.duration}}小时</block>
+                <block wx:else>2日</block>内可用</text>
+            <text wx:elif="{{redPacketType===RED_PACKET_TYPE.subscribe}}">领取后{{duration}}日内可用</text>
+        </v>
+    </v>
+</c>

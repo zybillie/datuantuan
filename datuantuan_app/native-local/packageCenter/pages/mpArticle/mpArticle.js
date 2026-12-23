@@ -1,0 +1,1 @@
+var e=require("../../../c"),r=require("../../c");(0,e.f_)({pageProperties:r.c4,data:{src:""},initProperties:{query:{}},methods:{onSign:(0,e._)(function(r){var o=this;o.query=r;var{mp_src:i}=r;if(i)return o.s({src:decodeURIComponent(i)}),(0,e.f)();o.goToHome()}),goToHome(){(0,e.dz)({url:e.L.index})}}});

@@ -1,0 +1,17 @@
+<r style="display: contents">
+    <el usePlace title="隐私设置"></el>
+    <v class="ciu">
+        <kr bind:switch="handleSwitch" checked="{{settingMap.fansStatShowMod.value}}" desc="关闭后，团长主页、团详情页将不展示该数据" name="fansStatShowMod" title="展示成员数、跟团人次"></kr>
+    </v>
+    <v class="ciu" wx:if="{{showCaptLevelEntryInSetting}}">
+        <v>
+            <kr bind:switch="handleSwitch" checked="{{settingMap.showCaptLevelToC.value}}" desc="关闭后，别人将无法看到你的带货等级" name="showCaptLevelToC" title="展示带货等级"></kr>
+        </v>
+        <v bind:tap="goToCargoGrade" class="vy">
+            <v class="j2">查看我的带货等级</v>
+            <v class="nj">
+                <v class="ev"></v>
+            </v>
+        </v>
+    </v>
+</r>

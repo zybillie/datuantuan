@@ -1,0 +1,28 @@
+<p show slow bind:close="close" title="限制详情">
+    <v class="hjm" slot="body">
+        <scroll-view enhanced scrollY class="bkr" showScrollbar="{{false}}">
+            <s bind:loadMore="loadMoreList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="transparent" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{listData.length||hasMore}}">
+                <v class="e0r" wx:for="{{listData}}" wx:key="index">
+                    <v class="b25">
+                        <text class="hjn">冻结金额：</text>
+                        <text class="hjo">{{item.amount}}</text>
+                    </v>
+                    <v class="b25">
+                        <text class="hjn">限制说明文案：</text>
+                        <text class="hjo">{{item.subTypeDisplayReason}}</text>
+                    </v>
+                    <v class="b25">
+                        <text class="hjn">限制开始时间：</text>
+                        <text class="hjo">{{item.freezeStartTime}}</text>
+                    </v>
+                    <v class="b25">
+                        <text class="hjn">限制结束时间：</text>
+                        <text class="hjo">{{item.planEndTime}}</text>
+                    </v>
+                </v>
+            </s>
+            <bw hintText="暂无数据" wx:if="{{!listData.length&&!isLoading&&!hasMore}}"></bw>
+        </scroll-view>
+        <t></t>
+    </v>
+</p>

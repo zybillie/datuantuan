@@ -1,0 +1,1 @@
+var s=require("../../../c"),t="https://promotion.pddpic.com/promo/ktt/wx/405e.png.slim.png";(0,s.p)({externalClasses:["external-class"],p:{src:[0,""],mode:[0],style:[0,""]},d:{},m:{Pn(){var{src:s}=this.data;s!==t&&this.s({src:t})},imgLoad(){this.t("load")}}});

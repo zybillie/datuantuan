@@ -1,0 +1,5 @@
+<v class="uq">
+    <v bind:transitionend="{{index===1?'nV':''}}" class="ur {{item.firstHidden?'uv':''}} {{item.fadeIn?'us':''}} {{item.moveRight?'ut':''}} {{item.fadeOut?'uu':''}} avatar-wrap-class" data-idx="{{index}}" style="{{item.style}}; width: {{width}}px; height: {{width}}px" wx:for="{{avatars}}" wx:key="url">
+        <g externalClass="h" src="{{item.url}}"></g>
+    </v>
+</v>

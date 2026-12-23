@@ -1,0 +1,1 @@
+(0,require("../../c").p)({relations:{"../dh/a":{type:"parent"}},p:{index:[1,0],itemSize:[2,!1]}});

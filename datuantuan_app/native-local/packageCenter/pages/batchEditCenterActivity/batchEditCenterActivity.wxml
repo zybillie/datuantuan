@@ -1,0 +1,58 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bind:back="handleBack" title="{{headerTitle}}"></el>
+    <v class="search-view-container" style="top: {{kttHeader.navBarHeightRpx-1}}rpx" wx:if="{{showCategory||groupFeedsFixedFilterVisible}}">
+        <v class="t7" wx:if="{{showCategory}}">
+            <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" externalClass="cp3" placeholder="搜索" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
+            <v bind:tap="b3" class="a-4">
+                <v class="byv">{{categoryName}}</v>
+                <v class="byw"></v>
+            </v>
+        </v>
+        <v class="cy3" wx:if="{{groupFeedsFixedFilterVisible}}">
+            <v bindtap="handleSwitchOpenedActivityTabs" class="cy4 {{item.isActive?'lz':''}}" data-type="{{item.type}}" wx:for="{{openedActivityTabsConfigs}}" wx:key="index">{{item.name}}</v>
+        </v>
+    </v>
+    <v class="bah" wx:if="{{releaseList.length||hasMore}}">
+        <s reload bind:loadMore="loadRelease" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
+            <v bindtap="handleClick" class="ack" data-no="{{item.collectionActivityNo}}" data-participate-count="{{item.participateCount}}" wx:for="{{releaseList}}" wx:key="collectionActivityNo">
+                <hz isFeedsEditing activityNo="{{item.collectionActivityNo}}" data-item="{{item}}" index="{{index}}" isActive="{{activityNoListCacheMap[item.collectionActivityNo]}}" item="{{item}}" viewGroupbalance="{{viewGroupbalance}}" viewSupplyInfo="{{viewSupplyInfo}}"></hz>
+            </v>
+        </s>
+        <t deltaHeight="138"></t>
+    </v>
+    <v class="tt" wx:elif="{{isFinishLoading}}">
+        <bw hintText="{{searchValue?'暂无搜索结果':'暂无团购'}}"></bw>
+    </v>
+    <v class="cy5">
+        <v class="cy6">
+            <v class="cy_" wx:if="{{activityTabType===5}}">
+                <text>已选</text>
+                <text class="a4t">{{activityNoListCacheLength}}</text>
+                <text>个</text>
+            </v>
+            <v class="aru" wx:else>
+                <m bind:onClick="BQ" select="{{batchDeleteChecked}}"></m>
+                <v class="cy7">
+                    <v bindtap="showBatchDelete" class="cy8">选中前{{curBatchDeleteAmount}}条</v>
+                    <v class="cy9"></v>
+                </v>
+            </v>
+            <v class="cy-">
+                <v bindtap="BR" class="lm {{activityNoListCacheLength?'':'b'}}">隐藏({{activityNoListCacheLength}})</v>
+                <v bindtap="handleBatchDeleteGroup" class="lm czb {{activityNoListCacheLength?'':'b'}} {{activityTabType===5?'cza':''}}">{{activityTabType===5?'永久删除':'删除'}}({{activityNoListCacheLength}})</v>
+            </v>
+        </v>
+        <t></t>
+    </v>
+    <gw activityCategory="{{activityCategory}}" activityCategoryStatList="{{activityCategoryStatList}}" bind:close="b3" bind:handleSelectCate="vY" showGroupCatePanel="{{showGroupCatePanel}}"></gw>
+    <p slow bindclose="hideBatchDelete" bodyClass="dbj" show="{{batchDeleteVisible}}" title="请选择选中条数">
+        <v class="czc" slot="body">
+            <v bindtap="handleSelectBatchDeleteOption" class="czd" data-index="{{index}}" wx:for="{{BATCH_DELETE_CONF}}" wx:key="index">
+                <v class="cze">选中前{{item}}条</v>
+                <m select="{{curBatchDeleteAmount===item}}"></m>
+            </v>
+            <t></t>
+        </v>
+    </p>
+    <an id="_wxModal"></an>
+</r>

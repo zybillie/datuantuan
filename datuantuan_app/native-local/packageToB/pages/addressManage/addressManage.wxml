@@ -1,0 +1,58 @@
+<r style="display: contents">
+    <el usePlace title="退货地址"></el>
+    <v class="a68">
+        <block wx:if="{{isInit}}">
+            <v class="t7">
+                <eg bind:onSearch="handleSearch" exClsSearchClass="aea" placeholder="搜索收货人姓名/手机号/地址" placeholderStyle="color: #9C9C9C"></eg>
+            </v>
+            <s bind:loadMore="handleLoadMore" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" rootMargin="{{300}}" wx:if="{{addressIdList.length}}">
+                <v class="a_3">
+                    <v class="item" wx:for="{{addressIdList}}" wx:key="index">
+                        <v bindtap="handleChoose" class="dd" data-address="{{addressMap[item]}}">
+                            <v class="bml">
+                                <v>
+                                    <text class="j2">{{addressMap[item].name}}</text>
+                                    <text class="f4k">{{addressMap[item].mobile}}</text>
+                                </v>
+                                <v class="e4i">{{addressMap[item].addressDetail}}</v>
+                            </v>
+                            <block wx:if="{{!isCtrAddress}}">
+                                <v class="bnh" wx:if="{{chooseId===item}}"></v>
+                                <v class="u5" wx:else>使用</v>
+                            </block>
+                        </v>
+                        <v class="f4o">
+                            <v class="left">
+                                <v class="f4q" wx:if="{{activityLastUsedAddrId===item}}">此团购上次使用</v>
+                                <v class="f4p" wx:elif="{{isCtrAddress&&addressMap[item].recentUseTimeStr}}">最近使用：{{addressMap[item].recentUseTimeStr}}</v>
+                            </v>
+                            <v class="right">
+                                <v bindtap="deleteAddress" class="u5" data-delete-address-id="{{item}}" data-delete-index="{{index}}">删除</v>
+                                <v bindtap="editAddress" class="u5" data-index="{{index}}">修改</v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </s>
+            <hw type="none" wx:if="{{addressIdList.length}}">
+                <v class="ha" slot="body">
+                    <v bindtap="addAddress" class="hk">
+                        <v class="dsy"></v> 添加新地址 </v>
+                </v>
+            </hw>
+            <block wx:else>
+                <v class="a9p">
+                    <bw hintText="暂无收货地址" type="default"></bw>
+                </v>
+                <hw type="none">
+                    <v class="ha" slot="body">
+                        <v bindtap="addAddress" class="hk">
+                            <v class="dsy"></v> 添加新地址 </v>
+                    </v>
+                </hw>
+            </block>
+        </block>
+    </v>
+    <iz bind:editAddrInvalid="editAddrInvalid" bind:saveAddrSuc="saveAddrSuc" btnText="{{isCtrAddress?'保存':'保存并使用'}}" id="editAddressModule"></iz>
+    <an id="_wxModal"></an>
+</r>

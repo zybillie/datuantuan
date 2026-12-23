@@ -1,0 +1,14 @@
+<c bind:close="handleClose" showClose="{{false}}">
+    <v class="a4c">
+        <block wx:if="{{bizToastData.type===1}}">
+            <a src="wx/8dca" vClass="a4g" wx:if="{{bizToastData.conference===2}}"></a>
+            <a src="wx/03a8" vClass=" a4g adn" wx:else></a>
+        </block>
+        <block wx:else>
+            <a src="wx/534f" vClass="a4g" wx:if="{{bizToastData.conference===2}}"></a>
+            <a src="wx/4d6e" vClass="a4g adn" wx:else></a>
+        </block>
+        <v bind:tap="handleClose" class="g0"></v>
+        <v bind:tap="tM" class="btn"></v>
+    </v>
+</c>

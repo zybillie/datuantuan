@@ -1,0 +1,7 @@
+<v class="cy0">
+    <v class="left">
+        <v class="t">{{title}}</v>
+        <v class="dl">{{desc}}</v>
+    </v>
+    <switch bindtap="handleSwitch" checked="{{checked}}" color="#07C160" style="scale: 0.88"></switch>
+</v>

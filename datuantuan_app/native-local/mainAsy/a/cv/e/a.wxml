@@ -1,0 +1,58 @@
+<v class="fy9">
+    <v class="fy_" wx:for="{{listData}}" wx:key="index">
+        <e useNew log="9964845">
+            <v bindtap="goToActPage" class="frc {{noBorder?'frd':''}}" data-resource-sn="{{item.resourceSn}}">
+                <v class="fre">
+                    <v class="header-line">
+                        <g externalClass="frk" mode="aspectFit" src="{{item.brandPicture}}"></g>
+                        <g externalClass="frl" src="https://promotion.pddpic.com/promo/ktt/wx/2b5e.png.slim.png" wx:if="{{item.isTodayMustOpen}}"></g>
+                        <v class="frm">
+                            <v class="l_">
+                                <v class="crb">{{item.resourceName}}</v>
+                            </v>
+                            <v class="h1">{{item.subTitleStr}}</v>
+                        </v>
+                        <v class="frp">
+                            <v class="frq">立即开团</v>
+                            <v class="frs" wx:if="{{item.displayTimeStr}}">{{item.displayTimeStr}}</v>
+                        </v>
+                    </v>
+                    <v class="frt">
+                        <v class="fru {{tabItem.color==='red'?'dzt':'frv'}}" wx:for="{{topTagArr}}" wx:for-item="tabItem" wx:key="index"> {{tabItem.text}} </v>
+                    </v>
+                    <v class="frf">
+                        <v class="frg" wx:if="{{item.minEarnPrice}}">
+                            <v class="frg">赚</v>
+                            <v class="frh">¥</v>
+                            <v class="frg" wx:if="{{item.minEarnPrice===item.maxEarnPrice}}"> {{item.minEarnPrice}} </v>
+                            <v class="frg" wx:else> {{item.minEarnPrice}}-{{item.maxEarnPrice}} </v>
+                        </v>
+                        <v class="bq9">
+                            <v>{{item.helpSellActivityNumStr}}人帮卖</v>
+                            <v class="fl"></v>
+                            <v>{{item.kttOrderCntStr}}人跟团</v>
+                        </v>
+                    </v>
+                    <v class="abd">
+                        <v catch:tap="vT" class="frw" data-item="{{item}}" wx:if="{{item.templateActImage.content}}">
+                            <block wx:if="{{item.templateActImage.type===DETAIL_TYPE.VIDEO}}">
+                                <g externalClass="frx" mode="aspectFill" resizeMaxWidth="{{330}}" src="{{item.templateActImage.cover}}"></g>
+                                <g externalClass="fry" src="https://promotion.pddpic.com/promo/ktt/wx/74b2.png.slim.png"></g>
+                            </block>
+                            <g externalClass="frx" mode="aspectFill" resizeMaxWidth="{{330}}" src="{{item.templateActImage.type===DETAIL_TYPE.SMALL_IMG?item.templateActImage.content[0]:item.templateActImage.content}}" wx:else></g>
+                            <v class="axd">
+                                <g src="https://promotion.pddpic.com/promo/ktt/wx/1548.png.slim.png"></g>
+                            </v>
+                        </v>
+                        <v class="r5" wx:for="{{item.goodsList}}" wx:for-item="goodsItem" wx:key="index">
+                            <v class="fs">
+                                <g mask externalClass="fr0" resizeMaxWidth="{{330}}" src="{{goodsItem.hdThumbUrl}}"></g>
+                                <v class="frz">¥{{goodsItem.skuYuan}}</v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </e>
+    </v>
+</v>

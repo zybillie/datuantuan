@@ -1,0 +1,52 @@
+<p slow bind:close="close" show="{{show}}">
+    <v class="hl3" slot="body">
+        <v bindtap="close" class="hl4">
+            <v class="bq"></v>
+        </v>
+        <v class="gk">
+            <v class="hl5">
+                <v class="h">
+                    <a src="{{baseInfo.avatar}}"></a>
+                </v>
+                <v class="gn">
+                    <v class="j2">{{baseInfo.nickname}} <v bindtap="goChat" class="e5"></v>
+                    </v>
+                    <v class="c7r">
+                        <v class="c7v">{{displayMonth}}月预估奖励：<text>¥{{missionData.totalBonusStr}}</text>
+                        </v>
+                        <v class="d1">有效期至:{{missionData.expireTimeStr}}</v>
+                    </v>
+                </v>
+            </v>
+            <scroll-view scrollY class="er6">
+                <v class="hl6">
+                    <v class="hl7" wx:for="{{missionList}}" wx:key="index">
+                        <v class="bbe">
+                            <v class="hl_ {{item.isFirst?'hl8':''}} {{item.isLast?'hl9':''}}">
+                                <v class="btv {{item.isFirstActive?'hl8':''}} {{item.isLastActive?'hl9':''}}" wx:if="{{item.isActive}}"></v>
+                            </v>
+                        </v>
+                        <v class="bo_">
+                            <v class="dd">
+                                <v class="cbf" wx:if="{{item.isActive}}"></v>
+                                <v class="ly" wx:else></v>
+                                <v> 累计到账<text class="{{item.isActive?'lz':''}}">¥{{item.sumAmountStr}}</text>
+                                </v>
+                            </v>
+                            <v class="ah-">{{item.targetCustomer}}人跟团且交易额达¥{{item.targetGmvStr}}</v>
+                        </v>
+                    </v>
+                    <v class="hl-">
+                        <v class="lq">· 每月月初结算上月奖励，自动打款到账户，数据每天更新1次</v>
+                        <v class="lq">· 按新团长的绑定时间点对应新老活动规则，详见规则</v>
+                    </v>
+                </v>
+            </scroll-view>
+            <v class="awb">
+                <button bind:tap="handleTabShare" class="yt hma" data-invite-action="{{inviteAction.LEARNING_ENTER}}" openType="share"> 分享课程 </button>
+                <button bind:tap="handleTabShare" class="yt" data-invite-action="{{inviteAction.INVITE}}"> 提醒TA卖货 </button>
+            </v>
+            <t></t>
+        </v>
+    </v>
+</p>

@@ -1,0 +1,16 @@
+<v class="recycle-view">
+    <v class="v4" style="height: {{totalHeight}}px"></v>
+    <v class="item-size" style="position: absolute;z-index:1;width:100%;left: 0;top: 0;opacity: 0;visibility: hidden;">
+        <slot name="itemSize"></slot>
+    </v>
+    <v id="top-observer" style="position:absolute;left: 0;width: 100%;top: 0;height: {{beforeHeight}}px;"></v>
+    <v class="aqe" style="top: {{beforeHeight}}px;max-height: {{totalHeight-beforeHeight}}px;">
+        <slot></slot>
+    </v>
+    <v id="bottom-observer" style="position:absolute;left: 0;width: 100%;top: {{endBeforeHeight}}px;height: {{totalHeight-endBeforeHeight}}px"></v>
+    <v class="ac0" wx:if="{{isLoading}}">
+        <v class="aqg"></v>
+        <v class="aqh">正在加载中...</v>
+    </v>
+    <v bind:tap="handleReloadList" class="aqf" wx:elif="{{loadMoreError}}">重新加载</v>
+</v>

@@ -1,0 +1,1 @@
+var t={NameBottom:"nameBottom",NameLeft:"nameLeft"},e={GroupDetail:"groupDetail",Goods:"goods"};(0,require("../../../c").p)({p:{tagList:[3,[]],tagPositionType:[0,t.NameBottom],tagScene:[0,e.GroupDetail],isScrollX:[2,!1]},d:{TAG_POSITION_TYPE:t,TAG_SCENE:e}});

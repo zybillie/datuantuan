@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{pointPerYuan:[0,""],subscribePoint:[0,""],prizeLimitPerDay:[0,""],canSetCommentsPoint:[2,!1],commentsPoint:[0,""],shareAfterOrderPoint:[0,""],signInPoint:[0,""],hasChatPointProgram:[2,!1],shareConditionType:[1,0]},d:{},lifetimes:{},m:{}});

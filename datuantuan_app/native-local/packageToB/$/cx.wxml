@@ -1,0 +1,55 @@
+<template name="logisticsItem">
+    <v class="zr">
+        <v class="d1">
+            <v class="ly"></v>
+            <text userSelect style="margin-right: 16rpx; font-size: 30rpx; font-weight: 500" wx:if="{{trace.traceStatusName}}">{{trace.traceStatusName}}</text>
+            <text style="color:#9c9c9c" wx:if="{{trace.operationTime}}">{{trace.operationTime}}</text>
+        </v>
+        <v class="gn" style="{{needFoldFirst?'max-height: 72rpx; overflow: hidden':''}}"> {{trace.description}} </v>
+    </v>
+</template>
+<v class="y_">
+    <v class="y-">
+        <v class="za" wx:if="{{showQuantity}}">{{index+1}}</v>
+        <v class="zb" wx:if="{{verifyCode||deliverAddress}}">
+            <v>
+                <v class="zc" wx:if="{{verifyCode}}">取件码<text>{{verifyCode}}</text>
+                </v>
+                <v class="zd" wx:if="{{deliverAddress}}">{{deliverAddress}}</v>
+            </v>
+            <v bind:tap="oZ" class="zl" wx:if="{{verifyCode}}">复制</v>
+        </v>
+        <v class="ze">
+            <v class="zf">
+                <v class="zg">
+                    <v class="zh">
+                        <text>{{item.shippingCompany}}：</text>
+                    </v>
+                    <v class="zi">
+                        <text>{{item.trackNo}}</text>
+                    </v>
+                    <v catch:tap="handleModify" class="zj" wx:if="{{canEdit}}"></v>
+                </v>
+                <v class="zk"> {{modifyTime}} </v>
+            </v>
+            <v bind:tap="copyTransportNum" class="zl" data-value="{{item.trackNo}}">复制</v>
+        </v>
+    </v>
+    <v class="zm" wx:if="{{courierMobile}}">
+        <v class="zn">
+            <a src="wx/3245"></a> 快递员：{{courier}} </v>
+        <v bind:tap="callUp" class="zo">拨打电话</v>
+    </v>
+    <v class="zp {{traceList.length>0?'zq':''}}" style="{{courierMobile?'':'margin-top:24rpx'}}">
+        <block wx:if="{{selectedKey===item.randomKey||sampleExpand}}">
+            <template is="logisticsItem" data="{{trace:trace,isFirst:index===0,needFoldFirst:false}}" wx:for="{{traceList}}" wx:for-item="trace" wx:key="index"></template>
+        </block>
+        <template is="logisticsItem" data="{{trace:latestInfo,isFirst:true,needFoldFirst:true}}" wx:else></template>
+    </v>
+    <v bind:tap="oY" class="zs" wx:if="{{showExpendBar&&traceList.length>0}}">
+        <v class="expend-text"> {{selectedKey===item.randomKey||sampleExpand?'收起':'展开'}} </v>
+        <v class="hy {{selectedKey===item.randomKey||sampleExpand?'zt':''}}"></v>
+    </v>
+    <v class="zu" wx:else></v>
+</v>
+<an id="_wxModal"></an>

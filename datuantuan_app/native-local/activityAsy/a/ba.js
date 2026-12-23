@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{recordList:[4,[]],ownSellRecord:[3,{}],hasHelpSell:[2,!1]},d:{},m:{}});

@@ -1,0 +1,159 @@
+<import src="../8/e.wxml"></import>
+<import src="../8/c.wxml"></import>
+<import src="../8/f.wxml"></import>
+<import src="../8/g.wxml"></import>
+<import src="../8/h.wxml"></import>
+<import src="../8/b.wxml"></import>
+<import src="../8/d.wxml"></import>
+<import src="../8/i.wxml"></import>
+<import src="../8/a.wxml"></import>
+<v class="dze dzz" style="border-bottom: none">
+    <v class="b8-">{{isLivestream?'直播'+goodsTitle:goodsTitle}}</v>
+    <v bindtap="switchCardStyle" class="de3" wx:if="{{showSwitchCardStyle}}">
+        <v class="dzj"></v>
+        <text class="dzk">切换{{useNewCardStyle?'旧版':'新版'}}</text>
+    </v>
+    <v class="dzm"></v>
+    <v bindtap="handleForwardXcLibrary" class="dza" data-source="goods" wx:if="{{materialForKtt&&editControl[EDIT_CONFIG.showImportGoodsFromXCLibraryBtn]&&!isLivestream}}">素材导入</v>
+    <v bindtap="selectHelpSellGoods" class="dza" wx:if="{{showPartGoodsSelectBtn}}"> {{showSelectCheckBox?'取消帮卖商品':'选择帮卖商品'}} </v>
+    <v bindtap="loadGoodsFromLibrary" class="dza" wx:elif="{{editControl[EDIT_CONFIG.showAddGoodsFromGoodsLibraryBtn]}}"> 从商品库导入 </v>
+    <v bindtap="loadGoodsFromSettleLibrary" class="dza" wx:if="{{isNewSettleChain}}"> 从供货商主页导入 </v>
+    <v bindtap="loadGoodsFromOfficialLibrary" class="dza" wx:if="{{editControl[EDIT_CONFIG.showAddGoodsFromOfficial]}}"> {{scInfoForEdit&&scInfoForEdit.scResourceSn?'从活动页导入':'从开团清单导入'}} </v>
+</v>
+<eg bind:onSearch="handleSearch" exClsSearchClass="du4" inputClass="search-input" placeholder="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS?'搜索商品名称、角色':'搜索商品名称、规格'}}" placeholderStyle="color: #9C9C9C" wx:if="{{editControl[EDIT_CONFIG.showGoodsSearch]}}"></eg>
+<v class="dz0" wx:else></v>
+<v class="dye" wx:if="{{tabs.length&&tabs.length>1}}">
+    <v class="dyf">
+        <lz bind:selectTabs="selectTabs" selectTabKey="{{selectTabKey}}" tabs="{{tabs}}" tabsMap="{{tabsMap}}"></lz>
+    </v>
+    <e useNew log="6422255" wx:if="{{editControl[EDIT_CONFIG.canEditGoodsInfo]}}">
+        <v bindtap="handleTabsControlClick" class="dyg">
+            <v class="dyh"></v>
+            <v class="dyi">管理</v>
+        </v>
+    </e>
+</v>
+<v id="goods-list-top"></v>
+<block wx:if="{{tab===selectTabKey}}" wx:for="{{tabs}}" wx:for-index="inGoodsIndex" wx:for-item="tab" wx:key="*this">
+    <v class="dyj" wx:if="{{!tabsMap[tab].list.length&&isSearch}}">
+        <bw hintText="{{isSearch?'暂无搜索结果':'暂无商品'}}" type="goods"></bw>
+    </v>
+    <s bind:loadMore="loadMoreCacheList" hasMore="{{tabsMap[tab].hasMore}}" loading="{{tabsMap[tab].loading}}" noMoreText="" rootMargin="{{1800}}" wx:else>
+        <v class="age {{tabs.length&&tabs.length>1?'dx6':''}} {{inViewIndex===tabsMap[tab].doingList.length?'dx7':''}}" wx:if="{{!tabsMap[tab].hasMore||tabsMap[tab].loadIndex>inViewIndex}}" wx:for="{{tabsMap[tab].list}}" wx:for-index="inViewIndex" wx:key="*this">
+            <v class="d2d">
+                <v id="goods_card_top_{{item}}" style="position: absolute; height: 0; margin-top: -{{navBarHeight+30}}px;"></v>
+                <v catchtap="chooseHelpSellGoods" class="d2e" data-unique="{{item}}" wx:if="{{showSelectCheckBox}}"></v>
+                <v class="dx8">
+                    <v class="dx" wx:if="{{showSelectCheckBox&&!goodsMap[item].goodsIsDelete}}">
+                        <m select="{{goodsMap[item].isSelectedHelpSell}}"></m>
+                    </v>
+                    <v class="dx9">
+                        <v class="d1n {{editControl[EDIT_CONFIG.canEditGoodsInfo]?'':'d1o'}} {{goodsMap[item].isGoodsBlocked?'d1p':''}}">
+                            <v class="dya">{{inViewIndex+1}}</v>
+                            <v class="dyb" wx:if="{{goodsMap[item].isGoodsBlocked}}">商品屏蔽中</v>
+                            <block wx:if="{{showController.showGoodsEditBtns( {EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,canFreeSignUp:canFreeSignUp} )}}">
+                                <block wx:if="{{!goodsMap[item].goodsStatus||goodsMap[item].goodsStatus!==ActivityGoodsStatus.DELETE}}">
+                                    <include src="../h/c.wxml"></include>
+                                    <include src="../h/a.wxml"></include>
+                                    <include src="../h/d.wxml"></include>
+                                    <include src="../h/b.wxml"></include>
+                                </block>
+                            </block>
+                        </v>
+                        <v class="dx_" wx:if="{{!useNewCardStyle}}">
+                            <template is="goodsName" data="{{name:'名称',placeholder:'请输入商品名称',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap}}"></template>
+                            <template is="goodsDesc" data="{{name:'商品描述',item:item,EDIT_CONFIG:EDIT_CONFIG,goodsMap:goodsMap,showSelectCheckBox:showSelectCheckBox}}"></template>
+                            <template is="goodsSku" data="{{name:'规格',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap,isSupplyChain:isSupplyChain,isAcgChain:subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}"></template>
+                            <v class="dot" wx:if="{{isSupplyChain&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+                                <text class="bfw">进货价<text class="dz8">(¥)</text>
+                                </text>
+                                <v class="c2x">
+                                    <v class="ll">
+                                        <block wx:if="{{goodsMap[item].costPriceLowYuan!==goodsMap[item].costPriceHighYuan}}"> {{goodsMap[item].costPriceLowYuan}}-{{goodsMap[item].costPriceHighYuan}} </block>
+                                        <block wx:else>{{goodsMap[item].costPriceLowYuan}}</block>
+                                    </v>
+                                </v>
+                            </v>
+                            <template is="goodsPrice" data="{{name:'价格',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap,isSupplyChain:isSupplyChain,canFreeSignUp:canFreeSignUp,maxSupplyChainPremiun:maxSupplyChainPremiun,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,commissionConfigType:commissionConfigType,COMMISSION_CONFIG_TYPE:COMMISSION_CONFIG_TYPE,SUPPLY_CHAIN_PREMIUN:SUPPLY_CHAIN_PREMIUN,MAX_GOODS_PRICE:MAX_GOODS_PRICE}}"></template>
+                            <v class="dot" wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER&&commissionConfigType===COMMISSION_CONFIG_TYPE.FREE_PRICING}}">
+                                <text class="bfw">进货价<text class="dz8">(¥)</text>
+                                </text>
+                                <v class="c2x">
+                                    <v>
+                                        <block wx:if="{{goodsMap[item].costPriceYuanInterval[0]!==goodsMap[item].costPriceYuanInterval[1]}}"> {{goodsMap[item].costPriceYuanInterval[0]}}-{{goodsMap[item].costPriceYuanInterval[1]}} </block>
+                                        <block wx:else>{{goodsMap[item].costPriceYuanInterval[0]}}</block>
+                                    </v>
+                                </v>
+                            </v>
+                            <template is="quantity" data="{{name:'库存',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap,GOODS_MATERIAL_TYPE:GOODS_MATERIAL_TYPE}}"></template>
+                            <template is="goodsWeight" data="{{item:item,goodsMap:goodsMap,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl}}" wx:if="{{transportChargeByWeight}}"></template>
+                            <block wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER&&$groupGray.useLimitQuantity}}">
+                                <v bindtap="goToSetSpec" class="dot" data-from="quantity" data-unique="{{item}}" wx:if="{{goodsMap[item].needGoToMulSku}}">
+                                    <text class="bfw">本团可售</text>
+                                    <v class="c2x">
+                                        <v> {{goodsMap[item].skuList.length}}个规格， <text wx:if="{{goodsMap[item].skuLimitQuantityInfo.quantityType===1}}">不限</text>
+                                            <text wx:else>共{{goodsMap[item].skuLimitQuantityInfo.limitQuantity}}个</text>
+                                        </v>
+                                        <v class="s- ll"> (已团<text class="ll">{{goodsMap[item].skuLimitQuantityInfo.soldQuantity||0}}件</text>， <text wx:if="{{goodsMap[item].skuLimitQuantityInfo.reserveQuantity>0}}">支付中<text class="ll">{{goodsMap[item].skuLimitQuantityInfo.reserveQuantity}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsMap[item].skuLimitQuantityInfo.quantityType===1}}">不限</text>
+                                            <text class="ll" wx:else>{{goodsMap[item].skuLimitQuantityInfo.limitQuantity-goodsMap[item].skuLimitQuantityInfo.soldQuantity-goodsMap[item].skuLimitQuantityInfo.reserveQuantity}}件</text>) </v>
+                                    </v>
+                                    <v class="d don"></v>
+                                </v>
+                                <v class="dot" wx:else>
+                                    <text class="bfw">本团可售</text>
+                                    <v class="c2x">
+                                        <input bindblur="onSkuLimitQuantityInfoModifyBlur" bindinput="onSkuLimitQuantityInfoModifyInput" class="dr_ {{goodsMap[item].goodsId?'ll':''}}" data-unique="{{item}}" placeholder="不限" placeholderClass="c" type="number" value="{{goodsMap[item].skuList[0].skuLimitQuantity.quantityType===1?'':goodsMap[item].skuList[0].skuLimitQuantity.limitQuantity}}"></input>
+                                        <v class="s- ll" wx:if="{{goodsMap[item].goodsId}}"> (已团<text class="ll">{{goodsMap[item].skuList[0].skuLimitQuantity.soldQuantity||0}}件</text>， <text wx:if="{{goodsMap[item].skuList[0].skuLimitQuantity.reserveQuantity>0}}">支付中<text class="ll">{{goodsMap[item].skuList[0].skuLimitQuantity.reserveQuantity||0}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsMap[item].skuList[0].skuLimitQuantity.quantityType===1}}">不限</text>
+                                            <text class="ll" wx:else>{{goodsMap[item].skuList[0].skuLimitQuantity.limitQuantity-goodsMap[item].skuList[0].skuLimitQuantity.soldQuantity-goodsMap[item].skuList[0].skuLimitQuantity.reserveQuantity}}件</text>) </v>
+                                    </v>
+                                </v>
+                            </block>
+                            <v bindtap="checkAllowedByEvent" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-message="{{goodsMap[item].disableEditGoodsMsg}}" wx:if="{{goodsMap[item].isExpend}}">
+                                <include src="../o/a.wxml"></include>
+                                <v class="dqb">
+                                    <v class="dqc">
+                                        <v class="bfw">设置为秒杀商品</v>
+                                        <v class="c2x">
+                                            <switch bindchange="changeQuickSellSwitch" checked="{{goodsMap[item].goodsActivityType===1}}" color="#07C160" data-unique="{{item}}" disabled="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditQuickSellSwitch]}}"></switch>
+                                        </v>
+                                    </v>
+                                    <v class="dqd" wx:if="{{goodsMap[item].goodsActivityType===1}}">
+                                        <v class="cnc">
+                                            <g3 bind:change="onGoodsStartTimeChange" customTextColor="#58595B" data-unique="{{item}}" disabled="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditQuickSellStartTime]}}" showText="{{goodsMap[item].showSpikeStartTime}}" value="{{goodsMap[item].spikeStartTimeStr}}"></g3>
+                                        </v>
+                                        <v class="_w"></v>
+                                        <v class="bl_">
+                                            <g3 bind:change="onGoodsEndTimeChange" customTextColor="#58595B" data-unique="{{item}}" disabled="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditQuickSellEndTime]}}" showText="{{goodsMap[item].showSpikeEndTime}}" value="{{goodsMap[item].spikeEndTimeStr}}"></g3>
+                                        </v>
+                                    </v>
+                                </v>
+                                <v class="dot dz7" data-focus="{{item}}_priceInYuan" data-from="price" data-unique="{{item}}">
+                                    <text class="bfw">划线价<text class="dz8">(¥)</text>
+                                    </text>
+                                    <l7 bind:onGoodsPriceModifyBlur="onGoodsPriceModifyBlur" disabled="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditGoodsInfo]}}" marketPriceYuan="{{goodsMap[item].marketPriceYuan}}" priceInterval="{{goodsMap[item].priceInterval}}" unique="{{item}}"></l7>
+                                </v>
+                                <template is="goodsCostPrice" data="{{goodsMap:goodsMap,item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl}}" wx:if="{{!isSupplyChain&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER}}"></template>
+                                <template is="goodsIdentifier" data="{{goodsMap:goodsMap,item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl}}"></template>
+                                <v bindtap="handleChangeClass" class="dot" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-in-view-index="{{inViewIndex}}">
+                                    <text class="bfw">更换分类</text>
+                                    <v class="c2x">
+                                        <text class="cyy dsg {{!editControl[EDIT_CONFIG.canEditGoodsInfo]?'d0a':''}}">{{goodsMap[item].displayCategoryName||goodsMap[item].categoryName}}</text>
+                                    </v>
+                                    <v class="d don"></v>
+                                </v>
+                            </v>
+                            <v bindtap="toggleExpendBar" class="d14" data-expend-bar-key="goods" data-goods-index="{{inViewIndex}}" data-tab-index="{{inGoodsIndex}}" data-unique="{{item}}" wx:else>
+                                <v class="d15 d16"> 更多商品设置 <v class="aw6"></v>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="z2" wx:else>
+                            <dp bind:onEditGoods="editGoods" bind:spikeStatusChange="onGoodsSpikeStatusChange" canEditGoodsInfo="{{editControl[EDIT_CONFIG.canEditGoodsInfo]||editControl[EDIT_CONFIG.canEditMultiSpecs]}}" data-unique="{{item}}" goodsInfo="{{goodsMap[item]}}" serverTime="{{serverTime}}"></dp>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </s>
+    <template is="goodsControl" data="{{name:'商品',isSearch:isSearch,tabsMap:tabsMap,tab:tab,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,imgUtil:imgUtil,MAX_GOODS_LENGTH:MAX_GOODS_LENGTH,isSupplyChain:isSupplyChain,canFreeSignUp:canFreeSignUp,backEndDeletedGoodsNumber:backEndDeletedGoodsNumber}}"></template>
+</block>

@@ -1,0 +1,19 @@
+<r style="display: contents">
+    <el usePlace title="设置赠品"></el>
+    <v class="dr1">
+        <eg doesLiveSearch bind:onSearch="handleSearch" exClsSearchClass="du4" placeholder="搜索商品名称" placeholderStyle="color: #9C9C9C"></eg>
+        <v class="abe" wx:for="{{showList}}" wx:key="*this">
+            <lj bind:onBtnClick="handleAdd" data-index="{{item}}" goodsInfo="{{goodsList[item]}}"></lj>
+            <v class="dr2" wx:if="{{goodsList[item].giveawayEditable}}">
+                <lk bindonDelete="handleDelete" bindonEdit="handleEdit" data-index="{{item}}" goodsInfo="{{goodsList[item].giveawayEditable}}"></lk>
+            </v>
+        </v>
+        <bw hintText="暂无搜索结果" type="search" wx:if="{{showList.length===0}}"></bw>
+        <t></t>
+        <v bindtap="submit" class="ha">
+            <v class="b4o">确定</v>
+            <t></t>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+</r>

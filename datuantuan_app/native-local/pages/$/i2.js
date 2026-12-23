@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.r=void 0,exports.r={url:"/api/ktt_rec/rec_feeds/report_request_id_and_order_sn",$c:!0,$s:!0,$e:!0};

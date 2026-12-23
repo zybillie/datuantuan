@@ -1,0 +1,52 @@
+<template name="star-order-tips">
+    <v class="t-">
+        <v class="dd">您有明星团订单即将逾期发货，请尽快处理</v>
+        <v catch:tap="ee" class="btn">去处理</v>
+    </v>
+</template>
+<r style="display: contents">
+    <el hiddenBorder hideHome usePlace>
+        <v catch:tap="toggleHeaderSelect" class="cbt">
+            <v class="df7"> {{headerText}} <v class="aor" wx:if="{{canSwitch}}"></v>
+            </v>
+        </v>
+    </el>
+    <v class="tt" wx:if="{{noOrderAuth&&isAdminManager}}">
+        <e log="{{toBTracingData.noPermissionEmptyBlock}}">
+            <bw content="可联系团长开启" title="暂无相关权限" type="order"></bw>
+        </e>
+    </v>
+    <v bind:touchend="$onPageViewTouchEnd" class="cb8" style="min-height: calc(100vh - {{kttHeader.navBarHeight}}px)" wx:else>
+        <o5 message="{{pushMessage}}" show="{{showPushNoticePop}}"></o5>
+        <v class="e5e" id="top-tips-container" style="{{topTipsFixed?'position:fixed;top:'+kttHeader.navBarHeight+'px':''}}">
+            <template is="star-order-tips" data wx:if="{{showStarOrderTip}}"></template>
+            <v class="e5g {{showStarOrderTip!==false?'t6':''}}">
+                <cs bind:closeDialog="ec" bind:update="ec" externalClass="aj5" publicNumber="{{ACTION_PROP.COMPLEX_ORDER_SUBSCRIBE}}" subscribeScene="{{ACTION_PROP.COMPLEX_ORDER_SUBSCRIBE}}"></cs>
+            </v>
+        </v>
+        <v class="e5f" style="height: {{topTipsHeight}}px" wx:if="{{topTipsFixed}}"></v>
+        <o2 showHotSell id="order-list-c" query="{{query}}" topTipsHeight="{{topTipsHeight}}" trackingData="{{toCTracingData}}" wx:if="{{selectedPage===PAGE_TYPE.TO_C}}"></o2>
+        <o3 id="order-list-b" noTips="{{showStarOrderTip}}" query="{{query}}" topTipsHeight="{{topTipsHeight}}" trackingData="{{toBTracingData}}" wx:if="{{selectedPage===PAGE_TYPE.TO_B}}"></o3>
+        <o4 id="order-list-b-acg" noTips="{{showStarOrderTip}}" query="{{query}}" topTipsHeight="{{topTipsHeight}}" trackingData="{{toBTracingData}}" wx:if="{{selectedPage===PAGE_TYPE.TO_B_ACG}}"></o4>
+        <cs bind:closeDialog="eV" publicNumber="{{publicNumber}}" refresh="{{publicNumberDialogShow}}" userNo="{{userInfo.userNo}}" wx:if="{{publicNumberDialogShow}}"></cs>
+    </v>
+    <v catch:tap="toggleHeaderSelect" catch:touchmove="preventTouchMove" class="aj8" style="top: {{navBarHeight}}px" wx:if="{{pageSelectPanelVisible}}">
+        <v class="df8">
+            <v catch:tap="handlePageSelect" class="df9" data-page="{{item}}" wx:for="{{pageList}}" wx:key="index">
+                <v class="df_"> {{item.text}} <b4 pureText content="{{badgeData[BADGE_ID.COMPLEXT_ORDER_LIST].number}}" externalClass="e5h" wx:if="{{item.type===PAGE_TYPE.TO_B&&badgeData[BADGE_ID.COMPLEXT_ORDER_LIST].number}}"></b4>
+                </v>
+            </v>
+        </v>
+    </v>
+    <o6 wx:if="{{selectedPage===PAGE_TYPE.TO_C}}"></o6>
+    <an id="_wxModal"></an>
+    <include src="../../../e/db/a.wxml"></include>
+    <e7 pageSn="{{pageSn}}"></e7>
+    <c useDefaultBg bind:close="Lt" closeType="inner" wx:if="{{orderConfirmDialogVisible}}">
+        <v class="ak3">
+            <v class="t">温馨提示</v>
+            <v class="d4">自提类订单，建议引导团员扫码核销或者确认收货</v>
+            <v bind:tap="Lt" class="btn">我知道了</v>
+        </v>
+    </c>
+</r>

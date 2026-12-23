@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{showSetBtn:[2,!0],isGroupLhb:[2,!1]},d:{},m:{close(){this.t("close")},handleSetLhb(){this.t("handleSetLhb")}}});

@@ -1,0 +1,7 @@
+<v class="d63 {{hideSide?'t6':''}}" wx:if="{{show}}">
+    <v class="e9h">
+        <g bindtap="handleClose" externalClass="hfk" src="https://promotion.pddpic.com/promo/ktt/wx/f448.png.slim.png"></g>
+        <g externalClass="cn2 e3p" src="https://promotion.pddpic.com/promo/ktt/wx/1249.png.slim.png" wx:if="{{hideSide}}"></g>
+        <g bindtap="handleClick" externalClass="cn2" src="https://promotion.pddpic.com/promo/ktt/wx/4d41.gif" wx:else></g>
+    </v>
+</v>

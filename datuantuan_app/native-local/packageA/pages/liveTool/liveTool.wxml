@@ -1,0 +1,69 @@
+<r style="display: contents">
+    <el usePlace title="直播工具"></el>
+    <v class="b2a">
+        <v class="b2p"> 快团团电脑端支持专业设备直播，画面更高清 <v bind:tap="copyObsPushLink" class="b2q">复制网址</v>
+        </v>
+        <v class="b2b">
+            <v class="b2c">
+                <j externalClass="h" src="{{userInfoVo.avatar}}"></j>
+                <v class="b2d">
+                    <v class="j2">{{userInfoVo.nickName}}</v>
+                    <v class="ka">直播场数: {{liveShowCnt}}</v>
+                </v>
+            </v>
+        </v>
+        <v class="b2e">
+            <v class="kx"> 直播记录 <v class="b2f">可查看近20天的直播回放</v>
+            </v>
+            <s bind:loadMore="loadLiveList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{liveList.length}}">
+                <v bindtap="handleLiveItem" class="l7" data-index="{{index}}" wx:for="{{liveList}}" wx:key="index">
+                    <v class="e9">
+                        <j>
+                            <g class="fj" externalClass="fj" mode="aspectFill" resizeWidth="270" src="{{item.cover}}"></g>
+                        </j>
+                        <v class="b2g" wx:if="{{item.status===LIVE_STATUS.LIVING}}">
+                            <g externalClass="av" mode="widthFix" src="{{imgUtil.getCDNImgURL('wx/3707.gif')}}"></g>
+                            <v class="aw">直播中</v>
+                        </v>
+                        <v class="by2 b2h" wx:elif="{{item.status===LIVE_STATUS.UN_START}}"></v>
+                        <v class="by2 ahb" wx:elif="{{item.status===LIVE_STATUS.END}}"></v>
+                    </v>
+                    <v class="f6">
+                        <v>
+                            <v class="t">{{item.title}}</v>
+                            <v class="d1" wx:if="{{item.status===LIVE_STATUS.END}}">
+                                <text class="b2o">{{item.startAtTime}}开播</text>
+                                <text>直播时长:{{item.videoDuration}}分钟</text>
+                            </v>
+                            <block wx:if="{{item.liveShowStartTime&&item.status===LIVE_STATUS.UN_START}}">
+                                <v class="b2i {{item.previewIsNotValid?'b2j':''}}">{{item.liveShowStartTimeStr}}开播 {{item.previewIsNotValid?'未按时开播':''}}</v>
+                                <v class="b2k">{{item.subscribeNum||0}}人预约</v>
+                            </block>
+                            <v class="b2l" wx:else>
+                                <v class="a42">观看: {{item.audienceCnt}}人次</v>
+                                <v class="h9"></v>
+                                <v class="g5">成交金额: ¥{{item.gmvYuan}}</v>
+                            </v>
+                        </v>
+                        <v class="b2m">
+                            <v catch:tap="handle2Statistic" class="btn" data-show-id="{{item.kttShowId}}" wx:if="{{item.showAudienceEntry}}">用户明细</v>
+                            <v catchtap="toBackPlay" class="btn" data-index="{{index}}" wx:if="{{item.replayInfoVo}}">查看回放</v>
+                            <v catchtap="handleShareLive" class="btn b2n" data-index="{{index}}" wx:if="{{(item.status===LIVE_STATUS.LIVING||item.status===LIVE_STATUS.UN_START)&&!item.previewIsNotValid&&item.pushType!==PUSH_TYPE_MAP.SELF}}">分享直播</v>
+                        </v>
+                    </v>
+                </v>
+            </s>
+        </v>
+        <v class="s-">
+            <v bindtap="handleCreate" class="btn">
+                <v>创建直播</v>
+            </v>
+            <t></t>
+        </v>
+        <t></t>
+    </v>
+    <v class="tt" wx:if="{{!liveList.length&&!isLoading}}">
+        <bw hintText="暂无直播"></bw>
+    </v>
+    <eu canShowShortLink externalLink supportPreview bind:close="hideSharePanel" externalLinkData="{{externalLinkData}}" preLoad="{{false}}" shareParams="{{shareParams}}" show="{{showSharePanel}}"></eu>
+</r>

@@ -1,0 +1,55 @@
+<c bind:close="close" showClose="{{false}}" wx:if="{{showPublicPraisePopup}}">
+    <v class="a8v">
+        <v class="gl"></v>
+        <v class="dd">
+            <v class="t">在快团团活跃的近万个供货团长中，只发放<text>50个</text>，发放率不足1%</v>
+            <a src="wx/d1e0" vClass="a8w"></a>
+            <v class="abi">*标签基于大数据自动计算，仅供参考，不代表快团团官方对此标签做出任何保证或承诺</v>
+        </v>
+        <v bind:tap="close" class="ha">知道了</v>
+    </v>
+</c>
+<p show slow bindclose="close" wx:else>
+    <v class="a81" slot="body">
+        <v class="a8x">
+            <v class="t">{{nickname}}的帮卖口碑</v>
+            <v class="a8y">
+                <a mode="heightFix" src="{{markInfo.icon}}" wx:if="{{markInfo.icon}}"></a>
+                <swiper autoplay circular vertical class="a8z" duration="300" easingFunction="easeInOutCubic" interval="3000">
+                    <swiper-item>
+                        <div class="a80">已超越同期<text>{{markInfo.rate}}</text>的团长</div>
+                    </swiper-item>
+                    <swiper-item>
+                        <div class="a80">
+                            <a src="wx/016a"></a>已开启订单保护期 </div>
+                    </swiper-item>
+                </swiper>
+            </v>
+            <v bindtap="close" class="bq"></v>
+        </v>
+        <v class="a83">受春节期间物流影响， 2月9日-2月27日期间口碑数据暂停更新，2月28日起恢复更新。</v>
+        <v class="item a82">
+            <a src="wx/a2ef" vClass="gp"></a>
+            <v class="dl">发货快</v>
+            <v class="gn">
+                <text>{{shpRto}}%</text>的订单72小时内发货</v>
+        </v>
+        <v class="item">
+            <a src="wx/3e4d" vClass="gp"></a>
+            <v class="dl">评价好</v>
+            <v class="gn">
+                <text>{{posEvalRto}}%</text>的团长给出好评</v>
+        </v>
+        <v class="item">
+            <a src="wx/58e9" vClass="gp"></a>
+            <v class="dl">售后优</v>
+            <v class="gn">优于<text>{{weightedCrtAfsRto}}%</text>的团长</v>
+        </v>
+        <v class="item">
+            <a src="wx/45bf" vClass="gp"></a>
+            <v class="dl">订单保护</v>
+            <v class="gn">已开通订单保护期</v>
+        </v>
+        <t></t>
+    </v>
+</p>

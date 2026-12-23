@@ -1,0 +1,27 @@
+<r style="display: contents">
+    <video autoplay class="e-" src="{{baseInfo.replayInfoVo.videoUrl}}"></video>
+    <hl>
+        <hn audienceCountTip="{{baseInfo.audienceCnt+'人观看'}}" bind:subscribeLive="triggerSubscribe" isSubscribed="{{baseInfo.isSubscribed||isSelf}}" organizer="{{baseInfo.userInfoVo}}" slot="nav-item" track="{{tracking}}" wx:if="{{baseInfo.userInfoVo}}"></hn>
+    </hl>
+    <v class="b31">
+        <v class="ll"></v>
+        <v class="b32"> 回放中 </v>
+    </v>
+    <v class="b33">
+        <v bind:tap="sharePanelTap" class="b-" data-type="share-video" openType="share"></v>
+        <v bind:tap="deleteVideo" class="b34" wx:if="{{isSelf}}"></v>
+    </v>
+    <eu newVersion bind:close="hideSharePanel" shareParams="{{shareParams}}" show="{{showSharePanel}}" type="{{shareType}}"></eu>
+    <an id="_wxModal"></an>
+    <v class="b35" wx:if="{{showEndUp}}">
+        <v class="b36">
+            <g src="{{baseInfo.userInfoVo.avatar||avatar}}"></g>
+        </v>
+        <v class="b37">
+            <v class="b38">{{baseInfo.userInfoVo.nickName||nickName}}</v>
+            <v class="b39">{{errorMsg||'直播回放已过期'}}</v>
+            <v bindtap="back" class="b3_"> 返回团长主页 {{exitTime>0?exitTime+'(秒)':''}} </v>
+        </v>
+    </v>
+    <bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0"></bp>
+</r>

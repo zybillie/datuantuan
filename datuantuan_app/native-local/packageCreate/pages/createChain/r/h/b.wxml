@@ -1,0 +1,1 @@
+<text bindtap="deleteGoods" class="dyq" data-in-view-index="{{inViewIndex}}" data-index="{{inGoodsIndex}}" data-unique="{{item}}" wx:if="{{editControl[EDIT_CONFIG.canDeleteGoods]}}">删除</text>

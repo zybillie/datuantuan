@@ -1,0 +1,5 @@
+.lu .ll{color:#fa5151}
+.ads{background:#fff;color:#58595b;font-size:28rpx;padding:24rpx;width:100%}
+.ads .btj{background-color:rgba(0,0,0,.03);border-radius:8rpx;margin-top:26rpx;padding:18rpx 24rpx 20rpx}
+.ads .btk{border-top:1px solid rgba(0,0,0,.03);margin-top:26rpx;padding-top:28rpx}
+.ads .btl{padding-bottom:8rpx;padding-top:32rpx}

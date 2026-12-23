@@ -1,0 +1,52 @@
+wx-v,view{box-sizing:border-box;margin:0;padding:0}
+.bju{align-items:center;background:#fff;color:#151516;display:flex;font-size:30rpx;height:96rpx;line-height:1;margin-bottom:16rpx;padding:0 32rpx}
+.bju text{color:#fa5151}
+.bju .bjv{align-items:center;color:#58595b;display:flex;height:80rpx;margin-left:32rpx;width:500rpx}
+.bjw{background:#fff9e4;color:#ff6722;font-size:26rpx;line-height:1.5;overflow:hidden;padding:18rpx 32rpx}
+.bis{padding-top:138rpx;width:100%}
+.bis .bjx{height:70rpx;width:100%}
+.bis .bjy{height:98rpx;width:100%}
+.am1{align-items:center;background-color:#fff;display:flex;height:calc(100rpx * var(--ktt-font-scale, 1));justify-content:flex-start;padding-left:30rpx;width:100%}
+.am1,.am1 text{line-height:calc(100rpx * var(--ktt-font-scale, 1))}
+.am1 text{color:#151516}
+.am1 .y4,.am1 text{font-size:calc(30rpx * var(--ktt-font-scale, 1))}
+.am1 .y4{color:#58595b;line-height:calc(50rpx * var(--ktt-font-scale, 1));margin-left:30rpx;width:548rpx}
+.bjj{margin-top:16rpx}
+.bjk{opacity:0;pointer-events:none}
+.ha{background:#fff;bottom:0;position:fixed;width:100%;z-index:90}
+.ha.t6{display:none}
+.ha .bjz{align-items:center;background:#ffef85;border-radius:0 20rpx 20rpx 0;display:flex;height:40rpx;position:absolute;right:24rpx;top:-12rpx;z-index:9}
+.ha .bjz .j0{color:#ff6722;font-family:PingFangSC-Medium;font-size:28rpx;font-weight:700;line-height:1;padding-left:4rpx;padding-right:8rpx}
+.ha .bjz .gp{height:40rpx;left:-36rpx;position:absolute;top:0;width:40rpx;z-index:2}
+.ha .bjz .gp.bj0{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/c54a.png.slim.png")}
+.ha .bjz .gp.bag,.ha .bjz .gp.bj0{background-position:50%;background-repeat:no-repeat;background-size:contain;height:40rpx;width:40rpx}
+.ha .bjz .gp.bag{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/511a.png.slim.png")}
+.ha .bjz .gp.bj1{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/cf8b.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:40rpx;width:40rpx}
+.ha .gr{height:58rpx;line-height:58rpx;padding-left:32rpx}
+.ha .bj2,.ha .gr{background-color:rgba(255,243,206,.98);color:#ff6722;font-size:26rpx;font-weight:400}
+.ha .bj2{line-height:1.5;padding:16rpx 24rpx}
+.ha .bj3{align-items:flex-start;background:#fff9e4;color:#ff6722;display:flex;font-size:26rpx;line-height:34rpx;padding:18rpx 32rpx}
+.ha .bj3 .aio{flex-shrink:0;height:34rpx;margin-right:4rpx;width:34rpx}
+.ha .bjo{align-items:center;display:flex;font-size:20rpx;justify-content:space-between;line-height:1;margin:12rpx 24rpx 12rpx 32rpx}
+.ha .bjo.az0{margin:0}
+.ha .bjo .avd.az0{margin:12rpx 0 12rpx 32rpx}
+.ha .bjo .avd{align-items:flex-start;display:flex;flex:1 0 auto;flex-direction:column;font-weight:400;justify-content:center}
+.ha .bjo .avd .bjp{align-items:baseline;color:#151516;display:flex;font-family:ktt-number;font-size:28rpx}
+.ha .bjo .avd .bjp .di{color:#ff6722;font-size:34rpx;text-indent:-8rpx}
+.ha .bjo .avd .bjp .g5{color:#ff6722;font-size:44rpx}
+.ha .bjo .avd .bjq{color:#58595b;font-size:22rpx;line-height:22rpx;margin-top:8rpx}
+.ha .bjo .lf{background-color:var(--theme-color-green,#07c160);border-radius:45px;color:#fff;font-size:34rpx;font-weight:500;height:90rpx;line-height:90rpx;text-align:center;width:234rpx}
+.ha .bjo .lf.bjs{opacity:.5}
+.ha .bjo .lf.az0{border-radius:0rpx;height:108rpx;line-height:108rpx;width:292rpx}
+.bjt{background-color:initial;bottom:0;left:0;position:fixed;right:0;top:0;z-index:91}
+.bj4{background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;font-size:34rpx;height:90rpx;line-height:90rpx;margin-left:auto;margin-right:auto;margin-top:20rpx;text-align:center;width:702rpx}
+.bj5{margin-bottom:16rpx}
+.bj6{align-items:center;background-color:#fff9e4;display:flex;height:70rpx;padding-left:30rpx;padding-right:24rpx}
+.bj6 image{height:28rpx;margin-right:8rpx;width:28rpx}
+.bj6 text{color:#ff6722;font-size:26rpx}
+.bj6 .d{height:26rpx;width:26rpx}
+.bj7{background-color:#fff9e4;height:70rpx;justify-content:space-between;padding-left:30rpx;padding-right:24rpx}
+.bj7,.bj7 .left{align-items:center;display:flex}
+.bj7 .left image{height:28rpx;margin-right:8rpx;width:28rpx}
+.bj7 .left text{color:#ff6722;font-size:26rpx;max-width:628rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bj7 .d{height:26rpx;width:26rpx}

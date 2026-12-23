@@ -1,0 +1,77 @@
+<r style="display: contents">
+    <el usePlace bindtap="setDataBooleanChange" data-path="showGuidePopup" wx:if="{{!showMediaPreviewer}}">
+        <v class="fo"> 生成素材<v class="cvy"></v>
+        </v>
+    </el>
+    <bw hintText="暂无可选素材" wx:if="{{!loading&&!describes.length&&!medias.length}}"></bw>
+    <v class="efq gk" wx:if="{{describes.length}}">
+        <v class="t" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+            <v class="xz">
+                <text class="efn a5d efm">选择文案</text>
+            </v>
+            <v bindtap="setDataBooleanChange" class="c5z {{isExpend?'efp':''}}" data-path="isExpend" wx:if="{{showExpend}}">{{isExpend?'收起':'展开'}}</v>
+        </v>
+        <v class="describe-list {{isExpend?'':'ccw'}} {{showExpend?'efr':''}}">
+            <v bindtap="handleDescribeChoose" class="efs" data-index="{{index}}" data-log="5896524" wx:for="{{describes}}" wx:key="content">
+                <text>{{item.content}}</text>
+                <v class="cto cgx" wx:if="{{item.choose}}">{{item.choose}}</v>
+                <v class="cto" wx:else></v>
+            </v>
+        </v>
+    </v>
+    <v class="eft gk" wx:if="{{medias.length}}">
+        <v class="t">
+            <v class="xz">
+                <text class="efn a5d efm">选择图片</text>
+                <text class="efo">(图片最多20张，视频最多1个)</text>
+            </v>
+        </v>
+        <v class="acj">
+            <v bindtap="handlePreview" class="d-" data-index="{{index}}" wx:for="{{medias}}" wx:key="content">
+                <g lazyLoad errorSrc="{{DEFAULT_GOODS_IMGS}}" externalStyle="width:100%;height:100%;" mode="aspectFit" resizeWidth="246" src="{{item.poster||item.url}}"></g>
+                <v class="aod" wx:if="{{item.isVideo}}"></v>
+                <v class="vl" wx:if="{{item.choose}}"></v>
+                <v class="efj" wx:elif="{{item.disable}}"></v>
+                <v catchtap="handleChoose" class="efi" data-index="{{index}}" data-log="5896493">
+                    <v class="cto cgx" wx:if="{{item.choose}}">{{item.choose}}</v>
+                    <v class="cto" wx:else></v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <m8 enableWXPreview bindclose="setDataBooleanChange" current="{{previewIndex}}" data-path="showMediaPreviewer" sources="{{previewMedias}}" wx:if="{{showMediaPreviewer}}"></m8>
+    <c bind:close="handleCloseSuccessPopup" closeType="inner" wx:if="{{showSuccessPopup}}">
+        <v class="efv">
+            <e useNew log="5896547">
+                <v class="t">素材添加成功</v>
+                <v class="a_-">添加成功后同步生成快团团App动态</v>
+                <v bindtap="handleCloseSuccessPopup" class="bm1 uo" data-log="5896550">继续生成素材</v>
+                <v bindtap="handleBack" class="bm1 a76" data-log="5896552">完成</v>
+            </e>
+        </v>
+    </c>
+    <c bind:close="setDataBooleanChange" closeType="inner" data-path="showGuidePopup" wx:if="{{showGuidePopup}}">
+        <v class="efw">
+            <e useNew log="5896542">
+                <v class="t">生成素材</v>
+                <v class="a_-">添加后将生成团购素材和快团团App动态</v>
+                <v bindtap="handleAddByAlbum" class="efx" data-log="5896543" data-path="showXcGuidePopup">
+                    <v class="left">
+                        <v class="an_">1</v>
+                        <v>素材的作用</v>
+                    </v>
+                    <v class="ev"></v>
+                </v>
+                <v bindtap="handleToWeb" class="efx awo" data-log="5896545">
+                    <v class="left">
+                        <v class="an_">2</v> 为何生成快团团App动态？ </v>
+                    <v class="ev"></v>
+                </v>
+            </e>
+        </v>
+    </c>
+    <hw bindcancel="handleConfirm" bindconfirm="handleCancel" cancelClass="{{!describeCount&&!imgCount&&!videoCount?'efu':''}}" cancelText="编辑后添加" confirmClass="{{!imgCount&&!videoCount?'efu':''}}" okText="直接添加" type="cancel-confirm" wx:if="{{describes.length||medias.length}}"></hw>
+    <nf show="{{showXcGuidePopup}}" wx:if="{{showXcGuidePopup}}"></nf>
+    <include src="../../b/a/a.wxml"></include>
+    <an id="_wxModal"></an>
+</r>
