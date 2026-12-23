@@ -66,7 +66,7 @@
             </div>
 
             <el-table :data="pagedMembers" border style="width: 100%" empty-text="暂无数据">
-                <el-table-column label="账号信息" min-width="140">
+                <el-table-column label="账号信息" min-width="118">
                     <template #default="{ row }">
                         <div class="account-cell">
                             <div class="avatar-box">{{ row.nickname.slice(0, 1) }}</div>
@@ -83,23 +83,23 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="spend" label="消费总额" sortable width="96">
+                <el-table-column prop="spend" label="消费总额" sortable min-width="96">
                     <template #default="{ row }">¥{{ row.spend.toFixed(2) }}</template>
                 </el-table-column>
-                <el-table-column prop="refund" label="退款金额" width="96">
+                <el-table-column prop="refund" label="退款金额" width="78">
                     <template #default="{ row }">¥{{ row.refund.toFixed(2) }}</template>
                 </el-table-column>
-                <el-table-column prop="groupCount" label="跟团次数" sortable width="98" />
-                <el-table-column prop="viewCount" label="浏览次数" sortable width="98" />
-                <el-table-column prop="bringCount" label="带来人数" sortable width="98" />
-                <el-table-column prop="lastView" label="最近浏览" sortable min-width="120">
+                <el-table-column prop="groupCount" label="跟团次数" sortable min-width="96" />
+                <el-table-column prop="viewCount" label="浏览次数" sortable min-width="96" />
+                <el-table-column prop="bringCount" label="带来人数" sortable min-width="96" />
+                <el-table-column prop="lastView" label="最近浏览" sortable min-width="108">
                     <template #default="{ row }">
                         <div>{{ row.lastViewTime }}</div>
                         <div class="sub-muted">{{ row.lastViewTitle }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="points" label="可用积分" width="90" />
-                <el-table-column width="104">
+                <el-table-column prop="points" label="可用积分" width="76" />
+                <el-table-column width="90">
                     <template #header>
                         <span class="th-tip">
                             客户类型
@@ -568,5 +568,17 @@ function toggleBlock(row: MemberItem) {
 .ktt-page-text {
     font-size: 13px;
     color: #606266;
+}
+:deep(.el-table__header th .cell) {
+    padding: 0 6px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+:deep(.el-table__body td .cell) {
+    padding: 0 8px;
+}
+:deep(.el-table .caret-wrapper) {
+    width: 16px;
 }
 </style>
