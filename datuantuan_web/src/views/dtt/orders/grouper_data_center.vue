@@ -34,19 +34,25 @@
                 <span class="update-hint">数据更新时间：2026-12-21</span>
             </div>
 
-            <el-table :data="rows" border :show-summary="!hideSummary && rows.length > 0" empty-text="暂无数据">
-                <el-table-column type="index" label="序号" width="64" align="center" />
-                <el-table-column prop="supplier" label="供货商" min-width="110" />
-                <el-table-column prop="pushedOrders" label="采购订单数(已推单)" min-width="130" sortable />
-                <el-table-column prop="paidOrders" label="采购订单数(已支付)" min-width="130" sortable />
-                <el-table-column prop="paidPurchaseAmount" label="采购订单金额(已支付)" min-width="140" sortable />
-                <el-table-column prop="paidMemberAmount" label="团员订单金额(已支付)" min-width="140" sortable />
-                <el-table-column prop="createdSettleCount" label="结算单数(已创单)" min-width="125" sortable />
-                <el-table-column prop="paidSettleCount" label="结算单数(已支付)" min-width="125" sortable />
-                <el-table-column prop="refundPurchaseAmount" label="采购订单金额(已退款)" min-width="140" sortable />
-                <el-table-column prop="refundMemberAmount" label="团员订单金额(已退款)" min-width="140" sortable />
-                <el-table-column prop="refundCount" label="退款笔数" width="100" sortable />
-                <el-table-column prop="shippedOrders" label="采购订单数(已发货)" min-width="130" sortable />
+            <el-table :data="rows" border :show-summary="!hideSummary && rows.length > 0" empty-text="暂无数据" class="dc-table">
+                <el-table-column type="index" label="序号" width="44" align="center" />
+                <el-table-column prop="supplier" label="供货商" min-width="64" />
+                <el-table-column
+                    v-for="col in metricColumns"
+                    :key="col.prop"
+                    :prop="col.prop"
+                    :min-width="col.minWidth"
+                    sortable
+                >
+                    <template #header>
+                        <span class="th-metric">
+                            <span class="th-label">{{ col.label }}</span>
+                            <el-tooltip :content="col.tip" placement="top">
+                                <el-icon class="th-help" @click.stop><QuestionFilled /></el-icon>
+                            </el-tooltip>
+                        </span>
+                    </template>
+                </el-table-column>
             </el-table>
 
             <div class="pager-row">
@@ -66,9 +72,23 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { QuestionFilled } from '@element-plus/icons-vue'
 
 const activeTab = ref('overview')
 const timeOptions = ['昨日', '近3天', '近7天', '本月', '自然月']
+
+const metricColumns = [
+    { prop: 'pushedOrders', label: '采购订单数(已推单)', minWidth: 92, tip: '统计周期内已推送给供货商的采购订单总数' },
+    { prop: 'paidOrders', label: '采购订单数(已支付)', minWidth: 92, tip: '统计周期内已完成支付的采购订单数' },
+    { prop: 'paidPurchaseAmount', label: '采购订单金额(已支付)', minWidth: 98, tip: '统计周期内已支付采购订单的货款总金额' },
+    { prop: 'paidMemberAmount', label: '团员订单金额(已支付)', minWidth: 98, tip: '统计周期内对应团员已支付订单总金额' },
+    { prop: 'createdSettleCount', label: '结算单数(已创单)', minWidth: 90, tip: '统计周期内已生成结算单的数量' },
+    { prop: 'paidSettleCount', label: '结算单数(已支付)', minWidth: 90, tip: '统计周期内已完成支付的结算单数量' },
+    { prop: 'refundPurchaseAmount', label: '采购订单金额(已退款)', minWidth: 98, tip: '统计周期内已退款的采购订单总金额' },
+    { prop: 'refundMemberAmount', label: '团员订单金额(已退款)', minWidth: 98, tip: '统计周期内对应团员订单已退款总金额' },
+    { prop: 'refundCount', label: '退款笔数', minWidth: 78, tip: '统计周期内发生退款的订单笔数' },
+    { prop: 'shippedOrders', label: '采购订单数(已发货)', minWidth: 92, tip: '统计周期内供货商已发货的采购订单数' }
+]
 
 const query = reactive({
     supplier: '全部',
@@ -90,13 +110,43 @@ function handleReset() {
 </script>
 
 <style scoped>
-.dtt-page { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.dtt-card { background: #fff; border-radius: 4px; padding: 16px 20px; }
+.dtt-page { padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.dtt-card { background: #fff; border-radius: 4px; padding: 14px 16px; }
 .top-card { padding-top: 8px; padding-bottom: 4px; }
 .top-tabs :deep(.el-tabs__header) { margin-bottom: 14px; }
 .meta-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; font-size: 13px; color: #606266; }
 .meta-text { color: #303133; }
 .update-hint { color: #909399; }
+.dc-table :deep(.el-table__cell) { padding: 8px 0; font-size: 12px; }
+.dc-table :deep(th .cell) {
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    line-height: 1.35;
+    font-weight: 500;
+}
+.dc-table :deep(td .cell) { padding: 0 4px; }
+.dc-table :deep(.caret-wrapper) {
+    width: 14px;
+    flex-shrink: 0;
+    margin-left: 1px;
+}
+.th-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+}
+.th-label {
+    white-space: normal;
+    word-break: break-all;
+}
+.th-help {
+    color: #909399;
+    font-size: 12px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
 .pager-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 14px; }
 .total-text { font-size: 13px; color: #606266; }
 </style>

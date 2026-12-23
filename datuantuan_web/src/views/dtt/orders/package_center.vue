@@ -15,13 +15,13 @@
             <el-form :model="query" inline class="filter-form">
                 <div class="filter-row">
                     <el-form-item label="活动类型">
-                        <el-select v-model="query.activityType" style="width: 140px">
+                        <el-select v-model="query.activityType" style="width: 118px">
                             <el-option label="我发布的" value="我发布的" />
                             <el-option label="我帮卖的" value="我帮卖的" />
                         </el-select>
                     </el-form-item>
                     <el-form-item label="活动标题">
-                        <el-select v-model="query.activityTitle" style="width: 165px">
+                        <el-select v-model="query.activityTitle" style="width: 136px">
                             <el-option label="全部团购" value="全部团购" />
                             <el-option
                                 label="（店铺）我的好货 跟团中 2026/12/22 18:32发布"
@@ -31,7 +31,7 @@
                         </el-select>
                     </el-form-item>
                     <el-form-item label="包裹状态">
-                        <el-select v-model="query.packageStatus" style="width: 135px">
+                        <el-select v-model="query.packageStatus" style="width: 108px">
                             <el-option label="全部" value="全部" />
                             <el-option label="待揽收" value="待揽收" />
                             <el-option label="已揽收" value="已揽收" />
@@ -41,7 +41,7 @@
                         </el-select>
                     </el-form-item>
                     <el-form-item label="异常类型">
-                        <el-select v-model="query.abnormalType" placeholder="请选择" clearable style="width: 135px">
+                        <el-select v-model="query.abnormalType" placeholder="请选择" clearable style="width: 108px">
                             <el-option label="全选" value="" />
                             <el-option label="揽收超时" value="揽收超时" />
                             <el-option label="物流停滞" value="物流停滞" />
@@ -49,27 +49,43 @@
                         </el-select>
                     </el-form-item>
                     <el-form-item label="物流单号">
-                        <el-input v-model="query.expressNo" placeholder="请输入物流单号" clearable style="width: 155px" />
+                        <el-input v-model="query.expressNo" placeholder="请输入物流单号" clearable style="width: 140px" />
                     </el-form-item>
                 </div>
 
                 <div class="filter-row">
-                    <el-form-item label="退款状态">
-                        <el-select v-model="query.refundStatus" style="width: 140px">
+                    <el-form-item>
+                        <template #label>
+                            <span class="label-with-tip">
+                                <span>退款状态</span>
+                                <el-tooltip content="按订单是否已发起或完成退款筛选包裹" placement="top">
+                                    <el-icon class="label-help"><QuestionFilled /></el-icon>
+                                </el-tooltip>
+                            </span>
+                        </template>
+                        <el-select v-model="query.refundStatus" style="width: 90px">
                             <el-option label="全部" value="全部" />
                             <el-option label="未退款" value="未退款" />
                             <el-option label="已退款" value="已退款" />
                         </el-select>
                     </el-form-item>
                     <el-form-item label="处理状态">
-                        <el-select v-model="query.handleStatus" style="width: 135px">
+                        <el-select v-model="query.handleStatus" style="width: 88px">
                             <el-option label="全部" value="全部" />
                             <el-option label="已处理" value="已处理" />
                             <el-option label="未处理" value="未处理" />
                         </el-select>
                     </el-form-item>
-                    <el-form-item label="取消状态">
-                        <el-select v-model="query.cancelStatus" style="width: 135px">
+                    <el-form-item>
+                        <template #label>
+                            <span class="label-with-tip">
+                                <span>取消状态</span>
+                                <el-tooltip content="按订单是否已取消筛选包裹" placement="top">
+                                    <el-icon class="label-help"><QuestionFilled /></el-icon>
+                                </el-tooltip>
+                            </span>
+                        </template>
+                        <el-select v-model="query.cancelStatus" style="width: 90px">
                             <el-option label="全部" value="全部" />
                             <el-option label="未取消" value="未取消" />
                             <el-option label="已取消" value="已取消" />
@@ -83,10 +99,11 @@
                             start-placeholder="开始时间"
                             end-placeholder="结束时间"
                             value-format="YYYY-MM-DD HH:mm:ss"
-                            style="width: 310px"
+                            class="compact-range-picker"
+                            style="width: 318px"
                         />
                     </el-form-item>
-                    <el-form-item>
+                    <el-form-item class="action-item">
                         <el-button type="primary" @click="page = 1">查询</el-button>
                         <el-button @click="handleReset">重置</el-button>
                     </el-form-item>
@@ -107,38 +124,38 @@
                 </div>
             </div>
 
-            <el-table :data="pagedRows" border empty-text="暂无数据" @selection-change="onSelectionChange">
-                <el-table-column type="selection" width="42" />
-                <el-table-column prop="shipTime" label="发货时间" width="145" />
-                <el-table-column prop="orderNo" label="订单号" width="150" />
-                <el-table-column label="收件人信息" min-width="150">
+            <el-table :data="pagedRows" border empty-text="暂无数据" class="pkg-table" @selection-change="onSelectionChange">
+                <el-table-column type="selection" width="34" />
+                <el-table-column prop="shipTime" label="发货时间" width="82" />
+                <el-table-column prop="orderNo" label="订单号" width="106" />
+                <el-table-column label="收件人信息" min-width="106">
                     <template #default="{ row }">
                         <div>{{ row.receiverName }} {{ row.receiverPhone }}</div>
                         <div class="cell-sub">{{ row.address }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="商品信息" min-width="150">
+                <el-table-column label="商品信息" min-width="96">
                     <template #default="{ row }">
                         <div>{{ row.goodsName }}</div>
                         <div class="cell-sub">{{ row.skuName }} × {{ row.quantity }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="activityTitle" label="活动名称" min-width="120" />
-                <el-table-column label="物流信息" min-width="140">
+                <el-table-column prop="activityTitle" label="活动名称" min-width="72" />
+                <el-table-column label="物流信息" min-width="94">
                     <template #default="{ row }">
                         <div>{{ row.expressCompany }}</div>
                         <div class="cell-sub">{{ row.expressNo }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="packageStatus" label="包裹状态" width="90" />
-                <el-table-column prop="abnormalType" label="异常类型" width="90" />
-                <el-table-column prop="abnormalDuration" label="异常时长" width="90" />
-                <el-table-column prop="refundStatus" label="退款状态" width="85" />
-                <el-table-column prop="handleStatus" label="处理状态" width="85" />
-                <el-table-column prop="cancelStatus" label="取消状态" width="85" />
-                <el-table-column label="操作" width="95" fixed="right">
+                <el-table-column prop="packageStatus" label="包裹状态" width="60" />
+                <el-table-column prop="abnormalType" label="异常类型" width="60" />
+                <el-table-column prop="abnormalDuration" label="异常时长" width="60" />
+                <el-table-column prop="refundStatus" label="退款状态" width="60" />
+                <el-table-column prop="handleStatus" label="处理状态" width="60" />
+                <el-table-column prop="cancelStatus" label="取消状态" width="60" />
+                <el-table-column label="操作" width="76">
                     <template #default="{ row }">
-                        <el-button link type="primary" :disabled="row.handleStatus === '已处理'" @click="markHandled(row)">
+                        <el-button link type="primary" size="small" :disabled="row.handleStatus === '已处理'" @click="markHandled(row)">
                             标记已处理
                         </el-button>
                     </template>
@@ -216,7 +233,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { WarningFilled } from '@element-plus/icons-vue'
+import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
 import { defaultPackages, exportCsvRows, type PackageRecord } from '@/api/dtt/logisticsSupply'
 
 const rows = ref<PackageRecord[]>(defaultPackages.map(item => ({ ...item })))
@@ -327,10 +344,26 @@ function confirmExport() {
     cursor: pointer;
     font-size: 13px;
 }
-.dtt-card { background: #fff; border-radius: 4px; padding: 16px 20px; }
+.dtt-card { background: #fff; border-radius: 4px; padding: 14px 16px; }
 .top-card { padding-top: 8px; padding-bottom: 4px; }
 .dir-tabs :deep(.el-tabs__header) { margin-bottom: 14px; }
-.filter-row { display: flex; flex-wrap: wrap; align-items: center; }
+.filter-row { display: flex; flex-wrap: nowrap; align-items: center; }
+.filter-form :deep(.el-form-item) { margin-right: 10px; margin-bottom: 10px; }
+.filter-form :deep(.el-form-item:last-child) { margin-right: 0; }
+.filter-form :deep(.el-form-item__label) { white-space: nowrap; padding-right: 6px; font-size: 13px; }
+.filter-form :deep(.el-select__wrapper) { padding: 4px 8px; }
+.label-with-tip { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.label-help { color: #909399; font-size: 13px; cursor: pointer; }
+:deep(.compact-range-picker.el-date-editor) { padding: 0 4px !important; }
+:deep(.compact-range-picker .el-range__icon) { display: none; }
+:deep(.compact-range-picker .el-range-input) { font-size: 11px !important; width: 46% !important; }
+:deep(.compact-range-picker .el-range-separator) { padding: 0 2px !important; width: auto !important; flex: 0 0 auto !important; font-size: 11px; }
+:deep(.compact-range-picker .el-range__close-icon) { width: 14px !important; }
+.action-item :deep(.el-button + .el-button) { margin-left: 6px; }
+.pkg-table :deep(.el-table__cell) { padding: 7px 0; font-size: 12px; }
+.pkg-table :deep(.cell) { padding: 0 4px; line-height: 1.4; }
+.pkg-table :deep(th .cell) { white-space: nowrap; font-size: 12px; }
+.pkg-table :deep(.el-button--small) { padding: 0; font-size: 12px; }
 .result-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .result-left { display: flex; align-items: baseline; gap: 10px; }
 .result-title { font-size: 16px; font-weight: 600; color: #303133; }

@@ -28,16 +28,16 @@
                 </div>
                 <div class="filter-row">
                     <el-form-item label="订单状态" label-width="76px">
-                        <el-select v-model="query.orderStatus" style="width: 280px">
-                            <el-option label="全部" value="" />
+                        <el-select v-model="query.orderStatus" style="width: 260px">
+                            <el-option label="全部" value="全部" />
                             <el-option label="待发货" value="待发货" />
                             <el-option label="已发货" value="已发货" />
                         </el-select>
                     </el-form-item>
                     <el-form-item label="团员订单售后状态" label-width="130px">
-                        <el-select v-model="query.aftersaleStatus" placeholder="全部" style="width: 260px">
-                            <el-option label="全部" value="" />
-                            <el-option v-for="st in aftersaleOptions" :key="st" :label="st" :value="st === '全选' ? '' : st" />
+                        <el-select v-model="query.aftersaleStatus" style="width: 240px">
+                            <el-option label="全部" value="全部" />
+                            <el-option v-for="st in aftersaleOptions.filter(s => s !== '全选')" :key="st" :label="st" :value="st" />
                         </el-select>
                     </el-form-item>
                     <el-form-item>
@@ -54,34 +54,34 @@
                 <el-button type="primary" @click="confirmBatchRefund">批量退款</el-button>
             </div>
 
-            <el-table :data="pagedRows" border empty-text="暂无数据" @selection-change="onSelectionChange">
-                <el-table-column type="selection" width="46" />
-                <el-table-column label="商品信息" min-width="200">
+            <el-table :data="pagedRows" border empty-text="暂无数据" class="compact-table" @selection-change="onSelectionChange">
+                <el-table-column type="selection" width="40" />
+                <el-table-column label="商品信息" min-width="155">
                     <template #default="{ row }">
                         <div>{{ row.goodsName }}</div>
                         <div class="cell-sub">数量：{{ row.quantity }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="orderStatus" label="订单状态" width="95" />
-                <el-table-column label="跟团号/昵称" width="130">
+                <el-table-column prop="orderStatus" label="订单状态" width="76" />
+                <el-table-column label="跟团号/昵称" width="106">
                     <template #default="{ row }">{{ row.followNo }} {{ row.nickname }}</template>
                 </el-table-column>
-                <el-table-column label="进货金额" width="105">
+                <el-table-column label="进货金额" width="80">
                     <template #default="{ row }">¥{{ row.purchaseAmount.toFixed(2) }}</template>
                 </el-table-column>
-                <el-table-column label="进货订单信息" min-width="190">
+                <el-table-column label="进货订单信息" min-width="165">
                     <template #default="{ row }">
                         <div>{{ row.purchaseNo }}</div>
                         <div class="cell-sub">{{ row.supplierName }} · {{ row.orderTime }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="收件人信息" min-width="200">
+                <el-table-column label="收件人信息" min-width="165">
                     <template #default="{ row }">
                         <div>{{ row.receiverName }} {{ row.receiverPhone }}</div>
                         <div class="cell-sub">{{ row.address }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="aftersaleStatus" label="团员订单售后状态" width="150" />
+                <el-table-column prop="aftersaleStatus" label="团员订单售后状态" width="136" />
             </el-table>
 
             <div class="pager-row">
@@ -126,8 +126,8 @@ const pageSize = ref(50)
 const query = reactive({
     activityTitle: '',
     goodsName: '',
-    orderStatus: '',
-    aftersaleStatus: ''
+    orderStatus: '全部',
+    aftersaleStatus: '全部'
 })
 
 const goodsOptions = computed(() => Array.from(new Set(rows.value.map(r => r.goodsName))))
@@ -136,8 +136,8 @@ const filteredRows = computed(() =>
     rows.value.filter(r => {
         if (query.activityTitle && r.activityTitle !== query.activityTitle) return false
         if (query.goodsName && r.goodsName !== query.goodsName) return false
-        if (query.orderStatus && r.orderStatus !== query.orderStatus) return false
-        if (query.aftersaleStatus && r.aftersaleStatus !== query.aftersaleStatus) return false
+        if (query.orderStatus && query.orderStatus !== '全部' && r.orderStatus !== query.orderStatus) return false
+        if (query.aftersaleStatus && query.aftersaleStatus !== '全部' && r.aftersaleStatus !== query.aftersaleStatus) return false
         return true
     })
 )
@@ -154,8 +154,8 @@ function onSelectionChange(val: SupplyPurchaseOrder[]) {
 function handleReset() {
     query.activityTitle = ''
     query.goodsName = ''
-    query.orderStatus = ''
-    query.aftersaleStatus = ''
+    query.orderStatus = '全部'
+    query.aftersaleStatus = '全部'
     page.value = 1
 }
 
@@ -202,4 +202,7 @@ async function confirmBatchRefund() {
 .cell-sub { font-size: 12px; color: #909399; margin-top: 2px; }
 .pager-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 14px; }
 .total-text { font-size: 13px; color: #606266; }
+.compact-table :deep(.el-table__cell) { padding: 8px 0; font-size: 12px; }
+.compact-table :deep(.cell) { padding: 0 6px; line-height: 1.45; }
+.compact-table :deep(th .cell) { white-space: nowrap; }
 </style>

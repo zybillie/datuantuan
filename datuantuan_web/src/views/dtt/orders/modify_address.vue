@@ -28,21 +28,21 @@
                 </el-form-item>
             </el-form>
 
-            <el-table :data="pagedRows" border empty-text="暂无数据">
-                <el-table-column prop="activityTitle" label="活动标题" min-width="130" />
-                <el-table-column prop="ownerName" label="所属团长" width="95" />
-                <el-table-column label="跟团号/昵称" width="120">
+            <el-table :data="pagedRows" border empty-text="暂无数据" class="compact-table">
+                <el-table-column prop="activityTitle" label="活动标题" min-width="86" />
+                <el-table-column prop="ownerName" label="所属团长" width="68" />
+                <el-table-column label="跟团号/昵称" width="84">
                     <template #default="{ row }">{{ row.followNo }} {{ row.nickname }}</template>
                 </el-table-column>
-                <el-table-column label="商品信息" min-width="150">
+                <el-table-column label="商品信息" min-width="96">
                     <template #default="{ row }">{{ row.goodsName }} × {{ row.quantity }}</template>
                 </el-table-column>
-                <el-table-column prop="orderTime" label="下单时间" width="145" />
-                <el-table-column prop="beforeInfo" label="收件人信息-修改前" min-width="170" />
-                <el-table-column prop="afterInfo" label="收件人信息-修改后" min-width="170" />
-                <el-table-column prop="remark" label="备注" min-width="95" />
-                <el-table-column prop="orderStatus" label="订单状态" width="95" />
-                <el-table-column label="审核状态" width="90">
+                <el-table-column prop="orderTime" label="下单时间" width="86" />
+                <el-table-column prop="beforeInfo" label="收件人信息-修改前" min-width="136" />
+                <el-table-column prop="afterInfo" label="收件人信息-修改后" min-width="136" />
+                <el-table-column prop="remark" label="备注" min-width="62" />
+                <el-table-column prop="orderStatus" label="订单状态" width="68" />
+                <el-table-column label="审核状态" width="68">
                     <template #default="{ row }">
                         <el-tag
                             :type="row.auditStatus === '已通过' ? 'success' : row.auditStatus === '已驳回' ? 'danger' : 'warning'"
@@ -52,11 +52,11 @@
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="110" fixed="right">
+                <el-table-column label="操作" width="80">
                     <template #default="{ row }">
                         <template v-if="row.auditStatus === '待审核'">
-                            <el-button link type="primary" @click="auditRow(row, '已通过')">通过</el-button>
-                            <el-button link type="danger" @click="auditRow(row, '已驳回')">驳回</el-button>
+                            <el-button link type="primary" size="small" @click="auditRow(row, '已通过')">通过</el-button>
+                            <el-button link type="danger" size="small" @click="auditRow(row, '已驳回')">驳回</el-button>
                         </template>
                         <span v-else class="done-text">已处理</span>
                     </template>
@@ -151,8 +151,8 @@ function auditRow(row: ModifyAddressRecord, status: '已通过' | '已驳回') {
 </script>
 
 <style scoped>
-.dtt-page { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.dtt-card { background: #fff; border-radius: 4px; padding: 16px 20px; }
+.dtt-page { padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.dtt-card { background: #fff; border-radius: 4px; padding: 14px 16px; }
 .rule-title { font-size: 14px; font-weight: 600; color: #303133; }
 .rule-divider { height: 1px; background: #f0f2f5; margin: 12px 0; }
 .rule-body { font-size: 13px; color: #606266; display: flex; align-items: center; gap: 4px; }
@@ -172,4 +172,9 @@ function auditRow(row: ModifyAddressRecord, status: '已通过' | '已驳回') {
 .rule-radio-group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 4px 8px; }
 .rule-radio-item { margin-right: 0; }
 .dialog-footer-center { display: flex; justify-content: center; gap: 12px; }
+.compact-table :deep(.el-table__cell) { padding: 8px 0; font-size: 12px; }
+.compact-table :deep(.cell) { padding: 0 5px; line-height: 1.4; }
+.compact-table :deep(th .cell) { white-space: nowrap; }
+.compact-table :deep(.el-button--small) { padding: 0; font-size: 12px; }
+.compact-table :deep(.el-button + .el-button) { margin-left: 6px; }
 </style>
