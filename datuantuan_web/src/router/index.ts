@@ -116,6 +116,18 @@ const subpageRoutes: RouteRecordRaw[] = [
             slug: 'local_life_edit',
             viewKey: 'local_life/edit'
         }
+    },
+    {
+        path: '/orders/order_detail',
+        name: 'orders-order-detail',
+        component: () => import('@/views/dtt/orders/order_detail.vue'),
+        meta: { title: '订单详情', groupTitle: '订单', groupKey: 'orders' }
+    },
+    {
+        path: '/orders/verification_record',
+        name: 'orders-verification-record',
+        component: () => import('@/views/dtt/orders/verification_record.vue'),
+        meta: { title: '查看核销记录', groupTitle: '订单', groupKey: 'orders' }
     }
 ]
 
