@@ -125,7 +125,7 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getGoodsList, getGroupList, saveGroupList, type DttGroupActivity } from '@/api/dtt/coreData'
+import { getGoodsList, getGroupList, setGroupList, type DttGroupActivity } from '@/api/dtt/coreData'
 
 const route = useRoute()
 const router = useRouter()
@@ -213,13 +213,13 @@ function handleManageCommand(cmd: string) {
   const target = groups.value.find((g) => g.id === activity.value.id)
   if (cmd === 'end' && target) {
     target.status = '已结束'
-    saveGroupList(groups.value)
+    setGroupList(groups.value)
     ElMessage.success('已结束该团购')
     return
   }
   if (cmd === 'delete' && target) {
     target.status = '回收站'
-    saveGroupList(groups.value)
+    setGroupList(groups.value)
     ElMessage.success('已移入回收站')
     router.push('/groups')
     return

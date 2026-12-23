@@ -310,7 +310,7 @@ import { ElMessage, ElMessageBox, type FormInstance } from 'element-plus'
 import {
   getGoodsList,
   getGroupList,
-  saveGroupList,
+  setGroupList,
   type DttGroupActivity
 } from '@/api/dtt/coreData'
 
@@ -450,7 +450,7 @@ function toggleSelect(id: string, checked: boolean) {
 }
 
 function persist() {
-  saveGroupList(groups.value)
+  setGroupList(groups.value)
 }
 
 function goDetail(item: DttGroupActivity) {
