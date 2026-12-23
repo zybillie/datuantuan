@@ -5,6 +5,7 @@ import MainLayout from '@/layout/dtt/MainLayout.vue'
 import { supplierTrackARoutes } from './supplierTrackA'
 import PlaceholderPage from '@/views/dtt/SpecDrivenPage.vue'
 import { ALL_DTT_ROUTES } from '@/config/menu'
+import { supplierTrackBRoutes } from './supplierTrackB'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
@@ -150,6 +151,7 @@ const routes: RouteRecordRaw[] = [
         redirect: '/groups',
         children: [...childrenRoutes, ...subpageRoutes]
     },
+    ...supplierTrackBRoutes,
     ...supplierTrackARoutes,
     {
         path: '/:pathMatch(.*)*',

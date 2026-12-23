@@ -1,5 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 import SupplierLayout from '@/layout/supplier/SupplierLayout.vue'
+import { supplierTrackBChildren } from './supplierTrackB'
 
 export const supplierTrackARoutes: RouteRecordRaw[] = [
     {
@@ -169,6 +170,7 @@ export const supplierTrackARoutes: RouteRecordRaw[] = [
                     activeMenu: '/supplier/send_samples_sticker'
                 }
             },
+            ...supplierTrackBChildren,
             {
                 path: ':pathMatch(.*)*',
                 name: 'supplier_module_placeholder',
