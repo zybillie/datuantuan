@@ -1,0 +1,84 @@
+{
+  "key": "data_crm",
+  "module": "团员运营",
+  "subModule": "",
+  "title": "团员运营",
+  "route": "/data/crm",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [
+    "查看用户",
+    "创建运营计划"
+  ],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/crm/get/user/base/config",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "server_time": "int",
+          "non_white_list_max_coupon_amount": "int",
+          "non_white_list_max_duration_days": "int",
+          "non_white_list_max_cost": "int",
+          "is_max_coupon_amount_white": "bool",
+          "is_max_duration_days_white": "bool",
+          "is_max_cost_white": "bool",
+          "user_pkg_rule_list": [
+            {
+              "min_value": "int",
+              "max_value": "int",
+              "rule_name": "str",
+              "rule_desc": "str"
+            }
+          ],
+          "can_diy_user_pkg": "bool"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/crm/query/user/group/digest",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "server_time": "int",
+          "user_group_digest_list": [
+            {
+              "user_group_name": "str",
+              "user_group_desc": "str",
+              "user_group_tag": "str",
+              "user_group_sn": "int",
+              "user_count": "int",
+              "img_url": "str",
+              "forbidden_paid_sms": "bool"
+            }
+          ],
+          "updated_at": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/data_crm.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "查看用户",
+      "创建运营计划"
+    ],
+    "mainTextPreview": "团员运营\n推荐人群\n自定义人群\n运营计划\n批量给潜力团员发券，刺激下单转化\n每个人群总数上限为50000人，人群更新时间：2026-12-22 00:00:00\n潜在新用户\n拉新客\n近3天浏览团购≥3次，历史未下单\n人群总数：0\n查看用户\n创建运营计划\n高潜下单用户\n促下单\n历史下过单，近3天有加购行为，但未下单\n人群总数：0\n查看用户\n创建运营计划\n新成交用户\n促活跃\n近3天首次下单\n人群总数：0\n查看用户\n创建运营计划\n回头老用户\n历史下单≥5次，近30天有下单\n人群总数：0\n查看用户\n创建运营计划\n预流失用户\n历史下过单，近30天没浏览过团，近60天浏览过团\n人群总数：0\n查看用户\n创建运营计划\n流失用户\n历史下过单，近60天没浏览过团，近90天浏览过团\n人群总数：0\n查看用户\n创建运营计划\n已订阅用户\n历史下过单，且已订阅的用户\n人群总数：0\n查看用户\n创建运营计划\n会员用户\n促复购\n历史下过单，且已成为会员的用户\n人群总数：0\n查看用户\n创建运营计划"
+  }
+}

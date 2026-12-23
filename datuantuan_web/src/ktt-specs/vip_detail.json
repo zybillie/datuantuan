@@ -1,0 +1,127 @@
+{
+  "key": "vip_detail",
+  "module": "会员管理",
+  "subModule": "",
+  "title": "会员管理",
+  "route": "/vip/detail",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [
+    "调整会员",
+    "修改规则"
+  ],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "会员等级",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "成长值",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "等级权益",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "人数",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_vip/user_vip_query_for_business/query_statistic_info",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "member_statistic_infos": [],
+          "can_show_vip": "bool",
+          "can_recommend": "bool",
+          "needs_pop_up": "bool",
+          "needs_show_guide_page": "<redacted>"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_vip/user_vip_query_for_business/query_all_member_info",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "vip_status": "int",
+          "total_members": "int",
+          "vip_level_user_info_list": [
+            {
+              "vip_level": "int",
+              "score_threshold": "int",
+              "discount": "int",
+              "member_num": "int",
+              "top_members": []
+            }
+          ],
+          "non_vip_user_info": {
+            "vip_level": "int",
+            "score_threshold": "int",
+            "discount": "int",
+            "member_num": "int",
+            "top_members": []
+          },
+          "score_generate_rule": {
+            "subscribe_rule": {
+              "subscribe_score": "int"
+            },
+            "order_score_rule": {
+              "money_proportion": "int",
+              "score_proportion": "int"
+            }
+          },
+          "vip_level_rule": {
+            "level_num": "int",
+            "vip_level_info_list": [
+              {
+                "vip_level": "int",
+                "score_threshold": "int",
+                "discount": "int"
+              }
+            ],
+            "promotion_event_sn": "str"
+          },
+          "help_sell_enable": "int",
+          "help_sell_score_enable": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/vip_detail.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "调整会员",
+      "修改规则"
+    ],
+    "mainTextPreview": "会员管理\n当前共有0位会员，0位非会员\n调整会员修改规则\n会员等级\t成长值\t等级权益\t人数\t操作\n\nVIP1\n\t\n100 ~ 500\n\t\n9.8折\n\t0\t查看详情\n\nVIP2\n\t\n500 ~ 1500\n\t\n9.5折\n\t0\t查看详情\n\nVIP3\n\t\n1500以上\n\t\n9.2折\n\t0\t查看详情\n\n非VIP\n\t\n无\n\t\n不享折扣\n\t0\t查看详情"
+  }
+}

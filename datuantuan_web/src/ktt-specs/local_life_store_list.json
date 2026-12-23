@@ -1,0 +1,107 @@
+{
+  "key": "local_life_store_list",
+  "module": "门店管理",
+  "subModule": "",
+  "title": "门店管理",
+  "route": "/local_life/store_list",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [
+    "添加门店"
+  ],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "门店ID",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "门店名称",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "省市区",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "详细地址",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "联系电话",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [
+    {
+      "key": "field_0",
+      "label": "门店ID",
+      "type": "input",
+      "placeholder": "请输入门店ID",
+      "required": false,
+      "readonly": false
+    },
+    {
+      "key": "field_1",
+      "label": "门店ID",
+      "type": "input",
+      "placeholder": "请输入门店名称",
+      "required": false,
+      "readonly": false
+    },
+    {
+      "key": "field_2",
+      "label": "门店ID",
+      "type": "input",
+      "placeholder": "请输入门店地址",
+      "required": false,
+      "readonly": false
+    }
+  ],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_local_service/service_provider_store/query_store_list",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "page_size",
+        "page_number",
+        "store_id",
+        "title_keyword",
+        "address_key_word"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "total": "int",
+          "store_info_list": []
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/local_life_store_list.png",
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "查询",
+      "重置",
+      "添加门店"
+    ],
+    "mainTextPreview": "本地生活门店管理\n门店ID\n门店名称\n门店地址\n查询重置\n添加门店\n门店ID\t门店名称\t省市区\t详细地址\t联系电话\t操作\n还未添加过门店添加门店\n共有 0 条"
+  }
+}

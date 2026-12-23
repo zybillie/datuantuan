@@ -1,0 +1,22 @@
+{
+  "key": "work_wechat_application",
+  "module": "应用管理",
+  "subModule": "",
+  "title": "应用管理",
+  "route": "/work_wechat/index",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [],
+    "mainTextPreview": "企微助手"
+  }
+}

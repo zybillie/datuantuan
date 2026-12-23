@@ -1,0 +1,36 @@
+{
+  "niuyun": {
+    "sms_type": "niuyun",
+    "is_use": 0,
+    "name": "牛云短信",
+    "driver": "com/niu/core/service/core/sms/driver/Nuiyun",
+    "component": "",
+    "params":{},
+    "view": "/src/app/views/setting/sms_niu.vue"
+  },
+
+  "aliyun": {
+    "name": "阿里云短信",
+    "driver": "com.niu.core.service.core.sms.driver.Aliyun",
+    "params": {
+      "sign": "短信签名",
+      "app_key": "APP_KEY",
+      "secret_key": "APP_SECRET"
+    },
+    "encrypt_params": ["secret_key"],
+    "component": "/src/app/views/setting/components/sms-ali.vue"
+  },
+
+  "tencent": {
+    "name": "腾讯云短信",
+    "driver": "com.niu.core.service.core.sms.driver.Tencent",
+    "params": {
+      "sign": "短信签名",
+      "app_id": "APP_ID",
+      "secret_id": "SECRET_ID",
+      "secret_key": "SECRET_KEY"
+    },
+    "encrypt_params": ["secret_key"],
+    "component": "/src/app/views/setting/components/sms-tencent.vue"
+  }
+}

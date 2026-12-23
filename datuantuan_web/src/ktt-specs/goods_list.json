@@ -1,0 +1,211 @@
+{
+  "key": "goods_list",
+  "module": "商品库",
+  "subModule": "",
+  "title": "商品库",
+  "route": "/goods_list",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "商品分类",
+      "type": "select",
+      "placeholder": "请选择商品分类",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "时令鲜果",
+      "type": "select",
+      "placeholder": "请选择时令鲜果",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_2",
+      "label": "肉禽蛋奶",
+      "type": "select",
+      "placeholder": "请选择肉禽蛋奶",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "+手动添加商品",
+    "导入团购/店铺商品",
+    "全选",
+    "取消全选",
+    "批量分类",
+    "批量删除",
+    "去开团"
+  ],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "商品信息",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "描述",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "规格",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "分类",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "库存",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/goods_library/material/query_all",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "category_id",
+        "keyword"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "material_ids": [
+            "int"
+          ],
+          "show_select_all": "bool"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ktt_group/goods_library/category/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "list": [
+            {
+              "category_id": "int",
+              "category_name": "str",
+              "priory": "int",
+              "is_sys_default": "bool",
+              "goods_material_count": "int"
+            }
+          ],
+          "total": "int",
+          "upper_limit": "int",
+          "predefined_category_names": [
+            "str"
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ktt_group/goods_library/material/query_page",
+      "queryKeys": [
+        "page_number",
+        "page_size"
+      ],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "list": [
+            {
+              "material_id": "int",
+              "goods_name": "str",
+              "goods_price": "int",
+              "market_price": "int",
+              "specification": "str",
+              "quantity_type": "int",
+              "quantity": "int",
+              "sold_quantity": "int",
+              "remain_quantity": "int",
+              "reserve_quantity": "int",
+              "description": "str",
+              "category_id": "int",
+              "cat_id": "int",
+              "category_info": {
+                "staple_name": "str",
+                "cat_id": "int",
+                "cat_name": "str",
+                "cat_name1": "str",
+                "cat_name2": "str",
+                "cat_name3": "str",
+                "cat_id1": "int",
+                "cat_id2": "int",
+                "cat_id3": "int",
+                "cat_id4": "int",
+                "level": "int",
+                "leaf": "bool"
+              },
+              "goods_property_list": [],
+              "image_urls": [
+                "str"
+              ],
+              "labels": [],
+              "sku_list": [
+                "dict"
+              ],
+              "video_list": [],
+              "goods_cover": "str",
+              "goods_material_type": "int",
+              "goods_info_sync_status": "int",
+              "has_quantity_sync_relation": "bool"
+            }
+          ],
+          "total": "int",
+          "end": "bool",
+          "upper_limit": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/goods_list.png",
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "+手动添加商品",
+      "导入团购/店铺商品",
+      "查询",
+      "重置",
+      "全选",
+      "取消全选",
+      "批量分类",
+      "批量删除",
+      "去开团"
+    ],
+    "mainTextPreview": "商品库\n您的商品库中已有 5 件商品\n+手动添加商品导入团购/店铺商品\n商品分类：\n全部\n时令鲜果\n肉禽蛋奶\n休闲零食\n粮油日用\n未分类\n分类管理\n价格区间：\n搜索：\n查询重置\n\t商品信息\t描述\t规格\t分类\t库存\t操作\n\n\t\n黑龙江五常稻花香2号当季新米 10斤真空装\n¥49.9\n￥68\n\t\n2026年当季五常核心产区稻花香2号新米，执行标准GB/T 19266，米粒细长清香，煮饭油亮软糯回甘，剩饭不回生。\n\t\n\t\n粮油日用\n\t\n90\n\t\n修改\n复制\n删除\n\n\n\t\n苏北农家散养初生草鸡蛋 30枚防震装\n¥36.8\n￥49.9\n\t\n江苏苏北林间散养草鸡所产新鲜土鸡蛋，吃五谷杂粮和虫草，蛋黄橙红紧实无腥味，每日现捡泡沫托防震包装，破损包赔。\n\t\n\t\n肉禽蛋奶\n\t\n120\n\t\n修改\n复制\n删除\n\n\n\t\n维达超韧4层加厚抽纸 24包整箱装\n¥34.9\n￥49.9\n\t\n100%原生木浆，4层加厚湿水不易破，无荧光增白剂，每包100抽共24包整箱实惠装，家庭日常囤货刚需。\n\t\n\t\n粮油日用\n\t\n200\n\t\n修改\n复制\n删除\n\n\n\t\n四川眉山爱媛38号果冻橙 5斤装\n¥29.9\n￥42.9\n\t\n四川眉山核心产区爱媛38号果冻橙，果径75-85mm，皮薄如纸无籽少渣，汁水饱满像果冻一样可直接插吸管喝，居家老人小孩都爱吃。\n\t\n\t\n时令鲜果\n\t\n150\n\t\n修改\n复制\n删除\n\n\n\t\n丹东99红颜草莓 现摘大果 2斤礼盒装\n¥58.9\n￥79.9\n\t\n辽宁丹东东港产地直发，自然成熟红颜99奶油草莓，单果25-35g，果香浓郁甜度高，泡沫箱加网套防压包装，南通崇川次日达。\n\t\n\t\n时令鲜果\n\t\n80\n\t\n修改\n复制\n删除\n共有 5 条\n每页\n条\n全选取消全选\n批量分类\n批量删除\n已选0件\n去开团"
+  }
+}

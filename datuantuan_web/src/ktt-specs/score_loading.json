@@ -1,0 +1,119 @@
+{
+  "key": "score_loading",
+  "module": "积分商城",
+  "subModule": "",
+  "title": "积分商城",
+  "route": "/score/detail",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [
+    "停用积分商城",
+    "分享到社群",
+    "新增无门槛券",
+    "新增满减券",
+    "新增实物奖品"
+  ],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "优惠金额",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "总数量",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "已兑换数量",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "使用期限",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "兑换所需积分",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_5",
+      "label": "上架时间",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [
+    "修改",
+    "置顶",
+    "删除"
+  ],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_vip/point_mall/business/query_rule_and_prize",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "point_generate_rule": {
+            "order_rule": {
+              "point_per_yuan": "int"
+            },
+            "subscribe_rule": {
+              "subscribe_point": "int"
+            },
+            "share_after_order_rule": {
+              "share_after_order_point": "int",
+              "share_condition_type": "int"
+            },
+            "sign_in_rule": "<redacted>"
+          },
+          "has_chat_point_program": "bool",
+          "prize_exchange_rule": {
+            "prize_limit_per_day": "int"
+          },
+          "prize_list": [
+            {
+              "prize_type": "int",
+              "prize_list": [
+                "dict"
+              ]
+            }
+          ],
+          "point_mall_status": "int",
+          "can_set_comments_point": "bool"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/score_loading.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "停用积分商城",
+      "修改",
+      "分享到社群",
+      "置顶",
+      "删除",
+      "新增无门槛券",
+      "新增满减券",
+      "新增实物奖品"
+    ],
+    "mainTextPreview": "积分商城已开启\n停用积分商城\n积分商城\n积分商城规则\n团员积分\n团员积分获得方式\n修改\n· 首次订阅，奖励10积分\n· 每消费1元，奖励1积分\n· 跟团后分享至群聊，奖励1积分\n· 每日打卡团长主页，奖励1积分分享到社群\n(只有从积分商城分享打卡才生效)\n· 每天每位团员最多兑换1次奖品\n商城奖品\n设置无门槛券\n优惠金额\t总数量\t已兑换数量\t使用期限\t兑换所需积分\t上架时间\t操作\n5元无门槛\n\t100\t0\t30天\t500\t2026-12-23 00:00:00\t\n置顶修改删除\n新增无门槛券\n设置满减券\n新增满减券\n设置实物奖品\n新增实物奖品前请先设置奖品物流方式去设置\n新增实物奖品"
+  }
+}
