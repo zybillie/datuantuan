@@ -6,6 +6,11 @@ dist/
 _capture/
 miniprogram_source/
 .workbuddy/
+.venv/
+venv/
+__pycache__/
+*.pyc
+package-lock.json
 
 # Capture & binary packages (never commit)
 *.wxapkg
@@ -14,11 +19,21 @@ miniprogram_source/
 *.pcap
 *.zip
 
-# Local env files
+# Local env, IDE & backup files
+.env
 .env.local
 .env.*.local
+project.private.config.json
+*.bak
+*.orig
+*.tmp
+*.before-*
 
-# Log files & local debug screenshots
+# Local tool / preview / debug scripts & screenshots
+/*.ps1
+/*.py
+/*.cjs
+/scan_templates.js
 *.log
 *.err
 npm-debug.log*
