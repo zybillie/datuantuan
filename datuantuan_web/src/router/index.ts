@@ -28,6 +28,18 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
 // 独立二级详情页路由（不重复占用左侧菜单）
 const subpageRoutes: RouteRecordRaw[] = [
     {
+        path: '/groups/batch-move-category',
+        name: 'groups_batch_move_category',
+        component: () => import('@/views/dtt/groups/batch_move_category.vue'),
+        meta: {
+            title: '批量移动分类',
+            groupTitle: '核心经营',
+            groupKey: 'core',
+            slug: 'groups',
+            viewKey: 'groups/batch_move_category'
+        }
+    },
+    {
         path: '/groups/detail/:id',
         name: 'groups_detail',
         component: () => import('@/views/dtt/groups/detail.vue'),

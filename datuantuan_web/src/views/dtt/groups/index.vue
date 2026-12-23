@@ -56,7 +56,54 @@
         <el-button type="success" @click="applyQuery">查询</el-button>
         <el-button @click="resetQuery">重置</el-button>
         <el-divider direction="vertical" />
-        <el-button type="success" @click="openGroupDialog()">+ 一键开团</el-button>
+        <!-- 对齐原站 groups__1_fe500e.png：点击展开 4 项开团下拉菜单 -->
+        <el-dropdown trigger="click" placement="bottom-start" @command="handleCreateCommand">
+          <el-button type="success" class="create-group-btn">+ 一键开团</el-button>
+          <template #dropdown>
+            <el-dropdown-menu class="create-group-menu">
+              <el-dropdown-item command="普通团购">
+                <span class="create-menu-item">
+                  <svg class="create-menu-icon" viewBox="0 0 20 20" width="16" height="16" fill="none">
+                    <rect x="3" y="6" width="14" height="11" rx="2" fill="#07c160" />
+                    <path d="M7 6V5a3 3 0 0 1 6 0v1" stroke="#07c160" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M7.5 10.5c.8 1 4.2 1 5 0" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <span>普通团购</span>
+                </span>
+              </el-dropdown-item>
+              <el-dropdown-item command="预售团购">
+                <span class="create-menu-item">
+                  <svg class="create-menu-icon" viewBox="0 0 20 20" width="16" height="16" fill="none">
+                    <rect x="3" y="4" width="14" height="13" rx="2" fill="#07c160" />
+                    <path d="M6.5 2.5v3M13.5 2.5v3" stroke="#07c160" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M7 11l2 2 4-4" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>预售团购</span>
+                </span>
+              </el-dropdown-item>
+              <el-dropdown-item command="报名活动">
+                <span class="create-menu-item">
+                  <svg class="create-menu-icon" viewBox="0 0 20 20" width="16" height="16" fill="none">
+                    <rect x="4" y="3" width="12" height="14" rx="2" fill="#07c160" />
+                    <circle cx="10" cy="8" r="2" fill="#ffffff" />
+                    <path d="M6.8 13.5c.6-1.5 5.8-1.5 6.4 0" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <span>报名活动</span>
+                </span>
+              </el-dropdown-item>
+              <el-dropdown-item command="卡券团购">
+                <span class="create-menu-item">
+                  <svg class="create-menu-icon" viewBox="0 0 20 20" width="16" height="16" fill="none">
+                    <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h11A1.5 1.5 0 0 1 17 6.5V8a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5V12a2 2 0 0 0 0-4V6.5Z" fill="#07c160" />
+                    <path d="M8 8v4" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="1.5 1.5" stroke-linecap="round" />
+                  </svg>
+                  <span>卡券团购</span>
+                  <span class="create-new-badge">NEW</span>
+                </span>
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
       </div>
     </el-card>
 
@@ -74,33 +121,25 @@
 
       <div class="toolbar-right">
         <el-badge value="新" class="toolbar-badge">
-          <el-button :disabled="selectedIds.length === 0" @click="batchCatDialogVisible = true">批量移动分类</el-button>
+          <el-button @click="goBatchMoveCategory">批量移动分类</el-button>
         </el-badge>
-        <el-button :disabled="selectedIds.length === 0" @click="batchEditDialogVisible = true">批量编辑</el-button>
-        <el-button :disabled="selectedIds.length === 0" @click="batchCancelTop">批量取消置顶</el-button>
+        <el-button :disabled="filteredGroups.length === 0" @click="openBatchEditDialog">批量编辑</el-button>
+        <el-button :disabled="pinnedIds.length === 0" @click="batchCancelTop">批量取消置顶</el-button>
         <el-button :type="showRecycle ? 'warning' : 'default'" @click="showRecycle = !showRecycle">
           {{ showRecycle ? '返回团购列表' : recycleCount > 0 ? `回收站 (${recycleCount})` : '回收站' }}
         </el-button>
       </div>
     </div>
 
-    <!-- 卡片式列表（严格对齐原站 groups_live.png） -->
+    <!-- 卡片式列表（严格对齐原站 groups_live.png，无多余复选框与右上角 > ） -->
     <div v-if="filteredGroups.length > 0" class="group-card-grid">
-      <div v-for="item in filteredGroups" :key="item.id" class="group-card" :class="{ selected: selectedIds.includes(item.id) }">
+      <div v-for="item in filteredGroups" :key="item.id" class="group-card">
         <div class="card-top">
-          <div class="card-title-row">
-            <el-checkbox
-              :model-value="selectedIds.includes(item.id)"
-              @change="(v: any) => toggleSelect(item.id, Boolean(v))"
-              @click.stop
-            />
-            <span class="card-title" @click="goDetail(item)">
-              <el-tag v-if="pinnedIds.includes(item.id)" size="small" type="danger" effect="dark" style="margin-right: 4px">置顶</el-tag>
-              <el-tag v-if="markedMap[item.id]" size="small" type="warning" effect="plain" style="margin-right: 4px">{{ markedMap[item.id] }}</el-tag>
-              {{ item.title }}
-            </span>
-          </div>
-          <span class="card-arrow" @click="goDetail(item)">&gt;</span>
+          <span class="card-title" :title="item.title" @click="goDetail(item)">
+            <el-tag v-if="pinnedIds.includes(item.id)" size="small" type="danger" effect="dark" style="margin-right: 4px">置顶</el-tag>
+            <el-tag v-if="markedMap[item.id]" size="small" type="warning" effect="plain" style="margin-right: 4px">{{ markedMap[item.id] }}</el-tag>
+            {{ item.title }}
+          </span>
         </div>
 
         <div class="card-price-row">
@@ -109,10 +148,7 @@
         </div>
 
         <div class="card-thumb-row" @click="goDetail(item)">
-          <div class="thumb-placeholder">
-            <span class="thumb-badge">{{ item.category || '团购' }}</span>
-            <span class="thumb-text">{{ item.title.slice(0, 6) }}</span>
-          </div>
+          <img :src="getGroupCover(item)" :alt="item.title" class="card-thumb-img" />
         </div>
 
         <div class="card-stats">
@@ -139,14 +175,20 @@
           </el-tag>
 
           <div v-if="!showRecycle" class="card-actions">
-            <el-popover placement="top" :width="210" trigger="click">
+            <el-popover
+              placement="top"
+              :width="176"
+              trigger="click"
+              :teleported="true"
+              :offset="8"
+              popper-class="group-mobile-qr-popper"
+            >
               <template #reference>
                 <el-button size="small">手机查看</el-button>
               </template>
               <div class="mini-qr-pop">
-                <div class="mini-qr-box">小程序码</div>
-                <div class="mini-qr-title">{{ item.title }}</div>
-                <div class="mini-qr-tip">微信扫码打开团购活动</div>
+                <img :src="getGroupQr(item)" alt="小程序码" class="mini-qr-img" />
+                <div class="mini-qr-tip">微信扫码打开团购</div>
               </div>
             </el-popover>
 
@@ -183,7 +225,12 @@
     <div class="bottom-summary">共有 {{ filteredGroups.length }} 条</div>
 
     <!-- 一键开团 / 修改团信息 -->
-    <el-dialog v-model="groupDialogVisible" :title="editingId ? '修改团信息' : '一键开团'" width="640px" destroy-on-close>
+    <el-dialog
+      v-model="groupDialogVisible"
+      :title="editingId ? '修改团信息' : `一键开团 - ${groupForm.type}`"
+      width="640px"
+      destroy-on-close
+    >
       <el-form ref="groupFormRef" :model="groupForm" :rules="groupRules" label-width="100px">
         <el-form-item label="团购标题" prop="title">
           <el-input v-model="groupForm.title" placeholder="请输入团购活动标题" />
@@ -191,9 +238,10 @@
         <el-form-item label="团购类型" prop="type">
           <el-select v-model="groupForm.type" style="width: 220px">
             <el-option label="普通团购" value="普通团购" />
+            <el-option label="预售团购" value="预售团购" />
+            <el-option label="报名活动" value="报名活动" />
+            <el-option label="卡券团购" value="卡券团购" />
             <el-option label="帮卖团购" value="帮卖团购" />
-            <el-option label="秒杀团购" value="秒杀团购" />
-            <el-option label="报名接龙" value="报名接龙" />
           </el-select>
         </el-form-item>
         <el-form-item label="团购分类" prop="category">
@@ -226,29 +274,13 @@
       </template>
     </el-dialog>
 
-    <!-- 批量移动分类 -->
-    <el-dialog v-model="batchCatDialogVisible" title="批量移动分类" width="420px">
-      <el-form label-width="90px">
-        <el-form-item label="已选活动">
-          <span>{{ selectedIds.length }} 个团购活动</span>
-        </el-form-item>
-        <el-form-item label="目标分类">
-          <el-select v-model="batchTargetCategory" style="width: 100%">
-            <el-option v-for="c in groupCategoryOptions.slice(1)" :key="c" :label="c" :value="c" />
-          </el-select>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <el-button @click="batchCatDialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmBatchCategory">确定</el-button>
-      </template>
-    </el-dialog>
-
     <!-- 批量编辑 -->
-    <el-dialog v-model="batchEditDialogVisible" title="批量编辑团购状态" width="420px">
+    <el-dialog v-model="batchEditDialogVisible" title="批量编辑团购状态" width="520px">
       <el-form label-width="90px">
-        <el-form-item label="已选活动">
-          <span>{{ selectedIds.length }} 个团购活动</span>
+        <el-form-item label="选择团购">
+          <el-select v-model="batchEditIds" multiple filterable placeholder="请选择要批量编辑的团购" style="width: 100%">
+            <el-option v-for="g in filteredGroups" :key="g.id" :label="g.title" :value="g.id" />
+          </el-select>
         </el-form-item>
         <el-form-item label="修改状态为">
           <el-radio-group v-model="batchTargetStatus">
@@ -260,15 +292,15 @@
       </el-form>
       <template #footer>
         <el-button @click="batchEditDialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmBatchEdit">确定</el-button>
+        <el-button type="primary" :disabled="batchEditIds.length === 0" @click="confirmBatchEdit">确定</el-button>
       </template>
     </el-dialog>
 
-    <!-- 关联供货商 -->
-    <el-dialog v-model="supplierDialogVisible" title="关联供货商" width="420px">
-      <el-form label-width="86px">
+    <!-- 关联供货商（加宽弹窗 + 防词内拆行） -->
+    <el-dialog v-model="supplierDialogVisible" title="关联供货商" width="560px">
+      <el-form label-width="88px">
         <el-form-item label="当前团购">
-          <span>{{ activeItem?.title }}</span>
+          <div class="supplier-group-title">{{ activeItem?.title }}</div>
         </el-form-item>
         <el-form-item label="选择供货商">
           <el-select v-model="selectedSupplier" placeholder="请选择供货商" style="width: 100%">
@@ -293,7 +325,7 @@
     </el-dialog>
 
     <!-- 查看操作记录 -->
-    <el-dialog v-model="logsDialogVisible" :title="`操作记录 - ${activeItem?.title || ''}`" width="540px">
+    <el-dialog v-model="logsDialogVisible" :title="`操作记录 - ${activeItem?.title || ''}`" width="560px">
       <el-table :data="activeLogs" border empty-text="暂无操作记录">
         <el-table-column prop="time" label="操作时间" width="170" />
         <el-table-column prop="operator" label="操作人" width="100" />
@@ -305,7 +337,7 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, type RouteLocationRaw } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance } from 'element-plus'
 import {
   getGoodsList,
@@ -313,6 +345,7 @@ import {
   setGroupList,
   type DttGroupActivity
 } from '@/api/dtt/coreData'
+import { generateQrSvgDataUrl, getGroupCover } from '@/utils/dttMedia'
 
 const router = useRouter()
 
@@ -321,6 +354,8 @@ const timePresetOptions = ['全部', '今日', '近7天', '近30天', '自定义
 const groupCategoryOptions = [
   '全部',
   '未分类',
+  '时令鲜果',
+  '粮油日用',
   '家居生活',
   '数码电器',
   '美妆个护',
@@ -338,7 +373,6 @@ const allGoods = ref(getGoodsList())
 const groups = ref<DttGroupActivity[]>(getGroupList())
 const showRecycle = ref(false)
 const sortBy = ref('default')
-const selectedIds = ref<string[]>([])
 const pinnedIds = ref<string[]>([])
 const hiddenIds = ref<string[]>([])
 const markedMap = reactive<Record<string, string>>({})
@@ -377,6 +411,11 @@ function formatCardPrice(item: DttGroupActivity) {
 function formatActualIncome(gmv: number) {
   const net = Number(gmv || 0) * 0.994
   return net.toFixed(2)
+}
+
+function getGroupQr(item: DttGroupActivity) {
+  const href = router.resolve(`/groups/detail/${item.id}`).href
+  return generateQrSvgDataUrl(`https://dtt.local${href}?act=${item.id}`)
 }
 
 function matchesPreset(dateStr: string, preset: string, range: string[]) {
@@ -441,28 +480,29 @@ function resetQuery() {
   applyQuery()
 }
 
-function toggleSelect(id: string, checked: boolean) {
-  if (checked) {
-    if (!selectedIds.value.includes(id)) selectedIds.value.push(id)
-  } else {
-    selectedIds.value = selectedIds.value.filter((x) => x !== id)
-  }
-}
-
 function persist() {
   setGroupList(groups.value)
 }
 
+function openInNewTab(location: RouteLocationRaw) {
+  const resolved = router.resolve(location)
+  window.open(resolved.href, '_blank', 'noopener,noreferrer')
+}
+
 function goDetail(item: DttGroupActivity) {
-  router.push(`/groups/detail/${item.id}`)
+  openInNewTab(`/groups/detail/${item.id}`)
 }
 
 function goDataDetail(item: DttGroupActivity) {
-  router.push({ path: '/data/group_data/analysis/funds', query: { actNo: item.id } })
+  openInNewTab({ path: '/data/group_data/analysis/funds', query: { actNo: item.id } })
 }
 
 function goOrders(item: DttGroupActivity) {
-  router.push({ path: '/orders/order_list', query: { activity_no: item.id } })
+  openInNewTab({ path: '/orders/order_list', query: { activity_no: item.id } })
+}
+
+function goBatchMoveCategory() {
+  router.push('/groups/batch-move-category')
 }
 
 // 一键开团 / 修改团信息
@@ -482,7 +522,13 @@ const groupRules = {
   title: [{ required: true, message: '请输入团购标题', trigger: 'blur' }]
 }
 
-function openGroupDialog(row?: DttGroupActivity) {
+function handleCreateCommand(cmd: string) {
+  const allowed: DttGroupActivity['type'][] = ['普通团购', '预售团购', '报名活动', '卡券团购']
+  const presetType = (allowed.includes(cmd as DttGroupActivity['type']) ? cmd : '普通团购') as DttGroupActivity['type']
+  openGroupDialog(undefined, presetType)
+}
+
+function openGroupDialog(row?: DttGroupActivity, presetType: DttGroupActivity['type'] = '普通团购') {
   editingId.value = row ? row.id : null
   if (row) {
     groupForm.title = row.title
@@ -494,7 +540,7 @@ function openGroupDialog(row?: DttGroupActivity) {
     groupForm.goodsIds = [...row.goodsIds]
   } else {
     groupForm.title = ''
-    groupForm.type = '普通团购'
+    groupForm.type = presetType
     groupForm.category = '水果生鲜'
     groupForm.status = '进行中'
     groupForm.publishTime = '2026-12-23 11:00:00'
@@ -527,7 +573,7 @@ async function saveGroup() {
       gmv: 0,
       viewCount: 1
     })
-    ElMessage.success('一键开团成功')
+    ElMessage.success(`已创建「${groupForm.type}」`)
   }
   persist()
   groupDialogVisible.value = false
@@ -602,33 +648,29 @@ function confirmMark() {
   ElMessage.success('团购标记已更新')
 }
 
-// 批量操作
-const batchCatDialogVisible = ref(false)
-const batchTargetCategory = ref('水果生鲜')
+// 批量编辑 & 批量取消置顶
 const batchEditDialogVisible = ref(false)
+const batchEditIds = ref<string[]>([])
 const batchTargetStatus = ref<'进行中' | '未开始' | '已结束'>('进行中')
 
-function confirmBatchCategory() {
-  groups.value.forEach((g) => {
-    if (selectedIds.value.includes(g.id)) g.category = batchTargetCategory.value
-  })
-  persist()
-  batchCatDialogVisible.value = false
-  ElMessage.success(`已将 ${selectedIds.value.length} 个团购移动至「${batchTargetCategory.value}」`)
+function openBatchEditDialog() {
+  batchEditIds.value = filteredGroups.value.map((g) => g.id)
+  batchEditDialogVisible.value = true
 }
 
 function confirmBatchEdit() {
   groups.value.forEach((g) => {
-    if (selectedIds.value.includes(g.id)) g.status = batchTargetStatus.value
+    if (batchEditIds.value.includes(g.id)) g.status = batchTargetStatus.value
   })
   persist()
   batchEditDialogVisible.value = false
-  ElMessage.success(`已批量更新 ${selectedIds.value.length} 个团购状态`)
+  ElMessage.success(`已批量更新 ${batchEditIds.value.length} 个团购状态`)
 }
 
 function batchCancelTop() {
-  pinnedIds.value = pinnedIds.value.filter((id) => !selectedIds.value.includes(id))
-  ElMessage.success(`已批量取消置顶（${selectedIds.value.length} 个活动）`)
+  const count = pinnedIds.value.length
+  pinnedIds.value = []
+  ElMessage.success(`已批量取消置顶（${count} 个活动）`)
 }
 
 function restoreGroup(item: DttGroupActivity) {
@@ -660,14 +702,37 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 6px;
+}
+.create-menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 118px;
+  font-size: 13px;
+  color: #1f2937;
+}
+.create-menu-icon {
+  flex-shrink: 0;
+}
+.create-new-badge {
+  margin-left: 2px;
+  padding: 0 5px;
+  height: 16px;
+  line-height: 16px;
+  border-radius: 8px;
+  background: #ff4d4f;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
 }
 .list-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 .toolbar-left {
   display: flex;
@@ -685,36 +750,25 @@ async function hardDeleteGroup(item: DttGroupActivity) {
 }
 .group-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 410px));
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
   gap: 16px;
 }
 .group-card {
-  background: #fff;
+  background: #ffffff;
   border: 1px solid #ebeef5;
   border-radius: 8px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: box-shadow 0.15s, border-color 0.15s;
+  transition: box-shadow 0.2s, border-color 0.2s;
   &:hover {
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-  }
-  &.selected {
-    border-color: #16a34a;
   }
 }
 .card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.card-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
 }
 .card-title {
   font-size: 15px;
@@ -724,14 +778,10 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  width: 100%;
   &:hover {
-    color: #16a34a;
+    color: #07c160;
   }
-}
-.card-arrow {
-  color: #9ca3af;
-  cursor: pointer;
-  font-size: 14px;
 }
 .card-price-row {
   display: flex;
@@ -749,32 +799,16 @@ async function hardDeleteGroup(item: DttGroupActivity) {
 }
 .card-thumb-row {
   cursor: pointer;
+  display: flex;
 }
-.thumb-placeholder {
+.card-thumb-img {
   width: 108px;
   height: 108px;
   border-radius: 6px;
-  background: linear-gradient(135deg, #fff1eb 0%, #ffe4d6 100%);
-  border: 1px solid #fed7aa;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px;
-  text-align: center;
-}
-.thumb-badge {
-  font-size: 11px;
-  color: #ea580c;
-  background: #fff;
-  padding: 1px 6px;
-  border-radius: 10px;
-}
-.thumb-text {
-  font-size: 12px;
-  font-weight: 600;
-  color: #9a3412;
+  object-fit: cover;
+  border: 1px solid #f3f4f6;
+  background: #f9fafb;
+  display: block;
 }
 .card-stats {
   background: #f9fafb;
@@ -820,35 +854,41 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   gap: 6px;
 }
 .mini-qr-pop {
-  text-align: center;
-}
-.mini-qr-box {
-  width: 128px;
-  height: 128px;
-  margin: 0 auto 8px;
-  border: 2px dashed #16a34a;
-  border-radius: 8px;
-  background: #f0fdf4;
-  color: #16a34a;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-weight: 600;
+  gap: 6px;
 }
-.mini-qr-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: #111827;
+.mini-qr-img {
+  width: 144px;
+  height: 144px;
+  display: block;
+  border-radius: 6px;
 }
 .mini-qr-tip {
   font-size: 12px;
   color: #6b7280;
-  margin-top: 2px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.supplier-group-title {
+  color: #111827;
+  font-weight: 500;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .bottom-summary {
   text-align: right;
   font-size: 13px;
   color: #6b7280;
   padding-top: 4px;
+}
+</style>
+
+<style lang="scss">
+.group-mobile-qr-popper {
+  padding: 12px !important;
+  z-index: 2500 !important;
 }
 </style>
