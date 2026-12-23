@@ -1,0 +1,61 @@
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import NProgress from 'nprogress'
+import 'nprogress/nprogress.css'
+import MainLayout from '@/layout/dtt/MainLayout.vue'
+import PlaceholderPage from '@/views/dtt/SpecDrivenPage.vue'
+import { ALL_DTT_ROUTES } from '@/config/menu'
+
+const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
+
+const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
+    const modulePath = `/src/views/dtt/${item.viewKey}.vue`
+    const loader = viewModules[modulePath]
+    return {
+        path: item.path,
+        name: item.slug,
+        alias: item.aliases || [],
+        component: loader ? loader : PlaceholderPage,
+        meta: {
+            title: item.title,
+            groupTitle: item.groupTitle,
+            groupKey: item.groupKey,
+            slug: item.slug,
+            viewKey: item.viewKey
+        }
+    }
+})
+
+const routes: RouteRecordRaw[] = [
+    {
+        path: '/',
+        component: MainLayout,
+        redirect: '/groups',
+        children: childrenRoutes
+    },
+    {
+        path: '/:pathMatch(.*)*',
+        redirect: '/groups'
+    }
+]
+
+const router = createRouter({
+    history: createWebHistory(import.meta.env.BASE_URL),
+    routes
+})
+
+router.beforeEach((to, _from, next) => {
+    NProgress.configure({ showSpinner: false })
+    NProgress.start()
+    if (to.meta?.title) {
+        document.title = `${to.meta.title} - 大团团`
+    } else {
+        document.title = '大团团 - 社群团购运营管理后台'
+    }
+    next()
+})
+
+router.afterEach(() => {
+    NProgress.done()
+})
+
+export default router

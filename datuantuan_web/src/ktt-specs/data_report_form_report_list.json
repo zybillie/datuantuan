@@ -1,0 +1,22 @@
+{
+  "key": "data_report_form_report_list",
+  "module": "数据报表",
+  "subModule": "",
+  "title": "数据报表",
+  "route": "/data/report_form/report_list",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [],
+  "dialogs": [],
+  "screenshot": "screenshots/data_report_form_report_list.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [],
+    "mainTextPreview": "数据报表\n\n团经营数据报表\n\n团长可下载查看每个团的卖货总数据和新客数据，还可按照团长、自提点、物流方式等维度进行汇总"
+  }
+}

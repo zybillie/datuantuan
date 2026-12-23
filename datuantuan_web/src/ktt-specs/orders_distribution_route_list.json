@@ -1,0 +1,77 @@
+{
+  "key": "orders_distribution_route_list",
+  "module": "配送路线",
+  "subModule": "",
+  "title": "配送路线",
+  "route": "/orders/distribution_route/list",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [
+    "创建配送路线"
+  ],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "路线名称",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "包含的提货点",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_2",
+      "label": "配送人员",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "联系电话",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "备注",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/delivery_route/page_query_route",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "page_number",
+        "page_size"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "total": "int",
+          "delivery_route_list": []
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/orders_distribution_route_list.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "创建配送路线"
+    ],
+    "mainTextPreview": "物流信息 > 自提点配送路线\n配送路线使用方法：\n1、在订单管理页面，点击批量打印，选择导出配送商品路线单。\n2、在订单管理页面，点击批量导出，选择导出配送路线商品表。\n创建配送路线\n路线名称\t包含的提货点\t配送人员\t联系电话\t备注\t操作\n暂无数据\n共有 0 条"
+  }
+}

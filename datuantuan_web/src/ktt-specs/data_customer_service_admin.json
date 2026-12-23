@@ -1,0 +1,147 @@
+{
+  "key": "data_customer_service_admin",
+  "module": "客服数据",
+  "subModule": "",
+  "title": "客服数据",
+  "route": "/data/customer_service_admin",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "数据总览",
+      "type": "select",
+      "placeholder": "选择日期",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "自定义",
+      "type": "select",
+      "placeholder": "选择日期",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_2",
+      "label": "咨询客户数",
+      "type": "select",
+      "placeholder": "请选择咨询客户数",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "客服人员",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "咨询客户数",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "回复客户数",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "客户平均首次响应时长",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_4",
+      "label": "客户回复率",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_5",
+      "label": "3分钟客服回复率",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_6",
+      "label": "5分钟客服回复率",
+      "minWidth": 150
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_chat/cs_statistics/mall",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "start_date",
+        "end_date"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "consult_user_cnt": "int",
+          "reply_user_cnt": "int",
+          "three_min_resp_cnt": "int",
+          "five_min_resp_cnt": "int"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_chat/cs_user_info/list_all",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "server_time": "int",
+          "cs_user_infos": [
+            {
+              "user_no": "str",
+              "ktt_avatar": "str",
+              "ktt_nickname": "str",
+              "cs_nickname": "str"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_chat/cs_statistics/cs",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "start_date",
+        "end_date",
+        "cs_user_no"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/data_customer_service_admin.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [],
+    "mainTextPreview": "客服数据\n数据总览\n日\n月\n自定义\n统计时间：2026-12-21 ~ 2026-12-21\n咨询客户数\n0\n回复客户数\n0\n客户平均首次响应时长\n0秒\n客户回复率\n0%\n3分钟客服回复率\n0%\n5分钟客服回复率\n0%\n客服明细\n日\n月\n自定义\n客服人员\n统计时间：2026-12-21 ~ 2026-12-21\n客服人员\t咨询客户数\n\t回复客户数\n\t客户平均首次响应时长\n\t客户回复率\n\t3分钟客服回复率\n\t5分钟客服回复率\n暂无数据"
+  }
+}

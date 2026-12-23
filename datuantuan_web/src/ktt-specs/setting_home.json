@@ -1,0 +1,220 @@
+{
+  "key": "setting_home",
+  "module": "主页设置",
+  "subModule": "",
+  "title": "主页设置",
+  "route": "/setting/home",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "主页设置",
+      "type": "select",
+      "placeholder": "请选择时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "头像",
+      "type": "select",
+      "placeholder": "请选择省市区",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "保存"
+  ],
+  "tableColumns": [],
+  "rowActions": [
+    "取消"
+  ],
+  "formFields": [
+    {
+      "key": "field_0",
+      "label": "字段1",
+      "type": "textarea",
+      "placeholder": "",
+      "required": false,
+      "readonly": false
+    }
+  ],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/user/setting/common/query/v2",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "setting_group"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "tag_setting": {
+            "tag_selected": "bool"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt/user/background/query",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "background_type"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "theme_head_img": "NoneType",
+        "server_time": "int",
+        "list": [
+          {
+            "type": "int",
+            "url": "str"
+          }
+        ],
+        "mall_theme": "int"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/user/query_user_detail",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "proxy_no"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "user_no": "str",
+          "mobile": "<redacted>",
+          "position": "str",
+          "introduction": "str",
+          "avatar": "str",
+          "nick_name": "str",
+          "hide_contact": "bool",
+          "hide_mobile_btn": "<redacted>",
+          "bg_url": "str",
+          "contact_time": [
+            "int"
+          ],
+          "lat": "str",
+          "lng": "str",
+          "bg_url_front": "str",
+          "mobile_des": "<redacted>",
+          "mobile_id": "<redacted>",
+          "mobile_auth_status": "<redacted>",
+          "captain_intro_status": "int",
+          "special_show_type": "int",
+          "is_enterprise_tag_user": "bool",
+          "user_region_info": {
+            "province_id": "int",
+            "province_name": "str",
+            "city_id": "int",
+            "city_name": "str",
+            "district_id": "int",
+            "district_name": "str"
+          },
+          "in_address_entry_population": "bool",
+          "is_mx_ap_user": "bool"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/collection_activity/general/subscribe/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "errorCode": "int",
+        "errorMsg": "NoneType",
+        "result": {
+          "subscribeStatus": "int",
+          "mpArticleUrl": "NoneType",
+          "action": "int",
+          "guideContent": "<redacted>",
+          "guideTitle": "<redacted>"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/user/background/query",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "proxy_no"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "result": {
+          "list": [
+            {
+              "type": "int",
+              "url": "str"
+            }
+          ]
+        },
+        "success": "bool",
+        "error_code": "int"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/user/business/query_rank_setting",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "max_tag_choose_num": "int",
+          "rank_label_type": "int",
+          "province": "str",
+          "city": "str",
+          "modifiable_cnt": "int",
+          "max_modify_cnt": "int",
+          "pred_rank": [
+            {
+              "rank_label_type": "int",
+              "region": "str",
+              "cur_rank": "str",
+              "trend_type": "int"
+            }
+          ],
+          "pred_rank_v2": [],
+          "labels": [],
+          "comm_capt_label_option": [],
+          "game_play_tag_option": [],
+          "user_config_tag_option_list": [],
+          "op_config_pro_tag_list": [],
+          "is_calculating": "int",
+          "avatar": "str",
+          "nickname": "str",
+          "tag_list": [],
+          "show_capt_level_to_c": "bool"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "保存",
+      "取消"
+    ],
+    "mainTextPreview": "个人设置\n主页设置\n头像\n预览\n*团长名称\n联系电话\n请前往小程序主页设置内修改\n联系时间\n*经营地址\n以上地址将作为经营者相关争议解决的有效送达地址，请认真填写\n主页简介\n主页背景\n预览\n本地上传\n更多背景图\n团长标签\n您尚未设置\n立即设置\n保存\n取消"
+  }
+}

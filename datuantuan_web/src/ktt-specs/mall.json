@@ -1,0 +1,324 @@
+{
+  "key": "mall",
+  "module": "我的店铺",
+  "subModule": "",
+  "title": "我的店铺",
+  "route": "/mall",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "商品状态",
+      "type": "select",
+      "placeholder": "请选择商品状态",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "我的好货",
+      "type": "select",
+      "placeholder": "请选择我的好货",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "扫码进店",
+    "编辑店铺信息",
+    "手动添加商品",
+    "从商品库导入",
+    "分类管理",
+    "批量分类",
+    "批量下架",
+    "批量删除"
+  ],
+  "tableColumns": [
+    {
+      "prop": "_index",
+      "label": "序号",
+      "type": "index",
+      "width": 64
+    },
+    {
+      "prop": "col_1",
+      "label": "商品信息",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "描述",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "商品ID",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "规格",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_5",
+      "label": "状态",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_6",
+      "label": "分类",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_7",
+      "label": "库存",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [
+    "复制",
+    "置顶",
+    "编辑",
+    "设置秒杀",
+    "下架"
+  ],
+  "formFields": [
+    {
+      "key": "field_0",
+      "label": "商品状态",
+      "type": "input",
+      "placeholder": "请输入商品名称",
+      "required": false,
+      "readonly": false
+    }
+  ],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_shop/shop_query/query_shop_status",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "shop_id": "int",
+          "activity_no": "str",
+          "shop_logo": "str",
+          "shop_introduction": "str",
+          "shop_name": "str",
+          "show_position": "int",
+          "bg_url": "str",
+          "shop_open_status": "int"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity_goods/weak_auth/query_category",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "activity_no",
+        "goods_status",
+        "keyword"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "category_name_list": [
+            "str"
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_shop/shop_query/query_help_sell_status",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "activity_no",
+        "needs_query_had_help_sell_goods"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "enable_help_sell": "bool",
+          "had_help_sell_goods": "bool"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_shop/shop_query/query_shop_for_business",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "activity_no"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "server_timestamp": "int",
+          "shop_id": "int",
+          "activity_no": "str",
+          "shop_logo": "str",
+          "bg_url": "str",
+          "shop_introduction": "str",
+          "shop_name": "str",
+          "show_position": "int",
+          "express_list": [
+            {
+              "express_type": "int",
+              "express_status": "int",
+              "is_default": "bool",
+              "cost_template_id": "str",
+              "is_custom_empty": "int",
+              "custom_list": [
+                "dict"
+              ],
+              "express_name": "str",
+              "cost_template_desc": "str",
+              "cost_template_detail": "str",
+              "shipping_cost_type": "int"
+            }
+          ],
+          "shop_goods": {
+            "normal_goods_num": "int",
+            "hide_goods_num": "int"
+          },
+          "shop_statistics": {
+            "total_income": "int",
+            "total_order_num": "int",
+            "total_visitor_num": "int",
+            "total_follower_num": "int"
+          },
+          "mall_biz_status": "int",
+          "enable_help_sell": "bool",
+          "style_template_type": "int"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity_goods/query_for_business",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "page_number",
+        "page_size",
+        "keyword",
+        "activity_no",
+        "goods_status",
+        "goods_type",
+        "query_type",
+        "category_name",
+        "promotion_event_sn_list",
+        "need_total"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "goods_info_with_sku_list": [
+            {
+              "goods_id": "int",
+              "goods_name": "str",
+              "goods_desc": "str",
+              "price": "int",
+              "pic_url_list": [
+                "str"
+              ],
+              "quantity": "int",
+              "sold_quantity": "int",
+              "goods_status": "int",
+              "limit_buy": "int",
+              "start_buy": "int",
+              "min_buy": "int",
+              "foreign_goods_id": "int",
+              "category_name": "str",
+              "goods_activity_type": "int",
+              "subscribe": "bool",
+              "source_type": "int",
+              "min_on_sale_group_price": "int",
+              "max_on_sale_group_price": "int",
+              "min_on_sale_normal_price": "int",
+              "max_on_sale_normal_price": "int",
+              "market_price": "int",
+              "ignore_vip_discount": "bool",
+              "weight": "int",
+              "is_zero_yuan": "bool",
+              "cost_template_id": "str",
+              "rank": "int",
+              "sold_count": "int",
+              "total_quantity": "int",
+              "quantity_type": "int",
+              "sku_list": [
+                "dict"
+              ],
+              "goods_cover": "str",
+              "is_virtual_goods": "bool",
+              "goods_property_list": [],
+              "category_info": {
+                "cat_id": "int",
+                "cat_name": "str",
+                "cat_name1": "str",
+                "cat_name2": "str",
+                "cat_name3": "str",
+                "cat_id1": "int",
+                "cat_id2": "int",
+                "cat_id3": "int",
+                "level": "int",
+                "leaf": "bool"
+              },
+              "is_goods_blocked": "bool",
+              "is_drone_goods": "bool",
+              "is_drone_regulated_goods": "bool"
+            }
+          ],
+          "has_more": "bool",
+          "total": "int",
+          "server_time": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/mall.png",
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "扫码进店",
+      "编辑店铺信息",
+      "手动添加商品",
+      "从商品库导入",
+      "分类管理",
+      "查询",
+      "重置",
+      "批量分类",
+      "批量下架",
+      "批量删除",
+      "复制",
+      "置顶",
+      "编辑",
+      "设置秒杀",
+      "下架"
+    ],
+    "mainTextPreview": "店铺信息\n我的好货\n店铺物流：快递\n扫码进店\n编辑店铺信息\n店铺商品共5件\n手动添加商品从商品库导入\n商品分类\n全部\n时令鲜果\n粮油日用\n分类管理\n商品状态\n搜索\n查询\n重置\n批量分类\n批量下架\n批量删除\n\t序号\t商品信息\t描述\t商品ID\t规格\t状态\t分类\t库存\t操作\n\n\t1\t\n黑龙江五常稻花香2号当季新米 10斤真空装\n￥49.90\n￥68.00\n\t\n2026年当季五常核心产区稻花香2号新米，执行标准GB/T 19266，米粒细长清香，煮饭油亮软糯回甘，剩饭不回生。\n\t\n1045387456836\n复制\t\n\t销售中\t粮油日用\t90\t\n置顶编辑\n设置秒杀下架\n\n\n\t2\t\n维达超韧4层加厚抽纸 24包整箱装\n￥34.90\n￥49.90\n\t\n100%原生木浆，4层加厚湿水不易破，无荧光增白剂，每包100抽共24包整箱实惠装，家庭日常囤货刚需。\n\t\n1045387290071\n复制\t\n\t销售中\t粮油日用\t200\t\n置顶编辑\n设置秒杀下架\n\n\n\t3\t\n四川眉山爱媛38号果冻橙 5斤装\n￥29.90\n￥42.90\n\t\n四川眉山核心产区爱媛38号果冻橙，果径75-85mm，皮薄如纸无籽少渣，汁水饱满像果冻一样可直接插吸管喝，居家老人小孩都爱吃。\n\t\n1045387444993\n复制\t\n\t销售中\t时令鲜果\t150\t\n置顶编辑\n设置秒杀下架\n\n\n\t4\t\n丹东99红颜草莓 现摘大果 2斤礼盒装\n￥58.90\n￥79.90\n\t\n辽宁丹东东港产地直发，自然成熟红颜99奶油草莓，单果25-35g，果香浓郁甜度高，泡沫箱加网套防压包装，南通崇川次日达。\n\t\n1045386767900\n复制\t\n\t销售中\t时令鲜果\t80\t\n置顶编辑\n设置秒杀下架\n共有 4 条\n每页\n条"
+  }
+}

@@ -26,6 +26,11 @@
             </div>
 
             <el-form :model="filters" inline class="dtt-filter-bar order-filter-form">
+                <el-form-item v-if="channel !== 'mall'" label="团购来源">
+                    <el-select v-model="filters.activitySource" placeholder="全部" style="width: 120px">
+                        <el-option v-for="opt in activitySourceOptions" :key="opt" :label="opt" :value="opt" />
+                    </el-select>
+                </el-form-item>
                 <el-form-item v-if="channel !== 'mall'" label="供货团长">
                     <el-select v-model="filters.supplyOwner" placeholder="请选择供货团长" clearable style="width: 150px">
                         <el-option v-for="o in supplyOwnerOptions" :key="o" :label="o" :value="o" />
@@ -43,21 +48,18 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="订单状态">
-                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 130px">
-                        <el-option label="待发货" value="待发货" />
-                        <el-option label="已发货" value="已发货" />
-                        <el-option label="待提货" value="待提货" />
-                        <el-option label="部分提货" value="部分提货" />
-                        <el-option label="已提货" value="已提货" />
-                        <el-option label="已完成" value="已完成" />
-                        <el-option label="已取消" value="已取消" />
+                    <el-select v-model="filters.orderStatus" placeholder="全部" style="width: 150px">
+                        <el-option v-for="opt in orderStatusOptions" :key="opt" :label="opt" :value="opt" />
+                    </el-select>
+                </el-form-item>
+                <el-form-item label="发货时效">
+                    <el-select v-model="filters.shipUrgency" placeholder="全部" style="width: 165px">
+                        <el-option v-for="opt in shipUrgencyOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="物流类型">
-                    <el-select v-model="filters.logisticsType" placeholder="请选择物流类型" clearable style="width: 140px">
-                        <el-option label="快递物流" value="快递物流" />
-                        <el-option label="团长自提" value="团长自提" />
-                        <el-option label="同城配送" value="同城配送" />
+                    <el-select v-model="filters.logisticsType" placeholder="全部" style="width: 130px">
+                        <el-option v-for="opt in logisticsTypeOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="订单编号">
@@ -81,13 +83,16 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="虚拟号状态">
-                    <el-select v-model="filters.virtualPhoneStatus" placeholder="请选择虚拟号状态" clearable style="width: 140px">
-                        <el-option label="未申请" value="未申请" />
-                        <el-option label="已申请" value="已申请" />
-                        <el-option label="已过期" value="已过期" />
+                    <el-select v-model="filters.virtualPhoneStatus" placeholder="全部" style="width: 120px">
+                        <el-option v-for="opt in virtualPhoneStatusOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
-                <el-form-item label="选择日期">
+                <el-form-item label="下单时间">
+                    <el-select v-model="filters.timeRangePreset" placeholder="近3个月内" style="width: 150px">
+                        <el-option v-for="opt in timeRangePresetOptions" :key="opt" :label="opt" :value="opt" />
+                    </el-select>
+                </el-form-item>
+                <el-form-item v-if="filters.timeRangePreset === '自定义选择时间'" label="选择日期">
                     <el-date-picker
                         v-model="filters.dateRange"
                         type="daterange"
@@ -99,10 +104,8 @@
                     />
                 </el-form-item>
                 <el-form-item label="售后状态">
-                    <el-select v-model="filters.aftersaleStatus" placeholder="请选择" clearable style="width: 120px">
-                        <el-option label="无售后" value="无售后" />
-                        <el-option label="待退款" value="待退款" />
-                        <el-option label="已退款" value="已退款" />
+                    <el-select v-model="filters.aftersaleStatus" placeholder="全部" style="width: 135px">
+                        <el-option v-for="opt in aftersaleStatusOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
                 <el-form-item>
@@ -315,18 +318,38 @@ const quickTabs = ['全部', '待发货', '超过72小时未发货', '即将逾�
 const quickTab = ref('全部')
 const subTab = ref('全部')
 
+const activitySourceOptions = ['全部', '我发布的', '我帮卖的']
+const orderStatusOptions = [
+    '全部',
+    '已支付，待发货',
+    '已发货，待收货',
+    '部分发货',
+    '已支付，待提货',
+    '部分提货',
+    '已提货',
+    '已收货'
+]
+const shipUrgencyOptions = ['全部', '超过72小时未发货', '已过承诺发货时间', '12小时内需要发货']
+const logisticsTypeOptions = ['全部', '无需物流', '快递发货', '顾客自提', '同城配送']
+const virtualPhoneStatusOptions = ['全部', '生效中', '已失效']
+const timeRangePresetOptions = ['全部', '本日', '昨日', '本周', '近两周内', '近1个月内', '近3个月内', '自定义选择时间']
+const aftersaleStatusOptions = ['全部', '已拒绝退款', '退款待处理', '待团长收货', '待团员处理', '已退款', '售后已撤销']
+
 const filters = reactive({
+    activitySource: '全部',
     supplyOwner: '',
     activityTitle: '',
     orderType: '',
-    orderStatus: '',
-    logisticsType: '',
+    orderStatus: '全部',
+    shipUrgency: '全部',
+    logisticsType: '全部',
     orderNo: '',
     goodsName: '',
     siteNames: [] as string[],
-    virtualPhoneStatus: '',
+    virtualPhoneStatus: '全部',
+    timeRangePreset: '近3个月内',
     dateRange: [] as string[],
-    aftersaleStatus: ''
+    aftersaleStatus: '全部'
 })
 
 const supplyOwnerOptions = computed(() => [...new Set(list.value.map(i => i.supplyOwner).filter(Boolean))])
@@ -342,17 +365,55 @@ const filteredList = computed(() => {
         if (subTab.value === '已取消' && item.orderStatus !== '已取消') return false
         if (subTab.value === '备注' && !item.remark) return false
 
+        if (filters.activitySource === '我发布的' && item.orderType === '帮卖团购') return false
+        if (filters.activitySource === '我帮卖的' && item.orderType !== '帮卖团购') return false
         if (filters.supplyOwner && item.supplyOwner !== filters.supplyOwner) return false
         if (filters.activityTitle && !item.activityTitle.includes(filters.activityTitle) && !item.shopName.includes(filters.activityTitle)) return false
         if (filters.orderType && item.orderType !== filters.orderType) return false
-        if (filters.orderStatus && item.orderStatus !== filters.orderStatus) return false
-        if (filters.logisticsType && item.logisticsType !== filters.logisticsType) return false
+        if (filters.orderStatus && filters.orderStatus !== '全部') {
+            const statusMap: Record<string, string[]> = {
+                '已支付，待发货': ['待发货', '已支付，待发货'],
+                '已发货，待收货': ['已发货', '已发货，待收货'],
+                '部分发货': ['部分发货'],
+                '已支付，待提货': ['待提货', '已支付，待提货'],
+                '部分提货': ['部分提货'],
+                '已提货': ['已提货'],
+                '已收货': ['已完成', '已收货']
+            }
+            const allowed = statusMap[filters.orderStatus] || [filters.orderStatus]
+            if (!allowed.includes(item.orderStatus)) return false
+        }
+        if (filters.shipUrgency && filters.shipUrgency !== '全部') {
+            if (filters.shipUrgency === '超过72小时未发货' && item.shipUrgency !== '超过72小时未发货') return false
+            if (filters.shipUrgency === '已过承诺发货时间' && item.shipUrgency !== '已逾期发货') return false
+            if (filters.shipUrgency === '12小时内需要发货' && item.shipUrgency !== '即将逾期发货') return false
+        }
+        if (filters.logisticsType && filters.logisticsType !== '全部') {
+            const logMap: Record<string, string[]> = {
+                '无需物流': ['无需物流'],
+                '快递发货': ['快递物流', '快递发货'],
+                '顾客自提': ['团长自提', '顾客自提'],
+                '同城配送': ['同城配送']
+            }
+            const allowed = logMap[filters.logisticsType] || [filters.logisticsType]
+            if (!allowed.includes(item.logisticsType)) return false
+        }
         if (filters.orderNo && !item.orderNo.includes(filters.orderNo) && !item.followNo.includes(filters.orderNo)) return false
         if (filters.goodsName && item.goodsName !== filters.goodsName) return false
         if (filters.siteNames.length > 0 && !filters.siteNames.includes(item.siteName)) return false
-        if (filters.virtualPhoneStatus && item.virtualPhoneStatus !== filters.virtualPhoneStatus) return false
-        if (filters.aftersaleStatus && item.aftersaleStatus !== filters.aftersaleStatus) return false
-        if (filters.dateRange && filters.dateRange.length === 2) {
+        if (filters.virtualPhoneStatus && filters.virtualPhoneStatus !== '全部') {
+            if (filters.virtualPhoneStatus === '生效中' && item.virtualPhoneStatus !== '已申请') return false
+            if (filters.virtualPhoneStatus === '已失效' && item.virtualPhoneStatus !== '已过期') return false
+        }
+        if (filters.aftersaleStatus && filters.aftersaleStatus !== '全部') {
+            const asMap: Record<string, string[]> = {
+                '退款待处理': ['待退款', '退款待处理'],
+                '已退款': ['已退款']
+            }
+            const allowed = asMap[filters.aftersaleStatus] || [filters.aftersaleStatus]
+            if (!allowed.includes(item.aftersaleStatus)) return false
+        }
+        if (filters.timeRangePreset === '自定义选择时间' && filters.dateRange && filters.dateRange.length === 2) {
             const d = item.orderTime.slice(0, 10)
             if (d < filters.dateRange[0] || d > filters.dateRange[1]) return false
         }
@@ -410,14 +471,19 @@ function handleSearch() {
 function handleReset() {
     quickTab.value = '全部'
     subTab.value = '全部'
+    filters.activitySource = '全部'
     filters.supplyOwner = ''
     filters.activityTitle = ''
     filters.orderType = ''
-    filters.orderStatus = ''
-    filters.logisticsType = ''
+    filters.orderStatus = '全部'
+    filters.shipUrgency = '全部'
+    filters.logisticsType = '全部'
     filters.orderNo = ''
     filters.goodsName = ''
     filters.siteNames = []
+    filters.virtualPhoneStatus = '全部'
+    filters.timeRangePreset = '近3个月内'
+    filters.aftersaleStatus = '全部' 
     filters.virtualPhoneStatus = ''
     filters.dateRange = []
     filters.aftersaleStatus = ''

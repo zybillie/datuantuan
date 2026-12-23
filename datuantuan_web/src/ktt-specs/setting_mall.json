@@ -1,0 +1,65 @@
+{
+  "key": "setting_mall",
+  "module": "店铺设置",
+  "subModule": "",
+  "title": "店铺设置",
+  "route": "/setting/mall",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [
+    "保存设置"
+  ],
+  "tableColumns": [],
+  "rowActions": [
+    "取消"
+  ],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/user/setting/common/query/v2",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "setting_group"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "water_mark_setting": {
+            "water_mark_text": "str",
+            "water_mark_enable": "bool",
+            "water_mark_type": "int"
+          },
+          "apply_help_sell_setting": {
+            "allow_apply_help_sell_enable": "bool"
+          },
+          "mall_entrance_setting": {
+            "mall_entrance_layout": "int",
+            "mall_entrance_enable": "bool"
+          },
+          "mall_theme_setting": {},
+          "supply_intro_setting": {
+            "supply_intro_status": "int"
+          },
+          "gameplay_setting": {},
+          "mall_php_ent_enable": "bool",
+          "mall_php_ent_layout": "int",
+          "mall_biz_status": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "保存设置",
+      "取消"
+    ],
+    "mainTextPreview": "店铺设置\n店铺设置建议把长期售卖的商品加入店铺页，方便团员浏览下单\n团长主页-个人信息底部\n保存设置\n取消"
+  }
+}

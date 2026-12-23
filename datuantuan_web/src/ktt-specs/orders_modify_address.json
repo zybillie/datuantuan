@@ -1,0 +1,129 @@
+{
+  "key": "orders_modify_address",
+  "module": "团员改地址",
+  "subModule": "",
+  "title": "团员改地址",
+  "route": "/orders/modify_address",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "团员改地址审核规则设置",
+      "type": "select",
+      "placeholder": "请选择团员改地址审核规则设置",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "活动标题",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "所属团长",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "跟团号/昵称",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_3",
+      "label": "商品信息",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "下单时间",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_5",
+      "label": "收件人信息-修改前",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_6",
+      "label": "收件人信息-修改后",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_7",
+      "label": "备注",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_8",
+      "label": "订单状态",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_9",
+      "label": "审核状态",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [
+    "修改"
+  ],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_order/business/pc/search_modify_address_order",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "page_size",
+        "page_number",
+        "apply_modify_address_status"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "total": "int",
+          "has_next": "bool"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/user/setting/modify_shipping_address_rule/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "modify_shipping_address_rule": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/orders_modify_address.png",
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "修改",
+      "查询",
+      "重置"
+    ],
+    "mainTextPreview": "团员改地址\n团员改地址审核规则设置\n当前审核规则：\n团员可修改地址但需要团长人工审核\n修改\n全部\n待审核（0）\n已通过\n已驳回\n订单编号\n查询\n重置\n活动标题\t所属团长\t跟团号/昵称\t商品信息\t下单时间\t收件人信息-修改前\t收件人信息-修改后\t备注\t订单状态\t审核状态\t操作\n暂无数据\n共有 0 条\n每页\n条"
+  }
+}

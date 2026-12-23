@@ -1,0 +1,101 @@
+{
+  "key": "data_funds_home",
+  "module": "资金中心",
+  "subModule": "",
+  "title": "资金中心",
+  "route": "/data/funds_home",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "总金额",
+      "type": "select",
+      "placeholder": "请选择总金额",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "资产明细",
+    "发票管理",
+    "资金明细"
+  ],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "提现时间",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "提现金额（元）",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_2",
+      "label": "提现状态",
+      "minWidth": 120
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/api/user/mall/query_wx_withdraw_list",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "pageNumber",
+        "pageSize"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "result": {
+          "total": "int",
+          "wx_withdraw_vos": []
+        },
+        "success": "bool",
+        "error_code": "int"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt/safe/mall/risk/account/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "server_time": "int",
+        "mall_account_v_o_list": [],
+        "limited_balance": "int"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/supply_chain/v3/enterprise",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "button_code": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/data_funds_home.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "资产明细",
+      "发票管理",
+      "资金明细"
+    ],
+    "mainTextPreview": "资金中心\n暂不支持提现，请前往小程序提现\n总金额\n\n（元）\n\n资产明细\n|\n发票管理\n0\n\n可提现余额：0\n\n资金到账时间预计有1分钟延迟，请耐心等待\n资金限制\n资金明细\n0\n请前往小程序查看详情\n提现至微信零钱\n提现至银行卡\n提现时间\t提现金额（元）\t提现状态\n暂无数据\n共有 0 条\n每页\n条\n扫码查看提现说明"
+  }
+}

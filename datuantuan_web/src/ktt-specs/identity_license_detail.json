@@ -1,0 +1,75 @@
+{
+  "key": "identity_license_detail",
+  "module": "账户管理",
+  "subModule": "",
+  "title": "账户管理",
+  "route": "/identity/license_detail",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [
+    "开具开店证明",
+    "主体信息修改",
+    "主体变更",
+    "审核记录",
+    "去选择"
+  ],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/purchase/ktt/license/detail",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "certified_status": "int",
+          "certified_type": "int",
+          "mall_audit_status": "int",
+          "is_individual_business": "bool",
+          "id_card_no": "<redacted>",
+          "id_card_name": "<redacted>",
+          "business_licence_register_number": "str",
+          "is_integrate": "bool",
+          "social_credit_unicode": "str"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/user/exempt/entry/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "exempt_entrance": "bool",
+          "upload_material": "bool",
+          "gmv_under_threshold": "bool",
+          "exempt_status": "int",
+          "refuse_reason_module_volist": []
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "开具开店证明",
+      "主体信息修改",
+      "主体变更",
+      "审核记录",
+      "去选择"
+    ],
+    "mainTextPreview": "账号管理\n主体信息\n团长经营许可证\n品牌资质\n最新审核状态：审核通过\n个人实名信息\n开具开店证明\n账号所有人姓名\n尹*\n账号所有人证件号\n32**************38\n主体信息修改\n主体变更\n审核记录\n免登声明\n根据《电子商务法》及《网络交易监督管理办法》要求，您的账户需要公示营业执照信息或者勾选\"属于不需要办理市场主体登记的情形\"。\n去选择"
+  }
+}
