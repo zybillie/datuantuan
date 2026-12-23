@@ -43,7 +43,7 @@
                         v-model:current-page="page"
                         v-model:page-size="pageSize"
                         :total="filteredAddresses.length"
-                        :page-sizes="[10, 20, 50]"
+                        :page-sizes="[10, 20]"
                         layout="total, sizes, prev, pager, next"
                     />
                 </div>
@@ -112,7 +112,7 @@ const RULE_KEY = 'order_setting_refund_rule'
 const activeTab = ref<'address' | 'refundRule'>('address')
 const keyword = ref('')
 const page = ref(1)
-const pageSize = ref(10)
+const pageSize = ref(20)
 
 const addresses = ref<ReturnAddress[]>(
     loadMockData<ReturnAddress[]>(ADDR_KEY, [

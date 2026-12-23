@@ -17,10 +17,8 @@
                         <div class="item-desc">供货团长开团定时通知，可自定义频次</div>
                     </div>
                     <div class="inline-ctrl">
-                        <el-select v-model="form.supplyNotifyFreq" style="width: 150px" :disabled="!form.supplyGroupNotify">
-                            <el-option label="实时通知" value="realtime" />
-                            <el-option label="每日一次(09:00)" value="daily" />
-                            <el-option label="每周一次(周一)" value="weekly" />
+                        <el-select v-model="form.supplyNotifyFreq" style="width: 170px" :disabled="!form.supplyGroupNotify">
+                            <el-option v-for="opt in pushFreqOptions" :key="opt" :label="opt" :value="opt" />
                         </el-select>
                         <el-switch v-model="form.supplyGroupNotify" />
                     </div>
@@ -89,20 +87,23 @@ import { dttRequest } from '@/api/dtt/request'
 import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 
 const STORAGE_KEY = 'setting_inform'
+const pushFreqOptions = ['不推送', '及时推送', '每5分钟推送1次', '每10分钟推送1次', '每30分钟推送1次', '每60分钟推送1次']
 
-const form = reactive(
-    loadMockData(STORAGE_KEY, {
-        newOrder: true,
-        supplyGroupNotify: true,
-        supplyNotifyFreq: 'daily',
-        orderStatus: true,
-        logisticsStatus: true,
-        dailyMonthlyReport: true,
-        supplierGoodsChange: true,
-        verifyNotify: true,
-        logisticsAssistant: false
-    })
-)
+const loadedInform = loadMockData(STORAGE_KEY, {
+    newOrder: true,
+    supplyGroupNotify: true,
+    supplyNotifyFreq: '每30分钟推送1次',
+    orderStatus: true,
+    logisticsStatus: true,
+    dailyMonthlyReport: true,
+    supplierGoodsChange: true,
+    verifyNotify: true,
+    logisticsAssistant: false
+})
+if (!pushFreqOptions.includes(loadedInform.supplyNotifyFreq)) {
+    loadedInform.supplyNotifyFreq = '每30分钟推送1次'
+}
+const form = reactive(loadedInform)
 
 async function save() {
     await dttRequest({ url: '/setting/inform/save', method: 'post', data: { ...form } }, () => {

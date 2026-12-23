@@ -88,12 +88,34 @@
             </template>
         </div>
 
-        <!-- 查看用户弹窗 -->
-        <el-dialog v-model="usersVisible" :title="`${selectedCrowd?.name || ''} - 人群用户`" width="560px">
-            <el-table :data="crowdUserSamples" border empty-text="当前人群暂无匹配团员">
-                <el-table-column prop="nickname" label="微信昵称" />
-                <el-table-column prop="phone" label="手机号" width="130" />
-                <el-table-column prop="lastActive" label="最近活跃" width="160" />
+        <!-- 查看用户弹窗（对齐 /data/crm/detail 8 列结构） -->
+        <el-dialog v-model="usersVisible" :title="`${selectedCrowd?.name || ''} - 人群用户明细`" width="980px">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
+                <span class="banner-sub">共匹配 {{ crowdUserSamples.length }} 位团员</span>
+                <el-button type="primary" size="small" @click="selectedCrowd && (usersVisible = false, openCreatePlan(selectedCrowd))">
+                    创建运营计划
+                </el-button>
+            </div>
+            <el-table :data="crowdUserSamples" border stripe empty-text="当前人群暂无匹配团员">
+                <el-table-column label="账号信息" min-width="170">
+                    <template #default="{ row }">
+                        <div>{{ row.nickname }}</div>
+                        <div style="font-size: 12px; color: #909399">{{ row.phone }}</div>
+                    </template>
+                </el-table-column>
+                <el-table-column label="支付金额" width="105" align="right">
+                    <template #default="{ row }">￥{{ row.payAmount.toFixed(2) }}</template>
+                </el-table-column>
+                <el-table-column prop="groupCount" label="跟团次数" width="90" align="center" />
+                <el-table-column prop="viewCount" label="浏览次数" width="90" align="center" />
+                <el-table-column prop="lastView" label="最近浏览" width="140" align="center" />
+                <el-table-column prop="lastOrder" label="最近下单" width="140" align="center" />
+                <el-table-column prop="remark" label="备注" min-width="110" />
+                <el-table-column label="操作" width="90" align="center">
+                    <template #default="{ row }">
+                        <el-button link type="primary" @click="ElMessage.info(`团员：${row.nickname}（${row.phone}）`)">查看详情</el-button>
+                    </template>
+                </el-table-column>
             </el-table>
         </el-dialog>
 
@@ -213,15 +235,44 @@ const plans = ref<CrmPlan[]>(
 
 const usersVisible = ref(false)
 const selectedCrowd = ref<CrowdCard | null>(null)
-const crowdUserSamples = ref<Array<{ nickname: string; phone: string; lastActive: string }>>([])
+interface CrowdUserSample {
+    nickname: string
+    phone: string
+    payAmount: number
+    groupCount: number
+    viewCount: number
+    lastView: string
+    lastOrder: string
+    remark: string
+}
+
+const crowdUserSamples = ref<CrowdUserSample[]>([])
 
 function openCrowdUsers(item: CrowdCard) {
     selectedCrowd.value = item
     crowdUserSamples.value =
         item.count > 0
             ? [
-                  { nickname: '南通崇川-林女士', phone: '139****6128', lastActive: '2026-12-22 18:40' },
-                  { nickname: '爱吃车厘子的小周', phone: '150****8831', lastActive: '2026-12-21 20:05' }
+                  {
+                      nickname: '南通崇川-林女士',
+                      phone: '139****6128',
+                      payAmount: 688.5,
+                      groupCount: 9,
+                      viewCount: 34,
+                      lastView: '2026-12-22 18:40',
+                      lastOrder: '2026-12-22 12:15',
+                      remark: '28幢常客'
+                  },
+                  {
+                      nickname: '爱吃车厘子的小周',
+                      phone: '150****8831',
+                      payAmount: 312.0,
+                      groupCount: 4,
+                      viewCount: 19,
+                      lastView: '2026-12-21 20:05',
+                      lastOrder: '2026-12-20 19:30',
+                      remark: '偏好水果生鲜'
+                  }
               ]
             : []
     usersVisible.value = true

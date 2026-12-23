@@ -19,7 +19,11 @@
                     style="width: 220px"
                     @keyup.enter="handleSearch"
                 />
+                <el-select v-model="filters.timeRange" style="width: 150px" @change="handleSearch">
+                    <el-option v-for="opt in timeRangeOptions" :key="opt" :label="opt" :value="opt" />
+                </el-select>
                 <el-date-picker
+                    v-if="filters.timeRange === '自定义选择时间'"
                     v-model="filters.dateRange"
                     type="daterange"
                     range-separator="~"
@@ -273,8 +277,11 @@ const activeTab = ref<'all' | 'subscribed' | 'admin' | 'blocked'>('all')
 const page = ref(1)
 const pageSize = ref(10)
 
+const timeRangeOptions = ['全部', '本日', '昨日', '本周', '近两周内', '近1个月内', '自定义选择时间']
+
 const filters = reactive({
     keyword: '',
+    timeRange: '全部',
     dateRange: null as [string, string] | null,
     minGroupCount: undefined as number | undefined,
     maxGroupCount: undefined as number | undefined,
@@ -339,6 +346,7 @@ function handleSearch() {
 
 function handleReset() {
     filters.keyword = ''
+    filters.timeRange = '全部'
     filters.dateRange = null
     filters.minGroupCount = undefined
     filters.maxGroupCount = undefined

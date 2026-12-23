@@ -17,23 +17,15 @@
             </div>
 
             <div class="dtt-filter-bar" style="margin-bottom: 14px">
-                <el-date-picker
-                    v-model="filters.dateRange"
-                    type="daterange"
-                    range-separator="~"
-                    start-placeholder="开始时间"
-                    end-placeholder="结束时间"
-                    value-format="YYYY-MM-DD"
-                    style="width: 240px"
-                />
-                <el-select v-model="filters.sortBy" placeholder="请选择排序" clearable style="width: 160px">
-                    <el-option label="近30天帮卖金额降序" value="amount30d_desc" />
-                    <el-option label="总帮卖金额降序" value="totalSales_desc" />
-                    <el-option label="成员数量降序" value="memberCount_desc" />
-                    <el-option label="开团次数降序" value="groupCount_desc" />
+                <el-select v-model="filters.timeRange" style="width: 120px" @change="page = 1">
+                    <el-option v-for="opt in timeRangeOptions" :key="opt" :label="opt" :value="opt" />
+                </el-select>
+                <el-select v-model="filters.sortBy" placeholder="请选择排序方式" style="width: 190px" @change="page = 1">
+                    <el-option v-for="opt in sortOptions" :key="opt" :label="opt" :value="opt" />
                 </el-select>
                 <el-input v-model="filters.nickname" placeholder="帮卖团长昵称" clearable style="width: 180px" />
-                <el-select v-model="filters.tier" placeholder="分层" clearable style="width: 130px">
+                <el-select v-model="filters.tier" style="width: 130px" @change="page = 1">
+                    <el-option label="全部" value="全部" />
                     <el-option label="核心团长" value="核心团长" />
                     <el-option label="成长团长" value="成长团长" />
                     <el-option label="潜力团长" value="潜力团长" />
@@ -154,21 +146,47 @@
             </template>
         </el-dialog>
 
-        <!-- 专属佣金管理 -->
-        <el-dialog v-model="exclusiveVisible" title="专属佣金管理" width="520px">
-            <el-form label-width="120px">
-                <el-form-item label="默认帮卖佣金">
-                    <el-input-number v-model="config.defaultHelperRate" :min="0" :max="50" :precision="1" />
-                    <span style="margin-left: 8px">%</span>
-                </el-form-item>
-                <el-form-item label="核心团长加佣">
-                    <el-input-number v-model="config.coreBonusRate" :min="0" :max="20" :precision="1" />
-                    <span style="margin-left: 8px">%</span>
-                </el-form-item>
-            </el-form>
+        <!-- 专属佣金管理（对齐 /owners/list/commission_administration） -->
+        <el-dialog v-model="exclusiveVisible" title="专属佣金管理" width="900px">
+            <div class="dtt-filter-bar" style="margin-bottom: 12px">
+                <el-select v-model="exclFilters.sortBy" placeholder="请选择排序方式" clearable style="width: 170px">
+                    <el-option label="帮卖金额降序" value="帮卖金额降序" />
+                    <el-option label="帮卖金额升序" value="帮卖金额升序" />
+                </el-select>
+                <el-select v-model="exclFilters.tier" style="width: 130px">
+                    <el-option label="全部" value="全部" />
+                    <el-option label="核心团长" value="核心团长" />
+                    <el-option label="成长团长" value="成长团长" />
+                    <el-option label="潜力团长" value="潜力团长" />
+                </el-select>
+                <el-button type="primary" @click="exclSearchTick++">查询</el-button>
+                <el-button @click="exclFilters.sortBy = ''; exclFilters.tier = '全部'">重置</el-button>
+                <el-button type="primary" plain @click="batchSetExclusiveCommission">批量设置佣金</el-button>
+            </div>
+            <el-table :data="exclusiveOwnersList" border stripe empty-text="暂无帮卖团长">
+                <el-table-column prop="nickname" label="账号" min-width="160" />
+                <el-table-column prop="memberCount" label="成员数量" width="100" align="center" />
+                <el-table-column label="总帮卖" width="120" align="right">
+                    <template #default="{ row }">￥{{ row.totalSales.toFixed(2) }}</template>
+                </el-table-column>
+                <el-table-column label="专属佣金发放" width="130" align="center">
+                    <template #default="{ row }">
+                        <el-switch
+                            :model-value="row.exclusiveRate > 0"
+                            @change="(v: string | number | boolean) => (row.exclusiveRate = v ? (row.exclusiveRate || config.defaultHelperRate) : 0)"
+                        />
+                    </template>
+                </el-table-column>
+                <el-table-column label="团长专属佣金" width="190" align="center">
+                    <template #default="{ row }">
+                        <el-input-number v-model="row.exclusiveRate" :min="0" :max="50" :precision="1" size="small" style="width: 110px" />
+                        <span style="margin-left: 6px">%</span>
+                    </template>
+                </el-table-column>
+            </el-table>
             <template #footer>
                 <el-button @click="exclusiveVisible = false">取消</el-button>
-                <el-button type="primary" @click="saveConfig('专属佣金规则已保存', () => (exclusiveVisible = false))">保存</el-button>
+                <el-button type="primary" @click="saveExclusiveSettings">保存设置</el-button>
             </template>
         </el-dialog>
 
@@ -295,29 +313,62 @@ const activeTab = ref<'helper' | 'supply'>('helper')
 const page = ref(1)
 const pageSize = ref(10)
 
+const timeRangeOptions = ['近30天', '全部', '前日', '昨日', '上周', '本周', '上月', '本月']
+const sortOptions = [
+    '帮卖金额升序',
+    '帮卖金额降序',
+    '成员数升序',
+    '成员数降序',
+    '开帮卖团时间升序',
+    '开帮卖团时间降序',
+    '访问帮卖团时间升序',
+    '访问帮卖团时间降序'
+]
+
 const filters = reactive({
-    dateRange: null as [string, string] | null,
-    sortBy: '',
+    timeRange: '近30天',
+    sortBy: '帮卖金额降序',
     nickname: '',
-    tier: '',
+    tier: '全部',
     minAmount: undefined as number | undefined,
     maxAmount: undefined as number | undefined
+})
+
+const exclSearchTick = ref(0)
+const exclFilters = reactive({
+    sortBy: '',
+    tier: '全部'
 })
 
 const helperOwners = computed(() => owners.value.filter(o => o.role === 'helper'))
 const supplyOwners = computed(() => owners.value.filter(o => o.role === 'supply'))
 
+const exclusiveOwnersList = computed(() => {
+    void exclSearchTick.value
+    let list = owners.value.filter(o => o.role === 'helper')
+    if (exclFilters.tier && exclFilters.tier !== '全部') {
+        list = list.filter(o => o.tier === exclFilters.tier)
+    }
+    if (exclFilters.sortBy === '帮卖金额升序') list = [...list].sort((a, b) => a.totalSales - b.totalSales)
+    if (exclFilters.sortBy === '帮卖金额降序') list = [...list].sort((a, b) => b.totalSales - a.totalSales)
+    return list
+})
+
 const filteredList = computed(() => {
     let list = owners.value.filter(o => o.role === activeTab.value)
     const kw = filters.nickname.trim().toLowerCase()
     if (kw) list = list.filter(o => o.nickname.toLowerCase().includes(kw) || o.phone.includes(kw))
-    if (filters.tier) list = list.filter(o => o.tier === filters.tier)
+    if (filters.tier && filters.tier !== '全部') list = list.filter(o => o.tier === filters.tier)
     if (filters.minAmount !== undefined) list = list.filter(o => o.amount30d >= filters.minAmount!)
     if (filters.maxAmount !== undefined) list = list.filter(o => o.amount30d <= filters.maxAmount!)
-    if (filters.sortBy === 'amount30d_desc') list = [...list].sort((a, b) => b.amount30d - a.amount30d)
-    if (filters.sortBy === 'totalSales_desc') list = [...list].sort((a, b) => b.totalSales - a.totalSales)
-    if (filters.sortBy === 'memberCount_desc') list = [...list].sort((a, b) => b.memberCount - a.memberCount)
-    if (filters.sortBy === 'groupCount_desc') list = [...list].sort((a, b) => b.groupCount - a.groupCount)
+    if (filters.sortBy === '帮卖金额升序') list = [...list].sort((a, b) => a.amount30d - b.amount30d)
+    if (filters.sortBy === '帮卖金额降序') list = [...list].sort((a, b) => b.amount30d - a.amount30d)
+    if (filters.sortBy === '成员数升序') list = [...list].sort((a, b) => a.memberCount - b.memberCount)
+    if (filters.sortBy === '成员数降序') list = [...list].sort((a, b) => b.memberCount - a.memberCount)
+    if (filters.sortBy === '开帮卖团时间升序') list = [...list].sort((a, b) => a.lastGroupTime.localeCompare(b.lastGroupTime))
+    if (filters.sortBy === '开帮卖团时间降序') list = [...list].sort((a, b) => b.lastGroupTime.localeCompare(a.lastGroupTime))
+    if (filters.sortBy === '访问帮卖团时间升序') list = [...list].sort((a, b) => a.lastViewTime.localeCompare(b.lastViewTime))
+    if (filters.sortBy === '访问帮卖团时间降序') list = [...list].sort((a, b) => b.lastViewTime.localeCompare(a.lastViewTime))
     return list
 })
 
@@ -327,13 +378,30 @@ const pagedList = computed(() => {
 })
 
 function resetFilters() {
-    filters.dateRange = null
-    filters.sortBy = ''
+    filters.timeRange = '近30天'
+    filters.sortBy = '帮卖金额降序'
     filters.nickname = ''
-    filters.tier = ''
+    filters.tier = '全部'
     filters.minAmount = undefined
     filters.maxAmount = undefined
     page.value = 1
+}
+
+function batchSetExclusiveCommission() {
+    owners.value.filter(o => o.role === 'helper').forEach(o => {
+        o.exclusiveRate = config.defaultHelperRate
+    })
+    ElMessage.success(`已为全部帮卖团长批量设置专属佣金 ${config.defaultHelperRate}%`)
+}
+
+async function saveExclusiveSettings() {
+    await dttRequest({ url: '/owners/commission/batch', method: 'post', data: owners.value }, () => {
+        saveMockData(OWNERS_KEY, owners.value)
+        saveMockData(CONFIG_KEY, { ...config })
+        return true
+    })
+    exclusiveVisible.value = false
+    ElMessage.success('专属佣金设置已保存')
 }
 
 const auditVisible = ref(false)
