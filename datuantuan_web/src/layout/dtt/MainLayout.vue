@@ -189,7 +189,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { DTT_SIDEBAR_MENUS } from '@/config/menu'
@@ -227,7 +227,19 @@ const notices = [
 ]
 
 const activePath = computed(() => String(route.meta?.activeMenu || route.path))
-const pageTitle = computed(() => String(route.meta?.title || '团购活动'))
+const headerTitleOverride = ref<string | null>(null)
+watch(
+    () => route.fullPath,
+    () => {
+        headerTitleOverride.value = null
+    }
+)
+provide('setDttHeaderTitle', (title: string | null) => {
+    headerTitleOverride.value = title
+})
+
+const pageTitle = computed(() => headerTitleOverride.value || String(route.meta?.headerTitle || route.meta?.title || '团购活动'))
+
 // 右侧悬浮「智能助手/通知」栏（right:16px，宽约 62px）会压住内容右缘；
 // 以下 PR #16 路由在 1440 宽下为内容区预留右侧间距，避免操作列/分页/按钮被遮挡。
 const DOCK_CLEARANCE_PATHS = new Set([
@@ -247,7 +259,6 @@ const DOCK_CLEARANCE_PATHS = new Set([
     '/data/feedback_create'
 ])
 const dockClearance = computed(() => DOCK_CLEARANCE_PATHS.has(route.path))
-
 const headerBreadcrumbs = computed(() => {
     const list = route.meta?.breadcrumbs as Array<{ label: string; to?: string }> | undefined
     return Array.isArray(list) ? list : []

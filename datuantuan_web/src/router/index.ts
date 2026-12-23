@@ -23,6 +23,7 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.filter(item => !STANDALO
         component: loader ? loader : PlaceholderPage,
         meta: {
             title: ROUTE_TITLE_OVERRIDES[item.path] || item.title,
+            headerTitle: item.headerTitle,
             activeMenu: item.activeMenu || item.path,
             slug: item.slug,
             viewKey: item.viewKey
