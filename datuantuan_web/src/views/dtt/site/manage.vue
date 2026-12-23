@@ -3,10 +3,11 @@
         <div class="dtt-card">
             <div class="site-header-row">
                 <div class="site-title">
-                    提货点管理
-                    <el-tag type="success" effect="light" style="margin-left: 8px">
-                        可用自提点 {{ activeCount }} 个
-                    </el-tag>
+                    <span>提货点管理</span>
+                    <el-select v-model="siteStatus" style="width: 140px; margin-left: 12px" @change="page = 1">
+                        <el-option label="可用自提点" value="可用自提点" />
+                        <el-option label="作废自提点" value="作废自提点" />
+                    </el-select>
                 </div>
                 <el-button link type="primary" @click="categoryDialogVisible = true">分类管理</el-button>
             </div>
@@ -181,6 +182,7 @@ import {
 const loading = ref(false)
 const list = ref<PickupSiteRecord[]>([])
 const categories = ref<string[]>([])
+const siteStatus = ref<'可用自提点' | '作废自提点'>('可用自提点')
 const selectedCategory = ref('全部')
 const selectedRows = ref<PickupSiteRecord[]>([])
 const page = ref(1)
@@ -213,6 +215,8 @@ const activeCount = computed(() => list.value.filter(i => i.status === '启用')
 
 const filteredList = computed(() => {
     return list.value.filter(item => {
+        const wantActive = siteStatus.value === '可用自提点'
+        if (wantActive ? item.status !== '启用' : item.status !== '已作废') return false
         if (selectedCategory.value !== '全部' && item.category !== selectedCategory.value) return false
         if (filters.keyword) {
             const kw = filters.keyword.trim()

@@ -7,11 +7,12 @@
                     <el-input v-model="filters.activityTitle" placeholder="请输入搜索活动名称" clearable style="width: 190px" />
                 </el-form-item>
                 <el-form-item label="物流类型">
-                    <el-select v-model="filters.logisticsType" placeholder="全部" clearable style="width: 130px">
-                        <el-option label="团长自提" value="团长自提" />
-                        <el-option label="快递物流" value="快递物流" />
+                    <el-select v-model="filters.logisticsType" placeholder="全部物流方式" style="width: 140px">
+                        <el-option label="全部物流方式" value="全部物流方式" />
+                        <el-option label="其他" value="其他" />
+                        <el-option label="快递发货" value="快递发货" />
+                        <el-option label="顾客自提" value="顾客自提" />
                         <el-option label="同城配送" value="同城配送" />
-                        <el-option label="到店核销" value="到店核销" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="商品">
@@ -243,7 +244,16 @@ const baseFilteredOrders = computed(() => {
     return orders.value.filter(o => {
         if (o.orderStatus === '已取消') return false
         if (filters.activityTitle && !o.activityTitle.includes(filters.activityTitle)) return false
-        if (filters.logisticsType && o.logisticsType !== filters.logisticsType) return false
+        if (filters.logisticsType && filters.logisticsType !== '全部物流方式') {
+            const matchMap: Record<string, string[]> = {
+                快递发货: ['快递物流', '快递发货'],
+                顾客自提: ['团长自提', '顾客自提'],
+                同城配送: ['同城配送'],
+                其他: ['到店核销', '其他']
+            }
+            const allowed = matchMap[filters.logisticsType] || [filters.logisticsType]
+            if (!allowed.includes(o.logisticsType)) return false
+        }
         if (filters.goodsName && o.goodsName !== filters.goodsName) return false
         if (filters.dateRange && filters.dateRange.length === 2) {
             const d = o.orderTime.slice(0, 10)
