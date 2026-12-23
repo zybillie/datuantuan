@@ -24,14 +24,15 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="订单状态">
-                    <el-select v-model="query.orderStatus" placeholder="请选择订单状态" clearable style="width: 150px">
+                    <el-select v-model="query.orderStatus" placeholder="全部" clearable style="width: 150px">
+                        <el-option label="全部" value="" />
                         <el-option label="待发货" value="待发货" />
                         <el-option label="已发货" value="已发货" />
                     </el-select>
                 </el-form-item>
-                <el-form-item label="团员订单售后状态">
+                <el-form-item label="团员订单售后状态" label-width="136px">
                     <el-select v-model="query.aftersaleStatus" style="width: 190px">
-                        <el-option v-for="st in aftersaleOptions" :key="st" :label="st" :value="st === '全部' ? '' : st" />
+                        <el-option v-for="st in aftersaleOptions" :key="st" :label="st" :value="st === '全选' ? '' : st" />
                     </el-select>
                 </el-form-item>
                 <el-form-item>
@@ -95,20 +96,17 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { defaultSupplyOrders, type SupplyPurchaseOrder } from '@/api/dtt/logisticsSupply'
 
 const aftersaleOptions = [
-    '全部',
+    '全选',
     '未发起售后',
+    '(系统)退款中',
+    '(系统)退款成功',
     '待(团长)处理',
-    '待(团员)退货',
-    '待(团长)收货',
-    '退货超时，待团长处理',
-    '待平台介入处理',
-    '已退款，售后完成',
-    '已换货，售后完成',
-    '已关闭',
-    '待审核',
-    '同意退款，退款中',
-    '售后申请驳回',
-    '已打款'
+    '(团长)拒绝退款',
+    '(团长)处理中',
+    '待(顾客)退货',
+    '待(团长)确认退货',
+    '(团员)撤销',
+    '(系统)关闭'
 ]
 
 const rows = ref<SupplyPurchaseOrder[]>(defaultSupplyOrders.map(item => ({ ...item })))

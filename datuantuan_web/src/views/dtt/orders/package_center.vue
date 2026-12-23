@@ -27,7 +27,8 @@
                     <el-input v-model="query.activityTitle" placeholder="请输入搜索活动名称" clearable style="width: 190px" />
                 </el-form-item>
                 <el-form-item label="包裹状态">
-                    <el-select v-model="query.packageStatus" placeholder="请选择" clearable style="width: 140px">
+                    <el-select v-model="query.packageStatus" placeholder="全部" clearable style="width: 140px">
+                        <el-option label="全部" value="" />
                         <el-option label="待揽收" value="待揽收" />
                         <el-option label="已揽收" value="已揽收" />
                         <el-option label="运输中" value="运输中" />
