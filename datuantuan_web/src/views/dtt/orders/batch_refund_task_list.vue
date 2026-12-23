@@ -1,13 +1,6 @@
 <template>
     <div class="dtt-page">
         <div class="dtt-card">
-            <div class="breadcrumb-row">
-                <el-breadcrumb separator=">">
-                    <el-breadcrumb-item :to="{ path: '/orders/batch_refund' }">批量退款</el-breadcrumb-item>
-                    <el-breadcrumb-item>批量退款记录</el-breadcrumb-item>
-                </el-breadcrumb>
-            </div>
-
             <el-table :data="pagedTasks" border stripe empty-text="暂无数据">
                 <el-table-column prop="createTime" label="操作时间" width="180" />
                 <el-table-column prop="id" label="任务编号" min-width="190" />
@@ -16,7 +9,7 @@
                 </el-table-column>
                 <el-table-column prop="count" label="退款数量" width="120" />
                 <el-table-column prop="operator" label="操作人" width="130" />
-                <el-table-column label="操作" width="120" fixed="right">
+                <el-table-column label="操作" width="120">
                     <template #default="{ row }">
                         <el-button link type="primary" size="small" @click="openDetail(row)">查看详情</el-button>
                     </template>

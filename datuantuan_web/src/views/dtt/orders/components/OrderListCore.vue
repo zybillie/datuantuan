@@ -28,30 +28,24 @@
                 </el-tag>
             </div>
 
-            <el-form :model="filters" inline class="dtt-filter-bar order-filter-form">
+            <el-form :model="filters" class="order-filter-grid" :class="'channel-' + channel" label-width="84px" size="small">
                 <el-form-item v-if="channel === 'group'" label="活动类型">
-                    <el-select v-model="filters.activitySource" placeholder="全部" style="width: 120px">
+                    <el-select v-model="filters.activitySource" placeholder="全部" style="width: 100%">
                         <el-option v-for="opt in activitySourceOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
                 <el-form-item v-if="channel === 'group'" label="供货团长">
-                    <el-select v-model="filters.supplyOwner" placeholder="请选择供货团长" clearable style="width: 150px">
+                    <el-select v-model="filters.supplyOwner" placeholder="请选择供货团长" clearable style="width: 100%">
                         <el-option v-for="o in supplyOwnerOptions" :key="o" :label="o" :value="o" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="活动名称">
-                    <el-select
-                        v-model="filters.activityTitle"
-                        placeholder="请输入搜索活动名称"
-                        clearable
-                        filterable
-                        style="width: 210px"
-                    >
+                    <el-select v-model="filters.activityTitle" placeholder="请输入搜索活动名称" clearable filterable style="width: 100%">
                         <el-option v-for="act in activityOptions" :key="act" :label="act" :value="act" />
                     </el-select>
                 </el-form-item>
-                <el-form-item v-if="channel === 'group'" label="订单类型">
-                    <el-select v-model="filters.orderType" placeholder="请选择订单类型" clearable style="width: 140px">
+                <el-form-item v-if="channel === 'group' || channel === 'integral'" label="订单类型">
+                    <el-select v-model="filters.orderType" placeholder="请选择订单类型" clearable style="width: 100%">
                         <el-option label="普通团购" value="普通团购" />
                         <el-option label="帮卖团购" value="帮卖团购" />
                         <el-option label="秒杀团购" value="秒杀团购" />
@@ -59,156 +53,137 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="订单状态">
-                    <el-select v-model="filters.orderStatus" placeholder="全部" style="width: 150px">
+                    <el-select v-model="filters.orderStatus" placeholder="全部" style="width: 100%">
                         <el-option v-for="opt in orderStatusOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="发货时效">
-                    <el-select v-model="filters.shipUrgency" placeholder="全部" style="width: 165px">
+                    <el-select v-model="filters.shipUrgency" placeholder="全部" style="width: 100%">
                         <el-option v-for="opt in shipUrgencyOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="物流类型">
-                    <el-select v-model="filters.logisticsType" placeholder="全部" style="width: 130px">
+                    <el-select v-model="filters.logisticsType" placeholder="全部" style="width: 100%">
                         <el-option v-for="opt in logisticsTypeOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
-                <el-form-item label="自定义跟团号">
+                <el-form-item v-if="channel !== 'mall'" label="自定义跟团号">
                     <div class="range-input-group">
-                        <el-input v-model="filters.followNoMin" placeholder="起始跟团号" clearable style="width: 105px" />
+                        <el-input v-model="filters.followNoMin" placeholder="开始跟团号" clearable />
                         <span class="range-sep">-</span>
-                        <el-input v-model="filters.followNoMax" placeholder="结束跟团号" clearable style="width: 105px" />
+                        <el-input v-model="filters.followNoMax" placeholder="结束跟团号" clearable />
                     </div>
                 </el-form-item>
                 <el-form-item label="搜索">
-                    <div class="search-input-group">
-                        <el-input
-                            v-model="filters.keyword"
-                            placeholder="跟团号/手机号/微信名/姓名/商品"
-                            clearable
-                            style="width: 220px"
-                            @keyup.enter="handleSearch"
-                        />
-                        <el-button type="primary" plain @click="handleSearch">搜索</el-button>
-                    </div>
+                    <el-input v-model="filters.keyword" placeholder="跟团号/手机号/微信名/姓名/商品" clearable @keyup.enter="handleSearch" />
                 </el-form-item>
                 <el-form-item label="订单编号">
-                    <el-input v-model="filters.orderNo" placeholder="请输入订单编号" clearable style="width: 170px" />
+                    <el-input v-model="filters.orderNo" placeholder="请输入订单编号" clearable />
                 </el-form-item>
                 <el-form-item label="商品">
                     <div class="inline-with-link">
-                        <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 160px">
+                        <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="flex: 1">
                             <el-option v-for="g in goodsOptions" :key="g" :label="g" :value="g" />
                         </el-select>
-                        <el-button link type="primary" @click="openGoodsDetailHint">详情</el-button>
+                        <el-button link type="primary" size="small" @click="openGoodsDetailHint">详情</el-button>
                     </div>
                 </el-form-item>
                 <el-form-item label="自提点">
-                    <el-select
-                        v-model="filters.siteNames"
-                        multiple
-                        collapse-tags
-                        placeholder="请选择自提点(最多20个）"
-                        clearable
-                        style="width: 210px"
-                    >
-                        <el-option v-for="s in siteOptions" :key="s" :label="s" :value="s" />
-                    </el-select>
+                    <div class="inline-with-link">
+                        <el-select v-model="filters.siteNames" multiple collapse-tags placeholder="请选择自提点(最多20个)" clearable style="flex: 1">
+                            <el-option v-for="s in siteOptions" :key="s" :label="s" :value="s" />
+                        </el-select>
+                        <el-button v-if="channel !== 'integral'" link type="primary" size="small" @click="openGoodsDetailHint">详情</el-button>
+                    </div>
                 </el-form-item>
                 <el-form-item label="虚拟号状态">
-                    <el-select v-model="filters.virtualPhoneStatus" placeholder="全部" style="width: 120px">
+                    <el-select v-model="filters.virtualPhoneStatus" placeholder="全部" style="width: 100%">
                         <el-option v-for="opt in virtualPhoneStatusOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
-                <el-form-item label="下单时间">
-                    <el-date-picker
-                        v-model="filters.dateRange"
-                        type="daterange"
-                        range-separator="~"
-                        start-placeholder="开始时间"
-                        end-placeholder="结束时间"
-                        value-format="YYYY-MM-DD"
-                        style="width: 245px"
-                    />
+                <el-form-item label="选择日期" class="filter-date-span">
+                    <div class="date-combo-group">
+                        <el-select v-model="filters.datePreset" style="width: 112px; flex-shrink: 0">
+                            <el-option label="近3个月内" value="近3个月内" />
+                            <el-option label="近1个月内" value="近1个月内" />
+                            <el-option label="近7天内" value="近7天内" />
+                            <el-option label="全部" value="全部" />
+                        </el-select>
+                        <el-date-picker v-model="filters.dateRange" type="daterange" range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间" value-format="YYYY-MM-DD" style="flex: 1; min-width: 190px" />
+                    </div>
                 </el-form-item>
-                <el-form-item label="售后状态">
-                    <el-select v-model="filters.aftersaleStatus" placeholder="全部" style="width: 135px">
+                <el-form-item v-if="channel !== 'integral'" label="售后状态">
+                    <el-select v-model="filters.aftersaleStatus" placeholder="全部" style="width: 100%">
                         <el-option v-for="opt in aftersaleStatusOptions" :key="opt" :label="opt" :value="opt" />
                     </el-select>
                 </el-form-item>
-                <el-form-item>
+                <el-form-item class="filter-actions-item" label-width="0">
                     <el-button type="primary" @click="handleSearch">查询</el-button>
                     <el-button @click="handleReset">重置</el-button>
                 </el-form-item>
             </el-form>
         </div>
 
-        <!-- 状态子 Tab + 工具栏 + 数据表格 -->
+        <!-- 状态子 Tab + 汇总 + 工具栏 + 数据表格 -->
         <div class="dtt-card">
-            <el-tabs v-model="subTab" class="order-sub-tabs" @tab-change="page = 1">
-                <el-tab-pane label="全部" name="全部" />
-                <el-tab-pane label="待退款" name="待退款" />
-                <el-tab-pane label="已退款" name="已退款" />
-                <el-tab-pane label="已取消" name="已取消" />
-                <el-tab-pane label="备注" name="备注" />
-            </el-tabs>
-
-            <!-- 店铺订单汇总条 -->
-            <div v-if="channel === 'mall'" class="mall-summary-bar">
-                <span>有效订单：<b>{{ validOrderCount }}</b></span>
-                <span>订单总金额：<b>￥{{ totalAmount.toFixed(2) }}</b></span>
-                <span>退款金额：<b>￥{{ totalRefund.toFixed(2) }}</b></span>
-            </div>
-
-            <div class="dtt-toolbar">
-                <div v-if="channel === 'integral'" class="dtt-toolbar-left" style="flex-wrap: wrap; gap: 6px; display: flex;">
-                    <el-button size="small" @click="handleExport">批量导出订单</el-button>
-                    <el-button size="small" @click="handleApplyVirtualPhone">批量申请虚拟号</el-button>
-                </div>
-                <div v-else class="dtt-toolbar-left" style="flex-wrap: wrap; gap: 6px; display: flex;">
-                    <el-button v-if="channel === 'group'" size="small" @click="goIncomeDetail">查看收入详情</el-button>
-                    <el-button size="small" @click="openReportDialog">查看已经生成订单报表</el-button>
-                    <el-button size="small" @click="handleBatchAction('打印电子面单')">打印电子面单</el-button>
-                    <el-button size="small" @click="handleBatchAction('发送通知')">发送通知</el-button>
-                    <el-button size="small" type="primary" plain @click="openBatchShipDialog('快递物流')">快递发货</el-button>
-                    <el-button size="small" @click="openBatchShipDialog('其他物流')">其他物流发货</el-button>
-                    <el-button size="small" @click="handleExport">批量导出订单</el-button>
-                    <el-button size="small" @click="handleBatchAction('批量打印')">批量打印</el-button>
-                    <el-button size="small" @click="openBatchRemarkDialog">批量备注</el-button>
-                    <el-button size="small" @click="handleBatchAction('自动打单')">自动打单</el-button>
-                    <el-button size="small" @click="handleApplyVirtualPhone">批量申请虚拟号</el-button>
-                </div>
-                <div class="dtt-toolbar-right">
-                    <span class="selected-hint">已选 {{ selectedRows.length }} 单</span>
+            <div class="order-tabs-row">
+                <el-tabs v-model="subTab" class="order-sub-tabs" @tab-change="page = 1">
+                    <el-tab-pane label="全部" name="全部" />
+                    <el-tab-pane label="待退款" name="待退款" />
+                    <el-tab-pane label="已退款" name="已退款" />
+                    <el-tab-pane label="已取消" name="已取消" />
+                    <el-tab-pane label="备注" name="备注" />
+                </el-tabs>
+                <div v-if="channel !== 'integral'" class="tabs-right-meta">
+                    <span v-if="channel === 'group'" class="refund-limit-hint">订单支付180天后不允许申请退款</span>
+                    <span class="summary-metric">有效订单：<b>{{ validOrderCount }}</b></span>
+                    <span class="summary-metric">订单总金额：<b>¥{{ totalAmount.toFixed(2) }}</b></span>
+                    <span class="summary-metric">退款金额：<b>¥{{ totalRefund.toFixed(2) }}</b></span>
                 </div>
             </div>
 
-            <el-table
-                v-loading="loading"
-                :data="pagedList"
-                border
-                stripe
-                empty-text="暂无数据"
-                style="width: 100%"
-                @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)"
-            >
-                <el-table-column type="selection" width="46" />
-                <el-table-column :label="channel === 'mall' ? '店铺名称' : '活动标题'" min-width="170">
+            <div class="order-toolbar-row" :class="{ 'is-right-only': channel === 'integral' }">
+                <template v-if="channel === 'integral'">
+                    <el-button size="small" @click="handleExport">批量导出订单</el-button>
+                    <el-button size="small" @click="handleApplyVirtualPhone">批量申请虚拟号</el-button>
+                </template>
+                <template v-else>
+                    <div class="order-toolbar-left">
+                        <el-button v-if="channel === 'group'" size="small" @click="goIncomeDetail">查看收入详情</el-button>
+                        <el-button size="small" @click="openReportDialog">查看已经生成订单报表</el-button>
+                    </div>
+                    <div class="order-toolbar-right">
+                        <el-button size="small" type="primary" @click="handleBatchAction('打印电子面单')">打印电子面单</el-button>
+                        <el-button size="small" @click="handleBatchAction('发送通知')">发送通知</el-button>
+                        <el-button size="small" @click="openBatchShipDialog('快递物流')">快递发货</el-button>
+                        <el-button size="small" @click="openBatchShipDialog('其他物流')">其他物流发货</el-button>
+                        <el-button size="small" @click="handleExport">批量导出订单</el-button>
+                        <el-button size="small" @click="handleBatchAction('批量打印')">批量打印</el-button>
+                        <el-button size="small" @click="openBatchRemarkDialog">批量备注</el-button>
+                        <el-button size="small" @click="handleBatchAction('自动打单')">自动打单</el-button>
+                        <el-button size="small" @click="handleApplyVirtualPhone">批量申请虚拟号</el-button>
+                    </div>
+                </template>
+            </div>
+
+            <el-table v-loading="loading" :data="pagedList" border stripe empty-text="暂无数据" class="order-compact-table" style="width: 100%" @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)">
+                <el-table-column type="selection" width="36" />
+                <el-table-column :label="channel === 'mall' ? '店铺名称' : '活动标题'" min-width="105">
                     <template #default="{ row }">
                         <div class="cell-title">{{ channel === 'mall' ? row.shopName : row.activityTitle }}</div>
                         <div class="cell-sub">{{ row.orderNo }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="ownerName" label="所属团长" width="100" />
-                <el-table-column label="跟团号/昵称" width="120">
+                <el-table-column prop="ownerName" label="所属团长" width="68" />
+                <el-table-column label="跟团号/昵称" width="76">
                     <template #default="{ row }">
                         <div>{{ row.followNo }}</div>
                         <div class="cell-sub">{{ row.nickname }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="收件人信息" min-width="210">
+                <el-table-column label="收件人信息" min-width="145">
                     <template #default="{ row }">
-                        <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
+                        <div class="recv-inline">
                             <span>{{ revealedRecv[row.id] ? row.receiverName : maskName(row.receiverName) }}</span>
                             <el-button link type="primary" size="small" @click="revealedRecv[row.id] = !revealedRecv[row.id]">
                                 {{ revealedRecv[row.id] ? '隐藏' : '查看' }}
@@ -219,30 +194,35 @@
                         <div class="cell-sub">{{ row.siteName || row.address }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="商品信息" min-width="170">
+                <el-table-column label="商品信息" min-width="115">
                     <template #default="{ row }">
                         <div>{{ row.goodsName }}</div>
                         <div class="cell-sub">{{ row.skuName }} × {{ row.quantity }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="订单金额" width="110">
+                <el-table-column label="订单金额" width="84">
                     <template #default="{ row }">
                         <div class="price-text">￥{{ row.amount.toFixed(2) }}</div>
                         <div v-if="row.points" class="cell-sub">{{ row.points }} 积分</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="物流类型" width="135">
+                <el-table-column label="物流类型" width="88">
                     <template #default="{ row }">
                         <div>{{ row.logisticsType }}</div>
                         <div v-if="row.expressNo" class="cell-sub">{{ row.expressCompany }} {{ row.expressNo }}</div>
                         <el-button link type="primary" size="small" @click="openAddLogistics(row)">添加物流信息</el-button>
                     </template>
                 </el-table-column>
-                <el-table-column prop="remark" label="备注" min-width="120" show-overflow-tooltip>
-                    <template #default="{ row }">{{ row.remark || '--' }}</template>
+                <el-table-column prop="remark" label="备注" min-width="64" show-overflow-tooltip>
+                    <template #default="{ row }">{{ row.remark || '' }}</template>
                 </el-table-column>
-                <el-table-column prop="orderTime" label="下单时间" width="160" />
-                <el-table-column label="订单状态" width="115">
+                <el-table-column label="下单时间" width="88">
+                    <template #default="{ row }">
+                        <div>{{ (row.orderTime || '').split(' ')[0] }}</div>
+                        <div class="cell-sub">{{ (row.orderTime || '').split(' ')[1] || '' }}</div>
+                    </template>
+                </el-table-column>
+                <el-table-column label="订单状态" width="72">
                     <template #default="{ row }">
                         <el-tag :type="statusTagType(row.orderStatus)" size="small">{{ row.orderStatus }}</el-tag>
                         <div v-if="row.aftersaleStatus !== '无售后'" style="margin-top: 4px">
@@ -250,9 +230,9 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="220" fixed="right">
+                <el-table-column label="操作" width="126">
                     <template #default="{ row }">
-                        <div style="display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center;">
+                        <div class="op-grid-2col">
                             <el-button link type="primary" size="small" @click="goOrderDetail(row)">查看详情</el-button>
                             <el-button link type="primary" size="small" @click="openVerifyModal(row)">核销</el-button>
                             <el-dropdown trigger="click" @command="(cmd: 'cancel_goods' | 'only') => openRefundModal(row, cmd)">
@@ -267,15 +247,6 @@
                             <el-button link type="primary" size="small" @click="copyOrderText(row)">复制订单</el-button>
                             <el-button link type="danger" size="small" @click="openCancelModal(row)">取消订单</el-button>
                             <el-button link type="primary" size="small" @click="openSingleRemark(row)">增加备注</el-button>
-                            <el-button
-                                v-if="row.orderStatus === '待发货'"
-                                link
-                                type="success"
-                                size="small"
-                                @click="openSingleShip(row)"
-                            >
-                                发货
-                            </el-button>
                         </div>
                     </template>
                 </el-table-column>
@@ -524,6 +495,7 @@ const filters = reactive({
     goodsName: '',
     siteNames: [] as string[],
     virtualPhoneStatus: '全部',
+    datePreset: '近3个月内',
     dateRange: [] as string[],
     aftersaleStatus: '全部'
 })
@@ -738,6 +710,7 @@ function handleReset() {
     filters.goodsName = ''
     filters.siteNames = []
     filters.virtualPhoneStatus = '全部'
+    filters.datePreset = '近3个月内'
     filters.dateRange = []
     filters.aftersaleStatus = '全部'
     page.value = 1
@@ -1127,4 +1100,29 @@ onMounted(loadData)
     gap: 4px;
     white-space: nowrap;
 }
+
+.order-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; align-items: center; }
+.order-filter-grid.channel-integral { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.order-filter-grid :deep(.el-form-item) { margin-bottom: 0; margin-right: 0; }
+.order-filter-grid :deep(.el-form-item__label) { font-size: 12px; padding-right: 8px; white-space: nowrap; }
+.filter-date-span { grid-column: span 2; }
+.order-filter-grid.channel-group .filter-actions-item, .order-filter-grid.channel-mall .filter-actions-item { grid-column: 1 / -1; padding-left: 84px; margin-top: 2px; }
+.date-combo-group { display: flex; align-items: center; gap: 6px; width: 100%; }
+.range-input-group { display: flex; align-items: center; gap: 4px; width: 100%; }
+.inline-with-link { display: flex; align-items: center; gap: 4px; width: 100%; }
+.order-tabs-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e7ed; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+.order-tabs-row .order-sub-tabs :deep(.el-tabs__header) { margin-bottom: 0; }
+.order-tabs-row .order-sub-tabs :deep(.el-tabs__nav-wrap::after) { display: none; }
+.tabs-right-meta { display: flex; align-items: center; gap: 16px; font-size: 12px; color: #606266; white-space: nowrap; }
+.refund-limit-hint { color: #303133; font-weight: 500; }
+.summary-metric b { color: #303133; font-weight: 600; }
+.order-toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.order-toolbar-row.is-right-only { justify-content: flex-end; }
+.order-toolbar-left, .order-toolbar-right { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.order-toolbar-row :deep(.el-button + .el-button) { margin-left: 0; }
+.order-toolbar-row :deep(.el-button--small) { padding: 5px 8px; font-size: 12px; }
+.order-compact-table :deep(.cell) { padding: 0 6px; font-size: 12px; line-height: 1.45; }
+.recv-inline { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.op-grid-2col { display: grid; grid-template-columns: repeat(2, auto); gap: 2px 6px; align-items: center; justify-content: start; }
+.op-grid-2col :deep(.el-button + .el-button) { margin-left: 0; }
 </style>

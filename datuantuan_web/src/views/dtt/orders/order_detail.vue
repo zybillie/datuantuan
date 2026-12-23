@@ -1,23 +1,15 @@
 <template>
     <div class="dtt-page">
         <div class="dtt-card">
-            <div class="breadcrumb-row">
-                <el-breadcrumb separator=">">
-                    <el-breadcrumb-item :to="{ path: '/orders/order_list' }">订单管理</el-breadcrumb-item>
-                    <el-breadcrumb-item>订单详情</el-breadcrumb-item>
-                </el-breadcrumb>
-            </div>
-
             <el-empty v-if="notFound" :description="`未找到订单（${requestedSn}），请核对订单编号`" />
 
             <div v-else class="status-header">
                 <div class="status-left">
-                    <span class="status-label">订单状态：</span>
-                    <el-tag type="success" size="large">{{ order.orderStatus }}</el-tag>
+                    <span class="status-heading">{{ order.orderStatus }}</span>
                 </div>
                 <div class="status-actions">
-                    <el-button type="primary" plain @click="openRefundDialog('only')">退款</el-button>
-                    <el-button type="danger" plain @click="openRefundDialog('cancel_goods')">取消商品并退款</el-button>
+                    <el-button type="primary" @click="openRefundDialog('only')">退款</el-button>
+                    <el-button @click="openRefundDialog('cancel_goods')">取消商品并退款</el-button>
                 </div>
             </div>
         </div>
@@ -26,7 +18,7 @@
             <div class="dtt-card">
                 <div class="section-header">
                     <span class="section-title">订单信息</span>
-                    <el-button link type="primary" @click="copyOrderInfo">复制订单信息</el-button>
+                    <el-button size="small" @click="copyOrderInfo">复制订单信息</el-button>
                 </div>
                 <div class="info-grid">
                     <div class="info-col">
@@ -483,4 +475,5 @@ onMounted(async () => {
 .field-row { font-size: 13px; color: #606266; line-height: 2; display: flex; align-items: center; flex-wrap: wrap; }
 .refund-summary-bar { display: flex; gap: 16px; flex-wrap: wrap; background: #fafafa; border: 1px solid #ebeef5; border-radius: 4px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px; color: #303133; }
 .nowrap-label-form :deep(.el-form-item__label) { white-space: nowrap; }
+.status-heading { font-size: 18px; font-weight: 600; color: #1f2329; }
 </style>

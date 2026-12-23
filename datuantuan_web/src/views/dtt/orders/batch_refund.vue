@@ -10,35 +10,35 @@
         </div>
 
         <div class="dtt-card">
-            <el-form :model="filters" inline class="dtt-filter-bar">
+            <el-form :model="filters" class="br-filter-grid" label-width="84px" size="small">
                 <el-form-item label="活动名称">
                     <el-select
                         v-model="filters.activityTitle"
                         placeholder="请输入搜索活动名称"
                         clearable
                         filterable
-                        style="width: 210px"
+                        style="width: 100%"
                     >
                         <el-option v-for="act in activityOptions" :key="act" :label="act" :value="act" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="商品名称">
-                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 170px">
+                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 100%">
                         <el-option v-for="g in goodsOptions" :key="g" :label="g" :value="g" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="订单状态">
-                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 150px">
+                    <el-select v-model="filters.orderStatus" placeholder="请选择订单" clearable style="width: 100%">
                         <el-option v-for="st in ['全部', '已支付，待发货', '已发货，待收货', '已支付，待提货', '部分提货', '已提货']" :key="st" :label="st" :value="st" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="团长名称">
-                    <el-select v-model="filters.ownerName" placeholder="请选择团长名称" clearable style="width: 150px">
+                    <el-select v-model="filters.ownerName" placeholder="请选择团长名称" clearable style="width: 100%">
                         <el-option v-for="o in ownerOptions" :key="o" :label="o" :value="o" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="提货点名称">
-                    <el-select v-model="filters.siteNames" multiple collapse-tags placeholder="请选择自提点(最多20个）" clearable style="width: 210px">
+                    <el-select v-model="filters.siteNames" multiple collapse-tags placeholder="请选择自提点(最多20个）" clearable style="width: 100%">
                         <el-option v-for="s in siteOptions" :key="s" :label="s" :value="s" />
                     </el-select>
                 </el-form-item>
@@ -58,7 +58,9 @@
             <div class="dtt-toolbar">
                 <div class="dtt-toolbar-left">
                     <span class="selected-label">（已选择 {{ selectedRows.length }} 单）</span>
-                    <el-button type="success" :disabled="!selectedRows.length" @click="openBatchRefundDialog">批量退款</el-button>
+                </div>
+                <div class="dtt-toolbar-right">
+                    <el-button type="primary" :disabled="!selectedRows.length" @click="openBatchRefundDialog">批量退款</el-button>
                     <el-button @click="router.push('/orders/batch_refund/task_list')">查看批量任务</el-button>
                 </div>
             </div>
@@ -72,15 +74,15 @@
                 empty-text="暂无数据"
                 @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)"
             >
-                <el-table-column type="selection" width="46" :selectable="(row: OrderRecord) => row.aftersaleStatus !== '已退款'" />
-                <el-table-column prop="ownerName" label="所属团长" width="110" />
-                <el-table-column label="跟团号/昵称" width="130">
+                <el-table-column type="selection" width="38" :selectable="(row: OrderRecord) => row.aftersaleStatus !== '已退款'" />
+                <el-table-column prop="ownerName" label="所属团长" width="88" />
+                <el-table-column label="跟团号/昵称" width="100">
                     <template #default="{ row }">
                         <div>{{ row.followNo }}</div>
                         <div class="cell-sub">{{ row.nickname }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="商品信息" min-width="230">
+                <el-table-column label="商品信息" min-width="190">
                     <template #default="{ row }">
                         <div class="goods-cell">
                             <img :src="goodsThumb(row.goodsName)" :alt="row.goodsName" class="goods-thumb" />
@@ -91,7 +93,7 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="退款信息" min-width="230">
+                <el-table-column label="退款信息" min-width="200">
                     <template #default="{ row }">
                         <div v-if="row.aftersaleStatus === '已退款'" class="price-text">已退 ￥{{ (row.refundAmount || row.amount).toFixed(2) }}</div>
                         <div v-else style="display: flex; flex-direction: column; gap: 4px">
@@ -111,7 +113,7 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="订单金额" width="110">
+                <el-table-column label="订单金额" width="90">
                     <template #default="{ row }">￥{{ row.amount.toFixed(2) }}</template>
                 </el-table-column>
                 <el-table-column prop="orderStatus" label="订单状态" width="100" />
@@ -122,7 +124,7 @@
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="110" fixed="right">
+                <el-table-column label="操作" width="82">
                     <template #default="{ row }">
                         <el-button link type="primary" size="small" @click="openOrderDetail(row)">订单详情</el-button>
                     </template>
@@ -353,4 +355,6 @@ onMounted(loadData)
     font-size: 13px;
     color: #606266;
 }
+.br-filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; align-items: center; }
+.br-filter-grid :deep(.el-form-item) { margin-bottom: 0; margin-right: 0; }
 </style>

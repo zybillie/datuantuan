@@ -1,13 +1,6 @@
 <template>
     <div class="dtt-page">
         <div class="dtt-card">
-            <div class="breadcrumb-row">
-                <el-breadcrumb separator=">">
-                    <el-breadcrumb-item :to="{ path: '/orders/verification' }">商品核销</el-breadcrumb-item>
-                    <el-breadcrumb-item>查看核销记录</el-breadcrumb-item>
-                </el-breadcrumb>
-            </div>
-
             <el-form :model="query" inline class="filter-form">
                 <el-form-item label="活动名称">
                     <el-select
@@ -26,7 +19,7 @@
             </el-form>
 
             <div class="table-toolbar">
-                <el-button @click="handleReprint">重新打印</el-button>
+                <el-button type="primary" size="small" @click="handleReprint">重新打印</el-button>
             </div>
 
             <el-table
@@ -36,23 +29,23 @@
                 empty-text="暂无数据"
                 @selection-change="(val: RecordRow[]) => (selectedRows = val)"
             >
-                <el-table-column type="selection" width="46" />
-                <el-table-column prop="activityTitle" label="活动标题" min-width="160" />
-                <el-table-column prop="followNick" label="跟团号/昵称" width="130" />
-                <el-table-column label="收件人信息" min-width="200">
+                <el-table-column type="selection" width="36" />
+                <el-table-column prop="activityTitle" label="活动标题" min-width="115" />
+                <el-table-column prop="followNick" label="跟团号/昵称" width="92" />
+                <el-table-column label="收件人信息" min-width="150">
                     <template #default="{ row }">
                         <div>{{ row.receiverName }} {{ row.receiverPhone }}</div>
                         <div class="cell-sub">{{ row.receiverAddress }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="orderTime" label="下单时间" width="160" />
-                <el-table-column label="订单金额" width="100">
+                <el-table-column prop="orderTime" label="下单时间" width="110" />
+                <el-table-column label="订单金额" width="80">
                     <template #default="{ row }">¥{{ row.amount.toFixed(2) }}</template>
                 </el-table-column>
-                <el-table-column prop="logisticsType" label="物流类型" width="100" />
-                <el-table-column prop="orderStatus" label="订单状态" width="100" />
-                <el-table-column prop="verifySummary" label="核销记录" min-width="180" />
-                <el-table-column prop="verifyTime" label="核销时间" width="160" />
+                <el-table-column prop="logisticsType" label="物流类型" width="74" />
+                <el-table-column prop="orderStatus" label="订单状态" width="74" />
+                <el-table-column prop="verifySummary" label="核销记录" min-width="155" />
+                <el-table-column prop="verifyTime" label="核销时间" width="110" />
             </el-table>
 
             <div class="pager-row">

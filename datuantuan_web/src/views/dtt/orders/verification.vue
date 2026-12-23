@@ -2,20 +2,14 @@
     <div class="dtt-page">
         <!-- 顶部搜索条件 -->
         <div class="dtt-card">
-            <el-form :model="filters" inline class="dtt-filter-bar">
+            <el-form :model="filters" class="ver-filter-grid" label-width="72px" size="small">
                 <el-form-item label="活动名称">
-                    <el-select
-                        v-model="filters.activityTitle"
-                        placeholder="请输入搜索活动名称"
-                        clearable
-                        filterable
-                        style="width: 210px"
-                    >
+                    <el-select v-model="filters.activityTitle" placeholder="请输入搜索活动名称" clearable filterable style="width: 100%">
                         <el-option v-for="act in activityOptions" :key="act" :label="act" :value="act" />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="物流类型">
-                    <el-select v-model="filters.logisticsType" placeholder="全部物流方式" style="width: 140px">
+                    <el-select v-model="filters.logisticsType" placeholder="全部物流方式" style="width: 100%">
                         <el-option label="全部物流方式" value="全部物流方式" />
                         <el-option label="其他" value="其他" />
                         <el-option label="快递发货" value="快递发货" />
@@ -24,22 +18,24 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="商品">
-                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 180px">
+                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 100%">
                         <el-option v-for="g in goodsOptions" :key="g" :label="g" :value="g" />
                     </el-select>
                 </el-form-item>
-                <el-form-item label="选择日期">
-                    <el-date-picker
-                        v-model="filters.dateRange"
-                        type="daterange"
-                        range-separator="~"
-                        start-placeholder="开始时间"
-                        end-placeholder="结束时间"
-                        value-format="YYYY-MM-DD"
-                        style="width: 240px"
-                    />
+                <el-form-item label="搜索">
+                    <el-input v-model="filters.keyword" placeholder="跟团号/手机号/微信名/姓名" clearable @keyup.enter="page = 1" />
                 </el-form-item>
-                <el-form-item>
+                <el-form-item label="选择日期" class="ver-date-span">
+                    <div class="ver-date-combo">
+                        <el-select v-model="filters.datePreset" style="width: 110px; flex-shrink: 0">
+                            <el-option label="全部" value="全部" />
+                            <el-option label="近7天" value="近7天" />
+                            <el-option label="近30天" value="近30天" />
+                        </el-select>
+                        <el-date-picker v-model="filters.dateRange" type="daterange" range-separator="-" start-placeholder="开始时间" end-placeholder="结束时间" value-format="YYYY-MM-DD" style="flex: 1" />
+                    </div>
+                </el-form-item>
+                <el-form-item label-width="0">
                     <el-button type="primary" @click="page = 1">搜索</el-button>
                 </el-form-item>
             </el-form>
@@ -47,31 +43,23 @@
 
         <!-- 上半部分：SKU 商品核销情况汇总表 -->
         <div class="dtt-card">
-            <div class="dtt-toolbar">
-                <div class="dtt-toolbar-left">
-                    <span class="summary-title">
-                        商品核销情况：共 <b>{{ totalSkuQty }}</b> 件，已核销 <b>{{ totalVerifiedQty }}</b> 件（待核销 {{ totalSkuQty - totalVerifiedQty }} 件）
-                    </span>
-                </div>
-                <div class="dtt-toolbar-right">
-                    <el-button type="primary" :disabled="totalSkuQty === totalVerifiedQty" @click="handleVerifyAll">全部核销</el-button>
-                </div>
+            <div class="ver-summary-bar">
+                <span class="summary-title">
+                    商品核销情况：共 <b>{{ totalSkuQty }}</b> 件，待核销 <b>{{ totalSkuQty - totalVerifiedQty }}</b> 件
+                </span>
+                <el-button type="primary" size="small" :disabled="totalSkuQty === totalVerifiedQty" @click="handleVerifyAll">全部核销</el-button>
             </div>
 
             <el-table :data="visibleSkuStats" border stripe style="width: 100%" empty-text="暂无数据">
                 <el-table-column prop="goodsName" label="商品名称" min-width="200" />
                 <el-table-column prop="skuName" label="规格名称" min-width="180" />
-                <el-table-column prop="totalQty" label="总数" width="110" />
+                <el-table-column label="总数" width="110">
+                    <template #default="{ row }">共{{ row.totalQty }}件</template>
+                </el-table-column>
                 <el-table-column label="核销情况" min-width="180">
                     <template #default="{ row }">
-                        <span>已核销 {{ row.verifiedQty }} / {{ row.totalQty }}</span>
-                        <el-tag
-                            :type="row.verifiedQty >= row.totalQty ? 'success' : row.verifiedQty > 0 ? 'warning' : 'info'"
-                            size="small"
-                            style="margin-left: 8px"
-                        >
-                            {{ row.verifiedQty >= row.totalQty ? '已全部核销' : row.verifiedQty > 0 ? '部分核销' : '待核销' }}
-                        </el-tag>
+                        <span v-if="row.verifiedQty >= row.totalQty">已全部核销</span>
+                        <span v-else>待核销{{ row.totalQty - row.verifiedQty }}件</span>
                     </template>
                 </el-table-column>
             </el-table>
@@ -85,99 +73,81 @@
 
         <!-- 下半部分：订单核销列表 -->
         <div class="dtt-card">
-            <el-alert type="info" :closable="false" show-icon style="margin-bottom: 12px">
+            <el-alert type="warning" :closable="false" show-icon style="margin-bottom: 12px">
                 <template #title>
                     <span>建议引导团员扫码核销或确认收货</span>
                     <el-button link type="primary" @click="showConfirmWayDialog">查看确认收货方式</el-button>
                 </template>
             </el-alert>
 
-            <el-tabs v-model="pickupTab" @tab-change="page = 1">
-                <el-tab-pane label="待提货" name="待提货" />
-                <el-tab-pane label="部分提货" name="部分提货" />
-                <el-tab-pane label="已提货" name="已提货" />
-            </el-tabs>
-
-            <div class="dtt-toolbar">
-                <div class="dtt-toolbar-left">
-                    <el-button @click="router.push('/orders/verification_record')">查看核销记录</el-button>
-                    <el-button type="primary" plain @click="handleBatchVerify(true)">核销并打印</el-button>
-                    <el-button type="primary" @click="handleBatchVerify(false)">批量核销</el-button>
-                </div>
-                <div class="dtt-toolbar-right">
-                    <span class="sub-text">已选 {{ selectedRows.length }} 单</span>
+            <div class="ver-tabs-toolbar">
+                <el-tabs v-model="pickupTab" class="ver-pickup-tabs" @tab-change="page = 1">
+                    <el-tab-pane label="待提货" name="待提货" />
+                    <el-tab-pane label="部分提货" name="部分提货" />
+                    <el-tab-pane label="已提货" name="已提货" />
+                </el-tabs>
+                <div class="ver-toolbar-btns">
+                    <el-button size="small" @click="router.push('/orders/verification_record')">查看核销记录</el-button>
+                    <el-button size="small" :disabled="!selectedRows.length" @click="handleBatchVerify(true)">核销并打印</el-button>
+                    <el-button size="small" :disabled="!selectedRows.length" @click="handleBatchVerify(false)">批量核销</el-button>
                 </div>
             </div>
 
-            <el-table
-                v-loading="loading"
-                :data="pagedOrders"
-                border
-                stripe
-                style="width: 100%"
-                empty-text="暂无数据"
-                @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)"
-            >
-                <el-table-column type="selection" width="46" :selectable="(row: OrderRecord) => row.verifiedQty < row.quantity" />
-                <el-table-column prop="activityTitle" label="活动名称" min-width="170" show-overflow-tooltip />
-                <el-table-column label="跟团号/昵称" width="120">
+            <el-table v-loading="loading" :data="pagedOrders" border stripe class="ver-compact-table" style="width: 100%" empty-text="暂无数据" @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)">
+                <el-table-column type="selection" width="36" :selectable="(row: OrderRecord) => row.verifiedQty < row.quantity" />
+                <el-table-column prop="activityTitle" label="活动名称" min-width="95" show-overflow-tooltip />
+                <el-table-column label="跟团号/昵称" width="74">
                     <template #default="{ row }">
                         <div>{{ row.followNo }}</div>
                         <div class="sub-text">{{ row.nickname }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="收件人信息" min-width="195">
+                <el-table-column label="收件人信息" min-width="130">
                     <template #default="{ row }">
                         <div class="recv-row">
                             <span>{{ revealedRecv[row.id] ? row.receiverName : maskName(row.receiverName) }}</span>
-                            <span>{{ revealedRecv[row.id] ? row.receiverPhone : maskPhone(row.virtualPhone || row.receiverPhone) }}</span>
                             <el-button link type="primary" size="small" @click="revealedRecv[row.id] = !revealedRecv[row.id]">
                                 {{ revealedRecv[row.id] ? '隐藏' : '查看' }}
                             </el-button>
                         </div>
-                        <div class="sub-text">{{ row.siteName || row.address }}</div>
+                        <div class="sub-text">{{ revealedRecv[row.id] ? row.receiverPhone : maskPhone(row.virtualPhone || row.receiverPhone) }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="remark" label="备注" min-width="110" show-overflow-tooltip>
-                    <template #default="{ row }">{{ row.remark || '--' }}</template>
+                <el-table-column prop="remark" label="备注" min-width="62" show-overflow-tooltip>
+                    <template #default="{ row }">{{ row.remark || '' }}</template>
                 </el-table-column>
-                <el-table-column prop="orderTime" label="下单时间" width="155" />
-                <el-table-column label="订单金额" width="100">
+                <el-table-column label="下单时间" width="88">
+                    <template #default="{ row }">
+                        <div>{{ (row.orderTime || '').split(' ')[0] }}</div>
+                        <div class="sub-text">{{ (row.orderTime || '').split(' ')[1] || '' }}</div>
+                    </template>
+                </el-table-column>
+                <el-table-column label="订单金额" width="78">
                     <template #default="{ row }">￥{{ row.amount.toFixed(2) }}</template>
                 </el-table-column>
-                <el-table-column prop="logisticsType" label="物流类型" width="95" />
-                <el-table-column label="订单状态" width="95">
+                <el-table-column prop="logisticsType" label="物流类型" width="68" />
+                <el-table-column label="订单状态" width="72">
                     <template #default="{ row }">
                         <el-tag :type="row.verifiedQty >= row.quantity ? 'success' : row.verifiedQty > 0 ? 'warning' : 'danger'" size="small">
                             {{ row.verifiedQty >= row.quantity ? '已提货' : row.verifiedQty > 0 ? '部分提货' : '待提货' }}
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="商品信息" min-width="160">
+                <el-table-column label="商品信息" min-width="135">
                     <template #default="{ row }">
                         <div>{{ row.goodsName }}</div>
-                        <div class="sub-text">{{ row.skuName }} × {{ row.quantity }}（已核 {{ row.verifiedQty }}）</div>
+                        <div class="sub-text">{{ row.skuName }} × {{ row.quantity }}（已核{{ row.verifiedQty }}件）</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="本次核销" width="120">
+                <el-table-column label="本次核销" width="110">
                     <template #default="{ row }">
-                        <el-input-number
-                            v-if="row.verifiedQty < row.quantity"
-                            v-model="verifyInputs[row.id]"
-                            :min="1"
-                            :max="row.quantity - row.verifiedQty"
-                            size="small"
-                            controls-position="right"
-                            style="width: 90px"
-                        />
+                        <el-input-number v-if="row.verifiedQty < row.quantity" v-model="verifyInputs[row.id]" :min="1" :max="row.quantity - row.verifiedQty" size="small" style="width: 96px" />
                         <span v-else class="sub-text">已核完</span>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="240" fixed="right">
+                <el-table-column label="操作" width="112">
                     <template #default="{ row }">
-                        <div style="display: flex; flex-wrap: wrap; gap: 2px 8px;">
-                            <el-button v-if="row.verifiedQty < row.quantity" link type="primary" size="small" @click="verifySingle(row, false)">核销</el-button>
-                            <el-button v-if="row.verifiedQty < row.quantity" link type="success" size="small" @click="verifySingle(row, true)">核销并打印</el-button>
+                        <div class="ver-op-links">
                             <el-button link type="primary" size="small" @click="openOrderDetail(row)">查看详情</el-button>
                             <el-button link type="primary" size="small" @click="openVerRefund(row)">退款</el-button>
                             <el-button link type="danger" size="small" @click="openVerCancel(row)">取消订单</el-button>
@@ -320,6 +290,8 @@ const filters = reactive({
     activityTitle: '',
     logisticsType: '全部物流方式',
     goodsName: '',
+    keyword: '',
+    datePreset: '全部',
     dateRange: [] as string[]
 })
 
@@ -361,6 +333,11 @@ const baseFilteredOrders = computed(() => {
             if (!allowed.includes(o.logisticsType)) return false
         }
         if (filters.goodsName && o.goodsName !== filters.goodsName) return false
+        if (filters.keyword.trim()) {
+            const kw = filters.keyword.trim().toLowerCase()
+            const hay = [o.followNo, o.receiverPhone, o.virtualPhone, o.nickname, o.receiverName].join(' ').toLowerCase()
+            if (!hay.includes(kw)) return false
+        }
         if (filters.dateRange && filters.dateRange.length === 2) {
             const d = o.orderTime.slice(0, 10)
             if (d < filters.dateRange[0] || d > filters.dateRange[1]) return false
@@ -610,4 +587,17 @@ onMounted(loadData)
     font-size: 13px;
     color: #606266;
 }
+
+.ver-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; align-items: center; }
+.ver-filter-grid :deep(.el-form-item) { margin-bottom: 0; margin-right: 0; }
+.ver-date-span { grid-column: span 2; }
+.ver-date-combo { display: flex; align-items: center; gap: 8px; width: 100%; }
+.ver-summary-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.ver-tabs-toolbar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e7ed; margin-bottom: 12px; gap: 12px; }
+.ver-pickup-tabs :deep(.el-tabs__header) { margin-bottom: 0; }
+.ver-pickup-tabs :deep(.el-tabs__nav-wrap::after) { display: none; }
+.ver-toolbar-btns { display: flex; align-items: center; gap: 8px; padding-bottom: 6px; }
+.ver-compact-table :deep(.cell) { padding: 0 6px; font-size: 12px; line-height: 1.45; }
+.ver-op-links { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.ver-op-links :deep(.el-button + .el-button) { margin-left: 0; }
 </style>
