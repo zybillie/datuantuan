@@ -34,9 +34,20 @@
       </div>
       <div class="filter-row">
         <el-form-item label="价格区间：">
-          <el-input-number v-model="minPrice" :min="0" :precision="2" :controls="false" placeholder="最低价" style="width: 110px" />
-          <span class="sep">~</span>
-          <el-input-number v-model="maxPrice" :min="0" :precision="2" :controls="false" placeholder="最高价" style="width: 110px" />
+          <el-select v-model="priceRange" style="width: 140px">
+            <el-option v-for="opt in priceRangeOptions" :key="opt" :label="opt" :value="opt" />
+          </el-select>
+          <template v-if="priceRange === '自定义'">
+            <el-input-number v-model="minPrice" :min="0" :precision="2" :controls="false" placeholder="最低价" style="width: 100px; margin-left: 8px" />
+            <span class="sep">~</span>
+            <el-input-number v-model="maxPrice" :min="0" :precision="2" :controls="false" placeholder="最高价" style="width: 100px" />
+          </template>
+        </el-form-item>
+        <el-form-item label="商品类型：">
+          <el-select v-model="goodsType" style="width: 150px">
+            <el-option label="全部商品" value="全部商品" />
+            <el-option label="库存同步商品" value="库存同步商品" />
+          </el-select>
         </el-form-item>
         <el-form-item label="搜索：">
           <el-input v-model="keyword" placeholder="商品名称 / 描述 / 商品ID" clearable style="width: 240px" />
@@ -79,10 +90,16 @@
       <el-dialog v-model="goodsDialogVisible" :title="editingId ? '修改商品' : '手动添加商品'" width="600px" destroy-on-close>
         <el-form ref="goodsFormRef" :model="goodsForm" :rules="goodsRules" label-width="100px">
           <el-form-item label="商品名称" prop="title">
-            <el-input v-model="goodsForm.title" placeholder="请输入商品标题" />
+            <el-input v-model="goodsForm.title" placeholder="请输入商品名称（商品标题组成：商品描述+规格）" />
           </el-form-item>
-          <el-form-item label="商品描述" prop="description">
-            <el-input v-model="goodsForm.description" type="textarea" :rows="3" placeholder="请输入商品卖点与规格说明" />
+          <el-form-item label="商品简介" prop="description">
+            <el-input v-model="goodsForm.description" type="textarea" :rows="3" placeholder="请输入商品简介" />
+          </el-form-item>
+          <el-form-item label="商品标签">
+            <div style="display: flex; gap: 8px; width: 100%">
+              <el-input v-model="goodsForm.tags" placeholder="添加标签会有效提升购买，请选择标签，最多两个" />
+              <el-button @click="ElMessage.info('可直接在输入框填写最多两个标签，用逗号分隔')">新增标签</el-button>
+            </div>
           </el-form-item>
           <el-form-item label="团购价(元)" prop="price">
             <el-input-number v-model="goodsForm.price" :min="0.01" :precision="2" style="width: 180px" />
@@ -99,7 +116,13 @@
             </el-select>
           </el-form-item>
           <el-form-item label="库存数量" prop="stock">
-            <el-input-number v-model="goodsForm.stock" :min="0" :step="10" style="width: 180px" />
+            <el-input-number v-model="goodsForm.stock" :min="0" :step="10" placeholder="库存不填默认不限" style="width: 200px" />
+          </el-form-item>
+          <el-form-item label="商品成本(元)">
+            <el-input v-model="goodsForm.costPrice" placeholder="用于利润核算，仅团长可见" style="width: 240px" />
+          </el-form-item>
+          <el-form-item label="商品编码">
+            <el-input v-model="goodsForm.skuCode" placeholder="分配给每个商品的唯一编码" style="width: 240px" />
           </el-form-item>
           <el-form-item label="同步至店铺">
             <el-switch v-model="goodsForm.inMall" active-text="同步上架到我的店铺" />
@@ -107,7 +130,7 @@
         </el-form>
         <template #footer>
           <el-button @click="goodsDialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="saveGoods">保存</el-button>
+          <el-button type="primary" @click="saveGoods">确认</el-button>
         </template>
       </el-dialog>
 
@@ -177,10 +200,15 @@ const categories = ref<string[]>(getCategories())
 const selectedRows = ref<DttGoodsItem[]>([])
 
 const activeCategory = ref('全部')
+const priceRangeOptions = ['全部', '0~5元', '5~20元', '20~100元', '100~500元', '大于500元', '自定义']
+const priceRange = ref('全部')
+const goodsType = ref('全部商品')
 const minPrice = ref<number | undefined>(undefined)
 const maxPrice = ref<number | undefined>(undefined)
 const keyword = ref('')
 const applied = reactive({
+  priceRange: '全部',
+  goodsType: '全部商品',
   minPrice: undefined as number | undefined,
   maxPrice: undefined as number | undefined,
   keyword: ''
@@ -198,8 +226,16 @@ const columns: KttColumnSpec[] = [
 const filteredGoods = computed(() => {
   return allGoods.value.filter((item) => {
     if (activeCategory.value !== '全部' && item.category !== activeCategory.value) return false
-    if (applied.minPrice !== undefined && item.price < applied.minPrice) return false
-    if (applied.maxPrice !== undefined && item.price > applied.maxPrice) return false
+    if (applied.priceRange === '0~5元' && !(item.price >= 0 && item.price <= 5)) return false
+    if (applied.priceRange === '5~20元' && !(item.price > 5 && item.price <= 20)) return false
+    if (applied.priceRange === '20~100元' && !(item.price > 20 && item.price <= 100)) return false
+    if (applied.priceRange === '100~500元' && !(item.price > 100 && item.price <= 500)) return false
+    if (applied.priceRange === '大于500元' && !(item.price > 500)) return false
+    if (applied.priceRange === '自定义') {
+      if (applied.minPrice !== undefined && item.price < applied.minPrice) return false
+      if (applied.maxPrice !== undefined && item.price > applied.maxPrice) return false
+    }
+    if (applied.goodsType === '库存同步商品' && !item.inMall) return false
     if (applied.keyword) {
       const q = applied.keyword.toLowerCase()
       const hit = item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q) || item.goodsId.includes(q)
@@ -210,6 +246,8 @@ const filteredGoods = computed(() => {
 })
 
 function applyFilter() {
+  applied.priceRange = priceRange.value
+  applied.goodsType = goodsType.value
   applied.minPrice = minPrice.value
   applied.maxPrice = maxPrice.value
   applied.keyword = keyword.value.trim()
@@ -217,6 +255,8 @@ function applyFilter() {
 
 function resetFilter() {
   activeCategory.value = '全部'
+  priceRange.value = '全部'
+  goodsType.value = '全部商品'
   minPrice.value = undefined
   maxPrice.value = undefined
   keyword.value = ''
@@ -235,6 +275,9 @@ const goodsForm = reactive({
   spec: '标准装',
   category: '时令鲜果',
   stock: 100,
+  tags: '',
+  costPrice: '',
+  skuCode: '',
   inMall: true
 })
 const goodsRules = {

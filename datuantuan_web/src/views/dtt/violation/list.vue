@@ -12,8 +12,8 @@
       <el-form-item label="处罚对象">
         <el-select v-model="query.targetType" placeholder="请选择" clearable style="width: 130px">
           <el-option label="商品" value="商品" />
-          <el-option label="团购" value="团购" />
           <el-option label="店铺" value="店铺" />
+          <el-option label="团购" value="团购" />
         </el-select>
       </el-form-item>
       <el-form-item label="团购名称">
@@ -107,7 +107,7 @@ const router = useRouter()
 const list = ref<DttViolationItem[]>(getViolationList())
 
 const tabs = ['全部', '待申诉', '待完善资料', '处理中', '申诉成功', '申诉失败', '确认违规', '超时未申诉']
-const statusOptions = ['生效中', '待申诉', '待完善资料', '处理中', '申诉成功', '申诉失败', '确认违规', '超时未申诉']
+const statusOptions = ['待处理', '生效中', '已结束/已处置']
 const activeTab = ref('全部')
 
 const columns: KttColumnSpec[] = [
@@ -146,7 +146,11 @@ const filteredViolations = computed(() => {
     if (applied.groupName && !item.groupName.includes(applied.groupName)) return false
     if (applied.goodsName && !item.goodsName.includes(applied.goodsName)) return false
     if (applied.goodsId && !item.goodsId.includes(applied.goodsId)) return false
-    if (applied.status && item.status !== applied.status) return false
+    if (applied.status) {
+      if (applied.status === '待处理' && !['待处理', '待申诉', '待完善资料', '处理中'].includes(item.status)) return false
+      if (applied.status === '生效中' && item.status !== '生效中') return false
+      if (applied.status === '已结束/已处置' && !['已结束/已处置', '申诉成功', '申诉失败', '确认违规', '超时未申诉'].includes(item.status)) return false
+    }
     return true
   })
 })

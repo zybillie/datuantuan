@@ -67,7 +67,7 @@
     </template>
 
     <template #toolbar-left>
-      <el-button type="primary" @click="router.push('/goods_list')">手动添加商品</el-button>
+      <el-button type="primary" @click="openAddMallGoods">手动添加商品</el-button>
       <el-button @click="openImportDialog">从商品库导入</el-button>
       <el-button :disabled="selectedRows.length === 0" @click="batchCatDialogVisible = true">批量分类</el-button>
       <el-button :disabled="selectedRows.length === 0" @click="batchOffShelf">批量下架</el-button>
@@ -109,26 +109,85 @@
     </template>
 
     <template #dialogs>
-      <!-- 编辑店铺信息 -->
-      <el-dialog v-model="shopDialogVisible" title="编辑店铺信息" width="480px">
-        <el-form :model="shopForm" label-width="90px">
+      <!-- 编辑店铺信息（对齐 /mall/edit） -->
+      <el-dialog v-model="shopDialogVisible" title="编辑店铺信息" width="580px">
+        <el-form :model="shopForm" label-width="100px">
           <el-form-item label="店铺名称">
-            <el-input v-model="shopForm.shopName" />
+            <el-input v-model="shopForm.shopName" placeholder="请输入店铺名称" />
           </el-form-item>
-          <el-form-item label="店铺物流">
+          <el-form-item label="店铺简介">
+            <el-input v-model="shopForm.notice" type="textarea" :rows="2" placeholder="请输入店铺简介" />
+          </el-form-item>
+          <el-form-item label="分享简介">
+            <el-input v-model="shopForm.shareIntro" placeholder="请输入店铺简介，跟大家分享一下你的店铺" />
+          </el-form-item>
+          <el-form-item label="配送范围">
+            <el-input v-model="shopForm.deliveryRange" type="textarea" :rows="2" placeholder="告知团员您可以配送的范围，如仅配送嘉定城区" />
+          </el-form-item>
+          <el-form-item label="快递物流">
             <el-select v-model="shopForm.logistics" style="width: 220px">
               <el-option label="快递" value="快递" />
               <el-option label="自提 + 快递" value="自提 + 快递" />
               <el-option label="同城配送" value="同城配送" />
             </el-select>
+            <span style="margin-left: 10px; font-size: 12px; color: #6b7280">已关联{{ mallGoods.length }}件商品</span>
           </el-form-item>
-          <el-form-item label="店铺公告">
-            <el-input v-model="shopForm.notice" type="textarea" :rows="3" />
+          <el-form-item label="自提点名称">
+            <el-input v-model="shopForm.pickupPoint" placeholder="请输入自提点名称" />
+          </el-form-item>
+          <el-form-item label="下单可见提示">
+            <el-input v-model="shopForm.orderTip" placeholder="团员下单时可见，如满多少可以送货上门" />
           </el-form-item>
         </el-form>
         <template #footer>
+          <el-button @click="ElMessage.info('已预览店铺首页配置')">预览</el-button>
           <el-button @click="shopDialogVisible = false">取消</el-button>
           <el-button type="primary" @click="saveShopEdit">保存</el-button>
+        </template>
+      </el-dialog>
+
+      <!-- 手动添加店铺商品（对齐 /mall/goods） -->
+      <el-dialog v-model="addGoodsDialogVisible" title="手动添加商品" width="600px" destroy-on-close>
+        <el-form :model="addGoodsForm" label-width="96px">
+          <el-form-item label="商品名称" required>
+            <el-input v-model="addGoodsForm.title" placeholder="请输入商品名称（商品标题组成：商品描述+规格）" />
+          </el-form-item>
+          <el-form-item label="商品简介">
+            <el-input v-model="addGoodsForm.description" type="textarea" :rows="2" placeholder="请输入商品简介" />
+          </el-form-item>
+          <el-form-item label="商品分类">
+            <el-select v-model="addGoodsForm.category" filterable allow-create placeholder="请选择或输入分类名称" style="width: 240px">
+              <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
+            </el-select>
+          </el-form-item>
+          <el-form-item label="商品标签">
+            <div style="display: flex; gap: 8px; width: 100%">
+              <el-input v-model="addGoodsForm.tags" placeholder="添加标签会有效提升购买，请选择标签，最多两个" />
+              <el-button @click="ElMessage.info('可直接在输入框填写最多两个标签')">新增标签</el-button>
+            </div>
+          </el-form-item>
+          <el-form-item label="虚拟销量">
+            <el-input v-model="addGoodsForm.virtualSales" placeholder="不填默认为0" style="width: 180px" />
+          </el-form-item>
+          <el-form-item label="售价(元)" required>
+            <el-input-number v-model="addGoodsForm.price" :min="0.01" :precision="2" placeholder="0.00" style="width: 180px" />
+          </el-form-item>
+          <el-form-item label="商品库存">
+            <el-input-number v-model="addGoodsForm.stock" :min="0" placeholder="库存不填默认不限" style="width: 200px" />
+          </el-form-item>
+          <el-form-item label="商品编码">
+            <el-input v-model="addGoodsForm.skuCode" placeholder="分配给每个商品的唯一编码" style="width: 240px" />
+          </el-form-item>
+          <el-form-item label="运费模板">
+            <div style="display: flex; gap: 8px; width: 100%">
+              <el-input v-model="addGoodsForm.freightTemplate" placeholder="全国包邮" style="width: 240px" />
+              <el-button @click="ElMessage.info('默认使用全国包邮模板')">添加运费模板</el-button>
+            </div>
+          </el-form-item>
+        </el-form>
+        <template #footer>
+          <el-button @click="addGoodsDialogVisible = false">取消</el-button>
+          <el-button type="primary" @click="confirmAddMallGoods">确认</el-button>
         </template>
       </el-dialog>
 
@@ -206,9 +265,9 @@ const shopInfo = ref(getShopInfo())
 const selectedRows = ref<DttGoodsItem[]>([])
 
 const activeCategory = ref('全部')
-const statusFilter = ref('')
+const statusFilter = ref('销售中')
 const keyword = ref('')
-const applied = reactive({ status: '', keyword: '' })
+const applied = reactive({ status: '销售中', keyword: '' })
 
 const columns: KttColumnSpec[] = [
   { prop: '_index', label: '序号', type: 'index', width: 64 },
@@ -243,7 +302,7 @@ function applyFilter() {
 }
 function resetFilter() {
   activeCategory.value = '全部'
-  statusFilter.value = ''
+  statusFilter.value = '销售中'
   keyword.value = ''
   applyFilter()
 }
