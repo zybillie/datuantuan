@@ -3,6 +3,33 @@ import SupplierLayout from '@/layout/supplier/SupplierLayout.vue'
 
 export const supplierTrackARoutes: RouteRecordRaw[] = [
     {
+        path: '/supplier/help_center/investmentPromotion',
+        name: 'supplier_help_center',
+        component: () => import('@/views/supplier/SupplierHelpCenterView.vue'),
+        meta: {
+            title: '帮助中心 - 快团团供货商平台',
+            platform: 'supplier'
+        }
+    },
+    {
+        path: '/supplier/customer_service',
+        name: 'supplier_customer_service',
+        component: () => import('@/views/supplier/SupplierCustomerServiceView.vue'),
+        meta: {
+            title: '官方客服 - 快团团供货商平台',
+            platform: 'supplier'
+        }
+    },
+    {
+        path: '/supplier/chat',
+        name: 'supplier_chat',
+        component: () => import('@/views/supplier/SupplierChatView.vue'),
+        meta: {
+            title: '聊天系统 - 快团团供货商平台',
+            platform: 'supplier'
+        }
+    },
+    {
         path: '/supplier',
         component: SupplierLayout,
         redirect: '/supplier/home',
@@ -140,6 +167,15 @@ export const supplierTrackARoutes: RouteRecordRaw[] = [
                     title: '寄样贴纸',
                     headerTitle: '寄样贴纸',
                     activeMenu: '/supplier/send_samples_sticker'
+                }
+            },
+            {
+                path: ':pathMatch(.*)*',
+                name: 'supplier_module_placeholder',
+                component: () => import('@/views/supplier/SupplierModulePlaceholderView.vue'),
+                meta: {
+                    title: '快团团供货商平台',
+                    headerTitle: '快团团供货商平台'
                 }
             }
         ]

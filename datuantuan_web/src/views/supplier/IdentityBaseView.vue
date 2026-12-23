@@ -46,7 +46,7 @@
     </div>
 
     <div class="sup-action-row">
-      <el-button type="primary" plain @click="openEdit">编辑基本信息</el-button>
+      <el-button class="sup-blue-outline-btn" @click="openEdit">编辑基本信息</el-button>
       <el-button @click="router.push('/supplier/identity/homepage')">预览供货商主页</el-button>
     </div>
 
@@ -90,14 +90,19 @@
     <!-- 编辑基本信息弹窗 -->
     <el-dialog
       v-model="editVisible"
-      title="编辑基本信息（非企业主体用户仅支持设置电话号码、微信账号）"
-      width="560px"
+      width="620px"
+      class="sup-edit-base-dialog"
     >
-      <el-form ref="editFormRef" :model="editForm" :rules="editRules" label-width="96px">
-        <el-form-item label="电话号码" prop="phoneNumber">
+      <template #header>
+        <span class="sup-single-line-title">编辑基本信息（非企业主体用户仅支持设置电话号码、微信账号）</span>
+      </template>
+      <el-form ref="editFormRef" :model="editForm" :rules="editRules" label-width="104px">
+        <el-form-item prop="phoneNumber" required>
+          <template #label><span class="sup-nowrap-label">电话号码</span></template>
           <el-input v-model="editForm.phoneNumber" placeholder="请输入电话号码，方便团长联系你" />
         </el-form-item>
-        <el-form-item label="微信账号" prop="wechatNumber">
+        <el-form-item prop="wechatNumber" required>
+          <template #label><span class="sup-nowrap-label">微信账号</span></template>
           <el-input v-model="editForm.wechatNumber" placeholder="请输入微信账号，方便团长联系你" />
         </el-form-item>
       </el-form>
@@ -240,6 +245,29 @@ async function saveEdit() {
   padding-left: 84px;
   display: flex;
   gap: 12px;
+}
+
+.sup-blue-outline-btn {
+  border-color: #3a7afe;
+  color: #3a7afe;
+  background: #fff;
+}
+
+.sup-blue-outline-btn:hover {
+  background: #eef4ff;
+  border-color: #3a7afe;
+  color: #3a7afe;
+}
+
+.sup-single-line-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  white-space: nowrap;
+}
+
+.sup-nowrap-label {
+  white-space: nowrap;
 }
 
 .sup-table-total {

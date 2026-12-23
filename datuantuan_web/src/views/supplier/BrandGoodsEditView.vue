@@ -354,12 +354,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
   GOODS_CATEGORY_LIST,
   PREDEFINED_SPEC_LIST,
+  INITIAL_DRAFT_LIST,
   RETURN_ADDRESS_LIST,
   type ReturnAddressItem,
 } from '@/api/supplier/trackAData'
@@ -426,6 +427,27 @@ const form = reactive({
 })
 
 const errors = reactive<Record<string, string>>({})
+
+function applyDraftIfPresent(draftId: unknown) {
+  if (!draftId) return
+  const draft = INITIAL_DRAFT_LIST.find((d) => d.draft_id === String(draftId))
+  if (!draft) return
+  form.goodsName = draft.goods_name
+  form.goodsDesc = draft.goods_desc
+  form.images = [...draft.detail_gallery]
+  form.goodsType = draft.goods_type
+  form.stock = String(draft.total_quantity)
+  form.retailPrice = draft.retail_price
+  form.goodsCode = draft.external_sku_id
+}
+
+applyDraftIfPresent(route.query.draft_id)
+watch(
+  () => route.query.draft_id,
+  (val) => {
+    applyDraftIfPresent(val)
+  },
+)
 
 const newAddr = reactive({ name: '', mobile: '', address: '' })
 

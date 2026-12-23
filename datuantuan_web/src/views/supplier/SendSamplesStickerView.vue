@@ -4,8 +4,37 @@
     <template v-if="!making">
       <div class="sup-st-intro">
         <div class="sup-st-hero">
-          <div class="sup-st-hero-title">产品寄样贴纸</div>
-          <div class="sup-st-hero-sub">你的寄样好帮手</div>
+          <div class="sup-st-hero-left">
+            <div class="sup-st-hero-title">产品寄样贴纸</div>
+            <div class="sup-st-hero-sub">你的寄样好帮手</div>
+          </div>
+          <!-- 精绘 SVG：电脑贴纸界面 + 寄样纸箱 + 供货商人物 -->
+          <svg viewBox="0 0 320 150" width="300" height="140" class="sup-hero-svg" aria-label="产品寄样贴纸示意图">
+            <rect x="44" y="14" width="186" height="114" rx="10" fill="#1e293b" stroke="#93c5fd" stroke-width="2" />
+            <rect x="54" y="24" width="166" height="94" rx="5" fill="#f8fafc" />
+            <rect x="64" y="34" width="54" height="8" rx="3" fill="#cbd5e1" />
+            <rect x="64" y="48" width="44" height="6" rx="2" fill="#e2e8f0" />
+            <rect x="64" y="60" width="48" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" />
+            <!-- 屏幕上绿色寄样贴纸卡片 -->
+            <rect x="124" y="28" width="76" height="84" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+            <rect x="142" y="36" width="40" height="6" rx="3" fill="#10b981" />
+            <rect x="132" y="50" width="26" height="26" rx="3" fill="#fff" stroke="#10b981" />
+            <circle cx="145" cy="63" r="6" fill="#22c55e" />
+            <rect x="164" y="50" width="26" height="26" rx="3" fill="#fff" stroke="#10b981" />
+            <rect x="171" y="57" width="12" height="12" fill="#1e293b" rx="2" />
+            <rect x="142" y="88" width="40" height="12" rx="3" fill="#3a7afe" />
+            <!-- 左下角快递纸箱 -->
+            <polygon points="18,104 54,90 88,104 54,118" fill="#f5c07a" />
+            <polygon points="18,104 54,118 54,146 18,132" fill="#d99748" />
+            <polygon points="88,104 54,118 54,146 88,132" fill="#e8ac61" />
+            <line x1="36" y1="97" x2="70" y2="111" stroke="#b9772a" stroke-width="3" />
+            <!-- 右侧点赞人物 -->
+            <circle cx="264" cy="48" r="16" fill="#fcd5b5" />
+            <path d="M249 44c3-14 27-14 30 0z" fill="#4b3621" />
+            <rect x="242" y="68" width="44" height="58" rx="12" fill="#475569" />
+            <path d="M258 68l6 18 6-18z" fill="#fff" />
+            <circle cx="236" cy="84" r="7" fill="#fcd5b5" />
+          </svg>
         </div>
 
         <div class="sup-st-pain">
@@ -13,19 +42,60 @@
             <div>还在为寄样后石沉大海<span class="sup-blue">没有反馈而困扰么？</span></div>
             <div>还在辛苦准备小纸条写寄样产品的信息么？</div>
           </div>
-          <div class="sup-st-pain-badge">
-            <el-icon :size="48" color="#d9822b"><Box /></el-icon>
-          </div>
+          <!-- 精绘 SVG：疑问人物 + 堆叠纸箱 + 问号 -->
+          <svg viewBox="0 0 260 175" width="240" height="160" aria-label="寄样痛点插画">
+            <text x="96" y="34" font-size="24" font-weight="700" fill="#6b7280">?</text>
+            <text x="122" y="26" font-size="28" font-weight="700" fill="#4b5563">?</text>
+            <text x="148" y="36" font-size="24" font-weight="700" fill="#6b7280">?</text>
+            <!-- 左侧纸箱堆 -->
+            <rect x="24" y="106" width="52" height="44" rx="3" fill="#e6b072" stroke="#c88e4e" />
+            <rect x="40" y="76" width="44" height="34" rx="3" fill="#f0c38e" stroke="#c88e4e" />
+            <!-- 右侧纸箱堆 -->
+            <rect x="174" y="104" width="56" height="46" rx="3" fill="#e6b072" stroke="#c88e4e" />
+            <rect x="182" y="74" width="44" height="34" rx="3" fill="#f0c38e" stroke="#c88e4e" />
+            <!-- 中间人物 -->
+            <circle cx="130" cy="56" r="14" fill="#fcd5b5" />
+            <path d="M116 52c4-12 24-12 28 0z" fill="#3f2e21" />
+            <rect x="114" y="74" width="32" height="40" rx="8" fill="#64748b" />
+            <line x1="122" y1="114" x2="120" y2="152" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+            <line x1="138" y1="114" x2="140" y2="152" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+          </svg>
         </div>
 
         <div class="sup-st-feature">
-          <div class="sup-st-preview-card">
-            <div class="sup-st-preview-head">寄样贴纸</div>
-            <div class="sup-st-preview-sub">扫码联系供货商 · 一键开团</div>
-            <div class="sup-st-qr-row">
-              <div class="sup-st-qr-box">素材团码</div>
-              <div class="sup-st-qr-box">微信二维码</div>
-            </div>
+          <div class="sup-st-feature-art">
+            <!-- 精绘 SVG：后台配置卡片 + 70×107mm 贴纸样例 -->
+            <svg viewBox="0 0 340 190" width="320" height="178" aria-label="寄样贴纸功能预览">
+              <!-- 底层配置卡片 -->
+              <rect x="8" y="12" width="224" height="156" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.5" />
+              <text x="22" y="32" font-size="11" font-weight="600" fill="#334155">制作寄样贴纸</text>
+              <rect x="22" y="44" width="48" height="16" rx="3" fill="#f1f5f9" />
+              <rect x="78" y="44" width="60" height="16" rx="3" fill="#fff" stroke="#cbd5e1" />
+              <text x="86" y="55" font-size="9" fill="#475569">+ 添加素材团</text>
+              <rect x="78" y="72" width="44" height="44" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="3 2" />
+              <text x="86" y="98" font-size="8" fill="#94a3b8">上传图片</text>
+              <rect x="22" y="126" width="196" height="30" rx="4" fill="#f8fafc" />
+              <rect x="30" y="134" width="140" height="5" rx="2" fill="#cbd5e1" />
+              <rect x="30" y="144" width="110" height="5" rx="2" fill="#e2e8f0" />
+
+              <!-- 前景 70*107mm 寄样贴纸样例 -->
+              <rect x="206" y="24" width="118" height="158" rx="10" fill="url(#stickerGrad)" stroke="#93c5fd" stroke-width="2" />
+              <defs>
+                <linearGradient id="stickerGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e8f9ee" />
+                  <stop offset="100%" stop-color="#ffffff" />
+                </linearGradient>
+              </defs>
+              <text x="265" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">寄样贴纸</text>
+              <text x="265" y="67" text-anchor="middle" font-size="8" fill="#4b5563">长按识别或扫码联系供货商</text>
+              <rect x="218" y="80" width="42" height="42" rx="4" fill="#fff" stroke="#22c55e" />
+              <circle cx="239" cy="101" r="12" fill="#22c55e" />
+              <rect x="270" y="80" width="42" height="42" rx="4" fill="#fff" stroke="#22c55e" />
+              <rect x="280" y="90" width="22" height="22" rx="3" fill="#1f2937" />
+              <text x="239" y="136" text-anchor="middle" font-size="8" fill="#64748b">素材团码</text>
+              <text x="291" y="136" text-anchor="middle" font-size="8" fill="#64748b">微信二维码</text>
+              <text x="265" y="164" text-anchor="middle" font-size="8" fill="#94a3b8">推荐打印尺寸 70×107mm</text>
+            </svg>
           </div>
           <div class="sup-st-feature-text">
             <h3>来试试<span class="sup-blue">寄样贴纸</span>功能吧！</h3>
@@ -39,22 +109,26 @@
       </div>
 
       <div class="sup-sticky-footer">
-        <el-button type="primary" size="large" @click="making = true">制作寄样贴纸</el-button>
+        <el-button type="primary" size="large" @click="enterMakeMode">制作寄样贴纸</el-button>
       </div>
     </template>
 
-    <!-- 制作寄样贴纸子视图 -->
+    <!-- 制作寄样贴纸子视图（无多余返回按钮，头部面包屑为「寄样贴纸 > 制作寄样贴纸」） -->
     <template v-else>
       <div class="sup-st-make-card">
         <div class="sup-st-make-head">
-          <span class="sup-st-make-title">制作寄样贴纸</span>
-          <a href="javascript:;" class="sup-link" @click.prevent="making = false">返回介绍页</a>
+          <span class="sup-st-make-title">
+            制作寄样贴纸
+            <el-tooltip content="上传微信二维码即可一键生成70*107mm寄样贴纸" placement="top">
+              <el-icon class="sup-q-icon"><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </span>
         </div>
 
         <div class="sup-st-row">
           <label class="sup-st-label">选择素材团</label>
           <div class="sup-st-field">
-            <el-button @click="qaPickerVisible = true">添加素材团</el-button>
+            <el-button @click="qaPickerVisible = true">+ 添加素材团</el-button>
             <div class="sup-st-hint">请选择寄样产品对应的素材团</div>
           </div>
         </div>
@@ -68,7 +142,7 @@
             </div>
             <label v-else class="sup-qr-upload">
               <input type="file" accept=".jpg,.jpeg,.png" hidden @change="onQrSelect" />
-              <el-icon :size="24" color="#bbb"><Plus /></el-icon>
+              <el-icon :size="24" color="#bbb"><Upload /></el-icon>
               <span>上传图片</span>
             </label>
             <div v-if="qrError" class="sup-err">{{ qrError }}</div>
@@ -114,16 +188,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { SAMPLE_STICKER_INFO, SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
 
+const route = useRoute()
+const router = useRouter()
 const account = SUPPLIER_ACCOUNT
-const making = ref(false)
+
+const making = computed(() => route.query.mode === 'make')
 const qaPickerVisible = ref(false)
 const previewVisible = ref(false)
 const qrPreviewUrl = ref(SAMPLE_STICKER_INFO.personal_wx_qr_code || '')
 const qrError = ref('')
+
+function enterMakeMode() {
+  router.push({ path: '/supplier/send_samples_sticker', query: { mode: 'make' } })
+}
 
 function onQrSelect(e: Event) {
   const input = e.target as HTMLInputElement
@@ -161,7 +243,10 @@ function generateSticker() {
 .sup-st-hero {
   background: linear-gradient(110deg, #2b7cff 0%, #5ea0ff 55%, #2365e8 100%);
   color: #fff;
-  padding: 40px 60px;
+  padding: 26px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .sup-st-hero-title {
@@ -175,11 +260,15 @@ function generateSticker() {
   opacity: 0.92;
 }
 
+.sup-hero-svg {
+  flex-shrink: 0;
+}
+
 .sup-st-pain {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 48px 64px;
+  padding: 36px 56px;
   background: #fff;
 }
 
@@ -190,16 +279,6 @@ function generateSticker() {
   line-height: 2;
 }
 
-.sup-st-pain-badge {
-  width: 96px;
-  height: 96px;
-  border-radius: 16px;
-  background: #fff7eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .sup-blue {
   color: #3a7afe;
 }
@@ -208,49 +287,13 @@ function generateSticker() {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 48px;
-  padding: 40px 60px;
+  gap: 36px;
+  padding: 34px 48px;
   background: #f5f6f8;
 }
 
-.sup-st-preview-card {
-  width: 210px;
-  background: linear-gradient(180deg, #eafaf0 0%, #fff 100%);
-  border: 2px solid #d7e7ff;
-  border-radius: 10px;
-  padding: 18px 14px;
-  text-align: center;
-}
-
-.sup-st-preview-head {
-  font-weight: 700;
-  color: #1c5f3a;
-  font-size: 15px;
-  margin-bottom: 4px;
-}
-
-.sup-st-preview-sub {
-  font-size: 11px;
-  color: #666;
-  margin-bottom: 14px;
-}
-
-.sup-st-qr-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.sup-st-qr-box {
-  height: 76px;
-  border: 1px dashed #82c89c;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  color: #3c7d55;
-  background: #fff;
+.sup-st-feature-art {
+  flex-shrink: 0;
 }
 
 .sup-st-feature-text h3 {
@@ -267,32 +310,31 @@ function generateSticker() {
 }
 
 .sup-st-make-card {
-  max-width: 900px;
+  max-width: 1120px;
   margin: 0 auto;
   background: #fff;
   border-radius: 4px;
-  padding: 24px 32px 32px;
+  padding: 22px 28px 32px;
 }
 
 .sup-st-make-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #f0f1f4;
   margin-bottom: 22px;
 }
 
 .sup-st-make-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: #222;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.sup-link {
-  color: #3a7afe;
-  text-decoration: none;
-  font-size: 13px;
+.sup-q-icon {
+  color: #aaa;
+  font-size: 14px;
 }
 
 .sup-st-row {

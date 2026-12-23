@@ -8,24 +8,24 @@
       </div>
       <div class="sup-order-grid">
         <div class="sup-order-group">
-          <div class="sup-order-badge">
+          <div class="sup-order-badge" @click="router.push('/supplier/purchase_order_list')">
             <el-icon :size="20" color="#3a7afe"><Document /></el-icon>
             <span>采购订单</span>
           </div>
           <div class="sup-metric-row">
-            <div class="sup-metric" @click="router.push('/supplier/purchase_order_list')">
+            <div class="sup-metric" @click="router.push({ path: '/supplier/purchase_order_list', query: { tab: 'wait_pay' } })">
               <div class="sup-metric-label">待支付</div>
               <div class="sup-metric-val">{{ parentOrder.wait_pay_num }}</div>
             </div>
-            <div class="sup-metric" @click="router.push('/supplier/purchase_order_list')">
+            <div class="sup-metric" @click="router.push({ path: '/supplier/purchase_order_list', query: { tab: 'wait_ship' } })">
               <div class="sup-metric-label">待发货</div>
               <div class="sup-metric-val">{{ parentOrder.wait_ship_count }}</div>
             </div>
-            <div class="sup-metric" @click="router.push('/supplier/purchase_order_list')">
+            <div class="sup-metric" @click="router.push({ path: '/supplier/purchase_order_list', query: { tab: 'aftersale' } })">
               <div class="sup-metric-label">待供货商处理售后</div>
               <div class="sup-metric-val">{{ parentOrder.wait_supplier_handle_num }}</div>
             </div>
-            <div class="sup-metric" @click="router.push('/supplier/purchase_order_list')">
+            <div class="sup-metric" @click="router.push({ path: '/supplier/purchase_order_list', query: { tab: 'wait_close' } })">
               <div class="sup-metric-label">
                 待供货商关单
                 <el-tooltip content="团长申请关闭采购单且等待供货商确认的数量" placement="top">
@@ -38,16 +38,16 @@
         </div>
 
         <div class="sup-order-group sup-order-group-right">
-          <div class="sup-order-badge">
+          <div class="sup-order-badge" @click="router.push('/supplier/purchase_pay_list')">
             <el-icon :size="20" color="#3a7afe"><Tickets /></el-icon>
             <span>结算单</span>
           </div>
           <div class="sup-metric-row">
-            <div class="sup-metric" @click="router.push('/supplier/purchase_pay_list')">
+            <div class="sup-metric" @click="router.push({ path: '/supplier/purchase_pay_list', query: { tab: 'wait_confirm' } })">
               <div class="sup-metric-label">待确认</div>
               <div class="sup-metric-val sup-val-dash sup-val-red">-</div>
             </div>
-            <div class="sup-metric" @click="router.push('/supplier/purchase_pay_list')">
+            <div class="sup-metric" @click="router.push({ path: '/supplier/purchase_pay_list', query: { tab: 'wait_pay' } })">
               <div class="sup-metric-label">待支付</div>
               <div class="sup-metric-val sup-val-dash">-</div>
             </div>
@@ -102,7 +102,12 @@
       <section class="sup-card sup-help-card">
         <div class="sup-card-head sup-head-between">
           <span class="sup-card-title">帮助中心</span>
-          <a href="javascript:;" class="sup-link" @click.prevent="openFaqDetail(currentFaqItems[0] || '供货商平台是什么？')">查看更多</a>
+          <a
+            :href="helpUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sup-link"
+          >查看更多</a>
         </div>
 
         <div class="sup-faq-tabs">
@@ -122,9 +127,10 @@
           <a
             v-for="(question, idx) in currentFaqItems"
             :key="question"
-            href="javascript:;"
+            :href="helpUrl(question)"
+            target="_blank"
+            rel="noopener noreferrer"
             class="sup-faq-row"
-            @click.prevent="openFaqDetail(question)"
           >
             <span class="sup-faq-num">{{ idx + 1 }}</span>
             <span class="sup-faq-text">{{ question }}</span>
@@ -132,15 +138,6 @@
         </div>
       </section>
     </div>
-
-    <el-dialog v-model="faqDialogVisible" :title="selectedFaq" width="520px">
-      <p class="sup-faq-answer">
-        该问答属于快团团供货商平台「{{ activeFaqTab }}」帮助指引。您可前往左侧对应业务模块查看操作说明，或联系顶部「官方客服」获取进一步支持。
-      </p>
-      <template #footer>
-        <el-button type="primary" @click="faqDialogVisible = false">我知道了</el-button>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -168,12 +165,11 @@ const currentFaqItems = computed(() => {
   return found ? found.items : []
 })
 
-const faqDialogVisible = ref(false)
-const selectedFaq = ref('')
-
-function openFaqDetail(q: string) {
-  selectedFaq.value = q
-  faqDialogVisible.value = true
+function helpUrl(question?: string) {
+  return router.resolve({
+    path: '/supplier/help_center/investmentPromotion',
+    query: question ? { tab: activeFaqTab.value, q: question } : { tab: activeFaqTab.value },
+  }).href
 }
 </script>
 
@@ -264,6 +260,7 @@ function openFaqDetail(q: string) {
   gap: 4px;
   font-size: 12px;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .sup-metric-row {
@@ -447,11 +444,5 @@ function openFaqDetail(q: string) {
   justify-content: center;
   font-size: 11px;
   flex-shrink: 0;
-}
-
-.sup-faq-answer {
-  margin: 0;
-  line-height: 1.7;
-  color: #555;
 }
 </style>

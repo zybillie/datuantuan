@@ -1232,3 +1232,61 @@ export const FOLLOWER_INITIAL_STATE = {
 export const SAMPLE_STICKER_INFO = {
   "personal_wx_qr_code": ""
 }
+
+export interface ImportGoodsItem {
+  goods_id: number
+  goods_name: string
+  goods_desc: string
+  price: number
+  price_in_yuan: string
+  goods_cover: string
+  quantity: number
+  spec_label: string
+  external_sku_id: string
+}
+
+export interface DraftGoodsItem {
+  draft_id: string
+  goods_name: string
+  goods_thumb_url: string
+  goods_desc: string
+  detail_gallery: string[]
+  external_sku_id: string
+  retail_price: string
+  total_quantity: number
+  sold_quantity: number
+  status_text: string
+  spec_text: string
+  goods_type: 'public' | 'private'
+}
+
+export const IMPORT_GOODS_LIST: ImportGoodsItem[] = [
+  {
+    goods_id: 1045667183823,
+    goods_name: '邻里代取快递服务',
+    goods_desc: '中南世纪城邻里代取快递服务，当日送达或自提点领取',
+    price: 100,
+    price_in_yuan: '1',
+    goods_cover: 'https://commimg.pddpic.com/activity-image/2026-12-23/485085a8-fc31-496f-8162-ada5f9d482b5.png.suffix.png',
+    quantity: 98,
+    spec_label: '默认规格',
+    external_sku_id: 'SVC-EXPRESS-001',
+  },
+]
+
+export const INITIAL_DRAFT_LIST: DraftGoodsItem[] = [
+  {
+    draft_id: '2612236308a7c5e1c4a86d98275208',
+    goods_name: '邻里代取快递服务',
+    goods_thumb_url: 'https://commimg.pddpic.com/activity-image/2026-12-23/485085a8-fc31-496f-8162-ada5f9d482b5.png.suffix.png',
+    goods_desc: '中南世纪城邻里代取快递服务，当日送达或自提点领取',
+    detail_gallery: ['https://commimg.pddpic.com/activity-image/2026-12-23/485085a8-fc31-496f-8162-ada5f9d482b5.png.suffix.png'],
+    external_sku_id: 'SVC-EXPRESS-001',
+    retail_price: '1',
+    total_quantity: 98,
+    sold_quantity: 0,
+    status_text: '编辑中',
+    spec_text: '默认规格',
+    goods_type: 'public',
+  },
+]

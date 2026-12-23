@@ -11,7 +11,15 @@
       <div class="sup-hp-left">
         <div class="sup-hp-card">
           <div class="sup-hp-photo-empty">
-            <el-icon :size="44" color="#c4c9d4"><Picture /></el-icon>
+            <svg viewBox="0 0 140 110" width="120" height="94" aria-label="暂无图片">
+              <ellipse cx="70" cy="96" rx="44" ry="8" fill="#e6e9ef" />
+              <rect x="34" y="42" width="72" height="50" rx="6" fill="#d9dee7" />
+              <path d="M34 48l12-16h48l12 16z" fill="#e8ecf2" />
+              <path d="M52 44c4-14 32-14 36 0" fill="#2cc85b" />
+              <circle cx="58" cy="64" r="7" fill="#fff" />
+              <path d="M55 64l3 3 5-5" fill="none" stroke="#2cc85b" stroke-width="2" />
+              <path d="M64 20v-7M74 21l4-6M82 26l6-3" stroke="#2cc85b" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
             <span>暂无图片</span>
           </div>
           <h3 class="sup-hp-shop-name">{{ account.nickName }}</h3>
@@ -25,7 +33,16 @@
         <div class="sup-hp-card">
           <div class="sup-hp-goods-head">全部商品（0）</div>
           <div class="sup-hp-goods-empty">
-            <el-empty description="暂无商品" :image-size="76" />
+            <svg viewBox="0 0 140 120" width="110" height="94" aria-label="暂无商品">
+              <ellipse cx="70" cy="108" rx="40" ry="7" fill="#eef0f4" />
+              <rect x="36" y="44" width="52" height="58" rx="6" fill="#eef3fa" stroke="#cfd8e6" stroke-width="2" />
+              <path d="M48 44c0-10 28-10 28 0" fill="none" stroke="#9fb3cf" stroke-width="3" />
+              <path d="M62 76c-6-5-10-8-10-12a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 4-4 7-10 12z" fill="#c7d5e8" />
+              <circle cx="96" cy="40" r="9" fill="#ffd9b3" />
+              <path d="M88 52h16l4 24H84z" fill="#2cc85b" />
+              <path d="M90 76v28M102 76v28" stroke="#333" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+            <span>暂无商品</span>
           </div>
         </div>
       </div>
@@ -215,7 +232,13 @@ function openCert(title: string) {
 }
 
 .sup-hp-goods-empty {
-  padding: 16px 0;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 13px;
 }
 
 .sup-hp-rate-row {

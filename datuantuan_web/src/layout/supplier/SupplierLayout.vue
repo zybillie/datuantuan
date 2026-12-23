@@ -59,19 +59,35 @@
         </div>
 
         <div class="sup-header-right">
-          <button type="button" class="sup-top-entry" @click="helpVisible = true">
+          <a
+            :href="helpHref"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sup-top-entry"
+          >
             <el-icon><QuestionFilled /></el-icon>
             <span>帮助中心</span>
-          </button>
-          <button type="button" class="sup-top-entry" @click="csVisible = true">
+          </a>
+          <a
+            :href="csHref"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sup-top-entry"
+          >
             <el-icon><Headset /></el-icon>
             <span>官方客服</span>
-          </button>
+          </a>
           <div class="sup-msg-wrap">
-            <button type="button" class="sup-top-entry" @click="openMessages">
+            <a
+              :href="chatHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sup-top-entry"
+              @click="showMsgTip = false"
+            >
               <el-icon><ChatDotRound /></el-icon>
               <span>消息</span>
-            </button>
+            </a>
             <div v-if="showMsgTip" class="sup-msg-tip">
               <span>打开消息页面，才可保证消息正常分流</span>
               <button type="button" class="sup-msg-tip-close" @click.stop="showMsgTip = false">×</button>
@@ -108,39 +124,6 @@
       <span>通知</span>
     </button>
 
-    <!-- 帮助中心弹窗 -->
-    <el-dialog v-model="helpVisible" title="帮助中心" width="680px">
-      <el-tabs v-model="activeHelpTab">
-        <el-tab-pane v-for="tab in faqTabs" :key="tab.name" :label="tab.name" :name="tab.name">
-          <div class="sup-faq-list">
-            <div v-for="(q, idx) in tab.items" :key="q" class="sup-faq-item">
-              <span class="sup-faq-idx">{{ idx + 1 }}</span>
-              <span class="sup-faq-q">{{ q }}</span>
-            </div>
-          </div>
-        </el-tab-pane>
-      </el-tabs>
-    </el-dialog>
-
-    <!-- 官方客服弹窗 -->
-    <el-dialog v-model="csVisible" title="官方客服" width="440px">
-      <div class="sup-cs-body">
-        <p>欢迎联系快团团供货商平台官方客服。</p>
-        <p class="sup-cs-sub">服务时间：周一至周日 09:00 - 21:00</p>
-        <p class="sup-cs-sub">当前供货商账号：{{ account.nickName }}（ID: {{ account.supplierAuthId }}）</p>
-      </div>
-      <template #footer>
-        <el-button type="primary" @click="csVisible = false">我知道了</el-button>
-      </template>
-    </el-dialog>
-
-    <!-- 消息中心抽屉 -->
-    <el-drawer v-model="msgVisible" title="消息中心" size="400px">
-      <div class="sup-empty-box">
-        <el-empty description="暂无未读会话消息" />
-      </div>
-    </el-drawer>
-
     <!-- 通知抽屉 -->
     <el-drawer v-model="noticeVisible" title="系统通知" size="380px">
       <div class="sup-empty-box">
@@ -156,7 +139,6 @@ import { useRoute, useRouter } from 'vue-router'
 import {
   SUPPLIER_SIDEBAR_MENUS,
   SUPPLIER_ACCOUNT,
-  HOME_FAQ_TABS,
   type SupplierMenuItem,
 } from '@/api/supplier/trackAData'
 
@@ -170,21 +152,33 @@ const router = useRouter()
 
 const menus = SUPPLIER_SIDEBAR_MENUS
 const account = SUPPLIER_ACCOUNT
-const faqTabs = HOME_FAQ_TABS
 
 const collapsed = ref(false)
 const showMsgTip = ref(true)
-const helpVisible = ref(false)
-const activeHelpTab = ref(faqTabs[0]?.name || '招商/入驻')
-const csVisible = ref(false)
-const msgVisible = ref(false)
 const noticeVisible = ref(false)
 
+const helpHref = computed(() => router.resolve('/supplier/help_center/investmentPromotion').href)
+const csHref = computed(() => router.resolve('/supplier/customer_service').href)
+const chatHref = computed(() => router.resolve('/supplier/chat').href)
+
 const headerTitle = computed(() => {
-  return (route.meta?.headerTitle as string) || (route.meta?.title as string) || '快团团供货商平台'
+  const matched = menus.find((m) => m.activePatterns.some((pat) => new RegExp(pat).test(route.path)))
+  return (route.meta?.headerTitle as string) || matched?.title || (route.meta?.title as string) || '快团团供货商平台'
 })
 
 const breadcrumbs = computed<BreadcrumbItem[]>(() => {
+  if (route.path === '/supplier/brand_goods/edit' && route.query.draft_id) {
+    return [
+      { title: '商品库', path: '/supplier/brand_goods/list?status=10' },
+      { title: '编辑草稿' },
+    ]
+  }
+  if (route.path === '/supplier/send_samples_sticker' && route.query.mode === 'make') {
+    return [
+      { title: '寄样贴纸', path: '/supplier/send_samples_sticker' },
+      { title: '制作寄样贴纸' },
+    ]
+  }
   return (route.meta?.breadcrumb as BreadcrumbItem[]) || []
 })
 
@@ -197,15 +191,10 @@ function isMenuActive(item: SupplierMenuItem): boolean {
 function handleMenuClick(item: SupplierMenuItem) {
   if (item.openInNewTab) {
     const resolved = router.resolve(item.path)
-    window.open(resolved.href, '_blank')
+    window.open(resolved.href, '_blank', 'noopener,noreferrer')
     return
   }
   router.push(item.path)
-}
-
-function openMessages() {
-  showMsgTip.value = false
-  msgVisible.value = true
 }
 
 function handleAccountCmd(cmd: string) {
@@ -217,6 +206,15 @@ function handleAccountCmd(cmd: string) {
 
 <style scoped>
 .sup-shell {
+  /* 供应商后台原站蓝色主题（覆盖全局团长端红色主题变量） */
+  --el-color-primary: #3a7afe;
+  --el-color-primary-light-3: #6c9cfe;
+  --el-color-primary-light-5: #9dbdfe;
+  --el-color-primary-light-7: #c4d8ff;
+  --el-color-primary-light-8: #d8e5ff;
+  --el-color-primary-light-9: #eef4ff;
+  --el-color-primary-dark-2: #2b65e0;
+
   display: flex;
   min-height: 100vh;
   background: #f2f3f5;
@@ -413,6 +411,7 @@ function handleAccountCmd(cmd: string) {
   gap: 4px;
   cursor: pointer;
   padding: 4px 2px;
+  text-decoration: none;
 }
 
 .sup-top-entry:hover {
@@ -500,7 +499,8 @@ function handleAccountCmd(cmd: string) {
 .sup-float-notice {
   position: fixed;
   right: 16px;
-  bottom: 96px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 44px;
   height: 54px;
   border: 1px solid #e5e7eb;
@@ -520,44 +520,6 @@ function handleAccountCmd(cmd: string) {
 
 .sup-float-notice:hover {
   border-color: #3a7afe;
-}
-
-.sup-faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 360px;
-  overflow-y: auto;
-}
-
-.sup-faq-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-}
-
-.sup-faq-idx {
-  width: 18px;
-  height: 18px;
-  border-radius: 3px;
-  background: #eef4ff;
-  color: #3a7afe;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  flex-shrink: 0;
-}
-
-.sup-cs-body p {
-  margin: 0 0 8px;
-  line-height: 1.6;
-}
-
-.sup-cs-sub {
-  color: #666;
-  font-size: 12px;
 }
 
 .sup-empty-box {

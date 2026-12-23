@@ -40,7 +40,7 @@
         </div>
         <el-button type="primary" @click="inviteVisible = true">邀请团长采购</el-button>
       </div>
-      <el-button @click="router.push('/supplier/data_center')">查看更多团长数据</el-button>
+      <el-button @click="router.push({ path: '/supplier/data_center', query: { tab: 'follower' } })">查看更多团长数据</el-button>
     </div>
 
     <div class="sup-fl-warn">
@@ -48,48 +48,50 @@
       <span>每日最多可查询20名团长的联系方式，超出查询次数后当日无法继续查询</span>
     </div>
 
-    <el-table :data="[]" border empty-text="暂无数据" style="width: 100%">
-      <el-table-column prop="index" label="序号" width="66" />
-      <el-table-column prop="name" label="团长名称" min-width="120" />
-      <el-table-column prop="contact" label="联系方式" width="110" />
-      <el-table-column prop="members" label="成员数" width="84" />
-      <el-table-column prop="groupCount" label="跟团次数" width="90" />
-      <el-table-column prop="lastSettleTime" label="最近一次结算时间" sortable width="150" />
-      <el-table-column prop="waitShipOrders" width="146">
-        <template #header>
-          <span>待发货采购订单数</span>
-          <el-tooltip content="该团长当前待供货商发货的采购订单数" placement="top">
-            <el-icon class="sup-th-q"><QuestionFilled /></el-icon>
-          </el-tooltip>
-        </template>
-      </el-table-column>
-      <el-table-column prop="waitPayOrders" width="146">
-        <template #header>
-          <span>待支付采购订单数</span>
-          <el-tooltip content="该团长当前待支付货款的采购订单数" placement="top">
-            <el-icon class="sup-th-q"><QuestionFilled /></el-icon>
-          </el-tooltip>
-        </template>
-      </el-table-column>
-      <el-table-column prop="settleMethod" width="106">
-        <template #header>
-          <span>结算方式</span>
-          <el-tooltip content="与该团长约定的结算方式" placement="top">
-            <el-icon class="sup-th-q"><QuestionFilled /></el-icon>
-          </el-tooltip>
-        </template>
-      </el-table-column>
-      <el-table-column prop="settleCycle" width="106">
-        <template #header>
-          <span>结算周期</span>
-          <el-tooltip content="与该团长约定的结算周期" placement="top">
-            <el-icon class="sup-th-q"><QuestionFilled /></el-icon>
-          </el-tooltip>
-        </template>
-      </el-table-column>
-      <el-table-column prop="homepage" label="团长主页" width="94" />
-      <el-table-column prop="actions" label="操作" width="84" />
-    </el-table>
+    <div class="sup-fl-table-wrap">
+      <el-table :data="[]" border empty-text="暂无数据" style="width: 100%" header-cell-class-name="sup-fl-th">
+        <el-table-column prop="index" label="序号" width="54" />
+        <el-table-column prop="name" label="团长名称" min-width="92" />
+        <el-table-column prop="contact" label="联系方式" width="84" />
+        <el-table-column prop="members" label="成员数" width="68" />
+        <el-table-column prop="groupCount" label="跟团次数" width="78" />
+        <el-table-column prop="lastSettleTime" label="最近一次结算时间" sortable width="136" />
+        <el-table-column prop="waitShipOrders" width="128">
+          <template #header>
+            <span>待发货采购订单数</span>
+            <el-tooltip content="该团长当前待供货商发货的采购订单数" placement="top">
+              <el-icon class="sup-th-q"><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </template>
+        </el-table-column>
+        <el-table-column prop="waitPayOrders" width="128">
+          <template #header>
+            <span>待支付采购订单数</span>
+            <el-tooltip content="该团长当前待支付货款的采购订单数" placement="top">
+              <el-icon class="sup-th-q"><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </template>
+        </el-table-column>
+        <el-table-column prop="settleMethod" width="88">
+          <template #header>
+            <span>结算方式</span>
+            <el-tooltip content="与该团长约定的结算方式" placement="top">
+              <el-icon class="sup-th-q"><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </template>
+        </el-table-column>
+        <el-table-column prop="settleCycle" width="88">
+          <template #header>
+            <span>结算周期</span>
+            <el-tooltip content="与该团长约定的结算周期" placement="top">
+              <el-icon class="sup-th-q"><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </template>
+        </el-table-column>
+        <el-table-column prop="homepage" label="团长主页" width="80" />
+        <el-table-column prop="actions" label="操作" width="72" fixed="right" />
+      </el-table>
+    </div>
 
     <div class="sup-fl-footer">共有 0 条</div>
 
@@ -220,8 +222,19 @@ function handleSearch() {
   margin-bottom: 14px;
 }
 
+.sup-fl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+:deep(.sup-fl-th .cell) {
+  padding: 0 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .sup-th-q {
-  margin-left: 3px;
+  margin-left: 2px;
   color: #aaa;
   vertical-align: middle;
 }
