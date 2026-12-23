@@ -21,7 +21,7 @@ export interface DttGoodsItem {
 export interface DttGroupActivity {
   id: string
   title: string
-  type: '普通团购' | '帮卖团购' | '秒杀团购' | '报名接龙'
+  type: '普通团购' | '预售团购' | '报名活动' | '卡券团购' | '帮卖团购' | '秒杀团购' | '报名接龙'
   category: string
   status: '进行中' | '未开始' | '已结束' | '回收站'
   publishTime: string
