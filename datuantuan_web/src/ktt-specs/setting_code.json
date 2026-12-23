@@ -1,0 +1,70 @@
+{
+  "key": "setting_code",
+  "module": "二维码设置",
+  "subModule": "",
+  "title": "二维码设置",
+  "route": "/setting/code",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/collection_activity/general/share/image/batch",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "requestMap"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "errorCode": "int",
+        "errorMsg": "NoneType",
+        "result": {
+          "serverTime": "int",
+          "resultMap": {
+            "activity": {
+              "serverTime": "int",
+              "shareText": "NoneType",
+              "imageUrl": "str",
+              "imageData": "NoneType",
+              "ticket": "NoneType"
+            },
+            "subscribe": {
+              "serverTime": "int",
+              "shareText": "NoneType",
+              "imageUrl": "str",
+              "imageData": "NoneType",
+              "ticket": "str"
+            },
+            "logistics": {
+              "serverTime": "int",
+              "shareText": "NoneType",
+              "imageUrl": "str",
+              "imageData": "NoneType",
+              "ticket": "NoneType"
+            },
+            "home": {
+              "serverTime": "int",
+              "shareText": "NoneType",
+              "imageUrl": "str",
+              "imageData": "NoneType",
+              "ticket": "NoneType"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [],
+    "mainTextPreview": "二维码设置\n二维码设置\n主页小程序\n用户扫码可进入主页\n预览\n保存\n专属订阅海报\n用户扫码订阅团长\n预览\n保存\n活动核销码\n用户扫码完成核销\n预览\n保存\n物流查询码\n用户扫码查看物流\n预览\n保存"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "key": "data_feedback_create",
+  "module": "功能反馈",
+  "subModule": "",
+  "title": "功能反馈",
+  "route": "/data/feedback_create",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "*类型及内容",
+      "type": "dateRange",
+      "placeholder": "请选择类型并输入10个字以上的问题描述或建议；您的每条建议我们都很重视，足够详细的描述产品经理可能直接联系你哦~",
+      "readonly": false,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "提交"
+  ],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [
+    {
+      "key": "field_0",
+      "label": "字段1",
+      "type": "textarea",
+      "placeholder": "请选择类型并输入10个字以上的问题描述或建议；您的每条建议我们都很重视，足够详细的描述产品经理可能直接联系你哦~",
+      "required": false,
+      "readonly": false
+    }
+  ],
+  "apis": [],
+  "dialogs": [],
+  "screenshot": "screenshots/data_feedback_create.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "提交"
+    ],
+    "mainTextPreview": "功能反馈\n*类型及内容\n功能异常\n优化建议\n新功能建议\n投诉\n其他\n相关截图\n联系方式\n联系人\n联系电话\n提交\n\n查看反馈记录 >"
+  }
+}

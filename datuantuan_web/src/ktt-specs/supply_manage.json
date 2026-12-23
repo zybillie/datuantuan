@@ -1,0 +1,33 @@
+{
+  "key": "supply_manage",
+  "module": "进货管理",
+  "subModule": "",
+  "title": "进货管理",
+  "route": "/work_wechat/index",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_vip/user_vip_query_for_business/query_all_member_info",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "raw": "non-json"
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [],
+    "mainTextPreview": "企微助手"
+  }
+}

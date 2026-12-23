@@ -1,0 +1,22 @@
+{
+  "key": "work_wechat_charge",
+  "module": "账号管理",
+  "subModule": "",
+  "title": "账号管理",
+  "route": "/work_wechat/index",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [],
+    "mainTextPreview": "企微助手"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "app": [
+  ],
+  "tool": [
+  ],
+  "marketing": [
+    {
+      "title": "签到管理",
+      "desc": "客户每日签到发放奖励",
+      "icon": "static/resource/images/marketing/sign.png",
+      "key": "sign",
+      "url": "/marketing/sign/config"
+    }
+  ]
+}

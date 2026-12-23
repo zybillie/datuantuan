@@ -1,0 +1,537 @@
+{
+  "key": "supply_purchase",
+  "module": "去进货",
+  "subModule": "",
+  "title": "去进货",
+  "route": "/data/funds_home",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [],
+  "toolbarButtons": [],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "会员等级",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "成长值",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "等级权益",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "人数",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "GET",
+      "path": "/api/supply_chain/v3/wait_replenish",
+      "queryKeys": [
+        "page_number",
+        "page_size",
+        "express_type"
+      ],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "total": "int",
+          "goods_list": [],
+          "order_num": "int"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ktt_gateway/admin/proxy/list",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "list": [
+            {
+              "user_no": "str",
+              "avatar": "str",
+              "nick_name": "str",
+              "type": "int"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/supply_chain/v3/replenish_statistics_info",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "generate_express_order_num": "int",
+          "drop_shipping_order_num": "int",
+          "has_create_no_pay_num": "int"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_chat/cs_statistics/mall",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "start_date",
+        "end_date"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "consult_user_cnt": "int",
+          "reply_user_cnt": "int",
+          "three_min_resp_cnt": "int",
+          "five_min_resp_cnt": "int"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_chat/cs_user_info/list_all",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "server_time": "int",
+          "cs_user_infos": [
+            {
+              "user_no": "str",
+              "ktt_avatar": "str",
+              "ktt_nickname": "str",
+              "cs_nickname": "str"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_chat/cs_statistics/cs",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "start_date",
+        "end_date",
+        "cs_user_no"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "list": []
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ktt/papeete/data/central/query_pc_config",
+      "queryKeys": [
+        "section_id"
+      ],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "module_config_vomap": {
+            "1": {
+              "central_config_volist": [
+                "dict"
+              ]
+            },
+            "2": {
+              "central_config_volist": [
+                "dict"
+              ]
+            },
+            "3": {
+              "central_config_volist": [
+                "dict"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ktt/papeete/data/central/query_constant",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "custom_data_time_mode_map": {
+          "0": "str",
+          "1": "str",
+          "2": "str",
+          "3": "str"
+        },
+        "server_time": "int",
+        "constant_v_o_map": {
+          "0": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "1": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "2": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "3": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "4": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "5": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "6": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "7": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "8": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "9": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "10": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "11": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "12": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "13": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "14": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "15": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "16": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "17": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "18": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "19": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "20": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "21": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "22": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "23": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "24": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "25": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "26": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "27": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "28": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "29": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "31": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "32": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "33": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "34": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "35": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "36": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "37": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "38": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "39": {
+            "spec": "str",
+            "desc": "str"
+          },
+          "40": {
+            "spec": "str",
+            "desc": "str"
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ktt/papeete/data/central/individual_tab",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "individual_section_list": [
+          "int"
+        ],
+        "server_time": "int"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt/papeete/data/central/split_real_time",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "data_id_list"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "real_time_split_by_hr_vomap": {
+            "0": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "3": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "4": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "5": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "8": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "10": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "13": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "16": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "19": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "20": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "24": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            },
+            "25": {
+              "hr_data_item_volist": [
+                "dict"
+              ],
+              "total": "str"
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt/papeete/data/central/business_plan_gray",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "in_gray": "bool"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/supply_chain/v3/enterprise",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "button_code": "int"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/api/user/mall/query_wx_withdraw_list",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "pageNumber",
+        "pageSize"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "result": {
+          "total": "int",
+          "wx_withdraw_vos": []
+        },
+        "success": "bool",
+        "error_code": "int"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt/safe/mall/risk/account/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "server_time": "int",
+        "mall_account_v_o_list": [],
+        "limited_balance": "int"
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [],
+    "mainTextPreview": "会员管理\n会员等级\t成长值\t等级权益\t人数\t操作\n暂无数据"
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "key": "print_pendingOrder",
+  "module": "快递电子面单",
+  "subModule": "",
+  "title": "快递电子面单",
+  "route": "/print/pendingOrder",
+  "pageType": "form",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "赢在运气",
+      "type": "input",
+      "placeholder": "请输入搜索活动名称",
+      "readonly": false,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "活动名称",
+      "type": "select",
+      "placeholder": "请选择活动名称",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_2",
+      "label": "打印状态",
+      "type": "select",
+      "placeholder": "请选择打印状态",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_3",
+      "label": "未打印",
+      "type": "select",
+      "placeholder": "请选择日期",
+      "readonly": false,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_4",
+      "label": "发货状态",
+      "type": "select",
+      "placeholder": "请选择日期",
+      "readonly": false,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_5",
+      "label": "未发货",
+      "type": "select",
+      "placeholder": "请选择未发货",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_6",
+      "label": "选择时间",
+      "type": "dateRange",
+      "placeholder": "开始时间 ~ 结束时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_7",
+      "label": "筛选8",
+      "type": "select",
+      "placeholder": "请选择筛选8",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_8",
+      "label": "筛选9",
+      "type": "select",
+      "placeholder": "请选择筛选9",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_9",
+      "label": "",
+      "type": "select",
+      "placeholder": "请选择",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_10",
+      "label": "",
+      "type": "select",
+      "placeholder": "请选择",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_11",
+      "label": "筛选12",
+      "type": "select",
+      "placeholder": "请选择筛选12",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_12",
+      "label": "",
+      "type": "select",
+      "placeholder": "请选择",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "查 询",
+    "重 置",
+    "打印快递单"
+  ],
+  "tableColumns": [],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "GET",
+      "path": "/api/kttprint/user/info",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "errorCode": "int",
+        "errorMessage": "str",
+        "errorMsg": "str",
+        "result": {
+          "nickname": "str",
+          "avatar": "str",
+          "wb": "bool"
+        },
+        "toast": "NoneType"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/kttprint/gray",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "grayType"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "errorCode": "int",
+        "errorMessage": "str",
+        "errorMsg": "str",
+        "result": "bool",
+        "toast": "NoneType"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/kttprint/template/enable/list",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "errorCode": "int",
+        "errorMessage": "str",
+        "errorMsg": "str",
+        "result": "NoneType",
+        "toast": "NoneType"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/kttprint/address/base/provinces",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "errorCode": "int",
+        "errorMessage": "str",
+        "errorMsg": "str",
+        "result": [
+          {
+            "id": "int",
+            "parentId": "int",
+            "name": "str"
+          }
+        ],
+        "toast": "NoneType"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/kttprint/order/list",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "sortColumn",
+        "sortType",
+        "page",
+        "pageSize",
+        "printType",
+        "merge",
+        "printStatus",
+        "cancelStatus",
+        "orderType",
+        "afterSaleStatus",
+        "shipStatus",
+        "createdAtStart",
+        "createdAtEnd"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "errorCode": "int",
+        "errorMessage": "str",
+        "errorMsg": "str",
+        "result": {
+          "total": "int",
+          "skuList": [],
+          "list": []
+        },
+        "toast": "NoneType"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/kttprint/group/list",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "errorCode": "int",
+        "errorMessage": "str",
+        "errorMsg": "str",
+        "result": [
+          {
+            "activityNo": "str",
+            "activityTitle": "str",
+            "activityType": "str"
+          }
+        ],
+        "toast": "NoneType"
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/print_pendingOrder.png",
+  "meta": {
+    "hasQueryReset": false,
+    "rawActionButtons": [
+      "查 询",
+      "重 置",
+      "打印快递单"
+    ],
+    "mainTextPreview": "打单平台\n订单打印快递模板设置电子面单账号设置\n赢在运气\n您还未绑定电子面单账号，请绑定电子面单账号去设置\n您还未设置快递模板，打印快递单功能暂时不可用去设置\n您还未开启/下载拼多多打印组件，请打开后重试还没下载？点击去下载\n无法识别到拼多多打印组件如何解决? 查看教程\n活动名称\n打印状态\n未打印\n发货状态\n未发货\n选择时间\n-\n最近3天\n订单类型\n全部订单\n订单状态\n未取消\n微信昵称\n姓名\n手机号\n售后状态\n未售后\n省份\n订单备注\n快递单号\n查 询重 置\n按订单打印\n按商品打印\n订单排序\n按下单时间排序\n合并打印\n仅展示可合并订单\n收件信息\n活动名称\n团信息\n商品信息\n订单金额\n下单时间\n备注\n操作\n已选择0单\n选择打印模板\n打印快递单"
+  }
+}

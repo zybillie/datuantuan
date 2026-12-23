@@ -1,0 +1,239 @@
+{
+  "key": "violation_list",
+  "module": "违规信息",
+  "subModule": "",
+  "title": "违规信息",
+  "route": "/violation/list",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "处罚对象",
+      "type": "select",
+      "placeholder": "请选择",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "团购名称",
+      "type": "select",
+      "placeholder": "请选择",
+      "readonly": false,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_2",
+      "label": "商品名称",
+      "type": "select",
+      "placeholder": "请选择",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_3",
+      "label": "商品ID",
+      "type": "select",
+      "placeholder": "请选择",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_4",
+      "label": "限制开始时间",
+      "type": "dateRange",
+      "placeholder": "请选择",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_5",
+      "label": "限制结束时间",
+      "type": "dateRange",
+      "placeholder": "开始时间 ~ 结束时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "我的好货"
+  ],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "违规编号",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "处罚对象",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "团购名称",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "商品名称",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "商品ID",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_5",
+      "label": "处罚内容",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_6",
+      "label": "违规类型",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_7",
+      "label": "整改建议",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_8",
+      "label": "限制开始时间",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_9",
+      "label": "限制结束时间",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_10",
+      "label": "处罚状态",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [
+    "去申诉",
+    "编辑商品"
+  ],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/punish/query/complaint_enum_info",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "target_type_list": [
+            {
+              "item_type": "str",
+              "item_type_desc": "str"
+            }
+          ],
+          "punish_means_list": [
+            {
+              "item_type": "int",
+              "item_type_desc": "str"
+            }
+          ],
+          "appeal_status_list": [
+            {
+              "item_type": "int",
+              "item_type_desc": "str"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/punish/query/punish_list",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "target_type",
+        "activity_no",
+        "key_word",
+        "goods_id",
+        "punish_status",
+        "min_real_end_time",
+        "max_real_end_time",
+        "min_start_time",
+        "max_start_time",
+        "appeal_status",
+        "page_size",
+        "page_num"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "punish_info_volist": [
+            {
+              "id": "int",
+              "target": "str",
+              "goods_id": "int",
+              "goods_name": "str",
+              "activity_no": "str",
+              "activity_type_foreign_id": "str",
+              "title": "str",
+              "display_type": "int",
+              "target_type": "str",
+              "means_list": [
+                "str"
+              ],
+              "means_has_detail": "bool",
+              "punish_reason": "str",
+              "start_time": "int",
+              "punish_status": "int",
+              "appeal_status": "int",
+              "appeal_id": "int",
+              "operation_type_list": [
+                "str"
+              ],
+              "can_appeal": "bool",
+              "can_take_punishment": "bool",
+              "left_time": "int",
+              "show_left_time": "bool",
+              "one_time_punish": "bool"
+            }
+          ],
+          "total": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/violation_list.png",
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "查询",
+      "重置",
+      "我的好货",
+      "去申诉",
+      "编辑商品"
+    ],
+    "mainTextPreview": "违规信息\n处罚对象\n团购名称\n商品名称\n商品ID\n限制开始时间\n限制结束时间\n处罚状态\n查询重置\n全部\n待申诉\n待完善资料\n处理中\n申诉成功\n申诉失败\n确认违规\n超时未申诉\n违规编号\t处罚对象\t团购名称\t商品名称\t商品ID\t处罚内容\t违规类型\t整改建议\t限制开始时间\t限制结束时间\t处罚状态\t操作\n138****0000\t商品\t\n我的好货\n\t\n苏北农家散养初生草鸡蛋 30枚防震装\n\t1045386732524\t商品屏蔽\t商品包装标签图存在不符合法律法规或平台规定等信息\t--\t2026/12/22 19:06:09\t--\t生效中\t去申诉编辑商品\n共有 1 条\n每页\n条"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "key": "orders_order_setting",
+  "module": "订单设置",
+  "subModule": "",
+  "title": "订单设置",
+  "route": "/orders/order_setting",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "退货退款设置",
+      "type": "select",
+      "placeholder": "请选择退货退款设置",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "添加地址"
+  ],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "收件人姓名",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_1",
+      "label": "收件人电话",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "收件地址",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "最近使用时间",
+      "minWidth": 150
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/return_goods_address/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "address_list": [
+            {
+              "address_id": "str",
+              "name": "str",
+              "mobile": "<redacted>",
+              "province_name": "str",
+              "city_name": "str",
+              "district_name": "str",
+              "address": "str",
+              "is_default": "bool",
+              "province_id": "int",
+              "city_id": "int",
+              "district_id": "int"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": null,
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "查询",
+      "重置",
+      "添加地址"
+    ],
+    "mainTextPreview": "退货地址\n退货退款设置\n设置>订单设置\n退货地址\n搜索地址\n查询\n重置\n添加地址\n收件人姓名\t收件人电话\t收件地址\t最近使用时间\t操作\n陈晓梅\t138****0000\t江苏省/南通市/崇川区/中南世纪城28幢105室鲜果邻里仓\t-\t\n编辑\n删除\n共有 1 条\n每页\n条"
+  }
+}

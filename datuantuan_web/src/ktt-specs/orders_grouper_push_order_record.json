@@ -1,0 +1,217 @@
+{
+  "key": "orders_grouper_push_order_record",
+  "module": "推单记录",
+  "subModule": "",
+  "title": "推单记录",
+  "route": "/orders/grouper/push_order_record",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "供货商",
+      "type": "select",
+      "placeholder": "请选择供货商",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "搜索",
+      "type": "select",
+      "placeholder": "全部",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_2",
+      "label": "团员订单号",
+      "type": "dateRange",
+      "placeholder": "开始时间 ~ 结束时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_3",
+      "label": "时间",
+      "type": "dateRange",
+      "placeholder": "全部",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_4",
+      "label": "活动名称",
+      "type": "select",
+      "placeholder": "请选择活动名称",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "供货商/活动标题",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_1",
+      "label": "跟团号/微信名/收件人信息",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_2",
+      "label": "商品信息",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "订单金额",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "物流信息",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_5",
+      "label": "备注",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_6",
+      "label": "推单时间",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_7",
+      "label": "推单结果",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_8",
+      "label": "异常原因",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/purchase/activity/query_activity_list",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "page_size",
+        "page_no",
+        "key_word"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "total": "int",
+          "has_more": "bool",
+          "activity_info_list": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/activity/purchase/order/parent_item_list",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "is_pc_export",
+        "page_size",
+        "page_no",
+        "start_time",
+        "end_time",
+        "time_type",
+        "push_status"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "total": "int"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/supplier/user/query_my_supplier_simple",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "page_size",
+        "page_no",
+        "keyword"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "total": "int",
+          "has_more": "bool",
+          "my_supplier_volist": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/activity/purchase/order/parent_item_list/data",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "is_pc_export",
+        "page_size",
+        "page_no",
+        "start_time",
+        "end_time",
+        "time_type",
+        "push_status"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "wait_purchase_num": "int",
+          "purchase_num": "int",
+          "push_success_num": "int",
+          "push_fail_num": "int",
+          "not_deliver_num": "int",
+          "wait_supplier_handle_num": "int",
+          "wait_supply_audit_num": "int",
+          "wait_supplier_handle_close_num": "int",
+          "paid_not_deliver_num": "int",
+          "wait_supply_handle_num": "int"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/orders_grouper_push_order_record.png",
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "查询",
+      "重置"
+    ],
+    "mainTextPreview": "供货商>推单记录\n供货商\n搜索\n团员订单号\n时间\n活动名称\n异常原因\n查询\n重置\n推单失败(0)\n推单成功(0)\n供货商/活动标题\t跟团号/微信名/收件人信息\t商品信息\t订单金额\t物流信息\t备注\t推单时间\t推单结果\t异常原因\t操作\n暂无数据\n共有 0 条\n每页\n条"
+  }
+}

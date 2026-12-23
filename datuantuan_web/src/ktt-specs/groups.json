@@ -1,0 +1,316 @@
+{
+  "key": "groups",
+  "module": "团购活动",
+  "subModule": "",
+  "title": "团购活动",
+  "route": "/groups",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "团购类型",
+      "type": "select",
+      "placeholder": "请选择团购类型",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "团购发布时间",
+      "type": "dateRange",
+      "placeholder": "开始时间 ~ 结束时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_2",
+      "label": "团购结束时间",
+      "type": "dateRange",
+      "placeholder": "开始时间 ~ 结束时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_3",
+      "label": "团购分类",
+      "type": "select",
+      "placeholder": "请选择团购分类",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_4",
+      "label": "团购搜索",
+      "type": "dateRange",
+      "placeholder": "开始时间 ~ 结束时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_5",
+      "label": "商品ID",
+      "type": "select",
+      "placeholder": "请选择商品ID",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_6",
+      "label": "筛选7",
+      "type": "select",
+      "placeholder": "请选择筛选7",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_7",
+      "label": "团购名称搜索",
+      "type": "input",
+      "placeholder": "请输入团购名称搜索",
+      "readonly": false,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_8",
+      "label": "商品ID搜索",
+      "type": "input",
+      "placeholder": "请输入商品ID搜索",
+      "readonly": false,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_9",
+      "label": "筛选10",
+      "type": "select",
+      "placeholder": "请选择筛选10",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [
+    "一键开团",
+    "批量移动分类",
+    "批量编辑",
+    "回收站"
+  ],
+  "tableColumns": [
+    {
+      "prop": "_index",
+      "label": "序号",
+      "type": "index",
+      "width": 64
+    },
+    {
+      "prop": "col_1",
+      "label": "团购标题",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity/top_activity_limit_pop_up_info",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "needs_pop_up": "bool"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity_feeds/query_mark_group_entry",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "mark_group_num": "int",
+          "image_list": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity_config/pc_support_open_type",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "support_open_type_list": [
+            {
+              "type": "int",
+              "title": "str",
+              "icon": "str",
+              "can": "bool"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity_query/query_top_activity_list",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "has_confirmed_top_group_limit": "bool",
+          "top_activity_list": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity_feeds/query_for_personal_center",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "page_size",
+        "contain_not_show",
+        "need_total",
+        "page_number",
+        "keyword",
+        "query_type"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "activity_feeds": [],
+          "total": "int"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity/tab/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "tab_list": [
+            {
+              "query_type": "int",
+              "tab_name": "str"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_group/activity_category/query_category_list",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "activity_category_volist": [
+            {
+              "activity_category_id": "int",
+              "activity_category_name": "str",
+              "priory": "int",
+              "activity_count": "int"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gameplay/star_leader/entry/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "server_time": "int",
+          "server_time_ts": "int",
+          "has_star_entry": "bool"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/supplychain_purchase/check_sc_purchase_authority",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "has_supply_chain_entry": "bool",
+          "has_purchase_entry": "bool"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ktt_gateway/pc/tips/ban_activity/query",
+      "queryKeys": [],
+      "requestBodyKeys": [],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "display": "bool"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/groups.png",
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "查询",
+      "重置",
+      "一键开团",
+      "批量移动分类",
+      "批量编辑",
+      "回收站"
+    ],
+    "mainTextPreview": "团购活动\n团购类型\n团购发布时间\n团购结束时间\n团购分类\n团购搜索\n商品ID\n查询重置\n一键开团\n共有 0 个团购\n批量移动分类\n批量编辑回收站\n筛选结果为空"
+  }
+}

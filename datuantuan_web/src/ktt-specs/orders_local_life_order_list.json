@@ -1,0 +1,126 @@
+{
+  "key": "orders_local_life_order_list",
+  "module": "本地生活订单",
+  "subModule": "",
+  "title": "本地生活订单",
+  "route": "/orders/local_life/order_list",
+  "pageType": "list",
+  "tabs": [],
+  "filters": [
+    {
+      "key": "filter_0",
+      "label": "商品",
+      "type": "select",
+      "placeholder": "请选择订单",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_1",
+      "label": "订单状态",
+      "type": "select",
+      "placeholder": "请选择订单状态",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_2",
+      "label": "订单编号",
+      "type": "dateRange",
+      "placeholder": "开始时间 ~ 结束时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "key": "filter_3",
+      "label": "选择日期",
+      "type": "dateRange",
+      "placeholder": "开始时间 ~ 结束时间",
+      "readonly": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "toolbarButtons": [],
+  "tableColumns": [
+    {
+      "prop": "col_0",
+      "label": "跟团号/昵称",
+      "minWidth": 150
+    },
+    {
+      "prop": "col_1",
+      "label": "收件人信息",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_2",
+      "label": "商品信息",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_3",
+      "label": "订单金额",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_4",
+      "label": "备注",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_5",
+      "label": "下单时间",
+      "minWidth": 120
+    },
+    {
+      "prop": "col_6",
+      "label": "订单状态",
+      "minWidth": 120
+    },
+    {
+      "prop": "_actions",
+      "label": "操作",
+      "fixed": "right",
+      "minWidth": 160
+    }
+  ],
+  "rowActions": [],
+  "formFields": [],
+  "apis": [
+    {
+      "method": "POST",
+      "path": "/api/ktt_order/business/pc/search_local_life_service_order",
+      "queryKeys": [],
+      "requestBodyKeys": [
+        "page_size",
+        "page_number",
+        "keyword_type",
+        "start_date",
+        "end_date"
+      ],
+      "status": 200,
+      "responseSchema": {
+        "success": "bool",
+        "error_code": "int",
+        "result": {
+          "total": "int",
+          "has_next": "bool"
+        }
+      }
+    }
+  ],
+  "dialogs": [],
+  "screenshot": "screenshots/orders_local_life_order_list.png",
+  "meta": {
+    "hasQueryReset": true,
+    "rawActionButtons": [
+      "查询",
+      "重置"
+    ],
+    "mainTextPreview": "订单管理>本地生活订单\n商品\n订单状态\n订单编号\n选择日期\n查询重置\n全部(0)\n待退款\n已退款\n已取消\n\n备注\n\n跟团号/昵称\t收件人信息\t商品信息\t订单金额\t备注\t下单时间\t订单状态\t操作\n暂无数据\n共有 0 条\n每页\n条"
+  }
+}
