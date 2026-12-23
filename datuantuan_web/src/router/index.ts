@@ -2,13 +2,20 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import MainLayout from '@/layout/dtt/MainLayout.vue'
+import { supplierTrackARoutes } from './supplierTrackA'
 import PlaceholderPage from '@/views/dtt/SpecDrivenPage.vue'
 import { ALL_DTT_ROUTES } from '@/config/menu'
 import { supplierTrackBRoutes } from './supplierTrackB'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
-const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
+const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
+    '/orders/package_center': '物流信息 > 包裹中心'
+}
+
+const STANDALONE_PATHS = new Set(['/print/pendingOrder'])
+
+const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.filter(item => !STANDALONE_PATHS.has(item.path)).map(item => {
     const modulePath = `/src/views/dtt/${item.viewKey}.vue`
     const loader = viewModules[modulePath]
     return {
@@ -17,9 +24,12 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
         alias: item.aliases || [],
         component: loader ? loader : PlaceholderPage,
         meta: {
-            title: item.title,
-            groupTitle: item.groupTitle,
-            groupKey: item.groupKey,
+            title: ROUTE_TITLE_OVERRIDES[item.path] || item.title,
+            headerTitle: item.headerTitle,
+            activeMenu: item.activeMenu || item.path,
+            ...(item.path === '/orders/local_life/order_list'
+                ? { breadcrumbs: [{ label: '订单管理' }, { label: '本地生活订单' }] }
+                : {}),
             slug: item.slug,
             viewKey: item.viewKey
         }
@@ -29,13 +39,59 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.map(item => {
 // 独立二级详情页路由（不重复占用左侧菜单）
 const subpageRoutes: RouteRecordRaw[] = [
     {
+        path: '/groups/batch-move-category',
+        name: 'groups_batch_move_category',
+        component: () => import('@/views/dtt/groups/batch_move_category.vue'),
+        meta: {
+            title: '批量移动分类',
+            breadcrumbs: [{ label: '团购活动', to: '/groups' }, { label: '批量移动分类' }],
+            activeMenu: '/groups',
+            slug: 'groups',
+            viewKey: 'groups/batch_move_category'
+        }
+    },
+    {
+        path: '/groups/detail/:id',
+        name: 'groups_detail',
+        component: () => import('@/views/dtt/groups/detail.vue'),
+        meta: {
+            title: '活动详情',
+            breadcrumbs: [{ label: '团购活动', to: '/groups' }, { label: '活动详情' }],
+            activeMenu: '/groups',
+            slug: 'groups',
+            viewKey: 'groups/detail'
+        }
+    },
+    {
+        path: '/data/group_data/analysis/funds',
+        name: 'group_data_analysis_funds',
+        component: () => import('@/views/dtt/data/group_data_funds.vue'),
+        meta: {
+            title: '团购数据统计',
+            breadcrumbs: [{ label: '团购管理', to: '/groups' }, { label: '团购数据统计' }],
+            activeMenu: '/groups',
+            slug: 'groups',
+            viewKey: 'data/group_data_funds'
+        }
+    },
+    {
+        path: '/orders/batch_refund/task_list',
+        name: 'orders_batch_refund_task_list',
+        component: () => import('@/views/dtt/orders/batch_refund_task_list.vue'),
+        meta: {
+            title: '批量退款记录',
+            activeMenu: '/orders/batch_refund',
+            slug: 'orders_batch_refund',
+            viewKey: 'orders/batch_refund_task_list'
+        }
+    },
+    {
         path: '/members/detail',
         name: 'members_detail',
         component: () => import('@/views/dtt/members/detail.vue'),
         meta: {
             title: '查看详情',
-            groupTitle: '团员与会员',
-            groupKey: 'members',
+            activeMenu: '/members/list',
             slug: 'members_detail',
             viewKey: 'members/detail'
         }
@@ -46,15 +102,49 @@ const subpageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/dtt/data/crm_detail.vue'),
         meta: {
             title: '查看用户',
-            groupTitle: '团员与会员',
-            groupKey: 'members',
+            breadcrumbs: [{ label: '团员运营', to: '/data/crm' }, { label: '查看用户' }],
+            activeMenu: '/data/crm',
             slug: 'data_crm_detail',
             viewKey: 'data/crm_detail'
         }
+    },
+    {
+        path: '/local_life/edit',
+        name: 'local_life_edit',
+        component: () => import('@/views/dtt/local_life/edit.vue'),
+        meta: {
+            title: '本地生活 > 添加商品',
+            activeMenu: '/orders/local_life/order_list',
+            slug: 'local_life_edit',
+            viewKey: 'local_life/edit'
+        }
+    },
+    {
+        path: '/orders/order_detail',
+        name: 'orders-order-detail',
+        component: () => import('@/views/dtt/orders/order_detail.vue'),
+        meta: { title: '订单详情', groupTitle: '订单', groupKey: 'orders' }
+    },
+    {
+        path: '/orders/verification_record',
+        name: 'orders-verification-record',
+        component: () => import('@/views/dtt/orders/verification_record.vue'),
+        meta: { title: '查看核销记录', groupTitle: '订单', groupKey: 'orders' }
     }
 ]
 
 const routes: RouteRecordRaw[] = [
+    {
+        path: '/print/pendingOrder',
+        name: 'print_pendingOrder',
+        component: () => import('@/views/dtt/print/pending_order.vue'),
+        meta: {
+            title: '打单平台',
+            activeMenu: '/print/pendingOrder',
+            slug: 'print_pendingOrder',
+            viewKey: 'print/pending_order'
+        }
+    },
     {
         path: '/',
         component: MainLayout,
@@ -62,6 +152,7 @@ const routes: RouteRecordRaw[] = [
         children: [...childrenRoutes, ...subpageRoutes]
     },
     ...supplierTrackBRoutes,
+    ...supplierTrackARoutes,
     {
         path: '/:pathMatch(.*)*',
         redirect: '/groups'

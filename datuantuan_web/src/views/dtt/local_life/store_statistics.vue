@@ -1,17 +1,14 @@
 <template>
     <div class="dtt-page">
-        <div class="dtt-card">
-            <div class="page-title">本地生活门店数据</div>
-
+        <div class="dtt-card filter-card">
             <el-form :model="query" inline class="filter-form">
                 <el-form-item label="核销时间">
                     <el-date-picker
                         v-model="query.month"
                         type="month"
-                        placeholder="选择月份"
                         value-format="YYYY-MM"
-                        clearable
-                        style="width: 180px"
+                        placeholder="请选择月份"
+                        style="width: 220px"
                     />
                 </el-form-item>
                 <el-form-item>
@@ -19,16 +16,18 @@
                     <el-button @click="handleReset">重置</el-button>
                 </el-form-item>
             </el-form>
+        </div>
 
+        <div class="dtt-card">
             <div class="toolbar-row">
                 <span class="count-text">共{{ filteredRows.length }}个数据</span>
-                <el-button type="primary" @click="handleExport">导出门店数据</el-button>
+                <el-button :disabled="filteredRows.length === 0" @click="handleExport">导出门店数据</el-button>
             </div>
 
-            <el-table :data="pagedRows" border stripe empty-text="暂无数据">
-                <el-table-column prop="name" label="门店名称" min-width="220" />
-                <el-table-column prop="verifyOrderCount" label="核销订单数" width="180" />
-                <el-table-column label="核销订单金额" width="180">
+            <el-table :data="pagedRows" border empty-text="暂无数据">
+                <el-table-column prop="name" label="门店名称" min-width="320" />
+                <el-table-column prop="verifyOrderCount" label="核销订单数" width="200" />
+                <el-table-column label="核销订单金额" width="200">
                     <template #default="{ row }">¥{{ row.verifyAmount.toFixed(2) }}</template>
                 </el-table-column>
             </el-table>
@@ -36,6 +35,7 @@
             <div class="pager-row">
                 <span class="total-text">共有 {{ filteredRows.length }} 条</span>
                 <el-pagination
+                    v-if="filteredRows.length > 0"
                     v-model:current-page="page"
                     v-model:page-size="pageSize"
                     :page-sizes="[20, 30, 50, 100]"
@@ -57,7 +57,7 @@ const page = ref(1)
 const pageSize = ref(20)
 
 const query = reactive({
-    month: ''
+    month: '2026-12'
 })
 
 const filteredRows = computed(() =>
@@ -73,7 +73,7 @@ const pagedRows = computed(() => {
 })
 
 function handleReset() {
-    query.month = ''
+    query.month = '2026-12'
     page.value = 1
 }
 
@@ -88,12 +88,11 @@ function handleExport() {
 </script>
 
 <style scoped>
-.dtt-page { padding: 16px; }
-.dtt-card { background: #fff; border-radius: 6px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-.page-title { font-size: 16px; font-weight: 600; color: #303133; margin-bottom: 14px; }
-.filter-form { background: #fafafa; padding: 14px 12px 2px; border-radius: 4px; margin-bottom: 12px; }
-.toolbar-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.count-text { font-size: 13px; color: #606266; }
-.pager-row { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 16px; }
+.dtt-page { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.dtt-card { background: #fff; border-radius: 4px; padding: 18px 20px; }
+.filter-card { padding-bottom: 6px; }
+.toolbar-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.count-text { font-size: 13px; color: #303133; }
+.pager-row { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 14px; }
 .total-text { font-size: 13px; color: #606266; }
 </style>

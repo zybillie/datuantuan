@@ -5,7 +5,7 @@
             <div class="ww-hero-inner">
                 <div class="ww-hero-left">
                     <h1 class="ww-hero-title">
-                        快团团企业微信助手
+                        大团团企业微信助手
                         <span class="ww-hero-highlight">重磅来袭</span>
                     </h1>
                     <p class="ww-hero-sub">100个限量免费使用名额！抢完为止！</p>
@@ -34,7 +34,7 @@
                 <div class="ww-why-item">
                     <div class="ww-why-icon">
                         <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
-                            <path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.3 12 22.8C16.6 21.3 20 16.5 20 11.2V5.5L12 2Z" fill="#07c160" />
+                            <path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.3 12 22.8C16.6 21.3 20 16.5 20 11.2V5.5L12 2Z" fill="var(--el-color-primary)" />
                             <path d="M9.5 12.2L11.2 13.9L15 10.1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </div>
@@ -44,9 +44,9 @@
                 <div class="ww-why-item">
                     <div class="ww-why-icon">
                         <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
-                            <circle cx="9.5" cy="8.5" r="3.5" fill="#07c160" />
-                            <path d="M3.5 19C3.5 15.8 6.2 13.8 9.5 13.8C12.8 13.8 15.5 15.8 15.5 19" fill="#07c160" />
-                            <path d="M18.5 8V14M15.5 11H21.5" stroke="#07c160" stroke-width="2.2" stroke-linecap="round" />
+                            <circle cx="9.5" cy="8.5" r="3.5" fill="var(--el-color-primary)" />
+                            <path d="M3.5 19C3.5 15.8 6.2 13.8 9.5 13.8C12.8 13.8 15.5 15.8 15.5 19" fill="var(--el-color-primary)" />
+                            <path d="M18.5 8V14M15.5 11H21.5" stroke="var(--el-color-primary)" stroke-width="2.2" stroke-linecap="round" />
                         </svg>
                     </div>
                     <div class="ww-why-name">账号容量更大</div>
@@ -55,10 +55,10 @@
                 <div class="ww-why-item">
                     <div class="ww-why-icon">
                         <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
-                            <circle cx="9" cy="9" r="3.2" fill="#07c160" />
-                            <circle cx="16" cy="10" r="2.6" fill="#07c160" opacity="0.85" />
-                            <path d="M3.2 19C3.2 16 5.8 14 9 14C12.2 14 14.8 16 14.8 19" fill="#07c160" />
-                            <path d="M14.2 19C14.4 16.8 16 15.4 18.2 15.4C19.8 15.4 21 16.4 21.4 19" fill="#07c160" opacity="0.85" />
+                            <circle cx="9" cy="9" r="3.2" fill="var(--el-color-primary)" />
+                            <circle cx="16" cy="10" r="2.6" fill="var(--el-color-primary)" opacity="0.85" />
+                            <path d="M3.2 19C3.2 16 5.8 14 9 14C12.2 14 14.8 16 14.8 19" fill="var(--el-color-primary)" />
+                            <path d="M14.2 19C14.4 16.8 16 15.4 18.2 15.4C19.8 15.4 21 16.4 21.4 19" fill="var(--el-color-primary)" opacity="0.85" />
                         </svg>
                     </div>
                     <div class="ww-why-name">智能社群管理</div>
@@ -67,14 +67,14 @@
             </div>
         </section>
 
-        <!-- 模块二：快团团企微助手优势 -->
+        <!-- 模块二：大团团企微助手优势 -->
         <section class="ww-section ww-section-gray">
-            <h2 class="ww-section-title">快团团企微助手优势</h2>
+            <h2 class="ww-section-title">大团团企微助手优势</h2>
 
             <div class="ww-feature-row">
                 <div class="ww-feature-text">
                     <h3>快捷查看群成员画像</h3>
-                    <p>自动匹配群内微信客户对应的快团团身份，展示详细消费/帮卖数据，帮助团长精准识别高价值回头客与潜力帮卖团长。</p>
+                    <p>自动匹配群内微信客户对应的大团团身份，展示详细消费/帮卖数据，帮助团长精准识别高价值回头客与潜力帮卖团长。</p>
                 </div>
                 <div class="ww-feature-card">
                     <div class="ww-mock-header">
@@ -83,7 +83,7 @@
                             <div class="ww-mock-name">林女士 · 核心回头客</div>
                             <div class="ww-mock-meta">注册时间：2026-06-18 10:12</div>
                         </div>
-                        <span class="ww-mock-badge">已绑定快团团</span>
+                        <span class="ww-mock-badge">已绑定大团团</span>
                     </div>
                     <div class="ww-mock-stats">
                         <div>
@@ -124,7 +124,7 @@
             <div class="ww-feature-row">
                 <div class="ww-feature-text">
                     <h3>多团长绑定与精细化权限管控</h3>
-                    <p>支持绑定多个快团团团长账号，统一管理企业微信席位、侧边栏应用与团队成员操作权限，分工清晰、数据安全可控。</p>
+                    <p>支持绑定多个大团团团长账号，统一管理企业微信席位、侧边栏应用与团队成员操作权限，分工清晰、数据安全可控。</p>
                 </div>
                 <div class="ww-feature-card">
                     <div class="ww-mock-role-row">
@@ -143,7 +143,7 @@
             </div>
 
             <div class="ww-bottom-cta">
-                <el-button type="primary" color="#07c160" @click="openActivateDialog">
+                <el-button type="primary" color="var(--el-color-primary)" @click="openActivateDialog">
                     点击立即免费使用
                 </el-button>
                 <el-button plain @click="guideVisible = true">去查看</el-button>
@@ -153,7 +153,7 @@
         <!-- 开通企微助手弹窗 -->
         <el-dialog
             v-model="activateVisible"
-            title="免费开通快团团企业微信助手"
+            title="免费开通大团团企业微信助手"
             width="520px"
             destroy-on-close
         >
@@ -185,7 +185,7 @@
             </el-form>
             <template #footer>
                 <el-button @click="activateVisible = false">取消</el-button>
-                <el-button type="primary" color="#07c160" @click="submitActivate">
+                <el-button type="primary" color="var(--el-color-primary)" @click="submitActivate">
                     立即免费开通
                 </el-button>
             </template>
@@ -199,16 +199,16 @@
                 <h4>2. 开通后可用功能（全套 8 项菜单）</h4>
                 <ul>
                     <li><strong>企微助手概览</strong>：实时查看已绑定员工、客户数、活跃社群与话术使用数据。</li>
-                    <li><strong>客户画像</strong>：自动匹配快团团消费与帮卖记录，支持多维标签管理。</li>
+                    <li><strong>客户画像</strong>：自动匹配大团团消费与帮卖记录，支持多维标签管理。</li>
                     <li><strong>话术库</strong>：按场景沉淀常用话术，侧边栏一键快捷回复。</li>
                     <li><strong>员工活码</strong>：多员工分流加粉、自动打标与入群欢迎语。</li>
                     <li><strong>账号管理</strong>：统一管理企微员工席位与授权状态。</li>
-                    <li><strong>绑定团长</strong>：关联快团团主理人与帮卖团长账号。</li>
+                    <li><strong>绑定团长</strong>：关联大团团主理人与帮卖团长账号。</li>
                     <li><strong>应用管理</strong>：配置企微侧边栏与消息通知应用。</li>
                     <li><strong>操作权限</strong>：按岗位角色精细化分配菜单与操作权限。</li>
                 </ul>
                 <div style="margin-top: 20px">
-                    <el-button type="primary" color="#07c160" @click="guideVisible = false; openActivateDialog()">
+                    <el-button type="primary" color="var(--el-color-primary)" @click="guideVisible = false; openActivateDialog()">
                         立即免费开通
                     </el-button>
                 </div>
@@ -472,7 +472,7 @@ function submitActivate() {
     width: 40px;
     height: 40px;
     border-radius: 6px;
-    background: #07c160;
+    background: var(--el-color-primary);
     color: #fff;
     font-weight: 600;
     display: flex;
@@ -491,7 +491,7 @@ function submitActivate() {
 .ww-mock-badge {
     margin-left: auto;
     font-size: 12px;
-    color: #07c160;
+    color: var(--el-color-primary);
     background: #ecfdf5;
     padding: 2px 8px;
     border-radius: 10px;
@@ -528,7 +528,7 @@ function submitActivate() {
 }
 .ww-pill.active {
     background: #ecfdf5;
-    color: #07c160;
+    color: var(--el-color-primary);
     font-weight: 600;
 }
 .ww-mock-reply {
@@ -538,7 +538,7 @@ function submitActivate() {
     background: #f9fafb;
     padding: 12px;
     border-radius: 6px;
-    border-left: 3px solid #07c160;
+    border-left: 3px solid var(--el-color-primary);
 }
 .ww-mock-footer-tip {
     margin-top: 10px;

@@ -1,8 +1,8 @@
 <template>
     <div class="dtt-page">
-        <div class="dtt-card">
-            <h3 class="page-title">账号管理</h3>
-            <el-tabs v-model="activeTab" style="margin-top: 8px">
+        <div class="dtt-card license-card">
+            <!-- 1:1 对齐 identity_license_detail__1..5：顶栏标题「账号管理」，内容区直接是三个页签，无页内大标题 -->
+            <el-tabs v-model="activeTab" class="license-tabs">
                 <el-tab-pane label="主体信息" name="subject" />
                 <el-tab-pane label="团长经营许可证" name="permit" />
                 <el-tab-pane label="品牌资质" name="brand" />
@@ -10,44 +10,46 @@
 
             <!-- 主体信息 -->
             <template v-if="activeTab === 'subject'">
-                <el-alert
-                    :title="`最新审核状态：${state.auditStatus}`"
-                    type="success"
-                    :closable="false"
-                    show-icon
-                    style="margin-bottom: 16px"
-                />
+                <div class="audit-status-bar">
+                    最新审核状态：<span class="audit-status-value">{{ state.auditStatus }}</span>
+                </div>
 
-                <div class="section-card">
-                    <div class="section-head">
-                        <span class="section-title">个人实名信息</span>
-                        <el-button size="small" type="primary" plain @click="certVisible = true">开具开店证明</el-button>
+                <div class="license-section">
+                    <div class="license-section-head">
+                        <span class="license-section-bar" />
+                        <span class="license-section-title">个人实名信息</span>
+                        <a class="license-link" href="javascript:void(0)" @click="certViewerVisible = true">开具开店证明</a>
                     </div>
-                    <el-descriptions :column="2" border>
-                        <el-descriptions-item label="账号所有人姓名">{{ state.ownerName }}</el-descriptions-item>
-                        <el-descriptions-item label="账号所有人证件号">{{ state.ownerIdNo }}</el-descriptions-item>
-                        <el-descriptions-item label="主体类型">{{ state.subjectType }}</el-descriptions-item>
-                        <el-descriptions-item label="免登声明状态">{{ state.exemptionLabel }}</el-descriptions-item>
-                    </el-descriptions>
-                    <div class="btn-row">
-                        <el-button type="primary" @click="openEditSubject">主体信息修改</el-button>
-                        <el-button @click="changeSubjectVisible = true">主体变更</el-button>
+                    <div class="license-kv">
+                        <span class="license-kv-label">账号所有人姓名</span>
+                        <span class="license-kv-value">{{ state.ownerName }}</span>
+                    </div>
+                    <div class="license-kv">
+                        <span class="license-kv-label">账号所有人证件号</span>
+                        <span class="license-kv-value">{{ state.ownerIdNo }}</span>
+                    </div>
+                    <div class="license-btn-row">
+                        <el-button type="primary" @click="editSubjectVisible = true">主体信息修改</el-button>
+                        <el-button class="btn-outline-primary" @click="changeSubjectVisible = true">主体变更</el-button>
                         <el-button @click="recordsVisible = true">审核记录</el-button>
                     </div>
                 </div>
 
-                <div class="section-card" style="margin-top: 16px">
-                    <div class="section-head">
-                        <span class="section-title">免登声明</span>
-                        <el-button size="small" type="primary" plain @click="exemptionVisible = true">去选择</el-button>
+                <div class="license-section license-section-exempt">
+                    <div class="license-section-head">
+                        <span class="license-section-bar" />
+                        <span class="license-section-title">免登声明</span>
                     </div>
                     <p class="exemption-text">
-                        根据《电子商务法》及《网络交易监督管理办法》要求，您的账户需要公示营业执照信息或者勾选“属于不需要办理市场主体登记的情形”。
+                        根据《电子商务法》及《网络交易监督管理办法》要求，您的账户需要公示营业执照信息或者勾选"属于不需要办理市场主体登记的情形"。
                     </p>
+                    <div class="license-btn-row">
+                        <el-button class="btn-outline-primary" @click="exemptionVisible = true">去选择</el-button>
+                    </div>
                 </div>
             </template>
 
-            <!-- 团长经营许可证 -->
+            <!-- 团长经营许可证（该页签内容无原站截图，保留原有实现，见 PR「未能验证的项」） -->
             <template v-else-if="activeTab === 'permit'">
                 <div class="dtt-toolbar">
                     <div class="dtt-toolbar-left">
@@ -69,7 +71,7 @@
                 </el-table>
             </template>
 
-            <!-- 品牌资质 -->
+            <!-- 品牌资质（该页签内容无原站截图，保留原有实现，见 PR「未能验证的项」） -->
             <template v-else>
                 <div class="dtt-toolbar">
                     <div class="dtt-toolbar-left">
@@ -92,76 +94,78 @@
             </template>
         </div>
 
-        <!-- 开具开店证明 -->
-        <el-dialog v-model="certVisible" title="开店证明预览" width="480px">
-            <div class="cert-box">
-                <h4>大团团平台经营证明</h4>
-                <p>兹证明 <strong>{{ state.ownerName }}</strong>（证件号：{{ state.ownerIdNo }}）在大团团社群团购平台依法合规开展经营活动，当前主体审核状态：{{ state.auditStatus }}。</p>
-                <p style="text-align: right; color: #909399; margin-top: 16px">开具日期：2026-12-23</p>
+        <!-- 开具开店证明：原站为图片预览层（左上「1/1」、右上关闭），预览图内容在截图中不可辨识 -->
+        <Teleport to="body">
+            <div v-if="certViewerVisible" class="cert-viewer" @click.self="certViewerVisible = false">
+                <span class="cert-viewer-index">1/1</span>
+                <button type="button" class="cert-viewer-close" aria-label="关闭" @click="certViewerVisible = false">
+                    <el-icon :size="22"><Close /></el-icon>
+                </button>
             </div>
-            <template #footer>
-                <el-button @click="certVisible = false">关闭</el-button>
-                <el-button type="primary" @click="ElMessage.success('开店证明已生成并下载'); certVisible = false">下载证明</el-button>
-            </template>
+        </Teleport>
+
+        <!-- 主体信息修改：原站弹窗「如何修改个人实名」+ 小程序码 -->
+        <el-dialog v-model="editSubjectVisible" title="如何修改个人实名" width="500px" class="qr-dialog">
+            <div class="qr-dialog-body">
+                <img :src="qrModify" alt="小程序码" class="qr-dialog-img" />
+                <p class="qr-dialog-caption">微信扫码前往小程序「钱包」，修改个人「实名认证」</p>
+            </div>
         </el-dialog>
 
-        <!-- 主体信息修改 -->
-        <el-dialog v-model="editSubjectVisible" title="主体信息修改" width="440px">
-            <el-form :model="subjectForm" label-width="120px">
-                <el-form-item label="账号所有人姓名">
-                    <el-input v-model="subjectForm.ownerName" />
-                </el-form-item>
-                <el-form-item label="账号所有人证件号">
-                    <el-input v-model="subjectForm.ownerIdNo" />
-                </el-form-item>
-            </el-form>
-            <template #footer>
-                <el-button @click="editSubjectVisible = false">取消</el-button>
-                <el-button type="primary" @click="saveSubject">提交审核</el-button>
-            </template>
-        </el-dialog>
-
-        <!-- 主体变更 -->
-        <el-dialog v-model="changeSubjectVisible" title="主体变更" width="460px">
-            <el-form label-width="100px">
-                <el-form-item label="目标主体类型">
-                    <el-radio-group v-model="targetSubjectType">
-                        <el-radio label="个人实名主体">个人实名主体</el-radio>
-                        <el-radio label="个体工商户">个体工商户</el-radio>
-                        <el-radio label="企业主体">企业主体</el-radio>
-                    </el-radio-group>
-                </el-form-item>
-            </el-form>
-            <template #footer>
-                <el-button @click="changeSubjectVisible = false">取消</el-button>
-                <el-button type="primary" @click="submitSubjectChange">确认变更</el-button>
-            </template>
+        <!-- 主体变更：原站弹窗「如何更换个人实名」+ 小程序码 -->
+        <el-dialog v-model="changeSubjectVisible" title="如何更换个人实名" width="500px" class="qr-dialog">
+            <div class="qr-dialog-body">
+                <img :src="qrChange" alt="小程序码" class="qr-dialog-img" />
+                <p class="qr-dialog-caption">微信扫码前往小程序「钱包」，更换个人「实名认证」</p>
+            </div>
         </el-dialog>
 
         <!-- 审核记录 -->
-        <el-dialog v-model="recordsVisible" title="主体审核记录" width="560px">
-            <el-table :data="state.auditRecords" border>
-                <el-table-column prop="action" label="提交事项" />
-                <el-table-column prop="result" label="审核结果" width="110" align="center" />
-                <el-table-column prop="time" label="审核时间" width="170" align="center" />
+        <el-dialog v-model="recordsVisible" title="审核记录" width="960px" class="records-dialog">
+            <el-table :data="auditRecordRows" empty-text="暂无数据" class="records-table">
+                <el-table-column prop="type" label="审核类型" min-width="150" />
+                <el-table-column prop="result" label="审核结果" min-width="150" />
+                <el-table-column prop="submitTime" label="提交时间" min-width="170" />
+                <el-table-column prop="auditTime" label="审核时间" min-width="170" />
+                <el-table-column prop="opinion" label="审核意见" min-width="170" />
             </el-table>
-        </el-dialog>
-
-        <!-- 免登声明选择 -->
-        <el-dialog v-model="exemptionVisible" title="免登声明设置" width="500px">
-            <el-radio-group v-model="exemptionDraft" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
-                <el-radio label="已公示营业执照信息">已公示营业执照信息</el-radio>
-                <el-radio label="属于不需要办理市场主体登记的情形（个人销售自产农副产品/零星小额交易）">
-                    属于不需要办理市场主体登记的情形（个人销售自产农副产品/零星小额交易）
-                </el-radio>
-            </el-radio-group>
+            <div class="records-total">共有 {{ auditRecordRows.length }} 条</div>
             <template #footer>
-                <el-button @click="exemptionVisible = false">取消</el-button>
-                <el-button type="primary" @click="saveExemption">保存声明</el-button>
+                <el-button type="primary" @click="recordsVisible = false">确认</el-button>
+                <el-button @click="recordsVisible = false">取消</el-button>
             </template>
         </el-dialog>
 
-        <!-- 新增许可证 -->
+        <!-- 免登声明 -->
+        <el-dialog v-model="exemptionVisible" title="免登声明" width="1180px" class="exempt-dialog">
+            <div class="exempt-intro">
+                <p>根据《电子商务法》及《网络交易监督管理办法》要求，您的账户需要公示营业执照信息或者勾选"属于不需要办理市场主体登记的情形"。</p>
+                <p>如您实际经营情况满足以下任一类型则无需办理营业执照。请依照您的自身情况进行选择，提交后大团团将就您的选择对外展示，后续您可根据实际经营情况随时调整类型。</p>
+            </div>
+            <div class="exempt-group-title">不需要办理市场主体登记的情形（可多选）</div>
+            <el-checkbox-group v-model="exemptionDraft" class="exempt-options">
+                <el-checkbox label="self_farm">个人销售自产农副产品，依法不需要办理市场主体登记</el-checkbox>
+                <el-checkbox label="handmade">个人销售家庭手工业产品，依法不需要办理市场主体登记</el-checkbox>
+                <el-checkbox label="skill_service">个人利用自己的技能从事依法无须取得许可的便民劳务活动(如从事保洁、洗涤、缝纫、理发、搬家、配制钥匙、管道疏通、家电家具修理修配等)，依法不需要办理市场主体登记</el-checkbox>
+                <el-checkbox label="small_trade">个人从事零星小额交易活动（年交易额累计不超过10万元的，且经营不属于需取得行政许可资质的商品）</el-checkbox>
+            </el-checkbox-group>
+            <div class="exempt-note">
+                <p>请您根据实际情况进行勾选。</p>
+                <p>
+                    若您不符合任一类型，请您联系当地市场监督管理局咨询营业执照办理事项，并在办理后，走【余额页-主体变更】流程，变更为个体工商户/企业主体后经营。<a
+                        class="license-link"
+                        href="javascript:void(0)"
+                        >上传营业执照</a
+                    >
+                </p>
+            </div>
+            <template #footer>
+                <el-button type="primary" @click="submitExemption">确认提交</el-button>
+                <el-button @click="exemptionVisible = false">取消</el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 新增许可证（无原站截图，保留原有实现） -->
         <el-dialog v-model="addPermitVisible" title="新增团长经营许可证" width="440px">
             <el-form :model="permitForm" label-width="96px">
                 <el-form-item label="许可证名称"><el-input v-model="permitForm.name" placeholder="如：食品经营许可证" /></el-form-item>
@@ -174,7 +178,7 @@
             </template>
         </el-dialog>
 
-        <!-- 新增品牌资质 -->
+        <!-- 新增品牌资质（无原站截图，保留原有实现） -->
         <el-dialog v-model="addBrandVisible" title="新增品牌资质" width="440px">
             <el-form :model="brandForm" label-width="96px">
                 <el-form-item label="品牌名称"><el-input v-model="brandForm.brandName" placeholder="请输入品牌名" /></el-form-item>
@@ -195,30 +199,32 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { Close } from '@element-plus/icons-vue'
 import { dttRequest } from '@/api/dtt/request'
 import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
+import qrModify from '@/assets/dtt/license_realname_qr_modify.png'
+import qrChange from '@/assets/dtt/license_realname_qr_change.png'
 
-const STORAGE_KEY = 'identity_license_detail'
+const STORAGE_KEY = 'identity_license_detail_v2'
 
 const state = reactive(
     loadMockData(STORAGE_KEY, {
         auditStatus: '审核通过',
         ownerName: '尹*',
         ownerIdNo: '32**************38',
-        subjectType: '个人实名主体',
-        exemptionLabel: '待选择',
-        auditRecords: [
-            { action: '个人实名认证初审', result: '审核通过', time: '2026-12-20 14:22:00' }
-        ],
+        exemptionChoices: ['self_farm'] as string[],
         permits: [] as Array<{ name: string; licenseNo: string; expireDate: string; status: string }>,
         brands: [] as Array<{ brandName: string; authType: string; expireDate: string; status: string }>
     })
 )
 
+// 原站「审核记录」弹窗为 0 条（暂无数据 / 共有 0 条）
+const auditRecordRows = computed<Array<{ type: string; result: string; submitTime: string; auditTime: string; opinion: string }>>(() => [])
+
 const activeTab = ref<'subject' | 'permit' | 'brand'>('subject')
-const certVisible = ref(false)
+const certViewerVisible = ref(false)
 const editSubjectVisible = ref(false)
 const changeSubjectVisible = ref(false)
 const recordsVisible = ref(false)
@@ -226,13 +232,7 @@ const exemptionVisible = ref(false)
 const addPermitVisible = ref(false)
 const addBrandVisible = ref(false)
 
-const subjectForm = reactive({ ownerName: state.ownerName, ownerIdNo: state.ownerIdNo })
-const targetSubjectType = ref(state.subjectType)
-const exemptionDraft = ref(
-    state.exemptionLabel === '待选择'
-        ? '属于不需要办理市场主体登记的情形（个人销售自产农副产品/零星小额交易）'
-        : state.exemptionLabel
-)
+const exemptionDraft = ref<string[]>([...(state.exemptionChoices || [])])
 const permitForm = reactive({ name: '', licenseNo: '', expireDate: '2028-12-31' })
 const brandForm = reactive({ brandName: '', authType: '品牌授权书', expireDate: '2027-12-31' })
 
@@ -244,39 +244,10 @@ async function persist(msg: string) {
     ElMessage.success(msg)
 }
 
-function openEditSubject() {
-    subjectForm.ownerName = state.ownerName
-    subjectForm.ownerIdNo = state.ownerIdNo
-    editSubjectVisible.value = true
-}
-
-function saveSubject() {
-    state.ownerName = subjectForm.ownerName.trim() || state.ownerName
-    state.ownerIdNo = subjectForm.ownerIdNo.trim() || state.ownerIdNo
-    state.auditRecords.unshift({
-        action: '主体信息修改',
-        result: '审核通过',
-        time: new Date().toISOString().slice(0, 19).replace('T', ' ')
-    })
-    editSubjectVisible.value = false
-    persist('主体信息已更新')
-}
-
-function submitSubjectChange() {
-    state.subjectType = targetSubjectType.value
-    state.auditRecords.unshift({
-        action: `主体变更为${targetSubjectType.value}`,
-        result: '审核通过',
-        time: new Date().toISOString().slice(0, 19).replace('T', ' ')
-    })
-    changeSubjectVisible.value = false
-    persist('主体类型已变更')
-}
-
-function saveExemption() {
-    state.exemptionLabel = exemptionDraft.value
+function submitExemption() {
+    state.exemptionChoices = [...exemptionDraft.value]
     exemptionVisible.value = false
-    persist('免登声明已保存')
+    persist('免登声明已提交')
 }
 
 function submitPermit() {
@@ -314,50 +285,180 @@ function submitBrand() {
 </script>
 
 <style scoped lang="scss">
-.page-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
+.license-card {
+    min-height: calc(100vh - 120px);
 }
-.section-card {
-    border: 1px solid #ebeef5;
-    border-radius: 8px;
-    padding: 16px;
+.license-tabs {
+    :deep(.el-tabs__item) {
+        font-size: 16px;
+    }
 }
-.section-head {
+.audit-status-bar {
+    margin: 8px 0 28px;
+    padding: 12px 16px;
+    background: #f7f8fa;
+    font-size: 14px;
+    color: #303133;
+}
+.audit-status-value {
+    color: var(--el-color-primary);
+}
+.license-section {
+    padding: 0 16px;
+}
+.license-section-exempt {
+    margin-top: 44px;
+}
+.license-section-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 18px;
 }
-.section-title {
-    font-size: 15px;
+.license-section-bar {
+    width: 3px;
+    height: 16px;
+    background: #3b6cff;
+    border-radius: 1px;
+}
+.license-section-title {
+    font-size: 16px;
     font-weight: 600;
+    color: #1f2329;
 }
-.btn-row {
-    margin-top: 14px;
+.license-link {
+    color: #2f6bff;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.license-kv {
+    display: flex;
+    align-items: center;
+    margin: 0 0 16px 14px;
+    font-size: 14px;
+}
+.license-kv-label {
+    width: 120px;
+    color: #606266;
+}
+.license-kv-value {
+    color: #1f2329;
+}
+.license-btn-row {
     display: flex;
     gap: 10px;
+    margin: 20px 0 0 14px;
+    .el-button + .el-button {
+        margin-left: 0;
+    }
+}
+.btn-outline-primary {
+    border-color: var(--el-color-primary);
+    color: var(--el-color-primary);
+    background: #fff;
 }
 .exemption-text {
-    margin: 0;
-    font-size: 13px;
-    color: #606266;
+    margin: 0 0 0 14px;
+    font-size: 14px;
+    color: #303133;
     line-height: 1.7;
 }
 .muted-text {
     font-size: 13px;
     color: #909399;
 }
-.cert-box {
-    border: 1px dashed #dcdfe6;
-    border-radius: 8px;
-    padding: 20px;
+.qr-dialog-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0 36px;
+}
+.qr-dialog-img {
+    width: 216px;
+    height: auto;
+    display: block;
+}
+.qr-dialog-caption {
+    margin: 28px 0 0;
+    font-size: 14px;
+    color: #303133;
+}
+.records-total {
+    text-align: right;
+    color: #909399;
+    font-size: 13px;
+    margin-top: 14px;
+}
+.exempt-intro {
+    background: #f7f8fa;
+    padding: 14px 16px;
+    color: #606266;
+    font-size: 14px;
     line-height: 1.8;
-    h4 {
-        margin: 0 0 12px;
-        text-align: center;
-        font-size: 16px;
+    p {
+        margin: 0;
     }
+}
+.exempt-group-title {
+    margin: 28px 0 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2329;
+}
+.exempt-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    :deep(.el-checkbox) {
+        height: auto;
+        align-items: flex-start;
+        white-space: normal;
+        margin-right: 0;
+    }
+    :deep(.el-checkbox__label) {
+        white-space: normal;
+        line-height: 1.6;
+        font-size: 14px;
+        color: #303133;
+    }
+}
+.exempt-note {
+    margin-top: 22px;
+    background: #f7f8fa;
+    padding: 12px 16px;
+    color: #909399;
+    font-size: 13px;
+    line-height: 1.8;
+    p {
+        margin: 0;
+    }
+}
+</style>
+
+<style lang="scss">
+.cert-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(0, 0, 0, 0.8);
+}
+.cert-viewer-index {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    color: #fff;
+    font-size: 14px;
+}
+.cert-viewer-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    padding: 0;
 }
 </style>
