@@ -27,6 +27,21 @@ export async function buildApp(options?: { dbPath?: string; logger?: boolean }):
   const app = Fastify({ logger: options?.logger ?? true });
   await app.register(cors, { origin: true, credentials: true });
 
+  app.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body, done) => {
+    const raw = typeof body === 'string' ? body.trim() : '';
+    if (!raw) {
+      done(null, {});
+      return;
+    }
+    try {
+      done(null, JSON.parse(raw));
+    } catch (err) {
+      const parseErr = err as Error & { statusCode?: number };
+      parseErr.statusCode = 400;
+      done(parseErr, undefined);
+    }
+  });
+
   app.setErrorHandler((err, _request, reply) => {
     app.log.error(err);
     const status = err.statusCode && err.statusCode >= 400 ? err.statusCode : 500;
