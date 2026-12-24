@@ -11,6 +11,8 @@ import { registerGoodsRoutes } from './routes/goods.js';
 import { registerHealthRoutes } from './routes/health.js';
 import { registerMemberRoutes } from './routes/members.js';
 import { registerOrderRoutes } from './routes/orders.js';
+import { registerPcOpsRoutes } from './routes/pc-ops.js';
+import { registerSupplierRoutes } from './routes/supplier.js';
 import { fail } from './utils/response.js';
 
 export interface AppContext {
@@ -39,6 +41,8 @@ export async function buildApp(options?: { dbPath?: string; logger?: boolean }):
   registerOrderRoutes(app, db);
   registerMemberRoutes(app, db);
   registerFinanceRoutes(app, db);
+  registerPcOpsRoutes(app, db);
+  registerSupplierRoutes(app, db);
 
   return { app, db };
 }
