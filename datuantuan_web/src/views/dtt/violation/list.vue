@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="violation-page">
     <!-- 顶部 3 行筛选卡片（严格对齐 violation_list.png） -->
     <div class="ktt-card filter-card">
@@ -143,36 +143,14 @@
         </span>
       </div>
     </div>
-
-    <!-- 申诉弹窗 -->
-    <el-dialog v-model="appealDialogVisible" title="提交违规申诉" width="520px">
-      <el-form :model="appealForm" label-width="88px">
-        <el-form-item label="违规编号">{{ appealTarget?.violationNo }}</el-form-item>
-        <el-form-item label="违规商品">{{ appealTarget?.goodsName }}</el-form-item>
-        <el-form-item label="违规类型">{{ appealTarget?.violationType }}</el-form-item>
-        <el-form-item label="申诉说明" required>
-          <el-input
-            v-model="appealForm.reason"
-            type="textarea"
-            :rows="4"
-            placeholder="请填写整改说明或申诉理由"
-          />
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <el-button @click="appealDialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="submitAppeal">提交申诉</el-button>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
 import { QuestionFilled } from '@element-plus/icons-vue'
-import { getViolationList, setViolationList, type DttViolationItem } from '@/api/dtt/coreData'
+import { getViolationList, type DttViolationItem } from '@/api/dtt/coreData'
 
 const router = useRouter()
 const list = ref<DttViolationItem[]>(getViolationList())
@@ -248,27 +226,8 @@ function statusClass(status: string) {
   return 'is-muted'
 }
 
-const appealDialogVisible = ref(false)
-const appealTarget = ref<DttViolationItem | null>(null)
-const appealForm = reactive({ reason: '' })
-
 function openAppeal(row: DttViolationItem) {
-  appealTarget.value = row
-  appealForm.reason = row.appealReason || ''
-  appealDialogVisible.value = true
-}
-
-function submitAppeal() {
-  if (!appealForm.reason.trim()) {
-    ElMessage.warning('请填写申诉说明')
-    return
-  }
-  if (!appealTarget.value) return
-  appealTarget.value.appealReason = appealForm.reason.trim()
-  appealTarget.value.status = '处理中'
-  setViolationList(list.value)
-  appealDialogVisible.value = false
-  ElMessage.success('申诉已提交')
+  router.push({ path: '/violation/detail', query: { violation_appeal_id: row.violationNo } })
 }
 
 function editGoods(row: DttViolationItem) {
@@ -429,3 +388,4 @@ function editGoods(row: DttViolationItem) {
   gap: 6px;
 }
 </style>
+

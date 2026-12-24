@@ -77,5 +77,26 @@ export const supplierTrackBRoutes: RouteRecordRaw[] = [
             title: '供货商打单平台',
             platform: 'supplier'
         }
+    }    ,
+    {
+        path: '/supplier/print/supplier/expressTemplate',
+        name: 'supplier_print_express_template',
+        component: () => import('@/views/supplier/print/PendingOrderPrint.vue'),
+        meta: {
+            title: '快递模板设置',
+            platform: 'supplier',
+            printTab: 'expressTemplate'
+        }
+    },
+    {
+        path: '/supplier/print/supplier/accountSetting',
+        name: 'supplier_print_account_setting',
+        component: () => import('@/views/supplier/print/PendingOrderPrint.vue'),
+        meta: {
+            title: '电子面单账号设置',
+            platform: 'supplier',
+            printTab: 'accountSetting'
+        }
     }
 ]
+

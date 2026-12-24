@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="print-platform">
     <!-- 顶部绿色导航条（供货商打单平台独立页，无左侧深色栏） -->
     <header class="print-header">
@@ -39,7 +39,7 @@
     <div class="print-body">
       <!-- 顶部 4 条黄色提示条（含外链「去设置」跳转 wb.pinduoduo.com） -->
       <div class="print-warn-card">
-        <div class="print-warn-row">
+        <div v-if="activeTab !== 'accountSetting'" class="print-warn-row">
           <el-icon class="warn-dot"><WarningFilled /></el-icon>
           <span>您还未绑定电子面单账号，请绑定电子面单账号</span>
           <a
@@ -54,7 +54,7 @@
         <div class="print-warn-row">
           <el-icon class="warn-dot"><WarningFilled /></el-icon>
           <span>您还未设置快递模板，打印快递单功能暂时不可用</span>
-          <a class="print-green-link" href="javascript:void(0)" @click="templateTipVisible = true">去设置</a>
+          <a class="print-green-link" href="javascript:void(0)" @click="switchTab('expressTemplate')">去设置</a>
         </div>
         <div class="print-warn-row">
           <el-icon class="warn-dot"><WarningFilled /></el-icon>
@@ -68,6 +68,8 @@
         </div>
       </div>
 
+      <!-- 订单打印主视图 -->
+      <template v-if="activeTab === 'pendingOrder'">
       <!-- 3 列筛选卡片 -->
       <div class="print-card">
         <div class="print-filter-grid">
@@ -236,10 +238,32 @@
           <el-table-column label="操作" width="85" />
         </el-table>
       </div>
+      </template>
+
+      <!-- 快递模板设置视图（严格对齐 04_supplier_快递模板设置.png） -->
+      <div v-else-if="activeTab === 'expressTemplate'" class="print-card subview-card">
+        <div class="tpl-top-bar">
+          <el-button disabled plain>新增快递公司</el-button>
+        </div>
+        <div class="tpl-empty-box">
+          <div class="tpl-empty-icon">+</div>
+          <div class="tpl-empty-title">暂未添加任何快递公司~</div>
+          <div class="tpl-empty-sub">点击左上角“新增快递公司”按钮新增</div>
+        </div>
+      </div>
+
+      <!-- 电子面单账号设置视图（严格对齐 04_supplier_电子面单账号设置.png） -->
+      <div v-else-if="activeTab === 'accountSetting'" class="print-card subview-card account-card">
+        <div class="account-title">电子面单账号</div>
+        <div class="account-desc">您尚未绑定电子面单账号</div>
+        <div class="account-actions">
+          <el-button type="success" color="#00b84d" @click="openExternalWb">前去绑定</el-button>
+        </div>
+      </div>
     </div>
 
     <!-- 底部固定操作条 -->
-    <footer class="print-footer">
+    <footer v-if="activeTab === 'pendingOrder'" class="print-footer">
       <div class="footer-left">已选择{{ selectedCount }}单</div>
       <div class="footer-right">
         <span class="tpl-label">选择打印模板</span>
@@ -249,16 +273,6 @@
         <el-button type="success" color="#00b84d" @click="handlePrint">打印快递单</el-button>
       </div>
     </footer>
-
-    <el-dialog v-model="templateTipVisible" title="快递模板设置" width="460px">
-      <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #333">
-        请先前往拼多多电子面单系统完成电子面单账号绑定，再配置对应的快递模板。
-      </p>
-      <template #footer>
-        <el-button @click="templateTipVisible = false">关闭</el-button>
-        <el-button type="success" color="#00b84d" @click="openExternalWb">前往电子面单账号设置</el-button>
-      </template>
-    </el-dialog>
 
     <el-dialog v-model="componentTipVisible" title="拼多多打印组件提示" width="460px">
       <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #333">
@@ -272,7 +286,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { UserFilled, WarningFilled, QuestionFilled } from '@element-plus/icons-vue'
 import {
@@ -285,6 +300,26 @@ import {
   EXTERNAL_WB_LOGISTICS_URL
 } from '@/mock/supplierTrackB/apiFixtures'
 
+const route = useRoute()
+const router = useRouter()
+type PrintTab = 'pendingOrder' | 'expressTemplate' | 'accountSetting'
+const activeTab = computed<PrintTab>(() => {
+  const t = route.meta?.printTab
+  if (t === 'expressTemplate' || t === 'accountSetting') return t
+  if (route.path.endsWith('/expressTemplate')) return 'expressTemplate'
+  if (route.path.endsWith('/accountSetting')) return 'accountSetting'
+  return 'pendingOrder'
+})
+const switchTab = (tab: PrintTab) => {
+  const map: Record<PrintTab, string> = {
+    pendingOrder: '/supplier/print/supplier/pendingOrder',
+    expressTemplate: '/supplier/print/supplier/expressTemplate',
+    accountSetting: '/supplier/print/supplier/accountSetting'
+  }
+  if (route.path !== map[tab]) {
+    router.push(map[tab])
+  }
+}
 const userNickname = ref('鲜果邻里严选')
 const loading = ref(false)
 const rows = ref<any[]>([])
@@ -296,7 +331,6 @@ const sortBy = ref('')
 const sortDir = ref<'asc' | 'desc'>('desc')
 const mergePrint = ref(false)
 const onlyMergeable = ref(false)
-const templateTipVisible = ref(false)
 const componentTipVisible = ref(false)
 
 const createDefaultFilters = () => ({
@@ -623,4 +657,68 @@ onMounted(loadData)
     }
   }
 }
+
+.subview-card {
+  min-height: 460px;
+}
+
+.tpl-top-bar {
+  margin-bottom: 16px;
+}
+
+.tpl-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 0 110px;
+}
+
+.tpl-empty-icon {
+  width: 54px;
+  height: 62px;
+  border: 2px solid #dbeafe;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bfdbfe;
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+.tpl-empty-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.tpl-empty-sub {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.account-card {
+  padding: 24px 28px;
+}
+
+.account-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2329;
+  margin-bottom: 12px;
+}
+
+.account-desc {
+  font-size: 13px;
+  color: #595959;
+  margin-bottom: 16px;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+}
 </style>
+
