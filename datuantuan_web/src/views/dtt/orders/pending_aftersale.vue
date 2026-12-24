@@ -232,6 +232,7 @@ function goRefundSetting() {
 }
 
 async function loadAftersales() {
+    try {
     const res = await fetchAftersales()
     rows.value = (res.data || []).map(item => ({
         id: item.id,
@@ -249,6 +250,10 @@ async function loadAftersales() {
         supplyOwner: item.supplyOwner,
         orderNo: item.orderNo
     }))
+    } catch (err: any) {
+        rows.value = []
+        ElMessage.error(err?.message || '加载售后列表失败')
+    }
 }
 
 async function openAftersaleDetail(row: AftersaleRow) {

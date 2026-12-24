@@ -378,6 +378,7 @@ import {
   fetchSupplierCategories,
   fetchSupplierGoodsDetail,
   updateSupplierGoodsApi,
+  uploadImageFile,
 } from '@/api/dtt/realApi'
 import { fenToYuanText } from '@/api/dtt/money'
 
@@ -475,15 +476,20 @@ watch(
 
 const newAddr = reactive({ name: '', mobile: '', address: '' })
 
-function onImageSelect(e: Event) {
+async function onImageSelect(e: Event) {
   const input = e.target as HTMLInputElement
   const files = Array.from(input.files || [])
-  for (const f of files) {
-    if (form.images.length >= 9) break
-    form.images.push(URL.createObjectURL(f))
-  }
-  if (form.images.length > 0) delete errors.images
   input.value = ''
+  try {
+    for (const f of files) {
+      if (form.images.length >= 9) break
+      const url = await uploadImageFile(f)
+      form.images.push(url)
+    }
+    if (form.images.length > 0) delete errors.images
+  } catch (err: any) {
+    ElMessage.error(err?.message || '图片上传失败')
+  }
 }
 
 function onVideoSelect(e: Event) {

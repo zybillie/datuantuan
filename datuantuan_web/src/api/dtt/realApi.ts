@@ -31,8 +31,27 @@ function pickList(result: any): any[] {
   return []
 }
 
+export function parseGoodsImages(row: Record<string, any>): string[] {
+  const cover = String(row.cover_url || row.coverUrl || '').trim()
+  let images: string[] = []
+  const raw = row.images_json ?? row.imagesJson ?? row.images
+  if (Array.isArray(raw)) {
+    images = raw.map((item) => String(item || '').trim()).filter(Boolean)
+  } else if (typeof raw === 'string' && raw.trim()) {
+    try {
+      const parsed = JSON.parse(raw)
+      if (Array.isArray(parsed)) images = parsed.map((item) => String(item || '').trim()).filter(Boolean)
+    } catch {
+      images = [raw.trim()]
+    }
+  }
+  if (cover && !images.includes(cover)) images = [cover, ...images]
+  return images
+}
+
 export function mapGoodsRow(row: Record<string, any>): DttGoodsItem {
   const statusNum = Number(row.status)
+  const images = parseGoodsImages(row)
   return {
     id: String(row.id),
     goodsId: String(row.id),
@@ -45,7 +64,8 @@ export function mapGoodsRow(row: Record<string, any>): DttGoodsItem {
     stock: Number(row.stock || 0),
     status: statusNum === 1 ? '销售中' : '已下架',
     inMall: statusNum === 1,
-    image: String(row.cover_url || ''),
+    image: String(row.cover_url || images[0] || ''),
+    images,
     updatedAt: String(row.updated_at || row.created_at || ''),
     goodsCode: String(row.id),
   }
@@ -87,6 +107,15 @@ const ORDER_STATUS_TEXT: Record<number, OrderRecord['orderStatus']> = {
   40: '已完成',
   50: '已取消',
   60: '已取消',
+}
+
+const AFTERSALE_ORDER_STATUS_TEXT: Record<number, string> = {
+  10: '待支付',
+  20: '已支付，待发货',
+  30: '已发货',
+  40: '已完成',
+  50: '已取消',
+  60: '已退款',
 }
 
 export function mapOrderRow(row: Record<string, any>, items: Record<string, any>[] = []): OrderRecord {
@@ -149,7 +178,7 @@ export function mapAftersaleRow(row: Record<string, any>): AftersaleRecord {
     aftersaleType: Number(row.type) === 2 ? '退货退款' : '仅退款',
     applyTime: String(row.created_at || ''),
     applyReason: String(row.reason || ''),
-    orderStatus: String(row.order_status ?? ''),
+    orderStatus: AFTERSALE_ORDER_STATUS_TEXT[Number(row.order_status)] || String(row.order_status ?? ''),
     returnLogistics: '--',
     remark: '',
     activityTitle: '',
@@ -207,7 +236,11 @@ export async function createGoodsApi(payload: {
   platformCategoryPath?: string
   libraryCategoryId?: number | null
   status?: number
+  coverUrl?: string
+  images?: string[]
 }) {
+  const images = (payload.images || []).map((item) => String(item || '').trim()).filter(Boolean)
+  const coverUrl = String(payload.coverUrl || images[0] || '').trim()
   const created = await apiRequest<Record<string, any>>({
     url: '/api/goods',
     method: 'POST',
@@ -221,6 +254,10 @@ export async function createGoodsApi(payload: {
       platformCategoryPath: payload.platformCategoryPath || '',
       libraryCategoryId: payload.libraryCategoryId ?? undefined,
       status: payload.status ?? 1,
+      coverUrl,
+      cover_url: coverUrl,
+      images,
+      images_json: images,
     },
   })
   return mapGoodsRow(created)
@@ -237,8 +274,18 @@ export async function updateGoodsApi(
     platformCategoryPath?: string
     libraryCategoryId?: number | null
     status?: number
+    coverUrl?: string
+    images?: string[]
   },
 ) {
+  const images = payload.images !== undefined
+    ? payload.images.map((item) => String(item || '').trim()).filter(Boolean)
+    : undefined
+  const coverUrl = payload.coverUrl !== undefined
+    ? String(payload.coverUrl || '').trim()
+    : images
+      ? String(images[0] || '').trim()
+      : undefined
   const updated = await apiRequest<Record<string, any>>({
     url: `/api/goods/${id}`,
     method: 'PUT',
@@ -251,6 +298,10 @@ export async function updateGoodsApi(
       platformCategoryPath: payload.platformCategoryPath,
       libraryCategoryId: payload.libraryCategoryId ?? undefined,
       status: payload.status,
+      coverUrl,
+      cover_url: coverUrl,
+      images,
+      images_json: images,
     },
   })
   return mapGoodsRow(updated)
@@ -503,11 +554,90 @@ export async function fetchFinanceWithdraws(params: Record<string, unknown> = {}
   })
 }
 
-export async function applyFinanceWithdraw(amountYuan: number, accountName?: string) {
+export async function applyFinanceWithdraw(amountYuan: number, accountName?: string, channel = 'wechat_change') {
+  const amountFen = yuanToFen(amountYuan)
+  if (!Number.isFinite(amountFen) || amountFen <= 0) {
+    throw new Error('提现金额必须大于 0')
+  }
   return apiRequest<Record<string, any>>({
     url: '/api/finance/withdraw',
     method: 'POST',
-    data: { amountFen: yuanToFen(amountYuan), accountName, channel: 'wechat_change' },
+    data: { amountFen, accountName, channel },
+  })
+}
+
+export function pickUploadedImageUrl(payload: unknown): string {
+  const visit = (value: unknown, depth = 0): string => {
+    if (!value || depth > 4) return ''
+    if (typeof value === 'string') return value.trim()
+    if (typeof value !== 'object') return ''
+    const rec = value as Record<string, any>
+    const direct = rec.url || rec.imageUrl || rec.image_url || rec.coverUrl || rec.cover_url
+    if (typeof direct === 'string' && direct.trim()) return direct.trim()
+    return visit(rec.result, depth + 1) || visit(rec.data, depth + 1)
+  }
+  return visit(payload)
+}
+
+export async function uploadImageFile(file: File): Promise<string> {
+  const form = new FormData()
+  form.append('file', file)
+  const result = await apiRequest<Record<string, any>>({
+    url: '/api/upload/image',
+    method: 'POST',
+    data: form,
+  })
+  const url = pickUploadedImageUrl(result)
+  if (!url) throw new Error('上传成功但未返回图片地址')
+  return url
+}
+
+export interface PickupPointPayload {
+  name: string
+  location?: string
+  address: string
+  contactName?: string
+  contactPhone?: string
+  leaderName?: string
+  category?: string
+  imageUrl?: string
+  status?: number | string
+}
+
+export async function fetchPickupPointsPage(params: Record<string, unknown> = {}) {
+  const result = await apiRequest<PageResult<Record<string, any>>>({
+    url: '/api/pickup-points',
+    method: 'GET',
+    params: { page: 1, pageSize: 100, ...params },
+  })
+  return {
+    page: Number(result.page || 1),
+    pageSize: Number(result.pageSize || 100),
+    total: Number(result.total || 0),
+    list: pickList(result),
+  }
+}
+
+export async function createPickupPointApi(payload: PickupPointPayload) {
+  return apiRequest<Record<string, any>>({
+    url: '/api/pickup-points',
+    method: 'POST',
+    data: payload,
+  })
+}
+
+export async function updatePickupPointApi(id: string | number, payload: Partial<PickupPointPayload>) {
+  return apiRequest<Record<string, any>>({
+    url: `/api/pickup-points/${id}`,
+    method: 'PUT',
+    data: payload,
+  })
+}
+
+export async function deletePickupPointApi(id: string | number) {
+  return apiRequest<{ id: number; deleted: boolean; status: number }>({
+    url: `/api/pickup-points/${id}`,
+    method: 'DELETE',
   })
 }
 

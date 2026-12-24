@@ -28,7 +28,15 @@ let returnAddressesState: SupplierReturnAddress[] = clone(INITIAL_RETURN_ADDRESS
 let transferModeState: number = CHAT_TRANSFER_PREF_FIXTURE.result.transfer_mode
 
 export async function fetchSupplierUserInfo() {
-    return clone(SUPPLIER_USER_FIXTURE)
+    const { fetchFinanceSummary } = await import('@/api/dtt/realApi')
+    const summary = await fetchFinanceSummary()
+    const fen = Number(summary.availableBalanceFen || 0)
+    return {
+        ...clone(SUPPLIER_USER_FIXTURE),
+        available_balance: fen,
+        withdrawable_amt: fen,
+        limited_balance: 0,
+    }
 }
 
 export async function queryPurchaseOrderList(_params?: Record<string, any>) {
@@ -147,15 +155,82 @@ export async function queryPrintOrderList(_params?: Record<string, any>) {
 }
 
 export async function fetchFundsOverview(_params?: Record<string, any>) {
-    return clone(FUNDS_OVERVIEW_FIXTURE)
+    const { fetchFinanceLedgers, fetchFinanceSummary } = await import('@/api/dtt/realApi')
+    const { fenToYuan } = await import('@/api/dtt/money')
+    const [summary, ledgers] = await Promise.all([
+        fetchFinanceSummary(),
+        fetchFinanceLedgers({ page: 1, pageSize: 100 }),
+    ])
+    const list = ledgers.list || []
+    const incomes = list.filter((row: any) => Number(row.amount_fen) > 0)
+    const outcomes = list.filter((row: any) => Number(row.amount_fen) < 0)
+    return {
+        success: true,
+        error_code: 0,
+        result: {
+            total_income_amount: fenToYuan(summary.totalIncomeFen ?? incomes.reduce((s: number, r: any) => s + Number(r.amount_fen || 0), 0)),
+            total_income_num: incomes.length,
+            total_outcome_amount: fenToYuan(Math.abs(outcomes.reduce((s: number, r: any) => s + Number(r.amount_fen || 0), 0))),
+            total_outcome_num: outcomes.length,
+        },
+    }
 }
 
 export async function queryFundsFlow(_params?: Record<string, any>) {
-    return clone(FUNDS_FLOW_FIXTURE)
+    const { fetchFinanceLedgers } = await import('@/api/dtt/realApi')
+    const { fenToYuanText } = await import('@/api/dtt/money')
+    const ledgers = await fetchFinanceLedgers({ page: 1, pageSize: _params?.pageSize || 100 })
+    const typeMap: Record<string, string> = {
+        order_income: '交易收入',
+        tech_service_fee: '技术服务费',
+        refund_deduct: '退款',
+        withdraw: '其他',
+    }
+    const fund_flow_list = (ledgers.list || []).map((row: any) => ({
+        entryTime: String(row.created_at || ''),
+        settleSn: String(row.biz_id || ''),
+        financeType: typeMap[String(row.biz_type)] || '其他',
+        leaderName: '',
+        amount: `${Number(row.amount_fen) >= 0 ? '+' : '-'}${fenToYuanText(Math.abs(Number(row.amount_fen || 0)))}`,
+        remark: String(row.remark || ''),
+    }))
+    return {
+        success: true,
+        error_code: 0,
+        result: {
+            fund_flow_list,
+            total: Number(ledgers.total || fund_flow_list.length),
+        },
+    }
 }
 
 export async function queryWithdrawList(_params?: Record<string, any>) {
-    return clone(FUNDS_WITHDRAW_LIST_FIXTURE)
+    const { fetchFinanceWithdraws } = await import('@/api/dtt/realApi')
+    const { fenToYuanText } = await import('@/api/dtt/money')
+    const withdraws = await fetchFinanceWithdraws({ page: 1, pageSize: _params?.pageSize || 100 })
+    const wx_withdraw_vos = (withdraws.list || []).map((row: any) => ({
+        withdrawTime: String(row.created_at || ''),
+        withdrawAmount: fenToYuanText(row.amount_fen),
+        withdrawStatus: Number(row.status) === 2 ? '已到账' : Number(row.status) === 3 ? '已驳回' : '处理中',
+    }))
+    return {
+        success: true,
+        error_code: 0,
+        result: {
+            total: Number(withdraws.total || wx_withdraw_vos.length),
+            wx_withdraw_vos,
+        },
+    }
+}
+
+export async function submitFinanceWithdraw(amountYuan: number, accountName?: string) {
+    const { applyFinanceWithdraw, fetchFinanceSummary, fetchFinanceWithdraws } = await import('@/api/dtt/realApi')
+    const result = await applyFinanceWithdraw(amountYuan, accountName)
+    const [summary, withdraws] = await Promise.all([
+        fetchFinanceSummary(),
+        fetchFinanceWithdraws({ page: 1, pageSize: 100 }),
+    ])
+    return { result, summary, withdraws }
 }
 
 export async function queryDataCenterOverview(_params?: Record<string, any>) {

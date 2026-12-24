@@ -119,6 +119,7 @@ export interface PickupSiteRecord {
     category: string
     status: '启用' | '已作废'
     createTime: string
+    imageUrl?: string
 }
 
 export interface DistributionRouteRecord {
@@ -644,13 +645,8 @@ export async function fetchAftersales() {
     if (USE_MOCK) {
         return { code: 0, msg: 'ok', data: loadMockData<AftersaleRecord[]>('orders_aftersales', DEFAULT_AFTERSALES) }
     }
-    try {
-        const page = await fetchAfterSalesPage({ page: 1, pageSize: 100 })
-        saveMockData('orders_aftersales', page.list)
-        return { code: 0, msg: 'ok', data: page.list }
-    } catch {
-        return { code: 0, msg: 'ok', data: loadMockData<AftersaleRecord[]>('orders_aftersales', DEFAULT_AFTERSALES) }
-    }
+    const page = await fetchAfterSalesPage({ page: 1, pageSize: 100 })
+    return { code: 0, msg: 'ok', data: page.list }
 }
 
 export async function applyAftersaleRemote(orderId: string, amountYuan: number, reason: string, type: 1 | 2 = 1) {
@@ -704,11 +700,33 @@ export async function saveVerifyLogs(list: VerificationLog[]) {
     saveMockData('orders_verify_logs', list)
 }
 
+function mapPickupSiteRow(row: Record<string, any>): PickupSiteRecord {
+    const statusNum = Number(row.status)
+    const invalid = statusNum === 0 || row.statusText === '作废自提点' || row.status === '已作废'
+    return {
+        id: String(row.id),
+        name: String(row.name || ''),
+        region: String(row.location || row.region || ''),
+        address: String(row.address || ''),
+        salesAmount: Number(row.salesAmount ?? ((Number(row.sales_fen ?? row.salesFen) || 0) / 100)),
+        orderCount: Number(row.orderCount ?? row.order_count ?? 0),
+        contactName: String(row.contactName || row.contact_name || ''),
+        contactPhone: String(row.contactPhone || row.contact_phone || ''),
+        ownerName: String(row.leaderName || row.leader_name || row.ownerName || ''),
+        category: String(row.category || '未分类'),
+        status: invalid ? '已作废' : '启用',
+        createTime: String(row.created_at || row.createTime || ''),
+        imageUrl: String(row.imageUrl || row.image_url || ''),
+    }
+}
+
 export async function fetchPickupSites() {
-    return dttRequest<PickupSiteRecord[]>(
-        { url: '/ktt_gateway/activity/site/page/user/get', method: 'POST' },
-        () => loadMockData<PickupSiteRecord[]>('pickup_sites', DEFAULT_SITES)
-    )
+    if (USE_MOCK) {
+        return { code: 0, msg: 'ok', data: loadMockData<PickupSiteRecord[]>('pickup_sites', DEFAULT_SITES) }
+    }
+    const { fetchPickupPointsPage } = await import('./realApi')
+    const page = await fetchPickupPointsPage({ page: 1, pageSize: 100 })
+    return { code: 0, msg: 'ok', data: page.list.map(mapPickupSiteRow) }
 }
 
 export async function savePickupSites(list: PickupSiteRecord[]) {

@@ -142,7 +142,11 @@
                     <el-button type="primary" size="small" @click="ElMessage.info('请先选择自提点团长')">去设置</el-button>
                 </el-form-item>
                 <el-form-item label="自提点图片">
-                    <div class="upload-box" @click="ElMessage.info('支持本地上传自提点图片')">+</div>
+                    <label class="upload-box">
+                        <img v-if="form.imageUrl" :src="form.imageUrl" alt="自提点图片" class="upload-preview-img" />
+                        <span v-else>+</span>
+                        <input type="file" accept=".jpg,.jpeg,.png,.webp" hidden @change="onSiteImageSelect" />
+                    </label>
                 </el-form-item>
             </el-form>
             <template #footer>
@@ -179,8 +183,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import {
+    createPickupPointApi,
+    deletePickupPointApi,
+    fetchPickupPointsPage,
+    updatePickupPointApi,
+    uploadImageFile
+} from '@/api/dtt/realApi'
+import { fenToYuan } from '@/api/dtt/money'
 
 interface SiteItem {
     id: string
@@ -194,6 +206,7 @@ interface SiteItem {
     leader: string
     category: string
     status: '可用自提点' | '作废自提点'
+    imageUrl: string
 }
 
 const categories = ref(['全部', '未分类'])
@@ -204,47 +217,7 @@ const filters = reactive({
     dateRange: ['2026-11-22', '2026-12-21'] as string[]
 })
 
-const sites = ref<SiteItem[]>([
-    {
-        id: 'site_1',
-        name: '星光耀广场西门邻里提货点',
-        location: '江苏省/南通市/崇川区',
-        address: '江苏省/南通市/崇川区/崇川路88号星光耀广场西门便利店',
-        sales: 0,
-        orderCount: 0,
-        contact: '林芳',
-        phone: '13773604418',
-        leader: '',
-        category: '未分类',
-        status: '可用自提点'
-    },
-    {
-        id: 'site_2',
-        name: '印象城南门生鲜驿站',
-        location: '江苏省/南通市/崇川区',
-        address: '江苏省/南通市/崇川区/工农南路155号印象城南门底商12号',
-        sales: 0,
-        orderCount: 0,
-        contact: '周志强',
-        phone: '13962915532',
-        leader: '',
-        category: '未分类',
-        status: '可用自提点'
-    },
-    {
-        id: 'site_3',
-        name: '中南世纪城东门便民自提点',
-        location: '江苏省/南通市/崇川区',
-        address: '江苏省/南通市/崇川区/桃园路中南世纪城东门菜鸟驿站旁105号',
-        sales: 0,
-        orderCount: 0,
-        contact: '陈晓梅',
-        phone: '13814628890',
-        leader: '',
-        category: '未分类',
-        status: '可用自提点'
-    }
-])
+const sites = ref<SiteItem[]>([])
 
 const selectedIds = ref<string[]>([])
 const page = ref(1)
@@ -257,7 +230,8 @@ const form = reactive({
     address: '',
     contact: '',
     phone: '',
-    category: '未分类'
+    category: '未分类',
+    imageUrl: ''
 })
 
 const activeCount = computed(() => sites.value.filter(s => s.status === '可用自提点').length)
@@ -306,14 +280,57 @@ function removeCategory(name: string) {
     categoryDraft.value = categoryDraft.value.filter(c => c !== name)
 }
 
-function saveCategories() {
+function mapSiteRow(row: Record<string, any>): SiteItem {
+    const invalid = Number(row.status) === 0 || row.statusText === '作废自提点'
+    return {
+        id: String(row.id),
+        name: String(row.name || ''),
+        location: String(row.location || row.region || ''),
+        address: (() => {
+            const location = String(row.location || row.region || '')
+            const address = String(row.address || '')
+            if (location && address && !address.includes(location)) return `${location}/${address}`
+            return address
+        })(),
+        sales: fenToYuan(row.sales_fen ?? row.salesFen ?? 0),
+        orderCount: Number(row.orderCount ?? row.order_count ?? 0),
+        contact: String(row.contactName || row.contact_name || ''),
+        phone: String(row.contactPhone || row.contact_phone || ''),
+        leader: String(row.leaderName || row.leader_name || ''),
+        category: String(row.category || '未分类'),
+        status: invalid ? '作废自提点' : '可用自提点',
+        imageUrl: String(row.imageUrl || row.image_url || '')
+    }
+}
+
+async function loadSites() {
+    try {
+        const page = await fetchPickupPointsPage({ page: 1, pageSize: 100 })
+        sites.value = (page.list || []).map(mapSiteRow)
+        const cats = new Set(sites.value.map(s => s.category).filter(Boolean))
+        cats.add('未分类')
+        categories.value = ['全部', ...Array.from(cats)]
+    } catch (err: any) {
+        sites.value = []
+        ElMessage.error(err?.message || '加载自提点失败')
+    }
+}
+
+async function saveCategories() {
     categories.value = ['全部', ...categoryDraft.value]
     if (!categories.value.includes(filters.category)) filters.category = '全部'
-    sites.value.forEach(s => {
-        if (!categoryDraft.value.includes(s.category)) s.category = '未分类'
-    })
-    categoryDialogVisible.value = false
-    ElMessage.success('分类已保存')
+    try {
+        for (const site of sites.value) {
+            if (!categoryDraft.value.includes(site.category)) {
+                await updatePickupPointApi(site.id, { category: '未分类' })
+            }
+        }
+        await loadSites()
+        categoryDialogVisible.value = false
+        ElMessage.success('分类已保存')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '保存分类失败')
+    }
 }
 
 function onSelectionChange(rows: SiteItem[]) {
@@ -341,6 +358,7 @@ function openSiteDialog(row?: SiteItem) {
         form.contact = row.contact
         form.phone = row.phone
         form.category = row.category
+        form.imageUrl = row.imageUrl || ''
     } else {
         editingId.value = ''
         form.name = ''
@@ -349,48 +367,65 @@ function openSiteDialog(row?: SiteItem) {
         form.contact = ''
         form.phone = ''
         form.category = '未分类'
+        form.imageUrl = ''
     }
     dialogVisible.value = true
 }
 
-function saveSite() {
+async function onSiteImageSelect(e: Event) {
+    const input = e.target as HTMLInputElement
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file) return
+    try {
+        form.imageUrl = await uploadImageFile(file)
+    } catch (err: any) {
+        ElMessage.error(err?.message || '自提点图片上传失败')
+    }
+}
+
+async function saveSite() {
     if (!form.name.trim() || !form.location.trim() || !form.address.trim()) {
         ElMessage.warning('请填写必填项：提货点名称、位置、详细地址')
         return
     }
-    if (editingId.value) {
-        const target = sites.value.find(s => s.id === editingId.value)
-        if (target) {
-            target.name = form.name.trim()
-            target.location = form.location.trim()
-            target.address = form.address.trim()
-            target.contact = form.contact.trim()
-            target.phone = form.phone.trim()
-            target.category = form.category
-        }
-        ElMessage.success('提货点已修改')
-    } else {
-        sites.value.unshift({
-            id: 'site_' + Date.now(),
-            name: form.name.trim(),
-            location: form.location.trim(),
-            address: form.address.trim(),
-            sales: 0,
-            orderCount: 0,
-            contact: form.contact.trim(),
-            phone: form.phone.trim(),
-            leader: '',
-            category: form.category || '未分类',
-            status: '可用自提点'
-        })
-        ElMessage.success('提货点已添加')
+    const payload = {
+        name: form.name.trim(),
+        location: form.location.trim(),
+        address: form.address.trim(),
+        contactName: form.contact.trim(),
+        contactPhone: form.phone.trim(),
+        category: form.category || '未分类',
+        imageUrl: form.imageUrl || ''
     }
-    dialogVisible.value = false
+    try {
+        if (editingId.value) {
+            await updatePickupPointApi(editingId.value, payload)
+            ElMessage.success('提货点已修改')
+        } else {
+            await createPickupPointApi(payload)
+            ElMessage.success('提货点已添加')
+        }
+        dialogVisible.value = false
+        await loadSites()
+    } catch (err: any) {
+        ElMessage.error(err?.message || '保存提货点失败')
+    }
 }
 
-function toggleInvalid(row: SiteItem) {
-    row.status = row.status === '可用自提点' ? '作废自提点' : '可用自提点'
-    ElMessage.success(row.status === '作废自提点' ? '已作废该提货点' : '已恢复该提货点')
+async function toggleInvalid(row: SiteItem) {
+    try {
+        if (row.status === '可用自提点') {
+            await deletePickupPointApi(row.id)
+            ElMessage.success('已作废该提货点')
+        } else {
+            await updatePickupPointApi(row.id, { status: 1 })
+            ElMessage.success('已恢复该提货点')
+        }
+        await loadSites()
+    } catch (err: any) {
+        ElMessage.error(err?.message || '更新自提点状态失败')
+    }
 }
 
 function handleSetLeader(row: SiteItem) {
@@ -399,32 +434,56 @@ function handleSetLeader(row: SiteItem) {
         confirmButtonText: '确定',
         cancelButtonText: '取消'
     })
-        .then(({ value }) => {
-            row.leader = value.trim()
-            ElMessage.success('已更新负责团长')
+        .then(async ({ value }) => {
+            try {
+                await updatePickupPointApi(row.id, { leaderName: value.trim() })
+                ElMessage.success('已更新负责团长')
+                await loadSites()
+            } catch (err: any) {
+                ElMessage.error(err?.message || '更新负责团长失败')
+            }
         })
         .catch(() => {})
 }
 
-function handleBatchCategory() {
+async function handleBatchCategory() {
     if (!selectedIds.value.length) {
         ElMessage.warning('请先选择自提点')
         return
     }
-    ElMessage.success('已更新 ' + selectedIds.value.length + ' 个自提点分类')
+    const target = filters.category !== '全部' ? filters.category : '未分类'
+    try {
+        for (const id of selectedIds.value) {
+            await updatePickupPointApi(id, { category: target })
+        }
+        selectedIds.value = []
+        await loadSites()
+        ElMessage.success('已更新所选自提点分类')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '批量修改分类失败')
+    }
 }
 
-function handleBatchInvalid() {
+async function handleBatchInvalid() {
     if (!selectedIds.value.length) {
         ElMessage.warning('请先选择要删除的自提点')
         return
     }
-    sites.value.forEach(s => {
-        if (selectedIds.value.includes(s.id)) s.status = '作废自提点'
-    })
-    selectedIds.value = []
-    ElMessage.success('已批量作废所选自提点')
+    try {
+        for (const id of selectedIds.value) {
+            await deletePickupPointApi(id)
+        }
+        selectedIds.value = []
+        await loadSites()
+        ElMessage.success('已批量作废所选自提点')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '批量作废失败')
+    }
 }
+
+onMounted(() => {
+    loadSites()
+})
 </script>
 
 <style scoped lang="scss">
@@ -545,6 +604,12 @@ function handleBatchInvalid() {
     font-size: 22px;
     color: #909399;
     cursor: pointer;
+    overflow: hidden;
+}
+.upload-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 .dialog-footer-center {
     display: flex;

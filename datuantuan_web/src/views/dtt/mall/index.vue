@@ -115,7 +115,19 @@
         </el-form-item>
         <el-form-item label="商品图片" required>
           <div>
-            <div class="upload-tile" @click="ElMessage.info('演示模式默认使用商品主图')">+添加图片</div>
+            <div class="upload-preview-row">
+              <div v-for="(img, idx) in goodsForm.images" :key="img + '-' + idx" class="upload-tile upload-preview">
+                <img :src="img" alt="商品图" />
+                <button type="button" class="upload-preview-del" @click.stop="removeGoodsImage(idx)">×</button>
+                <label class="upload-preview-replace">
+                  <input type="file" accept=".jpg,.jpeg,.png,.webp" hidden @change="(e) => onGoodsImageSelect(e, idx)" />
+                </label>
+              </div>
+              <label v-if="goodsForm.images.length < 9" class="upload-tile">
+                <input type="file" accept=".jpg,.jpeg,.png,.webp" multiple hidden @change="onGoodsImageSelect" />
+                +添加图片
+              </label>
+            </div>
             <div class="field-hint" style="margin-top: 6px">建议尺寸：750X750像素，开团默认显示第一张图片，最多可添加9张，拖拽可调整顺序</div>
           </div>
         </el-form-item>
@@ -514,15 +526,18 @@ import {
   getGoodsList,
   getGoodsThumb,
   getShopInfo,
+  loadGoodsDetail,
   loadGoodsList,
   loadShopInfo,
   MINI_QR_SVG,
+  saveGoodsRemote,
   setGoodsList,
   setShopInfo,
   SHOP_AVATAR_SVG,
   type DttGoodsItem,
   type DttShopInfo
 } from '@/api/dtt/coreData'
+import { uploadImageFile } from '@/api/dtt/realApi'
 
 const setDttHeaderTitle = inject<((t: string | null) => void) | undefined>('setDttHeaderTitle', undefined)
 
@@ -702,21 +717,31 @@ const goodsForm = reactive({
   originalPrice: '',
   stock: '',
   goodsCode: '',
-  shippingTemplate: '全国包邮'
+  shippingTemplate: '全国包邮',
+  images: [] as string[]
 })
 
-function openAddMallGoods(row?: DttGoodsItem) {
+async function openAddMallGoods(row?: DttGoodsItem) {
   if (row) {
     editingGoodsId.value = row.id
-    goodsForm.title = row.title
-    goodsForm.description = row.description
-    goodsForm.category = row.category
-    goodsForm.tagText = (row.tags || []).join(' ')
-    goodsForm.price = String(row.price)
-    goodsForm.originalPrice = String(row.originalPrice)
-    goodsForm.stock = String(row.stock)
-    goodsForm.goodsCode = row.goodsCode || ''
-    goodsForm.shippingTemplate = row.shippingTemplate || '全国包邮'
+    let detail = row
+    try {
+      const remote = await loadGoodsDetail(row.id)
+      if (remote) detail = remote
+    } catch {
+      detail = row
+    }
+    goodsForm.title = detail.title
+    goodsForm.description = detail.description
+    goodsForm.category = detail.category
+    goodsForm.goodsCategoryPath = detail.category && detail.category !== '未分类' ? detail.category : ''
+    goodsForm.tagText = (detail.tags || []).join(' ')
+    goodsForm.price = String(detail.price)
+    goodsForm.originalPrice = String(detail.originalPrice)
+    goodsForm.stock = String(detail.stock)
+    goodsForm.goodsCode = detail.goodsCode || ''
+    goodsForm.shippingTemplate = detail.shippingTemplate || '全国包邮'
+    goodsForm.images = [...(detail.images || (detail.image ? [detail.image] : []))]
     setDttHeaderTitle?.('编辑商品')
   } else {
     editingGoodsId.value = null
@@ -729,9 +754,35 @@ function openAddMallGoods(row?: DttGoodsItem) {
     goodsForm.stock = ''
     goodsForm.goodsCode = ''
     goodsForm.shippingTemplate = '全国包邮'
+    goodsForm.images = []
     setDttHeaderTitle?.('添加商品')
   }
   viewMode.value = 'addGoods'
+}
+
+function removeGoodsImage(idx: number) {
+  goodsForm.images.splice(idx, 1)
+}
+
+async function onGoodsImageSelect(e: Event, replaceIndex?: number) {
+  const input = e.target as HTMLInputElement
+  const files = Array.from(input.files || [])
+  input.value = ''
+  if (!files.length) return
+  try {
+    if (typeof replaceIndex === 'number') {
+      const url = await uploadImageFile(files[0])
+      goodsForm.images.splice(replaceIndex, 1, url)
+      return
+    }
+    for (const file of files) {
+      if (goodsForm.images.length >= 9) break
+      const url = await uploadImageFile(file)
+      goodsForm.images.push(url)
+    }
+  } catch (err: any) {
+    ElMessage.error(err?.message || '图片上传失败')
+  }
 }
 
 function onSelectGoodsCategory(sel: GoodsCategorySelection) {
@@ -740,48 +791,37 @@ function onSelectGoodsCategory(sel: GoodsCategorySelection) {
   ElMessage.success(`已选择商品品类：${sel.pathLabel}`)
 }
 
-function saveMallGoods() {
+async function saveMallGoods() {
   if (!goodsForm.title.trim()) {
     ElMessage.warning('请输入商品名称')
+    return
+  }
+  if (!goodsForm.images.length) {
+    ElMessage.warning('请上传商品图片')
     return
   }
   const priceNum = Number(goodsForm.price) || 0
   const originNum = Number(goodsForm.originalPrice) || priceNum
   const stockNum = Number(goodsForm.stock) || 99
-  if (editingGoodsId.value) {
-    const target = allGoods.value.find(g => g.id === editingGoodsId.value)
-    if (target) {
-      target.title = goodsForm.title.trim()
-      target.description = goodsForm.description.trim()
-      target.category = goodsForm.category || '时令鲜果'
-      target.price = priceNum
-      target.originalPrice = originNum
-      target.stock = stockNum
-      target.goodsCode = goodsForm.goodsCode.trim()
-      target.shippingTemplate = goodsForm.shippingTemplate.trim()
-    }
-  } else {
-    const newId = String(1045387000000 + Math.floor(Math.random() * 900000))
-    allGoods.value.unshift({
-      id: 'g_' + Date.now(),
-      goodsId: newId,
+  try {
+    await saveGoodsRemote({
       title: goodsForm.title.trim(),
       description: goodsForm.description.trim(),
+      category: goodsForm.goodsCategoryPath || goodsForm.category || '时令鲜果',
       price: priceNum,
       originalPrice: originNum,
-      spec: '',
-      category: goodsForm.category || '时令鲜果',
       stock: stockNum,
       status: '销售中',
-      inMall: true,
-      goodsCode: goodsForm.goodsCode.trim(),
-      shippingTemplate: goodsForm.shippingTemplate.trim(),
-      updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
-    })
+      platformCategoryId: goodsForm.goodsCategoryId,
+      image: goodsForm.images[0],
+      images: [...goodsForm.images]
+    }, editingGoodsId.value)
+    allGoods.value = await loadGoodsList()
+    backToList()
+    ElMessage.success(editingGoodsId.value ? '商品已更新' : '商品已添加')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '保存商品失败')
   }
-  persistGoods()
-  backToList()
-  ElMessage.success(editingGoodsId.value ? '商品已更新' : '商品已添加')
 }
 
 // 从商品库导入弹窗
@@ -1372,6 +1412,12 @@ function saveSeckill() {
   line-height: 1.5;
 }
 
+.upload-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .upload-tile {
   width: 96px;
   height: 96px;
@@ -1387,6 +1433,40 @@ function saveSeckill() {
     border-color: var(--el-color-primary);
     color: var(--el-color-primary);
   }
+}
+
+.upload-preview {
+  position: relative;
+  overflow: hidden;
+  border-style: solid;
+  padding: 0;
+}
+
+.upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload-preview-del {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  line-height: 18px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.upload-preview-replace {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
 }
 
 .upload-tile-video {

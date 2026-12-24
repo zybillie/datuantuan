@@ -219,7 +219,8 @@ import {
   fetchFundsOverview,
   fetchSupplierUserInfo,
   queryFundsFlow,
-  queryWithdrawList
+  queryWithdrawList,
+  submitFinanceWithdraw
 } from '@/api/supplierTrackB'
 import { EXTERNAL_CASHIER_BILLS_URL } from '@/mock/supplierTrackB/apiFixtures'
 
@@ -277,16 +278,28 @@ const loadData = async () => {
       queryFundsFlow({ ...filters, pageSize: pageSize.value }),
       queryWithdrawList({ pageSize: pageSize.value })
     ])
-    userBalance.available = uRes.available_balance
-    userBalance.withdrawable = uRes.withdrawable_amt
-    userBalance.limited = uRes.limited_balance
+    userBalance.available = Number(uRes.available_balance || 0)
+    userBalance.withdrawable = Number(uRes.withdrawable_amt || 0)
+    userBalance.limited = Number(uRes.limited_balance || 0)
     Object.assign(overview, ovRes.result)
     flowRows.value = flowRes.result.fund_flow_list || []
     flowTotal.value = flowRes.result.total || 0
     withdrawRows.value = wRes.result.wx_withdraw_vos || []
     withdrawTotal.value = wRes.result.total || 0
+  } catch (err: any) {
+    ElMessage.error(err?.message || '加载资金数据失败')
   } finally {
     loading.value = false
+  }
+}
+
+const submitWithdraw = async (amountYuan: number) => {
+  try {
+    await submitFinanceWithdraw(amountYuan)
+    await loadData()
+    ElMessage.success('提现申请已提交')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '提现失败')
   }
 }
 

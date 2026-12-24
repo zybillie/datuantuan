@@ -13,7 +13,9 @@ import { registerHealthRoutes } from './routes/health.js';
 import { registerMemberRoutes } from './routes/members.js';
 import { registerOrderRoutes } from './routes/orders.js';
 import { registerPcOpsRoutes } from './routes/pc-ops.js';
+import { registerPickupPointRoutes } from './routes/pickup-points.js';
 import { registerSupplierRoutes } from './routes/supplier.js';
+import { registerUploadRoutes } from './routes/upload.js';
 import { fail } from './utils/response.js';
 
 export interface AppContext {
@@ -25,7 +27,7 @@ export async function buildApp(options?: { dbPath?: string; logger?: boolean }):
   const db = await DatabaseClient.open(options?.dbPath || config.dbPath);
   seedDatabase(db, config.categoriesJsonPath);
 
-  const app = Fastify({ logger: options?.logger ?? true });
+  const app = Fastify({ logger: options?.logger ?? true, bodyLimit: 10 * 1024 * 1024 });
   await app.register(cors, { origin: true, credentials: true });
 
   app.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body, done) => {
@@ -60,6 +62,8 @@ export async function buildApp(options?: { dbPath?: string; logger?: boolean }):
   registerFollowRoutes(app, db);
   registerPcOpsRoutes(app, db);
   registerSupplierRoutes(app, db);
+  registerUploadRoutes(app);
+  registerPickupPointRoutes(app, db);
 
   return { app, db };
 }

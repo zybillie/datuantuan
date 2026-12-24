@@ -538,8 +538,98 @@ async function run() {
     });
     assert.equal(delImgGoods.statusCode, 200);
 
+    // Upload image + pickup-points CRUD
+    const png = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+      'base64',
+    );
+    const boundary = '----dttSmokeBoundary7f3a';
+    const multipartBody = Buffer.concat([
+      Buffer.from(
+        `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="smoke.png"\r\nContent-Type: image/png\r\n\r\n`,
+      ),
+      png,
+      Buffer.from(`\r\n--${boundary}--\r\n`),
+    ]);
+    const unauthUpload = await app.inject({
+      method: 'POST',
+      url: '/api/upload/image',
+      headers: { 'content-type': `multipart/form-data; boundary=${boundary}` },
+      payload: multipartBody,
+    });
+    assert.equal(unauthUpload.statusCode, 401);
+    const uploadRes = await app.inject({
+      method: 'POST',
+      url: '/api/upload/image',
+      headers: { ...authHeaders, 'content-type': `multipart/form-data; boundary=${boundary}` },
+      payload: multipartBody,
+    });
+    assert.equal(uploadRes.statusCode, 201);
+    const uploadedUrl = String(uploadRes.json().result.url || '');
+    assert.ok(uploadedUrl.startsWith('/api/uploads/'));
+    const uploadedFile = await app.inject({ method: 'GET', url: uploadedUrl });
+    assert.equal(uploadedFile.statusCode, 200);
+
+    const pickupListRes = await app.inject({
+      method: 'GET',
+      url: '/api/pickup-points?page=1&pageSize=20',
+      headers: authHeaders,
+    });
+    assert.equal(pickupListRes.statusCode, 200);
+    assert.ok(Number(pickupListRes.json().result.total) >= 1);
+
+    const createdPickup = await app.inject({
+      method: 'POST',
+      url: '/api/pickup-points',
+      headers: authHeaders,
+      payload: {
+        name: '烟测自提点',
+        location: '江苏省/南通市/崇川区',
+        address: '烟测路 1 号',
+        contactName: '测试联系人',
+        contactPhone: '13800000000',
+        category: '未分类',
+        imageUrl: uploadedUrl,
+      },
+    });
+    assert.equal(createdPickup.statusCode, 201);
+    const pickupId = createdPickup.json().result.id as number;
+    assert.equal(createdPickup.json().result.imageUrl, uploadedUrl);
+
+    const updatedPickup = await app.inject({
+      method: 'PUT',
+      url: `/api/pickup-points/${pickupId}`,
+      headers: authHeaders,
+      payload: { name: '烟测自提点-改', leaderName: '陈团长', status: 1 },
+    });
+    assert.equal(updatedPickup.statusCode, 200);
+    assert.equal(updatedPickup.json().result.name, '烟测自提点-改');
+    assert.equal(updatedPickup.json().result.leaderName, '陈团长');
+
+    const deletedPickup = await app.inject({
+      method: 'DELETE',
+      url: `/api/pickup-points/${pickupId}`,
+      headers: authHeaders,
+    });
+    assert.equal(deletedPickup.statusCode, 200);
+    const pickupAfterDelete = await app.inject({
+      method: 'GET',
+      url: `/api/pickup-points/${pickupId}`,
+      headers: authHeaders,
+    });
+    assert.equal(pickupAfterDelete.statusCode, 200);
+    assert.equal(Number(pickupAfterDelete.json().result.status), 0);
+
+    const restoredPickup = await app.inject({
+      method: 'PUT',
+      url: `/api/pickup-points/${pickupId}`,
+      headers: authHeaders,
+      payload: { status: 1 },
+    });
+    assert.equal(Number(restoredPickup.json().result.status), 1);
+
     console.log(
-      'ALL SMOKE TESTS PASSED (health, categories, goods-library custom categories, auth/multi-account, follows/home-feed, goods, activities, orders, members, finance/withdraw, batch-ship, after-sales+refund, stats/overview, supplier goods & settlements)',
+      'ALL SMOKE TESTS PASSED (health, categories, goods-library custom categories, auth/multi-account, follows/home-feed, goods, activities, orders, members, finance/withdraw, batch-ship, after-sales+refund, stats/overview, supplier goods & settlements, upload/image, pickup-points)',
     );
   } finally {
     await app.close();
