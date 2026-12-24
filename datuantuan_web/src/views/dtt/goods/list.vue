@@ -19,7 +19,10 @@
         </el-form-item>
         <el-form-item label="商品品类" required>
           <div>
-            <el-button @click="ElMessage.info('已选择商品品类：生鲜/日用百货')">添加商品品类</el-button>
+            <div class="inline-row">
+              <el-tag v-if="goodsForm.goodsCategoryPath" type="info" style="margin-right: 8px">{{ goodsForm.goodsCategoryPath }}</el-tag>
+              <el-button @click="categoryPickerVisible = true">{{ goodsForm.goodsCategoryPath ? '修改商品品类' : '添加商品品类' }}</el-button>
+            </div>
             <div class="field-hint" style="margin-top: 6px">请根据添加商品正确选择商品品类，更符合商品规则，降低违规风险</div>
           </div>
         </el-form-item>
@@ -128,7 +131,8 @@
             <el-input-number v-model="minPrice" :min="0" :precision="2" :controls="false" placeholder="最低价" style="width: 96px" />
             <span class="sep">~</span>
             <el-input-number v-model="maxPrice" :min="0" :precision="2" :controls="false" placeholder="最高价" style="width: 96px" />
-          </template>
+          
+</template>
         </div>
         <div class="filter-item">
           <span class="filter-label">搜索：</span>
@@ -296,9 +300,12 @@
       </template>
     </el-dialog>
   </div>
+  <GoodsCategoryPickerModal v-model="categoryPickerVisible" @select="onSelectGoodsCategory" />
 </template>
 
 <script setup lang="ts">
+import GoodsCategoryPickerModal from '@/components/dtt/GoodsCategoryPickerModal.vue'
+import type { GoodsCategorySelection } from '@/data/goodsCategories'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -476,8 +483,11 @@ function deleteGoods(ids: string[]) {
 
 // 添加/修改商品二级页
 const editingId = ref<string | null>(null)
+const categoryPickerVisible = ref(false)
 const goodsForm = reactive({
   title: '',
+  goodsCategoryId: null as number | null,
+  goodsCategoryPath: '',
   description: '',
   category: '未分类',
   tagText: '',
@@ -487,6 +497,12 @@ const goodsForm = reactive({
   costPrice: '',
   goodsCode: ''
 })
+
+function onSelectGoodsCategory(sel: GoodsCategorySelection) {
+  goodsForm.goodsCategoryId = sel.id
+  goodsForm.goodsCategoryPath = sel.pathLabel
+  ElMessage.success(`已选择商品品类：${sel.pathLabel}`)
+}
 
 function openGoodsEditor(row?: DttGoodsItem) {
   if (row) {
