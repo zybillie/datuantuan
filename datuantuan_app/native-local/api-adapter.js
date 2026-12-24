@@ -257,9 +257,50 @@ function createApiAdapter(deps) {
 
   // ---- 数据模型映射：真实后端行 -> 快团团小程序页面结构 ----
 
+  function resolveImageUrl(url) {
+    if (!url || typeof url !== 'string') return '';
+    var u = url.trim();
+    if (!u) return '';
+    if (/^(https?:)?\/\//i.test(u) || u.indexOf('data:') === 0) return u;
+    var base = getApiBase();
+    return u.charAt(0) === '/' ? (base + u) : (base + '/' + u);
+  }
+
+  function findFallbackGoodsCover(g) {
+    var mockPage = mockData && mockData['/api/ktt_group/goods_library/material/query_page'];
+    var mList = (mockPage && mockPage.result && Array.isArray(mockPage.result.list)) ? mockPage.result.list : [];
+    if (!mList.length) return '';
+    var title = String((g && (g.title || g.goods_name)) || '');
+    var kwMap = [
+      { kw: '草莓', match: '草莓' },
+      { kw: '橙', match: '橙' },
+      { kw: '米', match: '米' },
+      { kw: '蛋', match: '蛋' },
+      { kw: '纸', match: '纸' }
+    ];
+    for (var i = 0; i < kwMap.length; i++) {
+      if (title.indexOf(kwMap[i].kw) >= 0) {
+        for (var j = 0; j < mList.length; j++) {
+          var item = mList[j];
+          var cover = item && (item.goods_cover || (Array.isArray(item.image_urls) && item.image_urls[0]) || '');
+          if (cover && String(item.goods_name || '').indexOf(kwMap[i].match) >= 0) return cover;
+        }
+      }
+    }
+    var idx = Math.abs(Number((g && (g.id || g.goods_id)) || 0)) % mList.length;
+    var pick = mList[idx] || mList[0];
+    return (pick && (pick.goods_cover || (Array.isArray(pick.image_urls) && pick.image_urls[0]))) || '';
+  }
+
   function mapGoodsRow(g) {
-    var imgs = safeParseJsonArray(g.images_json);
-    if (g.cover_url && imgs.indexOf(g.cover_url) < 0) imgs.unshift(g.cover_url);
+    var imgs = safeParseJsonArray(g.images_json).map(resolveImageUrl).filter(Boolean);
+    var cover = resolveImageUrl(g.cover_url);
+    if (cover && imgs.indexOf(cover) < 0) imgs.unshift(cover);
+    if (!imgs.length) {
+      var fb = findFallbackGoodsCover(g);
+      if (fb) imgs.push(fb);
+    }
+    cover = imgs[0] || '';
     var priceFen = Number(g.price_fen || 0);
     var origPriceFen = Number(g.original_price_fen || priceFen);
     var stock = Number(g.stock || 0);
@@ -287,7 +328,10 @@ function createApiAdapter(deps) {
       } : undefined,
       goods_property_list: [],
       image_urls: imgs,
-      thumb_url: imgs[0] || '',
+      pic_url_list: imgs,
+      goods_cover: cover,
+      goodsCover: cover,
+      thumb_url: cover,
       labels: [],
       sku_list: [
         {
@@ -740,9 +784,11 @@ function createApiAdapter(deps) {
   function mapFeedRow(a) {
     var goods = Array.isArray(a.goods) ? a.goods : [];
     var imgs = [];
-    if (a.cover_url) imgs.push({ type: 0, pic_url: a.cover_url });
+    var actCover = resolveImageUrl(a.cover_url);
+    if (actCover) imgs.push({ type: 0, pic_url: actCover });
     for (var i = 0; i < goods.length; i++) {
-      if (goods[i] && goods[i].cover_url) imgs.push({ type: 0, pic_url: goods[i].cover_url });
+      var gc = goods[i] ? (resolveImageUrl(goods[i].cover_url) || findFallbackGoodsCover(goods[i])) : '';
+      if (gc) imgs.push({ type: 0, pic_url: gc });
     }
     var minP = Number(a.min_price_fen || 0);
     var maxP = Number(a.max_price_fen || minP);
