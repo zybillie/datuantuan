@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireCaptain } from '../middleware/auth.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 function parseJsonArray<T = unknown>(raw: unknown): T[] {
@@ -109,7 +109,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
   // ===== 1. 违规记录 & 申诉 =====
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/violations',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request) => {
       const captainId = request.authUser!.userId;
       const { page, pageSize, offset } = parsePageParams(request.query);
@@ -144,7 +144,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
 
   app.post<{ Params: { id: string }; Body: Record<string, unknown> }>(
     '/api/violations/:id/appeal',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const id = Number(request.params.id);
@@ -183,7 +183,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
   );
 
   // ===== 2. 店铺资料 & 资质证照 =====
-  app.get('/api/shop/profile', { preHandler: requireAuth }, async (request) => {
+  app.get('/api/shop/profile', { preHandler: requireCaptain }, async (request) => {
     const captainId = request.authUser!.userId;
     let row = db.get<Record<string, unknown>>(
       'SELECT * FROM shop_profiles WHERE captain_id = ?',
@@ -209,7 +209,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
 
   app.put<{ Body: Record<string, unknown> }>(
     '/api/shop/profile',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const b = request.body || {};
@@ -324,7 +324,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
   // ===== 3. 配送路线 CRUD（按团长隔离） =====
   app.get<{ Querystring: { status?: string; keyword?: string } }>(
     '/api/distribution-routes',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request) => {
       const captainId = request.authUser!.userId;
       const where: string[] = ['captain_id = ?'];
@@ -351,7 +351,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
 
   app.post<{ Body: Record<string, unknown> }>(
     '/api/distribution-routes',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const b = request.body || {};
@@ -400,7 +400,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
 
   app.put<{ Params: { id: string }; Body: Record<string, unknown> }>(
     '/api/distribution-routes/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const id = Number(request.params.id);
@@ -480,7 +480,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
 
   app.delete<{ Params: { id: string } }>(
     '/api/distribution-routes/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const id = Number(request.params.id);
@@ -498,7 +498,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
   // ===== 4. 核销记录查询（及核销动作） =====
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/verifications',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request) => {
       const captainId = request.authUser!.userId;
       // Ensure every real order for this captain has a corresponding verification record
@@ -593,7 +593,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
 
   app.post<{ Params: { id: string } }>(
     '/api/verifications/:id/verify',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const id = Number(request.params.id);
@@ -635,7 +635,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
   // ===== 5. 批量退款任务记录与执行 =====
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/orders/batch-refund-tasks',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request) => {
       const captainId = request.authUser!.userId;
       const { page, pageSize, offset } = parsePageParams(request.query);
@@ -662,7 +662,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
       orderIds?: number[];
       reason?: string;
     };
-  }>('/api/orders/batch-refund-tasks', { preHandler: requireAuth }, async (request, reply) => {
+  }>('/api/orders/batch-refund-tasks', { preHandler: requireCaptain }, async (request, reply) => {
     const captainId = request.authUser!.userId;
     const b = request.body || {};
     const defaultReason = String(b.reason || '团长批量退款').trim() || '团长批量退款';
@@ -689,6 +689,70 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
       return reply.code(400).send(fail(40054, 'items 或 orderIds 不能为空'));
     }
 
+    // Strict pre-validation: reject invalid, non-existent, or unauthorized orders before creating any task
+    const invalidOrderIds: number[] = [];
+    const missingOrderIds: number[] = [];
+    const unauthorizedOrderIds: number[] = [];
+    const preloadedOrders = new Map<number, Record<string, unknown>>();
+
+    for (const item of normalizedItems) {
+      if (!Number.isInteger(item.orderId) || item.orderId <= 0) {
+        invalidOrderIds.push(item.orderId);
+        continue;
+      }
+      if (preloadedOrders.has(item.orderId)) continue;
+      const order = db.get<Record<string, unknown>>(
+        `SELECT o.*, ga.captain_id AS activity_captain_id
+         FROM orders o
+         LEFT JOIN activities ga ON ga.id = o.activity_id
+         WHERE o.id = ?`,
+        [item.orderId],
+      );
+      if (!order) {
+        missingOrderIds.push(item.orderId);
+        continue;
+      }
+      const orderCaptainId = Number(order.captain_id || 0);
+      const activityCaptainId =
+        order.activity_captain_id !== null && order.activity_captain_id !== undefined
+          ? Number(order.activity_captain_id)
+          : null;
+      if (
+        orderCaptainId !== captainId ||
+        (activityCaptainId !== null && activityCaptainId !== captainId)
+      ) {
+        unauthorizedOrderIds.push(item.orderId);
+        continue;
+      }
+      preloadedOrders.set(item.orderId, order);
+    }
+
+    if (invalidOrderIds.length > 0) {
+      return reply.code(400).send(fail(40055, `订单 ID 无效：${invalidOrderIds.join(', ')}`));
+    }
+    if (missingOrderIds.length > 0) {
+      return reply.code(400).send(fail(40055, `存在不存在的订单：${missingOrderIds.join(', ')}`));
+    }
+    if (unauthorizedOrderIds.length > 0) {
+      return reply
+        .code(400)
+        .send(fail(40056, `存在非本团长团购活动的越权订单：${unauthorizedOrderIds.join(', ')}`));
+    }
+
+    let refundableCount = 0;
+    for (const item of normalizedItems) {
+      const order = preloadedOrders.get(item.orderId)!;
+      const orderStatus = Number(order.status);
+      const remainingFen = Number(order.paid_amount_fen) - Number(order.refund_amount_fen);
+      const refundFen = item.amountFen !== undefined ? item.amountFen : remainingFen;
+      if (orderStatus !== 10 && orderStatus !== 50 && refundFen > 0 && refundFen <= remainingFen) {
+        refundableCount += 1;
+      }
+    }
+    if (refundableCount === 0) {
+      return reply.code(400).send(fail(40057, '所选订单均无有效可退金额或状态不可退款'));
+    }
+
     const user = db.get<{ nickname: string }>('SELECT nickname FROM users WHERE id = ?', [captainId]);
     const operatorName = user?.nickname || '团长';
 
@@ -706,8 +770,8 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
     const createdTask = db.transaction(() => {
       for (const item of normalizedItems) {
         const order = db.get<Record<string, unknown>>(
-          'SELECT * FROM orders WHERE id = ?',
-          [item.orderId],
+          'SELECT * FROM orders WHERE id = ? AND captain_id = ?',
+          [item.orderId, captainId],
         );
         if (!order) {
           failedCount += 1;
@@ -716,7 +780,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
             orderSn: '',
             amountFen: 0,
             ok: false,
-            message: '订单不存在',
+            message: '订单不存在或无权操作',
           });
           continue;
         }

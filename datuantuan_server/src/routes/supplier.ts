@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireSupplier } from '../middleware/auth.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 function formatSupplierGoods(row: Record<string, unknown> | undefined) {
@@ -20,7 +20,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 1. 供应商商品列表
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/goods',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
@@ -55,7 +55,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 2. 供应商商品详情
   app.get<{ Params: { id: string } }>(
     '/api/supplier/goods/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request, reply) => {
       const id = Number(request.params.id);
       const row = db.get<Record<string, unknown>>('SELECT * FROM supplier_goods WHERE id = ?', [id]);
@@ -77,7 +77,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       stock?: number;
       properties?: unknown[];
     };
-  }>('/api/supplier/goods', { preHandler: requireAuth }, async (request, reply) => {
+  }>('/api/supplier/goods', { preHandler: requireSupplier }, async (request, reply) => {
     const b = request.body || {};
     const title = String(b.title || '').trim();
     const categoryId = Number(b.categoryId || 0);
@@ -135,7 +135,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       properties?: unknown[];
       auditStatus?: number;
     };
-  }>('/api/supplier/goods/:id', { preHandler: requireAuth }, async (request, reply) => {
+  }>('/api/supplier/goods/:id', { preHandler: requireSupplier }, async (request, reply) => {
     const id = Number(request.params.id);
     const existing = db.get<Record<string, unknown>>('SELECT * FROM supplier_goods WHERE id = ?', [
       id,
@@ -197,7 +197,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 5. 供应商结算单列表
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/settlements',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
@@ -256,7 +256,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       orderCount?: number;
       amountFen?: number;
     };
-  }>('/api/supplier/settlements', { preHandler: requireAuth }, async (request, reply) => {
+  }>('/api/supplier/settlements', { preHandler: requireSupplier }, async (request, reply) => {
     const b = request.body || {};
     const periodStart = String(b.periodStart || '').trim();
     const periodEnd = String(b.periodEnd || '').trim();
@@ -296,7 +296,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 7. 确认供应商结算单已结算
   app.put<{ Params: { id: string } }>(
     '/api/supplier/settlements/:id/settle',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request, reply) => {
       const id = Number(request.params.id);
       const existing = db.get<Record<string, unknown>>(
@@ -317,7 +317,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   );
 
   // 7. 供应商退货地址 CRUD（按当前供应商隔离 + 默认地址）
-  app.get('/api/supplier/return-addresses', { preHandler: requireAuth }, async (request) => {
+  app.get('/api/supplier/return-addresses', { preHandler: requireSupplier }, async (request) => {
     const supplierId = request.authUser!.userId;
     const rows = db.all<Record<string, unknown>>(
       'SELECT * FROM supplier_return_addresses WHERE supplier_id = ? ORDER BY is_default DESC, id DESC',
@@ -342,7 +342,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
 
   app.post<{ Body: Record<string, unknown> }>(
     '/api/supplier/return-addresses',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request, reply) => {
       const supplierId = request.authUser!.userId;
       const b = request.body || {};
@@ -415,7 +415,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
 
   app.put<{ Params: { id: string }; Body: Record<string, unknown> }>(
     '/api/supplier/return-addresses/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request, reply) => {
       const supplierId = request.authUser!.userId;
       const id = Number(request.params.id);
@@ -505,7 +505,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
 
   app.delete<{ Params: { id: string } }>(
     '/api/supplier/return-addresses/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request, reply) => {
       const supplierId = request.authUser!.userId;
       const id = Number(request.params.id);
@@ -540,7 +540,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   );
 
   // 8. 供应商售后规则配置持久化
-  app.get('/api/supplier/aftersale-settings', { preHandler: requireAuth }, async (request) => {
+  app.get('/api/supplier/aftersale-settings', { preHandler: requireSupplier }, async (request) => {
     const supplierId = request.authUser!.userId;
     let row = db.get<Record<string, unknown>>(
       'SELECT * FROM supplier_aftersale_settings WHERE supplier_id = ?',
@@ -574,7 +574,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
 
   app.put<{ Body: Record<string, unknown> }>(
     '/api/supplier/aftersale-settings',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request, reply) => {
       const supplierId = request.authUser!.userId;
       const b = request.body || {};
@@ -695,7 +695,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 9. 供应商采购单列表（基于真实订单与商品明细聚合）
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/purchase-orders',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
