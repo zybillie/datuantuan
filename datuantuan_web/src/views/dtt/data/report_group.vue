@@ -297,11 +297,17 @@ function exportReport() {
 }
 
 .report-table {
+  width: 100%;
   font-size: 12px;
   :deep(th.el-table__cell) {
     background: #fafafa;
     color: #595959;
     font-weight: 500;
+    padding: 8px 0;
+  }
+  :deep(.cell) {
+    padding: 0 6px;
+    white-space: nowrap;
   }
 }
 
@@ -312,3 +318,4 @@ function exportReport() {
   margin-top: 14px;
 }
 </style>
+
