@@ -1,0 +1,2227 @@
+{
+  "version": "2026-12-24",
+  "source": {
+    "pcFirstLevelApi": "POST /api/ktt_group/group_query/category/query_goods_first_level_category_list",
+    "pcSubCategoryApi": "POST /api/ktt_group/group_query/category/query_goods_sub_category_by_parent_id",
+    "supplierCategoryApi": "POST /api/purchase/goods/library/supplier/query_cat_list",
+    "pcRecentCategoryApi": "POST /api/ktt_group/group_query/category/query_recent_goods_category",
+    "goodsLibraryCategoryApi": "GET /api/ktt_group/goods_library/category/query",
+    "activityCategoryApi": "POST /api/ktt_group/activity_category/query_category_list"
+  },
+  "stats": {
+    "mainCategoryCount": 11,
+    "pcLevel1Count": 102,
+    "pcLevel2Count": 5,
+    "pcLevel3Count": 4,
+    "pcLevel4Count": 0,
+    "pcTotalCount": 111,
+    "supplierCategoryCount": 25,
+    "recentCategoryCount": 3,
+    "goodsLibraryCategoryCount": 6,
+    "activityCategoryCount": 0,
+    "subCategoryCaptureNote": "PC 11 main categories / 102 L1 categories and Supplier 25 categories (with full goodsPropertyList) are 100% captured from live KTT APIs. Full L2/L3 expansion via query_goods_sub_category_by_parent_id hit PDD temporary anti-crawl rate limit (error_code 970002) and will be incrementally merged into children[] after cooldown."
+  },
+  "mainCategories": [
+    "服饰箱包",
+    "数码电器",
+    "食品保健",
+    "汽配摩托",
+    "水果生鲜",
+    "家纺家具家装",
+    "运动户外",
+    "医药健康",
+    "母婴玩具",
+    "家居生活",
+    "美容个护"
+  ],
+  "pcCategories": [
+    {
+      "id": 239,
+      "name": "男装",
+      "parentId": 0,
+      "level": 1,
+      "leaf": false,
+      "mainCategoryName": "服饰箱包",
+      "children": [
+        {
+          "id": 245,
+          "name": "衬衫",
+          "parentId": 239,
+          "level": 2,
+          "leaf": false,
+          "children": [
+            {
+              "id": 423,
+              "name": "衬衫",
+              "parentId": 245,
+              "level": 3,
+              "leaf": true,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": 246,
+          "name": "T恤",
+          "parentId": 239,
+          "level": 2,
+          "leaf": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 2603,
+      "name": "办公设备/耗材/相关服务",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 2629,
+      "name": "文具电教/文化用品/商务用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 2933,
+      "name": "3C数码配件",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 5752,
+      "name": "影音电器",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 5834,
+      "name": "手机",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 5839,
+      "name": "二手数码",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 5851,
+      "name": "笔记本电脑",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 5906,
+      "name": "数码相机/单反相机/摄像机",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 5921,
+      "name": "智能设备",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 5955,
+      "name": "厨房电器",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 6076,
+      "name": "大家电",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 6128,
+      "name": "生活电器",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 6209,
+      "name": "个人护理保健",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 6290,
+      "name": "网络设备",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 6398,
+      "name": "零食/坚果/特产",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "食品保健",
+      "children": []
+    },
+    {
+      "id": 6536,
+      "name": "咖啡/麦片/冲饮",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "食品保健",
+      "children": []
+    },
+    {
+      "id": 6586,
+      "name": "茶",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "食品保健",
+      "children": []
+    },
+    {
+      "id": 6630,
+      "name": "粮油米面/南北干货/调味品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "食品保健",
+      "children": []
+    },
+    {
+      "id": 6758,
+      "name": "酒类",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "食品保健",
+      "children": []
+    },
+    {
+      "id": 6785,
+      "name": "保健食品/膳食营养补充食品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "食品保健",
+      "children": []
+    },
+    {
+      "id": 6883,
+      "name": "传统滋补品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "食品保健",
+      "children": []
+    },
+    {
+      "id": 7323,
+      "name": "电子元器件市场",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 7629,
+      "name": "摩托车/装备/配件",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "汽配摩托",
+      "children": []
+    },
+    {
+      "id": 7639,
+      "name": "汽车/用品/配件/改装",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "汽配摩托",
+      "children": []
+    },
+    {
+      "id": 8172,
+      "name": "水产肉类/新鲜蔬果/熟食",
+      "parentId": 0,
+      "level": 1,
+      "leaf": false,
+      "mainCategoryName": "水果生鲜",
+      "children": [
+        {
+          "id": 8181,
+          "name": "新鲜蔬菜",
+          "parentId": 8172,
+          "level": 2,
+          "leaf": false,
+          "children": [
+            {
+              "id": 8227,
+              "name": "其他",
+              "parentId": 8181,
+              "level": 3,
+              "leaf": true,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8439,
+      "name": "女装/女士精品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": false,
+      "mainCategoryName": "服饰箱包",
+      "children": [
+        {
+          "id": 8459,
+          "name": "套装/学生校服/工作制服",
+          "parentId": 8439,
+          "level": 2,
+          "leaf": false,
+          "children": [
+            {
+              "id": 8488,
+              "name": "酒店工作制服",
+              "parentId": 8459,
+              "level": 3,
+              "leaf": true,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8502,
+      "name": "新车/二手车",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "汽配摩托",
+      "children": []
+    },
+    {
+      "id": 8508,
+      "name": "流行男鞋",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "服饰箱包",
+      "children": []
+    },
+    {
+      "id": 8509,
+      "name": "女鞋",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "服饰箱包",
+      "children": []
+    },
+    {
+      "id": 8538,
+      "name": "箱包皮具/女包/男包",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "服饰箱包",
+      "children": []
+    },
+    {
+      "id": 8583,
+      "name": "内衣裤袜",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "服饰箱包",
+      "children": []
+    },
+    {
+      "id": 8634,
+      "name": "腕表眼镜",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "服饰箱包",
+      "children": []
+    },
+    {
+      "id": 8669,
+      "name": "服饰配件",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "服饰箱包",
+      "children": []
+    },
+    {
+      "id": 9313,
+      "name": "床上用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9314,
+      "name": "电子/电工",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9315,
+      "name": "基础建材",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9316,
+      "name": "家居饰品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9317,
+      "name": "灯饰光源照明",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9318,
+      "name": "家装主材",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9319,
+      "name": "居家布艺",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9320,
+      "name": "全屋定制",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9321,
+      "name": "商业/办公家具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9322,
+      "name": "特色手工艺",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9323,
+      "name": "五金工具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 9324,
+      "name": "住宅家具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 11683,
+      "name": "电动车/配件/交通工具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "运动户外",
+      "children": []
+    },
+    {
+      "id": 11684,
+      "name": "户外/登山/旅行野营用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "运动户外",
+      "children": []
+    },
+    {
+      "id": 11685,
+      "name": "运动/瑜伽/健身/球类",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "运动户外",
+      "children": []
+    },
+    {
+      "id": 11686,
+      "name": "运动包/户外包/配件",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "运动户外",
+      "children": []
+    },
+    {
+      "id": 11687,
+      "name": "运动服/休闲服",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "运动户外",
+      "children": []
+    },
+    {
+      "id": 11688,
+      "name": "运动鞋",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "运动户外",
+      "children": []
+    },
+    {
+      "id": 11689,
+      "name": "自行车/骑行装备/零配件",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "运动户外",
+      "children": []
+    },
+    {
+      "id": 13176,
+      "name": "OTC药品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "医药健康",
+      "children": []
+    },
+    {
+      "id": 13177,
+      "name": "精制中药材",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "医药健康",
+      "children": []
+    },
+    {
+      "id": 13178,
+      "name": "隐形眼镜/护理液",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "医药健康",
+      "children": []
+    },
+    {
+      "id": 14697,
+      "name": "奶粉/辅食/营养品/零食",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "母婴玩具",
+      "children": []
+    },
+    {
+      "id": 14740,
+      "name": "婴童用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "母婴玩具",
+      "children": []
+    },
+    {
+      "id": 14933,
+      "name": "童鞋/婴儿鞋/亲子鞋",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "母婴玩具",
+      "children": []
+    },
+    {
+      "id": 14966,
+      "name": "童装/婴儿装/亲子装",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "母婴玩具",
+      "children": []
+    },
+    {
+      "id": 15083,
+      "name": "玩具/童车/益智/积木/模型",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "母婴玩具",
+      "children": []
+    },
+    {
+      "id": 15356,
+      "name": "孕产妇用品/孕妇装/营养",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "母婴玩具",
+      "children": []
+    },
+    {
+      "id": 15543,
+      "name": "书籍/杂志/报纸",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16155,
+      "name": "农机/农具/农膜",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16192,
+      "name": "畜牧/养殖物资",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16209,
+      "name": "农用物资",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16237,
+      "name": "成人用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "医药健康",
+      "children": []
+    },
+    {
+      "id": 16288,
+      "name": "宠物/宠物食品及用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16548,
+      "name": "餐饮具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16676,
+      "name": "厨房/烹饪用具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16794,
+      "name": "收纳整理",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16901,
+      "name": "家庭/个人清洁工具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 16989,
+      "name": "居家日用",
+      "parentId": 0,
+      "level": 1,
+      "leaf": false,
+      "mainCategoryName": "家居生活",
+      "children": [
+        {
+          "id": 17002,
+          "name": "其他",
+          "parentId": 16989,
+          "level": 2,
+          "leaf": false,
+          "children": [
+            {
+              "id": 17087,
+              "name": "其他",
+              "parentId": 17002,
+              "level": 3,
+              "leaf": true,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17134,
+      "name": "节庆用品/礼品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 17249,
+      "name": "烟品/打火机/瑞士军刀",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 17285,
+      "name": "洗护清洁剂/卫生巾/纸/香薰",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 17412,
+      "name": "饰品/流行首饰/摆件/保养鉴定",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 17671,
+      "name": "鲜花园艺/绿植仿真/园林设备",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 17803,
+      "name": "乐器/吉他/钢琴/配件",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 18482,
+      "name": "彩妆/香水/美妆工具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "美容个护",
+      "children": []
+    },
+    {
+      "id": 18574,
+      "name": "美容美体仪器",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "美容个护",
+      "children": []
+    },
+    {
+      "id": 18601,
+      "name": "美发护发/假发",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "美容个护",
+      "children": []
+    },
+    {
+      "id": 18637,
+      "name": "美容护肤/美体/精油",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "美容个护",
+      "children": []
+    },
+    {
+      "id": 18814,
+      "name": "医疗器械",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "医药健康",
+      "children": []
+    },
+    {
+      "id": 19298,
+      "name": "婴童尿裤",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "母婴玩具",
+      "children": []
+    },
+    {
+      "id": 20340,
+      "name": "房地产",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 20645,
+      "name": "模玩/动漫/周边/cos/桌游",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "母婴玩具",
+      "children": []
+    },
+    {
+      "id": 21417,
+      "name": "音乐/影视/明星/音像",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家居生活",
+      "children": []
+    },
+    {
+      "id": 22856,
+      "name": "搬运/仓储/物流设备",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 22881,
+      "name": "标准件/零部件/工业耗材",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 22931,
+      "name": "机械设备",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 22964,
+      "name": "清洗/食品/商业设备",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 22986,
+      "name": "橡塑材料及制品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "家纺家具家装",
+      "children": []
+    },
+    {
+      "id": 24383,
+      "name": "平板电脑/MID",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 24386,
+      "name": "品牌台机/品牌一体机/服务器",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 24402,
+      "name": "DIY电脑",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 24407,
+      "name": "闪存卡/U盘/存储/移动硬盘",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 24426,
+      "name": "电脑硬件/显示器/电脑周边",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 24520,
+      "name": "电玩/配件/游戏/攻略",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 24636,
+      "name": "包装用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "数码电器",
+      "children": []
+    },
+    {
+      "id": 24699,
+      "name": "保健用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "医药健康",
+      "children": []
+    },
+    {
+      "id": 27063,
+      "name": "特色农产品（非食用）",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "mainCategoryName": "水果生鲜",
+      "children": []
+    }
+  ],
+  "supplierCategories": [
+    {
+      "id": 1,
+      "name": "零食糕点",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "净含量",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示克(g)，其值应在 1 到 99999 克之间。"
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "规格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        },
+        {
+          "name": "贮藏条件",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "食品生产许可证编号",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "包装方式",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "滋补保健",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "净含量",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示克(g)，其值应在 1 到 99999 克之间。"
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "规格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        },
+        {
+          "name": "贮藏条件",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "包装方式",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "食品生产许可证编号",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "乳饮酒水",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "净含量",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示克(g)，其值应在 1 到 99999 克之间。"
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "规格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        },
+        {
+          "name": "贮藏条件",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "包装方式",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "食品生产许可证编号",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "粮油速食",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "净含量",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示克(g)，其值应在 1 到 99999 克之间。"
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "规格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        },
+        {
+          "name": "贮藏条件",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "包装方式",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "食品生产许可证编号",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "水果生鲜",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "净含量",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示克(g)，其值应在 1 到 99999 克之间。"
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "规格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        },
+        {
+          "name": "贮藏条件",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "包装方式",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "食品生产许可证编号",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "母婴",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "成分含量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        },
+        {
+          "name": "面料/材质",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "童装童鞋",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "适用年龄段",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "面料/材质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "成分含量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用季节",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "百货家清",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "原料/材质/成分",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "含量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "规格/尺寸",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "美妆个护",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "适用肤质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "规格类型",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "是否孕妇可用",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "女装",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "风格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "款式",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "面料",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "成分含量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用年龄",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "数码家电",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "型号",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产品配件",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "执行标准",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "内衣",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "面料/材质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "成分含量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用性别",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "腰型",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "罩杯",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "运动户外",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "适用人群",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "材质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "成分含量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "国内外版本",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用运动项目",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "家居家纺",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "款式",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "面料/材质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "成分含量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用季节",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "鞋靴",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "上市时节",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "码数",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "鞋面材质",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "鞋底材质",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "闭合方式",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "鞋面内里材质",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "箱包配饰",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "质地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "款式",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "流行元素",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "风格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "闭合方式",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用年龄",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "男装",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "风格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "款式",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "面料",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "成分含量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用年龄",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "图书",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "书名",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "ISBN编码",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "出版社名称",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "作者",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "书籍开本",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "玩具",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "系列名称",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "型号",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "材质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "文化办公",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "型号",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "材质",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "产品配件",
+          "values": [],
+          "is_required": false
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "家具家装",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "主材质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "是否支持定制",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "是否可拆洗",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "珠宝首饰",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "品牌",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "材质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "金属材质",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "风格",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用性别",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "数量",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "货号",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "是否现货",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "链长（非必填）",
+          "values": [],
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "宠物用品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "品牌",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "使用对象",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "包装方式",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "净含量",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示克(g)，其值应在 1 到 99999 克之间。"
+        },
+        {
+          "name": "生产日期",
+          "values": [],
+          "is_required": true,
+          "desc": "必须按照标准的日期格式（年-月-日）输入，例如 '2022-01-01'。"
+        },
+        {
+          "name": "保质期",
+          "values": [],
+          "is_required": true,
+          "desc": "一个不带小数的数字，表示天数，其值应在 1 到 9999 天之间。"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "花卉园艺",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "品牌",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "适用空间",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "类别",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "功能",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "车品",
+      "parentId": 0,
+      "level": 1,
+      "leaf": true,
+      "children": [],
+      "goodsPropertyList": [
+        {
+          "name": "品牌",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "发货地",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "产品类型",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "系列名称",
+          "values": [],
+          "is_required": true
+        },
+        {
+          "name": "型号",
+          "values": [],
+          "is_required": true
+        }
+      ]
+    }
+  ],
+  "recentCategories": [
+    {
+      "staple_name": "居家日用",
+      "cat_id": 17087,
+      "cat_name": "其他",
+      "cat_name1": "居家日用",
+      "cat_name2": "其他",
+      "cat_name3": "其他",
+      "cat_id1": 16989,
+      "cat_id2": 17002,
+      "cat_id3": 17087,
+      "cat_id4": 0,
+      "level": 3,
+      "leaf": true
+    },
+    {
+      "staple_name": "女装/女士精品",
+      "cat_id": 8488,
+      "cat_name": "酒店工作制服",
+      "cat_name1": "女装/女士精品",
+      "cat_name2": "套装/学生校服/工作制服",
+      "cat_name3": "酒店工作制服",
+      "cat_id1": 8439,
+      "cat_id2": 8459,
+      "cat_id3": 8488,
+      "cat_id4": 0,
+      "level": 3,
+      "leaf": true
+    },
+    {
+      "staple_name": "水产肉类/新鲜蔬果/熟食",
+      "cat_id": 8227,
+      "cat_name": "其他",
+      "cat_name1": "水产肉类/新鲜蔬果/熟食",
+      "cat_name2": "新鲜蔬菜",
+      "cat_name3": "其他",
+      "cat_id1": 8172,
+      "cat_id2": 8181,
+      "cat_id3": 8227,
+      "cat_id4": 0,
+      "level": 3,
+      "leaf": true
+    }
+  ],
+  "goodsLibraryCategories": [
+    {
+      "category_id": 28407219,
+      "category_name": "肉禽蛋奶",
+      "priory": 6,
+      "is_sys_default": false,
+      "goods_material_count": 0
+    },
+    {
+      "category_id": 28407218,
+      "category_name": "时令鲜果",
+      "priory": 5,
+      "is_sys_default": false,
+      "goods_material_count": 0
+    },
+    {
+      "category_id": 28407220,
+      "category_name": "休闲零食",
+      "priory": 4,
+      "is_sys_default": false,
+      "goods_material_count": 0
+    },
+    {
+      "category_id": 28407221,
+      "category_name": "粮油日用",
+      "priory": 3,
+      "is_sys_default": false,
+      "goods_material_count": 0
+    },
+    {
+      "category_id": 28408457,
+      "category_name": "花",
+      "priory": 2,
+      "is_sys_default": false,
+      "goods_material_count": 0
+    },
+    {
+      "category_id": 22775221,
+      "category_name": "未分类",
+      "priory": 1,
+      "is_sys_default": true,
+      "goods_material_count": 0
+    }
+  ],
+  "activityCategories": []
+}

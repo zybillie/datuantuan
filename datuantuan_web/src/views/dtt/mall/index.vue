@@ -23,7 +23,9 @@
               >
                 ×
               </button>
-            </template>
+            
+  <GoodsCategoryPickerModal v-model="categoryPickerVisible" @select="onSelectGoodsCategory" />
+</template>
             <div v-else class="upload-tile" style="width: 80px; height: 80px" @click="hasShopAvatar = true">+上传</div>
           </div>
         </el-form-item>
@@ -102,7 +104,10 @@
         </el-form-item>
         <el-form-item label="商品品类" required>
           <div>
-            <el-button @click="ElMessage.info('已选择商品品类：生鲜/日用百货')">添加商品品类</el-button>
+            <div class="inline-row">
+              <el-tag v-if="goodsForm.goodsCategoryPath" type="info" style="margin-right: 8px">{{ goodsForm.goodsCategoryPath }}</el-tag>
+              <el-button @click="categoryPickerVisible = true">{{ goodsForm.goodsCategoryPath ? '修改商品品类' : '添加商品品类' }}</el-button>
+            </div>
             <div class="field-hint" style="margin-top: 6px">请根据添加商品正确选择商品品类，更符合商品规则，降低违规风险</div>
           </div>
         </el-form-item>
@@ -500,6 +505,8 @@
 </template>
 
 <script setup lang="ts">
+import GoodsCategoryPickerModal from '@/components/dtt/GoodsCategoryPickerModal.vue'
+import type { GoodsCategorySelection } from '@/data/goodsCategories'
 import { computed, inject, onBeforeUnmount, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Setting, WarningFilled } from '@element-plus/icons-vue'
@@ -675,8 +682,11 @@ function saveShopInfo() {
 
 // 手动添加/编辑商品二级页
 const editingGoodsId = ref<string | null>(null)
+const categoryPickerVisible = ref(false)
 const goodsForm = reactive({
   title: '',
+  goodsCategoryId: null as number | null,
+  goodsCategoryPath: '',
   description: '',
   category: '时令鲜果',
   tagText: '',
@@ -714,6 +724,12 @@ function openAddMallGoods(row?: DttGoodsItem) {
     setDttHeaderTitle?.('添加商品')
   }
   viewMode.value = 'addGoods'
+}
+
+function onSelectGoodsCategory(sel: GoodsCategorySelection) {
+  goodsForm.goodsCategoryId = sel.id
+  goodsForm.goodsCategoryPath = sel.pathLabel
+  ElMessage.success(`已选择商品品类：${sel.pathLabel}`)
 }
 
 function saveMallGoods() {
