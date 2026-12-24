@@ -11,7 +11,7 @@
         <view class="iaz" wx:if="{{tabs[tabIdx].key===TAB_KEYS.BEAUTY}}">
             <view class="iay" wx:for="{{beautyOptions}}">
                 <view class="lj">{{item.title}}</view>
-                <slider activeColor="#07C160" backgroundColor="#3C3C3C" bindchange="changeBeauty" bindchanging="wl" blockSize="18" class="g80" data-idx="{{index}}" data-op="{{item.op}}" max="9" min="0" step="{{1e-7}}" value="{{item.value}}">
+                <slider activeColor="#07C160" backgroundColor="#3C3C3C" bindchange="changeBeauty" bindchanging="wl" blockSize="18" class="g80" data-idx="{{index}}" data-op="{{item.op}}" max="9" min="0" step="{{0.0000001}}" value="{{item.value}}">
                     <view class="g81"></view>
                     <view class="g82" style="left: {{item.value*12.12}}%">{{item.showValue}}</view>
                     <view class="g83"></view>
