@@ -155,7 +155,7 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getGoodsList, getGroupList, setGroupList, type DttGroupActivity } from '@/api/dtt/coreData'
+import { getGoodsList, getGroupList, loadGoodsList, loadGroupDetail, loadGroupList, updateGroupStatusRemote, type DttGroupActivity } from '@/api/dtt/coreData'
 import { getGoodsImage } from '@/utils/dttMedia'
 
 interface FollowRecord {
@@ -184,10 +184,20 @@ const activity = computed<DttGroupActivity | null>(() => {
 const nowTs = ref(Date.now())
 let timer: number | undefined
 
-onMounted(() => {
+onMounted(async () => {
   timer = window.setInterval(() => {
     nowTs.value = Date.now()
   }, 1000)
+  allGoods.value = await loadGoodsList()
+  groups.value = await loadGroupList()
+  if (routeId.value) {
+    const detail = await loadGroupDetail(routeId.value)
+    if (detail) {
+      const idx = groups.value.findIndex((g) => g.id === detail.id)
+      if (idx >= 0) groups.value[idx] = detail
+      else groups.value.unshift(detail)
+    }
+  }
 })
 
 onUnmounted(() => {
@@ -324,16 +334,17 @@ function handleManageCommand(cmd: string) {
   if (!activity.value) return
   const target = groups.value.find((g) => g.id === activity.value!.id)
   if (cmd === 'end' && target) {
-    target.status = '已结束'
-    setGroupList(groups.value)
-    ElMessage.success('已结束该团购')
+    updateGroupStatusRemote(target.id, '已结束').then(async () => {
+      groups.value = await loadGroupList()
+      ElMessage.success('已结束该团购')
+    }).catch((err: any) => ElMessage.error(err?.message || '结束失败'))
     return
   }
   if (cmd === 'delete' && target) {
-    target.status = '回收站'
-    setGroupList(groups.value)
-    ElMessage.success('已移入回收站')
-    router.push('/groups')
+    updateGroupStatusRemote(target.id, '已结束').then(() => {
+      ElMessage.success('已移入回收站')
+      router.push('/groups')
+    }).catch((err: any) => ElMessage.error(err?.message || '操作失败'))
     return
   }
   const map: Record<string, string> = {

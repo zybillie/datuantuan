@@ -362,7 +362,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
@@ -370,19 +370,28 @@ import {
   PREDEFINED_SPEC_LIST,
   INITIAL_DRAFT_LIST,
   RETURN_ADDRESS_LIST,
+  type GoodsCategorySpec,
   type ReturnAddressItem,
 } from '@/api/supplier/trackAData'
+import {
+  createSupplierGoodsApi,
+  fetchSupplierCategories,
+  fetchSupplierGoodsDetail,
+  updateSupplierGoodsApi,
+} from '@/api/dtt/realApi'
+import { fenToYuanText } from '@/api/dtt/money'
 
 const route = useRoute()
 const router = useRouter()
 
-const categories = GOODS_CATEGORY_LIST
+const categories = ref<GoodsCategorySpec[]>(GOODS_CATEGORY_LIST)
 const predefinedSpecs = PREDEFINED_SPEC_LIST
+const editingGoodsId = ref<string>('')
 
 const defaultCat =
-  categories.find((c) => String(c.category_id) === String(route.query.categoryId)) ||
-  categories.find((c) => c.category_name === '百货家清') ||
-  categories[0]
+  categories.value.find((c) => String(c.category_id) === String(route.query.categoryId)) ||
+  categories.value.find((c) => c.category_name === '百货家清') ||
+  categories.value[0]
 
 const currentCategoryId = ref<number | null>(route.query.draft_id ? null : defaultCat.category_id)
 const tempCategoryId = ref<number>(defaultCat.category_id)
@@ -392,7 +401,7 @@ const addAddrVisible = ref(false)
 
 const currentCategory = computed(() => {
   if (currentCategoryId.value === null) return null
-  return categories.find((c) => c.category_id === currentCategoryId.value) || null
+  return categories.value.find((c) => c.category_id === currentCategoryId.value) || null
 })
 
 const addresses = ref<ReturnAddressItem[]>([...RETURN_ADDRESS_LIST])
@@ -519,7 +528,7 @@ function saveNewAddr() {
   ElMessage.success('退货地址已添加（本地演示态）')
 }
 
-function validateAndSubmit(mode: 'publish' | 'draft') {
+async function validateAndSubmit(mode: 'publish' | 'draft') {
   Object.keys(errors).forEach((k) => delete errors[k])
   let ok = true
   if (!form.goodsName.trim()) {
@@ -554,8 +563,63 @@ function validateAndSubmit(mode: 'publish' | 'draft') {
     ElMessage.error('请完善必填项后再提交')
     return
   }
-  ElMessage.success(mode === 'publish' ? '校验通过（当前账号未认证品牌，演示态未写入）' : '草稿已保存（演示态）')
+  try {
+    const payload = {
+      categoryId: Number(currentCategoryId.value),
+      title: form.goodsName.trim(),
+      coverUrl: form.images[0] || '',
+      supplyPriceYuan: Number(form.purchasePrice || form.retailPrice || 0),
+      retailPriceYuan: Number(form.retailPrice || form.purchasePrice || 0),
+      stock: Number(form.stock || 0),
+      properties: Object.entries(form.properties).map(([key, value]) => ({ key, value })),
+    }
+    if (!payload.categoryId) {
+      ElMessage.error('请选择供应商品类')
+      return
+    }
+    if (payload.supplyPriceYuan <= 0) {
+      ElMessage.error('供货价必须大于 0')
+      return
+    }
+    if (editingGoodsId.value) {
+      await updateSupplierGoodsApi(editingGoodsId.value, {
+        ...payload,
+        auditStatus: mode === 'publish' ? 2 : 1,
+      })
+    } else {
+      const created = await createSupplierGoodsApi(payload)
+      if (mode === 'publish' && created?.id) {
+        await updateSupplierGoodsApi(created.id, { auditStatus: 2 })
+      }
+    }
+    ElMessage.success(mode === 'publish' ? '商品已发布' : '草稿已保存')
+    router.push('/supplier/brand_goods/list')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '保存供应商商品失败')
+  }
 }
+
+onMounted(async () => {
+  try {
+    const catRes = await fetchSupplierCategories()
+    if (Array.isArray(catRes.category_list) && catRes.category_list.length) {
+      categories.value = catRes.category_list
+    }
+    const draftId = String(route.query.draft_id || '')
+    if (draftId && /^\d+$/.test(draftId)) {
+      const detail = await fetchSupplierGoodsDetail(draftId)
+      editingGoodsId.value = String(detail.id)
+      form.goodsName = String(detail.title || '')
+      form.images = detail.cover_url ? [String(detail.cover_url)] : []
+      form.stock = String(detail.stock || 0)
+      form.purchasePrice = fenToYuanText(detail.supply_price_fen)
+      form.retailPrice = fenToYuanText(detail.retail_price_fen)
+      currentCategoryId.value = Number(detail.category_id || currentCategoryId.value)
+    }
+  } catch (err: any) {
+    ElMessage.error(err?.message || '加载供应商商品失败')
+  }
+})
 </script>
 
 <style scoped>

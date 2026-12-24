@@ -114,7 +114,7 @@
                 <el-table-column prop="helpOwner" label="帮卖团长" width="88" />
                 <el-table-column label="操作" width="74" align="center">
                     <template #default="{ row }">
-                        <el-button link type="primary" @click="ElMessage.info('查看售后单：' + row.id)">详情</el-button>
+                        <el-button link type="primary" @click="openAftersaleDetail(row)">详情</el-button>
                     </template>
                 </el-table-column>
             </el-table>
@@ -132,9 +132,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { fetchAftersales, reviewAftersaleRemote } from '@/api/dtt/orders'
 
 interface AftersaleRow {
     id: string
@@ -229,6 +230,58 @@ function handleReset() {
 function goRefundSetting() {
     router.push({ path: '/orders/order_setting', query: { tab: 'refund' } })
 }
+
+async function loadAftersales() {
+    const res = await fetchAftersales()
+    rows.value = (res.data || []).map(item => ({
+        id: item.id,
+        goodsInfo: `${item.goodsName} ¥${item.amount.toFixed(2)}`,
+        aftersaleStatus: item.aftersaleStatus === '已完成' || item.aftersaleStatus === '已拒绝' ? item.aftersaleStatus : item.aftersaleStatus,
+        aftersaleType: item.aftersaleType,
+        applyTime: item.applyTime,
+        reason: item.applyReason,
+        orderStatus: item.orderStatus,
+        returnLogistics: item.returnLogistics,
+        remark: item.remark,
+        activityTitle: item.activityTitle,
+        memberInfo: item.nickname,
+        helpOwner: item.helpOwner,
+        supplyOwner: item.supplyOwner,
+        orderNo: item.orderNo
+    }))
+}
+
+async function openAftersaleDetail(row: AftersaleRow) {
+    if (row.aftersaleStatus !== '退款待处理') {
+        ElMessage.info('查看售后单：' + row.id)
+        return
+    }
+    try {
+        await ElMessageBox.confirm(`售后单 ${row.id}：${row.reason || ''}`, '售后详情', {
+            confirmButtonText: '通过',
+            cancelButtonText: '驳回',
+            distinguishCancelAndClose: true,
+            type: 'warning'
+        })
+        await reviewAftersaleRemote(row.id, 'approve')
+        ElMessage.success('已通过退款申请')
+        await loadAftersales()
+    } catch (action: any) {
+        if (action === 'cancel') {
+            try {
+                await reviewAftersaleRemote(row.id, 'reject')
+                ElMessage.success('已驳回退款申请')
+                await loadAftersales()
+            } catch (err: any) {
+                ElMessage.error(err?.message || '驳回失败')
+            }
+        }
+    }
+}
+
+onMounted(() => {
+    loadAftersales()
+})
 </script>
 
 <style scoped lang="scss">

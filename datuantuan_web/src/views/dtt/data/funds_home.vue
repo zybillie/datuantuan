@@ -76,23 +76,23 @@
         <div class="bills-kpi-strip">
           <div class="bills-kpi">
             <div class="bills-kpi-label">收入金额（元）</div>
-            <div class="bills-kpi-val">0.00</div>
+            <div class="bills-kpi-val">{{ incomeAmountText }}</div>
           </div>
           <div class="bills-kpi">
             <div class="bills-kpi-label">收入笔数（笔）</div>
-            <div class="bills-kpi-val">0</div>
+            <div class="bills-kpi-val">{{ incomeCount }}</div>
           </div>
           <div class="bills-kpi">
             <div class="bills-kpi-label">支出金额（元）</div>
-            <div class="bills-kpi-val">0.00</div>
+            <div class="bills-kpi-val">{{ expenseAmountText }}</div>
           </div>
           <div class="bills-kpi">
             <div class="bills-kpi-label">支出笔数（笔）</div>
-            <div class="bills-kpi-val">0</div>
+            <div class="bills-kpi-val">{{ expenseCount }}</div>
           </div>
         </div>
 
-        <el-table :data="[]" border empty-text="暂无数据">
+        <el-table :data="ledgerRows" border empty-text="暂无数据">
           <el-table-column prop="entryTime" label="入账时间" min-width="160" />
           <el-table-column prop="orderNo" label="商户订单号" min-width="180" />
           <el-table-column prop="bizType" label="账务类型" min-width="120" />
@@ -165,8 +165,8 @@
           </div>
         </div>
         <div class="amount-row">
-          <span class="big-num">0</span>
-          <span class="avail-text">可提现余额：<strong>0</strong></span>
+          <span class="big-num">{{ balanceText }}</span>
+          <span class="avail-text">可提现余额：<strong>{{ balanceText }}</strong></span>
         </div>
         <div class="hint-line">
           <el-icon><InfoFilled /></el-icon>
@@ -245,14 +245,65 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Calendar, InfoFilled, WarningFilled } from '@element-plus/icons-vue'
 import { MINI_QR_SVG } from '@/api/dtt/coreData'
+import { fetchFinanceLedgers, fetchFinanceSummary, fetchFinanceWithdraws } from '@/api/dtt/realApi'
+import { fenToYuan, fenToYuanText } from '@/api/dtt/money'
 
 const subView = ref<'home' | 'bills' | 'invoice'>('home')
 const withdrawTab = ref<'wechat' | 'bank'>('wechat')
 const withdrawRows = ref<Array<{ withdrawTime: string; amount: string; status: string }>>([])
+const balanceText = ref('0')
+const ledgerRows = ref<Array<{ entryTime: string; orderNo: string; bizType: string; amount: string; remark: string }>>([])
+const incomeAmountText = ref('0.00')
+const incomeCount = ref(0)
+const expenseAmountText = ref('0.00')
+const expenseCount = ref(0)
+
+const BIZ_TYPE_TEXT: Record<string, string> = {
+  order_income: '订单入账',
+  tech_service_fee: '技术服务费',
+  refund_deduct: '退款扣回',
+  withdraw: '提现'
+}
+
+async function loadFinance() {
+  try {
+    const [summary, ledgers, withdraws] = await Promise.all([
+      fetchFinanceSummary(),
+      fetchFinanceLedgers({ page: 1, pageSize: 100 }),
+      fetchFinanceWithdraws({ page: 1, pageSize: 100 })
+    ])
+    balanceText.value = summary.availableBalanceYuan || fenToYuanText(summary.availableBalanceFen)
+    const list = ledgers.list || []
+    ledgerRows.value = list.map((row: any) => ({
+      entryTime: String(row.created_at || ''),
+      orderNo: String(row.biz_id || ''),
+      bizType: BIZ_TYPE_TEXT[String(row.biz_type)] || String(row.biz_type || ''),
+      amount: fenToYuanText(row.amount_fen),
+      remark: String(row.remark || '')
+    }))
+    const incomes = list.filter((r: any) => Number(r.amount_fen) > 0)
+    const expenses = list.filter((r: any) => Number(r.amount_fen) < 0)
+    incomeCount.value = incomes.length
+    expenseCount.value = expenses.length
+    incomeAmountText.value = fenToYuanText(incomes.reduce((s: number, r: any) => s + Number(r.amount_fen || 0), 0))
+    expenseAmountText.value = fenToYuanText(Math.abs(expenses.reduce((s: number, r: any) => s + Number(r.amount_fen || 0), 0)))
+    withdrawRows.value = (withdraws.list || []).map((row: any) => ({
+      withdrawTime: String(row.created_at || ''),
+      amount: fenToYuan(row.amount_fen).toFixed(2),
+      status: Number(row.status) === 2 ? '已到账' : Number(row.status) === 3 ? '已驳回' : '处理中'
+    }))
+  } catch (err: any) {
+    ElMessage.error(err?.message || '加载资金数据失败')
+  }
+}
+
+onMounted(() => {
+  loadFinance()
+})
 const pageSize = ref(20)
 const limitDrawerVisible = ref(false)
 const showAdvancedBills = ref(false)

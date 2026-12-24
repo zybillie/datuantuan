@@ -348,6 +348,10 @@ import { ElMessage, ElMessageBox, type FormInstance } from 'element-plus'
 import {
   getGoodsList,
   getGroupList,
+  loadGoodsList,
+  loadGroupList,
+  saveGroupRemote,
+  updateGroupStatusRemote,
   setGroupList,
   type DttGroupActivity
 } from '@/api/dtt/coreData'
@@ -392,9 +396,15 @@ function handleKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') activeQrCardId.value = null
 }
 
+async function reloadGroups() {
+  allGoods.value = await loadGoodsList()
+  groups.value = await loadGroupList()
+}
+
 onMounted(() => {
   document.addEventListener('click', closeMobileQr)
   document.addEventListener('keydown', handleKeydown)
+  reloadGroups()
 })
 
 onUnmounted(() => {
@@ -600,30 +610,20 @@ function openGroupDialog(row?: DttGroupActivity, presetType: DttGroupActivity['t
 async function saveGroup() {
   const ok = await groupFormRef.value?.validate().catch(() => false)
   if (!ok) return
-  if (editingId.value) {
-    const idx = groups.value.findIndex((g) => g.id === editingId.value)
-    if (idx !== -1) {
-      groups.value[idx] = { ...groups.value[idx], ...groupForm, goodsIds: [...groupForm.goodsIds] }
-    }
-    ElMessage.success('团购活动已更新')
-  } else {
-    groups.value.unshift({
-      id: `act_${Date.now()}`,
+  try {
+    await saveGroupRemote({
       title: groupForm.title.trim(),
-      type: groupForm.type,
       category: groupForm.category,
       status: groupForm.status,
-      publishTime: groupForm.publishTime,
       endTime: groupForm.endTime,
-      goodsIds: [...groupForm.goodsIds],
-      orderCount: 0,
-      gmv: 0,
-      viewCount: 1
-    })
-    ElMessage.success(`已创建「${groupForm.type}」`)
+      goodsIds: [...groupForm.goodsIds]
+    }, editingId.value)
+    await reloadGroups()
+    ElMessage.success(editingId.value ? '团购活动已更新' : `已创建「${groupForm.type}」`)
+    groupDialogVisible.value = false
+  } catch (err: any) {
+    ElMessage.error(err?.message || '保存团购失败')
   }
-  persist()
-  groupDialogVisible.value = false
 }
 
 // 9 项团管理菜单
@@ -642,24 +642,23 @@ function handleManageCommand(cmd: string, item: DttGroupActivity) {
   } else if (cmd === 'edit') {
     openGroupDialog(item)
   } else if (cmd === 'end') {
-    item.status = '已结束'
-    persist()
-    ElMessage.success(`已结束团购「${item.title}」`)
+    updateGroupStatusRemote(item.id, '已结束').then(() => reloadGroups()).then(() => {
+      ElMessage.success(`已结束团购「${item.title}」`)
+    }).catch((err: any) => ElMessage.error(err?.message || '结束团购失败'))
   } else if (cmd === 'copy') {
-    groups.value.unshift({
-      ...item,
-      id: `act_${Date.now()}`,
+    saveGroupRemote({
       title: `${item.title}（复制）`,
-      orderCount: 0,
-      gmv: 0,
-      viewCount: 0
-    })
-    persist()
-    ElMessage.success('已复制新团购活动')
+      category: item.category,
+      status: item.status === '回收站' ? '进行中' : item.status,
+      endTime: item.endTime,
+      goodsIds: [...item.goodsIds]
+    }).then(() => reloadGroups()).then(() => {
+      ElMessage.success('已复制新团购活动')
+    }).catch((err: any) => ElMessage.error(err?.message || '复制团购失败'))
   } else if (cmd === 'delete') {
-    item.status = '回收站'
-    persist()
-    ElMessage.success('已移入回收站')
+    updateGroupStatusRemote(item.id, '已结束').then(() => reloadGroups()).then(() => {
+      ElMessage.success('已移入回收站')
+    }).catch((err: any) => ElMessage.error(err?.message || '操作失败'))
   } else if (cmd === 'hide') {
     hiddenIds.value.push(item.id)
     ElMessage.success(`已隐藏团购「${item.title}」`)
@@ -705,27 +704,35 @@ function openBatchEditDialog() {
   batchEditDialogVisible.value = true
 }
 
-function confirmBatchEdit() {
-  groups.value.forEach((g) => {
-    if (batchEditIds.value.includes(g.id)) g.status = batchTargetStatus.value
-  })
-  persist()
-  batchEditDialogVisible.value = false
-  ElMessage.success(`已批量更新 ${batchEditIds.value.length} 个团购状态`)
+async function confirmBatchEdit() {
+  try {
+    for (const id of batchEditIds.value) {
+      await updateGroupStatusRemote(id, batchTargetStatus.value)
+    }
+    await reloadGroups()
+    batchEditDialogVisible.value = false
+    ElMessage.success(`已批量更新 ${batchEditIds.value.length} 个团购状态`)
+  } catch (err: any) {
+    ElMessage.error(err?.message || '批量更新失败')
+  }
 }
 
 
 function restoreGroup(item: DttGroupActivity) {
-  item.status = '进行中'
-  persist()
-  ElMessage.success('已从回收站恢复')
+  updateGroupStatusRemote(item.id, '进行中').then(() => reloadGroups()).then(() => {
+    ElMessage.success('已从回收站恢复')
+  }).catch((err: any) => ElMessage.error(err?.message || '恢复失败'))
 }
 
 async function hardDeleteGroup(item: DttGroupActivity) {
   await ElMessageBox.confirm(`确认彻底删除团购「${item.title}」吗？`, '提示', { type: 'warning' })
-  groups.value = groups.value.filter((g) => g.id !== item.id)
-  persist()
-  ElMessage.success('已彻底删除')
+  try {
+    await updateGroupStatusRemote(item.id, '已结束')
+    await reloadGroups()
+    ElMessage.success('已彻底删除')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '删除失败')
+  }
 }
 </script>
 

@@ -781,10 +781,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { QuestionFilled } from '@element-plus/icons-vue'
+import { fetchStatsOverview } from '@/api/dtt/realApi'
+import { fenToYuanText } from '@/api/dtt/money'
 
 type ModuleKey = 'overview' | 'business' | 'customer' | 'goods' | 'fulfill' | 'marketing'
 
@@ -867,12 +869,61 @@ const portraitRangeText = computed(() => {
   return '2026-11-24 ~ 2026-12-23'
 })
 
-function refreshData() {
-  const now = new Date()
-  const pad = (n: number) => String(n).padStart(2, '0')
-  updatedAt.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`
-  ElMessage.success('核心数据已刷新')
+function pad2(n: number) {
+  return String(n).padStart(2, '0')
 }
+
+function formatDate(d: Date) {
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+}
+
+function resolveOverviewRange(): { startDate?: string; endDate?: string } {
+  const today = new Date()
+  if (overviewPeriod.value === '今日') {
+    const d = formatDate(today)
+    return { startDate: d, endDate: d }
+  }
+  if (overviewPeriod.value === '昨日') {
+    const y = new Date(today.getTime() - 86400000)
+    const d = formatDate(y)
+    return { startDate: d, endDate: d }
+  }
+  if (overviewPeriod.value === '日') return { startDate: singleDay.value, endDate: singleDay.value }
+  if (overviewPeriod.value === '月') return { startDate: `${selectedMonth.value}-01`, endDate: `${selectedMonth.value}-31` }
+  return { startDate: customDateRange.value[0], endDate: customDateRange.value[1] }
+}
+
+async function refreshData() {
+  const now = new Date()
+  updatedAt.value = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`
+  try {
+    const stats = await fetchStatsOverview(resolveOverviewRange())
+    const orders = stats.orders || {}
+    overviewSection1Metrics.value = [
+      { key: 'totalIncome', label: '总收入', value: fenToYuanText(stats.finance?.totalIncomeFen ?? orders.netRevenueFen), tip: '统计周期内自卖收入、帮卖收入与佣金收入之和' },
+      { key: 'orderAmount', label: '总订单金额', value: orders.gmvYuan || fenToYuanText(orders.gmvFen), tip: '统计周期内所有已支付订单的总金额' },
+      { key: 'orderCount', label: '总订单数', value: String(orders.totalOrders ?? 0), tip: '统计周期内已支付的有效订单总数' },
+      { key: 'refundAmount', label: '退款金额', value: orders.refundAmountYuan || fenToYuanText(orders.refundAmountFen), tip: '统计周期内已成功退款的总金额' }
+    ]
+    overviewSection2Metrics.value = [
+      { key: 'orderUsers', label: '总下单人数', value: String(orders.buyerCount ?? 0), tip: '统计周期内至少支付一笔订单的去重用户数' },
+      { key: 'uv', label: '总浏览人数', value: '0', tip: '统计周期内访问团购页面的去重用户数' },
+      { key: 'pv', label: '总浏览次数', value: '0', tip: '统计周期内团购页面被访问的总次数' },
+      { key: 'newUsers', label: '下单新用户', value: String(orders.buyerCount ?? 0), tip: '首次在本团长处完成下单的新用户数' }
+    ]
+    ElMessage.success('核心数据已刷新')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '加载统计失败')
+  }
+}
+
+onMounted(() => {
+  refreshData()
+})
+
+watch([overviewPeriod, singleDay, selectedMonth, customDateRange], () => {
+  refreshData()
+})
 
 const hourlyTicks = ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00', '24:00']
 const weekDates = ['2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23']
@@ -880,18 +931,18 @@ const weekDates = ['2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026
 // 1. 概况数据
 const overviewMetric1 = ref('totalIncome')
 const overviewMetric2 = ref('orderUsers')
-const overviewSection1Metrics: MetricCard[] = [
+const overviewSection1Metrics = ref<MetricCard[]>([
   { key: 'totalIncome', label: '总收入', value: '0.00', tip: '统计周期内自卖收入、帮卖收入与佣金收入之和' },
   { key: 'orderAmount', label: '总订单金额', value: '0.00', tip: '统计周期内所有已支付订单的总金额' },
   { key: 'orderCount', label: '总订单数', value: '0', tip: '统计周期内已支付的有效订单总数' },
   { key: 'refundAmount', label: '退款金额', value: '0.00', tip: '统计周期内已成功退款的总金额' }
-]
-const overviewSection2Metrics: MetricCard[] = [
+])
+const overviewSection2Metrics = ref<MetricCard[]>([
   { key: 'orderUsers', label: '总下单人数', value: '0', tip: '统计周期内至少支付一笔订单的去重用户数' },
   { key: 'uv', label: '总浏览人数', value: '0', tip: '统计周期内访问团购页面的去重用户数' },
   { key: 'pv', label: '总浏览次数', value: '0', tip: '统计周期内团购页面被访问的总次数' },
   { key: 'newUsers', label: '下单新用户', value: '0', tip: '首次在本团长处完成下单的新用户数' }
-]
+])
 
 // 2. 交易 Tab
 const businessSubTabs = ['订单数据', '收入数据', '支出数据', '自提点数据', '退款原因']

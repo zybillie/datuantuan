@@ -1,4 +1,19 @@
 import { loadMockData, saveMockData } from './mockStore'
+import { USE_MOCK } from './request'
+import {
+  createActivityApi,
+  createGoodsApi,
+  deleteGoodsApi,
+  fetchActivitiesPage,
+  fetchActivityDetail,
+  fetchGoodsPage,
+  fetchLibraryCategories,
+  fetchShopInfoFromMe,
+  updateActivityApi,
+  updateActivityStatusApi,
+  updateGoodsApi,
+  activityStatusToCode,
+} from './realApi'
 
 export interface DttGoodsItem {
   id: string
@@ -309,25 +324,163 @@ const DEFAULT_SHOP_INFO: DttShopInfo = {
   shopNo: 'DTT-880102'
 }
 
+let categoriesCache: string[] | null = null
+let goodsCache: DttGoodsItem[] | null = null
+let groupsCache: DttGroupActivity[] | null = null
+let shopCache: DttShopInfo | null = null
+
 export function getCategories(): string[] {
-  return loadMockData<string[]>('core_categories_v2', DEFAULT_CATEGORIES)
+  return categoriesCache ?? (USE_MOCK ? loadMockData<string[]>('core_categories_v2', DEFAULT_CATEGORIES) : [])
 }
 export function setCategories(list: string[]): void {
+  categoriesCache = list
   saveMockData('core_categories_v2', list)
 }
 
+export async function loadCategories(): Promise<string[]> {
+  if (USE_MOCK) {
+    categoriesCache = loadMockData<string[]>('core_categories_v2', DEFAULT_CATEGORIES)
+    return categoriesCache
+  }
+  try {
+    const list = await fetchLibraryCategories()
+    categoriesCache = list.map((c) => c.name)
+    return categoriesCache
+  } catch {
+    categoriesCache = loadMockData<string[]>('core_categories_v2', DEFAULT_CATEGORIES)
+    return categoriesCache
+  }
+}
+
 export function getGoodsList(): DttGoodsItem[] {
-  return loadMockData<DttGoodsItem[]>('core_goods_v3', DEFAULT_GOODS)
+  return goodsCache ?? (USE_MOCK ? loadMockData<DttGoodsItem[]>('core_goods_v3', DEFAULT_GOODS) : [])
 }
 export function setGoodsList(list: DttGoodsItem[]): void {
+  goodsCache = list
   saveMockData('core_goods_v3', list)
 }
 
+export async function loadGoodsList(): Promise<DttGoodsItem[]> {
+  if (USE_MOCK) {
+    goodsCache = loadMockData<DttGoodsItem[]>('core_goods_v3', DEFAULT_GOODS)
+    return goodsCache
+  }
+  try {
+    const page = await fetchGoodsPage({ page: 1, pageSize: 100 })
+    goodsCache = page.list
+    return goodsCache
+  } catch {
+    goodsCache = loadMockData<DttGoodsItem[]>('core_goods_v3', DEFAULT_GOODS)
+    return goodsCache
+  }
+}
+
+export async function saveGoodsRemote(
+  item: Partial<DttGoodsItem> & { title: string; price: number; platformCategoryId?: number | null },
+  editingId?: string | null,
+) {
+  if (USE_MOCK) return null
+  if (editingId) {
+    return updateGoodsApi(editingId, {
+      title: item.title,
+      subtitle: item.description,
+      priceYuan: item.price,
+      stock: item.stock,
+      platformCategoryPath: item.category,
+      platformCategoryId: item.platformCategoryId,
+      status: item.status === '已下架' ? 2 : 1,
+    })
+  }
+  return createGoodsApi({
+    title: item.title,
+    subtitle: item.description,
+    priceYuan: item.price,
+    originalPriceYuan: item.originalPrice,
+    stock: item.stock,
+    platformCategoryPath: item.category,
+    platformCategoryId: item.platformCategoryId,
+  })
+}
+
+export async function deleteGoodsRemote(ids: string[]) {
+  if (USE_MOCK) return
+  for (const id of ids) {
+    await deleteGoodsApi(id)
+  }
+}
+
 export function getGroupList(): DttGroupActivity[] {
-  return loadMockData<DttGroupActivity[]>('core_groups', DEFAULT_GROUPS)
+  return groupsCache ?? (USE_MOCK ? loadMockData<DttGroupActivity[]>('core_groups', DEFAULT_GROUPS) : [])
 }
 export function setGroupList(list: DttGroupActivity[]): void {
+  groupsCache = list
   saveMockData('core_groups', list)
+}
+
+export async function loadGroupList(): Promise<DttGroupActivity[]> {
+  if (USE_MOCK) {
+    groupsCache = loadMockData<DttGroupActivity[]>('core_groups', DEFAULT_GROUPS)
+    return groupsCache
+  }
+  try {
+    const page = await fetchActivitiesPage({ page: 1, pageSize: 100 })
+    groupsCache = page.list
+    return groupsCache
+  } catch {
+    groupsCache = loadMockData<DttGroupActivity[]>('core_groups', DEFAULT_GROUPS)
+    return groupsCache
+  }
+}
+
+export async function loadGroupDetail(id: string): Promise<DttGroupActivity | null> {
+  if (USE_MOCK) {
+    return getGroupList().find((g) => g.id === id) || null
+  }
+  try {
+    const detail = await fetchActivityDetail(id)
+    return detail.activity
+  } catch {
+    return getGroupList().find((g) => g.id === id) || null
+  }
+}
+
+export async function saveGroupRemote(form: {
+  title: string
+  category: string
+  status: DttGroupActivity['status']
+  endTime: string
+  goodsIds: string[]
+}, editingId?: string | null) {
+  if (USE_MOCK) return null
+  if (editingId) {
+    try {
+      await updateActivityApi(editingId, {
+        title: form.title,
+        description: form.category,
+        endTime: form.endTime,
+        status: activityStatusToCode(form.status),
+      })
+    } catch {
+      await updateActivityStatusApi(editingId, activityStatusToCode(form.status))
+    }
+    return loadGroupDetail(editingId)
+  }
+  const goods = form.goodsIds
+    .map((id) => Number(id))
+    .filter((id) => Number.isFinite(id) && id > 0)
+    .map((goodsId) => ({ goodsId, priceFen: 0, stock: 0 }))
+  return createActivityApi({
+    title: form.title,
+    description: form.category,
+    endTime: form.endTime,
+    status: activityStatusToCode(form.status),
+    goods,
+  })
+}
+
+export async function updateGroupStatusRemote(id: string, status: DttGroupActivity['status']) {
+  if (USE_MOCK) return
+  await updateActivityStatusApi(id, activityStatusToCode(status))
 }
 
 export function getViolationList(): DttViolationItem[] {
@@ -338,8 +491,23 @@ export function setViolationList(list: DttViolationItem[]): void {
 }
 
 export function getShopInfo(): DttShopInfo {
-  return loadMockData<DttShopInfo>('core_shop_info_v2', DEFAULT_SHOP_INFO)
+  return shopCache ?? (USE_MOCK ? loadMockData<DttShopInfo>('core_shop_info_v2', DEFAULT_SHOP_INFO) : DEFAULT_SHOP_INFO)
 }
 export function setShopInfo(info: DttShopInfo): void {
+  shopCache = info
   saveMockData('core_shop_info_v2', info)
+}
+
+export async function loadShopInfo(): Promise<DttShopInfo> {
+  if (USE_MOCK) {
+    shopCache = loadMockData<DttShopInfo>('core_shop_info_v2', DEFAULT_SHOP_INFO)
+    return shopCache
+  }
+  try {
+    shopCache = await fetchShopInfoFromMe()
+    return shopCache
+  } catch {
+    shopCache = loadMockData<DttShopInfo>('core_shop_info_v2', DEFAULT_SHOP_INFO)
+    return shopCache
+  }
 }

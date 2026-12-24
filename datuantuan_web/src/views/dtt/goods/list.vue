@@ -314,6 +314,10 @@ import {
   getCategories,
   getGoodsList,
   getGoodsThumb,
+  loadCategories,
+  loadGoodsList,
+  saveGoodsRemote,
+  deleteGoodsRemote,
   setCategories,
   setGoodsList,
   type DttGoodsItem
@@ -406,6 +410,11 @@ function persist() {
   setGoodsList(allGoods.value)
 }
 
+async function reloadGoods() {
+  allGoods.value = await loadGoodsList()
+  categories.value = await loadCategories()
+}
+
 function selectAllRows() {
   pagedGoods.value.forEach(row => tableRef.value?.toggleRowSelection(row, true))
 }
@@ -453,17 +462,22 @@ function handleGoGroup() {
   router.push('/groups')
 }
 
-function duplicateGoods(row: DttGoodsItem) {
-  const copy: DttGoodsItem = {
-    ...row,
-    id: 'g_' + Date.now(),
-    goodsId: String(1045387000000 + Math.floor(Math.random() * 900000)),
-    title: `${row.title}（副本）`,
-    updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+async function duplicateGoods(row: DttGoodsItem) {
+  try {
+    await saveGoodsRemote({
+      title: `${row.title}（副本）`,
+      description: row.description,
+      category: row.category,
+      price: row.price,
+      originalPrice: row.originalPrice,
+      stock: row.stock,
+      status: '销售中'
+    })
+    await reloadGoods()
+    ElMessage.success('已复制商品')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '复制商品失败')
   }
-  allGoods.value.unshift(copy)
-  persist()
-  ElMessage.success('已复制商品')
 }
 
 function deleteGoods(ids: string[]) {
@@ -472,11 +486,14 @@ function deleteGoods(ids: string[]) {
     cancelButtonText: '取消',
     type: 'warning'
   })
-    .then(() => {
-      const set = new Set(ids)
-      allGoods.value = allGoods.value.filter(g => !set.has(g.id))
-      persist()
-      ElMessage.success('删除成功')
+    .then(async () => {
+      try {
+        await deleteGoodsRemote(ids)
+        await reloadGoods()
+        ElMessage.success('删除成功')
+      } catch (err: any) {
+        ElMessage.error(err?.message || '删除失败')
+      }
     })
     .catch(() => {})
 }
@@ -531,7 +548,7 @@ function openGoodsEditor(row?: DttGoodsItem) {
   viewMode.value = 'editGoods'
 }
 
-function saveGoods() {
+async function saveGoods() {
   if (!goodsForm.title.trim()) {
     ElMessage.warning('请输入商品名称')
     return
@@ -539,39 +556,23 @@ function saveGoods() {
   const priceNum = Number(goodsForm.price) || 0
   const originNum = Number(goodsForm.originalPrice) || priceNum
   const stockNum = Number(goodsForm.stock) || 99
-  if (editingId.value) {
-    const target = allGoods.value.find(g => g.id === editingId.value)
-    if (target) {
-      target.title = goodsForm.title.trim()
-      target.description = goodsForm.description.trim()
-      target.category = goodsForm.category || '未分类'
-      target.price = priceNum
-      target.originalPrice = originNum
-      target.stock = stockNum
-      target.costPrice = goodsForm.costPrice ? Number(goodsForm.costPrice) : null
-      target.goodsCode = goodsForm.goodsCode.trim()
-    }
-  } else {
-    allGoods.value.unshift({
-      id: 'g_' + Date.now(),
-      goodsId: String(1045387000000 + Math.floor(Math.random() * 900000)),
+  try {
+    await saveGoodsRemote({
       title: goodsForm.title.trim(),
       description: goodsForm.description.trim(),
+      category: goodsForm.goodsCategoryPath || goodsForm.category || '未分类',
       price: priceNum,
       originalPrice: originNum,
-      spec: '',
-      category: goodsForm.category || '未分类',
       stock: stockNum,
       status: '销售中',
-      inMall: false,
-      costPrice: goodsForm.costPrice ? Number(goodsForm.costPrice) : null,
-      goodsCode: goodsForm.goodsCode.trim(),
-      updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
-    })
+      platformCategoryId: goodsForm.goodsCategoryId
+    }, editingId.value)
+    await reloadGoods()
+    viewMode.value = 'list'
+    ElMessage.success(editingId.value ? '商品已修改' : '商品已添加')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '保存商品失败')
   }
-  persist()
-  viewMode.value = 'list'
-  ElMessage.success(editingId.value ? '商品已修改' : '商品已添加')
 }
 
 // 导入团购/店铺商品弹窗
@@ -621,7 +622,8 @@ function checkEditGoodsQuery() {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
+  await reloadGoods()
   checkEditGoodsQuery()
 })
 

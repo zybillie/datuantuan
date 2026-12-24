@@ -65,20 +65,23 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getGroupList } from '@/api/dtt/coreData'
+import { getGroupList, loadGroupList, type DttGroupActivity } from '@/api/dtt/coreData'
 
 const route = useRoute()
 const router = useRouter()
 const activeTab = ref('funds')
 
-const groups = getGroupList()
+const groups = ref<DttGroupActivity[]>(getGroupList())
+onMounted(async () => {
+  groups.value = await loadGroupList()
+})
 const activity = computed(() => {
   const actNo = String(route.query.actNo || '')
   return (
-    groups.find((g) => g.id === actNo) ||
-    groups[0] || {
+    groups.value.find((g) => g.id === actNo) ||
+    groups.value[0] || {
       id: actNo || 'act_default',
       title: '取快递 方便',
       orderCount: 1,

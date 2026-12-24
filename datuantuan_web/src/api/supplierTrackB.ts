@@ -39,8 +39,52 @@ export async function queryPurchaseOrderCounters() {
     return clone(PURCHASE_ORDER_COUNTERS_FIXTURE)
 }
 
-export async function queryPurchasePayList(_params?: Record<string, any>) {
-    return clone(PURCHASE_PAY_LIST_FIXTURE)
+export async function queryPurchasePayList(params?: Record<string, any>) {
+    try {
+        const { fetchSupplierSettlements, createSupplierSettlementApi } = await import('@/api/dtt/realApi')
+        const { fenToYuanText } = await import('@/api/dtt/money')
+        let result = await fetchSupplierSettlements({
+            page: 1,
+            pageSize: params?.pageSize || 20,
+            keyword: params?.settleSn || undefined,
+        })
+        if (!result.total) {
+            const end = new Date()
+            const start = new Date()
+            start.setDate(end.getDate() - 30)
+            const fmt = (d: Date) => d.toISOString().slice(0, 10)
+            await createSupplierSettlementApi({ periodStart: fmt(start), periodEnd: fmt(end) })
+            result = await fetchSupplierSettlements({ page: 1, pageSize: params?.pageSize || 20 })
+        }
+        const statusMap: Record<number, string> = { 1: '待支付', 2: '已支付' }
+        const tab = String(params?.status || '全部')
+        let list = (result.list || []).map((row: any) => ({
+            id: row.id,
+            leader: '大团团团长',
+            groupTitle: `${row.period_start || ''} ~ ${row.period_end || ''}`,
+            goodsInfo: `订单 ${row.order_count || 0} 笔`,
+            amount: fenToYuanText(row.amount_fen),
+            settleSn: row.settlement_sn,
+            createTime: row.created_at,
+            payTime: Number(row.status) === 2 ? row.updated_at : '--',
+            status: statusMap[Number(row.status)] || '待确认',
+            rawStatus: Number(row.status),
+        }))
+        if (tab === '待支付') list = list.filter((r) => r.rawStatus === 1)
+        if (tab === '已支付') list = list.filter((r) => r.rawStatus === 2)
+        if (tab === '待确认') list = list.filter((r) => r.rawStatus === 1)
+        return {
+            success: true,
+            error_code: 0,
+            result: {
+                total: list.length,
+                list,
+                summary: result.summary,
+            },
+        }
+    } catch {
+        return clone(PURCHASE_PAY_LIST_FIXTURE)
+    }
 }
 
 export async function queryBatchRefundOrders(_params?: Record<string, any>) {

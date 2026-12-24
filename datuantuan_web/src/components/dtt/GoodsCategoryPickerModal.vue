@@ -35,6 +35,8 @@
           placeholder="搜索商品品类名称（支持 102 个一级品类及子品类）"
           clearable
           size="default"
+          @input="runRemoteSearch"
+          @clear="remoteSearch = []"
         />
       </div>
 
@@ -144,7 +146,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import {
   PC_MAIN_CATEGORIES,
   PC_GOODS_CATEGORIES,
@@ -153,6 +155,7 @@ import {
   type GoodsCategorySelection,
   type RecentGoodsCategory,
 } from '@/data/goodsCategories'
+import { fetchCategoryTree, fetchRecentCategories, searchCategories } from '@/api/dtt/realApi'
 
 defineProps<{
   modelValue: boolean
@@ -166,10 +169,52 @@ const emit = defineEmits<{
 const mainCategories = PC_MAIN_CATEGORIES
 const recentList = ref<RecentGoodsCategory[]>([...PC_RECENT_CATEGORIES])
 const keyword = ref('')
+const pcCategories = ref<GoodsCategoryNode[]>(PC_GOODS_CATEGORIES)
+const remoteSearch = ref<GoodsCategorySelection[]>([])
+
+function mapTreeNode(node: any): GoodsCategoryNode {
+  return {
+    id: Number(node.id),
+    name: String(node.name || ''),
+    parentId: Number(node.parentId || 0),
+    level: Number(node.level || 1),
+    leaf: Boolean(node.leaf),
+    mainCategoryName: String(node.mainCategoryName || ''),
+    children: Array.isArray(node.children) ? node.children.map(mapTreeNode) : [],
+  }
+}
+
+onMounted(async () => {
+  try {
+    const tree = await fetchCategoryTree('pc')
+    if (Array.isArray(tree.tree) && tree.tree.length) {
+      pcCategories.value = tree.tree.map(mapTreeNode)
+    }
+    const recent = await fetchRecentCategories()
+    if (Array.isArray(recent.category_list) && recent.category_list.length) {
+      recentList.value = recent.category_list.map((item: any) => ({
+        staple_name: '',
+        cat_id: Number(item.cat_id3 || item.cat_id2 || item.cat_id1),
+        cat_name: String(item.cat_name3 || item.cat_name2 || item.cat_name1 || ''),
+        cat_name1: String(item.cat_name1 || ''),
+        cat_name2: item.cat_name2,
+        cat_name3: item.cat_name3,
+        cat_id1: Number(item.cat_id1 || 0),
+        cat_id2: item.cat_id2,
+        cat_id3: item.cat_id3,
+        cat_id4: item.cat_id4,
+        level: 3,
+        leaf: true,
+      }))
+    }
+  } catch {
+    // 接口失败时保留本地品类树兜底
+  }
+})
 
 const groupedL1 = computed<Record<string, GoodsCategoryNode[]>>(() => {
   const map: Record<string, GoodsCategoryNode[]> = {}
-  for (const item of PC_GOODS_CATEGORIES) {
+  for (const item of pcCategories.value) {
     const key = item.mainCategoryName || '其他'
     if (!map[key]) map[key] = []
     map[key].push(item)
@@ -248,7 +293,7 @@ function selectL3(l3: GoodsCategoryNode) {
 
 const flatSelections = computed<GoodsCategorySelection[]>(() => {
   const out: GoodsCategorySelection[] = []
-  for (const l1 of PC_GOODS_CATEGORIES) {
+  for (const l1 of pcCategories.value) {
     out.push({
       id: l1.id,
       name: l1.name,
@@ -281,10 +326,31 @@ const flatSelections = computed<GoodsCategorySelection[]>(() => {
 const searchMatches = computed(() => {
   const q = keyword.value.trim().toLowerCase()
   if (!q) return []
+  if (remoteSearch.value.length) return remoteSearch.value
   return flatSelections.value
     .filter((item) => item.pathLabel.toLowerCase().includes(q) || String(item.id).includes(q))
     .slice(0, 50)
 })
+
+async function runRemoteSearch() {
+  const q = keyword.value.trim()
+  if (!q) {
+    remoteSearch.value = []
+    return
+  }
+  try {
+    const res = await searchCategories(q)
+    remoteSearch.value = (res.cat_info_v2_lists || []).map((item: any) => ({
+      id: Number(item.cat_id),
+      name: String(item.cat_name || ''),
+      pathNames: [String(item.cat_name || '')],
+      pathIds: [Number(item.cat_id)],
+      pathLabel: String(item.cat_name || ''),
+    }))
+  } catch {
+    remoteSearch.value = []
+  }
+}
 
 function applySelection(sel: GoodsCategorySelection) {
   currentSelection.value = sel
