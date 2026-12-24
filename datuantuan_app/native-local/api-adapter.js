@@ -1139,6 +1139,751 @@ function createApiAdapter(deps) {
     });
   }
 
+  // ======================================================================
+  // 核心写链路（feat/mp-core-order-activity-write-apis）
+  // 发团/编辑/上下架、团购详情、买家下单/支付/取消/确认收货、关注/取关、图片上传
+  // ======================================================================
+  var ACTIVITY_STATUS_ONGOING = 1;
+  var ACTIVITY_STATUS_ENDED = 2;
+  var ACTIVITY_STATUS_DRAFT = 3;
+  var ORDER_STATUS_PAID = 20;
+  var ORDER_STATUS_COMPLETED = 40;
+  var ORDER_STATUS_CANCELLED = 50;
+  var orderSnToId = {};
+  var pendingPayOrderId = 0;
+  var pendingPayOrderSn = '';
+
+  function isOk2xx(r) {
+    return !!(r && r.statusCode >= 200 && r.statusCode < 300 && r.data && typeof r.data === 'object');
+  }
+
+  function kttFail(msg, code) {
+    return {
+      success: false,
+      error_code: code || 4000000,
+      errorCode: code || 4000000,
+      error_msg: msg || '操作失败',
+      errorMsg: msg || '操作失败',
+      result: null
+    };
+  }
+
+  function deliverBizError(u, opts, r, tag) {
+    var d = (r && r.data) || {};
+    recordTrace('__apiBizErrors', u + ':' + tag + ':' + ((r && r.statusCode) || 0));
+    deliver(opts, kttFail(d.error_msg || d.message || '操作失败', d.error_code), 200);
+  }
+
+  function parseDttActivityId(v) {
+    if (v === undefined || v === null || v === '') return 0;
+    var s = String(v);
+    if (/^\d+$/.test(s)) return Number(s);
+    var m = s.match(/dtt[-_]act[-_](\d+)/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  function pickActivityId(b, opts) {
+    var keys = ['collection_activity_no', 'collectionActivityNo', 'activity_no', 'activityNo', 'activity_id', 'activityId', 'id'];
+    for (var i = 0; i < keys.length; i++) {
+      var id = parseDttActivityId(b[keys[i]]);
+      if (id) return id;
+    }
+    var q = String((opts && opts.url) || '').split('?')[1] || '';
+    var m = q.match(/(?:collection_activity_no|activity_no|activityNo)=([^&]+)/);
+    if (m) {
+      try { return parseDttActivityId(decodeURIComponent(m[1])); } catch (e) { return parseDttActivityId(m[1]); }
+    }
+    return 0;
+  }
+
+  function toIsoTime(v) {
+    if (v === undefined || v === null || v === '') return '';
+    var n = Number(v);
+    if (!isNaN(n) && n > 0) {
+      if (n < 1e11) n = n * 1000;
+      return new Date(n).toISOString();
+    }
+    var t = Date.parse(String(v).replace(/-/g, '/'));
+    return isNaN(t) ? String(v) : new Date(t).toISOString();
+  }
+
+  function extractActivityGoods(b) {
+    var list = b.goods_list || b.goodsList || b.goods_info_with_sku_vo_list || b.goodsInfoWithSkuVoList || b.goods;
+    if (!Array.isArray(list)) return null;
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var g = list[i] || {};
+      var gid = Number(g.goods_id || g.goodsId || g.material_id || g.materialId || g.foreign_goods_id || g.foreignGoodsId || 0);
+      if (!gid) continue;
+      var skus = g.sku_list || g.skuList || [];
+      var sku0 = (Array.isArray(skus) && skus[0]) || {};
+      var price = sku0.price !== undefined ? sku0.price : (sku0.group_price !== undefined ? sku0.group_price : (g.price !== undefined ? g.price : g.price_fen));
+      var stock = 0;
+      if (Array.isArray(skus)) {
+        for (var j = 0; j < skus.length; j++) stock += Number((skus[j] && (skus[j].total_quantity !== undefined ? skus[j].total_quantity : skus[j].totalQuantity)) || 0);
+      }
+      if (!stock) stock = Number(g.stock || g.quantity || 0);
+      out.push({
+        goodsId: gid,
+        priceFen: Math.max(0, Math.round(Number(price) || 0)),
+        limitPerUser: Math.max(0, Number(g.limit_buy || g.limitBuy || 0)),
+        stock: Math.max(0, stock)
+      });
+    }
+    return out;
+  }
+
+  function extractActivityCover(b) {
+    var bg = b.bg_url || b.bgUrl || b.cover_url || b.coverUrl || '';
+    if (bg) return resolveImageUrl(String(bg));
+    var list = b.goods_list || b.goodsList || [];
+    for (var i = 0; i < list.length; i++) {
+      var imgs = list[i] && (list[i].goods_image_url_list || list[i].goodsImageUrlList);
+      if (Array.isArray(imgs) && imgs[0]) return resolveImageUrl(String(imgs[0]));
+    }
+    return '';
+  }
+
+  function extractActivityDesc(b) {
+    if (b.description !== undefined) return String(b.description || '');
+    var vos = b.image_text_vos || b.imageTextVos;
+    if (Array.isArray(vos)) {
+      var texts = [];
+      for (var i = 0; i < vos.length; i++) {
+        var v = vos[i] || {};
+        var t = v.content !== undefined ? v.content : v.text;
+        if (typeof t === 'string' && t.trim() && Number(v.type || 0) === 0) texts.push(t.trim());
+      }
+      if (texts.length) return texts.join('\n');
+    }
+    return undefined;
+  }
+
+  function buildActivityCommitResult(a) {
+    var goods = Array.isArray(a.goods) ? a.goods : [];
+    var no = 'dtt_act_' + a.id;
+    return {
+      collection_activity_no: no,
+      collectionActivityNo: no,
+      activity_no: no,
+      activityNo: no,
+      activity_id: Number(a.id),
+      status: Number(a.status || 1),
+      goods_commit_list: goods.map(function (g) {
+        return { goods_id: Number(g.goods_id), goodsId: Number(g.goods_id), goods_name: g.title || '', goodsName: g.title || '', check_status: 2, checkStatus: 2 };
+      }),
+      goodsCommitList: goods.map(function (g) {
+        return { goodsId: Number(g.goods_id), goodsName: g.title || '', checkStatus: 2 };
+      }),
+      alter_activity_commit_id: '',
+      alterActivityCommitId: '',
+      is_need_crime_reminder: false,
+      isNeedCrimeReminder: false
+    };
+  }
+
+  function handleGenerateActivityNo(u, opts) {
+    recordTrace('__apiHits', u);
+    deliver(opts, kttOk('dtt_new_' + Date.now()), 200);
+  }
+
+  function handleActivityCreate(u, opts) {
+    var b = safeParseBody(opts.data);
+    var title = String(b.title || '').trim();
+    if (!title) { deliver(opts, kttFail('团购活动标题不能为空', 40003), 200); return; }
+    var payload = { title: title, status: b.save_preview || b.savePreview ? ACTIVITY_STATUS_DRAFT : ACTIVITY_STATUS_ONGOING };
+    var desc = extractActivityDesc(b);
+    if (desc !== undefined) payload.description = desc;
+    var cover = extractActivityCover(b);
+    if (cover) payload.coverUrl = cover;
+    var endIso = toIsoTime(b.end_time || b.endTime);
+    if (endIso) payload.endTime = endIso;
+    var goods = extractActivityGoods(b);
+    if (goods && goods.length) payload.goods = goods;
+    authRequest('POST', '/api/activities', payload, function (err, r) {
+      if (err || !r) { fallbackToMock(u, opts, 'act_create_net'); return; }
+      if (!isOk2xx(r) || !r.data.success || !r.data.result) { deliverBizError(u, opts, r, 'act_create'); return; }
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(buildActivityCommitResult(r.data.result)), 200);
+    });
+  }
+
+  function handleActivityModify(u, opts) {
+    var b = safeParseBody(opts.data);
+    var actId = pickActivityId(b, opts);
+    if (!actId) { fallbackToMock(u, opts, 'act_modify_no_id'); return; }
+    var payload = {};
+    if (b.title !== undefined) payload.title = String(b.title || '').trim();
+    var desc = extractActivityDesc(b);
+    if (desc !== undefined) payload.description = desc;
+    var cover = extractActivityCover(b);
+    if (cover) payload.coverUrl = cover;
+    var endIso = toIsoTime(b.end_time || b.endTime);
+    if (endIso) payload.endTime = endIso;
+    var goods = extractActivityGoods(b);
+    if (goods) payload.goods = goods;
+    if (b.is_restart || b.isRestart) payload.status = ACTIVITY_STATUS_ONGOING;
+    else if (b.save_preview || b.savePreview) payload.status = ACTIVITY_STATUS_DRAFT;
+    authRequest('PUT', '/api/activities/' + actId, payload, function (err, r) {
+      if (err || !r) { fallbackToMock(u, opts, 'act_modify_net'); return; }
+      if (!isOk2xx(r) || !r.data.success || !r.data.result) { deliverBizError(u, opts, r, 'act_modify'); return; }
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(buildActivityCommitResult(r.data.result)), 200);
+    });
+  }
+
+  function handleActivityOperateStatus(u, opts) {
+    var b = safeParseBody(opts.data);
+    var actId = pickActivityId(b, opts);
+    if (!actId && Array.isArray(b.collection_activity_no_list) && b.collection_activity_no_list.length) {
+      actId = parseDttActivityId(b.collection_activity_no_list[0]);
+    }
+    if (!actId) { fallbackToMock(u, opts, 'act_status_no_id'); return; }
+    var target = ACTIVITY_STATUS_ONGOING;
+    if (u === '/api/ktt_group/activity_operate/stop') target = ACTIVITY_STATUS_ENDED;
+    else if (u === '/api/ktt_group/activity_operate/hide' || /\/delete$|real_delete$/.test(u)) target = ACTIVITY_STATUS_DRAFT;
+    authRequest('PUT', '/api/activities/' + actId + '/status', { status: target }, function (err, r) {
+      if (err || !r) { fallbackToMock(u, opts, 'act_status_net'); return; }
+      if (!isOk2xx(r) || !r.data.success) { deliverBizError(u, opts, r, 'act_status'); return; }
+      recordTrace('__apiHits', u);
+      var res = kttOk(true);
+      res.activity_status = target;
+      res.collection_activity_no = 'dtt_act_' + actId;
+      deliver(opts, res, 200);
+    });
+  }
+
+  // 发布/编辑后前端轮询商品审核状态：真实后端同步落库，直接返回全部「审核通过」
+  function handleActivityCommitStatus(u, opts) {
+    var b = safeParseBody(opts.data);
+    var actId = pickActivityId(b, opts);
+    function reply(goods) {
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        goods_error_list: goods.map(function (g) { return { goods_id: Number(g.goods_id), goodsId: Number(g.goods_id), check_status: 2, checkStatus: 2 }; }),
+        goodsErrorList: goods.map(function (g) { return { goodsId: Number(g.goods_id), checkStatus: 2 }; }),
+        goods_modify_result: 0,
+        goodsModifyResult: 0,
+        restart_response: { is_success: true, isSuccess: true },
+        restartResponse: { isSuccess: true }
+      }), 200);
+    }
+    if (!actId) { reply([]); return; }
+    rawRequest('GET', '/api/activities/' + actId, undefined, getToken(), function (err, r) {
+      var goods = (!err && isOk2xx(r) && r.data.result && Array.isArray(r.data.result.goods)) ? r.data.result.goods : [];
+      reply(goods);
+    });
+  }
+
+  function mapActivityStatusForPage(st) {
+    st = Number(st || 1);
+    if (st === 2) return 20;
+    if (st === 3) return -10;
+    return 1;
+  }
+
+  function fetchActivityDetail(actId, cb) {
+    rawRequest('GET', '/api/activities/' + actId, undefined, getToken(), function (err, r) {
+      if (err || !r) { cb({ net: true }); return; }
+      if (r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) { cb({ status: r.statusCode, data: r.data }); return; }
+      cb(null, r.data.result);
+    });
+  }
+
+  // 团长编辑页回显：/api/ktt_group/group_query/v2/query_edit_page_for_business
+  function handleActivityEditPageForBusiness(u, opts) {
+    var b = safeParseBody(opts.data);
+    var actId = pickActivityId(b, opts);
+    if (!actId) { fallbackToMock(u, opts, ''); return; }
+    fetchActivityDetail(actId, function (err, a) {
+      if (err) {
+        if (err.net) { fallbackToMock(u, opts, 'act_edit_net'); return; }
+        deliverBizError(u, opts, { statusCode: err.status, data: err.data }, 'act_edit');
+        return;
+      }
+      var goods = Array.isArray(a.goods) ? a.goods : [];
+      var cover = resolveImageUrl(a.cover_url);
+      var now = Date.now();
+      var startMs = toTimestampMs(a.start_time || a.created_at) || now;
+      var endMs = a.end_time ? toTimestampMs(a.end_time) : (startMs + 7 * 86400000);
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        collectionActivityNo: 'dtt_act_' + a.id,
+        title: a.title || '',
+        status: mapActivityStatusForPage(a.status),
+        activityType: 0,
+        subActivityType: 0,
+        bgUrl: cover,
+        startTime: String(startMs),
+        endTime: String(endMs),
+        serverTime: now,
+        imageTextVos: a.description ? [{ type: 0, content: a.description }] : [],
+        goodsInfoWithSkuVoList: goods.map(function (g) {
+          var gc = resolveImageUrl(g.cover_url) || cover || findFallbackGoodsCover({ id: g.goods_id, title: g.title });
+          var price = Number(g.price_fen || 0);
+          var stock = Number(g.stock || 0);
+          return {
+            goodsId: Number(g.goods_id),
+            goodsName: g.title || '',
+            goodsDesc: '',
+            categoryName: '未分类',
+            goodsImageUrlList: gc ? [gc] : [],
+            goodsStatus: 1,
+            skuList: [{
+              skuId: Number(g.goods_id) * 100 + 1,
+              price: price,
+              groupPrice: price,
+              totalQuantity: stock,
+              quantity: stock,
+              remainQuantity: stock,
+              soldQuantity: Number(g.sold_count || 0),
+              quantityType: 0,
+              thumbUrl: gc || '',
+              specIdList: [],
+              isOnSale: 1
+            }]
+          };
+        }),
+        expressList: [],
+        organizer: {
+          userName: a.captain_shop_name || a.captain_nickname || '大团团团长',
+          userNo: 'dtt-captain-' + (a.captain_id || 1),
+          avatar: a.captain_avatar_url || ''
+        }
+      }), 200);
+    });
+  }
+
+  // ---- 订单 ----
+  function extractOrderItems(b) {
+    var list = b.order_goods_list || b.orderGoodsList || b.items || b.goods_list || b.goodsList;
+    var out = [];
+    if (Array.isArray(list)) {
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i] || {};
+        var gid = Number(it.goods_id || it.goodsId || 0);
+        if (!gid) continue;
+        var row = { goodsId: gid, quantity: Math.max(1, Math.floor(Number(it.goods_num || it.goodsNum || it.goods_number || it.goodsNumber || it.quantity || 1))) };
+        var sid = Number(it.sku_id || it.skuId || 0);
+        if (sid) row.skuId = sid;
+        out.push(row);
+      }
+    }
+    if (!out.length && (b.goods_id || b.goodsId)) {
+      out.push({ goodsId: Number(b.goods_id || b.goodsId), quantity: Math.max(1, Math.floor(Number(b.goods_number || b.goodsNumber || 1))) });
+    }
+    return out;
+  }
+
+  function rememberOrder(o) {
+    if (o && o.id && o.order_sn) orderSnToId[String(o.order_sn)] = Number(o.id);
+  }
+
+  function resolveOrderId(b, opts, cb) {
+    var direct = b.order_id || b.orderId || b.id;
+    if (direct && /^\d+$/.test(String(direct))) { cb(Number(direct)); return; }
+    var keys = ['parent_order_sn', 'parentOrderSn', 'order_sn', 'orderSn', 'pay_sn', 'paySn'];
+    var sn = '';
+    for (var i = 0; i < keys.length && !sn; i++) { if (b[keys[i]]) sn = String(b[keys[i]]); }
+    if (!sn && Array.isArray(b.parent_order_sn_list) && b.parent_order_sn_list.length) sn = String(b.parent_order_sn_list[0]);
+    if (!sn) {
+      var q = String((opts && opts.url) || '').split('?')[1] || '';
+      var m = q.match(/(?:parent_order_sn|order_sn|parentOrderSn|orderSn)=([^&]+)/);
+      if (m) sn = decodeURIComponent(m[1]);
+    }
+    if (!sn && direct) sn = String(direct);
+    if (!sn) { cb(0); return; }
+    if (orderSnToId[sn]) { cb(orderSnToId[sn]); return; }
+    if (/^\d+$/.test(sn)) {
+      // 纯数字：优先按后端订单 id 处理，查不到再按 order_sn 检索
+      authRequest('GET', '/api/orders/' + sn, undefined, function (err, r) {
+        if (!err && isOk2xx(r) && r.data.success && r.data.result) { rememberOrder(r.data.result); cb(Number(r.data.result.id)); return; }
+        lookupOrderBySn(sn, cb);
+      });
+      return;
+    }
+    lookupOrderBySn(sn, cb);
+  }
+
+  function lookupOrderBySn(sn, cb) {
+    authRequest('GET', '/api/orders?page=1&pageSize=50&keyword=' + encodeURIComponent(sn), undefined, function (err, r) {
+      var rows = (!err && isOk2xx(r) && r.data.result && Array.isArray(r.data.result.list)) ? r.data.result.list : [];
+      for (var i = 0; i < rows.length; i++) {
+        rememberOrder(rows[i]);
+        if (String(rows[i].order_sn) === sn || String(rows[i].id) === sn) { cb(Number(rows[i].id)); return; }
+      }
+      cb(0);
+    });
+  }
+
+  function handleOrderCreate(u, opts) {
+    var b = safeParseBody(opts.data);
+    var items = extractOrderItems(b);
+    if (!items.length) { deliver(opts, kttFail('下单商品明细不能为空', 40005), 200); return; }
+    var payload = { items: items };
+    var actId = pickActivityId(b, opts);
+    if (actId) payload.activityId = actId;
+    if (b.receiver_name || b.receiverName) payload.receiverName = String(b.receiver_name || b.receiverName);
+    if (b.receiver_phone || b.receiverPhone) payload.receiverPhone = String(b.receiver_phone || b.receiverPhone);
+    if (b.receiver_address || b.receiverAddress) payload.receiverAddress = String(b.receiver_address || b.receiverAddress);
+    var memo = b.buyer_memo || b.buyerMemo || b.remark;
+    if (memo) payload.remark = String(memo);
+    authRequest('POST', '/api/orders', payload, function (err, r) {
+      if (err || !r) { fallbackToMock(u, opts, 'order_create_net'); return; }
+      if (!isOk2xx(r) || !r.data.success || !r.data.result) { deliverBizError(u, opts, r, 'order_create'); return; }
+      var o = r.data.result;
+      rememberOrder(o);
+      pendingPayOrderId = Number(o.id);
+      pendingPayOrderSn = String(o.order_sn || o.id);
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        type: 1,
+        order_sn: pendingPayOrderSn,
+        orderSn: pendingPayOrderSn,
+        pay_sn: pendingPayOrderSn,
+        paySn: pendingPayOrderSn,
+        parent_order_sn: pendingPayOrderSn,
+        parentOrderSn: pendingPayOrderSn,
+        parent_order_sn_list: [pendingPayOrderSn],
+        parentOrderSnList: [pendingPayOrderSn],
+        parent_detail_list: [],
+        parentDetailList: [],
+        has_failed_sub_order: false,
+        hasFailedSubOrder: false,
+        order_id: Number(o.id),
+        orderId: Number(o.id),
+        order_status: Number(o.status || ORDER_STATUS_PAID),
+        pay_amount: Number(o.paid_amount_fen || o.total_amount_fen || 0)
+      }), 200);
+    });
+  }
+
+  // 订单状态流转：优先尝试任务约定的 POST /api/orders/:id/{pay|cancel|confirm}，
+  // 线上后端尚未提供该路由（404）时回退到已上线的 PUT /api/orders/:id/status
+  function transitionOrder(orderId, action, targetStatus, cb) {
+    authRequest('POST', '/api/orders/' + orderId + '/' + action, {}, function (err, r) {
+      if (!err && r && r.statusCode === 404 && r.data && r.data.message && /not found/i.test(String(r.data.message))) {
+        authRequest('PUT', '/api/orders/' + orderId + '/status', { status: targetStatus }, cb);
+        return;
+      }
+      cb(err, r);
+    });
+  }
+
+  function handleOrderPayPrepay(u, opts) {
+    var b = safeParseBody(opts.data);
+    if (!b.order_sn && !b.parent_order_sn && !b.orderSn && !b.parentOrderSn) {
+      var q = String(opts.url || '').split('?')[1] || '';
+      var m = q.match(/(?:order_sn|parent_order_sn)=([^&]+)/);
+      if (m) b.order_sn = decodeURIComponent(m[1]);
+    }
+    resolveOrderId(b, opts, function (orderId) {
+      if (!orderId) orderId = pendingPayOrderId;
+      if (!orderId) { deliver(opts, kttFail('订单不存在', 40404), 200); return; }
+      transitionOrder(orderId, 'pay', ORDER_STATUS_PAID, function (err, r) {
+        if (err || !r) { deliver(opts, kttFail('支付请求失败，请稍后重试', 50000), 200); return; }
+        if (!isOk2xx(r) || !r.data.success) { deliverBizError(u, opts, r, 'order_pay'); return; }
+        var o = r.data.result || {};
+        rememberOrder(o);
+        recordTrace('__apiHits', u);
+        // 模拟支付：返回 wx.requestPayment 参数，并打上 __dttSimulatedPay 标记，由 app.js 直接回调支付成功
+        deliver(opts, {
+          success: true,
+          error_code: 1000000,
+          timeStamp: String(Math.floor(Date.now() / 1000)),
+          nonceStr: 'dtt' + Date.now(),
+          package: 'prepay_id=dtt_simulated_' + orderId,
+          signType: 'MD5',
+          paySign: 'DTT_SIMULATED_PAY',
+          __dttSimulatedPay: true,
+          orderId: Number(orderId),
+          orderSn: o.order_sn || pendingPayOrderSn || String(orderId),
+          orderStatus: Number(o.status || ORDER_STATUS_PAID)
+        }, 200);
+      });
+    });
+  }
+
+  function handleOrderAfterPayment(u, opts) {
+    var b = safeParseBody(opts.data);
+    resolveOrderId(b, opts, function (orderId) {
+      if (!orderId) { deliver(opts, kttOk({ success: false }), 200); return; }
+      authRequest('GET', '/api/orders/' + orderId, undefined, function (err, r) {
+        var st = (!err && isOk2xx(r) && r.data.result) ? Number(r.data.result.status) : 0;
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({ success: st >= 20 && st <= 40, order_status: st, orderStatus: st }), 200);
+      });
+    });
+  }
+
+  function handleOrderCancelOrConfirm(u, opts, action, targetStatus) {
+    var b = safeParseBody(opts.data);
+    resolveOrderId(b, opts, function (orderId) {
+      if (!orderId) { fallbackToMock(u, opts, 'order_' + action + '_no_id'); return; }
+      transitionOrder(orderId, action, targetStatus, function (err, r) {
+        if (err || !r) { fallbackToMock(u, opts, 'order_' + action + '_net'); return; }
+        if (!isOk2xx(r) || !r.data.success) { deliverBizError(u, opts, r, 'order_' + action); return; }
+        rememberOrder(r.data.result);
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk(true), 200);
+      });
+    });
+  }
+
+  var CUSTOMER_ORDER_STATUS = {
+    10: { aggregate: 0, pay: 0, shipping: 0, cancel: 0, desc: '待支付' },
+    20: { aggregate: 1, pay: 1, shipping: 0, cancel: 0, desc: '待发货' },
+    30: { aggregate: 2, pay: 1, shipping: 1, cancel: 0, desc: '已发货' },
+    40: { aggregate: 3, pay: 1, shipping: 2, cancel: 0, desc: '已完成' },
+    50: { aggregate: 4, pay: 0, shipping: 0, cancel: 1, desc: '已取消' },
+    60: { aggregate: 5, pay: 1, shipping: 0, cancel: 0, desc: '已退款' }
+  };
+
+  function mapCustomerOrderDetail(o, activity) {
+    var st = Number(o.status || 20);
+    var cs = CUSTOMER_ORDER_STATUS[st] || CUSTOMER_ORDER_STATUS[20];
+    var items = Array.isArray(o.items) ? o.items : [];
+    var actNo = o.activity_id ? ('dtt_act_' + o.activity_id) : '';
+    return {
+      parentOrderSn: o.order_sn || String(o.id),
+      orderSn: o.order_sn || String(o.id),
+      orderId: Number(o.id),
+      activityNo: actNo,
+      collectionActivityNo: actNo,
+      activityTitle: (activity && activity.title) || '大团团团购活动',
+      title: (activity && activity.title) || '大团团团购活动',
+      activityStatus: activity ? mapActivityStatusForPage(activity.status) : 1,
+      activityShareable: true,
+      ownerNickName: (activity && (activity.captain_shop_name || activity.captain_nickname)) || '大团团团长',
+      ownerUserNo: 'dtt-captain-' + ((activity && activity.captain_id) || o.captain_id || 1),
+      ownerAvatar: (activity && activity.captain_avatar_url) || '',
+      orderStatus: st,
+      aggregateStatus: cs.aggregate,
+      payStatus: cs.pay,
+      shippingStatus: cs.shipping,
+      cancelStatus: cs.cancel,
+      orderStatusDesc: cs.desc,
+      displayType: 0,
+      expressType: 10,
+      orderAmount: Number(o.total_amount_fen || 0),
+      payAmount: Number(o.paid_amount_fen || 0),
+      shippingAmount: 0,
+      discountAmount: 0,
+      refundAmount: Number(o.refund_amount_fen || 0),
+      receiverName: o.receiver_name || '',
+      receiverPhone: o.receiver_phone || '',
+      receiverAddress: o.receiver_address || '',
+      buyerMemo: o.remark || '',
+      expressCompany: o.express_company || '',
+      expressNo: o.express_no || '',
+      createdAt: toTimestampMs(o.created_at),
+      payTime: o.paid_at ? toTimestampMs(o.paid_at) : 0,
+      afterSalesStatus: 0,
+      subOrderList: items.map(function (it) {
+        return {
+          subOrderSn: (o.order_sn || String(o.id)) + '-' + it.id,
+          goodsId: Number(it.goods_id),
+          skuId: Number(it.sku_id || 0),
+          goodsName: it.goods_title || '',
+          skuName: it.sku_name || '',
+          goodsPrice: Number(it.price_fen || 0),
+          goodsNum: Number(it.quantity || 1),
+          goodsNumber: Number(it.quantity || 1),
+          subtotalAmount: Number(it.subtotal_fen || 0),
+          thumbUrl: ''
+        };
+      })
+    };
+  }
+
+  function handleOrderDetail(u, opts) {
+    var b = safeParseBody(opts.data);
+    resolveOrderId(b, opts, function (orderId) {
+      if (!orderId) { fallbackToMock(u, opts, 'order_detail_no_id'); return; }
+      authRequest('GET', '/api/orders/' + orderId, undefined, function (err, r) {
+        if (err || !r) { fallbackToMock(u, opts, 'order_detail_net'); return; }
+        if (!isOk2xx(r) || !r.data.success || !r.data.result) { deliverBizError(u, opts, r, 'order_detail'); return; }
+        var o = r.data.result;
+        rememberOrder(o);
+        function done(activity) {
+          recordTrace('__apiHits', u);
+          var detail = mapCustomerOrderDetail(o, activity);
+          if (u === '/api/ktt_order/business/query/order_detail') {
+            deliver(opts, kttOk(Object.assign({}, mapOrderRow(o), { order: detail, sub_order_list: detail.subOrderList })), 200);
+          } else {
+            deliver(opts, kttOk({ order: detail }), 200);
+          }
+        }
+        if (o.activity_id) {
+          fetchActivityDetail(Number(o.activity_id), function (aErr, a) { done(aErr ? null : a); });
+        } else {
+          done(null);
+        }
+      });
+    });
+  }
+
+  // ---- 关注 / 取关团长 ----
+  function pickCaptainId(b) {
+    if (b && b.data && typeof b.data === 'object' && !Array.isArray(b.data)) b = Object.assign({}, b, b.data);
+    var keys = ['captain_id', 'captainId', 'owner_user_no', 'ownerUserNo', 'user_no', 'userNo', 'follow_user_no', 'followUserNo', 'target_user_no', 'group_owner_user_no'];
+    for (var i = 0; i < keys.length; i++) {
+      var v = b[keys[i]];
+      if (v === undefined || v === null || v === '') continue;
+      var s = String(v);
+      var m = s.match(/dtt-captain-(\d+)/);
+      if (m) return Number(m[1]);
+      if (/^\d+$/.test(s) && s.length < 12) return Number(s);
+    }
+    return 0;
+  }
+
+  function handleFollowCaptain(u, opts, forceUnfollow) {
+    var b = safeParseBody(opts.data);
+    var captainId = pickCaptainId(b);
+    var unfollow = forceUnfollow || Number(b.type) === 2 || b.follow === false || b.is_follow === false;
+    if (!captainId) {
+      // 快团团原始加密 user_no 无法映射到大团团团长：保持原 mock 行为
+      fallbackToMock(u, opts, 'follow_no_captain');
+      return;
+    }
+    authRequest(unfollow ? 'DELETE' : 'POST', '/api/follows/' + captainId, undefined, function (err, r) {
+      if (err || !r) { fallbackToMock(u, opts, 'follow_net'); return; }
+      if (!isOk2xx(r) || !r.data.success) { deliverBizError(u, opts, r, 'follow'); return; }
+      var res = r.data.result || {};
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        success: true,
+        is_following: !unfollow,
+        isFollowing: !unfollow,
+        subscribed: !unfollow,
+        captain_id: captainId,
+        follower_count: Number(res.followerCount || 0)
+      }), 200);
+    });
+  }
+
+  // ---- 图片上传 ----
+  function handleUploadSignature(u, opts) {
+    recordTrace('__apiHits', u);
+    var res = kttOk({ signature: 'dtt-upload' });
+    res.signature = 'dtt-upload';
+    deliver(opts, res, 200);
+  }
+
+  function handleImageTransform(u, opts) {
+    var b = safeParseBody(opts.data);
+    var origins = b.image_urls || b.imageUrls || b.url_list || b.urlList || [];
+    var processed = b.processed_temp_urls || b.processedTempUrls || [];
+    if (!Array.isArray(origins)) origins = [];
+    if (!Array.isArray(processed)) processed = [];
+    origins = origins.map(resolveImageUrl);
+    processed = processed.map(resolveImageUrl);
+    recordTrace('__apiHits', u);
+    deliver(opts, kttOk({
+      uploadSuccessList: origins,
+      upload_success_list: origins,
+      processedUrls: processed.length ? processed : origins,
+      resultList: origins.map(function () { return { pass: true, hide: false }; })
+    }), 200);
+  }
+
+  function extractUploadedUrl(body) {
+    if (!body || typeof body !== 'object') return '';
+    var cands = [body.result, body.data, body];
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (typeof c === 'string' && c) return c;
+      if (c && typeof c === 'object') {
+        var v = c.url || c.image_url || c.imageUrl || c.file_url || c.fileUrl;
+        if (typeof v === 'string' && v) return v;
+      }
+    }
+    return '';
+  }
+
+  function isImageUpload(opts) {
+    var url = String(opts.url || '');
+    if (/general_file|upload_part|upload_init|upload_complete|\.xlsx|\.xls|\.csv/i.test(url)) return false;
+    if (/store_image|upload\/image|\/image\b|galerie|pddpic/i.test(url)) return true;
+    if (String(opts.name || '') === 'image') return true;
+    return /\.(png|jpe?g|gif|webp|bmp)(\?|$)/i.test(String(opts.filePath || ''));
+  }
+
+  function fakeUploadTask() {
+    return { abort: function () {}, onProgressUpdate: function () {}, offProgressUpdate: function () {} };
+  }
+
+  function handleUploadFile(opts) {
+    opts = opts || {};
+    var nativeUploadFile = deps.nativeUploadFile;
+    function passThrough() {
+      if (typeof nativeUploadFile === 'function') return nativeUploadFile(opts);
+      var fail = { errMsg: 'uploadFile:fail native uploadFile unavailable' };
+      setTimeout(function () { if (opts.fail) opts.fail(fail); if (opts.complete) opts.complete(fail); }, 0);
+      return fakeUploadTask();
+    }
+    if (!isRealApiEnabled() || !isImageUpload(opts) || !opts.filePath) return passThrough();
+
+    var done = false;
+    function finish(kind, res) {
+      if (done) return;
+      done = true;
+      if (kind === 'success' && opts.success) opts.success(res);
+      if (kind === 'fail' && opts.fail) opts.fail(res);
+      if (opts.complete) opts.complete(res);
+    }
+    ensureAuthToken(false, function (token) {
+      var header = Object.assign({}, opts.header || {});
+      delete header['content-type'];
+      delete header['Content-Type'];
+      if (token) {
+        header.Authorization = 'Bearer ' + token;
+        header['ktt-token'] = token;
+      }
+      var target = getApiBase() + '/api/upload/image';
+      var task = (typeof nativeUploadFile === 'function' ? nativeUploadFile : null);
+      if (!task) { finish('fail', { errMsg: 'uploadFile:fail native uploadFile unavailable' }); return; }
+      task({
+        url: target,
+        filePath: opts.filePath,
+        name: 'file',
+        formData: {},
+        header: header,
+        timeout: opts.timeout || 30000,
+        success: function (res) {
+          var body = res && res.data;
+          if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
+          var url = extractUploadedUrl(body);
+          if (!res || res.statusCode < 200 || res.statusCode >= 300 || !url) {
+            recordTrace('__apiFallbacks', 'wx.uploadFile:' + ((res && res.statusCode) || 0));
+            finish('fail', { errMsg: 'uploadFile:fail upload api ' + ((res && res.statusCode) || 'error'), statusCode: res && res.statusCode, data: res && res.data });
+            return;
+          }
+          url = resolveImageUrl(url);
+          recordTrace('__apiHits', 'wx.uploadFile');
+          var src = (body && typeof body === 'object') ? body : {};
+          var out = {
+            url: url,
+            width: Number(src.width || (src.result && src.result.width) || 0),
+            height: Number(src.height || (src.result && src.result.height) || 0),
+            success: true,
+            result: { url: url }
+          };
+          finish('success', { statusCode: 200, data: JSON.stringify(out), errMsg: 'uploadFile:ok' });
+        },
+        fail: function (err) {
+          finish('fail', err || { errMsg: 'uploadFile:fail' });
+        }
+      });
+    });
+    return fakeUploadTask();
+  }
+
+  function isSimulatedPayParams(opts) {
+    return !!(opts && (opts.__dttSimulatedPay || opts.paySign === 'DTT_SIMULATED_PAY'));
+  }
+
   function handleDirectPassthrough(u, opts, forcedMethod) {
     var method = forcedMethod || opts.method || 'POST';
     rawRequest(method, u, opts.data, getToken(), function (err, r) {
@@ -1261,6 +2006,57 @@ function createApiAdapter(deps) {
       u === '/api/ktt/papeete/activity/statistics'
     ) {
       handleStatsOverview(u, opts);
+    // ---- 核心写链路：发团 / 编辑 / 上下架 ----
+    } else if (u === '/api/ktt_group/activity_operate/generate_activity_no') {
+      handleGenerateActivityNo(u, opts);
+    } else if (u === '/api/ktt_group/activity_operate/create') {
+      handleActivityCreate(u, opts);
+    } else if (u === '/api/ktt_group/activity_operate/modify') {
+      handleActivityModify(u, opts);
+    } else if (u === '/api/ktt_group/activity_operate/query_status') {
+      handleActivityCommitStatus(u, opts);
+    } else if (
+      u === '/api/ktt_group/activity_operate/stop' ||
+      u === '/api/ktt_group/activity/group/resume' ||
+      u === '/api/ktt_group/activity_operate/hide' ||
+      u === '/api/ktt_group/activity/group/delete'
+    ) {
+      handleActivityOperateStatus(u, opts);
+    } else if (u === '/api/ktt_group/group_query/v2/query_edit_page_for_business') {
+      handleActivityEditPageForBusiness(u, opts);
+    // ---- 核心写链路：下单 / 支付 / 取消 / 确认收货 / 订单详情 ----
+    } else if (
+      u === '/api/ktt_order_core/customer/ordering/create_order' ||
+      u === '/api/ktt_order_core/customer/ordering/create_free_order'
+    ) {
+      handleOrderCreate(u, opts);
+    } else if (u === '/api/vancouver/cart/prepay' || u === '/order/prepay') {
+      handleOrderPayPrepay(u, opts);
+    } else if (u === '/api/ktt_order/customer/query/order_after_payment') {
+      handleOrderAfterPayment(u, opts);
+    } else if (u === '/api/ktt_order_core/customer/modify/close') {
+      handleOrderCancelOrConfirm(u, opts, 'cancel', ORDER_STATUS_CANCELLED);
+    } else if (
+      u === '/api/ktt_order/customer/logistics/receipt' ||
+      u === '/api/ktt_order/customer/logistics/batch_receipt'
+    ) {
+      handleOrderCancelOrConfirm(u, opts, 'confirm', ORDER_STATUS_COMPLETED);
+    } else if (
+      u === '/api/ktt_order/customer/query/order' ||
+      u === '/api/ktt_order/customer/unpaid/order_detail' ||
+      u === '/api/ktt_order/business/query/order_detail'
+    ) {
+      handleOrderDetail(u, opts);
+    // ---- 关注 / 取关团长 ----
+    } else if (u === '/api/ktt/customer/subscribe/business' || u === '/api/ktt/customer/create_follow_relation') {
+      handleFollowCaptain(u, opts, false);
+    } else if (u === '/api/collection_activity/user/follow/unfollow') {
+      handleFollowCaptain(u, opts, true);
+    // ---- 图片上传前置签名 / 上传后风控转换 ----
+    } else if (u === '/galerie/business/get_signature' || u === '/image/signature') {
+      handleUploadSignature(u, opts);
+    } else if (u === '/api/ktt_gateway/avi/activity_image/transform') {
+      handleImageTransform(u, opts);
     } else {
       // 4) 其余长尾接口自动回退 mock-data.js 兜底
       fallbackToMock(u, opts, '');
@@ -1280,7 +2076,9 @@ function createApiAdapter(deps) {
     handleRequest: handleRequest,
     ensureAuthToken: ensureAuthToken,
     getApiBase: getApiBase,
-    isRealApiEnabled: isRealApiEnabled
+    isRealApiEnabled: isRealApiEnabled,
+    handleUploadFile: handleUploadFile,
+    isSimulatedPayParams: isSimulatedPayParams
   };
 }
 
