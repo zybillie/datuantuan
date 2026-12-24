@@ -202,9 +202,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { fetchMembersPage } from '@/api/dtt/realApi'
+import { fenToYuan } from '@/api/dtt/money'
 
 interface MemberItem {
     id: string
@@ -245,65 +247,38 @@ const filters = reactive({
     maxBring: ''
 })
 
-const members = ref<MemberItem[]>([
-    {
-        id: 'mem_1',
-        nickname: 'Biu biu',
-        remark: '',
-        isOwner: false,
-        isAdmin: false,
-        isHelper: false,
-        subscribed: false,
-        blocked: false,
-        spend: 1,
-        refund: 0,
-        groupCount: 1,
-        viewCount: 1,
-        bringCount: 0,
-        lastViewTime: '2分钟前 浏览',
-        lastViewTitle: '取快递 方便',
-        points: 1,
-        customerType: '尝鲜客'
-    },
-    {
-        id: 'mem_2',
-        nickname: '呵呵',
-        remark: '',
-        isOwner: false,
-        isAdmin: false,
-        isHelper: false,
-        subscribed: true,
-        blocked: false,
-        spend: 1,
-        refund: 0,
-        groupCount: 1,
-        viewCount: 0,
-        bringCount: 0,
-        lastViewTime: '35分钟前 浏览',
-        lastViewTitle: '我的好货',
-        points: 11,
-        customerType: '尝鲜客'
-    },
-    {
-        id: 'mem_3',
-        nickname: '鲜果邻里严选',
-        remark: '',
-        isOwner: true,
-        isAdmin: false,
-        isHelper: false,
-        subscribed: false,
-        blocked: false,
-        spend: 0,
-        refund: 0,
-        groupCount: 0,
-        viewCount: 0,
-        bringCount: 1,
-        lastViewTime: '12小时前 浏览',
-        lastViewTitle: '我的好货',
-        points: 0,
-        customerType: ''
+const members = ref<MemberItem[]>([])
+
+async function loadMembers() {
+    try {
+        const page = await fetchMembersPage({ page: 1, pageSize: 100, keyword: filters.keyword.trim() || undefined })
+        members.value = (page.list || []).map((row: any) => ({
+            id: String(row.id),
+            nickname: String(row.nickname || row.real_name || '团员'),
+            remark: '',
+            isOwner: false,
+            isAdmin: false,
+            isHelper: false,
+            subscribed: false,
+            blocked: Number(row.status) === 0,
+            spend: fenToYuan(row.total_spent_fen),
+            refund: 0,
+            groupCount: Number(row.order_count || 0),
+            viewCount: 0,
+            bringCount: 0,
+            lastViewTime: String(row.created_at || ''),
+            lastViewTitle: '',
+            points: 0,
+            customerType: Number(row.order_count || 0) > 0 ? '复购客' : '尝鲜客'
+        }))
+    } catch (err: any) {
+        ElMessage.error(err?.message || '加载团员失败')
     }
-])
+}
+
+onMounted(() => {
+    loadMembers()
+})
 
 const subscribedCount = computed(() => members.value.filter(m => m.subscribed).length)
 const adminCount = computed(() => members.value.filter(m => m.isAdmin).length)

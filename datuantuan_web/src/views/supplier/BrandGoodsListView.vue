@@ -87,8 +87,8 @@
         <div class="sup-gl-toolbar-left">
           <span class="sup-gl-count">
             <template v-if="activeStatus === '10'">共筛选{{ filteredDrafts.length }}个商品</template>
-            <template v-else-if="activeStatus === '2'">已选0个/共筛选0个商品</template>
-            <template v-else>共筛选0个商品</template>
+            <template v-else-if="activeStatus === '2'">已选0个/共筛选{{ liveGoods.length }}个商品</template>
+            <template v-else>共筛选{{ liveGoods.length }}个商品</template>
           </span>
           <el-checkbox v-if="activeStatus === '2'" v-model="filters.nonSystemOffOnly">
             仅查看非系统下架商品
@@ -127,7 +127,7 @@
       </div>
 
       <el-table
-        :data="activeStatus === '10' ? filteredDrafts : []"
+        :data="activeStatus === '10' ? filteredDrafts : liveGoods"
         border
         empty-text="暂无数据"
         style="width: 100%"
@@ -149,7 +149,7 @@
         <el-table-column prop="status_text" label="状态" width="76" />
         <el-table-column prop="spec_text" label="规格" width="84" />
         <el-table-column label="采购价（元）" min-width="110">
-          <template #default>-</template>
+          <template #default="{ row }">{{ row.purchase_price || '-' }}</template>
         </el-table-column>
         <el-table-column prop="retail_price" label="建议零售价（元）" min-width="148" />
         <el-table-column label="库存" min-width="126">
@@ -192,7 +192,7 @@
       </el-table>
 
       <div class="sup-gl-footer">
-        共有 {{ activeStatus === '10' ? filteredDrafts.length : 0 }} 条
+        共有 {{ activeStatus === '10' ? filteredDrafts.length : liveGoods.length }} 条
       </div>
     </div>
 
@@ -273,7 +273,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
@@ -282,22 +282,26 @@ import {
   IMPORT_GOODS_LIST,
   INITIAL_DRAFT_LIST,
   type DraftGoodsItem,
+  type GoodsCategorySpec,
   type ImportGoodsItem,
 } from '@/api/supplier/trackAData'
+import { fetchSupplierCategories, fetchSupplierGoodsPage, updateSupplierGoodsApi } from '@/api/dtt/realApi'
+import { fenToYuanText } from '@/api/dtt/money'
 
 const route = useRoute()
 const router = useRouter()
 
-const counts = BRAND_GOODS_COUNTS
-const categories = GOODS_CATEGORY_LIST
+const counts = reactive({ ...BRAND_GOODS_COUNTS })
+const categories = ref<GoodsCategorySpec[]>(GOODS_CATEGORY_LIST)
+const liveGoods = ref<any[]>([])
 
-const statusTabs = [
+const statusTabs = computed(() => [
   { key: 'all', label: '全部(' + counts.count + ')' },
   { key: '1', label: '在售中(' + counts.on_sale_count + ')' },
   { key: '2', label: '已下架(' + counts.off_sale_count + ')' },
   { key: '4', label: '已驳回(' + counts.rejected_count + ')' },
   { key: '10', label: '草稿箱' },
-]
+])
 
 const batchOps = [
   '批量修改库存',
@@ -342,7 +346,7 @@ const filteredDrafts = computed(() => {
 
 const catModalVisible = ref(false)
 const selectedCategoryId = ref<number>(
-  categories.find((c) => c.category_name === '百货家清')?.category_id || categories[0]?.category_id || 1,
+  categories.value.find((c) => c.category_name === '百货家清')?.category_id || categories.value[0]?.category_id || 1,
 )
 
 // 从团购中导入弹窗状态
@@ -393,6 +397,49 @@ function confirmImportGoods() {
 function switchTab(key: string) {
   activeStatus.value = key
   router.replace({ path: '/supplier/brand_goods/list', query: key === 'all' ? {} : { status: key } })
+  if (key !== '10') loadSupplierGoods()
+}
+
+onMounted(() => {
+  loadSupplierGoods()
+})
+
+async function loadSupplierGoods() {
+  try {
+    const catRes = await fetchSupplierCategories()
+    if (Array.isArray(catRes.category_list) && catRes.category_list.length) {
+      categories.value = catRes.category_list
+    }
+    const auditStatus = activeStatus.value === '4' ? 3 : activeStatus.value === '1' ? 2 : undefined
+    const page = await fetchSupplierGoodsPage({
+      page: 1,
+      pageSize: 100,
+      keyword: filters.goodsName.trim() || undefined,
+      categoryId: filters.categoryId || undefined,
+      auditStatus,
+    })
+    liveGoods.value = (page.list || []).map((row: any) => ({
+      draft_id: String(row.id),
+      goods_name: row.title,
+      goods_thumb_url: row.cover_url,
+      goods_desc: '',
+      detail_gallery: row.cover_url ? [row.cover_url] : [],
+      external_sku_id: '',
+      retail_price: fenToYuanText(row.retail_price_fen),
+      purchase_price: fenToYuanText(row.supply_price_fen),
+      total_quantity: Number(row.stock || 0),
+      sold_quantity: 0,
+      status_text: Number(row.audit_status) === 2 ? '在售中' : Number(row.audit_status) === 3 ? '已驳回' : '待审核',
+      spec_text: '默认规格',
+      goods_type: 'public',
+      raw: row,
+    }))
+    counts.count = Number(page.total || liveGoods.value.length)
+    counts.on_sale_count = liveGoods.value.filter((g) => g.raw.audit_status === 2).length
+    counts.rejected_count = liveGoods.value.filter((g) => g.raw.audit_status === 3).length
+  } catch (err: any) {
+    ElMessage.error(err?.message || '加载供应商商品失败')
+  }
 }
 
 function handleSearch() {
@@ -400,7 +447,7 @@ function handleSearch() {
     appliedDraftKeyword.value = filters.goodsName
     return
   }
-  ElMessage.info('已查询：当前筛选共有 0 条数据')
+  loadSupplierGoods()
 }
 
 function handleReset() {
@@ -413,6 +460,7 @@ function handleReset() {
   filters.overpricedOnly = false
   filters.nonSystemOffOnly = false
   appliedDraftKeyword.value = ''
+  loadSupplierGoods()
 }
 
 function handleImport(cmd: string) {

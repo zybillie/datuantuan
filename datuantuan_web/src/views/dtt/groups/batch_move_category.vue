@@ -125,12 +125,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
   getGoodsList,
   getGroupList,
+  loadGoodsList,
+  loadGroupList,
   setGroupList,
   type DttGroupActivity
 } from '@/api/dtt/coreData'
@@ -155,6 +157,10 @@ const statusOptions = ['全部', '跟团中', '预览中', '未开始', '已结�
 
 const allGoods = ref(getGoodsList())
 const groups = ref<DttGroupActivity[]>(getGroupList())
+onMounted(async () => {
+  allGoods.value = await loadGoodsList()
+  groups.value = await loadGroupList()
+})
 
 const categoryTabs = computed(() => [...baseCategories])
 

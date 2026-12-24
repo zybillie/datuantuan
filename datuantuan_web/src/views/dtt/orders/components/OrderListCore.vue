@@ -424,6 +424,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import {
     fetchOrders,
     updateOrdersStore,
+    shipOrdersRemote,
     exportCsv,
     type OrderChannel,
     type OrderRecord
@@ -749,22 +750,20 @@ async function confirmShip() {
         ElMessage.warning('请填写运单编号')
         return
     }
-    await updateOrdersStore(all =>
-        all.map(item =>
-            shipDialog.targetIds.includes(item.id)
-                ? {
-                      ...item,
-                      orderStatus: '已发货',
-                      shipUrgency: '正常',
-                      expressCompany: shipDialog.expressCompany,
-                      expressNo: shipDialog.expressNo.trim()
-                  }
-                : item
+    try {
+        const result = await shipOrdersRemote(
+            shipDialog.targetIds,
+            shipDialog.expressCompany,
+            shipDialog.expressNo.trim()
         )
-    )
-    shipDialog.visible = false
-    ElMessage.success('发货成功，订单状态已更新')
-    await loadData()
+        shipDialog.visible = false
+        const okCount = Number((result as any).succeededCount ?? shipDialog.targetIds.length)
+        const failCount = Number((result as any).failedCount ?? 0)
+        ElMessage.success(`发货完成：成功 ${okCount} 笔，失败 ${failCount} 笔`)
+        await loadData()
+    } catch (err: any) {
+        ElMessage.error(err?.message || '发货失败')
+    }
 }
 
 function openSingleRemark(row: OrderRecord) {

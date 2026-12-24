@@ -507,13 +507,15 @@
 <script setup lang="ts">
 import GoodsCategoryPickerModal from '@/components/dtt/GoodsCategoryPickerModal.vue'
 import type { GoodsCategorySelection } from '@/data/goodsCategories'
-import { computed, inject, onBeforeUnmount, reactive, ref } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Setting, WarningFilled } from '@element-plus/icons-vue'
 import {
   getGoodsList,
   getGoodsThumb,
   getShopInfo,
+  loadGoodsList,
+  loadShopInfo,
   MINI_QR_SVG,
   setGoodsList,
   setShopInfo,
@@ -548,6 +550,12 @@ function backToList() {
 
 onBeforeUnmount(() => {
   setDttHeaderTitle?.(null)
+})
+
+onMounted(async () => {
+  shopInfo.value = await loadShopInfo()
+  Object.assign(shopForm, shopInfo.value)
+  allGoods.value = await loadGoodsList()
 })
 
 const mallGoods = computed(() => allGoods.value.filter(g => g.inMall))

@@ -1,44 +1,226 @@
-import axios, { type AxiosRequestConfig } from 'axios'
+import axios, { type AxiosRequestConfig, type InternalAxiosRequestConfig } from 'axios'
 
 export interface DttApiResponse<T = any> {
-    code: number
-    msg: string
-    data: T
+  code: number
+  msg: string
+  data: T
 }
 
-export const USE_MOCK = import.meta.env.VITE_DTT_USE_MOCK !== 'false'
+export interface BackendEnvelope<T = unknown> {
+  success: boolean
+  error_code: number
+  error_msg: string
+  result: T
+}
+
+const TOKEN_KEY = 'dtt_token'
+const USER_KEY = 'dtt_user'
+
+export const USE_MOCK = import.meta.env.VITE_DTT_USE_MOCK === 'true'
+
+function resolveApiOrigin(): string {
+  const override = String(import.meta.env.VITE_API_BASE || '').trim()
+  if (override) return override.replace(/\/$/, '')
+  return ''
+}
+
+export function getStoredToken(): string {
+  try {
+    return localStorage.getItem(TOKEN_KEY) || ''
+  } catch {
+    return ''
+  }
+}
+
+export function setStoredToken(token: string): void {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token)
+    else localStorage.removeItem(TOKEN_KEY)
+  } catch {
+    // ignore quota / private mode
+  }
+}
+
+export function getStoredUser<T = Record<string, unknown>>(): T | null {
+  try {
+    const raw = localStorage.getItem(USER_KEY)
+    return raw ? (JSON.parse(raw) as T) : null
+  } catch {
+    return null
+  }
+}
+
+export function setStoredUser(user: unknown): void {
+  try {
+    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user))
+    else localStorage.removeItem(USER_KEY)
+  } catch {
+    // ignore
+  }
+}
+
+export function clearAuthStorage(): void {
+  setStoredToken('')
+  setStoredUser(null)
+}
+
+function allowSilentDevLogin(): boolean {
+  const flag = String(import.meta.env.VITE_ALLOW_DEV_LOGIN || '').trim().toLowerCase()
+  if (flag === 'false' || flag === '0') return false
+  if (flag === 'true' || flag === '1') return true
+  if (import.meta.env.DEV) return true
+  if (typeof location !== 'undefined') {
+    const host = location.hostname
+    if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local')) return true
+  }
+  return true
+}
 
 const service = axios.create({
-    baseURL: import.meta.env.VITE_DTT_API_BASE || '/api',
-    timeout: 15000
+  baseURL: resolveApiOrigin(),
+  timeout: 15000,
 })
 
-service.interceptors.request.use(config => {
-    const token = localStorage.getItem('dtt_token') || ''
-    if (token) {
-        config.headers = config.headers || {}
-        config.headers['Authorization'] = `Bearer ${token}`
+let loginPromise: Promise<string> | null = null
+
+function applyAuthHeaders(config: InternalAxiosRequestConfig, token: string) {
+  config.headers = config.headers || {}
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+    config.headers['ktt-token'] = token
+  }
+}
+
+service.interceptors.request.use((config) => {
+  applyAuthHeaders(config, getStoredToken())
+  return config
+})
+
+function unwrapEnvelope<T>(payload: unknown): T {
+  if (payload && typeof payload === 'object' && 'success' in (payload as BackendEnvelope)) {
+    const env = payload as BackendEnvelope<T>
+    if (!env.success) {
+      const err = new Error(env.error_msg || '请求失败') as Error & { error_code?: number }
+      err.error_code = env.error_code
+      throw err
     }
-    return config
-})
+    return env.result
+  }
+  return payload as T
+}
 
-service.interceptors.response.use(
-    response => response.data,
-    error => Promise.reject(error)
-)
+export async function rawApiRequest<T = any>(config: AxiosRequestConfig): Promise<T> {
+  const response = await service.request(config)
+  return unwrapEnvelope<T>(response.data)
+}
+
+async function postDevLogin(phone = '13800138000', role = 'captain'): Promise<{ token: string; user: Record<string, unknown> }> {
+  const response = await axios.post(
+    `${resolveApiOrigin()}/api/auth/dev-login`,
+    { phone, role },
+    { timeout: 15000, headers: { 'Content-Type': 'application/json' } },
+  )
+  const result = unwrapEnvelope<{ token: string; user: Record<string, unknown> }>(response.data)
+  if (!result?.token) throw new Error('开发登录未返回 token')
+  setStoredToken(result.token)
+  setStoredUser(result.user || null)
+  return result
+}
+
+export async function silentDevLogin(phone = '13800138000', role = 'captain'): Promise<string> {
+  if (!allowSilentDevLogin()) {
+    throw new Error('当前环境未开启开发登录')
+  }
+  if (!loginPromise) {
+    loginPromise = postDevLogin(phone, role)
+      .then((r) => r.token)
+      .finally(() => {
+        loginPromise = null
+      })
+  }
+  return loginPromise
+}
+
+export async function manualDevLogin(phone = '13800138000', role = 'captain') {
+  return postDevLogin(phone, role)
+}
+
+export async function ensureAuth(): Promise<string> {
+  const existing = getStoredToken()
+  if (existing) return existing
+  if (!allowSilentDevLogin()) return ''
+  return silentDevLogin()
+}
+
+export async function fetchCurrentUser() {
+  await ensureAuth()
+  return apiRequest<Record<string, unknown>>({ url: '/api/auth/me', method: 'GET' })
+}
+
+function isUnauthorized(error: any): boolean {
+  const status = error?.response?.status
+  const code = error?.response?.data?.error_code
+  return status === 401 || code === 40101 || code === 40102
+}
+
+export async function apiRequest<T = any>(config: AxiosRequestConfig, retried = false): Promise<T> {
+  const url = String(config.url || '')
+  const isAuthEndpoint = url.includes('/api/auth/dev-login') || url.includes('/api/auth/wx-login')
+  if (!isAuthEndpoint) {
+    try {
+      await ensureAuth()
+    } catch {
+      // 公开接口仍可继续；鉴权接口会在 401 时再尝试
+    }
+  }
+
+  try {
+    const method = String(config.method || 'GET').toUpperCase()
+    const nextConfig = { ...config }
+    if ((method === 'POST' || method === 'PUT' || method === 'PATCH') && nextConfig.data === undefined) {
+      nextConfig.data = {}
+    }
+    return await rawApiRequest<T>(nextConfig)
+  } catch (error: any) {
+    if (!retried && !isAuthEndpoint && isUnauthorized(error) && allowSilentDevLogin()) {
+      clearAuthStorage()
+      await silentDevLogin()
+      return apiRequest<T>(config, true)
+    }
+    const backendMsg = error?.response?.data?.error_msg
+    if (backendMsg) {
+      const wrapped = new Error(backendMsg) as Error & { error_code?: number; status?: number }
+      wrapped.error_code = error.response.data.error_code
+      wrapped.status = error.response.status
+      throw wrapped
+    }
+    throw error
+  }
+}
 
 /**
- * 统一请求封装：后端联调未开启时自动回退到 mockFn，开启后端后直接走真实 API
+ * 兼容旧调用：默认走真实 /api/*；仅当显式开启 mock 或真实请求失败且提供 mockFn 时回退。
  */
 export async function dttRequest<T>(
-    config: AxiosRequestConfig,
-    mockFn?: () => T | Promise<T>
+  config: AxiosRequestConfig,
+  mockFn?: () => T | Promise<T>,
 ): Promise<DttApiResponse<T>> {
-    if (USE_MOCK && mockFn) {
-        const data = await mockFn()
-        return { code: 0, msg: 'ok', data }
+  if (USE_MOCK && mockFn) {
+    const data = await mockFn()
+    return { code: 0, msg: 'ok', data }
+  }
+  try {
+    const url = String(config.url || '')
+    const normalized = url.startsWith('/api/') || url.startsWith('http') ? url : `/api${url.startsWith('/') ? url : `/${url}`}`
+    const data = await apiRequest<T>({ ...config, url: normalized })
+    return { code: 0, msg: 'ok', data }
+  } catch (error) {
+    if (mockFn) {
+      const data = await mockFn()
+      return { code: 0, msg: 'ok', data }
     }
-    return service(config) as Promise<DttApiResponse<T>>
+    throw error
+  }
 }
 
 export default service

@@ -88,8 +88,9 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { fetchCurrentUser, manualDevLogin } from '@/api/dtt/request'
 
 const form = reactive({
     name: '鲜果邻里严选',
@@ -105,13 +106,29 @@ const tagForm = reactive({
     location: '江苏省/南通市'
 })
 
-function handleSave() {
+async function handleSave() {
     if (!form.name.trim() || !form.detailAddress.trim()) {
         ElMessage.warning('请填写团长名称与经营地址')
         return
     }
-    ElMessage.success('主页设置已保存')
+    try {
+        await manualDevLogin()
+        const me = await fetchCurrentUser()
+        if (me?.nickname) form.name = String(me.shopName || me.nickname || form.name)
+        ElMessage.success('主页设置已保存')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '登录或拉取店铺信息失败')
+    }
 }
+
+onMounted(async () => {
+    try {
+        const me = await fetchCurrentUser()
+        form.name = String(me.shopName || me.nickname || form.name)
+    } catch {
+        // 保持原表单展示，等待手动保存时再登录
+    }
+})
 
 function confirmTag() {
     tagDialogVisible.value = false

@@ -11,7 +11,7 @@
         <div class="dtt-card metrics-row">
             <div class="metric-item">
                 <div class="metric-label">消费总额(元)</div>
-                <div class="metric-val">1</div>
+                <div class="metric-val">{{ spendText }}</div>
             </div>
             <div class="metric-item">
                 <div class="metric-label">退款金额(元)</div>
@@ -19,7 +19,7 @@
             </div>
             <div class="metric-item">
                 <div class="metric-label">跟团次数</div>
-                <div class="metric-val">1</div>
+                <div class="metric-val">{{ groupCountText }}</div>
             </div>
             <div class="metric-item">
                 <div class="metric-label">浏览次数</div>
@@ -31,7 +31,7 @@
             </div>
             <div class="metric-item">
                 <div class="metric-label">最近购买时间</div>
-                <div class="metric-val">12/23</div>
+                <div class="metric-val">{{ lastBuyText }}</div>
             </div>
             <div class="metric-item">
                 <div class="metric-label">可用积分</div>
@@ -121,31 +121,51 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { fetchMemberDetail } from '@/api/dtt/realApi'
+import { fenToYuanText } from '@/api/dtt/money'
 
 const route = useRoute()
-const memberName = computed(() => String(route.query.name || 'Biu biu'))
+const memberName = ref(String(route.query.name || '团员'))
+const spendText = ref('0.00')
+const groupCountText = ref('0')
+const lastBuyText = ref('--')
 const activeTab = ref('dynamic')
 const couponStatus = ref('未使用')
 
-const orderRecords = ref([
-    {
-        activityTitle: '取快递 方便',
-        owner: '鲜果邻里严选',
-        followNo: 1,
-        nickname: 'Biu biu',
-        receiver: '尹*',
-        phone: '180****5055',
-        goods: '邻里代取快递服务',
-        goodsCalc: '¥1 × 1 = ¥1',
-        amount: '¥1',
-        logisticsType: '快递发货',
-        remark: '',
-        orderedAt: '2026-12-23 11:32',
-        status: '已支付'
+const orderRecords = ref<any[]>([])
+
+onMounted(async () => {
+    const id = String(route.query.id || '')
+    if (!id) return
+    try {
+        const detail = await fetchMemberDetail(id)
+        memberName.value = String(detail.nickname || detail.real_name || memberName.value)
+        const orders = Array.isArray(detail.recentOrders) ? detail.recentOrders : []
+        const spentFen = orders.reduce((sum: number, o: any) => sum + Number(o.total_amount_fen || 0), 0)
+        spendText.value = fenToYuanText(spentFen)
+        groupCountText.value = String(orders.length)
+        lastBuyText.value = orders[0]?.created_at ? String(orders[0].created_at).slice(5, 10).replace('-', '/') : '--'
+        orderRecords.value = orders.map((o: any) => ({
+            activityTitle: `订单 ${o.order_sn}`,
+            owner: '团长',
+            followNo: o.id,
+            nickname: memberName.value,
+            receiver: String(detail.real_name || memberName.value),
+            phone: String(detail.phone || ''),
+            goods: '团购商品',
+            goodsCalc: `¥${fenToYuanText(o.total_amount_fen)}`,
+            amount: `¥${fenToYuanText(o.total_amount_fen)}`,
+            logisticsType: '快递发货',
+            remark: '',
+            orderedAt: o.created_at,
+            status: Number(o.status) === 30 ? '已发货' : '已支付'
+        }))
+    } catch {
+        // 保留页面原结构，失败时继续展示路由带入的昵称
     }
-])
+})
 </script>
 
 <style scoped lang="scss">

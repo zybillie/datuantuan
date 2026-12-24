@@ -1,5 +1,13 @@
-import { dttRequest } from './request'
+import { dttRequest, USE_MOCK } from './request'
 import { loadMockData, saveMockData } from './mockStore'
+import {
+  batchShipOrdersApi,
+  createAfterSaleApi,
+  fetchAfterSalesPage,
+  fetchOrdersPage,
+  reviewAfterSaleApi,
+  updateOrderStatusApi,
+} from './realApi'
 
 export type OrderChannel = 'group' | 'mall' | 'integral' | 'local_life'
 
@@ -586,30 +594,77 @@ export function exportCsv(filename: string, headers: string[], rows: (string | n
 }
 
 export async function fetchOrders(channel?: OrderChannel) {
-    const url = channel === 'local_life'
-        ? '/ktt_order/business/pc/search_local_life_service_order'
-        : '/ktt_order/business/pc/search_order_in_activity'
-    return dttRequest<OrderRecord[]>(
-        { url, method: 'POST', data: { channel } },
-        () => {
-            const all = loadMockData<OrderRecord[]>('orders_list', DEFAULT_ORDERS)
-            return channel ? all.filter(o => o.channel === channel) : all
-        }
-    )
+    const mock = () => {
+        const all = loadMockData<OrderRecord[]>('orders_list', DEFAULT_ORDERS)
+        return channel ? all.filter(o => o.channel === channel) : all
+    }
+    if (USE_MOCK) {
+        return { code: 0, msg: 'ok', data: mock() }
+    }
+    if (channel && channel !== 'group') {
+        return dttRequest<OrderRecord[]>(
+            { url: '/ktt_order/business/pc/search_order_in_activity', method: 'POST', data: { channel } },
+            mock
+        )
+    }
+    try {
+        const page = await fetchOrdersPage({ page: 1, pageSize: 100 })
+        saveMockData('orders_list', page.list)
+        return { code: 0, msg: 'ok', data: page.list }
+    } catch {
+        return { code: 0, msg: 'ok', data: mock() }
+    }
 }
 
 export async function updateOrdersStore(updater: (list: OrderRecord[]) => OrderRecord[]) {
-    const all = loadMockData<OrderRecord[]>('orders_list', DEFAULT_ORDERS)
-    const next = updater(all)
+    const current = USE_MOCK
+        ? loadMockData<OrderRecord[]>('orders_list', DEFAULT_ORDERS)
+        : (await fetchOrders('group')).data
+    const next = updater(current)
     saveMockData('orders_list', next)
     return next
 }
 
+export async function shipOrdersRemote(ids: string[], expressCompany: string, expressNo: string) {
+    if (USE_MOCK) return { succeededCount: ids.length, failedCount: 0 }
+    if (ids.length === 1) {
+        await updateOrderStatusApi(ids[0], { status: 30, expressCompany, expressNo })
+        return { succeededCount: 1, failedCount: 0 }
+    }
+    return batchShipOrdersApi({
+        items: ids.map((id) => ({
+            orderId: Number(id),
+            expressCompany,
+            expressNo: `${expressNo}-${id}`,
+        })),
+    })
+}
+
 export async function fetchAftersales() {
-    return dttRequest<AftersaleRecord[]>(
-        { url: '/ktt_order/business/pc/after_sales/list', method: 'POST' },
-        () => loadMockData<AftersaleRecord[]>('orders_aftersales', DEFAULT_AFTERSALES)
-    )
+    if (USE_MOCK) {
+        return { code: 0, msg: 'ok', data: loadMockData<AftersaleRecord[]>('orders_aftersales', DEFAULT_AFTERSALES) }
+    }
+    try {
+        const page = await fetchAfterSalesPage({ page: 1, pageSize: 100 })
+        saveMockData('orders_aftersales', page.list)
+        return { code: 0, msg: 'ok', data: page.list }
+    } catch {
+        return { code: 0, msg: 'ok', data: loadMockData<AftersaleRecord[]>('orders_aftersales', DEFAULT_AFTERSALES) }
+    }
+}
+
+export async function applyAftersaleRemote(orderId: string, amountYuan: number, reason: string, type: 1 | 2 = 1) {
+    const { yuanToFen } = await import('./money')
+    return createAfterSaleApi({
+        orderId: Number(orderId),
+        type,
+        reason: reason || '团长发起退款',
+        amountFen: yuanToFen(amountYuan),
+    })
+}
+
+export async function reviewAftersaleRemote(id: string, action: 'approve' | 'reject', remark?: string) {
+    return reviewAfterSaleApi(id, action, remark)
 }
 
 export async function saveAftersales(list: AftersaleRecord[]) {

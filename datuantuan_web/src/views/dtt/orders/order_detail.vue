@@ -234,7 +234,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { fetchOrders, updateOrdersStore, type OrderRecord } from '@/api/dtt/orders'
+import { fetchOrders, updateOrdersStore, applyAftersaleRemote, reviewAftersaleRemote, shipOrdersRemote, type OrderRecord } from '@/api/dtt/orders'
 
 const route = useRoute()
 
@@ -333,19 +333,29 @@ function openRefundDialog(mode: 'only' | 'cancel_goods') {
     refundDialog.visible = true
 }
 
-function submitRefund() {
+async function submitRefund() {
     if (!refundDialog.checked) {
         ElMessage.warning('请先勾选需要退款的商品')
         return
     }
-    order.value = {
-        ...order.value,
-        refundAmount: refundDialog.amount,
-        aftersaleStatus: '已退款'
+    try {
+        const created = await applyAftersaleRemote(
+            order.value.id,
+            refundDialog.amount,
+            refundDialog.reason || (refundDialog.mode === 'cancel_goods' ? '取消商品并退款' : '仅退款'),
+            refundDialog.mode === 'cancel_goods' ? 2 : 1
+        )
+        if (created?.id) {
+            await reviewAftersaleRemote(String(created.id), 'approve', refundDialog.reason)
+        }
+        const res = await fetchOrders()
+        const matched = (res.data || []).find(o => o.id === order.value.id)
+        if (matched) order.value = matched
+        refundDialog.visible = false
+        ElMessage.success(refundDialog.mode === 'cancel_goods' ? '已提交取消商品并退款' : '已提交仅退款')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '退款失败')
     }
-    updateOrdersStore(all => all.map(o => o.id === order.value.id ? { ...order.value } : o))
-    refundDialog.visible = false
-    ElMessage.success(refundDialog.mode === 'cancel_goods' ? '已提交取消商品并退款' : '已提交仅退款')
 }
 
 function openEditRecv() {
@@ -414,7 +424,7 @@ function openLogisticsDialog() {
     logisticsDialog.visible = true
 }
 
-function saveLogistics() {
+async function saveLogistics() {
     if (!logisticsDialog.expressNo.trim() || !logisticsDialog.expressCompany) {
         ElMessage.warning('请填写快递单号并选择快递公司')
         return
@@ -430,9 +440,16 @@ function saveLogistics() {
         info: `添加物流：${logisticsDialog.expressCompany} ${logisticsDialog.expressNo.trim()}`,
         time: nowTs()
     })
-    updateOrdersStore(all => all.map(o => o.id === order.value.id ? { ...order.value } : o))
-    logisticsDialog.visible = false
-    ElMessage.success('物流信息已添加')
+    try {
+        await shipOrdersRemote([order.value.id], logisticsDialog.expressCompany, logisticsDialog.expressNo.trim())
+        const res = await fetchOrders()
+        const matched = (res.data || []).find(o => o.id === order.value.id)
+        if (matched) order.value = matched
+        logisticsDialog.visible = false
+        ElMessage.success('物流信息已添加')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '发货失败')
+    }
 }
 
 onMounted(async () => {

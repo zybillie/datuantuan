@@ -85,7 +85,11 @@
         <el-table-column prop="createTime" label="创单时间" width="130" />
         <el-table-column prop="payTime" label="支付时间" width="130" />
         <el-table-column prop="status" label="状态" width="100" />
-        <el-table-column label="操作" width="90" />
+        <el-table-column label="操作" width="90">
+          <template #default="{ row }">
+            <el-button v-if="row.rawStatus === 1" link type="primary" @click="settleRow(row)">结清</el-button>
+          </template>
+        </el-table-column>
       </el-table>
 
       <div class="sup-pagination">
@@ -112,6 +116,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { queryPurchasePayList } from '@/api/supplierTrackB'
+import { settleSupplierSettlementApi } from '@/api/dtt/realApi'
 
 const STATUS_TABS = ['全部', '待确认', '待支付', '已支付']
 const DATE_PRESET_OPTS = ['全部', '今天', '昨天', '近3天', '近7天', '自定义']
@@ -169,6 +174,16 @@ const handleAction = (label: string) => {
     return
   }
   ElMessage.info(`已触发「${label}」`)
+}
+
+const settleRow = async (row: any) => {
+  try {
+    await settleSupplierSettlementApi(row.id)
+    ElMessage.success('结算单已打款结清')
+    await loadData()
+  } catch (err: any) {
+    ElMessage.error(err?.message || '结清失败')
+  }
 }
 
 onMounted(loadData)
