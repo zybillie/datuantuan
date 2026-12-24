@@ -1,0 +1,150 @@
+import type { FastifyInstance } from 'fastify';
+import type { SqlValue } from 'sql.js';
+import type { DatabaseClient } from '../db/database.js';
+import { requireAuth } from '../middleware/auth.js';
+import { fail, ok, parsePageParams } from '../utils/response.js';
+
+export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): void {
+  app.get<{ Querystring: Record<string, unknown> }>('/api/goods', async (request) => {
+    const { page, pageSize, offset } = parsePageParams(request.query);
+    const where: string[] = ['status != 3'];
+    const params: SqlValue[] = [];
+
+    if (request.query.status) {
+      where.push('status = ?');
+      params.push(Number(request.query.status));
+    }
+    if (request.query.libraryCategoryId) {
+      where.push('library_category_id = ?');
+      params.push(Number(request.query.libraryCategoryId));
+    }
+    if (request.query.platformCategoryId) {
+      where.push('platform_category_id = ?');
+      params.push(Number(request.query.platformCategoryId));
+    }
+    if (request.query.keyword) {
+      where.push('(title LIKE ? OR subtitle LIKE ?)');
+      const kw = `%${String(request.query.keyword).trim()}%`;
+      params.push(kw, kw);
+    }
+
+    const whereSql = where.join(' AND ');
+    const total = Number(
+      db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM goods WHERE ${whereSql}`, params)?.c ?? 0,
+    );
+    const list = db.all<Record<string, unknown>>(
+      `SELECT * FROM goods WHERE ${whereSql} ORDER BY id DESC LIMIT ? OFFSET ?`,
+      [...params, pageSize, offset],
+    );
+    return ok({ page, pageSize, total, list });
+  });
+
+  app.get<{ Params: { id: string } }>('/api/goods/:id', async (request, reply) => {
+    const id = Number(request.params.id);
+    const item = db.get<Record<string, unknown>>('SELECT * FROM goods WHERE id = ? AND status != 3', [id]);
+    if (!item) {
+      return reply.code(404).send(fail(40402, '商品不存在'));
+    }
+    const skus = db.all('SELECT * FROM goods_skus WHERE goods_id = ? ORDER BY id ASC', [id]);
+    return ok({ ...item, skus });
+  });
+
+  app.post<{
+    Body: {
+      title?: string;
+      subtitle?: string;
+      libraryCategoryId?: number;
+      platformCategoryId?: number;
+      platformCategoryPath?: string;
+      coverUrl?: string;
+      images?: string[];
+      priceFen?: number;
+      originalPriceFen?: number;
+      stock?: number;
+      status?: number;
+      skus?: Array<{ skuName: string; priceFen: number; stock: number; skuCode?: string }>;
+    };
+  }>('/api/goods', { preHandler: requireAuth }, async (request, reply) => {
+    const b = request.body || {};
+    const title = String(b.title || '').trim();
+    if (!title) {
+      return reply.code(400).send(fail(40002, '商品名称不能为空'));
+    }
+    const priceFen = Math.max(0, Number(b.priceFen ?? 0));
+    const stock = Math.max(0, Number(b.stock ?? 0));
+
+    const goodsId = db.transaction(() => {
+      const res = db.run(
+        `INSERT INTO goods
+          (captain_id, library_category_id, platform_category_id, platform_category_path, title, subtitle, cover_url, images_json, price_fen, original_price_fen, stock, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          request.authUser!.userId,
+          b.libraryCategoryId ?? null,
+          b.platformCategoryId ?? null,
+          String(b.platformCategoryPath || ''),
+          title,
+          String(b.subtitle || ''),
+          String(b.coverUrl || ''),
+          JSON.stringify(Array.isArray(b.images) ? b.images : []),
+          priceFen,
+          Math.max(0, Number(b.originalPriceFen ?? priceFen)),
+          stock,
+          b.status === 2 ? 2 : 1,
+        ],
+      );
+      if (Array.isArray(b.skus)) {
+        for (const sku of b.skus) {
+          db.run(
+            `INSERT INTO goods_skus (goods_id, sku_name, price_fen, stock, sku_code) VALUES (?, ?, ?, ?, ?)`,
+            [res.lastInsertRowid, sku.skuName, Math.max(0, Number(sku.priceFen)), Math.max(0, Number(sku.stock)), sku.skuCode || ''],
+          );
+        }
+      }
+      return res.lastInsertRowid;
+    });
+
+    const created = db.get('SELECT * FROM goods WHERE id = ?', [goodsId]);
+    const skus = db.all('SELECT * FROM goods_skus WHERE goods_id = ?', [goodsId]);
+    return reply.code(201).send(ok({ ...created, skus }));
+  });
+
+  app.put<{
+    Params: { id: string };
+    Body: Record<string, unknown>;
+  }>('/api/goods/:id', { preHandler: requireAuth }, async (request, reply) => {
+    const id = Number(request.params.id);
+    const existing = db.get<Record<string, unknown>>('SELECT * FROM goods WHERE id = ? AND status != 3', [id]);
+    if (!existing) {
+      return reply.code(404).send(fail(40402, '商品不存在'));
+    }
+    const b = request.body || {};
+    db.run(
+      `UPDATE goods SET
+        title = ?, subtitle = ?, library_category_id = ?, platform_category_id = ?,
+        platform_category_path = ?, price_fen = ?, stock = ?, status = ?, updated_at = datetime('now')
+       WHERE id = ?`,
+      [
+        b.title !== undefined ? String(b.title) : String(existing.title),
+        b.subtitle !== undefined ? String(b.subtitle) : String(existing.subtitle),
+        b.libraryCategoryId !== undefined ? Number(b.libraryCategoryId) : (existing.library_category_id as SqlValue),
+        b.platformCategoryId !== undefined ? Number(b.platformCategoryId) : (existing.platform_category_id as SqlValue),
+        b.platformCategoryPath !== undefined ? String(b.platformCategoryPath) : String(existing.platform_category_path),
+        b.priceFen !== undefined ? Number(b.priceFen) : Number(existing.price_fen),
+        b.stock !== undefined ? Number(b.stock) : Number(existing.stock),
+        b.status !== undefined ? Number(b.status) : Number(existing.status),
+        id,
+      ],
+    );
+    return ok(db.get('SELECT * FROM goods WHERE id = ?', [id]));
+  });
+
+  app.delete<{ Params: { id: string } }>('/api/goods/:id', { preHandler: requireAuth }, async (request, reply) => {
+    const id = Number(request.params.id);
+    const res = db.run("UPDATE goods SET status = 3, updated_at = datetime('now') WHERE id = ? AND status != 3", [id]);
+    if (res.changes === 0) {
+      return reply.code(404).send(fail(40402, '商品不存在'));
+    }
+    return ok({ id, deleted: true });
+  });
+}

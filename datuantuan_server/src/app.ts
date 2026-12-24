@@ -1,0 +1,44 @@
+import cors from '@fastify/cors';
+import Fastify, { type FastifyInstance } from 'fastify';
+import { config } from './config.js';
+import { DatabaseClient } from './db/database.js';
+import { seedDatabase } from './db/seed.js';
+import { registerActivityRoutes } from './routes/activities.js';
+import { registerAuthRoutes } from './routes/auth.js';
+import { registerCategoryRoutes } from './routes/categories.js';
+import { registerFinanceRoutes } from './routes/finance.js';
+import { registerGoodsRoutes } from './routes/goods.js';
+import { registerHealthRoutes } from './routes/health.js';
+import { registerMemberRoutes } from './routes/members.js';
+import { registerOrderRoutes } from './routes/orders.js';
+import { fail } from './utils/response.js';
+
+export interface AppContext {
+  app: FastifyInstance;
+  db: DatabaseClient;
+}
+
+export async function buildApp(options?: { dbPath?: string; logger?: boolean }): Promise<AppContext> {
+  const db = await DatabaseClient.open(options?.dbPath || config.dbPath);
+  seedDatabase(db, config.categoriesJsonPath);
+
+  const app = Fastify({ logger: options?.logger ?? true });
+  await app.register(cors, { origin: true, credentials: true });
+
+  app.setErrorHandler((err, _request, reply) => {
+    app.log.error(err);
+    const status = err.statusCode && err.statusCode >= 400 ? err.statusCode : 500;
+    reply.code(status).send(fail(status * 100, err.message || '服务端内部错误'));
+  });
+
+  registerHealthRoutes(app, db);
+  registerAuthRoutes(app, db);
+  registerCategoryRoutes(app, db);
+  registerGoodsRoutes(app, db);
+  registerActivityRoutes(app, db);
+  registerOrderRoutes(app, db);
+  registerMemberRoutes(app, db);
+  registerFinanceRoutes(app, db);
+
+  return { app, db };
+}
