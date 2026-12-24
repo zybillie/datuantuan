@@ -299,8 +299,8 @@
         <el-button @click="batchCatDialogVisible = false">取消</el-button>
       </template>
     </el-dialog>
-      <GoodsCategoryPickerModal v-model="categoryPickerVisible" @select="onSelectGoodsCategory" />
   </div>
+  <GoodsCategoryPickerModal v-model="categoryPickerVisible" @select="onSelectGoodsCategory" />
 </template>
 
 <script setup lang="ts">
