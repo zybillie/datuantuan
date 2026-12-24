@@ -47,6 +47,7 @@ async function run() {
       payload: {},
     });
     assert.equal(supCatRes.json().result.category_list.length, 25);
+    const firstSupplierCatId = supCatRes.json().result.category_list[0].category_id;
 
     const libCatRes = await app.inject({
       method: 'GET',
@@ -57,6 +58,10 @@ async function run() {
     // 3. Auth guard & dev login
     const unauthRes = await app.inject({ method: 'GET', url: '/api/auth/me' });
     assert.equal(unauthRes.statusCode, 401);
+    const unauthStats = await app.inject({ method: 'GET', url: '/api/stats/overview' });
+    assert.equal(unauthStats.statusCode, 401);
+    const unauthSup = await app.inject({ method: 'GET', url: '/api/supplier/goods' });
+    assert.equal(unauthSup.statusCode, 401);
 
     const wxMissingCode = await app.inject({ method: 'POST', url: '/api/auth/wx-login', payload: {} });
     assert.equal(wxMissingCode.statusCode, 400);
@@ -122,6 +127,7 @@ async function run() {
       },
     });
     assert.equal(createOrderRes.statusCode, 201);
+    const orderId1 = createOrderRes.json().result.id;
     assert.equal(createOrderRes.json().result.total_amount_fen, 7980);
 
     const goodsAfterOrder = await app.inject({ method: 'GET', url: `/api/goods/${newGoodsId}` });
@@ -145,9 +151,167 @@ async function run() {
       payload: { amountFen: 100 },
     });
     assert.equal(wdRes.statusCode, 201);
-    assert.equal(wdRes.json().result.availableBalanceFen, balBefore - 100);
+    const balAfterWithdraw = wdRes.json().result.availableBalanceFen;
+    assert.equal(balAfterWithdraw, balBefore - 100);
 
-    console.log('ALL SMOKE TESTS PASSED (health, 5 category APIs, auth, goods CRUD, activities, orders, members, finance/withdraw)');
+    // 9. PC Ops: Batch ship
+    const batchShipRes = await app.inject({
+      method: 'POST',
+      url: '/api/orders/batch-ship',
+      headers: authHeaders,
+      payload: {
+        items: [
+          { orderId: orderId1, expressCompany: '顺丰速运', expressNo: 'SF1000000001' },
+          { orderId: 999999, expressCompany: '顺丰速运', expressNo: 'SF9999999999' },
+        ],
+      },
+    });
+    assert.equal(batchShipRes.statusCode, 200);
+    assert.equal(batchShipRes.json().result.succeededCount, 1);
+    assert.equal(batchShipRes.json().result.failedCount, 1);
+
+    const orderAfterShip = await app.inject({
+      method: 'GET',
+      url: `/api/orders/${orderId1}`,
+      headers: authHeaders,
+    });
+    assert.equal(orderAfterShip.json().result.status, 30);
+    assert.equal(orderAfterShip.json().result.express_no, 'SF1000000001');
+
+    // 10. PC Ops: After-sales create + duplicate guard + approve (wallet deduct & order refund update)
+    const createAsRes = await app.inject({
+      method: 'POST',
+      url: '/api/after-sales',
+      headers: authHeaders,
+      payload: {
+        orderId: orderId1,
+        type: 1,
+        reason: '果品轻微磕碰申请部分退款',
+        amountFen: 500,
+      },
+    });
+    assert.equal(createAsRes.statusCode, 201);
+    const asId1 = createAsRes.json().result.id;
+
+    const dupAsRes = await app.inject({
+      method: 'POST',
+      url: '/api/after-sales',
+      headers: authHeaders,
+      payload: { orderId: orderId1, type: 1, reason: '重复申请', amountFen: 500 },
+    });
+    assert.equal(dupAsRes.statusCode, 409);
+
+    const listAsRes = await app.inject({
+      method: 'GET',
+      url: `/api/after-sales?orderId=${orderId1}`,
+      headers: authHeaders,
+    });
+    assert.equal(listAsRes.statusCode, 200);
+    assert.equal(listAsRes.json().result.total, 1);
+
+    const approveAsRes = await app.inject({
+      method: 'PUT',
+      url: `/api/after-sales/${asId1}/review`,
+      headers: authHeaders,
+      payload: { action: 'approve', remark: '核实同意退款5元' },
+    });
+    assert.equal(approveAsRes.statusCode, 200);
+    assert.equal(approveAsRes.json().result.afterSale.status, 4);
+    assert.equal(approveAsRes.json().result.order.refund_amount_fen, 500);
+    assert.equal(approveAsRes.json().result.walletBalanceAfterFen, balAfterWithdraw - 500);
+
+    // 11. PC Ops: Stats overview real aggregation
+    const statsRes = await app.inject({
+      method: 'GET',
+      url: '/api/stats/overview',
+      headers: authHeaders,
+    });
+    assert.equal(statsRes.statusCode, 200);
+    const stats = statsRes.json().result;
+    assert.equal(stats.orders.totalOrders, 1);
+    assert.equal(stats.orders.shippedCount, 1);
+    assert.equal(stats.orders.gmvFen, 7980);
+    assert.equal(stats.orders.refundAmountFen, 500);
+    assert.equal(stats.orders.netRevenueFen, 7480);
+    assert.equal(stats.finance.refundDeductFen, 500);
+    assert.equal(stats.afterSales.completedCount, 1);
+    assert.ok(stats.topGoods.length >= 1);
+
+    // 12. Supplier Goods CRUD + category check + audit status update
+    const badCatSupRes = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/goods',
+      headers: authHeaders,
+      payload: { categoryId: 99999999, title: '非法品类测试', supplyPriceFen: 1000 },
+    });
+    assert.equal(badCatSupRes.statusCode, 400);
+
+    const createSupGoodsRes = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/goods',
+      headers: authHeaders,
+      payload: {
+        categoryId: firstSupplierCatId,
+        title: '产地直供丹东红颜草莓 3斤',
+        supplyPriceFen: 4800,
+        retailPriceFen: 6800,
+        stock: 150,
+        properties: [{ key: '产地', value: '辽宁丹东' }],
+      },
+    });
+    assert.equal(createSupGoodsRes.statusCode, 201);
+    const supGoodsId = createSupGoodsRes.json().result.id;
+    assert.equal(createSupGoodsRes.json().result.audit_status, 1);
+
+    const updateSupGoodsRes = await app.inject({
+      method: 'PUT',
+      url: `/api/supplier/goods/${supGoodsId}`,
+      headers: authHeaders,
+      payload: { auditStatus: 2, stock: 120 },
+    });
+    assert.equal(updateSupGoodsRes.statusCode, 200);
+    assert.equal(updateSupGoodsRes.json().result.audit_status, 2);
+    assert.equal(updateSupGoodsRes.json().result.stock, 120);
+
+    const listSupGoodsRes = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/goods?auditStatus=2',
+      headers: authHeaders,
+    });
+    assert.equal(listSupGoodsRes.statusCode, 200);
+    assert.equal(listSupGoodsRes.json().result.total, 1);
+
+    // 13. Supplier Settlements auto-aggregate + settle lifecycle
+    const createSettleRes = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/settlements',
+      headers: authHeaders,
+      payload: { periodStart: '2026-01-01', periodEnd: '2026-12-31' },
+    });
+    assert.equal(createSettleRes.statusCode, 201);
+    const settleId = createSettleRes.json().result.id;
+    assert.equal(createSettleRes.json().result.order_count, 1);
+    assert.equal(createSettleRes.json().result.amount_fen, 7480);
+
+    const settleDoneRes = await app.inject({
+      method: 'PUT',
+      url: `/api/supplier/settlements/${settleId}/settle`,
+      headers: authHeaders,
+    });
+    assert.equal(settleDoneRes.statusCode, 200);
+    assert.equal(settleDoneRes.json().result.status, 2);
+
+    const listSettleRes = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/settlements',
+      headers: authHeaders,
+    });
+    assert.equal(listSettleRes.statusCode, 200);
+    assert.equal(listSettleRes.json().result.summary.settledAmountFen, 7480);
+
+    console.log(
+      'ALL SMOKE TESTS PASSED (health, 5 category APIs, auth, goods, activities, orders, members, finance/withdraw, batch-ship, after-sales+refund, stats/overview, supplier goods & settlements)',
+    );
   } finally {
     await app.close();
     db.close();
