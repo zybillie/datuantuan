@@ -1,4 +1,4 @@
-<e useNew extParams="{{activity_no:item.activityNo}}" log="{{log}}">
+<e useNew extParams="{{ {activity_no:item.activityNo} }}" log="{{log}}">
     <v bind:tap="no" class="te">
         <v class="gk">
             <g externalClass="tf" mode="aspectFill" src="{{item.goodsUrl}}"></g>

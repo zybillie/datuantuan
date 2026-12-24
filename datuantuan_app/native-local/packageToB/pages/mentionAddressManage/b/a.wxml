@@ -63,7 +63,7 @@
         <s bind:loadMore="loadMentionAddress" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{200}}">
             <v>
                 <v class="h20" wx:for="{{addressList}}" wx:key="siteNo">
-                    <template is="mention-item" data="{{...{item:item,index:index,mentionManagerEnabled:mentionManagerEnabled,disabled:false}}}"></template>
+                    <template is="mention-item" data="{{item:item,index:index,mentionManagerEnabled:mentionManagerEnabled,disabled:false}}"></template>
                 </v>
             </v>
         </s>
@@ -76,7 +76,7 @@
             <s bind:loadMore="Vr" hasMore="{{hasMoreDisabledAddress}}" loading="{{loadingDisabled}}" noMoreText="" rootMargin="{{200}}">
                 <v>
                     <v class="h20 b" wx:for="{{disabledAddressList}}" wx:key="siteNo">
-                        <template is="mention-item" data="{{...{item:item,index:index,disabled:true}}}"></template>
+                        <template is="mention-item" data="{{item:item,index:index,disabled:true}}"></template>
                     </v>
                 </v>
             </s>
