@@ -243,3 +243,114 @@ CREATE TABLE IF NOT EXISTS pickup_points (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_pickup_points_captain ON pickup_points (captain_id, status, id DESC);
+
+CREATE TABLE IF NOT EXISTS violations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  violation_sn TEXT NOT NULL UNIQUE,
+  captain_id INTEGER NOT NULL DEFAULT 1,
+  type TEXT NOT NULL DEFAULT '',
+  title TEXT NOT NULL,
+  reason TEXT NOT NULL DEFAULT '',
+  penalty TEXT NOT NULL DEFAULT '',
+  status INTEGER NOT NULL DEFAULT 1, -- 1=pending/appealable, 2=appealing, 3=appeal_approved, 4=appeal_rejected
+  appeal_reason TEXT NOT NULL DEFAULT '',
+  appeal_evidence_json TEXT NOT NULL DEFAULT '[]',
+  appealed_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_violations_captain ON violations (captain_id, status, id DESC);
+
+CREATE TABLE IF NOT EXISTS shop_profiles (
+  captain_id INTEGER PRIMARY KEY,
+  shop_name TEXT NOT NULL DEFAULT '',
+  intro TEXT NOT NULL DEFAULT '',
+  logo_url TEXT NOT NULL DEFAULT '',
+  service_phone TEXT NOT NULL DEFAULT '',
+  service_wechat TEXT NOT NULL DEFAULT '',
+  license_type TEXT NOT NULL DEFAULT '企业营业执照',
+  license_no TEXT NOT NULL DEFAULT '',
+  license_image_url TEXT NOT NULL DEFAULT '',
+  food_license_image_url TEXT NOT NULL DEFAULT '',
+  license_status INTEGER NOT NULL DEFAULT 2, -- 0=unsubmitted, 1=pending, 2=verified, 3=rejected
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS distribution_routes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL DEFAULT 1,
+  name TEXT NOT NULL,
+  driver_name TEXT NOT NULL DEFAULT '',
+  driver_phone TEXT NOT NULL DEFAULT '',
+  vehicle_no TEXT NOT NULL DEFAULT '',
+  pickup_point_ids_json TEXT NOT NULL DEFAULT '[]',
+  stops_json TEXT NOT NULL DEFAULT '[]',
+  schedule_time TEXT NOT NULL DEFAULT '08:00',
+  status INTEGER NOT NULL DEFAULT 1, -- 1=active, 0=disabled
+  remark TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_distribution_routes_captain ON distribution_routes (captain_id, status, id DESC);
+
+CREATE TABLE IF NOT EXISTS order_verifications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  verify_code TEXT NOT NULL UNIQUE,
+  order_id INTEGER NOT NULL,
+  order_sn TEXT NOT NULL DEFAULT '',
+  captain_id INTEGER NOT NULL DEFAULT 1,
+  pickup_point_id INTEGER DEFAULT NULL,
+  pickup_point_name TEXT NOT NULL DEFAULT '',
+  buyer_nickname TEXT NOT NULL DEFAULT '',
+  buyer_phone TEXT NOT NULL DEFAULT '',
+  status INTEGER NOT NULL DEFAULT 0, -- 0=pending, 1=verified, 2=void
+  operator_name TEXT NOT NULL DEFAULT '',
+  verified_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_order_verifications_captain ON order_verifications (captain_id, status, id DESC);
+
+CREATE TABLE IF NOT EXISTS batch_refund_tasks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  task_sn TEXT NOT NULL UNIQUE,
+  captain_id INTEGER NOT NULL DEFAULT 1,
+  operator_name TEXT NOT NULL DEFAULT '',
+  reason TEXT NOT NULL DEFAULT '',
+  total_count INTEGER NOT NULL DEFAULT 0,
+  succeeded_count INTEGER NOT NULL DEFAULT 0,
+  failed_count INTEGER NOT NULL DEFAULT 0,
+  total_refund_fen INTEGER NOT NULL DEFAULT 0,
+  status INTEGER NOT NULL DEFAULT 1, -- 1=completed, 2=partial_failed, 3=all_failed
+  items_json TEXT NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_batch_refund_tasks_captain ON batch_refund_tasks (captain_id, id DESC);
+
+CREATE TABLE IF NOT EXISTS supplier_return_addresses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  supplier_id INTEGER NOT NULL DEFAULT 1,
+  receiver_name TEXT NOT NULL,
+  receiver_phone TEXT NOT NULL,
+  province TEXT NOT NULL DEFAULT '',
+  city TEXT NOT NULL DEFAULT '',
+  district TEXT NOT NULL DEFAULT '',
+  detail_address TEXT NOT NULL,
+  is_default INTEGER NOT NULL DEFAULT 0,
+  remark TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_supplier_return_addresses_supplier ON supplier_return_addresses (supplier_id, is_default DESC, id DESC);
+
+CREATE TABLE IF NOT EXISTS supplier_aftersale_settings (
+  supplier_id INTEGER PRIMARY KEY,
+  auto_approve_refund_only INTEGER NOT NULL DEFAULT 1,
+  auto_approve_limit_fen INTEGER NOT NULL DEFAULT 5000,
+  allow_buyer_return_days INTEGER NOT NULL DEFAULT 7,
+  return_shipping_payer TEXT NOT NULL DEFAULT 'negotiate', -- buyer | supplier | negotiate
+  auto_confirm_receive_days INTEGER NOT NULL DEFAULT 7,
+  contact_name TEXT NOT NULL DEFAULT '',
+  contact_phone TEXT NOT NULL DEFAULT '',
+  remark TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

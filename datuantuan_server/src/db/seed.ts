@@ -311,5 +311,94 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
            (1, '星光里社区生鲜驿站', '王店长', '13800138008', '上海市', '上海市', '浦东新区', '张杨路500号星光里1楼108室', '09:00-22:00', 1)`,
       );
     }
+    // 8. Seed 2 default violation records for captain A if empty
+    const violationCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM violations')?.c ?? 0);
+    if (violationCount === 0) {
+      db.run(
+        `INSERT INTO violations (violation_sn, captain_id, type, title, reason, penalty, status)
+         VALUES
+           ('VIO202612200001', 1, '商品描述不符', '商品主图含夸大宣传用语', '团购活动「丹东红颜九九草莓」商品详情包含绝对化用语，请及时整改。', '警告提醒，限期 48 小时整改', 1),
+           ('VIO202612180002', 1, '履约延迟', '部分自提订单超时未更新状态', '批次 1218 共 2 笔订单超过约定提货时间未核销，已触发平台履约提醒。', '扣除店铺体验分 2 分', 1)`,
+      );
+    }
+
+    // 9. Seed default shop profile for captain A if empty
+    const shopProfileExists = db.get<{ captain_id: number }>('SELECT captain_id FROM shop_profiles WHERE captain_id = 1');
+    if (!shopProfileExists) {
+      db.run(
+        `INSERT INTO shop_profiles
+          (captain_id, shop_name, intro, logo_url, service_phone, service_wechat, license_type, license_no, license_image_url, food_license_image_url, license_status)
+         VALUES
+          (1, '大团团精选店', '专注源头直采生鲜水果与品质日百，邻里放心团。', 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80', '13800138000', 'dtt_service_01', '企业营业执照', '91310115MA1K48920X', 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80', 2)`,
+      );
+    }
+
+    // 10. Seed 2 default distribution routes for captain A if empty
+    const routeCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM distribution_routes')?.c ?? 0);
+    if (routeCount === 0) {
+      db.run(
+        `INSERT INTO distribution_routes
+          (captain_id, name, driver_name, driver_phone, vehicle_no, pickup_point_ids_json, stops_json, schedule_time, status, remark)
+         VALUES
+          (1, '浦东张江-世纪大道早班专线', '陈师傅', '13800138111', '沪A·D8821', '[1,2]', '["阳光花园东门自提点","星光里社区生鲜驿站"]', '07:30', 1, '每日早班冷链直达'),
+          (1, '陆家嘴-联洋社区午后专线', '刘师傅', '13800138222', '沪A·D9056', '[2]', '["星光里社区生鲜驿站"]', '14:00', 1, '下午补货与急单专线')`,
+      );
+    }
+
+    // 11. Seed initial order verifications from existing orders if empty
+    const verifyCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM order_verifications')?.c ?? 0);
+    if (verifyCount === 0) {
+      const seedOrders = db.all<{
+        id: number;
+        order_sn: string;
+        captain_id: number;
+        buyer_nickname: string;
+        buyer_phone: string;
+        status: number;
+      }>('SELECT id, order_sn, captain_id, buyer_nickname, buyer_phone, status FROM orders ORDER BY id ASC LIMIT 5');
+      seedOrders.forEach((o, idx) => {
+        const isDone = Number(o.status) === 40 || idx === 0;
+        db.run(
+          `INSERT OR IGNORE INTO order_verifications
+            (verify_code, order_id, order_sn, captain_id, pickup_point_id, pickup_point_name, buyer_nickname, buyer_phone, status, operator_name, verified_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            `HX2026122400${idx + 1}`,
+            Number(o.id),
+            o.order_sn,
+            Number(o.captain_id || 1),
+            idx % 2 === 0 ? 1 : 2,
+            idx % 2 === 0 ? '阳光花园东门自提点' : '星光里社区生鲜驿站',
+            o.buyer_nickname || '团购买家',
+            o.buyer_phone || '13900139001',
+            isDone ? 1 : 0,
+            isDone ? '大团团团长' : '',
+            isDone ? '2026-12-24 10:30:00' : '',
+          ],
+        );
+      });
+    }
+
+    // 12. Seed 1 default supplier return address if empty
+    const supAddrCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM supplier_return_addresses')?.c ?? 0);
+    if (supAddrCount === 0) {
+      db.run(
+        `INSERT INTO supplier_return_addresses
+          (supplier_id, receiver_name, receiver_phone, province, city, district, detail_address, is_default, remark)
+         VALUES
+          (1, '大团团华东退货仓', '13800138666', '江苏省', '苏州市', '昆山市', '花桥国际物流园B栋3号退货口', 1, '拒收到付件，退货请附订单号')`,
+      );
+    }
+
+    // 13. Seed default supplier aftersale settings if empty
+    const supSetExists = db.get<{ supplier_id: number }>('SELECT supplier_id FROM supplier_aftersale_settings WHERE supplier_id = 1');
+    if (!supSetExists) {
+      db.run(
+        `INSERT INTO supplier_aftersale_settings
+          (supplier_id, auto_approve_refund_only, auto_approve_limit_fen, allow_buyer_return_days, return_shipping_payer, auto_confirm_receive_days, contact_name, contact_phone, remark)
+         VALUES
+          (1, 1, 5000, 7, 'negotiate', 7, '售后专员小李', '13800138668', '生鲜类签收 24 小时内凭开箱照极速理赔')`,
+      );
+    }
   });
 }

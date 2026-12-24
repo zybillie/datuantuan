@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireSupplier } from '../middleware/auth.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 function formatSupplierGoods(row: Record<string, unknown> | undefined) {
@@ -20,7 +20,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 1. 供应商商品列表
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/goods',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
@@ -55,7 +55,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 2. 供应商商品详情
   app.get<{ Params: { id: string } }>(
     '/api/supplier/goods/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request, reply) => {
       const id = Number(request.params.id);
       const row = db.get<Record<string, unknown>>('SELECT * FROM supplier_goods WHERE id = ?', [id]);
@@ -77,7 +77,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       stock?: number;
       properties?: unknown[];
     };
-  }>('/api/supplier/goods', { preHandler: requireAuth }, async (request, reply) => {
+  }>('/api/supplier/goods', { preHandler: requireSupplier }, async (request, reply) => {
     const b = request.body || {};
     const title = String(b.title || '').trim();
     const categoryId = Number(b.categoryId || 0);
@@ -135,7 +135,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       properties?: unknown[];
       auditStatus?: number;
     };
-  }>('/api/supplier/goods/:id', { preHandler: requireAuth }, async (request, reply) => {
+  }>('/api/supplier/goods/:id', { preHandler: requireSupplier }, async (request, reply) => {
     const id = Number(request.params.id);
     const existing = db.get<Record<string, unknown>>('SELECT * FROM supplier_goods WHERE id = ?', [
       id,
@@ -197,7 +197,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 5. 供应商结算单列表
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/settlements',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
@@ -256,7 +256,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       orderCount?: number;
       amountFen?: number;
     };
-  }>('/api/supplier/settlements', { preHandler: requireAuth }, async (request, reply) => {
+  }>('/api/supplier/settlements', { preHandler: requireSupplier }, async (request, reply) => {
     const b = request.body || {};
     const periodStart = String(b.periodStart || '').trim();
     const periodEnd = String(b.periodEnd || '').trim();
@@ -296,7 +296,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 7. 确认供应商结算单已结算
   app.put<{ Params: { id: string } }>(
     '/api/supplier/settlements/:id/settle',
-    { preHandler: requireAuth },
+    { preHandler: requireSupplier },
     async (request, reply) => {
       const id = Number(request.params.id);
       const existing = db.get<Record<string, unknown>>(
@@ -313,6 +313,475 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
         id,
       ]);
       return ok(db.get('SELECT * FROM supplier_settlements WHERE id = ?', [id]));
+    },
+  );
+
+  // 7. 供应商退货地址 CRUD（按当前供应商隔离 + 默认地址）
+  app.get('/api/supplier/return-addresses', { preHandler: requireSupplier }, async (request) => {
+    const supplierId = request.authUser!.userId;
+    const rows = db.all<Record<string, unknown>>(
+      'SELECT * FROM supplier_return_addresses WHERE supplier_id = ? ORDER BY is_default DESC, id DESC',
+      [supplierId],
+    );
+    const list = rows.map((r) => ({
+      id: Number(r.id),
+      supplierId: Number(r.supplier_id),
+      receiverName: String(r.receiver_name || ''),
+      receiverPhone: String(r.receiver_phone || ''),
+      province: String(r.province || ''),
+      city: String(r.city || ''),
+      district: String(r.district || ''),
+      detailAddress: String(r.detail_address || ''),
+      isDefault: Boolean(Number(r.is_default)),
+      remark: String(r.remark || ''),
+      createdAt: String(r.created_at || ''),
+      updatedAt: String(r.updated_at || ''),
+    }));
+    return ok({ total: list.length, list });
+  });
+
+  app.post<{ Body: Record<string, unknown> }>(
+    '/api/supplier/return-addresses',
+    { preHandler: requireSupplier },
+    async (request, reply) => {
+      const supplierId = request.authUser!.userId;
+      const b = request.body || {};
+      const receiverName = String(b.receiverName ?? b.receiver_name ?? b.name ?? '').trim();
+      const receiverPhone = String(b.receiverPhone ?? b.receiver_phone ?? b.phone ?? '').trim();
+      const province = String(b.province ?? '').trim();
+      const city = String(b.city ?? '').trim();
+      const district = String(b.district ?? '').trim();
+      const detailAddress = String(b.detailAddress ?? b.detail_address ?? b.address ?? '').trim();
+      const wantDefault = Boolean(b.isDefault ?? b.is_default ?? false);
+      const remark = String(b.remark ?? '').trim();
+
+      if (!receiverName || !receiverPhone || !detailAddress) {
+        return reply.code(400).send(fail(40060, '收件人、手机号和详细地址不能为空'));
+      }
+
+      const created = db.transaction(() => {
+        const count = Number(
+          db.get<{ c: number }>(
+            'SELECT COUNT(*) AS c FROM supplier_return_addresses WHERE supplier_id = ?',
+            [supplierId],
+          )?.c ?? 0,
+        );
+        const isDefault = wantDefault || count === 0 ? 1 : 0;
+        if (isDefault === 1) {
+          db.run('UPDATE supplier_return_addresses SET is_default = 0 WHERE supplier_id = ?', [
+            supplierId,
+          ]);
+        }
+        const res = db.run(
+          `INSERT INTO supplier_return_addresses
+            (supplier_id, receiver_name, receiver_phone, province, city, district, detail_address, is_default, remark)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            supplierId,
+            receiverName,
+            receiverPhone,
+            province,
+            city,
+            district,
+            detailAddress,
+            isDefault,
+            remark,
+          ],
+        );
+        return db.get<Record<string, unknown>>(
+          'SELECT * FROM supplier_return_addresses WHERE id = ?',
+          [res.lastInsertRowid],
+        )!;
+      });
+
+      return reply.code(201).send(
+        ok({
+          id: Number(created.id),
+          supplierId: Number(created.supplier_id),
+          receiverName: String(created.receiver_name || ''),
+          receiverPhone: String(created.receiver_phone || ''),
+          province: String(created.province || ''),
+          city: String(created.city || ''),
+          district: String(created.district || ''),
+          detailAddress: String(created.detail_address || ''),
+          isDefault: Boolean(Number(created.is_default)),
+          remark: String(created.remark || ''),
+          createdAt: String(created.created_at || ''),
+          updatedAt: String(created.updated_at || ''),
+        }),
+      );
+    },
+  );
+
+  app.put<{ Params: { id: string }; Body: Record<string, unknown> }>(
+    '/api/supplier/return-addresses/:id',
+    { preHandler: requireSupplier },
+    async (request, reply) => {
+      const supplierId = request.authUser!.userId;
+      const id = Number(request.params.id);
+      const existing = db.get<Record<string, unknown>>(
+        'SELECT * FROM supplier_return_addresses WHERE id = ? AND supplier_id = ?',
+        [id, supplierId],
+      );
+      if (!existing) {
+        return reply.code(404).send(fail(40460, '退货地址不存在'));
+      }
+
+      const b = request.body || {};
+      const receiverName =
+        b.receiverName !== undefined || b.receiver_name !== undefined || b.name !== undefined
+          ? String(b.receiverName ?? b.receiver_name ?? b.name ?? '').trim()
+          : String(existing.receiver_name);
+      const receiverPhone =
+        b.receiverPhone !== undefined || b.receiver_phone !== undefined || b.phone !== undefined
+          ? String(b.receiverPhone ?? b.receiver_phone ?? b.phone ?? '').trim()
+          : String(existing.receiver_phone);
+      const detailAddress =
+        b.detailAddress !== undefined || b.detail_address !== undefined || b.address !== undefined
+          ? String(b.detailAddress ?? b.detail_address ?? b.address ?? '').trim()
+          : String(existing.detail_address);
+      if (!receiverName || !receiverPhone || !detailAddress) {
+        return reply.code(400).send(fail(40060, '收件人、手机号和详细地址不能为空'));
+      }
+
+      const province = b.province !== undefined ? String(b.province).trim() : String(existing.province);
+      const city = b.city !== undefined ? String(b.city).trim() : String(existing.city);
+      const district = b.district !== undefined ? String(b.district).trim() : String(existing.district);
+      const remark = b.remark !== undefined ? String(b.remark).trim() : String(existing.remark);
+      const hasDefault = b.isDefault !== undefined || b.is_default !== undefined;
+      const nextDefault = hasDefault
+        ? Boolean(b.isDefault ?? b.is_default)
+          ? 1
+          : 0
+        : Number(existing.is_default);
+
+      const updated = db.transaction(() => {
+        if (nextDefault === 1) {
+          db.run(
+            'UPDATE supplier_return_addresses SET is_default = 0 WHERE supplier_id = ? AND id != ?',
+            [supplierId, id],
+          );
+        }
+        db.run(
+          `UPDATE supplier_return_addresses
+           SET receiver_name = ?, receiver_phone = ?, province = ?, city = ?, district = ?,
+               detail_address = ?, is_default = ?, remark = ?, updated_at = datetime('now')
+           WHERE id = ? AND supplier_id = ?`,
+          [
+            receiverName,
+            receiverPhone,
+            province,
+            city,
+            district,
+            detailAddress,
+            nextDefault,
+            remark,
+            id,
+            supplierId,
+          ],
+        );
+        return db.get<Record<string, unknown>>(
+          'SELECT * FROM supplier_return_addresses WHERE id = ?',
+          [id],
+        )!;
+      });
+
+      return ok({
+        id: Number(updated.id),
+        supplierId: Number(updated.supplier_id),
+        receiverName: String(updated.receiver_name || ''),
+        receiverPhone: String(updated.receiver_phone || ''),
+        province: String(updated.province || ''),
+        city: String(updated.city || ''),
+        district: String(updated.district || ''),
+        detailAddress: String(updated.detail_address || ''),
+        isDefault: Boolean(Number(updated.is_default)),
+        remark: String(updated.remark || ''),
+        createdAt: String(updated.created_at || ''),
+        updatedAt: String(updated.updated_at || ''),
+      });
+    },
+  );
+
+  app.delete<{ Params: { id: string } }>(
+    '/api/supplier/return-addresses/:id',
+    { preHandler: requireSupplier },
+    async (request, reply) => {
+      const supplierId = request.authUser!.userId;
+      const id = Number(request.params.id);
+      const existing = db.get<Record<string, unknown>>(
+        'SELECT * FROM supplier_return_addresses WHERE id = ? AND supplier_id = ?',
+        [id, supplierId],
+      );
+      if (!existing) {
+        return reply.code(404).send(fail(40460, '退货地址不存在'));
+      }
+
+      db.transaction(() => {
+        db.run('DELETE FROM supplier_return_addresses WHERE id = ? AND supplier_id = ?', [
+          id,
+          supplierId,
+        ]);
+        if (Number(existing.is_default) === 1) {
+          const fallback = db.get<{ id: number }>(
+            'SELECT id FROM supplier_return_addresses WHERE supplier_id = ? ORDER BY id DESC LIMIT 1',
+            [supplierId],
+          );
+          if (fallback) {
+            db.run('UPDATE supplier_return_addresses SET is_default = 1 WHERE id = ?', [
+              fallback.id,
+            ]);
+          }
+        }
+      });
+
+      return ok({ id, deleted: true });
+    },
+  );
+
+  // 8. 供应商售后规则配置持久化
+  app.get('/api/supplier/aftersale-settings', { preHandler: requireSupplier }, async (request) => {
+    const supplierId = request.authUser!.userId;
+    let row = db.get<Record<string, unknown>>(
+      'SELECT * FROM supplier_aftersale_settings WHERE supplier_id = ?',
+      [supplierId],
+    );
+    if (!row) {
+      db.run(
+        `INSERT INTO supplier_aftersale_settings
+          (supplier_id, auto_approve_refund_only, auto_approve_limit_fen, allow_buyer_return_days, return_shipping_payer, auto_confirm_receive_days, contact_name, contact_phone, remark)
+         VALUES (?, 1, 5000, 7, 'negotiate', 7, '', '', '')`,
+        [supplierId],
+      );
+      row = db.get<Record<string, unknown>>(
+        'SELECT * FROM supplier_aftersale_settings WHERE supplier_id = ?',
+        [supplierId],
+      )!;
+    }
+    return ok({
+      supplierId: Number(row.supplier_id),
+      autoApproveRefundOnly: Boolean(Number(row.auto_approve_refund_only)),
+      autoApproveLimitFen: Number(row.auto_approve_limit_fen || 0),
+      allowBuyerReturnDays: Number(row.allow_buyer_return_days || 7),
+      returnShippingPayer: String(row.return_shipping_payer || 'negotiate'),
+      autoConfirmReceiveDays: Number(row.auto_confirm_receive_days || 7),
+      contactName: String(row.contact_name || ''),
+      contactPhone: String(row.contact_phone || ''),
+      remark: String(row.remark || ''),
+      updatedAt: String(row.updated_at || ''),
+    });
+  });
+
+  app.put<{ Body: Record<string, unknown> }>(
+    '/api/supplier/aftersale-settings',
+    { preHandler: requireSupplier },
+    async (request, reply) => {
+      const supplierId = request.authUser!.userId;
+      const b = request.body || {};
+      const existing = db.get<Record<string, unknown>>(
+        'SELECT * FROM supplier_aftersale_settings WHERE supplier_id = ?',
+        [supplierId],
+      );
+
+      const autoApproveRefundOnly =
+        b.autoApproveRefundOnly !== undefined || b.auto_approve_refund_only !== undefined
+          ? Boolean(b.autoApproveRefundOnly ?? b.auto_approve_refund_only)
+            ? 1
+            : 0
+          : Number(existing?.auto_approve_refund_only ?? 1);
+      const autoApproveLimitFen = Math.max(
+        0,
+        Math.floor(
+          Number(
+            b.autoApproveLimitFen ?? b.auto_approve_limit_fen ?? existing?.auto_approve_limit_fen ?? 5000,
+          ),
+        ),
+      );
+      const allowBuyerReturnDays = Math.max(
+        0,
+        Math.floor(
+          Number(
+            b.allowBuyerReturnDays ?? b.allow_buyer_return_days ?? existing?.allow_buyer_return_days ?? 7,
+          ),
+        ),
+      );
+      const returnShippingPayer = String(
+        b.returnShippingPayer ?? b.return_shipping_payer ?? existing?.return_shipping_payer ?? 'negotiate',
+      ).trim();
+      if (!['buyer', 'supplier', 'negotiate'].includes(returnShippingPayer)) {
+        return reply
+          .code(400)
+          .send(fail(40061, "returnShippingPayer 仅支持 'buyer' | 'supplier' | 'negotiate'"));
+      }
+      const autoConfirmReceiveDays = Math.max(
+        1,
+        Math.floor(
+          Number(
+            b.autoConfirmReceiveDays ??
+              b.auto_confirm_receive_days ??
+              existing?.auto_confirm_receive_days ??
+              7,
+          ),
+        ),
+      );
+      const contactName =
+        b.contactName !== undefined || b.contact_name !== undefined
+          ? String(b.contactName ?? b.contact_name ?? '').trim()
+          : String(existing?.contact_name || '');
+      const contactPhone =
+        b.contactPhone !== undefined || b.contact_phone !== undefined
+          ? String(b.contactPhone ?? b.contact_phone ?? '').trim()
+          : String(existing?.contact_phone || '');
+      const remark = b.remark !== undefined ? String(b.remark).trim() : String(existing?.remark || '');
+
+      if (existing) {
+        db.run(
+          `UPDATE supplier_aftersale_settings
+           SET auto_approve_refund_only = ?, auto_approve_limit_fen = ?, allow_buyer_return_days = ?,
+               return_shipping_payer = ?, auto_confirm_receive_days = ?, contact_name = ?,
+               contact_phone = ?, remark = ?, updated_at = datetime('now')
+           WHERE supplier_id = ?`,
+          [
+            autoApproveRefundOnly,
+            autoApproveLimitFen,
+            allowBuyerReturnDays,
+            returnShippingPayer,
+            autoConfirmReceiveDays,
+            contactName,
+            contactPhone,
+            remark,
+            supplierId,
+          ],
+        );
+      } else {
+        db.run(
+          `INSERT INTO supplier_aftersale_settings
+            (supplier_id, auto_approve_refund_only, auto_approve_limit_fen, allow_buyer_return_days,
+             return_shipping_payer, auto_confirm_receive_days, contact_name, contact_phone, remark)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            supplierId,
+            autoApproveRefundOnly,
+            autoApproveLimitFen,
+            allowBuyerReturnDays,
+            returnShippingPayer,
+            autoConfirmReceiveDays,
+            contactName,
+            contactPhone,
+            remark,
+          ],
+        );
+      }
+
+      const updated = db.get<Record<string, unknown>>(
+        'SELECT * FROM supplier_aftersale_settings WHERE supplier_id = ?',
+        [supplierId],
+      )!;
+      return ok({
+        supplierId: Number(updated.supplier_id),
+        autoApproveRefundOnly: Boolean(Number(updated.auto_approve_refund_only)),
+        autoApproveLimitFen: Number(updated.auto_approve_limit_fen || 0),
+        allowBuyerReturnDays: Number(updated.allow_buyer_return_days || 7),
+        returnShippingPayer: String(updated.return_shipping_payer || 'negotiate'),
+        autoConfirmReceiveDays: Number(updated.auto_confirm_receive_days || 7),
+        contactName: String(updated.contact_name || ''),
+        contactPhone: String(updated.contact_phone || ''),
+        remark: String(updated.remark || ''),
+        updatedAt: String(updated.updated_at || ''),
+      });
+    },
+  );
+
+  // 9. 供应商采购单列表（基于真实订单与商品明细聚合）
+  app.get<{ Querystring: Record<string, unknown> }>(
+    '/api/supplier/purchase-orders',
+    { preHandler: requireSupplier },
+    async (request) => {
+      const { page, pageSize, offset } = parsePageParams(request.query);
+      const where: string[] = ['1=1'];
+      const params: SqlValue[] = [];
+
+      if (request.query.status !== undefined && request.query.status !== '') {
+        where.push('o.status = ?');
+        params.push(Number(request.query.status));
+      }
+      if (request.query.keyword) {
+        const kw = `%${String(request.query.keyword).trim()}%`;
+        where.push(
+          '(o.order_sn LIKE ? OR o.buyer_nickname LIKE ? OR o.receiver_name LIKE ? OR o.receiver_phone LIKE ?)',
+        );
+        params.push(kw, kw, kw, kw);
+      }
+
+      const whereSql = where.join(' AND ');
+      const total = Number(
+        db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM orders o WHERE ${whereSql}`, params)?.c ?? 0,
+      );
+      const orderRows = db.all<Record<string, unknown>>(
+        `SELECT o.*, u.nickname AS captain_nickname, u.shop_name AS captain_shop_name
+         FROM orders o
+         LEFT JOIN users u ON u.id = o.captain_id
+         WHERE ${whereSql}
+         ORDER BY o.id DESC
+         LIMIT ? OFFSET ?`,
+        [...params, pageSize, offset],
+      );
+
+      const list = orderRows.map((o) => {
+        const items = db.all<Record<string, unknown>>(
+          'SELECT id, goods_id, goods_title, sku_name, price_fen, quantity, subtotal_fen FROM order_items WHERE order_id = ? ORDER BY id ASC',
+          [Number(o.id)],
+        );
+        const totalQuantity = items.reduce((sum, it) => sum + Number(it.quantity || 0), 0);
+        const retailAmountFen = Number(o.paid_amount_fen || o.total_amount_fen || 0);
+        const supplyAmountFen = Math.round(retailAmountFen * 0.78);
+        return {
+          id: Number(o.id),
+          purchaseOrderSn: `PO-${String(o.order_sn || o.id)}`,
+          orderId: Number(o.id),
+          orderSn: String(o.order_sn || ''),
+          captainId: Number(o.captain_id || 1),
+          captainName: String(o.captain_shop_name || o.captain_nickname || '大团团精选店'),
+          buyerNickname: String(o.buyer_nickname || ''),
+          receiverName: String(o.receiver_name || ''),
+          receiverPhone: String(o.receiver_phone || ''),
+          receiverAddress: String(o.receiver_address || ''),
+          status: Number(o.status || 20),
+          expressCompany: String(o.express_company || ''),
+          expressNo: String(o.express_no || ''),
+          totalQuantity,
+          retailAmountFen,
+          supplyAmountFen,
+          refundAmountFen: Number(o.refund_amount_fen || 0),
+          items: items.map((it) => ({
+            id: Number(it.id),
+            goodsId: Number(it.goods_id),
+            goodsTitle: String(it.goods_title || ''),
+            skuName: String(it.sku_name || ''),
+            priceFen: Number(it.price_fen || 0),
+            quantity: Number(it.quantity || 1),
+            subtotalFen: Number(it.subtotal_fen || 0),
+          })),
+          createdAt: String(o.created_at || ''),
+          updatedAt: String(o.updated_at || ''),
+        };
+      });
+
+      const summary = db.get<{ order_count: number; total_retail_fen: number }>(
+        `SELECT COUNT(*) AS order_count, COALESCE(SUM(paid_amount_fen), 0) AS total_retail_fen FROM orders o WHERE ${whereSql}`,
+        params,
+      );
+      return ok({
+        page,
+        pageSize,
+        total,
+        summary: {
+          orderCount: Number(summary?.order_count ?? 0),
+          totalRetailFen: Number(summary?.total_retail_fen ?? 0),
+          totalSupplyFen: Math.round(Number(summary?.total_retail_fen ?? 0) * 0.78),
+        },
+        list,
+      });
     },
   );
 }

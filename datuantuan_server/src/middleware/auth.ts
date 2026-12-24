@@ -44,3 +44,20 @@ export async function requireAuth(request: FastifyRequest, reply: FastifyReply):
     reply.code(401).send(fail(40102, '访问令牌无效或已过期'));
   }
 }
+
+export function requireRoles(...allowedRoles: string[]) {
+  const allowed = allowedRoles.map((r) => r.trim().toLowerCase());
+  return async function roleGuard(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    await requireAuth(request, reply);
+    if (reply.sent || !request.authUser) {
+      return;
+    }
+    const role = String(request.authUser.role || '').trim().toLowerCase();
+    if (!allowed.includes(role)) {
+      reply.code(403).send(fail(40302, '无权限访问该管理接口'));
+    }
+  };
+}
+
+export const requireCaptain = requireRoles('captain', 'admin');
+export const requireSupplier = requireRoles('supplier', 'captain', 'admin');
