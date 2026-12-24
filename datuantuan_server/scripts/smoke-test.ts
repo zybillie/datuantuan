@@ -491,7 +491,7 @@ async function run() {
     const createImgGoods = await app.inject({
       method: 'POST',
       url: '/api/goods',
-      headers,
+      headers: authHeaders,
       payload: {
         title: '图片读写测试商品',
         priceFen: 1990,
@@ -508,7 +508,7 @@ async function run() {
     const updateCamelImg = await app.inject({
       method: 'PUT',
       url: `/api/goods/${imgGoodsId}`,
-      headers,
+      headers: authHeaders,
       payload: {
         coverUrl: imgUrlB,
         images: [imgUrlB, imgUrlA],
@@ -521,7 +521,7 @@ async function run() {
     const updateSnakeImg = await app.inject({
       method: 'PUT',
       url: `/api/goods/${imgGoodsId}`,
-      headers,
+      headers: authHeaders,
       payload: {
         cover_url: imgUrlA,
         images_json: JSON.stringify([imgUrlA, imgUrlB]),
@@ -534,7 +534,7 @@ async function run() {
     const delImgGoods = await app.inject({
       method: 'DELETE',
       url: `/api/goods/${imgGoodsId}`,
-      headers,
+      headers: authHeaders,
     });
     assert.equal(delImgGoods.statusCode, 200);
 
