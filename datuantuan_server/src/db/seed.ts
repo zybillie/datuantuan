@@ -5,6 +5,23 @@ export const DEFAULT_UNCATEGORIZED_ID = 22775221;
 const DEFAULT_FRESH_FRUIT_ID = 28407218;
 const DEFAULT_DAILY_GOODS_ID = 28407221;
 
+export const SEED_GOODS_IMAGES = {
+  shirt: {
+    coverUrl: 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
+  strawberry: {
+    coverUrl: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
+};
+
 const FALLBACK_GOODS_LIBRARY_CATEGORIES = [
   { category_id: 28407219, category_name: '肉禽蛋奶', priory: 6, is_sys_default: false },
   { category_id: 28407218, category_name: '时令鲜果', priory: 5, is_sys_default: false },

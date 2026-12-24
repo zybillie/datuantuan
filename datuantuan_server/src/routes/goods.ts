@@ -14,6 +14,55 @@ function resolveLibraryCategoryId(db: DatabaseClient, rawId: unknown): number {
   return DEFAULT_UNCATEGORIZED_ID;
 }
 
+function parseImagesField(rawImages: unknown, rawImagesJson: unknown): { provided: boolean; images: string[] } {
+  const cleanList = (arr: unknown[]): string[] =>
+    arr.map((item) => String(item ?? '').trim()).filter(Boolean);
+
+  if (rawImages !== undefined) {
+    if (Array.isArray(rawImages)) {
+      return { provided: true, images: cleanList(rawImages) };
+    }
+    if (typeof rawImages === 'string') {
+      const trimmed = rawImages.trim();
+      if (!trimmed) return { provided: true, images: [] };
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) return { provided: true, images: cleanList(parsed) };
+      } catch {
+        return { provided: true, images: [trimmed] };
+      }
+    }
+  }
+
+  if (rawImagesJson !== undefined) {
+    if (Array.isArray(rawImagesJson)) {
+      return { provided: true, images: cleanList(rawImagesJson) };
+    }
+    if (typeof rawImagesJson === 'string') {
+      const trimmed = rawImagesJson.trim();
+      if (!trimmed) return { provided: true, images: [] };
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) return { provided: true, images: cleanList(parsed) };
+      } catch {
+        return { provided: true, images: [] };
+      }
+    }
+  }
+
+  return { provided: false, images: [] };
+}
+
+function parseStoredImagesJson(raw: unknown): string[] {
+  if (typeof raw !== 'string' || !raw.trim()) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.map((v) => String(v ?? '').trim()).filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): void {
   app.get<{ Querystring: Record<string, unknown> }>('/api/goods', async (request) => {
     const { page, pageSize, offset } = parsePageParams(request.query);
@@ -73,7 +122,9 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       platformCategoryId?: number;
       platformCategoryPath?: string;
       coverUrl?: string;
-      images?: string[];
+      cover_url?: string;
+      images?: string[] | string;
+      images_json?: string | string[];
       priceFen?: number;
       originalPriceFen?: number;
       stock?: number;
@@ -93,6 +144,16 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       b.libraryCategoryId ?? b.library_category_id ?? b.category_id,
     );
 
+    const parsedImages = parseImagesField(b.images, b.images_json);
+    const rawCover = b.coverUrl !== undefined ? b.coverUrl : b.cover_url;
+    let coverUrl = rawCover !== undefined ? String(rawCover || '').trim() : '';
+    let images = parsedImages.images;
+    if (!coverUrl && images.length > 0) {
+      coverUrl = images[0];
+    } else if (coverUrl && !parsedImages.provided) {
+      images = [coverUrl];
+    }
+
     const goodsId = db.transaction(() => {
       const res = db.run(
         `INSERT INTO goods
@@ -105,8 +166,8 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
           String(b.platformCategoryPath || ''),
           title,
           String(b.subtitle || ''),
-          String(b.coverUrl || ''),
-          JSON.stringify(Array.isArray(b.images) ? b.images : []),
+          coverUrl,
+          JSON.stringify(images),
           priceFen,
           Math.max(0, Number(b.originalPriceFen ?? priceFen)),
           stock,
@@ -145,10 +206,25 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
         ? resolveLibraryCategoryId(db, incomingLibCat)
         : (existing.library_category_id as SqlValue);
 
+    const coverProvided = b.coverUrl !== undefined || b.cover_url !== undefined;
+    const rawCover = b.coverUrl !== undefined ? b.coverUrl : b.cover_url;
+    const parsedImages = parseImagesField(b.images, b.images_json);
+    const existingCover = String(existing.cover_url || '').trim();
+    const existingImages = parseStoredImagesJson(existing.images_json);
+
+    let nextCoverUrl = coverProvided ? String(rawCover ?? '').trim() : existingCover;
+    let nextImages = parsedImages.provided ? parsedImages.images : existingImages;
+
+    if (!coverProvided && parsedImages.provided && !nextCoverUrl && nextImages.length > 0) {
+      nextCoverUrl = nextImages[0];
+    } else if (coverProvided && !parsedImages.provided && nextCoverUrl && nextImages.length === 0) {
+      nextImages = [nextCoverUrl];
+    }
+
     db.run(
       `UPDATE goods SET
         title = ?, subtitle = ?, library_category_id = ?, platform_category_id = ?,
-        platform_category_path = ?, price_fen = ?, stock = ?, status = ?, updated_at = datetime('now')
+        platform_category_path = ?, cover_url = ?, images_json = ?, price_fen = ?, stock = ?, status = ?, updated_at = datetime('now')
        WHERE id = ?`,
       [
         b.title !== undefined ? String(b.title) : String(existing.title),
@@ -156,6 +232,8 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
         nextLibCat,
         b.platformCategoryId !== undefined ? Number(b.platformCategoryId) : (existing.platform_category_id as SqlValue),
         b.platformCategoryPath !== undefined ? String(b.platformCategoryPath) : String(existing.platform_category_path),
+        nextCoverUrl,
+        JSON.stringify(nextImages),
         b.priceFen !== undefined ? Number(b.priceFen) : Number(existing.price_fen),
         b.stock !== undefined ? Number(b.stock) : Number(existing.stock),
         b.status !== undefined ? Number(b.status) : Number(existing.status),
