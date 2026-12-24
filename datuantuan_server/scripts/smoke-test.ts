@@ -7,7 +7,8 @@ import { buildApp } from '../src/app.js';
 async function run() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dtt-smoke-'));
   const dbPath = path.join(tmpDir, 'test.sqlite');
-  const { app, db } = await buildApp({ dbPath, logger: false });
+  const uploadsDir = path.join(tmpDir, 'uploads');
+  const { app, db } = await buildApp({ dbPath, uploadsDir, logger: false });
 
   try {
     // 1. Health & category seed verification
@@ -538,8 +539,264 @@ async function run() {
     });
     assert.equal(delImgGoods.statusCode, 200);
 
+    // 18. Image upload (multipart/form-data + JSON dataUrl/base64 + MIME/5MB guards) & GET /uploads/:filename
+    const tinyPng = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+      'base64',
+    );
+    const jsonUploadRes = await app.inject({
+      method: 'POST',
+      url: '/api/upload/image',
+      headers: authHeaders,
+      payload: {
+        dataUrl: `data:image/png;base64,${tinyPng.toString('base64')}`,
+        filename: 'pixel.png',
+      },
+    });
+    assert.equal(jsonUploadRes.statusCode, 201);
+    const jsonUploadData = jsonUploadRes.json().result;
+    assert.ok(String(jsonUploadData.url).startsWith('/uploads/'));
+    assert.ok(String(jsonUploadData.fullUrl).endsWith(jsonUploadData.url));
+
+    const staticFetch1 = await app.inject({ method: 'GET', url: jsonUploadData.url });
+    assert.equal(staticFetch1.statusCode, 200);
+    assert.equal(staticFetch1.headers['content-type'], 'image/png');
+    assert.equal(Buffer.compare(staticFetch1.rawPayload, tinyPng), 0);
+
+    // Multipart upload
+    const boundary = '----DttSmokeBoundary7MA4YWxkTrZu0gW';
+    const mpHeader = Buffer.from(
+      `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="mp.png"\r\nContent-Type: image/png\r\n\r\n`,
+      'utf8',
+    );
+    const mpFooter = Buffer.from(`\r\n--${boundary}--\r\n`, 'utf8');
+    const mpBody = Buffer.concat([mpHeader, tinyPng, mpFooter]);
+    const mpUploadRes = await app.inject({
+      method: 'POST',
+      url: '/api/upload/image',
+      headers: {
+        ...authHeaders,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload: mpBody,
+    });
+    assert.equal(mpUploadRes.statusCode, 201);
+    const mpUrl = mpUploadRes.json().result.url;
+    const staticFetch2 = await app.inject({ method: 'GET', url: mpUrl });
+    assert.equal(staticFetch2.statusCode, 200);
+    assert.equal(Buffer.compare(staticFetch2.rawPayload, tinyPng), 0);
+
+    // Non-image MIME guard -> 400
+    const badMimeRes = await app.inject({
+      method: 'POST',
+      url: '/api/upload/image',
+      headers: authHeaders,
+      payload: { dataUrl: 'data:text/plain;base64,aGVsbG8=', filename: 'bad.txt' },
+    });
+    assert.equal(badMimeRes.statusCode, 400);
+
+    // >5MB size guard -> 400
+    const hugeBuf = Buffer.alloc(5 * 1024 * 1024 + 64, 0x41);
+    tinyPng.copy(hugeBuf, 0, 0, 8);
+    const hugeRes = await app.inject({
+      method: 'POST',
+      url: '/api/upload/image',
+      headers: authHeaders,
+      payload: { base64: hugeBuf.toString('base64'), mimeType: 'image/png', filename: 'huge.png' },
+    });
+    assert.equal(hugeRes.statusCode, 400);
+
+    // Missing static file -> 404
+    const missingStatic = await app.inject({ method: 'GET', url: '/uploads/nonexistent_file.png' });
+    assert.equal(missingStatic.statusCode, 404);
+
+    // 19. Addresses CRUD (user isolation + default toggle) & Pickup Points CRUD (2 seeds + captain isolation)
+    const addrCreate1 = await app.inject({
+      method: 'POST',
+      url: '/api/addresses',
+      headers: memberHeaders,
+      payload: {
+        receiverName: '林小满',
+        receiverPhone: '13900139001',
+        province: '上海市',
+        city: '上海市',
+        district: '浦东新区',
+        detailAddress: '陆家嘴环路100号1号楼',
+      },
+    });
+    assert.equal(addrCreate1.statusCode, 201);
+    const addrId1 = addrCreate1.json().result.id;
+    assert.equal(addrCreate1.json().result.isDefault, true);
+
+    const addrCreate2 = await app.inject({
+      method: 'POST',
+      url: '/api/addresses',
+      headers: memberHeaders,
+      payload: {
+        receiverName: '林小满公司',
+        receiverPhone: '13900139001',
+        province: '上海市',
+        city: '上海市',
+        district: '静安区',
+        detailAddress: '南京西路1266号',
+        isDefault: true,
+      },
+    });
+    assert.equal(addrCreate2.statusCode, 201);
+    const addrId2 = addrCreate2.json().result.id;
+    assert.equal(addrCreate2.json().result.isDefault, true);
+
+    // Captain A must not see member B's addresses
+    const captainAddrList = await app.inject({
+      method: 'GET',
+      url: '/api/addresses',
+      headers: authHeaders,
+    });
+    assert.equal(captainAddrList.statusCode, 200);
+    assert.equal(captainAddrList.json().result.total, 0);
+
+    // Update address 1 back to default
+    const addrUpdate1 = await app.inject({
+      method: 'PUT',
+      url: `/api/addresses/${addrId1}`,
+      headers: memberHeaders,
+      payload: { detailAddress: '陆家嘴环路100号2号楼', isDefault: true },
+    });
+    assert.equal(addrUpdate1.statusCode, 200);
+    assert.equal(addrUpdate1.json().result.isDefault, true);
+    assert.equal(addrUpdate1.json().result.detailAddress, '陆家嘴环路100号2号楼');
+
+    // Delete default address 1 -> address 2 auto-promoted to default
+    const addrDel1 = await app.inject({
+      method: 'DELETE',
+      url: `/api/addresses/${addrId1}`,
+      headers: memberHeaders,
+    });
+    assert.equal(addrDel1.statusCode, 200);
+    const memberAddrAfterDel = await app.inject({
+      method: 'GET',
+      url: '/api/addresses',
+      headers: memberHeaders,
+    });
+    assert.equal(memberAddrAfterDel.json().result.total, 1);
+    assert.equal(memberAddrAfterDel.json().result.list[0].id, addrId2);
+    assert.equal(memberAddrAfterDel.json().result.list[0].isDefault, true);
+
+    // Pickup points: 2 seeded for captain 1
+    const pickupListRes = await app.inject({ method: 'GET', url: '/api/pickup-points?captainId=1' });
+    assert.equal(pickupListRes.statusCode, 200);
+    assert.ok(pickupListRes.json().result.total >= 2);
+
+    const pickupCreate = await app.inject({
+      method: 'POST',
+      url: '/api/pickup-points',
+      headers: authHeaders,
+      payload: {
+        name: '世纪公园北门自提点',
+        contactName: '张师傅',
+        contactPhone: '13800138999',
+        province: '上海市',
+        city: '上海市',
+        district: '浦东新区',
+        address: '锦绣路1001号北门便利店',
+        businessHours: '08:00-22:00',
+      },
+    });
+    assert.equal(pickupCreate.statusCode, 201);
+    const pickupId = pickupCreate.json().result.id;
+
+    // Member B cannot modify captain A's pickup point
+    const pickupCrossUpdate = await app.inject({
+      method: 'PUT',
+      url: `/api/pickup-points/${pickupId}`,
+      headers: memberHeaders,
+      payload: { name: '非法越权修改' },
+    });
+    assert.equal(pickupCrossUpdate.statusCode, 404);
+
+    const pickupUpdate = await app.inject({
+      method: 'PUT',
+      url: `/api/pickup-points/${pickupId}`,
+      headers: authHeaders,
+      payload: { businessHours: '07:30-22:30' },
+    });
+    assert.equal(pickupUpdate.statusCode, 200);
+    assert.equal(pickupUpdate.json().result.businessHours, '07:30-22:30');
+
+    const pickupDel = await app.inject({
+      method: 'DELETE',
+      url: `/api/pickup-points/${pickupId}`,
+      headers: authHeaders,
+    });
+    assert.equal(pickupDel.statusCode, 200);
+
+    // 20. PUT /api/auth/profile & GET /api/captains/:id
+    const profileRes = await app.inject({
+      method: 'PUT',
+      url: '/api/auth/profile',
+      headers: memberHeaders,
+      payload: {
+        nickname: '林小满_新昵称',
+        avatarUrl: jsonUploadData.url,
+        phone: '13900139088',
+      },
+    });
+    assert.equal(profileRes.statusCode, 200);
+    assert.equal(profileRes.json().result.nickname, '林小满_新昵称');
+    assert.equal(profileRes.json().result.avatarUrl, jsonUploadData.url);
+    assert.equal(profileRes.json().result.phone, '13900139088');
+
+    const captainProfileRes = await app.inject({
+      method: 'GET',
+      url: '/api/captains/1',
+      headers: memberHeaders,
+    });
+    assert.equal(captainProfileRes.statusCode, 200);
+    const capData = captainProfileRes.json().result;
+    assert.equal(capData.captainId, 1);
+    assert.ok(capData.followerCount >= 1);
+    assert.equal(typeof capData.isFollowing, 'boolean');
+    assert.ok(Array.isArray(capData.activities) && capData.activities.length >= 1);
+    assert.ok(Array.isArray(capData.pickupPoints) && capData.pickupPoints.length >= 2);
+
+    // 21. Buyer-initiated POST /api/after-sales & POST /api/finance/withdraw insufficient balance -> 400
+    const buyerOrderCreate = await app.inject({
+      method: 'POST',
+      url: '/api/orders',
+      headers: memberHeaders,
+      payload: {
+        activityId: capData.activities[0].id,
+        buyerNickname: '林小满_新昵称',
+        buyerPhone: '13900139088',
+        items: [{ goodsId: capData.activities[0].goods[0].id, quantity: 1 }],
+      },
+    });
+    assert.equal(buyerOrderCreate.statusCode, 201);
+    const buyerOrderId = buyerOrderCreate.json().result.id;
+
+    const buyerAsRes = await app.inject({
+      method: 'POST',
+      url: '/api/after-sales',
+      headers: memberHeaders,
+      payload: {
+        orderId: buyerOrderId,
+        type: 2,
+        reason: '买家申请退货退款测试',
+      },
+    });
+    assert.equal(buyerAsRes.statusCode, 201);
+    assert.equal(buyerAsRes.json().result.status, 1);
+
+    const overWithdrawRes = await app.inject({
+      method: 'POST',
+      url: '/api/finance/withdraw',
+      headers: authHeaders,
+      payload: { amountFen: 999999999 },
+    });
+    assert.equal(overWithdrawRes.statusCode, 400);
+
     console.log(
-      'ALL SMOKE TESTS PASSED (health, categories, goods-library custom categories, auth/multi-account, follows/home-feed, goods, activities, orders, members, finance/withdraw, batch-ship, after-sales+refund, stats/overview, supplier goods & settlements)',
+      'ALL SMOKE TESTS PASSED (health, categories, goods-library, auth/profile, follows/captains, uploads, addresses, pickup-points, goods, activities, orders, members, finance/withdraw+400-guard, batch-ship, buyer+captain after-sales, stats/overview, supplier)',
     );
   } finally {
     await app.close();

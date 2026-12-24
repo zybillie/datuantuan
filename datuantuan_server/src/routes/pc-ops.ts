@@ -390,10 +390,10 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
 
   // 5. 创建售后退款申请
   app.post<{
-    Body: { orderId?: number; type?: number; reason?: string; amountFen?: number };
+    Body: { orderId?: number; order_id?: number; type?: number; reason?: string; amountFen?: number; amount_fen?: number };
   }>('/api/after-sales', { preHandler: requireAuth }, async (request, reply) => {
     const b = request.body || {};
-    const orderId = Number(b.orderId || 0);
+    const orderId = Number(b.orderId ?? b.order_id ?? 0);
     const reason = String(b.reason || '').trim();
     const type = b.type !== undefined ? Number(b.type) : 1;
 
@@ -411,6 +411,9 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
     if (!order) {
       return reply.code(404).send(fail(40404, '订单不存在'));
     }
+    if (request.authUser!.role === 'member' && Number(order.buyer_id) !== request.authUser!.userId) {
+      return reply.code(403).send(fail(40301, '只能对本人订单申请售后'));
+    }
 
     const orderStatus = Number(order.status);
     if (orderStatus === 10 || orderStatus === 50) {
@@ -427,7 +430,7 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
 
     const remainingFen = Number(order.paid_amount_fen) - Number(order.refund_amount_fen);
     const amountFen =
-      b.amountFen !== undefined ? Math.floor(Number(b.amountFen)) : remainingFen;
+      b.amountFen !== undefined || b.amount_fen !== undefined ? Math.floor(Number(b.amountFen ?? b.amount_fen)) : remainingFen;
     if (amountFen <= 0 || amountFen > remainingFen) {
       return reply.code(400).send(fail(40012, `退款金额非法，当前可退上限为 ${remainingFen} 分`));
     }

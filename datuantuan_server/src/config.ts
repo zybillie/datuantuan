@@ -10,6 +10,9 @@ export const config = {
   host: process.env.HOST || '127.0.0.1',
   port: Number(process.env.PORT || 18331),
   dbPath: path.resolve(serverRoot, process.env.DB_PATH || './var/datuantuan.sqlite'),
+  uploadsDir: process.env.UPLOADS_DIR
+    ? path.resolve(process.env.UPLOADS_DIR)
+    : path.resolve(repoRoot, 'data/uploads'),
   categoriesJsonPath: path.resolve(repoRoot, 'data/goods-categories.json'),
   jwtSecret: process.env.JWT_SECRET || 'datuantuan-dev-jwt-secret-change-in-prod',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',

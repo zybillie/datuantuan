@@ -44,3 +44,7 @@ datuantuan_app/sim-*.png
 .env.*.local
 .DS_Store
 Thumbs.db
+# Runtime uploaded images
+data/uploads/*
+!data/uploads/.gitkeep
+
