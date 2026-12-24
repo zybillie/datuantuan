@@ -58,8 +58,10 @@
   return data;
  };
  var __NATIVE_REQUEST__=wx.request;
+ var __NATIVE_UPLOAD_FILE__=wx.uploadFile;
  var __API_ADAPTER__=__ADAPTER_MOD__.createApiAdapter({
   nativeRequest:__NATIVE_REQUEST__,
+  nativeUploadFile:__NATIVE_UPLOAD_FILE__,
   mockData:__MOCK__,
   mockReplay:__mockReplay__
  });
@@ -67,6 +69,25 @@
  Object.defineProperty(wx,"request",{configurable:true,writable:true,value:function(opts){
   return __API_ADAPTER__.handleRequest(opts);
  }});
+ // 图片上传拦截：wx.uploadFile -> 大团团真实后端 POST /api/upload/image（表单字段 file），非图片上传原样透传
+ if(typeof __API_ADAPTER__.handleUploadFile==="function"&&typeof __NATIVE_UPLOAD_FILE__==="function"){
+  try{ Object.defineProperty(wx,"uploadFile",{configurable:true,writable:true,value:function(opts){
+   return __API_ADAPTER__.handleUploadFile(opts);
+  }}); }catch(e){}
+ }
+ // 模拟支付：预支付接口返回带 __dttSimulatedPay 标记的参数时直接回调支付成功（真实微信支付参数仍走原生 wx.requestPayment）
+ var __NATIVE_REQUEST_PAYMENT__=wx.requestPayment;
+ if(typeof __NATIVE_REQUEST_PAYMENT__==="function"){
+  try{ Object.defineProperty(wx,"requestPayment",{configurable:true,writable:true,value:function(opts){
+   opts=opts||{};
+   if(typeof __API_ADAPTER__.isSimulatedPayParams==="function"&&__API_ADAPTER__.isSimulatedPayParams(opts)){
+    var okPay={errMsg:"requestPayment:ok"};
+    setTimeout(function(){ if(opts.success)opts.success(okPay); if(opts.complete)opts.complete(okPay); },20);
+    return;
+   }
+   return __NATIVE_REQUEST_PAYMENT__.call(wx,opts);
+  }}); }catch(e){}
+ }
  // 路由防呆拦截：
  // 1) 拦截跳转快团团外部 H5 (/pages/web/web -> mobile.yangkeduo.com)，避免拼多多线上服务端触发 wx839691cce7c102bb 公众号 OAuth 弹窗并锁死路由栈；
  //    其中数据中心「查看更多」(ktt_data_center) 导向已修复的原生统计页 /packageToB/pages/newIncomeStatistic/index；
