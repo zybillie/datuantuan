@@ -16,6 +16,30 @@ if(wx.getSystemInfoSync().platform==='devtools'){
   }catch(e){}
   try{
    var b=__mockBody__(opts.data);
+   // [goods-category-dynamic-replay]
+   var gc=__MOCK__.__goods_categories__;
+   if(gc){
+    if(u==='/api/ktt_group/group_query/category/query_goods_sub_category_by_parent_id'){
+     var pid=String(b.parent_id!==undefined?b.parent_id:(b.parentId!==undefined?b.parentId:''));
+     var subs=gc.subByParent&&gc.subByParent[pid];
+     if(!subs&&gc.l1ById&&gc.l1ById[pid]){ var p0=gc.l1ById[pid]; subs=[Object.assign({},p0,{cat_id2:p0.cat_id,cat_name2:p0.cat_name,level:2,leaf:true})]; }
+     return {success:true,error_code:1000000,result:{category_list:JSON.parse(JSON.stringify(subs||[]))}};
+    }
+    if(u==='/api/ktt_group/group_query/category/query_goods_category_search'){
+     var kw=String(b.keyword||'').trim().toLowerCase();
+     var hits=(gc.searchIndex||[]).filter(function(it){
+      if(!kw) return true;
+      var hay=[it.staple_name,it.cat_name,it.cat_name1,it.cat_name2,it.cat_name3,it.cat_name4].join(' ').toLowerCase();
+      return hay.indexOf(kw)>=0;
+     }).slice(0,20);
+     return {success:true,error_code:1000000,result:{cat_info_v2_lists:JSON.parse(JSON.stringify(hits))}};
+    }
+    if(u==='/api/ktt_group/group_query/category/query_category_property_template'){
+     var cid=String(b.cat_id!==undefined?b.cat_id:(b.catId!==undefined?b.catId:''));
+     var pl=(gc.propByCatId&&gc.propByCatId[cid])||gc.defaultProps||[];
+     return {success:true,error_code:1000000,result:{goods_property_list:JSON.parse(JSON.stringify(pl)),cat_property_template_type_list:[],sku_property_list:[]}};
+    }
+   }
    if(u==='/api/ktt_gateway/user/setting/common/modify'){
     var mv=b.center_menu_mod!==undefined?b.center_menu_mod:b.centerMenuMod;
     if(mv!==undefined&&mv!==null&&mv!==''){ wx.setStorageSync(__MOCK_MODE_KEY__,Number(mv)); }
