@@ -1,8 +1,8 @@
-<v class="prompt-wrap">
-    <v class="dd">
+<view class="prompt-wrap">
+    <view class="dd">
         <text class="d4">{{'想要'+text+'，请前往快团团电脑端'}}</text>
-        <v bind:tap="copyLink" class="ga">
+        <view bind:tap="copyLink" class="ga">
             <text class="mu">复制网址</text>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

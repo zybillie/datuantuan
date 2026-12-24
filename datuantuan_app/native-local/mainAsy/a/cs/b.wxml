@@ -1,27 +1,27 @@
 <e useNew log="9957372" wx:if="{{show}}">
     <c bind:close="close" closeType="inner">
-        <v class="bxp">
-            <v class="t">用户调研</v>
-            <v class="bxq" wx:if="{{!hasCompleted}}">
-                <v class="bxr">
-                    <v class="bxs" wx:for="{{questionList}}">
-                        <v class="bxt">{{QUESTION_MAP[item.qid]}} <text class="arj">({{item.maxSelectCnt===1?'单选':'多选'}}）</text>
-                        </v>
-                        <v class="answer-list" wx:if="{{item.qid===1106}}">
-                            <v bind:tap="fz" class="bxu {{tools.checkSelect(selectMap[item.qid]||[],answerItem.optId)?'gu':''}}" data-max-select-cnt="{{item.maxSelectCnt}}" data-qid="{{item.qid}}" data-type="{{answerItem.type}}" data-val="{{answerItem.optId}}" wx:for="{{item.options}}" wx:for-item="answerItem" wx:key="optId">{{answerItem.content}}</v>
-                            <v class="bxv" wx:if="{{showQuesInput[item.qid]}}">
+        <view class="bxp">
+            <view class="t">用户调研</view>
+            <view class="bxq" wx:if="{{!hasCompleted}}">
+                <view class="bxr">
+                    <view class="bxs" wx:for="{{questionList}}">
+                        <view class="bxt">{{QUESTION_MAP[item.qid]}} <text class="arj">({{item.maxSelectCnt===1?'单选':'多选'}}）</text>
+                        </view>
+                        <view class="answer-list" wx:if="{{item.qid===1106}}">
+                            <view bind:tap="fz" class="bxu {{tools.checkSelect(selectMap[item.qid]||[],answerItem.optId)?'gu':''}}" data-max-select-cnt="{{item.maxSelectCnt}}" data-qid="{{item.qid}}" data-type="{{answerItem.type}}" data-val="{{answerItem.optId}}" wx:for="{{item.options}}" wx:for-item="answerItem" wx:key="optId">{{answerItem.content}}</view>
+                            <view class="bxv" wx:if="{{showQuesInput[item.qid]}}">
                                 <input bindinput="fB" class="y4" cursorSpacing="40" data-qid="{{item.qid}}" maxlength="20" placeholder="请输入" placeholderClass="aam" value="{{extraInput[item.qid]}}"></input>
-                            </v>
-                        </v>
-                        <v class="answer-list" wx:if="{{item.qid===1104}}">
-                            <v bind:tap="fz" class="cbn {{tools.checkSelect(selectMap[item.qid]||[],answerItem.optId)?'gu':''}}" data-max-select-cnt="{{item.maxSelectCnt}}" data-qid="{{item.qid}}" data-type="{{answerItem.type}}" data-val="{{answerItem.optId}}" wx:for="{{item.options}}" wx:for-item="answerItem" wx:key="optId">{{answerItem.content}}</v>
-                        </v>
-                    </v>
-                </v>
-                <v class="ha">
-                    <v bind:tap="handleSubmit" class="btn {{allQuesIsAnswer?'':'ab'}}">确定</v>
-                </v>
-            </v>
-        </v>
+                            </view>
+                        </view>
+                        <view class="answer-list" wx:if="{{item.qid===1104}}">
+                            <view bind:tap="fz" class="cbn {{tools.checkSelect(selectMap[item.qid]||[],answerItem.optId)?'gu':''}}" data-max-select-cnt="{{item.maxSelectCnt}}" data-qid="{{item.qid}}" data-type="{{answerItem.type}}" data-val="{{answerItem.optId}}" wx:for="{{item.options}}" wx:for-item="answerItem" wx:key="optId">{{answerItem.content}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="ha">
+                    <view bind:tap="handleSubmit" class="btn {{allQuesIsAnswer?'':'ab'}}">确定</view>
+                </view>
+            </view>
+        </view>
     </c>
 </e>

@@ -1,6 +1,6 @@
-<v bindtap="agR" class="{{editControl[EDIT_CONFIG.showShareOtherHelperSaleList]?' dot d0q d0t':'  dot d0q d0t ibg'}}" data-edit-key="{{EDIT_CONFIG.canEditFollowTip}}">
-    <v class="d0u">
-        <v class="d0v">跟团提示</v>
+<view bindtap="agR" class="{{editControl[EDIT_CONFIG.showShareOtherHelperSaleList]?' dot d0q d0t':'  dot d0q d0t ibg'}}" data-edit-key="{{EDIT_CONFIG.canEditFollowTip}}">
+    <view class="d0u">
+        <view class="d0v">跟团提示</view>
         <input bindblur="onShowTipsBlur" bindfocus="agS" bindinput="onChangeShowTips" catchtap="ignoreClick" class="d0w" cursorSpacing="{{34}}" disabled="{{!editControl[EDIT_CONFIG.canEditFollowTip]}}" focus="{{focus}}" maxlength="{{-1}}" placeholder="输入提醒，用户跟团时可见提醒" placeholderClass="c dzx" placeholderStyle="font-size: 30rpx" value="{{followTips}}"></input>
-    </v>
-</v>
+    </view>
+</view>

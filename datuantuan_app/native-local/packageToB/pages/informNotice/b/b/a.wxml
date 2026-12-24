@@ -1,8 +1,8 @@
 <c bind:close="close" canBgClose="{{false}}" closeType="inner">
-    <v class="ak3">
+    <view class="ak3">
         <g externalClass="ih" src="{{poster}}"></g>
-        <v class="pg">
-            <v bindtap="downloadPoster" class="ban">保存图片</v>
-        </v>
-    </v>
+        <view class="pg">
+            <view bindtap="downloadPoster" class="ban">保存图片</view>
+        </view>
+    </view>
 </c>

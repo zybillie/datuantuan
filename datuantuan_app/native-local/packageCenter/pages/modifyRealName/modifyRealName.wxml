@@ -1,38 +1,38 @@
 <r style="display: contents">
     <el usePlace title="{{isNewAuth?'':'更改'}}实名认证"></el>
     <block wx:if="{{showAuthPage}}">
-        <v class="cxq" wx:if="{{isNewAuth}}">
-            <v class="cyd" wx:if="{{authType===AUTH_BODY_TYPE.BUSINESS}}">为保证顺利提现，请务必使用和微信相同的实名信息</v>
+        <view class="cxq" wx:if="{{isNewAuth}}">
+            <view class="cyd" wx:if="{{authType===AUTH_BODY_TYPE.BUSINESS}}">为保证顺利提现，请务必使用和微信相同的实名信息</view>
             <block wx:if="{{step===2}}">
                 <block wx:if="{{authType===AUTH_BODY_TYPE.BUSINESS}}">
-                    <v class="crv c9q">
-                        <v class="crt">个体工商户基本信息</v>
+                    <view class="crv c9q">
+                        <view class="crt">个体工商户基本信息</view>
                         <include src="a/b.wxml"></include>
-                    </v>
-                    <v class="crv">
-                        <v class="crt">个体工商户经营者信息</v>
+                    </view>
+                    <view class="crv">
+                        <view class="crt">个体工商户经营者信息</view>
                         <include src="a/d.wxml"></include>
-                    </v>
+                    </view>
                 </block>
                 <block wx:else>
-                    <v class="crv c9q">
-                        <v class="crt">企业法人基本信息</v>
+                    <view class="crv c9q">
+                        <view class="crt">企业法人基本信息</view>
                         <include src="a/a.wxml"></include>
-                    </v>
-                    <v class="crv">
-                        <v class="crt">企业基本信息</v>
+                    </view>
+                    <view class="crv">
+                        <view class="crt">企业基本信息</view>
                         <include src="a/c.wxml"></include>
-                    </v>
-                    <v class="crv">
-                        <v class="crt">新主体管理员信息</v>
+                    </view>
+                    <view class="crv">
+                        <view class="crt">新主体管理员信息</view>
                         <include src="a/d.wxml"></include>
-                    </v>
-                    <v class="crv">
-                        <v class="crw">
-                            <v class="cry">预留手机号码</v>
+                    </view>
+                    <view class="crv">
+                        <view class="crw">
+                            <view class="cry">预留手机号码</view>
                             <f3 focus bindblur="changeValue" bindinput="changeValue" data-type="mobile" initValue="{{mobile}}" inputType="input" inputareaClass="ash" placeholder="请输入预留手机号码" placeholderStyle="color: #9c9c9c" switchType="typing" type="number"></f3>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </block>
             </block>
             <block wx:elif="{{step===3}}">
@@ -43,119 +43,119 @@
                 <bn bind:checkboxChange="checkboxChange" checked="{{kttIsAgree}}" slot="body" wrapStyle="padding: 18rpx 0 0 24rpx"></bn>
             </hw>
             <hw bindcancel="handleBackStep" bindconfirm="startFaceVideo" cancelText="上一步" confirmClass="{{(faceDetectStatus==='ready'||faceDetectStatus==='error')&&readTime===0?'':'c95'}}" okText="认证并提交{{readTime>0?'('+readTime+')':''}}" type="cancel-confirm" wx:elif="{{step===3&&!showFaceDemo}}"></hw>
-        </v>
-        <v class="cxq" wx:else>
-            <v class="cyd" wx:if="{{modifyType===FROM_TYPE.PToNewB||modifyType===FROM_TYPE.BToB||modifyType===FROM_TYPE.PToOldB}}">
-                <v class="auth-tips-item">1、为保障资金及信息安全，更换期间限制提现，请谨慎提交</v>
-                <v>2、为保证顺利提现，请务必使用和微信相同的实名信息</v>
-            </v>
-            <v class="cyd" wx:else>为保障资金及信息安全，更换期间限制提现，请谨慎提交</v>
+        </view>
+        <view class="cxq" wx:else>
+            <view class="cyd" wx:if="{{modifyType===FROM_TYPE.PToNewB||modifyType===FROM_TYPE.BToB||modifyType===FROM_TYPE.PToOldB}}">
+                <view class="auth-tips-item">1、为保障资金及信息安全，更换期间限制提现，请谨慎提交</view>
+                <view>2、为保证顺利提现，请务必使用和微信相同的实名信息</view>
+            </view>
+            <view class="cyd" wx:else>为保障资金及信息安全，更换期间限制提现，请谨慎提交</view>
             <block wx:if="{{modifyType===FROM_TYPE.PToOldB}}">
-                <v class="crv c9q">
-                    <v class="crt">个体工商户基本信息</v>
+                <view class="crv c9q">
+                    <view class="crt">个体工商户基本信息</view>
                     <include src="a/b.wxml"></include>
-                </v>
-                <v class="crv">
-                    <v class="crt">个体工商户经营者信息</v>
+                </view>
+                <view class="crv">
+                    <view class="crt">个体工商户经营者信息</view>
                     <include src="a/d.wxml"></include>
-                </v>
+                </view>
                 <hw bindconfirm="submitPToOldBModify" okText="{{shouldLiveness?'去人脸认证':'提交'}}"></hw>
             </block>
             <block wx:else>
-                <v class="cr9">
+                <view class="cr9">
                     <block wx:for="{{STEP_LIST}}" wx:key="index">
-                        <v class="cr_" wx:if="{{index}}"></v>
-                        <v class="cr- {{item.step===step?'csc':''}}">
-                            <v class="csa">{{item.step}}</v>
-                            <v class="csb">{{item.name}}</v>
-                        </v>
+                        <view class="cr_" wx:if="{{index}}"></view>
+                        <view class="cr- {{item.step===step?'csc':''}}">
+                            <view class="csa">{{item.step}}</view>
+                            <view class="csb">{{item.name}}</view>
+                        </view>
                     </block>
-                </v>
-                <v>
-                    <v class="crv" wx:if="{{step===1}}">
-                        <v class="crt" wx:if="{{modifyType===FROM_TYPE.EToE}}">原主体管理人信息</v>
+                </view>
+                <view>
+                    <view class="crv" wx:if="{{step===1}}">
+                        <view class="crt" wx:if="{{modifyType===FROM_TYPE.EToE}}">原主体管理人信息</view>
                         <include src="a/e.wxml"></include>
-                    </v>
+                    </view>
                     <block wx:elif="{{step===2}}">
-                        <v class="crv" wx:if="{{modifyType===FROM_TYPE.PToP}}">
+                        <view class="crv" wx:if="{{modifyType===FROM_TYPE.PToP}}">
                             <include src="a/a.wxml"></include>
-                        </v>
+                        </view>
                         <block wx:elif="{{modifyType===FROM_TYPE.PToNewB||modifyType===FROM_TYPE.BToB}}">
-                            <v class="crv">
-                                <v class="crt">个体工商户基本信息</v>
+                            <view class="crv">
+                                <view class="crt">个体工商户基本信息</view>
                                 <include src="a/b.wxml"></include>
-                            </v>
-                            <v class="crv">
-                                <v class="crt">个体工商户经营者信息</v>
+                            </view>
+                            <view class="crv">
+                                <view class="crt">个体工商户经营者信息</view>
                                 <include src="a/d.wxml"></include>
-                            </v>
+                            </view>
                         </block>
                         <block wx:if="{{modifyType===FROM_TYPE.PToE||modifyType===FROM_TYPE.EToE||modifyType===FROM_TYPE.BToE}}">
-                            <v class="crv">
-                                <v class="crt">企业法人基本信息</v>
+                            <view class="crv">
+                                <view class="crt">企业法人基本信息</view>
                                 <include src="a/a.wxml"></include>
-                            </v>
-                            <v class="crv">
-                                <v class="crt">企业基本信息</v>
+                            </view>
+                            <view class="crv">
+                                <view class="crt">企业基本信息</view>
                                 <include src="a/c.wxml"></include>
-                            </v>
-                            <v class="crv">
-                                <v class="crt">新主体管理员信息</v>
+                            </view>
+                            <view class="crv">
+                                <view class="crt">新主体管理员信息</view>
                                 <include src="a/d.wxml"></include>
-                            </v>
+                            </view>
                         </block>
                     </block>
                     <block wx:elif="{{step===3}}">
-                        <v class="crv c9s">
-                            <v class="c9t">提交变更协议流程:</v>
-                            <v class="c9u">1. 点击“下载协议” 打印成纸质文件</v>
-                            <v class="c9w">
-                                <v bindtap="handleDownload" class="c9x">下载协议</v>
-                            </v>
-                            <v class="c9u">2. 按要求填写申请表信息<text class="c9v">
+                        <view class="crv c9s">
+                            <view class="c9t">提交变更协议流程:</view>
+                            <view class="c9u">1. 点击“下载协议” 打印成纸质文件</view>
+                            <view class="c9w">
+                                <view bindtap="handleDownload" class="c9x">下载协议</view>
+                            </view>
+                            <view class="c9u">2. 按要求填写申请表信息<text class="c9v">
                                 ({{newMallInfo.showName}}是：{{newMallInfo.mallName}})
                             </text>
-                            </v>
-                            <v class="c9w">
-                                <v bindtap="handleLook" class="c9x">查看示例</v>
-                                <v bindtap="openContact" class="c9x">咨询客服</v>
-                            </v>
-                            <v class="c9u">3. 拍照或扫描上传并保留原件</v>
-                            <v class="c9y">
-                                <v bindtap="changeValue" class="c9z" data-type="protocolFileType" data-value="{{PROTOCOL_FILE_TYPE.IMG}}">
+                            </view>
+                            <view class="c9w">
+                                <view bindtap="handleLook" class="c9x">查看示例</view>
+                                <view bindtap="openContact" class="c9x">咨询客服</view>
+                            </view>
+                            <view class="c9u">3. 拍照或扫描上传并保留原件</view>
+                            <view class="c9y">
+                                <view bindtap="changeValue" class="c9z" data-type="protocolFileType" data-value="{{PROTOCOL_FILE_TYPE.IMG}}">
                                     <m select="{{protocolFileType===PROTOCOL_FILE_TYPE.IMG}}"></m>
-                                    <v class="c90">照片</v>
-                                </v>
-                                <v bindtap="changeValue" class="c9z" data-type="protocolFileType" data-value="{{PROTOCOL_FILE_TYPE.PDF}}">
+                                    <view class="c90">照片</view>
+                                </view>
+                                <view bindtap="changeValue" class="c9z" data-type="protocolFileType" data-value="{{PROTOCOL_FILE_TYPE.PDF}}">
                                     <m select="{{protocolFileType===PROTOCOL_FILE_TYPE.PDF}}"></m>
-                                    <v class="c90">PDF</v>
-                                </v>
-                            </v>
-                            <v bindtap="uploadPdfProtocol" class="c91" wx:if="{{protocolFileType===PROTOCOL_FILE_TYPE.PDF}}">
+                                    <view class="c90">PDF</view>
+                                </view>
+                            </view>
+                            <view bindtap="uploadPdfProtocol" class="c91" wx:if="{{protocolFileType===PROTOCOL_FILE_TYPE.PDF}}">
                                 <a src="{{protocolPdf?'https://promotion.pddpic.com/promo/ktt/wx/4fc0.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/bb98.png.slim.png'}}" vClass="upload-pdf-icon"></a>
-                                <v class="c92">变更协议PDF文件</v>
-                            </v>
-                            <v class="c93" wx:else>
+                                <view class="c92">变更协议PDF文件</view>
+                            </view>
+                            <view class="c93" wx:else>
                                 <cr noProcessUrl addTitle="协议正面" bind:onImgChange="handleImgChange" bucketTag="{{bucketTag}}" data="{{protocolFrontImg}}" data-type="protocolFrontImg" itemHeight="{{200}}" itemWidth="{{330}}"></cr>
                                 <cr noProcessUrl addTitle="协议背面" bind:onImgChange="handleImgChange" bucketTag="{{bucketTag}}" data="{{protocolBackImg}}" data-type="protocolBackImg" itemHeight="{{200}}" itemWidth="{{330}}"></cr>
-                            </v>
-                        </v>
-                        <v class="c94">
-                            <a src="wx/56b9"></a>务必及时上传有效的变更协议，否则无法完成实名变更流程 </v>
+                            </view>
+                        </view>
+                        <view class="c94">
+                            <a src="wx/56b9"></a>务必及时上传有效的变更协议，否则无法完成实名变更流程 </view>
                     </block>
                     <hw bindconfirm="handleFirst" okText="下一步" wx:if="{{step===1}}"></hw>
                     <hw bindcancel="handleBackStep" bindconfirm="handleModifySubmit" cancelText="上一步" okText="提交后下一步" type="cancel-confirm" wx:elif="{{step===2}}"></hw>
                     <hw bindcancel="handleBackStep" bindconfirm="submitOmsModify" cancelText="上一步" okText="{{shouldLiveness?'去人脸认证':'提交'}}" type="cancel-confirm" wx:else></hw>
-                </v>
+                </view>
             </block>
-        </v>
+        </view>
     </block>
     <an id="_wxModal"></an>
     <i customWXContentSlot overDialog wxModal id="wx_confirm_intr_modal">
-        <v class="cr5">
-            <v>【工商企业】：持有的是工商营业执照，支持工商企业及农民专业合作入驻，不支持个体工商户入驻此店铺类型</v>
-            <v class="cr6">【其他组织】：持有的是其他组织登记证书，（例如：律师事务所许可证书、事业单位法人登记证书、民办非企业单位登记证书等）</v>
-        </v>
+        <view class="cr5">
+            <view>【工商企业】：持有的是工商营业执照，支持工商企业及农民专业合作入驻，不支持个体工商户入驻此店铺类型</view>
+            <view class="cr6">【其他组织】：持有的是其他组织登记证书，（例如：律师事务所许可证书、事业单位法人登记证书、民办非企业单位登记证书等）</view>
+        </view>
     </i>
     <a1 bind:close="hideAuthSignProtocol" bind:success="X" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
 </r>

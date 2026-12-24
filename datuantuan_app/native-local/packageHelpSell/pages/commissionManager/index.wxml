@@ -1,27 +1,27 @@
 <r style="display: contents">
     <el usePlace title="帮卖佣金管理"></el>
-    <v class="cmf">帮卖团长佣金到账有10分钟左右延迟，请耐心等待</v>
-    <v class="eog">
-        <v class="eoh">
-            <v class="o_">
-                <v class="eo">￥</v>
-                <v class="aa0">{{preCommissionAmount}}</v>
-            </v>
-            <v class="lj">待发放佣金</v>
-        </v>
-        <v class="eoh">
-            <v class="o_">
-                <v class="eo">￥</v>
-                <v class="aa0">{{actualCommission}}</v>
-            </v>
-            <v class="lj">已发放佣金</v>
-        </v>
-    </v>
-    <v bindtap="navToCommissionToBePay" class="eoi eof">
-        <v class="lj">帮卖佣金发放情况</v>
-        <v class="dd">
-            <v class="a4t" wx:if="{{preCommissionAmount}}">{{preCommissionAmount}}元待发放</v>
-            <v class="d7"></v>
-        </v>
-    </v>
+    <view class="cmf">帮卖团长佣金到账有10分钟左右延迟，请耐心等待</view>
+    <view class="eog">
+        <view class="eoh">
+            <view class="o_">
+                <view class="eo">￥</view>
+                <view class="aa0">{{preCommissionAmount}}</view>
+            </view>
+            <view class="lj">待发放佣金</view>
+        </view>
+        <view class="eoh">
+            <view class="o_">
+                <view class="eo">￥</view>
+                <view class="aa0">{{actualCommission}}</view>
+            </view>
+            <view class="lj">已发放佣金</view>
+        </view>
+    </view>
+    <view bindtap="navToCommissionToBePay" class="eoi eof">
+        <view class="lj">帮卖佣金发放情况</view>
+        <view class="dd">
+            <view class="a4t" wx:if="{{preCommissionAmount}}">{{preCommissionAmount}}元待发放</view>
+            <view class="d7"></view>
+        </view>
+    </view>
 </r>

@@ -1,73 +1,73 @@
 <r style="display: contents">
     <el usePlace title="收货地址"></el>
-    <v class="gz2" wx:if="{{isFromModify}}">商品可能已交付快递公司，修改地址需要团长审核</v>
-    <v class="gz2" wx:elif="{{showDefaultAddressDeletedTip}}">默认地址已删除，可重新设置默认地址</v>
-    <v class="t7">
+    <view class="gz2" wx:if="{{isFromModify}}">商品可能已交付快递公司，修改地址需要团长审核</view>
+    <view class="gz2" wx:elif="{{showDefaultAddressDeletedTip}}">默认地址已删除，可重新设置默认地址</view>
+    <view class="t7">
         <eg bind:onSearch="handleSearch" exClsSearchClass="aea" placeholder="搜索收货人姓名/手机号/地址" placeholderStyle="color: #9C9C9C"></eg>
-    </v>
+    </view>
     <block wx:if="{{isInit}}">
         <e useNew log="{{tracking.addressItemImpr}}" observerClass="item" wx:for="{{addresses}}" wx:key="address_id">
-            <v bindtap="{{needBack?'handleChoose':''}}" class="dd" data-item="{{item}}">
-                <v class="bml">
-                    <v>
+            <view bindtap="{{needBack?'handleChoose':''}}" class="dd" data-item="{{item}}">
+                <view class="bml">
+                    <view>
                         <text class="j2">{{item.name}}</text>
                         <text class="f4k">{{item.mobile}}</text>
-                    </v>
-                    <v class="e4i">{{item.addressDetail}}</v>
-                    <v class="f4l" wx:if="{{!item.isValid}}">行政区划有变动，需更新地址信息</v>
-                    <v class="f4m" wx:if="{{noShippingAddress[item.province_id]||noShippingCities[item.city_id]||noShippingCities[item.district_id]}}">超出配送范围</v>
-                </v>
+                    </view>
+                    <view class="e4i">{{item.addressDetail}}</view>
+                    <view class="f4l" wx:if="{{!item.isValid}}">行政区划有变动，需更新地址信息</view>
+                    <view class="f4m" wx:if="{{noShippingAddress[item.province_id]||noShippingCities[item.city_id]||noShippingCities[item.district_id]}}">超出配送范围</view>
+                </view>
                 <block wx:if="{{!isCtrAddress}}">
-                    <v class="bnh" wx:if="{{choosedId===item.address_id}}"></v>
-                    <v class="u5" wx:else>使用</v>
+                    <view class="bnh" wx:if="{{choosedId===item.address_id}}"></view>
+                    <view class="u5" wx:else>使用</view>
                 </block>
-            </v>
-            <v class="f4o">
-                <v class="left">
+            </view>
+            <view class="f4o">
+                <view class="left">
                     <e useNew bindtap="YZ" data-address-id="{{item.address_id}}" log="{{tracking.setDefaultbtn}}" observerClass="dza {{defaultAddressId===item.address_id?'h7':''}}">
                         <m select="{{defaultAddressId===item.address_id}}"></m>
                         <text class="dl" wx:if="{{defaultAddressId===item.address_id}}">已设默认</text>
                         <text class="dl" wx:else>默认</text>
                     </e>
-                </v>
-                <v class="right">
-                    <v bindtap="deleteAddress" class="u5" data-delete-address-id="{{item.address_id}}" data-delete-index="{{index}}">删除</v>
-                    <v bindtap="editAddress" class="u5" data-index="{{index}}">修改</v>
-                </v>
-            </v>
+                </view>
+                <view class="right">
+                    <view bindtap="deleteAddress" class="u5" data-delete-address-id="{{item.address_id}}" data-delete-index="{{index}}">删除</view>
+                    <view bindtap="editAddress" class="u5" data-index="{{index}}">修改</view>
+                </view>
+            </view>
         </e>
-        <v class="tt" wx:if="{{addresses.length===0}}">
+        <view class="tt" wx:if="{{addresses.length===0}}">
             <bw hintText="暂无{{searchValue?'搜索结果':'收货地址'}}" type="default"></bw>
-        </v>
+        </view>
         <t deltaHeight="260"></t>
-        <v class="gz3">
-            <v bindtap="addAddress" class="hk">
-                <v class="dsy"></v>
+        <view class="gz3">
+            <view bindtap="addAddress" class="hk">
+                <view class="dsy"></view>
                 <e useNew log="{{tracking.addBtnImpr}}">添加新地址</e>
-            </v>
-            <v bindtap="Y1" class="hk gz4">从微信添加地址</v>
+            </view>
+            <view bindtap="Y1" class="hk gz4">从微信添加地址</view>
             <t></t>
-        </v>
+        </view>
     </block>
     <iz bind:editAddrInvalid="editAddrInvalid" bind:saveAddrSuc="saveAddrSuc" btnText="{{btnText}}" id="editAddressModule"></iz>
     <an id="_wxModal"></an>
     <i canBgClose highlightBtn wxModal id="default-addr-explain-modal">
-        <v class="gz5">
-            <v class="t">下单时将默认使用此地址</v>
-            <v class="gz6">
-                <v class="gz7">
-                    <v class="lj">姓名</v>
-                    <v class="e0c">{{defaultAddressExplainInfo.name}}</v>
-                </v>
-                <v class="gz7">
-                    <v class="lj">电话</v>
-                    <v class="e0c">{{defaultAddressExplainInfo.mobile}}</v>
-                </v>
-                <v class="gz7">
-                    <v class="lj">地址</v>
-                    <v class="e0c">{{defaultAddressExplainInfo.addressDetail}}</v>
-                </v>
-            </v>
-        </v>
+        <view class="gz5">
+            <view class="t">下单时将默认使用此地址</view>
+            <view class="gz6">
+                <view class="gz7">
+                    <view class="lj">姓名</view>
+                    <view class="e0c">{{defaultAddressExplainInfo.name}}</view>
+                </view>
+                <view class="gz7">
+                    <view class="lj">电话</view>
+                    <view class="e0c">{{defaultAddressExplainInfo.mobile}}</view>
+                </view>
+                <view class="gz7">
+                    <view class="lj">地址</view>
+                    <view class="e0c">{{defaultAddressExplainInfo.addressDetail}}</view>
+                </view>
+            </view>
+        </view>
     </i>
 </r>

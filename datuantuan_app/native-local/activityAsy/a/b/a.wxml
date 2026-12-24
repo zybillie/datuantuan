@@ -1,50 +1,50 @@
 <p slow bind:close="hide" show="{{show}}">
-    <v class="bk6" slot="body">
-        <v bindtap="hide" class="fp"></v>
-        <v class="t">添加标签</v>
-        <v class="afs h7">
-            <v class="bk-">
-                <v class="dl">已选标签(<text class="bla">{{currentList.length}}</text>/{{ADD_LIMIT}})</v>
-            </v>
-            <v class="ees">
-                <v class="f9" wx:for="{{currentList}}" wx:key="index"> {{item.labelName}} <v catchtap="onRemoveLabel" class="aft" data-index="{{index}}"></v>
-                </v>
-            </v>
-        </v>
-        <v class="afs c8o">
+    <view class="bk6" slot="body">
+        <view bindtap="hide" class="fp"></view>
+        <view class="t">添加标签</view>
+        <view class="afs h7">
+            <view class="bk-">
+                <view class="dl">已选标签(<text class="bla">{{currentList.length}}</text>/{{ADD_LIMIT}})</view>
+            </view>
+            <view class="ees">
+                <view class="f9" wx:for="{{currentList}}" wx:key="index"> {{item.labelName}} <view catchtap="onRemoveLabel" class="aft" data-index="{{index}}"></view>
+                </view>
+            </view>
+        </view>
+        <view class="afs c8o">
             <scroll-view scrollY class="ble">
-                <v class="gb" wx:if="{{baseLabelList.length}}">
-                    <v class="blb">
-                        <v class="dl">推荐标签</v>
-                    </v>
-                    <v bindtap="onAddLabel" class="f9 {{item.using?'':'blc'}}" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{baseLabelList}}" wx:key="index"> {{item.labelName}} </v>
-                </v>
-                <v class="g2">
-                    <v class="blb" wx:if="{{userLabelList.length}}">
-                        <v class="dl">自定义标签</v>
-                        <v bindtap="toggleEditMode" class="bkq" wx:if="{{!readOnly}}">{{editMode?'完成':'管理'}}</v>
-                    </v>
-                    <v bindtap="showCreateDialog" class="f9 dr {{userLabelList.length?'':'bld'}}" wx:if="{{!readOnly}}">添加新标签</v>
-                    <v bindtap="onAddLabel" class="f9 {{item.using?'':'blc'}}" data-index="{{index}}" wx:for="{{userLabelList}}" wx:key="index"> {{item.labelName}} <v catchtap="onDelLabel" class="aft" data-label-name="{{item.labelName}}" wx:if="{{item.type===LIST_TYPE.USER&&editMode}}"></v>
-                    </v>
-                </v>
+                <view class="gb" wx:if="{{baseLabelList.length}}">
+                    <view class="blb">
+                        <view class="dl">推荐标签</view>
+                    </view>
+                    <view bindtap="onAddLabel" class="f9 {{item.using?'':'blc'}}" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{baseLabelList}}" wx:key="index"> {{item.labelName}} </view>
+                </view>
+                <view class="g2">
+                    <view class="blb" wx:if="{{userLabelList.length}}">
+                        <view class="dl">自定义标签</view>
+                        <view bindtap="toggleEditMode" class="bkq" wx:if="{{!readOnly}}">{{editMode?'完成':'管理'}}</view>
+                    </view>
+                    <view bindtap="showCreateDialog" class="f9 dr {{userLabelList.length?'':'bld'}}" wx:if="{{!readOnly}}">添加新标签</view>
+                    <view bindtap="onAddLabel" class="f9 {{item.using?'':'blc'}}" data-index="{{index}}" wx:for="{{userLabelList}}" wx:key="index"> {{item.labelName}} <view catchtap="onDelLabel" class="aft" data-label-name="{{item.labelName}}" wx:if="{{item.type===LIST_TYPE.USER&&editMode}}"></view>
+                    </view>
+                </view>
             </scroll-view>
-        </v>
-        <v class="lf">
-            <v bindtap="submitLabel" class="btn">保存</v>
-        </v>
+        </view>
+        <view class="lf">
+            <view bindtap="submitLabel" class="btn">保存</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>
 <c useDefaultBg bind:close="hideCreateDialog" closeType="inner" wx:if="{{isShowCreateDialog}}">
-    <v class="v2 create-label-dialog-container">
-        <v class="cj">添加新标签</v>
-        <v class="blf d27">
+    <view class="v2 create-label-dialog-container">
+        <view class="cj">添加新标签</view>
+        <view class="blf d27">
             <input data-force-render focus bindblur="handleStandardBlur" bindinput="L" class="mz" cursorSpacing="130" data-maxlength="{{textLength}}" data-path="content" placeholder="请输入标签名称" placeholderClass="c" type="text" value="{{content}}"></input>
-            <v class="ka">{{content.length}}/{{textLength}}</v>
-        </v>
-        <v class="blg">
-            <v bindtap="submit" class="uo">确定</v>
-        </v>
-    </v>
+            <view class="ka">{{content.length}}/{{textLength}}</view>
+        </view>
+        <view class="blg">
+            <view bindtap="submit" class="uo">确定</view>
+        </view>
+    </view>
 </c>

@@ -1,6 +1,6 @@
-<v bind:tap="CY" class="gk dr">
-    <v class="akg">
-        <v class="gp">￥</v>
-        <v class="g5">{{discountAmount}}</v>
-    </v>
-</v>
+<view bind:tap="CY" class="gk dr">
+    <view class="akg">
+        <view class="gp">￥</view>
+        <view class="g5">{{discountAmount}}</view>
+    </view>
+</view>

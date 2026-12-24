@@ -1,27 +1,27 @@
-<v class="bsh" data-item="{{item}}">
-    <v class="es">
+<view class="bsh" data-item="{{item}}">
+    <view class="es">
         <g src="{{item.avatar}}"></g>
-        <v class="geh d7o" wx:if="{{item.userNo===curUserNo}}">团长</v>
-        <v class="geh d7p" wx:elif="{{item.isAdmin&&isSetAdmin}}">管理员</v>
-        <v class="geh d7p" wx:elif="{{item.isHelpSell&&!isSetAdmin}}">帮卖团长</v>
-        <v class="geh cuh" wx:elif="{{item.isBlacklist}}">
-            <v class="gei"></v>
-        </v>
-    </v>
-    <v class="n8">
-        <v class="gek">
-            <v class="gel">
-                <v class="gem">
-                    <v class="et">
+        <view class="geh d7o" wx:if="{{item.userNo===curUserNo}}">团长</view>
+        <view class="geh d7p" wx:elif="{{item.isAdmin&&isSetAdmin}}">管理员</view>
+        <view class="geh d7p" wx:elif="{{item.isHelpSell&&!isSetAdmin}}">帮卖团长</view>
+        <view class="geh cuh" wx:elif="{{item.isBlacklist}}">
+            <view class="gei"></view>
+        </view>
+    </view>
+    <view class="n8">
+        <view class="gek">
+            <view class="gel">
+                <view class="gem">
+                    <view class="et">
                         <text>{{item.nickname}}</text>
-                    </v>
-                </v>
-            </v>
-            <v class="gep" wx:if="{{item.recentVisitStr}}">
-                <v class="geq" wx:if="{{item.recentVisitStr}}"> {{item.recentVisitStr}}前查看 </v>
-                <v class="ger">{{item.recentVisitActivityName||''}}</v>
-            </v>
-        </v>
-        <v bindtap="handleItemClick" class="{{isSetAdmin&&item.isAdmin||!isSetAdmin&&item.isHelpSell?'h78':'fn'}}" data-item="{{item}}" wx:if="{{item.userNo!==curUserNo&&!item.isBlacklist}}"> {{isSetAdmin?item.isAdmin?'取消管理员':'设置管理员':item.isHelpSell?'取消帮卖团长':'设置帮卖团长'}} </v>
-    </v>
-</v>
+                    </view>
+                </view>
+            </view>
+            <view class="gep" wx:if="{{item.recentVisitStr}}">
+                <view class="geq" wx:if="{{item.recentVisitStr}}"> {{item.recentVisitStr}}前查看 </view>
+                <view class="ger">{{item.recentVisitActivityName||''}}</view>
+            </view>
+        </view>
+        <view bindtap="handleItemClick" class="{{isSetAdmin&&item.isAdmin||!isSetAdmin&&item.isHelpSell?'h78':'fn'}}" data-item="{{item}}" wx:if="{{item.userNo!==curUserNo&&!item.isBlacklist}}"> {{isSetAdmin?item.isAdmin?'取消管理员':'设置管理员':item.isHelpSell?'取消帮卖团长':'设置帮卖团长'}} </view>
+    </view>
+</view>

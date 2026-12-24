@@ -1,104 +1,104 @@
 <r style="display: contents">
     <el usePlace title="导出订单小票"></el>
-    <v class="gk_" id="page-container">
-        <v class="fo">小票样例</v>
-        <v class="d8u">
-            <v class="ads">
-                <v class="gk-">
-                    <v class="aot">快递-已支付</v>
-                    <v class="order-import-time">导出时间:2020-05-28 15:23:01</v>
-                </v>
-                <v class="gla">
-                    <v class="glb" id="sensitive-info">
-                        <v class="glc">1</v>
-                        <v class="gld">
-                            <v class="order-user-name">{{sensitiveInfo.nickname}}</v>
-                            <v class="order-user-phone">{{sensitiveInfo.phone}}</v>
-                        </v>
-                    </v>
-                    <v class="ze">
-                        <v class="express-contracter">联系人：{{sensitiveInfo.receiver}}</v>
-                        <v class="receive-address">收货地址：{{sensitiveInfo.receiveAddress}}</v>
-                    </v>
-                </v>
-                <v class="glg" id="money-info">
-                    <v class="glh">商品</v>
-                    <v class="gli">{{moneyInfo.moneyLabel}}</v>
-                    <v class="goods-num-label">数量</v>
-                </v>
-                <v class="abd">
-                    <v class="abe">
-                        <v class="d0">护手霜（100毫升）</v>
-                        <v class="qb">{{moneyInfo.moneyValue}}</v>
-                        <v class="ame">1</v>
-                    </v>
-                    <v class="abe">
-                        <v class="d0">护手霜护手霜护手霜护手霜护手霜护手霜护手霜护手霜（100毫升）</v>
-                        <v class="qb">{{moneyInfo.moneyValue}}</v>
-                        <v class="ame">1</v>
-                    </v>
+    <view class="gk_" id="page-container">
+        <view class="fo">小票样例</view>
+        <view class="d8u">
+            <view class="ads">
+                <view class="gk-">
+                    <view class="aot">快递-已支付</view>
+                    <view class="order-import-time">导出时间:2020-05-28 15:23:01</view>
+                </view>
+                <view class="gla">
+                    <view class="glb" id="sensitive-info">
+                        <view class="glc">1</view>
+                        <view class="gld">
+                            <view class="order-user-name">{{sensitiveInfo.nickname}}</view>
+                            <view class="order-user-phone">{{sensitiveInfo.phone}}</view>
+                        </view>
+                    </view>
+                    <view class="ze">
+                        <view class="express-contracter">联系人：{{sensitiveInfo.receiver}}</view>
+                        <view class="receive-address">收货地址：{{sensitiveInfo.receiveAddress}}</view>
+                    </view>
+                </view>
+                <view class="glg" id="money-info">
+                    <view class="glh">商品</view>
+                    <view class="gli">{{moneyInfo.moneyLabel}}</view>
+                    <view class="goods-num-label">数量</view>
+                </view>
+                <view class="abd">
+                    <view class="abe">
+                        <view class="d0">护手霜（100毫升）</view>
+                        <view class="qb">{{moneyInfo.moneyValue}}</view>
+                        <view class="ame">1</view>
+                    </view>
+                    <view class="abe">
+                        <view class="d0">护手霜护手霜护手霜护手霜护手霜护手霜护手霜护手霜（100毫升）</view>
+                        <view class="qb">{{moneyInfo.moneyValue}}</view>
+                        <view class="ame">1</view>
+                    </view>
                     <block wx:if="{{showMoneyInfo}}">
-                        <v class="abe glj">
-                            <v class="d0">运费</v>
-                            <v class="qb">5</v>
-                            <v class="ame"></v>
-                        </v>
-                        <v class="abe an2">
-                            <v class="d0">优惠</v>
-                            <v class="qb"> -6 </v>
-                            <v class="ame"></v>
-                        </v>
-                        <v class="abg">
-                            <v class="d0">总计</v>
-                            <v class="qb">15</v>
-                            <v class="ame">2</v>
-                        </v>
+                        <view class="abe glj">
+                            <view class="d0">运费</view>
+                            <view class="qb">5</view>
+                            <view class="ame"></view>
+                        </view>
+                        <view class="abe an2">
+                            <view class="d0">优惠</view>
+                            <view class="qb"> -6 </view>
+                            <view class="ame"></view>
+                        </view>
+                        <view class="abg">
+                            <view class="d0">总计</view>
+                            <view class="qb">15</view>
+                            <view class="ame">2</view>
+                        </view>
                     </block>
-                </v>
-                <v class="alu" wx:if="{{showCaptainInfo}}">
-                    <v class="glk">
+                </view>
+                <view class="alu" wx:if="{{showCaptainInfo}}">
+                    <view class="glk">
                         <g externalClass="e_" src="{{imgUtil.getCDNImgURL('wx/99fd.jpeg')}}"></g>
-                    </v>
-                    <v class="right">
-                        <v class="alw">团长主页</v>
-                        <v class="gll">帮卖介绍</v>
-                    </v>
-                </v>
-                <v class="gle" id="captain-info">
-                    <v class="glf"> 下单时间:2020-05-08 14:36:24 </v>
-                    <v class="order-sort-num"> 1/2 </v>
-                </v>
-            </v>
-        </v>
+                    </view>
+                    <view class="right">
+                        <view class="alw">团长主页</view>
+                        <view class="gll">帮卖介绍</view>
+                    </view>
+                </view>
+                <view class="gle" id="captain-info">
+                    <view class="glf"> 下单时间:2020-05-08 14:36:24 </view>
+                    <view class="order-sort-num"> 1/2 </view>
+                </view>
+            </view>
+        </view>
         <t bgColor="#f0f0f0"></t>
-    </v>
-    <v class="f5n" wx:if="{{ready}}">
-        <v class="glm">
-            <v class="a9q">
-                <v class="operation-label">敏感信息打码</v>
+    </view>
+    <view class="f5n" wx:if="{{ready}}">
+        <view class="glm">
+            <view class="a9q">
+                <view class="operation-label">敏感信息打码</view>
                 <switch bindchange="onSensitiveChange" checked="{{hideSensitiveInfo}}" color="#07C160" style="scale: 0.88"></switch>
-            </v>
-            <v class="a9q">
-                <v class="operation-label">显示金额信息</v>
+            </view>
+            <view class="a9q">
+                <view class="operation-label">显示金额信息</view>
                 <switch bindchange="onMoneyChange" checked="{{showMoneyInfo}}" color="#07C160" style="scale: 0.88"></switch>
-            </v>
-            <v class="a9q">
-                <v class="operation-label">底部显示主页信息</v>
+            </view>
+            <view class="a9q">
+                <view class="operation-label">底部显示主页信息</view>
                 <switch bindchange="onCaptainChange" checked="{{showCaptainInfo}}" color="#07C160" style="scale: 0.88"></switch>
-            </v>
-            <v class="a9q gln">
+            </view>
+            <view class="a9q gln">
                 <picker bindchange="onOrderTypeChange" class="cus" range="{{orderTypes}}" rangeKey="name" value="{{typeIndex}}">
-                    <v class="glo">
-                        <v class="c_d">{{orderTypes[typeIndex].name}}</v>
-                        <v class="ev"></v>
-                    </v>
+                    <view class="glo">
+                        <view class="c_d">{{orderTypes[typeIndex].name}}</view>
+                        <view class="ev"></view>
+                    </view>
                 </picker>
-            </v>
-        </v>
-        <v class="cly">
-            <v bindtap="openEmailDialog" class="lf">确定导出</v>
-        </v>
+            </view>
+        </view>
+        <view class="cly">
+            <view bindtap="openEmailDialog" class="lf">确定导出</view>
+        </view>
         <t bgColor="white"></t>
-    </v>
+    </view>
     <cy bind:close="closeEmailDialog" bind:submit="send" exportType="RECEIPT" wx:if="{{showEmailDialog}}"></cy>
 </r>

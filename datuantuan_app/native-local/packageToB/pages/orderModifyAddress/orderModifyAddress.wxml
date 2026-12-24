@@ -1,41 +1,41 @@
 <r style="display: contents">
     <el usePlace title="团员改地址"></el>
-    <v class="ai1">
-        <v class="ai3">审核规则</v>
-        <v bindtap="Yb" class="u">{{ruleMap[modifyShippingAddressRule]||''}} <v class="ev"></v>
-        </v>
-    </v>
-    <v class="gtc">
+    <view class="ai1">
+        <view class="ai3">审核规则</view>
+        <view bindtap="Yb" class="u">{{ruleMap[modifyShippingAddressRule]||''}} <view class="ev"></view>
+        </view>
+    </view>
+    <view class="gtc">
         <eg bind:onSearch="handleSearch" exClsSearchClass="gtd" placeholder="搜索订单编号" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
-        <v class="tab-wrap">
-            <v bindtap="SM" class="tab-item" data-log="{{item.log}}" data-type="{{item.type}}" wx:for="{{TAB_LIST}}" wx:key="index">
-                <v class="a1f {{item.type===tabKey?'a0l':''}}"> {{item.name}}<text wx:if="{{tabMpNum[item.type]}}">({{tabMpNum[item.type]>99?'99+':tabMpNum[item.type]}})</text>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v wx:if="{{listData.length||hasMore}}">
+        <view class="tab-wrap">
+            <view bindtap="SM" class="tab-item" data-log="{{item.log}}" data-type="{{item.type}}" wx:for="{{TAB_LIST}}" wx:key="index">
+                <view class="a1f {{item.type===tabKey?'a0l':''}}"> {{item.name}}<text wx:if="{{tabMpNum[item.type]}}">({{tabMpNum[item.type]>99?'99+':tabMpNum[item.type]}})</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view wx:if="{{listData.length||hasMore}}">
         <s bind:loadMore="X9" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}">
-            <v class="ads" wx:for="{{listData}}" wx:key="index">
+            <view class="ads" wx:for="{{listData}}" wx:key="index">
                 <uz bind:handleModifyAddress="handleModifyAddress" bind:toggleRealReceiveInfo="toggleRealReceiveInfo" bind:updateListItem="updateListItem" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" index="{{index}}" item="{{item}}"></uz>
-            </v>
+            </view>
         </s>
         <t></t>
-    </v>
-    <v class="tt" wx:elif="{{!isLoading}}">
+    </view>
+    <view class="tt" wx:elif="{{!isLoading}}">
         <bw hintText="{{searchValue?'暂无搜索结果':'暂无数据'}}" type="{{searchValue?'search':'default'}}"></bw>
-    </v>
+    </view>
     <p slow bindclose="Yb" show="{{showRulePanel}}" title="审核规则">
-        <v class="dns" slot="body">
-            <v bindtap="Ya" class="arl" data-type="{{item.key}}" wx:for="{{ruleList}}" wx:key="index">
-                <v class="f_x">{{item.title}}</v>
-                <v class="vr" wx:if="{{item.key===ruleKey}}"></v>
-            </v>
-            <v class="jr">
-                <v bindtap="Yc" class="btn">确定</v>
-            </v>
+        <view class="dns" slot="body">
+            <view bindtap="Ya" class="arl" data-type="{{item.key}}" wx:for="{{ruleList}}" wx:key="index">
+                <view class="f_x">{{item.title}}</view>
+                <view class="vr" wx:if="{{item.key===ruleKey}}"></view>
+            </view>
+            <view class="jr">
+                <view bindtap="Yc" class="btn">确定</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <gu isB bind:close="changeModifyOrderAddressPanel" bind:reviewModifyAddress="eF" customModifyAddress="{{reviewOrder.customModifyAddress}}" orderInfo="{{reviewOrder}}" wx:if="{{showModifyOrderAddressPanel}}"></gu>
     <an id="_wxModal"></an>

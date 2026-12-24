@@ -1,19 +1,19 @@
 <c useDefaultBg bind:close="closeDialog" showClose="{{false}}">
-    <v class="v2 add-custom-dialog-container">
-        <v class="cj">{{editingCustomItem&&editingCustomItem.name?'编辑':'添加'}}上传图片项</v>
-        <v class="ak3">
-            <v class="blf d27">
+    <view class="v2 add-custom-dialog-container">
+        <view class="cj">{{editingCustomItem&&editingCustomItem.name?'编辑':'添加'}}上传图片项</view>
+        <view class="ak3">
+            <view class="blf d27">
                 <input bindinput="handleInput" class="mz" cursorSpacing="50" maxlength="15" placeholder="请输入名称，如集赞截图" placeholderClass="c" type="text" value="{{content}}"></input>
-                <v class="d9t">{{content.length}}/15</v>
-            </v>
-            <v bind:tap="Hi" class="blf hri">
-                <v class="ld {{isHidden?'':'lz'}}"></v>
-                <v class="brf">在跟团记录中公开图片</v>
-            </v>
-        </v>
-        <v class="blg">
+                <view class="d9t">{{content.length}}/15</view>
+            </view>
+            <view bind:tap="Hi" class="blf hri">
+                <view class="ld {{isHidden?'':'lz'}}"></view>
+                <view class="brf">在跟团记录中公开图片</view>
+            </view>
+        </view>
+        <view class="blg">
             <button bindtap="closeDialog" class="u6">取消</button>
             <button bindtap="submit" class="lm">确认</button>
-        </v>
-    </v>
+        </view>
+    </view>
 </c>

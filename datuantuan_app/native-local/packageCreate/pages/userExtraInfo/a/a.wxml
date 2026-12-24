@@ -1,29 +1,29 @@
 <c bind:close="closeDialog" showClose="{{false}}" styles="transform: translate(-50%,0);top: auto; bottom: {{keyboardHeight}}px">
-    <v class="v2 add-custom-dialog-container" style="bottom: {{cursorSpacing}}rpx">
-        <v class="cj">{{editingCustomItem&&editingCustomItem.name?'编辑':'添加'}}选择项</v>
-        <v class="hrf">
-            <v class="t">标题</v>
-            <v class="bvw d27">
+    <view class="v2 add-custom-dialog-container" style="bottom: {{cursorSpacing}}rpx">
+        <view class="cj">{{editingCustomItem&&editingCustomItem.name?'编辑':'添加'}}选择项</view>
+        <view class="hrf">
+            <view class="t">标题</view>
+            <view class="bvw d27">
                 <input bindinput="Hf" bindkeyboardheightchange="Hh" class="mz" maxlength="15" placeholder="请输入标题，如：送货时间" placeholderClass="c" type="text" value="{{title}}"></input>
-                <v class="d9t">{{title.length}}/15</v>
-            </v>
-        </v>
-        <v class="hrf">
-            <v class="t">选项</v>
+                <view class="d9t">{{title.length}}/15</view>
+            </view>
+        </view>
+        <view class="hrf">
+            <view class="t">选项</view>
             <scroll-view scrollWithAnimation scrollY class="hrg" scrollIntoView="{{'option-index-'+toViewIndex}}">
-                <v class="bvw d27" id="{{'option-index-'+index}}" wx:for="{{optionList}}" wx:key="index">
+                <view class="bvw d27" id="{{'option-index-'+index}}" wx:for="{{optionList}}" wx:key="index">
                     <input bindinput="Hg" bindkeyboardheightchange="Hh" class="mz" data-index="{{index}}" maxlength="15" placeholder="选项{{index+1}}，如：{{index===0?'上午10-12点':'下午6-8点'}}" placeholderClass="c" type="text" value="{{item}}"></input>
-                    <v bindtap="Hd" class="dnk" data-index="{{index}}" wx:if="{{optionList.length>2}}"></v>
-                </v>
+                    <view bindtap="Hd" class="dnk" data-index="{{index}}" wx:if="{{optionList.length>2}}"></view>
+                </view>
             </scroll-view>
-            <v bindtap="He" class="hrh">
-                <v class="ax3"></v>
-                <v>添加选项</v>
-            </v>
-        </v>
-        <v class="blg">
+            <view bindtap="He" class="hrh">
+                <view class="ax3"></view>
+                <view>添加选项</view>
+            </view>
+        </view>
+        <view class="blg">
             <button bindtap="closeDialog" class="u6">取消</button>
             <button bindtap="submit" class="lm">确认</button>
-        </v>
-    </v>
+        </view>
+    </view>
 </c>

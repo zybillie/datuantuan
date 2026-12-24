@@ -1,37 +1,37 @@
 <template name="topItem">
-    <v style="{{style}}" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC&&(isB||isHelpSellAct)}}">
+    <view style="{{style}}" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC&&(isB||isHelpSellAct)}}">
         <v3 bind:refreshFormatMomentsInfoList="refreshFormatMomentsInfoList" collectionActivityNo="{{collectionActivityNo}}" formatMomentsInfoList="{{featuredMaterialList}}" isHelpSellAct="{{isHelpSellAct}}" isHelpSellActivity="{{isHelpSellActivity}}" isHelpSellGroup="{{isHelpSellGroup}}" isSelf="{{isSelf}}" newParentMoments="{{newParentMoments}}" parentGroupMomentsList="{{parentGroupMomentsList}}"></v3>
-    </v>
+    </view>
     <v6 captainData="{{captainData}}" isB="{{isB}}" recLists="{{recLists}}" wx:if="{{recLists.length}}"></v6>
     <v2 isInServicePromiseGray="{{servicePromiseInfo&&!tools.isEmptyPromise(servicePromiseInfo.groupServicePromiseInfo)}}" servicePromiseInfo="{{servicePromiseInfo}}" wx:if="{{servicePromiseInfo&&!tools.showStarServicePromise(servicePromiseInfo)}}"></v2>
 </template>
 <template name="barOfStopedOrDeleted">
-    <v class="aw_" wx:if="{{status===ActivityStatus.STOPPED||status===ActivityStatus.DELETE}}">
-        <v bindtap="adZ" class="g-l" wx:if="{{isAcg}}">
-            <v class="g-m"></v>
-            <v>排表</v>
-        </v>
-        <v bindtap="goToMyOrderListOfActivity" class="btn axb">我的订单</v>
+    <view class="aw_" wx:if="{{status===ActivityStatus.STOPPED||status===ActivityStatus.DELETE}}">
+        <view bindtap="adZ" class="g-l" wx:if="{{isAcg}}">
+            <view class="g-m"></view>
+            <view>排表</view>
+        </view>
+        <view bindtap="goToMyOrderListOfActivity" class="btn axb">我的订单</view>
         <block wx:if="{{status===ActivityStatus.STOPPED}}">
-            <v bindtap="handleRestart" class="btn aw-" wx:if="{{isB}}">开启团购</v>
-            <v class="btn axa" wx:else>团购已结束</v>
+            <view bindtap="handleRestart" class="btn aw-" wx:if="{{isB}}">开启团购</view>
+            <view class="btn axa" wx:else>团购已结束</view>
         </block>
         <block wx:else>
-            <v bindtap="handleRecover" class="btn aw-" wx:if="{{isB}}">恢复团购</v>
-            <v class="btn axa" wx:else>团购已删除</v>
+            <view bindtap="handleRecover" class="btn aw-" wx:if="{{isB}}">恢复团购</view>
+            <view class="btn axa" wx:else>团购已删除</view>
         </block>
-    </v>
+    </view>
 </template>
-<v class="activity-container {{captainData.isOfficialShowUser||captainData.isEnterpriseTagUser?'ac2':''}}">
-    <v class="g9p {{captainData.isOfficialShowUser?'g9r':''}} {{captainData.isEnterpriseTagUser?'  g9s':''}}" id="activity-desc-container-wrap">
+<view class="activity-container {{captainData.isOfficialShowUser||captainData.isEnterpriseTagUser?'ac2':''}}">
+    <view class="g9p {{captainData.isOfficialShowUser?'g9r':''}} {{captainData.isEnterpriseTagUser?'  g9s':''}}" id="activity-desc-container-wrap">
         <block wx:if="{{!isB&&totalGoodsCnt===1&&!soldOutGoodsCnt}}">
             <dp isShow authGoodsStock="{{authGoodsStock}}" bind:activityLessThanThreeMin="fv" bind:changeSpikeSubscribe="adH" bind:clearAnimationGoodsId="adO" bind:directBuyGoods="pH" bind:immeditateBuy="immeditateBuy" bind:onAssistAdd="handleAssistAdd" bind:onAssistExpired="jK" bind:onAssistGoing="j3" bind:onAssistStart="jE" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onGroupBuyConutDownEnd="loadGroupBuyData" bind:onIncrease="handleCountIncrease" bind:onRedeemReward="jD" bind:onShare="handleShare" bind:onShowCertificationDialog="adI" bind:onShowDetail="handleShowDetailById" bind:onSubmit="handleSubmit" bind:remindCaptain="fs" bind:showRejectGuide="showRejectGuide" bind:spikeActivityStart="ft" bind:spikeActivityStop="fu" canGoodsDirectPay="{{!blackGoodsDirectPay}}" canPartHelpSell="{{canPartHelpSell}}" captainUserNo="{{captainData.userNo}}" collectionActivityNo="{{collectionActivityNo}}" data-reject-id="goods-item-component-{{firstPageOfTopGoods[0].goodsId}}" goodsCardStyle="g9q" goodsMap="{{tabsIndexGoodsMap[selectTabKey][0]}}" goodsRemindedMap="{{goodsRemindedMap}}" goodsSubscribeNumMap="{{goodsSubscribeNumMap}}" groupBuyShareData="{{groupBuyShareData}}" hiddenSoldQuantity="{{false}}" id="goods-item-component-{{firstPageOfTopGoods[0].goodsId}}" isB="{{isB}}" isColumnTabs="{{isColumnTabs}}" isDistributionHelper="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" isHelpSellAct="{{isHelpSellAct}}" isHelpSellActivity="{{isHelpSellActivity}}" isShare="{{isShare}}" isShareHelpSellActivity="{{isShareHelpSellActivity}}" isSingleDirectBuy="{{isLocalLivingActivity}}" isSiteManagerDistribution="{{isSiteManagerDistribution}}" list="{{[firstPageOfTopGoods[0].goodsId]}}" serverTime="{{serverTime}}" showAnimationGoodsId="{{showAnimationGoodsId}}" showCommissionPrice="{{showCommissionPrice}}" showGoodsStockType="{{showGoodsStockType}}" status="{{status}}" watermark="{{watermark}}" wx:if="{{tabsIndexGoodsMap[selectTabKey][0][firstPageOfTopGoods[0].goodsId]}}"></dp>
         </block>
-        <v class="quick-select-goods" wx:elif="{{totalGoodsCnt}}">
+        <view class="quick-select-goods" wx:elif="{{totalGoodsCnt}}">
             <wb activityIsSoldOut="{{activityIsSoldOut}}" bind:chooseGoodsById="handleQuickSelectGoods" bind:onInViewPort="handleQuickSelectInViewPort" bind:onViewPortLeave="handleLeaveViewPort" bind:selectGoods="adk" captainUserNo="{{captainData.userNo}}" goodsList="{{firstPageOfTopGoods}}" isStopped="{{status===ActivityStatus.STOPPED}}" totalGoodsCnt="{{totalGoodsCnt}}" watermark="{{watermark}}"></wb>
-        </v>
+        </view>
         <no bind:onBuy="handleSubmit" endLess24Hours="{{endLess24Hours}}" followOrderChainList="{{followGroupOrderChainList}}" hasCouponDiscount="{{hasCouponDiscount}}" isFromWxGroup="{{isFromWxGroup}}" pageVisible="{{pageVisible}}" participateCount="{{participateCount}}" wx:if="{{followGroupOrderChainList.length&&isFromWxGroup}}"></no>
-        <v>
+        <view>
             <v_ bind:openFirstRedpacket="openFirstRedpacket" bind:openSuperiseRedpacket="openSuperiseRedpacket" bind:showReceiveRecord="showReceiveRecord" bind:showSuperiseReceiveRecord="showSuperiseReceiveRecord" externalClass="eiz" hasDoubleElevenActivity="{{hasDoubleElevenActivity}}" isB="{{isB}}" mallCouponEventInfo="{{mallCouponEventInfo}}" mallCouponVO="{{mallCouponVO}}" redPacketInfo="{{redPacketInfo}}" validFirstCoupon="{{validFirstCoupon}}" wx:if="{{visibleControler.check( 'couponRegion',{isB:isB,redPacketInfo:redPacketInfo,mallCouponEventInfo:mallCouponEventInfo,validFirstCoupon:validFirstCoupon,mallCouponVO:mallCouponVO} )}}"></v_>
             <block wx:if="{{!isB}}">
                 <e useNew log="9969189" wx:if="{{commentsLabelList.length||promotionLabelList.length}}">
@@ -40,499 +40,499 @@
                     </scroll-view>
                 </e>
             </block>
-            <v class="jn" wx:elif="{{discountInfoList.length||vipEntryInfo.visible&&vipEntryInfo.isVip}}">
-                <v class="j0">
+            <view class="jn" wx:elif="{{discountInfoList.length||vipEntryInfo.visible&&vipEntryInfo.isVip}}">
+                <view class="j0">
                     <block wx:if="{{discountInfoList.length}}">
-                        <v class="dd" wx:for="{{discountInfoList}}" wx:key="index">{{item.discountDesc}}</v>
+                        <view class="dd" wx:for="{{discountInfoList}}" wx:key="index">{{item.discountDesc}}</view>
                     </block>
-                    <v class="dd ado" wx:if="{{vipEntryInfo.visible&&vipEntryInfo.isVip}}">VIP {{vipEntryInfo.discount}}折</v>
-                </v>
-            </v>
-        </v>
+                    <view class="dd ado" wx:if="{{vipEntryInfo.visible&&vipEntryInfo.isVip}}">VIP {{vipEntryInfo.discount}}折</view>
+                </view>
+            </view>
+        </view>
         <wa canCancelAcgOrder="{{canCancelAcgOrder}}" deliveryTimeTypeDis="{{effectPromiseInfo.deliveryTimeTypeDis}}" expressList="{{expressList}}" hasDoubleElevenActivity="{{hasDoubleElevenActivity}}" isFinishLoading="{{isFinishLoading}}" isOfficialShowUser="{{captainData.isOfficialShowUser}}" isPreSell="{{isPreSell}}" showPartialSkeletonImg="{{showPartialSkeletonImg}}" subActivityType="{{subActivityType}}" tagIdList="{{tagIdList}}" title="{{title}}"></wa>
-        <v class="bjd" id="top-tab-observer"></v>
+        <view class="bjd" id="top-tab-observer"></view>
         <v8 captainData="{{captainData}}" collectionActivityNo="{{collectionActivityNo}}" servicePromiseInfo="{{servicePromiseInfo}}" wx:if="{{tools.showStarServicePromise(servicePromiseInfo)}}"></v8>
-        <v class="g9z {{tools.showStarServicePromise(servicePromiseInfo)?'bnx':''}}" wx:if="{{tools.checkShowCommissonBlock( {viewHelpsellbonus:viewHelpsellbonus,helpSellCopyActivity:helpSellCopyActivity,commissionAmountForB:commissionAmountForB,isSiteManagerDistribution:isSiteManagerDistribution,isSetMentionCommision:isSetMentionCommision,selfPickCommissionAmountRange:selfPickCommissionAmountRange,extraSupplyAmount:extraSupplyAmount,supplyTips:supplyTips,isHelpSellAct:isHelpSellAct} )}}">
-            <v class="g91 {{visibleControler.checkShowHelpSellReward(hidePositiveInfo,helpSellRewardInfo)||visibleControler.checkShowGroupHelpSellReward(groupHelpSellAward)||supplyTips||dragonTigerSn?'g93':''}}" wx:if="{{tools.getCommissionTypeNum(helpSellCopyActivity,commissionAmountForB,isSiteManagerDistribution,isSetMentionCommision,selfPickCommissionAmountRange,extraSupplyAmount)||tools.checkShowDistributeBtn(isGroupAdmin,helpSellCopyActivity)}}">
-                <v class="g92 g90"></v>
-                <v class="g94 ">
-                    <v class="g95">
-                        <v class="g96" wx:if="{{helpSellCopyActivity.status>0||commissionAmountForB}}">
-                            <v class="g97">帮卖佣金</v>
-                            <v class="ek2">¥{{isB?commissionAmountForB:shareCommisionAmount}}</v>
-                        </v>
-                        <v class="fl" wx:if="{{tools.getCommissionTypeNum(helpSellCopyActivity,commissionAmountForB,isSiteManagerDistribution,isSetMentionCommision,selfPickCommissionAmountRange,extraSupplyAmount)>1}}"></v>
-                        <v class="g96" wx:if="{{(isSiteManagerDistribution||isSetMentionCommision)&&selfPickCommissionAmountRange}}">
-                            <v class="g97">自提点佣金</v>
-                            <v class="ek2">¥{{selfPickCommissionAmountRange}}</v>
-                        </v>
-                        <v class="g96" wx:if="{{helpSellCopyActivity.extraSupplyRate||extraSupplyAmount}}">
-                            <v class="g97">专属佣金</v>
-                            <v class="ek2">¥{{extraSupplyAmount}}</v>
-                        </v>
-                    </v>
-                    <v class="g_h" wx:if="{{tools.checkShowDistributeBtn(isGroupAdmin,helpSellCopyActivity)}}">
-                        <v class="g_i">
-                            <v class="g_j">待发放佣金</v>
-                            <v class="g_k">¥{{helpSellCopyActivity.notDispatchCommissionFee}}</v>
-                        </v>
-                        <v catchtap="navToCommissionToBePay" class="g_l">去发放</v>
-                    </v>
-                </v>
-            </v>
-            <v class="kt" wx:if="{{visibleControler.checkShowHelpSellReward(hidePositiveInfo,helpSellRewardInfo)||visibleControler.checkShowGroupHelpSellReward(groupHelpSellAward)||dragonTigerSn}}">
-                <v class="g98 g90"></v>
-                <v class="cv5 {{supplyTips?'g93':''}}">
-                    <v bindtap="CE" class="cwt" wx:if="{{visibleControler.checkShowHelpSellReward(hidePositiveInfo,helpSellRewardInfo)}}">
-                        <v class="cv6">
-                            <v class="e7o">周期龙虎榜</v>
-                            <v class="g99" wx:if="{{helpSellRewardInfo.missionCompleted}}">销售额已达标 可得{{helpSellRewardInfo.awardDesc}}</v>
-                            <v class="g99" wx:else>还差{{helpSellRewardInfo.gapAmount}}可得{{helpSellRewardInfo.awardDesc}}</v>
-                        </v>
-                        <v class="g9_"></v>
-                    </v>
-                    <v bindtap="ab7" class="cwt" wx:if="{{visibleControler.checkShowGroupHelpSellReward(groupHelpSellAward)}}">
-                        <v class="cv6">
-                            <v class="e7o">团购龙虎榜</v>
-                            <v class="g99" wx:if="{{groupHelpSellAward.curGmv>=groupHelpSellAward.targetGmv}}">销售额已达标 可得{{groupHelpSellAward.rewardDesc}}</v>
-                            <v class="g99" wx:else>还差{{groupHelpSellAward.diffGmv}}可得{{groupHelpSellAward.rewardDesc}}</v>
-                        </v>
-                        <v class="g9_"></v>
-                    </v>
-                    <v class="cwt" wx:if="{{dragonTigerSn}}">
-                        <v class="cv6">
-                            <v class="e7o">团购龙虎榜</v>
-                            <v class="g99">已设置</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="awf" wx:if="{{supplyTips}}">
-                <v class="g9- g90"></v>
-                <v class="g_a">
-                    <v class="g_c">帮卖说明</v>
-                    <v class="g_b">
-                        <v class="g_d">
-                            <v class="d9x {{isToggleHelpSellTips?'af2':''}}">{{supplyTips}}</v>
-                        </v>
-                        <v bind:tap="adT" class="g_e {{isToggleHelpSellTips?'x0':''}}" wx:if="{{showMoreSupplyTips}}"></v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="ejc" style="top: calc({{topHeight}}rpx - 1px); width: {{!showTopActivityNavBar?'500rpx':''}}">
-            <v class="ejd" wx:if="{{showTopActivityNavBar}}">
-                <v bind:tap="jZ" class="av8" data-tab="{{item.value}}" wx:if="{{item.visible}}" wx:for="{{activityTopTabs}}" wx:key="label">
-                    <v class="eje {{activityTabsNum<5?'ejf':''}}">
-                        <v class="tab-item {{item.value===activeTab?'lz':''}}">
+        <view class="g9z {{tools.showStarServicePromise(servicePromiseInfo)?'bnx':''}}" wx:if="{{tools.checkShowCommissonBlock( {viewHelpsellbonus:viewHelpsellbonus,helpSellCopyActivity:helpSellCopyActivity,commissionAmountForB:commissionAmountForB,isSiteManagerDistribution:isSiteManagerDistribution,isSetMentionCommision:isSetMentionCommision,selfPickCommissionAmountRange:selfPickCommissionAmountRange,extraSupplyAmount:extraSupplyAmount,supplyTips:supplyTips,isHelpSellAct:isHelpSellAct} )}}">
+            <view class="g91 {{visibleControler.checkShowHelpSellReward(hidePositiveInfo,helpSellRewardInfo)||visibleControler.checkShowGroupHelpSellReward(groupHelpSellAward)||supplyTips||dragonTigerSn?'g93':''}}" wx:if="{{tools.getCommissionTypeNum(helpSellCopyActivity,commissionAmountForB,isSiteManagerDistribution,isSetMentionCommision,selfPickCommissionAmountRange,extraSupplyAmount)||tools.checkShowDistributeBtn(isGroupAdmin,helpSellCopyActivity)}}">
+                <view class="g92 g90"></view>
+                <view class="g94 ">
+                    <view class="g95">
+                        <view class="g96" wx:if="{{helpSellCopyActivity.status>0||commissionAmountForB}}">
+                            <view class="g97">帮卖佣金</view>
+                            <view class="ek2">¥{{isB?commissionAmountForB:shareCommisionAmount}}</view>
+                        </view>
+                        <view class="fl" wx:if="{{tools.getCommissionTypeNum(helpSellCopyActivity,commissionAmountForB,isSiteManagerDistribution,isSetMentionCommision,selfPickCommissionAmountRange,extraSupplyAmount)>1}}"></view>
+                        <view class="g96" wx:if="{{(isSiteManagerDistribution||isSetMentionCommision)&&selfPickCommissionAmountRange}}">
+                            <view class="g97">自提点佣金</view>
+                            <view class="ek2">¥{{selfPickCommissionAmountRange}}</view>
+                        </view>
+                        <view class="g96" wx:if="{{helpSellCopyActivity.extraSupplyRate||extraSupplyAmount}}">
+                            <view class="g97">专属佣金</view>
+                            <view class="ek2">¥{{extraSupplyAmount}}</view>
+                        </view>
+                    </view>
+                    <view class="g_h" wx:if="{{tools.checkShowDistributeBtn(isGroupAdmin,helpSellCopyActivity)}}">
+                        <view class="g_i">
+                            <view class="g_j">待发放佣金</view>
+                            <view class="g_k">¥{{helpSellCopyActivity.notDispatchCommissionFee}}</view>
+                        </view>
+                        <view catchtap="navToCommissionToBePay" class="g_l">去发放</view>
+                    </view>
+                </view>
+            </view>
+            <view class="kt" wx:if="{{visibleControler.checkShowHelpSellReward(hidePositiveInfo,helpSellRewardInfo)||visibleControler.checkShowGroupHelpSellReward(groupHelpSellAward)||dragonTigerSn}}">
+                <view class="g98 g90"></view>
+                <view class="cv5 {{supplyTips?'g93':''}}">
+                    <view bindtap="CE" class="cwt" wx:if="{{visibleControler.checkShowHelpSellReward(hidePositiveInfo,helpSellRewardInfo)}}">
+                        <view class="cv6">
+                            <view class="e7o">周期龙虎榜</view>
+                            <view class="g99" wx:if="{{helpSellRewardInfo.missionCompleted}}">销售额已达标 可得{{helpSellRewardInfo.awardDesc}}</view>
+                            <view class="g99" wx:else>还差{{helpSellRewardInfo.gapAmount}}可得{{helpSellRewardInfo.awardDesc}}</view>
+                        </view>
+                        <view class="g9_"></view>
+                    </view>
+                    <view bindtap="ab7" class="cwt" wx:if="{{visibleControler.checkShowGroupHelpSellReward(groupHelpSellAward)}}">
+                        <view class="cv6">
+                            <view class="e7o">团购龙虎榜</view>
+                            <view class="g99" wx:if="{{groupHelpSellAward.curGmv>=groupHelpSellAward.targetGmv}}">销售额已达标 可得{{groupHelpSellAward.rewardDesc}}</view>
+                            <view class="g99" wx:else>还差{{groupHelpSellAward.diffGmv}}可得{{groupHelpSellAward.rewardDesc}}</view>
+                        </view>
+                        <view class="g9_"></view>
+                    </view>
+                    <view class="cwt" wx:if="{{dragonTigerSn}}">
+                        <view class="cv6">
+                            <view class="e7o">团购龙虎榜</view>
+                            <view class="g99">已设置</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="awf" wx:if="{{supplyTips}}">
+                <view class="g9- g90"></view>
+                <view class="g_a">
+                    <view class="g_c">帮卖说明</view>
+                    <view class="g_b">
+                        <view class="g_d">
+                            <view class="d9x {{isToggleHelpSellTips?'af2':''}}">{{supplyTips}}</view>
+                        </view>
+                        <view bind:tap="adT" class="g_e {{isToggleHelpSellTips?'x0':''}}" wx:if="{{showMoreSupplyTips}}"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="ejc" style="top: calc({{topHeight}}rpx - 1px); width: {{!showTopActivityNavBar?'500rpx':''}}">
+            <view class="ejd" wx:if="{{showTopActivityNavBar}}">
+                <view bind:tap="jZ" class="av8" data-tab="{{item.value}}" wx:if="{{item.visible}}" wx:for="{{activityTopTabs}}" wx:key="label">
+                    <view class="eje {{activityTabsNum<5?'ejf':''}}">
+                        <view class="tab-item {{item.value===activeTab?'lz':''}}">
                             <e useNew bind:onImpr="j0" data-tab-id="{{item.value}}">{{item.label}}</e>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
         <v2 immediateEntrance activityType="{{activityType}}" bind:scrollToCaptainArea="scrollToCaptainArea" captainData="{{captainData}}" collectionActivityNo="{{collectionActivityNo}}" firstOrderPromiseEntryInfo="{{firstOrderPromiseEntryInfo}}" isInServicePromiseGray="{{servicePromiseInfo&&!tools.isEmptyPromise(servicePromiseInfo.groupServicePromiseInfo)}}" promiseLabelList="{{promiseLabelList}}" servicePromiseInfo="{{servicePromiseInfo}}" starServicePromiseShow="{{tools.showStarServicePromise(servicePromiseInfo)}}" wx:if="{{servicePromiseInfo}}"></v2>
         <no bind:onBuy="handleSubmit" endLess24Hours="{{endLess24Hours}}" followOrderChainList="{{!isFromWxGroup?followGroupOrderChainList:followOrderChainList}}" hasCouponDiscount="{{hasCouponDiscount}}" isFromWxGroup="{{isFromWxGroup}}" pageVisible="{{pageVisible}}" participateCount="{{participateCount}}" wx:if="{{followOrderChainList.length&&!(followGroupOrderChainList.length&&isFromWxGroup)||followGroupOrderChainList.length&&!isFromWxGroup}}"></no>
-        <v class="g_n" wx:if="{{voucherTimeConfig.validityType===1}}"> 卡券使用时间：<text>{{voucherTimeConfig.usageTimeType===1?voucherTimeConfig.endDateStr:'团员自由选择'}}</text>
-        </v>
-        <v class="d1">
-            <v class="bno">
-                <v class="avk">
-                    <v bindtap="adm" class="a6l ei8">
-                        <text>{{createTime}}</text>发布</v>
-                    <v wx:if="{{status===ActivityStatus.NOT_STARTED}}">
+        <view class="g_n" wx:if="{{voucherTimeConfig.validityType===1}}"> 卡券使用时间：<text>{{voucherTimeConfig.usageTimeType===1?voucherTimeConfig.endDateStr:'团员自由选择'}}</text>
+        </view>
+        <view class="d1">
+            <view class="bno">
+                <view class="avk">
+                    <view bindtap="adm" class="a6l ei8">
+                        <text>{{createTime}}</text>发布</view>
+                    <view wx:if="{{status===ActivityStatus.NOT_STARTED}}">
                         <q notStart bind:activityStart="handleActivityStart" endTime="{{endTime}}" preText="距开始" startTime="{{startTime}}"></q>
-                    </v>
-                    <v wx:if="{{status===ActivityStatus.DOING}}">
+                    </view>
+                    <view wx:if="{{status===ActivityStatus.DOING}}">
                         <q afterText="后结束" bind:activityStop="handleActivityStop" endTime="{{endTime}}" startTime="{{startTime}}"></q>
-                    </v>
-                    <v wx:elif="{{status===ActivityStatus.STOPPED}}">已结束</v>
-                    <v wx:elif="{{status===ActivityStatus.DELETE}}">已删除</v>
-                </v>
-                <v class="ei5" wx:if="{{pageViewCount>0||isB&&(!isShow||isShare===0)||!isB&&hasPermitLicence}}">
-                    <v class="ei7" wx:if="{{pageViewCount>0}}"> {{pageViewCount}}人查看 </v>
-                    <v class="ei6" wx:if="{{participateCount>0}}">
-                        <v class="h9"></v> {{participateCount}}次跟团 </v>
-                    <v class="g_o" wx:if="{{isB}}">
-                        <v class="h9" wx:if="{{(!isShow||isShare===0)&&pageViewCount>0}}"></v>
+                    </view>
+                    <view wx:elif="{{status===ActivityStatus.STOPPED}}">已结束</view>
+                    <view wx:elif="{{status===ActivityStatus.DELETE}}">已删除</view>
+                </view>
+                <view class="ei5" wx:if="{{pageViewCount>0||isB&&(!isShow||isShare===0)||!isB&&hasPermitLicence}}">
+                    <view class="ei7" wx:if="{{pageViewCount>0}}"> {{pageViewCount}}人查看 </view>
+                    <view class="ei6" wx:if="{{participateCount>0}}">
+                        <view class="h9"></view> {{participateCount}}次跟团 </view>
+                    <view class="g_o" wx:if="{{isB}}">
+                        <view class="h9" wx:if="{{(!isShow||isShare===0)&&pageViewCount>0}}"></view>
                         <block wx:if="{{!isShow}}">
-                            <v>已隐藏</v>
-                            <v class="h9" wx:if="{{isShare===0}}"></v>
+                            <view>已隐藏</view>
+                            <view class="h9" wx:if="{{isShare===0}}"></view>
                         </block>
-                        <v wx:if="{{isShare===0}}">仅自己可转</v>
-                    </v>
+                        <view wx:if="{{isShare===0}}">仅自己可转</view>
+                    </view>
                     <block wx:elif="{{hasPermitLicence}}">
-                        <v class="h9" wx:if="{{pageViewCount>0}}"></v>
-                        <v bindtap="ad3" class="g_p">资质证件</v>
+                        <view class="h9" wx:if="{{pageViewCount>0}}"></view>
+                        <view bindtap="ad3" class="g_p">资质证件</view>
                     </block>
-                </v>
-            </v>
-            <v class="copy-activiy">
-                <v bindtap="copyActivity" class="e35" wx:if="{{!isB&&isCopy===1}}">
-                    <v class="dl">复制该团</v>
-                </v>
-                <v bindtap="adt" class="e35" wx:elif="{{isB&&allowCopy&&isCopy===1}}">
-                    <v class="dl">复制该团</v>
-                </v>
-            </v>
-        </v>
-        <v bind:tap="adb" class="g9o" wx:if="{{relatedSupplyActivityNo&&isB&&subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC}}"></v>
+                </view>
+            </view>
+            <view class="copy-activiy">
+                <view bindtap="copyActivity" class="e35" wx:if="{{!isB&&isCopy===1}}">
+                    <view class="dl">复制该团</view>
+                </view>
+                <view bindtap="adt" class="e35" wx:elif="{{isB&&allowCopy&&isCopy===1}}">
+                    <view class="dl">复制该团</view>
+                </view>
+            </view>
+        </view>
+        <view bind:tap="adb" class="g9o" wx:if="{{relatedSupplyActivityNo&&isB&&subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC}}"></view>
         <template is="topItem" data="{{style:'margin: 16rpx 0',isB:isB,isHelpSellAct:isHelpSellAct,subActivityType:subActivityType,SUB_ACTIVITY_TYPE:SUB_ACTIVITY_TYPE,isHelpSellAct:isHelpSellAct,isHelpSellActivity:isHelpSellActivity,featuredMaterialList:featuredMaterialList,parentGroupMomentsList:parentGroupMomentsList,newParentMoments:newParentMoments,isSelf:isSelf,isHelpSellGroup:isHelpSellGroup,collectionActivityNo:collectionActivityNo,recLists:recLists,captainData:captainData,servicePromiseInfo:servicePromiseInfo}}"></template>
-        <v class="g_w" wx:if="{{captainQrcodeList.length}}">
-            <v class="b2z">
+        <view class="g_w" wx:if="{{captainQrcodeList.length}}">
+            <view class="b2z">
                 <g externalClass="aio" src="{{imgUtil.getCDNImgURL('wx/ca4e')}}"></g>
                 <text>请先加好友或进群，确认邻居身份后再下单</text>
-            </v>
-            <v class="g_x">
+            </view>
+            <view class="g_x">
                 <g lazyLoad bindtap="adn" data-src="{{item.fansCard.cardUrl}}" externalClass="m1" mode="aspectFill" resizeMaxWidth="270" src="{{item.fansCard.cardUrl}}" wx:for="{{captainQrcodeList}}"></g>
-            </v>
-        </v>
-        <v class="ei9" id="activity-desc" wx:if="{{totalImageVosNum&&(!imageTextOnlyHasLabel||isB)}}">
-            <v class="g_r {{imageTextFolded?'dfw':''}}">
+            </view>
+        </view>
+        <view class="ei9" id="activity-desc" wx:if="{{totalImageVosNum&&(!imageTextOnlyHasLabel||isB)}}">
+            <view class="g_r {{imageTextFolded?'dfw':''}}">
                 <block wx:if="{{!imageTextFolded||index===0}}" wx:for="{{imageTextVoRenderList}}" wx:for-item="imageTextVosList" wx:key="index">
-                    <v class="ei_" wx:for="{{imageTextVosList}}" wx:key="idx">
-                        <v catch:tap="initCopyText" wx:if="{{item.type===MediaType.DESCRIBE}}">
-                            <v catch:longpress="copyText" class="ah- {{selectTextIndex===item.idx?'e32':''}}" data-idx="{{item.idx}}" space="nbsp">
+                    <view class="ei_" wx:for="{{imageTextVosList}}" wx:key="idx">
+                        <view catch:tap="initCopyText" wx:if="{{item.type===MediaType.DESCRIBE}}">
+                            <view catch:longpress="copyText" class="ah- {{selectTextIndex===item.idx?'e32':''}}" data-idx="{{item.idx}}" space="nbsp">
                                 <text class="b7">{{item.content}}</text>
-                                <v class="e33" wx:if="{{isCustomeCopyText&&selectTextIndex===item.idx}}">
-                                    <v class="e34">
-                                        <v catch:tap="handleCopyText" class="e35">复制文本</v>
-                                        <v catch:tap="handleCopy" class="e35 b2q" wx:if="{{isContainUrl}}">复制链接</v>
-                                        <v class="e36"></v>
-                                    </v>
-                                </v>
-                            </v>
-                        </v>
+                                <view class="e33" wx:if="{{isCustomeCopyText&&selectTextIndex===item.idx}}">
+                                    <view class="e34">
+                                        <view catch:tap="handleCopyText" class="e35">复制文本</view>
+                                        <view catch:tap="handleCopy" class="e35 b2q" wx:if="{{isContainUrl}}">复制链接</view>
+                                        <view class="e36"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
                         <e useNew bind:onImpr="mx" data-item="{{item}}" wx:if="{{item.type===MediaType.POSTER}}">
                             <g lazyLoad bindtap="handlePreviewImage" data-item="{{item}}" data-src="{{item.content}}" externalClass="ei-" externalStyle="width:686rpx;{{imageSizeData[item.idx]?'height:'+imageSizeData[item.idx]+'rpx':''}}" mode="widthFix" resizeMaxWidth="1029" src="{{item.content}}" watermark="{{watermark}}" webp="{{false}}"></g>
                         </e>
                         <e useNew bind:onImpr="mx" data-item="{{item}}" observerClass="b4w" wx:if="{{item.type===MediaType.THUMBNAIL}}">
                             <g lazyLoad bindtap="handlePreviewImage" data-item="{{item}}" data-src="{{thumbnail}}" externalClass="aef {{thumbnailIndex<3?'eja':''}}" mode="aspectFill" resizeWidth="336" src="{{thumbnail}}" watermark="{{watermark}}" wx:for="{{item.content}}" wx:for-index="thumbnailIndex" wx:for-item="thumbnail" wx:key="*this"></g>
-                            <v class="fwa" wx:if="{{(item.content.length+1)%3===0}}"></v>
+                            <view class="fwa" wx:if="{{(item.content.length+1)%3===0}}"></view>
                         </e>
                         <e longObserver bind:onImpr="ms" bind:onLeave="mu" data-idx="{{item.idx}}" intersectionRatio="1" rootBottom="{{videoEleHeight}}" rootTop="{{videoEleHeight}}" wx:if="{{item.type===MediaType.VIDEO}}">
-                            <v bind:longpress="eL" data-url="{{item.content}}">
+                            <view bind:longpress="eL" data-url="{{item.content}}">
                                 <k aigcVideo="{{aigcVideo}}" bind:onPlayEnded="playEnded" bind:onPlayVideo="playVideo" bind:onTimeUpdate="mw" cover="{{item.cover}}" data-idx="{{item.idx}}" externalClass="iw" pause="{{videoPauseMap[item.idx]}}" playing="{{currentPlayingIdx===item.idx}}" url="{{item.content}}"></k>
-                            </v>
+                            </view>
                         </e>
-                        <v wx:if="{{item.type===MediaType.LABEL&&isB}}">
-                            <v class="f9 {{$isAcgTheme?'gc':''}}" wx:for="{{item.contentList}}" wx:key="*this">{{item}}</v>
-                        </v>
+                        <view wx:if="{{item.type===MediaType.LABEL&&isB}}">
+                            <view class="f9 {{$isAcgTheme?'gc':''}}" wx:for="{{item.contentList}}" wx:key="*this">{{item}}</view>
+                        </view>
                         <e useNew bind:onImpr="adY" data-item="{{item}}" wx:if="{{item.type===MediaType.FANS_CARD}}">
-                            <v bind:tap="showFansCardDialog" class="g_u" data-fans-card="{{item.fansCard}}">
-                                <v class="left">
+                            <view bind:tap="showFansCardDialog" class="g_u" data-fans-card="{{item.fansCard}}">
+                                <view class="left">
                                     <g externalClass="g_v" src="{{item.fansCard.cardUrl}}"></g>
-                                    <v class="q4">
-                                        <v class="t">{{item.fansCard.cardName}}</v>
-                                        <v class="nk"> {{item.fansCard.cardDesc}} </v>
-                                    </v>
-                                </v>
-                                <v class="right">添加团长</v>
-                                <v class="dii" wx:if="{{showFansCardTips&&item.isFirstFansCard}}"></v>
-                            </v>
+                                    <view class="q4">
+                                        <view class="t">{{item.fansCard.cardName}}</view>
+                                        <view class="nk"> {{item.fansCard.cardDesc}} </view>
+                                    </view>
+                                </view>
+                                <view class="right">添加团长</view>
+                                <view class="dii" wx:if="{{showFansCardTips&&item.isFirstFansCard}}"></view>
+                            </view>
                         </e>
-                        <v class="dxu" wx:if="{{item.type===MediaType.PROMISE_CARD}}">
-                            <v class="t">
-                                <g externalClass="ge3" src="https://promotion.pddpic.com/promo/ktt/wx/1ad1.png.slim.png"></g>团购服务承诺 </v>
+                        <view class="dxu" wx:if="{{item.type===MediaType.PROMISE_CARD}}">
+                            <view class="t">
+                                <g externalClass="ge3" src="https://promotion.pddpic.com/promo/ktt/wx/1ad1.png.slim.png"></g>团购服务承诺 </view>
                             <rich-text class="dd" nodes="{{item.previewContent}}"></rich-text>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </block>
-                <v class="g_s" wx:if="{{imageTextFolded}}"></v>
-            </v>
-            <v bind:tap="ac8" class="g_t" wx:if="{{imageTextFolded}}">查看更多详情</v>
-        </v>
-        <v id="anchor-service-promise-info"></v>
+                <view class="g_s" wx:if="{{imageTextFolded}}"></view>
+            </view>
+            <view bind:tap="ac8" class="g_t" wx:if="{{imageTextFolded}}">查看更多详情</view>
+        </view>
+        <view id="anchor-service-promise-info"></view>
         <v2 groupServicePromiseBottomShow isInServicePromiseGray="{{servicePromiseInfo&&!tools.isEmptyPromise(servicePromiseInfo.groupServicePromiseInfo)}}" servicePromiseInfo="{{servicePromiseInfo}}" wx:if="{{servicePromiseInfo}}"></v2>
-        <v class="ejb"></v>
-    </v>
-    <v class="bf4" id="goodslistSlicer"></v>
-    <v bind:tap="ac_" class="g9t" wx:if="{{foreignGoodsId&&relatedSupplyActivityNo==1}}">
-        <v class="g9u">达到起拍件数需要去采购</v>
-        <v class="g9v">去采购</v>
-    </v>
+        <view class="ejb"></view>
+    </view>
+    <view class="bf4" id="goodslistSlicer"></view>
+    <view bind:tap="ac_" class="g9t" wx:if="{{foreignGoodsId&&relatedSupplyActivityNo==1}}">
+        <view class="g9u">达到起拍件数需要去采购</view>
+        <view class="g9v">去采购</view>
+    </view>
     <ow activityNo="{{collectionActivityNo}}" autoLoadData="{{false}}" externalClass="g_y" id="food-principle-location" storeList="{{storeList}}" storeNum="{{storeNum}}" wx:if="{{storeList.length}}"></ow>
-    <v id="goods-list-anchor" style="{{scrollToGoodsAndRenderFirst?'height:100vh':''}}"></v>
-    <v class="{{scrollToGoodsAndRenderFirst?'g9n':''}}">
-        <v id="activity-goods-list" style="{{scrollToGoodsAndRenderFirst?'margin-top:'+goodsListFixedTop+'rpx':''}}">
-            <v class="ejg" wx:if="{{isB||totalGoodsCnt!==1||soldOutGoodsCnt}}">
-                <v id="single-goods-lists" wx:if="{{tabs.length||soldOutGoodsCnt}}">
-                    <v class="dh8" style="top: {{stickBarTop}}px; height:{{(showSearchBar?108:0)+(hasHorTabs?92:0)}}rpx; z-index: 105; background-color: white" wx:if="{{showSearchBar||hasHorTabs}}">
-                        <v class="fwv" id="activityGoodsSearchBar" style="{{!showSearchBar?'display: none':''}}">
-                            <v class="g_z">
+    <view id="goods-list-anchor" style="{{scrollToGoodsAndRenderFirst?'height:100vh':''}}"></view>
+    <view class="{{scrollToGoodsAndRenderFirst?'g9n':''}}">
+        <view id="activity-goods-list" style="{{scrollToGoodsAndRenderFirst?'margin-top:'+goodsListFixedTop+'rpx':''}}">
+            <view class="ejg" wx:if="{{isB||totalGoodsCnt!==1||soldOutGoodsCnt}}">
+                <view id="single-goods-lists" wx:if="{{tabs.length||soldOutGoodsCnt}}">
+                    <view class="dh8" style="top: {{stickBarTop}}px; height:{{(showSearchBar?108:0)+(hasHorTabs?92:0)}}rpx; z-index: 105; background-color: white" wx:if="{{showSearchBar||hasHorTabs}}">
+                        <view class="fwv" id="activityGoodsSearchBar" style="{{!showSearchBar?'display: none':''}}">
+                            <view class="g_z">
                                 <vy bind:onSearchCarouselFocus="onSearchCarouselFocus" carouselList="{{searchbarCarouselList}}" curRecommendIndex="{{curRecommendIndex}}" isFocus="{{searchInputFocus}}" searchInputText="{{searchInputText}}" wx:if="{{goodsCnt>MIN_GOING_GOODS_COUNT_FOR_CAROUSEL&&searchbarCarouselList.length}}"></vy>
                                 <input bindblur="adA" bindconfirm="trySearch" bindfocus="adz" bindinput="adB" class="ar4" confirmType="search" placeholder="{{goodsCnt>MIN_GOING_GOODS_COUNT_FOR_CAROUSEL&&searchbarCarouselList.length&&!searchInputFocus?'':curRecommendInfo.goodsName||searchbarPlaceholder}}" placeholderClass="gu-" type="search" value="{{searchInputText}}"></input>
-                                <v class="epk"></v>
-                                <v bindtap="adC" class="ar_" wx:if="{{!!searchInputText}}"></v>
-                            </v>
-                            <v bindtap="trySearch" class="ar7" wx:if="{{!!searchInputText||curRecommendInfo.goodsName&&searchInputFocus}}">搜索</v>
-                        </v>
+                                <view class="epk"></view>
+                                <view bindtap="adC" class="ar_" wx:if="{{!!searchInputText}}"></view>
+                            </view>
+                            <view bindtap="trySearch" class="ar7" wx:if="{{!!searchInputText||curRecommendInfo.goodsName&&searchInputFocus}}">搜索</view>
+                        </view>
                         <do bind:onTabSelect="handleTabSelect" inactiveTabItem="ejh" selectTabKey="{{selectTabKey}}" tabItemContainer="av8" tabs="{{tabs}}" tabsClass="av7" tabsMap="{{tabsMap}}" wx:if="{{hasHorTabs}}"></do>
-                        <v id="cate-observer" style="height: 1px; margin-top: 3px"></v>
-                    </v>
-                    <v class="ejj">
-                        <v style="background-color: #f4f4f4" wx:if="{{hasColumnTabs}}">
-                            <v catchtouchmove class="dh8 g-s" style="top: {{columnTopHeight}}rpx;">
+                        <view id="cate-observer" style="height: 1px; margin-top: 3px"></view>
+                    </view>
+                    <view class="ejj">
+                        <view style="background-color: #f4f4f4" wx:if="{{hasColumnTabs}}">
+                            <view catchtouchmove class="dh8 g-s" style="top: {{columnTopHeight}}rpx;">
                                 <vz bind:onTabSelect="handleTabSelect" goodsScrollCtnHeight="{{goodsScrollCtnHeight}}" isDebug="{{isDebug}}" selectTabKey="{{selectTabKey}}" tabs="{{tabs}}" tabsMap="{{tabsMap}}"></vz>
-                            </v>
-                        </v>
-                        <v class="infinite-list-ctn {{hasColumnTabs?'g-t':'ejk'}}" wx:if="{{!showNoSearchResultBlock}}">
+                            </view>
+                        </view>
+                        <view class="infinite-list-ctn {{hasColumnTabs?'g-t':'ejk'}}" wx:if="{{!showNoSearchResultBlock}}">
                             <s useNewObserver bind:loadMore="loadMoreCacheList" hasMore="{{hasMore}}" noMoreText="" rootMargin="{{900}}" wx:if="{{!useRecycle}}">
-                                <v class="eji" data-idx="{{index}}" id="cate-{{index}}" wx:if="{{tabsMap[tabItem].visibleCount>0&&(isSearch||tabsIndexGoodsMap[tabItem][0][ tabsMap[tabItem].list[0][0] ].index<=tabsLoadIndex)}}" wx:for="{{tabs}}" wx:for-item="tabItem" wx:key="index">
-                                    <v class="awp" wx:if="{{tabsMap[tabItem].showTopLine}}"></v>
-                                    <v class="cate-name" style="top: {{cateTopHeight}}px;" wx:if="{{tabs.length>1&&tabsMap[tabItem].visibleCount>0}}">
-                                        <v>{{tabsMap[tabItem].categoryName}}</v>
+                                <view class="eji" data-idx="{{index}}" id="cate-{{index}}" wx:if="{{tabsMap[tabItem].visibleCount>0&&(isSearch||tabsIndexGoodsMap[tabItem][0][ tabsMap[tabItem].list[0][0] ].index<=tabsLoadIndex)}}" wx:for="{{tabs}}" wx:for-item="tabItem" wx:key="index">
+                                    <view class="awp" wx:if="{{tabsMap[tabItem].showTopLine}}"></view>
+                                    <view class="cate-name" style="top: {{cateTopHeight}}px;" wx:if="{{tabs.length>1&&tabsMap[tabItem].visibleCount>0}}">
+                                        <view>{{tabsMap[tabItem].categoryName}}</view>
                                         <ds bind:onAttached="onCateDetectorAttached" bind:onDetached="jO" tabsIndex="{{index}}"></ds>
-                                    </v>
+                                    </view>
                                     <dp authGoodsStock="{{authGoodsStock}}" bind:activityLessThanThreeMin="fv" bind:changeSpikeSubscribe="adH" bind:clearAnimationGoodsId="adO" bind:directBuyGoods="pH" bind:immeditateBuy="immeditateBuy" bind:onAssistAdd="handleAssistAdd" bind:onAssistExpired="jK" bind:onAssistGoing="j3" bind:onAssistStart="jE" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onGroupBuyConutDownEnd="loadGroupBuyData" bind:onIncrease="handleCountIncrease" bind:onRedeemReward="jD" bind:onShare="handleShare" bind:onShowCertificationDialog="adI" bind:onShowDetail="handleShowDetailById" bind:onSubmit="handleSubmit" bind:remindCaptain="fs" bind:showRejectGuide="showRejectGuide" bind:spikeActivityStart="ft" bind:spikeActivityStop="fu" canGoodsDirectPay="{{!blackGoodsDirectPay}}" canPartHelpSell="{{canPartHelpSell}}" captainUserNo="{{captainData.userNo}}" collectionActivityNo="{{collectionActivityNo}}" data-reject-id="goods-item-component-{{list[0]}}" goodsMap="{{tabsIndexGoodsMap[tabItem][tabsIndex]}}" goodsRemindedMap="{{goodsRemindedMap}}" goodsSubscribeNumMap="{{goodsSubscribeNumMap}}" groupBuyShareData="{{groupBuyShareData}}" hiddenSoldQuantity="{{false}}" id="goods-item-component-{{list[0]}}" indexLabel="{{index}}-{{tabsIndex}}" isB="{{isB}}" isColumnTabs="{{isColumnTabs}}" isDebug="{{isDebug}}" isDistributionHelper="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" isHelpSellAct="{{isHelpSellAct}}" isHelpSellActivity="{{isHelpSellActivity}}" isShare="{{isShare}}" isShareHelpSellActivity="{{isShareHelpSellActivity}}" isSingleDirectBuy="{{isLocalLivingActivity}}" isSiteManagerDistribution="{{isSiteManagerDistribution}}" list="{{list}}" serverTime="{{serverTime}}" showAnimationGoodsId="{{showAnimationGoodsId}}" showCommissionPrice="{{showCommissionPrice}}" showGoodsStockType="{{showGoodsStockType}}" status="{{status}}" watermark="{{watermark}}" wx:if="{{list.length>0&&(isSearch||tabsIndexGoodsMap[tabItem][tabsIndex][ list[0] ].index<=tabsLoadIndex)}}" wx:for="{{tabsMap[tabItem].list}}" wx:for-index="tabsIndex" wx:for-item="list" wx:key="index"></dp>
-                                </v>
+                                </view>
                             </s>
-                            <v id="recycle-goods-list" wx:else>
-                                <v class="eji" data-idx="{{index}}" id="cate-{{index}}" wx:if="{{tabsMap[tabItem].visibleCount>0&&tabsMap[tabItem].fragDexList[0]<=recycleBottom}}" wx:for="{{tabs}}" wx:for-item="tabItem" wx:key="index">
-                                    <v class="awp" wx:if="{{tabsMap[tabItem].showTopLine}}"></v>
-                                    <v class="cate-name" style="top: {{cateTopHeight}}px;" wx:if="{{tabs.length>1&&tabsMap[tabItem].visibleCount>0}}">
-                                        <v>{{tabsMap[tabItem].categoryName}}</v>
+                            <view id="recycle-goods-list" wx:else>
+                                <view class="eji" data-idx="{{index}}" id="cate-{{index}}" wx:if="{{tabsMap[tabItem].visibleCount>0&&tabsMap[tabItem].fragDexList[0]<=recycleBottom}}" wx:for="{{tabs}}" wx:for-item="tabItem" wx:key="index">
+                                    <view class="awp" wx:if="{{tabsMap[tabItem].showTopLine}}"></view>
+                                    <view class="cate-name" style="top: {{cateTopHeight}}px;" wx:if="{{tabs.length>1&&tabsMap[tabItem].visibleCount>0}}">
+                                        <view>{{tabsMap[tabItem].categoryName}}</view>
                                         <ds bind:onAttached="onCateDetectorAttached" bind:onDetached="jO" tabsIndex="{{index}}"></ds>
-                                    </v>
-                                    <v class="frag" id="frag-{{tabsMap[tabItem].fragDexList[tabsIndex]}}" wx:if="{{list.length>0&&tabsMap[tabItem].fragDexList[tabsIndex]<=recycleBottom}}" wx:for="{{tabsMap[tabItem].list}}" wx:for-index="tabsIndex" wx:for-item="list" wx:key="index">
-                                        <v class="observer" id="observer-loadmore-top" wx:if="{{enableRecycle&&tabsMap[tabItem].fragDexList[tabsIndex]===recycleTop}}"></v>
-                                        <v class="observer" id="observer-recycle-bottom" wx:if="{{enableRecycle&&tabsMap[tabItem].fragDexList[tabsIndex]===recycleBottom}}"></v>
-                                        <v class="aw8 {{isColumnTabs&&tabs.length>1?'g-u':'aw9'}}" style="height: {{tabsIndexGoodsMap[tabItem][tabsIndex].recycleHeight}}px" wx:if="{{tabsIndexGoodsMap[tabItem][tabsIndex].recycleHeight}}"></v>
+                                    </view>
+                                    <view class="frag" id="frag-{{tabsMap[tabItem].fragDexList[tabsIndex]}}" wx:if="{{list.length>0&&tabsMap[tabItem].fragDexList[tabsIndex]<=recycleBottom}}" wx:for="{{tabsMap[tabItem].list}}" wx:for-index="tabsIndex" wx:for-item="list" wx:key="index">
+                                        <view class="observer" id="observer-loadmore-top" wx:if="{{enableRecycle&&tabsMap[tabItem].fragDexList[tabsIndex]===recycleTop}}"></view>
+                                        <view class="observer" id="observer-recycle-bottom" wx:if="{{enableRecycle&&tabsMap[tabItem].fragDexList[tabsIndex]===recycleBottom}}"></view>
+                                        <view class="aw8 {{isColumnTabs&&tabs.length>1?'g-u':'aw9'}}" style="height: {{tabsIndexGoodsMap[tabItem][tabsIndex].recycleHeight}}px" wx:if="{{tabsIndexGoodsMap[tabItem][tabsIndex].recycleHeight}}"></view>
                                         <dp authGoodsStock="{{authGoodsStock}}" bind:activityLessThanThreeMin="fv" bind:changeSpikeSubscribe="adH" bind:clearAnimationGoodsId="adO" bind:directBuyGoods="pH" bind:immeditateBuy="immeditateBuy" bind:onAssistAdd="handleAssistAdd" bind:onAssistExpired="jK" bind:onAssistGoing="j3" bind:onAssistStart="jE" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onGroupBuyConutDownEnd="loadGroupBuyData" bind:onIncrease="handleCountIncrease" bind:onRedeemReward="jD" bind:onShare="handleShare" bind:onShowDetail="handleShowDetailById" bind:onSubmit="handleSubmit" bind:remindCaptain="fs" bind:showRejectGuide="showRejectGuide" bind:spikeActivityStart="ft" bind:spikeActivityStop="fu" canGoodsDirectPay="{{!blackGoodsDirectPay}}" canPartHelpSell="{{canPartHelpSell}}" collectionActivityNo="{{collectionActivityNo}}" data-reject-id="goods-item-component-{{list[0]}}" goodsMap="{{tabsIndexGoodsMap[tabItem][tabsIndex]}}" goodsRemindedMap="{{goodsRemindedMap}}" goodsSubscribeNumMap="{{goodsSubscribeNumMap}}" groupBuyShareData="{{groupBuyShareData}}" hiddenSoldQuantity="{{false}}" id="goods-item-component-{{list[0]}}" indexLabel="{{tabsMap[tabItem].fragDexList[tabsIndex]}}/{{index}}-{{tabsIndex}}" isB="{{isB}}" isColumnTabs="{{isColumnTabs}}" isDebug="{{isDebug}}" isDistributionHelper="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" isHelpSellAct="{{isHelpSellAct}}" isHelpSellActivity="{{isHelpSellActivity}}" isShare="{{isShare}}" isShareHelpSellActivity="{{isShareHelpSellActivity}}" isSingleDirectBuy="{{isLocalLivingActivity}}" isSiteManagerDistribution="{{isSiteManagerDistribution}}" list="{{list}}" serverTime="{{serverTime}}" showAnimationGoodsId="{{showAnimationGoodsId}}" showCommissionPrice="{{showCommissionPrice}}" showGoodsStockType="{{showGoodsStockType}}" status="{{status}}" watermark="{{watermark}}" wx:else></dp>
-                                        <v class="observer" id="observer-loadmore-bottom" wx:if="{{enableRecycle&&tabsMap[tabItem].fragDexList[tabsIndex]===recycleBottom}}"></v>
-                                        <v class="observer" id="observer-recycle-top" wx:if="{{enableRecycle&&tabsMap[tabItem].fragDexList[tabsIndex]===recycleTop}}"></v>
-                                    </v>
-                                </v>
-                            </v>
-                            <v class="aw4" wx:if="{{!useRecycle&&hasMore||useRecycle&&recycleBottom<allFragCnt-1}}">正在加载中</v>
-                            <v class="sold-out-goods-list" wx:elif="{{soldOutGoodsCnt>0}}">
-                                <v wx:if="{{realSearchText||isSoldOutBlockExpended}}">
-                                    <v class="fvz"></v>
-                                    <v class="l_" wx:if="{{showSoldOutTopLine}}"></v>
+                                        <view class="observer" id="observer-loadmore-bottom" wx:if="{{enableRecycle&&tabsMap[tabItem].fragDexList[tabsIndex]===recycleBottom}}"></view>
+                                        <view class="observer" id="observer-recycle-top" wx:if="{{enableRecycle&&tabsMap[tabItem].fragDexList[tabsIndex]===recycleTop}}"></view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="aw4" wx:if="{{!useRecycle&&hasMore||useRecycle&&recycleBottom<allFragCnt-1}}">正在加载中</view>
+                            <view class="sold-out-goods-list" wx:elif="{{soldOutGoodsCnt>0}}">
+                                <view wx:if="{{realSearchText||isSoldOutBlockExpended}}">
+                                    <view class="fvz"></view>
+                                    <view class="l_" wx:if="{{showSoldOutTopLine}}"></view>
                                     <dp isSoldOut authGoodsStock="{{authGoodsStock}}" bind:clearAnimationGoodsId="adO" bind:onShowDetail="handleShowDetailById" bind:remindCaptain="fs" bind:showRejectGuide="showRejectGuide" canPartHelpSell="{{canPartHelpSell}}" collectionActivityNo="{{collectionActivityNo}}" data-reject-id="goods-item-component-{{list[0]}}" goodsMap="{{soldOutGoodsTabsMap[fragIndex]}}" goodsRemindedMap="{{goodsRemindedMap}}" goodsSubscribeNumMap="{{goodsSubscribeNumMap}}" groupBuyShareData="{{groupBuyShareData}}" hiddenSoldQuantity="{{false}}" isB="{{isB}}" isColumnTabs="{{isColumnTabs}}" isDebug="{{isDebug}}" isDistributionHelper="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" isHelpSellAct="{{isHelpSellAct}}" isHelpSellActivity="{{isHelpSellActivity}}" isShare="{{isShare}}" isShareHelpSellActivity="{{isShareHelpSellActivity}}" isSingleDirectBuy="{{isLocalLivingActivity}}" isSiteManagerDistribution="{{isSiteManagerDistribution}}" list="{{list}}" serverTime="{{serverTime}}" showAnimationGoodsId="{{showAnimationGoodsId}}" showCommissionPrice="{{showCommissionPrice}}" showGoodsStockType="{{showGoodsStockType}}" status="{{status}}" watermark="{{watermark}}" wx:for="{{soldOutGoodsTabs}}" wx:for-index="fragIndex" wx:for-item="list" wx:key="index"></dp>
-                                    <v bindtap="toggleSoldOutBlock" class="aw5" wx:if="{{!realSearchText&&goodsCnt}}"> 收起全部 <v class="aw7"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="toggleSoldOutBlock" wx:else>
-                                    <v class="l_" wx:if="{{goodsCnt>soldOutGoodsCnt}}"></v>
-                                    <v class="aw5"> 有{{soldOutGoodsCnt}}个商品已不可购买，点击查看 <v class="aw6"></v>
-                                    </v>
-                                </v>
-                            </v>
-                        </v>
-                        <v class="gn_ {{hasColumnTabs?'g-t':'ejk'}}" wx:else>
+                                    <view bindtap="toggleSoldOutBlock" class="aw5" wx:if="{{!realSearchText&&goodsCnt}}"> 收起全部 <view class="aw7"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="toggleSoldOutBlock" wx:else>
+                                    <view class="l_" wx:if="{{goodsCnt>soldOutGoodsCnt}}"></view>
+                                    <view class="aw5"> 有{{soldOutGoodsCnt}}个商品已不可购买，点击查看 <view class="aw6"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="gn_ {{hasColumnTabs?'g-t':'ejk'}}" wx:else>
                             <bw hintText="暂无搜索结果" type="search" url="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/fe88.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/5a3a.png.slim.png'}}"></bw>
-                        </v>
-                    </v>
-                </v>
-                <v wx:elif="{{goodsLoading}}">
-                    <v class="aw4">正在加载中</v>
-                </v>
-                <v class="g_0" wx:elif="{{goodsLoadError}}">
+                        </view>
+                    </view>
+                </view>
+                <view wx:elif="{{goodsLoading}}">
+                    <view class="aw4">正在加载中</view>
+                </view>
+                <view class="g_0" wx:elif="{{goodsLoadError}}">
                     <g externalClass="k1" mode="widthFix" src="{{imgUtil.getCDNImgURL('wx/2aac')}}"></g>
-                    <v class="m2">加载失败，请重试</v>
-                    <v bindtap="adG" class="aqf">重新加载</v>
-                </v>
-            </v>
+                    <view class="m2">加载失败，请重试</view>
+                    <view bindtap="adG" class="aqf">重新加载</view>
+                </view>
+            </view>
             <template is="barOfStopedOrDeleted" data="{{status:status,ActivityStatus:ActivityStatus,isB:isB,ableRecMoreActivity:ableRecMoreActivity}}" wx:if="{{!visibleControler.check( 'fixedBarOfStopedOrDeleted',{isB:isB,isHelpSellAct:isHelpSellAct,isSiteManagerDistribution:isSiteManagerDistribution} )}}"></template>
-            <v class="fixed-footer-contianer">
-                <v bindtap="toggleStorageIcon" class="c15" wx:if="{{showFixedIconMask}}"></v>
-                <v class="c1w {{showFixedIconMask?'g-k':''}} {{showBottomSelectGoodsEntry?'g-c':''}} {{alwaySetWithVideoWindow?'g-a':''}} {{isWidthVideoWindow?'g-b':''}} {{hideCouponSide?'g-d':''}}">
+            <view class="fixed-footer-contianer">
+                <view bindtap="toggleStorageIcon" class="c15" wx:if="{{showFixedIconMask}}"></view>
+                <view class="c1w {{showFixedIconMask?'g-k':''}} {{showBottomSelectGoodsEntry?'g-c':''}} {{alwaySetWithVideoWindow?'g-a':''}} {{isWidthVideoWindow?'g-b':''}} {{hideCouponSide?'g-d':''}}">
                     <block wx:if="{{!shoppingCartVisible}}">
                         <slot name="footer-top"></slot>
-                        <v class="g-e" wx:if="{{couponPendantInfo.showPendant}}">
-                            <v catch:tap="bM" class="g-f"></v>
-                            <v class="akg {{couponPendantInfo.smallSize?'g-g':''}}">{{couponPendantInfo.amountInteger}}<text class="g-h" wx:if="{{couponPendantInfo.amountDecimal}}">.{{couponPendantInfo.amountDecimal}}</text>
+                        <view class="g-e" wx:if="{{couponPendantInfo.showPendant}}">
+                            <view catch:tap="bM" class="g-f"></view>
+                            <view class="akg {{couponPendantInfo.smallSize?'g-g':''}}">{{couponPendantInfo.amountInteger}}<text class="g-h" wx:if="{{couponPendantInfo.amountDecimal}}">.{{couponPendantInfo.amountDecimal}}</text>
                                 <text>元</text>
-                            </v>
+                            </view>
                             <block wx:if="{{couponPendantInfo.timeDay}}">
-                                <v class="ko">优惠券</v>
-                                <v class="kp">仅剩<v class="g-i cdd">{{couponPendantInfo.timeDay}}</v>天</v>
+                                <view class="ko">优惠券</view>
+                                <view class="kp">仅剩<view class="g-i cdd">{{couponPendantInfo.timeDay}}</view>天</view>
                             </block>
                             <block wx:else>
-                                <v class="ko">即将过期</v>
+                                <view class="ko">即将过期</view>
                                 <q endTime="{{couponPendantInfo.effectiveTimeEnd}}" splitStyle="g-j" stressStyle="g-i"></q>
                             </block>
-                        </v>
+                        </view>
                     </block>
-                </v>
+                </view>
                 <v7 aggregateInfoList="{{aggregateInfoList}}" aigcVideo="{{aigcVideo}}" bind:onRefresSelectSku="adU" bind:onWidthVideoWindow="adV" bubbleList="{{bubbleList}}" captainData="{{captainData}}" collectionActivityNo="{{collectionActivityNo}}" createTime="{{originCreateTime}}" hotSaleCnt="{{hotSaleCnt}}" id="videoWindow" isAdmin="{{isAdmin||isSelf}}" isBookmarked="{{isBookmarked}}" isFollow="{{isFollow}}" pageViewCount="{{pageViewCount}}" participateCount="{{participateCount}}" status="{{status}}" title="{{title}}" videoInfo="{{floatingWindowVideo}}" visible="{{!shoppingCartVisible}}" wx:if="{{showVideoWidget&&(showVideoByScrollTop||totalGoodsCnt>1)}}"></v7>
-                <v data-subscribe bindtap="ks" class="g_2" style="top: -206rpx" wx:if="{{visibleControler.checkShowBottomQuickSelect(topQuickSelectEntryInViewPort,needQuicklyScrollTip,imgSizeLoadFinish,shoppingCartVisible,goodsCnt,soldOutGoodsCnt)&&(isB||showQuickSelectBottomWidget)}}">
-                    <v class="g_3">
+                <view data-subscribe bindtap="ks" class="g_2" style="top: -206rpx" wx:if="{{visibleControler.checkShowBottomQuickSelect(topQuickSelectEntryInViewPort,needQuicklyScrollTip,imgSizeLoadFinish,shoppingCartVisible,goodsCnt,soldOutGoodsCnt)&&(isB||showQuickSelectBottomWidget)}}">
+                    <view class="g_3">
                         <swiper circular autoplay="{{pageVisible}}" bindchange="onCurrentChange" class="g_4" current="{{goodsPosIdx}}" interval="{{2000}}">
                             <swiper-item wx:for="{{firstPageOfTopGoods}}" wx:key="index">
                                 <g lazyLoad externalClass="fc-" mode="aspectFill" resizeMaxWidth="372" src="{{item.imgUrl}}" watermark="{{watermark}}"></g>
                             </swiper-item>
                         </swiper>
-                        <v class="g_5"></v>
-                        <v class="g_6" wx:if="{{firstPageOfTopGoods.length>1}}">{{goodsPosIdx+1}}</v>
-                    </v>
+                        <view class="g_5"></view>
+                        <view class="g_6" wx:if="{{firstPageOfTopGoods.length>1}}">{{goodsPosIdx+1}}</view>
+                    </view>
                     <e useNew bind:onImpr="kt" observerClass="g_8"> 查看商品 <g externalClass="g_9" src="https://promotion.pddpic.com/promo/ktt/wx/5731.png.slim.png"></g>
                     </e>
-                </v>
-                <v bind:tap="scrollToTop" class="c16 {{showScrollToTop?'h4':''}}"></v>
-                <v class="__footer-bar __{{visibleControler.getFixbottomClass( {status:status,ActivityStatus:ActivityStatus,isB:isB,isHelpSellAct:isHelpSellAct,isSiteManagerDistribution:isSiteManagerDistribution,couponTextTips:couponTextTips,vipInfo:vipInfo,totalCount:totalCount,$gray:$gray} )}}">
+                </view>
+                <view bind:tap="scrollToTop" class="c16 {{showScrollToTop?'h4':''}}"></view>
+                <view class="__footer-bar __{{visibleControler.getFixbottomClass( {status:status,ActivityStatus:ActivityStatus,isB:isB,isHelpSellAct:isHelpSellAct,isSiteManagerDistribution:isSiteManagerDistribution,couponTextTips:couponTextTips,vipInfo:vipInfo,totalCount:totalCount,$gray:$gray} )}}">
                     <block wx:if="{{(!shoppingCartVisible||firstPageRenderFinish)&&visibleControler.check( 'shoppingCartPlacehodler',{status:status,ActivityStatus:ActivityStatus,isB:isB,isHelpSellAct:isHelpSellAct,isSiteManagerDistribution:isSiteManagerDistribution} )}}">
                         <block wx:if="{{totalCount==0}}">
-                            <v class="ao8" wx:if="{{bottomTipsSwiperList.length>0||goodsCalDiscountPriceInfo&&goodsCalDiscountPriceInfo.bannerText}}">
+                            <view class="ao8" wx:if="{{bottomTipsSwiperList.length>0||goodsCalDiscountPriceInfo&&goodsCalDiscountPriceInfo.bannerText}}">
                                 <swiper circular vertical autoplay="{{pageVisible}}" class="ao9" indicatorDots="{{false}}" interval="{{3000}}">
                                     <swiper-item wx:if="{{goodsCalDiscountPriceInfo&&goodsCalDiscountPriceInfo.bannerText}}">
-                                        <v class="g-n">
-                                            <v class="bj5">
+                                        <view class="g-n">
+                                            <view class="bj5">
                                                 <g externalClass="gp" src="{{goodsCalDiscountPriceInfo.icon}}"></g>
-                                                <v class="gr">{{goodsCalDiscountPriceInfo.bannerText}}</v>
-                                            </v>
-                                            <v bind:tap="ad1" class="fn">{{goodsList.length>1?'去加购':'去跟团'}}</v>
-                                        </v>
+                                                <view class="gr">{{goodsCalDiscountPriceInfo.bannerText}}</view>
+                                            </view>
+                                            <view bind:tap="ad1" class="fn">{{goodsList.length>1?'去加购':'去跟团'}}</view>
+                                        </view>
                                     </swiper-item>
                                     <block wx:elif="{{bottomTipsSwiperList.length>0}}">
                                         <swiper-item wx:for="{{bottomTipsSwiperList}}" wx:key="index">
-                                            <v class="g-n">
-                                                <v class="bj5">
+                                            <view class="g-n">
+                                                <view class="bj5">
                                                     <g externalClass="gp" src="{{item.displayIcon}}"></g>
-                                                    <v class="gr">{{item.displayTextInfo}}</v>
+                                                    <view class="gr">{{item.displayTextInfo}}</view>
                                                     <block wx:if="{{item.effectiveTimeEnd}}">
                                                         <block wx:if="{{item.timeDay}}">，仅剩{{item.timeDay}}天</block>
                                                         <q endTime="{{item.effectiveTimeEnd}}" preText="，仅剩" secAccuracy="1" wx:else></q>
                                                     </block>
-                                                </v>
-                                                <v bind:tap="ad1" class="fn">{{goodsList.length>1?'去加购':'去跟团'}}</v>
-                                            </v>
+                                                </view>
+                                                <view bind:tap="ad1" class="fn">{{goodsList.length>1?'去加购':'去跟团'}}</view>
+                                            </view>
                                         </swiper-item>
                                     </block>
                                 </swiper>
-                            </v>
+                            </view>
                         </block>
-                        <v class="ao8" wx:elif="{{bottomTipsBanner}}">
+                        <view class="ao8" wx:elif="{{bottomTipsBanner}}">
                             <swiper circular vertical autoplay="{{pageVisible}}" class="ao9" indicatorDots="{{false}}" interval="{{3000}}">
                                 <swiper-item>
-                                    <v class="g-n">
-                                        <v class="bj5">
+                                    <view class="g-n">
+                                        <view class="bj5">
                                             <g externalClass="gp" src="{{bottomTipsBanner.displayIcon}}"></g>
-                                            <v class="gr">{{bottomTipsBanner.displayTextInfo}}</v>
-                                        </v>
-                                        <v bind:tap="ad1" class="fn">{{goodsList.length>1?'去加购':'去跟团'}}</v>
-                                    </v>
+                                            <view class="gr">{{bottomTipsBanner.displayTextInfo}}</view>
+                                        </view>
+                                        <view bind:tap="ad1" class="fn">{{goodsList.length>1?'去加购':'去跟团'}}</view>
+                                    </view>
                                 </swiper-item>
                             </swiper>
-                        </v>
-                        <v bind:tap="adW" class="g_1" wx:if="{{ableRecMoreActivity}}">
-                            <v class="left"> {{status===ActivityStatus.STOPPED?'当前团购已结束，点击查看更多好货':'商品已售罄或下架，点击查看更多好货'}} </v>
-                            <v class="right">
+                        </view>
+                        <view bind:tap="adW" class="g_1" wx:if="{{ableRecMoreActivity}}">
+                            <view class="left"> {{status===ActivityStatus.STOPPED?'当前团购已结束，点击查看更多好货':'商品已售罄或下架，点击查看更多好货'}} </view>
+                            <view class="right">
                                 <g externalClass="as0" src="{{item.picUrl}}" wx:for="{{recActivityTipDisplayImg}}"></g>
-                            </v>
-                        </v>
-                        <v class="arg" wx:if="{{visibleControler.isBusinessAndPreview( {isB:isB,status:status,ActivityStatus:ActivityStatus} )}}">当前为预览状态，团购尚未发布</v>
+                            </view>
+                        </view>
+                        <view class="arg" wx:if="{{visibleControler.isBusinessAndPreview( {isB:isB,status:status,ActivityStatus:ActivityStatus} )}}">当前为预览状态，团购尚未发布</view>
                     </block>
                     <dr showOrderEntry inActivity ableRecMoreActivity="{{ableRecMoreActivity}}" bind:activityStop="handleActivityStop" bind:goActivityOwnerHome="goActivityOwnerHome" bind:goToMyOrderListOfActivity="goToMyOrderListOfActivity" bind:handleAcgSchedule="handleShowActivityGoodsPanel" bind:handleActivityStart="handleActivityStart" bind:handleSubmit="handleSubmit" bind:scrollToGoodsAction="scrollToGoodsAction" bind:subscribeActivityStart="subscribeActivityStart" bind:toggleShoppingCart="toggleShoppingCart" collectionActivityNo="{{collectionActivityNo}}" couponPrice="{{couponPrice}}" currentPrice="{{currentPrice}}" endTime="{{endTime}}" followOrderChainList="{{followOrderChainList}}" goodsCalDiscountPriceInfo="{{goodsCalDiscountPriceInfo}}" groupFmtPrice="{{activityPrice}}" hasDoubleElevenActivity="{{hasDoubleElevenActivity}}" hotSaleCnt="{{hotSaleCnt}}" isActivityC="{{!isB}}" isB="{{isB}}" isLocalLivingActivity="{{isLocalLivingActivity}}" isSubscribed="{{isSubscribed}}" lessThan3Minutes="{{lessThan3Minutes}}" minPrice="{{minPrice}}" needsCheckMinPrice="{{needsCheckMinPrice}}" orderPrice="{{orderPrice}}" orderTagAtmosphereInfo="{{orderTagAtmosphereInfo}}" organizer="{{organizer}}" participateCount="{{participateCount}}" payPrice="{{payPrice}}" purchasedNum="{{purchasedNum}}" recMoreisDisableBtn="{{activityIsSoldOut}}" serverTime="{{serverTime}}" shopCartBarEmptyText="{{shopCartBarEmptyText}}" shoppingCartVisible="{{shoppingCartVisible}}" showShopCartEntry="{{!isLocalLivingActivity}}" startTime="{{startTime}}" status="{{status}}" subActivityType="{{subActivityType}}" submitButtonText="{{submitButtonText}}" subscribedNum="{{subscribedNum}}" totalCount="{{totalCount}}" totalGoodsCnt="{{totalGoodsCnt}}" transparent="{{visibleControler.transparentAnim( {status:status,ActivityStatus:ActivityStatus,isB:isB,isHelpSellAct:isHelpSellAct,isSiteManagerDistribution:isSiteManagerDistribution,totalCount:totalCount} )}}" wx:if="{{visibleControler.check( 'shoppingCart',{status:status,ActivityStatus:ActivityStatus,isB:isB,isLocalLivingActivity:isLocalLivingActivity} )}}"></dr>
-                    <v class="axc" wx:if="{{visibleControler.isCustomerAndPreview( {isB:isB,status:status,ActivityStatus:ActivityStatus} )}}">
-                        <v class="axd">活动尚未发布</v>
-                    </v>
+                    <view class="axc" wx:if="{{visibleControler.isCustomerAndPreview( {isB:isB,status:status,ActivityStatus:ActivityStatus} )}}">
+                        <view class="axd">活动尚未发布</view>
+                    </view>
                     <block wx:if="{{!shoppingCartVisible}}">
                         <template is="barOfStopedOrDeleted" data="{{status:status,ActivityStatus:ActivityStatus,isB:isB,ableRecMoreActivity:ableRecMoreActivity,isAcg:$isAcgTheme}}" wx:if="{{visibleControler.check( 'fixedBarOfStopedOrDeleted',{isB:isB,isHelpSellAct:isHelpSellAct,isSiteManagerDistribution:isSiteManagerDistribution} )}}"></template>
                         <slot name="footer-bottom"></slot>
                     </block>
                     <t bgColor="white"></t>
-                </v>
-            </v>
-        </v>
-    </v>
+                </view>
+            </view>
+        </view>
+    </view>
     <block wx:if="{{!(goodsLoading||!useRecycle&&hasMore||useRecycle&&recycleBottom<allFragCnt-1||searchLoading)}}">
-        <v class="ejl" id="post-order-entry" wx:if="{{!hidePositiveInfo}}">
+        <view class="ejl" id="post-order-entry" wx:if="{{!hidePositiveInfo}}">
             <v1 bind:onShowPostOrder="jS" captainUserNo="{{captainData.userNo}}" collectionActivityNo="{{collectionActivityNo}}" isB="{{isB}}"></v1>
-        </v>
-        <v id="chain-list">
+        </view>
+        <view id="chain-list">
             <block wx:if="{{!isB}}">
-                <v class="bit" wx:if="{{!isHelpSellAct||showNormalChainListWithNoHelpRecord}}">
+                <view class="bit" wx:if="{{!isHelpSellAct||showNormalChainListWithNoHelpRecord}}">
                     <np active="{{chainListActive}}" collectionActivityNo="{{collectionActivityNo}}" expressList="{{expressList}}" followShowType="{{followShowType}}" id="order-chain-list" saleShowType="{{saleShowType}}" wx:if="{{collectionActivityNo&&showOrderChainList}}"></np>
-                </v>
+                </view>
                 <block wx:else>
-                    <v class="help-sell-list" wx:if="{{collectionActivityNo&&showOrderChainList&&(activityType===ACTIVITY_TYPE.SHRAE_HELP_SELL||canMultiLevelHelpSell&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER)}}">
+                    <view class="help-sell-list" wx:if="{{collectionActivityNo&&showOrderChainList&&(activityType===ACTIVITY_TYPE.SHRAE_HELP_SELL||canMultiLevelHelpSell&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER)}}">
                         <np active="{{chainListActive}}" collectionActivityNo="{{collectionActivityNo}}" followShowType="{{followShowType}}" id="order-chain-list" saleShowType="{{saleShowType}}"></np>
-                    </v>
-                    <v class="help-sell-list" wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION&&isShowHelpSellRank&&showHelpSellRecord}}">
+                    </view>
+                    <view class="help-sell-list" wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION&&isShowHelpSellRank&&showHelpSellRecord}}">
                         <v5 hasHelpSell="{{helpSellCopyActivity.status&&helpSellCopyActivity.status===currentHelpSellStatus.HAS_SELL}}" ownSellRecord="{{ownSellRecord}}" recordList="{{helpSellRecordList}}"></v5>
-                    </v>
+                    </view>
                 </block>
             </block>
-            <v class="bit" wx:else>
+            <view class="bit" wx:else>
                 <np isB active="{{chainListActive}}" activityType="{{activityType}}" collectionActivityNo="{{collectionActivityNo}}" expressList="{{expressList}}" followShowType="{{followShowType}}" id="order-chain-list" saleShowType="{{saleShowType}}" wx:if="{{collectionActivityNo&&showOrderChainList}}"></np>
-            </v>
-        </v>
-        <v id="rec-feeds-wrap">
+            </view>
+        </view>
+        <view id="rec-feeds-wrap">
             <nr activityIsSoldOut="{{activityIsSoldOut}}" bind:handleShowRecFeeds="handleShowRecFeeds" captainData="{{captainData}}" collectionActivityNo="{{collectionActivityNo}}" id="rec-feeds-list" isB="{{isB}}"></nr>
-        </v>
-        <v class="eh1">
+        </view>
+        <view class="eh1">
             <nq canComment="{{canComment}}" canCommentRole="{{canCommentRole}}" collectionActivityNo="{{collectionActivityNo}}" commentSettingType="{{commentSettingType}}" currUserCanComment="{{currUserCanComment}}" id="message-board" isAdmin="{{isAdmin}}" isB="{{isB}}" isGroupAdmin="{{isGroupAdmin}}" isSelf="{{isSelf}}" ownerUserNo="{{captainData.userNo}}" showCommentOrder="{{showCommentOrder}}"></nq>
-        </v>
+        </view>
         <v4 collectionActivityNo="{{collectionActivityNo}}" ownerUserNo="{{captainData.userNo}}" wx:if="{{!isB}}"></v4>
         <ds bind:onAttached="jW" bind:onDetached="jX"></ds>
     </block>
-    <v>
-        <v class="g-r"></v>
+    <view>
+        <view class="g-r"></view>
         <t></t>
-    </v>
-</v>
+    </view>
+</view>
 <dq showImgMark inActivity groupBuyCanUse enableAssist authGoodsStock="{{authGoodsStock}}" barrageList="{{barrageListFilter}}" bind:close="closeSkuSelector" bind:handleActivityStart="handleActivityStart" bind:handleCheckBuyGroup="handleCheckBuyGroup" bind:onAssistConfirm="jE" bind:onGoodsShare="handleShare" bind:onSelectSku="handleSelectSku" bind:onShowCertificationDialog="adI" bind:onShowShoppingCart="toggleShoppingCart" bind:onSubmit="handleSubmit" bind:remindCaptain="fs" bind:subscribeActivityStart="subscribeActivityStart" canSimpleGoodsShare="{{isShare}}" captainUserNo="{{captainData.userNo}}" class="ayc" collectionActivityNo="{{collectionActivityNo}}" currentPrice="{{currentPrice}}" deliveryTimeType="{{effectPromiseInfo.deliveryTimeType}}" disableDefaultSpec="{{disableDefaultSpec}}" endTime="{{endTime}}" goodsInfo="{{selectGoodsInfo}}" goodsLimitBuyNum="{{goodsLimitBuyNum}}" goodsRemindedMap="{{goodsRemindedMap}}" groupVideoDownloadMod="{{captainData.groupVideoDownloadMod}}" id="sku-selector" isActivityC="{{!isB}}" isB="{{isB}}" isSingleDirectBuy="{{isLocalLivingActivity}}" isSubscribed="{{isSubscribed}}" lessThan3Minutes="{{lessThan3Minutes}}" minPrice="{{minPrice}}" needsCheckMinPrice="{{needsCheckMinPrice}}" orderGroupSn="{{orderGroupSn}}" participateCount="{{participateCount}}" purchasedNum="{{purchasedNum}}" query="{{query}}" selectSkuMap="{{selectSkuMap}}" selectedList="{{selectedList}}" selectedSkuId="{{selectGoodsInfo.selectedSkuId}}" serverTime="{{serverTime}}" show="{{showDetail}}" showCommissionPrice="{{showCommissionPrice&&visibleControler.showCommissionDisplay(isHelpSellAct,canPartHelpSell,isB,activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER,isHelpSellActivity)}}" showGoodsStockType="{{showGoodsStockType}}" singleGroupBuyShareData="{{groupBuyShareData[selectGoodsInfo.goodsId]}}" skuMap="{{skuSelectMap}}" startTime="{{startTime}}" status="{{status}}" submitButtonText="{{submitButtonText}}" subscribedNum="{{subscribedNum}}" totalCount="{{totalCount}}" trackingRole="{{isB?-1:1}}" useDirectBuy="{{!hasMinBuyGoods&&!blackGoodsDirectPay}}" watermark="{{watermark}}" wx:if="{{firstPageRenderFinish}}"></dq>
 <p bind:beforeClose="Hx" customIndex="{{shoppingCartLevel}}" show="{{shoppingCartVisible}}" wx:if="{{firstPageRenderFinish}}">
-    <v class="av2" slot="body">
+    <view class="av2" slot="body">
         <d4 barrageList="{{barrageListFilter}}" bind:onClose="Hx">
-            <v class="ejr">
+            <view class="ejr">
                 <g externalClass="ejs" src="{{captainData.avatar}}"></g>
                 <text class="a9l">{{captainData.userName}}</text>
                 <text>（已选{{totalCount}}件商品）</text>
-            </v>
+            </view>
         </d4>
-        <v class="ejr" style="margin-top:32rpx;" wx:if="{{barrageListFilter.length>0}}">
+        <view class="ejr" style="margin-top:32rpx;" wx:if="{{barrageListFilter.length>0}}">
             <g externalClass="ejs" src="{{captainData.avatar}}"></g>
             <text class="a9l">{{captainData.userName}}</text>
             <text>（已选{{totalCount}}件商品）</text>
-        </v>
-        <v class="aw2">
+        </view>
+        <view class="aw2">
             <scroll-view scrollY class="arz {{status===ActivityStatus.DOING&&shoppingCartVisible?'s3':''}} ">
-                <v class="abd" wx:if="{{totalCount>0}}">
-                    <v class="awk" wx:for="{{selectedList}}" wx:key="*this">
+                <view class="abd" wx:if="{{totalCount>0}}">
+                    <view class="awk" wx:for="{{selectedList}}" wx:key="*this">
                         <du bind:countChange="handleCountInput" bind:decrease="handleCountDecrease" bind:increase="handleCountIncrease" bind:onShowDetail="handleShowDetailById" goodsInfo="{{selectedGoodInfoMap[item]}}" index="{{index}}" isB="{{isB}}" orderingSkuGivingGoods="{{orderingSkuGivingGoodsMap[item]}}" selectSkuInfo="{{selectSkuMap[item]}}" skuId="{{item}}" skuInfo="{{selectedListSkuMap[item]}}"></du>
-                    </v>
+                    </view>
                     <block wx:if="{{selectedSoldOutList.length}}">
-                        <v class="g-o">
-                            <v>以下商品暂时无法购买</v>
-                            <v bindtap="ads" class="g-p">
-                                <v class="g-q"></v>
-                                <v>清空</v>
-                            </v>
-                        </v>
-                        <v class="awk" wx:for="{{selectedSoldOutList}}" wx:key="*this">
+                        <view class="g-o">
+                            <view>以下商品暂时无法购买</view>
+                            <view bindtap="ads" class="g-p">
+                                <view class="g-q"></view>
+                                <view>清空</view>
+                            </view>
+                        </view>
+                        <view class="awk" wx:for="{{selectedSoldOutList}}" wx:key="*this">
                             <du isSoldOut bind:countChange="handleCountInput" bind:decrease="handleCountDecrease" bind:increase="handleCountIncrease" bind:onShowDetail="handleShowDetailById" goodsInfo="{{selectedGoodInfoMap[item]}}" index="{{index}}" isB="{{isB}}" selectSkuInfo="{{selectSkuMap[item]}}" skuId="{{item}}" skuInfo="{{selectedListSkuMap[item]}}"></du>
-                        </v>
+                        </view>
                     </block>
-                </v>
+                </view>
                 <bw hintText="购物车还是空的~" type="shoppingCard" url="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/289d.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/5a3a.png.slim.png'}}" wx:else></bw>
             </scroll-view>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>
 <dv bind:close="hideSubscribeGuide" bind:subscribe="subscribeMessage" wx:if="{{subscribeGuideVisible}}"></dv>
 <dt pointA="{{pointA}}" pointC="{{pointC}}" wx:if="{{firstPageRenderFinish}}"></dt>
 <p slow bind:close="adu" show="{{showSelectRoleDialog}}" title="请选择要进行复制的身份" wx:if="{{isB&&allowCopy&&isCopy===1}}">
-    <v class="es3" slot="body" wx:if="{{showSelectRoleDialog}}">
-        <v bindtap="adv" class="dp0" data-self="{{false}}">
+    <view class="es3" slot="body" wx:if="{{showSelectRoleDialog}}">
+        <view bindtap="adv" class="dp0" data-self="{{false}}">
             <m select="{{!selectRoleSelf}}"></m>
             <g externalClass="g3" src="{{captainData.avatar}}"></g>
-            <v>复制该团购，以管理员身份开团</v>
-        </v>
-        <v data-self bindtap="adv" class="dp0">
+            <view>复制该团购，以管理员身份开团</view>
+        </view>
+        <view data-self bindtap="adv" class="dp0">
             <m select="{{selectRoleSelf}}"></m>
             <g externalClass="g3" src="{{kttUserInfo.avatar}}"></g>
-            <v>复制该团购，以自己身份开团</v>
-        </v>
+            <view>复制该团购，以自己身份开团</view>
+        </view>
         <t bottom="{{114}}"></t>
-        <v class="d30">
-            <v bindtap="adw" class="uo">确定</v>
+        <view class="d30">
+            <view bindtap="adw" class="uo">确定</view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </p>
 <v0 bind:hide="adI" show="{{certificationDialogVisible}}" wx:if="{{hasStartGoods}}"></v0>
 <include src="../../$/s.wxml"></include>

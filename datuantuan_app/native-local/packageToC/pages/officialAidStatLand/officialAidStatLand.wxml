@@ -1,103 +1,103 @@
 <template name="dot">
-    <v class="g6d">
+    <view class="g6d">
         <a src="wx/c84b" vClass="g6e"></a>
-    </v>
+    </view>
 </template>
 <r style="display: contents">
     <el usePlace v2 showHeader="{{false}}" title="">
-        <v class="g6g">
+        <view class="g6g">
             <text>供货扶持计划</text>
             <a bindtap="handleCheckProtocol" src="wx/0722" vClass="g6h"></a>
-        </v>
+        </view>
     </el>
-    <v bind:tap="handleStarApply" class="g5y" wx:if="{{$gray.supplySupportStarApply}}">
+    <view bind:tap="handleStarApply" class="g5y" wx:if="{{$gray.supplySupportStarApply}}">
         <a lazyLoad src="wx/da4fbd.jpeg.slim.jpeg" vClass="g5z"></a>
-    </v>
-    <v class="g55">
-        <v class="t">
-            <v class="g56">
+    </view>
+    <view class="g55">
+        <view class="t">
+            <view class="g56">
                 <a src="wx/85cf" vClass="g57"></a> 扶持核心数据 <a lazyLoad bind:tap="switchDataIntroDialog" src="wx/5cc1" vClass="g58"></a>
-            </v>
-            <v class="fwo">{{startTime}} - {{endTime}}</v>
-        </v>
-        <v class="tb">
-            <v class="mk">
-                <v class="mm">
-                    <v class="b42">目标完成度</v>
-                    <v class="ftb">{{taskSchedule}}%</v>
-                </v>
-                <v class="mm">
-                    <v class="b42">目标供货交易额</v>
-                    <v class="ftb">{{targetOrderAmt}}</v>
-                </v>
-            </v>
-            <v class="mk">
-                <v class="mm">
-                    <v class="b42">供货交易额</v>
-                    <v class="ftb">{{orderAmt}}</v>
-                </v>
-                <v class="mm">
-                    <v class="b42">供货团曝光次数</v>
-                    <v class="ftb">{{supplyImprCnt}}</v>
-                </v>
-            </v>
-            <v class="mk">
-                <v class="mm">
-                    <v class="b42">新增有效帮卖关系数</v>
-                    <v class="ftb">{{newHsellCaptCnt}}</v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="g59">
-        <v class="b_7">
-            <v class="g5_">
-                <a src="wx/85cf" vClass="g57"></a>优秀学员排名 </v>
-            <v class="elc">{{pt}}更新</v>
-        </v>
-        <v class="mj">
-            <v class="mk g5-">
-                <v class="mm">排名</v>
-                <v class="mm">名称</v>
-                <v class="mm">目标完成度</v>
-                <v class="mm">帮卖口碑</v>
-            </v>
+            </view>
+            <view class="fwo">{{startTime}} - {{endTime}}</view>
+        </view>
+        <view class="tb">
+            <view class="mk">
+                <view class="mm">
+                    <view class="b42">目标完成度</view>
+                    <view class="ftb">{{taskSchedule}}%</view>
+                </view>
+                <view class="mm">
+                    <view class="b42">目标供货交易额</view>
+                    <view class="ftb">{{targetOrderAmt}}</view>
+                </view>
+            </view>
+            <view class="mk">
+                <view class="mm">
+                    <view class="b42">供货交易额</view>
+                    <view class="ftb">{{orderAmt}}</view>
+                </view>
+                <view class="mm">
+                    <view class="b42">供货团曝光次数</view>
+                    <view class="ftb">{{supplyImprCnt}}</view>
+                </view>
+            </view>
+            <view class="mk">
+                <view class="mm">
+                    <view class="b42">新增有效帮卖关系数</view>
+                    <view class="ftb">{{newHsellCaptCnt}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="g59">
+        <view class="b_7">
+            <view class="g5_">
+                <a src="wx/85cf" vClass="g57"></a>优秀学员排名 </view>
+            <view class="elc">{{pt}}更新</view>
+        </view>
+        <view class="mj">
+            <view class="mk g5-">
+                <view class="mm">排名</view>
+                <view class="mm">名称</view>
+                <view class="mm">目标完成度</view>
+                <view class="mm">帮卖口碑</view>
+            </view>
             <block wx:for="{{rankList}}" wx:key="rank">
-                <v class="mk g6b" wx:if="{{rank>21&&item.isSelf}}">
-                    <v class="mm">
+                <view class="mk g6b" wx:if="{{rank>21&&item.isSelf}}">
+                    <view class="mm">
                         <template is="dot" data></template>
-                    </v>
-                    <v class="mm">
+                    </view>
+                    <view class="mm">
                         <template is="dot" data></template>
-                    </v>
-                    <v class="mm"></v>
-                    <v class="mm"></v>
-                </v>
-                <v class="mk {{item.isSelf?'g6a':''}}">
-                    <v class="mm">{{item.rank}}</v>
-                    <v class="mm">{{tools.fmtUserName(item.nickname)}}<text class="g6c" wx:if="{{item.isSelf}}">自己</text>
-                    </v>
-                    <v class="mm">{{tools.fmtTaskSche(item.taskSchedule)}}%</v>
-                    <v class="mm">{{WomLvl_Map[item.womLvl]||'未获得'}}</v>
-                </v>
+                    </view>
+                    <view class="mm"></view>
+                    <view class="mm"></view>
+                </view>
+                <view class="mk {{item.isSelf?'g6a':''}}">
+                    <view class="mm">{{item.rank}}</view>
+                    <view class="mm">{{tools.fmtUserName(item.nickname)}}<text class="g6c" wx:if="{{item.isSelf}}">自己</text>
+                    </view>
+                    <view class="mm">{{tools.fmtTaskSche(item.taskSchedule)}}%</view>
+                    <view class="mm">{{WomLvl_Map[item.womLvl]||'未获得'}}</view>
+                </view>
             </block>
-        </v>
-    </v>
+        </view>
+    </view>
     <t></t>
     <c showClose="{{false}}" wx:if="{{showContactModal}}">
-        <v class="a5p">
-            <v class="t">签署成功！扫码添加微信进群</v>
+        <view class="a5p">
+            <view class="t">签署成功！扫码添加微信进群</view>
             <a showMenuByLongpress src="wx/a710" vClass="m1"></a>
-            <v class="btn">长按扫码</v>
-        </v>
+            <view class="btn">长按扫码</view>
+        </view>
     </c>
     <c bind:close="switchDataIntroDialog" closeType="inner" wx:if="{{showDataIntroDialog}}">
-        <v class="g6f">
-            <v class="t">扶持核心数据</v>
-            <v class="item" key="name" wx:for="{{DATA_INTRO}}">
+        <view class="g6f">
+            <view class="t">扶持核心数据</view>
+            <view class="item" key="name" wx:for="{{DATA_INTRO}}">
                 <text class="j2">{{item.name}}</text>
                 <text class="dd">{{item.content}}</text>
-            </v>
-        </v>
+            </view>
+        </view>
     </c>
 </r>

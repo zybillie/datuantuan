@@ -1,86 +1,86 @@
-<v class="hu3 aps">
-    <v class="hu4">{{contentTitle}}(必填)</v>
-    <v class="ftz">
+<view class="hu3 aps">
+    <view class="hu4">{{contentTitle}}(必填)</view>
+    <view class="ftz">
         <textarea bindblur="PN" bindinput="onInput" class="aq7" maxlength="500" placeholder="{{contentPlaceHolder}}" placeholderClass="b4a" style="min-height: 200rpx" value="{{textContent}}"></textarea>
-        <v class="ft0">{{textContent.length}}/{{MAX_TEXT_CONTENT_LENGTH}}</v>
-    </v>
-</v>
-<v class="hu3 hu7">
-    <v class="hu4">同时发送常见问题 <block wx:if="{{currentReplyInfo.faqList.length}}">
+        <view class="ft0">{{textContent.length}}/{{MAX_TEXT_CONTENT_LENGTH}}</view>
+    </view>
+</view>
+<view class="hu3 hu7">
+    <view class="hu4">同时发送常见问题 <block wx:if="{{currentReplyInfo.faqList.length}}">
             <text bind:tap="PV" class="hu5" wx:if="{{!canDrag}}">调整排序</text>
-            <v class="hu5" wx:else>
+            <view class="hu5" wx:else>
                 <text bind:tap="PW" class="hu6">取消</text>
                 <text bind:tap="PX">确认</text>
-            </v>
+            </view>
         </block>
-    </v>
-    <v class="hu-" wx:if="{{currentReplyInfo.faqList.length}}">
-        <v style="overflow-x: {{overOnePage?'hidden':'initial'}}">
-            <v class="item-wrap" style="height: {{itemWrapHeight}}px;">
-                <v bind:longpress="PY" bind:tap="PU" catch:touchend="touchEnd" catch:touchmove="{{canDrag&&touch?'touchMove':''}}" class="item hvc {{cur==index?'cw-':''}} {{curZ==index?'hvb':''}} {{itemTransition?'hva':''}}" data-faqid="{{item.data.faqId}}" data-index="{{index}}" data-key="{{item.key}}" id="item{{index}}" style="transform: translate3d({{index===cur?tranX:item.tranX}}px, {{index===cur?tranY:item.tranY}}px, 0px);width: 100%" wx:for="{{list}}" wx:key="{{index}}">
-                    <v class="left">{{item.data.question}}</v>
-                    <v class="{{canDrag?'hvd':'d'}}"></v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="hu8">
-        <v bind:tap="PS" class="ax2">
-            <v class="d21"></v>
+    </view>
+    <view class="hu-" wx:if="{{currentReplyInfo.faqList.length}}">
+        <view style="overflow-x: {{overOnePage?'hidden':'initial'}}">
+            <view class="item-wrap" style="height: {{itemWrapHeight}}px;">
+                <view bind:longpress="PY" bind:tap="PU" catch:touchend="touchEnd" catch:touchmove="{{canDrag&&touch?'touchMove':''}}" class="item hvc {{cur==index?'cw-':''}} {{curZ==index?'hvb':''}} {{itemTransition?'hva':''}}" data-faqid="{{item.data.faqId}}" data-index="{{index}}" data-key="{{item.key}}" id="item{{index}}" style="transform: translate3d({{index===cur?tranX:item.tranX}}px, {{index===cur?tranY:item.tranY}}px, 0px);width: 100%" wx:for="{{list}}" wx:key="{{index}}">
+                    <view class="left">{{item.data.question}}</view>
+                    <view class="{{canDrag?'hvd':'d'}}"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="hu8">
+        <view bind:tap="PS" class="ax2">
+            <view class="d21"></view>
             <text class="c2o">添加常见问题({{currentReplyInfo.faqList.length||0}}/5)</text>
-        </v>
-        <v bind:tap="{{currentReplyInfo.faqList.length?'PR':''}}" class="hu9" style="{{currentReplyInfo.faqList.length?'':'opacity:0.5;'}}">
+        </view>
+        <view bind:tap="{{currentReplyInfo.faqList.length?'PR':''}}" class="hu9" style="{{currentReplyInfo.faqList.length?'':'opacity:0.5;'}}">
             <m select="{{syncChecked}}"></m>
             <text class="hu_">同步问题至{{replyScene===1?'首句欢迎语':'离线自动回复'}} </text>
-        </v>
-    </v>
-</v>
-<v class="hu3 si">
-    <v class="hu4">同时发送图片</v>
-    <v class="cpq">
-        <v class="cpr" wx:for="{{selectImgList}}" wx:key="*this">
-            <v bind:tap="handlePreview" class="e9" data-current="{{item}}">
-                <v catch:tap="handleDeleteImg" class="bq" data-index="{{index}}"></v>
+        </view>
+    </view>
+</view>
+<view class="hu3 si">
+    <view class="hu4">同时发送图片</view>
+    <view class="cpq">
+        <view class="cpr" wx:for="{{selectImgList}}" wx:key="*this">
+            <view bind:tap="handlePreview" class="e9" data-current="{{item}}">
+                <view catch:tap="handleDeleteImg" class="bq" data-index="{{index}}"></view>
                 <j externalClass="e_" src="{{item}}"></j>
-            </v>
-        </v>
-        <v bindtap="addImgData" class="aei" wx:if="{{selectImgList.length<3}}">
-            <v class="u3"></v>
-            <v>添加图片</v>
-        </v>
-    </v>
-</v>
-<v class="clz">
-    <v class="t">附带发送团购商品</v>
-    <v class="dl">1.所选团购将随自动回复文案一起发送给团员，可以促进团购买率。</v>
-    <v class="dl b5j">2.当所选团状态非正在跟团中时，系统将自动选择正在跟团中，且跟团人次最高的团进行发送。</v>
-    <v class="fi9" wx:if="{{activityInfo.activityNo}}">
-        <v class="ef">
-            <v class="hve" wx:if="{{isRecommendedActivity}}">系统推荐</v>
-            <v class="t" wx:if="{{activityInfo.activityTitle}}">{{activityInfo.activityTitle}}</v>
-            <v class="ep {{activityInfo.activityStatus===ActivityStatus.STOPPED?'hvh':''}}" wx:if="{{activityInfo.goodsMaxPrice}}">
-                <text>¥</text>{{activityInfo.fmtPrice}}</v>
-            <v class="fj" wx:if="{{activityInfo.imageList&&activityInfo.imageList.length>0}}">
-                <v class="e9" wx:for="{{activityInfo.imageList}}" wx:key="*this">
+            </view>
+        </view>
+        <view bindtap="addImgData" class="aei" wx:if="{{selectImgList.length<3}}">
+            <view class="u3"></view>
+            <view>添加图片</view>
+        </view>
+    </view>
+</view>
+<view class="clz">
+    <view class="t">附带发送团购商品</view>
+    <view class="dl">1.所选团购将随自动回复文案一起发送给团员，可以促进团购买率。</view>
+    <view class="dl b5j">2.当所选团状态非正在跟团中时，系统将自动选择正在跟团中，且跟团人次最高的团进行发送。</view>
+    <view class="fi9" wx:if="{{activityInfo.activityNo}}">
+        <view class="ef">
+            <view class="hve" wx:if="{{isRecommendedActivity}}">系统推荐</view>
+            <view class="t" wx:if="{{activityInfo.activityTitle}}">{{activityInfo.activityTitle}}</view>
+            <view class="ep {{activityInfo.activityStatus===ActivityStatus.STOPPED?'hvh':''}}" wx:if="{{activityInfo.goodsMaxPrice}}">
+                <text>¥</text>{{activityInfo.fmtPrice}}</view>
+            <view class="fj" wx:if="{{activityInfo.imageList&&activityInfo.imageList.length>0}}">
+                <view class="e9" wx:for="{{activityInfo.imageList}}" wx:key="*this">
                     <a lazyLoad mode="aspectFill" src="{{item.picUrl}}" vClass="e_"></a>
                     <a src="{{playIcon}}" vClass="ea" wx:if="{{item.type===FEEDS_IMG_DISPLAY_TYPE.VIDEO_COVER_NO_ICON&&item.picUrl}}"></a>
-                </v>
-            </v>
-            <v class="ei">
+                </view>
+            </view>
+            <view class="ei">
                 <text class="hvf" wx:if="{{activityInfo.activityStatus===ActivityStatus.DOING}}">正在跟团中</text>
                 <text class="hvg" wx:elif="{{activityInfo.activityStatus===ActivityStatus.NOT_STARTED}}">未开始</text>
                 <text class="hvh" wx:elif="{{activityInfo.activityStatus===ActivityStatus.STOPPED||!activityInfo.isShow}}">已结束</text>
-            </v>
-        </v>
-        <v class="bnf">
-            <v bind:tap="handleDelete" class="a6o">删除</v>
-            <v bind:tap="handleChange" class="a6o">更换</v>
-        </v>
-    </v>
-    <v class="hu8" wx:else>
-        <v bind:tap="PO" class="ax2">
-            <v class="d21"></v>
+            </view>
+        </view>
+        <view class="bnf">
+            <view bind:tap="handleDelete" class="a6o">删除</view>
+            <view bind:tap="handleChange" class="a6o">更换</view>
+        </view>
+    </view>
+    <view class="hu8" wx:else>
+        <view bind:tap="PO" class="ax2">
+            <view class="d21"></view>
             <text class="c2o">选择商品</text>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

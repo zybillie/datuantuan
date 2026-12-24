@@ -1,15 +1,15 @@
 <c bind:close="ak" closeType="inner" showClose="{{pointShareData.role>1?false:true}}">
     <e useNew log="{{POINT_SHARE_LOG.SHARE_POINT_POP_GROUPER}}" observerClass="lg" wx:if="{{pointShareData.role===1}}">
-        <v class="lh">{{pointShareData.content}}</v>
-        <v bind:tap="aj" class="lm" style="background: #07C160;">复制文案去群内播报</v>
+        <view class="lh">{{pointShareData.content}}</view>
+        <view bind:tap="aj" class="lm" style="background: #07C160;">复制文案去群内播报</view>
     </e>
     <e useNew log="{{POINT_SHARE_LOG.SHARE_POINT_POP_SHARER}}" observerClass="lg" wx:else>
-        <v class="lh">{{pointShareData.content}}</v>
-        <v class="li">
+        <view class="lh">{{pointShareData.content}}</view>
+        <view class="li">
             <text class="lj">积分</text>
             <text class="lk">+ </text>
             <text class="ll lk">{{pointShareData.incrPoint}}</text>
-        </v>
-        <v bind:tap="aj" class="lm" style="background: #07C160;">知道了</v>
+        </view>
+        <view bind:tap="aj" class="lm" style="background: #07C160;">知道了</view>
     </e>
 </c>

@@ -1,29 +1,29 @@
 <r style="display: contents">
     <el hideHeader usePlace useTitleLogo v2 showHeader="{{false}}"></el>
-    <v class="byr">
-        <v bind:tap="goBackToIndexSearch" class="ar4">
-            <v class="epk"></v>
+    <view class="byr">
+        <view bind:tap="goBackToIndexSearch" class="ar4">
+            <view class="epk"></view>
             <block wx:if="{{searchValue}}">
-                <v class="lk">{{searchValue}}</v>
-                <v data-clear catch:tap="goBackToIndexSearch" class="ar_"></v>
+                <view class="lk">{{searchValue}}</view>
+                <view data-clear catch:tap="goBackToIndexSearch" class="ar_"></view>
             </block>
             <text class="v4" wx:else>搜索商品名</text>
-        </v>
-    </v>
-    <v class="g0g">
+        </view>
+    </view>
+    <view class="g0g">
         <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="{{listData.length>0&&!loadMoreError?'没有更多了':''}}" rootMargin="{{300}}" styles="position:relative;">
-            <v class="abd" id="__goods-list">
-                <v class="g4a" wx:for="{{waterFallLayout.columns}}" wx:for-item="colName">
+            <view class="abd" id="__goods-list">
+                <view class="g4a" wx:for="{{waterFallLayout.columns}}" wx:for-item="colName">
                     <h0 colName="{{colName}}" item="{{item}}" wx:if="{{item._waterFallColumn===colName}}" wx:for="{{listData}}"></h0>
-                </v>
-            </v>
+                </view>
+            </view>
         </s>
-        <v class="tt" wx:if="{{listData.length===0&&!hasMore}}">
-            <v class="acr">
+        <view class="tt" wx:if="{{listData.length===0&&!hasMore}}">
+            <view class="acr">
                 <a src="wx/9245" vClass="bl4"></a>
-                <v class="acs">暂无商品</v>
-            </v>
-        </v>
+                <view class="acs">暂无商品</view>
+            </view>
+        </view>
         <t deltaHeight="{{200}}"></t>
-    </v>
+    </view>
 </r>

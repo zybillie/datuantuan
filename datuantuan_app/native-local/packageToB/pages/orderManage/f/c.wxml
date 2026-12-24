@@ -1,83 +1,83 @@
 <p overHeader slow bind:close="close" show="{{show}}" title="{{panelTitle}}">
-    <v class="hzb" slot="body">
+    <view class="hzb" slot="body">
         <scroll-view scrollY class="h5j" wx:if="{{showExportPanel&&!showDatePanel}}">
-            <v class="gr"> 批量导出订单，前往快团团电脑端操作 <v bind:tap="Xr" class="bh3">复制网址</v>
-            </v>
-            <v class="fqf" wx:if="{{conditionList.length>0}}">
-                <v class="lj">筛选条件</v>
-                <v class="h5k">
-                    <v class="dkj" wx:for="{{conditionList}}" wx:key="id">
-                        <v class="d4">{{item.text}}</v>
-                        <v bind:tap="jh" class="h5l" data-id="{{item.id}}"></v>
-                    </v>
-                </v>
-            </v>
-            <v bindtap="Xc" class="h5m">
-                <v class="lj">筛选范围</v>
-                <v class="ad3 {{!dateDisplayLabel&&'h5n'}}">{{dateDisplayLabel||'近3个月'}}</v>
-            </v>
-            <v class="bf4"></v>
-            <v class="h5p" wx:if="{{isCommunity}}">
-                <v class="h5q">选择导出方式</v>
-                <v class="h5r">
-                    <v catch:tap="Xt" class="fl1" data-type="{{COMMUNITY_EXPORT_TYPES.ONLINE}}">
+            <view class="gr"> 批量导出订单，前往快团团电脑端操作 <view bind:tap="Xr" class="bh3">复制网址</view>
+            </view>
+            <view class="fqf" wx:if="{{conditionList.length>0}}">
+                <view class="lj">筛选条件</view>
+                <view class="h5k">
+                    <view class="dkj" wx:for="{{conditionList}}" wx:key="id">
+                        <view class="d4">{{item.text}}</view>
+                        <view bind:tap="jh" class="h5l" data-id="{{item.id}}"></view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="Xc" class="h5m">
+                <view class="lj">筛选范围</view>
+                <view class="ad3 {{!dateDisplayLabel&&'h5n'}}">{{dateDisplayLabel||'近3个月'}}</view>
+            </view>
+            <view class="bf4"></view>
+            <view class="h5p" wx:if="{{isCommunity}}">
+                <view class="h5q">选择导出方式</view>
+                <view class="h5r">
+                    <view catch:tap="Xt" class="fl1" data-type="{{COMMUNITY_EXPORT_TYPES.ONLINE}}">
                         <m select="{{communityExportType===COMMUNITY_EXPORT_TYPES.ONLINE}}"></m>
-                        <v class="hoo">在线查看</v>
-                    </v>
-                    <v catch:tap="Xt" class="fl1" data-type="{{COMMUNITY_EXPORT_TYPES.DOWNLOAD}}">
+                        <view class="hoo">在线查看</view>
+                    </view>
+                    <view catch:tap="Xt" class="fl1" data-type="{{COMMUNITY_EXPORT_TYPES.DOWNLOAD}}">
                         <m select="{{communityExportType===COMMUNITY_EXPORT_TYPES.DOWNLOAD}}"></m>
-                        <v class="hoo">下载链接</v>
-                    </v>
-                    <v catch:tap="Xt" class="fl1" data-type="{{COMMUNITY_EXPORT_TYPES.EMAIL}}">
+                        <view class="hoo">下载链接</view>
+                    </view>
+                    <view catch:tap="Xt" class="fl1" data-type="{{COMMUNITY_EXPORT_TYPES.EMAIL}}">
                         <m select="{{communityExportType===COMMUNITY_EXPORT_TYPES.EMAIL}}"></m>
-                        <v class="hoo">导出到邮箱</v>
-                    </v>
-                </v>
-                <v class="fe">
-                    <v catch:tap="Xu" class="h5s">确定</v>
-                </v>
-            </v>
-            <v class="a6n" wx:else>
-                <v bindtap="Xf" class="h5o" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{orderInfoOptions}}" wx:key="type">
-                    <v class="left">
-                        <v class="lj">{{item.title}}</v>
-                    </v>
-                    <v class="ev"></v>
-                </v>
-            </v>
+                        <view class="hoo">导出到邮箱</view>
+                    </view>
+                </view>
+                <view class="fe">
+                    <view catch:tap="Xu" class="h5s">确定</view>
+                </view>
+            </view>
+            <view class="a6n" wx:else>
+                <view bindtap="Xf" class="h5o" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{orderInfoOptions}}" wx:key="type">
+                    <view class="left">
+                        <view class="lj">{{item.title}}</view>
+                    </view>
+                    <view class="ev"></view>
+                </view>
+            </view>
         </scroll-view>
-        <v class="bs6" wx:if="{{!showExportPanel&&showDatePanel}}">
-            <v class="wv">
-                <v class="ww">
-                    <v bindtap="selectDefaultTime" class="wx {{!isSelectOrderSn&&item.selected&&!isCustomTime?'lz':''}}" data-index="{{index}}" data-selected="{{item.selected}}" wx:for="{{defaultDateOptions}}" wx:key="type">{{item.title}}</v>
-                </v>
-                <v class="wy">
-                    <v class="t">自定义时间:</v>
-                    <v class="wz">
-                        <v class="w0 {{!isSelectOrderSn&&startDate&&isCustomTime?'lz':''}}">
+        <view class="bs6" wx:if="{{!showExportPanel&&showDatePanel}}">
+            <view class="wv">
+                <view class="ww">
+                    <view bindtap="selectDefaultTime" class="wx {{!isSelectOrderSn&&item.selected&&!isCustomTime?'lz':''}}" data-index="{{index}}" data-selected="{{item.selected}}" wx:for="{{defaultDateOptions}}" wx:key="type">{{item.title}}</view>
+                </view>
+                <view class="wy">
+                    <view class="t">自定义时间:</view>
+                    <view class="wz">
+                        <view class="w0 {{!isSelectOrderSn&&startDate&&isCustomTime?'lz':''}}">
                             <g3 bind:change="changeStartDate" customTextColor="{{isCustomTime?'#fff':'#9c9c9c'}}" showText="{{isCustomTime?'':'开始时间'}}" value="{{startDate}}"></g3>
-                        </v>
-                        <v class="w5"></v>
-                        <v class="w1 {{!isSelectOrderSn&&endDate&&isCustomTime?'lz':''}}">
+                        </view>
+                        <view class="w5"></view>
+                        <view class="w1 {{!isSelectOrderSn&&endDate&&isCustomTime?'lz':''}}">
                             <g3 bind:change="changeEndDate" customTextColor="{{isCustomTime?'#fff':'#9c9c9c'}}" showText="{{isCustomTime?'':'结束时间'}}" value="{{endDate}}"></g3>
-                        </v>
-                    </v>
-                    <v class="t">自定义跟团号:</v>
-                    <v class="wz">
-                        <v class="w0 w2 {{startOrderSn&&isSelectOrderSn?'lz':''}}">
+                        </view>
+                    </view>
+                    <view class="t">自定义跟团号:</view>
+                    <view class="wz">
+                        <view class="w0 w2 {{startOrderSn&&isSelectOrderSn?'lz':''}}">
                             <input bindblur="Xo" bindfocus="Xj" bindinput="Xn" bindtap="Xi" class="w4" cursorSpacing="10" placeholder="开始跟团号" placeholderClass="w3" type="number" value="{{startOrderSn}}"></input>
-                        </v>
-                        <v class="w5"></v>
-                        <v class="w1 w2 {{endOrderSn&&isSelectOrderSn?'lz':''}}">
+                        </view>
+                        <view class="w5"></view>
+                        <view class="w1 w2 {{endOrderSn&&isSelectOrderSn?'lz':''}}">
                             <input bindblur="Xq" bindfocus="Xj" bindinput="Xp" bindtap="Xi" class="w4" cursorSpacing="10" placeholder="结束跟团号" placeholderClass="w3" type="number" value="{{endOrderSn}}"></input>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="w6">
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="w6">
                 <button bindtap="submitDate" class="lf">确定</button>
-            </v>
-        </v>
+            </view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

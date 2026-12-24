@@ -1,80 +1,80 @@
-<v class="aiy">
-    <v class="b4s">
+<view class="aiy">
+    <view class="b4s">
         <text class="baf">抽奖规则</text>
-    </v>
-    <v class="ctr">
-        <v bind:tap="setDataBooleanChange" class="item" data-path="showDrawTypePanel">
+    </view>
+    <view class="ctr">
+        <view bind:tap="setDataBooleanChange" class="item" data-path="showDrawTypePanel">
             <text class="lj">抽奖玩法</text>
-            <v class="dd" wx:if="{{LUCKY_DRAWING_METHODS_MAP[drawMethod]}}">
+            <view class="dd" wx:if="{{LUCKY_DRAWING_METHODS_MAP[drawMethod]}}">
                 <text class="lk">{{LUCKY_DRAWING_METHODS_MAP[drawMethod].label}}</text>
-            </v>
-            <v class="d"></v>
-        </v>
-        <v class="item">
+            </view>
+            <view class="d"></view>
+        </view>
+        <view class="item">
             <text class="lj">抽奖名称</text>
-            <v class="dd">
+            <view class="dd">
                 <input bind:blur="handleStandardBlur" bind:input="L" class="cx1" data-maxlength="17" data-maxlength-message="最多可以输入17个字符" data-path="lotteryName" placeholder="请输入抽奖名称" value="{{lotteryName}}"></input>
-            </v>
-        </v>
-        <v bind:tap="Ej" class="item" data-path="showParticipateTypePanel">
+            </view>
+        </view>
+        <view bind:tap="Ej" class="item" data-path="showParticipateTypePanel">
             <text class="lj">抽奖资格</text>
-            <v class="dd" wx:if="{{LUCKY_DRAWING_JOIN_TYPE_MAP[participateUserType]}}">
+            <view class="dd" wx:if="{{LUCKY_DRAWING_JOIN_TYPE_MAP[participateUserType]}}">
                 <text class="lk {{onlySpecifyType?'c87':''}}">
                     <block wx:if="{{participateUserType===LUCKY_DRAWING_JOIN_TYPE.partCustomer&&LUCKY_DRAWING_JOIN_TIME_TYPE_MAP[participateUserTimeType]}}">{{LUCKY_DRAWING_JOIN_TIME_TYPE_MAP[participateUserTimeType].value}}</block>{{LUCKY_DRAWING_JOIN_TYPE_MAP[participateUserType].label}}
                 </text>
-            </v>
-            <v class="c" wx:else>请选择抽奖资格</v>
-            <v class="d"></v>
-        </v>
-        <v bind:tap="setDataBooleanChange" class="item {{winRateType===WIN_RATE_TYPE.EQUAL?'hm8':''}}" data-path="showDrawPercentTypePanel">
+            </view>
+            <view class="c" wx:else>请选择抽奖资格</view>
+            <view class="d"></view>
+        </view>
+        <view bind:tap="setDataBooleanChange" class="item {{winRateType===WIN_RATE_TYPE.EQUAL?'hm8':''}}" data-path="showDrawPercentTypePanel">
             <text class="lj">中奖率</text>
-            <v class="dd">
+            <view class="dd">
                 <text class="lk">{{LUCKY_DRAWING_WIN_RATE_TYPE_MAP[winRateType].label}}</text>
-            </v>
-            <v class="d"></v>
-        </v>
-        <v class="hm9" wx:if="{{winRateType===WIN_RATE_TYPE.EQUAL}}">
-            <v class="buj dzf o5">
-                <v class="hm5 hm7">设置总中奖率</v>
-                <v class="buj dzf o5 dly hm6">
-                    <input bind:blur="D9" bind:input="L" class="dq6" data-path="totalWinRateDecimal" placeholder="请输入" type="digit" value="{{totalWinRateDecimal}}"></input> % </v>
-            </v>
-            <v class="asj" wx:if="{{totalWinRateDecimal}}">每{{denominator}}人抽奖将有{{molecular}}人中奖，奖品随机</v>
-        </v>
-        <v class="item">
+            </view>
+            <view class="d"></view>
+        </view>
+        <view class="hm9" wx:if="{{winRateType===WIN_RATE_TYPE.EQUAL}}">
+            <view class="buj dzf o5">
+                <view class="hm5 hm7">设置总中奖率</view>
+                <view class="buj dzf o5 dly hm6">
+                    <input bind:blur="D9" bind:input="L" class="dq6" data-path="totalWinRateDecimal" placeholder="请输入" type="digit" value="{{totalWinRateDecimal}}"></input> % </view>
+            </view>
+            <view class="asj" wx:if="{{totalWinRateDecimal}}">每{{denominator}}人抽奖将有{{molecular}}人中奖，奖品随机</view>
+        </view>
+        <view class="item">
             <text class="lj">截止时间</text>
-            <v class="dd">
+            <view class="dd">
                 <g3 bind:change="handleStandardBlur" customTextColor="#58595b" data-path="expiredAtStr" showText="{{expiredAtStr?'':'请输入抽奖截止时间'}}" value="{{expiredAtStr}}"></g3>
-            </v>
-            <v class="d"></v>
-        </v>
-    </v>
-</v>
-<v class="aiy">
-    <v class="b4s g3v">
+            </view>
+            <view class="d"></view>
+        </view>
+    </view>
+</view>
+<view class="aiy">
+    <view class="b4s g3v">
         <text class="baf">中奖加权规则</text>
-    </v>
-    <v class="b7f">
-        <v class="ai2">
-            <v bindtap="Ea" class="left" data-type="1">
+    </view>
+    <view class="b7f">
+        <view class="ai2">
+            <view bindtap="Ea" class="left" data-type="1">
                 <m select="{{lotteryWeightedRuleCode===1}}"></m>
-            </v>
-            <v class="blz">
+            </view>
+            <view class="blz">
                 <picker bindchange="Eb" class="hm_" range="{{ruleDayOptions}}" rangeKey="label" value="{{daysConsumptionAmount.ruleDayIndex}}">
-                    <v class="bzn">{{ruleDayOptions[daysConsumptionAmount.ruleDayIndex].label}}<v class="d"></v>
-                    </v>
-                </picker>消费金额满<v class="hm-">
+                    <view class="bzn">{{ruleDayOptions[daysConsumptionAmount.ruleDayIndex].label}}<view class="d"></view>
+                    </view>
+                </picker>消费金额满<view class="hm-">
                     <input bind:blur="handleStandardBlur" bind:input="L" class="g5" cursorSpacing="50" data-path="daysConsumptionAmount.consumptionAmountYuan" placeholder="请输入" type="digit" value="{{daysConsumptionAmount.consumptionAmountYuan}}"></input>
-                </v>元的团员中奖率提升<text class="ll">5</text>倍 </v>
-        </v>
-    </v>
-</v>
-<v class="ha">
-    <v class="pg">
-        <v bind:tap="Ed" class="btn">下一步</v>
-    </v>
+                </view>元的团员中奖率提升<text class="ll">5</text>倍 </view>
+        </view>
+    </view>
+</view>
+<view class="ha">
+    <view class="pg">
+        <view bind:tap="Ed" class="btn">下一步</view>
+    </view>
     <t></t>
-</v>
+</view>
 <wp bind:close="setDataBooleanChange" bind:confirm="handleTypeSelect" data-options="participateTypeOptions" data-path="showParticipateTypePanel" data-range-type-path="participateUserTimeType" data-type-path="participateUserType" options="{{participateTypeOptions}}" show="{{showParticipateTypePanel}}" title="抽奖资格" type="{{participateUserType}}"></wp>
 <wp bind:close="setDataBooleanChange" bind:confirm="handleTypeSelect" data-path="showDrawTypePanel" data-type-path="drawMethod" options="{{drawTypeOptions}}" show="{{showDrawTypePanel}}" title="开奖方式" type="{{drawMethod}}"></wp>
 <wp bind:close="setDataBooleanChange" bind:confirm="handleTypeSelect" data-path="showDrawPercentTypePanel" data-type-path="winRateType" options="{{drawPercentOptions}}" show="{{showDrawPercentTypePanel}}" title="中奖率" type="{{winRateType}}"></wp>

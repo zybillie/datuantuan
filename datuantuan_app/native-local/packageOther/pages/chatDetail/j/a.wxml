@@ -1,46 +1,46 @@
 <p slow bind:close="close" show="{{showOrderListDialog}}" title="请选择您要核对的订单">
-    <v class="hv7" slot="body">
-        <v class="ach" wx:if="{{orderList.length>0}}">
+    <view class="hv7" slot="body">
+        <view class="ach" wx:if="{{orderList.length>0}}">
             <scroll-view scrollY bindscroll="handleScroll" scrollTop="{{listScrollTop}}" style="height: 816rpx">
                 <s bind:loadMore="loadMore" hasMore="{{hasMore}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{100}}">
-                    <v class="ads" data-index="{{index}}" wx:for="{{orderList}}" wx:key="index">
-                        <v class="ef">
+                    <view class="ads" data-index="{{index}}" wx:for="{{orderList}}" wx:key="index">
+                        <view class="ef">
                             <text class="ek">{{item.activityTitle}}</text>
-                        </v>
-                        <v class="vc {{item.showAllList?'fkn':''}}">
-                            <v class="fko {{idx===0||idx===1&&!item.showAllList?'ctp':''}}" wx:for="{{item.subOrderList}}" wx:for-index="idx" wx:for-item="order" wx:key="idx">
-                                <v class="adq">
+                        </view>
+                        <view class="vc {{item.showAllList?'fkn':''}}">
+                            <view class="fko {{idx===0||idx===1&&!item.showAllList?'ctp':''}}" wx:for="{{item.subOrderList}}" wx:for-index="idx" wx:for-item="order" wx:key="idx">
+                                <view class="adq">
                                     <j externalClass="fj" src="{{order.thumbUrl}}"></j>
-                                    <v class="adg">
-                                        <v class="d0">{{order.goodsName}}</v>
-                                        <v class="ahc" wx:if="{{order.spec}}">规格: {{order.spec}}</v>
-                                        <v class="a0g">
-                                            <v class="ep">
-                                                <text>¥</text>{{tools.stdFormatPrice(order.goodsPrice)}}</v>
-                                            <v class="g5">+{{order.goodsNumber}}件</v>
-                                        </v>
-                                    </v>
-                                </v>
-                                <v class="fkp" wx:if="{{idx===0}}">
-                                    <v bind:tap="gotoOrder" class="cly" data-item="{{item}}"> 查看订单 </v>
-                                    <v bind:tap="or" class="cly" data-item="{{item}}"> 复制订单 </v>
-                                    <v bind:tap="handleSelectOrder" class="cly" data-item="{{item}}"> 发送订单 </v>
-                                </v>
-                            </v>
-                        </v>
-                        <v catch:tap="handleExpend" class="bn-" data-index="{{index}}" wx:if="{{item.subOrderList.length>1&&!item.showAllList}}">展开</v>
-                        <v catch:tap="handleFlod" class="fkq" data-index="{{index}}" wx:if="{{item.showAllList}}">折叠</v>
-                    </v>
+                                    <view class="adg">
+                                        <view class="d0">{{order.goodsName}}</view>
+                                        <view class="ahc" wx:if="{{order.spec}}">规格: {{order.spec}}</view>
+                                        <view class="a0g">
+                                            <view class="ep">
+                                                <text>¥</text>{{tools.stdFormatPrice(order.goodsPrice)}}</view>
+                                            <view class="g5">+{{order.goodsNumber}}件</view>
+                                        </view>
+                                    </view>
+                                </view>
+                                <view class="fkp" wx:if="{{idx===0}}">
+                                    <view bind:tap="gotoOrder" class="cly" data-item="{{item}}"> 查看订单 </view>
+                                    <view bind:tap="or" class="cly" data-item="{{item}}"> 复制订单 </view>
+                                    <view bind:tap="handleSelectOrder" class="cly" data-item="{{item}}"> 发送订单 </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view catch:tap="handleExpend" class="bn-" data-index="{{index}}" wx:if="{{item.subOrderList.length>1&&!item.showAllList}}">展开</view>
+                        <view catch:tap="handleFlod" class="fkq" data-index="{{index}}" wx:if="{{item.showAllList}}">折叠</view>
+                    </view>
                 </s>
-                <v class="hv6"></v>
+                <view class="hv6"></view>
             </scroll-view>
-        </v>
-        <v class="bov" wx:else>
-            <v class="c8m">
-                <v class="bl4"></v>
-                <v class="hv5">暂无订单</v>
-            </v>
-        </v>
-    </v>
+        </view>
+        <view class="bov" wx:else>
+            <view class="c8m">
+                <view class="bl4"></view>
+                <view class="hv5">暂无订单</view>
+            </view>
+        </view>
+    </view>
 </p>
 <wh bind:close="ox" isB="{{isB}}" orderSn="{{selectedItem.parentOrderSn}}" wx:if="{{copyOrderPanelVisible}}"></wh>

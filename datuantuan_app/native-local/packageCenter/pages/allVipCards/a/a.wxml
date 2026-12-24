@@ -1,36 +1,36 @@
-<v class="aiy" style="background-image: url('{{imgUtil.getCDNImgURL( VIP_CARDS_BG[vipBaseInfo.vipLevel||0] )}}');">
-    <v class="b4s" wx:if="{{vipBaseInfo.isVip}}">
-        <v class="c_i">VIP{{vipBaseInfo.vipLevel}}</v>
-        <v class="c_j">购物享受{{vipBaseInfo.discount/10}}折</v>
-    </v>
-    <v class="b4s" wx:else>
-        <v class="c_j c_k">升级成为会员，购物最高享{{vipBaseInfo.maxDiscount/10}}折优惠</v>
-        <v class="abm">即将获得vip权益</v>
-    </v>
-    <v class="bki">
-        <v class="a34">
+<view class="aiy" style="background-image: url('{{imgUtil.getCDNImgURL( VIP_CARDS_BG[vipBaseInfo.vipLevel||0] )}}');">
+    <view class="b4s" wx:if="{{vipBaseInfo.isVip}}">
+        <view class="c_i">VIP{{vipBaseInfo.vipLevel}}</view>
+        <view class="c_j">购物享受{{vipBaseInfo.discount/10}}折</view>
+    </view>
+    <view class="b4s" wx:else>
+        <view class="c_j c_k">升级成为会员，购物最高享{{vipBaseInfo.maxDiscount/10}}折优惠</view>
+        <view class="abm">即将获得vip权益</view>
+    </view>
+    <view class="bki">
+        <view class="a34">
             <a src="{{ownerAvatar}}" vClass="c_n"></a>
-            <v class="aiz">{{ownerNickname}}</v>
-        </v>
-        <v class="full-level" wx:if="{{vipBaseInfo.isHighestLevel}}">
-            <v class="c_o">恭喜你！已成为团长满级会员</v>
-            <v class="c_p">待团长开启新权益后，可优先享受</v>
-        </v>
-        <v class="not-full-level" wx:else>
-            <v class="c_t">
-                <v class="c_v">V{{vipBaseInfo.vipLevel||0}}</v>
-                <v class="c_w">
-                    <v class="c_x" style="width:{{(vipBaseInfo.score||0)/vipBaseInfo.nextScoreThreshold*100}}%"></v>
-                    <v class="c_y"></v>
-                </v>
-                <v class="c_u">V{{(vipBaseInfo.vipLevel||0)+1}}</v>
-            </v>
-            <v class="c_z">
+            <view class="aiz">{{ownerNickname}}</view>
+        </view>
+        <view class="full-level" wx:if="{{vipBaseInfo.isHighestLevel}}">
+            <view class="c_o">恭喜你！已成为团长满级会员</view>
+            <view class="c_p">待团长开启新权益后，可优先享受</view>
+        </view>
+        <view class="not-full-level" wx:else>
+            <view class="c_t">
+                <view class="c_v">V{{vipBaseInfo.vipLevel||0}}</view>
+                <view class="c_w">
+                    <view class="c_x" style="width:{{(vipBaseInfo.score||0)/vipBaseInfo.nextScoreThreshold*100}}%"></view>
+                    <view class="c_y"></view>
+                </view>
+                <view class="c_u">V{{(vipBaseInfo.vipLevel||0)+1}}</view>
+            </view>
+            <view class="c_z">
                 <text>当前 <text class="a5d">{{vipBaseInfo.score||0}}</text> 成长值，</text>
                 <text>{{vipBaseInfo.isVip?'升级':'成为会员'}}还需</text>
                 <text>{{vipBaseInfo.nextScoreThreshold-(vipBaseInfo.score||0)}}成长值</text>
-            </v>
-        </v>
-        <v bindtap="na" class="hjh">去逛逛</v>
-    </v>
-</v>
+            </view>
+        </view>
+        <view bindtap="na" class="hjh">去逛逛</view>
+    </view>
+</view>

@@ -1,9 +1,9 @@
-<v bindtap="{{limitShare[selectShareIndex].shareType.isShow?'onSubsNoticeTap':''}}" class="dot d0q d0h {{limitShare[selectShareIndex].shareType.isShow?'':'ab'}}">
-    <v class="bfw d1l">
+<view bindtap="{{limitShare[selectShareIndex].shareType.isShow?'onSubsNoticeTap':''}}" class="dot d0q d0h {{limitShare[selectShareIndex].shareType.isShow?'':'ab'}}">
+    <view class="bfw d1l">
         <text>{{groupInformTitle}}</text>
-    </v>
-    <v class="dym">
+    </view>
+    <view class="dym">
         <text class="cyy">{{informTypeTextMap[informType]}}</text>
-        <v class="d"></v>
-    </v>
-</v>
+        <view class="d"></view>
+    </view>
+</view>

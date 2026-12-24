@@ -1,169 +1,169 @@
-<v class="f8f {{$isAcgTheme?'gc':''}}">
-    <v class="hj1"></v>
-    <v bind:tap="Cw" class="hj3" wx:if="{{captainData.captainIntroStatus===EditStatus.COMPLETE||isSelf||isAdmin}}">
-        <v class="hj4"> {{(isSelf||isAdmin)&&!captainData.publicCaptainTextPreview&&!captainData.showCaptainIntro?'填写企业介绍':'企业介绍'}}</v>
-        <v class="hj5"></v>
-    </v>
-    <v class="hj6">
-        <v class="hj7"></v>
-        <v class="hj8">
-            <v class="hj9">
+<view class="f8f {{$isAcgTheme?'gc':''}}">
+    <view class="hj1"></view>
+    <view bind:tap="Cw" class="hj3" wx:if="{{captainData.captainIntroStatus===EditStatus.COMPLETE||isSelf||isAdmin}}">
+        <view class="hj4"> {{(isSelf||isAdmin)&&!captainData.publicCaptainTextPreview&&!captainData.showCaptainIntro?'填写企业介绍':'企业介绍'}}</view>
+        <view class="hj5"></view>
+    </view>
+    <view class="hj6">
+        <view class="hj7"></view>
+        <view class="hj8">
+            <view class="hj9">
                 <a src="{{captainData.avatar}}" vClass="g3"></a>
-                <v class="hj_">
-                    <v class="hj-">
-                        <v class="amt"> {{captainData.nickName}} </v>
+                <view class="hj_">
+                    <view class="hj-">
+                        <view class="amt"> {{captainData.nickName}} </view>
                         <a src="wx/297a" vClass="adj"></a>
-                    </v>
-                    <v class="c06" wx:if="{{captainData.followerCount||captainData.orderCount}}">
-                        <v class="hkb"> 成员<text>{{captainData.followerCount}}</text>
+                    </view>
+                    <view class="c06" wx:if="{{captainData.followerCount||captainData.orderCount}}">
+                        <view class="hkb"> 成员<text>{{captainData.followerCount}}</text>
                             <text class="ka" wx:if="{{captainData.followerCount>=10&&!isSelf&&!isAdmin}}">+</text>
-                        </v>
+                        </view>
                         <block wx:if="{{captainData.orderCount}}">
-                            <v class="_w"></v>
-                            <v class="hka">跟团人次<text>{{captainData.orderCount}}</text>
+                            <view class="_w"></view>
+                            <view class="hka">跟团人次<text>{{captainData.orderCount}}</text>
                                 <text class="ka" wx:if="{{captainData.orderCount>=10&&!isSelf&&!isAdmin}}">+</text>
-                            </v>
+                            </view>
                         </block>
-                    </v>
-                    <v class="hkd">
-                        <v bind:tap="Cm" class="hkc" wx:if="{{isSelf||isAdmin}}"> 编辑主页 </v>
-                        <v class="g12" wx:else>
+                    </view>
+                    <view class="hkd">
+                        <view bind:tap="Cm" class="hkc" wx:if="{{isSelf||isAdmin}}"> 编辑主页 </view>
+                        <view class="g12" wx:else>
                             <bp needPendingAfterFollow autoFollow="{{autoFollow}}" bind:onSubscribeChange="handleSubscribeChange" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" loadCaptainInfoFinish="{{loadCaptainInfoFinish}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" refSubCodeNo="{{refSubCodeNo}}" useExternal="0" userNo="{{captainData.userNo}}">
-                                <v class="oc {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'co2':'ee'}}">
-                                    <v class="co1" wx:if="{{!( hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></v>
+                                <view class="oc {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'co2':'ee'}}">
+                                    <view class="co1" wx:if="{{!( hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></view>
                                     <text>{{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}}</text>
-                                </v>
+                                </view>
                             </bp>
                             <i8 shortSubscribeTip bind:onSubscribeChange="handleSubscribeChange" bind:updateSubscribeRedpacketInfo="updateSubscribeRedpacketInfo" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" position="left" storageKey="{{followToastCenterKey}}" subscribeChange="{{subscribeChange}}" userNo="{{captainData.userNo}}" wx:if="{{captainData.userNo}}"></i8>
-                        </v>
-                        <v class="hke">
-                            <v bind:tap="goToChat" class="a13"></v>
-                        </v>
-                        <v class="hke">
-                            <v bind:tap="createPoster" class="bdx"></v>
-                        </v>
-                        <v class="hke">
-                            <v class="hj2"></v>
+                        </view>
+                        <view class="hke">
+                            <view bind:tap="goToChat" class="a13"></view>
+                        </view>
+                        <view class="hke">
+                            <view bind:tap="createPoster" class="bdx"></view>
+                        </view>
+                        <view class="hke">
+                            <view class="hj2"></view>
                             <button class="hkf" data-share-position="topshare" openType="share"></button>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="c0o" wx:if="{{wordMouthInfo&&wordMouthInfo.markId||pointMallEntryInfo.visible&&!captainData.showHelpSellSection||showHelpSellBtn}}">
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="c0o" wx:if="{{wordMouthInfo&&wordMouthInfo.markId||pointMallEntryInfo.visible&&!captainData.showHelpSellSection||showHelpSellBtn}}">
             <jn isBrand bind:goToMyMemberCard="handleGoMyMemberCard" bind:goToPointMall="goToPointMall" bind:showRecommendDialog="showRecommendDialog" hidePositiveInfo="{{hidePositiveInfo}}" isB="{{isAdmin||isSelf}}" isHelpSell="{{isHelpSell&&!isAdmin}}" isSelf="{{isSelf}}" markExtInfo="{{captainData.markExtInfo}}" pointMallEntryInfo="{{pointMallEntryInfo}}" showHelpSellBtn="{{showHelpSellBtn}}" userNo="{{captainData.userNo}}" vipEntryInfo="{{vipEntryInfo}}"></jn>
-        </v>
-    </v>
-    <v class="h5" wx:if="{{isSelf||isAdmin}}">
-        <v class="hkg hkh">
-            <v class="hki">
-                <v bindtap="handleToHelpSell" class="e1o">
+        </view>
+    </view>
+    <view class="h5" wx:if="{{isSelf||isAdmin}}">
+        <view class="hkg hkh">
+            <view class="hki">
+                <view bindtap="handleToHelpSell" class="e1o">
                     <a src="wx/4c32.png" vClass="gp"></a>
-                    <v class="hkm">
-                        <v class="t">{{captainData.introTextPreview?'帮卖介绍':'填写帮卖介绍'}}</v>
-                        <v class="abi">让团员更信任你</v>
-                    </v>
-                </v>
-                <v class="_w"></v>
-                <v bindtap="lb" class="hkj">
+                    <view class="hkm">
+                        <view class="t">{{captainData.introTextPreview?'帮卖介绍':'填写帮卖介绍'}}</view>
+                        <view class="abi">让团员更信任你</view>
+                    </view>
+                </view>
+                <view class="_w"></view>
+                <view bindtap="lb" class="hkj">
                     <a src="wx/9ca6.png" vClass="gp"></a>
-                    <v class="hkm">
-                        <v class="t">团员晒单</v>
-                        <v class="abi">看看大家的评价</v>
-                    </v>
-                </v>
-            </v>
-            <v bind:tap="C5" class="hko" wx:if="{{showXcMaterialEntry}}">
-                <v class="t">{{isSelf||isAdmin?'我的相册素材号':'TA的相册素材号'}}</v>
-                <v class="ev"></v>
-            </v>
-        </v>
-    </v>
-    <v class="h5" wx:elif="{{isHelpSell}}">
-        <v class="hkg">
-            <v class="hki">
-                <v bindtap="C6" class="e1o">
+                    <view class="hkm">
+                        <view class="t">团员晒单</view>
+                        <view class="abi">看看大家的评价</view>
+                    </view>
+                </view>
+            </view>
+            <view bind:tap="C5" class="hko" wx:if="{{showXcMaterialEntry}}">
+                <view class="t">{{isSelf||isAdmin?'我的相册素材号':'TA的相册素材号'}}</view>
+                <view class="ev"></view>
+            </view>
+        </view>
+    </view>
+    <view class="h5" wx:elif="{{isHelpSell}}">
+        <view class="hkg">
+            <view class="hki">
+                <view bindtap="C6" class="e1o">
                     <a src="wx/f94a.png" vClass="gp"></a>
-                    <v class="hkm">
-                        <v class="t">供货团长详请</v>
-                        <v class="abi">官方货源 高佣金</v>
-                    </v>
-                </v>
-                <v class="_w"></v>
-                <v bindtap="lb" class="hkj">
+                    <view class="hkm">
+                        <view class="t">供货团长详请</view>
+                        <view class="abi">官方货源 高佣金</view>
+                    </view>
+                </view>
+                <view class="_w"></view>
+                <view bindtap="lb" class="hkj">
                     <a src="wx/9ca6.png" vClass="gp"></a>
-                    <v class="hkm">
-                        <v class="t">团员晒单</v>
-                        <v class="abi">看看大家的评价</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="h5" wx:elif="{{captainData.showHelpSellSection}}">
-        <v class="hkg {{showXcMaterialEntry?'hkh':''}} ">
-            <v class="hki">
-                <v bindtap="handleToHelpSell" catch:tap="handleToHelpSell" class="e1o" wx:if="{{captainData.showSupplyIntro}}">
+                    <view class="hkm">
+                        <view class="t">团员晒单</view>
+                        <view class="abi">看看大家的评价</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="h5" wx:elif="{{captainData.showHelpSellSection}}">
+        <view class="hkg {{showXcMaterialEntry?'hkh':''}} ">
+            <view class="hki">
+                <view bindtap="handleToHelpSell" catch:tap="handleToHelpSell" class="e1o" wx:if="{{captainData.showSupplyIntro}}">
                     <a src="wx/4c32.png" vClass="gp"></a>
-                    <v class="hkm">
-                        <v class="hkn">
-                            <v class="t">申请帮卖</v>
-                            <v class="a28" wx:if="{{helpSellApplyIsUnderReview}}"></v>
-                        </v>
-                        <v class="abi">官方货源 高佣金</v>
-                    </v>
-                </v>
-                <v class="_w" wx:if="{{captainData.showSupplyIntro}}"></v>
-                <v bindtap="lb" class="hkj">
+                    <view class="hkm">
+                        <view class="hkn">
+                            <view class="t">申请帮卖</view>
+                            <view class="a28" wx:if="{{helpSellApplyIsUnderReview}}"></view>
+                        </view>
+                        <view class="abi">官方货源 高佣金</view>
+                    </view>
+                </view>
+                <view class="_w" wx:if="{{captainData.showSupplyIntro}}"></view>
+                <view bindtap="lb" class="hkj">
                     <a src="wx/9ca6.png" vClass="gp"></a>
-                    <v class="hkm">
-                        <v class="t">团员晒单</v>
-                        <v class="abi">看看大家的评价</v>
-                    </v>
-                </v>
-            </v>
-            <v bind:tap="C5" class="hko" wx:if="{{showXcMaterialEntry}}">
-                <v class="t">{{isSelf||isAdmin?'我的相册素材号':'TA的相册素材号'}}</v>
-                <v class="ev"></v>
-            </v>
-        </v>
-    </v>
-    <v class="h5" wx:elif="{{captainData.showCaptainIntroSection||total}}">
-        <v class="hkg">
-            <v class="hki">
-                <v bindtap="handleToMall" class="e1o" wx:if="{{hasMallEntrance}}">
+                    <view class="hkm">
+                        <view class="t">团员晒单</view>
+                        <view class="abi">看看大家的评价</view>
+                    </view>
+                </view>
+            </view>
+            <view bind:tap="C5" class="hko" wx:if="{{showXcMaterialEntry}}">
+                <view class="t">{{isSelf||isAdmin?'我的相册素材号':'TA的相册素材号'}}</view>
+                <view class="ev"></view>
+            </view>
+        </view>
+    </view>
+    <view class="h5" wx:elif="{{captainData.showCaptainIntroSection||total}}">
+        <view class="hkg">
+            <view class="hki">
+                <view bindtap="handleToMall" class="e1o" wx:if="{{hasMallEntrance}}">
                     <a src="wx/58d6.png" vClass="gp"></a>
-                    <v class="hkm">
-                        <v class="t">TA的店铺</v>
-                        <v class="abi">查看更多好货</v>
-                    </v>
-                </v>
-                <v class="_w" wx:if="{{hasMallEntrance}}"></v>
-                <v bindtap="lb" class="hkj {{hasMallEntrance?'':'hkk'}}">
-                    <v class="hkl">
+                    <view class="hkm">
+                        <view class="t">TA的店铺</view>
+                        <view class="abi">查看更多好货</view>
+                    </view>
+                </view>
+                <view class="_w" wx:if="{{hasMallEntrance}}"></view>
+                <view bindtap="lb" class="hkj {{hasMallEntrance?'':'hkk'}}">
+                    <view class="hkl">
                         <a src="wx/9ca6.png" vClass="gp"></a>
-                        <v class="hkm">
-                            <v class="t">团员晒单</v>
-                            <v class="abi">看看大家的评价</v>
-                        </v>
-                    </v>
-                    <v class="fx" wx:if="{{!hasMallEntrance}}">
+                        <view class="hkm">
+                            <view class="t">团员晒单</view>
+                            <view class="abi">看看大家的评价</view>
+                        </view>
+                    </view>
+                    <view class="fx" wx:if="{{!hasMallEntrance}}">
                         <a src="{{item.url}}" vClass="a0n" wx:if="{{index<3}}" wx:for="{{commentsList[0].commentsInfo.elementsInfo}}" wx:key="*this"></a>
-                        <v class="ev"></v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="be0" wx:if="{{captainData.userNo&&isSelf}}">
+                        <view class="ev"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="be0" wx:if="{{captainData.userNo&&isSelf}}">
         <cs isBrandHeader refresh guideContainerStyle="margin-top: 20rpx" publicNumber="{{ACTION_PROP.CAPTAIN}}" userNo="{{captainData.userNo}}"></cs>
-    </v>
-</v>
+    </view>
+</view>
 <i customWXTitleSlot overDialog wxModal id="xc_apply_help_sell">
-    <v class="xc-modal-title">申请成为帮卖团长</v>
-    <v class="xc-modal-title">即可查看团长素材号内容</v>
+    <view class="xc-modal-title">申请成为帮卖团长</view>
+    <view class="xc-modal-title">即可查看团长素材号内容</view>
 </i>
 <i customWXTitleSlot overDialog wxModal id="xc_unlock_help_sell">
-    <v class="xc-modal-title">帮卖团长完成1单</v>
-    <v class="xc-modal-title">可解锁团长相册素材</v>
+    <view class="xc-modal-title">帮卖团长完成1单</view>
+    <view class="xc-modal-title">可解锁团长相册素材</view>
 </i>

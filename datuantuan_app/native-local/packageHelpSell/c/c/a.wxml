@@ -1,29 +1,29 @@
-<v class="eks">
-    <v class="ekt" wx:if="{{!noHeader}}">
+<view class="eks">
+    <view class="ekt" wx:if="{{!noHeader}}">
         <j externalClass="h" src="{{feedsItem.avatar}}"></j>
-        <v class="g4"> {{feedsItem.nickName}} </v>
-        <v bind:tap="setDataBooleanChange" class="dx" data-path="isAnonymous">
+        <view class="g4"> {{feedsItem.nickName}} </view>
+        <view bind:tap="setDataBooleanChange" class="dx" data-path="isAnonymous">
             <m select="{{isAnonymous}}"></m>
-            <v class="lj">匿名评价</v>
-        </v>
-    </v>
-    <v class="dd">
-        <v bindtap="handleActivityClick" class="dzy">
+            <view class="lj">匿名评价</view>
+        </view>
+    </view>
+    <view class="dd">
+        <view bindtap="handleActivityClick" class="dzy">
             <j externalClass="left" src="{{feedsItem.activity.goodsPicList[0].picUrl}}"></j>
-            <v class="right">
-                <v class="ek"> {{feedsItem.activity.activityTitle}} </v>
-                <v class="em"> 跟团{{feedsItem.activity.participateCount}}人 <v class="_w"></v> 帮卖金额¥{{feedsItem.activity.actualIncome}} </v>
-                <v class="g5"> ¥{{feedsItem.activity.fmtPrice}} </v>
-            </v>
-        </v>
-        <v class="eku">
-            <v class="ekw">
-                <v class="ekv">服务评价</v>
+            <view class="right">
+                <view class="ek"> {{feedsItem.activity.activityTitle}} </view>
+                <view class="em"> 跟团{{feedsItem.activity.participateCount}}人 <view class="_w"></view> 帮卖金额¥{{feedsItem.activity.actualIncome}} </view>
+                <view class="g5"> ¥{{feedsItem.activity.fmtPrice}} </view>
+            </view>
+        </view>
+        <view class="eku">
+            <view class="ekw">
+                <view class="ekv">服务评价</view>
                 <ef bind:onValueChange="handleTapTotalStar" data-key="total" value="{{levelMap.total}}"></ef>
-            </v>
-        </v>
-        <v class="br1" wx:if="{{levelMap.total>0}}">
+            </view>
+        </view>
+        <view class="br1" wx:if="{{levelMap.total>0}}">
             <ns fromCard bind:onAddImage="handleAddImage" bind:onDeleteImage="handleDeleteImage" bind:onFocusContent="handleFocus" bind:onImageChange="handleImageChange" bind:onLevelChange="handleDetailLevelChange" bind:onTextChange="handleTextChange" imageList="{{imageList}}" inputText="{{inputText}}" levelMap="{{levelMap}}" trackingData="{{trackingData}}" useListStyle="{{false}}"></ns>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

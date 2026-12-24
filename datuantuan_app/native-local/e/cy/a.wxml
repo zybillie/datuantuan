@@ -1,50 +1,50 @@
 <template name="hidden">
-    <v class="ae2">不公开</v>
+    <view class="ae2">不公开</view>
 </template>
-<v class="gm">
-    <v class="item" wx:if="{{!showEllipsis||showAll||index===0}}" wx:for="{{itemList}}" wx:key="index">
-        <v class="an_"> {{index+1}}. </v>
-        <v class="uz" wx:if="{{item.type===SIGN_UP_INFO_TYPE.THUMB}}">
-            <v class="j2">{{item.name}}</v>
-            <v class="si">
-                <v bind:tap="handlePreviewImg" class="e9" data-preview-current="{{url}}" data-preview-urls="{{item.attachmentList}}" wx:if="{{!showEllipsis||showAll||index!==0||urlIndex<8}}" wx:for="{{item.attachmentList}}" wx:for-index="urlIndex" wx:for-item="url" wx:key="*this">
+<view class="gm">
+    <view class="item" wx:if="{{!showEllipsis||showAll||index===0}}" wx:for="{{itemList}}" wx:key="index">
+        <view class="an_"> {{index+1}}. </view>
+        <view class="uz" wx:if="{{item.type===SIGN_UP_INFO_TYPE.THUMB}}">
+            <view class="j2">{{item.name}}</view>
+            <view class="si">
+                <view bind:tap="handlePreviewImg" class="e9" data-preview-current="{{url}}" data-preview-urls="{{item.attachmentList}}" wx:if="{{!showEllipsis||showAll||index!==0||urlIndex<8}}" wx:for="{{item.attachmentList}}" wx:for-index="urlIndex" wx:for-item="url" wx:key="*this">
                     <j>
                         <g lazyLoad externalClass="e_" mode="aspectFill" resizeWidth="{{144}}" src="{{url}}"></g>
                     </j>
-                </v>
-            </v>
+                </view>
+            </view>
             <template is="hidden" data wx:if="{{item.isHidden}}"></template>
-        </v>
-        <v class="an-" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.AUDIO}}">
-            <v class="j2">{{item.name}}</v>
-            <v class="aoa">
-                <v bind:tap="playAudio" class="aob" data-src="{{item.audio.audioUrl}}">
-                    <v class="aoc {{isAudioPlaying&&'aod'}}"></v>
-                    <v class="aog">{{item.formatValue}}″</v>
-                </v>
+        </view>
+        <view class="an-" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.AUDIO}}">
+            <view class="j2">{{item.name}}</view>
+            <view class="aoa">
+                <view bind:tap="playAudio" class="aob" data-src="{{item.audio.audioUrl}}">
+                    <view class="aoc {{isAudioPlaying&&'aod'}}"></view>
+                    <view class="aog">{{item.formatValue}}″</view>
+                </view>
                 <template is="hidden" data wx:if="{{item.isHidden}}"></template>
-            </v>
-        </v>
-        <v class="aoh" data-location="{{item.formatValue}}" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.POSITION}}">
-            <v class="j2">{{item.name}}</v>
-            <v class="aoj">{{item.formatValue.name}}</v>
+            </view>
+        </view>
+        <view class="aoh" data-location="{{item.formatValue}}" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.POSITION}}">
+            <view class="j2">{{item.name}}</view>
+            <view class="aoj">{{item.formatValue.name}}</view>
             <template is="hidden" data wx:if="{{item.isHidden}}"></template>
-        </v>
-        <v class="aok" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.MUL_RADIO}}">
-            <v class="j2">{{item.name}}</v>
+        </view>
+        <view class="aok" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.MUL_RADIO}}">
+            <view class="j2">{{item.name}}</view>
             <n bind:onShowControl="afM" content="{{item.formatValueStr}}" showAll="{{showAll}}" showFolderControl="{{false}}" wx:if="{{showEllipsis&&index===0}}"></n>
-            <v class="aon {{showEllipsis&&(index!==0||showAll)?'':'ellipsis'}}" wx:else>
+            <view class="aon {{showEllipsis&&(index!==0||showAll)?'':'ellipsis'}}" wx:else>
                 <block wx:for="{{item.formatValue}}" wx:for-index="mulRadioIndex" wx:for-item="mulRadio" wx:key="*this"> {{mulRadioIndex===0?'':'，'}}{{mulRadio}} </block>
-            </v>
+            </view>
             <template is="hidden" data wx:if="{{item.isHidden}}"></template>
-        </v>
-        <v class="aok" wx:else>
-            <v class="j2">{{item.name}}</v>
+        </view>
+        <view class="aok" wx:else>
+            <view class="j2">{{item.name}}</view>
             <n bind:onShowControl="afM" content="{{item.value}}" showAll="{{showAll}}" showFolderControl="{{false}}" wx:if="{{showEllipsis&&index===0}}"></n>
-            <v class="aom {{showEllipsis&&showAll?'':'ellipsis'}}" wx:else>{{item.value}}</v>
+            <view class="aom {{showEllipsis&&showAll?'':'ellipsis'}}" wx:else>{{item.value}}</view>
             <template is="hidden" data wx:if="{{item.isHidden}}"></template>
-        </v>
-    </v>
-    <v catchtap="setDataBooleanChange" class="d8 aoo" data-path="showAll" wx:if="{{showEllipsis&&(itemList.length>1||itemList[0].type===SIGN_UP_INFO_TYPE.THUMB&&itemList[0].attachmentList.length>=8)||enableShowAll}}">{{showAll?'收起':'展开'}} <v class="d {{showAll?'zt':''}}"></v>
-    </v>
-</v>
+        </view>
+    </view>
+    <view catchtap="setDataBooleanChange" class="d8 aoo" data-path="showAll" wx:if="{{showEllipsis&&(itemList.length>1||itemList[0].type===SIGN_UP_INFO_TYPE.THUMB&&itemList[0].attachmentList.length>=8)||enableShowAll}}">{{showAll?'收起':'展开'}} <view class="d {{showAll?'zt':''}}"></view>
+    </view>
+</view>

@@ -1,15 +1,15 @@
-<v class="ai6">
-    <v bindtap="afK" class="ai7">
-        <v class="ai8">
+<view class="ai6">
+    <view bindtap="afK" class="ai7">
+        <view class="ai8">
             <a src="{{organizer.avatar}}"></a>
-        </v>
-        <v class="ai_">
-            <v class="ai-">{{organizer.nickName}}</v>
-            <v class="aja" wx:if="{{audienceCountTip}}">{{audienceCountTip}}</v>
-        </v>
-        <v catch:tap="subscribeLive" class="ai9" wx:if="{{!( isSubscribed&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}">
-            <v class="h9"></v>
+        </view>
+        <view class="ai_">
+            <view class="ai-">{{organizer.nickName}}</view>
+            <view class="aja" wx:if="{{audienceCountTip}}">{{audienceCountTip}}</view>
+        </view>
+        <view catch:tap="subscribeLive" class="ai9" wx:if="{{!( isSubscribed&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}">
+            <view class="h9"></view>
             <a src="{{imgUtil.getCDNImgURL('wx/9806')}}" vClass="dn"></a>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

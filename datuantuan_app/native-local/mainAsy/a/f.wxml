@@ -1,4 +1,4 @@
-<v class="gm wrap-class">
-    <v bind:tap="afX" class="a4a star-class {{index+1<=value?'lz':''}}" data-value="{{index+1}}" wx:for="{{MAX_STAR_NUMBER}}" wx:key="*this"></v>
-    <v class="a4b text-class" wx:if="{{COMMENTS_LEVEL_MAP[value]}}"> {{COMMENTS_LEVEL_MAP[value]}} </v>
-</v>
+<view class="gm wrap-class">
+    <view bind:tap="afX" class="a4a star-class {{index+1<=value?'lz':''}}" data-value="{{index+1}}" wx:for="{{MAX_STAR_NUMBER}}" wx:key="*this"></view>
+    <view class="a4b text-class" wx:if="{{COMMENTS_LEVEL_MAP[value]}}"> {{COMMENTS_LEVEL_MAP[value]}} </view>
+</view>

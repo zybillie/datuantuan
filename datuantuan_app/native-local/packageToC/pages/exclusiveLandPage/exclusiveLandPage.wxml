@@ -1,61 +1,61 @@
 <r style="display: contents">
     <el back customBackHandle hideHome usePlace bindback="Y7" title="专属红包"></el>
-    <v class="g0z">
-        <v class="fo">
+    <view class="g0z">
+        <view class="fo">
             <a bindtap="Y_" src="wx/4f43" vClass="g00"></a>
-            <v class="m3">
+            <view class="m3">
                 <j externalClass="h" src="{{avatar}}"></j>
                 <text class="bxk">{{nickName}} </text>
-            </v>
-        </v>
-        <v class="g01 {{index===0?'a6a':''}}" wx:for="{{couponInfoList}}" wx:key="index">
-            <v class="left">
-                <v class="g5">
-                    <text>¥</text>{{redPacketInfo.couponAmount}}</v>
-                <v class="lj" wx:if="{{redPacketInfo.eventType===EXCLUSIVE_COUPON_TYPE.reduce}}">满{{redPacketInfo.couponThreshold}}元可用</v>
-                <v class="lj" wx:else>无门槛券</v>
-            </v>
-            <v class="right">
-                <v>
-                    <v class="j2">团员专属红包</v>
-                    <v class="gn" wx:if="{{item.endTime}}">{{item.endTimeDesc}}前可使用</v>
-                    <v class="gn">仅限“<text>{{nickName}}</text>”团购使用</v>
-                </v>
-                <v class="m">
+            </view>
+        </view>
+        <view class="g01 {{index===0?'a6a':''}}" wx:for="{{couponInfoList}}" wx:key="index">
+            <view class="left">
+                <view class="g5">
+                    <text>¥</text>{{redPacketInfo.couponAmount}}</view>
+                <view class="lj" wx:if="{{redPacketInfo.eventType===EXCLUSIVE_COUPON_TYPE.reduce}}">满{{redPacketInfo.couponThreshold}}元可用</view>
+                <view class="lj" wx:else>无门槛券</view>
+            </view>
+            <view class="right">
+                <view>
+                    <view class="j2">团员专属红包</view>
+                    <view class="gn" wx:if="{{item.endTime}}">{{item.endTimeDesc}}前可使用</view>
+                    <view class="gn">仅限“<text>{{nickName}}</text>”团购使用</view>
+                </view>
+                <view class="m">
                     <a src="wx/20c5" vClass="g03" wx:if="{{item.couponStatus===COUPON_STATUS.used}}"></a>
                     <a src="wx/fdbc" vClass="g03" wx:if="{{item.couponStatus===COUPON_STATUS.expired}}"></a>
-                    <v bindtap="Y9" class="g04" wx:if="{{item.couponStatus===COUPON_STATUS.noUse}}">去使用</v>
-                </v>
-            </v>
-        </v>
+                    <view bindtap="Y9" class="g04" wx:if="{{item.couponStatus===COUPON_STATUS.noUse}}">去使用</view>
+                </view>
+            </view>
+        </view>
         <block wx:if="{{activityInfo}}">
             <a src="wx/894c" vClass="jz"></a>
-            <v bindtap="n8" class="ef">
+            <view bindtap="n8" class="ef">
                 <co item="{{activityInfo}}"></co>
-            </v>
+            </view>
         </block>
         <block wx:if="{{!activityInfo&&userNo}}">
             <f6 customHotFeedsHeader bind:loaded="handleHotSellLoaded" externalClass="g05" ownerUserNo="{{userNo}}">
-                <v class="g06" slot="header">
-                    <v class="ia"></v>
-                    <v class="t">团长的爆款好货</v>
-                </v>
+                <view class="g06" slot="header">
+                    <view class="ia"></view>
+                    <view class="t">团长的爆款好货</view>
+                </view>
             </f6>
-            <v class="tt" wx:if="{{hotSellLoaded&&!hasHotSellActs}}">
+            <view class="tt" wx:if="{{hotSellLoaded&&!hasHotSellActs}}">
                 <bw hintText="暂无团购"></bw>
-            </v>
+            </view>
         </block>
-    </v>
+    </view>
     <c showClose bind:close="handleClose" closeType="inner" wx:if="{{showRuleModal}}">
-        <v class="g0y">
+        <view class="g0y">
             <text class="t">专属红包使用规则</text>
-            <v class="dd">
-                <v>1：红包仅限快团团小程序内<text>{{nickName}}</text>
-                    <text>{{!activityInfo?'的团购中使用':'的指定团购中使用'}}</text>；</v>
-                <v>2：每个专属红包都有有效期，请在有效期内及时使用， 过期作废；</v>
-                <v>3：您可以点击团购左下角“订单”-“跟团优惠”查看优惠券。</v>
-            </v>
-        </v>
+            <view class="dd">
+                <view>1：红包仅限快团团小程序内<text>{{nickName}}</text>
+                    <text>{{!activityInfo?'的团购中使用':'的指定团购中使用'}}</text>；</view>
+                <view>2：每个专属红包都有有效期，请在有效期内及时使用， 过期作废；</view>
+                <view>3：您可以点击团购左下角“订单”-“跟团优惠”查看优惠券。</view>
+            </view>
+        </view>
     </c>
     <t></t>
 </r>

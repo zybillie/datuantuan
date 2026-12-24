@@ -1,88 +1,88 @@
 <r style="display: contents">
     <el usePlace title="待审核帮卖"></el>
-    <v class="esx {{groupList.length?'':'esy'}}">
-        <v class="bun">
-            <v class="byr">
+    <view class="esx {{groupList.length?'':'esy'}}">
+        <view class="bun">
+            <view class="byr">
                 <eg noBtn bind:onSearch="handleSearch" exClsSearchAreaClass="epl" exClsSearchClass="bys" placeholder="搜索帮卖团长昵称" placeholderStyle="color: #9C9C9C"></eg>
-            </v>
-            <v bindtap="handleSetReview" class="bzx">
+            </view>
+            <view bindtap="handleSetReview" class="bzx">
                 <a src="wx/cbff.png" vClass="b0t" webp="{{false}}"></a>
-                <v class="ebv">审核设置<v class="gt" wx:if="{{freqShowStore.showReviewTextToast}}">支持设置申请帮卖时展示我的帮卖门槛啦~快来试试</v>
-                </v>
-            </v>
-        </v>
-        <v class="tab-wrap">
-            <v bindtap="changeTabType" class="tab-item" data-index="{{index}}" wx:for="{{TAB_LIST}}" wx:key="index">
-                <v class="a0o {{tabIndex===index?'ad4':''}}">{{item.name}}</v>
-                <v class="ad6">
-                    <v class="ad7 ad8 {{tabType===item.up?'ad9':''}}"></v>
-                    <v class="ad7 ad_ {{tabType===item.down?'ad-':''}}"></v>
-                </v>
-            </v>
-        </v>
+                <view class="ebv">审核设置<view class="gt" wx:if="{{freqShowStore.showReviewTextToast}}">支持设置申请帮卖时展示我的帮卖门槛啦~快来试试</view>
+                </view>
+            </view>
+        </view>
+        <view class="tab-wrap">
+            <view bindtap="changeTabType" class="tab-item" data-index="{{index}}" wx:for="{{TAB_LIST}}" wx:key="index">
+                <view class="a0o {{tabIndex===index?'ad4':''}}">{{item.name}}</view>
+                <view class="ad6">
+                    <view class="ad7 ad8 {{tabType===item.up?'ad9':''}}"></view>
+                    <view class="ad7 ad_ {{tabType===item.down?'ad-':''}}"></view>
+                </view>
+            </view>
+        </view>
         <s bind:loadMore="queryRecHelpSell" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="没有更多了～" rootMargin="{{200}}" wx:if="{{groupList.length}}">
             <of bind:handleItem="handleItem" bind:handlePass="handlePass" bind:handleReject="handleReject" isSelected="{{selectMap[item]}}" item="{{groupMap[item]}}" showOperate="{{batchStep}}" showSelect="{{!batchStep}}" wx:for="{{groupList}}" wx:key="index"></of>
         </s>
-        <v class="aya" wx:if="{{groupList.length}}">
-            <v class="gv" wx:if="{{!batchStep}}">
-                <v bindtap="handleSelectAll" class="db4">
-                    <v class="vr {{allSelected?'es2':''}}"></v>
-                    <v class="dsz">全选</v>
-                </v>
-                <v class="es0" wx:if="{{selectList.length<BATCH_SIZE}}">已选<text>{{selectList.length}}</text>项</v>
-                <v class="es0" wx:else>已选<text>{{selectList.length}}</text>项，达到单次批量审核数量上限</v>
-            </v>
-            <v class="jr">
-                <v bindtap="handleBatchOp" class="btn" wx:if="{{batchStep}}">批量通过/驳回</v>
+        <view class="aya" wx:if="{{groupList.length}}">
+            <view class="gv" wx:if="{{!batchStep}}">
+                <view bindtap="handleSelectAll" class="db4">
+                    <view class="vr {{allSelected?'es2':''}}"></view>
+                    <view class="dsz">全选</view>
+                </view>
+                <view class="es0" wx:if="{{selectList.length<BATCH_SIZE}}">已选<text>{{selectList.length}}</text>项</view>
+                <view class="es0" wx:else>已选<text>{{selectList.length}}</text>项，达到单次批量审核数量上限</view>
+            </view>
+            <view class="jr">
+                <view bindtap="handleBatchOp" class="btn" wx:if="{{batchStep}}">批量通过/驳回</view>
                 <block wx:else>
-                    <v bindtap="handleQuitBatch" class="es1">退出操作</v>
-                    <v bindtap="handleBatchModal" class="btn a39" data-type="{{REVIEW_STATUS.REJECT}}">批量驳回</v>
-                    <v bindtap="handleBatchModal" class="btn esz" data-type="{{REVIEW_STATUS.PASS}}">批量通过</v>
+                    <view bindtap="handleQuitBatch" class="es1">退出操作</view>
+                    <view bindtap="handleBatchModal" class="btn a39" data-type="{{REVIEW_STATUS.REJECT}}">批量驳回</view>
+                    <view bindtap="handleBatchModal" class="btn esz" data-type="{{REVIEW_STATUS.PASS}}">批量通过</view>
                 </block>
-            </v>
+            </view>
             <t></t>
-        </v>
+        </view>
         <t></t>
-    </v>
-    <v class="tt" wx:if="{{!groupList.length&&!hasMore}}">
+    </view>
+    <view class="tt" wx:if="{{!groupList.length&&!hasMore}}">
         <bw hintText="{{searchValue?'暂无数据':'当前没有待审核团长'}}"></bw>
-    </v>
+    </view>
     <p slow bind:close="handleCloseDialog" show="{{showBatchDialog}}">
-        <v class="es3" slot="body">
-            <v class="es4">
-                <v bindtap="clearSelectData" class="es5">清空选择</v>
-                <v class="bk-">已选{{selectList.length}}项</v>
-                <v bindtap="handleCloseDialog" class="bq"></v>
-            </v>
+        <view class="es3" slot="body">
+            <view class="es4">
+                <view bindtap="clearSelectData" class="es5">清空选择</view>
+                <view class="bk-">已选{{selectList.length}}项</view>
+                <view bindtap="handleCloseDialog" class="bq"></view>
+            </view>
             <scroll-view scrollY class="arz" style="height: 862rpx">
                 <block wx:if="{{selectList.length}}">
                     <of isSelected showSelect bind:handleItem="handleItem" item="{{groupMap[item]}}" showOperate="{{false}}" wx:for="{{selectList}}" wx:key="index"></of>
                 </block>
-                <v class="es6" wx:else>
+                <view class="es6" wx:else>
                     <bw hintText="暂无数据"></bw>
-                </v>
+                </view>
             </scroll-view>
-            <v class="lm">
-                <v bindtap="submit" class="aa">
+            <view class="lm">
+                <view bindtap="submit" class="aa">
                     <text wx:if="{{batchReviewFail}}">继续提交</text>
                     <text wx:else>确认{{reviewType===REVIEW_STATUS.PASS?'通过':'驳回'}}</text>
-                </v>
-            </v>
+                </view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <c bind:close="setDataBooleanChange" closeType="inner" data-path="rejectDialog.show" wx:if="{{rejectDialog.show}}">
-        <v class="es7">
-            <v class="t">为什么拒绝申请</v>
-            <v class="dl">您的建议将帮助帮卖团长更快地成长</v>
-            <v class="w">
+        <view class="es7">
+            <view class="t">为什么拒绝申请</view>
+            <view class="dl">您的建议将帮助帮卖团长更快地成长</view>
+            <view class="w">
                 <textarea data-force-render disableDefaultPadding fixed bindblur="L" bindinput="handleStandardBlur" class="y" data-maxlength="40" data-path="rejectDialog.applyText" placeholder="拒绝原因为选填，建议填写帮卖门槛要求或联系方式等，引导帮卖更快成长~" placeholderStyle="color:#9C9C9C" value="{{rejectDialog.applyText}}"></textarea>
-                <v class="x">{{rejectDialog.applyText.length}}/40</v>
-            </v>
-            <v class="z">
-                <v bind:tap="setDataBooleanChange" class="btn _" data-path="rejectDialog.show">再想想</v>
-                <v bindtap="handleRejectConfirm" class="btn aa">确定拒绝</v>
-            </v>
-        </v>
+                <view class="x">{{rejectDialog.applyText.length}}/40</view>
+            </view>
+            <view class="z">
+                <view bind:tap="setDataBooleanChange" class="btn _" data-path="rejectDialog.show">再想想</view>
+                <view bindtap="handleRejectConfirm" class="btn aa">确定拒绝</view>
+            </view>
+        </view>
     </c>
 </r>

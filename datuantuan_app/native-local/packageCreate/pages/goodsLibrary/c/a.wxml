@@ -1,5 +1,5 @@
-<v class="abd {{visible?'':'ae2'}}" wx:if="{{isInit}}">
+<view class="abd {{visible?'':'ae2'}}" wx:if="{{isInit}}">
     <s bind:loadMore="loadData" exClsNoMoreClass="bux" hasMore="{{hasMore}}" loading="{{visible&&loading}}" noMoreBgColor="#ffffff">
         <pw bind:onCopy="handleCopyGoods" bind:onGoodsChoose="handleGoodsChoose" bind:onGoodsDelete="handleGoodsDelete" bind:onGoodsEdit="handleGoodsEdit" choosedGoodsListMap="{{choosedGoodsListMap}}" highLight="{{highLightTarget===goodsMap[item].materialId}}" index="{{index}}" info="{{goodsMap[item]}}" noEditBtns="{{noEditBtns}}" wx:for="{{list}}" wx:key="materialId"></pw>
     </s>
-</v>
+</view>

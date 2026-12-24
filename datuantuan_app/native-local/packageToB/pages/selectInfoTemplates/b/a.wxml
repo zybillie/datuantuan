@@ -1,16 +1,16 @@
 <c bind:close="close" closeType="inner">
-    <v class="h77">
-        <v class="t">{{dialogTitle}}</v>
-        <v class="a_-">模板名称</v>
-        <v class="dd y4">
+    <view class="h77">
+        <view class="t">{{dialogTitle}}</view>
+        <view class="a_-">模板名称</view>
+        <view class="dd y4">
             <input bindinput="ahT" maxlength="{{templateNameMaxLength+10}}" placeholder="请输入模板名称" placeholderClass="aam" type="text" value="{{templateName}}"></input>
-            <v class="d9t">{{templateName.length||0}}/{{templateNameMaxLength}}</v>
-        </v>
-        <v class="a_-">通知内容</v>
-        <v class="dd aq7">
+            <view class="d9t">{{templateName.length||0}}/{{templateNameMaxLength}}</view>
+        </view>
+        <view class="a_-">通知内容</view>
+        <view class="dd aq7">
             <textarea bindinput="ahU" maxlength="{{templateContentMaxLength+10}}" placeholder="请输入通知内容，最多20个字" placeholderClass="b4a" value="{{templateContent}}"></textarea>
-            <v class="d9t">{{templateContent.length||0}}/{{templateContentMaxLength}}</v>
-        </v>
+            <view class="d9t">{{templateContent.length||0}}/{{templateContentMaxLength}}</view>
+        </view>
         <button bind:tap="submit" class="lf {{disabledSubmit?'b':''}}">{{submitBtnText}}</button>
-    </v>
+    </view>
 </c>

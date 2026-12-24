@@ -1,53 +1,53 @@
 <r style="display: contents">
     <el usePlace title="选择团长帮卖"></el>
-    <v class="b6p">
-        <v bindtap="chooseType" class="wz" data-type="{{PART_HELP_SELL_TYPE.ALL}}">
+    <view class="b6p">
+        <view bindtap="chooseType" class="wz" data-type="{{PART_HELP_SELL_TYPE.ALL}}">
             <a vClass="ld {{type===PART_HELP_SELL_TYPE.ALL?'h7':'duk'}}"></a>
-            <v class="dul">
-                <v class="dum">所有团长可以帮卖</v>
-                <v class="dun">发布活动后邀请的团长都可帮卖</v>
-            </v>
-        </v>
-        <v bindtap="chooseType" class="wz option-part" data-type="{{PART_HELP_SELL_TYPE.PART}}">
+            <view class="dul">
+                <view class="dum">所有团长可以帮卖</view>
+                <view class="dun">发布活动后邀请的团长都可帮卖</view>
+            </view>
+        </view>
+        <view bindtap="chooseType" class="wz option-part" data-type="{{PART_HELP_SELL_TYPE.PART}}">
             <a vClass="ld {{type===PART_HELP_SELL_TYPE.PART?'h7':'duk'}}"></a>
-            <v class="dul">
-                <v class="dum">部分团长可帮卖</v>
-                <v class="dun">选中的团长才可帮卖，发布活动后邀请团长需要勾选以后才可帮卖</v>
-                <v class="{{type===PART_HELP_SELL_TYPE.ALL&&'dur'}}">
+            <view class="dul">
+                <view class="dum">部分团长可帮卖</view>
+                <view class="dun">选中的团长才可帮卖，发布活动后邀请团长需要勾选以后才可帮卖</view>
+                <view class="{{type===PART_HELP_SELL_TYPE.ALL&&'dur'}}">
                     <block wx:if="{{type===PART_HELP_SELL_TYPE.PART&&groupList.length}}">
-                        <v class="group-item" wx:for="{{groupList}}" wx:for-item="groupId" wx:key="index">
-                            <v class="duo">
-                                <v class="aiz">
-                                    <v catch:tap="changeSelectGroupId" class="ld {{groupMap[groupId].allSelectd?'h7':'duk'}}" data-group-id="{{groupId}}"></v>
-                                    <v catch:tap="lookGroupDetail" class="ahj" data-group-id="{{groupId}}">
+                        <view class="group-item" wx:for="{{groupList}}" wx:for-item="groupId" wx:key="index">
+                            <view class="duo">
+                                <view class="aiz">
+                                    <view catch:tap="changeSelectGroupId" class="ld {{groupMap[groupId].allSelectd?'h7':'duk'}}" data-group-id="{{groupId}}"></view>
+                                    <view catch:tap="lookGroupDetail" class="ahj" data-group-id="{{groupId}}">
                                         <text class="j2">{{groupMap[groupId].groupName}}</text>
                                         <text class="vz">({{groupMap[groupId].total}})</text>
-                                    </v>
-                                </v>
-                                <v catch:tap="lookGroupDetail" class="dup" data-group-id="{{groupId}}">
-                                    <v class="duq {{selectGroupId===groupId?'vr':''}}"></v>
-                                </v>
-                            </v>
+                                    </view>
+                                </view>
+                                <view catch:tap="lookGroupDetail" class="dup" data-group-id="{{groupId}}">
+                                    <view class="duq {{selectGroupId===groupId?'vr':''}}"></view>
+                                </view>
+                            </view>
                             <block wx:if="{{selectGroupId===groupId&&groupMap[groupId].list.length}}">
-                                <v class="p6">
-                                    <v catch:tap="chooseItem" class="ack {{item.userNo===currentUserNo&&'duj'}}" data-index="{{index}}" wx:for="{{groupMap[groupId].list}}" wx:key="index">
+                                <view class="p6">
+                                    <view catch:tap="chooseItem" class="ack {{item.userNo===currentUserNo&&'duj'}}" data-index="{{index}}" wx:for="{{groupMap[groupId].list}}" wx:key="index">
                                         <a vClass="ld {{selectedMap[item.userNo]?'h7':'duk'}}"></a>
                                         <a src="{{item.avatar}}" vClass="h"></a>
-                                        <v class="g4">{{item.nickname}}</v>
-                                    </v>
-                                </v>
-                                <v catch:tap="loadGroupMembers" class="dp-" wx:if="{{groupMap[groupId].hasMore}}">
+                                        <view class="g4">{{item.nickname}}</view>
+                                    </view>
+                                </view>
+                                <view catch:tap="loadGroupMembers" class="dp-" wx:if="{{groupMap[groupId].hasMore}}">
                                     <text>查看更多</text>
-                                    <v class="duq"></v>
-                                </v>
+                                    <view class="duq"></view>
+                                </view>
                             </block>
-                        </v>
+                        </view>
                     </block>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="awb">
-        <v bind:tap="handleConfirm" class="lm">确定</v>
-    </v>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="awb">
+        <view bind:tap="handleConfirm" class="lm">确定</view>
+    </view>
 </r>

@@ -1,1 +1,1 @@
-<v class="wrap-style gm"> {{hour}}:{{min}}:{{sec}}.{{secFraction}} </v>
+<view class="wrap-style gm"> {{hour}}:{{min}}:{{sec}}.{{secFraction}} </view>

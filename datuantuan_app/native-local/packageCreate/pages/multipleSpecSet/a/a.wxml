@@ -1,11 +1,11 @@
 <p show slow bindclose="close" title="{{batterySpecItem.specName}}">
-    <v class="hqv" slot="body">
-        <v class="ds7">
-            <v bindtap="G5" class="ds9 {{selectedFixedSpecMap[item]?'lz':''}}" data-name="{{item}}" wx:for="{{batterySpecItem.specAttrs}}" wx:key="index">{{item}}</v>
-        </v>
-        <v class="jr">
-            <v bindtap="handleConfirm" class="btn">确认</v>
-        </v>
+    <view class="hqv" slot="body">
+        <view class="ds7">
+            <view bindtap="G5" class="ds9 {{selectedFixedSpecMap[item]?'lz':''}}" data-name="{{item}}" wx:for="{{batterySpecItem.specAttrs}}" wx:key="index">{{item}}</view>
+        </view>
+        <view class="jr">
+            <view bindtap="handleConfirm" class="btn">确认</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

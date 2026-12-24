@@ -1,14 +1,14 @@
 <p slow bind:close="close" show="{{show}}" title="团购分类">
-    <v class="a3_" slot="body">
-        <v class="acj">
-            <v bindtap="handleChangeGroupCategory" class="item {{item.categoryId===activityCategory?'h7':''}}" data-index="{{index}}" wx:for="{{categoryList}}" wx:key="categoryId">
-                <v class="ax3" wx:if="{{item.isAddBtn}}"></v> {{item.categoryName}} </v>
-        </v>
-        <v class="m2">
-            <v>更多操作(排序、修改、删除等)，请前往</v>
-            <v bindtap="handleJump2CategoryManage" class="a3-">分类管理</v>
-            <v class="asx"></v>
-        </v>
+    <view class="a3_" slot="body">
+        <view class="acj">
+            <view bindtap="handleChangeGroupCategory" class="item {{item.categoryId===activityCategory?'h7':''}}" data-index="{{index}}" wx:for="{{categoryList}}" wx:key="categoryId">
+                <view class="ax3" wx:if="{{item.isAddBtn}}"></view> {{item.categoryName}} </view>
+        </view>
+        <view class="m2">
+            <view>更多操作(排序、修改、删除等)，请前往</view>
+            <view bindtap="handleJump2CategoryManage" class="a3-">分类管理</view>
+            <view class="asx"></view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

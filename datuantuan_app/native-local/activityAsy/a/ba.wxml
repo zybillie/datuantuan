@@ -1,28 +1,28 @@
 <template name="recordItem">
-    <v class="kx">
-        <v class="left">
+    <view class="kx">
+        <view class="left">
             <text class="ky" style="font-size: {{item.rankNo>9999?20:item.rankNo>999?24:28}}rpx">{{item.rankNo}}</text>
             <a src="{{item.avatar}}" vClass="h"></a>
             <text class="kz j2">{{item.nickname}}</text>
             <text class="kz" wx:if="{{isSelf}}">(我自己)</text>
-        </v>
-        <v class="right">
+        </view>
+        <view class="right">
             <block wx:if="{{item.sellAmount>0}}">
                 <text class="dl">已帮卖</text>
-                <v class="g5">￥{{item.sellAmount}}</v>
+                <view class="g5">￥{{item.sellAmount}}</view>
             </block>
             <text class="dl" wx:else>正在帮卖</text>
-        </v>
-    </v>
+        </view>
+    </view>
 </template>
-<v class="kt">帮卖团长排行</v>
-<v class="kv">
-    <v class="ku" wx:if="{{ownSellRecord.userNo&&hasHelpSell}}">
+<view class="kt">帮卖团长排行</view>
+<view class="kv">
+    <view class="ku" wx:if="{{ownSellRecord.userNo&&hasHelpSell}}">
         <template is="recordItem" data="{{item:ownSellRecord,isSelf:true}}"></template>
-    </v>
+    </view>
     <block wx:if="{{recordList.length}}">
-        <v class="kw" wx:for="{{recordList}}" wx:key="index">
+        <view class="kw" wx:for="{{recordList}}" wx:key="index">
             <template is="recordItem" data="{{item:item}}"></template>
-        </v>
+        </view>
     </block>
-</v>
+</view>

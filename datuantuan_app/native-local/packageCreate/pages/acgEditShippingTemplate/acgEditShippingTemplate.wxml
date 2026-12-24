@@ -1,73 +1,73 @@
 <r style="display: contents">
     <el usePlace title="{{title}}"></el>
-    <v class="b69">
-        <v class="af-" wx:if="{{isCreateOrEdit}}">
-            <v class="t dpq">模板名称</v>
+    <view class="b69">
+        <view class="af-" wx:if="{{isCreateOrEdit}}">
+            <view class="t dpq">模板名称</view>
             <input bindblur="handleStandardBlur" bindinput="L" class="dpt" data-maxlength="40" data-maxlength-message="最多可以输入40个字" data-path="materialName" placeholder="请输入模板名称" placeholderClass="brc" value="{{materialName}}"></input>
-        </v>
+        </view>
         <block wx:else>
-            <v class="gr">若已设置默认运费模板，将自动填充对应的运费规则</v>
-            <v bindtap="FM" class="af-">
-                <v class="t">运费模板</v>
-                <v class="ev"></v>
-            </v>
+            <view class="gr">若已设置默认运费模板，将自动填充对应的运费规则</view>
+            <view bindtap="FM" class="af-">
+                <view class="t">运费模板</view>
+                <view class="ev"></view>
+            </view>
         </block>
-        <v class="ai1">
-            <v class="af-">
-                <v class="t dpq">运费规则</v>
-                <v bindtap="handleDeliverRuleAdd" class="dpr">
-                    <v class="ax3"></v>添加规则 </v>
-            </v>
-            <v class="dpu" wx:if="{{shippingCostRegions.length}}">
-                <v class="dpv" wx:for="{{shippingCostRegions}}" wx:key="index">
-                    <v class="ka">{{index+1}}</v>
-                    <v class="ai2">
-                        <v></v>
-                        <v catchtap="handleDeliverRuleRemove" class="b34" data-index="{{index}}">删除</v>
-                    </v>
-                    <v bindtap="gotoChooseArea" class="ai2" data-index="{{index}}" data-type="{{LOCATION_SELECT_TYPE.shippingCostArea}}">
-                        <v class="ai3">选择省市</v>
-                        <v class="f6">
-                            <v wx:if="{{item.regionList.length}}">已选择{{item.regionList.length}}个省市</v>
-                            <v class="cx0" wx:else>去选择</v>
-                            <v class="ev"></v>
-                        </v>
-                    </v>
-                    <v class="ai2 dpw">
-                        <v class="ai3">运费</v>
-                        <v class="ah4">
+        <view class="ai1">
+            <view class="af-">
+                <view class="t dpq">运费规则</view>
+                <view bindtap="handleDeliverRuleAdd" class="dpr">
+                    <view class="ax3"></view>添加规则 </view>
+            </view>
+            <view class="dpu" wx:if="{{shippingCostRegions.length}}">
+                <view class="dpv" wx:for="{{shippingCostRegions}}" wx:key="index">
+                    <view class="ka">{{index+1}}</view>
+                    <view class="ai2">
+                        <view></view>
+                        <view catchtap="handleDeliverRuleRemove" class="b34" data-index="{{index}}">删除</view>
+                    </view>
+                    <view bindtap="gotoChooseArea" class="ai2" data-index="{{index}}" data-type="{{LOCATION_SELECT_TYPE.shippingCostArea}}">
+                        <view class="ai3">选择省市</view>
+                        <view class="f6">
+                            <view wx:if="{{item.regionList.length}}">已选择{{item.regionList.length}}个省市</view>
+                            <view class="cx0" wx:else>去选择</view>
+                            <view class="ev"></view>
+                        </view>
+                    </view>
+                    <view class="ai2 dpw">
+                        <view class="ai3">运费</view>
+                        <view class="ah4">
                             <input bindblur="handleStandardBlur" bindinput="L" class="dpx" data-path="shippingCostRegions[{{index}}].shippingCostYuan" data-type="price" placeholder="请输入" placeholderClass="brc" type="digit" value="{{item.shippingCostYuan}}"></input>
-                            <v class="azy">元</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v bindtap="gotoChooseArea" class="af- dpp" data-type="{{LOCATION_SELECT_TYPE.noShippingArea}}">
-                <v>
-                    <v class="t">不配送地区</v>
-                    <v class="ctq">团购发布后不可修改</v>
-                </v>
-                <v class="b0c">
+                            <view class="azy">元</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="gotoChooseArea" class="af- dpp" data-type="{{LOCATION_SELECT_TYPE.noShippingArea}}">
+                <view>
+                    <view class="t">不配送地区</view>
+                    <view class="ctq">团购发布后不可修改</view>
+                </view>
+                <view class="b0c">
                     <text wx:if="{{noShippingRegions.length}}">已选择{{noShippingRegions.length}}个省市</text>
-                    <v class="dps" wx:else>去选择</v>
-                    <v class="ev"></v>
-                </v>
-            </v>
-            <v class="bm-" wx:if="{{freeShippingRegions.length}}">未设置的{{freeShippingRegions.length}}个省市（全部地区/部分地区）默认包邮</v>
-        </v>
-        <v bindtap="FL" class="dph" wx:if="{{isEdit}}">删除运费模版</v>
-        <v class="ai1" wx:elif="{{!isCreateOrEdit}}">
-            <v bindtap="FN" class="af- dpo" data-path="isNeedSave">
-                <v class="t">保存为新模板</v>
+                    <view class="dps" wx:else>去选择</view>
+                    <view class="ev"></view>
+                </view>
+            </view>
+            <view class="bm-" wx:if="{{freeShippingRegions.length}}">未设置的{{freeShippingRegions.length}}个省市（全部地区/部分地区）默认包邮</view>
+        </view>
+        <view bindtap="FL" class="dph" wx:if="{{isEdit}}">删除运费模版</view>
+        <view class="ai1" wx:elif="{{!isCreateOrEdit}}">
+            <view bindtap="FN" class="af- dpo" data-path="isNeedSave">
+                <view class="t">保存为新模板</view>
                 <switch checked="{{isNeedSave}}" color="#07C160" style="scale: 0.88"></switch>
-            </v>
-            <v class="af- dpn" wx:if="{{isNeedSave}}">
-                <v class="t">模板名称</v>
+            </view>
+            <view class="af- dpn" wx:if="{{isNeedSave}}">
+                <view class="t">模板名称</view>
                 <input bindblur="handleStandardBlur" bindinput="L" class="dpt" data-maxlength="40" data-maxlength-message="最多可以输入40个字" data-path="materialName" placeholder="请输入模板名称" placeholderClass="brc" value="{{materialName}}"></input>
-            </v>
-        </v>
-        <v class="dpy"></v>
+            </view>
+        </view>
+        <view class="dpy"></view>
         <hw bindconfirm="handleConfirm" okText="{{isCreateOrEdit?'保存':'确定'}}" type="confirm"></hw>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

@@ -1,88 +1,88 @@
 <c useDefaultBg showClose="{{false}}">
-    <v class="hwq">
-        <v class="t">{{isModify?'修改':'设置'}}{{PRIZE_TYPE_DESC[prizeType]}}</v>
-        <v class="dd">
+    <view class="hwq">
+        <view class="t">{{isModify?'修改':'设置'}}{{PRIZE_TYPE_DESC[prizeType]}}</view>
+        <view class="dd">
             <block wx:if="{{!isModify}}">
                 <block wx:if="{{prizeType===PRIZE_TYPE.DISCOUNT}}">
-                    <v class="hwr">
-                        <v class="left">优惠金额</v>
-                        <v class="right">
-                            <v class="eo">满</v>
+                    <view class="hwr">
+                        <view class="left">优惠金额</view>
+                        <view class="right">
+                            <view class="eo">满</view>
                             <input bindblur="handleInput" class="hon" data-target-key="formatCouponThreshold" placeholder="请输入" placeholderClass="aam" type="digit" value="{{formatCouponThreshold}}"></input>
-                            <v class="v6">元</v>
-                        </v>
-                    </v>
-                    <v class="hwr">
-                        <v class="left"></v>
-                        <v class="right">
-                            <v class="eo">减</v>
+                            <view class="v6">元</view>
+                        </view>
+                    </view>
+                    <view class="hwr">
+                        <view class="left"></view>
+                        <view class="right">
+                            <view class="eo">减</view>
                             <input bindblur="handleInput" class="hon" data-target-key="formatCouponAmount" placeholder="请输入" placeholderClass="aam" type="digit" value="{{formatCouponAmount}}"></input>
-                            <v class="v6">元</v>
-                        </v>
-                    </v>
+                            <view class="v6">元</view>
+                        </view>
+                    </view>
                 </block>
-                <v class="hwr" wx:elif="{{prizeType===PRIZE_TYPE.CASH}}">
-                    <v class="left">优惠金额</v>
-                    <v class="right">
+                <view class="hwr" wx:elif="{{prizeType===PRIZE_TYPE.CASH}}">
+                    <view class="left">优惠金额</view>
+                    <view class="right">
                         <input bindblur="handleInput" class="hon" data-target-key="formatCouponAmount" placeholder="请输入" placeholderClass="aam" type="digit" value="{{formatCouponAmount}}"></input>
-                        <v class="v6">元</v>
-                    </v>
-                </v>
+                        <view class="v6">元</view>
+                    </view>
+                </view>
             </block>
             <block wx:else>
-                <v class="hwr">
-                    <v class="left">优惠金额</v>
-                    <v class="hww" wx:if="{{prizeType===PRIZE_TYPE.CASH}}">
-                        <v class="ka">{{formatCouponAmount}}</v>
-                        <v class="v6">元</v>
-                    </v>
-                    <v class="hww" wx:else>
-                        <v class="v6">满</v>
-                        <v class="ka">{{formatCouponThreshold}}</v>
-                        <v class="v6">减</v>
-                        <v class="ka">{{formatCouponAmount}}</v>
-                        <v class="v6">元</v>
-                    </v>
-                </v>
-                <v class="hwu">
-                    <v class="left">使用期限</v>
-                    <v class="hww"> {{availablePeriod}} <v class="v6">天</v>
-                    </v>
-                </v>
+                <view class="hwr">
+                    <view class="left">优惠金额</view>
+                    <view class="hww" wx:if="{{prizeType===PRIZE_TYPE.CASH}}">
+                        <view class="ka">{{formatCouponAmount}}</view>
+                        <view class="v6">元</view>
+                    </view>
+                    <view class="hww" wx:else>
+                        <view class="v6">满</view>
+                        <view class="ka">{{formatCouponThreshold}}</view>
+                        <view class="v6">减</view>
+                        <view class="ka">{{formatCouponAmount}}</view>
+                        <view class="v6">元</view>
+                    </view>
+                </view>
+                <view class="hwu">
+                    <view class="left">使用期限</view>
+                    <view class="hww"> {{availablePeriod}} <view class="v6">天</view>
+                    </view>
+                </view>
             </block>
-            <v class="hws">
-                <v class="left">上架数量</v>
-                <v class="right">
+            <view class="hws">
+                <view class="left">上架数量</view>
+                <view class="right">
                     <input bindblur="handleInput" data-target-key="prizeQuantity" placeholder="请输入" placeholderClass="aam" type="number" value="{{prizeQuantity}}"></input>
-                    <v class="v6">张</v>
-                </v>
-            </v>
-            <v class="hwu" wx:if="{{!isModify}}">
-                <v class="left">使用期限</v>
-                <v class="right">
+                    <view class="v6">张</view>
+                </view>
+            </view>
+            <view class="hwu" wx:if="{{!isModify}}">
+                <view class="left">使用期限</view>
+                <view class="right">
                     <input bindblur="handleInput" data-target-key="availablePeriod" placeholder="请输入" placeholderClass="aam" type="number" value="{{availablePeriod}}"></input>
-                    <v class="v6">天</v>
-                </v>
-            </v>
-            <v class="hwt">
-                <v class="left">兑换需积分</v>
-                <v class="right">
+                    <view class="v6">天</view>
+                </view>
+            </view>
+            <view class="hwt">
+                <view class="left">兑换需积分</view>
+                <view class="right">
                     <input bindblur="handleInput" data-target-key="costPoints" placeholder="请输入" placeholderClass="aam" type="number" value="{{costPoints}}"></input>
-                    <v class="v6">分</v>
-                </v>
-            </v>
-            <v class="hwv">
-                <v class="left">上架时间</v>
-                <v bind:tap="onStartClick" class="right"> {{prizeStartTime?prizeStartTime:'请输入上架时间'}} <v class="d"></v>
-                </v>
-            </v>
-        </v>
-        <v class="z">
-            <v bindtap="close" class="a76">取消</v>
-            <v bindtap="confirm" class="uo">确定</v>
-        </v>
-    </v>
+                    <view class="v6">分</view>
+                </view>
+            </view>
+            <view class="hwv">
+                <view class="left">上架时间</view>
+                <view bind:tap="onStartClick" class="right"> {{prizeStartTime?prizeStartTime:'请输入上架时间'}} <view class="d"></view>
+                </view>
+            </view>
+        </view>
+        <view class="z">
+            <view bindtap="close" class="a76">取消</view>
+            <view bindtap="confirm" class="uo">确定</view>
+        </view>
+    </view>
 </c>
-<v class="f2h">
+<view class="f2h">
     <g3 hideText bind:change="onPrizeStartTimeChange" data-path="prizeStartTime" id="prize-time" startTime="{{defaultStartTime}}" value="{{prizeStartTime}}"></g3>
-</v>
+</view>

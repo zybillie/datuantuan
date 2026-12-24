@@ -1,15 +1,15 @@
-<v class="message-item">
-    <v class="fgx">{{nickName}}</v>
-    <v bind:tap="PE" class="k4" wx:if="{{messageItem.type===MESSAGE_TYPE.CARD}}">
-        <v class="fgv"></v>
-        <v class="b50">
-            <a src="wx/334f.png" vClass="hux"></a> 快团团 </v>
-        <v class="t">{{messageItem.title}}</v>
+<view class="message-item">
+    <view class="fgx">{{nickName}}</view>
+    <view bind:tap="PE" class="k4" wx:if="{{messageItem.type===MESSAGE_TYPE.CARD}}">
+        <view class="fgv"></view>
+        <view class="b50">
+            <a src="wx/334f.png" vClass="hux"></a> 快团团 </view>
+        <view class="t">{{messageItem.title}}</view>
         <a src="{{messageItem.imgSrc||defaultImgSrc}}" vClass="hu0"></a>
-        <v class="huy">
-            <a src="wx/af4a.png" vClass="huz"></a> 小程序 </v>
-    </v>
-    <v bind:tap="previewImg" class="fj_" wx:if="{{messageItem.type===MESSAGE_TYPE.IMAGE}}">
+        <view class="huy">
+            <a src="wx/af4a.png" vClass="huz"></a> 小程序 </view>
+    </view>
+    <view bind:tap="previewImg" class="fj_" wx:if="{{messageItem.type===MESSAGE_TYPE.IMAGE}}">
         <a externalStyle="height:{{messageItem.adjustHeight}}px;width:{{messageItem.adjustWidth}}px" mode="aspectFill" src="{{messageItem.content}}" vClass="e_"></a>
-    </v>
-</v>
+    </view>
+</view>

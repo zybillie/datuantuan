@@ -1,92 +1,92 @@
 <r style="display: contents">
     <el customBackHandle customHomeHandle usePlace bind:back="Ib" bind:home="Ia" title="评价供货团长"></el>
-    <v bind:touchend="$onPageViewTouchEnd" class="b69">
-        <v class="fo">
-            <v class="apx">
-                <v class="h">
+    <view bind:touchend="$onPageViewTouchEnd" class="b69">
+        <view class="fo">
+            <view class="apx">
+                <view class="h">
                     <a src="{{supplierInfo.avatar}}" vClass="g3" webp="{{false}}"></a>
-                </v>
-                <v class="a9l">{{supplierInfo.nickName}}</v>
-            </v>
+                </view>
+                <view class="a9l">{{supplierInfo.nickName}}</view>
+            </view>
             <e useNew log="{{tracking.praiseEle}}" wx:if="{{showMarkExt}}">
-                <v class="a29">
-                    <v bindtap="cL" class="a81" data-log="{{tracking.praiseEle}}" data-user-no="{{supplierUserNo}}">
-                        <v class="eoz">
+                <view class="a29">
+                    <view bindtap="cL" class="a81" data-log="{{tracking.praiseEle}}" data-user-no="{{supplierUserNo}}">
+                        <view class="eoz">
                             <a mode="heightFix" src="{{showMarkInfo.icon}}" vClass="a2_" webp="{{false}}"></a>
                             <swiper autoplay circular vertical class="a8z" duration="300" easingFunction="easeInOutCubic" interval="3000">
                                 <swiper-item>
-                                    <v class="eo0">已超越同期<text>{{showMarkInfo.rate}}</text>的团长</v>
+                                    <view class="eo0">已超越同期<text>{{showMarkInfo.rate}}</text>的团长</view>
                                 </swiper-item>
                                 <swiper-item>
-                                    <v class="eo0">
-                                        <a src="wx/016a" vClass="q3" webp="{{false}}"></a>已开启订单保护期 </v>
+                                    <view class="eo0">
+                                        <a src="wx/016a" vClass="q3" webp="{{false}}"></a>已开启订单保护期 </view>
                                 </swiper-item>
                             </swiper>
-                        </v>
-                        <v class="eo1">
-                            <v class="b9p">
-                                <v class="b9q">72小时发货率:</v>
-                                <v class="gq">
-                                    <text>{{shpRto}}</text>%</v>
-                            </v>
-                            <v class="b9p">
-                                <v class="b9q">好评率:</v>
-                                <v class="gq">
-                                    <text>{{posEvalRto}}</text>%</v>
-                            </v>
-                            <v class="b9p">
-                                <v class="b9q">售后率排名:</v>
-                                <v class="gq">前<text>{{weightedCrtAfsRto}}</text>%</v>
-                            </v>
-                        </v>
-                    </v>
-                </v>
+                        </view>
+                        <view class="eo1">
+                            <view class="b9p">
+                                <view class="b9q">72小时发货率:</view>
+                                <view class="gq">
+                                    <text>{{shpRto}}</text>%</view>
+                            </view>
+                            <view class="b9p">
+                                <view class="b9q">好评率:</view>
+                                <view class="gq">
+                                    <text>{{posEvalRto}}</text>%</view>
+                            </view>
+                            <view class="b9p">
+                                <view class="b9q">售后率排名:</view>
+                                <view class="gq">前<text>{{weightedCrtAfsRto}}</text>%</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
             </e>
             <e useNew bind:onImpr="If" wx:if="{{showLabelList.length&&showMarkExt}}">
-                <v class="eo2">
-                    <v class="eo3">大家的评价</v>
-                    <v class="eo4">
-                        <v class="ek7" wx:for="{{showLabelList}}" wx:key="index">{{item.name}}<text wx:if="{{item.showCount}}">({{item.count}})</text>
-                        </v>
-                    </v>
-                    <v bindtap="handleShowAll" class="a4u" wx:if="{{showMoreLabel}}">
+                <view class="eo2">
+                    <view class="eo3">大家的评价</view>
+                    <view class="eo4">
+                        <view class="ek7" wx:for="{{showLabelList}}" wx:key="index">{{item.name}}<text wx:if="{{item.showCount}}">({{item.count}})</text>
+                        </view>
+                    </view>
+                    <view bindtap="handleShowAll" class="a4u" wx:if="{{showMoreLabel}}">
                         <a src="wx/6f1a.png" vClass="eo5" webp="{{false}}"></a>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </e>
-            <v class="tab-wrap">
-                <v data-value bindtap="handleChangeTab" class="tab-item">
-                    <v class="a1f {{waitEvalTab?'a0l':''}}">待评价</v>
-                </v>
-                <v bindtap="handleChangeTab" class="tab-item" data-value="{{false}}">
-                    <v class="a1f {{waitEvalTab?'':'a0l'}}">已评价</v>
-                </v>
-            </v>
-        </v>
+            <view class="tab-wrap">
+                <view data-value bindtap="handleChangeTab" class="tab-item">
+                    <view class="a1f {{waitEvalTab?'a0l':''}}">待评价</view>
+                </view>
+                <view bindtap="handleChangeTab" class="tab-item" data-value="{{false}}">
+                    <view class="a1f {{waitEvalTab?'':'a0l'}}">已评价</view>
+                </view>
+            </view>
+        </view>
         <block wx:if="{{waitEvalTab}}">
-            <v wx:if="{{feedList.length||loadMoreError||hasMore}}">
+            <view wx:if="{{feedList.length||loadMoreError||hasMore}}">
                 <s bindloadMore="H7" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transform" noMoreText="没有更多了" rootMargin="{{300}}">
                     <e useNew log="6712021" wx:for="{{feedList}}" wx:key="helpSellActivityNo">
                         <nz bind:updateCommentsLength="updateCommentsLength" feedsItem="{{item}}" id="{{COMPONENT_ID_PREFIX+index}}"></nz>
                     </e>
                 </s>
                 <t deltaHeight="{{224}}"></t>
-                <v class="ha" wx:if="{{feedList.length}}">
-                    <v bindtap="H9" class="lf"> {{submitListLength?'提交'+submitListLength+'条评论':'提交'}} </v>
+                <view class="ha" wx:if="{{feedList.length}}">
+                    <view bindtap="H9" class="lf"> {{submitListLength?'提交'+submitListLength+'条评论':'提交'}} </view>
                     <t></t>
-                </v>
-            </v>
+                </view>
+            </view>
         </block>
         <block wx:else>
-            <v bindtap="handleToReplayMessage" class="cl_" wx:if="{{helpNotReadNum&&!isWaitTab}}">
+            <view bindtap="handleToReplayMessage" class="cl_" wx:if="{{helpNotReadNum&&!isWaitTab}}">
                 <text>{{helpNotReadNum}}条新消息</text>
-            </v>
+            </view>
             <n0 isHelpSeller showToComment class="eo6" id="commentList" supplierUserNo="{{supplierUserNo}}"></n0>
         </block>
-        <v class="tt" wx:if="{{waitEvalTab&&!feedList.length&&!loadMoreError&&!hasMore}}">
+        <view class="tt" wx:if="{{waitEvalTab&&!feedList.length&&!loadMoreError&&!hasMore}}">
             <bw hintText="暂无可评价的帮卖团"></bw>
-        </v>
-    </v>
+        </view>
+    </view>
     <eb bind:close="cL" publicPraiseInfo="{{publicPraiseInfo}}" showPublicPraisePopup="{{freqShowStore[FREQUENCY_SHOW_KEY.showPublicPraisePopup]}}" wx:if="{{showPublicPraise}}"></eb>
     <an id="_wxModal"></an>
 </r>

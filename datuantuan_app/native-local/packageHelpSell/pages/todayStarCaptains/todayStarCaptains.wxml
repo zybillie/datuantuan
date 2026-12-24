@@ -1,174 +1,174 @@
 <r style="display: contents">
     <el bind:showHeaderChange="headerChange" showHeader="{{false}}" usePlace="{{!!searchValue}}" v2="{{!!searchValue}}" wx:if="{{isInit}}">
-        <v class="ay" wx:if="{{searchValue}}">
+        <view class="ay" wx:if="{{searchValue}}">
             <a src="wx/ca10" vClass="ia" webp="{{false}}"></a>
-        </v>
-        <v class="fo" style="width: {{menuLeftRpx||564}}rpx" wx:else>
-            <v bindtap="b8" class="ar1" wx:if="{{showTitle}}">
-                <a src="wx/ab4a.png" vClass="e2g" webp="{{false}}"></a> 搜索团购标题 </v>
-            <v class="auk {{$appData.isIOS?'':'e2h'}}" wx:else>
+        </view>
+        <view class="fo" style="width: {{menuLeftRpx||564}}rpx" wx:else>
+            <view bindtap="b8" class="ar1" wx:if="{{showTitle}}">
+                <a src="wx/ab4a.png" vClass="e2g" webp="{{false}}"></a> 搜索团购标题 </view>
+            <view class="auk {{$appData.isIOS?'':'e2h'}}" wx:else>
                 <a catchtap="b8" src="wx/608e" vClass="e2i" webp="{{false}}"></a>
                 <a catchtap="handleShare" src="wx/7b68" vClass="e2i" webp="{{false}}"></a>
-            </v>
-        </v>
+            </view>
+        </view>
     </el>
-    <v class="be5 {{searchValue?'':'e2l'}}" wx:if="{{isInit}}">
-        <v class="epm" style="top: {{kttHeader.navBarHeightRpx-2}}rpx;" wx:if="{{searchValue}}">
-            <v class="t7">
-                <v bind:tap="b8" class="ar4" data-value="{{searchValue}}">
-                    <v class="epk"></v>
-                    <v class="lk">{{searchValue}}</v>
-                    <v catch:tap="b8" class="ar_"></v>
-                </v>
-            </v>
-        </v>
-        <v class="dmw" wx:else>
-            <v class="e2o">
+    <view class="be5 {{searchValue?'':'e2l'}}" wx:if="{{isInit}}">
+        <view class="epm" style="top: {{kttHeader.navBarHeightRpx-2}}rpx;" wx:if="{{searchValue}}">
+            <view class="t7">
+                <view bind:tap="b8" class="ar4" data-value="{{searchValue}}">
+                    <view class="epk"></view>
+                    <view class="lk">{{searchValue}}</view>
+                    <view catch:tap="b8" class="ar_"></view>
+                </view>
+            </view>
+        </view>
+        <view class="dmw" wx:else>
+            <view class="e2o">
                 <a bindtap="hN" data-path="showPromisePanelGray" src="wx/06bf" vClass="e2p" webp="{{false}}"></a>
-            </v>
-            <v bindtap="vS" class="e2q" data-log="8284331" style="{{collectionInfo.bannerUrl?'background-image: url('+collectionInfo.bannerUrl+')':''}}" wx:if="{{collectionInfo}}"></v>
-            <v class="gk" wx:if="{{starResourceList.length}}">
-                <v bindtap="handleToDetail" class="e2r" data-index="{{index}}" data-log="{{item.log}}" wx:for="{{starResourceList}}" wx:key="index">
-                    <v class="e2s">
+            </view>
+            <view bindtap="vS" class="e2q" data-log="8284331" style="{{collectionInfo.bannerUrl?'background-image: url('+collectionInfo.bannerUrl+')':''}}" wx:if="{{collectionInfo}}"></view>
+            <view class="gk" wx:if="{{starResourceList.length}}">
+                <view bindtap="handleToDetail" class="e2r" data-index="{{index}}" data-log="{{item.log}}" wx:for="{{starResourceList}}" wx:key="index">
+                    <view class="e2s">
                         <a src="wx/120f" vClass="e2t" webp="{{false}}"></a>
-                        <v class="j2">{{item.resourceName}}</v>
+                        <view class="j2">{{item.resourceName}}</view>
                         <a src="wx/4daa" vClass="e2t" webp="{{false}}"></a>
-                    </v>
-                    <v class="e2u">{{item.resourceDesc}}</v>
-                    <v class="e2v">
+                    </view>
+                    <view class="e2u">{{item.resourceDesc}}</view>
+                    <view class="e2v">
                         <j externalClass="e2v">
                             <a mode="aspectFill" resizeWidth="{{166}}" src="{{item.goodsInfo.goodsPicInfo.picUrl||DEFAULT_GOODS_IMGS}}" vClass="e2v" webp="{{false}}"></a>
                         </j>
                         <a src="wx/2845.png" vClass="ea" webp="{{false}}" wx:if="{{item.goodsInfo.goodsPicInfo.type===1&&item.goodsInfo.goodsPicInfo.picUrl}}"></a>
-                        <v class="e2w" wx:if="{{item.goodsInfo.explosiveGoodsValue}}">转化率{{item.goodsInfo.explosiveGoodsValue}}%</v>
-                        <v class="e2w" wx:elif="{{item.goodsInfo.hotSaleValue}}">热卖{{item.goodsInfo.hotSaleValue}}件</v>
-                        <v class="e2w" wx:else>赚¥{{item.goodsInfo.goodsMaxCommissionPriceYuan||0}}</v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        <view class="e2w" wx:if="{{item.goodsInfo.explosiveGoodsValue}}">转化率{{item.goodsInfo.explosiveGoodsValue}}%</view>
+                        <view class="e2w" wx:elif="{{item.goodsInfo.hotSaleValue}}">热卖{{item.goodsInfo.hotSaleValue}}件</view>
+                        <view class="e2w" wx:else>赚¥{{item.goodsInfo.goodsMaxCommissionPriceYuan||0}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
         <e longObserver bind:onEnter="KN" bind:onLeave="KM" rootTop="{{searchValue?-kttHeader.navBarHeightRpx-108:4-kttHeader.navBarHeightRpx}}"></e>
-        <v class="tab-container {{sticky?'b51':''}}" style="top: {{(searchValue?kttHeader.navBarHeightRpx+112:kttHeader.navBarHeightRpx)-6}}rpx;">
+        <view class="tab-container {{sticky?'b51':''}}" style="top: {{(searchValue?kttHeader.navBarHeightRpx+112:kttHeader.navBarHeightRpx)-6}}rpx;">
             <scroll-view enableFlex scrollX class="tab-wrap">
-                <v bindtap="handleChangeTab" class="a1f {{index===activeIndex?'a0l':''}}" data-index="{{index}}" mark:log="8305445" mark:logCate_id="{{item.resourceId}}" wx:for="{{tabList}}" wx:key="index">
+                <view bindtap="handleChangeTab" class="a1f {{index===activeIndex?'a0l':''}}" data-index="{{index}}" mark:log="8305445" mark:logCate_id="{{item.resourceId}}" wx:for="{{tabList}}" wx:key="index">
                     <e useNew bind:onImpr="bh">
                         <a externalStyle="{{index===activeIndex?item.icon.styleFocus||item.icon.style:item.icon.styleUnfocus||item.icon.style}}" src="{{index===activeIndex?item.icon.imgFocus||item.icon.img:item.icon.imgUnfocus||item.icon.img}}" vClass="a0n" webp="{{false}}" wx:if="{{item.icon}}"></a>
                         <block wx:else> {{item.name}}<text wx:if="{{item.filterNew}}">({{starTotalNewNum}})</text>
                         </block>
                     </e>
-                </v>
+                </view>
             </scroll-view>
-        </v>
-        <v class="a4i">
+        </view>
+        <view class="a4i">
             <s bind:loadMore="loadStarActivities" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreText="" wx:if="{{activityList.length}}">
                 <or bUserNo="{{bUserNo}}" bind:updateFeedsItemEvent="KO" canCreateModifyGroup="{{canCreateModifyGroup}}" containerClass="{{index===0?'e2j':'e2k'}}" index="{{index}}" item="{{item}}" tracking="{{tracking}}" wx:for="{{activityList}}" wx:key="index"></or>
                 <t></t>
             </s>
-            <v class="tt" wx:elif="{{!hasMore&&!loading}}">
+            <view class="tt" wx:elif="{{!hasMore&&!loading}}">
                 <bw hintText="{{searchValue?'暂无搜索结果':'暂无商品'}}" type="{{searchValue?'search':'goods'}}"></bw>
                 <t></t>
-            </v>
-        </v>
-    </v>
-    <v bindtap="{{hideSide?'':'hN'}}" class="d63 {{hideSide?'t6':''}}">
+            </view>
+        </view>
+    </view>
+    <view bindtap="{{hideSide?'':'hN'}}" class="d63 {{hideSide?'t6':''}}">
         <a data-path="showPointTaskPanel" src="https://promotion.pddpic.com/promo/ktt/wx/524e.png" vClass="cn2 e3p" webp="{{false}}" wx:if="{{showPointTask}}"></a>
         <a data-log="8284161" data-path="showTaskPanel" src="wx/8b2d" vClass="cn2" webp="{{false}}" wx:else></a>
         <a bindtap="KR" src="wx/fe27" vClass="cn2" webp="{{false}}" wx:if="{{hasAutoPlanEntry}}"></a>
-    </v>
+    </view>
     <ot show bindclose="hN" data-path="showPromisePanelGray" wx:if="{{showPromisePanelGray}}"></ot>
     <eu bind:close="u" preLoad="{{false}}" shareParams="{{shareParams}}" show="{{$shareConfig.show}}"></eu>
     <p bindclose="hN" data-path="showTaskPanel" show="{{showTaskPanel}}" title="明星团帮卖任务">
-        <v class="e20" slot="body">
-            <v class="e21">1.本月冲刺任务<text>完成即可在下月获得丰厚奖励</text>
-            </v>
-            <v class="bbe e2x">
-                <v class="fq" style="width: {{curTaskPercent}}%"></v>
-                <v class="bp4 {{curTaskPercent>=100?'e2y':''}}" style="left: {{curTaskPercent}}%"></v>
-                <v class="ckw {{curTaskPercent>80?'e2z':''}}" style="left: {{curTaskPercent}}%">
+        <view class="e20" slot="body">
+            <view class="e21">1.本月冲刺任务<text>完成即可在下月获得丰厚奖励</text>
+            </view>
+            <view class="bbe e2x">
+                <view class="fq" style="width: {{curTaskPercent}}%"></view>
+                <view class="bp4 {{curTaskPercent>=100?'e2y':''}}" style="left: {{curTaskPercent}}%"></view>
+                <view class="ckw {{curTaskPercent>80?'e2z':''}}" style="left: {{curTaskPercent}}%">
                     <block wx:if="{{curTaskPercent>=100}}">销售额已达标</block>
                     <block wx:else>还差¥{{diffTaskYuan}}</block>
-                </v>
-            </v>
-            <v class="dh">
-                <v class="bz6">
-                    <v class="e22">
-                        <text>¥</text>{{taskTargetYuan}}</v>
-                    <v class="kn">本月帮卖目标</v>
-                </v>
-                <v class="bz6">
-                    <v class="e22">
-                        <text>¥</text>{{thisMonthGmvYuan}}</v>
-                    <v class="kn">本月帮卖销售额</v>
-                </v>
-            </v>
-            <v class="e21">2.{{prevMonthTaskList.length?'上':'本'}}月奖励领取</v>
-            <v class="e23" wx:for="{{prevMonthTaskList.length?prevMonthTaskList:thisMonthTaskList}}" wx:key="index">
+                </view>
+            </view>
+            <view class="dh">
+                <view class="bz6">
+                    <view class="e22">
+                        <text>¥</text>{{taskTargetYuan}}</view>
+                    <view class="kn">本月帮卖目标</view>
+                </view>
+                <view class="bz6">
+                    <view class="e22">
+                        <text>¥</text>{{thisMonthGmvYuan}}</view>
+                    <view class="kn">本月帮卖销售额</view>
+                </view>
+            </view>
+            <view class="e21">2.{{prevMonthTaskList.length?'上':'本'}}月奖励领取</view>
+            <view class="e23" wx:for="{{prevMonthTaskList.length?prevMonthTaskList:thisMonthTaskList}}" wx:key="index">
                 <a src="{{item.icon}}" vClass="b70" webp="{{false}}"></a>
-                <v class="e24">
-                    <v class="e25">{{item.text}}</v>
-                    <v>需满足:本月销售额{{item.taskTargetYuan}}元以上 </v>
-                </v>
-                <v bindtap="handleReceive" class="btn {{item.rewardStatus===REWARD_STATUS.FINISHED?'':'bk0'}}" data-index="{{index}}" wx:if="{{prevMonthTaskList.length}}">
+                <view class="e24">
+                    <view class="e25">{{item.text}}</view>
+                    <view>需满足:本月销售额{{item.taskTargetYuan}}元以上 </view>
+                </view>
+                <view bindtap="handleReceive" class="btn {{item.rewardStatus===REWARD_STATUS.FINISHED?'':'bk0'}}" data-index="{{index}}" wx:if="{{prevMonthTaskList.length}}">
                     <block wx:if="{{item.rewardStatus===REWARD_STATUS.FINISHED}}">去领取</block>
                     <block wx:elif="{{item.rewardStatus===REWARD_STATUS.RECEIVED}}">已领取</block>
                     <block wx:else>未解锁</block>
-                </v>
-            </v>
+                </view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <p bindclose="hN" data-path="showPointTaskPanel" show="{{showPointTaskPanel}}">
-        <v class="e26" slot="body">
+        <view class="e26" slot="body">
             <a src="wx/113a" vClass="bq" webp="{{false}}"></a>
-            <v class="e27">
-                <v catchtap="hN" class="e28" data-path="showRuleDialog"></v>
-                <v class="avk"> 任务剩余时间 <ou endTime="{{starEndTime}}"></ou>
-                </v>
-            </v>
-            <v class="e29">
-                <v class="e2-"> 积分进度<text class="e3a">每帮卖1元对应1积分</text>
-                </v>
-                <v class="e3b">
+            <view class="e27">
+                <view catchtap="hN" class="e28" data-path="showRuleDialog"></view>
+                <view class="avk"> 任务剩余时间 <ou endTime="{{starEndTime}}"></ou>
+                </view>
+            </view>
+            <view class="e29">
+                <view class="e2-"> 积分进度<text class="e3a">每帮卖1元对应1积分</text>
+                </view>
+                <view class="e3b">
                     <a src="wx/3841" vClass="ct0" webp="{{false}}" wx:if="{{!starDiffGmv}}"></a>
-                    <v class="e3c" style="left: {{starTaskPercent>80?80:starTaskPercent}}%" wx:else>还差{{starDiffGmv}}积分</v>
-                    <v class="e3d" style="left: {{starTaskPercent}}%"></v>
-                    <v class="e3e" style="width: {{100-starTaskPercent}}%;"></v>
+                    <view class="e3c" style="left: {{starTaskPercent>80?80:starTaskPercent}}%" wx:else>还差{{starDiffGmv}}积分</view>
+                    <view class="e3d" style="left: {{starTaskPercent}}%"></view>
+                    <view class="e3e" style="width: {{100-starTaskPercent}}%;"></view>
                     <a bindtap="handleShowDialog" src="{{!starDiffGmv?'https://promotion.pddpic.com/promo/ktt/wx/d9df.png':'https://promotion.pddpic.com/promo/ktt/wx/5649.gif'}}" vClass="b6_" webp="{{false}}"></a>
-                </v>
-                <v class="e3f">
-                    <v class="e3g">已有积分<text>{{starCurrGmv}}</text>
-                    </v>
-                    <v class="e3g">目标积分<text>{{starTargetGmv}}</text>
-                    </v>
-                </v>
-            </v>
-            <v class="e29 e2_">
-                <v class="e2-">每日任务</v>
-                <v class="e3h {{index===0?'e3i':''}}" wx:for="{{dailyTaskList}}" wx:key="index">
+                </view>
+                <view class="e3f">
+                    <view class="e3g">已有积分<text>{{starCurrGmv}}</text>
+                    </view>
+                    <view class="e3g">目标积分<text>{{starTargetGmv}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="e29 e2_">
+                <view class="e2-">每日任务</view>
+                <view class="e3h {{index===0?'e3i':''}}" wx:for="{{dailyTaskList}}" wx:key="index">
                     <a src="{{item.taskType===0?'https://promotion.pddpic.com/promo/ktt/wx/aa4b.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/4944.png.slim.png'}}" vClass="e3j" webp="{{false}}"></a>
-                    <v class="e3k">{{item.desc}}</v>
-                    <v class="e3l e3m" wx:if="{{item.status===LIMIT_STAR_TASK.RECEIVED}}">已完成</v>
-                    <v bindtap="KQ" class="e3l" data-index="{{index}}" wx:else>{{item.status===LIMIT_STAR_TASK.FINISHED?'点击领取':'去完成'}}</v>
-                </v>
-            </v>
+                    <view class="e3k">{{item.desc}}</view>
+                    <view class="e3l e3m" wx:if="{{item.status===LIMIT_STAR_TASK.RECEIVED}}">已完成</view>
+                    <view bindtap="KQ" class="e3l" data-index="{{index}}" wx:else>{{item.status===LIMIT_STAR_TASK.FINISHED?'点击领取':'去完成'}}</view>
+                </view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <c bind:close="hN" closeType="inner" data-path="showSuccOpenDialog" wx:if="{{showSuccOpenDialog}}">
-        <v class="erf">
-            <v class="cvo">恭喜你永久开通 <a src="wx/a234" vClass="e3n" webp="{{false}}"></a>
-            </v>
-            <v class="del">明星团由快团团官方严选，助力团长安心帮卖～</v>
-            <v bindtap="handleToHelpSell" class="ehl">去帮卖</v>
-        </v>
+        <view class="erf">
+            <view class="cvo">恭喜你永久开通 <a src="wx/a234" vClass="e3n" webp="{{false}}"></a>
+            </view>
+            <view class="del">明星团由快团团官方严选，助力团长安心帮卖～</view>
+            <view bindtap="handleToHelpSell" class="ehl">去帮卖</view>
+        </view>
     </c>
     <c bind:close="hN" closeType="inner" data-path="showRuleDialog" wx:if="{{showRuleDialog}}">
-        <v class="e3o">
-            <v class="blx">任务规则</v>
-            <v class="u">
-                <text>积分进度：</text>限时帮卖任务需要在21 天内完成，完成后即可领取奖励；到期未完成，则限时帮卖任务关闭；参加限时帮卖任务期间，每帮卖 1 元对应获得 1 积分；同时可以参加每日任务获得额外积分</v>
-            <v class="u">
-                <text>每日任务：</text>每日浏览明星团主页获得 2 积分（不要求浏览时间），每日开启帮卖 6 个明星团帮卖团获得 8 积分；任务会在每天零点刷新，完成任务后清及时领取</v>
-        </v>
+        <view class="e3o">
+            <view class="blx">任务规则</view>
+            <view class="u">
+                <text>积分进度：</text>限时帮卖任务需要在21 天内完成，完成后即可领取奖励；到期未完成，则限时帮卖任务关闭；参加限时帮卖任务期间，每帮卖 1 元对应获得 1 积分；同时可以参加每日任务获得额外积分</view>
+            <view class="u">
+                <text>每日任务：</text>每日浏览明星团主页获得 2 积分（不要求浏览时间），每日开启帮卖 6 个明星团帮卖团获得 8 积分；任务会在每天零点刷新，完成任务后清及时领取</view>
+        </view>
     </c>
 </r>

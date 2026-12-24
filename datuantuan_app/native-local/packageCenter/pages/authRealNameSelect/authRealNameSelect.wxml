@@ -1,54 +1,54 @@
 <r style="display: contents">
     <el usePlace title="团长入驻"></el>
-    <v class="crv" wx:if="{{canAuthByGray}}">
-        <v class="gr">填写经营地址，完成实名入驻后即可开团</v>
-        <v class="cxw">
-            <v class="a_5">
-                <v class="t">填写经营地址</v>
-            </v>
-            <v class="a_5" wx:if="{{!$gray.setRegionWhite}}">
-                <v class="cxx">所在地区</v>
-                <v class="cxy">
+    <view class="crv" wx:if="{{canAuthByGray}}">
+        <view class="gr">填写经营地址，完成实名入驻后即可开团</view>
+        <view class="cxw">
+            <view class="a_5">
+                <view class="t">填写经营地址</view>
+            </view>
+            <view class="a_5" wx:if="{{!$gray.setRegionWhite}}">
+                <view class="cxx">所在地区</view>
+                <view class="cxy">
                     <hu bindchange="bindRegionChange" value="{{deliveryAddress}}">
-                        <v class="{{!deliveryAddressFormatValue?'cx0':'cxz'}}">{{!deliveryAddressFormatValue?'请选择省市区':deliveryAddressFormatValue}}</v>
+                        <view class="{{!deliveryAddressFormatValue?'cx0':'cxz'}}">{{!deliveryAddressFormatValue?'请选择省市区':deliveryAddressFormatValue}}</view>
                     </hu>
-                </v>
-                <v class="ev"></v>
-            </v>
-            <v class="a_5">
-                <v class="cxx">详情地址</v>
+                </view>
+                <view class="ev"></view>
+            </view>
+            <view class="a_5">
+                <view class="cxx">详情地址</view>
                 <textarea autoHeight disableDefaultPadding bindblur="changeValue" bindinput="changeValue" class="cx1" maxlength="60" placeholder="请填写位置信息" placeholderStyle="color: #9c9c9c" value="{{position}}"></textarea>
-                <v bindtap="getLocation" class="aoi"></v>
-            </v>
-            <v class="cx2">以上地址将作为经营者相关争议解决的有效送达地址，请认真填写</v>
-        </v>
-        <v class="cx3" wx:if="{{showMainCategory}}">
-            <v class="cx4">主营类目</v>
-            <v class="cx5">{{mainCategorySubtitle}}</v>
-            <v class="cx6">
-                <v bindtap="toggleMainCategory" class="cx7 {{selectedCategoryMp[item.id]?'lz':''}}" data-id="{{item.id}}" wx:for="{{mainCategoryList}}" wx:key="id">
+                <view bindtap="getLocation" class="aoi"></view>
+            </view>
+            <view class="cx2">以上地址将作为经营者相关争议解决的有效送达地址，请认真填写</view>
+        </view>
+        <view class="cx3" wx:if="{{showMainCategory}}">
+            <view class="cx4">主营类目</view>
+            <view class="cx5">{{mainCategorySubtitle}}</view>
+            <view class="cx6">
+                <view bindtap="toggleMainCategory" class="cx7 {{selectedCategoryMp[item.id]?'lz':''}}" data-id="{{item.id}}" wx:for="{{mainCategoryList}}" wx:key="id">
                     <text>{{item.name}}</text>
-                </v>
-            </v>
-            <v class="cx8" wx:if="{{showQualificationTip}}">
+                </view>
+            </view>
+            <view class="cx8" wx:if="{{showQualificationTip}}">
                 <a src="c8506696-8ce3-4e7c-be8a-163ee56e9d7a" vClass="cx9"></a>
-                <v class="cx_">所选类目需提供资质，建议使用个体工商户或企业主体入驻</v>
-            </v>
-        </v>
-        <v class="b0c">
-            <v class="t">入驻主体类型</v>
-            <v class="ar5">
-                <v bindtap="changeAuthType" class="arl" data-type="{{item.type}}" wx:for="{{AUTH_SELECT_LIST}}" wx:key="index">
+                <view class="cx_">所选类目需提供资质，建议使用个体工商户或企业主体入驻</view>
+            </view>
+        </view>
+        <view class="b0c">
+            <view class="t">入驻主体类型</view>
+            <view class="ar5">
+                <view bindtap="changeAuthType" class="arl" data-type="{{item.type}}" wx:for="{{AUTH_SELECT_LIST}}" wx:key="index">
                     <m select="{{authType===item.type}}"></m>
                     <text>{{item.name}}</text>
-                </v>
-            </v>
-        </v>
+                </view>
+            </view>
+        </view>
         <g externalClass="cx-" src="https://promotion.pddpic.com/promo/ktt/wx/9c49.png.slim.png" wx:if="{{authType===AUTH_SELECT_TYPE.BUSINESS}}"></g>
         <g externalClass="cya" src="https://promotion.pddpic.com/promo/ktt/wx/1714.png.slim.png" wx:elif="{{authType===AUTH_SELECT_TYPE.COMPANY}}"></g>
         <g externalClass="cyb" src="https://promotion.pddpic.com/promo/ktt/wx/169a.png.slim.png" wx:elif="{{authType===AUTH_SELECT_TYPE.LAND}}"></g>
         <g externalClass="cyc" src="https://promotion.pddpic.com/promo/ktt/wx/b222.png.slim.png" wx:elif="{{authType===AUTH_SELECT_TYPE.OUTSIDE}}"></g>
         <hw bindconfirm="navToAuth" okText="去入驻" type="confirm"></hw>
-    </v>
+    </view>
     <jj bind:close="closeQualificationDialog" bind:continuePersonalAuth="continuePersonalAuth" wx:if="{{showQualificationDialog}}"></jj>
 </r>

@@ -1,57 +1,57 @@
 <r style="display: contents">
     <el hiddenBorder usePlace>
-        <v class="fjh" style="padding-right: {{titleRight}}rpx" wx:if="{{selfRole===GROUP_MEMBER}}">
-            <v class="fji">
-                <v class="fgx {{topLabelList.length?'':'fjj'}}">{{otherConvInfo.convInfo.name}}</v>
-                <v class="gb" wx:if="{{topLabelList.length}}">
-                    <v class="lj" wx:for="{{topLabelList}}" wx:key="index">{{item}}</v>
-                </v>
-            </v>
+        <view class="fjh" style="padding-right: {{titleRight}}rpx" wx:if="{{selfRole===GROUP_MEMBER}}">
+            <view class="fji">
+                <view class="fgx {{topLabelList.length?'':'fjj'}}">{{otherConvInfo.convInfo.name}}</view>
+                <view class="gb" wx:if="{{topLabelList.length}}">
+                    <view class="lj" wx:for="{{topLabelList}}" wx:key="index">{{item}}</view>
+                </view>
+            </view>
             <a bindtap="forwardToMain" data-log="9532102" data-user-no="{{toUserNo}}" externalStyle="left:{{menuButtonLeft-100}}rpx;" src="wx/4e43" vClass="fjk" wx:if="{{toUserNo}}"></a>
-        </v>
-        <v class="fjl" style="padding-right: {{titleRight}}rpx" wx:else>
-            <v bindtap="copy" class="fjm" data-content="{{otherConvInfo.convInfo.name}}">
-                <v class="j2">{{otherConvInfo.convInfo.name}}</v>
-                <v class="fjn" wx:if="{{promotionSign}}">推客</v>
-            </v>
-            <v class="fjo">
+        </view>
+        <view class="fjl" style="padding-right: {{titleRight}}rpx" wx:else>
+            <view bindtap="copy" class="fjm" data-content="{{otherConvInfo.convInfo.name}}">
+                <view class="j2">{{otherConvInfo.convInfo.name}}</view>
+                <view class="fjn" wx:if="{{promotionSign}}">推客</view>
+            </view>
+            <view class="fjo">
                 <block wx:if="{{showCustomeHeaderInfo}}">
-                    <v class="fjq" wx:if="{{customerHeaderInfo.orderCnt}}">跟团数:{{customerHeaderInfo.orderCnt}}次</v>
-                    <v class="fjp" wx:if="{{customerHeaderInfo.orderAmount}}">总消费:￥{{customerHeaderInfo.orderAmount}}</v>
+                    <view class="fjq" wx:if="{{customerHeaderInfo.orderCnt}}">跟团数:{{customerHeaderInfo.orderCnt}}次</view>
+                    <view class="fjp" wx:if="{{customerHeaderInfo.orderAmount}}">总消费:￥{{customerHeaderInfo.orderAmount}}</view>
                 </block>
                 <block wx:elif="{{customerInfo.showType===HEADER_INFO_TYPE.MEMBER}}">
-                    <v class="fjq" wx:if="{{customerInfo.orderCnt}}">跟团数:{{customerInfo.orderCnt}}次</v>
-                    <v class="fjp" wx:if="{{customerInfo.orderAmount}}">总消费:￥{{customerInfo.orderAmount}}</v>
+                    <view class="fjq" wx:if="{{customerInfo.orderCnt}}">跟团数:{{customerInfo.orderCnt}}次</view>
+                    <view class="fjp" wx:if="{{customerInfo.orderAmount}}">总消费:￥{{customerInfo.orderAmount}}</view>
                 </block>
                 <block wx:elif="{{customerInfo.showType===HEADER_INFO_TYPE.HELPSELL}}">
-                    <v class="fjq" wx:if="{{customerInfo.helpSellOrderCnt}}">帮卖单数:{{customerInfo.helpSellOrderCnt}}次</v>
-                    <v class="fjp" wx:if="{{customerInfo.helpSellOrderAmount}}">总帮卖金额:￥{{customerInfo.helpSellOrderAmount}}</v>
+                    <view class="fjq" wx:if="{{customerInfo.helpSellOrderCnt}}">帮卖单数:{{customerInfo.helpSellOrderCnt}}次</view>
+                    <view class="fjp" wx:if="{{customerInfo.helpSellOrderAmount}}">总帮卖金额:￥{{customerInfo.helpSellOrderAmount}}</view>
                 </block>
-            </v>
-        </v>
+            </view>
+        </view>
     </el>
     <block wx:if="{{!isRiskUser}}">
-        <v class="b0m" wx:if="{{showRiskTips}}">对方账号存在异常，请仔细核对，请勿私下转账交易</v>
+        <view class="b0m" wx:if="{{showRiskTips}}">对方账号存在异常，请仔细核对，请勿私下转账交易</view>
         <qd bind:subscribeStatusChange="subscribeStatusChange" groupCommanderInfo="{{otherConvInfo}}" wx:if="{{!isB}}"></qd>
         <scroll-view scrollAnchoring scrollY bind:tap="msgListContainerAction" bindscrolltoupper="pullUpLoadList" class="message-scroll-view" scrollTop="{{scrollTop}}" style="height:{{chatListHeight-(keyboardHeight||functionBoardHeight)-(showSubscribe&&!isB?156:0)}}rpx" upperThreshold="200">
             <view skipVCompress class="ac0" wx:if="{{showPullUpLoading}}">正在加载中..</view>
             <view skipVCompress id="chatListScrollComponent" style="padding-bottom: 34px;">
-                <v class="{{messageItem.message.hidden?'':'message-item'}}" wx:for="{{messageList}}" wx:for-index="idx" wx:for-item="messageItem" wx:key="ts">
+                <view class="{{messageItem.message.hidden?'':'message-item'}}" wx:for="{{messageList}}" wx:for-index="idx" wx:for-item="messageItem" wx:key="ts">
                     <qh messageItem="{{messageItem}}" wx:if="{{messageItem.message.templateName===CARD_METHOD_NAME.KTT_INFO_TEXT_RISK_TIP_CARD}}"></qh>
-                    <v class="record-is-left" wx:elif="{{messageItem.message.from.userType===otherConvInfo.convUserType}}">
+                    <view class="record-is-left" wx:elif="{{messageItem.message.from.userType===otherConvInfo.convUserType}}">
                         <block wx:if="{{messageItem.message.type!==MESSAGE_TYPE.WITHDRAW_MSG}}">
                             <a bind:tap="{{!isB?'forwardToMain':''}}" data-user-no="{{messageItem.message.from.hostId}}" src="{{otherConvInfo.convInfo.avatar}}" vClass="h" wx:if="{{messageItem.message.templateName!=='ktt_visitor_enter_conv_auto_send_order_card'&&messageItem.message.templateName!=='ktt_visitor_enter_conv_auto_send_group_card'}}"></a>
                             <p4 isLeft bigCommanderUserNo="{{$bigCommanderUserNo}}" bind:handleClickMenuItem="handleClickMenuItem" bind:handleLongpress="msgContentLongPress" bind:sendCardMsgFunc="throttleSendCard" bind:showVideo="showVideo" chatTextLinkWhite="{{chatTextLinkWhite}}" messageItem="{{messageItem.message}}" parseEmoji="{{parseEmoji}}" selfRole="{{selfRole}}" showMessageItemOperator="{{messageItemOperatorShowMap[messageItem.message.msgId]}}" sourceUserInfo="{{messageItem.sourceUserInfo}}"></p4>
                         </block>
-                        <v class="fkm" wx:elif="{{messageItem.message&&messageItem.message.type===MESSAGE_TYPE.WITHDRAW_MSG}}"> 对方撤回了一条消息 </v>
-                    </v>
-                    <v class="fjr" wx:elif="{{messageItem.message&&messageItem.message.from.userType===selfRole&&messageItem.message.type!==MESSAGE_TYPE.WITHDRAW_MSG}}">
-                        <v class="fjs">
+                        <view class="fkm" wx:elif="{{messageItem.message&&messageItem.message.type===MESSAGE_TYPE.WITHDRAW_MSG}}"> 对方撤回了一条消息 </view>
+                    </view>
+                    <view class="fjr" wx:elif="{{messageItem.message&&messageItem.message.from.userType===selfRole&&messageItem.message.type!==MESSAGE_TYPE.WITHDRAW_MSG}}">
+                        <view class="fjs">
                             <p4 bigCommanderUserNo="{{$bigCommanderUserNo}}" bind:handleClickMenuItem="handleClickMenuItem" bind:handleLongpress="msgContentLongPress" bind:sendCardMsgFunc="throttleSendCard" bind:showVideo="showVideo" bind:switchMsgWithdrawOperation="switchMsgWithdrawOperation" chatTextLinkWhite="{{chatTextLinkWhite}}" idx="{{idx}}" messageItem="{{messageItem.message}}" ownerUserNo="{{$bigCommanderUserNo}}" parseEmoji="{{parseEmoji}}" query="{{$query}}" selfRole="{{selfRole}}" showMessageItemOperator="{{messageItemOperatorShowMap[messageItem.message.msgId]}}" sourceUserInfo="{{messageItem.sourceUserInfo}}" userInfo="{{userInfo}}"></p4>
                             <a bind:tap="{{isB?'forwardToMain':''}}" data-user-no="{{messageItem.message.from.hostId}}" src="{{bigCommanderUserData.avatar||userInfo.avatar}}" vClass="h" wx:if="{{!imgUtil.includes(noAvatarTemplateNames,messageItem.message.templateName)}}"></a>
-                        </v>
-                        <v class="fjt" wx:if="{{!imgUtil.includes(noAvatarTemplateNames,messageItem.message.templateName)}}">{{messageItem.message.msgId>hasReadMarkTime?'未读':'已读'}}</v>
-                    </v>
+                        </view>
+                        <view class="fjt" wx:if="{{!imgUtil.includes(noAvatarTemplateNames,messageItem.message.templateName)}}">{{messageItem.message.msgId>hasReadMarkTime?'未读':'已读'}}</view>
+                    </view>
                     <block wx:elif="{{messageItem.isCard}}">
                         <p8 activityCardInfo="{{messageItem.activityCardInfo}}" bind:send="throttleSendCard" data-index="{{idx}}" wx:if="{{messageItem.activityCardInfo.timeStr&&messageItem.showActivityCard}}"></p8>
                         <p9 bind:send="throttleSendCard" data-index="{{idx}}" isB="{{isB}}" parentOrderSn="{{messageItem.orderItem.parentOrderSn}}" subOrderList="{{messageItem.orderItem.subOrderList}}" wx:if="{{messageItem.orderItem.subOrderList.length>0&&messageItem.orderItem.parentOrderSn&&messageItem.showOrderCard}}"></p9>
@@ -59,77 +59,77 @@
                             <qg bind:subscribe="triggerSubscribe" isSubscribed="{{noReplySubscribed}}"></qg>
                         </e>
                     </block>
-                    <v class="fkm" wx:elif="{{messageItem.message&&messageItem.message.type===MESSAGE_TYPE.WITHDRAW_MSG}}"> {{'您撤回了一条消息'+(withdrawMsgReEditMap[messageItem.message.msgId]?'，':'')}} <text bind:tap="handleReEditMsg" data-msgid="{{messageItem.message.msgId}}" style="color: #07c160" wx:if="{{withdrawMsgReEditMap[messageItem.message.msgId]}}">重新编辑</text>
-                    </v>
-                    <v class="fju" wx:else> {{messageItem.content}} </v>
-                </v>
+                    <view class="fkm" wx:elif="{{messageItem.message&&messageItem.message.type===MESSAGE_TYPE.WITHDRAW_MSG}}"> {{'您撤回了一条消息'+(withdrawMsgReEditMap[messageItem.message.msgId]?'，':'')}} <text bind:tap="handleReEditMsg" data-msgid="{{messageItem.message.msgId}}" style="color: #07c160" wx:if="{{withdrawMsgReEditMap[messageItem.message.msgId]}}">重新编辑</text>
+                    </view>
+                    <view class="fju" wx:else> {{messageItem.content}} </view>
+                </view>
             </view>
         </scroll-view>
-        <v class="fjv">
-            <v class="fka" wx:if="{{!isForbidden&&!$query.hideToolBar}}">
-                <v bindtap="navToConcatOfficial" class="fkg" wx:if="{{hasAfsEntry}}">联系官方售后</v>
+        <view class="fjv">
+            <view class="fka" wx:if="{{!isForbidden&&!$query.hideToolBar}}">
+                <view bindtap="navToConcatOfficial" class="fkg" wx:if="{{hasAfsEntry}}">联系官方售后</view>
                 <e bind:onImpr="onHoverCallImpr">
-                    <v bind:tap="handleClick" class="fke" data-click-page-el-sn="5554472" data-from="tool" data-type="phone-hovering" wx:if="{{!hideEntry}}">联系团长售后</v>
+                    <view bind:tap="handleClick" class="fke" data-click-page-el-sn="5554472" data-from="tool" data-type="phone-hovering" wx:if="{{!hideEntry}}">联系团长售后</view>
                 </e>
-                <v bind:tap="toggleUserPortrailPanel" class="fkf" wx:if="{{selfRole===GROUP_COMMANDER&&hasViewMembersPerm}}">客户画像</v>
-                <v bind:tap="showOrderAction" class="fkj no-margin-left">
+                <view bind:tap="toggleUserPortrailPanel" class="fkf" wx:if="{{selfRole===GROUP_COMMANDER&&hasViewMembersPerm}}">客户画像</view>
+                <view bind:tap="showOrderAction" class="fkj no-margin-left">
                     <a src="wx/efcd.png" vClass="fkk"></a>
-                    <v class="fkl"> {{selfRole===GROUP_COMMANDER?'Ta的订单':'我的订单'}} </v>
-                </v>
-                <v bind:tap="showQuicklyReplyShow" class="fkj fki" wx:if="{{selfRole===GROUP_COMMANDER}}">快捷回复</v>
-                <v bind:tap="hotRecommendAction" class="fkb" wx:if="{{selfRole===GROUP_MEMBER}}">爆款推荐</v>
-                <v bind:tap="helpSellEvalutaion" class="fkd" wx:if="{{selfRole===GROUP_MEMBER&&showHelpSellEvaluation}}"> 帮卖评价 <v class="nl" wx:if="{{showHelpSellRedPoint}}"></v>
-                </v>
-                <v catchtap="handleClick" class="fkc" data-type="setting" wx:if="{{selfRole!==GROUP_COMMANDER}}">提醒设置</v>
-                <v catchtap="handleSendLocalLifeAssistant" class="fkh" wx:if="{{showLocalLifeAssistant}}">本地生活助手</v>
-            </v>
-            <v class="fil">
-                <v class="fjw">
+                    <view class="fkl"> {{selfRole===GROUP_COMMANDER?'Ta的订单':'我的订单'}} </view>
+                </view>
+                <view bind:tap="showQuicklyReplyShow" class="fkj fki" wx:if="{{selfRole===GROUP_COMMANDER}}">快捷回复</view>
+                <view bind:tap="hotRecommendAction" class="fkb" wx:if="{{selfRole===GROUP_MEMBER}}">爆款推荐</view>
+                <view bind:tap="helpSellEvalutaion" class="fkd" wx:if="{{selfRole===GROUP_MEMBER&&showHelpSellEvaluation}}"> 帮卖评价 <view class="nl" wx:if="{{showHelpSellRedPoint}}"></view>
+                </view>
+                <view catchtap="handleClick" class="fkc" data-type="setting" wx:if="{{selfRole!==GROUP_COMMANDER}}">提醒设置</view>
+                <view catchtap="handleSendLocalLifeAssistant" class="fkh" wx:if="{{showLocalLifeAssistant}}">本地生活助手</view>
+            </view>
+            <view class="fil">
+                <view class="fjw">
                     <label class="fjx" for="">
                         <input confirmHold holdKeyboard adjustPosition="{{false}}" bindblur="onBlur" bindconfirm="onConfirm" bindfocus="onFocus" bindinput="onInput" class="fj1 {{showMediaClickBtn?'fj2':'fj3'}}" confirmType="send" cursor="{{cursor}}" cursorSpacing="8px" focus="{{focus}}" maxlength="{{500}}" style="min-height:20px; max-height: {{inputMaxHeight+10}}px;" value="{{inputMsg}}"></input>
                     </label>
-                </v>
+                </view>
                 <view bindtap="showEmoji" class="fjy fj0" hoverClass="lz">
                     <a noProcessUrl mode="aspectFit" src="https://funimg.pddpic.com/wxappimg/2020-08-26/3b941e89-58ee-4a40-ae84-b887ca1ba7cc.svg" vClass="reply_tool_pic"></a>
                 </view>
                 <view bindtap="showFunction" class="fjy fjz" hoverClass="lz" wx:if="{{showMediaClickBtn}}">
                     <a mode="aspectFit" src="wx/0def.png" vClass="reply_tool_pic"></a>
                 </view>
-                <v bind:tap="sendMsg" class="ekr" wx:else>发送</v>
-            </v>
-            <v class="fj4 {{functionShow||emojiShow?'ar8':''}}" style="height: {{keyboardHeight-$appData.areaBottom||functionBoardHeight}}rpx;">
+                <view bind:tap="sendMsg" class="ekr" wx:else>发送</view>
+            </view>
+            <view class="fj4 {{functionShow||emojiShow?'ar8':''}}" style="height: {{keyboardHeight-$appData.areaBottom||functionBoardHeight}}rpx;">
                 <view class="reply_panel" hidden="{{!emojiShow}}">
                     <p7 binddelemoji="deleteEmoji" bindinsertemoji="insertEmoji" bindsend="onsend" class="mp-emoji" height="{{EMOJI_HEIGHT}}" source="{{emojiSource}}"></p7>
                 </view>
                 <view class="fj5" hidden="{{!functionShow}}">
-                    <v class="fj6">
+                    <view class="fj6">
                         <swiper bindchange="handleSwiperChange" class="e7" style="height: {{FUNCTION_HEIGHT}}rpx">
                             <swiper-item wx:for="{{getMediaInfo.getMediaSpaceInfo(isB,isSelf,isForbidden,hasSetCouponPerm,$query.isShowChatTransferItem,hideEntry)}}" wx:for-item="currentPageItem" wx:key="currentPageIndex">
-                                <v catchtap="handleClick" class="fj8" data-click-page-el-sn="{{item.clickPageElSn}}" data-type="{{item.type}}" wx:for="{{currentPageItem}}" wx:key="index">
+                                <view catchtap="handleClick" class="fj8" data-click-page-el-sn="{{item.clickPageElSn}}" data-type="{{item.type}}" wx:for="{{currentPageItem}}" wx:key="index">
                                     <e bind:onImpr="onMediaSpaceImpr" data-impr="{{item.imprPageElSn}}">
-                                        <v class="fj9">
-                                            <v class="fj_">
+                                        <view class="fj9">
+                                            <view class="fj_">
                                                 <a src="{{item.url}}" vClass="fj-"></a>
-                                            </v>
-                                            <v class="d4">{{item.text}}</v>
-                                        </v>
+                                            </view>
+                                            <view class="d4">{{item.text}}</view>
+                                        </view>
                                     </e>
-                                </v>
+                                </view>
                             </swiper-item>
                         </swiper>
-                        <v class="lx" wx:if="{{getMediaInfo.getMediaSpaceInfo(isB,isSelf,isForbidden,hasSetCouponPerm,$query.isShowChatTransferItem,hideEntry).length>1}}">
-                            <v class="ly {{currentDotsIndex===index?'fj7':''}}" wx:for="{{getMediaInfo.getMediaSpaceInfo(isB,isSelf,isForbidden,hasSetCouponPerm,$query.isShowChatTransferItem,hideEntry)}}" wx:key="index"></v>
-                        </v>
-                    </v>
+                        <view class="lx" wx:if="{{getMediaInfo.getMediaSpaceInfo(isB,isSelf,isForbidden,hasSetCouponPerm,$query.isShowChatTransferItem,hideEntry).length>1}}">
+                            <view class="ly {{currentDotsIndex===index?'fj7':''}}" wx:for="{{getMediaInfo.getMediaSpaceInfo(isB,isSelf,isForbidden,hasSetCouponPerm,$query.isShowChatTransferItem,hideEntry)}}" wx:key="index"></view>
+                        </view>
+                    </view>
                 </view>
-            </v>
+            </view>
             <t></t>
-        </v>
-        <v bind:tap="gotoLive" class="au" style="top: {{NAV_BAR_HEIGHT_RPX+24+(showSubscribe&&!isB?126:0)}}rpx;" wx:if="{{selfRole===GROUP_MEMBER&&liveSign}}">
+        </view>
+        <view bind:tap="gotoLive" class="au" style="top: {{NAV_BAR_HEIGHT_RPX+24+(showSubscribe&&!isB?126:0)}}rpx;" wx:if="{{selfRole===GROUP_MEMBER&&liveSign}}">
             <a mode="widthFix" src="wx/0d63.gif" vClass="by2"></a>
-            <v class="aw">直播中</v>
-            <v class="d"></v>
-        </v>
+            <view class="aw">直播中</view>
+            <view class="d"></view>
+        </view>
     </block>
     <qa bind:close="handleCloseOrderListDialog" bind:loadMore="getOrderList" bind:setOrderInfo="setOrderInfo" hasMore="{{orderListHasMore}}" isB="{{isB}}" orderList="{{orderList}}" showOrderListDialog="{{showOrderListDialog}}"></qa>
     <p_ bind:closeQuicklyReplyPanel="closeQuicklyReplyPanel" bind:sendMsg="onSendMsg" quicklyReplyShow="{{quicklyReplyShow}}"></p_>
@@ -138,7 +138,7 @@
     <qc bind:close="setDataBooleanChange" clickPageElSn="5446438" data-path="showCouponSetDialog" followerUserNo="{{toUserNo}}" sceneType="{{EXCLUSIVE_COUPON_SCENE.chat}}" wx:if="{{showCouponSetDialog}}"></qc>
     <o0 bind:closePanel="handleClose" bind:transferChatSuccess="transferChatSuccess" hadSelectConvIdList="{{[convId]}}" show="{{showTransferChatPanel}}" userList="{{[toUserNo]}}"></o0>
     <d2 haveBefore bind:close="switchMsgWithdrawOperation" bind:onValueChange="handleOperateChange" haveBeforeBorder="{{false}}" options="{{operatePanelOptions}}" show="{{showOperatePanel}}">
-        <v class="euo" slot="before">是否撤回该条消息</v>
+        <view class="euo" slot="before">是否撤回该条消息</view>
     </d2>
     <ce bind:emitter="onShowEnterpriseWeChatMsg" depsAry="{{[otherConvInfo,isInitHistory]}}" keyIdxJSON="{{keyIdxJSON}}" wx:if="{{showEnterpriseWeChatCompulter}}"></ce>
     <qe contactUrl="{{contactUrl}}" wx:if="{{showEnterpriseWeChatDialog}}"></qe>

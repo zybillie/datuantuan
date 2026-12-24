@@ -1,15 +1,15 @@
 <c useDefaultBg bind:close="handleClose" closeType="inner">
-    <v class="o">
-        <v class="cqp"></v>
-        <v class="dl">
+    <view class="o">
+        <view class="cqp"></view>
+        <view class="dl">
             <a mode="aspectFill" src="{{nextManager.avatar}}" vClass="h" wx:if="{{nextManager.avatar}}"></a>
             <text class="j">{{nextManager.nickname}}</text>
             <text>暂未签署</text>
             <text catchtap="rB" class="cnt">{{PROTOCOL_NAME[PROTOCOL_TYPE.ktt_helpsell]}}</text>
             <text wx:if="{{isExchange}}">，导致更换失败。请先移除当前管理员再向新管理员发送邀请</text>
             <text wx:else>，请发送邀请给管理员</text>
-        </v>
+        </view>
         <button bindtap="Fo" class="lm" wx:if="{{isExchange}}">移除当前管理员</button>
         <button class="lm" openType="share" wx:else>发送邀请</button>
-    </v>
+    </view>
 </c>

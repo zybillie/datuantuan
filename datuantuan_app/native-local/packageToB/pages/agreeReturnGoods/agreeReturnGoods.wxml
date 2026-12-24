@@ -1,43 +1,43 @@
 <r style="display: contents">
     <el usePlace title="退货地址"></el>
-    <v class="gil">
-        <v class="gim">
-            <v class="t">团员需将退货商品寄到以下地址</v>
-            <v catch:tap="chooseAddress" class="bml" wx:if="{{returnAddress&&returnAddress.addressId}}">
-                <v class="left">
-                    <v class="gin">
+    <view class="gil">
+        <view class="gim">
+            <view class="t">团员需将退货商品寄到以下地址</view>
+            <view catch:tap="chooseAddress" class="bml" wx:if="{{returnAddress&&returnAddress.addressId}}">
+                <view class="left">
+                    <view class="gin">
                         <text class="j2">{{returnAddress.name}}</text>
                         <text class="f4k">{{returnAddress.mobile}}</text>
-                    </v>
-                    <v class="gio">{{returnAddress.addressDetail}}</v>
-                    <v class="gip" wx:if="{{activityLastUsedAddrId===returnAddress.addressId}}">此团购上次使用</v>
-                </v>
-                <v class="right">
-                    <v class="ev"></v>
-                </v>
-            </v>
-            <v class="giq" wx:else>
-                <v class="left">退货地址</v>
-                <v catch:tap="chooseAddress" class="right">
-                    <v class="gir">去选择</v>
-                    <v class="ev lz"></v>
-                </v>
-            </v>
-        </v>
-        <v class="ggs">
-            <v class="azl">
-                <v class="d4">退款留言</v>
-                <v class="gis">{{refundDesc.length}}/100</v>
-            </v>
-            <v class="git">
+                    </view>
+                    <view class="gio">{{returnAddress.addressDetail}}</view>
+                    <view class="gip" wx:if="{{activityLastUsedAddrId===returnAddress.addressId}}">此团购上次使用</view>
+                </view>
+                <view class="right">
+                    <view class="ev"></view>
+                </view>
+            </view>
+            <view class="giq" wx:else>
+                <view class="left">退货地址</view>
+                <view catch:tap="chooseAddress" class="right">
+                    <view class="gir">去选择</view>
+                    <view class="ev lz"></view>
+                </view>
+            </view>
+        </view>
+        <view class="ggs">
+            <view class="azl">
+                <view class="d4">退款留言</view>
+                <view class="gis">{{refundDesc.length}}/100</view>
+            </view>
+            <view class="git">
                 <textarea autoHeight disableDefaultPadding bindinput="handleTextareaInput" class="giv" maxlength="{{100}}" placeholder="请填写退货留言，团员可见" value="{{refundDesc}}" wx:if="{{!pagePopupVisible}}"></textarea>
-            </v>
-        </v>
-        <v class="s-">
-            <v class="d_w">
-                <v bind:tap="handleSubmit" class="aa"> 确认 </v>
-            </v>
+            </view>
+        </view>
+        <view class="s-">
+            <view class="d_w">
+                <view bind:tap="handleSubmit" class="aa"> 确认 </view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

@@ -1,17 +1,17 @@
 <p slow bind:close="close" show="{{show}}" title="已到账奖励">
-    <v class="hgk" slot="body">
+    <view class="hgk" slot="body">
         <block wx:if="{{inited}}">
             <scroll-view scrollY class="by5" wx:if="{{list.length>0}}">
                 <s bind:loadMore="DO" hasMore="{{hasMore}}" noMoreBgColor="#fff" rootMargin="{{200}}">
-                    <v class="ack" wx:for="{{list}}" wx:key="index">
-                        <v class="d1">{{item.month}}</v>
-                        <v class="g5"> 提成奖励 <text>+{{item.bonusStr}}元</text>
-                        </v>
-                    </v>
+                    <view class="ack" wx:for="{{list}}" wx:key="index">
+                        <view class="d1">{{item.month}}</view>
+                        <view class="g5"> 提成奖励 <text>+{{item.bonusStr}}元</text>
+                        </view>
+                    </view>
                 </s>
             </scroll-view>
             <bw hintText="{{'暂无已到账奖励'}}" type="order" wx:else></bw>
         </block>
         <t></t>
-    </v>
+    </view>
 </p>

@@ -1,16 +1,16 @@
-<v catchtap="changeStatus" class="d_d">
-    <v class="d5p">
-        <v class="vr {{selected?'hmc':'hmb'}}" wx:if="{{showSelect}}"></v>
-        <v class="hmd">{{item.serialNo}}</v>
+<view catchtap="changeStatus" class="d_d">
+    <view class="d5p">
+        <view class="vr {{selected?'hmc':'hmb'}}" wx:if="{{showSelect}}"></view>
+        <view class="hmd">{{item.serialNo}}</view>
         <j externalClass="h" src="{{item.userInfo.avatar}}"></j>
-        <v class="j2">{{item.userInfo.nickname}}</v>
-    </v>
-    <v class="cml">
-        <v class="ek9">
+        <view class="j2">{{item.userInfo.nickname}}</view>
+    </view>
+    <view class="cml">
+        <view class="ek9">
             <text class="bd">{{item.customPrize.customPrizeName}}</text>
-            <v class="bd hme" wx:if="{{showTag}}">已核销</v>
-        </v>
-        <v class="bd bal">兑换码：<text>{{item.customPrize.redeemCode}}</text>
-        </v>
-    </v>
-</v>
+            <view class="bd hme" wx:if="{{showTag}}">已核销</view>
+        </view>
+        <view class="bd bal">兑换码：<text>{{item.customPrize.redeemCode}}</text>
+        </view>
+    </view>
+</view>

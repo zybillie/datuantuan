@@ -1,24 +1,24 @@
-<v class="hn1">
-    <v bindtap="E4" class="t">设置会员成长值<v class="d3_"></v>
-    </v>
-    <v class="ep2">
-        <v class="gk">
-            <v class="dl">首次订阅</v>
-            <v class="aga">
+<view class="hn1">
+    <view bindtap="E4" class="t">设置会员成长值<view class="d3_"></view>
+    </view>
+    <view class="ep2">
+        <view class="gk">
+            <view class="dl">首次订阅</view>
+            <view class="aga">
                 <text>奖励</text>
                 <input bindblur="E3" bindinput="changeSubscribeValue" class="hn2" placeholder="请输入" placeholderClass="c" type="number" value="{{subscribeValue}}"></input>
                 <text>成长值</text>
-            </v>
-        </v>
-    </v>
-    <v class="ep2">
-        <v class="gk">
-            <v class="dl">每购买1元</v>
-            <v class="aga">
+            </view>
+        </view>
+    </view>
+    <view class="ep2">
+        <view class="gk">
+            <view class="dl">每购买1元</view>
+            <view class="aga">
                 <text>奖励</text>
                 <input bindblur="E2" bindinput="changeBuyValue" class="hn2" placeholder="请输入" placeholderClass="c" type="number" value="{{buyValue}}"></input>
                 <text>成长值</text>
-            </v>
-        </v>
-    </v>
-</v>
+            </view>
+        </view>
+    </view>
+</view>

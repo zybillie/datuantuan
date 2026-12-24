@@ -1,43 +1,43 @@
 <r style="display: contents">
     <el usePlace title="待收货订单"></el>
-    <v class="g5w" style="top: {{kttHeader.navBarHeight}}px" wx:if="{{captainInfo}}">
-        <v class="g5x">
+    <view class="g5w" style="top: {{kttHeader.navBarHeight}}px" wx:if="{{captainInfo}}">
+        <view class="g5x">
             <a src="{{captainInfo.avatar}}" vClass="h" wx:if="{{captainInfo.avatar}}"></a>
-            <v class="j" wx:if="{{captainInfo.nickname}}">{{captainInfo.nickname}}</v>
-        </v>
-        <v class="gih">
-            <v bind:tap="toggleDateSelector" class="gii">
-                <v class="ek">{{dateSelectorLabel}}</v>
-                <v class="aq2"></v>
-            </v>
-            <v catch:tap="changeTimeSort" class="gij">
-                <v class="gik">下单时间</v>
-                <v class="dk8 {{applyTimeDescend?'c3z':'bsc'}}"></v>
-            </v>
-        </v>
-    </v>
+            <view class="j" wx:if="{{captainInfo.nickname}}">{{captainInfo.nickname}}</view>
+        </view>
+        <view class="gih">
+            <view bind:tap="toggleDateSelector" class="gii">
+                <view class="ek">{{dateSelectorLabel}}</view>
+                <view class="aq2"></view>
+            </view>
+            <view catch:tap="changeTimeSort" class="gij">
+                <view class="gik">下单时间</view>
+                <view class="dk8 {{applyTimeDescend?'c3z':'bsc'}}"></view>
+            </view>
+        </view>
+    </view>
     <block wx:if="{{orderList.length}}">
         <s bind:loadMore="loadOrderList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="#F0F0F0" rootMargin="{{300}}">
-            <v class="ach">
-                <v class="ads" data-index="{{index}}" wx:for="{{orderList}}" wx:key="parentOrderSn">
+            <view class="ach">
+                <view class="ads" data-index="{{index}}" wx:for="{{orderList}}" wx:key="parentOrderSn">
                     <b2 toReceiveView bind:remove="handleRemove" bind:toggleSelect="Z6" bind:update="updateOrderListItem" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" index="{{index}}" item="{{item}}" selected="{{selectMap[item.parentOrderSn]}}" showActivity="{{false}}" tracking="{{tracking}}"></b2>
-                </v>
-            </v>
+                </view>
+            </view>
         </s>
-        <v class="ftc">
+        <view class="ftc">
             <t></t>
-        </v>
-        <v class="fe">
+        </view>
+        <view class="fe">
             <e useNew log="{{tracking.batchBtn}}">
-                <v bindtap="handleSubmit" class="dnp {{selectTotal>0?'':'b'}}"> 批量确认收货<text wx:if="{{selectTotal>0}}"> (已选{{selectTotal}})</text>
-                </v>
+                <view bindtap="handleSubmit" class="dnp {{selectTotal>0?'':'b'}}"> 批量确认收货<text wx:if="{{selectTotal>0}}"> (已选{{selectTotal}})</text>
+                </view>
             </e>
             <t></t>
-        </v>
+        </view>
     </block>
-    <v class="tt" wx:elif="{{!hasMore}}">
+    <view class="tt" wx:elif="{{!hasMore}}">
         <bw hintText="暂无待收货订单" type="order"></bw>
-    </v>
+    </view>
     <c3 id="orderReceiveModal"></c3>
     <rd bind:confirm="handleDateChange" bind:hide="toggleDateSelector" defaultDateOptions="{{defaultDateOptions}}" show="{{dateSelectorVisible}}"></rd>
     <an id="_wxModal"></an>

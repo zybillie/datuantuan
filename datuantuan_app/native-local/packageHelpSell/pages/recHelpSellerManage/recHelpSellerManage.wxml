@@ -1,121 +1,121 @@
 <r style="display: contents">
     <el usePlace title="佣金明细"></el>
-    <v class="eu7">
-        <v class="bun">
-            <v class="tab-wrap">
-                <v bindtap="handleChangeTab" class="tab-item {{tabType===item.type?'a0l':''}}" data-tracking="{{item.tracking}}" data-type="{{item.type}}" wx:for="{{TAb_LIST}}" wx:key="index">{{item.name}}</v>
-            </v>
-            <v class="cvf">
-                <v class="dl">{{TYPE_CONTENT[tabType].title}}</v>
+    <view class="eu7">
+        <view class="bun">
+            <view class="tab-wrap">
+                <view bindtap="handleChangeTab" class="tab-item {{tabType===item.type?'a0l':''}}" data-tracking="{{item.tracking}}" data-type="{{item.type}}" wx:for="{{TAb_LIST}}" wx:key="index">{{item.name}}</view>
+            </view>
+            <view class="cvf">
+                <view class="dl">{{TYPE_CONTENT[tabType].title}}</view>
                 <a bindtap="Ko" src="wx/78cd.png" vClass="e0d" webp="{{false}}"></a>
-            </v>
-            <v class="gr">{{TYPE_CONTENT[tabType].content}}</v>
-            <v class="dt" wx:if="{{tabType===AMOUNT_TYPE.HELP_SELL}}">
-                <v class="bz6">
-                    <v class="g5">
-                        <text>¥</text>{{helpSellCommIn}}</v>
-                    <v class="kn">帮卖佣金</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{helpSellOrderAmount}}</v>
-                    <v class="kn">帮卖金额</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{orderCnt}}</v>
-                    <v class="kn">帮卖订单数(单)</v>
-                </v>
-            </v>
-            <v class="dt" wx:elif="{{tabType===AMOUNT_TYPE.RECOMMEND}}">
-                <v class="bz6">
-                    <v class="g5">
-                        <text>¥</text>{{recHelpSellCommIn}}</v>
-                    <v class="kn">累计获得佣金</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{recHelpSellCommRate}}%</v>
-                    <v class="kn">推荐佣金比例</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{recHelpSellTotCnt}}</v>
-                    <v class="kn">累计推荐人次</v>
-                </v>
-            </v>
-            <v class="dt" wx:elif="{{tabType===AMOUNT_TYPE.EXCLUSIVE}}">
-                <v class="bz6">
-                    <v class="g5">
-                        <text>¥</text>{{extSupplyCommIn}}</v>
-                    <v class="kn">专属佣金</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{extSupplyRate}}%</v>
-                    <v class="kn">专属佣金比例</v>
-                </v>
-            </v>
-        </v>
+            </view>
+            <view class="gr">{{TYPE_CONTENT[tabType].content}}</view>
+            <view class="dt" wx:if="{{tabType===AMOUNT_TYPE.HELP_SELL}}">
+                <view class="bz6">
+                    <view class="g5">
+                        <text>¥</text>{{helpSellCommIn}}</view>
+                    <view class="kn">帮卖佣金</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{helpSellOrderAmount}}</view>
+                    <view class="kn">帮卖金额</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{orderCnt}}</view>
+                    <view class="kn">帮卖订单数(单)</view>
+                </view>
+            </view>
+            <view class="dt" wx:elif="{{tabType===AMOUNT_TYPE.RECOMMEND}}">
+                <view class="bz6">
+                    <view class="g5">
+                        <text>¥</text>{{recHelpSellCommIn}}</view>
+                    <view class="kn">累计获得佣金</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{recHelpSellCommRate}}%</view>
+                    <view class="kn">推荐佣金比例</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{recHelpSellTotCnt}}</view>
+                    <view class="kn">累计推荐人次</view>
+                </view>
+            </view>
+            <view class="dt" wx:elif="{{tabType===AMOUNT_TYPE.EXCLUSIVE}}">
+                <view class="bz6">
+                    <view class="g5">
+                        <text>¥</text>{{extSupplyCommIn}}</view>
+                    <view class="kn">专属佣金</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{extSupplyRate}}%</view>
+                    <view class="kn">专属佣金比例</view>
+                </view>
+            </view>
+        </view>
         <block wx:if="{{tabType===AMOUNT_TYPE.RECOMMEND}}">
-            <v bindtap="Iz" class="e0e">
+            <view bindtap="Iz" class="e0e">
                 <a src="wx/42cc" vClass="e0f" webp="{{false}}"></a>
-                <v class="e0g">
-                    <v class="e0h">分渠道推广数据 <v class="ly" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.helpSellChannelDataTip]}}"></v>
-                    </v>
-                    <v class="e0i">查看不同渠道下分享我的推广主页的数据情况</v>
-                </v>
+                <view class="e0g">
+                    <view class="e0h">分渠道推广数据 <view class="ly" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.helpSellChannelDataTip]}}"></view>
+                    </view>
+                    <view class="e0i">查看不同渠道下分享我的推广主页的数据情况</view>
+                </view>
                 <a src="wx/0d42" vClass="e0j" webp="{{false}}"></a>
-            </v>
-            <v class="t">
-                <v class="dd"> 推荐的帮卖团长<text class="e0k">(数据每天更新1次)</text>
-                </v>
-            </v>
-            <v class="aea">
+            </view>
+            <view class="t">
+                <view class="dd"> 推荐的帮卖团长<text class="e0k">(数据每天更新1次)</text>
+                </view>
+            </view>
+            <view class="aea">
                 <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" customClass="no-margin-search" placeholder="搜索帮卖团长昵称（仅支持精确搜索）" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
-            </v>
-            <v class="z">
-                <v class="cl5 {{isCommDesc?'e0p':''}}">
-                    <v bindtap="Kn" class="di8">累计推荐佣金从高到低</v>
+            </view>
+            <view class="z">
+                <view class="cl5 {{isCommDesc?'e0p':''}}">
+                    <view bindtap="Kn" class="di8">累计推荐佣金从高到低</view>
                     <a src="wx/6d2f" vClass="c9k" webp="{{false}}" wx:if="{{isCommDesc}}"></a>
-                </v>
-                <v class="cl5 {{filterCondition?'e0p':''}}">
-                    <v bindtap="Km" class="di8 ">只看累计推荐佣金＞0</v>
+                </view>
+                <view class="cl5 {{filterCondition?'e0p':''}}">
+                    <view bindtap="Km" class="di8 ">只看累计推荐佣金＞0</view>
                     <a src="wx/6d2f" vClass="c9k" webp="{{false}}" wx:if="{{filterCondition}}"></a>
-                </v>
-            </v>
-            <v class="eu-" wx:if="{{listData.length>0||hasMore}}">
+                </view>
+            </view>
+            <view class="eu-" wx:if="{{listData.length>0||hasMore}}">
                 <s bind:loadMore="Ja" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
-                    <v bindtap="Kp" data-index="{{index}}" wx:for="{{listData}}" wx:key="index">
+                    <view bindtap="Kp" data-index="{{index}}" wx:for="{{listData}}" wx:key="index">
                         <oo index="{{index}}" item="{{item}}"></oo>
-                    </v>
+                    </view>
                 </s>
-            </v>
+            </view>
         </block>
-        <v class="e0l" wx:elif="{{tabType===AMOUNT_TYPE.HELP_SELL}}">
+        <view class="e0l" wx:elif="{{tabType===AMOUNT_TYPE.HELP_SELL}}">
             <s bind:loadMore="fo" hasMore="{{helpSellInfo.hasMore}}" loadMoreError="{{helpSellInfo.loadMoreError}}" loading="{{helpSellInfo.isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
-                <v class="ac1" wx:for="{{helpSellInfo.list}}" wx:key="index">
-                    <v class="gh">
+                <view class="ac1" wx:for="{{helpSellInfo.list}}" wx:key="index">
+                    <view class="gh">
                         <j externalClass="h" src="{{item.avatar}}"></j>
-                    </v>
-                    <v class="dy">
-                        <v class="j">
-                            <v class="e0n">{{item.nickname}}</v>
-                            <v class="lj" wx:if="{{!item.isHelpSell}}">无帮卖关系</v>
-                        </v>
-                        <v class="e0b">
-                            <v class="eoh">帮卖佣金 <text class="ll">￥{{item.helpSellCommYuan}}</text>
-                            </v>
-                            <v class="eoh">帮卖金额 ¥{{item.helpSellAmtYuan}}</v>
-                            <v class="eoh">帮卖订单数 {{item.helpSellCnt}}</v>
-                        </v>
-                    </v>
-                </v>
+                    </view>
+                    <view class="dy">
+                        <view class="j">
+                            <view class="e0n">{{item.nickname}}</view>
+                            <view class="lj" wx:if="{{!item.isHelpSell}}">无帮卖关系</view>
+                        </view>
+                        <view class="e0b">
+                            <view class="eoh">帮卖佣金 <text class="ll">￥{{item.helpSellCommYuan}}</text>
+                            </view>
+                            <view class="eoh">帮卖金额 ¥{{item.helpSellAmtYuan}}</view>
+                            <view class="eoh">帮卖订单数 {{item.helpSellCnt}}</view>
+                        </view>
+                    </view>
+                </view>
             </s>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{tabType===AMOUNT_TYPE.RECOMMEND&&!listData.length&&!hasMore&&!isLoading}}">
+        </view>
+    </view>
+    <view class="tt" wx:if="{{tabType===AMOUNT_TYPE.RECOMMEND&&!listData.length&&!hasMore&&!isLoading}}">
         <bw hintText="暂无满足条件的团长"></bw>
-    </v>
+    </view>
     <c bind:close="Ko" closeType="inner" wx:if="{{showIntroModal}}">
-        <v class="e0o">
-            <v class="dac">{{TYPE_CONTENT[tabType].modalContent}}</v>
-            <v bindtap="Ko" class="btn">知道了</v>
-        </v>
+        <view class="e0o">
+            <view class="dac">{{TYPE_CONTENT[tabType].modalContent}}</view>
+            <view bindtap="Ko" class="btn">知道了</view>
+        </view>
     </c>
 </r>

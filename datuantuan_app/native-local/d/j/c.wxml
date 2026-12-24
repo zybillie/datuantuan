@@ -1,145 +1,145 @@
 <import src="../i/a.wxml"></import>
-<v class="index-feeds-item external-class {{item.feedsType===FEEDS_TYPE.COMBINATION?'pl':''}} {{item.sort&&showTopIcon?'p0':''}} {{item.feedsType===FEEDS_TYPE.TOPIC?'pm':''}} {{showSubscribeGuide?'p-':''}} {{showAuthor?'px':''}}" mark:feedsType="{{item.feedsType}}" mark:logActivity_is_over="{{item.isOver}}" mark:logActivity_no="{{item.activityNo}}" mark:logCate_id="{{cateId}}" mark:logFeed_sn="{{item.feedSn}}" mark:logFeeds_type="{{item.feedsType}}" mark:logGoods_id_list="{{item.recReportGoodsIdList}}" mark:logKtt_idx="{{index}}" mark:logKtt_index_gview="{{item.canCopyHelpSell?'hsell':'other'}}" mark:logRequest_id="{{item.requestId}}" mark:logShow_comments_label_ids="{{feedsHpV1G2?item.showCommentsLabelIds:''}}" mark:logShow_label_ids="{{item.showLabelIds}}" mark:logShow_user_label_ids="{{showAuthor&&item.feedsType!==FEEDS_TYPE.COMBINATION?item.showUserLabelIds:''}}" mark:logTab="{{tab}}" mark:logTopic_no="{{item.topicNo}}" mark:trackingExtParams="{{item.trackingExtParams}}" style="{{feedsItemStyle}}" wx:if="{{item&&!item.isBaned}}">
-    <v class="pn" wx:if="{{showAuthor&&item.feedsType!==FEEDS_TYPE.COMBINATION}}">
-        <v class="qh">
-            <v class="qi">
+<view class="index-feeds-item external-class {{item.feedsType===FEEDS_TYPE.COMBINATION?'pl':''}} {{item.sort&&showTopIcon?'p0':''}} {{item.feedsType===FEEDS_TYPE.TOPIC?'pm':''}} {{showSubscribeGuide?'p-':''}} {{showAuthor?'px':''}}" mark:feedsType="{{item.feedsType}}" mark:logActivity_is_over="{{item.isOver}}" mark:logActivity_no="{{item.activityNo}}" mark:logCate_id="{{cateId}}" mark:logFeed_sn="{{item.feedSn}}" mark:logFeeds_type="{{item.feedsType}}" mark:logGoods_id_list="{{item.recReportGoodsIdList}}" mark:logKtt_idx="{{index}}" mark:logKtt_index_gview="{{item.canCopyHelpSell?'hsell':'other'}}" mark:logRequest_id="{{item.requestId}}" mark:logShow_comments_label_ids="{{feedsHpV1G2?item.showCommentsLabelIds:''}}" mark:logShow_label_ids="{{item.showLabelIds}}" mark:logShow_user_label_ids="{{showAuthor&&item.feedsType!==FEEDS_TYPE.COMBINATION?item.showUserLabelIds:''}}" mark:logTab="{{tab}}" mark:logTopic_no="{{item.topicNo}}" mark:trackingExtParams="{{item.trackingExtParams}}" style="{{feedsItemStyle}}" wx:if="{{item&&!item.isBaned}}">
+    <view class="pn" wx:if="{{showAuthor&&item.feedsType!==FEEDS_TYPE.COMBINATION}}">
+        <view class="qh">
+            <view class="qi">
                 <a src="{{feedsCardSkinObj.topBg}}" vClass="qk" wx:if="{{feedsCardSkinObj.topBg}}"></a>
                 <a src="wx/f95289" vClass="qk" wx:elif="{{item.isSupplySupport&&indexFeedsSupportCardAb&&item.canHelpSellOrHasSell}}"></a>
                 <a src="wx/5e5a50" vClass="qj" wx:if="{{item.isSupplySupport&&indexFeedsSupportCardAb&&item.canHelpSellOrHasSell}}"></a>
-            </v>
+            </view>
             <j bindtap="handleOwnerClick" externalClass="qv" src="{{item.ownerAvatar}}"></j>
             <a src="{{item.avatarFrame}}" vClass="qo" wx:if="{{item.avatarFrame}}"></a>
-            <v catchtap="handleClick" class="qw" data-log="{{trackingInfo.feedsItemEle}}" data-log-tab="{{tab}}">
-                <v class="oi">
-                    <v class="oj ol">
-                        <v class="om"> {{item.ownerNickName}}<text wx:if="{{remark}}">({{tem.remark}})</text>
-                        </v>
-                    </v>
+            <view catchtap="handleClick" class="qw" data-log="{{trackingInfo.feedsItemEle}}" data-log-tab="{{tab}}">
+                <view class="oi">
+                    <view class="oj ol">
+                        <view class="om"> {{item.ownerNickName}}<text wx:if="{{remark}}">({{tem.remark}})</text>
+                        </view>
+                    </view>
                     <block wx:if="{{!item.canHelpSellOrHasSell}}">
-                        <v class="qx" wx:if="{{item.labelList.length}}">
+                        <view class="qx" wx:if="{{item.labelList.length}}">
                             <bu isCard tagList="{{item.labelList}}"></bu>
-                        </v>
+                        </view>
                     </block>
-                    <v class="oj ok" wx:else>
+                    <view class="oj ok" wx:else>
                         <template is="user-label" data="{{labels:item.actCardCaptLabels}}"></template>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
             <template is="feedsOp" data="{{showPopover:showPopover,isHelpSellTab:isHelpSellTab,isBookmarked:item.isBookmarked}}" wx:if="{{showFeedsOp&&!isSelf}}"></template>
             <template is="subscribe" data="{{showSubscribe:true,locationSubscribeMessage:locationSubscribeMessage,lockSubStatusVal:lockSubStatusVal,SUBSCRIBE_STATUS:SUBSCRIBE_STATUS,showSubscribeGuide:showSubscribeGuide,log:trackingInfo&&trackingInfo.feedsSubscribeEle,isSubscribe:item.isSubscribe,ownerUserNo:item.ownerUserNo,activityNo:item.activityNo,followTemplateData:followTemplateData,lockSubStatus:lockSubStatus,lockSubStatusInited:lockSubStatusInited}}" wx:if="{{showSubscribe&&!isSelf&&(!item.isSubscribe||item.localSubscribe)||locationSubscribeMessage&&(lockSubStatusVal!==SUBSCRIBE_STATUS.ACCEPT||showSubscribeGuide)}}"></template>
-            <v bind:tap="onCollect" class="qp" wx:elif="{{showCollectBtn}}">
-                <v class="qq">
-                    <v class="gp {{item.isCollect?'qr':'qs'}}"></v>
-                    <v class="qu">{{item.isCollect?'已收藏':'收藏'}}</v>
-                </v>
-            </v>
+            <view bind:tap="onCollect" class="qp" wx:elif="{{showCollectBtn}}">
+                <view class="qq">
+                    <view class="gp {{item.isCollect?'qr':'qs'}}"></view>
+                    <view class="qu">{{item.isCollect?'已收藏':'收藏'}}</view>
+                </view>
+            </view>
             <bs style="position: absolute; pointer-events: none;" wx:if="{{ownerIsLiving}}"></bs>
-            <v class="ql" wx:elif="{{feedsCardSkinObj.avtFrame}}">
+            <view class="ql" wx:elif="{{feedsCardSkinObj.avtFrame}}">
                 <a src="{{feedsCardSkinObj.avtFrame}}" vClass="qm"></a>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
     <e useNew bind:onImpr="handleImpr" bind:onLeave="handleCardLeave" data-index="{{index}}" data-log="{{trackingInfo.feedsItemEle}}" data-log-ktt_bmkb="{{hadPromiseTag&&item.showWordMouthTag?1:0}}" data-log-tab="{{tab}}" leaveObserver="{{enableSimilarRec}}" longObserver="{{longObserver}}" rootTop="{{rootTop}}">
-        <v bindtap="handleClick" class="po {{item.feedsType===FEEDS_TYPE.COMBINATION?'qz':''}}" data-log="{{trackingInfo.feedsItemEle}}" data-log-ktt_bmkb="{{hadPromiseTag&&item.showWordMouthTag?1:0}}" data-log-tab="{{tab}}">
+        <view bindtap="handleClick" class="po {{item.feedsType===FEEDS_TYPE.COMBINATION?'qz':''}}" data-log="{{trackingInfo.feedsItemEle}}" data-log-ktt_bmkb="{{hadPromiseTag&&item.showWordMouthTag?1:0}}" data-log-tab="{{tab}}">
             <block wx:if="{{item.feedsType===FEEDS_TYPE.TOPIC}}">
-                <v class="pt __top-activity-imgs-{{item.topicImageUrlList.length>6?6:item.topicImageUrlList.length}}" wx:if="{{item.topicImageUrlList&&item.topicImageUrlList.length>0}}">
+                <view class="pt __top-activity-imgs-{{item.topicImageUrlList.length>6?6:item.topicImageUrlList.length}}" wx:if="{{item.topicImageUrlList&&item.topicImageUrlList.length>0}}">
                     <block wx:if="{{item.topicImageUrlList.length>1}}">
-                        <v class="ps top-activity-img-line-one">
-                            <v class="e9" wx:if="{{index+1<=item.topicImageUrlList.length/2}}" wx:for="{{item.topicImageUrlList}}" wx:for-item="img" wx:key="index">
+                        <view class="ps top-activity-img-line-one">
+                            <view class="e9" wx:if="{{index+1<=item.topicImageUrlList.length/2}}" wx:for="{{item.topicImageUrlList}}" wx:for-item="img" wx:key="index">
                                 <j>
                                     <a lazyLoad="{{index>=4}}" mode="aspectFill" resizeWidth="318" src="{{img}}" vClass="pv"></a>
                                 </j>
-                            </v>
-                        </v>
-                        <v class="ps pw">
-                            <v class="e9" wx:if="{{index+1>item.topicImageUrlList.length/2}}" wx:for="{{item.topicImageUrlList}}" wx:for-item="img" wx:key="index">
+                            </view>
+                        </view>
+                        <view class="ps pw">
+                            <view class="e9" wx:if="{{index+1>item.topicImageUrlList.length/2}}" wx:for="{{item.topicImageUrlList}}" wx:for-item="img" wx:key="index">
                                 <j>
                                     <a lazyLoad="{{index>=4}}" mode="aspectFill" resizeWidth="318" src="{{img}}" vClass="pv"></a>
                                 </j>
-                            </v>
-                        </v>
+                            </view>
+                        </view>
                     </block>
-                    <v class="pu" wx:else>
+                    <view class="pu" wx:else>
                         <j>
                             <a lazyLoad="{{index>=4}}" mode="aspectFill" resizeWidth="318" src="{{item.topicImageUrlList[0]}}" vClass="pv"></a>
                         </j>
-                    </v>
-                </v>
-                <v class="pq">
-                    <v class="pp">专题</v>{{item.title}} </v>
-                <v class="pr">{{item.subTitle}}</v>
+                    </view>
+                </view>
+                <view class="pq">
+                    <view class="pp">专题</view>{{item.title}} </view>
+                <view class="pr">{{item.subTitle}}</view>
                 <include src="b/b.wxml"></include>
             </block>
-            <v class="p1" wx:elif="{{item.feedsType===FEEDS_TYPE.COMBINATION}}">
+            <view class="p1" wx:elif="{{item.feedsType===FEEDS_TYPE.COMBINATION}}">
                 <a mode="widthFix" src="{{item.backGroundImage}}" vClass="p2"></a>
-                <v class="p3">
-                    <v class="kr">
+                <view class="p3">
+                    <view class="kr">
                         <swiper circular vertical autoplay="{{pageShow}}" bindchange="swiperChange" class="p4" indicatorDots="{{false}}" interval="{{2000}}">
                             <swiper-item wx:for="{{helpSellSwiperList}}" wx:key="index">
-                                <v class="l0">{{item}}</v>
+                                <view class="l0">{{item}}</view>
                             </swiper-item>
                         </swiper>
-                    </v>
-                    <v class="p6">
-                        <v class="group-item" wx:for="{{item.list}}" wx:for-item="group" wx:key="image">
-                            <v class="fs">
+                    </view>
+                    <view class="p6">
+                        <view class="group-item" wx:for="{{item.list}}" wx:for-item="group" wx:key="image">
+                            <view class="fs">
                                 <a lazyLoad="{{index>=4}}" mode="aspectFill" resizeWidth="318" src="{{group.image}}" vClass="o8 goods-item-class"></a>
-                                <v class="p8" wx:if="{{group.picLabel.shortText}}">
+                                <view class="p8" wx:if="{{group.picLabel.shortText}}">
                                     <a src="{{group.picLabel.imgUrl}}" vClass="p9"></a>
-                                    <v class="p_">{{group.picLabel.shortText}}</v>
-                                </v>
-                                <v class="p7" wx:elif="{{group.minorContent}}">{{group.minorContent}}</v>
-                            </v>
-                            <v class="j2">{{group.title}}</v>
-                            <v class="o_" wx:if="{{group.content}}">{{group.content}}</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="qa" wx:elif="{{item.feedsType===-11}}">
-                <v class="left">
+                                    <view class="p_">{{group.picLabel.shortText}}</view>
+                                </view>
+                                <view class="p7" wx:elif="{{group.minorContent}}">{{group.minorContent}}</view>
+                            </view>
+                            <view class="j2">{{group.title}}</view>
+                            <view class="o_" wx:if="{{group.content}}">{{group.content}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="qa" wx:elif="{{item.feedsType===-11}}">
+                <view class="left">
                     <j>
                         <a lazyLoad="{{index>=4}}" mode="aspectFill" resizeWidth="372" src="{{item.displayImageList[0].picUrl}}" vClass="o8"></a>
                     </j>
-                </v>
-                <v class="right">
-                    <v>
-                        <v class="t">{{item.title}}</v>
-                        <v class="oc">
+                </view>
+                <view class="right">
+                    <view>
+                        <view class="t">{{item.title}}</view>
+                        <view class="oc">
                             <text wx:if="{{item.participateCount}}">{{item.participateCount}}人跟团</text>
-                            <v class="fl" wx:if="{{item.participateCount&&item.visitCountStr}}"></v>
+                            <view class="fl" wx:if="{{item.participateCount&&item.visitCountStr}}"></view>
                             <text wx:if="{{item.visitCountStr}}">{{item.visitCountStr}}人看过</text>
-                        </v>
-                    </v>
-                    <v>
-                        <v class="qb">
+                        </view>
+                    </view>
+                    <view>
+                        <view class="qb">
                             <text class="qc">¥</text>
                             <text class="o6">{{item.fmtPrice}}</text>
-                        </v>
-                        <v class="qe"> {{item.showLabelVo.overPriceLabelList[0].text}} </v>
-                    </v>
-                </v>
-            </v>
+                        </view>
+                        <view class="qe"> {{item.showLabelVo.overPriceLabelList[0].text}} </view>
+                    </view>
+                </view>
+            </view>
             <block wx:else>
-                <v class="py">
+                <view class="py">
                     <template is="title-label" data="{{item:item,line:2,fontSize:32,lineHeight:44,showTimeSpan:true,titleBottomBg:'#fff'}}"></template>
-                    <v class="q1" wx:if="{{item.starTagServicePromiseVolist.length}}">
-                        <v class="q2">
-                            <v class="q3"></v>
-                            <v class="d4">服务承诺</v>
-                        </v>
-                        <v class="fl"></v>
-                        <v class="q4">
+                    <view class="q1" wx:if="{{item.starTagServicePromiseVolist.length}}">
+                        <view class="q2">
+                            <view class="q3"></view>
+                            <view class="d4">服务承诺</view>
+                        </view>
+                        <view class="fl"></view>
+                        <view class="q4">
                             <block wx:for="{{item.starTagServicePromiseVolist}}" wx:key="*this">
                                 <text class="ly" wx:if="{{index!==0}}">·</text>{{item.guaranteeName}} </block>
-                        </v>
-                    </v>
-                    <v class="q5" wx:if="{{item.feedsLabelInfo.overPriceLabelList.length}}">
+                        </view>
+                    </view>
+                    <view class="q5" wx:if="{{item.feedsLabelInfo.overPriceLabelList.length}}">
                         <bt tagList="{{item.feedsLabelInfo.overPriceLabelList}}" tagScene="goods"></bt>
-                    </v>
+                    </view>
                     <template is="prom-tags" data="{{item:item}}" wx:else></template>
-                    <v class="q6">
-                        <v class="qb {{item.isOver?'q7':''}}" wx:if="{{item.fmtPrice!=='0'}}">
+                    <view class="q6">
+                        <view class="qb {{item.isOver?'q7':''}}" wx:if="{{item.fmtPrice!=='0'}}">
                             <block wx:if="{{showMinPriceOnly&&item.goodsMinPrice>=100}}">
                                 <text class="qc">¥</text>
                                 <text class="o6">{{item.goodsMinPriceYuan}}</text>
@@ -149,70 +149,70 @@
                                 <text class="qc">¥</text>
                                 <text class="o6">{{item.fmtPrice}}</text>
                             </block>
-                        </v>
+                        </view>
                         <template is="price-tags" data="{{item:item}}"></template>
-                    </v>
-                    <v class="q9 goods-list-class {{item.displayImageList.length===3?'q_':''}}" wx:if="{{item.displayImageList&&item.displayImageList.length>0}}">
-                        <v class="e9 {{item.isOver?'q-':''}}" wx:for="{{item.displayImageList}}" wx:for-index="imgIdx" wx:for-item="img" wx:key="imgIdx">
+                    </view>
+                    <view class="q9 goods-list-class {{item.displayImageList.length===3?'q_':''}}" wx:if="{{item.displayImageList&&item.displayImageList.length>0}}">
+                        <view class="e9 {{item.isOver?'q-':''}}" wx:for="{{item.displayImageList}}" wx:for-index="imgIdx" wx:for-item="img" wx:key="imgIdx">
                             <j>
                                 <a lazyLoad="{{index>=4}}" mode="aspectFill" resizeWidth="318" src="{{img.picUrl}}" vClass="o8 goods-item-class"></a>
                             </j>
                             <a src="{{playIcon}}" vClass="ea" wx:if="{{img.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&img.picUrl}}"></a>
-                        </v>
-                    </v>
-                </v>
+                        </view>
+                    </view>
+                </view>
                 <block wx:if="{{feedsHpV1G2||enableFeedsHpV1G2}}">
                     <include src="b/a.wxml"></include>
                     <include src="b/b.wxml"></include>
                 </block>
                 <block wx:else>
                     <bo enableSwiper="{{enableSwiper}}" followerList="{{item.followerList}}" isAdmin="{{item.isAdmin}}" isOver="{{item.isOver}}" ownerUserNo="{{item.ownerUserNo}}" wx:if="{{!noFollowerList&&item.followerList&&item.followerList.length}}"></bo>
-                    <v class="q0" wx:if="{{item.helpSellCopyActivity.status&&item.helpSellCopyActivity.alreadyHelpSellCount>=MIN_ALREADY_HELPSELL_COUNT}}"> {{item.helpSellCopyActivity.alreadyHelpSellCount}}位团长正在帮卖 <v class="l-"></v>
-                    </v>
-                    <v class="rf goods-bottom-bar-class {{item.notStarted?'ri':''}} ">
-                        <v class="ei" wx:if="{{item.notStarted}}">
+                    <view class="q0" wx:if="{{item.helpSellCopyActivity.status&&item.helpSellCopyActivity.alreadyHelpSellCount>=MIN_ALREADY_HELPSELL_COUNT}}"> {{item.helpSellCopyActivity.alreadyHelpSellCount}}位团长正在帮卖 <view class="l-"></view>
+                    </view>
+                    <view class="rf goods-bottom-bar-class {{item.notStarted?'ri':''}} ">
+                        <view class="ei" wx:if="{{item.notStarted}}">
                             <block wx:if="{{item.visitCountStr}}">
                                 <text>{{item.visitCountStr}}人看过</text>
-                                <v class="fl"></v>
+                                <view class="fl"></view>
                             </block>
-                            <v class="e4">距开始 <q notStart bind:activityStart="m5" startTime="{{item.startAt}}" timeWrapStyle="kd"></q>
-                            </v>
-                        </v>
-                        <v class="ei {{!item.canHelpSellOrHasSell&&!item.isPreview&&!item.isDelete?'rg':''}} {{item.isOver?'rh':''}}" wx:else>
+                            <view class="e4">距开始 <q notStart bind:activityStart="m5" startTime="{{item.startAt}}" timeWrapStyle="kd"></q>
+                            </view>
+                        </view>
+                        <view class="ei {{!item.canHelpSellOrHasSell&&!item.isPreview&&!item.isDelete?'rg':''}} {{item.isOver?'rh':''}}" wx:else>
                             <text class="n1 {{item.isOver?'rh':''}}" wx:if="{{item.participateCount}}">{{item.participateCount}}人跟团</text>
                             <block wx:if="{{item.visitCountStr}}">
-                                <v class="fl" wx:if="{{item.participateCount}}"></v>
+                                <view class="fl" wx:if="{{item.participateCount}}"></view>
                                 <text class="{{item.isOver?'rh':''}}">{{item.visitCountStr}}人看过</text>
                             </block>
                             <block wx:if="{{item.isPreview||item.isOver||item.isDelete}}">
-                                <v class="fl" wx:if="{{item.participateCount||item.visitCountStr}}"></v>
+                                <view class="fl" wx:if="{{item.participateCount||item.visitCountStr}}"></view>
                                 <text class="e2" wx:if="{{item.isPreview}}">未发布</text>
                                 <text class="e3" wx:elif="{{item.isOver}}">已结束</text>
                                 <text class="e3" wx:elif="{{item.isDelete}}">已删除</text>
                             </block>
-                        </v>
-                        <v class="pg" wx:if="{{item.canCopyHelpSell}}">
+                        </view>
+                        <view class="pg" wx:if="{{item.canCopyHelpSell}}">
                             <template is="helpSellBtn" data="{{trackingInfo:trackingInfo,item:item,feedsScene:isFromCaptain?isHelpSellTab?'help_sell':'all':'',isFromCaptain:isFromCaptain,isHelpSellTab:isHelpSellTab,oneCreateHelpSellText:oneCreateHelpSellText}}"></template>
-                        </v>
-                        <v class="pg" wx:elif="{{(isFromCaptain||showHelpSellSelfGroup)&&item.helpSellCopyActivity.helpSellActivityNo}}">
-                            <v catchtap="bp" class="pc pa">查看我的团</v>
-                        </v>
-                        <v class="pg" wx:else>
-                            <v catch:tap="moreOperate" class="rj" data-item="{{item}}" style="margin-right:{{item.isOver?'126rpx':0}}" wx:if="{{item.isOwner&&showMoreOp}}">
-                                <v class="f1"></v>
-                            </v>
-                            <v catchtap="lK" class="b-" data-item="{{item}}" data-log="{{trackingInfo.feedsShareEle}}" wx:if="{{!item.customBtnText&&!!item.isShare&&!item.isOver}}">
-                                <v class="e1"></v>分享 </v>
-                            <v class="b- __{{item.customClass}}" wx:if="{{item.customBtnText}}"> {{item.customBtnText}} </v>
+                        </view>
+                        <view class="pg" wx:elif="{{(isFromCaptain||showHelpSellSelfGroup)&&item.helpSellCopyActivity.helpSellActivityNo}}">
+                            <view catchtap="bp" class="pc pa">查看我的团</view>
+                        </view>
+                        <view class="pg" wx:else>
+                            <view catch:tap="moreOperate" class="rj" data-item="{{item}}" style="margin-right:{{item.isOver?'126rpx':0}}" wx:if="{{item.isOwner&&showMoreOp}}">
+                                <view class="f1"></view>
+                            </view>
+                            <view catchtap="lK" class="b-" data-item="{{item}}" data-log="{{trackingInfo.feedsShareEle}}" wx:if="{{!item.customBtnText&&!!item.isShare&&!item.isOver}}">
+                                <view class="e1"></view>分享 </view>
+                            <view class="b- __{{item.customClass}}" wx:if="{{item.customBtnText}}"> {{item.customBtnText}} </view>
                             <a src="wx/ba4b" vClass="rk" wx:if="{{item.isOver}}"></a>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </block>
             </block>
-        </v>
+        </view>
     </e>
     <a src="{{item.activityMoodImg}}" vClass="pz" wx:if="{{item.activityMoodImg}}"></a>
-</v>
+</view>
 <template is="combination-feeds-list" data="{{item:item,feedIndex:index,log:7905262,enableSimilarRec:enableSimilarRec}}"></template>
 <aa isHelpSell bind:close="hideAuthPhoneDialog" bind:success="bn" showAuthPhoneInfo="{{showAuthPhoneInfo}}" wx:if="{{showAuthPhoneDialog}}"></aa>
 <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>

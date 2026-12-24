@@ -1,239 +1,239 @@
 <r style="display: contents">
     <el usePlace title="红包中心"></el>
-    <v class="dbu {{hasReceivedBudget?'':'dbv'}}">
-        <v class="dbw {{remainBudgetAmount>0?'':'db3'}}" wx:if="{{hasReceivedBudget}}">
-            <v class="ctz">
-                <v class="ctx">
-                    <v class="b5">红包余额(元)</v>
-                    <v class="kn">成本由官方承担</v>
-                    <v bindtap="Ey" class="db0"></v>
-                </v>
-                <v bindtap="navToDetail" class="ctx">
-                    <v class="b5">详情</v>
-                    <v class="ev"></v>
-                </v>
-            </v>
-            <v class="dt">
-                <v class="ka">{{remainBudgetAmountYuan}}</v>
-                <v bindtap="EU" class="db1 {{remainBudgetAmount>0?'':'db2'}}" wx:if="{{showPointEntry}}">
+    <view class="dbu {{hasReceivedBudget?'':'dbv'}}">
+        <view class="dbw {{remainBudgetAmount>0?'':'db3'}}" wx:if="{{hasReceivedBudget}}">
+            <view class="ctz">
+                <view class="ctx">
+                    <view class="b5">红包余额(元)</view>
+                    <view class="kn">成本由官方承担</view>
+                    <view bindtap="Ey" class="db0"></view>
+                </view>
+                <view bindtap="navToDetail" class="ctx">
+                    <view class="b5">详情</view>
+                    <view class="ev"></view>
+                </view>
+            </view>
+            <view class="dt">
+                <view class="ka">{{remainBudgetAmountYuan}}</view>
+                <view bindtap="EU" class="db1 {{remainBudgetAmount>0?'':'db2'}}" wx:if="{{showPointEntry}}">
                     <e useNew log="9436343">获得更多余额</e>
-                    <v class="b6_"></v>
-                </v>
-            </v>
-            <v bindtap="handleToDetail" class="dbx" wx:if="{{expiringBudgetAmount}}">
-                <v class="dby">
-                    <text>¥</text>{{expiringBudgetAmountYuan}}</v>
+                    <view class="b6_"></view>
+                </view>
+            </view>
+            <view bindtap="handleToDetail" class="dbx" wx:if="{{expiringBudgetAmount}}">
+                <view class="dby">
+                    <text>¥</text>{{expiringBudgetAmountYuan}}</view>
                 <text>即将到期</text>
-                <v class="dbz"></v>
-            </v>
-        </v>
-        <v class="gm db4">
-            <v class="a8x">
-                <v class="t">发送红包</v>
-                <v bindtap="xS" class="db6">
-                    <v>了解玩法</v>
-                    <v class="im"></v>
-                </v>
-            </v>
-            <v class="bzt discount-item">
+                <view class="dbz"></view>
+            </view>
+        </view>
+        <view class="gm db4">
+            <view class="a8x">
+                <view class="t">发送红包</view>
+                <view bindtap="xS" class="db6">
+                    <view>了解玩法</view>
+                    <view class="im"></view>
+                </view>
+            </view>
+            <view class="bzt discount-item">
                 <a src="wx/8466.png"></a>
-                <v class="db7">
-                    <v class="db8">团购优惠券 <v class="db9" wx:if="{{$gray.dcRedPacket}}"></v>
-                    </v>
-                    <v class="vx">给微信客户快速发券</v>
-                </v>
-                <v bindtap="EQ" class="db_ {{$gray.dcRedPacket?'db-':''}}">立即设置</v>
-            </v>
-            <v class="bzt">
+                <view class="db7">
+                    <view class="db8">团购优惠券 <view class="db9" wx:if="{{$gray.dcRedPacket}}"></view>
+                    </view>
+                    <view class="vx">给微信客户快速发券</view>
+                </view>
+                <view bindtap="EQ" class="db_ {{$gray.dcRedPacket?'db-':''}}">立即设置</view>
+            </view>
+            <view class="bzt">
                 <a src="wx/5f49.png"></a>
-                <v class="db7">
-                    <v class="db8">团员专属红包</v>
-                    <v class="vx">选择团员发送特定金额红包</v>
-                </v>
-                <v bindtap="EE" class="db_">选择团员</v>
-            </v>
-            <v class="bzt">
+                <view class="db7">
+                    <view class="db8">团员专属红包</view>
+                    <view class="vx">选择团员发送特定金额红包</view>
+                </view>
+                <view bindtap="EE" class="db_">选择团员</view>
+            </view>
+            <view class="bzt">
                 <a src="wx/e2c7.png"></a>
-                <v class="db7">
-                    <v class="db8">订阅红包</v>
-                    <v class="vx">新团员首次订阅团长可获得红包</v>
-                </v>
-                <v bindtap="EF" class="db_">立即设置</v>
-            </v>
-            <v class="bzt">
+                <view class="db7">
+                    <view class="db8">订阅红包</view>
+                    <view class="vx">新团员首次订阅团长可获得红包</view>
+                </view>
+                <view bindtap="EF" class="db_">立即设置</view>
+            </view>
+            <view class="bzt">
                 <a src="wx/204c.png"></a>
-                <v class="db7">
-                    <v class="db8">团购惊喜红包</v>
-                    <v class="vx">开团时在团购设置中设置优惠</v>
-                </v>
-                <v bindtap="goToCreate" class="db_">开团设置</v>
-            </v>
-            <v class="bzt">
+                <view class="db7">
+                    <view class="db8">团购惊喜红包</view>
+                    <view class="vx">开团时在团购设置中设置优惠</view>
+                </view>
+                <view bindtap="goToCreate" class="db_">开团设置</view>
+            </view>
+            <view class="bzt">
                 <a src="wx/194d.png"></a>
-                <v class="db7">
-                    <v class="db8">新人首单优惠</v>
-                    <v class="vx">新团员进店可领，促进新人下单</v>
-                </v>
-                <v bindtap="EM" class="db_">立即创建</v>
-            </v>
-        </v>
-        <v class="gm" wx:if="{{totalStatInfo.sendAmount>=0}}">
-            <v class="a8x">
-                <v class="t">数据统计</v>
-                <v bindtap="Ex" class="db6">
-                    <v>更多数据</v>
-                    <v class="im"></v>
-                </v>
-            </v>
-            <v class="dca">
-                <v class="dcb">
-                    <v class="dh">
-                        <text>¥</text>{{totalStatInfo.mallCouponUsedAmountYuan}}</v>
-                    <v class="dcc">团长成本</v>
-                </v>
-                <v class="dcb">
-                    <v class="dh">
-                        <text>¥</text>{{totalStatInfo.platformCouponUsedAmountYuan}}</v>
-                    <v class="dcc">官方成本</v>
-                </v>
-            </v>
-        </v>
-        <v class="gm" wx:if="{{lastMonthSalesAmount||salesSubsidyVolist.length||hasGrowBenefitEntry||pullNewSubsidyAmountDesc}}">
-            <v class="a8x db5">
-                <v class="t">获取红包</v>
-            </v>
-            <v class="dcd" wx:if="{{lastMonthSalesAmount||salesSubsidyVolist.length}}">
+                <view class="db7">
+                    <view class="db8">新人首单优惠</view>
+                    <view class="vx">新团员进店可领，促进新人下单</view>
+                </view>
+                <view bindtap="EM" class="db_">立即创建</view>
+            </view>
+        </view>
+        <view class="gm" wx:if="{{totalStatInfo.sendAmount>=0}}">
+            <view class="a8x">
+                <view class="t">数据统计</view>
+                <view bindtap="Ex" class="db6">
+                    <view>更多数据</view>
+                    <view class="im"></view>
+                </view>
+            </view>
+            <view class="dca">
+                <view class="dcb">
+                    <view class="dh">
+                        <text>¥</text>{{totalStatInfo.mallCouponUsedAmountYuan}}</view>
+                    <view class="dcc">团长成本</view>
+                </view>
+                <view class="dcb">
+                    <view class="dh">
+                        <text>¥</text>{{totalStatInfo.platformCouponUsedAmountYuan}}</view>
+                    <view class="dcc">官方成本</view>
+                </view>
+            </view>
+        </view>
+        <view class="gm" wx:if="{{lastMonthSalesAmount||salesSubsidyVolist.length||hasGrowBenefitEntry||pullNewSubsidyAmountDesc}}">
+            <view class="a8x db5">
+                <view class="t">获取红包</view>
+            </view>
+            <view class="dcd" wx:if="{{lastMonthSalesAmount||salesSubsidyVolist.length}}">
                 <block wx:if="{{salesSubsidyVolist.length}}">
-                    <v class="dce">
-                        <a src="wx/4add.png"></a>活动将于2022/11/30 23:59结束 </v>
-                    <v class="dcf">
-                        <v class="dcg">
-                            <v class="subsidy-left">
-                                <v class="db5">本月多卖多补贴</v>
-                                <v class="dch">
-                                    <v>流水{{salesAmountYuan}}元</v>
-                                    <v class="h9"></v>
-                                    <v>{{curExpiredTime}}后进度重置</v>
-                                </v>
-                            </v>
-                            <v bindtap="EA" class="by1" wx:if="{{canReceivePacket}}">领取奖励</v>
-                            <v class="by1 bk0" wx:else>{{allPacketReceived?'已领取':'领取奖励'}}</v>
-                        </v>
-                        <v class="dci">
-                            <v class="dcj" style="width: {{itemWidth}}rpx;" wx:for="{{salesSubsidyVolist}}" wx:key="index">
-                                <v class="dck" wx:if="{{SALES_RECEIVE_STATUS.HAS===item.receiveStatus}}">
-                                    <text>已领</text>{{item.subsidyAmountYuan}}元</v>
-                                <v class="dck dcl" wx:else>
-                                    <text wx:if="{{SALES_RECEIVE_STATUS.CAN===item.receiveStatus}}">可领</text>{{item.subsidyAmountYuan}}元</v>
-                                <v class="dcm {{item.salesAmount<=currSalesAmount?'dcn':''}}"></v>
-                                <v class="dco"></v>
-                                <v class="g5">{{item.salesAmountDesc}}</v>
-                            </v>
-                            <v class="dcp" style="width: {{PROGRESS_WIDTH}}rpx" wx:if="{{salesSubsidyVolist.length}}">
-                                <v class="fq" style="width: {{curProgressWidth}}rpx"></v>
-                            </v>
-                        </v>
-                    </v>
+                    <view class="dce">
+                        <a src="wx/4add.png"></a>活动将于2022/11/30 23:59结束 </view>
+                    <view class="dcf">
+                        <view class="dcg">
+                            <view class="subsidy-left">
+                                <view class="db5">本月多卖多补贴</view>
+                                <view class="dch">
+                                    <view>流水{{salesAmountYuan}}元</view>
+                                    <view class="h9"></view>
+                                    <view>{{curExpiredTime}}后进度重置</view>
+                                </view>
+                            </view>
+                            <view bindtap="EA" class="by1" wx:if="{{canReceivePacket}}">领取奖励</view>
+                            <view class="by1 bk0" wx:else>{{allPacketReceived?'已领取':'领取奖励'}}</view>
+                        </view>
+                        <view class="dci">
+                            <view class="dcj" style="width: {{itemWidth}}rpx;" wx:for="{{salesSubsidyVolist}}" wx:key="index">
+                                <view class="dck" wx:if="{{SALES_RECEIVE_STATUS.HAS===item.receiveStatus}}">
+                                    <text>已领</text>{{item.subsidyAmountYuan}}元</view>
+                                <view class="dck dcl" wx:else>
+                                    <text wx:if="{{SALES_RECEIVE_STATUS.CAN===item.receiveStatus}}">可领</text>{{item.subsidyAmountYuan}}元</view>
+                                <view class="dcm {{item.salesAmount<=currSalesAmount?'dcn':''}}"></view>
+                                <view class="dco"></view>
+                                <view class="g5">{{item.salesAmountDesc}}</view>
+                            </view>
+                            <view class="dcp" style="width: {{PROGRESS_WIDTH}}rpx" wx:if="{{salesSubsidyVolist.length}}">
+                                <view class="fq" style="width: {{curProgressWidth}}rpx"></view>
+                            </view>
+                        </view>
+                    </view>
                 </block>
-                <v class="b37" wx:else>
-                    <text>本月多卖多补贴</text>活动已结束</v>
-                <v class="dcq" wx:if="{{lastMonthSalesAmount}}">
-                    <v class="dcr">上月奖励未领取</v>
-                    <v class="h9"></v>
-                    <v class="dcs">{{lastExpireTime}}后过期</v>
-                    <v bindtap="EB" class="by1">立即领取</v>
-                </v>
-            </v>
-            <v class="dct" wx:if="{{hasGrowBenefitEntry||pullNewSubsidyAmountDesc}}">
+                <view class="b37" wx:else>
+                    <text>本月多卖多补贴</text>活动已结束</view>
+                <view class="dcq" wx:if="{{lastMonthSalesAmount}}">
+                    <view class="dcr">上月奖励未领取</view>
+                    <view class="h9"></view>
+                    <view class="dcs">{{lastExpireTime}}后过期</view>
+                    <view bindtap="EB" class="by1">立即领取</view>
+                </view>
+            </view>
+            <view class="dct" wx:if="{{hasGrowBenefitEntry||pullNewSubsidyAmountDesc}}">
                 <block wx:if="{{hasGrowBenefitEntry&&pullNewSubsidyAmountDesc}}">
                     <e useNew log="{{trackingData.inviteImpr}}">
-                        <v class="a30 {{pullNewCardTwinkle?'dc9':''}}" id="pullNewCard">
-                            <v class="dcu">邀请新团长立得¥{{pullNewSubsidyAmountDesc}}</v>
-                            <v class="bkj">新团长开团有订单可领</v>
-                            <v class="cxm">
-                                <v bindtap="ED" class="by1">去邀请</v>
-                                <v bindtap="EK" class="c85" wx:if="{{inviteNum}}">
-                                    <v>邀新记录</v>
+                        <view class="a30 {{pullNewCardTwinkle?'dc9':''}}" id="pullNewCard">
+                            <view class="dcu">邀请新团长立得¥{{pullNewSubsidyAmountDesc}}</view>
+                            <view class="bkj">新团长开团有订单可领</view>
+                            <view class="cxm">
+                                <view bindtap="ED" class="by1">去邀请</view>
+                                <view bindtap="EK" class="c85" wx:if="{{inviteNum}}">
+                                    <view>邀新记录</view>
                                     <a src="wx/17f3.png"></a>
-                                </v>
-                            </v>
-                        </v>
+                                </view>
+                            </view>
+                        </view>
                     </e>
-                    <v class="a30">
-                        <v class="dcu">团长成长福利</v>
-                        <v class="bkj">开团邀请好友参团可领</v>
-                        <v bindtap="EG" class="by1 dcv">去领取</v>
-                    </v>
+                    <view class="a30">
+                        <view class="dcu">团长成长福利</view>
+                        <view class="bkj">开团邀请好友参团可领</view>
+                        <view bindtap="EG" class="by1 dcv">去领取</view>
+                    </view>
                 </block>
                 <e useNew log="{{trackingData.inviteImpr}}" wx:elif="{{pullNewSubsidyAmountDesc}}">
-                    <v class="dcx {{pullNewCardTwinkle?'dc9':''}}" id="pullNewCard">
-                        <v class="dcw">
-                            <v>
-                                <v class="dcu">邀请新团长立得¥{{pullNewSubsidyAmountDesc}}</v>
-                                <v class="bkj">新团长开团有订单可领</v>
-                            </v>
-                            <v bindtap="ED" class="by1">去邀请</v>
-                        </v>
-                        <v bindtap="EK" class="dcy" wx:if="{{inviteNum}}">
-                            <v>邀请记录</v>
-                            <v class="im"></v>
-                        </v>
-                    </v>
+                    <view class="dcx {{pullNewCardTwinkle?'dc9':''}}" id="pullNewCard">
+                        <view class="dcw">
+                            <view>
+                                <view class="dcu">邀请新团长立得¥{{pullNewSubsidyAmountDesc}}</view>
+                                <view class="bkj">新团长开团有订单可领</view>
+                            </view>
+                            <view bindtap="ED" class="by1">去邀请</view>
+                        </view>
+                        <view bindtap="EK" class="dcy" wx:if="{{inviteNum}}">
+                            <view>邀请记录</view>
+                            <view class="im"></view>
+                        </view>
+                    </view>
                 </e>
-                <v class="dcw" wx:elif="{{hasGrowBenefitEntry}}">
-                    <v>
-                        <v class="dcu">团长成长福利</v>
-                        <v class="bkj">开团邀请好友参团可领</v>
-                    </v>
-                    <v bindtap="EG" class="by1">去领取</v>
-                </v>
-            </v>
-        </v>
-        <v bindtap="EP" class="dcz">
+                <view class="dcw" wx:elif="{{hasGrowBenefitEntry}}">
+                    <view>
+                        <view class="dcu">团长成长福利</view>
+                        <view class="bkj">开团邀请好友参团可领</view>
+                    </view>
+                    <view bindtap="EG" class="by1">去领取</view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="EP" class="dcz">
             <text>优惠券说明</text>
             <a src="wx/7c3d.png"></a>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
     <b0 bind:end="EI" imgList="{{guideImgList}}" visible="{{freqShowStore[FREQUENCY_SHOW_KEY.firstInputCoupon]&&guideImgList[0]}}"></b0>
     <c bind:close="Ey" showClose="{{false}}" wx:if="{{showExplainModal}}">
-        <v class="dc1">
-            <v class="dc2">发给团员后，优惠金额从奖励中扣除，你无需支付成本</v>
-            <v catchtap="Ey" class="cv2">知道了</v>
-        </v>
+        <view class="dc1">
+            <view class="dc2">发给团员后，优惠金额从奖励中扣除，你无需支付成本</view>
+            <view catchtap="Ey" class="cv2">知道了</view>
+        </view>
     </c>
     <c bind:close="EC" showClose="{{false}}" wx:if="{{showReceiveModal}}">
-        <v class="dc1">
-            <v class="vw">领取成功</v>
-            <v class="bzt" wx:for="{{receiveList}}" wx:key="index">恭喜获得<text>{{item}}</text>元红包</v>
-            <v catchtap="EC" class="cv2 db_">知道了</v>
-        </v>
+        <view class="dc1">
+            <view class="vw">领取成功</view>
+            <view class="bzt" wx:for="{{receiveList}}" wx:key="index">恭喜获得<text>{{item}}</text>元红包</view>
+            <view catchtap="EC" class="cv2 db_">知道了</view>
+        </view>
     </c>
     <eu newVersion bind:close="hideSharePanel" shareParams="{{shareParams}}" shareTrackingInfo="{{shareTrackingInfo}}" show="{{showSharePanel}}"></eu>
     <p slow bind:close="EK" show="{{showPullNewModal}}" title="我的邀新记录">
         <scroll-view scrollY class="br1" slot="body" style="height: 960rpx; background: #fff">
             <s bind:loadMore="ES" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" wx:if="{{pullNewSubsidyVolist.length||hasMore}}">
-                <v class="dc3" wx:for="{{pullNewSubsidyVolist}}" wx:key="index">
+                <view class="dc3" wx:for="{{pullNewSubsidyVolist}}" wx:key="index">
                     <j externalClass="h" src="{{item.avatar}}"></j>
-                    <v class="aim">
-                        <v class="dc4">{{item.nickName}}</v>
-                        <v class="dc5">{{item.receiveStatusDesc}}</v>
-                    </v>
-                    <v catchtap="EJ" class="dc6 {{item.receiveStatus===RECEIVE_STATUS.hasReceive?'awy':'dc7'}}" data-index="{{index}}" wx:if="{{item.receiveStatus===RECEIVE_STATUS.hasReceive||item.receiveStatus===RECEIVE_STATUS.canReceive}}"> {{item.subsidyAmountDesc}} </v>
+                    <view class="aim">
+                        <view class="dc4">{{item.nickName}}</view>
+                        <view class="dc5">{{item.receiveStatusDesc}}</view>
+                    </view>
+                    <view catchtap="EJ" class="dc6 {{item.receiveStatus===RECEIVE_STATUS.hasReceive?'awy':'dc7'}}" data-index="{{index}}" wx:if="{{item.receiveStatus===RECEIVE_STATUS.hasReceive||item.receiveStatus===RECEIVE_STATUS.canReceive}}"> {{item.subsidyAmountDesc}} </view>
                     <button class="dc6 dc8" data-scene="{{receiveBtn}}" openType="share" wx:else> {{item.subsidyAmountDesc}} </button>
-                </v>
+                </view>
             </s>
             <bw hintText="暂无数据" wx:elif="{{!isLoading}}"></bw>
             <t></t>
         </scroll-view>
     </p>
     <c canBgClose="{{false}}" showClose="{{false}}" wx:if="{{showPullNewReceiveSuccessDialog}}">
-        <v class="dc_">
-            <v class="gl"></v>
-            <v class="dcr">
-                <text class="dda">{{pullNewSubsidyAmountDesc}}元</text>红包领取成功</v>
-            <v class="dc-">红包有效期为领取当日至<text class="dda">次月的最后一天</text>，可在红包余额详情中查看</v>
-            <v bindtap="EO" class="lm">知道了</v>
-        </v>
+        <view class="dc_">
+            <view class="gl"></view>
+            <view class="dcr">
+                <text class="dda">{{pullNewSubsidyAmountDesc}}元</text>红包领取成功</view>
+            <view class="dc-">红包有效期为领取当日至<text class="dda">次月的最后一天</text>，可在红包余额详情中查看</view>
+            <view bindtap="EO" class="lm">知道了</view>
+        </view>
     </c>
 </r>

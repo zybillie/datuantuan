@@ -2,85 +2,85 @@
     <el usePlace title="余额"></el>
     <swiper autoplay circular vertical bindchange="bE" class="nw" duration="1000" easingFunction="linear" interval="{{tipsSwiperInterval}}" wx:if="{{tipsVos.length}}">
         <swiper-item catch:touchmove="bG" wx:for="{{tipsVos}}" wx:key="index">
-            <v bind:tap="bH" class="c33" data-item="{{item}}">
-                <v class="a83">
+            <view bind:tap="bH" class="c33" data-item="{{item}}">
+                <view class="a83">
                     <h5 content="{{item.content}}" fontSize="{{tipsSwiperMarqueeFontSize}}" isActive="{{tipsSwiperCurrent===index}}" maxWidth="{{tipsSwiperMarqueeMaxWidth}}"></h5>
-                </v>
-                <v class="a42" wx:if="{{item.url}}">查看</v>
-            </v>
+                </view>
+                <view class="a42" wx:if="{{item.url}}">查看</view>
+            </view>
         </swiper-item>
     </swiper>
-    <v class="index-page c34">
-        <v class="c35">
-            <v class="c36">总金额</v>
-            <v class="c37">
-                <text>¥</text>{{canAdminViewBalance?amount:'-'}}</v>
-            <v class="c39" wx:if="{{frozenAmtForBizYuan}}">其中¥{{frozenAmtForBizYuan}}冻结中，不可提现或支付</v>
-            <v bindtap="DF" class="c38" wx:elif="{{withdrawableAmt!==amount}}">
+    <view class="index-page c34">
+        <view class="c35">
+            <view class="c36">总金额</view>
+            <view class="c37">
+                <text>¥</text>{{canAdminViewBalance?amount:'-'}}</view>
+            <view class="c39" wx:if="{{frozenAmtForBizYuan}}">其中¥{{frozenAmtForBizYuan}}冻结中，不可提现或支付</view>
+            <view bindtap="DF" class="c38" wx:elif="{{withdrawableAmt!==amount}}">
                 <text class="g5">可提现：¥{{withdrawableAmt}}</text>
-                <v class="nl" wx:if="{{showFeedBackRedPoint}}"></v>
-                <v class="ev"></v>
-            </v>
-            <v class="c4c" wx:if="{{feeBackInfo.show}}">
-                <v class="c4d"></v>
-                <v class="c4e">
+                <view class="nl" wx:if="{{showFeedBackRedPoint}}"></view>
+                <view class="ev"></view>
+            </view>
+            <view class="c4c" wx:if="{{feeBackInfo.show}}">
+                <view class="c4d"></view>
+                <view class="c4e">
                     <text>{{feeBackInfo.displayText}}</text>
                     <text class="c4f">￥{{feeBackInfo.feeAmount}}</text>
-                </v>
-            </v>
-            <v bindtap="Dz" class="c4h" wx:if="{{chargeEntry&&!isAdmin}}">
+                </view>
+            </view>
+            <view bindtap="Dz" class="c4h" wx:if="{{chargeEntry&&!isAdmin}}">
                 <text>去支付</text>
                 <a src="wx/151c.png"></a>
-            </v>
-            <v class="c4g" wx:else></v>
+            </view>
+            <view class="c4g" wx:else></view>
             <block wx:if="{{canAdminBankWithdraw}}">
-                <v class="c3_">
-                    <v class="gr">{{wxWithdraw.withdrawGuideBankBubbleText||'6:30~23:30，极速到账更安全'}}</v>
-                </v>
-                <v class="c3-">
+                <view class="c3_">
+                    <view class="gr">{{wxWithdraw.withdrawGuideBankBubbleText||'6:30~23:30，极速到账更安全'}}</view>
+                </view>
+                <view class="c3-">
                     <button bindtap="Dw" class="a c4a {{auditStatus===AUDIT_STATUS.CHECKING||auditStatus===null?'b':''}}"> 提现至银行卡(推荐) </button>
-                </v>
+                </view>
             </block>
-            <v bindtap="Dv" class="c4b" wx:if="{{!isAdmin}}">提现至零钱</v>
-        </v>
-        <v class="be0">
+            <view bindtap="Dv" class="c4b" wx:if="{{!isAdmin}}">提现至零钱</view>
+        </view>
+        <view class="be0">
             <cs publicNumber="{{ACTION_PROP.FINANCE}}"></cs>
-        </v>
+        </view>
         <block wx:if="{{!isAdmin}}">
             <block wx:if="{{auditStatus===AUDIT_STATUS.PASS}}">
-                <v class="crv">
-                    <v bindtap="DE" class="c4i">
-                        <v class="c4l">
-                            <v>主体信息修改</v>
-                            <v class="c4m" wx:if="{{exemptStatus===3}}">免登声明被驳回</v>
-                        </v>
-                        <v class="d"></v>
-                    </v>
-                    <v class="c4j" wx:if="{{isEditRealName&&(modifyRefuseReason||isModifyChecking)}}">
-                        <v class="c4k"></v>
+                <view class="crv">
+                    <view bindtap="DE" class="c4i">
+                        <view class="c4l">
+                            <view>主体信息修改</view>
+                            <view class="c4m" wx:if="{{exemptStatus===3}}">免登声明被驳回</view>
+                        </view>
+                        <view class="d"></view>
+                    </view>
+                    <view class="c4j" wx:if="{{isEditRealName&&(modifyRefuseReason||isModifyChecking)}}">
+                        <view class="c4k"></view>
                         <text wx:if="{{modifyRefuseReason}}">修改失败原因: {{modifyRefuseReason}}</text>
                         <text wx:elif="{{isModifyChecking}}">实名修改正在审核中，预计7-15个工作日可完成审核~</text>
-                    </v>
-                </v>
-                <v class="crv">
-                    <v bindtap="handleModifyName" class="c4i" data-type="modfiy">
-                        <v class="c4l">主体变更</v>
-                        <v class="d"></v>
-                    </v>
-                    <v class="c4j" wx:if="{{!isEditRealName&&(modifyRefuseReason||isModifyChecking)}}">
-                        <v class="c4k"></v>
+                    </view>
+                </view>
+                <view class="crv">
+                    <view bindtap="handleModifyName" class="c4i" data-type="modfiy">
+                        <view class="c4l">主体变更</view>
+                        <view class="d"></view>
+                    </view>
+                    <view class="c4j" wx:if="{{!isEditRealName&&(modifyRefuseReason||isModifyChecking)}}">
+                        <view class="c4k"></view>
                         <text wx:if="{{modifyRefuseReason}}">更换失败原因: {{modifyRefuseReason}}</text>
                         <text wx:elif="{{isModifyChecking}}">实名更换正在审核中，预计7-15个工作日可完成审核~</text>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </block>
-            <v class="crv" wx:else>
-                <v bindtap="DM" class="c4i">
-                    <v class="c4l">实名认证</v>
-                    <v class="d"></v>
-                </v>
-                <v class="c4j" wx:if="{{auditStatus===AUDIT_STATUS.CHECKING||livenessStatus===LIVENESS_STATUS.WAIT||auditStatus===AUDIT_STATUS.REJECT&&(refuseReasonList.length>0||auditMsg)}}">
-                    <v class="c4k"></v>
+            <view class="crv" wx:else>
+                <view bindtap="DM" class="c4i">
+                    <view class="c4l">实名认证</view>
+                    <view class="d"></view>
+                </view>
+                <view class="c4j" wx:if="{{auditStatus===AUDIT_STATUS.CHECKING||livenessStatus===LIVENESS_STATUS.WAIT||auditStatus===AUDIT_STATUS.REJECT&&(refuseReasonList.length>0||auditMsg)}}">
+                    <view class="c4k"></view>
                     <block wx:if="{{auditStatus===AUDIT_STATUS.REJECT&&(refuseReasonList.length>0||auditMsg)}}">
                         <text>失败原因:</text>
                         <text wx:if="{{refuseReasonList.length===0&&auditMsg}}">{{auditMsg}}</text>
@@ -90,84 +90,84 @@
                     </block>
                     <text wx:elif="{{auditStatus===AUDIT_STATUS.CHECKING}}">您的身份正在审核中，预计2-3个工作日可完成审核~</text>
                     <text wx:elif="{{livenessStatus===LIVENESS_STATUS.WAIT}}">您的人脸正在审核中，预计1-2个工作日可完成审核~</text>
-                </v>
-            </v>
+                </view>
+            </view>
         </block>
-        <v bindtap="Dx" class="c4i" wx:if="{{!isAdmin}}">
-            <v class="c4l">资产明细</v>
-            <v class="d"></v>
-        </v>
-        <v bindtap="Dy" class="c4i" wx:if="{{!isAdmin}}">
-            <v class="c4l">提现进度</v>
-            <v class="d"></v>
-        </v>
-        <v bindtap="DA" class="c4i" wx:if="{{canAdminExportBill}}">
-            <v class="c4l">导出账单</v>
-            <v class="d"></v>
-        </v>
-        <v bindtap="DC" class="c4i" wx:if="{{!isAdmin}}">
-            <v class="c4l">发票管理</v>
-            <v class="d"></v>
-        </v>
+        <view bindtap="Dx" class="c4i" wx:if="{{!isAdmin}}">
+            <view class="c4l">资产明细</view>
+            <view class="d"></view>
+        </view>
+        <view bindtap="Dy" class="c4i" wx:if="{{!isAdmin}}">
+            <view class="c4l">提现进度</view>
+            <view class="d"></view>
+        </view>
+        <view bindtap="DA" class="c4i" wx:if="{{canAdminExportBill}}">
+            <view class="c4l">导出账单</view>
+            <view class="d"></view>
+        </view>
+        <view bindtap="DC" class="c4i" wx:if="{{!isAdmin}}">
+            <view class="c4l">发票管理</view>
+            <view class="d"></view>
+        </view>
         <j8 isAuditPass="{{auditStatus===AUDIT_STATUS.PASS}}" limitAmountYuan="{{limitAmountYuan}}" withdrawGuide5Text="{{wxWithdraw.withdrawGuide5Text}}" withdrawLimitAmount="{{withdrawLimitAmount}}"></j8>
         <t></t>
-    </v>
+    </view>
     <cs bind:closeDialog="setDataBooleanChange" data-path="showPublicNumberGuide" publicNumber="{{ACTION_PROP.FINANCE_DIALOG}}" wx:if="{{showPublicNumberGuide}}"></cs>
     <include src="../../a/b/a.wxml"></include>
     <an id="_wxModal"></an>
     <p slow bind:close="DI" show="{{showModifyPanel}}" title="请选择更换主体类型">
-        <v class="csx" slot="body">
-            <v class="csy">
-                <v bindtap="DG" class="crw cs0" data-path="modifyAuthType" data-type="{{item.type}}" wx:for="{{modifyAuthList}}" wx:key="index">
-                    <v class="cry">{{item.name}}</v>
-                    <v class="csj">{{item.tips}}</v>
-                    <v class="csz" wx:if="{{item.type===modifyAuthType}}"></v>
-                </v>
-                <v class="cs1" wx:if="{{modifyAuthType===AUTH_BODY_TYPE.COMPANY}}"> 认证为企业主体后，暂不支持更换为个人或个体工商主体 </v>
-                <v class="cs1" wx:elif="{{modifyAuthType===AUTH_BODY_TYPE.BUSINESS}}"> 实名认证为个体工商户主体后，暂不支持更换为个人主体 </v>
-            </v>
-            <v class="cs2">
-                <v catchtap="handleModifySubmit" class="cs3">确认</v>
-            </v>
+        <view class="csx" slot="body">
+            <view class="csy">
+                <view bindtap="DG" class="crw cs0" data-path="modifyAuthType" data-type="{{item.type}}" wx:for="{{modifyAuthList}}" wx:key="index">
+                    <view class="cry">{{item.name}}</view>
+                    <view class="csj">{{item.tips}}</view>
+                    <view class="csz" wx:if="{{item.type===modifyAuthType}}"></view>
+                </view>
+                <view class="cs1" wx:if="{{modifyAuthType===AUTH_BODY_TYPE.COMPANY}}"> 认证为企业主体后，暂不支持更换为个人或个体工商主体 </view>
+                <view class="cs1" wx:elif="{{modifyAuthType===AUTH_BODY_TYPE.BUSINESS}}"> 实名认证为个体工商户主体后，暂不支持更换为个人主体 </view>
+            </view>
+            <view class="cs2">
+                <view catchtap="handleModifySubmit" class="cs3">确认</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <p overHeader slow bind:close="DJ" show="{{showPToBPanel}}" title="请选择更换方式">
-        <v class="csx" slot="body">
-            <v class="csy" style="height: 334rpx">
-                <v bindtap="DG" class="crw cs0" data-path="pToBType" data-type="{{item.type}}" wx:for="{{PTOB_LIST}}" wx:key="index">
-                    <v class="cry">{{item.name}}</v>
-                    <v class="csj"></v>
-                    <v class="csz" wx:if="{{item.type===pToBType}}"></v>
-                </v>
-            </v>
-            <v class="cs2">
-                <v catchtap="DK" class="cs3">确认</v>
-            </v>
+        <view class="csx" slot="body">
+            <view class="csy" style="height: 334rpx">
+                <view bindtap="DG" class="crw cs0" data-path="pToBType" data-type="{{item.type}}" wx:for="{{PTOB_LIST}}" wx:key="index">
+                    <view class="cry">{{item.name}}</view>
+                    <view class="csj"></view>
+                    <view class="csz" wx:if="{{item.type===pToBType}}"></view>
+                </view>
+            </view>
+            <view class="cs2">
+                <view catchtap="DK" class="cs3">确认</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <c bind:close="setDataBooleanChange" closeType="inner" data-path="showBillModal" wx:if="{{showBillModal}}">
-        <v class="c4w">
+        <view class="c4w">
             <a src="wx/9c81" vClass="c4x"></a>
-            <v class="c4y">您有正在开具中的发票</v>
-            <v class="c4z">发票开具完成后才可提交实名变更，请耐心等待或联系客服。</v>
-            <v bindtap="DC" class="c43" data-path="showBillModal">去查看</v>
-        </v>
+            <view class="c4y">您有正在开具中的发票</view>
+            <view class="c4z">发票开具完成后才可提交实名变更，请耐心等待或联系客服。</view>
+            <view bindtap="DC" class="c43" data-path="showBillModal">去查看</view>
+        </view>
     </c>
     <c bind:close="setDataBooleanChange" closeType="inner" data-path="showNegativeBillModal" wx:if="{{showNegativeBillModal}}">
-        <v class="c4w">
+        <view class="c4w">
             <a src="wx/dbd6" vClass="c4x"></a>
-            <v class="c4y">您有未结清的负数账单</v>
-            <v class="c40">您有需要结清的已产生的负数账单如下，请确认处理方式，未结清的负数账单在实名变更后将由新主体继承。</v>
-            <v class="a6q">
+            <view class="c4y">您有未结清的负数账单</view>
+            <view class="c40">您有需要结清的已产生的负数账单如下，请确认处理方式，未结清的负数账单在实名变更后将由新主体继承。</view>
+            <view class="a6q">
                 <scroll-view scrollY class="a5l">
-                    <v class="c41" wx:for="{{negativeBillList}}" wx:key="index">{{item.billType}}: <text>{{item.amountYuan}}</text>元</v>
+                    <view class="c41" wx:for="{{negativeBillList}}" wx:key="index">{{item.billType}}: <text>{{item.amountYuan}}</text>元</view>
                 </scroll-view>
-            </v>
-            <v bindtap="handleContinue" class="c43">暂不处理，确认由新主体继承</v>
-            <v bindtap="openContact" class="c42">去线下处理</v>
-        </v>
+            </view>
+            <view bindtap="handleContinue" class="c43">暂不处理，确认由新主体继承</view>
+            <view bindtap="openContact" class="c42">去线下处理</view>
+        </view>
     </c>
     <a1 bind:close="hideAuthSignProtocol" bind:success="X" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
     <e7 pageSn="{{pageSn}}" wx:if="{{showCommonToast}}"></e7>

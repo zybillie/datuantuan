@@ -1,17 +1,17 @@
-<v class="hok">
-    <v class="dze">
-        <v class="b8-">直播团介绍</v>
-    </v>
-    <v class="activity-container">
-        <v class="d3x">
+<view class="hok">
+    <view class="dze">
+        <view class="b8-">直播团介绍</view>
+    </view>
+    <view class="activity-container">
+        <view class="d3x">
             <textarea autoHeight="true" bindblur="GE" bindinput="GF" class="livestream-title-textarea" cursorSpacing="120" focus="{{focus}}" maxlength="200" placeholder="请输入直播团购活动标题" placeholderClass="c" value="{{liveStreamTitle}}"></textarea>
-        </v>
-        <v bindtap="GG" class="hol">
-            <v class="azt">上传直播封面</v>
-            <v class="av9">
+        </view>
+        <view bindtap="GG" class="hol">
+            <view class="azt">上传直播封面</view>
+            <view class="av9">
                 <image class="d0f" src="{{liveCoverImage}}" wx:if="{{liveCoverImage}}"></image>
-                <v class="asx"></v>
-            </v>
-        </v>
-    </v>
-</v>
+                <view class="asx"></view>
+            </view>
+        </view>
+    </view>
+</view>

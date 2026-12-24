@@ -1,102 +1,102 @@
 <template name="code-template">
-    <v class="fpl">
-        <v catch:tap="handleCodeDetail" class="d5p" data-code="{{code}}">
-            <v class="cr0">{{code.codeName||'无名码'}}</v>
-            <v class="d6c" wx:if="{{code.isDefault}}">默认</v>
-            <v class="fpm" wx:if="{{code.disable}}">已停用</v>
-            <v class="fpn"></v>
-        </v>
-        <v class="cml">
-            <v catch:tap="handleCodeRecords" class="fpo" data-code="{{code}}">交易记录</v>
-            <v catch:tap="handleCodeOperations" class="fpp" data-code="{{code}}"></v>
-        </v>
-    </v>
+    <view class="fpl">
+        <view catch:tap="handleCodeDetail" class="d5p" data-code="{{code}}">
+            <view class="cr0">{{code.codeName||'无名码'}}</view>
+            <view class="d6c" wx:if="{{code.isDefault}}">默认</view>
+            <view class="fpm" wx:if="{{code.disable}}">已停用</view>
+            <view class="fpn"></view>
+        </view>
+        <view class="cml">
+            <view catch:tap="handleCodeRecords" class="fpo" data-code="{{code}}">交易记录</view>
+            <view catch:tap="handleCodeOperations" class="fpp" data-code="{{code}}"></view>
+        </view>
+    </view>
 </template>
 <template name="record-template">
-    <v catch:tap="handleRecordClick" class="fpd" data-record="{{record}}">
-        <v class="d5p">
+    <view catch:tap="handleRecordClick" class="fpd" data-record="{{record}}">
+        <view class="d5p">
             <j externalClass="h" src="{{record.avatar}}"></j>
-        </v>
-        <v class="fpe">
-            <v class="fpf">{{record.nickName}}</v>
-            <v class="eyw">
-                <v class="alo">{{record.dateTimeStr}}</v>
-                <v class="fpg"> ({{record.codeName}}) </v>
-            </v>
-        </v>
-        <v class="cml"> +{{record.orderAmount}} </v>
-    </v>
+        </view>
+        <view class="fpe">
+            <view class="fpf">{{record.nickName}}</view>
+            <view class="eyw">
+                <view class="alo">{{record.dateTimeStr}}</view>
+                <view class="fpg"> ({{record.codeName}}) </view>
+            </view>
+        </view>
+        <view class="cml"> +{{record.orderAmount}} </view>
+    </view>
 </template>
 <r style="display: contents">
     <el usePlace title="线下收款"></el>
-    <v class="fo1">
-        <v class="c96" wx:if="{{limitNotice}}">
-            <v class="dd">{{limitNotice}}</v>
-        </v>
+    <view class="fo1">
+        <view class="c96" wx:if="{{limitNotice}}">
+            <view class="dd">{{limitNotice}}</view>
+        </view>
         <qz activeTabKey="{{activeTabKey}}" bind:change="handleTabChange" tabs="{{tabList}}"></qz>
-        <v class="fo2" wx:if="{{activeTabKey===tabTypes.DAILY_OVERVIEW}}">
-            <v class="fo3">
-                <v class="fo4">
-                    <v class="fo5">￥</v>
-                    <v class="fo6">{{dailyAmount.before}}</v>
-                    <v class="fo7" wx:if="{{dailyAmount.after}}">.{{dailyAmount.after}}</v>
-                    <v catch:tap="refreshTodayOverView" class="aix">
-                        <v class="fo8"></v>
-                        <v class="fo9">刷新</v>
-                    </v>
-                </v>
-                <v class="fo_">
-                    <v class="ffm">共{{todayOrderNum}}笔,</v>
-                    <v catch:tap="jumpToWithdraw" class="fo-"> 去提现 <v class="ev"></v>
-                    </v>
-                </v>
-            </v>
-            <v class="fpa">
-                <v class="fpb">
-                    <v class="left">
+        <view class="fo2" wx:if="{{activeTabKey===tabTypes.DAILY_OVERVIEW}}">
+            <view class="fo3">
+                <view class="fo4">
+                    <view class="fo5">￥</view>
+                    <view class="fo6">{{dailyAmount.before}}</view>
+                    <view class="fo7" wx:if="{{dailyAmount.after}}">.{{dailyAmount.after}}</view>
+                    <view catch:tap="refreshTodayOverView" class="aix">
+                        <view class="fo8"></view>
+                        <view class="fo9">刷新</view>
+                    </view>
+                </view>
+                <view class="fo_">
+                    <view class="ffm">共{{todayOrderNum}}笔,</view>
+                    <view catch:tap="jumpToWithdraw" class="fo-"> 去提现 <view class="ev"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="fpa">
+                <view class="fpb">
+                    <view class="left">
                         <text class="l4">交易记录</text>
                         <text class="record-date">({{todayTimeStr}})</text>
-                    </v>
-                    <v catch:tap="forwardRecords" class="right">
-                        <v class="af2">查看全部</v>
-                        <v class="fpc"></v>
-                    </v>
-                </v>
-                <v class="b8b">
+                    </view>
+                    <view catch:tap="forwardRecords" class="right">
+                        <view class="af2">查看全部</view>
+                        <view class="fpc"></view>
+                    </view>
+                </view>
+                <view class="b8b">
                     <s bind:loadMore="loadMoreRecord" hasMore="{{hasMoreRecord}}" loading="{{isLoading}}" noMoreBgColor="#FFFFFF" noMoreText="{{recordList.length>0?'没有更多了':''}}" rootMargin="{{1000}}" wx:if="{{recordList.length}}">
-                        <v class="enu">
-                            <v class="l7" wx:for="{{recordList}}" wx:key="index">
+                        <view class="enu">
+                            <view class="l7" wx:for="{{recordList}}" wx:key="index">
                                 <template is="record-template" data="{{record:item}}"></template>
-                            </v>
-                        </v>
+                            </view>
+                        </view>
                     </s>
-                    <v class="tt" wx:else>
+                    <view class="tt" wx:else>
                         <bw hintText="暂无交易记录" type="default"></bw>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="fph" wx:else>
-            <v class="fpi">
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="fph" wx:else>
+            <view class="fpi">
                 <s bind:loadMore="loadMoreCode" hasMore="{{hasMoreCode}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{1000}}" wx:if="{{codeList.length}}">
-                    <v class="enu">
-                        <v class="fpj" wx:for="{{codeList}}" wx:key="index">
+                    <view class="enu">
+                        <view class="fpj" wx:for="{{codeList}}" wx:key="index">
                             <template is="code-template" data="{{code:item}}"></template>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </s>
-            </v>
-            <v class="fpk">
-                <v class="d_w">
-                    <v bind:tap="handleAddCode" class="btn">新增收款码</v>
-                </v>
+            </view>
+            <view class="fpk">
+                <view class="d_w">
+                    <view bind:tap="handleAddCode" class="btn">新增收款码</view>
+                </view>
                 <t></t>
-            </v>
-            <v class="zu">
+            </view>
+            <view class="zu">
                 <t></t>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
     <q0 bind:close="closeCodeDialog" bind:confirm="handleConfirmCode" codeName="{{selectedCode.codeName}}" wx:if="{{codeDialogVisible}}"></q0>
     <d2 bind:cancel="closeCodeOperations" bind:chooseChange="onChooseCodeOperation" options="{{operationList}}" show="{{showCodeOperations}}"></d2>
     <q1 bind:close="closeCodeDetailPanel" bind:modify="handleModifyCode" codeItem="{{selectedCode}}" wx:if="{{showCodeDetailPanel}}"></q1>

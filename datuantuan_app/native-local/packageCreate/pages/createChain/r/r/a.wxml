@@ -1,22 +1,22 @@
-<v class="dze">
-    <v class="b8-">抽奖设置</v>
-</v>
-<v bind:tap="canEditLotterySetBlock" class="dz3 {{isChainSettingBlockExpended?'':'dz4'}}">
-    <v catch:tap="toggleLotterySetPanel" class="dot d0q d0y">
-        <v class="bfw">开奖方式</v>
-        <v class="dym">
+<view class="dze">
+    <view class="b8-">抽奖设置</view>
+</view>
+<view bind:tap="canEditLotterySetBlock" class="dz3 {{isChainSettingBlockExpended?'':'dz4'}}">
+    <view catch:tap="toggleLotterySetPanel" class="dot d0q d0y">
+        <view class="bfw">开奖方式</view>
+        <view class="dym">
             <block wx:if="{{lotterySetData.publicTimeStr}}">
-                <v>{{publicTypeTextMap[lotterySetData.publicType]}}</v>
-                <v class="d0z">{{lotterySetData.publicTimeStr}}</v>
+                <view>{{publicTypeTextMap[lotterySetData.publicType]}}</view>
+                <view class="d0z">{{lotterySetData.publicTimeStr}}</view>
             </block>
-            <v class="dps" wx:else>未设置</v>
-            <v class="d"></v>
-        </v>
-    </v>
-    <v class="dot d0q d00 {{isChainSettingBlockExpended?'':'d0h'}}">
-        <v class="bfw">中奖人数</v>
-        <v class="c2x">
+            <view class="dps" wx:else>未设置</view>
+            <view class="d"></view>
+        </view>
+    </view>
+    <view class="dot d0q d00 {{isChainSettingBlockExpended?'':'d0h'}}">
+        <view class="bfw">中奖人数</view>
+        <view class="c2x">
             <input bind:blur="handleStandardBlur" bind:input="handleStandardBlur" class="dr_" data-path="lotterySetData.luckyMemberNum" data-type="number" disabled="{{!editControl[EDIT_CONFIG.editLotterySet]}}" placeholder="输入人数" placeholderClass="c" type="number" value="{{lotterySetData.luckyMemberNum||null}}"></input>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

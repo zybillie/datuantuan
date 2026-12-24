@@ -1,25 +1,25 @@
 <r style="display: contents">
     <el usePlace title="店铺公告"></el>
-    <v class="ffw">
+    <view class="ffw">
         <a src="wx/c768" vClass="ffx"></a>
-        <v class="dd">
-            <v class="ty" wx:for="{{list}}" wx:key="index">
-                <v class="d1">{{item.onlineDate}}</v>
-                <v class="ffy">
-                    <v class="left">
-                        <v class="t">
-                            <v class="ffz" wx:if="{{index===0}}">上新</v>
+        <view class="dd">
+            <view class="ty" wx:for="{{list}}" wx:key="index">
+                <view class="d1">{{item.onlineDate}}</view>
+                <view class="ffy">
+                    <view class="left">
+                        <view class="t">
+                            <view class="ffz" wx:if="{{index===0}}">上新</view>
                             <text>{{item.title}}</text>
-                        </v>
-                        <v class="dl">{{item.description}}</v>
-                    </v>
-                    <v bindtap="handleClick" class="a4p" data-idx="{{index}}">{{item.btnText||'去看看'}}</v>
-                </v>
-                <v class="ly"></v>
-                <v class="h9"></v>
-            </v>
-        </v>
-    </v>
+                        </view>
+                        <view class="dl">{{item.description}}</view>
+                    </view>
+                    <view bindtap="handleClick" class="a4p" data-idx="{{index}}">{{item.btnText||'去看看'}}</view>
+                </view>
+                <view class="ly"></view>
+                <view class="h9"></view>
+            </view>
+        </view>
+    </view>
     <px bindclose="closeDialog" bindconfirm="O4" config="{{customShareDialogConfigObj}}" data-key="showCustomShareDialog" show="{{showCustomShareDialog}}"></px>
     <px bindcancel="O5" bindclose="closeDialog" bindconfirm="O6" config="{{mallEntranceDialogConfigObj}}" data-key="showMallEntranceDialog" show="{{showMallEntranceDialog}}"></px>
     <dg bind:generatePoster="generatePoster" bind:generatePosterFail="generatePosterFail" imageData="{{imageData}}" wx:if="{{showCanvas}}"></dg>

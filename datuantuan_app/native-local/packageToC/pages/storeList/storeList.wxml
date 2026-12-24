@@ -1,47 +1,47 @@
 <r style="display: contents">
-    <v class="be5 {{isSelectView?'f8b':''}}">
+    <view class="be5 {{isSelectView?'f8b':''}}">
         <el usePlace title="{{isSelectView?'选择门店':'适用门店'}}"></el>
-        <v class="g7_" wx:if="{{!isSelectView&&storeNum>0}}">共{{storeNum}}家门店</v>
+        <view class="g7_" wx:if="{{!isSelectView&&storeNum>0}}">共{{storeNum}}家门店</view>
         <s bind:loadMore="tryGetLocationList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="" rootMargin="{{300}}" styles="{{listStyle}}" wx:if="{{locationList.length>0}}">
-            <v class="g0i">
+            <view class="g0i">
                 <block wx:for="{{locationList}}" wx:key="index">
-                    <v bindtap="handleSelectStore" class="g7-" data-store-info="{{item}}" wx:if="{{isSelectView}}">
-                        <v class="gy9">
-                            <v class="t">{{item.storeName}}</v>
-                            <v class="axm">
-                                <block wx:if="{{item.distanceDesc}}"> 距你 <v class="axo">{{item.distanceDesc}}</v>
-                                    <v class="axp"></v>
+                    <view bindtap="handleSelectStore" class="g7-" data-store-info="{{item}}" wx:if="{{isSelectView}}">
+                        <view class="gy9">
+                            <view class="t">{{item.storeName}}</view>
+                            <view class="axm">
+                                <block wx:if="{{item.distanceDesc}}"> 距你 <view class="axo">{{item.distanceDesc}}</view>
+                                    <view class="axp"></view>
                                 </block>
                                 <text>{{item.provinceName+item.cityName+item.districtName+item.shippingAddress}}</text>
-                            </v>
-                        </v>
-                        <v class="g8a">
-                            <v class="bnh" wx:if="{{item.storeNo===selectedStoreNo}}"></v>
-                        </v>
-                    </v>
-                    <v class="axl" wx:else>
-                        <v class="b6">
-                            <v class="t">{{item.storeName}}</v>
-                            <v class="axm">
-                                <block wx:if="{{item.distanceDesc}}"> 距你 <v class="axo">{{item.distanceDesc}}</v>
-                                    <v class="axp"></v>
+                            </view>
+                        </view>
+                        <view class="g8a">
+                            <view class="bnh" wx:if="{{item.storeNo===selectedStoreNo}}"></view>
+                        </view>
+                    </view>
+                    <view class="axl" wx:else>
+                        <view class="b6">
+                            <view class="t">{{item.storeName}}</view>
+                            <view class="axm">
+                                <block wx:if="{{item.distanceDesc}}"> 距你 <view class="axo">{{item.distanceDesc}}</view>
+                                    <view class="axp"></view>
                                 </block>
                                 <text>{{item.provinceName+item.cityName+item.districtName+item.shippingAddress}}</text>
-                            </v>
-                        </v>
-                        <v class="axq">
-                            <v bind:tap="callMember" class="axu" data-item="{{item}}">
-                                <v class="ak_"></v>
-                                <v class="axv">电话</v>
-                            </v>
-                        </v>
-                    </v>
+                            </view>
+                        </view>
+                        <view class="axq">
+                            <view bind:tap="callMember" class="axu" data-item="{{item}}">
+                                <view class="ak_"></view>
+                                <view class="axv">电话</view>
+                            </view>
+                        </view>
+                    </view>
                 </block>
-            </v>
+            </view>
         </s>
-        <v class="tt" wx:elif="{{firstPageLoaded}}">
+        <view class="tt" wx:elif="{{firstPageLoaded}}">
             <bw hintText="暂无门店" type="order"></bw>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
 </r>

@@ -1,282 +1,282 @@
 <import src="../../e/f/a.wxml"></import>
 <r style="display: contents">
     <el usePlace title="编辑商品"></el>
-    <v class="acg-edit-page">
-        <v class="dp4">
-            <v class="xe">
-                <v class="de0">商品设置</v>
-            </v>
-            <v bindtap="handleEditItemClick" class="xe" data-edit-key="{{EditKey.goodsName}}">
-                <v class="boe a58">商品名称<text>*</text>
-                </v>
+    <view class="acg-edit-page">
+        <view class="dp4">
+            <view class="xe">
+                <view class="de0">商品设置</view>
+            </view>
+            <view bindtap="handleEditItemClick" class="xe" data-edit-key="{{EditKey.goodsName}}">
+                <view class="boe a58">商品名称<text>*</text>
+                </view>
                 <input bindblur="handleEditInputByKey" bindinput="handleEditInputByKey" class="cuu" data-edit-key="{{EditKey.goodsName}}" disabled="{{!goodsInfo.goodsConfig[EditKey.goodsName][EditConfigKey.canEdit]}}" placeholder="请输入商品名称" placeholderClass="c" value="{{goodsInfo[EditKey.goodsName]}}"></input>
-            </v>
-            <v bindtap="handleEditItemClick" class="xe dp6" data-edit-key="{{EditKey.goodsDesc}}">
-                <v class="boe a58"> 商品描述 </v>
+            </view>
+            <view bindtap="handleEditItemClick" class="xe dp6" data-edit-key="{{EditKey.goodsDesc}}">
+                <view class="boe a58"> 商品描述 </view>
                 <textarea autoHeight disableDefaultPadding bindblur="handleStandardBlur" bindinput="L" class="c2y" data-maxlength="{{maxGoodsDescSize}}" data-maxlengthMessage="不能超过{{maxGoodsDescSize}}字" data-path="goodsInfo.goodsDesc" disabled="{{!goodsInfo.goodsConfig[EditKey.goodsDesc][EditConfigKey.canEdit]}}" placeholder="请输入商品描述" placeholderClass="c" value="{{goodsInfo.goodsDesc}}"></textarea>
-            </v>
-            <v class="xe dp5">
-                <v class="c_a">
-                    <v class="dp7">
+            </view>
+            <view class="xe dp5">
+                <view class="c_a">
+                    <view class="dp7">
                         <text class="boe">商品图片</text>
-                        <v class="dp8">
-                            <text class="dp9">{{goodsInfo.galleryUrl.length}}</text>/9</v>
-                    </v>
-                    <v bindtap="handleGoToImgMarkSet" class="don" wx:if="{{goodsInfo.goodsConfig[EditKey.imgMarkEntry][EditConfigKey.canEdit]}}"> {{goodsInfo.imageMark&&goodsInfo.imageMark.markId?'修改':'添加'}}图片装饰 </v>
-                </v>
-                <v class="dof" wx:if="{{goodsInfo.goodsConfig[EditKey.picUrlList][EditConfigKey.canEdit]||goodsInfo.galleryUrl.length}}">
+                        <view class="dp8">
+                            <text class="dp9">{{goodsInfo.galleryUrl.length}}</text>/9</view>
+                    </view>
+                    <view bindtap="handleGoToImgMarkSet" class="don" wx:if="{{goodsInfo.goodsConfig[EditKey.imgMarkEntry][EditConfigKey.canEdit]}}"> {{goodsInfo.imageMark&&goodsInfo.imageMark.markId?'修改':'添加'}}图片装饰 </view>
+                </view>
+                <view class="dof" wx:if="{{goodsInfo.goodsConfig[EditKey.picUrlList][EditConfigKey.canEdit]||goodsInfo.galleryUrl.length}}">
                     <ee bind:addImage="handleAddImage" bind:changeImage="handleChangeImage" bind:deleteGallery="handleDeleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{goodsInfo.goodsConfig[EditKey.picUrlList][EditConfigKey.canEdit]}}" countOneLine="{{5}}" galleryUrl="{{goodsInfo.galleryUrl}}" grap="{{24}}" imgClass="doe" itemClass="dod" itemBorderRadius="{{6}}" itemHeight="{{118}}" itemWidth="{{118}}" length="{{9}}" markInfo="{{goodsInfo.imageMark}}"></ee>
-                </v>
-            </v>
-            <v bindtap="FU" class="dp-" wx:if="{{!showAllSetting}}">更多设置 <v class="dqa"></v>
-            </v>
+                </view>
+            </view>
+            <view bindtap="FU" class="dp-" wx:if="{{!showAllSetting}}">更多设置 <view class="dqa"></view>
+            </view>
             <block wx:else>
-                <v bindtap="handleEditItemClick" class="xe dp5" data-edit-key="{{EditKey.video}}">
-                    <v class="c_a">
-                        <v class="dp7">
+                <view bindtap="handleEditItemClick" class="xe dp5" data-edit-key="{{EditKey.video}}">
+                    <view class="c_a">
+                        <view class="dp7">
                             <text class="boe">商品视频</text>
-                            <v class="dp8">
-                                <text class="dp9">{{goodsInfo.videoList.length}}</text>/1</v>
-                        </v>
-                    </v>
-                    <v class="dof" wx:if="{{goodsInfo.goodsConfig[EditKey.video][EditConfigKey.canEdit]||goodsInfo.videoList[0]}}">
+                            <view class="dp8">
+                                <text class="dp9">{{goodsInfo.videoList.length}}</text>/1</view>
+                        </view>
+                    </view>
+                    <view class="dof" wx:if="{{goodsInfo.goodsConfig[EditKey.video][EditConfigKey.canEdit]||goodsInfo.videoList[0]}}">
                         <hv addHeight="{{118}}" addWidth="{{118}}" bind:add="appendVideoByUnique" bind:onDelete="handleDeleteVideo" canEdit="{{goodsInfo.goodsConfig[EditKey.video][EditConfigKey.canEdit]}}" isPlaying="{{isPlaying}}" itemContent="{{goodsInfo.videoList[0]}}" videoType="{{2}}"></hv>
-                    </v>
-                </v>
-                <v bindtap="handleEditItemClick" data-edit-key="{{EditKey.multiLimitBuyIndex}}">
-                    <v bindtap="handleSelectBarClick" class="xe">
-                        <v class="boe"> 可购数量 </v>
-                        <v class="c2w">
+                    </view>
+                </view>
+                <view bindtap="handleEditItemClick" data-edit-key="{{EditKey.multiLimitBuyIndex}}">
+                    <view bindtap="handleSelectBarClick" class="xe">
+                        <view class="boe"> 可购数量 </view>
+                        <view class="c2w">
                             <text class="cyy dsg {{goodsInfo[EditKey.multiLimitBuyIndex][0]?'ll':''}} {{!goodsInfo.goodsConfig[EditKey.multiLimitBuyIndex][EditConfigKey.canEdit]?'d0a':''}}">{{LIMIT_BUY_MUTLI_OPTIONS[ goodsInfo[EditKey.multiLimitBuyIndex][0] ][ goodsInfo[EditKey.multiLimitBuyIndex][1] ]}}</text>
-                        </v>
-                        <v class="dp_"></v>
-                    </v>
-                </v>
-                <v bindtap="handleEditItemClick" class="dqb" data-edit-key="{{EditKey.goodsActivityType}}">
-                    <v class="dqc">
-                        <v class="bfw">设置为秒杀商品</v>
-                        <v class="c2x">
+                        </view>
+                        <view class="dp_"></view>
+                    </view>
+                </view>
+                <view bindtap="handleEditItemClick" class="dqb" data-edit-key="{{EditKey.goodsActivityType}}">
+                    <view class="dqc">
+                        <view class="bfw">设置为秒杀商品</view>
+                        <view class="c2x">
                             <switch bindchange="FV" checked="{{goodsInfo.goodsActivityType===1}}" color="#07C160" disabled="{{!goodsInfo.goodsConfig[EditKey.goodsActivityType][EditConfigKey.canEdit]}}"></switch>
-                        </v>
-                    </v>
-                    <v class="dqd" wx:if="{{goodsInfo.goodsActivityType===1}}">
-                        <v class="cnc">
+                        </view>
+                    </view>
+                    <view class="dqd" wx:if="{{goodsInfo.goodsActivityType===1}}">
+                        <view class="cnc">
                             <g3 bind:change="FX" customTextColor="#58595B" disabled="{{!goodsInfo.goodsConfig[EditKey.goodsActivityType][EditConfigKey.canEdit]}}" showText="{{goodsInfo.showSpikeStartTime}}" value="{{goodsInfo.spikeStartTimeStr}}"></g3>
-                        </v>
-                        <v class="_w"></v>
-                        <v class="bl_">
+                        </view>
+                        <view class="_w"></view>
+                        <view class="bl_">
                             <g3 bind:change="FW" customTextColor="#58595B" disabled="{{!goodsInfo.goodsConfig[EditKey.goodsActivityType][EditConfigKey.canEdit]}}" showText="{{goodsInfo.showSpikeEndTime}}" value="{{goodsInfo.spikeEndTimeStr}}"></g3>
-                        </v>
-                    </v>
-                </v>
-                <v catchtap="showCategory" class="xe" data-edit-key="{{EditKey.category}}">
-                    <v class="boe">更换分类</v>
-                    <v class="c2w">{{goodsInfo.displayCategoryName||goodsInfo.categoryName}}</v>
-                    <v class="dp_"></v>
-                </v>
+                        </view>
+                    </view>
+                </view>
+                <view catchtap="showCategory" class="xe" data-edit-key="{{EditKey.category}}">
+                    <view class="boe">更换分类</view>
+                    <view class="c2w">{{goodsInfo.displayCategoryName||goodsInfo.categoryName}}</view>
+                    <view class="dp_"></view>
+                </view>
                 <template is="goodsTagsItem" data="{{labels:goodsInfo.labels||[],extraClass:'edit-item',EditKey:EditKey}}"></template>
             </block>
-        </v>
-        <v class="dqe">
-            <v class="do0" style="top: {{kttHeader.navBarHeight}}px">
-                <v class="af-">
-                    <v class="dqf">角色设置 <v bindtap="Gl" class="cni" wx:if="{{!isSingleBox}}"></v>
-                    </v>
-                    <v class="dqg">
-                        <v bindtap="Gj" class="dnp dqi">
-                            <a src="wx/b338" vClass="dqh"></a>批量添加角色 </v>
-                        <v bindtap="F_" class="dnp">
-                            <a src="wx/123a" vClass="dqh"></a>批量设置 </v>
-                    </v>
-                </v>
-                <v class="dqj" wx:if="{{!isSingleBox}}">
-                    <v bindtap="Gi" class="dql">均价<text>¥{{goodsInfo.averagePriceYuan||0}}</text>
-                        <v class="zj"></v>
-                    </v>
-                    <v class="dqk"></v>
-                    <v class="dql">调价 <text class="dq6" wx:if="{{diffAllPriceYuan>0}}">{{diffAllPriceYuan}}</text>
+        </view>
+        <view class="dqe">
+            <view class="do0" style="top: {{kttHeader.navBarHeight}}px">
+                <view class="af-">
+                    <view class="dqf">角色设置 <view bindtap="Gl" class="cni" wx:if="{{!isSingleBox}}"></view>
+                    </view>
+                    <view class="dqg">
+                        <view bindtap="Gj" class="dnp dqi">
+                            <a src="wx/b338" vClass="dqh"></a>批量添加角色 </view>
+                        <view bindtap="F_" class="dnp">
+                            <a src="wx/123a" vClass="dqh"></a>批量设置 </view>
+                    </view>
+                </view>
+                <view class="dqj" wx:if="{{!isSingleBox}}">
+                    <view bindtap="Gi" class="dql">均价<text>¥{{goodsInfo.averagePriceYuan||0}}</text>
+                        <view class="zj"></view>
+                    </view>
+                    <view class="dqk"></view>
+                    <view class="dql">调价 <text class="dq6" wx:if="{{diffAllPriceYuan>0}}">{{diffAllPriceYuan}}</text>
                         <text class="cmm" wx:elif="{{diffAllPriceYuan<0}}">{{diffAllPriceYuan}}</text>
                         <text wx:else>{{diffAllPriceYuan}}</text>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
             <block wx:if="{{specList.length}}">
-                <v class="dp0" wx:for="{{specList}}" wx:for-item="skuItem" wx:key="index">
-                    <v class="dqm">{{index+1}}</v>
-                    <v class="dqn">
+                <view class="dp0" wx:for="{{specList}}" wx:for-item="skuItem" wx:key="index">
+                    <view class="dqm">{{index+1}}</view>
+                    <view class="dqn">
                         <block wx:if="{{specList.length>1}}">
-                            <v bindtap="Gs" class="by1 {{index===0?'dqo':''}}" data-index="{{index}}">上移</v>
-                            <v bindtap="Gt" class="by1 {{index===specList.length-1?'dqo':''}}" data-index="{{index}}">下移</v>
-                            <v bindtap="Gu" class="by1 {{index===0?'dqo':''}}" data-index="{{index}}">置顶</v>
+                            <view bindtap="Gs" class="by1 {{index===0?'dqo':''}}" data-index="{{index}}">上移</view>
+                            <view bindtap="Gt" class="by1 {{index===specList.length-1?'dqo':''}}" data-index="{{index}}">下移</view>
+                            <view bindtap="Gu" class="by1 {{index===0?'dqo':''}}" data-index="{{index}}">置顶</view>
                         </block>
-                        <v bindtap="F7" class="by1" data-index="{{index}}">删除</v>
-                    </v>
-                    <v class="dqp">
-                        <v bindtap="FZ" class="dqq" data-index="{{index}}">
+                        <view bindtap="F7" class="by1" data-index="{{index}}">删除</view>
+                    </view>
+                    <view class="dqp">
+                        <view bindtap="FZ" class="dqq" data-index="{{index}}">
                             <a mode="aspectFill" src="{{skuItem.galleryItem.url}}" vClass="dqq" wx:if="{{skuItem.galleryItem.url}}"></a>
                             <a src="wx/5cc8" vClass="dqr" wx:else></a>
-                        </v>
-                        <v class="dqs">
-                            <v bindtap="Gm" class="dqt" data-disabled="{{skuItem.skuId&&disableEditName}}">
+                        </view>
+                        <view class="dqs">
+                            <view bindtap="Gm" class="dqt" data-disabled="{{skuItem.skuId&&disableEditName}}">
                                 <input bindblur="handleStandardBlur" bindinput="L" class="c8z {{skuItem.skuId&&disableEditName?'dqu':''}}" data-maxlength="{{30}}" data-path="specList[{{index}}].specDetailList[0].name" disabled="{{skuItem.skuId&&disableEditName}}" placeholder="请输入角色名称，选填" placeholderClass="c" value="{{skuItem.specDetailList[0].name}}"></input>
-                                <v class="dqv">{{skuItem.specDetailList[0].name.length||0}}/30</v>
-                            </v>
-                            <v class="dqw">
-                                <v class="de4" wx:if="{{isSingleBox}}">
-                                    <v class="bz0">单价<text>*</text>
-                                    </v>
-                                    <v class="dq0 dq1">
+                                <view class="dqv">{{skuItem.specDetailList[0].name.length||0}}/30</view>
+                            </view>
+                            <view class="dqw">
+                                <view class="de4" wx:if="{{isSingleBox}}">
+                                    <view class="bz0">单价<text>*</text>
+                                    </view>
+                                    <view class="dq0 dq1">
                                         <input bindblur="handleStandardBlur" bindinput="L" class="dlx" data-path="specList[{{index}}].priceInYuan" data-type="price" placeholder="请输入" placeholderClass="c" type="digit" value="{{skuItem.priceInYuan}}"></input>
-                                        <v class="agp">元</v>
-                                    </v>
-                                </v>
-                                <v class="de4" wx:else>
-                                    <v class="bz0">调价</v>
-                                    <v class="dqx">
-                                        <v bindtap="F5" class="cxm" data-index="{{index}}">
+                                        <view class="agp">元</view>
+                                    </view>
+                                </view>
+                                <view class="de4" wx:else>
+                                    <view class="bz0">调价</view>
+                                    <view class="dqx">
+                                        <view bindtap="F5" class="cxm" data-index="{{index}}">
                                             <a src="wx/6895" vClass="dlp"></a>
-                                        </v>
-                                        <v bindtap="Gn" class="dqy" data-index="{{index}}">
+                                        </view>
+                                        <view bindtap="Gn" class="dqy" data-index="{{index}}">
                                             <input focus bindblur="Go" bindinput="L" class="dqz" data-index="{{index}}" data-path="specList[{{index}}].diffAveragePriceYuan" data-type="price" placeholder="请输入" placeholderClass="c" value="{{skuItem.diffAveragePriceYuan}}" wx:if="{{curInputIndex===index}}"></input>
                                             <block wx:else>
                                                 <text class="dq6" wx:if="{{skuItem.diffAveragePriceYuan>0}}">+{{skuItem.diffAveragePriceYuan}}</text>
                                                 <text class="cmm" wx:elif="{{skuItem.diffAveragePriceYuan<0}}">{{skuItem.diffAveragePriceYuan}}</text>
                                                 <text wx:else>{{skuItem.diffAveragePriceYuan}}</text>
                                             </block>
-                                        </v>
-                                        <v bindtap="F6" class="cxm" data-index="{{index}}">
+                                        </view>
+                                        <view bindtap="F6" class="cxm" data-index="{{index}}">
                                             <a src="wx/6018" vClass="dlp"></a>
-                                        </v>
-                                    </v>
-                                </v>
-                                <v class="de4">
-                                    <v class="bz0">库存</v>
-                                    <v class="dq0 {{isSingleBox?'dq1':''}}">
+                                        </view>
+                                    </view>
+                                </view>
+                                <view class="de4">
+                                    <view class="bz0">库存</view>
+                                    <view class="dq0 {{isSingleBox?'dq1':''}}">
                                         <input bindblur="handleQuantityChange" bindinput="handleQuantityChange" class="dlx" data-index="{{index}}" placeholder="不限" placeholderClass="c" type="number" value="{{skuItem.quantityType===1?'':skuItem.totalQuantity}}"></input>
-                                        <v class="agp">件</v>
-                                    </v>
-                                </v>
-                            </v>
-                            <v class="dq2">
-                                <v wx:if="{{isSingleBox}}"></v>
-                                <v class="agy" wx:else>单价<text>¥{{skuItem.priceInYuan}}</text>
-                                </v>
-                                <v class="dq3" wx:if="{{skuItem.soldQuantity||skuItem.reserveQuantity}}"> 已团<text class="ll">{{skuItem.soldQuantity||0}}</text>，<block wx:if="{{skuItem.reserveQuantity>0}}">支付中<text class="ll">{{skuItem.reserveQuantity||0}}</text>，</block>剩余可售<text class="ll" wx:if="{{skuItem.quantityType===1}}">不限</text>
+                                        <view class="agp">件</view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="dq2">
+                                <view wx:if="{{isSingleBox}}"></view>
+                                <view class="agy" wx:else>单价<text>¥{{skuItem.priceInYuan}}</text>
+                                </view>
+                                <view class="dq3" wx:if="{{skuItem.soldQuantity||skuItem.reserveQuantity}}"> 已团<text class="ll">{{skuItem.soldQuantity||0}}</text>，<block wx:if="{{skuItem.reserveQuantity>0}}">支付中<text class="ll">{{skuItem.reserveQuantity||0}}</text>，</block>剩余可售<text class="ll" wx:if="{{skuItem.quantityType===1}}">不限</text>
                                     <text class="ll" wx:else>{{skuItem.totalQuantity-skuItem.soldQuantity-skuItem.reserveQuantity}}</text>
-                                </v>
-                            </v>
-                        </v>
-                    </v>
-                </v>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
             </block>
-            <v class="tt" wx:else>
+            <view class="tt" wx:else>
                 <bw hintText="暂无角色" type="goods"></bw>
-            </v>
-            <v bindtap="F8" class="dq4">
-                <a src="wx/0678" vClass="dq5"></a>添加角色 </v>
-        </v>
+            </view>
+            <view bindtap="F8" class="dq4">
+                <a src="wx/0678" vClass="dq5"></a>添加角色 </view>
+        </view>
         <hw bindconfirm="handleConfirm" okText="保存" type="confirm">
-            <v bind:tap="FT" class="c16 {{showScrollToTop?'h4':''}}" slot="body"></v>
+            <view bind:tap="FT" class="c16 {{showScrollToTop?'h4':''}}" slot="body"></view>
         </hw>
-    </v>
+    </view>
     <p slow bind:close="Ga" show="{{showSelectRolePanel}}" title="选择角色">
-        <v class="dq7" slot="body">
+        <view class="dq7" slot="body">
             <scroll-view scrollY class="dq8">
-                <v bindtap="Gg" class="dq9" data-index="{{index}}" wx:for="{{specList}}" wx:for-item="skuItem" wx:key="index">
+                <view bindtap="Gg" class="dq9" data-index="{{index}}" wx:for="{{specList}}" wx:for-item="skuItem" wx:key="index">
                     <m select="{{skuItem.isSelected}}"></m>
-                    <v class="dq_">
+                    <view class="dq_">
                         <a mode="aspectFill" src="{{skuItem.galleryItem.url||'https://promotion.pddpic.com/promo/ktt/wx/9097.png.slim.png'}}" vClass="ax6"></a>
-                        <v class="ax8">
-                            <v class="dq-">
+                        <view class="ax8">
+                            <view class="dq-">
                                 <text wx:if="{{skuItem.specDetailList[0].name}}">{{skuItem.specDetailList[0].name}}</text>
                                 <text class="dra" wx:else>暂未填写角色名称</text>
-                            </v>
-                            <v class="drb">
-                                <v class="drc">库存<text>{{skuItem.quantityType===1?'不限':skuItem.totalQuantity}}</text>
-                                </v>
-                                <v class="drd"></v>
-                                <v class="drc">单价<text>¥{{skuItem.priceInYuan}}</text>
-                                </v>
-                            </v>
-                        </v>
-                    </v>
-                </v>
+                            </view>
+                            <view class="drb">
+                                <view class="drc">库存<text>{{skuItem.quantityType===1?'不限':skuItem.totalQuantity}}</text>
+                                </view>
+                                <view class="drd"></view>
+                                <view class="drc">单价<text>¥{{skuItem.priceInYuan}}</text>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
             </scroll-view>
-            <v class="aya">
-                <v bindtap="handleSelectAll" class="b0c">
+            <view class="aya">
+                <view bindtap="handleSelectAll" class="b0c">
                     <m select="{{isAllSelect}}"></m>
                     <text>全选</text>
-                </v>
-                <v bindtap="Gh" class="lm">选好了(已选{{selectedNum}})</v>
-            </v>
+                </view>
+                <view bindtap="Gh" class="lm">选好了(已选{{selectedNum}})</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <i overDialog show wxModal bind:cancel="Gd" bind:confirm="Gf" cancelText="取消" confirmText="保存" wx:if="{{showBatchModalInfo.showModal}}">
-        <v class="dre">
-            <v class="drf">
+        <view class="dre">
+            <view class="drf">
                 <block wx:if="{{showBatchModalInfo.type==='averagePrice'}}">设置均价</block>
                 <block wx:else>批量设置</block>
-            </v>
-            <v class="drg" wx:if="{{showBatchModalInfo.type==='batch'}}">
-                <a src="wx/d0d1" vClass="azm"></a>不填的项目将会保持不变 </v>
-            <v class="drh dri">
-                <v class="batch-desc">{{showBatchModalInfo.type==='batch'?'单价':'均价'}}</v>
-                <v class="drj">
+            </view>
+            <view class="drg" wx:if="{{showBatchModalInfo.type==='batch'}}">
+                <a src="wx/d0d1" vClass="azm"></a>不填的项目将会保持不变 </view>
+            <view class="drh dri">
+                <view class="batch-desc">{{showBatchModalInfo.type==='batch'?'单价':'均价'}}</view>
+                <view class="drj">
                     <input bindblur="handleStandardBlur" bindinput="L" class="drl" cursorSpacing="{{56}}" data-path="curAveragePrice" data-type="price" placeholder="请输入" placeholderClass="c" type="digit" value="{{curAveragePrice}}"></input>
                     <text class="a4o">元</text>
-                </v>
-            </v>
-            <v class="drh" wx:if="{{showBatchModalInfo.type!=='averagePrice'}}">
-                <v class="batch-desc">{{showBatchModalInfo.type==='default'?'配数':'库存'}}</v>
-                <v class="drj drk">
+                </view>
+            </view>
+            <view class="drh" wx:if="{{showBatchModalInfo.type!=='averagePrice'}}">
+                <view class="batch-desc">{{showBatchModalInfo.type==='default'?'配数':'库存'}}</view>
+                <view class="drj drk">
                     <input bindblur="Gb" bindinput="Gb" class="drl" cursorSpacing="{{56}}" placeholder="请输入" placeholderClass="c" type="number" value="{{curBatchQuantity}}"></input>
                     <text class="a4o">件</text>
-                </v>
-                <v bindtap="Gc" class="drm">
+                </view>
+                <view bindtap="Gc" class="drm">
                     <m select="{{isUnlimit}}"></m>
                     <text>不限</text>
-                </v>
-            </v>
-        </v>
+                </view>
+            </view>
+        </view>
     </i>
     <d2 show bind:cancel="F0" bind:chooseChange="F1" options="{{optionsList}}" wx:if="{{moreOperationPanelVisible}}"></d2>
     <ld bind:close="closeChangeCategoryModal" bind:submit="changeCategory" bind:update="queryCategory" categoryList="{{categoryList}}" goods="{{goodsInfo}}" showChangeCategory="{{showChangeCategory}}"></ld>
     <le bind:close="handleItemCountPanelClose" bind:confirm="handleLimitBuyConfirm" bind:numChange="handleLimitBuyCntChange" bind:optChange="handleMultiLimitBuyOption" options="{{multiLimitBuyOptions}}" range="{{multiLimitBuyRange}}" show="{{showItemCountPanel}}" values="{{limitBuyValues}}"></le>
     <c bind:close="Gl" closeType="inner" wx:if="{{showIntrDialog}}">
-        <v class="drn">
-            <v class="dro">相关概念说明</v>
-            <v class="b9z">
-                <v class="cni">
-                    <text>均价：</text>商品所有角色平均价格，固定值，是单角色单价调整标准线。</v>
-                <v class="cni">
-                    <text>配数：</text>代表商品盒数，设置后角色的库存会默认使用该值。</v>
-                <v class="cni">
-                    <text>调价：</text>角色初始单价取均价，点击“- +”可调整角色单价，调价显示的值是“每个角色相对均价涨价及降价”的汇总值，代表1盒商品在均价基础上涨价/降价多少。例如，商品下有2角色A和B，均价10元，当A+5元，B-10元时，总调价值为“-5”，代表1商品在均价基础上降价5元。</v>
-            </v>
-        </v>
+        <view class="drn">
+            <view class="dro">相关概念说明</view>
+            <view class="b9z">
+                <view class="cni">
+                    <text>均价：</text>商品所有角色平均价格，固定值，是单角色单价调整标准线。</view>
+                <view class="cni">
+                    <text>配数：</text>代表商品盒数，设置后角色的库存会默认使用该值。</view>
+                <view class="cni">
+                    <text>调价：</text>角色初始单价取均价，点击“- +”可调整角色单价，调价显示的值是“每个角色相对均价涨价及降价”的汇总值，代表1盒商品在均价基础上涨价/降价多少。例如，商品下有2角色A和B，均价10元，当A+5元，B-10元时，总调价值为“-5”，代表1商品在均价基础上降价5元。</view>
+            </view>
+        </view>
     </c>
     <p slow bind:close="Gp" show="{{showInitOperationPanel}}" title="添加商品">
-        <v class="drp" slot="body">
-            <v class="drq">
-                <v class="drr">选择角色添加方式</v>
-                <v bindtap="changeValue" class="drs" data-path="selectRoleType" data-value="{{item.key}}" wx:for="{{optionsList}}" wx:key="index">
+        <view class="drp" slot="body">
+            <view class="drq">
+                <view class="drr">选择角色添加方式</view>
+                <view bindtap="changeValue" class="drs" data-path="selectRoleType" data-value="{{item.key}}" wx:for="{{optionsList}}" wx:key="index">
                     <m select="{{item.key===selectRoleType}}"></m>
-                    <v class="drt">{{item.title}}</v>
-                </v>
-                <v class="bf4"></v>
-                <v class="drr">选择商品类型</v>
-                <v bindtap="changeValue" class="drs" data-log="{{item.log}}" data-path="isSingleBox" data-value="{{item.key}}" wx:for="{{OP_GOODS_TYPE_LIST}}" wx:key="index">
+                    <view class="drt">{{item.title}}</view>
+                </view>
+                <view class="bf4"></view>
+                <view class="drr">选择商品类型</view>
+                <view bindtap="changeValue" class="drs" data-log="{{item.log}}" data-path="isSingleBox" data-value="{{item.key}}" wx:for="{{OP_GOODS_TYPE_LIST}}" wx:key="index">
                     <m select="{{item.key===isSingleBox}}"></m>
-                    <v class="drt">{{item.title}}<text>（{{item.desc}}）</text>
-                    </v>
-                </v>
-            </v>
-            <v class="jr">
-                <v bindtap="Gq" class="btn">确定</v>
-            </v>
+                    <view class="drt">{{item.title}}<text>（{{item.desc}}）</text>
+                    </view>
+                </view>
+            </view>
+            <view class="jr">
+                <view bindtap="Gq" class="btn">确定</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <an id="_wxModal"></an>
 </r>

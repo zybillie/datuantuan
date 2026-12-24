@@ -1,45 +1,45 @@
-<v bind:tap="n4" class="br1 {{item.aggregateStatus===ORDER_STATUS.CANCEL?'ant':''}} {{item.displayType===DISPLAY_TYPE.wheel?'h_9':''}}">
-    <v class="h1y" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer&&subOrderList.length>0}}">
-        <v class="left">
+<view bind:tap="n4" class="br1 {{item.aggregateStatus===ORDER_STATUS.CANCEL?'ant':''}} {{item.displayType===DISPLAY_TYPE.wheel?'h_9':''}}">
+    <view class="h1y" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer&&subOrderList.length>0}}">
+        <view class="left">
             <j wx:if="{{subOrderList[0].thumbUrl}}">
                 <g lazyLoad externalClass="fj" mode="aspectFill" resizeWidth="{{124}}" src="{{subOrderList[0].thumbUrl}}"></g>
             </j>
-            <v class="d0">{{subOrderList[0].goodsName}}</v>
-        </v>
-        <v class="gg5" wx:if="{{subOrderList[0].goodsAmountYuan}}"> ￥{{subOrderList[0].goodsAmountYuan}} </v>
-    </v>
-    <v class="abd" wx:else>
-        <v class="abe {{subOrder.cancelStatus===suborderCancelStatus.CANCELLED?'ant':''}}" wx:for="{{subOrderList}}" wx:for-item="subOrder" wx:key="index">
-            <v class="h__" wx:if="{{item.displayType===DISPLAY_TYPE.wheel}}">
-                <v class="al8">转盘奖品</v>
-                <v class="al9">{{subOrder.goodsName}}</v>
-            </v>
-            <v class="d0" wx:elif="{{subOrder.isGift}}">
-                <text class="fuh">赠品</text> {{subOrder.goodsName}} </v>
-            <v class="d0" wx:else>{{subOrder.goodsName}}<text class="goods-name-after" wx:if="{{subOrder.goodsSpecification}}">({{subOrder.goodsSpecification}})</text>
+            <view class="d0">{{subOrderList[0].goodsName}}</view>
+        </view>
+        <view class="gg5" wx:if="{{subOrderList[0].goodsAmountYuan}}"> ￥{{subOrderList[0].goodsAmountYuan}} </view>
+    </view>
+    <view class="abd" wx:else>
+        <view class="abe {{subOrder.cancelStatus===suborderCancelStatus.CANCELLED?'ant':''}}" wx:for="{{subOrderList}}" wx:for-item="subOrder" wx:key="index">
+            <view class="h__" wx:if="{{item.displayType===DISPLAY_TYPE.wheel}}">
+                <view class="al8">转盘奖品</view>
+                <view class="al9">{{subOrder.goodsName}}</view>
+            </view>
+            <view class="d0" wx:elif="{{subOrder.isGift}}">
+                <text class="fuh">赠品</text> {{subOrder.goodsName}} </view>
+            <view class="d0" wx:else>{{subOrder.goodsName}}<text class="goods-name-after" wx:if="{{subOrder.goodsSpecification}}">({{subOrder.goodsSpecification}})</text>
                 <text class="goods-name-after" wx:if="{{item.aggregateStatus!==ORDER_STATUS.CANCEL}}">{{orderUtil.getGoodsNumberDetail(subOrder,item.aggregateStatus===ORDER_STATUS.CANCEL,SHIPPING_STATUS)}}</text>
-            </v>
-            <v class="h_-" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel||subOrder.goodsAmountYuan}}">
+            </view>
+            <view class="h_-" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel||subOrder.goodsAmountYuan}}">
                 <text class="bn5" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}">+{{subOrder.goodsNumber}}件{{subOrder.goodsAmountYuan?'，':''}}</text>
                 <text class="gg5" wx:if="{{subOrder.goodsAmountYuan}}">¥{{subOrder.goodsAmountYuan}}</text>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
     <block wx:if="{{!isFold}}">
-        <v class="fl"></v>
+        <view class="fl"></view>
         <wz item="{{item}}"></wz>
     </block>
-</v>
-<v catch:tap="n5" class="vz" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}">
-    <v class="dkl">
-        <v class="left">
-            <v class="alo">{{item.payTimeStr}}</v>
-        </v>
-        <v class="right {{item.aggregateStatus===ORDER_STATUS.CANCEL?'ant':''}}">
-            <v class="abh">共{{item.subActivityType!==9?item.totalGoodsQuantity:item.validGoodsQuantity}}件</v>
-            <v class="h2l">{{item.subActivityType!==9?'实收':'应收'}}¥{{item.orderAmount}} </v>
+</view>
+<view catch:tap="n5" class="vz" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}">
+    <view class="dkl">
+        <view class="left">
+            <view class="alo">{{item.payTimeStr}}</view>
+        </view>
+        <view class="right {{item.aggregateStatus===ORDER_STATUS.CANCEL?'ant':''}}">
+            <view class="abh">共{{item.subActivityType!==9?item.totalGoodsQuantity:item.validGoodsQuantity}}件</view>
+            <view class="h2l">{{item.subActivityType!==9?'实收':'应收'}}¥{{item.orderAmount}} </view>
             <g externalClass="d {{!isFold&&'ccw'}}" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/c687.png.slim.png"></g>
-        </v>
-    </v>
-    <v class="h37" wx:if="{{item.platformDiscountYuan>0}}"> 含平台补贴{{item.platformDiscountYuan}}元 </v>
-</v>
+        </view>
+    </view>
+    <view class="h37" wx:if="{{item.platformDiscountYuan>0}}"> 含平台补贴{{item.platformDiscountYuan}}元 </view>
+</view>

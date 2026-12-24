@@ -1,37 +1,37 @@
 <p slow bind:close="close" show="{{show}}" title="{{title?title:isOnlyMention?'选择'+siteLabel:'选择物流方式'}}">
-    <v class="ge7" slot="body">
-        <v class="ge8" wx:if="{{isSecondStep}}">
-            <v bind:tap="ahI" class="bz3 arl"> 全部物流方式 </v>
-            <v class="second-select arl lz"> 到店自提 <v class="b8a"></v>
-            </v>
-        </v>
-        <v class="tab-container">
-            <v class="ge9" wx:if="{{!isSecondStep&&!isOnlyMention}}">
-                <v bindtap="selectExpress" class="y_" data-express="{{item}}" wx:for="{{showExpressList}}" wx:key="index">
-                    <v class="amm"> {{item.expressName}} <text wx:if="{{item.orderCnt>0}}">({{item.orderCnt}})</text>
-                    </v>
-                    <v wx:if="{{selectExpress.expressType===item.expressType}}">
-                        <v class="gu"></v>
-                    </v>
-                </v>
-            </v>
-            <v class="ge_" wx:else>
+    <view class="ge7" slot="body">
+        <view class="ge8" wx:if="{{isSecondStep}}">
+            <view bind:tap="ahI" class="bz3 arl"> 全部物流方式 </view>
+            <view class="second-select arl lz"> 到店自提 <view class="b8a"></view>
+            </view>
+        </view>
+        <view class="tab-container">
+            <view class="ge9" wx:if="{{!isSecondStep&&!isOnlyMention}}">
+                <view bindtap="selectExpress" class="y_" data-express="{{item}}" wx:for="{{showExpressList}}" wx:key="index">
+                    <view class="amm"> {{item.expressName}} <text wx:if="{{item.orderCnt>0}}">({{item.orderCnt}})</text>
+                    </view>
+                    <view wx:if="{{selectExpress.expressType===item.expressType}}">
+                        <view class="gu"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="ge_" wx:else>
                 <eg bind:onSearch="handleSearch" exClsSearchClass="ge-" placeholder="搜索{{siteLabel}}名称" placeholderStyle="color: #9C9C9C"></eg>
                 <scroll-view scrollY class="scroll-container">
                     <s bind:loadMore="loadMoreSite" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="仅展示已有订单的{{siteLabel}}" rootMargin="{{100}}">
-                        <v bind:tap="changeSite" class="ads" data-index="{{index}}" wx:for="{{mentionAddressList}}" wx:key="index">
-                            <v class="j2">
+                        <view bind:tap="changeSite" class="ads" data-index="{{index}}" wx:for="{{mentionAddressList}}" wx:key="index">
+                            <view class="j2">
                                 <text class="aki">{{item.siteName}}</text>
                                 <text class="y5" wx:if="{{item.orderCnt>0&&!helpSellUserNo}}">({{showSiteCancelNumber?item.orderCnt-item.orderCancelNumber:item.orderCnt}})</text>
-                            </v>
-                            <v wx:if="{{selectExpress.siteNo===item.siteNo}}">
-                                <v class="gu"></v>
-                            </v>
-                        </v>
+                            </view>
+                            <view wx:if="{{selectExpress.siteNo===item.siteNo}}">
+                                <view class="gu"></view>
+                            </view>
+                        </view>
                     </s>
                 </scroll-view>
-            </v>
-        </v>
-        <v class="a_4"></v>
-    </v>
+            </view>
+        </view>
+        <view class="a_4"></view>
+    </view>
 </p>

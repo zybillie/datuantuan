@@ -1,66 +1,66 @@
 <r style="display: contents">
     <el usePlace title="{{isEdit?'编辑':'创建'}}运费模板"></el>
-    <v class="b6p">
-        <v class="aiy">
-            <v class="baf d6p">
-                <v class="bkl">模板名称</v>
-                <v class="template-name-input">
+    <view class="b6p">
+        <view class="aiy">
+            <view class="baf d6p">
+                <view class="bkl">模板名称</view>
+                <view class="template-name-input">
                     <textarea autoHeight disableDefaultPadding adjustPosition="{{false}}" bindblur="handleInput" bindinput="handleInput" class="cx1" cursorSpacing="40" data-key="materialName" maxlength="-1" placeholder="如：生鲜专用模板" placeholderStyle="color: #9C9C9C" value="{{materialName}}"></textarea>
-                </v>
-            </v>
-        </v>
-        <v class="aiy">
-            <v class="baf">
-                <v class="bkl">运费规则</v>
-                <v bindtap="handleDeliverRuleAdd" class="d6q">
-                    <v class="d6r"></v> 添加规则 </v>
-            </v>
-            <v class="d6s d6t" wx:if="{{shippingCostRegions.length}}">
-                <v class="d6u" wx:for="{{shippingCostRegions}}" wx:key="index">
-                    <v class="d6v">
-                        <v class="ky">{{index+1}}</v>
-                        <v catchtap="handleDeliverRuleRemove" class="b34" data-index="{{index}}">删除</v>
-                    </v>
-                    <v bindtap="gotoChooseArea" class="rt rule-area" data-index="{{index}}" data-type="{{LOCATION_SELECT_TYPE.shippingCostArea}}">
+                </view>
+            </view>
+        </view>
+        <view class="aiy">
+            <view class="baf">
+                <view class="bkl">运费规则</view>
+                <view bindtap="handleDeliverRuleAdd" class="d6q">
+                    <view class="d6r"></view> 添加规则 </view>
+            </view>
+            <view class="d6s d6t" wx:if="{{shippingCostRegions.length}}">
+                <view class="d6u" wx:for="{{shippingCostRegions}}" wx:key="index">
+                    <view class="d6v">
+                        <view class="ky">{{index+1}}</view>
+                        <view catchtap="handleDeliverRuleRemove" class="b34" data-index="{{index}}">删除</view>
+                    </view>
+                    <view bindtap="gotoChooseArea" class="rt rule-area" data-index="{{index}}" data-type="{{LOCATION_SELECT_TYPE.shippingCostArea}}">
                         <text class="row-left lj">选择省市</text>
-                        <v class="ru">
+                        <view class="ru">
                             <text class="lk" wx:if="{{item.regionList.length}}">已选{{item.regionList.length}}个省市</text>
                             <text class="v4" wx:else>去选择</text>
-                            <v class="c6"></v>
-                        </v>
-                    </v>
-                    <v bindtap="gotoManageDeliverRule" class="rt rule-charge" data-index="{{index}}">
+                            <view class="c6"></view>
+                        </view>
+                    </view>
+                    <view bindtap="gotoManageDeliverRule" class="rt rule-charge" data-index="{{index}}">
                         <text class="row-left lj">对应运费规则</text>
-                        <v class="ru">
+                        <view class="ru">
                             <text class="lk" wx:if="{{item.rule}}">{{item.rule}}</text>
                             <text class="v4" wx:else>去设置</text>
-                            <v class="c6"></v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v bindtap="gotoChooseArea" class="d6s d6w" data-type="{{LOCATION_SELECT_TYPE.noShippingArea}}">
+                            <view class="c6"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="gotoChooseArea" class="d6s d6w" data-type="{{LOCATION_SELECT_TYPE.noShippingArea}}">
                 <text class="row-left lj">不配送地区</text>
-                <v class="ru">
+                <view class="ru">
                     <text class="lk" wx:if="{{noShippingRegions.length}}">已选择{{noShippingRegions.length}}个省市</text>
                     <text class="v4" wx:else>去选择</text>
-                    <v class="c6"></v>
-                </v>
-            </v>
-            <v class="d6s d6x dnd" wx:if="{{freeShippingRegionsCount}}">
+                    <view class="c6"></view>
+                </view>
+            </view>
+            <view class="d6s d6x dnd" wx:if="{{freeShippingRegionsCount}}">
                 <text>未设置的{{freeShippingRegionsCount}}个省市（全部地区/部分地区）默认包邮</text>
-            </v>
-        </v>
-        <v class="aiy" wx:if="{{isEdit}}">
-            <v bindtap="setDataBooleanChange" class="d6y" data-path="showDeleteConfirmDialog">删除运费模板</v>
-        </v>
+            </view>
+        </view>
+        <view class="aiy" wx:if="{{isEdit}}">
+            <view bindtap="setDataBooleanChange" class="d6y" data-path="showDeleteConfirmDialog">删除运费模板</view>
+        </view>
         <t></t>
-    </v>
-    <v class="dt1">
-        <v class="dt2">
-            <v bindtap="handleSubmitTap" class="a4p bcp">保存</v>
-        </v>
+    </view>
+    <view class="dt1">
+        <view class="dt2">
+            <view bindtap="handleSubmitTap" class="a4p bcp">保存</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <mj bind:cancel="setDataBooleanChange" bind:close="setDataBooleanChange" bind:confirm="handleDeleteConfirmDialogConfirm" content="{{goodsCount?'该模板已用于'+goodsCount+'个商品；删除后，这些商品将默认包邮':''}}" data-path="showDeleteConfirmDialog" title="确定删除该运费模版吗？" wx:if="{{showDeleteConfirmDialog}}"></mj>
 </r>

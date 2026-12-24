@@ -2,23 +2,23 @@
     <g catch:tap="n7" externalClass="e5" src="{{imgUtil.getCDNImgURL('wx/130b')}}" wx:if="{{showChatBtn}}"></g>
 </template>
 <template name="orderStatusAtRight">
-    <v class="h-a">
+    <view class="h-a">
         <c0 externalClass="ics __{{labelInfo[item.aggregateStatus].key}}" status="{{item.aggregateStatus}}"></c0>
         <b4 pureText content="{{item.supplyAndPurchaseStatus}}" externalClass="aoq"></b4>
-    </v>
+    </view>
 </template>
-<v class="gm">
-    <v class="apx">
-        <v class="dy">
+<view class="gm">
+    <view class="apx">
+        <view class="dy">
             <bv avatarUrl="{{item.avatar||''}}" externalClass="h" userNo="{{item.userNo||''}}"></bv>
-            <v class="ahj">
-                <v class="g4">{{displayNickName}}</v>
-            </v>
+            <view class="ahj">
+                <view class="g4">{{displayNickName}}</view>
+            </view>
             <template is="chatBtn" data="{{showChatBtn:showChatBtn}}"></template>
-        </v>
-        <v class="left">
-            <v class="f4c"> 跟团号：{{item.participateNo}} </v>
-        </v>
+        </view>
+        <view class="left">
+            <view class="f4c"> 跟团号：{{item.participateNo}} </view>
+        </view>
         <template is="orderStatusAtRight" data="{{item:item,labelInfo:labelInfo}}"></template>
-    </v>
-</v>
+    </view>
+</view>

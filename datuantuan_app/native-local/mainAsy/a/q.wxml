@@ -1,11 +1,11 @@
 <c useDefaultBg bind:close="close">
-    <v class="aia">
+    <view class="aia">
         <text class="t">{{info.extMap.title||info.month+title}}</text>
-        <v class="a4n">
+        <view class="a4n">
             <text class="a4o">￥</text>
             <text>{{info.feeAmount}}</text>
-        </v>
+        </view>
         <text class="gr">{{info.extMap.tips||tip}}</text>
         <button bind:tap="afY" class="a4p">去查看</button>
-    </v>
+    </view>
 </c>

@@ -1,18 +1,18 @@
 <p slow bind:close="handleClose" show="{{showGroupCatePanel}}" title="选择分类">
-    <v class="a-3" slot="body">
-        <v class="a-4">
+    <view class="a-3" slot="body">
+        <view class="a-4">
             <scroll-view scrollY class="a-5">
-                <v class="a-6">
-                    <v bind:tap="handleSelect" class="a-7 {{activityCategory==item.categoryId?'lz':''}}" data-id="{{item.categoryId}}" data-name="{{item.categoryName}}" wx:for="{{activityCategoryStatList}}" wx:key="index"> {{item.categoryName}}<text wx:if="{{!noShowNum}}">({{item.activityNum}})</text>
-                    </v>
-                </v>
+                <view class="a-6">
+                    <view bind:tap="handleSelect" class="a-7 {{activityCategory==item.categoryId?'lz':''}}" data-id="{{item.categoryId}}" data-name="{{item.categoryName}}" wx:for="{{activityCategoryStatList}}" wx:key="index"> {{item.categoryName}}<text wx:if="{{!noShowNum}}">({{item.activityNum}})</text>
+                    </view>
+                </view>
             </scroll-view>
-        </v>
-        <v class="m2" wx:if="{{isB}}">
-            <v>更多操作(排序、修改、删除等)，请前往</v>
-            <v bindtap="handleJump2CategoryManage" class="a3-">分类管理</v>
-            <v class="asx"></v>
-        </v>
+        </view>
+        <view class="m2" wx:if="{{isB}}">
+            <view>更多操作(排序、修改、删除等)，请前往</view>
+            <view bindtap="handleJump2CategoryManage" class="a3-">分类管理</view>
+            <view class="asx"></view>
+        </view>
         <t wx:if="{{isB}}"></t>
-    </v>
+    </view>
 </p>

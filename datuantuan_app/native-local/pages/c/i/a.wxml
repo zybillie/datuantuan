@@ -1,89 +1,89 @@
-<v class="eh9" id="order-chain-list-self">
-    <v class="fo">
-        <v class="l4">跟团记录</v>
-        <v class="hbv" wx:if="{{activityType===allActivityType.DISTRIBUTION_HELPER&&saleShowType}}">
-            <v class="df7">只看我带来的订单</v>
+<view class="eh9" id="order-chain-list-self">
+    <view class="fo">
+        <view class="l4">跟团记录</view>
+        <view class="hbv" wx:if="{{activityType===allActivityType.DISTRIBUTION_HELPER&&saleShowType}}">
+            <view class="df7">只看我带来的订单</view>
             <switch bindchange="setShowSaleList" checked="{{!showOtherSaleList}}" color="#07C160"></switch>
-        </v>
-    </v>
-    <v class="first-line-observer"></v>
+        </view>
+    </view>
+    <view class="first-line-observer"></view>
     <s bind:loadMore="loadMoreList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}" wx:if="{{orderList.length}}">
-        <v class="acj">
-            <v class="eh_ {{index===0&&showAnimate?'hbw':''}}" wx:for="{{orderList}}" wx:key="index">
-                <v class="eh- {{item.participateNo.length>=5?'hbx':''}}">{{item.participateNo}}</v>
-                <v class="ct7">
-                    <v class="eib">
-                        <v class="ur">
+        <view class="acj">
+            <view class="eh_ {{index===0&&showAnimate?'hbw':''}}" wx:for="{{orderList}}" wx:key="index">
+                <view class="eh- {{item.participateNo.length>=5?'hbx':''}}">{{item.participateNo}}</view>
+                <view class="ct7">
+                    <view class="eib">
+                        <view class="ur">
                             <j externalClass="eia" src="{{item.avatar}}" wx:if="{{item.avatar}}"></j>
-                        </v>
-                        <v class="eic">
-                            <v class="eid">
-                                <v class="et" wx:if="{{isB}}">
+                        </view>
+                        <view class="eic">
+                            <view class="eid">
+                                <view class="et" wx:if="{{isB}}">
                                     <text class="j2" wx:if="{{item.userName}}">{{item.userName}}</text>
-                                    <v class="am0" wx:if="{{!!item.remark}}">
+                                    <view class="am0" wx:if="{{!!item.remark}}">
                                         <text class="r0">(</text>
                                         <text class="am1">{{item.remark}}</text>
                                         <text class="r0">)</text>
-                                    </v>
-                                </v>
-                                <v class="amt" wx:elif="{{item.userName}}">{{item.userName}}</v>
-                                <v class="right">
-                                    <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
+                                    </view>
+                                </view>
+                                <view class="amt" wx:elif="{{item.userName}}">{{item.userName}}</view>
+                                <view class="right">
+                                    <view class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></view>
                                     <block wx:if="{{imgUtil.includes(allowFollowShowTypeList,followShowType)}}">
-                                        <v class="__{{TAG_INFO[item]}}" wx:for="{{item.labelList}}" wx:key="*this"></v>
+                                        <view class="__{{TAG_INFO[item]}}" wx:for="{{item.labelList}}" wx:key="*this"></view>
                                     </block>
-                                    <v class="ehi" wx:if="{{item.buyOrderCnt}}">拼团{{item.buyOrderCnt}}次</v>
-                                    <v class="eh8">{{item.time}}</v>
-                                </v>
-                            </v>
-                            <v class="eie" wx:if="{{item.isCancelFromB&&isB}}">
-                                <v class="eif">
-                                    <v class="d9b">已取消跟团</v>
-                                </v>
-                            </v>
+                                    <view class="ehi" wx:if="{{item.buyOrderCnt}}">拼团{{item.buyOrderCnt}}次</view>
+                                    <view class="eh8">{{item.time}}</view>
+                                </view>
+                            </view>
+                            <view class="eie" wx:if="{{item.isCancelFromB&&isB}}">
+                                <view class="eif">
+                                    <view class="d9b">已取消跟团</view>
+                                </view>
+                            </view>
                             <block wx:else>
-                                <v class="eie" wx:if="{{item.orderGoodsSnapshotList&&item.orderGoodsSnapshotList.length>0}}">
+                                <view class="eie" wx:if="{{item.orderGoodsSnapshotList&&item.orderGoodsSnapshotList.length>0}}">
                                     <block wx:for="{{item.orderGoodsSnapshotList}}" wx:for-item="goods" wx:key="idx">
-                                        <v class="hb0" wx:if="{{isB&&goods.isCancelFromB}}">
-                                            <v class="d9b"> {{goods.goodsName}}{{goods.goodsSpecification?'('+goods.goodsSpecification+')':''}} </v>
-                                            <v class="hb1" wx:if="{{goods.cancelNumber}}"> 已取消<text wx:if="{{!goods.isCancelFromB}}">{{goods.cancelNumber}}件</text>
-                                            </v>
-                                        </v>
-                                        <v class="eif" wx:else>
-                                            <v class="d9b">{{goods.goodsName}}{{goods.goodsSpecification?'('+goods.goodsSpecification+')':''}}</v>
-                                            <v class="eig">+{{goods.goodsNumber}}</v>
-                                            <v class="hb1" wx:if="{{isB&&goods.cancelNumber}}"> 已取消<text wx:if="{{!goods.isCancelFromB}}">{{goods.cancelNumber}}件</text>
-                                            </v>
-                                        </v>
-                                        <v class="hby" wx:if="{{item.signUpCustomText}}">{{item.signUpCustomText}}</v>
+                                        <view class="hb0" wx:if="{{isB&&goods.isCancelFromB}}">
+                                            <view class="d9b"> {{goods.goodsName}}{{goods.goodsSpecification?'('+goods.goodsSpecification+')':''}} </view>
+                                            <view class="hb1" wx:if="{{goods.cancelNumber}}"> 已取消<text wx:if="{{!goods.isCancelFromB}}">{{goods.cancelNumber}}件</text>
+                                            </view>
+                                        </view>
+                                        <view class="eif" wx:else>
+                                            <view class="d9b">{{goods.goodsName}}{{goods.goodsSpecification?'('+goods.goodsSpecification+')':''}}</view>
+                                            <view class="eig">+{{goods.goodsNumber}}</view>
+                                            <view class="hb1" wx:if="{{isB&&goods.cancelNumber}}"> 已取消<text wx:if="{{!goods.isCancelFromB}}">{{goods.cancelNumber}}件</text>
+                                            </view>
+                                        </view>
+                                        <view class="hby" wx:if="{{item.signUpCustomText}}">{{item.signUpCustomText}}</view>
                                     </block>
-                                </v>
+                                </view>
                             </block>
-                        </v>
-                    </v>
-                    <v class="hbz" wx:if="{{item.applicationInfoList}}">
+                        </view>
+                    </view>
+                    <view class="hbz" wx:if="{{item.applicationInfoList}}">
                         <gt showEllipsis applicationInfoList="{{item.applicationInfoList}}"></gt>
-                    </v>
-                    <v class="fsl" wx:if="{{isB&&item.buyerMemo}}">
-                        <v class="amy {{item.buyerMemoLength>UNFOLD_SIZE&&!isUnfold?'hb2':''}}">团员备注: {{item.buyerMemo}}</v>
-                        <v catchtap="unfoldRemark" class="efp" wx:if="{{item.buyerMemoLength>UNFOLD_SIZE&&!isUnfold}}">
+                    </view>
+                    <view class="fsl" wx:if="{{isB&&item.buyerMemo}}">
+                        <view class="amy {{item.buyerMemoLength>UNFOLD_SIZE&&!isUnfold?'hb2':''}}">团员备注: {{item.buyerMemo}}</view>
+                        <view catchtap="unfoldRemark" class="efp" wx:if="{{item.buyerMemoLength>UNFOLD_SIZE&&!isUnfold}}">
                             <text>展开</text>
                             <g src="{{imgUtil.getCDNImgURL('wx/f325')}}"></g>
-                        </v>
-                    </v>
-                    <v class="hb3" wx:if="{{customPicture.showCustomPictures( {customPictureHiddenExpressMap:customPictureHiddenExpressMap,...item,isB:isB,gray:$gray} )}}">
+                        </view>
+                    </view>
+                    <view class="hb3" wx:if="{{customPicture.showCustomPictures( {customPictureHiddenExpressMap:customPictureHiddenExpressMap,...item,isB:isB,gray:$gray} )}}">
                         <j bindtap="previewPicture" data-attachment-index="{{index}}" data-attachment-list="{{item.attachmentList}}" externalClass="hb4" mode="aspectFill" src="{{img}}" wx:for="{{item.attachmentList}}" wx:for-item="img" wx:key="index"></j>
-                    </v>
-                    <v class="hb5" wx:if="{{item.verifyDesc}}">{{item.verifyDesc}}</v>
-                </v>
-            </v>
-        </v>
-        <v bindtap="handleExpend" class="dp-" wx:if="{{!expended}}">
-            <v class="look-more-text">查看更多</v>
-            <v class="hy"></v>
-        </v>
+                    </view>
+                    <view class="hb5" wx:if="{{item.verifyDesc}}">{{item.verifyDesc}}</view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="handleExpend" class="dp-" wx:if="{{!expended}}">
+            <view class="look-more-text">查看更多</view>
+            <view class="hy"></view>
+        </view>
     </s>
-    <v class="tt" wx:else>
+    <view class="tt" wx:else>
         <bw bottomMarginRatio="0" hintText="{{emptyText}}" topMarginRatio="0" type="remove" url="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/fe88.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/5a3a.png.slim.png'}}"></bw>
-    </v>
-</v>
+    </view>
+</view>

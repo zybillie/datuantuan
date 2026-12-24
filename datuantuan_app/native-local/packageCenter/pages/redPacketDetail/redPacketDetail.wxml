@@ -1,48 +1,48 @@
 <r style="display: contents">
     <el usePlace title="余额详情"></el>
-    <v class="br1">
-        <v class="tab-wrap">
-            <v class="tab-item">
-                <v bindtap="EW" class="a1f {{isIncomeTab?'a0l':''}}">收支明细</v>
-            </v>
-            <v class="tab-item">
-                <v bindtap="EY" class="a1f {{isIncomeTab?'':'a0l'}}">限时有效的余额 <v class="ddb" wx:if="{{hasExpiredAmount&&isIncomeTab}}"></v>
-                </v>
-            </v>
-        </v>
-        <v class="bzq">
-            <v class="ddd" wx:if="{{isIncomeTab}}">
-                <v bindtap="changeTabType" class="dde {{typeTab===item.type?'ddf':''}}" data-tracking="{{item.tracking}}" data-type="{{item.type}}" wx:for="{{typeList}}" wx:key="index">{{item.name}}</v>
-            </v>
-            <v class="ddc" wx:elif="{{hasExpiredAmount}}">
+    <view class="br1">
+        <view class="tab-wrap">
+            <view class="tab-item">
+                <view bindtap="EW" class="a1f {{isIncomeTab?'a0l':''}}">收支明细</view>
+            </view>
+            <view class="tab-item">
+                <view bindtap="EY" class="a1f {{isIncomeTab?'':'a0l'}}">限时有效的余额 <view class="ddb" wx:if="{{hasExpiredAmount&&isIncomeTab}}"></view>
+                </view>
+            </view>
+        </view>
+        <view class="bzq">
+            <view class="ddd" wx:if="{{isIncomeTab}}">
+                <view bindtap="changeTabType" class="dde {{typeTab===item.type?'ddf':''}}" data-tracking="{{item.tracking}}" data-type="{{item.type}}" wx:for="{{typeList}}" wx:key="index">{{item.name}}</view>
+            </view>
+            <view class="ddc" wx:elif="{{hasExpiredAmount}}">
                 <text>余额即将到期，请尽快使用</text>
-                <v bindtap="qq" class="ahu">去使用</v>
-            </v>
+                <view bindtap="qq" class="ahu">去使用</view>
+            </view>
             <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loading="{{isIncomeLoading||isValidLoading}}" noMoreText="{{isIncomeTab?'没有更多了~':'仅展示最近一年领取的红包~'}}" observerBgColor="#f0f0f0" rootMargin="{{200}}">
                 <ku log="5397090" wx:if="{{isIncomeTab}}">
-                    <v class="ddg" wx:for="{{incomeList}}" wx:key="index">
-                        <v class="income-left">
-                            <v class="ddh">{{item.operateDesc}}</v>
-                            <v class="ddi">{{item.dateDesc}}</v>
-                        </v>
-                        <v class="ddj">{{item.operateBudgetDesc}}</v>
-                    </v>
+                    <view class="ddg" wx:for="{{incomeList}}" wx:key="index">
+                        <view class="income-left">
+                            <view class="ddh">{{item.operateDesc}}</view>
+                            <view class="ddi">{{item.dateDesc}}</view>
+                        </view>
+                        <view class="ddj">{{item.operateBudgetDesc}}</view>
+                    </view>
                 </ku>
                 <ku log="5397106" wx:else>
-                    <v class="ddk {{item.isExpired?'crr':''}}" wx:for="{{validList}}" wx:key="index">
-                        <v class="valid-wrap">
-                            <v class="ddl">
+                    <view class="ddk {{item.isExpired?'crr':''}}" wx:for="{{validList}}" wx:key="index">
+                        <view class="valid-wrap">
+                            <view class="ddl">
                                 <text>¥{{item.budgetRemainAmountYuan}}</text>
-                                <v class="abm expired-remind" wx:if="{{item.needsExpireRemind}}">即将到期</v>
-                                <v class="abm ddm" wx:elif="{{item.isExpired}}">已过期</v>
-                            </v>
-                            <v class="ddn">{{item.budgetDesc}}</v>
-                        </v>
-                        <v class="ddo">{{item.expireTimeDesc}}过期</v>
-                    </v>
+                                <view class="abm expired-remind" wx:if="{{item.needsExpireRemind}}">即将到期</view>
+                                <view class="abm ddm" wx:elif="{{item.isExpired}}">已过期</view>
+                            </view>
+                            <view class="ddn">{{item.budgetDesc}}</view>
+                        </view>
+                        <view class="ddo">{{item.expireTimeDesc}}过期</view>
+                    </view>
                 </ku>
             </s>
-        </v>
-    </v>
+        </view>
+    </view>
     <t></t>
 </r>

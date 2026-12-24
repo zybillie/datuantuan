@@ -1,21 +1,21 @@
-<v bindtap="vh" class="bae">
-    <v class="baf">
-        <v class="a27">
-            <v class="bag"></v> 团长热卖好货 <v class="lq">(仅展示已关注团长的团购)</v>
-        </v>
-        <v class="a3d"> 更多 <v class="ev"></v>
-        </v>
-    </v>
-    <v class="bah">
-        <v catchtap="vh" class="fi" data-activity-no="{{item.activityNo}}" wx:for="{{activityList}}" wx:key="index">
-            <v class="fs">
+<view bindtap="vh" class="bae">
+    <view class="baf">
+        <view class="a27">
+            <view class="bag"></view> 团长热卖好货 <view class="lq">(仅展示已关注团长的团购)</view>
+        </view>
+        <view class="a3d"> 更多 <view class="ev"></view>
+        </view>
+    </view>
+    <view class="bah">
+        <view catchtap="vh" class="fi" data-activity-no="{{item.activityNo}}" wx:for="{{activityList}}" wx:key="index">
+            <view class="fs">
                 <j>
                     <g externalClass="e_" mode="aspectFill" resizeWidth="{{156}}" src="{{item.goodsPic}}" wx:if="{{item.goodsPic}}"></g>
                 </j>
-                <v class="a5t" wx:if="{{item.tagName}}">{{item.tagName}}</v>
-            </v>
-            <v class="ep">¥<text>{{item.priceRangeYuan}}</text>
-            </v>
-        </v>
-    </v>
-</v>
+                <view class="a5t" wx:if="{{item.tagName}}">{{item.tagName}}</view>
+            </view>
+            <view class="ep">¥<text>{{item.priceRangeYuan}}</text>
+            </view>
+        </view>
+    </view>
+</view>

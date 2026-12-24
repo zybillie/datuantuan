@@ -1,40 +1,40 @@
-<v class="bq- external-class">
-    <v class="bra" wx:if="{{!hideTopTitle}}">请填写以下信息</v>
+<view class="bq- external-class">
+    <view class="bra" wx:if="{{!hideTopTitle}}">请填写以下信息</view>
     <gd class="d3c" idx="{{index}}" itemInfo="{{item}}" showHideText="{{showHideText}}" wx:for="{{signUpCustomList}}" wx:key="index">
-        <v class="brb" wx:if="{{item.type===SIGN_UP_INFO_TYPE.TEXT}}">
+        <view class="brb" wx:if="{{item.type===SIGN_UP_INFO_TYPE.TEXT}}">
             <f3 customInput focus bindinput="handleTextChange" data-custom-item="{{item}}" inputValue="{{signUpCustomValMap[item.customId]}}" inputareaClass="ans" placeholder="请输入" placeholderStyle="color:#9c9c9c"></f3>
-        </v>
-        <v class="brd" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.RADIO}}">
-            <v bindtap="l_" class="bre {{signUpCustomValMap[item.customId]===optionIdx?'h7':''}}" data-custom-item="{{item}}" data-option-idx="{{optionIdx}}" wx:for="{{item.optionList||[]}}" wx:for-index="optionIdx" wx:for-item="optionStr" wx:key="index">
-                <v class="ld"></v>
-                <v class="brf">{{optionStr}}</v>
-            </v>
-        </v>
-        <v class="brg" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.MUL_RADIO}}">
-            <v bindtap="ma" class="brh {{signUpCustomValMap[item.customId][optionIdx].selected?'h7':''}}" data-custom-item="{{item}}" data-option-idx="{{optionIdx}}" wx:for="{{item.optionList||[]}}" wx:for-index="optionIdx" wx:for-item="optionStr" wx:key="index">
-                <v class="r8"></v>
-                <v class="bri">{{optionStr}}</v>
-            </v>
-        </v>
+        </view>
+        <view class="brd" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.RADIO}}">
+            <view bindtap="l_" class="bre {{signUpCustomValMap[item.customId]===optionIdx?'h7':''}}" data-custom-item="{{item}}" data-option-idx="{{optionIdx}}" wx:for="{{item.optionList||[]}}" wx:for-index="optionIdx" wx:for-item="optionStr" wx:key="index">
+                <view class="ld"></view>
+                <view class="brf">{{optionStr}}</view>
+            </view>
+        </view>
+        <view class="brg" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.MUL_RADIO}}">
+            <view bindtap="ma" class="brh {{signUpCustomValMap[item.customId][optionIdx].selected?'h7':''}}" data-custom-item="{{item}}" data-option-idx="{{optionIdx}}" wx:for="{{item.optionList||[]}}" wx:for-index="optionIdx" wx:for-item="optionStr" wx:key="index">
+                <view class="r8"></view>
+                <view class="bri">{{optionStr}}</view>
+            </view>
+        </view>
         <f8 bind:change="mb" data-custom-item="{{item}}" grap="{{24}}" imgList="{{signUpCustomValMap[item.customId]}}" isRect="{{false}}" length="{{9}}" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.THUMB}}"></f8>
-        <v bindtap="mc" class="brj" data-custom-item="{{item}}" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.POSITION}}">
-            <v class="brk">
-                <v class="brl {{signUpCustomValMap[item.customId]?'':'brm'}}">{{signUpCustomValMap[item.customId]?signUpCustomValMap[item.customId].name:'点击获取定位'}}</v>
-            </v>
-            <v class="brn">
-                <v class="bro"></v>
-            </v>
-        </v>
+        <view bindtap="mc" class="brj" data-custom-item="{{item}}" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.POSITION}}">
+            <view class="brk">
+                <view class="brl {{signUpCustomValMap[item.customId]?'':'brm'}}">{{signUpCustomValMap[item.customId]?signUpCustomValMap[item.customId].name:'点击获取定位'}}</view>
+            </view>
+            <view class="brn">
+                <view class="bro"></view>
+            </view>
+        </view>
         <ge bindchange="md" data-custom-item="{{item}}" value="{{signUpCustomValMap[item.customId]}}" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.AUDIO}}"></ge>
         <cb bindchange="me" data-custom-item="{{item}}" value="{{signUpCustomValMap[item.customId]?signUpCustomValMap[item.customId].dateStr:''}}" wx:elif="{{item.type===SIGN_UP_INFO_TYPE.DATE}}">
-            <v class="brp">
-                <v class="brq">
-                    <v class="brr {{signUpCustomValMap[item.customId]?'':'brs'}}"> {{signUpCustomValMap[item.customId]?signUpCustomValMap[item.customId].dateStr:'请选择日期'}} </v>
-                </v>
-                <v class="brt">
-                    <v class="bro"></v>
-                </v>
-            </v>
+            <view class="brp">
+                <view class="brq">
+                    <view class="brr {{signUpCustomValMap[item.customId]?'':'brs'}}"> {{signUpCustomValMap[item.customId]?signUpCustomValMap[item.customId].dateStr:'请选择日期'}} </view>
+                </view>
+                <view class="brt">
+                    <view class="bro"></view>
+                </view>
+            </view>
         </cb>
     </gd>
-</v>
+</view>

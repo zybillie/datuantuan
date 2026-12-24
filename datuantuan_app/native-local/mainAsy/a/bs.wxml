@@ -1,26 +1,26 @@
-<v class="akd item-class __{{style}} {{showCountDown?'a8l':''}} {{item.status!==COUPON_STATUS.UNUSED?'b':''}}">
-    <v class="a7- item-left-class">
-        <v class="a8b" style="font-size: {{fontSize}}rpx;">
-            <text class="a8m" style="font-size: {{subFontSize}}rpx;">¥</text>{{item.couponAmountYuan}} </v>
-        <v class="a8c">{{item.couponTitle}}</v>
-    </v>
-    <v class="a8d item-right-class">
-        <v class="a8e item-content-class">
-            <v class="a8f" wx:if="{{item.ownerAvatar}}">
+<view class="akd item-class __{{style}} {{showCountDown?'a8l':''}} {{item.status!==COUPON_STATUS.UNUSED?'b':''}}">
+    <view class="a7- item-left-class">
+        <view class="a8b" style="font-size: {{fontSize}}rpx;">
+            <text class="a8m" style="font-size: {{subFontSize}}rpx;">¥</text>{{item.couponAmountYuan}} </view>
+        <view class="a8c">{{item.couponTitle}}</view>
+    </view>
+    <view class="a8d item-right-class">
+        <view class="a8e item-content-class">
+            <view class="a8f" wx:if="{{item.ownerAvatar}}">
                 <g externalClass="m4" mode="aspectFill" resizeWidth="66" src="{{item.ownerAvatar}}"></g>
-                <v class="a8g" wx:if="{{item.couponSubTitle}}">{{item.couponSubTitle}}</v>
-            </v>
-            <v class="a8h" wx:elif="{{item.couponSubTitle}}">{{item.couponSubTitle}}</v>
-            <v class="a8i" wx:if="{{item.couponContent}}">{{item.couponContent}}</v>
+                <view class="a8g" wx:if="{{item.couponSubTitle}}">{{item.couponSubTitle}}</view>
+            </view>
+            <view class="a8h" wx:elif="{{item.couponSubTitle}}">{{item.couponSubTitle}}</view>
+            <view class="a8i" wx:if="{{item.couponContent}}">{{item.couponContent}}</view>
             <cx customTexts="{{[ {showTime:true} ]}}" endTime="{{item.effectiveTimeEnd}}" externalClass="akk" wx:if="{{showCountDown}}">
                 <text slot="preText" style="font-size: 20rpx;margin-right: 4rpx">仅剩</text>
             </cx>
-            <v class="akl" wx:else>{{item.timeRangeStr}}</v>
-        </v>
-        <v class="a8j">
+            <view class="akl" wx:else>{{item.timeRangeStr}}</view>
+        </view>
+        <view class="a8j">
             <slot name="right"></slot>
-        </v>
-        <v class="ako a8k" wx:if="{{item.status===COUPON_STATUS.USED}}"></v>
-        <v class="akp a8k" wx:elif="{{item.status===COUPON_STATUS.EXPIRED}}"></v>
-    </v>
-</v>
+        </view>
+        <view class="ako a8k" wx:if="{{item.status===COUPON_STATUS.USED}}"></view>
+        <view class="akp a8k" wx:elif="{{item.status===COUPON_STATUS.EXPIRED}}"></view>
+    </view>
+</view>

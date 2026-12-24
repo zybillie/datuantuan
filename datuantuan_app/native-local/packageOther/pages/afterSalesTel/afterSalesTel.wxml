@@ -1,47 +1,47 @@
 <r style="display: contents">
     <el usePlace title="售后电话设置"></el>
-    <v class="fhy" style="height: calc(100vh - {{navBarHeight}}px);">
+    <view class="fhy" style="height: calc(100vh - {{navBarHeight}}px);">
         <a src="wx/f4ea.png" vClass="cob"></a>
-        <v wx:if="{{isEdit}}">
-            <v class="bq3">
+        <view wx:if="{{isEdit}}">
+            <view class="bq3">
                 <text class="lj">手机号码</text>
                 <input bindinput="onMobileChange" class="fh3" data-field="number" maxlength="11" placeholder="请输入11位手机号码" placeholderClass="v4" type="number" value="{{mobile}}"></input>
-                <v bind:tap="PA" class="ar_" wx:if="{{mobile}}"></v>
-            </v>
-            <v class="bq3">
+                <view bind:tap="PA" class="ar_" wx:if="{{mobile}}"></view>
+            </view>
+            <view class="bq3">
                 <text class="lj">验证码</text>
                 <input bindinput="PC" class="fh3" data-field="number" maxlength="6" placeholder="请输入验证码" placeholderClass="v4" type="number" value="{{code}}"></input>
-                <v bindtap="PD" class="bal {{isMobileValid?'fh4':''}}" wx:if="{{!countDown}}"> 获取验证码 </v>
-                <v class="bal" wx:else>重新获取({{countDown}}s)</v>
-            </v>
-            <v class="ha">
-                <v class="ak4">
+                <view bindtap="PD" class="bal {{isMobileValid?'fh4':''}}" wx:if="{{!countDown}}"> 获取验证码 </view>
+                <view class="bal" wx:else>重新获取({{countDown}}s)</view>
+            </view>
+            <view class="ha">
+                <view class="ak4">
                     <e useNew log="{{PAGE_EL_SN.submit}}">
-                        <v bindtap="submit" class="a4p {{isMobileValid&&isCodeValid?'':'b'}}">确定添加</v>
+                        <view bindtap="submit" class="a4p {{isMobileValid&&isCodeValid?'':'b'}}">确定添加</view>
                     </e>
-                </v>
+                </view>
                 <t></t>
-            </v>
-        </v>
-        <v class="fhz" wx:else>
-            <v class="lj">
+            </view>
+        </view>
+        <view class="fhz" wx:else>
+            <view class="lj">
                 <a src="wx/3648.png" vClass="gp"></a>
-                <v class="d4">售后电话</v>
-            </v>
-            <v class="fh2">{{displayMobile}}</v>
-            <v bind:tap="goToPhoneNumberAuthentication" class="fh0" wx:if="{{!mobileAuthStatus}}">
+                <view class="d4">售后电话</view>
+            </view>
+            <view class="fh2">{{displayMobile}}</view>
+            <view bind:tap="goToPhoneNumberAuthentication" class="fh0" wx:if="{{!mobileAuthStatus}}">
                 <a src="wx/0f79" vClass="fh1"></a>
-                <v class="bqt">去实名报备</v>
+                <view class="bqt">去实名报备</view>
                 <a src="wx/0c2c" vClass="ev"></a>
-            </v>
-            <v class="ha">
-                <v class="ak4">
+            </view>
+            <view class="ha">
+                <view class="ak4">
                     <e useNew log="{{PAGE_EL_SN.modify}}">
-                        <v bindtap="Pz" class="a4p">修改售后电话</v>
+                        <view bindtap="Pz" class="a4p">修改售后电话</view>
                     </e>
-                </v>
+                </view>
                 <t></t>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </r>

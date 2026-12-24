@@ -1,15 +1,15 @@
 <c bind:close="close">
-    <v class="hwk">
-        <v class="aq5">{{isModify?'编辑分组':'添加分组'}}备注</v>
-        <v class="item">
-            <v class="dd">
+    <view class="hwk">
+        <view class="aq5">{{isModify?'编辑分组':'添加分组'}}备注</view>
+        <view class="item">
+            <view class="dd">
                 <input bindinput="changeValue" class="y4" maxlength="50" placeholder="最多50个字哦" value="{{remark}}"></input>
-            </v>
-            <v class="hwl">
-                <v class="hwm">{{remark.length}}</v>
-                <v class="hwn">/8</v>
-            </v>
-        </v>
-        <v bindtap="submit" class="aq8">确认添加</v>
-    </v>
+            </view>
+            <view class="hwl">
+                <view class="hwm">{{remark.length}}</view>
+                <view class="hwn">/8</view>
+            </view>
+        </view>
+        <view bindtap="submit" class="aq8">确认添加</view>
+    </view>
 </c>

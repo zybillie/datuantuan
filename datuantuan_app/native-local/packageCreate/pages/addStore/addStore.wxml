@@ -1,28 +1,28 @@
 <r style="display: contents">
     <el usePlace title="{{isEdit?'修改':'新增'}}门店"></el>
-    <v class="rt">
-        <v class="lj">门店名称<text class="b48">*</text>
-        </v>
+    <view class="rt">
+        <view class="lj">门店名称<text class="b48">*</text>
+        </view>
         <input bindinput="changeValue" class="right" data-type="storeName" placeholder="请输入门店名称" placeholderClass="v4" value="{{storeName}}"></input>
-    </v>
-    <v class="rt">
-        <v class="lj">联系电话<text class="b48">*</text>
-        </v>
+    </view>
+    <view class="rt">
+        <view class="lj">联系电话<text class="b48">*</text>
+        </view>
         <input bindinput="changeValue" class="right" data-type="phoneNo" placeholder="请输入联系电话" placeholderClass="v4" type="number" value="{{phoneNo}}"></input>
-    </v>
-    <v bind:tap="getNearAddress" class="rt">
-        <v class="lj">位置<text class="b48">*</text>
-        </v>
-        <v class="dub right">
-            <v class="cx1" wx:if="{{provinceName}}">{{provinceName}}{{cityName}}{{districtName}}</v>
-            <v class="v4" wx:else>请输入门店位置</v>
-        </v>
-        <v class="duc"></v>
-    </v>
-    <v class="rt">
-        <v class="lj">详细地址<text class="b48">*</text>
-        </v>
+    </view>
+    <view bind:tap="getNearAddress" class="rt">
+        <view class="lj">位置<text class="b48">*</text>
+        </view>
+        <view class="dub right">
+            <view class="cx1" wx:if="{{provinceName}}">{{provinceName}}{{cityName}}{{districtName}}</view>
+            <view class="v4" wx:else>请输入门店位置</view>
+        </view>
+        <view class="duc"></view>
+    </view>
+    <view class="rt">
+        <view class="lj">详细地址<text class="b48">*</text>
+        </view>
         <input bindinput="changeValue" class="right" data-type="shippingAddress" placeholder="请输入详细地址" placeholderClass="v4" value="{{shippingAddress}}"></input>
-    </v>
+    </view>
     <hw bind:confirm="handleConfirm" okText="确定"></hw>
 </r>

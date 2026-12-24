@@ -1,5 +1,5 @@
-<v catchtap="ru" class="ah5" wx:if="{{bgClickable}}"></v>
-<v class="aph popover-class">
-    <v class="api arrow-class" wx:if="{{showArrow}}"></v>
+<view catchtap="ru" class="ah5" wx:if="{{bgClickable}}"></view>
+<view class="aph popover-class">
+    <view class="api arrow-class" wx:if="{{showArrow}}"></view>
     <slot></slot>
-</v>
+</view>

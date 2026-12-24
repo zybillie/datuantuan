@@ -1,12 +1,12 @@
 <p slow useCustomClose customIndex="{{customIndex}}" show="{{show}}" showClose="{{false}}">
-    <v class="aw2" slot="body">
-        <v class="bq8"></v>
-        <v class="t">风险提醒</v>
-        <v class="ah-">你正在支付一笔金额为<text class="bq9">¥{{totalAmountYuan}}</text>的交易，谨防不法分子以低价内购、虚假返利等名义实施诈骗造成你的资金损失。请确认是否继续支付。</v>
-        <v class="bq_">
-            <v bindtap="cancel" class="btn _">取消支付</v>
-            <v bindtap="confirm" class="btn aa">继续支付</v>
-        </v>
+    <view class="aw2" slot="body">
+        <view class="bq8"></view>
+        <view class="t">风险提醒</view>
+        <view class="ah-">你正在支付一笔金额为<text class="bq9">¥{{totalAmountYuan}}</text>的交易，谨防不法分子以低价内购、虚假返利等名义实施诈骗造成你的资金损失。请确认是否继续支付。</view>
+        <view class="bq_">
+            <view bindtap="cancel" class="btn _">取消支付</view>
+            <view bindtap="confirm" class="btn aa">继续支付</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

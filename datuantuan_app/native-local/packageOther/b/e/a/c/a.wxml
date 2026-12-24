@@ -1,15 +1,15 @@
-<v catch:tap="Pu" class="aiy">
-    <v class="t">{{fmtMessageItem.info.data.title}}</v>
-    <v class="kk">
-        <v class="left">
-            <v class="g5" style="font-size:{{tools.getAmountFontSize(fmtMessageItem.info.data.coupon.amount)}}rpx;">
-                <text class="a4o" style="font-size: {{tools.getSubFontSize(fmtMessageItem.info.data.coupon.amount)}}rpx;">¥</text> {{fmtMessageItem.info.data.coupon.amount}} </v>
-        </v>
-        <v class="right">
-            <v class="ib4">
+<view catch:tap="Pu" class="aiy">
+    <view class="t">{{fmtMessageItem.info.data.title}}</view>
+    <view class="kk">
+        <view class="left">
+            <view class="g5" style="font-size:{{tools.getAmountFontSize(fmtMessageItem.info.data.coupon.amount)}}rpx;">
+                <text class="a4o" style="font-size: {{tools.getSubFontSize(fmtMessageItem.info.data.coupon.amount)}}rpx;">¥</text> {{fmtMessageItem.info.data.coupon.amount}} </view>
+        </view>
+        <view class="right">
+            <view class="ib4">
                 <block wx:if="{{fmtMessageItem.info.data.coupon.type===EXCLUSIVE_COUPON_TYPE.reduce}}"> 满<text class="g5">{{fmtMessageItem.info.data.coupon.threshold}}</text>元可用 </block>
                 <block wx:else> 无门槛 </block>
-            </v>
-        </v>
-    </v>
-</v>
+            </view>
+        </view>
+    </view>
+</view>

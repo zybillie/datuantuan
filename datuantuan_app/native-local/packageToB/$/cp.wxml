@@ -1,5 +1,5 @@
-<v>
+<view>
     <picker bindchange="ae0" bindcolumnchange="oK" disabled="{{disabled}}" mode="multiSelector" range="{{dateTimeArray}}" value="{{dateTimeArrayIndex}}">
         <slot></slot>
     </picker>
-</v>
+</view>

@@ -1,15 +1,15 @@
-<v class="htj weui-movable-view {{icon?'hto':''}}" style="width: 100%; height: 100%">
-    <v bindtouchend="{{handler.touchend}}" bindtouchmove="{{handler.touchmove}}" bindtouchstart="{{handler.touchstart}}" bindtransitionend="{{handler.transitionEnd}}" change:convId="{{handler.convIdChange}}" change:disable="{{handler.disableChange}}" change:duration="{{handler.durationChange}}" change:prop="{{handler.sizeReady}}" change:rebounce="{{handler.rebounceChange}}" change:restore="{{handler.restoreChange}}" change:show="{{handler.showChange}}" class="htk left" convId="{{convId}}" disable="{{disable}}" duration="{{duration}}" prop="{{size}}" rebounce="{{rebounce}}" restore="{{restore}}" show="{{show}}" style="width: 100%">
+<view class="htj weui-movable-view {{icon?'hto':''}}" style="width: 100%; height: 100%">
+    <view bindtouchend="{{handler.touchend}}" bindtouchmove="{{handler.touchmove}}" bindtouchstart="{{handler.touchstart}}" bindtransitionend="{{handler.transitionEnd}}" change:convId="{{handler.convIdChange}}" change:disable="{{handler.disableChange}}" change:duration="{{handler.durationChange}}" change:prop="{{handler.sizeReady}}" change:rebounce="{{handler.rebounceChange}}" change:restore="{{handler.restoreChange}}" change:show="{{handler.showChange}}" class="htk left" convId="{{convId}}" disable="{{disable}}" duration="{{duration}}" prop="{{size}}" rebounce="{{rebounce}}" restore="{{restore}}" show="{{show}}" style="width: 100%">
         <slot></slot>
-    </v>
-    <v class="htl right">
-        <v class="weui-slideview__buttons" style="height: 100%; width: 100%" wx:if="{{buttons&&buttons.length}}">
-            <v class="btn htm __{{item.className}}" wx:for="{{buttons}}" wx:key="index">
-                <v bindtap="{{handler.hideButton}}" class="__{{item.extClass}}" data-data="{{item.data}}" data-index="{{index}}">
+    </view>
+    <view class="htl right">
+        <view class="weui-slideview__buttons" style="height: 100%; width: 100%" wx:if="{{buttons&&buttons.length}}">
+            <view class="btn htm __{{item.className}}" wx:for="{{buttons}}" wx:key="index">
+                <view bindtap="{{handler.hideButton}}" class="__{{item.extClass}}" data-data="{{item.data}}" data-index="{{index}}">
                     <text wx:if="{{!icon}}">{{item.text}}</text>
                     <g externalClass="htp" src="{{item.src}}" wx:else></g>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

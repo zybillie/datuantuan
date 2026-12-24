@@ -1,29 +1,29 @@
 <r style="display: contents">
     <el usePlace title="设置适用门店"></el>
-    <v class="tt" wx:if="{{showEmpty}}">
+    <view class="tt" wx:if="{{showEmpty}}">
         <bw hintText="没有可用门店">
             <b9 bind:tap="handleAdd" exClsButtonClass="edn" text="新增门店"></b9>
         </bw>
-    </v>
+    </view>
     <block wx:else>
-        <v class="axx" wx:for="{{storeList}}">
-            <v>
-                <v class="edo">
-                    <v class="axz">{{item.storeName}}</v>
-                    <v class="edp">{{item.phoneNo}}</v>
-                </v>
-                <v class="edq">{{item.provinceName}}{{item.cityName}}{{item.districtName}}{{item.shippingAddress}}</v>
-            </v>
-            <v bindtap="handleEdit" class="zj" data-idx="{{index}}"></v>
-        </v>
+        <view class="axx" wx:for="{{storeList}}">
+            <view>
+                <view class="edo">
+                    <view class="axz">{{item.storeName}}</view>
+                    <view class="edp">{{item.phoneNo}}</view>
+                </view>
+                <view class="edq">{{item.provinceName}}{{item.cityName}}{{item.districtName}}{{item.shippingAddress}}</view>
+            </view>
+            <view bindtap="handleEdit" class="zj" data-idx="{{index}}"></view>
+        </view>
         <t deltaHeight="138"></t>
-        <v class="ha">
-            <v class="z">
-                <v bindtap="handleAdd" class="bm1 a76">+继续添加</v>
-                <v bindtap="handleConfirm" class="bm1 uo">确定(共{{storeList.length}}家)</v>
-            </v>
+        <view class="ha">
+            <view class="z">
+                <view bindtap="handleAdd" class="bm1 a76">+继续添加</view>
+                <view bindtap="handleConfirm" class="bm1 uo">确定(共{{storeList.length}}家)</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </block>
     <include src="../../$/s.wxml"></include>
     <an id="_wxModal"></an>

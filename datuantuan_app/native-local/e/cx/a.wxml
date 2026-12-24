@@ -1,33 +1,33 @@
 <i overHeader wxModal id="{{modalId}}">
-    <v class="an4">
-        <v class="t">
+    <view class="an4">
+        <view class="t">
             <text>确定</text>
             <text class="margin-text">{{total>1?'所选':''}}</text>
             <text style="color: #ff6722" wx:if="{{total>1}}">{{total}}</text>
             <text class="margin-text">{{total>1?'笔订单':''}}</text>
             <text>收到货了吗？</text>
-        </v>
-        <v class="h1">为保障您的权益，请<text class="an6">确认无误</text>再收货</v>
-        <v class="an5" wx:if="{{reveiveModalOrderList.length<3}}">
-            <v class="an7" wx:for="{{reveiveModalOrderList}}" wx:for-item="orderList" wx:key="index">
-                <v class="ads" wx:for="{{orderList}}" wx:key="index">
+        </view>
+        <view class="h1">为保障您的权益，请<text class="an6">确认无误</text>再收货</view>
+        <view class="an5" wx:if="{{reveiveModalOrderList.length<3}}">
+            <view class="an7" wx:for="{{reveiveModalOrderList}}" wx:for-item="orderList" wx:key="index">
+                <view class="ads" wx:for="{{orderList}}" wx:key="index">
                     <j src="{{item.thumbUrl}}"></j>
-                    <v class="ame">共{{item.goodsNumber}}件</v>
-                </v>
-            </v>
-        </v>
-        <v wx:else>
+                    <view class="ame">共{{item.goodsNumber}}件</view>
+                </view>
+            </view>
+        </view>
+        <view wx:else>
             <scroll-view enableFlex scrollY class="an8">
-                <v class="an7" wx:for="{{reveiveModalOrderList}}" wx:for-item="orderList" wx:key="index">
-                    <v class="ads" wx:for="{{orderList}}" wx:key="index">
+                <view class="an7" wx:for="{{reveiveModalOrderList}}" wx:for-item="orderList" wx:key="index">
+                    <view class="ads" wx:for="{{orderList}}" wx:key="index">
                         <j src="{{item.thumbUrl}}"></j>
-                        <v class="ame">共{{item.goodsNumber}}件</v>
-                    </v>
-                </v>
-                <v class="an7">
-                    <v class="an9"></v>
-                </v>
+                        <view class="ame">共{{item.goodsNumber}}件</view>
+                    </view>
+                </view>
+                <view class="an7">
+                    <view class="an9"></view>
+                </view>
             </scroll-view>
-        </v>
-    </v>
+        </view>
+    </view>
 </i>

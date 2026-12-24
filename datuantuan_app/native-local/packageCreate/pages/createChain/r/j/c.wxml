@@ -1,47 +1,47 @@
 <template name="group-time-picker">
-    <v class="cyy">
+    <view class="cyy">
         <g3 bind:change="{{onChange}}" customTextColor="{{canEdit&&value?'#07C160':'#9C9C9C'}}" disabled="{{!canEdit||isStop&&!canEditEnd}}" endTime="{{endTimeStr}}" id="group-time-picker-{{name}}" showText="{{value||'未选择'}}" startTime="{{startTimeStr}}" value="{{value||startTimeStr}}">
-            <v class="d1a d1b" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS&&name==='end'}}"> 团购结束后不可再调整排表或修改订单商品，请谨慎选择 </v>
-            <v class="d1a" wx:if="{{isStop&&!hasResetGroupEndTime}}">
-                <v class="d4">本团购已过期，建议重置团购时间到今天</v>
-                <v bind:tap="resetGroupEndTime" class="btn">一键重置</v>
-            </v>
+            <view class="d1a d1b" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS&&name==='end'}}"> 团购结束后不可再调整排表或修改订单商品，请谨慎选择 </view>
+            <view class="d1a" wx:if="{{isStop&&!hasResetGroupEndTime}}">
+                <view class="d4">本团购已过期，建议重置团购时间到今天</view>
+                <view bind:tap="resetGroupEndTime" class="btn">一键重置</view>
+            </view>
         </g3>
-    </v>
+    </view>
 </template>
-<v bindtap="onTimeSettingBarClick" class="dot d0q {{!isLotteryChain&&(showTimeSelect||isModify)?'beh':''}}" data-edit-key="{{status===ActivityStatus.STOPPED?EDIT_CONFIG.canEditEndDateTimeWhenEnd:EDIT_CONFIG.canEditEndDateTime}}">
-    <v class="bfw">
+<view bindtap="onTimeSettingBarClick" class="dot d0q {{!isLotteryChain&&(showTimeSelect||isModify)?'beh':''}}" data-edit-key="{{status===ActivityStatus.STOPPED?EDIT_CONFIG.canEditEndDateTimeWhenEnd:EDIT_CONFIG.canEditEndDateTime}}">
+    <view class="bfw">
         <block wx:if="{{isCoronaGroup}}">填写时间</block>
         <block wx:elif="{{isLotteryChain}}">团截止时间</block>
         <block wx:elif="{{isPreSaleChain}}">预售时间</block>
         <block wx:else>团购时间</block>
-    </v>
-    <v class="dym">
-        <v class="d07 lottery-end-time" wx:if="{{isLotteryChain}}">
+    </view>
+    <view class="dym">
+        <view class="d07 lottery-end-time" wx:if="{{isLotteryChain}}">
             <template is="group-time-picker" data="{{ name:'end',value:endTimeStr,startTimeStr:startTimeStr,onChange:'onEndTimeChange',hasResetGroupEndTime:hasResetGroupEndTime,isStop:status===ActivityStatus.STOPPED,canEdit:editControl[EDIT_CONFIG.canEditEndDateTime],canEditEnd:editControl[EDIT_CONFIG.canEditEndDateTimeWhenEnd] }}"></template>
-            <v class="d"></v>
-        </v>
-        <v class="d06" wx:elif="{{!showTimeSelect&&!isModify}}">
-            <v class="d4">
+            <view class="d"></view>
+        </view>
+        <view class="d06" wx:elif="{{!showTimeSelect&&!isModify}}">
+            <view class="d4">
                 <block wx:if="{{isCoronaGroup}}">发布</block>
-                <block wx:else>发团</block>即开始，{{groupDoingDays}}天后结束 </v>
-            <v class="d"></v>
-        </v>
-        <v class="gn5" wx:else>
-            <v class="d07 cnc">
-                <v class="d4">开始</v>
-                <v class="d08">
+                <block wx:else>发团</block>即开始，{{groupDoingDays}}天后结束 </view>
+            <view class="d"></view>
+        </view>
+        <view class="gn5" wx:else>
+            <view class="d07 cnc">
+                <view class="d4">开始</view>
+                <view class="d08">
                     <template is="group-time-picker" data="{{ name:'start',value:startTimeStr,startTimeStr:timeLimitStartAtStr,endTimeStr:endTimeStr,onChange:'onStartTimeChange',hasResetGroupEndTime:hasResetGroupEndTime,isStop:status===ActivityStatus.STOPPED,canEdit:editControl[EDIT_CONFIG.canEditStartTime],canEditEnd:editControl[EDIT_CONFIG.canEditStartTimeWhenEnd] }}"></template>
-                    <v class="d"></v>
-                </v>
-            </v>
-            <v class="d07">
-                <v class="d4">结束</v>
-                <v class="d08">
+                    <view class="d"></view>
+                </view>
+            </view>
+            <view class="d07">
+                <view class="d4">结束</view>
+                <view class="d08">
                     <template is="group-time-picker" data="{{name:'end',value:endTimeStr,startTimeStr:startTimeStr,endTimeStr:timeLimitEndAtStr,onChange:'onEndTimeChange',hasResetGroupEndTime:hasResetGroupEndTime,isStop:status===ActivityStatus.STOPPED,canEdit:editControl[EDIT_CONFIG.canEditEndDateTime],canEditEnd:editControl[EDIT_CONFIG.canEditEndDateTimeWhenEnd],subActivityType:subActivityType,SUB_ACTIVITY_TYPE:SUB_ACTIVITY_TYPE}}"></template>
-                    <v class="d"></v>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                    <view class="d"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

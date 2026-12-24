@@ -1,37 +1,37 @@
 <r style="display: contents">
     <el usePlace title="跟团记录"></el>
-    <v>
-        <v class="fo">
-            <v class="czs">
+    <view>
+        <view class="fo">
+            <view class="czs">
                 <j externalClass="bb8" src="{{avatar}}"></j>
-                <v class="g4">{{nickname}}</v>
-            </v>
-            <v class="gmx">
-                <v class="cvu">
-                    <v class="gmy">{{visitCnt}}</v>
-                    <v class="gmz">查看次数</v>
-                </v>
-                <v class="cvu">
-                    <v class="gmy">{{orderCnt}}</v>
-                    <v class="gmz">跟团记录</v>
-                </v>
-                <v class="cvu">
-                    <v class="gmy">
+                <view class="g4">{{nickname}}</view>
+            </view>
+            <view class="gmx">
+                <view class="cvu">
+                    <view class="gmy">{{visitCnt}}</view>
+                    <view class="gmz">查看次数</view>
+                </view>
+                <view class="cvu">
+                    <view class="gmy">{{orderCnt}}</view>
+                    <view class="gmz">跟团记录</view>
+                </view>
+                <view class="cvu">
+                    <view class="gmy">
                         <text class="acl">¥</text>
                         <text>{{orderAmtStr}}</text>
-                    </v>
-                    <v class="gmz">支付金额</v>
-                </v>
-            </v>
-        </v>
-        <v class="ach" wx:if="{{orderList&&orderList.length>0}}">
+                    </view>
+                    <view class="gmz">支付金额</view>
+                </view>
+            </view>
+        </view>
+        <view class="ach" wx:if="{{orderList&&orderList.length>0}}">
             <s bindloadMore="loadOrderList" hasMore="{{hasMore}}" noMoreBgColor="#f5f5f5" noMoreText="没有更多了～" rootMargin="{{400}}" wx:if="{{orderList.length}}">
                 <b2 bindgoToActivity="goToActivity" index="{{index}}" item="{{item}}" wxAvatar="{{avatar}}" wxNickname="{{nickname}}" wx:for="{{orderList}}" wx:key="index"></b2>
             </s>
-        </v>
-        <v class="tz" wx:elif="{{!pageLoading}}">
+        </view>
+        <view class="tz" wx:elif="{{!pageLoading}}">
             <g externalClass="t0" src="{{imgUtil.getCDNImgURL('wx/75b8')}}"></g>
-            <v class="t1">暂无订单</v>
-        </v>
-    </v>
+            <view class="t1">暂无订单</view>
+        </view>
+    </view>
 </r>

@@ -1,12 +1,12 @@
 <block wx:if="{{showTabList.length>1||cateInfoListMap[tab].list&&cateInfoListMap[tab].list.length}}">
     <e longObserver bind:onEnter="Mv" bind:onImpr="Mw" bind:onLeave="Mu" id="tab-observer" rootTop="{{-navBarHeightRpx}}"></e>
-    <v class="a1f __{{pageContentBgClass}}{{tab==1?'1':''}} switch-tab" style="top: {{navBarHeight-1}}px;">
-        <v class="ibv" wx:if="{{showTabList.length>1}}">
-            <v bindtap="onTabSelect" class="{{tab===tabItem.tabCode?'h7':''}} tab-item {{showTabList.length>3?'iby':''}}" data-tab="{{tabItem.tabCode}}" wx:for="{{showTabList}}" wx:for-item="tabItem" wx:key="tabCode">
+    <view class="a1f __{{pageContentBgClass}}{{tab==1?'1':''}} switch-tab" style="top: {{navBarHeight-1}}px;">
+        <view class="ibv" wx:if="{{showTabList.length>1}}">
+            <view bindtap="onTabSelect" class="{{tab===tabItem.tabCode?'h7':''}} tab-item {{showTabList.length>3?'iby':''}}" data-tab="{{tabItem.tabCode}}" wx:for="{{showTabList}}" wx:for-item="tabItem" wx:key="tabCode">
                 <g externalStyle="{{tabItem.tabBgImgStyle}}" src="{{tabItem.tabBgImg}}" wx:if="{{tabItem.tabBgImg}}"></g>
                 <g externalClass="a0n" mode="heightFix" src="{{tabItem.icon}}" wx:elif="{{tabItem.icon}}"></g>
                 <block wx:else> {{tabItem.tabLabel}}</block>
-                <v class="ib0" style="{{tabItem.activeTabStyle}}" wx:if="{{tab===tabItem.tabCode}}"></v>
+                <view class="ib0" style="{{tabItem.activeTabStyle}}" wx:if="{{tab===tabItem.tabCode}}"></view>
                 <block wx:if="{{tabItem.tabCode===HomeFeedsTabs.DISCOVER}}">
                     <e bind:onImpr="Mx"></e>
                     <b4 pureText content="{{tabItem.tabHint}}" externalClass="ibz" wx:if="{{freqShowStore.showDiscoverNewV2.show&&tabItem.tabHint}}"></b4>
@@ -15,10 +15,10 @@
                     <e bind:onImpr="My"></e>
                     <b4 pureText content="{{tabItem.tabHint}}" externalClass="ibz" wx:if="{{freqShowStore.supplyFeedsTips.show&&tabItem.tabHint}}"></b4>
                 </block>
-            </v>
+            </view>
             <e useNew bindtap="Mz" log="9706135" observerClass="ibw"></e>
-        </v>
+        </view>
         <xe active="{{cateInfoListMap[tab].active}}" bind:impr="Mt" bind:select="Ms" list="{{cateInfoListMap[tab].list}}" scrollLeft="{{scrollLeft}}" tab="{{tab}}" wx:if="{{tab!==1&&cateInfoListMap[tab].list&&cateInfoListMap[tab].list.length}}"></xe>
-    </v>
+    </view>
     <xe active="{{cateInfoListMap[tab].active}}" bind:impr="Mt" bind:select="Ms" list="{{cateInfoListMap[tab].list}}" scrollLeft="{{scrollLeft}}" tab="{{tab}}" wx:if="{{tab===1&&cateInfoListMap[tab].list&&cateInfoListMap[tab].list.length}}"></xe>
 </block>

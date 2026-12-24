@@ -1,24 +1,24 @@
 <template name="sub-tab-item">
-    <v bind:tap="handleTapSubTab" class="a9- {{subTabItem.id==='acg_unpay'?'heb':''}} {{currentTab.subId===subTabItem.subId?'lz':''}} {{subTabList.length===3?'btm':''}}" data-sub-tab="{{subTabItem}}" wx:for="{{subTabList}}" wx:for-item="subTabItem" wx:key="subId"> {{subTabItem.title}}{{showCount&&subTabItem.count&&currentTab.subId===subTabItem.subId?util.formatCount(subTabItem.count):''}} <v class="hec" wx:if="{{subTabItem.canSort}}">
-            <v class="hed zt {{subTabItem.fetchParams.sortOrder&&'lz'}}"></v>
-            <v class="hed x1 {{!subTabItem.fetchParams.sortOrder&&'lz'}}"></v>
-        </v>
-    </v>
+    <view bind:tap="handleTapSubTab" class="a9- {{subTabItem.id==='acg_unpay'?'heb':''}} {{currentTab.subId===subTabItem.subId?'lz':''}} {{subTabList.length===3?'btm':''}}" data-sub-tab="{{subTabItem}}" wx:for="{{subTabList}}" wx:for-item="subTabItem" wx:key="subId"> {{subTabItem.title}}{{showCount&&subTabItem.count&&currentTab.subId===subTabItem.subId?util.formatCount(subTabItem.count):''}} <view class="hec" wx:if="{{subTabItem.canSort}}">
+            <view class="hed zt {{subTabItem.fetchParams.sortOrder&&'lz'}}"></view>
+            <view class="hed x1 {{!subTabItem.fetchParams.sortOrder&&'lz'}}"></view>
+        </view>
+    </view>
 </template>
-<v class="a93" style="top: {{kttHeader.navBarHeight}}px">
-    <v class="a95">
-        <v bind:tap="handleTapTab" class="a96 {{currentTab.id===orderTab.id?'lz':''}}" data-tab="{{orderTab}}" style="width: {{100/orderTabList.length}}%" wx:for="{{orderTabList}}" wx:for-item="orderTab" wx:key="id">
-            <v class="a97">
-                <v class="a98">
+<view class="a93" style="top: {{kttHeader.navBarHeight}}px">
+    <view class="a95">
+        <view bind:tap="handleTapTab" class="a96 {{currentTab.id===orderTab.id?'lz':''}}" data-tab="{{orderTab}}" style="width: {{100/orderTabList.length}}%" wx:for="{{orderTabList}}" wx:for-item="orderTab" wx:key="id">
+            <view class="a97">
+                <view class="a98">
                     <b4 pureText dot="{{orderTab.id===ORDER_TAB_MAP.AFTER_SALES&&afterSalesTotalCount>0}}"> {{orderTab.title}} </b4>
-                </v>
-                <v class="ev" wx:if="{{orderTab.id===ORDER_TAB_MAP.AFTER_SALES}}"></v>
-            </v>
-        </v>
-    </v>
-</v>
+                </view>
+                <view class="ev" wx:if="{{orderTab.id===ORDER_TAB_MAP.AFTER_SALES}}"></view>
+            </view>
+        </view>
+    </view>
+</view>
 <scroll-view enableFlex scrollX class="a99" wx:if="{{util.getSubTabList(currentTab.id,orderTabList).length>0}}">
-    <v class="a9_">
+    <view class="a9_">
         <template is="sub-tab-item" data="{{subTabList:util.getSubTabList(currentTab.id,orderTabList),ORDER_TAB_MAP:ORDER_TAB_MAP,currentTab:currentTab,showCount:showCount}}"></template>
-    </v>
+    </view>
 </scroll-view>

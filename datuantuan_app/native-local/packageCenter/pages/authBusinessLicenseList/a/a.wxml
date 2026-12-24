@@ -1,9 +1,9 @@
 <p show slow bind:close="handleClose" title="审核记录">
-    <v class="b7-" slot="body">
+    <view class="b7-" slot="body">
         <scroll-view scrollY class="hjy">
             <s bind:loadMore="agF" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{recordList.length||hasMore}}">
-                <v class="cq2" wx:for="{{recordList}}" wx:key="index">
-                    <v class="kx">审核结果： <block wx:if="{{item.updateStatus}}">
+                <view class="cq2" wx:for="{{recordList}}" wx:key="index">
+                    <view class="kx">审核结果： <block wx:if="{{item.updateStatus}}">
                             <text wx:if="{{item.updateStatus===UPDATE_STATUS.waiting}}">资质更新待提交</text>
                             <text class="cxj" wx:elif="{{item.updateStatus===UPDATE_STATUS.auditing}}">资质更新审核中</text>
                             <text class="hjz" wx:elif="{{item.updateStatus===UPDATE_STATUS.passed}}">资质更新审核通过</text>
@@ -14,14 +14,14 @@
                             <text class="hjz" wx:elif="{{item.certifiedStatus===CERTIFIED_STATUS.passed}}">审核通过</text>
                             <text class="f51" wx:elif="{{item.certifiedStatus===CERTIFIED_STATUS.rejected}}">审核驳回</text>
                         </block>
-                    </v>
-                    <v class="kx">提交时间：{{item.submitAtStr}}</v>
-                    <v class="kx">审核时间：{{item.certifiedAtStr}}</v>
-                    <v class="kx">审核意见：<text class="dl">{{item.certifiedDetail||'无'}}</text>
-                    </v>
-                </v>
+                    </view>
+                    <view class="kx">提交时间：{{item.submitAtStr}}</view>
+                    <view class="kx">审核时间：{{item.certifiedAtStr}}</view>
+                    <view class="kx">审核意见：<text class="dl">{{item.certifiedDetail||'无'}}</text>
+                    </view>
+                </view>
             </s>
             <t deltaHeight="32"></t>
         </scroll-view>
-    </v>
+    </view>
 </p>

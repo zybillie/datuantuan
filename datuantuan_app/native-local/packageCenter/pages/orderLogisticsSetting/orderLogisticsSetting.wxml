@@ -1,11 +1,11 @@
 <r style="display: contents">
     <el usePlace title="物流轨迹"></el>
-    <v class="c-m">
-        <v class="left">
-            <v class="t">物流轨迹展示</v>
-            <v class="dl">订单列表支持显示最新的一条物流轨迹</v>
-        </v>
+    <view class="c-m">
+        <view class="left">
+            <view class="t">物流轨迹展示</view>
+            <view class="dl">订单列表支持显示最新的一条物流轨迹</view>
+        </view>
         <switch bind:tap="handleChangeShowType" checked="{{showType==ORDER_LOGISTICS_SHOW_TYPE.SHOW}}" color="#07C160" style="scale: 0.88"></switch>
-    </v>
-    <v class="c-n" wx:for="{{ATTENTION_INFO}}" wx:key="index">{{item}}</v>
+    </view>
+    <view class="c-n" wx:for="{{ATTENTION_INFO}}" wx:key="index">{{item}}</view>
 </r>

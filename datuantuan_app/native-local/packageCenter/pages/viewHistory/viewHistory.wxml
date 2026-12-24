@@ -1,13 +1,13 @@
 <r style="display: contents">
     <el>
-        <v class="w_">
-            <v class="tab-item">
-                <v bind:tap="handleTabSelect" class="a97 {{activeTab===TAB.collection?'lz':''}}" data-tab="{{TAB.collection}}">我的收藏</v>
-            </v>
-            <v class="tab-item">
-                <v bind:tap="handleTabSelect" class="a97 {{activeTab===TAB.history?'lz':''}}" data-tab="{{TAB.history}}">历史浏览</v>
-            </v>
-        </v>
+        <view class="w_">
+            <view class="tab-item">
+                <view bind:tap="handleTabSelect" class="a97 {{activeTab===TAB.collection?'lz':''}}" data-tab="{{TAB.collection}}">我的收藏</view>
+            </view>
+            <view class="tab-item">
+                <view bind:tap="handleTabSelect" class="a97 {{activeTab===TAB.history?'lz':''}}" data-tab="{{TAB.history}}">历史浏览</view>
+            </view>
+        </view>
     </el>
     <block wx:if="{{activeTab===TAB.collection}}">
         <e useNew log="{{trackingData.searchBtn}}" wx:if="{{collectionData.searchValue||collectionData.listData.length||collectionData.hasMore}}">
@@ -16,49 +16,49 @@
         <s bindloadMore="loadMore" hasMore="{{collectionData.hasMore}}" loading="{{collectionData.loading}}" noMoreBgColor="transparent" noMoreText="仅保留最近2000条收藏记录" rootMargin="{{300}}" wx:if="{{collectionData.listData.length}}">
             <h0 showVipTag showHelpSellSelfGroup showCollectBtn noFollowerList hadPromiseTag enableFeedsHpV1G2 bind:onClick="handleItemClick" bind:onCollect="E7" bind:onShare="handleShare" bind:updateFeedsItemEvent="ci" canCreateModifyGroup="{{canCreateModifyGroup}}" data-index="{{index}}" data-list-name="collectionData.listData" index="{{index}}" item="{{item}}" recUniversalSrc="{{REC_UNIVERSAL_SRC['view-history-collection']}}" trackingInfo="{{collectionData.trackingData}}" wx:for="{{collectionData.listData}}" wx:key="index"></h0>
         </s>
-        <v class="tt" wx:elif="{{!collectionData.hasMore&&!collectionData.loading}}">
+        <view class="tt" wx:elif="{{!collectionData.hasMore&&!collectionData.loading}}">
             <bw hintText="{{collectionData.searchValue?'暂无搜索结果':'暂无收藏'}}" type="{{collectionData.searchValue?'search':'order'}}"></bw>
-        </v>
+        </view>
     </block>
     <block wx:elif="{{activeTab===TAB.history}}">
         <block wx:if="{{historyData.listData.length}}">
-            <v class="dh8" style="top: {{kttHeader.navBarHeightRpx}}rpx; border-bottom: {{showBarBorder?'1px solid rgba(0,0,0,0.03)':'none'}};">
-                <v class="t">{{managing?'请选择要删除的记录':'来逛逛足迹里的宝贝'}}</v>
-                <v class="z">
-                    <v bind:tap="handleClear" class="btn" wx:if="{{!managing}}">
+            <view class="dh8" style="top: {{kttHeader.navBarHeightRpx}}rpx; border-bottom: {{showBarBorder?'1px solid rgba(0,0,0,0.03)':'none'}};">
+                <view class="t">{{managing?'请选择要删除的记录':'来逛逛足迹里的宝贝'}}</view>
+                <view class="z">
+                    <view bind:tap="handleClear" class="btn" wx:if="{{!managing}}">
                         <e useNew log="{{trackingData.clearBtn}}">清空</e>
-                    </v>
-                    <v bind:tap="E5" class="btn">
+                    </view>
+                    <view bind:tap="E5" class="btn">
                         <text wx:if="{{managing}}">完成</text>
                         <e useNew log="{{trackingData.manageBtn}}" wx:else>管理</e>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
             <s bindloadMore="loadMore" hasMore="{{historyData.hasMore}}" loading="{{historyData.loading}}" noMoreBgColor="transparent" noMoreText="为您保留30天内的团浏览记录" rootMargin="{{300}}">
                 <block wx:for="{{historyData.listData}}" wx:key="index">
-                    <v class="dh9" wx:if="{{index===dateMap[item.logDateStr]}}">{{item.logDateStr}}</v>
-                    <v bind:tap="handleSelect" class="dh_" data-activity-no="{{item.activityNo}}">
+                    <view class="dh9" wx:if="{{index===dateMap[item.logDateStr]}}">{{item.logDateStr}}</view>
+                    <view bind:tap="handleSelect" class="dh_" data-activity-no="{{item.activityNo}}">
                         <m class="r8" exClsUnselectedIconClass="dh- a9d" select="{{selectActivityNoMap[item.activityNo]}}" wx:if="{{managing}}"></m>
                         <h0 showVipTag showSubscribe showHelpSellSelfGroup noFollowerList enableFeedsHpV1G2 hadPromiseTag bind:onClick="handleItemClick" bind:onShare="handleShare" bind:updateFeedsItemEvent="ci" canCreateModifyGroup="{{canCreateModifyGroup}}" class="{{managing?'dib':'dia'}}" data-list-name="historyData.listData" externalClass="item" followTemplateData="{{followTemplateData}}" goodsItemClass="item-goods-pic" goodsListClass="item-goods-list" item="{{item}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" lockSubStatus="{{lockSubStatus}}" lockSubStatusInited="{{lockSubStatusInited}}" lockSubStatusVal="{{lockSubStatusVal}}" recUniversalSrc="{{REC_UNIVERSAL_SRC.view_history}}" trackingInfo="{{historyData.trackingData}}"></h0>
-                    </v>
+                    </view>
                 </block>
             </s>
             <block wx:if="{{managing}}">
                 <t deltaHeight="138"></t>
-                <v class="did">
-                    <v class="ha">
-                        <v class="lj">已选 <text>{{selectedNum}}</text> 个</v>
-                        <v bind:tap="E6" class="btn {{selectedNum?'':'b'}}">
+                <view class="did">
+                    <view class="ha">
+                        <view class="lj">已选 <text>{{selectedNum}}</text> 个</view>
+                        <view bind:tap="E6" class="btn {{selectedNum?'':'b'}}">
                             <e useNew log="{{trackingData.deleteBtn}}">删除</e>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                     <t></t>
-                </v>
+                </view>
             </block>
         </block>
-        <v class="tt" wx:elif="{{!historyData.hasMore}}">
+        <view class="tt" wx:elif="{{!historyData.hasMore}}">
             <bw content="去首页逛逛吧~" title="暂无历史浏览记录" type="order"></bw>
-        </v>
+        </view>
     </block>
     <an id="_wxModal"></an>
     <eu canShowShortLink bind:close="hideShare" externalLink="{{showExternalLink}}" relateInfo="{{shareRelateInfo}}" shareInfo="{{shareInfo}}" shareTrackingInfo="{{sharePanelShareTrackingInfo}}" show="{{showShare}}"></eu>

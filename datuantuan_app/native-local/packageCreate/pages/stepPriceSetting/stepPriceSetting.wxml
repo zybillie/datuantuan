@@ -1,55 +1,55 @@
 <r style="display: contents">
     <el customBackHandle usePlace bindback="handleBack" title="设置阶梯价"></el>
-    <v class="b9e">
-        <v class="bt-">阶梯价说明：</v>
-        <v class="bua">
-            <v>当商品跟团数量≥设置跟团数量时，所有跟团用户将自动获得对应阶梯价（与支付金额的差价原路退回）；</v>
-            <v>阶梯价将在活动<text>截团后自动退款</text>，请确保账户余额充足。</v>
-        </v>
-    </v>
-    <v class="a61" wx:if="{{goodsInfo&&goodsInfo.unique}}">
-        <v class="t">已选商品</v>
+    <view class="b9e">
+        <view class="bt-">阶梯价说明：</view>
+        <view class="bua">
+            <view>当商品跟团数量≥设置跟团数量时，所有跟团用户将自动获得对应阶梯价（与支付金额的差价原路退回）；</view>
+            <view>阶梯价将在活动<text>截团后自动退款</text>，请确保账户余额充足。</view>
+        </view>
+    </view>
+    <view class="a61" wx:if="{{goodsInfo&&goodsInfo.unique}}">
+        <view class="t">已选商品</view>
         <m2 onlyDisplay goodsInfo="{{goodsInfo}}"></m2>
-    </v>
-    <v class="deo">
-        <v class="det">
-            <v class="edk">设置阶梯价</v>
-            <v class="edl">
-                <v bindtap="handleAllClear" class="btn {{stepList.length===1&&!stepList[0].priceYuan&&!stepList[0].buyNum?'b':''}}">清空</v>
-                <v bindtap="handleUseTemplate" class="btn">推荐模版</v>
-            </v>
-        </v>
-        <v class="cr-" wx:for="{{stepList}}" wx:key="index">
-            <v class="edi">
-                <v class="dh3">阶梯价{{index+1}}</v>
-                <v bindtap="handleStepDelete" class="dph {{!item.priceYuan&&!item.buyNum&&stepList.length===1?'b':''}}" data-step-idx="{{index}}">删除</v>
-            </v>
-            <v class="edj">
-                <v class="bq3">
-                    <v class="lj">金额<text>(¥)</text>
-                    </v>
-                    <v class="ckq">
+    </view>
+    <view class="deo">
+        <view class="det">
+            <view class="edk">设置阶梯价</view>
+            <view class="edl">
+                <view bindtap="handleAllClear" class="btn {{stepList.length===1&&!stepList[0].priceYuan&&!stepList[0].buyNum?'b':''}}">清空</view>
+                <view bindtap="handleUseTemplate" class="btn">推荐模版</view>
+            </view>
+        </view>
+        <view class="cr-" wx:for="{{stepList}}" wx:key="index">
+            <view class="edi">
+                <view class="dh3">阶梯价{{index+1}}</view>
+                <view bindtap="handleStepDelete" class="dph {{!item.priceYuan&&!item.buyNum&&stepList.length===1?'b':''}}" data-step-idx="{{index}}">删除</view>
+            </view>
+            <view class="edj">
+                <view class="bq3">
+                    <view class="lj">金额<text>(¥)</text>
+                    </view>
+                    <view class="ckq">
                         <input bindblur="handlePriceBlur" bindinput="handlePriceChange" class="y4 ep" data-step-idx="{{index}}" placeholder="请输入阶梯价金额（需小于团购价）" placeholderClass="aam" type="digit" value="{{item.priceYuan}}"></input>
-                    </v>
-                </v>
-                <v class="bq3">
-                    <v class="lj">跟团数量</v>
-                    <v class="ckq">
+                    </view>
+                </view>
+                <view class="bq3">
+                    <view class="lj">跟团数量</view>
+                    <view class="ckq">
                         <input bindblur="handleBuyNumBlur" bindinput="handleBuyNumChange" class="y4" data-step-idx="{{index}}" placeholder="请输入对应的跟团数量" placeholderClass="aam" type="number" value="{{item.buyNum}}"></input>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v bindtap="handleAddStep" class="a1a" wx:if="{{stepList.length<MAX_STEP_NUM}}">
-            <v class="ax3"></v>继续添加 </v>
-    </v>
-    <v class="edm">如要设置多个阶梯价，请按阶梯价 <text>从高到低</text> 添加</v>
-    <v class="edg">
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="handleAddStep" class="a1a" wx:if="{{stepList.length<MAX_STEP_NUM}}">
+            <view class="ax3"></view>继续添加 </view>
+    </view>
+    <view class="edm">如要设置多个阶梯价，请按阶梯价 <text>从高到低</text> 添加</view>
+    <view class="edg">
         <t></t>
-    </v>
-    <v class="fe">
-        <v bindtap="handleConfirm" class="zw {{!isSettedBefore&&!hasEdit?'b':''}}">确定</v>
+    </view>
+    <view class="fe">
+        <view bindtap="handleConfirm" class="zw {{!isSettedBefore&&!hasEdit?'b':''}}">确定</view>
         <t></t>
-    </v>
+    </view>
     <m3 bindcancel="handleBackConfirm" bindclose="" bindconfirm="handleBackCancel" cancelText="确认退出" confirmText="返回保存" title="您还未保存编辑，退出后本次修改不会保存" wx:if="{{showBackConfirmDialog}}"></m3>
 </r>

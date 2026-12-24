@@ -1,32 +1,32 @@
-<v class="eik" id="feeds-wrap" wx:if="{{hasRecFeeds}}">
-    <v class="eil" wx:if="{{listData.length}}">
-        <v class="eim"></v>
-        <v class="ein">
-            <v class="t">
-                <v class="_w"></v>
-                <v class="alu">
+<view class="eik" id="feeds-wrap" wx:if="{{hasRecFeeds}}">
+    <view class="eil" wx:if="{{listData.length}}">
+        <view class="eim"></view>
+        <view class="ein">
+            <view class="t">
+                <view class="_w"></view>
+                <view class="alu">
                     <g externalClass="h" src="{{captainData.avatar}}"></g>
-                    <v class="xz">
+                    <view class="xz">
                         <e useNew log="{{feedsBlockElsn}}">团长推荐更多好货</e>
-                    </v>
-                </v>
-                <v class="_w"></v>
-            </v>
-            <v class="b6j">
+                    </view>
+                </view>
+                <view class="_w"></view>
+            </view>
+            <view class="b6j">
                 <block wx:for="{{listData}}" wx:for-index="pageIdx" wx:for-item="list" wx:key="activityNo">
                     <h0 bind:onClick="goToActivity" bind:onShare="handleShare" data-idx="{{index}}" data-page-idx="{{pageIdx}}" item="{{item}}" recChainSrc="90" recUniversalSrc="90" showAuthor="{{false}}" trackingInfo="{{trackingInfo}}" wx:for="{{list}}"></h0>
                 </block>
-            </v>
-            <v bind:tap="aez" class="hb_" wx:if="{{showLoadMoreBtn}}">
-                <v class="c4n">
-                    <v class="load-more-text">查看更多</v>
+            </view>
+            <view bind:tap="aez" class="hb_" wx:if="{{showLoadMoreBtn}}">
+                <view class="c4n">
+                    <view class="load-more-text">查看更多</view>
                     <g externalClass="hb-" src="https://promotion.pddpic.com/promo/ktt/wx/51a9.png.slim.png"></g>
-                </v>
-            </v>
-        </v>
-        <v class="eiu" wx:if="{{!showLoadMoreBtn}}">
-            <v class="eiv"></v>
-        </v>
+                </view>
+            </view>
+        </view>
+        <view class="eiu" wx:if="{{!showLoadMoreBtn}}">
+            <view class="eiv"></view>
+        </view>
         <eu bind:close="hideShare" shareInfo="{{shareInfo}}" show="{{showShare}}" type="recFeeds"></eu>
-    </v>
-</v>
+    </view>
+</view>

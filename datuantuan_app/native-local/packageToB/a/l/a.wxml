@@ -1,42 +1,42 @@
-<v class="gfa" wx:if="{{commissionList.length>0}}">
-    <v class="commission-content">
-        <v class="e0b">
-            <v class="dd" wx:for="{{commissionList}}" wx:key="userNo">
-                <v class="esr">发放对象</v>
-                <v class="c3q">
-                    <v class="dy">
+<view class="gfa" wx:if="{{commissionList.length>0}}">
+    <view class="commission-content">
+        <view class="e0b">
+            <view class="dd" wx:for="{{commissionList}}" wx:key="userNo">
+                <view class="esr">发放对象</view>
+                <view class="c3q">
+                    <view class="dy">
                         <g externalClass="h" src="{{item.avatar}}"></g>
-                        <v class="j2">{{item.nickName}}</v>
-                    </v>
+                        <view class="j2">{{item.nickName}}</view>
+                    </view>
                     <text class="gfb">¥{{item.totalCommission}}</text>
-                </v>
-                <v class="gfg">
-                    <v class="gfh">
-                        <v class="gfi">
+                </view>
+                <view class="gfg">
+                    <view class="gfh">
+                        <view class="gfi">
                             <text>￥</text>
                             <text wx:if="{{item.copyFixedCommission>0}}">{{item.copyFixedCommission||0}}</text>
                             <text wx:else>{{item.orderHelpSellCommission||0}}</text>
-                        </v>
-                        <v class="c6q"> 帮卖佣金 </v>
-                    </v>
-                    <v class="gfh">
-                        <v class="gfi"> ￥{{item.helpSiteCommission||'0'}} </v>
-                        <v class="c6q"> 自提点佣金 </v>
-                    </v>
-                    <v class="gfh">
-                        <v class="gfi"> ￥{{item.recommendCommission||'0'}} </v>
-                        <v class="c6q"> 推荐佣金 </v>
-                    </v>
-                    <v class="gfh">
-                        <v class="gfi"> ￥{{item.extraFixedCommission||'0'}} </v>
-                        <v class="c6q"> 团长专属佣金 </v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="gfd" wx:if="{{commissionList.length>5}}">
-            <v bindtap="loadMoreNumbers" class="gfe">{{noMoreText}}</v>
-            <v class="gff" wx:if="{{noMoreText!=='没有更多了'}}"></v>
-        </v>
-    </v>
-</v>
+                        </view>
+                        <view class="c6q"> 帮卖佣金 </view>
+                    </view>
+                    <view class="gfh">
+                        <view class="gfi"> ￥{{item.helpSiteCommission||'0'}} </view>
+                        <view class="c6q"> 自提点佣金 </view>
+                    </view>
+                    <view class="gfh">
+                        <view class="gfi"> ￥{{item.recommendCommission||'0'}} </view>
+                        <view class="c6q"> 推荐佣金 </view>
+                    </view>
+                    <view class="gfh">
+                        <view class="gfi"> ￥{{item.extraFixedCommission||'0'}} </view>
+                        <view class="c6q"> 团长专属佣金 </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="gfd" wx:if="{{commissionList.length>5}}">
+            <view bindtap="loadMoreNumbers" class="gfe">{{noMoreText}}</view>
+            <view class="gff" wx:if="{{noMoreText!=='没有更多了'}}"></view>
+        </view>
+    </view>
+</view>

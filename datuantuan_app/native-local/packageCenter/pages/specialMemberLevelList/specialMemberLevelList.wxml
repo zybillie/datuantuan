@@ -1,74 +1,74 @@
 <r style="display: contents">
     <el usePlace title="会员管理"></el>
-    <v class="dg8">
-        <v class="fo __{{'vip-'+vipLevel}}">
-            <v class="left">
-                <v class="c9n" wx:if="{{vipLevel===0}}">非会员</v>
-                <v class="c9n" wx:elif="{{vipLevel===-1}}">黑名单</v>
-                <v class="c9n" wx:else>VIP{{vipLevel}}</v>
-                <v class="an2">
+    <view class="dg8">
+        <view class="fo __{{'vip-'+vipLevel}}">
+            <view class="left">
+                <view class="c9n" wx:if="{{vipLevel===0}}">非会员</view>
+                <view class="c9n" wx:elif="{{vipLevel===-1}}">黑名单</view>
+                <view class="c9n" wx:else>VIP{{vipLevel}}</view>
+                <view class="an2">
                     <block wx:if="{{vipLevel===0||vipLevel===-1}}">不享折扣</block>
                     <block wx:else>享{{discount}}折</block>
-                </v>
-            </v>
-            <v class="dg9">共{{memberNum}}人</v>
-        </v>
-        <v class="t7" wx:if="{{showSearch}}">
+                </view>
+            </view>
+            <view class="dg9">共{{memberNum}}人</view>
+        </view>
+        <view class="t7" wx:if="{{showSearch}}">
             <eg bind:onSearch="handleSearch" exClsSearchClass="aea" placeholder="搜索微信昵称" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
-        </v>
-        <v class="b1l">
-            <v class="c24">
-                <v class="sort-item dg-">
+        </view>
+        <view class="b1l">
+            <view class="c24">
+                <view class="sort-item dg-">
                     <text>成员</text>
-                </v>
-                <v class="sort-item mp">
+                </view>
+                <view class="sort-item mp">
                     <text>成长值</text>
-                </v>
-                <v class="sort-item dha">
+                </view>
+                <view class="sort-item dha">
                     <text>累计消费金额</text>
-                </v>
-                <v class="sort-item mq">
+                </view>
+                <view class="sort-item mq">
                     <text>操作</text>
-                </v>
-            </v>
-            <v class="list-container" wx:if="{{userList&&userList.length}}">
+                </view>
+            </view>
+            <view class="list-container" wx:if="{{userList&&userList.length}}">
                 <s bind:loadMore="getSpecialLevelInfo" hasMore="{{hasMore}}">
-                    <v class="ack" wx:for="{{userList}}" wx:key="index">
-                        <v class="dy dg-">
+                    <view class="ack" wx:for="{{userList}}" wx:key="index">
+                        <view class="dy dg-">
                             <bv avatarUrl="{{item.avatar}}" externalClass="h" userNo="{{item.userNo}}"></bv>
-                            <v class="amt">{{item.nickName}}</v>
-                            <v class="abm" wx:if="{{item.isSubscribed}}">订</v>
-                        </v>
-                        <v class="mp">{{item.fmtScore}}</v>
-                        <v class="dha">￥{{item.fmtCostAmount}}</v>
-                        <v bindtap="handleModifyScore" class="mq" data-index="{{index}}" data-item="{{item}}">
+                            <view class="amt">{{item.nickName}}</view>
+                            <view class="abm" wx:if="{{item.isSubscribed}}">订</view>
+                        </view>
+                        <view class="mp">{{item.fmtScore}}</view>
+                        <view class="dha">￥{{item.fmtCostAmount}}</view>
+                        <view bindtap="handleModifyScore" class="mq" data-index="{{index}}" data-item="{{item}}">
                             <text class="cxn">修改</text>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </s>
-            </v>
-            <v class="tt" wx:else>
+            </view>
+            <view class="tt" wx:else>
                 <bw hintText="暂无搜索结果" type="search"></bw>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
     <i customWXContentSlot highlightBtn overHeader showClose wxModal bind:close="handleModifyScoreClose" bind:confirm="handleModifyScoreConfirm" confirmText="确认" contentClass="dhc {{scoreErrorText?'dhd':''}}" highLightClass="dhe" show="{{showModifyScoreModal}}" title="修改成长值" wrapClass="dhb">
-        <v class="dhf">
-            <v class="dhg">
-                <v class="dhh">成员昵称</v>
-                <v class="dhi">{{selectedUser.nickName}}</v>
-            </v>
-            <v class="dhg">
-                <v class="dhh">当前成长值</v>
-                <v class="dhi">{{selectedUser.fmtScore}}</v>
-            </v>
-            <v class="dhg dhk {{scoreErrorText?'dhm':''}}">
-                <v class="dhh">新成长值</v>
-                <v class="dhl">
+        <view class="dhf">
+            <view class="dhg">
+                <view class="dhh">成员昵称</view>
+                <view class="dhi">{{selectedUser.nickName}}</view>
+            </view>
+            <view class="dhg">
+                <view class="dhh">当前成长值</view>
+                <view class="dhi">{{selectedUser.fmtScore}}</view>
+            </view>
+            <view class="dhg dhk {{scoreErrorText?'dhm':''}}">
+                <view class="dhh">新成长值</view>
+                <view class="dhl">
                     <input bindinput="handleScoreInput" class="dhj" placeholder="{{scoreRangeText}}" placeholderStyle="color: #DADADA" type="number" value="{{newScore}}"></input>
-                    <v class="dhn" wx:if="{{scoreErrorText}}">{{scoreErrorText}}</v>
-                </v>
-            </v>
-        </v>
+                    <view class="dhn" wx:if="{{scoreErrorText}}">{{scoreErrorText}}</view>
+                </view>
+            </view>
+        </view>
     </i>
 </r>

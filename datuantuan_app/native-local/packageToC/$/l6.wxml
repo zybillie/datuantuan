@@ -1,162 +1,162 @@
 <template name="promotionBlock">
-    <v class="bqi {{sucPopConfig.length>1?'ah0':''}}" wx:if="{{subPopExtra.localLifeConfig&&sucPopConfig.length>=1}}">
+    <view class="bqi {{sucPopConfig.length>1?'ah0':''}}" wx:if="{{subPopExtra.localLifeConfig&&sucPopConfig.length>=1}}">
         <block wx:for="{{sucPopConfig}}" wx:key="index">
-            <v catchtap="handleGoMyMemberCard" class="bqj" wx:if="{{item.scene===OC_SUC_POP_SCENE.VIP}}">
+            <view catchtap="handleGoMyMemberCard" class="bqj" wx:if="{{item.scene===OC_SUC_POP_SCENE.VIP}}">
                 <e useNew log="{{tracking.paySuccessTipOnlyVip}}" observerClass="dd">
-                    <v class="an6">+{{item.content.convertScore>999?'999…':item.content.convertScore}}</v>
-                    <v>会员成长值</v>
-                    <v class="ev"></v>
+                    <view class="an6">+{{item.content.convertScore>999?'999…':item.content.convertScore}}</view>
+                    <view>会员成长值</view>
+                    <view class="ev"></view>
                 </e>
-            </v>
-            <v catchtap="handleGoToPointMall" class="bqj" wx:elif="{{item.scene===OC_SUC_POP_SCENE.POINT}}">
+            </view>
+            <view catchtap="handleGoToPointMall" class="bqj" wx:elif="{{item.scene===OC_SUC_POP_SCENE.POINT}}">
                 <e useNew log="{{tracking.paySuccessTipOnlyPoint}}" observerClass="dd">
-                    <v class="an6">+{{item.content.incrPoints>999?'999…':item.content.incrPoints}}</v>
-                    <v>积分</v>
-                    <v class="ev"></v>
+                    <view class="an6">+{{item.content.incrPoints>999?'999…':item.content.incrPoints}}</view>
+                    <view>积分</view>
+                    <view class="ev"></view>
                 </e>
-            </v>
-            <v catchtap="rotate" class="bqj" wx:elif="{{item.scene===OC_SUC_POP_SCENE.WHEEL}}">
+            </view>
+            <view catchtap="rotate" class="bqj" wx:elif="{{item.scene===OC_SUC_POP_SCENE.WHEEL}}">
                 <e useNew log="{{tracking.paySuccessTipWheel}}" observerClass="dd">
-                    <v class="an6">+{{item.content.orderChance}}</v>
-                    <v>次抽奖</v>
-                    <v class="ev"></v>
+                    <view class="an6">+{{item.content.orderChance}}</view>
+                    <view>次抽奖</view>
+                    <view class="ev"></view>
                 </e>
-            </v>
+            </view>
         </block>
-    </v>
+    </view>
     <block wx:else>
-        <v class="a3i" wx:if="{{sucPopConfig.length>1}}">
+        <view class="a3i" wx:if="{{sucPopConfig.length>1}}">
             <block wx:for="{{sucPopConfig}}" wx:key="scene">
                 <e bind:onImpr="l8" data-tracking-key="paySuccessTipWheel" wx:if="{{item.scene===OC_SUC_POP_SCENE.WHEEL}}">
-                    <v catchtap="rotate" class="bed">
-                        <v class="bpu" style="background-image: url({{WHEEL_STYLE_MAP[wheelStyle].payPopIcon}})"></v>
-                        <v class="bpw">{{WHEEL_STYLE_MAP[wheelStyle].name}}</v>
-                        <v class="bpx">获得 <text class="bpy">{{item.content.orderChance}}</text> 次抽奖 <v class="im"></v>
-                        </v>
-                    </v>
+                    <view catchtap="rotate" class="bed">
+                        <view class="bpu" style="background-image: url({{WHEEL_STYLE_MAP[wheelStyle].payPopIcon}})"></view>
+                        <view class="bpw">{{WHEEL_STYLE_MAP[wheelStyle].name}}</view>
+                        <view class="bpx">获得 <text class="bpy">{{item.content.orderChance}}</text> 次抽奖 <view class="im"></view>
+                        </view>
+                    </view>
                 </e>
                 <e bind:onImpr="l8" data-tracking-key="paySuccessTipOnlyPoint" wx:elif="{{item.scene===OC_SUC_POP_SCENE.POINT}}">
-                    <v catchtap="handleGoToPointMall" class="bed">
-                        <v class="bpv">+{{item.content.incrPoints>9999?'9999…':item.content.incrPoints}}</v>
-                        <v class="bpw">积分商城</v>
-                        <v class="bpx">去兑换奖品<v class="im"></v>
-                        </v>
-                    </v>
+                    <view catchtap="handleGoToPointMall" class="bed">
+                        <view class="bpv">+{{item.content.incrPoints>9999?'9999…':item.content.incrPoints}}</view>
+                        <view class="bpw">积分商城</view>
+                        <view class="bpx">去兑换奖品<view class="im"></view>
+                        </view>
+                    </view>
                 </e>
                 <e bind:onImpr="l8" data-tracking-key="paySuccessTipOnlyVip" wx:elif="{{item.scene===OC_SUC_POP_SCENE.VIP}}">
-                    <v catchtap="handleGoMyMemberCard" class="bed">
-                        <v class="bpv">+{{item.content.convertScore>9999?'9999…':item.content.convertScore}}</v>
-                        <v class="bpw">会员成长值</v>
-                        <v class="bpx">当前VIP{{item.content.vipLevel||0}}<v class="im"></v>
-                        </v>
-                    </v>
+                    <view catchtap="handleGoMyMemberCard" class="bed">
+                        <view class="bpv">+{{item.content.convertScore>9999?'9999…':item.content.convertScore}}</view>
+                        <view class="bpw">会员成长值</view>
+                        <view class="bpx">当前VIP{{item.content.vipLevel||0}}<view class="im"></view>
+                        </view>
+                    </view>
                 </e>
             </block>
-        </v>
+        </view>
         <block wx:elif="{{sucPopConfig.length===1}}">
             <e bind:onImpr="l8" data-tracking-key="paySuccessTipOnlyVip" wx:if="{{sucPopConfig[0].scene===OC_SUC_POP_SCENE.VIP}}">
-                <v catchtap="handleGoMyMemberCard" class="bpz">
-                    <v class="bp0">
-                        <v class="dl">
+                <view catchtap="handleGoMyMemberCard" class="bpz">
+                    <view class="bp0">
+                        <view class="dl">
                             <text>会员成长值<text class="bp1">+{{sucPopConfig[0].content.convertScore>99999999?'99999999…':sucPopConfig[0].content.convertScore}}</text>，</text>
                             <text wx:if="{{sucPopConfig[0].content.isHighestLevel}}">您已是满级会员</text>
                             <text wx:elif="{{!sucPopConfig[0].content.isUpgraded}}">距下一级还差{{sucPopConfig[0].content.scoreNextLevel}}</text>
                             <text wx:else>恭喜您已升级!</text>
-                        </v>
-                        <v class="fq">
+                        </view>
+                        <view class="fq">
                             <text class="bp2" wx:if="{{sucPopConfig[0].content.vipLevel}}">V{{sucPopConfig[0].content.isHighestLevel?sucPopConfig[0].content.vipLevel-1:sucPopConfig[0].content.vipLevel}}</text>
-                            <v class="bp4" style="width: {{sucPopConfig[0].content.allWidth}}rpx">
-                                <v class="bp5" style="width: {{sucPopConfig[0].content.isHighestLevel?sucPopConfig[0].content.allWidth:sucPopConfig[0].content.curWidth}}rpx"></v>
-                            </v>
+                            <view class="bp4" style="width: {{sucPopConfig[0].content.allWidth}}rpx">
+                                <view class="bp5" style="width: {{sucPopConfig[0].content.isHighestLevel?sucPopConfig[0].content.allWidth:sucPopConfig[0].content.curWidth}}rpx"></view>
+                            </view>
                             <text class="bp3">V{{sucPopConfig[0].content.isHighestLevel?sucPopConfig[0].content.vipLevel:(sucPopConfig[0].content.vipLevel||0)+1}}</text>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                     <a src="wx/dd49" vClass="bp6"></a>
-                </v>
+                </view>
             </e>
             <e bind:onImpr="l8" data-tracking-key="paySuccessTipOnlyPoint" wx:elif="{{sucPopConfig[0].scene===OC_SUC_POP_SCENE.POINT}}">
-                <v catchtap="handleGoToPointMall" class="bqb">
-                    <v class="bqc"></v>
-                    <v class="bqd">
-                        <v class="bqe">积分商城<text class="bqf">+{{sucPopConfig[0].content.incrPoints>999?'999…':sucPopConfig[0].content.incrPoints}}</text>
-                        </v>
-                        <v class="bqg">累计积分兑换奖品</v>
-                    </v>
-                    <v class="bqh">去兑换</v>
-                </v>
+                <view catchtap="handleGoToPointMall" class="bqb">
+                    <view class="bqc"></view>
+                    <view class="bqd">
+                        <view class="bqe">积分商城<text class="bqf">+{{sucPopConfig[0].content.incrPoints>999?'999…':sucPopConfig[0].content.incrPoints}}</text>
+                        </view>
+                        <view class="bqg">累计积分兑换奖品</view>
+                    </view>
+                    <view class="bqh">去兑换</view>
+                </view>
             </e>
             <e bind:onImpr="l8" data-tracking-key="paySuccessTipWheel" wx:elif="{{sucPopConfig[0].scene===OC_SUC_POP_SCENE.WHEEL}}">
-                <v class="bp7">
-                    <v class="bp8" style="background-image: url({{WHEEL_STYLE_MAP[wheelStyle].payPopIcon}})"></v>
-                    <v class="bp9">
-                        <v class="bp_">{{WHEEL_STYLE_MAP[wheelStyle].name}}</v>
-                        <v class="bp-">获得<text class="bpy">{{sucPopConfig[0].content.orderChance}}</text>次抽奖机会</v>
-                    </v>
-                    <v bindtap="rotate" class="bqa">去抽奖</v>
-                </v>
+                <view class="bp7">
+                    <view class="bp8" style="background-image: url({{WHEEL_STYLE_MAP[wheelStyle].payPopIcon}})"></view>
+                    <view class="bp9">
+                        <view class="bp_">{{WHEEL_STYLE_MAP[wheelStyle].name}}</view>
+                        <view class="bp-">获得<text class="bpy">{{sucPopConfig[0].content.orderChance}}</text>次抽奖机会</view>
+                    </view>
+                    <view bindtap="rotate" class="bqa">去抽奖</view>
+                </view>
             </e>
         </block>
     </block>
 </template>
 <c bind:close="close" closeType="inner" data-close-track-key="paySuccessDialogCloseBtn">
-    <v class="bpa" wx:if="{{hasLadderPriceGoods}}">
+    <view class="bpa" wx:if="{{hasLadderPriceGoods}}">
         <f_ goodsInfo="{{goodsInfo}}"></f_>
-    </v>
-    <v class="bpa" wx:elif="{{isGroupBuy}}">
+    </view>
+    <view class="bpa" wx:elif="{{isGroupBuy}}">
         <gb orderGroupInfo="{{orderGroupInfo}}"></gb>
-    </v>
-    <v class="bpa" wx:elif="{{displayType===DISPLAY_TYPE.pointMall}}">
+    </view>
+    <view class="bpa" wx:elif="{{displayType===DISPLAY_TYPE.pointMall}}">
         <ga></ga>
-    </v>
-    <v class="bpb" wx:elif="{{displayType===DISPLAY_TYPE.localLifeServer}}">
+    </view>
+    <view class="bpb" wx:elif="{{displayType===DISPLAY_TYPE.localLifeServer}}">
         <gc bind:goOrderDetail="close"></gc>
-    </v>
-    <v class="bpb {{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS?'gc':''}}" wx:else>
-        <v class="bpd {{sucPopConfig.length>0?'has-promotion-block':''}}">
-            <v class="bpc"></v>
-            <v class="bgt">恭喜{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP?'报名':'跟团'}}成功</v>
-            <v class="bpe {{addressInfoVo.showProgress&&cmShareData.isFinish?'bpj':''}}">
+    </view>
+    <view class="bpb {{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS?'gc':''}}" wx:else>
+        <view class="bpd {{sucPopConfig.length>0?'has-promotion-block':''}}">
+            <view class="bpc"></view>
+            <view class="bgt">恭喜{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP?'报名':'跟团'}}成功</view>
+            <view class="bpe {{addressInfoVo.showProgress&&cmShareData.isFinish?'bpj':''}}">
                 <block wx:if="{{addressInfoVo.showProgress}}">
-                    <v class="bpt" wx:if="{{!cmShareData.isFinish}}">
-                        <v class="bbe">
-                            <v class="bo9" style="width: {{cmShareData.progressPercent}}%"></v>
-                        </v>
-                        <v class="bo_">{{cmShareData.progressDesc}}</v>
-                    </v>
+                    <view class="bpt" wx:if="{{!cmShareData.isFinish}}">
+                        <view class="bbe">
+                            <view class="bo9" style="width: {{cmShareData.progressPercent}}%"></view>
+                        </view>
+                        <view class="bo_">{{cmShareData.progressDesc}}</view>
+                    </view>
                 </block>
-                <v class="bpk" wx:elif="{{subscribeInfo.ownerInfo&&showSubscribeBtn}}">
-                    <v class="alu">
+                <view class="bpk" wx:elif="{{subscribeInfo.ownerInfo&&showSubscribeBtn}}">
+                    <view class="alu">
                         <a mode="aspectFill" src="{{subscribeInfo.ownerInfo.avatar}}" vClass="g3"></a>
-                        <v class="j">{{formate.ellipsisStr(subscribeInfo.ownerInfo.nickname,8)}}</v>
-                    </v>
+                        <view class="j">{{formate.ellipsisStr(subscribeInfo.ownerInfo.nickname,8)}}</view>
+                    </view>
                     <e useNew log="{{subscribeTracking.subcribeBtn}}">
-                        <v bind:tap="handleSubscribe" class="bj_">订阅团长</v>
+                        <view bind:tap="handleSubscribe" class="bj_">订阅团长</view>
                     </e>
-                </v>
+                </view>
                 <block wx:else>
                     <j class="bpf" externalClass="bpg">
                         <a lazyLoad="{{false}}" mode="aspectFill" resizeWidth="{{130}}" src="{{userInfo.avatar}}" vClass="bpi"></a>
                     </j>
-                    <v class="bph">{{userInfo.nickName}}</v>
+                    <view class="bph">{{userInfo.nickName}}</view>
                 </block>
-            </v>
-            <v class="bgv">{{subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC?'分享到群聊，邀请邻居跟团，可以大大提高成团率哦':'转发到群聊,通知团长你已下单,尽快发货'}}</v>
-            <v class="b-">
+            </view>
+            <view class="bgv">{{subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC?'分享到群聊，邀请邻居跟团，可以大大提高成团率哦':'转发到群聊,通知团长你已下单,尽快发货'}}</view>
+            <view class="b-">
                 <button bindtap="l7" class="bgw" data-share-position="paysuccess" openType="share">分享到群聊</button>
                 <e class="bpl" log="{{tracking.orderSuccessDialogPointEle}}" wx:if="{{sharePointPopHint&&displayType!==DISPLAY_TYPE.mall&&subActivityType!==SUB_ACTIVITY_TYPE.ACG_GOODS}}">
-                    <v>{{sharePointPopHint}}</v>
+                    <view>{{sharePointPopHint}}</view>
                 </e>
-            </v>
-            <v class="bqm" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS&&createOrderRes&&createOrderRes.hasFailedSubOrder}}">
+            </view>
+            <view class="bqm" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS&&createOrderRes&&createOrderRes.hasFailedSubOrder}}">
                 <a src="wx/a848" vClass="bqn"></a>
                 <text>商品剩余库存不足，实际下单件数以订单展示为准</text>
-            </v>
+            </view>
             <template is="promotionBlock" data="{{sucPopConfig:sucPopConfig,WHEEL_STYLE_MAP:WHEEL_STYLE_MAP,OC_SUC_POP_SCENE:OC_SUC_POP_SCENE,wheelStyle:wheelStyle,subPopExtra:subPopExtra}}" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.ACG_GOODS}}"></template>
-        </v>
+        </view>
         <e useNew bind:onImpr="handleAssistOrderImpr" wx:if="{{subPopExtra.assistOrderFreeContent.hasContent}}">
-            <v bindtap="onAssistOrderFree" class="bqk"></v>
+            <view bindtap="onAssistOrderFree" class="bqk"></view>
         </e>
         <cs externalClass="bql" onShowRefresh="{{false}}" publicNumber="{{publicNumber}}" userNo="{{userInfo.userNo}}" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}"></cs>
-    </v>
+    </view>
 </c>
 <bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0"></bp>

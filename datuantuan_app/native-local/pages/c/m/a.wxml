@@ -1,19 +1,19 @@
-<v class="hca">
-    <v class="hcb">
-        <v class="alu">
+<view class="hca">
+    <view class="hcb">
+        <view class="alu">
             <g externalClass="h" src="{{activityInfo.ownerInfo&&activityInfo.ownerInfo.avatar}}"></g>
-            <v class="gn">
+            <view class="gn">
                 <text class="alw">{{activityInfo.ownerInfo&&activityInfo.ownerInfo.nickname}}</text>
                 <text class="beh">{{activityInfo.serverTime}}</text>
-            </v>
-        </v>
+            </view>
+        </view>
         <text class="d0">{{activityInfo.activityTitle}}</text>
         <text class="ai0">{{activityInfo.activityFirstText}}</text>
         <g externalClass="fj" mode="widthFix" src="{{activityInfo.mainImage||imgUtil.getCDNImgURL('wx/95ed')}}"></g>
-        <v class="agy">
-            <v class="a62">¥</v>
-            <v class="ep" wx:if="{{activityInfo.maxOnSaleNormalPrice!=activityInfo.minOnSaleNormalPrice}}"> {{activityInfo.minOnSaleNormalPrice}}-{{activityInfo.maxOnSaleNormalPrice}} </v>
-            <v class="ep" wx:else> {{activityInfo.minOnSaleNormalPrice}} </v>
-        </v>
-    </v>
-</v>
+        <view class="agy">
+            <view class="a62">¥</view>
+            <view class="ep" wx:if="{{activityInfo.maxOnSaleNormalPrice!=activityInfo.minOnSaleNormalPrice}}"> {{activityInfo.minOnSaleNormalPrice}}-{{activityInfo.maxOnSaleNormalPrice}} </view>
+            <view class="ep" wx:else> {{activityInfo.minOnSaleNormalPrice}} </view>
+        </view>
+    </view>
+</view>

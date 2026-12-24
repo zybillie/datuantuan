@@ -1,7 +1,7 @@
 <c bind:close="closeFansCardDialog" closeType="act">
-    <v class="bll">
-        <v class="blm">{{fansCard.cardDesc||'加我微信，联系我更方便'}}</v>
+    <view class="bll">
+        <view class="blm">{{fansCard.cardDesc||'加我微信，联系我更方便'}}</view>
         <a showMenuByLongpress mode="aspectFill" src="{{fansCard.cardUrl}}" vClass="bln"></a>
-        <v class="blo">{{fansCard.cardName}}</v>
-    </v>
+        <view class="blo">{{fansCard.cardName}}</view>
+    </view>
 </c>

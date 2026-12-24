@@ -1,9 +1,9 @@
-<v class="f_9">
-    <v class="b5g">{{day}}</v>
+<view class="f_9">
+    <view class="b5g">{{day}}</view>
     <text>天</text>
-    <v class="b5g">{{hour}}</v>
+    <view class="b5g">{{hour}}</view>
     <text>:</text>
-    <v class="b5g">{{min}}</v>
+    <view class="b5g">{{min}}</view>
     <text>:</text>
-    <v class="b5g">{{sec}}</v>
-</v>
+    <view class="b5g">{{sec}}</view>
+</view>

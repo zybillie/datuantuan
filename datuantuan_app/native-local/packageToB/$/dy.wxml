@@ -1,8 +1,8 @@
 <c useDefaultBg bind:close="close" closeType="inner" styles="width:580rpx;height:478rpx;">
-    <v class="o">
-        <v class="apm"></v>
-        <v class="t">{{useAward?'奖励发放成功':'采纳成功'}}</v>
-        <v class="h1">{{useAward?'转发到群聊，让团员查看该晒单':'转发到群聊告诉大家'}}</v>
+    <view class="o">
+        <view class="apm"></view>
+        <view class="t">{{useAward?'奖励发放成功':'采纳成功'}}</view>
+        <view class="h1">{{useAward?'转发到群聊，让团员查看该晒单':'转发到群聊告诉大家'}}</view>
         <button class="b-" data-info="{{shareInfo}}" openType="share">立即转发</button>
-    </v>
+    </view>
 </c>

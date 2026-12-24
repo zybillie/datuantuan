@@ -1,81 +1,81 @@
-<v class="footer-container h4j">
-    <v class="h4k eqg" wx:if="{{uploadShipTipsVisible&&uploadShipStatus===UPLOAD_SHIP_STATUS_MAP.ONGOING}}">
-        <v class="left">正在上传运单号...</v>
-        <v class="right">
-            <v bind:tap="WC" class="h4l"> 刷新状态 </v>
-            <v bind:tap="WD" class="h4n"></v>
-        </v>
-    </v>
-    <v class="h4m eqg" wx:if="{{(exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.ONGOING||exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.SUCCESS)&&exportTableTipsVisible}}">
+<view class="footer-container h4j">
+    <view class="h4k eqg" wx:if="{{uploadShipTipsVisible&&uploadShipStatus===UPLOAD_SHIP_STATUS_MAP.ONGOING}}">
+        <view class="left">正在上传运单号...</view>
+        <view class="right">
+            <view bind:tap="WC" class="h4l"> 刷新状态 </view>
+            <view bind:tap="WD" class="h4n"></view>
+        </view>
+    </view>
+    <view class="h4m eqg" wx:if="{{(exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.ONGOING||exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.SUCCESS)&&exportTableTipsVisible}}">
         <block wx:if="{{exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.ONGOING}}">
-            <v class="left"> 正在生成{{exportOrderTableInfo.previewType===PREVIEW_EXPORT_ORDER_TABLE_TYPE.ONLINE?'在线查看订单数据':'下载链接'}}... </v>
-            <v class="right">
-                <v bind:tap="WE" class="h4l"> 刷新状态 </v>
-                <v bind:tap="WF" class="h4n"></v>
-            </v>
+            <view class="left"> 正在生成{{exportOrderTableInfo.previewType===PREVIEW_EXPORT_ORDER_TABLE_TYPE.ONLINE?'在线查看订单数据':'下载链接'}}... </view>
+            <view class="right">
+                <view bind:tap="WE" class="h4l"> 刷新状态 </view>
+                <view bind:tap="WF" class="h4n"></view>
+            </view>
         </block>
         <block wx:elif="{{exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.SUCCESS}}">
-            <v class="left"> 已生成{{exportOrderTableInfo.previewType===PREVIEW_EXPORT_ORDER_TABLE_TYPE.ONLINE?'在线查看订单数据':'下载链接'}} </v>
-            <v class="right">
-                <v bind:tap="WG" class="axd"> {{exportOrderTableInfo.previewType===PREVIEW_EXPORT_ORDER_TABLE_TYPE.ONLINE?'立即查看':'复制链接'}} </v>
-                <v bind:tap="WF" class="h4n"></v>
-            </v>
+            <view class="left"> 已生成{{exportOrderTableInfo.previewType===PREVIEW_EXPORT_ORDER_TABLE_TYPE.ONLINE?'在线查看订单数据':'下载链接'}} </view>
+            <view class="right">
+                <view bind:tap="WG" class="axd"> {{exportOrderTableInfo.previewType===PREVIEW_EXPORT_ORDER_TABLE_TYPE.ONLINE?'立即查看':'复制链接'}} </view>
+                <view bind:tap="WF" class="h4n"></view>
+            </view>
         </block>
-    </v>
-    <v class="ha">
-        <v class="bh5" wx:if="{{showPurchaseEntry}}">
+    </view>
+    <view class="ha">
+        <view class="bh5" wx:if="{{showPurchaseEntry}}">
             <e bind:onImpr="Wq">
-                <v bind:tap="Wr" class="bfs">
-                    <v class="gsd h4q"></v>
-                    <v class="bfu">去推单</v>
-                </v>
+                <view bind:tap="Wr" class="bfs">
+                    <view class="gsd h4q"></view>
+                    <view class="bfu">去推单</view>
+                </view>
             </e>
-        </v>
-        <v class="bh5">
-            <v bind:tap="Wu" class="bfs">
-                <v class="gsd a4s"></v>
-                <v class="bfu">通知</v>
-            </v>
-        </v>
-        <v class="bh5" wx:if="{{isLogistics||isLocalExpress}}">
-            <v bind:tap="Wv" class="bfs">
-                <v class="gsd h4o"></v>
-                <v class="bfu">批量发货</v>
-            </v>
-        </v>
-        <v class="bh5" wx:if="{{isCommunity}}">
-            <v bind:tap="Ws" class="bfs">
-                <v class="gsd h4r"></v>
-                <v class="bfu">批量退款</v>
-            </v>
-        </v>
-        <v class="bh5" wx:if="{{!isSiteCommission}}">
-            <v bind:tap="WR" class="bfs">
-                <v class="gsd bdq"></v>
-                <v class="bfu">订单导出</v>
-            </v>
-        </v>
-        <v class="bh5" wx:if="{{!isLocalLife&&groupBaseInfo.subActivityType!==9}}">
-            <v bind:tap="WA" class="bfs">
-                <v class="gsd h4p"></v>
-                <v class="bfu">商品核销</v>
-            </v>
-        </v>
-        <v class="bh5" wx:if="{{groupBaseInfo.subActivityType===9}}">
-            <v bind:tap="W2" class="bfs">
-                <v class="gsd h4s"></v>
-                <v class="bfu">合并订单</v>
-                <v class="h4t" wx:if="{{showOrderManageMergeOrderEnrtyNew}}">新</v>
-            </v>
-        </v>
-    </v>
+        </view>
+        <view class="bh5">
+            <view bind:tap="Wu" class="bfs">
+                <view class="gsd a4s"></view>
+                <view class="bfu">通知</view>
+            </view>
+        </view>
+        <view class="bh5" wx:if="{{isLogistics||isLocalExpress}}">
+            <view bind:tap="Wv" class="bfs">
+                <view class="gsd h4o"></view>
+                <view class="bfu">批量发货</view>
+            </view>
+        </view>
+        <view class="bh5" wx:if="{{isCommunity}}">
+            <view bind:tap="Ws" class="bfs">
+                <view class="gsd h4r"></view>
+                <view class="bfu">批量退款</view>
+            </view>
+        </view>
+        <view class="bh5" wx:if="{{!isSiteCommission}}">
+            <view bind:tap="WR" class="bfs">
+                <view class="gsd bdq"></view>
+                <view class="bfu">订单导出</view>
+            </view>
+        </view>
+        <view class="bh5" wx:if="{{!isLocalLife&&groupBaseInfo.subActivityType!==9}}">
+            <view bind:tap="WA" class="bfs">
+                <view class="gsd h4p"></view>
+                <view class="bfu">商品核销</view>
+            </view>
+        </view>
+        <view class="bh5" wx:if="{{groupBaseInfo.subActivityType===9}}">
+            <view bind:tap="W2" class="bfs">
+                <view class="gsd h4s"></view>
+                <view class="bfu">合并订单</view>
+                <view class="h4t" wx:if="{{showOrderManageMergeOrderEnrtyNew}}">新</view>
+            </view>
+        </view>
+    </view>
     <t></t>
-</v>
-<v class="a4-">
-    <v class="h4h" wx:if="{{uploadShipTipsVisible&&uploadShipStatus===UPLOAD_SHIP_STATUS_MAP.ONGOING}}"></v>
-    <v class="h4i" wx:if="{{(exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.ONGOING||exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.SUCCESS)&&exportTableTipsVisible}}"></v>
+</view>
+<view class="a4-">
+    <view class="h4h" wx:if="{{uploadShipTipsVisible&&uploadShipStatus===UPLOAD_SHIP_STATUS_MAP.ONGOING}}"></view>
+    <view class="h4i" wx:if="{{(exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.ONGOING||exportOrderTableInfo.status===EXPORT_ORDER_TABLE_STATUS.SUCCESS)&&exportTableTipsVisible}}"></view>
     <t deltaHeight="128"></t>
-</v>
+</view>
 <w7 bind:cancel="Ww" bind:onCopyLogisticsTemplate="W0" bind:onDownloadTemplateChange="openEmailDialog" bind:onGenShareLink="WW" bind:onTapUploadLogistics="WH" bind:onUpdateUploadShipStatus="WC" collectionActivityNo="{{collectionActivityNo}}" id="shipOperatePanel" isAcgActivity="{{groupBaseInfo.subActivityType===9}}" isFrom72ToShip="{{isDeal72ToShipOrder}}" isJoinOrderRecordExist="{{isJoinOrderRecordExist}}" show="{{shipOrderVisible}}" trackingData="{{trackingData.shipOperatePanel}}" uploadStatus="{{uploadShipStatus}}" wx:if="{{shipOrderVisible}}"></w7>
 <w5 bind:closeCustomizePanel="closeCustomizePanel" bind:hide="hideExportOrderInfoPanel" bind:onExportOnGoing="WV" bind:onSetExportOrderTableInfo="WU" bind:openCustomizePanel="WT" bind:openEmailDialog="openEmailDialog" bind:submit="submitExportOrderInfo" bind:updateFilterCondition="setOrderExportFilterCondition" collectionActivityNo="{{collectionActivityNo}}" currentTab="{{currentTab}}" express="{{selectExpress}}" helpsellActivity="{{selectActivity}}" isCommunity="{{isCommunity}}" isMention="{{isMention}}" orderExportFilterCondition="{{orderExportFilterCondition}}" searchValue="{{searchValue}}" show="{{exportOrderInfoPanelVisible}}" skuIdList="{{skuIdList}}" skuNameList="{{skuNameList}}"></w5>
 <w6 bind:close="closeCustomizePanel" bind:onExportOnGoing="WV" bind:onSetExportOrderTableInfo="WU" bind:openEmailDialog="openEmailDialog" collectionActivityNo="{{collectionActivityNo}}" exportOrderTableInfo="{{exportOrderTableInfo}}" hasPassword="{{hasPassword}}" isAcgActivity="{{groupBaseInfo.subActivityType===9}}" isDistributionFreePricing="{{isDistributionFreePricing}}" isHelpDistributionActivity="{{isHelpDistributionActivity}}" orderExportFilterCondition="{{orderExportFilterCondition}}" show="{{customizeOrderInfoPanelVisible}}" wx:if="{{customizeOrderInfoPanelVisible}}"></w6>
@@ -83,16 +83,16 @@
 <w3 bind:cancel="Wz" bind:chooseChange="Wx" options="{{noteList}}" wx:if="{{showNoteList}}"></w3>
 <w4 activityNo="{{collectionActivityNo}}" bind:close="WP" bind:hideExportOrderInfoPanel="hideExportOrderInfoPanel" fileType="{{emailFileType}}" orderExportFilterCondition="{{orderExportFilterCondition}}" postData="{{postData}}" wx:if="{{emailDialogVisible}}"></w4>
 <c showClose="{{false}}" wx:if="{{copyShareDialogVisible}}">
-    <v class="h4v">
-        <v class="h4w">链接和密码已生成</v>
-        <v class="h4x ve">请前往电脑端打开链接并输入密码</v>
-        <v class="h4x ve">链接：{{otherSendOutInfo.url}}</v>
-        <v class="h4x h4y">密码：{{otherSendOutInfo.pwd}}</v>
-        <v class="cl5">
+    <view class="h4v">
+        <view class="h4w">链接和密码已生成</view>
+        <view class="h4x ve">请前往电脑端打开链接并输入密码</view>
+        <view class="h4x ve">链接：{{otherSendOutInfo.url}}</view>
+        <view class="h4x h4y">密码：{{otherSendOutInfo.pwd}}</view>
+        <view class="cl5">
             <button bindtap="WY" class="btn u6">取消</button>
             <button bindtap="WX" class="btn lm">复制</button>
-        </v>
-    </v>
+        </view>
+    </view>
 </c>
 <an id="_wxModal"></an>
 <w9 id="checkExportPwdModal"></w9>

@@ -1,17 +1,17 @@
 <r style="display: contents">
     <el usePlace title="{{title}}"></el>
-    <v class="be5">
-        <v class="b0m">{{tips}}</v>
-        <v bindtap="handleSwitchFilter" class="f3_ {{filterProcessedOrder?'lz':''}}">仅展示今日未处理订单</v>
-        <v class="list-container">
+    <view class="be5">
+        <view class="b0m">{{tips}}</view>
+        <view bindtap="handleSwitchFilter" class="f3_ {{filterProcessedOrder?'lz':''}}">仅展示今日未处理订单</view>
+        <view class="list-container">
             <s bind:loadMore="loadMoreData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#F0F0F0" noMoreText="" rootMargin="{{1000}}" wx:if="{{firstLoaded}}">
-                <v class="ack" data-index="{{index}}" wx:for="{{listData}}" wx:key="parentOrderSn">
+                <view class="ack" data-index="{{index}}" wx:for="{{listData}}" wx:key="parentOrderSn">
                     <tr bind:forward="triggerForward" isExpress="{{handleType===HANDLE_TYPES.EXPRESS}}" item="{{item}}"></tr>
-                </v>
+                </view>
             </s>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{!hasMore&&!listData.length}}">
+        </view>
+    </view>
+    <view class="tt" wx:if="{{!hasMore&&!listData.length}}">
         <bw hintText="暂无数据" type="order"></bw>
-    </v>
+    </view>
 </r>

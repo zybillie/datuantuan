@@ -1,11 +1,11 @@
 <e useNew log="{{log}}">
-    <v bind:tap="vW" class="bx6">
-        <v class="shop-cart-wrap">
+    <view bind:tap="vW" class="bx6">
+        <view class="shop-cart-wrap">
             <g externalClass="e_" src="{{imgUtil.getCDNImgURL('wx/471b')}}"></g>
-            <v class="gp">
+            <view class="gp">
                 <g externalClass="gp" src="{{imgUtil.getCDNImgURL('wx/0441')}}"></g>
                 <b4 content="{{skuAmount>99?'99+':skuAmount}}" externalClass="nl"></b4>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </e>

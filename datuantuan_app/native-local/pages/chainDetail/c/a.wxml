@@ -1,50 +1,50 @@
 <p overHeader bind:close="closeDialog" bodyClass="g9b" bodyOverflow="{{false}}" show="{{showPanel}}">
-    <v class="g9c {{showPanel?'h4':''}}" slot="body">
-        <v class="bne">
-            <v class="t">为您推荐我的更多热销团</v>
+    <view class="g9c {{showPanel?'h4':''}}" slot="body">
+        <view class="bne">
+            <view class="t">为您推荐我的更多热销团</view>
             <g externalClass="bd9" src="{{supplyInfo.supplyAvatar}}"></g>
-            <v class="g9e"></v>
-        </v>
-        <v bind:tap="closeDialog" class="bq"></v>
-        <v class="g9d"></v>
+            <view class="g9e"></view>
+        </view>
+        <view bind:tap="closeDialog" class="bq"></view>
+        <view class="g9d"></view>
         <scroll-view scrollY bindscroll="ac6" class="a61" wx:if="{{activityList.length}}">
             <s bind:loadMore="ac3" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="没有更多了">
-                <v bind:tap="ac4" class="abe" data-activity-no="{{item.activityNo}}" wx:for="{{activityList}}" wx:key="activityNo">
-                    <v class="cdm">
+                <view bind:tap="ac4" class="abe" data-activity-no="{{item.activityNo}}" wx:for="{{activityList}}" wx:key="activityNo">
+                    <view class="cdm">
                         <g externalClass="fj" src="{{item.ActivityCover}}"></g>
-                        <v class="by3" wx:if="{{index<3}}">易出单</v>
-                    </v>
-                    <v class="z_">
-                        <v class="_a">{{item.activityTitle}}</v>
-                        <v class="g9f">
-                            <v class="ep">
+                        <view class="by3" wx:if="{{index<3}}">易出单</view>
+                    </view>
+                    <view class="z_">
+                        <view class="_a">{{item.activityTitle}}</view>
+                        <view class="g9f">
+                            <view class="ep">
                                 <text>¥</text>{{item.fmtMinPrice}}<block wx:if="{{item.fmtMaxPrice}}">-<text>¥</text>{{item.fmtMaxPrice}}</block>
-                            </v>
-                            <v class="a4e">佣金¥{{item.goodsCommissionPrice}}</v>
-                        </v>
-                        <v class="g9g">
-                            <v class="g9h">
-                                <v class="g9i">
+                            </view>
+                            <view class="a4e">佣金¥{{item.goodsCommissionPrice}}</view>
+                        </view>
+                        <view class="g9g">
+                            <view class="g9h">
+                                <view class="g9i">
                                     <g externalClass="g9j" src="{{item}}" wx:for="{{item.defaultParticipateAvatarList}}"></g>
                                     <g externalClass="g9j" src="{{imgUtil.getCDNImgURL('wx/c6d9')}}"></g>
-                                </v>
-                                <v class="g9k" wx:if="{{item.participateCount}}">
-                                    <text>{{item.participateCount}}</text>人已跟团</v>
-                            </v>
-                            <v catch:tap="ac7" class="g9l" data-activity-no="{{item.activityNo}}" wx:if="{{item.canOneCreateHelpSell}}">一键帮卖</v>
-                        </v>
-                    </v>
-                </v>
+                                </view>
+                                <view class="g9k" wx:if="{{item.participateCount}}">
+                                    <text>{{item.participateCount}}</text>人已跟团</view>
+                            </view>
+                            <view catch:tap="ac7" class="g9l" data-activity-no="{{item.activityNo}}" wx:if="{{item.canOneCreateHelpSell}}">一键帮卖</view>
+                        </view>
+                    </view>
+                </view>
             </s>
         </scroll-view>
-        <v class="ha">
-            <v bind:tap="ac5" class="g9m">
+        <view class="ha">
+            <view bind:tap="ac5" class="g9m">
                 <m select="{{select}}"></m>
                 <text>7天内不再提示</text>
-            </v>
-            <v bind:tap="sN" class="btn">查看团长首页</v>
-        </v>
+            </view>
+            <view bind:tap="sN" class="btn">查看团长首页</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>
 <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>

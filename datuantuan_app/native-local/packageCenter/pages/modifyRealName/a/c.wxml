@@ -1,111 +1,111 @@
-<v class="crw">
-    <v class="cry">主体类型 <v bindtap="handleIntrType" class="b0w"></v>
-    </v>
-    <v class="cr1">
-        <v data-value bindtap="changeValue" class="cr2" data-type="integrate">
+<view class="crw">
+    <view class="cry">主体类型 <view bindtap="handleIntrType" class="b0w"></view>
+    </view>
+    <view class="cr1">
+        <view data-value bindtap="changeValue" class="cr2" data-type="integrate">
             <m select="{{integrate}}"></m>
-            <v class="cr3">工商企业</v>
-        </v>
-        <v bindtap="changeValue" class="cr2" data-type="integrate" data-value="{{false}}">
+            <view class="cr3">工商企业</view>
+        </view>
+        <view bindtap="changeValue" class="cr2" data-type="integrate" data-value="{{false}}">
             <m select="{{!integrate}}"></m>
-            <v class="cr3">其他组织</v>
-        </v>
-    </v>
-</v>
-<v class="crw">
-    <v class="cry">{{integrate?'公司名称':'组织名称'}}</v>
+            <view class="cr3">其他组织</view>
+        </view>
+    </view>
+</view>
+<view class="crw">
+    <view class="cry">{{integrate?'公司名称':'组织名称'}}</view>
     <f3 focus bindblur="changeValue" bindinput="changeValue" data-type="companyName" initValue="{{companyName}}" inputType="input" inputareaClass="ash" placeholder="{{integrate?'请输入公司名称':'请输入组织名称'}}" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-</v>
-<v class="crw">
-    <v class="cry">{{integrate?'公司':'组织'}}经营地址</v>
+</view>
+<view class="crw">
+    <view class="cry">{{integrate?'公司':'组织'}}经营地址</view>
     <f3 focus bindblur="changeValue" bindinput="changeValue" data-type="companyAddress" initValue="{{companyAddress}}" inputType="input" inputareaClass="ash" placeholder="请输入精确到门牌号的详细地址" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-</v>
-<v class="crw">
-    <v class="cry">{{integrate?'公司':'组织'}}注册地址</v>
+</view>
+<view class="crw">
+    <view class="cry">{{integrate?'公司':'组织'}}注册地址</view>
     <f3 focus bindblur="changeValue" bindinput="changeValue" data-type="companyRegisterAddress" initValue="{{companyRegisterAddress}}" inputType="input" inputareaClass="ash" placeholder="请输入公司注册地址" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-</v>
-<v class="crw">
-    <v class="cry">{{integrate||isNewAuth?'社会统一信用代码':'营业执照注册号'}}</v>
+</view>
+<view class="crw">
+    <view class="cry">{{integrate||isNewAuth?'社会统一信用代码':'营业执照注册号'}}</view>
     <f3 focus bindblur="changeValue" bindinput="changeValue" data-type="socialCreditUnicode" initValue="{{socialCreditUnicode}}" inputType="input" inputareaClass="ash" placeholder="请输入{{integrate||isNewAuth?'社会统一信用代码':'营业执照注册号'}}" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-</v>
-<v class="crw" wx:if="{{isNewAuth}}">
-    <v class="cry">营业执照注册号</v>
+</view>
+<view class="crw" wx:if="{{isNewAuth}}">
+    <view class="cry">营业执照注册号</view>
     <f3 focus bindblur="changeValue" bindinput="changeValue" data-type="businessLicenceRegisterNumber" initValue="{{businessLicenceRegisterNumber}}" inputType="input" inputareaClass="ash" placeholder="请输入营业执照注册号" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-</v>
-<v class="dp">
-    <v class="crw">
-        <v class="cry">营业执照有效期至</v>
-        <v class="cr1">
-            <v data-value bindtap="changeValue" class="cr2" data-type="businessLicenceIsLong">
+</view>
+<view class="dp">
+    <view class="crw">
+        <view class="cry">营业执照有效期至</view>
+        <view class="cr1">
+            <view data-value bindtap="changeValue" class="cr2" data-type="businessLicenceIsLong">
                 <m select="{{businessLicenceIsLong}}"></m>
-                <v class="cr3">长期</v>
-            </v>
-            <v bindtap="changeValue" class="cr2" data-type="businessLicenceIsLong" data-value="{{false}}">
+                <view class="cr3">长期</view>
+            </view>
+            <view bindtap="changeValue" class="cr2" data-type="businessLicenceIsLong" data-value="{{false}}">
                 <m select="{{!businessLicenceIsLong}}"></m>
-                <v class="cr3">非长期</v>
-            </v>
-        </v>
-    </v>
-    <v class="crw b5g" wx:if="{{!businessLicenceIsLong}}">
-        <v class="crj">
+                <view class="cr3">非长期</view>
+            </view>
+        </view>
+    </view>
+    <view class="crw b5g" wx:if="{{!businessLicenceIsLong}}">
+        <view class="crj">
             <cb bind:change="handleExpiredTime" data-type="businessLicenceEndTime" value="{{businessLicenceEndTime}}">
-                <v class="cus" style="color: {{businessLicenceEndTime?'#58595B':'#9c9c9c'}}">
+                <view class="cus" style="color: {{businessLicenceEndTime?'#58595B':'#9c9c9c'}}">
                     <text wx:if="{{businessLicenceEndTime}}">{{businessLicenceEndTime}}</text>
                     <text wx:else>请选择营业执照有效期</text>
-                </v>
+                </view>
             </cb>
-        </v>
-        <v class="d"></v>
-    </v>
-</v>
-<v class="azh">
-    <v class="cr4">营业执照照片</v>
-    <v class="e9">
+        </view>
+        <view class="d"></view>
+    </view>
+</view>
+<view class="azh">
+    <view class="cr4">营业执照照片</view>
+    <view class="e9">
         <cr noProcessUrl addTitle="营业执照照片" bind:onImgChange="handleImgChange" bucketTag="{{bucketTag}}" data="{{businessLicenceImgUrl}}" data-type="businessLicenceImgUrl" itemHeight="{{200}}" itemWidth="{{330}}"></cr>
-    </v>
-</v>
+    </view>
+</view>
 <block wx:if="{{!integrate&&isNewAuth}}">
-    <v class="crw">
-        <v class="cry">组织机构代码</v>
+    <view class="crw">
+        <view class="cry">组织机构代码</view>
         <f3 focus bindblur="changeValue" bindinput="changeValue" data-type="organisationCode" initValue="{{organisationCode}}" inputType="input" inputareaClass="ash" placeholder="请输入组织机构代码" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-    </v>
-    <v class="dp">
-        <v class="crw">
-            <v class="cry">组织机构有效期至</v>
-            <v class="cr1">
-                <v data-value bindtap="changeValue" class="cr2" data-type="organisationIsLong">
+    </view>
+    <view class="dp">
+        <view class="crw">
+            <view class="cry">组织机构有效期至</view>
+            <view class="cr1">
+                <view data-value bindtap="changeValue" class="cr2" data-type="organisationIsLong">
                     <m select="{{organisationIsLong}}"></m>
-                    <v class="cr3">长期</v>
-                </v>
-                <v bindtap="changeValue" class="cr2" data-type="organisationIsLong" data-value="{{false}}">
+                    <view class="cr3">长期</view>
+                </view>
+                <view bindtap="changeValue" class="cr2" data-type="organisationIsLong" data-value="{{false}}">
                     <m select="{{!organisationIsLong}}"></m>
-                    <v class="cr3">非长期</v>
-                </v>
-            </v>
-        </v>
-        <v class="crw b5g" wx:if="{{!organisationIsLong}}">
-            <v class="crj">
+                    <view class="cr3">非长期</view>
+                </view>
+            </view>
+        </view>
+        <view class="crw b5g" wx:if="{{!organisationIsLong}}">
+            <view class="crj">
                 <cb bind:change="handleExpiredTime" data-type="organisationEndTime" value="{{organisationEndTime}}">
-                    <v class="cus" style="color: {{organisationEndTime?'#58595B':'#9c9c9c'}}"> {{organisationEndTime?organisationEndTime:'请选择组织机构有效期'}} </v>
+                    <view class="cus" style="color: {{organisationEndTime?'#58595B':'#9c9c9c'}}"> {{organisationEndTime?organisationEndTime:'请选择组织机构有效期'}} </view>
                 </cb>
-            </v>
-            <v class="d"></v>
-        </v>
-    </v>
-    <v class="azh">
-        <v class="cr4">组织机构代码证</v>
-        <v class="e9">
+            </view>
+            <view class="d"></view>
+        </view>
+    </view>
+    <view class="azh">
+        <view class="cr4">组织机构代码证</view>
+        <view class="e9">
             <cr noProcessUrl addTitle="组织机构代码证照片" bind:onImgChange="handleImgChange" bucketTag="{{bucketTag}}" data="{{organisationQualificationImgUrl}}" data-type="organisationQualificationImgUrl" itemHeight="{{200}}" itemWidth="{{330}}"></cr>
-        </v>
-    </v>
-    <v class="crw">
-        <v class="cry">纳税人识别码</v>
+        </view>
+    </view>
+    <view class="crw">
+        <view class="cry">纳税人识别码</view>
         <f3 focus bindblur="changeValue" bindinput="changeValue" data-type="taxpayerIdentityNumber" initValue="{{taxpayerIdentityNumber}}" inputType="input" inputareaClass="ash" placeholder="请输入纳税人识别码" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-    </v>
-    <v class="azh">
-        <v class="cr4">税务登记证照片</v>
-        <v class="e9">
+    </view>
+    <view class="azh">
+        <view class="cr4">税务登记证照片</view>
+        <view class="e9">
             <cr noProcessUrl addTitle="税务登记证照片" bind:onImgChange="handleImgChange" bucketTag="{{bucketTag}}" data="{{taxRegisterQualificationImgUrl}}" data-type="taxRegisterQualificationImgUrl" itemHeight="{{200}}" itemWidth="{{330}}"></cr>
-        </v>
-    </v>
+        </view>
+    </view>
 </block>

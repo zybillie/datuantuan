@@ -1,44 +1,44 @@
 <template name="mark-selector-group">
-    <v class="d8w {{hasBottomLine?'d8x':''}}">
-        <v class="d8y"> {{title}} <v bindtap="handleEditBtnClick" class="rl" wx:if="{{markType===MARK_TYPE.CUSTOM&&selectedMarkInfo.markId&&selectedMarkInfo.markType===MARK_TYPE.CUSTOM}}">修改</v>
-        </v>
-        <v class="d8z">
-            <v bindtap="handleMarkSelectorChange" class="d80 {{item===selectedMarkInfo.markId?'h7':''}}" data-mark-info="{{markMap[item]}}" wx:for="{{markIds}}" wx:key="index">
-                <v class="d81">
+    <view class="d8w {{hasBottomLine?'d8x':''}}">
+        <view class="d8y"> {{title}} <view bindtap="handleEditBtnClick" class="rl" wx:if="{{markType===MARK_TYPE.CUSTOM&&selectedMarkInfo.markId&&selectedMarkInfo.markType===MARK_TYPE.CUSTOM}}">修改</view>
+        </view>
+        <view class="d8z">
+            <view bindtap="handleMarkSelectorChange" class="d80 {{item===selectedMarkInfo.markId?'h7':''}}" data-mark-info="{{markMap[item]}}" wx:for="{{markIds}}" wx:key="index">
+                <view class="d81">
                     <ch defaultThemeInfo="{{themeMap[markMap[item].defaultThemeId]}}" imgWidthRpx="{{160}}" markInfo="{{markMap[item]}}"></ch>
-                    <v class="ld"></v>
-                </v>
-                <v class="d82">{{markMap[item].desc}}</v>
-            </v>
-        </v>
-    </v>
+                    <view class="ld"></view>
+                </view>
+                <view class="d82">{{markMap[item].desc}}</view>
+            </view>
+        </view>
+    </view>
 </template>
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="handleBack" title="图片装饰"></el>
-    <v class="sticky-area" style="top: {{navBarHeight}}px">
-        <v class="d8u">
-            <v class="d8v">
+    <view class="sticky-area" style="top: {{navBarHeight}}px">
+        <view class="d8u">
+            <view class="d8v">
                 <j>
                     <a mode="aspectFill" src="{{goodsImg}}" vClass="fj" wx:if="{{goodsImg}}"></a>
                 </j>
                 <ch defaultMarkInfo="{{markMap[selectedMarkInfo.markId]}}" defaultThemeInfo="{{themeMap[selectedMarkInfo.themeId]}}" imgWidthRpx="{{184}}" markInfo="{{selectedMarkInfo}}" wx:if="{{selectedMarkInfo.markId}}"></ch>
-            </v>
-            <v class="arg">{{inited?'真实效果':''}}</v>
-        </v>
-    </v>
+            </view>
+            <view class="arg">{{inited?'真实效果':''}}</view>
+        </view>
+    </view>
     <block wx:if="{{officialMarkIds.length||customMarkIds.length}}">
         <template is="mark-selector-group" data="{{selectedMarkInfo:selectedMarkInfo,markMap:markMap,markIds:officialMarkIds,markType:MARK_TYPE.OFFICIAL,title:'官方推荐',MARK_TYPE:MARK_TYPE,themeMap:themeMap,hasBottomLine:customMarkIds.length}}" wx:if="{{officialMarkIds.length}}"></template>
         <template is="mark-selector-group" data="{{selectedMarkInfo:selectedMarkInfo,markMap:markMap,markIds:customMarkIds,markType:MARK_TYPE.CUSTOM,title:'自定义',MARK_TYPE:MARK_TYPE,themeMap:themeMap}}" wx:if="{{customMarkIds.length}}"></template>
-        <v class="d83"></v>
+        <view class="d83"></view>
         <t default="{{0}}"></t>
     </block>
-    <v class="tt" wx:elif="{{inited}}">
+    <view class="tt" wx:elif="{{inited}}">
         <bw hintText="暂无数据" type="default"></bw>
-    </v>
-    <v class="ha">
-        <v bindtap="handleSave" class="x4">保存</v>
+    </view>
+    <view class="ha">
+        <view bindtap="handleSave" class="x4">保存</view>
         <t default="{{0}}"></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
     <ml bindclose="closeCustomDialog" bindconfirm="handleCustomConfirm" goodsImg="{{goodsImg}}" markMap="{{markMap}}" selectedMarkInfo="{{customDialog.markInfo}}" themeIds="{{themeIds}}" themeMap="{{themeMap}}" wx:if="{{customDialog.visible}}"></ml>
 </r>

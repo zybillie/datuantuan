@@ -1,10 +1,10 @@
-<v class="ieo">
+<view class="ieo">
     <image bindtouchstart="onCollect" catchtap="handleSelect" class="__select-img" id="selectId" src="{{selectImgUrl}}"></image>
-    <v catch:tap="onRefresh" class="gp et7"></v>
-    <v class="d4">
+    <view catch:tap="onRefresh" class="gp et7"></view>
+    <view class="d4">
         <text class="gr" wx:if="{{prefix}}">{{prefix}}</text>
         <text class="iep" style="color: {{color}}" wx:if="{{char}}">{{char}}</text>
         <text class="gr" wx:if="{{suffix}}">{{suffix}}</text>
-    </v>
-    <v class="nl" style="left: {{item.x}}rpx; top: {{item.y}}rpx" wx:for="{{selectXY}}" wx:key="index">{{index+1}}</v>
-</v>
+    </view>
+    <view class="nl" style="left: {{item.x}}rpx; top: {{item.y}}rpx" wx:for="{{selectXY}}" wx:key="index">{{index+1}}</view>
+</view>

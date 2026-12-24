@@ -1,6 +1,6 @@
-<v class="fhw {{functionList.length===2?'fhx':'dcw'}}" wx:if="{{show&&functionList.length>0}}">
-    <v catch:tap="Pv" class="item" data-id="{{item.id}}" wx:for="{{functionList}}">
+<view class="fhw {{functionList.length===2?'fhx':'dcw'}}" wx:if="{{show&&functionList.length>0}}">
+    <view catch:tap="Pv" class="item" data-id="{{item.id}}" wx:for="{{functionList}}">
         <a src="{{item.icon}}" vClass="e_"></a>
-        <v class="j2">{{item.name}}</v>
-    </v>
-</v>
+        <view class="j2">{{item.name}}</view>
+    </view>
+</view>

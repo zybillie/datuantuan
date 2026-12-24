@@ -1,75 +1,75 @@
-<v class="adc {{hasCouponDiscount?'a4t':''}}">
-    <v class="fo" wx:if="{{hasCouponDiscount}}">
+<view class="adc {{hasCouponDiscount?'a4t':''}}">
+    <view class="fo" wx:if="{{hasCouponDiscount}}">
         <a mode="heightFix" src="wx/4a31" vClass="fn3"></a>
         <text wx:if="{{participateCount>0}}">{{participateCount}}人已经跟团，快来抢购吧</text>
         <text wx:elif="{{pageViewCount>0}}">{{pageViewCount}}人查看，快来跟团吧</text>
-    </v>
-    <v class="r5">
-        <v bindtap="handlePreviewSkuImage" class="ax6">
+    </view>
+    <view class="r5">
+        <view bindtap="handlePreviewSkuImage" class="ax6">
             <j>
                 <a mode="aspectFill" resizeWidth="276" src="{{goodsInfo.skuMap[selectedSkuId].thumbnailUrl||goodsImgUrl}}" vClass="hdp"></a>
             </j>
-        </v>
-        <v class="awm">
-            <v class="hdq" wx:if="{{isShare}}">
+        </view>
+        <view class="awm">
+            <view class="hdq" wx:if="{{isShare}}">
                 <a bindtap="mC" src="wx/c947" vClass="ayh"></a>
-            </v>
-            <v class="bpo">
-                <v class="hdr">
-                    <v class="c-b" wx:if="{{selectedSkuId&&afterDiscountPriceYuan&&afterDiscountPriceYuan!=='0'&&afterDiscountPriceYuan!==orderPriceYuan}}">
-                        <v class="fb5">券后<text class="ay4">¥</text>
+            </view>
+            <view class="bpo">
+                <view class="hdr">
+                    <view class="c-b" wx:if="{{selectedSkuId&&afterDiscountPriceYuan&&afterDiscountPriceYuan!=='0'&&afterDiscountPriceYuan!==orderPriceYuan}}">
+                        <view class="fb5">券后<text class="ay4">¥</text>
                             <text class="cme">{{afterDiscountPriceYuan}}</text>
-                        </v>
+                        </view>
                         <text class="hdo">券前¥{{orderPriceYuan}}</text>
-                    </v>
+                    </view>
                     <block wx:else>
-                        <v class="bll" wx:if="{{giveawayEditable&&giveawayEditable.quantity>0}}">
-                            <a src="wx/114e" vClass="el4"></a>送赠品 </v>
-                        <v class="bll" wx:elif="{{goodsStepPrice}}">
-                            <a src="wx/e749" vClass="el4"></a>阶梯价 </v>
-                        <v class="bll" wx:elif="{{goodsShowLabelForOrder.length}}">
-                            <a src="{{goodsShowLabelForOrder[0].iconUrl}}" vClass="el4"></a>{{goodsShowLabelForOrder[0].text}} </v>
-                        <v class="hds" wx:if="{{selectedSkuId}}">
+                        <view class="bll" wx:if="{{giveawayEditable&&giveawayEditable.quantity>0}}">
+                            <a src="wx/114e" vClass="el4"></a>送赠品 </view>
+                        <view class="bll" wx:elif="{{goodsStepPrice}}">
+                            <a src="wx/e749" vClass="el4"></a>阶梯价 </view>
+                        <view class="bll" wx:elif="{{goodsShowLabelForOrder.length}}">
+                            <a src="{{goodsShowLabelForOrder[0].iconUrl}}" vClass="el4"></a>{{goodsShowLabelForOrder[0].text}} </view>
+                        <view class="hds" wx:if="{{selectedSkuId}}">
                             <block wx:if="{{afterDiscountPriceYuan&&afterDiscountPriceYuan!=='0'}}">
                                 <text>¥</text>{{afterDiscountPriceYuan}}</block>
                             <block wx:else>
                                 <text>¥</text>{{skuTotalPriceYuan}}</block>
-                        </v>
-                        <v class="hds" wx:else>
-                            <text>¥</text>{{fmtPrice}} </v>
-                        <v class="hdt" wx:if="{{marketPrice}}">¥{{fmtMarketPrice}}</v>
+                        </view>
+                        <view class="hds" wx:else>
+                            <text>¥</text>{{fmtPrice}} </view>
+                        <view class="hdt" wx:if="{{marketPrice}}">¥{{fmtMarketPrice}}</view>
                     </block>
-                </v>
-                <v class="hdu" wx:if="{{ignoreDiscountText||limitBuyText}}">
-                    <v class="goods-limit" wx:if="{{limitBuyText}}">{{limitBuyText}}</v>
-                    <v class="hdv" wx:if="{{limitBuyText&&ignoreDiscountText}}"></v>
-                    <v class="goods-limit" wx:if="{{ignoreDiscountText}}">{{ignoreDiscountText}}</v>
-                </v>
-                <v class="ayp">{{selectedSkusText}}</v>
-            </v>
-            <v class="l-">
+                </view>
+                <view class="hdu" wx:if="{{ignoreDiscountText||limitBuyText}}">
+                    <view class="goods-limit" wx:if="{{limitBuyText}}">{{limitBuyText}}</view>
+                    <view class="hdv" wx:if="{{limitBuyText&&ignoreDiscountText}}"></view>
+                    <view class="goods-limit" wx:if="{{ignoreDiscountText}}">{{ignoreDiscountText}}</view>
+                </view>
+                <view class="ayp">{{selectedSkusText}}</view>
+            </view>
+            <view class="l-">
                 <e useNew bindtap="mJ" log="8259539" observerClass="hdx">
-                    <v bindtap="decreaseCount" class="gp {{tools.decreaseDisable(selectedSkuId,selectedGoodsNum,goodsInfo.startBuy)?'bns':'aan'}}"></v>
+                    <view bindtap="decreaseCount" class="gp {{tools.decreaseDisable(selectedSkuId,selectedGoodsNum,goodsInfo.startBuy)?'bns':'aan'}}"></view>
                     <f3 customInput focus bind:onTap="mJ" bindblur="handleCountChange" cursorSpacing="{{50}}" disabled="{{!selectedSkuId}}" inputValue="{{selectedGoodsNum}}" inputareaClass="y5" maxlength="{{5}}" type="number"></f3>
-                    <v bindtap="increaseCount" class="gp {{tools.increaseDisable(selectedSkuId,skuMap[selectedSkuId].desensitizedQuantity,$gray.quantityThreshold,selectedGoodsNum)?'bnr':'aar'}}"></v>
+                    <view bindtap="increaseCount" class="gp {{tools.increaseDisable(selectedSkuId,skuMap[selectedSkuId].desensitizedQuantity,$gray.quantityThreshold,selectedGoodsNum)?'bnr':'aar'}}"></view>
                 </e>
-                <v class="ag9" wx:if="{{soldQuantityTip}}">
-                    <v class="hdw"></v>已团{{soldQuantityTip}}件 </v>
-            </v>
-        </v>
-    </v>
-</v>
-<v class="bn1" wx:if="{{giveawayEditable.goodsName}}">
+                <view class="ag9" wx:if="{{soldQuantityTip}}">
+                    <view class="hdw"></view>已团{{soldQuantityTip}}件 </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="bn1" wx:if="{{giveawayEditable.goodsName}}">
     <a src="{{giveawayEditable.goodsCover}}" vClass="hdy" wx:if="{{giveawayEditable.goodsCover}}"></a>
-    <v class="hdz">
-        <v class="hd0">
-            <v class="hd1">赠品</v>
-            <v class="hd2">{{giveawayEditable.goodsName}}</v>
-        </v>
-        <v class="hd3">
-            <v class="hd4"> ¥0 <v class="hd5" wx:if="{{giveawayEditable.marketPrice}}">¥{{giveawayEditable.fmtMarketPrice}}</v>
-            </v>
-            <v class="hd6">×{{giveawayEditable.giveNum}}</v>
-        </v>
-    </v>
-</v>
+    <view class="hdz">
+        <view class="hd0">
+            <view class="hd1">赠品</view>
+            <view class="hd2">{{giveawayEditable.goodsName}}</view>
+        </view>
+        <view class="hd3">
+            <view class="hd4"> ¥0 <view class="hd5" wx:if="{{giveawayEditable.marketPrice}}">¥{{giveawayEditable.fmtMarketPrice}}</view>
+            </view>
+            <view class="hd6">×{{giveawayEditable.giveNum}}</view>
+        </view>
+    </view>
+</view>

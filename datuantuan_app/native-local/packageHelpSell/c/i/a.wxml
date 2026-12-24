@@ -1,82 +1,82 @@
-<v bindtap="DF" class="el9" wx:if="{{isGroupLhb}}">
-    <v class="el_">
-        <v class="el-">{{item.activityTitle}}</v>
-        <v class="elp" wx:if="{{item.hasReward}}">已上榜</v>
-        <v class="elp ema" wx:elif="{{item.starting}}">进行中</v>
-        <v class="lhb-statu emb" wx:elif="{{item.unStart}}">待开始</v>
-        <v class="elp ahb" wx:elif="{{item.cancel}}">已取消</v>
-        <v class="elp ahb" wx:else>已结束</v>
-    </v>
-    <v class="emc">
-        <v class="dd">帮卖金额：{{item.curHelpSellGmvYuan}}元</v>
-        <v class="dd" wx:if="{{item.curRewardDesc}}">{{item.hasReward?'获得':'当前可获'}}奖励：{{item.curRewardDesc}}</v>
-        <v class="dd emd" wx:if="{{item.ownerWxAccount}}">领奖微信：{{item.ownerWxAccount}}<text catchtap="handleCopy" class="c-0" data-wechat="{{item.ownerWxAccount}}">复制</text>
-        </v>
-        <v class="dd eme" wx:if="{{item.waitPay}}">发奖状态：待供货团长发奖</v>
-    </v>
-    <v class="emf" wx:if="{{item.starting||item.unStart}}">
-        <v catchtap="handleToHelpSell" class="emg">去帮卖</v>
-    </v>
-</v>
-<v bindtap="DF" class="ell {{item.isEndStatus?'elm':''}}" wx:else>
-    <v class="elo">
+<view bindtap="DF" class="el9" wx:if="{{isGroupLhb}}">
+    <view class="el_">
+        <view class="el-">{{item.activityTitle}}</view>
+        <view class="elp" wx:if="{{item.hasReward}}">已上榜</view>
+        <view class="elp ema" wx:elif="{{item.starting}}">进行中</view>
+        <view class="lhb-statu emb" wx:elif="{{item.unStart}}">待开始</view>
+        <view class="elp ahb" wx:elif="{{item.cancel}}">已取消</view>
+        <view class="elp ahb" wx:else>已结束</view>
+    </view>
+    <view class="emc">
+        <view class="dd">帮卖金额：{{item.curHelpSellGmvYuan}}元</view>
+        <view class="dd" wx:if="{{item.curRewardDesc}}">{{item.hasReward?'获得':'当前可获'}}奖励：{{item.curRewardDesc}}</view>
+        <view class="dd emd" wx:if="{{item.ownerWxAccount}}">领奖微信：{{item.ownerWxAccount}}<text catchtap="handleCopy" class="c-0" data-wechat="{{item.ownerWxAccount}}">复制</text>
+        </view>
+        <view class="dd eme" wx:if="{{item.waitPay}}">发奖状态：待供货团长发奖</view>
+    </view>
+    <view class="emf" wx:if="{{item.starting||item.unStart}}">
+        <view catchtap="handleToHelpSell" class="emg">去帮卖</view>
+    </view>
+</view>
+<view bindtap="DF" class="ell {{item.isEndStatus?'elm':''}}" wx:else>
+    <view class="elo">
         <j externalClass="h" src="{{item.ownerAvatar}}"></j>
-        <v class="j2">【{{item.term}}期】{{item.ownerNickname}}</v>
-        <v class="elp" wx:if="{{item.hasReward}}">已上榜</v>
-        <v class="elp elq" wx:elif="{{item.status===REWARD_STATUS.start}}">进行中</v>
-        <v class="elp" wx:elif="{{item.status===REWARD_STATUS.unStart}}">待开始</v>
-        <v class="elp elr" wx:elif="{{item.status===REWARD_STATUS.cacnel}}">已取消</v>
-        <v class="elp elr" wx:else>已结束</v>
-    </v>
-    <v class="bg4">
-        <v class="els">
-            <v class="elt elu">已帮卖{{item.helpSellAmountYuan}}元</v>
-            <v class="elw" wx:if="{{item.hasReward}}">
-                <v class="elt">{{item.currentAwardName}}</v>
-                <v class="elx ely"></v>
-            </v>
+        <view class="j2">【{{item.term}}期】{{item.ownerNickname}}</view>
+        <view class="elp" wx:if="{{item.hasReward}}">已上榜</view>
+        <view class="elp elq" wx:elif="{{item.status===REWARD_STATUS.start}}">进行中</view>
+        <view class="elp" wx:elif="{{item.status===REWARD_STATUS.unStart}}">待开始</view>
+        <view class="elp elr" wx:elif="{{item.status===REWARD_STATUS.cacnel}}">已取消</view>
+        <view class="elp elr" wx:else>已结束</view>
+    </view>
+    <view class="bg4">
+        <view class="els">
+            <view class="elt elu">已帮卖{{item.helpSellAmountYuan}}元</view>
+            <view class="elw" wx:if="{{item.hasReward}}">
+                <view class="elt">{{item.currentAwardName}}</view>
+                <view class="elx ely"></view>
+            </view>
             <block wx:elif="{{item.nextAwardName&&item.nextAwardName!=='0元'}}">
-                <v class="elv" wx:if="{{item.currentAwardName}}">
-                    <v class="elt">{{item.currentAwardName}}</v>
-                    <v class="ax9"></v>
-                </v>
-                <v class="elw">
-                    <v class="elt">{{item.nextAwardName}}</v>
-                    <v class="elx"></v>
-                </v>
+                <view class="elv" wx:if="{{item.currentAwardName}}">
+                    <view class="elt">{{item.currentAwardName}}</view>
+                    <view class="ax9"></view>
+                </view>
+                <view class="elw">
+                    <view class="elt">{{item.nextAwardName}}</view>
+                    <view class="elx"></view>
+                </view>
             </block>
-            <v class="elw" wx:else>
-                <v class="elt">{{item.currentAwardName}}</v>
-                <v class="elx ely"></v>
-            </v>
-            <v class="elz">
-                <v class="fq" style="width: {{item.progressWidthPercent}}%;"></v>
-            </v>
-        </v>
-        <v class="el0" wx:if="{{item.status===REWARD_STATUS.start}}">
-            <v class="el1">
+            <view class="elw" wx:else>
+                <view class="elt">{{item.currentAwardName}}</view>
+                <view class="elx ely"></view>
+            </view>
+            <view class="elz">
+                <view class="fq" style="width: {{item.progressWidthPercent}}%;"></view>
+            </view>
+        </view>
+        <view class="el0" wx:if="{{item.status===REWARD_STATUS.start}}">
+            <view class="el1">
                 <block wx:if="{{item.nextDiffDmv}}">
                     <text class="el2">再卖{{item.nextDiffDmvYuan}}元</text>，即可升级为{{item.nextAwardName}}</block>
                 <block wx:else>恭喜，你已获得终极大礼{{item.currentAwardName}}</block>
-            </v>
-        </v>
+            </view>
+        </view>
         <block wx:elif="{{(item.status===REWARD_STATUS.end||item.status===REWARD_STATUS.close)&&item.awardIndex!==0}}">
-            <v class="el3">
-                <v class="bg6">恭喜获得{{item.currentAwardName}}</v>
-                <v class="el4"></v>
-                <v class="el5"></v>
-                <v class="acv"></v>
-            </v>
-            <v class="el6" wx:if="{{item.ownerWxAccount}}">
-                <v class="el7">领奖微信：{{item.ownerWxAccount}}</v>
-                <v catchtap="handleCopy" class="c-0" data-wechat="{{item.ownerWxAccount}}">复制</v>
-            </v>
+            <view class="el3">
+                <view class="bg6">恭喜获得{{item.currentAwardName}}</view>
+                <view class="el4"></view>
+                <view class="el5"></view>
+                <view class="acv"></view>
+            </view>
+            <view class="el6" wx:if="{{item.ownerWxAccount}}">
+                <view class="el7">领奖微信：{{item.ownerWxAccount}}</view>
+                <view catchtap="handleCopy" class="c-0" data-wechat="{{item.ownerWxAccount}}">复制</view>
+            </view>
         </block>
-        <v class="jw" wx:elif="{{item.status!==REWARD_STATUS.unStart}}">与大奖擦肩而过</v>
-    </v>
-    <v class="avk">
-        <v class="d1">活动时间：{{item.startTime}}-{{item.endTime}}</v>
-        <v class="ah-">查看明细</v>
-        <v class="el8"></v>
-    </v>
-</v>
+        <view class="jw" wx:elif="{{item.status!==REWARD_STATUS.unStart}}">与大奖擦肩而过</view>
+    </view>
+    <view class="avk">
+        <view class="d1">活动时间：{{item.startTime}}-{{item.endTime}}</view>
+        <view class="ah-">查看明细</view>
+        <view class="el8"></view>
+    </view>
+</view>

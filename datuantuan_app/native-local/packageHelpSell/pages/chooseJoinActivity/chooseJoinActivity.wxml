@@ -1,71 +1,71 @@
 <r style="display: contents">
     <el usePlace title="不参与龙虎榜的团"></el>
-    <v class="byr">
+    <view class="byr">
         <eg bind:onSearch="handleSearch" exClsSearchClass="aea" placeholder="搜索团名称" placeholderStyle="color: #9C9C9C"></eg>
-    </v>
-    <v class="em8">
+    </view>
+    <view class="em8">
         <s bind:loadMore="HK" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{listData.length}}">
-            <v catchtap="HL" class="mw" data-activity-no="{{item.activityNo}}" wx:for="{{listData}}" wx:key="index">
-                <v class="em9">
+            <view catchtap="HL" class="mw" data-activity-no="{{item.activityNo}}" wx:for="{{listData}}" wx:key="index">
+                <view class="em9">
                     <m select="{{selectActMap[item.activityNo]}}"></m>
-                    <v class="t">{{item.activityTitle}}</v>
-                    <v class="d1">{{item.timeSpan}}</v>
-                </v>
-                <v class="r-">
-                    <text>¥</text>{{item.fmtPrice}} </v>
-                <v class="si" wx:if="{{item.goodsPicList&&item.goodsPicList.length>0}}">
-                    <v class="e9" wx:for="{{item.goodsPicList}}" wx:for-item="goodsImg" wx:key="*this">
+                    <view class="t">{{item.activityTitle}}</view>
+                    <view class="d1">{{item.timeSpan}}</view>
+                </view>
+                <view class="r-">
+                    <text>¥</text>{{item.fmtPrice}} </view>
+                <view class="si" wx:if="{{item.goodsPicList&&item.goodsPicList.length>0}}">
+                    <view class="e9" wx:for="{{item.goodsPicList}}" wx:for-item="goodsImg" wx:key="*this">
                         <j>
                             <a lazyLoad mode="aspectFill" resizeWidth="424" src="{{goodsImg.picUrl}}" vClass="sk"></a>
                         </j>
                         <a src="wx/2845.png" vClass="ea" webp="{{false}}" wx:if="{{goodsImg.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&goodsImg.picUrl}}"></a>
-                    </v>
-                </v>
-                <v class="am6" wx:if="{{item.activityStatus}}">
+                    </view>
+                </view>
+                <view class="am6" wx:if="{{item.activityStatus}}">
                     <text class="e2" wx:if="{{item.activityStatus===ActivityStatus.PREVIEW}}">未发布</text>
                     <text class="e3" wx:elif="{{item.activityStatus===ActivityStatus.STOPPED}}">已结束</text>
                     <text class="e3" wx:elif="{{item.activityStatus===ActivityStatus.DELETE}}">已删除</text>
                     <text class="e2" wx:elif="{{item.activityStatus===ActivityStatus.NOT_STARTED}}">未开始</text>
                     <text wx:else>正在跟团中</text>
-                </v>
-            </v>
+                </view>
+            </view>
         </s>
         <t></t>
-        <v class="s-" wx:if="{{listData.length}}">
-            <v class="jr">
-                <v bind:tap="HN" class="em_ {{selectSize?'':'b'}}"> 不参与的团({{selectSize}}) <v class="asx {{showSelectedPanel?'em-':''}}" wx:if="{{selectSize}}"></v>
-                </v>
-                <v bindtap="handleSubmit" class="btn ax2">确定</v>
-            </v>
+        <view class="s-" wx:if="{{listData.length}}">
+            <view class="jr">
+                <view bind:tap="HN" class="em_ {{selectSize?'':'b'}}"> 不参与的团({{selectSize}}) <view class="asx {{showSelectedPanel?'em-':''}}" wx:if="{{selectSize}}"></view>
+                </view>
+                <view bindtap="handleSubmit" class="btn ax2">确定</view>
+            </view>
             <t></t>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{!isLoading&&!listData.length}}">
+        </view>
+    </view>
+    <view class="tt" wx:if="{{!isLoading&&!listData.length}}">
         <bw hintText="{{searchValue?'暂无搜索结果':'暂无数据'}}" type="search"></bw>
-    </v>
+    </view>
     <p bind:close="HO" bodyClass="ena" show="{{showSelectedPanel}}" title="查看不参与的团({{selectSize}})">
-        <v slot="body">
+        <view slot="body">
             <scroll-view scrollY style="max-height: 886rpx">
-                <v class="mw enb" data-activity-no="{{item.activityNo}}" wx:for="{{selectedItems}}" wx:key="index">
-                    <v class="em9">
-                        <v class="t">{{item.activityTitle}}</v>
-                        <v class="d1">{{item.timeSpan}}</v>
-                    </v>
-                    <v class="r-">
-                        <text>¥</text>{{item.fmtPrice}}</v>
-                    <v class="si" wx:if="{{item.goodsPicList&&item.goodsPicList.length>0}}">
-                        <v class="e9" wx:for="{{item.goodsPicList}}" wx:for-item="goodsImg" wx:key="*this">
+                <view class="mw enb" data-activity-no="{{item.activityNo}}" wx:for="{{selectedItems}}" wx:key="index">
+                    <view class="em9">
+                        <view class="t">{{item.activityTitle}}</view>
+                        <view class="d1">{{item.timeSpan}}</view>
+                    </view>
+                    <view class="r-">
+                        <text>¥</text>{{item.fmtPrice}}</view>
+                    <view class="si" wx:if="{{item.goodsPicList&&item.goodsPicList.length>0}}">
+                        <view class="e9" wx:for="{{item.goodsPicList}}" wx:for-item="goodsImg" wx:key="*this">
                             <j>
                                 <a lazyLoad mode="aspectFill" resizeWidth="444" src="{{goodsImg.picUrl}}" vClass="sk"></a>
                             </j>
                             <a src="wx/2845.png" vClass="ea" webp="{{false}}" wx:if="{{goodsImg.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&goodsImg.picUrl}}"></a>
-                        </v>
-                    </v>
-                </v>
+                        </view>
+                    </view>
+                </view>
             </scroll-view>
-            <v class="jr"></v>
+            <view class="jr"></view>
             <t></t>
-        </v>
+        </view>
     </p>
     <an id="_wxModal"></an>
 </r>

@@ -1,55 +1,55 @@
 <r style="display: contents">
     <el usePlace title="选择通知对象"></el>
-    <v class="glp">
-        <v class="aw2">
-            <v bind:tap="showSelectGoodsPanel" class="glq note-people">
-                <v class="t">商品名称</v>
-                <v class="glr">
-                    <v class="cqk">{{goodsDisplayLabel}}</v>
-                    <v class="d"></v>
-                </v>
-            </v>
-            <v bind:tap="showSelectDateTime" class="glq note-datetime">
-                <v class="t">订单时间</v>
-                <v class="glr">
-                    <v class="cqk">{{dateDisplayLabel}}</v>
-                    <v class="d"></v>
-                </v>
-            </v>
-            <v bind:tap="showSelectOrderTypePanel" class="glq">
-                <v class="t">订单状态</v>
-                <v class="glr">
-                    <v class="cqk">{{buyersListMap[shipStatus].labelText}}</v>
-                    <v class="d"></v>
-                </v>
-            </v>
-            <v class="glq" wx:if="{{isJoinOrderRecordExist}}">
-                <v class="glu">
-                    <v class="t">过滤拼团未成功的订单</v>
-                    <v class="m2">开启后，拼团未成功的团员不会显示在通知对象中</v>
-                </v>
-                <v class="glv">
+    <view class="glp">
+        <view class="aw2">
+            <view bind:tap="showSelectGoodsPanel" class="glq note-people">
+                <view class="t">商品名称</view>
+                <view class="glr">
+                    <view class="cqk">{{goodsDisplayLabel}}</view>
+                    <view class="d"></view>
+                </view>
+            </view>
+            <view bind:tap="showSelectDateTime" class="glq note-datetime">
+                <view class="t">订单时间</view>
+                <view class="glr">
+                    <view class="cqk">{{dateDisplayLabel}}</view>
+                    <view class="d"></view>
+                </view>
+            </view>
+            <view bind:tap="showSelectOrderTypePanel" class="glq">
+                <view class="t">订单状态</view>
+                <view class="glr">
+                    <view class="cqk">{{buyersListMap[shipStatus].labelText}}</view>
+                    <view class="d"></view>
+                </view>
+            </view>
+            <view class="glq" wx:if="{{isJoinOrderRecordExist}}">
+                <view class="glu">
+                    <view class="t">过滤拼团未成功的订单</view>
+                    <view class="m2">开启后，拼团未成功的团员不会显示在通知对象中</view>
+                </view>
+                <view class="glv">
                     <switch bind:change="onSwitchFilterGroupBuyOrder" checked="{{filterGroupingOrder}}" class="deu" color="#07C160" disabled="{{buyersListMap[shipStatus].loading}}"></switch>
-                </v>
-            </v>
-        </v>
+                </view>
+            </view>
+        </view>
         <ty bind:onCheckboxChange="checkboxChange" bind:onLoadMore="getDeliveryInformList" buyersListMap="{{buyersListMap}}" key="{{shipStatus}}"></ty>
-    </v>
-    <v class="tt" wx:if="{{buyersListMap[shipStatus].hasLoad&&buyersListMap[shipStatus].membersList.length===0}}">
+    </view>
+    <view class="tt" wx:if="{{buyersListMap[shipStatus].hasLoad&&buyersListMap[shipStatus].membersList.length===0}}">
         <bw hintText="暂无数据"></bw>
-    </v>
-    <v class="bis"></v>
+    </view>
+    <view class="bis"></view>
     <t></t>
-    <v class="ha">
-        <v class="dd">
-            <v bindtap="handleSelectAll" class="c3w">
-                <v class="vr {{buyersListMap[shipStatus].selectAll?'lz':''}}"></v>
+    <view class="ha">
+        <view class="dd">
+            <view bindtap="handleSelectAll" class="c3w">
+                <view class="vr {{buyersListMap[shipStatus].selectAll?'lz':''}}"></view>
                 <text>全选</text>
-            </v>
-            <v bind:tap="handleSubmit" class="hk {{buyersListMap[shipStatus].curNoticeCount<=0?'c9p':''}}"> 确定(已选{{buyersListMap[shipStatus].curNoticeCount}}人) </v>
-        </v>
+            </view>
+            <view bind:tap="handleSubmit" class="hk {{buyersListMap[shipStatus].curNoticeCount<=0?'c9p':''}}"> 确定(已选{{buyersListMap[shipStatus].curNoticeCount}}人) </view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <tx allOrderSelectedTimeData="{{allOrderSelectedTimeData}}" bind:hide="hideDateTimeContainer" bind:submit="confirmDateTimeContainer" show="{{showDateTimeContainer}}"></tx>
     <t0 bind:close="hideSelectGoodsPanel" bind:handleSearchGoods="handleSearchGoods" bind:handleSelect="handleGoodsSelect" bind:handleSelectAllGoods="handleSelectAllGoods" bind:handleSubmit="selectedGoodsSubmit" bind:handleTapSelectAllShowGoods="handleTapSelectAllShowGoods" goodsSearchInput="{{goodsSearchInput}}" selectAllGoods="{{selectAllGoods}}" selectAllShowGoods="{{selectAllShowGoods}}" selectedGoodsList="{{goodsList}}" show="{{showGoodsListPanle}}" showGoodsIdMap="{{showGoodsIdMap}}"></t0>
     <tz bind:onClose="hideSelectOrderTypePanel" bind:onSelect="handleSelectOrderStatus" list="{{ORDER_STATUS_KEY_LIST}}" selectedId="{{shipStatus}}" wx:if="{{selectOrderStatusPanelVisible}}"></tz>

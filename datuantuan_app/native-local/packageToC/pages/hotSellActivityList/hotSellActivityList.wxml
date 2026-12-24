@@ -1,45 +1,45 @@
 <r style="display: contents">
     <el hideHeader showHeader="{{false}}"></el>
-    <v class="gl"></v>
-    <v class="g2o">
-        <v class="g2p">
-            <v class="g2q">仅展示已关注团长的团购</v>
+    <view class="gl"></view>
+    <view class="g2o">
+        <view class="g2p">
+            <view class="g2q">仅展示已关注团长的团购</view>
             <s bind:loadMore="loadActivityList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreText="" rootMargin="{{300}}" wx:if="{{activityList.length>0}}">
-                <v class="f78">
-                    <v bindtap="forwardActivity" class="fi" data-activity-info="{{item}}" wx:for="{{activityList}}" wx:key="index">
+                <view class="f78">
+                    <view bindtap="forwardActivity" class="fi" data-activity-info="{{item}}" wx:for="{{activityList}}" wx:key="index">
                         <e useNew bind:onImpr="handleActivityImpr" data-activity-info="{{item}}">
-                            <v class="alu">
-                                <v class="h">
+                            <view class="alu">
+                                <view class="h">
                                     <j mode="aspectFill" src="{{item.ownerAvatar}}"></j>
-                                </v>
-                                <v class="j">{{item.ownerNickName}}</v>
-                            </v>
-                            <v class="ef">
-                                <v class="fj">
+                                </view>
+                                <view class="j">{{item.ownerNickName}}</view>
+                            </view>
+                            <view class="ef">
+                                <view class="fj">
                                     <j mode="aspectFill" src="{{item.goodsPic}}"></j>
-                                </v>
-                                <v class="g2r">
-                                    <v class="apx">
-                                        <v class="ek">{{item.activityTitle}}</v>
-                                        <v class="em" wx:if="{{item.participateCount>0}}">
+                                </view>
+                                <view class="g2r">
+                                    <view class="apx">
+                                        <view class="ek">{{item.activityTitle}}</view>
+                                        <view class="em" wx:if="{{item.participateCount>0}}">
                                             <text>{{item.participateCount||0}}人跟团中</text>
                                             <text class="fl"></text>
                                             <text>{{item.visitCount||0}}人看过</text>
-                                        </v>
-                                        <v class="em" wx:else>一群人正赶来跟团</v>
-                                    </v>
-                                    <v class="s-">
-                                        <v class="ep">¥<text>{{item.fmtPrice}}</text>
-                                        </v>
-                                        <v class="fn">立即跟团</v>
-                                    </v>
-                                </v>
-                            </v>
+                                        </view>
+                                        <view class="em" wx:else>一群人正赶来跟团</view>
+                                    </view>
+                                    <view class="s-">
+                                        <view class="ep">¥<text>{{item.fmtPrice}}</text>
+                                        </view>
+                                        <view class="fn">立即跟团</view>
+                                    </view>
+                                </view>
+                            </view>
                         </e>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </s>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

@@ -1,29 +1,29 @@
 <template name="sub-tab-item">
-    <v bind:tap="handleTapSubTab" class="a9- {{currentTab.subId===subTabItem.subId?'lz':''}} {{subTabList.length===3?'btm':''}}" data-sub-tab="{{subTabItem}}" wx:for="{{subTabList}}" wx:for-item="subTabItem" wx:key="subId"> {{subTabItem.title}}<text>{{util.formatCount( orderTabNumMap[subTabItem.shippingId] )}}</text>
-    </v>
+    <view bind:tap="handleTapSubTab" class="a9- {{currentTab.subId===subTabItem.subId?'lz':''}} {{subTabList.length===3?'btm':''}}" data-sub-tab="{{subTabItem}}" wx:for="{{subTabList}}" wx:for-item="subTabItem" wx:key="subId"> {{subTabItem.title}}<text>{{util.formatCount( orderTabNumMap[subTabItem.shippingId] )}}</text>
+    </view>
 </template>
-<v class="a93" style="top: {{kttHeader.navBarHeight}}px">
+<view class="a93" style="top: {{kttHeader.navBarHeight}}px">
     <scroll-view scrollX class="a94">
-        <v class="a95">
-            <v bind:tap="handleTapTab" class="a96 {{currentTab.id===orderTab.id?'lz':''}}" data-tab="{{orderTab}}" wx:for="{{orderTabList}}" wx:for-item="orderTab" wx:key="id">
-                <v class="a97">
-                    <v class="a98">
+        <view class="a95">
+            <view bind:tap="handleTapTab" class="a96 {{currentTab.id===orderTab.id?'lz':''}}" data-tab="{{orderTab}}" wx:for="{{orderTabList}}" wx:for-item="orderTab" wx:key="id">
+                <view class="a97">
+                    <view class="a98">
                         <b4 pureText content="{{orderTabNumMap[orderTab.id]>99?'99+':orderTabNumMap[orderTab.id]}}"> {{orderTab.title}} </b4>
-                    </v>
-                </v>
-            </v>
-            <v class="a96">
-                <v class="a97">
-                    <v class="a98">
+                    </view>
+                </view>
+            </view>
+            <view class="a96">
+                <view class="a97">
+                    <view class="a98">
                         <b4 pureText content=""> 1 </b4>
-                    </v>
-                </v>
-            </v>
-        </v>
+                    </view>
+                </view>
+            </view>
+        </view>
     </scroll-view>
-</v>
+</view>
 <scroll-view scrollX class="a99" wx:if="{{util.getSubTabList(currentTab.id,orderTabList).length>0}}">
-    <v class="a9_">
+    <view class="a9_">
         <template is="sub-tab-item" data="{{subTabList:util.getSubTabList(currentTab.id,orderTabList),ORDER_TAB_MAP:ORDER_TAB_MAP,currentTab:currentTab,orderTabNumMap:orderTabNumMap}}"></template>
-    </v>
+    </view>
 </scroll-view>

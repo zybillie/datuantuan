@@ -1,82 +1,82 @@
 <p show slow bind:close="close">
-    <v class="a3x" slot="body">
+    <view class="a3x" slot="body">
         <a bindtap="close" src="wx/3331" vClass="bq"></a>
-        <v class="a3y">
-            <v class="d1">{{startTime}}-{{endTime}}</v>
-            <v class="a3z">
-                <v class="a30" wx:if="{{aftrgrpRatio!==null}}">
-                    <v class="apx">
-                        <v class="j2">30天帮卖复团率{{aftrgrpRatio}}%</v>
-                        <v class="a31 {{aftrgrpRatio>=lastAftrgrpRatio?'':'a32'}}" wx:if="{{aftrgrpRatioDymc!==null}}">较上周 <block wx:if="{{aftrgrpRatioDymc}}">
-                                <v class="acv"></v>{{aftrgrpRatioDymc}}% </block>
+        <view class="a3y">
+            <view class="d1">{{startTime}}-{{endTime}}</view>
+            <view class="a3z">
+                <view class="a30" wx:if="{{aftrgrpRatio!==null}}">
+                    <view class="apx">
+                        <view class="j2">30天帮卖复团率{{aftrgrpRatio}}%</view>
+                        <view class="a31 {{aftrgrpRatio>=lastAftrgrpRatio?'':'a32'}}" wx:if="{{aftrgrpRatioDymc!==null}}">较上周 <block wx:if="{{aftrgrpRatioDymc}}">
+                                <view class="acv"></view>{{aftrgrpRatioDymc}}% </block>
                             <block wx:else>无变化</block>
-                        </v>
-                    </v>
-                    <v class="q4">
-                        <v class="ah-">本周 {{aftrgrpRatio}}%</v>
-                        <v class="ah-" wx:if="{{lastAftrgrpRatio!==null}}">上周 {{lastAftrgrpRatio}}%</v>
-                    </v>
-                    <v class="f1">
-                        <a src="wx/f678"></a>你超越了<text>{{aftrgrpRatioDist}}%</text>的同期团长！加油！ </v>
-                </v>
-                <v class="a30">
-                    <v class="apx">
-                        <v class="j2">即将流失团长{{runOffUsrCnt}}人</v>
-                        <v class="a31 {{runOffUsrCnt>=lastRunOffUsrCnt?'':'a32'}}">较上周 <block wx:if="{{runOffUsrCntDymc}}">
-                                <v class="acv"></v>{{runOffUsrCntDymc}} </block>
+                        </view>
+                    </view>
+                    <view class="q4">
+                        <view class="ah-">本周 {{aftrgrpRatio}}%</view>
+                        <view class="ah-" wx:if="{{lastAftrgrpRatio!==null}}">上周 {{lastAftrgrpRatio}}%</view>
+                    </view>
+                    <view class="f1">
+                        <a src="wx/f678"></a>你超越了<text>{{aftrgrpRatioDist}}%</text>的同期团长！加油！ </view>
+                </view>
+                <view class="a30">
+                    <view class="apx">
+                        <view class="j2">即将流失团长{{runOffUsrCnt}}人</view>
+                        <view class="a31 {{runOffUsrCnt>=lastRunOffUsrCnt?'':'a32'}}">较上周 <block wx:if="{{runOffUsrCntDymc}}">
+                                <view class="acv"></view>{{runOffUsrCntDymc}} </block>
                             <block wx:else>无变化</block>
-                        </v>
-                    </v>
-                    <v class="q4">
-                        <v class="ah-">本周 {{runOffUsrCnt}}人</v>
-                        <v class="ah-">上周 {{lastRunOffUsrCnt}}人</v>
-                    </v>
-                </v>
-                <v class="a30">
-                    <v class="apx">
-                        <v class="j2">下降需关注团长{{dclnHsellUsrCnt}}人</v>
-                        <v class="a31 {{dclnHsellUsrCnt>=lastDclnHsellUsrCnt?'':'a32'}}" wx:if="{{dclnHsellUsrCntDymc!==null}}">较上周 <block wx:if="{{dclnHsellUsrCntDymc}}">
-                                <v class="acv"></v>{{dclnHsellUsrCntDymc}} </block>
+                        </view>
+                    </view>
+                    <view class="q4">
+                        <view class="ah-">本周 {{runOffUsrCnt}}人</view>
+                        <view class="ah-">上周 {{lastRunOffUsrCnt}}人</view>
+                    </view>
+                </view>
+                <view class="a30">
+                    <view class="apx">
+                        <view class="j2">下降需关注团长{{dclnHsellUsrCnt}}人</view>
+                        <view class="a31 {{dclnHsellUsrCnt>=lastDclnHsellUsrCnt?'':'a32'}}" wx:if="{{dclnHsellUsrCntDymc!==null}}">较上周 <block wx:if="{{dclnHsellUsrCntDymc}}">
+                                <view class="acv"></view>{{dclnHsellUsrCntDymc}} </block>
                             <block wx:else>无变化</block>
-                        </v>
-                    </v>
-                    <v class="q4">
-                        <v class="ah-">本周 {{dclnHsellUsrCnt}}人</v>
-                        <v class="ah-" wx:if="{{dclnHsellUsrCntDymc!==null}}">上周 {{lastDclnHsellUsrCnt}}人</v>
-                    </v>
-                </v>
-                <v class="a30">
-                    <v class="apx">
-                        <v class="j2">高粘性团长{{highVscstyHsellUsrCnt}}人</v>
-                        <v class="a31 {{highVscstyHsellUsrCnt>=lastHighVscstyHsellUsrCnt?'':'a32'}}" wx:if="{{highVscstyHsellUsrCntDymc!==null}}">较上周 <block wx:if="{{highVscstyHsellUsrCntDymc}}">
-                                <v class="acv"></v>{{highVscstyHsellUsrCntDymc}} </block>
+                        </view>
+                    </view>
+                    <view class="q4">
+                        <view class="ah-">本周 {{dclnHsellUsrCnt}}人</view>
+                        <view class="ah-" wx:if="{{dclnHsellUsrCntDymc!==null}}">上周 {{lastDclnHsellUsrCnt}}人</view>
+                    </view>
+                </view>
+                <view class="a30">
+                    <view class="apx">
+                        <view class="j2">高粘性团长{{highVscstyHsellUsrCnt}}人</view>
+                        <view class="a31 {{highVscstyHsellUsrCnt>=lastHighVscstyHsellUsrCnt?'':'a32'}}" wx:if="{{highVscstyHsellUsrCntDymc!==null}}">较上周 <block wx:if="{{highVscstyHsellUsrCntDymc}}">
+                                <view class="acv"></view>{{highVscstyHsellUsrCntDymc}} </block>
                             <block wx:else>无变化</block>
-                        </v>
-                    </v>
-                    <v class="q4">
-                        <v class="ah-">本周 {{highVscstyHsellUsrCnt}}人</v>
-                        <v class="ah-" wx:if="{{highVscstyHsellUsrCntDymc!==null}}">上周 {{lastHighVscstyHsellUsrCnt}}人</v>
-                    </v>
-                </v>
-                <v class="a30">
-                    <v class="apx">
-                        <v class="j2">新增帮卖团长{{newHsellUsrCnt}}人</v>
-                        <v class="a31 {{newHsellUsrCnt>=lastNewHsellUsrCnt?'':'a32'}}" wx:if="{{newHsellUsrCntDymc!==null}}">较上周 <block wx:if="{{newHsellUsrCntDymc}}">
-                                <v class="acv"></v>{{newHsellUsrCntDymc}} </block>
+                        </view>
+                    </view>
+                    <view class="q4">
+                        <view class="ah-">本周 {{highVscstyHsellUsrCnt}}人</view>
+                        <view class="ah-" wx:if="{{highVscstyHsellUsrCntDymc!==null}}">上周 {{lastHighVscstyHsellUsrCnt}}人</view>
+                    </view>
+                </view>
+                <view class="a30">
+                    <view class="apx">
+                        <view class="j2">新增帮卖团长{{newHsellUsrCnt}}人</view>
+                        <view class="a31 {{newHsellUsrCnt>=lastNewHsellUsrCnt?'':'a32'}}" wx:if="{{newHsellUsrCntDymc!==null}}">较上周 <block wx:if="{{newHsellUsrCntDymc}}">
+                                <view class="acv"></view>{{newHsellUsrCntDymc}} </block>
                             <block wx:else>无变化</block>
-                        </v>
-                    </v>
-                    <v class="q4">
-                        <v class="ah-">本周 {{newHsellUsrCnt}}人</v>
-                        <v class="ah-" wx:if="{{newHsellUsrCntDymc!==null}}">上周 {{lastNewHsellUsrCnt}}人</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="jr">
+                        </view>
+                    </view>
+                    <view class="q4">
+                        <view class="ah-">本周 {{newHsellUsrCnt}}人</view>
+                        <view class="ah-" wx:if="{{newHsellUsrCntDymc!==null}}">上周 {{lastNewHsellUsrCnt}}人</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="jr">
             <a src="wx/3a43" vClass="gr"></a>
-            <v bindtap="tF" class="btn">去提升数据</v>
-        </v>
+            <view bindtap="tF" class="btn">去提升数据</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

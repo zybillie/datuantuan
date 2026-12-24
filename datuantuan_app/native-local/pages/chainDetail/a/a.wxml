@@ -1,1 +1,1 @@
-<v bindtap="start" class="g8- external-class" wx:if="{{allow}}"></v>
+<view bindtap="start" class="g8- external-class" wx:if="{{allow}}"></view>

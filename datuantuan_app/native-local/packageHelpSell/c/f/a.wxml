@@ -1,49 +1,49 @@
-<v class="ek3">
-    <v class="aea">
+<view class="ek3">
+    <view class="aea">
         <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" customClass="no-margin-search" data-log="{{tracking.search}}" placeholder="搜索帮卖团长昵称/备注" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
-    </v>
-    <v bindtap="handleShowFilterSelector" class="ek6" data-log="{{tracking.rangeFilter}}">{{limitText}}<v class="byw"></v>
-    </v>
-    <v class="ek3 egv" wx:if="{{!helpSellInfo.hasMore&&!hasFilter&&searchValue===''&&helpSellInfo.list.length===0&&!helpSellInfo.loading}}">
+    </view>
+    <view bindtap="handleShowFilterSelector" class="ek6" data-log="{{tracking.rangeFilter}}">{{limitText}}<view class="byw"></view>
+    </view>
+    <view class="ek3 egv" wx:if="{{!helpSellInfo.hasMore&&!hasFilter&&searchValue===''&&helpSellInfo.list.length===0&&!helpSellInfo.loading}}">
         <bw hintText="暂无帮卖团长"></bw>
-    </v>
+    </view>
     <block wx:else>
-        <v class="ad1">
-            <v catchtap="switchTab" class="tab-item" data-log="{{tracking.amountFilter}}" data-tab="{{HELP_TAB.amountDown}}">
-                <v class="j2 {{helpActiveTab===HELP_TAB.amountUp||helpActiveTab===HELP_TAB.amountDown?'ad4':''}}">帮卖金额</v>
-                <v class="ad6">
-                    <v class="ad7 ad8 {{helpActiveTab===HELP_TAB.amountUp?'ad9':''}}"></v>
-                    <v class="ad7 ad_ {{helpActiveTab===HELP_TAB.amountDown?'ad-':''}}"></v>
-                </v>
-            </v>
-            <v catchtap="switchTab" class="tab-item" data-log="{{tracking.memberFilter}}" data-tab="{{HELP_TAB.memberDown}}">
-                <v class="j2 {{helpActiveTab===HELP_TAB.memberUp||helpActiveTab===HELP_TAB.memberDown?'ad4':''}}">成员数</v>
-                <v class="ad6">
-                    <v class="ad7 ad8 {{helpActiveTab===HELP_TAB.memberUp?'ad9':''}}"></v>
-                    <v class="ad7 ad_ {{helpActiveTab===HELP_TAB.memberDown?'ad-':''}}"></v>
-                </v>
-            </v>
-            <v catchtap="switchTab" class="tab-item" data-log="{{tracking.openTimeFilter}}" data-tab="{{HELP_TAB.openTimeDown}}">
-                <v class="j2 {{helpActiveTab===HELP_TAB.openTimeUp||helpActiveTab===HELP_TAB.openTimeDown?'ad4':''}}">开团时间</v>
-                <v class="ad6">
-                    <v class="ad7 ad8 {{helpActiveTab===HELP_TAB.openTimeUp?'ad9':''}}"></v>
-                    <v class="ad7 ad_ {{helpActiveTab===HELP_TAB.openTimeDown?'ad-':''}}"></v>
-                </v>
-            </v>
-            <v catchtap="switchTab" class="tab-item" data-log="{{tracking.viewTimeFilter}}" data-tab="{{HELP_TAB.viewTimeDown}}">
-                <v class="j2 {{helpActiveTab===HELP_TAB.viewTimeUp||helpActiveTab===HELP_TAB.viewTimeDown?'ad4':''}}">浏览时间</v>
-                <v class="ad6">
-                    <v class="ad7 ad8 {{helpActiveTab===HELP_TAB.viewTimeUp?'ad9':''}}"></v>
-                    <v class="ad7 ad_ {{helpActiveTab===HELP_TAB.viewTimeDown?'ad-':''}}"></v>
-                </v>
-            </v>
-        </v>
+        <view class="ad1">
+            <view catchtap="switchTab" class="tab-item" data-log="{{tracking.amountFilter}}" data-tab="{{HELP_TAB.amountDown}}">
+                <view class="j2 {{helpActiveTab===HELP_TAB.amountUp||helpActiveTab===HELP_TAB.amountDown?'ad4':''}}">帮卖金额</view>
+                <view class="ad6">
+                    <view class="ad7 ad8 {{helpActiveTab===HELP_TAB.amountUp?'ad9':''}}"></view>
+                    <view class="ad7 ad_ {{helpActiveTab===HELP_TAB.amountDown?'ad-':''}}"></view>
+                </view>
+            </view>
+            <view catchtap="switchTab" class="tab-item" data-log="{{tracking.memberFilter}}" data-tab="{{HELP_TAB.memberDown}}">
+                <view class="j2 {{helpActiveTab===HELP_TAB.memberUp||helpActiveTab===HELP_TAB.memberDown?'ad4':''}}">成员数</view>
+                <view class="ad6">
+                    <view class="ad7 ad8 {{helpActiveTab===HELP_TAB.memberUp?'ad9':''}}"></view>
+                    <view class="ad7 ad_ {{helpActiveTab===HELP_TAB.memberDown?'ad-':''}}"></view>
+                </view>
+            </view>
+            <view catchtap="switchTab" class="tab-item" data-log="{{tracking.openTimeFilter}}" data-tab="{{HELP_TAB.openTimeDown}}">
+                <view class="j2 {{helpActiveTab===HELP_TAB.openTimeUp||helpActiveTab===HELP_TAB.openTimeDown?'ad4':''}}">开团时间</view>
+                <view class="ad6">
+                    <view class="ad7 ad8 {{helpActiveTab===HELP_TAB.openTimeUp?'ad9':''}}"></view>
+                    <view class="ad7 ad_ {{helpActiveTab===HELP_TAB.openTimeDown?'ad-':''}}"></view>
+                </view>
+            </view>
+            <view catchtap="switchTab" class="tab-item" data-log="{{tracking.viewTimeFilter}}" data-tab="{{HELP_TAB.viewTimeDown}}">
+                <view class="j2 {{helpActiveTab===HELP_TAB.viewTimeUp||helpActiveTab===HELP_TAB.viewTimeDown?'ad4':''}}">浏览时间</view>
+                <view class="ad6">
+                    <view class="ad7 ad8 {{helpActiveTab===HELP_TAB.viewTimeUp?'ad9':''}}"></view>
+                    <view class="ad7 ad_ {{helpActiveTab===HELP_TAB.viewTimeDown?'ad-':''}}"></view>
+                </view>
+            </view>
+        </view>
         <s bind:loadMore="getNextPage" hasMore="{{helpSellInfo.hasMore}}" loading="{{helpSellInfo.loading}}" noMoreText="没有更多了" observerBgColor="#f0f0f0" rootMargin="{{2000}}" wx:if="{{helpSellInfo.list.length>0}}">
             <nv bind:onItemChoose="handleItemChoose" data-log="{{tracking.cardDetail}}" index="{{index}}" isSelected="{{selectMap[item.userNo]}}" item="{{item}}" ownerUserNo="{{ownerUserNo}}" showCargoGrade="{{showCargoGrade}}" useCheckBox="{{useCheckBox}}" wx:for="{{helpSellInfo.list}}" wx:key="index"></nv>
         </s>
-        <v class="ek3 egv" wx:elif="{{!helpSellInfo.hasMore}}">
+        <view class="ek3 egv" wx:elif="{{!helpSellInfo.hasMore}}">
             <bw exClsExternalClass="ek5" hintText="暂无满足条件的团长"></bw>
-        </v>
+        </view>
     </block>
-</v>
+</view>
 <nu bind:close="gy" bind:confirm="handleFilterConfirm" filterSelector="{{showFilterSelector}}" wx:if="{{showFilterSelector.visible}}"></nu>

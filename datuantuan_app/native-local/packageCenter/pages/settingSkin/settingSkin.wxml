@@ -1,59 +1,59 @@
 <r style="display: contents">
     <el usePlace bind:back="handleBack" customBackHandle="{{!showSelectBlock}}" title="{{title}}"></el>
-    <v class="dgn {{!showSelectBlock?'dgp':'dgo'}}">
-        <v class="bm_" wx:if="{{showSelectBlock}}">
-            <v class="t">选择主题皮肤</v>
-            <v class="dgq" wx:for="{{mallThemeOption}}" wx:key="index">
-                <v bind:tap="handleSelect" class="dgx" data-index="{{index}}">
-                    <v class="vr {{item.selected?'lz':''}}"></v>
-                </v>
-                <v bind:tap="{{item.themeName==='自定义皮肤'?'addNewTheme':''}}" class="dgy" style="background-image: url({{item.themeMainImg}})">
-                    <v class="dl">{{item.themeName}}</v>
-                    <v catch:tap="showChangeScope" class="dgz" wx:if="{{item.selected}}">
-                        <v class="dg0">{{skinType}}</v>
+    <view class="dgn {{!showSelectBlock?'dgp':'dgo'}}">
+        <view class="bm_" wx:if="{{showSelectBlock}}">
+            <view class="t">选择主题皮肤</view>
+            <view class="dgq" wx:for="{{mallThemeOption}}" wx:key="index">
+                <view bind:tap="handleSelect" class="dgx" data-index="{{index}}">
+                    <view class="vr {{item.selected?'lz':''}}"></view>
+                </view>
+                <view bind:tap="{{item.themeName==='自定义皮肤'?'addNewTheme':''}}" class="dgy" style="background-image: url({{item.themeMainImg}})">
+                    <view class="dl">{{item.themeName}}</view>
+                    <view catch:tap="showChangeScope" class="dgz" wx:if="{{item.selected}}">
+                        <view class="dg0">{{skinType}}</view>
                         <a src="wx/ab27" vClass="dg1"></a>
-                    </v>
-                    <v catch:tap="handlePreview" class="bh1" data-index="{{index}}">预览皮肤</v>
-                </v>
-            </v>
-            <v bind:tap="addNewTheme" class="dgr" wx:if="{{mallThemeOption[mallThemeOption.length-1].themeName!=='自定义皮肤'}}">
-                <v class="dgx">
-                    <v class="vr"></v>
-                </v>
-                <v class="dgs">
+                    </view>
+                    <view catch:tap="handlePreview" class="bh1" data-index="{{index}}">预览皮肤</view>
+                </view>
+            </view>
+            <view bind:tap="addNewTheme" class="dgr" wx:if="{{mallThemeOption[mallThemeOption.length-1].themeName!=='自定义皮肤'}}">
+                <view class="dgx">
+                    <view class="vr"></view>
+                </view>
+                <view class="dgs">
                     <a src="wx/0f14" vClass="dgt"></a>
                     <a src="wx/4448" vClass="dgu"></a>
-                    <v class="dgv">从相册选择</v>
-                    <v class="dgw">建议尺寸(750*400)</v>
-                </v>
-            </v>
-        </v>
-        <v class="dat" wx:else>
-            <v class="t">{{previewItem.themeName}}</v>
-            <v class="hf8">
+                    <view class="dgv">从相册选择</view>
+                    <view class="dgw">建议尺寸(750*400)</view>
+                </view>
+            </view>
+        </view>
+        <view class="dat" wx:else>
+            <view class="t">{{previewItem.themeName}}</view>
+            <view class="hf8">
                 <swiper bindchange="handleChange" class="e7" current="{{current}}" previousMargin="66rpx">
                     <swiper-item class="l0 {{current!==index?'dg5':''}}" wx:for="{{previewItem.perviewImgList}}" wx:key="*this">
-                        <v class="dg2" wx:if="{{previewItem.themeName==='自定义皮肤'}}">
+                        <view class="dg2" wx:if="{{previewItem.themeName==='自定义皮肤'}}">
                             <a bindtap="lU" data-idx="{{index}}" mode="aspectFill" src="{{index==0?previewItem.groupHeadImg:previewItem.homePageHeadImg}}" vClass="dg3"></a>
                             <a bindtap="lU" data-idx="{{index}}" mode="aspectFill" src="{{index==1?'https://promotion.pddpic.com/promo/ktt/wx/61c8.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/a718.png.slim.png'}}" vClass="dg4"></a>
-                        </v>
+                        </view>
                         <a bindtap="lU" data-idx="{{index}}" mode="widthFix" src="{{item}}" vClass="e_" wx:else></a>
                     </swiper-item>
                 </swiper>
-            </v>
-            <v class="lx dg7">
-                <v class="ly {{current===index?'lz':''}}" wx:for="{{previewItem.perviewImgList}}" wx:key="index"></v>
-            </v>
-        </v>
-        <v class="fe">
-            <v class="lx dg6" wx:if="{{!showSelectBlock}}">
-                <v class="ly {{current===index?'lz':''}}" wx:for="{{previewItem.perviewImgList}}" wx:key="index"></v>
-            </v>
-            <v class="c8j">
-                <v data-is-change-theme bind:tap="handleConfirm" class="lm">使用皮肤</v>
-            </v>
+            </view>
+            <view class="lx dg7">
+                <view class="ly {{current===index?'lz':''}}" wx:for="{{previewItem.perviewImgList}}" wx:key="index"></view>
+            </view>
+        </view>
+        <view class="fe">
+            <view class="lx dg6" wx:if="{{!showSelectBlock}}">
+                <view class="ly {{current===index?'lz':''}}" wx:for="{{previewItem.perviewImgList}}" wx:key="index"></view>
+            </view>
+            <view class="c8j">
+                <view data-is-change-theme bind:tap="handleConfirm" class="lm">使用皮肤</view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <d2 showBottomArea showSelectIcon bind:chooseChange="handleItemActionConfirm" disableScroll="{{operatePanelDisableScroll}}" options="{{actionList}}" show="{{showItemActionPanel}}" showCancel="{{false}}" title="皮肤设置的页面" value="{{mallThemeEffectScene}}"></d2>
 </r>

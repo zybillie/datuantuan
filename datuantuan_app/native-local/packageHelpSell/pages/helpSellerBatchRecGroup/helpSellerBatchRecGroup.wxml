@@ -1,68 +1,68 @@
 <r style="display: contents">
     <el usePlace title="{{!groupId?'编辑推荐组':'推荐组'}}"></el>
-    <v class="batch-rec-group">
-        <v class="et4">
-            <v class="et5">
-                <v class="t">团长列表</v>
-                <v bindtap="handleChangeUserNoList" class="dd">
-                    <v class="et6">{{userListString}}</v>
-                    <v class="d"></v>
-                </v>
-            </v>
-            <v class="et5">
-                <v class="t">推荐组名称</v>
-                <v class="dd">
+    <view class="batch-rec-group">
+        <view class="et4">
+            <view class="et5">
+                <view class="t">团长列表</view>
+                <view bindtap="handleChangeUserNoList" class="dd">
+                    <view class="et6">{{userListString}}</view>
+                    <view class="d"></view>
+                </view>
+            </view>
+            <view class="et5">
+                <view class="t">推荐组名称</view>
+                <view class="dd">
                     <f3 focus bindblur="handleTitleInput" bindinput="handleTitleInput" initValue="{{titleValue}}" inputType="input" inputareaClass="mz" placeholder="请输入推荐组名称，如母婴Top团长" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-                </v>
-            </v>
-            <v class="et5 adn">
-                <v class="t">推荐语</v>
-                <v class="dd">
+                </view>
+            </view>
+            <view class="et5 adn">
+                <view class="t">推荐语</view>
+                <view class="dd">
                     <f3 focus bindblur="handleDescInput" bindinput="handleDescInput" disableDefaultPadding="{{$appData.isIOS}}" initValue="{{descValue}}" inputType="textarea" inputareaClass="dei" maxlength="200" placeholder="为你精选以下供货团长，帮卖立赚丰厚佣金" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
-                </v>
-            </v>
-        </v>
-        <v class="bh1">
-            <v class="bs7"> 效果预览 <v bindtap="reloadShare" class="et7">预览</v>
-            </v>
+                </view>
+            </view>
+        </view>
+        <view class="bh1">
+            <view class="bs7"> 效果预览 <view bindtap="reloadShare" class="et7">预览</view>
+            </view>
             <scroll-view enableFlex scrollX class="e7">
-                <v class="cuh"></v>
-                <v class="bh1 et8">
-                    <v class="et9">{{preview1Desc}}</v>
+                <view class="cuh"></view>
+                <view class="bh1 et8">
+                    <view class="et9">{{preview1Desc}}</view>
                     <a src="{{preview1Image}}" vClass="et_" webp="{{false}}"></a>
                     <a src="{{curAvatar}}" vClass="et-" webp="{{false}}"></a>
-                </v>
-                <v class="bh1 eua">
+                </view>
+                <view class="bh1 eua">
                     <a src="{{preview2Image}}" vClass="eub"></a>
-                </v>
-                <v class="bh1 euc" wx:if="{{!isFromCircle}}">
-                    <v class="eud">{{preview3Title}}</v>
+                </view>
+                <view class="bh1 euc" wx:if="{{!isFromCircle}}">
+                    <view class="eud">{{preview3Title}}</view>
                     <a src="{{curAvatar}}" vClass="eue" webp="{{false}}"></a>
-                    <v class="euf"> {{curName}} <v class="abm">团长</v>
-                    </v>
-                    <v class="eug">
-                        <v>“{{preview3Desc}}”</v>
-                    </v>
-                    <v class="euh"></v>
-                </v>
-                <v class="bh1 eui" wx:else></v>
-                <v class="cuh"></v>
+                    <view class="euf"> {{curName}} <view class="abm">团长</view>
+                    </view>
+                    <view class="eug">
+                        <view>“{{preview3Desc}}”</view>
+                    </view>
+                    <view class="euh"></view>
+                </view>
+                <view class="bh1 eui" wx:else></view>
+                <view class="cuh"></view>
             </scroll-view>
-        </v>
+        </view>
         <t deltaHeight="164"></t>
-        <v class="ha">
-            <v class="cl5">
-                <v bindtap="deleteGroup" class="euj" wx:if="{{groupId}}">
-                    <v class="gp"></v> 删除 </v>
-                <v bindtap="submitOrEditGroup" class="lf">{{!groupId?isFromCircle?'保存':'保存并推荐':'确认修改'}}</v>
-            </v>
+        <view class="ha">
+            <view class="cl5">
+                <view bindtap="deleteGroup" class="euj" wx:if="{{groupId}}">
+                    <view class="gp"></view> 删除 </view>
+                <view bindtap="submitOrEditGroup" class="lf">{{!groupId?isFromCircle?'保存':'保存并推荐':'确认修改'}}</view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <an id="_wxModal"></an>
     <i customWXTitleSlot highlightBtn overDialog showClose wxModal id="recGroupCreated">
-        <v class="euk">
-            <v class="apm"></v> 成功新建分组 </v>
+        <view class="euk">
+            <view class="apm"></view> 成功新建分组 </view>
     </i>
     <eu newVersion bind:close="hideShare" shareParams="{{shareParams}}" show="{{showSharePanel}}" type="{{shareType}}"></eu>
     <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" showClose="{{false}}" wx:if="{{showAuthSignProtocol}}"></a1>

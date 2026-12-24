@@ -1,13 +1,13 @@
 <p bind:close="vq" show="{{showProxyListPanel}}" title="切换身份">
-    <v class="bb1" slot="body">
+    <view class="bb1" slot="body">
         <scroll-view scrollY class="bb2">
-            <v bindtap="set" class="bb3" data-item="{{item}}" wx:for="{{proxyList}}" wx:key="index">
+            <view bindtap="set" class="bb3" data-item="{{item}}" wx:for="{{proxyList}}" wx:key="index">
                 <a src="{{item.avatar}}" vClass="h"></a>
-                <v class="j">{{item.nickname}}</v>
-                <v class="bb4" wx:if="{{item.type===1}}">创建者</v>
-                <v class="abm" wx:else>管理员</v>
-                <v class="r0" wx:if="{{item.isActive}}"></v>
-            </v>
+                <view class="j">{{item.nickname}}</view>
+                <view class="bb4" wx:if="{{item.type===1}}">创建者</view>
+                <view class="abm" wx:else>管理员</view>
+                <view class="r0" wx:if="{{item.isActive}}"></view>
+            </view>
         </scroll-view>
-    </v>
+    </view>
 </p>

@@ -1,27 +1,27 @@
 <r style="display: contents">
     <el usePlace title="{{title}}"></el>
-    <v class="dfg dfh">
-        <v class="bm_">
-            <v class="t">选择卡片皮肤</v>
-            <v bind:tap="handleSelect" class="dfi" data-index="{{index}}" wx:for="{{feedsThemeOption}}" wx:key="index">
-                <v class="vr {{!item.qualified?'ab':item.selected?'lz':''}}"></v>
-                <v class="dfj">
-                    <v class="dl">
-                        <v class="bk6">{{item.material.name}}</v>
-                        <v class="ak1" wx:if="{{item.qualified&&item.expiredTs}}">有效期至{{item.timeString}}</v>
-                        <v catch:tap="goAct" class="ak1" data-item="{{item}}" wx:elif="{{item.jumpUrl}}">{{item.material.sourceTxt}}<v class="d"></v>
-                        </v>
-                    </v>
+    <view class="dfg dfh">
+        <view class="bm_">
+            <view class="t">选择卡片皮肤</view>
+            <view bind:tap="handleSelect" class="dfi" data-index="{{index}}" wx:for="{{feedsThemeOption}}" wx:key="index">
+                <view class="vr {{!item.qualified?'ab':item.selected?'lz':''}}"></view>
+                <view class="dfj">
+                    <view class="dl">
+                        <view class="bk6">{{item.material.name}}</view>
+                        <view class="ak1" wx:if="{{item.qualified&&item.expiredTs}}">有效期至{{item.timeString}}</view>
+                        <view catch:tap="goAct" class="ak1" data-item="{{item}}" wx:elif="{{item.jumpUrl}}">{{item.material.sourceTxt}}<view class="d"></view>
+                        </view>
+                    </view>
                     <a src="{{item.material.previewImg}}" vClass="e_"></a>
-                </v>
-            </v>
-        </v>
+                </view>
+            </view>
+        </view>
         <t deltaHeight="{{140+24}}"></t>
-        <v class="fe">
-            <v class="c8j">
-                <v bind:tap="handleConfirm" class="lm">使用皮肤</v>
-            </v>
+        <view class="fe">
+            <view class="c8j">
+                <view bind:tap="handleConfirm" class="lm">使用皮肤</view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

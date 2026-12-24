@@ -1,10 +1,10 @@
 <c showClose="{{false}}" style="{{loaded?'':'display: none'}}">
-    <v class="aia">
-        <v bindtap="close" class="bq" wx:if="{{showClose}}"></v>
+    <view class="aia">
+        <view bindtap="close" class="bq" wx:if="{{showClose}}"></view>
         <a src="{{qrCodeContainerUrl}}" vClass="a5z" wx:if="{{qrCodeContainer}}"></a>
         <a bind:imgLoadFinish="tV" bind:longpress="t0" externalStyle="width: {{width}}rpx; height: {{height}}rpx;" showMenuByLongpress="{{isPressScan}}" src="{{qrCodeUrl}}" vClass="a50"></a>
-        <v class="a51" wx:if="{{qrCodeContainer}}">
+        <view class="a51" wx:if="{{qrCodeContainer}}">
             <a bind:longpress="t0" showMenuByLongpress="{{isPressScan}}" src="{{qrCodeUrl}}"></a>
-        </v>
-    </v>
+        </view>
+    </view>
 </c>

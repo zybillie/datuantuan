@@ -2,19 +2,19 @@
     <el usePlace title="分渠道推广数据"></el>
     <block wx:if="{{listData.length||hasMore}}">
         <s bind:loadMore="loadMoreData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="">
-            <v class="item" wx:for="{{listData}}" wx:key="index">
-                <v class="j2">{{item.channelName}}</v>
-                <v class="gn">
-                    <v class="bbm">累计推荐佣金<text>¥{{item.recCommissionYuan}}</text>
-                    </v>
-                    <v class="bbm">累计推荐人次 <text>{{item.recCount}}人次</text>
-                    </v>
-                </v>
-            </v>
+            <view class="item" wx:for="{{listData}}" wx:key="index">
+                <view class="j2">{{item.channelName}}</view>
+                <view class="gn">
+                    <view class="bbm">累计推荐佣金<text>¥{{item.recCommissionYuan}}</text>
+                    </view>
+                    <view class="bbm">累计推荐人次 <text>{{item.recCount}}人次</text>
+                    </view>
+                </view>
+            </view>
         </s>
         <t></t>
     </block>
-    <v class="tt" wx:if="{{!listData.length&&!isLoading&&!hasMore}}">
+    <view class="tt" wx:if="{{!listData.length&&!isLoading&&!hasMore}}">
         <bw hintText="暂无渠道推广数据"></bw>
-    </v>
+    </view>
 </r>

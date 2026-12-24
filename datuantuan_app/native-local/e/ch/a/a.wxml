@@ -1,23 +1,23 @@
 <p show slow bind:close="close" title="预约卡券使用时间">
-    <v class="gk" slot="body">
-        <v class="m2">
-            <v class="gp"></v>
-            <v>选择时间后需团长审核，有问题请与团长沟通</v>
-        </v>
+    <view class="gk" slot="body">
+        <view class="m2">
+            <view class="gp"></view>
+            <view>选择时间后需团长审核，有问题请与团长沟通</view>
+        </view>
         <picker-view immediateChange bindchange="handleChange" class="bs_" value="{{selectedIdxs}}">
             <picker-view-column>
-                <v class="bu4" wx:for="{{yearOptions}}" wx:key="index">{{item}}年</v>
+                <view class="bu4" wx:for="{{yearOptions}}" wx:key="index">{{item}}年</view>
             </picker-view-column>
             <picker-view-column>
-                <v class="bu4" wx:for="{{monthOptions}}" wx:key="index">{{item}}月</v>
+                <view class="bu4" wx:for="{{monthOptions}}" wx:key="index">{{item}}月</view>
             </picker-view-column>
             <picker-view-column>
-                <v class="bu4" wx:for="{{dayOptions}}" wx:key="index">{{item}}日</v>
+                <view class="bu4" wx:for="{{dayOptions}}" wx:key="index">{{item}}日</view>
             </picker-view-column>
         </picker-view>
-        <v class="bu5">
-            <v bind:tap="qt" class="btn">确定申请</v>
-        </v>
+        <view class="bu5">
+            <view bind:tap="qt" class="btn">确定申请</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

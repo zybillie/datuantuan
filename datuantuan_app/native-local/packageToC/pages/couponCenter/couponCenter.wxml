@@ -1,29 +1,29 @@
 <r style="display: contents">
     <el usePlace title="我的优惠券"></el>
-    <v class="g0p">
-        <v class="d7o" wx:if="{{nickName}}">
+    <view class="g0p">
+        <view class="d7o" wx:if="{{nickName}}">
             <a src="{{avatar}}" vClass="h"></a>
-            <v class="alw">{{nickName}}</v>
-        </v>
-        <v class="gih">
-            <v bind:tap="Y3" class="cp5 {{activeCouponStatus===item.status?'lz':''}}" data-status="{{item.status}}" wx:for="{{couponStatus}}" wx:key="value">{{item.statusDesc}}</v>
-        </v>
-        <v class="a7y" wx:if="{{couponList.length}}">
+            <view class="alw">{{nickName}}</view>
+        </view>
+        <view class="gih">
+            <view bind:tap="Y3" class="cp5 {{activeCouponStatus===item.status?'lz':''}}" data-status="{{item.status}}" wx:for="{{couponStatus}}" wx:key="value">{{item.statusDesc}}</view>
+        </view>
+        <view class="a7y" wx:if="{{couponList.length}}">
             <s bind:loadMore="Y4" hasMore="{{hasMore}}" loading="{{pageLoading}}" noMoreText="" rootMargin="{{250}}">
                 <vg bind:useCoupon="useCoupon" index="{{index}}" item="{{item}}" trackingInfo="{{trackingInfo}}" wx:for="{{couponList}}" wx:key="index"></vg>
             </s>
-        </v>
-    </v>
-    <v class="tt {{activeCouponStatus===COUPON_STATUS.UNUSED&&!captainUserNo?'g0q':''}}" wx:if="{{!hasMore&&!pageLoading&&!couponList.length}}">
+        </view>
+    </view>
+    <view class="tt {{activeCouponStatus===COUPON_STATUS.UNUSED&&!captainUserNo?'g0q':''}}" wx:if="{{!hasMore&&!pageLoading&&!couponList.length}}">
         <bw hintText="暂无优惠" type="goods"></bw>
-    </v>
+    </view>
     <block wx:if="{{showReceiveEntry&&(receiveCouponList.length||receiveHasMore)}}">
-        <v class="g0r">
+        <view class="g0r">
             <a src="wx/23c8" vClass="a4u"></a>
-            <v class="g0s">精选好券</v>
-            <v class="g0t"></v>
-            <v class="g0u">领券跟团更优惠</v>
-        </v>
+            <view class="g0s">精选好券</view>
+            <view class="g0t"></view>
+            <view class="g0u">领券跟团更优惠</view>
+        </view>
         <s bind:loadMore="queryReceiveCouponList" hasMore="{{receiveHasMore}}" loading="{{isReceiveLoading}}" noMoreText="没有更多了" rootMargin="{{250}}">
             <vh item="{{item}}" wx:for="{{receiveCouponList}}" wx:key="index"></vh>
         </s>

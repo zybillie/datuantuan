@@ -1,28 +1,28 @@
 <c useDefaultBg showClose="{{false}}" styles="{{styles}}">
-    <v class="gm">
+    <view class="gm">
         <g bind:tap="N3" externalClass="bq" src="{{imgUtil.getCDNImgURL('wx/e358')}}"></g>
-        <v class="t">编辑公告贴片</v>
+        <view class="t">编辑公告贴片</view>
         <hc item="{{currentEditeNotice}}"></hc>
-        <v class="d4f">
-            <v class="fle">标题</v>
+        <view class="d4f">
+            <view class="fle">标题</view>
             <input bindinput="onAmountChange" class="d4j" confirmType="done" cursorSpacing="50" data-maxlength="{{currentEditeNotice.l0}}" data-type="title" placeholder="请输入内容" placeholderClass="d4i" type="text" value="{{currentEditeNotice.title}}"></input>
-        </v>
-        <v class="d4f">
-            <v class="fle">描述</v>
+        </view>
+        <view class="d4f">
+            <view class="fle">描述</view>
             <input bindinput="onAmountChange" class="d4j" confirmType="done" cursorSpacing="50" data-maxlength="{{currentEditeNotice.l1}}" data-type="textLine1" placeholder="请输入内容" placeholderClass="d4i" type="text" value="{{currentEditeNotice.textLine1}}"></input>
-        </v>
-        <v class="d4f">
-            <v class="fle"></v>
+        </view>
+        <view class="d4f">
+            <view class="fle"></view>
             <input bindinput="onAmountChange" class="d4j" confirmType="done" cursorSpacing="50" data-maxlength="{{currentEditeNotice.l2}}" data-type="textLine2" placeholder="请输入内容" placeholderClass="d4i" type="text" value="{{currentEditeNotice.textLine2}}"></input>
-        </v>
-        <v class="d4f">
-            <v class="fle"></v>
+        </view>
+        <view class="d4f">
+            <view class="fle"></view>
             <input bindinput="onAmountChange" class="d4j" confirmType="done" cursorSpacing="50" data-maxlength="{{currentEditeNotice.l3}}" data-type="textLine3" placeholder="请输入内容" placeholderClass="d4i" type="text" value="{{currentEditeNotice.textLine3}}"></input>
-        </v>
-        <v class="d4f">
-            <v class="fle"></v>
+        </view>
+        <view class="d4f">
+            <view class="fle"></view>
             <input bindinput="onAmountChange" class="d4j" confirmType="done" cursorSpacing="50" data-maxlength="{{currentEditeNotice.l4}}" data-type="textLine4" placeholder="请输入内容" placeholderClass="d4i" type="text" value="{{currentEditeNotice.textLine4}}"></input>
-        </v>
-        <v bind:tap="submit" class="lf">确认添加</v>
-    </v>
+        </view>
+        <view bind:tap="submit" class="lf">确认添加</view>
+    </view>
 </c>

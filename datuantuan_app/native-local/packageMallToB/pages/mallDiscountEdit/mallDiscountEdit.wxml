@@ -1,55 +1,55 @@
 <r style="display: contents">
     <el usePlace title="{{isEdit?'修改':'新建'}}满减优惠"></el>
-    <v class="mall-discount-container">
-        <v class="aiy">
-            <v class="t">满减名称</v>
-            <v class="dd">
-                <v class="feh">
+    <view class="mall-discount-container">
+        <view class="aiy">
+            <view class="t">满减名称</view>
+            <view class="dd">
+                <view class="feh">
                     <input bindinput="N0" class="y4" placeholder="默认展示第一个满减梯度，例满50减8" placeholderClass="c" value="{{discountActivityName}}"></input>
-                    <v class="v6">{{discountActivityName.length}}/{{DISCOUNT_NAME_MAX_LENGTH}}</v>
-                </v>
-            </v>
-        </v>
-        <v class="aiy fej">
-            <v class="left">
-                <v class="t">店铺首页展示</v>
-                <v class="dl">开启后在首页展示，最多展示{{SHOW_DISCOUNT_ACTIVITY_MAX_NUM}}个，无商品不展示</v>
-            </v>
-            <v bindtap="N1" class="right">
+                    <view class="v6">{{discountActivityName.length}}/{{DISCOUNT_NAME_MAX_LENGTH}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="aiy fej">
+            <view class="left">
+                <view class="t">店铺首页展示</view>
+                <view class="dl">开启后在首页展示，最多展示{{SHOW_DISCOUNT_ACTIVITY_MAX_NUM}}个，无商品不展示</view>
+            </view>
+            <view bindtap="N1" class="right">
                 <switch checked="{{showInHomepage}}" color="#07C160" disabled="{{!canHomeShow}}" style="scale: 0.88; margin-right: -12rpx"></switch>
-            </v>
-        </v>
-        <v class="aiy fek">
-            <v class="aw2">
-                <v class="t">满减梯度</v>
-                <v class="dl">每个满减最多设置{{DISCOUNT_ITEMS_MAX_NUM}}个梯度</v>
-                <v class="vm">
-                    <v class="dh_" wx:for="{{items}}" wx:key="index">
-                        <v class="feh">
-                            <v class="eo">满</v>
+            </view>
+        </view>
+        <view class="aiy fek">
+            <view class="aw2">
+                <view class="t">满减梯度</view>
+                <view class="dl">每个满减最多设置{{DISCOUNT_ITEMS_MAX_NUM}}个梯度</view>
+                <view class="vm">
+                    <view class="dh_" wx:for="{{items}}" wx:key="index">
+                        <view class="feh">
+                            <view class="eo">满</view>
                             <input bindblur="N2" data-path="items[{{index}}].minAmount" placeholder="请输入" placeholderClass="c" type="digit" value="{{item.minAmount}}"></input>
-                            <v class="v6">元</v>
-                        </v>
-                        <v class="feh">
-                            <v class="eo">减</v>
+                            <view class="v6">元</view>
+                        </view>
+                        <view class="feh">
+                            <view class="eo">减</view>
                             <input bindblur="N2" data-path="items[{{index}}].discountAmount" placeholder="请输入" placeholderClass="c" type="digit" value="{{item.discountAmount}}"></input>
-                            <v class="v6">元</v>
-                        </v>
-                        <v bindtap="handleDelete" class="d6y" data-index="{{index}}">删除</v>
-                    </v>
-                </v>
-            </v>
-            <v class="ha" wx:if="{{items.length<DISCOUNT_ITEMS_MAX_NUM}}">
-                <v bindtap="handleAdd" class="fei">新增梯度</v>
-            </v>
-        </v>
+                            <view class="v6">元</view>
+                        </view>
+                        <view bindtap="handleDelete" class="d6y" data-index="{{index}}">删除</view>
+                    </view>
+                </view>
+            </view>
+            <view class="ha" wx:if="{{items.length<DISCOUNT_ITEMS_MAX_NUM}}">
+                <view bindtap="handleAdd" class="fei">新增梯度</view>
+            </view>
+        </view>
         <t deltaHeight="{{162}}"></t>
-    </v>
-    <v class="dt1">
-        <v class="ha">
-            <v bindtap="handleSubmit" class="lm"> {{isEdit?'保存':'确定'}} </v>
-        </v>
+    </view>
+    <view class="dt1">
+        <view class="ha">
+            <view bindtap="handleSubmit" class="lm"> {{isEdit?'保存':'确定'}} </view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <pv bindclose="N3" bindconfirm="N4" contentText="{{usedGoodsNum}}个商品已设置该满减优惠，修改后，对应商品中满减优惠将自动修改" data-path="showEditConfirmDialog" show="{{showEditConfirmDialog}}" title="确认修改该满减优惠吗？"></pv>
 </r>

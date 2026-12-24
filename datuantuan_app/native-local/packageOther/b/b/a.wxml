@@ -1,38 +1,38 @@
-<v class="a6h external-class">
-    <v class="fgr">
-        <v class="alu" wx:if="{{orderInfo.ownerAvatar||orderInfo.ownerNickName}}">
+<view class="a6h external-class">
+    <view class="fgr">
+        <view class="alu" wx:if="{{orderInfo.ownerAvatar||orderInfo.ownerNickName}}">
             <j externalClass="h" src="{{orderInfo.ownerAvatar}}"></j>
-            <v class="alw">{{orderInfo.ownerNickName}}</v>
-        </v>
-        <v class="ek">{{orderInfo.activityTitle}}</v>
-    </v>
+            <view class="alw">{{orderInfo.ownerNickName}}</view>
+        </view>
+        <view class="ek">{{orderInfo.activityTitle}}</view>
+    </view>
     <block wx:if="{{orderInfo.subOrderList&&orderInfo.subOrderList.length>0}}">
-        <v class="fgs" wx:if="{{orderInfo.subOrderList.length===1}}">
+        <view class="fgs" wx:if="{{orderInfo.subOrderList.length===1}}">
             <j externalClass="fj" src="{{orderInfo.subOrderList[0].thumbUrl||DEFAULT_GOODS_IMG}}"></j>
-            <v class="ai0">
+            <view class="ai0">
                 <text>{{orderInfo.subOrderList[0].goodsName}}</text>
                 <text wx:if="{{order.goodsSpecification}}">({{orderInfo.subOrderList[0].goodsSpecification||''}})</text>
-            </v>
-            <v class="ej5">
-                <v class="g5">¥<text class="azy">{{orderInfo.subOrderList[0].orderAmountStr}}</text>
-                </v>
-                <v class="ame">共{{orderInfo.subOrderList[0].goodsNumber}}件</v>
-            </v>
-        </v>
+            </view>
+            <view class="ej5">
+                <view class="g5">¥<text class="azy">{{orderInfo.subOrderList[0].orderAmountStr}}</text>
+                </view>
+                <view class="ame">共{{orderInfo.subOrderList[0].goodsNumber}}件</view>
+            </view>
+        </view>
         <scroll-view wx:else>
-            <v class="abd">
-                <v class="abe" wx:for="{{orderInfo.subOrderList}}" wx:key="index">
+            <view class="abd">
+                <view class="abe" wx:for="{{orderInfo.subOrderList}}" wx:key="index">
                     <j externalClass="fj" src="{{item.thumbUrl||DEFAULT_GOODS_IMG}}"></j>
-                    <v class="ai0">{{item.goodsName}}</v>
-                    <v class="g5">¥<text class="azy">{{item.orderAmountStr}}</text>
-                    </v>
-                    <v class="ame">共{{item.goodsNumber}}件</v>
-                </v>
-            </v>
+                    <view class="ai0">{{item.goodsName}}</view>
+                    <view class="g5">¥<text class="azy">{{item.orderAmountStr}}</text>
+                    </view>
+                    <view class="ame">共{{item.goodsNumber}}件</view>
+                </view>
+            </view>
         </scroll-view>
     </block>
-    <v class="fgt">
-        <v class="d1">下单时间：{{orderInfo.confirmAtStr||orderInfo.createdAtStr}}</v>
+    <view class="fgt">
+        <view class="d1">下单时间：{{orderInfo.confirmAtStr||orderInfo.createdAtStr}}</view>
         <c0 status="{{orderInfo.aggregateStatus}}"></c0>
-    </v>
-</v>
+    </view>
+</view>

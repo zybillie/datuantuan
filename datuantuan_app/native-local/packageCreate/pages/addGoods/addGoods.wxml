@@ -1,240 +1,240 @@
 <import src="../../e/f/a.wxml"></import>
 <r style="display: contents">
     <el usePlace title="{{isEdit?'编辑商品':'添加商品'}}"></el>
-    <v class="dsu" wx:if="{{isHelpSell&&helpSellMallInfo.activityNo&&helpSellMallInfo.activityNo}}">
-        <v bindtap="goToSupplyMall" class="dsv">
-            <v class="left"> 供货店长： <v class="dsw">
+    <view class="dsu" wx:if="{{isHelpSell&&helpSellMallInfo.activityNo&&helpSellMallInfo.activityNo}}">
+        <view bindtap="goToSupplyMall" class="dsv">
+            <view class="left"> 供货店长： <view class="dsw">
                     <g externalClass="m4" mode="aspectFill" resizeWidth="48" src="{{helpSellMallInfo.avatar}}"></g>
-                    <v class="ait">{{helpSellMallInfo.mallName}}</v>
-                </v>
-            </v>
-            <v class="d"></v>
-        </v>
-    </v>
-    <v class="dr3">
-        <v class="dr4" wx:if="{{showQuantitySynchronize}}">
-            <v class="left">
-                <v class="t">设置为库存同步商品</v>
-                <v class="dl">开团后库存同步，不支持更改库存数量</v>
-            </v>
+                    <view class="ait">{{helpSellMallInfo.mallName}}</view>
+                </view>
+            </view>
+            <view class="d"></view>
+        </view>
+    </view>
+    <view class="dr3">
+        <view class="dr4" wx:if="{{showQuantitySynchronize}}">
+            <view class="left">
+                <view class="t">设置为库存同步商品</view>
+                <view class="dl">开团后库存同步，不支持更改库存数量</view>
+            </view>
             <switch disabled bindtap="handleChangeQuantitySync" checked="{{quantitySynchronize}}" color="#07C160" data-path="quantitySynchronize" style="scale: 0.88"></switch>
-        </v>
-        <v class="age">
-            <v class="bkd">
-                <v class="dot dr5">
-                    <v class="b91">
-                        <v class="bfw">商品名称<text class="dok">*</text>
-                        </v>
-                        <v class="dol">
-                            <text>{{goodsName.length||0}}</text>/120 (建议商品名称不超过28个字)</v>
-                    </v>
-                    <v bindtap="checkHelpSell">
+        </view>
+        <view class="age">
+            <view class="bkd">
+                <view class="dot dr5">
+                    <view class="b91">
+                        <view class="bfw">商品名称<text class="dok">*</text>
+                        </view>
+                        <view class="dol">
+                            <text>{{goodsName.length||0}}</text>/120 (建议商品名称不超过28个字)</view>
+                    </view>
+                    <view bindtap="checkHelpSell">
                         <textarea autoHeight disableDefaultPadding bindblur="onGoodsBlur" bindfocus="onGoodsNameFocus" bindinput="onChangeGoodsValue" class="a_h" data-name="goodsName" disabled="{{isHelpSell}}" placeholder="请输入商品名称（商品标题组成：商品描述+规格）" placeholderClass="c" value="{{goodsName}}"></textarea>
-                    </v>
-                </v>
+                    </view>
+                </view>
                 <li bind:handleCheck="gw" bind:select="changeShowSelectCategoryPanel" canPassQualification="{{canPassQualification}}" checkType="{{qualificationCheckType}}" missingQualificationAuditing="{{missingQualificationAuditing}}" qualificationMsg="{{qualificationMsg}}" showCategoryName="{{showCategoryName}}"></li>
-                <v class="dot dr5">
-                    <v class="b91">
-                        <v class="bfw">商品图片<text class="dok">*</text>
-                        </v>
-                        <v class="dol">
-                            <text>{{imageUrls.length}}</text>/9 (长按拖拽可调整顺序)</v>
-                    </v>
-                    <v class="dof">
+                <view class="dot dr5">
+                    <view class="b91">
+                        <view class="bfw">商品图片<text class="dok">*</text>
+                        </view>
+                        <view class="dol">
+                            <text>{{imageUrls.length}}</text>/9 (长按拖拽可调整顺序)</view>
+                    </view>
+                    <view class="dof">
                         <ee bind:addImage="addImage" bind:canNotEditAddClick="checkHelpSell" bind:changeImage="changeImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{!isHelpSell}}" countOneLine="{{5}}" galleryUrl="{{imageUrls}}" grap="{{24}}" imgClass="doe" itemClass="dod" itemHeight="{{118}}" itemWidth="{{118}}" length="{{9}}" showAddBtn="{{isHelpSell}}"></ee>
-                    </v>
-                </v>
-                <v class="dot dr6">
-                    <v class="bfw">价格(¥)<text class="dok">*</text>
-                    </v>
-                    <v bindtap="goToSetSpec" class="right" data-from="price" wx:if="{{skuList&&skuList.length>1}}">
+                    </view>
+                </view>
+                <view class="dot dr6">
+                    <view class="bfw">价格(¥)<text class="dok">*</text>
+                    </view>
+                    <view bindtap="goToSetSpec" class="right" data-from="price" wx:if="{{skuList&&skuList.length>1}}">
                         <text wx:if="{{priceInterval[0]!==priceInterval[1]}}">{{priceInterval[0]}}-{{priceInterval[1]}}</text>
                         <text wx:else>{{priceInterval[0]}}</text>
-                    </v>
-                    <v class="right" wx:else>
+                    </view>
+                    <view class="right" wx:else>
                         <input data-required bindblur="onPriceModifyBlur" bindinput="onChangeGoodsValue" bindtap="checkHelpSell" class="dr_" data-path="skuList[0].priceInYuan" data-required-message="请输入价格" data-type="price" disabled="{{isHelpSell}}" placeholder="0.00" placeholderClass="c" style="font-size: 30rpx" type="digit" value="{{skuList[0].priceInYuan}}"></input>
-                    </v>
-                </v>
+                    </view>
+                </view>
                 <ll bind:onCategoryChange="onChangeGoodsValue" bind:onTabBarListChange="handleTabBarListChange" data-name="categoryId" groupType="{{groupType}}" tabKey="{{categoryId}}" tabs="{{tabBarList}}"></ll>
-            </v>
-            <v class="bkd" wx:if="{{goodsPropTemplateList.length}}">
+            </view>
+            <view class="bkd" wx:if="{{goodsPropTemplateList.length}}">
                 <lg bind:changeGoodsPropSelect="gt" categoryInfo="{{categoryInfo}}" disabled="{{isHelpSell||isDroneRegulatedGoods}}" goodsPropDataMp="{{goodsPropDataMp}}" goodsPropTemplateList="{{goodsPropTemplateList}}" id="goods-property-list"></lg>
-            </v>
-            <v class="bkd">
-                <v class="dot dr5">
-                    <v class="b91">
-                        <v class="bfw">商品描述</v>
-                        <v class="dol">
-                            <text>{{description.length||0}}</text>/2000</v>
-                    </v>
-                    <v bindtap="checkHelpSell">
+            </view>
+            <view class="bkd">
+                <view class="dot dr5">
+                    <view class="b91">
+                        <view class="bfw">商品描述</view>
+                        <view class="dol">
+                            <text>{{description.length||0}}</text>/2000</view>
+                    </view>
+                    <view bindtap="checkHelpSell">
                         <textarea autoHeight disableDefaultPadding bindblur="handleIntroInput" bindinput="handleIntroInput" class="a_h" disabled="{{isHelpSell}}" maxlength="{{productDes}}" placeholder="请输入商品具体描述" placeholderClass="c" value="{{description}}"></textarea>
-                    </v>
-                </v>
-                <v class="dot dr5">
-                    <v class="b91">
-                        <v class="bfw">商品视频</v>
-                        <v class="dol">
-                            <text>{{videoList.length}}</text>/1</v>
-                    </v>
-                    <v class="dof">
+                    </view>
+                </view>
+                <view class="dot dr5">
+                    <view class="b91">
+                        <view class="bfw">商品视频</view>
+                        <view class="dol">
+                            <text>{{videoList.length}}</text>/1</view>
+                    </view>
+                    <view class="dof">
                         <hv addHeight="{{118}}" addWidth="{{118}}" bind:add="appendVideoByUnique" bind:canNotEditAddClick="checkHelpSell" bind:onDelete="handleDeleteVideo" canEdit="{{!isHelpSell}}" isPlaying="{{isPlaying}}" itemContent="{{videoList[0]}}" needRisk="{{false}}" showAddBtn="{{isHelpSell}}"></hv>
-                    </v>
-                </v>
-                <v class="dsj">
-                    <v class="ag5">规格</v>
-                    <v class="dsl">
-                        <v bindtap="goToSetSpec" data-target="skuList" data-unique="{{item}}" wx:if="{{skuInfoList.length>1||skuInfoList.length===1&&skuInfoList[0].specList.length>1}}">
-                            <v class="dsm" wx:for="{{skuInfoList}}" wx:for-item="specItem" wx:key="index">
+                    </view>
+                </view>
+                <view class="dsj">
+                    <view class="ag5">规格</view>
+                    <view class="dsl">
+                        <view bindtap="goToSetSpec" data-target="skuList" data-unique="{{item}}" wx:if="{{skuInfoList.length>1||skuInfoList.length===1&&skuInfoList[0].specList.length>1}}">
+                            <view class="dsm" wx:for="{{skuInfoList}}" wx:for-item="specItem" wx:key="index">
                                 <text wx:if="{{specItem.parentName&&specItem.parentName!=='默认规格'}}">{{specItem.parentName}}:</text>
                                 <text wx:for="{{specItem.specList}}" wx:for-index="idx" wx:for-item="specName" wx:key="*this">{{idx!==0?',':''}}{{specName.name}}</text>
-                            </v>
-                        </v>
-                        <v class="dsm" wx:else>
+                            </view>
+                        </view>
+                        <view class="dsm" wx:else>
                             <input bindblur="onGoodsSkuSpecBlur" bindinput="onChangeGoodsValue" class="dr_" data-target="skuInfoList[0].specList[0].name" data-unique="{{item}}" disabled="{{isHelpSell}}" placeholder="请输入单个规格名称" placeholderClass="c" value="{{skuInfoList[0].specList[0].name}}"></input>
-                        </v>
-                        <v data-add-new bindtap="goToSetSpec" class="dsn" data-target="skuList" data-unique="{{item}}" wx:if="{{!isHelpSell}}">
+                        </view>
+                        <view data-add-new bindtap="goToSetSpec" class="dsn" data-target="skuList" data-unique="{{item}}" wx:if="{{!isHelpSell}}">
                             <text>添加多规格</text>
-                        </v>
-                    </v>
-                </v>
-                <v class="dot dr6">
-                    <v class="bfw">库存</v>
-                    <v bindtap="{{skuList&&skuList.length>1?'goToSetSpec':''}}" class="right" data-from="{{skuList&&skuList.length>1?'quantity':''}}">
-                        <v class="dr7" wx:if="{{skuList&&skuList.length>1}}"> {{skuList.length}}个规格， <text class="f58" wx:if="{{quantityType===1}}">不限</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="dot dr6">
+                    <view class="bfw">库存</view>
+                    <view bindtap="{{skuList&&skuList.length>1?'goToSetSpec':''}}" class="right" data-from="{{skuList&&skuList.length>1?'quantity':''}}">
+                        <view class="dr7" wx:if="{{skuList&&skuList.length>1}}"> {{skuList.length}}个规格， <text class="f58" wx:if="{{quantityType===1}}">不限</text>
                             <text class="f58" wx:else>共{{totalQuantity}}个</text>
                             <block wx:if="{{preQuantitySynchronize}}">，<text class="ll f58">库存同步</text>
                             </block>
-                            <v class="dr-" wx:if="{{preQuantitySynchronize||isMallGoods&&goodsId}}"> (已{{isMallGoods?'售':'团'}}<text class="ll f58">{{soldQuantity||0}}件</text>
+                            <view class="dr-" wx:if="{{preQuantitySynchronize||isMallGoods&&goodsId}}"> (已{{isMallGoods?'售':'团'}}<text class="ll f58">{{soldQuantity||0}}件</text>
                                 <block wx:if="{{reserveQuantity>0}}">，支付中<text class="ll f58">{{reserveQuantity||0}}件</text>
                                 </block>，可售<text class="ll f58" wx:if="{{quantityType===1}}">不限</text>
-                                <text class="ll f58" wx:else>{{totalQuantity-(soldQuantity||0)-(reserveQuantity||0)}}件</text>) </v>
-                            <v class="d don" wx:if="{{skuList&&skuList.length>1&&!preQuantitySynchronize}}"></v>
-                        </v>
-                        <v wx:else>
+                                <text class="ll f58" wx:else>{{totalQuantity-(soldQuantity||0)-(reserveQuantity||0)}}件</text>) </view>
+                            <view class="d don" wx:if="{{skuList&&skuList.length>1&&!preQuantitySynchronize}}"></view>
+                        </view>
+                        <view wx:else>
                             <input bindblur="onQuantityBlur" bindinput="onChangeGoodsValue" bindtap="checkHelpSell" class="dr8" data-name="skuList[0].totalQuantity" data-quantity-value="{{skuList[0].totalQuantity}}" disabled="{{isHelpSell}}" placeholder="不限" placeholderClass="c" type="number" value="{{skuList[0].totalQuantity>=UNLIMITED_GOODS_QUANTITY?'':skuList[0].totalQuantity}}"></input>
-                            <v class="dr-" wx:if="{{preQuantitySynchronize||isMallGoods&&goodsId}}"> (已{{isMallGoods?'售':'团'}}<text class="ll f58">{{soldQuantity||0}}件</text>
+                            <view class="dr-" wx:if="{{preQuantitySynchronize||isMallGoods&&goodsId}}"> (已{{isMallGoods?'售':'团'}}<text class="ll f58">{{soldQuantity||0}}件</text>
                                 <block wx:if="{{reserveQuantity>0}}">，支付中<text class="ll f58">{{reserveQuantity||0}}件</text>
                                 </block>，可售<text class="ll f58" wx:if="{{quantityType===1}}">不限</text>
-                                <text class="ll f58" wx:else>{{totalQuantity-(soldQuantity||0)-(reserveQuantity||0)}}件</text>) </v>
-                        </v>
-                    </v>
-                </v>
-                <v class="dot dr6" wx:if="{{transportChargeByWeight}}">
+                                <text class="ll f58" wx:else>{{totalQuantity-(soldQuantity||0)-(reserveQuantity||0)}}件</text>) </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="dot dr6" wx:if="{{transportChargeByWeight}}">
                     <text class="bfw">重量(kg)</text>
-                    <v>
+                    <view>
                         <input bindblur="handleStandardBlur" bindinput="L" bindtap="checkHelpSell" class="dr_" cursorSpacing="100" data-max="999.999" data-max-message="商品重量不能超过999.999kg" data-path="weight" data-type="weight" disabled="{{isHelpSell}}" placeholder="请输入商品重量(含包装)" placeholderClass="c" style="font-size: 30rpx" type="digit" value="{{weight||null}}"></input>
-                    </v>
-                </v>
-                <v class="dot dr6">
+                    </view>
+                </view>
+                <view class="dot dr6">
                     <text class="bfw">划线价(¥)</text>
-                    <v class="dr9">
+                    <view class="dr9">
                         <input bindblur="onMarketPriceBlur" bindinput="onChangeGoodsValue" bindtap="checkHelpSell" class="dr_" cursorSpacing="100" data-min="{{priceInterval[1]}}" data-min-message="划线价建议高于商品价格" data-name="marketPriceYuan" data-path="marketPriceYuan" data-type="price" disabled="{{isHelpSell}}" placeholder="划线价建议高于商品价格" placeholderClass="c" style="font-size: 30rpx" type="digit" value="{{marketPriceYuan}}"></input>
-                    </v>
-                </v>
-                <v class="dot dr6" wx:if="{{groupType===GROUP_TYPE.normal}}">
-                    <v class="bfw">成本价(¥)</v>
-                    <v bindtap="goToSetSpec" class="right dsd" data-from="price" wx:if="{{skuList&&skuList.length>1}}">
+                    </view>
+                </view>
+                <view class="dot dr6" wx:if="{{groupType===GROUP_TYPE.normal}}">
+                    <view class="bfw">成本价(¥)</view>
+                    <view bindtap="goToSetSpec" class="right dsd" data-from="price" wx:if="{{skuList&&skuList.length>1}}">
                         <block wx:if="{{realCostPriceInterval[0]!==realCostPriceInterval[1]}}"> {{realCostPriceInterval[0]}}-{{realCostPriceInterval[1]}} </block>
                         <block wx:elif="{{realCostPriceInterval[0]!==''}}">{{realCostPriceInterval[0]}}</block>
                         <text class="c" wx:else>用于利润核算，仅团长可见</text>
-                    </v>
-                    <v class="right dsd" wx:else>
+                    </view>
+                    <view class="right dsd" wx:else>
                         <input bindblur="handleCostPriceBlur" bindinput="handleCostPriceInput" bindtap="checkHelpSell" class="dr_" cursorSpacing="100" data-path="skuList[0].costPriceInYuan" disabled="{{isHelpSell}}" placeholder="用于利润核算，仅团长可见" placeholderClass="c" style="font-size: 30rpx" type="digit" value="{{skuList[0].costPriceInYuan}}"></input>
-                    </v>
-                </v>
+                    </view>
+                </view>
                 <block wx:if="{{isMallGoods&&useMallTemplate}}">
-                    <v class="dot dr6">
-                        <v class="bfw">物流方式</v>
-                        <v class="right dsf">{{mallExpressText}}</v>
-                    </v>
-                    <v class="dot" wx:if="{{showTempalte&&!(isHelpSell&&helpSellMallInfo.activityNo&&helpSellMallInfo.activityNo)}}">
-                        <v class="bfw">快递运费模版</v>
-                        <v bindtap="goToTemplate" class="right">
-                            <v class="dse" wx:if="{{costTemplateName}}">
-                                <text wx:if="{{isDefault}}">(默认)</text>{{costTemplateName}}</v>
-                            <v class="c" wx:else>未选择，默认全国包邮</v>
-                            <v class="d"></v>
-                        </v>
-                    </v>
+                    <view class="dot dr6">
+                        <view class="bfw">物流方式</view>
+                        <view class="right dsf">{{mallExpressText}}</view>
+                    </view>
+                    <view class="dot" wx:if="{{showTempalte&&!(isHelpSell&&helpSellMallInfo.activityNo&&helpSellMallInfo.activityNo)}}">
+                        <view class="bfw">快递运费模版</view>
+                        <view bindtap="goToTemplate" class="right">
+                            <view class="dse" wx:if="{{costTemplateName}}">
+                                <text wx:if="{{isDefault}}">(默认)</text>{{costTemplateName}}</view>
+                            <view class="c" wx:else>未选择，默认全国包邮</view>
+                            <view class="d"></view>
+                        </view>
+                    </view>
                 </block>
-                <v class="dot dr6">
-                    <v class="bfw">商品编码</v>
-                    <v bindtap="goToSetSpec" class="right dsd" data-from="identifier" wx:if="{{skuList&&skuList.length>1}}">
+                <view class="dot dr6">
+                    <view class="bfw">商品编码</view>
+                    <view bindtap="goToSetSpec" class="right dsd" data-from="identifier" wx:if="{{skuList&&skuList.length>1}}">
                         <block wx:if="{{externalSkuIdUtil.getExternalIdNum( {skuList:skuList} )}}"> 已设置{{externalSkuIdUtil.getExternalIdNum( {skuList:skuList} )}}个 </block>
                         <text class="c" wx:else>用于供应链订单统计和追踪</text>
-                    </v>
-                    <v class="right dsd" wx:else>
+                    </view>
+                    <view class="right dsd" wx:else>
                         <input bindblur="handleStandardBlur" bindinput="L" bindtap="checkHelpSell" class="dr_" cursorSpacing="100" data-maxlength="30" data-maxlength-message="商品编码最多30个字符" data-path="skuList[0].externalSkuId" disabled="{{isHelpSell}}" placeholder="用于供应链订单统计和追踪" placeholderClass="c" style="font-size: 30rpx" value="{{skuList[0].externalSkuId}}"></input>
-                    </v>
-                </v>
+                    </view>
+                </view>
                 <template is="goodsTagsItem" data="{{labels:labels,extraClass:'item-small'}}" wx:if="{{!(isHelpSell&&helpSellMallInfo.activityNo&&helpSellMallInfo.activityNo)}}"></template>
                 <block wx:if="{{groupType===GROUP_TYPE.mall}}">
-                    <v class="dsr" wx:if="{{showMallHelpSell&&!(isHelpSell&&helpSellMallInfo.activityNo&&helpSellMallInfo.activityNo)}}">
-                        <v class="dot">
-                            <v class="bfw">
-                                <v>设置为可帮卖商品</v>
-                                <v class="dsa">开启后，可设置帮卖商品的佣金比例</v>
-                            </v>
-                            <v class="right">
+                    <view class="dsr" wx:if="{{showMallHelpSell&&!(isHelpSell&&helpSellMallInfo.activityNo&&helpSellMallInfo.activityNo)}}">
+                        <view class="dot">
+                            <view class="bfw">
+                                <view>设置为可帮卖商品</view>
+                                <view class="dsa">开启后，可设置帮卖商品的佣金比例</view>
+                            </view>
+                            <view class="right">
                                 <switch disabled bindchange="handleMallHelpSellChange" bindtap="handleSwitchTap" checked="{{enableHelpSell}}" color="#07C160" data-tracking="{{tracking.mallHelpSellSetting}}"></switch>
-                            </v>
-                        </v>
-                        <v class="dqd" wx:if="{{enableHelpSell}}">
-                            <v class="dss" wx:if="{{skuInfoList.length>1||skuInfoList.length===1&&skuInfoList[0].specList.length>1}}">佣金<text class="o_">{{externalSkuIdUtil.calcCommission(priceInterval,helpSellProportion)}}</text>元 </v>
-                            <v class="cnc" wx:else>
-                                <v class="dst">
-                                    <v class="left">佣金</v>
-                                    <v class="right">
-                                        <input bindblur="handleHelpSellCommissionInputBlur" bindinput="handleHelpSellCommissionChange" bindtap="handleCommissionTap" class="dr_" disabled="{{isHelpSell||skuList&&skuList.length>1||skuList&&skuList.length===1&&!skuList[0].priceInYuan}}" placeholder="请输入" type="digit" value="{{skuList&&skuList.length>1?'':helpSellCommission}}"></input>元 </v>
-                                </v>
-                            </v>
-                            <v class="bl_">
-                                <v class="dst">
-                                    <v class="left">比例</v>
-                                    <v class="right">
-                                        <input bindblur="handleHelpSellProportionInputBlur" bindinput="handleHelpSellProportionChange" bindtap="handleCommissionTap" class="dr_" disabled="{{isHelpSell||skuList&&skuList.length===1&&!skuList[0].priceInYuan}}" placeholder="请输入" type="digit" value="{{helpSellProportion}}"></input>% </v>
-                                </v>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="dsq">
-                        <v class="dot">
-                            <v class="bfw">
-                                <v>设置为秒杀商品</v>
-                                <v class="dsa">秒杀结束后，商品对用户不可见</v>
-                            </v>
-                            <v class="right">
+                            </view>
+                        </view>
+                        <view class="dqd" wx:if="{{enableHelpSell}}">
+                            <view class="dss" wx:if="{{skuInfoList.length>1||skuInfoList.length===1&&skuInfoList[0].specList.length>1}}">佣金<text class="o_">{{externalSkuIdUtil.calcCommission(priceInterval,helpSellProportion)}}</text>元 </view>
+                            <view class="cnc" wx:else>
+                                <view class="dst">
+                                    <view class="left">佣金</view>
+                                    <view class="right">
+                                        <input bindblur="handleHelpSellCommissionInputBlur" bindinput="handleHelpSellCommissionChange" bindtap="handleCommissionTap" class="dr_" disabled="{{isHelpSell||skuList&&skuList.length>1||skuList&&skuList.length===1&&!skuList[0].priceInYuan}}" placeholder="请输入" type="digit" value="{{skuList&&skuList.length>1?'':helpSellCommission}}"></input>元 </view>
+                                </view>
+                            </view>
+                            <view class="bl_">
+                                <view class="dst">
+                                    <view class="left">比例</view>
+                                    <view class="right">
+                                        <input bindblur="handleHelpSellProportionInputBlur" bindinput="handleHelpSellProportionChange" bindtap="handleCommissionTap" class="dr_" disabled="{{isHelpSell||skuList&&skuList.length===1&&!skuList[0].priceInYuan}}" placeholder="请输入" type="digit" value="{{helpSellProportion}}"></input>% </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="dsq">
+                        <view class="dot">
+                            <view class="bfw">
+                                <view>设置为秒杀商品</view>
+                                <view class="dsa">秒杀结束后，商品对用户不可见</view>
+                            </view>
+                            <view class="right">
                                 <switch bindchange="handleGoodsActivityTypeChange" bindtap="checkHelpSell" checked="{{goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE}}" color="#07C160" disabled="{{isHelpSell}}"></switch>
-                            </v>
-                        </v>
-                        <v bindtap="checkHelpSell" class="dqd" wx:if="{{goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE}}">
-                            <v class="cnc">
+                            </view>
+                        </view>
+                        <view bindtap="checkHelpSell" class="dqd" wx:if="{{goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE}}">
+                            <view class="cnc">
                                 <g3 bind:change="onGoodsStartTimeChange" customTextColor="#58595B" disabled="{{isHelpSell}}" showText="{{spikeStartTimeText}}" value="{{spikeStartTimeStr}}"></g3>
-                            </v>
-                            <v class="_w"></v>
-                            <v class="bl_">
+                            </view>
+                            <view class="_w"></view>
+                            <view class="bl_">
                                 <g3 bind:change="onGoodsEndTimeChange" customTextColor="#58595B" disabled="{{isHelpSell}}" showText="{{spikeEndTimeText}}" value="{{spikeEndTimeStr}}"></g3>
-                            </v>
-                        </v>
-                    </v>
-                    <v bindtap="gotoSetDiscount" class="dot discount-item">
-                        <v class="bfw">设置满减优惠</v>
-                        <v class="cyy">
-                            <v class="dsi" wx:if="{{promoInfo.promotionEventName}}">{{promoInfo.promotionEventName}}</v>
-                            <v class="c" wx:else>不参与满减活动</v>
-                            <v class="d"></v>
-                        </v>
-                    </v>
+                            </view>
+                        </view>
+                    </view>
+                    <view bindtap="gotoSetDiscount" class="dot discount-item">
+                        <view class="bfw">设置满减优惠</view>
+                        <view class="cyy">
+                            <view class="dsi" wx:if="{{promoInfo.promotionEventName}}">{{promoInfo.promotionEventName}}</view>
+                            <view class="c" wx:else>不参与满减活动</view>
+                            <view class="d"></view>
+                        </view>
+                    </view>
                 </block>
-            </v>
-        </v>
-        <v class="vn" wx:if="{{!isMallGoods}}">温馨提示：修改商品库信息不会同步和影响线上已开团的同一商品的信息详情。</v>
-    </v>
-    <v class="tl">
-        <v bindtap="handleXcMaterialImport" class="btn dso c_s" wx:if="{{hasXcMaterialImport&&!isEdit}}">从相册素材导入</v>
-        <v bindtap="handleConfirm" class="btn {{hasXcMaterialImport&&!isEdit?'dso':''}}">确认{{isEdit?'编辑':'添加'}}</v>
-    </v>
+            </view>
+        </view>
+        <view class="vn" wx:if="{{!isMallGoods}}">温馨提示：修改商品库信息不会同步和影响线上已开团的同一商品的信息详情。</view>
+    </view>
+    <view class="tl">
+        <view bindtap="handleXcMaterialImport" class="btn dso c_s" wx:if="{{hasXcMaterialImport&&!isEdit}}">从相册素材导入</view>
+        <view bindtap="handleConfirm" class="btn {{hasXcMaterialImport&&!isEdit?'dso':''}}">确认{{isEdit?'编辑':'添加'}}</view>
+    </view>
     <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
     <lh bind:close="gs" bind:select="gq" categoryInfo="{{categoryInfo}}" categoryScene="{{categoryScene}}" show="{{showSelectCategoryPanel}}"></lh>
     <an id="_wxModal"></an>

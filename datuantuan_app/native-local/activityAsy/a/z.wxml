@@ -1,15 +1,15 @@
-<v class="iw external-class">
+<view class="iw external-class">
     <block wx:if="{{!url}}">
         <a mode="aspectFit" src="{{cover||defaultVideoCover}}" vClass="ix"></a>
         <a mode="aspectFill" src="{{cover||defaultVideoCover}}" vClass="iy"></a>
         <a src="wx/794d" vClass="iz"></a>
     </block>
     <video autoplay showFullscreenBtn showMuteBtn bindended="lw" bindtimeupdate="lz" direction="{{0}}" id="_video" objectFit="contain" src="{{url}}" wx:elif="{{playing}}"></video>
-    <v catchtap="lx" wx:else>
+    <view catchtap="lx" wx:else>
         <a mode="aspectFit" src="{{cover||defaultVideoCover}}" vClass="ix"></a>
         <a src="wx/6cf8" vClass="ea"></a>
         <a mode="aspectFill" src="{{cover||defaultVideoCover}}" vClass="iy"></a>
         <a src="wx/794d" vClass="iz"></a>
-    </v>
-</v>
-<v class="i0" wx:if="{{aigcVideo}}">疑似使用了AI生成技术</v>
+    </view>
+</view>
+<view class="i0" wx:if="{{aigcVideo}}">疑似使用了AI生成技术</view>

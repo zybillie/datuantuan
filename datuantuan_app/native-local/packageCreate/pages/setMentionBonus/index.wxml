@@ -1,175 +1,175 @@
 <r style="display: contents">
     <el usePlace title="{{title}}"></el>
-    <v class="aiy">
-        <v bindtap="gotoSelectMentionSites" class="ari">
+    <view class="aiy">
+        <view bindtap="gotoSelectMentionSites" class="ari">
             <text class="bfw">选择{{nickname}}</text>
-            <v class="dym">
+            <view class="dym">
                 <text class="cyy" wx:if="{{collectionSiteList.length}}">已选择{{collectionSiteList.length}}个</text>
                 <text class="dps" wx:else>未选择</text>
-                <v class="d"></v>
-            </v>
-        </v>
-        <v class="ecq" wx:if="{{showExplain}}">
-            <v class="ecr">
-                <v class="explain-left">
-                    <v>添加{{nickname}}说明</v>
-                    <v class="m2">团员下单时可见，如“满20份起送”</v>
-                </v>
+                <view class="d"></view>
+            </view>
+        </view>
+        <view class="ecq" wx:if="{{showExplain}}">
+            <view class="ecr">
+                <view class="explain-left">
+                    <view>添加{{nickname}}说明</view>
+                    <view class="m2">团员下单时可见，如“满20份起送”</view>
+                </view>
                 <switch disabled bindtap="handleSwitchUseExplain" checked="{{useExplain}}" color="#07C160" data-path="useExplain" type="switch" wx:if="{{!isNearbyGroup}}"></switch>
-            </v>
-            <v class="ecs" wx:if="{{useExplain}}">
+            </view>
+            <view class="ecs" wx:if="{{useExplain}}">
                 <s bind:loadMore="loadMentionData" hasMore="{{mentionHasMore&&(isExpended||mentionInfoList.length<3)}}" noMoreText="" rootMargin="{{200}}">
-                    <v class="ect" wx:if="{{isExpended||index<3}}" wx:for="{{mentionInfoList}}" wx:key="unique">
-                        <v class="a0y">
-                            <v class="j2">{{item.siteName}}</v>
-                        </v>
-                        <v class="ecv" wx:if="{{isNearbyGroup}}">
+                    <view class="ect" wx:if="{{isExpended||index<3}}" wx:for="{{mentionInfoList}}" wx:key="unique">
+                        <view class="a0y">
+                            <view class="j2">{{item.siteName}}</view>
+                        </view>
+                        <view class="ecv" wx:if="{{isNearbyGroup}}">
                             <text>满</text>
-                            <v class="ecw">
+                            <view class="ecw">
                                 <f3 customInput focus bindblur="handleStandardBlur" bindinput="L" data-maxlength="4" data-path="localMentionMap.{{item.siteNo}}.startDeliveryNumber" inputValue="{{localMentionMap[item.siteNo]&&localMentionMap[item.siteNo].startDeliveryNumber}}" inputareaClass="ecx" type="number"></f3>
-                            </v>
+                            </view>
                             <text>件 起送</text>
-                        </v>
+                        </view>
                         <f3 customInput focus bindblur="handleStandardBlur" bindinput="L" data-maxlength="40" data-path="localMentionMap.{{item.siteNo}}.tip" inputValue="{{localMentionMap[item.siteNo]&&localMentionMap[item.siteNo].tip}}" inputareaClass="ecu" placeholder="{{isNearbyGroup?'其他说明：如配送时间':nickname+'说明，如满多少可以送货上门'}}" placeholderStyle="color: #9c9c9c"></f3>
-                    </v>
+                    </view>
                 </s>
-                <v bindtap="setDataBooleanChange" class="d15" data-path="isExpended" wx:if="{{mentionInfoList.length>3}}">
-                    <block wx:if="{{isExpended}}"> 收起 <v class="a_b"></v>
+                <view bindtap="setDataBooleanChange" class="d15" data-path="isExpended" wx:if="{{mentionInfoList.length>3}}">
+                    <block wx:if="{{isExpended}}"> 收起 <view class="a_b"></view>
                     </block>
-                    <block wx:else> 展开全部 <v class="hy"></v>
+                    <block wx:else> 展开全部 <view class="hy"></view>
                     </block>
-                </v>
-            </v>
-        </v>
-    </v>
+                </view>
+            </view>
+        </view>
+    </view>
     <block wx:if="{{!isNearbyGroup}}">
-        <v class="aiy ecy">
-            <v class="b4s">
+        <view class="aiy ecy">
+            <view class="b4s">
                 <text class="t">{{nickname}}佣金发放方式</text>
-            </v>
-            <v class="ctr">
-                <v bindtap="handleCommissionCheck" class="ecz" data-value="{{false}}">
-                    <v class="ld {{!isDelayCommission?'lz':''}}"></v>
+            </view>
+            <view class="ctr">
+                <view bindtap="handleCommissionCheck" class="ecz" data-value="{{false}}">
+                    <view class="ld {{!isDelayCommission?'lz':''}}"></view>
                     <text class="brf">自动发放</text>
                     <text class="ec0">提货完成，佣金自动到账</text>
-                </v>
-                <v data-value bindtap="handleCommissionCheck" class="ecz">
-                    <v class="ld {{isDelayCommission?'lz':''}}"></v>
+                </view>
+                <view data-value bindtap="handleCommissionCheck" class="ecz">
+                    <view class="ld {{isDelayCommission?'lz':''}}"></view>
                     <text class="brf">手动发放</text>
                     <text class="ec0">需要您在收入统计页面发放</text>
-                </v>
-            </v>
-        </v>
-        <v class="aiy ec1">
-            <v class="chl">
-                <v bindtap="handleTabSelect" class="a1f" data-value="{{item.value}}" wx:for="{{TABLIST}}" wx:key="value">
-                    <v class="{{selectTab===item.value?'lz':''}}">{{item.name}}</v>
-                </v>
-            </v>
-            <v class="ec2" wx:if="{{selectTab===MENTION_RATE_TYPE.MENTION}}">
+                </view>
+            </view>
+        </view>
+        <view class="aiy ec1">
+            <view class="chl">
+                <view bindtap="handleTabSelect" class="a1f" data-value="{{item.value}}" wx:for="{{TABLIST}}" wx:key="value">
+                    <view class="{{selectTab===item.value?'lz':''}}">{{item.name}}</view>
+                </view>
+            </view>
+            <view class="ec2" wx:if="{{selectTab===MENTION_RATE_TYPE.MENTION}}">
                 <block wx:if="{{mentionHasMore||mentionInfoList.length}}">
-                    <v class="ec8" wx:if="{{mentionInfoList.length}}">
-                        <v class="ec9">
-                            <v class="t">佣金比例</v>
-                            <v class="a_-">{{nickname}}管理员可按您设置的比例，获得佣金</v>
-                        </v>
-                        <v bindtap="handleShowSetCommissionRatePopup" class="ec_">批量设置</v>
-                    </v>
+                    <view class="ec8" wx:if="{{mentionInfoList.length}}">
+                        <view class="ec9">
+                            <view class="t">佣金比例</view>
+                            <view class="a_-">{{nickname}}管理员可按您设置的比例，获得佣金</view>
+                        </view>
+                        <view bindtap="handleShowSetCommissionRatePopup" class="ec_">批量设置</view>
+                    </view>
                     <s bind:loadMore="loadMentionData" hasMore="{{mentionHasMore}}" noMoreText="" rootMargin="{{200}}">
-                        <v class="ec3" wx:for="{{mentionInfoList}}" wx:key="unique">
-                            <v class="ec4">{{item.siteName}}</v>
-                            <v class="ecc">
-                                <v class="alu" wx:if="{{item.siteManagerUserNo}}">
-                                    <v>{{nickname}}管理员：</v>
-                                    <v class="gh">
+                        <view class="ec3" wx:for="{{mentionInfoList}}" wx:key="unique">
+                            <view class="ec4">{{item.siteName}}</view>
+                            <view class="ecc">
+                                <view class="alu" wx:if="{{item.siteManagerUserNo}}">
+                                    <view>{{nickname}}管理员：</view>
+                                    <view class="gh">
                                         <a resizeWidth="{{48}}" src="{{item.siteManagerAvatar}}" vClass="h" webp="{{false}}"></a>
-                                    </v>
-                                    <v class="alw">{{item.siteManagerNickname}}</v>
-                                </v>
-                                <v class="c" wx:else>该{{nickname}}未设置管理员</v>
-                                <v bind:tap="handleInputTab" class="ec5 {{item.siteManagerUserNo?'':'b'}}"> 比例 <f3 focus bindblur="handleSetCommissionRateBySiteNo" data-unique="{{item.siteNo}}" disabled="{{!canEditCommissionRate||!item.siteManagerUserNo}}" inputValue="{{commissionRateMap[item.siteNo]||mentionSetShowRate||null}}" inputareaClass="ec6" placeholder="请输入" placeholderStyle="color: #9c9c9c"></f3>% </v>
-                            </v>
-                        </v>
+                                    </view>
+                                    <view class="alw">{{item.siteManagerNickname}}</view>
+                                </view>
+                                <view class="c" wx:else>该{{nickname}}未设置管理员</view>
+                                <view bind:tap="handleInputTab" class="ec5 {{item.siteManagerUserNo?'':'b'}}"> 比例 <f3 focus bindblur="handleSetCommissionRateBySiteNo" data-unique="{{item.siteNo}}" disabled="{{!canEditCommissionRate||!item.siteManagerUserNo}}" inputValue="{{commissionRateMap[item.siteNo]||mentionSetShowRate||null}}" inputareaClass="ec6" placeholder="请输入" placeholderStyle="color: #9c9c9c"></f3>% </view>
+                            </view>
+                        </view>
                     </s>
                 </block>
-            </v>
-            <v class="ec7" wx:if="{{selectTab===MENTION_RATE_TYPE.GOODS}}">
+            </view>
+            <view class="ec7" wx:if="{{selectTab===MENTION_RATE_TYPE.GOODS}}">
                 <block wx:if="{{goodsList.length}}">
-                    <v class="ec8">
-                        <v class="ec9">
-                            <v class="t">佣金比例</v>
-                            <v class="a_-">{{nickname}}管理员可按您设置的比例，获得佣金</v>
-                        </v>
-                        <v bindtap="handleShowSetCommissionRatePopup" class="ec_">批量设置</v>
-                    </v>
+                    <view class="ec8">
+                        <view class="ec9">
+                            <view class="t">佣金比例</view>
+                            <view class="a_-">{{nickname}}管理员可按您设置的比例，获得佣金</view>
+                        </view>
+                        <view bindtap="handleShowSetCommissionRatePopup" class="ec_">批量设置</view>
+                    </view>
                     <s bind:loadMore="loadCacheMore" hasMore="{{loadIndex<goodsList.length}}" noMoreText="" rootMargin="{{200}}">
-                        <v class="abe" wx:if="{{index<loadIndex}}" wx:for="{{goodsList}}" wx:key="unique">
-                            <v class="aco">
+                        <view class="abe" wx:if="{{index<loadIndex}}" wx:for="{{goodsList}}" wx:key="unique">
+                            <view class="aco">
                                 <a src="{{item.goodsImg}}" vClass="du6"></a>
-                            </v>
-                            <v class="adg">
-                                <v class="du7">
-                                    <v class="du8" wx:if="{{item.goodsGroupPurchase}}"></v>
-                                    <v class="d0 {{item.goodsGroupPurchase?'du9':''}}">{{item.goodsName}}</v>
-                                </v>
-                                <v class="z_">
-                                    <v class="ai0" wx:if="{{item.goodsDesc}}">{{item.goodsDesc}}</v>
-                                    <v class="du_">
-                                        <v class="abf dva">
+                            </view>
+                            <view class="adg">
+                                <view class="du7">
+                                    <view class="du8" wx:if="{{item.goodsGroupPurchase}}"></view>
+                                    <view class="d0 {{item.goodsGroupPurchase?'du9':''}}">{{item.goodsName}}</view>
+                                </view>
+                                <view class="z_">
+                                    <view class="ai0" wx:if="{{item.goodsDesc}}">{{item.goodsDesc}}</view>
+                                    <view class="du_">
+                                        <view class="abf dva">
                                             <text class="azy">￥</text>
                                             <text class="ka" wx:if="{{item.minPriceInYuan===item.maxPriceInYuan}}">{{item.minPriceInYuan}}</text>
                                             <text class="ka" wx:else>{{item.minPriceInYuan}}-{{item.maxPriceInYuan}}</text>
-                                        </v>
-                                        <v class="abf dvb" wx:if="{{item.goodsGroupPurchase}}">
+                                        </view>
+                                        <view class="abf dvb" wx:if="{{item.goodsGroupPurchase}}">
                                             <text>拼团价￥</text>
                                             <text wx:if="{{item.minGroupBuyPriceInYuan===item.maxGroupBuyPriceInYuan}}">{{item.minGroupBuyPriceInYuan}}</text>
                                             <text wx:else>{{item.minGroupBuyPriceInYuan}}-{{item.maxGroupBuyPriceInYuan}}</text>
-                                        </v>
-                                    </v>
-                                    <v class="dvj">
-                                        <v class="bjq">
-                                            <v class="dvo" wx:if="{{item.minPriceInYuan===item.maxPriceInYuan&&!item.goodsGroupPurchase}}">
-                                                <v bind:tap="handleInputTab" class="y4" data-disabled="{{item.disabled}}">
-                                                    <v class="dvv">佣金</v>
+                                        </view>
+                                    </view>
+                                    <view class="dvj">
+                                        <view class="bjq">
+                                            <view class="dvo" wx:if="{{item.minPriceInYuan===item.maxPriceInYuan&&!item.goodsGroupPurchase}}">
+                                                <view bind:tap="handleInputTab" class="y4" data-disabled="{{item.disabled}}">
+                                                    <view class="dvv">佣金</view>
                                                     <f3 focus bindblur="handleFixedChange" data-index="{{index}}" data-unique="{{item.unique}}" disabled="{{item.disabled||!canEditCommissionRate}}" inputValue="{{item.minSalary||null}}" inputareaClass="dvq" placeholder="请输入" placeholderStyle="color: #9c9c9c" type="digit"></f3>
-                                                    <v class="dvv">元</v>
-                                                </v>
-                                            </v>
-                                            <v class="dvo">
-                                                <v bind:tap="handleInputTab" class="y4" data-disabled="{{item.disabled}}">
-                                                    <v class="dvv">比例</v>
+                                                    <view class="dvv">元</view>
+                                                </view>
+                                            </view>
+                                            <view class="dvo">
+                                                <view bind:tap="handleInputTab" class="y4" data-disabled="{{item.disabled}}">
+                                                    <view class="dvv">比例</view>
                                                     <f3 focus bindblur="handlePercentChange" class="dvq" data-index="{{index}}" data-unique="{{item.unique}}" disabled="{{item.disabled||!canEditCommissionRate}}" inputValue="{{item.showRate||goodsCommissionRate||null}}" placeholder="请输入" placeholderStyle="color: #9c9c9c" type="digit"></f3>
-                                                    <v class="dvv">%</v>
-                                                </v>
-                                            </v>
-                                        </v>
-                                        <v class="bjq">
-                                            <v class="ddj" wx:if="{{item.minPriceInYuan!==item.maxPriceInYuan||item.goodsGroupPurchase}}"> 佣金<text class="dvn">{{item.minSalary===item.maxSalary?item.minSalary:item.minSalary+'-'+item.maxSalary}}</text>元 </v>
-                                        </v>
-                                        <v class="bjq">
-                                            <v class="ddj" wx:if="{{item.goodsGroupPurchase}}"> 拼团佣金<text class="dvn">{{item.minGroupBuySalary===item.maxGroupBuySalary?item.minGroupBuySalary:item.minGroupBuySalary+'-'+item.maxGroupBuySalary}}</text>元 </v>
-                                        </v>
-                                    </v>
-                                </v>
-                            </v>
-                        </v>
+                                                    <view class="dvv">%</view>
+                                                </view>
+                                            </view>
+                                        </view>
+                                        <view class="bjq">
+                                            <view class="ddj" wx:if="{{item.minPriceInYuan!==item.maxPriceInYuan||item.goodsGroupPurchase}}"> 佣金<text class="dvn">{{item.minSalary===item.maxSalary?item.minSalary:item.minSalary+'-'+item.maxSalary}}</text>元 </view>
+                                        </view>
+                                        <view class="bjq">
+                                            <view class="ddj" wx:if="{{item.goodsGroupPurchase}}"> 拼团佣金<text class="dvn">{{item.minGroupBuySalary===item.maxGroupBuySalary?item.minGroupBuySalary:item.minGroupBuySalary+'-'+item.maxGroupBuySalary}}</text>元 </view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
                     </s>
                 </block>
-            </v>
-        </v>
+            </view>
+        </view>
     </block>
-    <v class="tt" wx:if="{{selectTab===MENTION_RATE_TYPE.MENTION&&!mentionHasMore&&!mentionInfoList.length}}">
+    <view class="tt" wx:if="{{selectTab===MENTION_RATE_TYPE.MENTION&&!mentionHasMore&&!mentionInfoList.length}}">
         <bw hintText="请先选择{{nickname}}"></bw>
-    </v>
-    <v class="tt" wx:if="{{selectTab===MENTION_RATE_TYPE.GOODS&&!goodsList.length}}">
+    </view>
+    <view class="tt" wx:if="{{selectTab===MENTION_RATE_TYPE.GOODS&&!goodsList.length}}">
         <bw hintText="{{collectionSiteList.length?'请先选择商品':'请先选择'+nickname}}" type="{{collectionSiteList.length?'goods':'default'}}"></bw>
-    </v>
+    </view>
     <t deltaHeight="162"></t>
-    <v class="dt1">
-        <v class="dt2">
-            <v bindtap="submitData" class="lm {{confirmDisabled?'b':''}}">确定</v>
-        </v>
+    <view class="dt1">
+        <view class="dt2">
+            <view bindtap="submitData" class="lm {{confirmDisabled?'b':''}}">确定</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <lq bind:cancel="handleCloseSetCommissionRatePopup" bind:confirm="handleSetAllRate" maxCommissionRate="{{maxCommissionRate}}" selectTab="{{selectTab}}" wx:if="{{showSetCommissionRatePopup}}"></lq>
 </r>

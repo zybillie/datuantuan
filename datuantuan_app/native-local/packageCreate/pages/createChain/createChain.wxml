@@ -11,108 +11,108 @@
 </template>
 <r style="display: contents">
     <el customBackHandle enableScrollTop hiddenBorder bind:showHeaderChange="handleSwitchStickBar" bindback="back" isFixedTop="{{false}}" showHeader="{{false}}">
-        <v class="dy4 {{isHeaderBarStick?'':'ae2'}}" style="top: {{kttHeader.navBarHeight}}px">
-            <v bindtap="handleScrollToTab" class="dy5 {{activeTab==='introduce'?'lz':''}}" data-id="#introduce-container" data-offset="24" data-tab="introduce">介绍</v>
-            <v bindtap="handleScrollToTab" class="dy5 {{activeTab==='goods'?'lz':''}}" data-id="#goods-main-container" data-offset="24" data-tab="goods">商品</v>
-            <v bindtap="handleScrollToTab" class="dy5 {{activeTab==='setting'?'lz':''}}" data-id="#setting-container" data-tab="setting">设置</v>
-        </v>
+        <view class="dy4 {{isHeaderBarStick?'':'ae2'}}" style="top: {{kttHeader.navBarHeight}}px">
+            <view bindtap="handleScrollToTab" class="dy5 {{activeTab==='introduce'?'lz':''}}" data-id="#introduce-container" data-offset="24" data-tab="introduce">介绍</view>
+            <view bindtap="handleScrollToTab" class="dy5 {{activeTab==='goods'?'lz':''}}" data-id="#goods-main-container" data-offset="24" data-tab="goods">商品</view>
+            <view bindtap="handleScrollToTab" class="dy5 {{activeTab==='setting'?'lz':''}}" data-id="#setting-container" data-tab="setting">设置</view>
+        </view>
     </el>
-    <v class="customer-bg-container {{organizer.isOfficialShowUser?'dzq':''}}" style="background-image: url('{{bgUrl||(mallTheme!=MALL_THEME_TYPE.NONE?themeHeadImg:'')||(subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS?'https://promotion.pddpic.com/promo/ktt/wx/8c49.png.slim.png':defaultBGImg)}}');">
+    <view class="customer-bg-container {{organizer.isOfficialShowUser?'dzq':''}}" style="background-image: url('{{bgUrl||(mallTheme!=MALL_THEME_TYPE.NONE?themeHeadImg:'')||(subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS?'https://promotion.pddpic.com/promo/ktt/wx/8c49.png.slim.png':defaultBGImg)}}');">
         <ep noBizCard autoBg="{{!bgUrl&&!mallTheme}}" bind:openSetBg="openSetBg" hideCustomBtn="{{isCoronaGroup}}" userInfo="{{captainUserInfo}}"></ep>
-        <v class="dzr"></v>
-    </v>
-    <v bind:touchend="$onPageViewTouchEnd" class="dzw {{organizer.isOfficialShowUser?'dzq':''}}">
-        <v class="dzu" wx:if="{{noticeText}}">
-            <v bindtap="handleNoticeBoardTap" class="a6q">
-                <v class="dzv" style="{{noticeAnimation?'animation: '+noticeAnimation:''}}">{{noticeText}}</v>
-            </v>
-            <v bindtap="closeActivityAnnouncement" class="fp"></v>
-        </v>
-        <v class="gk gn">
+        <view class="dzr"></view>
+    </view>
+    <view bind:touchend="$onPageViewTouchEnd" class="dzw {{organizer.isOfficialShowUser?'dzq':''}}">
+        <view class="dzu" wx:if="{{noticeText}}">
+            <view bindtap="handleNoticeBoardTap" class="a6q">
+                <view class="dzv" style="{{noticeAnimation?'animation: '+noticeAnimation:''}}">{{noticeText}}</view>
+            </view>
+            <view bindtap="closeActivityAnnouncement" class="fp"></view>
+        </view>
+        <view class="gk gn">
             <e longObserver useNew bind:onEnter="handleActiveTabEnter" bind:onLeave="handleActiveTabLeave" data-next-tab="goods" data-tab="introduce" id="introduce-container" intersectionRatio="0.001" rootBottom="-100" rootTop="{{-80-kttHeader.navBarHeightRpx}}">
                 <l1 bind:liveIntroduceMsgChange="liveIntroduceMsgChange" liveCoverImage="{{liveCoverImage}}" liveSDefaultTitle="{{title}}" wx:if="{{isLivestream}}"></l1>
-                <v class="dzy" wx:else>
-                    <v class="dze dzg">
-                        <v class="dzh">
-                            <v class="b8-">
+                <view class="dzy" wx:else>
+                    <view class="dze dzg">
+                        <view class="dzh">
+                            <view class="b8-">
                                 <block wx:if="{{isCoronaGroup}}">基本信息</block>
                                 <block wx:elif="{{isPreSaleChain}}">预售团购介绍</block>
                                 <block wx:else>{{chainName}}介绍</block>
-                            </v>
-                            <v bind:tap="setDataBooleanChange" class="b0w" data-path="showTestChainGuidePanel" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.TEST}}"></v>
-                            <v bind:tap="setDataBooleanChange" class="b0w" data-path="showLoaclChainGuidePanel" wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}"></v>
-                            <v bind:tap="setDataBooleanChange" class="b0w" data-path="showPreSaleChainGuidePanel" wx:elif="{{isPreSaleChain}}"></v>
-                            <v bind:tap="handleToAcgGoodsIntr" class="b0w" wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}"></v>
+                            </view>
+                            <view bind:tap="setDataBooleanChange" class="b0w" data-path="showTestChainGuidePanel" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.TEST}}"></view>
+                            <view bind:tap="setDataBooleanChange" class="b0w" data-path="showLoaclChainGuidePanel" wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}"></view>
+                            <view bind:tap="setDataBooleanChange" class="b0w" data-path="showPreSaleChainGuidePanel" wx:elif="{{isPreSaleChain}}"></view>
+                            <view bind:tap="handleToAcgGoodsIntr" class="b0w" wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}"></view>
                             <block wx:if="{{showImageContentExpend}}">
-                                <v bindtap="toggleImageContentExpend" class="d2q d2r" data-value="{{false}}" wx:if="{{imageContentExpend}}">收起</v>
-                                <v data-value bindtap="toggleImageContentExpend" class="d2q" wx:else>展开</v>
+                                <view bindtap="toggleImageContentExpend" class="d2q d2r" data-value="{{false}}" wx:if="{{imageContentExpend}}">收起</view>
+                                <view data-value bindtap="toggleImageContentExpend" class="d2q" wx:else>展开</view>
                             </block>
                             <block wx:elif="{{!isCoronaGroup}}">
-                                <v class="dzm"></v>
-                                <v bind:tap="copyMaterialByHistory" class="dza dzb" wx:if="{{editControl[EDIT_CONFIG.showCopyMaterialByHistory]}}">复制已有团素材</v>
-                                <v bindtap="handleForwardXcLibrary" class="dza" wx:if="{{materialForKtt&&editControl[EDIT_CONFIG.showImportFromXCLibraryBtn]}}">
+                                <view class="dzm"></view>
+                                <view bind:tap="copyMaterialByHistory" class="dza dzb" wx:if="{{editControl[EDIT_CONFIG.showCopyMaterialByHistory]}}">复制已有团素材</view>
+                                <view bindtap="handleForwardXcLibrary" class="dza" wx:if="{{materialForKtt&&editControl[EDIT_CONFIG.showImportFromXCLibraryBtn]}}">
                                     <e useNew log="5395696"> 素材导入 </e>
-                                </v>
-                                <v bind:tap="copyHistoryOrder" class="dza" wx:if="{{editControl[EDIT_CONFIG.showCopyHistoryOrder]}}">复制已有团购</v>
-                                <v bind:tap="handleAddGoodsImg" class="dza dzc" wx:if="{{showImportGoodsImgBtn||isSupplyChain&&isModify||isNewSettleChain}}">
+                                </view>
+                                <view bind:tap="copyHistoryOrder" class="dza" wx:if="{{editControl[EDIT_CONFIG.showCopyHistoryOrder]}}">复制已有团购</view>
+                                <view bind:tap="handleAddGoodsImg" class="dza dzc" wx:if="{{showImportGoodsImgBtn||isSupplyChain&&isModify||isNewSettleChain}}">
                                     <text>导入商品图</text>
-                                    <v class="dzd" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.importGoodsImgBtnTip]}}"></v>
-                                </v>
+                                    <view class="dzd" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.importGoodsImgBtnTip]}}"></view>
+                                </view>
                             </block>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                     <include src="r/m/a.wxml"></include>
-                </v>
+                </view>
             </e>
             <e longObserver useNew bind:onEnter="handleActiveTabEnter" bind:onLeave="handleActiveTabLeave" data-next-tab="setting" data-tab="goods" id="goods-main-container" intersectionRatio="0.001" rootBottom="-100" rootTop="{{-80-kttHeader.navBarHeightRpx}}">
                 <block wx:if="{{!isCoronaGroup}}">
-                    <v class="dyt dut" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">
+                    <view class="dyt dut" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">
                         <include src="r/1/a.wxml"></include>
-                    </v>
-                    <v class="dyz dut" wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">
+                    </view>
+                    <view class="dyz dut" wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">
                         <include src="r/q/a.wxml"></include>
-                    </v>
-                    <v class="a61" wx:else>
+                    </view>
+                    <view class="a61" wx:else>
                         <include src="r/g/a.wxml"></include>
-                    </v>
+                    </view>
                 </block>
                 <include src="r/d/a.wxml" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}"></include>
             </e>
             <e longObserver useNew bind:onEnter="handleActiveTabEnter" bind:onLeave="handleActiveTabLeave" data-next-tab="setting" data-tab="setting" id="setting-container" intersectionRatio="0.001" observerClass="deo" rootBottom="-100" rootTop="{{-80-kttHeader.navBarHeightRpx}}">
                 <block wx:if="{{isCoronaGroup}}">
-                    <v class="dze dz1">
-                        <v class="b8-">设置</v>
-                    </v>
-                    <v class="dz3">
+                    <view class="dze dz1">
+                        <view class="b8-">设置</view>
+                    </view>
+                    <view class="dz3">
                         <include src="r/j/c.wxml"></include>
                         <include src="r/j/b.wxml"></include>
                         <include src="r/j/d.wxml"></include>
-                    </v>
+                    </view>
                 </block>
                 <block wx:else>
                     <block wx:if="{{isChainSettingBlockExpended||index<1}}" wx:for="{{editConfigList}}" wx:key="code">
-                        <v class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:if="{{item.code===EDIT_CONFIG_SETTING_TYPE.BASE}}">
+                        <view class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:if="{{item.code===EDIT_CONFIG_SETTING_TYPE.BASE}}">
                             <block wx:if="{{isNearbyGroup}}">
-                                <v class="dze">
-                                    <v class="b8-">{{settingTitle}}</v>
-                                </v>
-                                <v class="dz3 {{isChainSettingBlockExpended?'':'dz4'}}">
+                                <view class="dze">
+                                    <view class="b8-">{{settingTitle}}</view>
+                                </view>
+                                <view class="dz3 {{isChainSettingBlockExpended?'':'dz4'}}">
                                     <include src="r/j/a.wxml"></include>
                                     <include src="r/j/c.wxml"></include>
-                                    <v class="d03">
-                                        <v class="dot d0q">
+                                    <view class="d03">
+                                        <view class="dot d0q">
                                             <text class="bfw">周围邻居是否可见</text>
-                                            <v bindtap="handleChangeShowNearby" class="dym">
+                                            <view bindtap="handleChangeShowNearby" class="dym">
                                                 <block wx:if="{{selectShareIndex<0}}">
                                                     <text class="dps" wx:if="{{selectShareIndex<0}}">未设置</text>
-                                                    <v class="d"></v>
+                                                    <view class="d"></view>
                                                 </block>
                                                 <switch bindchange="switchShowShareList" checked="{{selectShareIndex===0||selectShareIndex===1}}" color="#07C160" style="scale: 0.88" wx:else></switch>
-                                            </v>
-                                        </v>
-                                    </v>
+                                            </view>
+                                        </view>
+                                    </view>
                                     <include src="r/j/b.wxml"></include>
-                                </v>
+                                </view>
                             </block>
                             <block wx:else>
                                 <include src="r/2/a.wxml" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}"></include>
@@ -122,333 +122,333 @@
                                     <include src="r/u/a.wxml" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.LOTTERY||isChainSettingBlockExpended}}"></include>
                                 </block>
                             </block>
-                        </v>
-                        <v class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.DISCOUNT&&showController.showPromoSetBlock( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp,isMulCopyHelpSellEnd:isMulCopyHelpSellEnd,canShowSubsidy:canShowSubsidy} )}}">
-                            <v class="dze discount-setting-top dzf">
-                                <v class="b8-">优惠设置</v>
-                                <v catch:tap="goToPromoGamesIntro" class="dzi">玩法介绍</v>
-                            </v>
-                            <v class="dz3">
-                                <v bindtap="setNewCustomMallCoupon" class="dot d0q" wx:if="{{showController.showNewCustomMallCoupon( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG} )}}">
-                                    <v class="bfw">团首单优惠 <v class="d0o"></v>
-                                    </v>
-                                    <v class="dym">
+                        </view>
+                        <view class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.DISCOUNT&&showController.showPromoSetBlock( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp,isMulCopyHelpSellEnd:isMulCopyHelpSellEnd,canShowSubsidy:canShowSubsidy} )}}">
+                            <view class="dze discount-setting-top dzf">
+                                <view class="b8-">优惠设置</view>
+                                <view catch:tap="goToPromoGamesIntro" class="dzi">玩法介绍</view>
+                            </view>
+                            <view class="dz3">
+                                <view bindtap="setNewCustomMallCoupon" class="dot d0q" wx:if="{{showController.showNewCustomMallCoupon( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG} )}}">
+                                    <view class="bfw">团首单优惠 <view class="d0o"></view>
+                                    </view>
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{mallCouponEventInfo.couponAmount}}">新人首单立减{{tools.stdFormatPrice(mallCouponEventInfo.couponAmount)}}元</text>
-                                        <v class="dzs" wx:elif="{{!isModify}}">首单专享 提高转化 </v>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="handleChangeDiscount" class="dot d0q" data-discount="{{DISCOUNT_PAGE_TYPE.discount}}" wx:if="{{showController.showFullReduction( {editControl:editControl,EDIT_CONFIG:EDIT_CONFIG} )}}">
-                                    <v class="bfw">团满减优惠</v>
-                                    <v class="dym">
+                                        <view class="dzs" wx:elif="{{!isModify}}">首单专享 提高转化 </view>
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="handleChangeDiscount" class="dot d0q" data-discount="{{DISCOUNT_PAGE_TYPE.discount}}" wx:if="{{showController.showFullReduction( {editControl:editControl,EDIT_CONFIG:EDIT_CONFIG} )}}">
+                                    <view class="bfw">团满减优惠</view>
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{promotionText}}">{{promotionText}}</text>
-                                        <v class="d1c" wx:else>激励凑单 提高销量</v>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="handleChangeDiscount" class="dot d0q" data-discount="{{DISCOUNT_PAGE_TYPE.multiple}}" wx:if="{{showController.showMultipleDiscount( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG} )}}">
+                                        <view class="d1c" wx:else>激励凑单 提高销量</view>
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="handleChangeDiscount" class="dot d0q" data-discount="{{DISCOUNT_PAGE_TYPE.multiple}}" wx:if="{{showController.showMultipleDiscount( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG} )}}">
                                     <text class="bfw">多件多折</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{quantityDiscountText}}">{{quantityDiscountText}}</text>
-                                        <v class="d1c" wx:else> 刺激多买 提升单量 </v>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="handleChangeDiscount" class="dot d0q" data-discount="{{DISCOUNT_PAGE_TYPE.coupon}}" wx:if="{{showController.showSurpriseRedPacket( {editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,isMulCopyHelpSellEnd:isMulCopyHelpSellEnd,canShowSubsidy:canShowSubsidy} )}}">
-                                    <v class="bfw">团惊喜红包 <v class="d0p" wx:if="{{$gray.doubleEleActivitiesRedPacket}}"></v>
-                                        <v class="d0o" wx:else></v>
-                                    </v>
-                                    <v class="dym">
+                                        <view class="d1c" wx:else> 刺激多买 提升单量 </view>
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="handleChangeDiscount" class="dot d0q" data-discount="{{DISCOUNT_PAGE_TYPE.coupon}}" wx:if="{{showController.showSurpriseRedPacket( {editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,isMulCopyHelpSellEnd:isMulCopyHelpSellEnd,canShowSubsidy:canShowSubsidy} )}}">
+                                    <view class="bfw">团惊喜红包 <view class="d0p" wx:if="{{$gray.doubleEleActivitiesRedPacket}}"></view>
+                                        <view class="d0o" wx:else></view>
+                                    </view>
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{surpriseText}}">{{surpriseText}}</text>
-                                        <v class="d1c" wx:else> 批量发券 引导购买 </v>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                            </v>
-                        </v>
-                        <v class="dz2 activity-setting-container" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.ACTIVITY&&showController.showMarketingSetBlock( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
-                            <v class="dze">
-                                <v class="b8-">营销设置</v>
-                            </v>
-                            <v class="dz3">
-                                <v bindtap="handleAssistFreeOrderEntry" class="dot d0q {{isFromLuckyOrder?'d0r':''}}" id="setAssistOrderFree" wx:if="{{(captainUserInfo.isStrictCaptain||$gray.assistFreeOrderStrictWhite)&&editControl[EDIT_CONFIG.showFreeOrderEntry]}}">
-                                    <v class="bfw">设置立享免单</v>
+                                        <view class="d1c" wx:else> 批量发券 引导购买 </view>
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="dz2 activity-setting-container" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.ACTIVITY&&showController.showMarketingSetBlock( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
+                            <view class="dze">
+                                <view class="b8-">营销设置</view>
+                            </view>
+                            <view class="dz3">
+                                <view bindtap="handleAssistFreeOrderEntry" class="dot d0q {{isFromLuckyOrder?'d0r':''}}" id="setAssistOrderFree" wx:if="{{(captainUserInfo.isStrictCaptain||$gray.assistFreeOrderStrictWhite)&&editControl[EDIT_CONFIG.showFreeOrderEntry]}}">
+                                    <view class="bfw">设置立享免单</view>
                                     <e useNew log="9667000" observerClass="dym">
                                         <text class="dps" wx:if="{{!assistOrderFreeSn}}">增加吸引力 促进复购</text>
                                         <text class="cyy" wx:else>已设置</text>
-                                        <v class="d"></v>
+                                        <view class="d"></view>
                                     </e>
-                                </v>
-                                <v bindtap="handleGroupBuySetting" class="dot d0q {{isFromNewIntroduce?'d0r':''}} {{editControl[EDIT_CONFIG.canModifyGroupBuy]?'':'ab'}}" data-edit-key="{{EDIT_CONFIG.canModifyGroupBuy}}" wx:if="{{showController.showGroupBuyEntry( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
+                                </view>
+                                <view bindtap="handleGroupBuySetting" class="dot d0q {{isFromNewIntroduce?'d0r':''}} {{editControl[EDIT_CONFIG.canModifyGroupBuy]?'':'ab'}}" data-edit-key="{{EDIT_CONFIG.canModifyGroupBuy}}" wx:if="{{showController.showGroupBuyEntry( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
                                     <text class="bfw">设置拼团商品</text>
-                                    <v class="dym">
-                                        <v class="dps" wx:if="{{!groupBuyGoodsUniqueList||groupBuyGoodsUniqueList.length===0}}">
-                                            <v class="d1c"> 发起拼团 高效裂变 </v>
-                                        </v>
-                                        <v class="cyy" wx:else>已设置{{groupBuyGoodsUniqueList.length}}个</v>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="gotoSetLotteryGames" class="dot d0q" id="setLotteryGames" wx:if="{{showController.showLuckyWheel( {editControl:editControl,EDIT_CONFIG:EDIT_CONFIG} )}}">
+                                    <view class="dym">
+                                        <view class="dps" wx:if="{{!groupBuyGoodsUniqueList||groupBuyGoodsUniqueList.length===0}}">
+                                            <view class="d1c"> 发起拼团 高效裂变 </view>
+                                        </view>
+                                        <view class="cyy" wx:else>已设置{{groupBuyGoodsUniqueList.length}}个</view>
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="gotoSetLotteryGames" class="dot d0q" id="setLotteryGames" wx:if="{{showController.showLuckyWheel( {editControl:editControl,EDIT_CONFIG:EDIT_CONFIG} )}}">
                                     <text class="bfw">设置抽奖</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="dps" wx:if="{{!wheelId}}">促进活跃 高效营销</text>
                                         <text class="cyy" wx:else>已创建</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="handleStepPriceEntryClick" class="dot d0q" wx:if="{{showController.showStepPrice( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="handleStepPriceEntryClick" class="dot d0q" wx:if="{{showController.showStepPrice( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
                                     <text class="bfw">阶梯价</text>
                                     <e bind:onImpr="handleStepPriceImpr">
-                                        <v class="dym">
+                                        <view class="dym">
                                             <text class="cyy" wx:if="{{stepPriceGoodsUniqueList&&stepPriceGoodsUniqueList.length>0}}">已设置{{stepPriceGoodsUniqueList.length}}个商品</text>
                                             <text class="dps" wx:else>拉新效果提升75%</text>
-                                            <v class="d"></v>
-                                        </v>
+                                            <view class="d"></view>
+                                        </view>
                                     </e>
-                                </v>
-                                <v bindtap="handleBuyAndGiftClick" class="dot d0q" wx:if="{{showController.showBuyAndGift( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
+                                </view>
+                                <view bindtap="handleBuyAndGiftClick" class="dot d0q" wx:if="{{showController.showBuyAndGift( {_gray:$gray,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
                                     <text class="bfw">设置赠品</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{buyAndGiftUniqueList&&buyAndGiftUniqueList.length>0}}">已设置{{buyAndGiftUniqueList.length}}件</text>
                                         <text class="dps" wx:else>提升下单欲望</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                            </v>
-                        </v>
-                        <v class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.HELP_SELL&&editControl[EDIT_CONFIG.showEditDistributionType]}}">
-                            <v class="dze dzf">
-                                <v class="b8-">帮卖设置</v>
-                                <v catch:tap="goToKnownHelpSell" class="dzi">了解帮卖</v>
-                            </v>
-                            <v class="dz3">
-                                <v bindtap="handleShowDistributionPicker" class="dot d0q" data-distribution-type="{{DISTRIBUTION.COPY_STATIC}}" wx:if="{{editControl[EDIT_CONFIG.showEditCopyHelpSell]}}">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.HELP_SELL&&editControl[EDIT_CONFIG.showEditDistributionType]}}">
+                            <view class="dze dzf">
+                                <view class="b8-">帮卖设置</view>
+                                <view catch:tap="goToKnownHelpSell" class="dzi">了解帮卖</view>
+                            </view>
+                            <view class="dz3">
+                                <view bindtap="handleShowDistributionPicker" class="dot d0q" data-distribution-type="{{DISTRIBUTION.COPY_STATIC}}" wx:if="{{editControl[EDIT_CONFIG.showEditCopyHelpSell]}}">
                                     <text class="bfw {{editControl[EDIT_CONFIG.canChangeDistributionType]||distributionType===DISTRIBUTION.COPY_STATIC?'':'dz9'}}">复制我的团进行帮卖</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{distributionType===DISTRIBUTION.COPY_STATIC||!editControl[EDIT_CONFIG.showEditShareHelpSell]}}">
                                             <template is="distributionName" data="{{distributionType:distributionType,DISTRIBUTION:DISTRIBUTION,commissionConfigType:commissionConfigType,COMMISSION_CONFIG_TYPE:COMMISSION_CONFIG_TYPE}}"></template>
                                         </text>
-                                        <v class="{{editControl[EDIT_CONFIG.canChangeDistributionType]||distributionType===DISTRIBUTION.COPY_STATIC?'d':'d1e'}}"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="handleShowDistributionPicker" class="dot d0q" data-distribution-type="{{DISTRIBUTION.DIRECT_STATIC}}" wx:if="{{editControl[EDIT_CONFIG.showEditShareHelpSell]}}">
+                                        <view class="{{editControl[EDIT_CONFIG.canChangeDistributionType]||distributionType===DISTRIBUTION.COPY_STATIC?'d':'d1e'}}"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="handleShowDistributionPicker" class="dot d0q" data-distribution-type="{{DISTRIBUTION.DIRECT_STATIC}}" wx:if="{{editControl[EDIT_CONFIG.showEditShareHelpSell]}}">
                                     <text class="bfw {{editControl[EDIT_CONFIG.canChangeDistributionType]||distributionType===DISTRIBUTION.DIRECT_STATIC?'':'dz9'}}">分享我的团进行帮卖</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{distributionType===DISTRIBUTION.DIRECT_STATIC||!editControl[EDIT_CONFIG.showEditCopyHelpSell]}}">
                                             <template is="distributionName" data="{{distributionType:distributionType,DISTRIBUTION:DISTRIBUTION,commissionConfigType:commissionConfigType,COMMISSION_CONFIG_TYPE:COMMISSION_CONFIG_TYPE}}"></template>
                                         </text>
-                                        <v class="{{editControl[EDIT_CONFIG.canChangeDistributionType]||distributionType===DISTRIBUTION.DIRECT_STATIC?'d':'d1e'}}"></v>
-                                    </v>
-                                </v>
+                                        <view class="{{editControl[EDIT_CONFIG.canChangeDistributionType]||distributionType===DISTRIBUTION.DIRECT_STATIC?'d':'d1e'}}"></view>
+                                    </view>
+                                </view>
                                 <include src="2.wxml" wx:if="{{editControl[EDIT_CONFIG.showTimelineMaterial]}}"></include>
-                                <v bindtap="handleSetGroupLhb" class="dot d0q">
-                                    <v class="bfw d1l">设置帮卖龙虎榜</v>
-                                    <v class="dym">
+                                <view bindtap="handleSetGroupLhb" class="dot d0q">
+                                    <view class="bfw d1l">设置帮卖龙虎榜</view>
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{dragonTigerSn}}">已设置龙虎榜</text>
                                         <text class="dps" wx:else>激励团长帮卖</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                            </v>
-                        </v>
-                        <v class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.SELF&&editControl[EDIT_CONFIG.showSelfSetting]}}">
-                            <v class="dze">
-                                <v class="b8-">隐私设置</v>
-                            </v>
-                            <v class="dz3">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.SELF&&editControl[EDIT_CONFIG.showSelfSetting]}}">
+                            <view class="dze">
+                                <view class="b8-">隐私设置</view>
+                            </view>
+                            <view class="dz3">
                                 <include src="r/j/d.wxml"></include>
-                                <v bindtap="showFollowerSetting" class="dot d0q" data-edit-key="{{EDIT_CONFIG.canEditFollow}}" wx:if="{{editControl[EDIT_CONFIG.showEditFollow]}}">
+                                <view bindtap="showFollowerSetting" class="dot d0q" data-edit-key="{{EDIT_CONFIG.canEditFollow}}" wx:if="{{editControl[EDIT_CONFIG.showEditFollow]}}">
                                     <text class="bfw">{{isLotteryChain?'抽奖':'跟团'}}用户显示</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="cyy">{{followShow[followShowIndex].value}}</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="gotoSetGroupAdmin" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.canEditGroupAdmin]}}">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="gotoSetGroupAdmin" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.canEditGroupAdmin]}}">
                                     <text class="bfw">团管理员</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{groupManagerList.length}}">{{groupManagerList.length}}位</text>
                                         <text class="dps" wx:else>未设置</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="checkAllowedByEvent" class="dot dz6 ibg" data-edit-key="{{EDIT_CONFIG.canEditShareOtherHelperSaleList}}" wx:if="{{editControl[EDIT_CONFIG.showShareOtherHelperSaleList]}}">
-                                    <v class="d1i">
-                                        <v class="d1j">展示所有团长的跟团记录</v>
-                                        <v class="d1k">团页面更热闹，吸引更多人下单</v>
-                                    </v>
-                                    <v class="aqa b_-">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="checkAllowedByEvent" class="dot dz6 ibg" data-edit-key="{{EDIT_CONFIG.canEditShareOtherHelperSaleList}}" wx:if="{{editControl[EDIT_CONFIG.showShareOtherHelperSaleList]}}">
+                                    <view class="d1i">
+                                        <view class="d1j">展示所有团长的跟团记录</view>
+                                        <view class="d1k">团页面更热闹，吸引更多人下单</view>
+                                    </view>
+                                    <view class="aqa b_-">
                                         <switch bind:tap="switchShowShareListToast" bindchange="switchShowShareList" checked="{{!!chooseShowShareList||multiCopyHs!==0}}" color="#07C160" disabled="{{isModify||!editControl[EDIT_CONFIG.canEditShareOtherHelperSaleList]}}" style="scale: 0.88"></switch>
-                                    </v>
-                                </v>
-                            </v>
-                        </v>
-                        <v class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.OTHERS&&editControl[EDIT_CONFIG.showOtherSetting]}}">
-                            <v class="dze">
-                                <v class="b8-">其他设置</v>
-                            </v>
-                            <v class="dz3">
-                                <v bindtap="handleSetForbidDiscountPanel" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.showSetForbidDiscount]}}">
-                                    <v class="bfw">允许使用优惠券<v class="d0n">新</v>
-                                    </v>
-                                    <v class="dym">
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="dz2" id="{{index===1?'setting-container-expend':''}}" wx:elif="{{item.code===EDIT_CONFIG_SETTING_TYPE.OTHERS&&editControl[EDIT_CONFIG.showOtherSetting]}}">
+                            <view class="dze">
+                                <view class="b8-">其他设置</view>
+                            </view>
+                            <view class="dz3">
+                                <view bindtap="handleSetForbidDiscountPanel" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.showSetForbidDiscount]}}">
+                                    <view class="bfw">允许使用优惠券<view class="d0n">新</view>
+                                    </view>
+                                    <view class="dym">
                                         <text class="cyy">{{forbidDiscount?'不允许':'允许'}}</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="setDataBooleanChange" class="dot d0q" data-path="showVipSettingDialog" wx:if="{{!isMulCopyHelpSellEnd&&vipOpend&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="setDataBooleanChange" class="dot d0q" data-path="showVipSettingDialog" wx:if="{{!isMulCopyHelpSellEnd&&vipOpend&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
                                     <text class="bfw">会员折扣设置</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="cyy">
                                             <block wx:if="{{helpSellDiscountEnable}}">{{vipDiscountDisable?'本团不可享受会员折扣':'本团可享受会员折扣'}}</block>
                                             <block wx:else>全局设置未开启</block>
                                         </text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v bindtap="handleEditMinPrice" class="dot d0q" data-edit-key="{{EDIT_CONFIG.canModifyMinPrice}}" wx:if="{{showController.showMinPrice( {editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view bindtap="handleEditMinPrice" class="dot d0q" data-edit-key="{{EDIT_CONFIG.canModifyMinPrice}}" wx:if="{{showController.showMinPrice( {editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,canFreeSignUp:canFreeSignUp} )}}">
                                     <text class="bfw">起购规则设置</text>
-                                    <v class="dym">
+                                    <view class="dym">
                                         <text class="cyy" wx:if="{{minPriceYuan}}">
                                             <text class="ll">{{minPriceYuan}}</text>元起购</text>
                                         <text class="cyy" wx:elif="{{minPiece}}">
                                             <text class="ll">{{minPiece}}</text>件起购</text>
                                         <text class="dps" wx:else>未设置</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v class="d03" wx:if="{{editControl[EDIT_CONFIG.showLimitGoodsStock]}}">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view class="d03" wx:if="{{editControl[EDIT_CONFIG.showLimitGoodsStock]}}">
                                     <picker bindchange="changeShowQualitySwitch" range="{{limitGoodsStockOptions}}" rangeKey="limitStockValue" value="{{showGoodsStockType}}">
-                                        <v bindtap="handleShowQualitySwitch" class="dot d0q">
+                                        <view bindtap="handleShowQualitySwitch" class="dot d0q">
                                             <text class="bfw">允许向用户展示库存</text>
-                                            <v class="dym">
+                                            <view class="dym">
                                                 <text class="cyy">{{limitGoodsStockOptions[showGoodsStockType].limitStockValue}}</text>
-                                                <v class="d"></v>
-                                            </v>
-                                        </v>
+                                                <view class="d"></view>
+                                            </view>
+                                        </view>
                                     </picker>
-                                </v>
-                                <v class="d03" wx:if="{{editControl[EDIT_CONFIG.showEditCopyLimit]}}">
+                                </view>
+                                <view class="d03" wx:if="{{editControl[EDIT_CONFIG.showEditCopyLimit]}}">
                                     <picker bindchange="onCopyLimitChange" disabled="{{!editControl[EDIT_CONFIG.canEditCopyLimit]}}" range="{{limitCopy}}" rangeKey="copyLimitValue" value="{{selectCopyIndex}}">
-                                        <v bindtap="checkAllowedByEvent" class="dot d0q {{editControl[EDIT_CONFIG.canEditCopyLimit]?'':'ab'}}" data-edit-key="{{EDIT_CONFIG.canEditCopyLimit}}">
+                                        <view bindtap="checkAllowedByEvent" class="dot d0q {{editControl[EDIT_CONFIG.canEditCopyLimit]?'':'ab'}}" data-edit-key="{{EDIT_CONFIG.canEditCopyLimit}}">
                                             <text class="bfw">允许用户复制团购</text>
-                                            <v class="dym">
+                                            <view class="dym">
                                                 <text class="cyy">{{limitCopy[selectCopyIndex].copyLimitValue}}</text>
-                                                <v class="d"></v>
-                                            </v>
-                                        </v>
+                                                <view class="d"></view>
+                                            </view>
+                                        </view>
                                     </picker>
-                                </v>
+                                </view>
                                 <include src="r/9/a.wxml"></include>
-                                <v bindtap="gotoSetLeadActivity" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.activityFeedSetting]}}">
+                                <view bindtap="gotoSetLeadActivity" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.activityFeedSetting]}}">
                                     <text class="bfw">设置推荐团购</text>
                                     <e bind:onImpr="handleActivityFeedSettingImpr">
-                                        <v class="dym">
-                                            <v class="cyy d0_" wx:if="{{showRecActivityType===2}}">已设置</v>
-                                            <v class="cyy d0_" wx:elif="{{showInGroupActivityList.length}}">已设置{{showInGroupActivityList.length}}个</v>
+                                        <view class="dym">
+                                            <view class="cyy d0_" wx:if="{{showRecActivityType===2}}">已设置</view>
+                                            <view class="cyy d0_" wx:elif="{{showInGroupActivityList.length}}">已设置{{showInGroupActivityList.length}}个</view>
                                             <block wx:elif="{{freqShowStore.activityFeedSettingTip.show}}">
-                                                <v class="dps">增加曝光，提升转化</v>
-                                                <v class="nl"></v>
+                                                <view class="dps">增加曝光，提升转化</view>
+                                                <view class="nl"></view>
                                             </block>
-                                            <v class="dps" wx:else>未选择</v>
-                                            <v class="d"></v>
-                                        </v>
+                                            <view class="dps" wx:else>未选择</view>
+                                            <view class="d"></view>
+                                        </view>
                                     </e>
-                                </v>
-                                <v class="d03" wx:if="{{editControl[EDIT_CONFIG.showCopyGoodsIdentifier]}}">
+                                </view>
+                                <view class="d03" wx:if="{{editControl[EDIT_CONFIG.showCopyGoodsIdentifier]}}">
                                     <picker bindchange="handleStandardBlur" data-path="gidCopyTypeIndex" range="{{GOODS_IDENTIFIER_COPY_TYPES}}" rangeKey="label" value="{{gidCopyTypeIndex}}">
-                                        <v class="dot d0q">
+                                        <view class="dot d0q">
                                             <text class="bfw">允许复制商品编码</text>
-                                            <v class="dym">
+                                            <view class="dym">
                                                 <text class="cyy">{{GOODS_IDENTIFIER_COPY_TYPES[gidCopyTypeIndex].label}}</text>
-                                                <v class="d"></v>
-                                            </v>
-                                        </v>
+                                                <view class="d"></view>
+                                            </view>
+                                        </view>
                                     </picker>
-                                </v>
-                                <v bindtap="handleChangeCategory" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.showActivityCategory]}}">
-                                    <v class="bfw d1l">
+                                </view>
+                                <view bindtap="handleChangeCategory" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.showActivityCategory]}}">
+                                    <view class="bfw d1l">
                                         <text>团购分类</text>
-                                    </v>
-                                    <v class="dym">
+                                    </view>
+                                    <view class="dym">
                                         <text class="{{activityCategory===0?'dps':'cyy'}}">{{activityCategoryName}}</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
                                 <include src="2.wxml" wx:if="{{editControl[EDIT_CONFIG.showTimelineMaterial]&&!editControl[EDIT_CONFIG.showEditDistributionType]}}"></include>
-                                <v bindtap="handleToPostList" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.showCopyComments]&&(copyMaterialNum||waitCopyMaterialNum)}}">
-                                    <v class="bfw d1l"> 复制晒单到我的帮卖团 </v>
-                                    <v class="dym">
+                                <view bindtap="handleToPostList" class="dot d0q" wx:if="{{editControl[EDIT_CONFIG.showCopyComments]&&(copyMaterialNum||waitCopyMaterialNum)}}">
+                                    <view class="bfw d1l"> 复制晒单到我的帮卖团 </view>
+                                    <view class="dym">
                                         <text class="{{!copyMaterialNum?'dps':'cyy'}}">{{copyMaterialNum?'已复制'+copyMaterialNum+'条':'待复制'}}</text>
-                                        <v class="d"></v>
-                                    </v>
-                                </v>
-                                <v class="d03" wx:if="{{editControl[EDIT_CONFIG.showEditFollowTip]}}">
+                                        <view class="d"></view>
+                                    </view>
+                                </view>
+                                <view class="d03" wx:if="{{editControl[EDIT_CONFIG.showEditFollowTip]}}">
                                     <l4 EDIT_CONFIG="{{EDIT_CONFIG}}" bindblur="onShowTipsBlur" bindcheckAllowedByEvent="checkAllowedByEvent" bindinput="onChangeShowTips" editControl="{{editControl}}" editControlMessage="{{editControlMessage}}" followTips="{{followTips}}"></l4>
-                                </v>
-                            </v>
-                        </v>
+                                </view>
+                            </view>
+                        </view>
                     </block>
-                    <v bindtap="toggleBlockExpendBar" class="d18" data-expend-bar-key="common" wx:if="{{!isChainSettingBlockExpended}}">
-                        <v class="d1i">
-                            <v class="d1j">更多{{settingTitle}}</v>
-                            <v class="d1k" wx:if="{{!isNearbyGroup}}">
+                    <view bindtap="toggleBlockExpendBar" class="d18" data-expend-bar-key="common" wx:if="{{!isChainSettingBlockExpended}}">
+                        <view class="d1i">
+                            <view class="d1j">更多{{settingTitle}}</view>
+                            <view class="d1k" wx:if="{{!isNearbyGroup}}">
                                 <block wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}">其他设置、隐私设置</block>
                                 <block wx:else> 优惠设置、帮卖设置、隐私设置</block>
-                            </v>
-                        </v>
-                        <v class="dzm"></v>
-                        <v class="d"></v>
-                    </v>
+                            </view>
+                        </view>
+                        <view class="dzm"></view>
+                        <view class="d"></view>
+                    </view>
                 </block>
             </e>
-        </v>
-        <v style="height: 104rpx" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}"></v>
-        <v style="height: {{footerTipHeight}}rpx;" wx:elif="{{shownFooterTipId}}"></v>
-        <v class="dy6">
+        </view>
+        <view style="height: 104rpx" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}"></view>
+        <view style="height: {{footerTipHeight}}rpx;" wx:elif="{{shownFooterTipId}}"></view>
+        <view class="dy6">
             <bn noFilter agreementTextStyle="font-size: 24rpx;" checkItems="{{needCheckItems}}" checkboxStyle="width: 36rpx;height:36rpx;margin: 0 16rpx 0 0;" checked="{{kttIsAgree}}" wrapStyle="padding: 24rpx 24rpx 0;"></bn>
-        </v>
+        </view>
         <t></t>
-        <v class="footer-container">
-            <v bindtap="scrollToBottom" class="dy2" wx:if="{{showScrollToBottom}}"></v>
-            <v class="bh2 d1s" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}">拼谷团购暂不支持线上支付，仅支持排单发货等能力，收款请与团员自行沟通协商</v>
-            <v class="bh2" wx:elif="{{!isNearbyGroup&&shownFooterTipId===footerTipIds.guideTip}}">
-                <v class="b2s">不知道怎么填写？去看看团购案例吧～</v>
-                <v bind:tap="handleGuideTipTap" class="agb">查看</v>
-                <v bind:tap="handleFooterTipClose" class="fp" data-tip-id="{{footerTipIds.guideTip}}"></v>
-            </v>
-            <v class="bh2" wx:elif="{{!isNearbyGroup&&shownFooterTipId===footerTipIds.discountTip}}">
-                <v class="b2s">当前商品较多，设置满减优惠可促进团员下单</v>
-                <v bind:tap="handleDiscountTipTap" class="agb">设置</v>
-                <v data-forever bind:tap="hideDiscountTip" class="fp"></v>
-            </v>
-            <v class="bh2" wx:elif="{{shownFooterTipId===footerTipIds.helpSellLotteryGuide}}">
-                <v class="b2s">设置团抽奖，可促进团员活跃及下单转化</v>
-                <v bind:tap="handleSettingLottery" class="agb">设置</v>
-                <v bind:tap="handleHelpSellLotteryGuideClose" class="fp"></v>
-            </v>
-            <v class="bh2" wx:elif="{{shownFooterTipId===footerTipIds.groupBuyTip}}">
-                <v class="b2s">点击这里一键设置多人拼团~</v>
-                <v bind:tap="handleGroupBuyTipTap" class="agb">设置</v>
-                <v bind:tap="hideGroupBuyTip" class="fp"></v>
-            </v>
-            <v class="bh2" wx:elif="{{shownFooterTipId===footerTipIds.luckyFreeOrder}}">
-                <v class="b2s">点击这里一键设置立享免单～</v>
-                <v bind:tap="handleAssistFreeOrderTap" class="agb">设置</v>
-                <v bind:tap="hideAssistFreeOrderTip" class="fp"></v>
-            </v>
-            <v class="bh2" wx:elif="{{shownFooterTipId===footerTipIds.helpSellCopyComments}}">
-                <v class="b2s">复制晒单到团购可提升销量，快去复制吧</v>
-                <v bind:tap="handleToPostList" class="agb">去复制</v>
-                <v bind:tap="handleFooterTipClose" class="fp" data-tip-id="{{footerTipIds.helpSellCopyComments}}"></v>
-            </v>
-            <v class="boorder-footer {{shownFooterTipId?'d1x':''}}">
+        <view class="footer-container">
+            <view bindtap="scrollToBottom" class="dy2" wx:if="{{showScrollToBottom}}"></view>
+            <view class="bh2 d1s" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}">拼谷团购暂不支持线上支付，仅支持排单发货等能力，收款请与团员自行沟通协商</view>
+            <view class="bh2" wx:elif="{{!isNearbyGroup&&shownFooterTipId===footerTipIds.guideTip}}">
+                <view class="b2s">不知道怎么填写？去看看团购案例吧～</view>
+                <view bind:tap="handleGuideTipTap" class="agb">查看</view>
+                <view bind:tap="handleFooterTipClose" class="fp" data-tip-id="{{footerTipIds.guideTip}}"></view>
+            </view>
+            <view class="bh2" wx:elif="{{!isNearbyGroup&&shownFooterTipId===footerTipIds.discountTip}}">
+                <view class="b2s">当前商品较多，设置满减优惠可促进团员下单</view>
+                <view bind:tap="handleDiscountTipTap" class="agb">设置</view>
+                <view data-forever bind:tap="hideDiscountTip" class="fp"></view>
+            </view>
+            <view class="bh2" wx:elif="{{shownFooterTipId===footerTipIds.helpSellLotteryGuide}}">
+                <view class="b2s">设置团抽奖，可促进团员活跃及下单转化</view>
+                <view bind:tap="handleSettingLottery" class="agb">设置</view>
+                <view bind:tap="handleHelpSellLotteryGuideClose" class="fp"></view>
+            </view>
+            <view class="bh2" wx:elif="{{shownFooterTipId===footerTipIds.groupBuyTip}}">
+                <view class="b2s">点击这里一键设置多人拼团~</view>
+                <view bind:tap="handleGroupBuyTipTap" class="agb">设置</view>
+                <view bind:tap="hideGroupBuyTip" class="fp"></view>
+            </view>
+            <view class="bh2" wx:elif="{{shownFooterTipId===footerTipIds.luckyFreeOrder}}">
+                <view class="b2s">点击这里一键设置立享免单～</view>
+                <view bind:tap="handleAssistFreeOrderTap" class="agb">设置</view>
+                <view bind:tap="hideAssistFreeOrderTip" class="fp"></view>
+            </view>
+            <view class="bh2" wx:elif="{{shownFooterTipId===footerTipIds.helpSellCopyComments}}">
+                <view class="b2s">复制晒单到团购可提升销量，快去复制吧</view>
+                <view bind:tap="handleToPostList" class="agb">去复制</view>
+                <view bind:tap="handleFooterTipClose" class="fp" data-tip-id="{{footerTipIds.helpSellCopyComments}}"></view>
+            </view>
+            <view class="boorder-footer {{shownFooterTipId?'d1x':''}}">
                 <bn noFilter agreementTextStyle="font-size: 24rpx;" bind:checkboxChange="checkboxChange" checkItems="{{needCheckItems}}" checkboxStyle="width: 36rpx;height:36rpx;margin: 0 16rpx 0 0;" checked="{{kttIsAgree}}" wrapStyle="padding: 24rpx 24rpx 0;"></bn>
-                <v class="ha">
+                <view class="ha">
                     <block wx:if="{{activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER&&(!isModify||isModify&&status===ActivityStatus.PREVIEW)}}">
-                        <v data-preview bindtap="submit" class="bh1" wx:if="{{!isLivestream&&!isLotteryChain}}">{{isLivestream?'保存设置':'保存并预览'}}</v>
-                        <v bindtap="submit" class="hk">
+                        <view data-preview bindtap="submit" class="bh1" wx:if="{{!isLivestream&&!isLotteryChain}}">{{isLivestream?'保存设置':'保存并预览'}}</view>
+                        <view bindtap="submit" class="hk">
                             <block wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">发布卡券团购</block>
                             <block wx:elif="{{isPreSaleChain}}">发布预售团购</block>
                             <block wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">发布报名团购</block>
@@ -457,33 +457,33 @@
                             <block wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">发布抽奖团购</block>
                             <block wx:elif="{{distributionType===DISTRIBUTION.COPY_STATIC}}">发布帮卖团购</block>
                             <block wx:else>发布团购</block>
-                        </v>
+                        </view>
                     </block>
                     <block wx:elif="{{isModify}}">
-                        <v class="bgo" wx:if="{{allowPartGoodsHelpSell&&isDistributionHelper}}">
-                            <v bind:tap="selectCurrentTabGoods" class="d1y" wx:if="{{showCurrentTabSelect&&showSelectCheckBox&&tabs.length>1}}">
-                                <v class="dx">
+                        <view class="bgo" wx:if="{{allowPartGoodsHelpSell&&isDistributionHelper}}">
+                            <view bind:tap="selectCurrentTabGoods" class="d1y" wx:if="{{showCurrentTabSelect&&showSelectCheckBox&&tabs.length>1}}">
+                                <view class="dx">
                                     <m select="{{isSelectTabAllGoods}}"></m>
-                                </v>
-                                <v class="d1z">全选该类目</v>
-                            </v>
-                            <v bindtap="submit" class="d10 {{helpSellGoodsIdList.length?'':'d11'}}">修改帮卖团购</v>
-                        </v>
-                        <v bindtap="submit" class="hk" wx:else>{{modifySubmitText}}</v>
+                                </view>
+                                <view class="d1z">全选该类目</view>
+                            </view>
+                            <view bindtap="submit" class="d10 {{helpSellGoodsIdList.length?'':'d11'}}">修改帮卖团购</view>
+                        </view>
+                        <view bindtap="submit" class="hk" wx:else>{{modifySubmitText}}</view>
                     </block>
                     <block wx:elif="{{distributionType===DISTRIBUTION.COPY_STATIC}}">
-                        <v class="bgo" wx:if="{{allowPartGoodsHelpSell&&isCopyOtherDistribution}}">
-                            <v bind:tap="selectCurrentTabGoods" class="d1y" wx:if="{{showCurrentTabSelect&&showSelectCheckBox&&tabs.length>1}}">
-                                <v class="dx">
+                        <view class="bgo" wx:if="{{allowPartGoodsHelpSell&&isCopyOtherDistribution}}">
+                            <view bind:tap="selectCurrentTabGoods" class="d1y" wx:if="{{showCurrentTabSelect&&showSelectCheckBox&&tabs.length>1}}">
+                                <view class="dx">
                                     <m select="{{isSelectTabAllGoods}}"></m>
-                                </v>
-                                <v class="d1z">全选该类目</v>
-                            </v>
-                            <v bindtap="submit" class="d10 {{helpSellGoodsIdList.length?'':'d11'}}">发布帮卖团购</v>
-                        </v>
-                        <v bindtap="submit" class="hk" wx:else>发布帮卖团购</v>
+                                </view>
+                                <view class="d1z">全选该类目</view>
+                            </view>
+                            <view bindtap="submit" class="d10 {{helpSellGoodsIdList.length?'':'d11'}}">发布帮卖团购</view>
+                        </view>
+                        <view bindtap="submit" class="hk" wx:else>发布帮卖团购</view>
                     </block>
-                    <v bindtap="submit" class="hk" wx:else>
+                    <view bindtap="submit" class="hk" wx:else>
                         <block wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">发布卡券团购</block>
                         <block wx:elif="{{isPreSaleChain}}">发布预售团购</block>
                         <block wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">发布报名团购</block>
@@ -492,11 +492,11 @@
                         <block wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">发布抽奖团购</block>
                         <block wx:elif="{{distributionType===DISTRIBUTION.COPY_STATIC}}">发布帮卖团购</block>
                         <block wx:else>发布团购</block>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
     <a1 bind:close="hideAuthSignProtocol" bind:success="handleAuthSignProtocol" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
     <aa customAuth bind:close="hideAuthPhoneDialog" bind:getPhoneNumber="createCountAfterGetPhone" showAuthPhoneInfo="{{showAuthPhoneInfo}}" wx:if="{{showAuthPhoneDialog}}"></aa>
     <i6 bind:onClose="closeSetBgDialog" bind:onConfirm="handleSelectBackground" bind:onPreview="handleSelectBackground" canChooseImgList="{{mallTheme!=MALL_THEME_TYPE.NONE?bgUrl?[ {url:bgUrl} ]:[]:bgImgList}}" show="{{showSetBgDialog}}" showAutoBg="{{mallTheme==MALL_THEME_TYPE.NONE}}" url="{{bgUrl||(mallTheme!=MALL_THEME_TYPE.NONE?themeHeadImg:'')}}" wx:if="{{hasFinishInit}}"></i6>
@@ -517,122 +517,122 @@
     <l9 bind:close="toggleLotterySetPanel" bind:confirm="handleLotterySetDataInput" lotterySetData="{{lotterySetData}}" show="{{showLotterySetPanel}}"></l9>
     <c bind:close="handleFrequencyPopupClose" closeType="inner" data-enable="{{ignoreTimelineChange}}" data-frequency-key="{{FREQUENCY_SHOW_KEY.ignoreTimelineChange}}" data-popup-key="showXcTimelineChangePopup" wx:if="{{showXcTimelineChangePopup}}">
         <e useNew log="5511330">
-            <v class="d2k">
-                <v class="ia">
+            <view class="d2k">
+                <view class="ia">
                     <image class="d2m" src="{{imgUtil.getCDNImgURL('wx/0841')}}"></image>
-                </v>
-                <v class="ctq">团购内容有变更</v>
-                <v class="ctq">团购素材尚未修改</v>
-                <v class="z">
-                    <v bindtap="handleViewXcTimeline" class="bm1 a76" data-enable="{{ignoreTimelineChange}}" data-frequency-key="{{FREQUENCY_SHOW_KEY.ignoreTimelineChange}}" data-popup-key="showXcTimelineChangePopup">查看图文</v>
-                    <v bindtap="handleIgnoreXcTimelineChange" class="bm1 a76" data-enable="{{ignoreTimelineChange}}" data-frequency-key="{{FREQUENCY_SHOW_KEY.ignoreTimelineChange}}" data-popup-key="showXcTimelineChangePopup">继续发布</v>
-                </v>
-                <v bindtap="setDataBooleanChange" class="d2n" data-log="5529648" data-path="ignoreTimelineChange">
+                </view>
+                <view class="ctq">团购内容有变更</view>
+                <view class="ctq">团购素材尚未修改</view>
+                <view class="z">
+                    <view bindtap="handleViewXcTimeline" class="bm1 a76" data-enable="{{ignoreTimelineChange}}" data-frequency-key="{{FREQUENCY_SHOW_KEY.ignoreTimelineChange}}" data-popup-key="showXcTimelineChangePopup">查看图文</view>
+                    <view bindtap="handleIgnoreXcTimelineChange" class="bm1 a76" data-enable="{{ignoreTimelineChange}}" data-frequency-key="{{FREQUENCY_SHOW_KEY.ignoreTimelineChange}}" data-popup-key="showXcTimelineChangePopup">继续发布</view>
+                </view>
+                <view bindtap="setDataBooleanChange" class="d2n" data-log="5529648" data-path="ignoreTimelineChange">
                     <m height="28" select="{{ignoreTimelineChange}}" width="28"></m>
-                    <v class="d2o">不再提醒</v>
-                </v>
-            </v>
+                    <view class="d2o">不再提醒</view>
+                </view>
+            </view>
         </e>
     </c>
     <i customWXContentSlot highlightBtn overDialog wxModal id="lotteryAssistDialog">
-        <v class="d2s">
-            <v>1. 每位抽奖用户，默认有1倍中奖率</v>
-            <v>2. 每邀1位好友助力，增加1倍中奖率</v>
-            <v>3. 最终高倍中奖率更容易中奖</v>
-        </v>
+        <view class="d2s">
+            <view>1. 每位抽奖用户，默认有1倍中奖率</view>
+            <view>2. 每邀1位好友助力，增加1倍中奖率</view>
+            <view>3. 最终高倍中奖率更容易中奖</view>
+        </view>
     </i>
     <i customWXContentSlot overDialog wxModal id="normalTransLocallife">
-        <v class="d2t">系统检测到您可能想要发布<text>卡券团购</text>，是否更换至<text>卡券类型团购</text>
-        </v>
+        <view class="d2t">系统检测到您可能想要发布<text>卡券团购</text>，是否更换至<text>卡券类型团购</text>
+        </view>
     </i>
     <i customWXContentSlot overDialog wxModal id="normalTransPreSell">
-        <v class="d2t">系统检测到您可能想要发布<text>预售团购</text>，是否更换至<text>预售类型团购</text>
-        </v>
+        <view class="d2t">系统检测到您可能想要发布<text>预售团购</text>，是否更换至<text>预售类型团购</text>
+        </view>
     </i>
     <i customWXContentSlot highlightBtn overDialog wxModal id="assistRankDialog">
-        <v class="d2u">
-            <v class="a83">开启后，当前中奖率下方显示助力排行榜入口，点击可查看排名情况</v>
+        <view class="d2u">
+            <view class="a83">开启后，当前中奖率下方显示助力排行榜入口，点击可查看排名情况</view>
             <image class="d2v" mode="heightFix" src="https://promotion.pddpic.com/promo/ktt/wx/fd4f.png.slim.png"></image>
-        </v>
+        </view>
     </i>
     <i highlightBtn overDialog wxModal id="genAiContentModal">
-        <v class="d2w">
-            <v class="d2x">新内容将会覆盖现有内容</v>
-            <v bindtap="setDataBooleanChange" class="d2y" data-path="isGenAiTextNoModal">
+        <view class="d2w">
+            <view class="d2x">新内容将会覆盖现有内容</view>
+            <view bindtap="setDataBooleanChange" class="d2y" data-path="isGenAiTextNoModal">
                 <m select="{{isGenAiTextNoModal}}"></m>
                 <text>下次不再询问</text>
-            </v>
-        </v>
+            </view>
+        </view>
     </i>
     <include src="../../$/bx.wxml"></include>
     <c bind:close="handleHideAddImgModal" closeType="inner" wx:if="{{showAddGoodsImgModal}}">
-        <v class="d2z">
-            <v class="d20">可批量添加商品图</v>
+        <view class="d2z">
+            <view class="d20">可批量添加商品图</view>
             <image class="d21" src="{{imgUtil.getCDNImgURL('wx/2568')}}"></image>
-            <v class="d22">本次团购存在较多商品，点击右上角【导入素材】批量导入商品素材图</v>
-            <v bindtap="handleHideAddImgModal" class="d23">知道了</v>
-        </v>
+            <view class="d22">本次团购存在较多商品，点击右上角【导入素材】批量导入商品素材图</view>
+            <view bindtap="handleHideAddImgModal" class="d23">知道了</view>
+        </view>
     </c>
     <c showClose="{{false}}" wx:if="{{showInvalidGoodsPopup}}">
-        <v class="d3u">
-            <v class="d3v">以下商品有品牌控价，需移除后才可保存团购</v>
+        <view class="d3u">
+            <view class="d3v">以下商品有品牌控价，需移除后才可保存团购</view>
             <scroll-view scrollY class="abd">
-                <v class="d3w">
-                    <v class="h9 fo">
-                        <v class="d3y d3x">序号</v>
-                        <v class="d3z d3x">商品标题</v>
-                    </v>
-                    <v class="h9" wx:for="{{inValidGoodsList}}">
-                        <v class="d3y d3x">{{index+1}}</v>
-                        <v class="d3z d3x">{{item.goodsName}}</v>
-                    </v>
-                </v>
+                <view class="d3w">
+                    <view class="h9 fo">
+                        <view class="d3y d3x">序号</view>
+                        <view class="d3z d3x">商品标题</view>
+                    </view>
+                    <view class="h9" wx:for="{{inValidGoodsList}}">
+                        <view class="d3y d3x">{{index+1}}</view>
+                        <view class="d3z d3x">{{item.goodsName}}</view>
+                    </view>
+                </view>
             </scroll-view>
-            <v class="d30">
-                <v bindtap="setDataBooleanChange" class="a76 bm1" data-path="showInvalidGoodsPopup">取消</v>
-                <v bindtap="handleRemoveInvalidGoods" class="uo bm1">全部移除</v>
-            </v>
-        </v>
+            <view class="d30">
+                <view bindtap="setDataBooleanChange" class="a76 bm1" data-path="showInvalidGoodsPopup">取消</view>
+                <view bindtap="handleRemoveInvalidGoods" class="uo bm1">全部移除</view>
+            </view>
+        </view>
     </c>
     <l2 wx:if="{{showReOpenProcess}}"></l2>
     <e7 pageSn="{{pageSn}}"></e7>
     <le bind:close="handleItemCountPanelClose" bind:confirm="handleLimitBuyConfirm" bind:numChange="handleLimitBuyCntChange" bind:optChange="handleMultiLimitBuyOption" options="{{multiLimitBuyOptions}}" range="{{multiLimitBuyRange}}" show="{{showItemCountPanel}}" values="{{limitBuyValues}}"></le>
     <lv bind:close="setDataBooleanChange" bind:confirm="handleVipSettingConfirm" bind:update="handleVipSettingUpdate" data-path="showVipSettingDialog" helpSellDiscountEnable="{{helpSellDiscountEnable}}" vipDiscountDisable="{{vipDiscountDisable}}" wx:if="{{showVipSettingDialog}}"></lv>
     <p show bind:close="setDataBooleanChange" data-path="showTestChainGuidePanel" title="测评团购" wx:if="{{showTestChainGuidePanel}}">
-        <v class="d3q" slot="body">
+        <view class="d3q" slot="body">
             <scroll-view scrollY class="arc">
                 <image class="d3t" mode="widthFix" src="https://promotion.pddpic.com/promo/ktt/wx/a19a.png.slim.png"></image>
             </scroll-view>
-            <v bind:tap="setDataBooleanChange" class="rv" data-path="showTestChainGuidePanel">
-                <v class="btn">知道了</v>
-            </v>
+            <view bind:tap="setDataBooleanChange" class="rv" data-path="showTestChainGuidePanel">
+                <view class="btn">知道了</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <p show bind:close="handleCloseLoaclChainGuidePanel" data-path="showLoaclChainGuidePanel" title="卡券团购" wx:if="{{showLoaclChainGuidePanel}}">
-        <v class="d3q" slot="body">
-            <v class="d3r">
+        <view class="d3q" slot="body">
+            <view class="d3r">
                 <image class="d3t" mode="widthFix" src="https://promotion.pddpic.com/promo/ktt/wx/540a.png.slim.png"></image>
-                <v bindtap="handleToReadLocalPdf" class="d3s"></v>
-            </v>
+                <view bindtap="handleToReadLocalPdf" class="d3s"></view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <p show bind:close="setDataBooleanChange" data-path="showPreSaleChainGuidePanel" title="预售团购" wx:if="{{showPreSaleChainGuidePanel}}">
-        <v class="d3q" slot="body">
-            <v class="d3r">
+        <view class="d3q" slot="body">
+            <view class="d3r">
                 <image class="d3t" mode="widthFix" src="https://promotion.pddpic.com/promo/ktt/wx/404a.png.slim.png"></image>
-                <v bindtap="handleToReadPreSalePdf" class="d3s"></v>
-            </v>
+                <view bindtap="handleToReadPreSalePdf" class="d3s"></view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <c bind:close="closePriceMoreThan11Dialog" closeType="inner" wx:if="{{showPriceMoreThan11Dialog}}">
-        <v class="d31 {{signUpNeedModifyPrice?'d32':''}}">
-            <v bindtap="handleGoToLocalLife" class="d33">去开卡券团</v>
-            <v bindtap="handleSignUpModifyPrice" class="d34" data-id="#goods-main-container" data-offset="24" data-tab="goods" wx:if="{{signUpNeedModifyPrice}}">修改商品价格</v>
-            <v bindtap="handleSignUpSkipPriceCheck" class="d34" wx:else>继续报名团</v>
-        </v>
+        <view class="d31 {{signUpNeedModifyPrice?'d32':''}}">
+            <view bindtap="handleGoToLocalLife" class="d33">去开卡券团</view>
+            <view bindtap="handleSignUpModifyPrice" class="d34" data-id="#goods-main-container" data-offset="24" data-tab="goods" wx:if="{{signUpNeedModifyPrice}}">修改商品价格</view>
+            <view bindtap="handleSignUpSkipPriceCheck" class="d34" wx:else>继续报名团</view>
+        </view>
     </c>
     <ma acgExpressInfoVo="{{acgExpressInfoVo}}" bind:change="handleChangeAcgExpress" bind:close="handleCloseAcgFreightPanel" wx:if="{{showAcgFreightPanel}}"></ma>
     <mc bind:changeDeliveryTime="changeServicePromiseByDeliveryTime" bind:close="closeDeliveryTimePanel" deliveryTimeType="{{promiseTemplate.deliveryTimeType}}" wx:if="{{showSetDeliveryTimePanel}}"></mc>

@@ -1,13 +1,13 @@
 <c bind:close="close" closeType="inner">
-    <v class="ak3">
-        <v class="eim"></v>
-        <v class="dm4"></v>
-        <v class="main-content">
-            <v class="deh">
-                <v class="t">成功打卡团长主页</v>
-                <v class="dl">获得<v class="ll">{{point}}</v>积分</v>
-            </v>
-            <v bind:tap="close" class="btn">去看看</v>
-        </v>
-    </v>
+    <view class="ak3">
+        <view class="eim"></view>
+        <view class="dm4"></view>
+        <view class="main-content">
+            <view class="deh">
+                <view class="t">成功打卡团长主页</view>
+                <view class="dl">获得<view class="ll">{{point}}</view>积分</view>
+            </view>
+            <view bind:tap="close" class="btn">去看看</view>
+        </view>
+    </view>
 </c>

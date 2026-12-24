@@ -1,15 +1,15 @@
 <p show slow bind:close="close" title="使用优惠券">
-    <v class="dns" slot="body">
-        <v bindtap="handleChange" class="arl" data-value="{{item.value}}" wx:for="{{OPTIONS}}" wx:key="index">
-            <v class="select-left">
-                <v class="j2">{{item.name}}</v>
-                <v class="dl" wx:if="{{item.desc}}">{{item.desc}}</v>
-            </v>
+    <view class="dns" slot="body">
+        <view bindtap="handleChange" class="arl" data-value="{{item.value}}" wx:for="{{OPTIONS}}" wx:key="index">
+            <view class="select-left">
+                <view class="j2">{{item.name}}</view>
+                <view class="dl" wx:if="{{item.desc}}">{{item.desc}}</view>
+            </view>
             <m select="{{isForbid===item.value}}"></m>
-        </v>
-        <v class="jr">
-            <v bindtap="confirm" class="btn">确定</v>
-        </v>
+        </view>
+        <view class="jr">
+            <view bindtap="confirm" class="btn">确定</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

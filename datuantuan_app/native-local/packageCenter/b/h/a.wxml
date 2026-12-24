@@ -1,24 +1,24 @@
-<v class="cud">
-    <v class="item-wrap">
-        <v class="cue {{isExpired?'aka':'cuf'}}" wx:if="{{isPicTextLink}}">视频号专用</v>
-        <v bindtap="agD" class="ah-">
-            <v class="h9">
-                <v class="left cuh {{isExpired?'aka':''}}">推广页面</v>
-                <v class="right cuh {{isExpired?'aka':''}}">
-                    <a mode="heightFix" src="{{PROMO_SCENE_TAG[schemeData.scene+''+schemeData.type]}}" vClass="cug" wx:if="{{PROMO_SCENE_TAG[schemeData.scene+''+schemeData.type]}}"></a> {{title}} </v>
-            </v>
-            <v class="h9">
-                <v class="left">{{schemeData.type===LINK_TYPE.GROUP_PASSWORD?'团口令':'链接'}}</v>
-                <v class="right s_ {{isExpired?'aka':''}}">{{schemeData.scheme?schemeData.scheme:'链接生成中，请稍后查看'}}</v>
-            </v>
-            <v class="h9">
-                <v class="left">{{isExpired?'有效日期':'有效期至'}}</v>
-                <v class="right {{isExpired?'aka':''}}">{{dateText}}</v>
-            </v>
-        </v>
-        <v class="bq_">
-            <v bindtap="agE" class="btn cui">查看数据</v>
-            <v bindtap="copyScheme" class="btn {{isExpired||!schemeData.scheme?'aka':''}}">复制{{schemeData.type===LINK_TYPE.GROUP_PASSWORD?'团口令':'链接'}}</v>
-        </v>
-    </v>
-</v>
+<view class="cud">
+    <view class="item-wrap">
+        <view class="cue {{isExpired?'aka':'cuf'}}" wx:if="{{isPicTextLink}}">视频号专用</view>
+        <view bindtap="agD" class="ah-">
+            <view class="h9">
+                <view class="left cuh {{isExpired?'aka':''}}">推广页面</view>
+                <view class="right cuh {{isExpired?'aka':''}}">
+                    <a mode="heightFix" src="{{PROMO_SCENE_TAG[schemeData.scene+''+schemeData.type]}}" vClass="cug" wx:if="{{PROMO_SCENE_TAG[schemeData.scene+''+schemeData.type]}}"></a> {{title}} </view>
+            </view>
+            <view class="h9">
+                <view class="left">{{schemeData.type===LINK_TYPE.GROUP_PASSWORD?'团口令':'链接'}}</view>
+                <view class="right s_ {{isExpired?'aka':''}}">{{schemeData.scheme?schemeData.scheme:'链接生成中，请稍后查看'}}</view>
+            </view>
+            <view class="h9">
+                <view class="left">{{isExpired?'有效日期':'有效期至'}}</view>
+                <view class="right {{isExpired?'aka':''}}">{{dateText}}</view>
+            </view>
+        </view>
+        <view class="bq_">
+            <view bindtap="agE" class="btn cui">查看数据</view>
+            <view bindtap="copyScheme" class="btn {{isExpired||!schemeData.scheme?'aka':''}}">复制{{schemeData.type===LINK_TYPE.GROUP_PASSWORD?'团口令':'链接'}}</view>
+        </view>
+    </view>
+</view>

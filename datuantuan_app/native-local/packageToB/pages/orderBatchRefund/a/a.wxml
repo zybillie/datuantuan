@@ -1,31 +1,31 @@
-<v catch:tap="V9" class="a6h">
-    <v class="cg8">
-        <v class="h3s">
-            <v class="a5_">
+<view catch:tap="V9" class="a6h">
+    <view class="cg8">
+        <view class="h3s">
+            <view class="a5_">
                 <m disabled="{{!item.supportGoodsBatchRefund}}" select="{{select}}"></m>
-            </v>
-            <v class="f4c"> 跟团号：<v class="gcw"> {{item.participateNo}} </v>
-            </v>
-        </v>
-        <v class="order-header-right">
+            </view>
+            <view class="f4c"> 跟团号：<view class="gcw"> {{item.participateNo}} </view>
+            </view>
+        </view>
+        <view class="order-header-right">
             <c0 status="{{item.aggregateStatus}}"></c0>
-        </v>
-    </v>
-    <v class="a6i">
-        <v class="dy">
+        </view>
+    </view>
+    <view class="a6i">
+        <view class="dy">
             <bv avatarUrl="{{item.avatar||''}}" externalClass="h" userNo="{{item.userNo||''}}"></bv>
-            <v class="ahj">
-                <v class="g4">{{item.nickName}}</v>
-            </v>
-            <v class="dtq"> {{item.selfPickUpSiteName}} </v>
-        </v>
-        <v class="sl" wx:if="{{statusText}}">
-            <v catch:tap="Wa" class="h3t">
-                <v class="ly __{{statusClass}}"></v>
-                <v class="am6 __{{statusClass}}">{{statusText}}</v>
-                <v class="h3u __{{errorExpended?'expended':''}}" wx:if="{{refundErrorMessage}}"></v>
-            </v>
-            <v class="h3v" wx:if="{{errorExpended}}"> {{refundErrorMessage}} </v>
-        </v>
-    </v>
-</v>
+            <view class="ahj">
+                <view class="g4">{{item.nickName}}</view>
+            </view>
+            <view class="dtq"> {{item.selfPickUpSiteName}} </view>
+        </view>
+        <view class="sl" wx:if="{{statusText}}">
+            <view catch:tap="Wa" class="h3t">
+                <view class="ly __{{statusClass}}"></view>
+                <view class="am6 __{{statusClass}}">{{statusText}}</view>
+                <view class="h3u __{{errorExpended?'expended':''}}" wx:if="{{refundErrorMessage}}"></view>
+            </view>
+            <view class="h3v" wx:if="{{errorExpended}}"> {{refundErrorMessage}} </view>
+        </view>
+    </view>
+</view>

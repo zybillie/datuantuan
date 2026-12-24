@@ -1,11 +1,11 @@
 <c bind:close="close" closeType="inner">
-    <v class="aq4">
-        <v class="aq5">邮箱地址</v>
-        <v class="bdt">
+    <view class="aq4">
+        <view class="aq5">邮箱地址</view>
+        <view class="bdt">
             <input bindinput="lC" class="y4" placeholder="请输入邮箱地址" placeholderClass="c" type="text" value="{{emailValue}}"></input>
-        </v>
-        <v bindtap="submit" class="aq8">发送</v>
-        <v class="blh" wx:if="{{lastEmailDownloadUrl}}"> 无法收到邮件？点击 <v catch:tap="T" class="bli">复制下载链接</v>
-        </v>
-    </v>
+        </view>
+        <view bindtap="submit" class="aq8">发送</view>
+        <view class="blh" wx:if="{{lastEmailDownloadUrl}}"> 无法收到邮件？点击 <view catch:tap="T" class="bli">复制下载链接</view>
+        </view>
+    </view>
 </c>

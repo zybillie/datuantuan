@@ -1,13 +1,13 @@
 <b bindbubbleChange="handleBubbleChange" bubbleClass="f" bubbleList="{{bubbleList}}" turnIntervalTime="{{bubbleList.length<=5?1000:0}}">
-    <v catchtap="navToDetail" class="g">
+    <view catchtap="navToDetail" class="g">
         <a src="{{curBubble.avatar}}" vClass="h" wx:if="{{curBubble.avatar}}"></a>
         <block wx:if="{{curBubble.type==='order'}}">
-            <v class="i">{{curBubble.timeDesc}}跟团了 {{curBubble.limitActivityTitle}}</v>
+            <view class="i">{{curBubble.timeDesc}}跟团了 {{curBubble.limitActivityTitle}}</view>
             <a src="wx/275b" vClass="im"></a>
         </block>
         <block wx:else>
-            <v class="i dn">{{curBubble.nickName}}</v>
+            <view class="i dn">{{curBubble.nickName}}</view>
             <text>{{curBubble.timeDesc}}订阅了</text>
         </block>
-    </v>
+    </view>
 </b>

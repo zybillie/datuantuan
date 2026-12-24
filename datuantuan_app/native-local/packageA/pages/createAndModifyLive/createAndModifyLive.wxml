@@ -1,136 +1,136 @@
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="handleCustomBack" title="创建直播"></el>
-    <v class="b0l">
-        <v class="b0m">严禁任何违法违规等不良行为，违禁者视严重程度处罚</v>
-        <v class="af-">
-            <v class="aga">
-                <v class="j2">直播标题</v>
-                <v class="bzx">
+    <view class="b0l">
+        <view class="b0m">严禁任何违法违规等不良行为，违禁者视严重程度处罚</view>
+        <view class="af-">
+            <view class="aga">
+                <view class="j2">直播标题</view>
+                <view class="bzx">
                     <input bindblur="changeValueBlur" bindinput="changeValue" class="b0p" disabled="{{status===LIVE_STATUS.END}}" maxlength="15" placeholder="请输入直播标题 (最多15字)" placeholderClass="b0q" value="{{title}}"></input>
-                </v>
-            </v>
-            <v bindtap="handleChangeGroup" class="aga">
-                <v class="j2">选择团购</v>
-                <v class="bzx">
-                    <v wx:if="{{activityNoList.length}}">已选{{activityNoList.length}}个团购</v>
-                    <v class="b0r" wx:else>请选择，支持多团多商品</v>
-                    <v class="b0t"></v>
-                </v>
-            </v>
-            <v bindtap="handleNoticePanel" class="aga">
-                <v class="j2">直播面向人群</v>
-                <v class="bzx">
-                    <v>{{pushText}}</v>
-                    <v class="b0t"></v>
-                </v>
-            </v>
-            <v bindtap="handleChangeStyle" class="aga">
-                <v class="j2">团购排列样式</v>
-                <v class="bzx">
-                    <v>{{listStyle===LIST_STYLE.LEFT_RIGHT?'左右排序':'上下排列'}}</v>
-                    <v class="b0t"></v>
-                </v>
-            </v>
-            <v class="aga">
-                <v class="j2">开播方式</v>
-                <v class="bzx" wx:if="{{kttShowId}}">
-                    <v>{{liveShowStartTime?'预约开播':'立即开播'}}</v>
-                </v>
-                <v class="bzx" wx:else>
-                    <v bind:tap="handleSelectStartMode" class="b0x" data-val="{{item.value}}" wx:for="{{liveStartModeList}}" wx:key="label">
+                </view>
+            </view>
+            <view bindtap="handleChangeGroup" class="aga">
+                <view class="j2">选择团购</view>
+                <view class="bzx">
+                    <view wx:if="{{activityNoList.length}}">已选{{activityNoList.length}}个团购</view>
+                    <view class="b0r" wx:else>请选择，支持多团多商品</view>
+                    <view class="b0t"></view>
+                </view>
+            </view>
+            <view bindtap="handleNoticePanel" class="aga">
+                <view class="j2">直播面向人群</view>
+                <view class="bzx">
+                    <view>{{pushText}}</view>
+                    <view class="b0t"></view>
+                </view>
+            </view>
+            <view bindtap="handleChangeStyle" class="aga">
+                <view class="j2">团购排列样式</view>
+                <view class="bzx">
+                    <view>{{listStyle===LIST_STYLE.LEFT_RIGHT?'左右排序':'上下排列'}}</view>
+                    <view class="b0t"></view>
+                </view>
+            </view>
+            <view class="aga">
+                <view class="j2">开播方式</view>
+                <view class="bzx" wx:if="{{kttShowId}}">
+                    <view>{{liveShowStartTime?'预约开播':'立即开播'}}</view>
+                </view>
+                <view class="bzx" wx:else>
+                    <view bind:tap="handleSelectStartMode" class="b0x" data-val="{{item.value}}" wx:for="{{liveStartModeList}}" wx:key="label">
                         <m select="{{item.value===liveStartMode}}"></m>
-                        <v class="lj">{{item.label}}</v>
-                    </v>
-                </v>
-            </v>
-            <v bind:tap="setLiveStartTime" class="aga" wx:if="{{liveStartMode===LIVE_START_MODE_MAP.FUTURE}}">
-                <v class="j2">开播时间</v>
-                <v class="bzx {{status!==LIVE_STATUS.UN_START?'b0s':''}}">
-                    <v wx:if="{{liveStartTime}}">{{liveStartTime}}</v>
-                    <v class="b0r" wx:else>请选择</v>
-                    <v class="b0t" wx:if="{{liveStartTimeCanChange}}"></v>
-                </v>
-            </v>
-            <v bind:tap="handleSetRedPacket" class="aga" wx:if="{{liveStartMode===LIVE_START_MODE_MAP.FUTURE}}">
-                <v class="j2">预约红包</v>
-                <v class="bzx">
-                    <v wx:if="{{setRedPacketInfo.couponAmount||reserveRedPacketVo.isUsing}}">已设置</v>
-                    <v wx:elif="{{reserveRedPacketVo.eventNo}}">已停发</v>
-                    <v class="b0r" wx:else>未设置</v>
-                    <v class="b0t"></v>
-                </v>
-            </v>
-            <v bind:tap="handleChangeAddFans" class="aga {{kttShowId&&!fansCard.cardId?'b0n':''}}">
-                <v class="j2">
-                    <v>加粉挂件</v>
-                    <v class="b0o">选填，创建直播后不可再添加或取消</v>
-                </v>
-                <v class="bzx">
-                    <v wx:if="{{fansCard.cardId}}">已设置</v>
-                    <v class="b0r" wx:else>未设置</v>
-                    <v class="b0t"></v>
-                </v>
-            </v>
-            <v class="aga">
-                <v class="j2">
-                    <v>直播封面</v>
-                    <v class="b0o">选填，建议图片比例为2:3，不得低于800x1200像素</v>
-                </v>
-                <v class="e9">
+                        <view class="lj">{{item.label}}</view>
+                    </view>
+                </view>
+            </view>
+            <view bind:tap="setLiveStartTime" class="aga" wx:if="{{liveStartMode===LIVE_START_MODE_MAP.FUTURE}}">
+                <view class="j2">开播时间</view>
+                <view class="bzx {{status!==LIVE_STATUS.UN_START?'b0s':''}}">
+                    <view wx:if="{{liveStartTime}}">{{liveStartTime}}</view>
+                    <view class="b0r" wx:else>请选择</view>
+                    <view class="b0t" wx:if="{{liveStartTimeCanChange}}"></view>
+                </view>
+            </view>
+            <view bind:tap="handleSetRedPacket" class="aga" wx:if="{{liveStartMode===LIVE_START_MODE_MAP.FUTURE}}">
+                <view class="j2">预约红包</view>
+                <view class="bzx">
+                    <view wx:if="{{setRedPacketInfo.couponAmount||reserveRedPacketVo.isUsing}}">已设置</view>
+                    <view wx:elif="{{reserveRedPacketVo.eventNo}}">已停发</view>
+                    <view class="b0r" wx:else>未设置</view>
+                    <view class="b0t"></view>
+                </view>
+            </view>
+            <view bind:tap="handleChangeAddFans" class="aga {{kttShowId&&!fansCard.cardId?'b0n':''}}">
+                <view class="j2">
+                    <view>加粉挂件</view>
+                    <view class="b0o">选填，创建直播后不可再添加或取消</view>
+                </view>
+                <view class="bzx">
+                    <view wx:if="{{fansCard.cardId}}">已设置</view>
+                    <view class="b0r" wx:else>未设置</view>
+                    <view class="b0t"></view>
+                </view>
+            </view>
+            <view class="aga">
+                <view class="j2">
+                    <view>直播封面</view>
+                    <view class="b0o">选填，建议图片比例为2:3，不得低于800x1200像素</view>
+                </view>
+                <view class="e9">
                     <ee useDefaultUpload bind:onGalleryUrlChange="handleImgChange" canEdit="{{status!==LIVE_STATUS.END}}" countOneLine="1" galleryUrl="{{imageList}}" grap="{{24}}" itemClass="dtf" itemHeight="{{144}}" itemWidth="{{144}}" length="{{1}}"></ee>
-                </v>
-            </v>
-        </v>
-        <v class="s-">
-            <v class="dl">开播后，团员可通过团长主页和已选团购内的悬浮窗进入直播间；团长创建的直播需由团长开播，管理员创建的直播需由管理员开播。</v>
-            <v class="jr">
+                </view>
+            </view>
+        </view>
+        <view class="s-">
+            <view class="dl">开播后，团员可通过团长主页和已选团购内的悬浮窗进入直播间；团长创建的直播需由团长开播，管理员创建的直播需由管理员开播。</view>
+            <view class="jr">
                 <block wx:if="{{status===LIVE_STATUS.LIVING&&isFromObsPush}}">
-                    <v bindtap="handleModify" class="btn x4">保存修改</v>
-                    <v bindtap="go2LivePush2Operate" class="btn {{isSelfCreate?'':'b0u'}}">回到直播</v>
+                    <view bindtap="handleModify" class="btn x4">保存修改</view>
+                    <view bindtap="go2LivePush2Operate" class="btn {{isSelfCreate?'':'b0u'}}">回到直播</view>
                 </block>
                 <block wx:elif="{{status===LIVE_STATUS.LIVING||isFromLivePushPage}}">
-                    <v bindtap="handleModify" class="btn x4">保存修改</v>
-                    <v bindtap="handleStartLive" class="btn {{isSelfCreate?'':'b0u'}}">回到直播</v>
+                    <view bindtap="handleModify" class="btn x4">保存修改</view>
+                    <view bindtap="handleStartLive" class="btn {{isSelfCreate?'':'b0u'}}">回到直播</view>
                 </block>
                 <block wx:elif="{{status===LIVE_STATUS.UN_START}}">
-                    <v bindtap="handleSave" class="btn x4">保存</v>
+                    <view bindtap="handleSave" class="btn x4">保存</view>
                     <block wx:if="{{liveStartMode===LIVE_START_MODE_MAP.FUTURE}}">
-                        <v bind:tap="handleSaveAndPreview" class="btn" wx:if="{{!kttShowId||!liveShowStartTime}}">发布直播</v>
-                        <v bind:tap="handlePreview" class="btn" wx:else>回到直播</v>
+                        <view bind:tap="handleSaveAndPreview" class="btn" wx:if="{{!kttShowId||!liveShowStartTime}}">发布直播</view>
+                        <view bind:tap="handlePreview" class="btn" wx:else>回到直播</view>
                     </block>
-                    <v bindtap="handleStartLive" class="btn" wx:else>立即开播</v>
+                    <view bindtap="handleStartLive" class="btn" wx:else>立即开播</view>
                 </block>
-                <v class="btn ac7 b0u" wx:elif="{{status===LIVE_STATUS.END}}">立即直播</v>
-            </v>
+                <view class="btn ac7 b0u" wx:elif="{{status===LIVE_STATUS.END}}">立即直播</view>
+            </view>
             <t bgColor="#ffffff"></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <p slow bind:close="handleNoticePanel" show="{{showNoticePanel}}">
-        <v class="b0v" slot="body">
-            <v class="m6">
-                <v class="awl">
+        <view class="b0v" slot="body">
+            <view class="m6">
+                <view class="awl">
                     <text>直播面向人群</text>
-                </v>
-                <v catch:tap="handleNoticePanel" class="bq"></v>
-            </v>
-            <v class="br4">
-                <v bind:tap="handleSubsNoticeSelect" class="rt" data-index="{{index}}" wx:for="{{noticeList}}" wx:key="index">
+                </view>
+                <view catch:tap="handleNoticePanel" class="bq"></view>
+            </view>
+            <view class="br4">
+                <view bind:tap="handleSubsNoticeSelect" class="rt" data-index="{{index}}" wx:for="{{noticeList}}" wx:key="index">
                     <text class="lj">{{item.name}}</text>
                     <m select="{{item.value===selectPushInfo.pushType}}"></m>
-                </v>
-            </v>
-            <v class="rv">
-                <v class="rw">
-                    <v bindtap="handleConfirm" class="lm">确定</v>
-                </v>
-            </v>
-        </v>
+                </view>
+            </view>
+            <view class="rv">
+                <view class="rw">
+                    <view bindtap="handleConfirm" class="lm">确定</view>
+                </view>
+            </view>
+        </view>
     </p>
     <gy isOnlyShow bind:hidePanel="hidePanel" goodsMap="{{goodsMap}}" selectList="{{activityNoList}}" showPanel="{{showPanel}}"></gy>
     <an id="_wxModal"></an>
     <a1 bind:close="hideAuthSignProtocol" bind:success="X" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
     <g3 hideText bind:change="changeTime" bind:hide="hideTimePicker" id="time-picker" startTime="{{liveStartRange}}" value="{{liveStartTime||liveStartRange}}">
-        <v class="b0y" wx:if="{{kttShowId&&liveShowStartTime}}">修改后，将按照新的开播时间向已预约成员发送开播提醒</v>
+        <view class="b0y" wx:if="{{kttShowId&&liveShowStartTime}}">修改后，将按照新的开播时间向已预约成员发送开播提醒</view>
     </g3>
     <g0 isFromLive bind:cancel="handleChangeAddFans" bind:onAdd="handleAddFans" disabelCancel="{{kttShowId}}" show="{{showAddFansPanel}}" useFansCard="{{fansCard}}"></g0>
     <g1 isPreviewLive bind:closeSetPanel="closeSetPacketPanel" bind:createNewSuccss="handleCreateNewPacket" setPreviewRedPacketInfo="{{setRedPacketInfo}}" wx:if="{{showRedPacketSet}}"></g1>

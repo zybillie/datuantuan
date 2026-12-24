@@ -1,46 +1,46 @@
 <import src="../../e/f/a.wxml"></import>
 <r style="display: contents">
     <el usePlace title="编辑图片和描述"></el>
-    <v class="a-m">
-        <v class="d36">
-            <v class="d38">
-                <v class="c_a"> {{projectName}}描述 <text class="dp8">
+    <view class="a-m">
+        <view class="d36">
+            <view class="d38">
+                <view class="c_a"> {{projectName}}描述 <text class="dp8">
                         <text class="dp9">{{goodsDesc.length}}</text>/{{maxlength}}</text>
-                </v>
-                <v class="dl">
+                </view>
+                <view class="dl">
                     <textarea autoHeight disableDefaultPadding bindblur="handleStandardBlur" bindinput="L" class="d37" data-maxlength="{{maxlength}}" data-path="goodsDesc" disabled="{{!canEditGoodsDesc}}" maxlength="{{-1}}" placeholder="请输入商品描述" placeholderStyle="color: #9C9C9C;font-size: 30rpx;" value="{{goodsDesc}}"></textarea>
-                </v>
-            </v>
-            <v class="d38">
-                <v class="c_a"> {{projectName}}图片 <text class="dp8">
+                </view>
+            </view>
+            <view class="d38">
+                <view class="c_a"> {{projectName}}图片 <text class="dp8">
                         <text class="dp9">{{galleryUrl.length}}</text>/9</text>
-                </v>
+                </view>
                 <ee bind:addImage="addImage" bind:changeImage="changeImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" bind:onUploading="handleUploading" canEdit="{{canEditGalleryUrl}}" galleryUrl="{{galleryUrl}}" grap="{{24}}" itemBorderRadius="{{10}}" itemHeight="{{212}}" itemWidth="{{212}}" markInfo="{{imageMark}}"></ee>
-            </v>
-            <v class="d38">
-                <v class="c_a"> {{projectName}}视频 <text class="dp8">
+            </view>
+            <view class="d38">
+                <view class="c_a"> {{projectName}}视频 <text class="dp8">
                         <text class="dp9">{{videoList.length}}</text>/1</text>
-                </v>
+                </view>
                 <hv addHeight="{{212}}" addWidth="{{212}}" bind:add="appendVideoByUnique" bind:changeMediaInfo="changeMediaInfo" bind:ended="endedVideoByUnique" bind:onDelete="handleDeleteVideo" canEdit="{{canEditVideoList}}" isPlaying="{{isPlaying}}" itemContent="{{videoList[0]}}" videoType="{{2}}"></hv>
-            </v>
+            </view>
             <template is="goodsTagsItem" data="{{labels:labels,extraClass:'item-main-line'}}"></template>
-        </v>
-        <v bindtap="handleGoToImgMarkSet" class="d36">
-            <v class="d38 d39">
-                <v>
-                    <v class="c_a">图片装饰<v catchtap="openMarkExplainDialog" class="d3_"></v>
-                    </v>
-                    <v class="h1">添加今日特价、店主推荐等标签</v>
-                </v>
-                <v class="a3d lz" wx:if="{{imageMark&&imageMark.markId}}"> 已设置 <v class="d"></v>
-                </v>
-                <v class="a3d" wx:else> 未设置 <v class="d"></v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="ha">
-        <v bindtap="handleSave" class="x4">保存</v>
-    </v>
+        </view>
+        <view bindtap="handleGoToImgMarkSet" class="d36">
+            <view class="d38 d39">
+                <view>
+                    <view class="c_a">图片装饰<view catchtap="openMarkExplainDialog" class="d3_"></view>
+                    </view>
+                    <view class="h1">添加今日特价、店主推荐等标签</view>
+                </view>
+                <view class="a3d lz" wx:if="{{imageMark&&imageMark.markId}}"> 已设置 <view class="d"></view>
+                </view>
+                <view class="a3d" wx:else> 未设置 <view class="d"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="ha">
+        <view bindtap="handleSave" class="x4">保存</view>
+    </view>
     <mf bindclose="closeMarkExplainDialog" wx:if="{{showMarkExplainDialog}}"></mf>
 </r>

@@ -1,22 +1,22 @@
 <c useDefaultBg showClose="{{false}}">
-    <v class="v2" wx:if="{{type==='push'}}">
-        <v class="apm"></v>
-        <v class="t">推单成功</v>
-        <v class="h1">
-            <v>供货商已收到采购信息，</v>
-            <v>您可选择采购订单去结算并支付</v>
-        </v>
-        <v bindtap="handleComplete" class="lm">完成</v>
-        <v bindtap="goPurchaseList" class="aqa">查看采购订单</v>
-    </v>
-    <v class="v2" wx:elif="{{type==='purchase'}}">
-        <v class="apm"></v>
-        <v class="t">提交成功</v>
-        <v class="h1">
-            <v>结算单提交成功，</v>
-            <v>待供货商确认后再支付</v>
-        </v>
-        <v bindtap="handleComplete" class="lm">完成</v>
-        <v bindtap="goHasPurchaseList" class="aqa">查看结算单</v>
-    </v>
+    <view class="v2" wx:if="{{type==='push'}}">
+        <view class="apm"></view>
+        <view class="t">推单成功</view>
+        <view class="h1">
+            <view>供货商已收到采购信息，</view>
+            <view>您可选择采购订单去结算并支付</view>
+        </view>
+        <view bindtap="handleComplete" class="lm">完成</view>
+        <view bindtap="goPurchaseList" class="aqa">查看采购订单</view>
+    </view>
+    <view class="v2" wx:elif="{{type==='purchase'}}">
+        <view class="apm"></view>
+        <view class="t">提交成功</view>
+        <view class="h1">
+            <view>结算单提交成功，</view>
+            <view>待供货商确认后再支付</view>
+        </view>
+        <view bindtap="handleComplete" class="lm">完成</view>
+        <view bindtap="goHasPurchaseList" class="aqa">查看结算单</view>
+    </view>
 </c>

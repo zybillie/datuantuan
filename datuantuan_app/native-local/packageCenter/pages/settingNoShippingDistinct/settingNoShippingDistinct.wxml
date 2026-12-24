@@ -1,32 +1,32 @@
 <r style="display: contents">
     <el usePlace title="不配送地区"></el>
-    <v class="df4">
-        <v class="ck-">
-            <v class="dfy">
-                <v class="dfz">
-                    <v class="df0">{{cityName}}</v>
-                    <v class="df1">({{selectedDistinctCount}}/{{distinctIdList.length}})</v>
-                </v>
-                <v class="dfp">
-                    <v bindtap="handleTapDistinct" class="df5" data-distinct-id="{{item}}" wx:for="{{distinctIdList}}" wx:key="index">
-                        <v class="r8">
+    <view class="df4">
+        <view class="ck-">
+            <view class="dfy">
+                <view class="dfz">
+                    <view class="df0">{{cityName}}</view>
+                    <view class="df1">({{selectedDistinctCount}}/{{distinctIdList.length}})</view>
+                </view>
+                <view class="dfp">
+                    <view bindtap="handleTapDistinct" class="df5" data-distinct-id="{{item}}" wx:for="{{distinctIdList}}" wx:key="index">
+                        <view class="r8">
                             <m select="{{distinctMap[item].checkStatus===CheckStatus.SELECTED}}"></m>
-                        </v>
-                        <v class="df6"> {{distinctMap[item].region_name}} </v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        </view>
+                        <view class="df6"> {{distinctMap[item].region_name}} </view>
+                    </view>
+                </view>
+            </view>
+        </view>
         <t></t>
-        <v class="dfs bcp">
-            <v class="bk6">
-                <v bindtap="handleTapAll" class="b-c">
-                    <v class="r8">
+        <view class="dfs bcp">
+            <view class="bk6">
+                <view bindtap="handleTapAll" class="b-c">
+                    <view class="r8">
                         <m select="{{isSelectAll}}"></m>
-                    </v> 全选 </v>
-                <v bindtap="handleSubmit" class="btn">确定</v>
-            </v>
+                    </view> 全选 </view>
+                <view bindtap="handleSubmit" class="btn">确定</view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

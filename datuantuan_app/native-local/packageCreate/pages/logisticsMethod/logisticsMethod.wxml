@@ -1,56 +1,56 @@
 <r style="display: contents">
     <el usePlace title="{{useMallTemplate?'店铺':''}}物流方式"></el>
-    <v class="d9v">
-        <v bindtap="goToSetNoShipping" class="d9w" wx:if="{{nonDyRegionCnt>0}}">
-            <v class="d9x">您已设置{{nonDyRegionCnt}}个不配送地区</v>
-            <v class="d9y">查看</v>
-        </v>
-        <v class="d97" wx:if="{{isNearbyGroup}}">
-            <v class="d9z">
-                <v class="d90">
-                    <v class="t">请选择物流方式</v>
-                </v>
-            </v>
-            <v>
+    <view class="d9v">
+        <view bindtap="goToSetNoShipping" class="d9w" wx:if="{{nonDyRegionCnt>0}}">
+            <view class="d9x">您已设置{{nonDyRegionCnt}}个不配送地区</view>
+            <view class="d9y">查看</view>
+        </view>
+        <view class="d97" wx:if="{{isNearbyGroup}}">
+            <view class="d9z">
+                <view class="d90">
+                    <view class="t">请选择物流方式</view>
+                </view>
+            </view>
+            <view>
                 <include src="b/c.wxml"></include>
                 <include src="b/a.wxml"></include>
-            </v>
-        </v>
+            </view>
+        </view>
         <block wx:else>
-            <v class="d9z">
-                <v class="d90">
-                    <v>
-                        <v class="t">请选择物流方式</v>
-                        <v class="d93" wx:if="{{canSelectMultiLogistics}}">可同时选择快递/同城配送/顾客自提</v>
-                    </v>
-                    <e useNew bindtap="forwardTeach" data-log="8677669" log="8677669" observerClass="d91" wx:if="{{showLogisticsIntr}}"> 了解物流方式 <v class="d92" wx:if="{{showFirstSetToast}}">点击了解选择更适配您生意的物流方式</v>
+            <view class="d9z">
+                <view class="d90">
+                    <view>
+                        <view class="t">请选择物流方式</view>
+                        <view class="d93" wx:if="{{canSelectMultiLogistics}}">可同时选择快递/同城配送/顾客自提</view>
+                    </view>
+                    <e useNew bindtap="forwardTeach" data-log="8677669" log="8677669" observerClass="d91" wx:if="{{showLogisticsIntr}}"> 了解物流方式 <view class="d92" wx:if="{{showFirstSetToast}}">点击了解选择更适配您生意的物流方式</view>
                     </e>
-                </v>
-            </v>
-            <v class="d94">
+                </view>
+            </view>
+            <view class="d94">
                 <include src="b/a.wxml"></include>
                 <include src="b/b.wxml"></include>
                 <include src="b/c.wxml"></include>
                 <include src="b/d.wxml"></include>
-            </v>
+            </view>
         </block>
-    </v>
-    <v class="c8j">
+    </view>
+    <view class="c8j">
         <button bindtap="handleSubmit" class="lm">确定</button>
-    </v>
+    </view>
     <c bind:close="setDataBooleanChange" closeType="inner" data-path="showGuidancePopup" wx:if="{{showGuidancePopup}}">
-        <v class="d98">
-            <v class="t">温馨提示</v>
-            <v class="d95">快递订单</v>
-            <v class="d99">发货后请上传物流单号</v>
-            <v class="d95">同城配送订单</v>
-            <v class="d99">团长配送时请引导团员扫码核销或确认收货</v>
-            <v class="d95">顾客自提订单</v>
-            <v class="d99">团员取货时请引导团员扫码核销或确认收货</v>
-            <v class="d95">无需物流订单</v>
-            <v class="d99">交易完成后请引导团员确认收货</v>
-            <v bindtap="handleGoNext" class="uo" data-path="8688517">我知道了</v>
-            <v bindtap="handleNoAgain" class="d9_" data-log="8690805">不再提醒</v>
-        </v>
+        <view class="d98">
+            <view class="t">温馨提示</view>
+            <view class="d95">快递订单</view>
+            <view class="d99">发货后请上传物流单号</view>
+            <view class="d95">同城配送订单</view>
+            <view class="d99">团长配送时请引导团员扫码核销或确认收货</view>
+            <view class="d95">顾客自提订单</view>
+            <view class="d99">团员取货时请引导团员扫码核销或确认收货</view>
+            <view class="d95">无需物流订单</view>
+            <view class="d99">交易完成后请引导团员确认收货</view>
+            <view bindtap="handleGoNext" class="uo" data-path="8688517">我知道了</view>
+            <view bindtap="handleNoAgain" class="d9_" data-log="8690805">不再提醒</view>
+        </view>
     </c>
 </r>

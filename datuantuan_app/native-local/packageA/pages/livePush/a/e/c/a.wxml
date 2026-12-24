@@ -1,4 +1,4 @@
-<v class="bvb">
+<view class="bvb">
     <g externalClass="m4" src="{{item.user_info.avatar}}"></g>
-    <v class="j2">{{util.formatName(item.user_info.nickname)}}</v>
-</v>
+    <view class="j2">{{util.formatName(item.user_info.nickname)}}</view>
+</view>

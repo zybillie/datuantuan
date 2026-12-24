@@ -1,1 +1,1 @@
-<v class="aow __{{labelInfo[status].key}} external-class"> {{labelInfo[status].value}} </v>
+<view class="aow __{{labelInfo[status].key}} external-class"> {{labelInfo[status].value}} </view>

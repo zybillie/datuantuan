@@ -1,34 +1,34 @@
 <template name="quantity">
-    <v bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-from="quantity" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}" wx:if="{{goodsMap[item].needGoToMulSku}}">
+    <view bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-from="quantity" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}" wx:if="{{goodsMap[item].needGoToMulSku}}">
         <text class="bfw">{{name}}</text>
-        <v class="c2x">
-            <v> {{goodsMap[item].skuList.length}}个规格， <text class="dr4 ll" wx:if="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">库存同步</text>
+        <view class="c2x">
+            <view> {{goodsMap[item].skuList.length}}个规格， <text class="dr4 ll" wx:if="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">库存同步</text>
                 <block wx:else>
                     <text wx:if="{{goodsMap[item].quantityType===1}}">不限</text>
                     <text wx:else>共{{goodsMap[item].totalQuantity}}个</text>
                 </block>
-            </v>
-            <v class="s- ll"> (<block wx:if="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">本团已售</block>
+            </view>
+            <view class="s- ll"> (<block wx:if="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">本团已售</block>
                 <block wx:else>已团</block>
                 <text class="ll dyk">{{goodsMap[item].totalSoldQuantity||0}}</text>件， <text wx:if="{{goodsMap[item].totalReserveQuantity>0}}">支付中<text class="ll">{{goodsMap[item].totalReserveQuantity||0}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsMap[item].quantityType===1}}">不限</text>
                 <text class="ll" wx:elif="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">{{goodsMap[item].quantity}}件</text>
-                <text class="ll" wx:else>{{goodsMap[item].totalQuantity-(goodsMap[item].totalSoldQuantity||0)-(goodsMap[item].totalReserveQuantity||0)}}件</text>) </v>
-        </v>
-        <v class="d don"></v>
-    </v>
-    <v bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-focus="{{item}}_quantity" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}" wx:else>
+                <text class="ll" wx:else>{{goodsMap[item].totalQuantity-(goodsMap[item].totalSoldQuantity||0)-(goodsMap[item].totalReserveQuantity||0)}}件</text>) </view>
+        </view>
+        <view class="d don"></view>
+    </view>
+    <view bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-focus="{{item}}_quantity" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}" wx:else>
         <text class="bfw">{{name}}</text>
-        <v class="c2x">
+        <view class="c2x">
             <input data-force-render bindblur="onQuantityModifyBlur" bindinput="onGoodsInfoEdit" class="dr_ {{goodsMap[item].goodsId?'ll':''}}" data-focus="{{item}}_quantity" data-quantity-value="{{goodsMap[item].skuList[0].totalQuantity}}" data-target="skuList[0].totalQuantity" data-unique="{{item}}" placeholder="不限" placeholderClass="c" type="number" value="{{goodsMap[item].skuList[0].quantityType===1?'':goodsMap[item].skuList[0].totalQuantity}}" wx:if="{{!(goodsMap[item].disableEditQuantityMsg||goodsMap[item].disableEditGoodsMsg)&&editControl[EDIT_CONFIG.canEditGoodsInfo]&&editControl[EDIT_CONFIG.canEditQuantity]}}"></input>
-            <v class="modify-quantity-input" wx:else>
+            <view class="modify-quantity-input" wx:else>
                 <text class="dr4 ll" wx:if="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">库存同步</text>
                 <block wx:else>{{goodsMap[item].skuList[0].quantityType===1?'不限':goodsMap[item].skuList[0].totalQuantity}}</block>
-            </v>
-            <v class="s- ll" wx:if="{{goodsMap[item].goodsId||goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}"> (<block wx:if="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">本团已售</block>
+            </view>
+            <view class="s- ll" wx:if="{{goodsMap[item].goodsId||goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}"> (<block wx:if="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">本团已售</block>
                 <block wx:else>已团</block>
                 <text class="ll dyk">{{goodsMap[item].skuList[0].soldQuantity||0}}</text>件， <text wx:if="{{goodsMap[item].skuList[0].reserveQuantity>0}}">支付中<text class="ll">{{goodsMap[item].skuList[0].reserveQuantity||0}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsMap[item].skuList[0].quantityType===1}}">不限</text>
                 <text class="ll" wx:elif="{{goodsMap[item].goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">{{goodsMap[item].quantity}}件</text>
-                <text class="ll" wx:else>{{goodsMap[item].skuList[0].totalQuantity-goodsMap[item].skuList[0].soldQuantity-goodsMap[item].skuList[0].reserveQuantity}}件</text>) </v>
-        </v>
-    </v>
+                <text class="ll" wx:else>{{goodsMap[item].skuList[0].totalQuantity-goodsMap[item].skuList[0].soldQuantity-goodsMap[item].skuList[0].reserveQuantity}}件</text>) </view>
+        </view>
+    </view>
 </template>

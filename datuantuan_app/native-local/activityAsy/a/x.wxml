@@ -1,59 +1,59 @@
 <template name="redPacket">
-    <v catch:tap="ls" class="ii">
-        <v class="apb"> 设置订阅 </v>
+    <view catch:tap="ls" class="ii">
+        <view class="apb"> 设置订阅 </view>
         <a src="wx/2ce8" vClass="ij"></a>
-        <v class="ik"> 可提高订阅率哦 </v>
-        <v class="il"> 设置 <text>{{'>'}}</text>
-        </v>
-    </v>
+        <view class="ik"> 可提高订阅率哦 </view>
+        <view class="il"> 设置 <text>{{'>'}}</text>
+        </view>
+    </view>
 </template>
-<v catch:touchmove="emptyFunction" class="h3 {{show?'h4':''}}">
-    <v catch:tap="close" class="h5">
+<view catch:touchmove="emptyFunction" class="h3 {{show?'h4':''}}">
+    <view catch:tap="close" class="h5">
         <a catch:tap="close" src="wx/67fb" vClass="bq"></a>
-        <v class="dl">邀请团员订阅，开团消息及时通知</v>
-        <v class="h6">
-            <v class="item-wrap" wx:for="{{tabs}}">
-                <v catch:tap="select" class="item {{item.select?'h7':'h8'}}" data-idx="{{index}}">{{item.title}} </v>
-                <v class="h9" wx:if="{{item.select}}"></v>
-            </v>
-        </v>
-        <v style="height:968rpx" wx:if="{{selectTabId===TAB_ID.INVITATION_CARD}}">
-            <v class="h_">
-                <v class="h-">
+        <view class="dl">邀请团员订阅，开团消息及时通知</view>
+        <view class="h6">
+            <view class="item-wrap" wx:for="{{tabs}}">
+                <view catch:tap="select" class="item {{item.select?'h7':'h8'}}" data-idx="{{index}}">{{item.title}} </view>
+                <view class="h9" wx:if="{{item.select}}"></view>
+            </view>
+        </view>
+        <view style="height:968rpx" wx:if="{{selectTabId===TAB_ID.INVITATION_CARD}}">
+            <view class="h_">
+                <view class="h-">
                     <a src="wx/7896" vClass="ia"></a>
-                    <v class="t">快团团</v>
-                </v>
-                <v class="ic">{{shareCard.title}}</v>
+                    <view class="t">快团团</view>
+                </view>
+                <view class="ic">{{shareCard.title}}</view>
                 <a bind:onError="lr" src="{{shareCard.imageUrl}}" vClass="id"></a>
-                <v class="ie"></v>
-                <v class="if">
+                <view class="ie"></view>
+                <view class="if">
                     <a src="wx/9c61" vClass="ia"></a>
-                    <v class="t">小程序</v>
-                </v>
-                <v class="ig" style="opacity: 1;"></v>
+                    <view class="t">小程序</view>
+                </view>
+                <view class="ig" style="opacity: 1;"></view>
                 <button catch:tap="lt" class="ib" data-share-position="subscription" data-type="{{type}}" openType="share"></button>
-            </v>
+            </view>
             <button catch:tap="lt" class="b-" data-share-position="subscription" data-type="{{type}}" openType="share">分享至微信</button>
             <template is="redPacket" data></template>
-        </v>
-        <v catch:tap="emptyFunction" wx:elif="{{selectTabId===TAB_ID.SUBSCRIPTION_TUTORIAL}}">
+        </view>
+        <view catch:tap="emptyFunction" wx:elif="{{selectTabId===TAB_ID.SUBSCRIPTION_TUTORIAL}}">
             <a lazyLoad src="{{poster.imageUrl}}" vClass="ih"></a>
             <button catch:tap="saveImage" class="b-" style="width:536rpx;">保存图片</button>
-        </v>
-        <v catch:tap="emptyFunction" style="height:968rpx" wx:elif="{{selectTabId===TAB_ID.INVITE_LINK}}">
-            <v class="io">
-                <v class="ip">
-                    <a src="wx/f94c" vClass="iq"></a>微信内部链接 </v>
-                <v class="ir">用于微信回话，朋友圈等，链接有效期30天</v>
-                <v catch:tap="lu" class="in">复制链接</v>
-            </v>
-            <v class="io">
-                <v class="ip">
-                    <a src="wx/ed2c" vClass="iq"></a>微信外部链接 </v>
-                <v class="ir">短信、网页、邮件等场景，链接有效期30天</v>
-                <v catch:tap="lv" class="in">复制链接</v>
-            </v>
+        </view>
+        <view catch:tap="emptyFunction" style="height:968rpx" wx:elif="{{selectTabId===TAB_ID.INVITE_LINK}}">
+            <view class="io">
+                <view class="ip">
+                    <a src="wx/f94c" vClass="iq"></a>微信内部链接 </view>
+                <view class="ir">用于微信回话，朋友圈等，链接有效期30天</view>
+                <view catch:tap="lu" class="in">复制链接</view>
+            </view>
+            <view class="io">
+                <view class="ip">
+                    <a src="wx/ed2c" vClass="iq"></a>微信外部链接 </view>
+                <view class="ir">短信、网页、邮件等场景，链接有效期30天</view>
+                <view catch:tap="lv" class="in">复制链接</view>
+            </view>
             <template is="redPacket" data></template>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

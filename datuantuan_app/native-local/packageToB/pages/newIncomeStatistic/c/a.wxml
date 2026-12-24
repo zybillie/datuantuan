@@ -1,36 +1,36 @@
-<v class="gom gqm">
-    <v class="gon">
-        <v class="gqg">复制帮卖佣金分析</v>
-        <v bindtap="nvToCommissionDetail" class="goo">
-            <v class="gop">查看</v>
-            <v class="goq"></v>
-        </v>
-    </v>
-    <v class="go-">
-        <v class="gor">
-            <v class="gos">
-                <v class="got">帮卖收入</v>
-                <v class="gou">
-                    <text class="gov">¥</text>{{incomeAnalysis.helpSellCommissionIn||0}}</v>
-            </v>
-        </v>
-        <v class="goz">
-            <v class="go1">
-                <v class="go2">{{participationAnalysis.orderCount||0}}</v>
-                <v class="go4">跟团订单数</v>
-            </v>
-            <v class="go1">
-                <v class="go2">{{participationAnalysis.orderTotAmtYuan||0}}</v>
-                <v class="go4">订单总金额</v>
-            </v>
-            <v class="go1" wx:if="{{participationAnalysis.supplyType===SUPPLY_TYPE.FIXED}}">
-                <v class="go2">{{participationAnalysis.rateRange||0}}%</v>
-                <v class="go4">当前佣金比例</v>
-            </v>
-            <v class="go1" wx:else>
-                <v class="go2">{{participationAnalysis.deltaPriceRange||0}}</v>
-                <v class="go4">当前佣金</v>
-            </v>
-        </v>
-    </v>
-</v>
+<view class="gom gqm">
+    <view class="gon">
+        <view class="gqg">复制帮卖佣金分析</view>
+        <view bindtap="nvToCommissionDetail" class="goo">
+            <view class="gop">查看</view>
+            <view class="goq"></view>
+        </view>
+    </view>
+    <view class="go-">
+        <view class="gor">
+            <view class="gos">
+                <view class="got">帮卖收入</view>
+                <view class="gou">
+                    <text class="gov">¥</text>{{incomeAnalysis.helpSellCommissionIn||0}}</view>
+            </view>
+        </view>
+        <view class="goz">
+            <view class="go1">
+                <view class="go2">{{participationAnalysis.orderCount||0}}</view>
+                <view class="go4">跟团订单数</view>
+            </view>
+            <view class="go1">
+                <view class="go2">{{participationAnalysis.orderTotAmtYuan||0}}</view>
+                <view class="go4">订单总金额</view>
+            </view>
+            <view class="go1" wx:if="{{participationAnalysis.supplyType===SUPPLY_TYPE.FIXED}}">
+                <view class="go2">{{participationAnalysis.rateRange||0}}%</view>
+                <view class="go4">当前佣金比例</view>
+            </view>
+            <view class="go1" wx:else>
+                <view class="go2">{{participationAnalysis.deltaPriceRange||0}}</view>
+                <view class="go4">当前佣金</view>
+            </view>
+        </view>
+    </view>
+</view>

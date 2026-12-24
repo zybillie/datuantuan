@@ -1,97 +1,97 @@
 <r style="display: contents">
     <el usePlace title="立享免单"></el>
-    <v class="er2">
-        <v class="bww">
+    <view class="er2">
+        <view class="bww">
             <block wx:if="{{status===ASSIST_FREE_STATUS.init}}">本团免单活动未开始</block>
             <block wx:elif="{{status===ASSIST_FREE_STATUS.close}}">本团免单活动已关闭</block>
             <block wx:elif="{{isEnd}}">本团免单活动已结束</block>
             <block wx:elif="{{status===ASSIST_FREE_STATUS.open}}">
-                <v class="d9-"> 活动已开始<text>{{startDay}}</text>天， <q endTime="{{endTime}}" startTime="{{startTime}}" timeWrapStyle="dq"></q> 后结束 </v>
-                <v bindtap="handleClose" class="fp">
+                <view class="d9-"> 活动已开始<text>{{startDay}}</text>天， <q endTime="{{endTime}}" startTime="{{startTime}}" timeWrapStyle="dq"></q> 后结束 </view>
+                <view bindtap="handleClose" class="fp">
                     <e useNew log="9667011">关闭活动</e>
-                </v>
+                </view>
             </block>
-        </v>
-        <v class="q4">
-            <v class="bww">规则详情</v>
-            <v class="bwv">
-                <v class="vy">
-                    <v class="d_a">免单券类型</v>
-                    <v class="f6">{{couponType===0?'无门槛券':'满减券'}}</v>
-                </v>
-                <v class="vy">
-                    <v class="d_a">免单券金额</v>
-                    <v class="f6">
-                        <text>{{couponPackAmount}}元券</text>：{{couponText}}</v>
-                </v>
-                <v class="vy">
-                    <v class="d_a">本团免单券数量</v>
-                    <v class="f6">{{totalRewards}}</v>
-                </v>
-                <v class="vy">
-                    <v class="d_a">免单券使用期限</v>
-                    <v class="f6">{{durationDays}}天</v>
-                </v>
-                <v class="vy">
-                    <v class="d_a">助力对象</v>
-                    <v class="f6">{{assistType===0?'不限身份':'店新客'}}</v>
-                </v>
-                <v class="vy">
-                    <v class="d_a">助力人数</v>
-                    <v class="f6">{{assistCnt}}人</v>
-                </v>
-            </v>
-        </v>
-        <v class="q4">
-            <v class="bww">
-                <v>数据详情</v>
-                <v bindtap="handleToRecord" class="dms">领取详情 <v class="c3k"></v>
-                </v>
-            </v>
-            <v class="a3z">
-                <v class="dl2">
-                    <v class="d_b" wx:if="{{sentRewards}}">
-                        <text>¥</text>{{sentCouponAmount}}</v>
-                    <v class="d_b" wx:else>--</v>
-                    <v class="dmq">已发放券金额</v>
-                </v>
-                <v class="dl2">
-                    <v class="d_c" wx:if="{{sentRewards}}">{{sentRewards}}<text>人</text>
-                    </v>
-                    <v class="d_c" wx:else>--</v>
-                    <v class="dmq">已领券</v>
-                </v>
-            </v>
-        </v>
-        <v class="af-">
-            <v class="bww">规则说明</v>
-            <v class="u">
-                <v>1. 已发出的优惠券无法追回，团长需谨慎配置；</v>
-                <v>2.邀请对象点击分享链接并助力后，才计入成功人数；</v>
-                <v>3. 活动发布后，不可修改或删除，但可关闭，且关闭后不可重启；</v>
-                <v>4. <text>仅“订单金额≥免单券金额”的订单，团员才会有立享免单活动入口，建议团长参考团购商品价格设置“免单券金额”;</text>
-                </v>
-                <v>5. 活动时效和团购时效一致，但活动时效最长300天。活动发布300天后活动会自动关闭，且关闭后不可重启。活动发布300天内，如团购结束活动会结束，团购重启活动也会重启，且团员发起的未助力成功的活动可继续邀请好友助力领免单;</v>
-            </v>
-        </v>
+        </view>
+        <view class="q4">
+            <view class="bww">规则详情</view>
+            <view class="bwv">
+                <view class="vy">
+                    <view class="d_a">免单券类型</view>
+                    <view class="f6">{{couponType===0?'无门槛券':'满减券'}}</view>
+                </view>
+                <view class="vy">
+                    <view class="d_a">免单券金额</view>
+                    <view class="f6">
+                        <text>{{couponPackAmount}}元券</text>：{{couponText}}</view>
+                </view>
+                <view class="vy">
+                    <view class="d_a">本团免单券数量</view>
+                    <view class="f6">{{totalRewards}}</view>
+                </view>
+                <view class="vy">
+                    <view class="d_a">免单券使用期限</view>
+                    <view class="f6">{{durationDays}}天</view>
+                </view>
+                <view class="vy">
+                    <view class="d_a">助力对象</view>
+                    <view class="f6">{{assistType===0?'不限身份':'店新客'}}</view>
+                </view>
+                <view class="vy">
+                    <view class="d_a">助力人数</view>
+                    <view class="f6">{{assistCnt}}人</view>
+                </view>
+            </view>
+        </view>
+        <view class="q4">
+            <view class="bww">
+                <view>数据详情</view>
+                <view bindtap="handleToRecord" class="dms">领取详情 <view class="c3k"></view>
+                </view>
+            </view>
+            <view class="a3z">
+                <view class="dl2">
+                    <view class="d_b" wx:if="{{sentRewards}}">
+                        <text>¥</text>{{sentCouponAmount}}</view>
+                    <view class="d_b" wx:else>--</view>
+                    <view class="dmq">已发放券金额</view>
+                </view>
+                <view class="dl2">
+                    <view class="d_c" wx:if="{{sentRewards}}">{{sentRewards}}<text>人</text>
+                    </view>
+                    <view class="d_c" wx:else>--</view>
+                    <view class="dmq">已领券</view>
+                </view>
+            </view>
+        </view>
+        <view class="af-">
+            <view class="bww">规则说明</view>
+            <view class="u">
+                <view>1. 已发出的优惠券无法追回，团长需谨慎配置；</view>
+                <view>2.邀请对象点击分享链接并助力后，才计入成功人数；</view>
+                <view>3. 活动发布后，不可修改或删除，但可关闭，且关闭后不可重启；</view>
+                <view>4. <text>仅“订单金额≥免单券金额”的订单，团员才会有立享免单活动入口，建议团长参考团购商品价格设置“免单券金额”;</text>
+                </view>
+                <view>5. 活动时效和团购时效一致，但活动时效最长300天。活动发布300天后活动会自动关闭，且关闭后不可重启。活动发布300天内，如团购结束活动会结束，团购重启活动也会重启，且团员发起的未助力成功的活动可继续邀请好友助力领免单;</view>
+            </view>
+        </view>
         <hw bind:cancel="handleDelete" bind:confirm="handleModify" cancelText="删除" okText="修改" type="cancel-confirm" wx:if="{{status===ASSIST_FREE_STATUS.init}}"></hw>
-    </v>
+    </view>
     <p slow bindclose="xb" show="{{showRecordPanel}}" title="免单券领取详情">
-        <v class="dns" slot="body">
+        <view class="dns" slot="body">
             <scroll-view scrollY class="ux" wx:if="{{recordList.length||hasMore}}">
                 <s bind:loadMore="loadMoreRecord" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}">
-                    <v class="a5o" wx:for="{{recordList}}" wx:key="index">
+                    <view class="a5o" wx:for="{{recordList}}" wx:key="index">
                         <j externalClass="h" src="{{item.avatar}}"></j>
-                        <v class="j">{{item.nickName}}</v>
-                        <v class="d1">{{item.awardTime}}</v>
-                    </v>
+                        <view class="j">{{item.nickName}}</view>
+                        <view class="d1">{{item.awardTime}}</view>
+                    </view>
                 </s>
             </scroll-view>
-            <v class="tt" wx:elif="{{!isLoading}}">
+            <view class="tt" wx:elif="{{!isLoading}}">
                 <bw hintText="暂无数据"></bw>
-            </v>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <an id="_wxModal"></an>
 </r>

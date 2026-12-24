@@ -1,78 +1,78 @@
 <r style="display: contents">
     <el usePlace title="账户提现"></el>
-    <v>
-        <v class="gm">
-            <v class="item">
-                <v class="left">到账账户</v>
-                <v class="right">
-                    <a src="{{kttBankAccountInfo.superBankIconUrl}}" vClass="cvd"></a>{{kttBankAccountInfo.superBankName}} </v>
-            </v>
-            <v class="item">
-                <v class="left">持卡人</v>
-                <v class="right">{{kttBankAccountInfo.bankAccountName}}</v>
-            </v>
-            <v class="item">
-                <v class="left">银行卡号</v>
-                <v class="right">{{kttBankAccountInfo.bankAccountId}}</v>
-            </v>
-            <v class="item">
-                <v class="left">银行预留手机号</v>
-                <v class="right">{{kttBankAccountInfo.bankPhone}}</v>
-            </v>
-        </v>
-        <v class="dh">
-            <v class="apx">
-                <v>提现金额</v>
-                <v class="cve">单笔提现额度¥{{maxLimit}}</v>
-            </v>
-            <v class="ah4">
-                <v class="di">¥</v>
+    <view>
+        <view class="gm">
+            <view class="item">
+                <view class="left">到账账户</view>
+                <view class="right">
+                    <a src="{{kttBankAccountInfo.superBankIconUrl}}" vClass="cvd"></a>{{kttBankAccountInfo.superBankName}} </view>
+            </view>
+            <view class="item">
+                <view class="left">持卡人</view>
+                <view class="right">{{kttBankAccountInfo.bankAccountName}}</view>
+            </view>
+            <view class="item">
+                <view class="left">银行卡号</view>
+                <view class="right">{{kttBankAccountInfo.bankAccountId}}</view>
+            </view>
+            <view class="item">
+                <view class="left">银行预留手机号</view>
+                <view class="right">{{kttBankAccountInfo.bankPhone}}</view>
+            </view>
+        </view>
+        <view class="dh">
+            <view class="apx">
+                <view>提现金额</view>
+                <view class="cve">单笔提现额度¥{{maxLimit}}</view>
+            </view>
+            <view class="ah4">
+                <view class="di">¥</view>
                 <text class="aam" wx:if="{{!inputValue}}">请输入</text>
                 <input bindblur="changeValue" bindinput="changeValue" class="bz4" data-type="inputValue" type="digit" value="{{inputValue}}"></input>
-            </v>
-            <v class="cvf">
-                <v>当前可提现金额{{availableWithdrawBalance}}元</v>
-                <v class="dl">建议账户预留部分资金，避免退款等原因导致余额不足，影响提现进度</v>
-            </v>
-        </v>
-        <v bindtap="handleSubmit" class="btn {{inputValue?'':'ab'}}">确认提现</v>
-        <v class="ka">{{withdrawTimesAnnouncement}}</v>
-    </v>
+            </view>
+            <view class="cvf">
+                <view>当前可提现金额{{availableWithdrawBalance}}元</view>
+                <view class="dl">建议账户预留部分资金，避免退款等原因导致余额不足，影响提现进度</view>
+            </view>
+        </view>
+        <view bindtap="handleSubmit" class="btn {{inputValue?'':'ab'}}">确认提现</view>
+        <view class="ka">{{withdrawTimesAnnouncement}}</view>
+    </view>
     <i customWXContentSlot overDialog wxModal id="wx_confirm_finance_modal">
-        <v class="cvh">确定将<text>¥{{inputValue}}</text>提现到尾号{{endFourBankId}}的卡内吗</v>
+        <view class="cvh">确定将<text>¥{{inputValue}}</text>提现到尾号{{endFourBankId}}的卡内吗</view>
     </i>
     <c bind:close="handleCloseModal" closeType="inner" wx:if="{{showCodeModal}}">
-        <v class="cvi">
-            <v class="t">输入短信验证码</v>
-            <v class="a6_">已发送至手机号<text>{{kttBankAccountInfo.bankPhone}}</text>
-            </v>
-            <v class="cvj">
+        <view class="cvi">
+            <view class="t">输入短信验证码</view>
+            <view class="a6_">已发送至手机号<text>{{kttBankAccountInfo.bankPhone}}</text>
+            </view>
+            <view class="cvj">
                 <input bindblur="changeValue" bindinput="changeValue" class="cvk" data-type="phoneCode" placeholder="请输入验证码" value="{{phoneCode}}"></input>
-                <v class="bal" wx:if="{{readTime}}">重新发送({{readTime}})</v>
-                <v bindtap="sendKttWithdrawPhoneCode" class="cvl" wx:else>重新发送</v>
-            </v>
-            <v bindtap="createWithdrawal" class="btn aa {{phoneCode?'':'ab'}}">确认提现</v>
-        </v>
+                <view class="bal" wx:if="{{readTime}}">重新发送({{readTime}})</view>
+                <view bindtap="sendKttWithdrawPhoneCode" class="cvl" wx:else>重新发送</view>
+            </view>
+            <view bindtap="createWithdrawal" class="btn aa {{phoneCode?'':'ab'}}">确认提现</view>
+        </view>
     </c>
     <c bind:close="handleClosePublicModal" closeType="act" showClose="{{countTipTime<=0||disableWithdraw}}" wx:if="{{showPublicModal}}">
-        <v class="cvm">
+        <view class="cvm">
             <block wx:if="{{withdrawSuccess}}">
-                <v class="apm"></v>
-                <v class="cvo">已成功发起提现</v>
-                <v class="cvp">可联系团长查看提现进度</v>
+                <view class="apm"></view>
+                <view class="cvo">已成功发起提现</view>
+                <view class="cvp">可联系团长查看提现进度</view>
             </block>
-            <v class="cvn" wx:else></v>
-            <v class="cvq">当前银行账户信息与入驻企业信息不一致，请您尽快<text>联系团长</text>更换为入驻企业主体的对公银行账户</v>
+            <view class="cvn" wx:else></view>
+            <view class="cvq">当前银行账户信息与入驻企业信息不一致，请您尽快<text>联系团长</text>更换为入驻企业主体的对公银行账户</view>
             <block wx:if="{{disableWithdraw}}">
-                <v class="cvr">如团长暂无对公账户，建议及时到银行开立对公账户后进行绑定。</v>
-                <v bindtap="handleClosePublicModal" class="btn cvg">我知道了</v>
+                <view class="cvr">如团长暂无对公账户，建议及时到银行开立对公账户后进行绑定。</view>
+                <view bindtap="handleClosePublicModal" class="btn cvg">我知道了</view>
             </block>
             <block wx:else>
-                <v class="cvr">如团长暂无对公账户，建议及时到银行开立对公账户后进行绑定。为了不影响您后续提现，团长需在<text>{{deadline}}</text>前更换银行卡</v>
-                <v bindtap="handleClosePublicModal" class="btn cvg" wx:if="{{withdrawSuccess}}">我知道了</v>
-                <v bindtap="handleClosePublicModal" class="btn cvg {{countTipTime>0?'ab':''}}" wx:else>继续提现<block wx:if="{{countTipTime>0}}"> ({{countTipTime}}s)</block>
-                </v>
+                <view class="cvr">如团长暂无对公账户，建议及时到银行开立对公账户后进行绑定。为了不影响您后续提现，团长需在<text>{{deadline}}</text>前更换银行卡</view>
+                <view bindtap="handleClosePublicModal" class="btn cvg" wx:if="{{withdrawSuccess}}">我知道了</view>
+                <view bindtap="handleClosePublicModal" class="btn cvg {{countTipTime>0?'ab':''}}" wx:else>继续提现<block wx:if="{{countTipTime>0}}"> ({{countTipTime}}s)</block>
+                </view>
             </block>
-        </v>
+        </view>
     </c>
 </r>

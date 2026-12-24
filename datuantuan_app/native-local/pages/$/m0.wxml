@@ -1,19 +1,19 @@
 <b bindbubbleChange="handleBubbleChange" bubbleList="{{followGroupOrderChainList}}" bubbleType="topBg" turnIntervalTime="5000" wx:if="{{followGroupOrderChainList.length&&showBubble}}">
-    <v class="bwu">
+    <view class="bwu">
         <a src="wx/20cb" vClass="un"></a>
-        <v class="bwv">
+        <view class="bwv">
             <a src="{{curBubble.avatar}}" vClass="h" wx:if="{{curBubble.avatar}}"></a>
-            <v class="gn">
-                <v class="bww">
+            <view class="gn">
+                <view class="bww">
                     <a src="wx/bf9b" vClass="bwx" wx:if="{{curBubble.isGroupFriend}}"></a>
-                    <v class="j2" wx:if="{{curBubble.username}}">{{curBubble.username}}</v>
-                    <v class="bwy">{{curBubble.createdAt}}已跟团</v>
-                </v>
-                <v class="bnk">
-                    <v class="d0">{{curBubble.subOrderList[0].goodsName}}</v>
-                    <v class="bwz">+{{curBubble.subOrderList[0].goodsNumber}}件</v>
-                </v>
-            </v>
-        </v>
-    </v>
+                    <view class="j2" wx:if="{{curBubble.username}}">{{curBubble.username}}</view>
+                    <view class="bwy">{{curBubble.createdAt}}已跟团</view>
+                </view>
+                <view class="bnk">
+                    <view class="d0">{{curBubble.subOrderList[0].goodsName}}</view>
+                    <view class="bwz">+{{curBubble.subOrderList[0].goodsNumber}}件</view>
+                </view>
+            </view>
+        </view>
+    </view>
 </b>

@@ -1,45 +1,45 @@
 <template name="goodsImg">
-    <v class="alb">
+    <view class="alb">
         <j>
             <g quality="{{100}}" src="{{subOrderItem.thumbUrl}}"></g>
         </j>
-        <v class="ald" wx:if="{{subOrderItem.isGift}}">赠品</v>
-    </v>
+        <view class="ald" wx:if="{{subOrderItem.isGift}}">赠品</view>
+    </view>
 </template>
-<v bindtap="handleSelect" class="ads">
-    <v class="ali">
+<view bindtap="handleSelect" class="ads">
+    <view class="ali">
         <m disabled="{{disabled}}" select="{{selected}}"></m>
-    </v>
-    <v class="adq">
-        <v class="h8z">
-            <v class="ek">
+    </view>
+    <view class="adq">
+        <view class="h8z">
+            <view class="ek">
                 <block wx:if="{{item.isMallActivityNo}}">{{item.ownerNickName}}的小店</block>
                 <block wx:elif="{{item.displayType===DISPLAY_TYPE.pointMall}}">{{item.ownerNickName}}的积分商城</block>
                 <block wx:else>{{item.activityTitle}}</block>
-            </v>
-            <v class="aot __{{LABEL_INFO[item.aggregateStatus].key}}" wx:if="{{showOrderStatus&&(item.aggregateStatus===ORDER_STATUS.RECEIVED||item.aggregateStatus===ORDER_STATUS.CANCEL)}}">{{LABEL_INFO[item.aggregateStatus].value}}</v>
-        </v>
-        <v class="br_">
-            <v class="fgs" wx:if="{{subOrderList.length===1}}">
+            </view>
+            <view class="aot __{{LABEL_INFO[item.aggregateStatus].key}}" wx:if="{{showOrderStatus&&(item.aggregateStatus===ORDER_STATUS.RECEIVED||item.aggregateStatus===ORDER_STATUS.CANCEL)}}">{{LABEL_INFO[item.aggregateStatus].value}}</view>
+        </view>
+        <view class="br_">
+            <view class="fgs" wx:if="{{subOrderList.length===1}}">
                 <template is="goodsImg" data="{{subOrderItem:subOrderList[0],item:item,SHIPPING_STATUS:SHIPPING_STATUS}}"></template>
-                <v class="ai0">{{subOrderList[0].goodsName}}<block wx:if="{{subOrderList[0].goodsSpecification}}"> ({{subOrderList[0].goodsSpecification||''}}) </block>
-                </v>
-            </v>
+                <view class="ai0">{{subOrderList[0].goodsName}}<block wx:if="{{subOrderList[0].goodsSpecification}}"> ({{subOrderList[0].goodsSpecification||''}}) </block>
+                </view>
+            </view>
             <scroll-view enableFlex scrollX class="amb" wx:else>
-                <v class="amd" wx:for="{{subOrderList}}" wx:for-item="order" wx:key="index">
+                <view class="amd" wx:for="{{subOrderList}}" wx:for-item="order" wx:key="index">
                     <template is="goodsImg" data="{{subOrderItem:order,item:item,SHIPPING_STATUS:SHIPPING_STATUS}}"></template>
-                    <v class="ai0">{{order.goodsName}}<block wx:if="{{order.goodsSpecification}}">({{order.goodsSpecification||''}})</block>
-                    </v>
-                    <v class="ame"> +{{order.goodsNumber}}件 </v>
-                </v>
-                <v class="amc"></v>
+                    <view class="ai0">{{order.goodsName}}<block wx:if="{{order.goodsSpecification}}">({{order.goodsSpecification||''}})</block>
+                    </view>
+                    <view class="ame"> +{{order.goodsNumber}}件 </view>
+                </view>
+                <view class="amc"></view>
             </scroll-view>
-        </v>
-        <v class="e9-">
-            <v class="d1">{{item.confirmAtStr}}</v>
-            <v class="al3">共{{item.goodsNumber}}件</v>
-            <v class="ej5">实付:<text class="g5">¥{{item.orderAmountStr}}</text>
-            </v>
-        </v>
-    </v>
-</v>
+        </view>
+        <view class="e9-">
+            <view class="d1">{{item.confirmAtStr}}</view>
+            <view class="al3">共{{item.goodsNumber}}件</view>
+            <view class="ej5">实付:<text class="g5">¥{{item.orderAmountStr}}</text>
+            </view>
+        </view>
+    </view>
+</view>

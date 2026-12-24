@@ -1,119 +1,119 @@
 <r style="display: contents">
     <el usePlace title="运营计划详情"></el>
-    <v class="bk6">
-        <v class="emp">
-            <v class="bal">{{planName}}</v>
-            <v class="by2">
+    <view class="bk6">
+        <view class="emp">
+            <view class="bal">{{planName}}</view>
+            <view class="by2">
                 <text wx:if="{{planStatus===OPERAION_PLAN_STATUS.INIT}}">待发送</text>
                 <text wx:elif="{{planStatus===OPERAION_PLAN_STATUS.SENDING}}">发送中</text>
                 <text wx:elif="{{planStatus===OPERAION_PLAN_STATUS.SUCCESS}}">发送成功</text>
-            </v>
-        </v>
-        <v class="ezh">{{planUserPkgName}}({{planUserPkgDesc}}，共{{planUserPkgCount}}人)</v>
-        <v class="ezi">创建时间：{{createdAt}}</v>
-    </v>
-    <v class="adf">
-        <v class="ezj">专属佣金</v>
-        <v>{{commissionRate?commissionRate+'%':'未设置'}}</v>
-    </v>
-    <v bindtap="goToLhb" class="adf">
-        <v class="ezj">帮卖龙虎榜</v>
-        <v>{{lhId?'已设置':'未设置'}}</v>
+            </view>
+        </view>
+        <view class="ezh">{{planUserPkgName}}({{planUserPkgDesc}}，共{{planUserPkgCount}}人)</view>
+        <view class="ezi">创建时间：{{createdAt}}</view>
+    </view>
+    <view class="adf">
+        <view class="ezj">专属佣金</view>
+        <view>{{commissionRate?commissionRate+'%':'未设置'}}</view>
+    </view>
+    <view bindtap="goToLhb" class="adf">
+        <view class="ezj">帮卖龙虎榜</view>
+        <view>{{lhId?'已设置':'未设置'}}</view>
         <a src="wx/1246" vClass="b0t" webp="{{false}}" wx:if="{{lhId}}"></a>
-    </v>
-    <v class="ezk">
-        <v class="ezl">召回方式</v>
-        <v class="ezm">
-            <v class="ezn"></v>
-            <v class="ezo" wx:if="{{promotionActivityNo&&isTopic}}">
-                <v class="ezp">专题团召回</v>
-            </v>
-            <v class="ezo" wx:elif="{{promotionActivityNo&&!isTopic}}">
-                <v class="ezp">单个团召回</v>
-            </v>
-            <v class="ezo" wx:else>
-                <v class="ezp">文字召回</v>
-            </v>
-        </v>
-    </v>
-    <v class="ezk">
-        <v class="ezl">召回渠道</v>
-        <v class="ezm" wx:if="{{informChat}}">
-            <v class="ezn"></v>
-            <v class="ezo">
-                <v class="ezp">消息通知</v>
-            </v>
-        </v>
-        <v class="h9" wx:if="{{informChat&&informNotice}}"></v>
-        <v class="ezm" wx:if="{{informNotice}}">
-            <v class="ezn"></v>
-            <v class="cl_">站内信通知</v>
-        </v>
-    </v>
-    <v class="ezs">
-        <v class="b91">
-            <v class="ezd">运营效果 <a bindtap="handleShowIntr" src="wx/93f7" vClass="cni" webp="{{false}}"></a>
-            </v>
-            <v class="ezr">数据更新于{{curTime}}</v>
-        </v>
-        <v class="cnv">
-            <v class="cnx">
-                <v class="ezt">{{sentCount}}</v>
-                <v class="ezu">触达人数</v>
-            </v>
-            <v class="cnx">
-                <v class="ezt">{{clickCount}}</v>
-                <v class="ezu">浏览人数</v>
-            </v>
-            <v class="cnx">
-                <v class="ezt">{{openGroupCnt}}</v>
-                <v class="ezu">开团人数</v>
-            </v>
-            <v class="cnx">
-                <v class="ezt">
-                    <text>¥</text>{{helpSellOrderAmt}}</v>
-                <v class="ezu">帮卖金额</v>
-            </v>
-        </v>
-    </v>
-    <v class="vc" wx:if="{{listData.length||hasMore}}">
-        <v class="b91">
-            <v class="ezd">团长列表</v>
-            <v class="ezr">数据更新于{{curTime}}</v>
-        </v>
+    </view>
+    <view class="ezk">
+        <view class="ezl">召回方式</view>
+        <view class="ezm">
+            <view class="ezn"></view>
+            <view class="ezo" wx:if="{{promotionActivityNo&&isTopic}}">
+                <view class="ezp">专题团召回</view>
+            </view>
+            <view class="ezo" wx:elif="{{promotionActivityNo&&!isTopic}}">
+                <view class="ezp">单个团召回</view>
+            </view>
+            <view class="ezo" wx:else>
+                <view class="ezp">文字召回</view>
+            </view>
+        </view>
+    </view>
+    <view class="ezk">
+        <view class="ezl">召回渠道</view>
+        <view class="ezm" wx:if="{{informChat}}">
+            <view class="ezn"></view>
+            <view class="ezo">
+                <view class="ezp">消息通知</view>
+            </view>
+        </view>
+        <view class="h9" wx:if="{{informChat&&informNotice}}"></view>
+        <view class="ezm" wx:if="{{informNotice}}">
+            <view class="ezn"></view>
+            <view class="cl_">站内信通知</view>
+        </view>
+    </view>
+    <view class="ezs">
+        <view class="b91">
+            <view class="ezd">运营效果 <a bindtap="handleShowIntr" src="wx/93f7" vClass="cni" webp="{{false}}"></a>
+            </view>
+            <view class="ezr">数据更新于{{curTime}}</view>
+        </view>
+        <view class="cnv">
+            <view class="cnx">
+                <view class="ezt">{{sentCount}}</view>
+                <view class="ezu">触达人数</view>
+            </view>
+            <view class="cnx">
+                <view class="ezt">{{clickCount}}</view>
+                <view class="ezu">浏览人数</view>
+            </view>
+            <view class="cnx">
+                <view class="ezt">{{openGroupCnt}}</view>
+                <view class="ezu">开团人数</view>
+            </view>
+            <view class="cnx">
+                <view class="ezt">
+                    <text>¥</text>{{helpSellOrderAmt}}</view>
+                <view class="ezu">帮卖金额</view>
+            </view>
+        </view>
+    </view>
+    <view class="vc" wx:if="{{listData.length||hasMore}}">
+        <view class="b91">
+            <view class="ezd">团长列表</view>
+            <view class="ezr">数据更新于{{curTime}}</view>
+        </view>
         <s bind:loadMore="loadMoreList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}">
-            <v class="group-item" wx:for="{{listData}}" wx:key="index">
+            <view class="group-item" wx:for="{{listData}}" wx:key="index">
                 <j externalClass="h" src="{{item.avatar}}"></j>
-                <v class="f6">
-                    <v class="ahj">
-                        <v class="j2">{{item.nickname}}</v>
-                        <v class="abm" wx:if="{{item.isSubscribed}}">订</v>
-                    </v>
-                    <v class="dl1">
-                        <v class="left">召回前：</v>
-                        <v class="right">
-                            <v class="g5">
+                <view class="f6">
+                    <view class="ahj">
+                        <view class="j2">{{item.nickname}}</view>
+                        <view class="abm" wx:if="{{item.isSubscribed}}">订</view>
+                    </view>
+                    <view class="dl1">
+                        <view class="left">召回前：</view>
+                        <view class="right">
+                            <view class="g5">
                                 <text>帮卖金额 ¥{{item.beOrderAmt}}</text>
                                 <text>帮卖退款金额 ¥{{item.beRefundAmt}}</text>
-                            </v>
-                            <v class="g5">佣金 ¥{{item.beCommissionIn}}</v>
-                        </v>
-                    </v>
-                    <v class="dl1">
-                        <v class="left">召回后：</v>
-                        <v class="right">
-                            <v class="g5">
+                            </view>
+                            <view class="g5">佣金 ¥{{item.beCommissionIn}}</view>
+                        </view>
+                    </view>
+                    <view class="dl1">
+                        <view class="left">召回后：</view>
+                        <view class="right">
+                            <view class="g5">
                                 <text>帮卖金额 ¥{{item.afOrderAmt}}</text>
                                 <text>帮卖退款金额 ¥{{item.afRefundAmt}}</text>
-                            </v>
-                            <v class="g5">佣金 ¥{{item.afCommissionIn}}</v>
-                        </v>
-                    </v>
-                </v>
+                            </view>
+                            <view class="g5">佣金 ¥{{item.afCommissionIn}}</view>
+                        </view>
+                    </view>
+                </view>
                 <a catchtap="goToChat" data-user-no="{{item.userNo}}" src="wx/f93a" vClass="a13" webp="{{false}}"></a>
-            </v>
+            </view>
         </s>
         <t></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

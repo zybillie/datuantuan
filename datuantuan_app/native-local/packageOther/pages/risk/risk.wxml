@@ -1,5 +1,5 @@
 <r style="display: contents">
-    <v class="__root">
+    <view class="__root">
         <qx accessToken="{{accessToken}}" bind:onComplete="onComplete" mpName="{{mpName}}" requestHostname="{{requestHostname}}" rootSelector=".__root" title="验证码" verifyAuthToken="{{verifyAuthToken}}" wxAppId="{{wxAppId}}" xcxVersion="{{xcxVersion}}" wx:if="{{xcxVersion}}"></qx>
-    </v>
+    </view>
 </r>

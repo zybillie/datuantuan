@@ -1,42 +1,42 @@
-<v bindtap="handleItemClick" class="bsh" data-item="{{item}}">
-    <v class="es">
+<view bindtap="handleItemClick" class="bsh" data-item="{{item}}">
+    <view class="es">
         <a src="{{item.avatar}}" vClass="gej"></a>
-        <v class="geh b34" wx:if="{{item.isDeleted}}">已退社群</v>
-        <v class="geh d7o" wx:elif="{{item.userNo===curUserNo}}">团长</v>
-        <v class="geh d7p" wx:elif="{{item.isAdmin}}">管理员</v>
-        <v class="geh cuh" wx:elif="{{item.isBlacklist}}">已屏蔽</v>
-    </v>
-    <v class="gek">
-        <v class="gel">
-            <v class="gem">
-                <v class="et">
+        <view class="geh b34" wx:if="{{item.isDeleted}}">已退社群</view>
+        <view class="geh d7o" wx:elif="{{item.userNo===curUserNo}}">团长</view>
+        <view class="geh d7p" wx:elif="{{item.isAdmin}}">管理员</view>
+        <view class="geh cuh" wx:elif="{{item.isBlacklist}}">已屏蔽</view>
+    </view>
+    <view class="gek">
+        <view class="gel">
+            <view class="gem">
+                <view class="et">
                     <text class="j2">{{item.nickname}}</text>
-                    <v class="am0" wx:if="{{!!item.remark}}">
+                    <view class="am0" wx:if="{{!!item.remark}}">
                         <text class="r0">(</text>
                         <text class="am1">{{item.remark}}</text>
                         <text class="r0">)</text>
-                    </v>
-                </v>
-                <v class="abm ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
+                    </view>
+                </view>
+                <view class="abm ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></view>
                 <text class="abm bb5" wx:if="{{item.isSubscribe}}">订</text>
                 <text class="abm bb7" wx:if="{{item.isDedicated}}">专属</text>
                 <text class="abm bb6" wx:elif="{{item.isHelpSell}}">帮</text>
-            </v>
-            <v catchtap="gotoChat" class="adp" data-item="{{item}}"></v>
-        </v>
-        <v class="gep">
-            <v class="geq" wx:if="{{item.recentVisitStr}}">{{item.recentVisitStr}}前{{item.activeText||'查看'}}</v>
-            <v class="ger">{{item.recentVisitActivityName||''}}</v>
-        </v>
-        <v class="gen">
-            <v class="geo {{showOrderAmt?'gfj':''}}"> 消费<text>{{item.orderAmtStr}}</text>
-            </v>
-            <v class="geo {{showOrderCnt?'gfj':''}}"> 跟团<text>{{item.orderCnt}}</text>
-            </v>
-            <v class="geo {{showVisitCnt?'gfj':''}}"> 查看<text>{{item.visitCnt}}</text>
-            </v>
-            <v class="geo {{showBringCnt?'gfj':''}}"> 邀新<text>{{item.bringUserCnt}}</text>
-            </v>
-        </v>
-    </v>
-</v>
+            </view>
+            <view catchtap="gotoChat" class="adp" data-item="{{item}}"></view>
+        </view>
+        <view class="gep">
+            <view class="geq" wx:if="{{item.recentVisitStr}}">{{item.recentVisitStr}}前{{item.activeText||'查看'}}</view>
+            <view class="ger">{{item.recentVisitActivityName||''}}</view>
+        </view>
+        <view class="gen">
+            <view class="geo {{showOrderAmt?'gfj':''}}"> 消费<text>{{item.orderAmtStr}}</text>
+            </view>
+            <view class="geo {{showOrderCnt?'gfj':''}}"> 跟团<text>{{item.orderCnt}}</text>
+            </view>
+            <view class="geo {{showVisitCnt?'gfj':''}}"> 查看<text>{{item.visitCnt}}</text>
+            </view>
+            <view class="geo {{showBringCnt?'gfj':''}}"> 邀新<text>{{item.bringUserCnt}}</text>
+            </view>
+        </view>
+    </view>
+</view>

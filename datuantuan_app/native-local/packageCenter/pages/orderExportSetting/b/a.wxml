@@ -1,7 +1,7 @@
 <i bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="确认" contentClass="lt">
-    <v slot class="fk2">
-        <v class="t">{{curPassword?'修改密码':'设置密码'}}</v>
-        <v class="h1">{{curPassword?'建议您设置容易记住的密码；修改后，新导出报表需输入新密码查看，已导出的报表仍需使用旧密码':'建议您设置容易记住的密码；设置后，导出报表需输入密码查看'}}</v>
+    <view slot class="fk2">
+        <view class="t">{{curPassword?'修改密码':'设置密码'}}</view>
+        <view class="h1">{{curPassword?'建议您设置容易记住的密码；修改后，新导出报表需输入新密码查看，已导出的报表仍需使用旧密码':'建议您设置容易记住的密码；设置后，导出报表需输入密码查看'}}</view>
         <input bindblur="onChange" bindinput="onChange" class="y4" maxlength="4" placeholder="请输入4位数字" placeholderStyle="color:#9c9c9c" type="number" value="{{password}}"></input>
-    </v>
+    </view>
 </i>

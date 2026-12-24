@@ -1,11 +1,11 @@
 <c bind:close="handleClose" showClose="{{false}}">
-    <v class="a4c">
-        <v class="a4f">
-            <v class="a4e">
-                <text class="ka">{{bizToastData.finalBonus}}</text>元 </v>
-            <v class="abi">奖金2周内到账，可至个人中心账户查看</v>
-        </v>
-        <v bind:tap="handleClose" class="g0"></v>
-        <v bind:tap="tM" class="btn"></v>
-    </v>
+    <view class="a4c">
+        <view class="a4f">
+            <view class="a4e">
+                <text class="ka">{{bizToastData.finalBonus}}</text>元 </view>
+            <view class="abi">奖金2周内到账，可至个人中心账户查看</view>
+        </view>
+        <view bind:tap="handleClose" class="g0"></view>
+        <view bind:tap="tM" class="btn"></view>
+    </view>
 </c>

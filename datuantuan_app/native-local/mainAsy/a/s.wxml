@@ -1,15 +1,15 @@
 <c useDefaultBg bind:close="handleClose" showClose="{{false}}">
-    <v class="a4c"></v>
-    <v bind:tap="handleClose" class="g0"></v>
-    <v class="gr">仅团长可见</v>
-    <v class="jr">
+    <view class="a4c"></view>
+    <view bind:tap="handleClose" class="g0"></view>
+    <view class="gr">仅团长可见</view>
+    <view class="jr">
         <button bind:tap="afZ" class="gx" data-invite-action="{{inviteAction.INVITE}}" openType="share" wx:if="{{canShare}}">
-            <v class="at3"></v>
-            <v class="a1v">绑定团长赚钱</v>
+            <view class="at3"></view>
+            <view class="a1v">绑定团长赚钱</view>
         </button>
         <button bind:tap="afZ" class="gx" wx:else>
-            <v class="at3"></v>
-            <v class="a1v">绑定团长赚钱</v>
+            <view class="at3"></view>
+            <view class="a1v">绑定团长赚钱</view>
         </button>
-    </v>
+    </view>
 </c>

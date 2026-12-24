@@ -1,25 +1,25 @@
 <c bind:close="close" canBgClose="{{false}}" closeType="inner">
-    <v class="ak3">
-        <v class="cj">短信确认</v>
-        <v class="dt3">
-            <v class="bq3 ghc">
-                <v class="lj">预计发送：</v>
-                <v class="ghb">
-                    <v>
-                        <text class="gg-">{{smsBalanceInfo.expectSmsCnt}}</text>条</v>
-                </v>
-            </v>
-            <v class="bq3 ghd">
-                <v class="ghb">
+    <view class="ak3">
+        <view class="cj">短信确认</view>
+        <view class="dt3">
+            <view class="bq3 ghc">
+                <view class="lj">预计发送：</view>
+                <view class="ghb">
+                    <view>
+                        <text class="gg-">{{smsBalanceInfo.expectSmsCnt}}</text>条</view>
+                </view>
+            </view>
+            <view class="bq3 ghd">
+                <view class="ghb">
                     <g externalClass="h" src="{{curUserInfo.avatar}}"></g>
-                    <v class="amt">{{curUserInfo.nickName}}</v>
-                    <v class="gxe">账户余额：<text class="ghe">
+                    <view class="amt">{{curUserInfo.nickName}}</view>
+                    <view class="gxe">账户余额：<text class="ghe">
                             <text class="gg-">{{smsBalanceInfo.balanceSmsCnt}}</text>条</text>
-                    </v>
-                    <v catchtap="openBalanceExplainModal" class="d3_" wx:if="{{isSelf}}"></v>
-                </v>
-            </v>
-        </v>
-        <v bindtap="handleConfirm" class="ban">确认</v>
-    </v>
+                    </view>
+                    <view catchtap="openBalanceExplainModal" class="d3_" wx:if="{{isSelf}}"></view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="handleConfirm" class="ban">确认</view>
+    </view>
 </c>

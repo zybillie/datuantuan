@@ -1,21 +1,21 @@
 <block wx:if="{{buyersListMap[key].membersList.length}}">
-    <v class="gfk"> 筛选结果 <text class="gr">(以下列表不包含已取消的订单)</text>
-    </v>
+    <view class="gfk"> 筛选结果 <text class="gr">(以下列表不包含已取消的订单)</text>
+    </view>
     <s bind:loadMore="handleLoadMore" hasMore="{{buyersListMap[key].hasMore}}" loading="{{buyersListMap[key].loading}}" noMoreText="没有更多了" rootMargin="{{400}}">
-        <v class="gfl">
-            <v bindtap="{{item.noticeCount>=item.maxNoticeCount?'':'ahJ'}}" class="r8" data-index="{{index}}" data-item="{{item}}" wx:for="{{buyersListMap[key].membersList}}" wx:key="parentOrderSn">
-                <v class="vr {{item.noticeCount>=item.maxNoticeCount?'ab':item.checked?'lz':''}}"></v>
-                <v class="ack">
-                    <v class="left">
+        <view class="gfl">
+            <view bindtap="{{item.noticeCount>=item.maxNoticeCount?'':'ahJ'}}" class="r8" data-index="{{index}}" data-item="{{item}}" wx:for="{{buyersListMap[key].membersList}}" wx:key="parentOrderSn">
+                <view class="vr {{item.noticeCount>=item.maxNoticeCount?'ab':item.checked?'lz':''}}"></view>
+                <view class="ack">
+                    <view class="left">
                         <j externalClass="h" src="{{item.avatar}}"></j>
-                        <v class="j2">{{item.nickName}}</v>
-                    </v>
-                    <v class="right">
-                        <v class="abr" wx:if="{{item.groupStatus===GROUP_STATUS.GROUP_BUYING||item.groupStatus===GROUP_STATUS.GROUP_BUY_FAIL}}"> 拼团未成功 </v>
-                        <v class="ah-"> 已发送<text>{{item.noticeCount}}/{{item.maxNoticeCount}}</text>次 </v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        <view class="j2">{{item.nickName}}</view>
+                    </view>
+                    <view class="right">
+                        <view class="abr" wx:if="{{item.groupStatus===GROUP_STATUS.GROUP_BUYING||item.groupStatus===GROUP_STATUS.GROUP_BUY_FAIL}}"> 拼团未成功 </view>
+                        <view class="ah-"> 已发送<text>{{item.noticeCount}}/{{item.maxNoticeCount}}</text>次 </view>
+                    </view>
+                </view>
+            </view>
+        </view>
     </s>
 </block>

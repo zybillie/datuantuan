@@ -1,82 +1,82 @@
-<v class="by5">
+<view class="by5">
     <g externalClass="h" src="{{avatar}}"></g>
-    <v class="g4">{{nickName}}</v>
-    <v class="by6">{{title}}</v>
+    <view class="g4">{{nickName}}</view>
+    <view class="by6">{{title}}</view>
     <block wx:if="{{!isPast}}">
-        <v class="a5c" wx:if="{{needCountDown}}">
-            <v>距开播还有：</v>
-            <v class="a5d a04">{{hour}}</v>
-            <v class="a5e">时</v>
-            <v class="a5d a04">{{min}}</v>
-            <v class="a5e">分</v>
-            <v class="a5d a04">{{sec}}</v>
-            <v class="a5f">秒</v>
-        </v>
-        <v class="a5c" wx:else>
-            <v>开播时间：</v>
-            <v class="a5d">{{dateArr[0]}}</v>
-            <v class="a5e">月</v>
-            <v class="a5d">{{dateArr[1]}}</v>
-            <v class="a5e">日</v>
-            <v class="a5d">{{dateArr[2]}}</v>
-            <v class="a5f">:</v>
-            <v class="a5d">{{dateArr[3]}}</v>
-        </v>
+        <view class="a5c" wx:if="{{needCountDown}}">
+            <view>距开播还有：</view>
+            <view class="a5d a04">{{hour}}</view>
+            <view class="a5e">时</view>
+            <view class="a5d a04">{{min}}</view>
+            <view class="a5e">分</view>
+            <view class="a5d a04">{{sec}}</view>
+            <view class="a5f">秒</view>
+        </view>
+        <view class="a5c" wx:else>
+            <view>开播时间：</view>
+            <view class="a5d">{{dateArr[0]}}</view>
+            <view class="a5e">月</view>
+            <view class="a5d">{{dateArr[1]}}</view>
+            <view class="a5e">日</view>
+            <view class="a5d">{{dateArr[2]}}</view>
+            <view class="a5f">:</view>
+            <view class="a5d">{{dateArr[3]}}</view>
+        </view>
     </block>
     <block wx:if="{{isB}}">
-        <v class="by7" wx:if="{{isPast}}">已过开播时间</v>
-        <v class="by8" wx:elif="{{canSubscribe}}">
-            <v bind:tap="handleSubscribe" class="aac {{subscribeAccept?'by-':''}}">
-                <g externalClass="avv" src="{{subscribeAccept?imgUtil.getCDNImgURL('wx/fb66'):imgUtil.getCDNImgURL('wx/59c2')}}"></g> {{subscribeAccept?'已设置开播提醒':'提醒我开播'}} </v>
-            <v bindtap="handleRedPacketDetail" class="by9" wx:if="{{reserveRedPacketVo.eventNo}}">
-                <v>{{reserveRedPacketVo.isUsing?'预约红包已设置':'预约红包已停发'}}</v>
+        <view class="by7" wx:if="{{isPast}}">已过开播时间</view>
+        <view class="by8" wx:elif="{{canSubscribe}}">
+            <view bind:tap="handleSubscribe" class="aac {{subscribeAccept?'by-':''}}">
+                <g externalClass="avv" src="{{subscribeAccept?imgUtil.getCDNImgURL('wx/fb66'):imgUtil.getCDNImgURL('wx/59c2')}}"></g> {{subscribeAccept?'已设置开播提醒':'提醒我开播'}} </view>
+            <view bindtap="handleRedPacketDetail" class="by9" wx:if="{{reserveRedPacketVo.eventNo}}">
+                <view>{{reserveRedPacketVo.isUsing?'预约红包已设置':'预约红包已停发'}}</view>
                 <g externalClass="by_" src="https://promotion.pddpic.com/promo/ktt/wx/2500.png.slim.png"></g>
-            </v>
-        </v>
+            </view>
+        </view>
     </block>
     <block wx:else>
         <block wx:if="{{isPast}}">
-            <v class="bza" wx:if="{{!isExceed30Min}}">
-                <g externalClass="avv" src="https://promotion.pddpic.com/promo/ktt/wx/3092.png.slim.png"></g> 团长火速赶来中 </v>
-            <v class="bzb" wx:else>
-                <v class="gr">本场直播已失效</v>
-                <v bind:tap="go2Home" class="bzc">返回首页</v>
-            </v>
+            <view class="bza" wx:if="{{!isExceed30Min}}">
+                <g externalClass="avv" src="https://promotion.pddpic.com/promo/ktt/wx/3092.png.slim.png"></g> 团长火速赶来中 </view>
+            <view class="bzb" wx:else>
+                <view class="gr">本场直播已失效</view>
+                <view bind:tap="go2Home" class="bzc">返回首页</view>
+            </view>
         </block>
     </block>
-    <v class="bzd">
+    <view class="bzd">
         <block wx:if="{{isB}}">
-            <v bind:tap="v0" class="btn biw {{isPast?'bzf':''}}">立即开播</v>
-            <v bind:tap="handleShare" class="btn _g" wx:if="{{!isPast}}">
-                <g externalClass="as-" src="https://promotion.pddpic.com/promo/ktt/wx/111a.png.slim.png"></g> 分享 </v>
+            <view bind:tap="v0" class="btn biw {{isPast?'bzf':''}}">立即开播</view>
+            <view bind:tap="handleShare" class="btn _g" wx:if="{{!isPast}}">
+                <g externalClass="as-" src="https://promotion.pddpic.com/promo/ktt/wx/111a.png.slim.png"></g> 分享 </view>
         </block>
-        <v bind:tap="handleSubscribe" class="btn _g {{!canSubscribe||subscribeAccept?'ab':''}}" wx:elif="{{!isPast&&showCustomSubscribe}}">
+        <view bind:tap="handleSubscribe" class="btn _g {{!canSubscribe||subscribeAccept?'ab':''}}" wx:elif="{{!isPast&&showCustomSubscribe}}">
             <g externalClass="as-" src="https://promotion.pddpic.com/promo/ktt/wx/0c7c.png.slim.png"></g>
             <e useNew bind:onImpr="v1">{{!canSubscribe?'直播即将开始':subscribeAccept?'已设置提醒':'提醒我'}}</e>
             <g externalClass="bze" src="https://promotion.pddpic.com/promo/ktt/wx/eb4a.png.slim.png" wx:if="{{receiveStatus===RECEIVE_STAUS.CAN&&canSubscribe&&!subscribeAccept}}"></g>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>
 <d8 bind:changeSubscribeGuide="tf" bind:onSubscribeChange="updateLockSubStatus" bind:updateLockSubStatus="updateLockSubStatus" guideSrc="{{imgUtil.getCDNImgURL('wx/8772')}}" id="subscribeGuide" scene="liveReservation" templateName="liveSub" triggerSubscribe="{{triggerSubscribe}}" unAuthGuideSrc="{{imgUtil.getCDNImgURL('wx/03fc.gif')}}" unAuthGuideTitle="两步操作，直播开播不错过"></d8>
 <c bind:close="qn" closeType="act" wx:if="{{showRedPacketDialog}}">
-    <v class="vv">
-        <v class="bzg">预约成功</v>
-        <v class="bzh">直播开始前3分钟将会提醒你</v>
-        <v bindtap="v4" class="bzi" wx:if="{{receiveStatus===RECEIVE_STAUS.HAS}}">
-            <v class="bzj">
-                <v class="bzk">
-                    <v class="bzl">
-                        <text>¥</text>{{couponAmountYuan}}</v>
-                    <v class="vx" wx:if="{{couponThresholdYuan}}">满{{couponThresholdYuan}}可用</v>
-                    <v class="vx" wx:else>无门槛</v>
-                </v>
-                <v class="bzm">
-                    <v class="bzo" wx:if="{{activityTitle}}">仅该团长的指定团购可用：{{activityTitle}}</v>
-                    <v class="bzn" wx:else>仅该团长团可用</v>
-                    <v class="d1">{{expireTime}}前有效</v>
-                </v>
-            </v>
-        </v>
+    <view class="vv">
+        <view class="bzg">预约成功</view>
+        <view class="bzh">直播开始前3分钟将会提醒你</view>
+        <view bindtap="v4" class="bzi" wx:if="{{receiveStatus===RECEIVE_STAUS.HAS}}">
+            <view class="bzj">
+                <view class="bzk">
+                    <view class="bzl">
+                        <text>¥</text>{{couponAmountYuan}}</view>
+                    <view class="vx" wx:if="{{couponThresholdYuan}}">满{{couponThresholdYuan}}可用</view>
+                    <view class="vx" wx:else>无门槛</view>
+                </view>
+                <view class="bzm">
+                    <view class="bzo" wx:if="{{activityTitle}}">仅该团长的指定团购可用：{{activityTitle}}</view>
+                    <view class="bzn" wx:else>仅该团长团可用</view>
+                    <view class="d1">{{expireTime}}前有效</view>
+                </view>
+            </view>
+        </view>
         <g bindtap="qn" externalClass="bzp" src="https://promotion.pddpic.com/promo/ktt/wx/092d.png.slim.png" wx:else></g>
-    </v>
+    </view>
 </c>

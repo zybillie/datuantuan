@@ -1,4 +1,4 @@
 <i bind:cancel="close" bind:confirm="deleteCategory" cancelClass="u6" cancelText="取消" confirmText="确定" modalOptsClass="ajk" wrapClass="h3f">
-    <v class="t">{{title}}</v>
-    <v class="dl">{{desc}}</v>
+    <view class="t">{{title}}</view>
+    <view class="dl">{{desc}}</view>
 </i>

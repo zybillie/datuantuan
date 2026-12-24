@@ -1,115 +1,115 @@
 <r style="display: contents">
     <el usePlace title="{{pageMode===PAGE_MODE.CAN_VERIFY?'确认核销信息':'卡券核销'}}"></el>
-    <v class="tt" wx:if="{{pageMode===PAGE_MODE.LOAD_FAILED}}">
+    <view class="tt" wx:if="{{pageMode===PAGE_MODE.LOAD_FAILED}}">
         <bw hintText="页面加载失败，请刷新" type="network">
-            <v bindtap="reLoadData" class="aix">刷新</v>
+            <view bindtap="reLoadData" class="aix">刷新</view>
         </bw>
-    </v>
-    <v class="fpt" wx:elif="{{pageMode===PAGE_MODE.INVALID_CODE}}">
-        <v class="fpu">
-            <v class="b2u fpv"></v>
-            <v class="b2v">无效券码</v>
-        </v>
+    </view>
+    <view class="fpt" wx:elif="{{pageMode===PAGE_MODE.INVALID_CODE}}">
+        <view class="fpu">
+            <view class="b2u fpv"></view>
+            <view class="b2v">无效券码</view>
+        </view>
         <e useNew bindtap="handleBack" data-el-sn="{{tracking.backBtn}}" log="{{tracking.backBtn}}" observerClass="ck4">返回</e>
-    </v>
-    <v class="fpt" wx:elif="{{pageMode===PAGE_MODE.HAS_AFTER_SALE}}">
-        <v class="fpu">
-            <v class="b2u fpv"></v>
-            <v class="b2v">
-                <v>该订单存在售后情况</v>
-                <v>暂无法核销</v>
-            </v>
-            <v class="fpw">
+    </view>
+    <view class="fpt" wx:elif="{{pageMode===PAGE_MODE.HAS_AFTER_SALE}}">
+        <view class="fpu">
+            <view class="b2u fpv"></view>
+            <view class="b2v">
+                <view>该订单存在售后情况</view>
+                <view>暂无法核销</view>
+            </view>
+            <view class="fpw">
                 <text>售后状态：</text>
                 <text class="b2w">{{afterSaleStatusStr}}</text>
-            </v>
-        </v>
+            </view>
+        </view>
         <e useNew bindtap="handleBack" data-el-sn="{{tracking.backBtn}}" log="{{tracking.backBtn}}" observerClass="ck4">返回</e>
-    </v>
-    <v class="fpt" wx:elif="{{pageMode===PAGE_MODE.CODE_TIME_OUT}}">
-        <v class="fpu">
-            <v class="b2u cqp"></v>
-            <v class="b2v">券码已过期</v>
-            <v class="fpx fpz">
-                <v class="fp0">过期记录</v>
-                <v class="adq">
-                    <v class="d0">{{goodsName}}</v>
-                    <v class="fp1">¥{{payAmountStr}}</v>
-                </v>
-                <v class="fp2">
-                    <v class="beq">
+    </view>
+    <view class="fpt" wx:elif="{{pageMode===PAGE_MODE.CODE_TIME_OUT}}">
+        <view class="fpu">
+            <view class="b2u cqp"></view>
+            <view class="b2v">券码已过期</view>
+            <view class="fpx fpz">
+                <view class="fp0">过期记录</view>
+                <view class="adq">
+                    <view class="d0">{{goodsName}}</view>
+                    <view class="fp1">¥{{payAmountStr}}</view>
+                </view>
+                <view class="fp2">
+                    <view class="beq">
                         <text class="lj">订单编号：</text>
                         <text class="dd">{{parentOrderSn}}</text>
-                    </v>
-                    <v class="beq">
+                    </view>
+                    <view class="beq">
                         <text class="lj">过期时间：</text>
                         <text class="dd">{{expiredTimeStr}}</text>
-                    </v>
-                </v>
-            </v>
-        </v>
+                    </view>
+                </view>
+            </view>
+        </view>
         <e useNew bindtap="handleBack" data-el-sn="{{tracking.backBtn}}" log="{{tracking.backBtn}}" observerClass="ck4">返回</e>
-    </v>
-    <v class="fpt" wx:elif="{{pageMode===PAGE_MODE.VERIFY_SUCCESS}}">
-        <v class="fpu">
-            <v class="b2u apm"></v>
-            <v class="b2v">核销成功</v>
-        </v>
+    </view>
+    <view class="fpt" wx:elif="{{pageMode===PAGE_MODE.VERIFY_SUCCESS}}">
+        <view class="fpu">
+            <view class="b2u apm"></view>
+            <view class="b2v">核销成功</view>
+        </view>
         <e useNew bindtap="handleBack" data-el-sn="{{tracking.continueBtn}}" log="{{tracking.continueBtn}}" observerClass="fp3">继续核销</e>
         <e useNew bindtap="handleBack" data-el-sn="{{tracking.backBtn}}" log="{{tracking.backBtn}}" observerClass="ck4 fp4">返回</e>
-    </v>
-    <v class="fpt" wx:elif="{{pageMode===PAGE_MODE.HAS_VERIFY}}">
-        <v class="fpu">
-            <v class="b2u cqp"></v>
-            <v class="b2v">券码已使用</v>
-            <v class="fpx fpy">
-                <v class="fp0">使用记录</v>
-                <v class="adq">
-                    <v class="d0">{{goodsName}}</v>
-                    <v class="fp1">¥{{payAmountStr}}</v>
-                </v>
-                <v class="fp2">
-                    <v class="beq">
+    </view>
+    <view class="fpt" wx:elif="{{pageMode===PAGE_MODE.HAS_VERIFY}}">
+        <view class="fpu">
+            <view class="b2u cqp"></view>
+            <view class="b2v">券码已使用</view>
+            <view class="fpx fpy">
+                <view class="fp0">使用记录</view>
+                <view class="adq">
+                    <view class="d0">{{goodsName}}</view>
+                    <view class="fp1">¥{{payAmountStr}}</view>
+                </view>
+                <view class="fp2">
+                    <view class="beq">
                         <text class="lj">订单编号：</text>
                         <text class="dd">{{parentOrderSn}}</text>
-                    </v>
-                    <v class="beq">
+                    </view>
+                    <view class="beq">
                         <text class="lj">核销门店：</text>
                         <text class="dd">{{verifyRecord.storeName}}</text>
-                    </v>
-                    <v class="beq">
+                    </view>
+                    <view class="beq">
                         <text class="lj">核销时间：</text>
                         <text class="dd">{{verifyRecord.verifyDateStr}}</text>
-                    </v>
-                </v>
-            </v>
-        </v>
+                    </view>
+                </view>
+            </view>
+        </view>
         <e useNew bindtap="handleBack" data-el-sn="{{tracking.backBtn}}" log="{{tracking.backBtn}}" observerClass="ck4">返回</e>
-    </v>
-    <v class="fp5" wx:elif="{{pageMode===PAGE_MODE.CAN_VERIFY}}">
+    </view>
+    <view class="fp5" wx:elif="{{pageMode===PAGE_MODE.CAN_VERIFY}}">
         <e useNew log="{{tracking.goodsCard}}" observerClass="r5">
-            <v class="adg">
-                <v class="fj">
+            <view class="adg">
+                <view class="fj">
                     <j src="{{thumbUrl}}"></j>
-                </v>
-                <v class="fp6">
-                    <v class="d0">{{goodsName}}</v>
-                    <v class="ep">
-                        <text>¥</text>{{payAmountStr}}</v>
-                </v>
-            </v>
-            <v class="fp7">
-                <v class="lj">核销数量</v>
-                <v class="fp8">{{goodsNumber}}张可用</v>
-                <v class="fp9">
+                </view>
+                <view class="fp6">
+                    <view class="d0">{{goodsName}}</view>
+                    <view class="ep">
+                        <text>¥</text>{{payAmountStr}}</view>
+                </view>
+            </view>
+            <view class="fp7">
+                <view class="lj">核销数量</view>
+                <view class="fp8">{{goodsNumber}}张可用</view>
+                <view class="fp9">
                     <e useNew bindtap="decreaseCount" data-disabled="{{goodsNumber<=1||verifyNumInput<=1}}" log="{{tracking.decreaseBtn}}" observerClass="gp aan __{{goodsNumber<=1||verifyNumInput<=1?'disabled':''}}"></e>
                     <input bindblur="handleCountChange" class="y4" confirmType="done" disabled="{{goodsNumber<=1}}" maxlength="4" type="number" value="{{verifyNumInput}}"></input>
                     <e useNew bindtap="increaseCount" data-disabled="{{goodsNumber<=1||verifyNumInput>=goodsNumber}}" log="{{tracking.increaseBtn}}" observerClass="gp aar __{{goodsNumber<=1||verifyNumInput>=goodsNumber?'disabled':''}}"></e>
-                </v>
-            </v>
+                </view>
+            </view>
         </e>
         <ow isLocalLiving isVerifyView externalClass="fp_" goodsId="{{goodsId}}" id="store-card" trackingInfo="{{tracking}}" wx:if="{{isLocalLifeServerOrder}}"></ow>
         <ow isVerifyView activityNo="{{activityNo}}" externalClass="fp_" id="store-card" trackingInfo="{{tracking}}" wx:else></ow>
         <e useNew bindtap="handleVerify" log="{{tracking.confirmBtn}}" observerClass="fp-"> 确认核销 </e>
-    </v>
+    </view>
 </r>

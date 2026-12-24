@@ -1,10 +1,10 @@
 <c useDefaultBg bind:close="closeDialog" showClose="{{false}}">
-    <v class="v2 add-custom-dialog-container">
-        <v class="cj">确认重置所有填写项目吗?</v>
-        <v class="eml">自定义填写项将被清空</v>
-        <v class="blg">
-            <v bindtap="handleConfirm" class="uo">确认重置</v>
-            <v bindtap="closeDialog" class="a76">暂不重置</v>
-        </v>
-    </v>
+    <view class="v2 add-custom-dialog-container">
+        <view class="cj">确认重置所有填写项目吗?</view>
+        <view class="eml">自定义填写项将被清空</view>
+        <view class="blg">
+            <view bindtap="handleConfirm" class="uo">确认重置</view>
+            <view bindtap="closeDialog" class="a76">暂不重置</view>
+        </view>
+    </view>
 </c>

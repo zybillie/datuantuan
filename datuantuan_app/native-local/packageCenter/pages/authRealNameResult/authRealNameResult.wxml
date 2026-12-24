@@ -1,40 +1,40 @@
 <r style="display: contents">
     <el usePlace title="{{isGatAuth||isCreateNew?'实名认证':'更改实名认证'}}"></el>
-    <v class="cxq">
+    <view class="cxq">
         <block wx:if="{{isGatAuth}}">
             <block wx:if="{{entryAuditStatus===RESULT_STATUS.WAIT}}">
                 <a src="wx/d69b.png" vClass="cxr"></a>
-                <v class="cpn">认证审核中</v>
-                <v class="cxs">审核将在3个工作日内完成，请耐心等待</v>
+                <view class="cpn">认证审核中</view>
+                <view class="cxs">审核将在3个工作日内完成，请耐心等待</view>
             </block>
             <block wx:elif="{{entryAuditStatus===RESULT_STATUS.PASS}}">
                 <a src="wx/ea7b.png" vClass="cxr"></a>
-                <v class="cpn">实名认证成功</v>
-                <v class="cxs">您可以直接返回，继续认证前的操作</v>
+                <view class="cpn">实名认证成功</view>
+                <view class="cxs">您可以直接返回，继续认证前的操作</view>
             </block>
             <block wx:elif="{{entryAuditStatus===RESULT_STATUS.REJECT}}">
                 <a src="wx/19cb.png" vClass="cxr"></a>
-                <v class="cpn">认证失败</v>
+                <view class="cpn">认证失败</view>
             </block>
         </block>
         <block wx:elif="{{isEdit}}">
-            <v class="cxt"></v>
-            <v class="t">提交成功，主体信息修改审核中</v>
+            <view class="cxt"></view>
+            <view class="t">提交成功，主体信息修改审核中</view>
         </block>
         <block wx:else>
-            <v class="cxt"></v>
-            <v class="t">提交成功，{{isCreateNew?'实名认证':'实名变更'}}信息审核中</v>
+            <view class="cxt"></view>
+            <view class="t">提交成功，{{isCreateNew?'实名认证':'实名变更'}}信息审核中</view>
         </block>
-        <v class="ba7" wx:if="{{isCreateNew}}">
-            <v class="cxu">温馨提示</v>
-            <v class="cxv">1. 如您售卖食品，请上传食品经营许可证（水果生鲜等初级农产品除外）</v>
-            <v class="cxv">2. 如您售卖图书，请上传出版物经营许可证</v>
-            <v class="cxv">3. 其他依法应取得经营许可或备案的类目，请上传有效资质</v>
-            <v class="cxv a4t">实名与资质同步提交，审核进度不等待，助您抢先一步开团</v>
-        </v>
-        <v bindtap="handleAddLicense" class="ck4" wx:if="{{isCreateNew}}">继续添加经营许可证</v>
-        <v bindtap="handleBack" class="ck4" wx:else>返回</v>
-        <v class="ct3">如有疑问，请<v bindtap="openContact">联系客服</v>
-        </v>
-    </v>
+        <view class="ba7" wx:if="{{isCreateNew}}">
+            <view class="cxu">温馨提示</view>
+            <view class="cxv">1. 如您售卖食品，请上传食品经营许可证（水果生鲜等初级农产品除外）</view>
+            <view class="cxv">2. 如您售卖图书，请上传出版物经营许可证</view>
+            <view class="cxv">3. 其他依法应取得经营许可或备案的类目，请上传有效资质</view>
+            <view class="cxv a4t">实名与资质同步提交，审核进度不等待，助您抢先一步开团</view>
+        </view>
+        <view bindtap="handleAddLicense" class="ck4" wx:if="{{isCreateNew}}">继续添加经营许可证</view>
+        <view bindtap="handleBack" class="ck4" wx:else>返回</view>
+        <view class="ct3">如有疑问，请<view bindtap="openContact">联系客服</view>
+        </view>
+    </view>
 </r>

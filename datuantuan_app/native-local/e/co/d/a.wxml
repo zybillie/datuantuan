@@ -1,1 +1,1 @@
-<v bind:transitionend="hide" class="btr {{firstLoaded?'t6':''}}" style="top: {{128-4}}rpx"></v>
+<view bind:transitionend="hide" class="btr {{firstLoaded?'t6':''}}" style="top: {{128-4}}rpx"></view>

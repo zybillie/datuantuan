@@ -1,24 +1,24 @@
 <r style="display: contents">
     <el usePlace title="地区选择"></el>
-    <v class="d6g">
-        <v class="df0"> {{region.regionName}}<text class="eeo">({{selectNum}}/{{cityList.length}})</text>
-        </v>
-        <v class="d6h">
-            <v catch:tap="handleCityClick" class="df2 {{item.regionName.length>5?'j6':''}}" data-city="{{item}}" data-index="{{index}}" wx:for="{{cityList}}" wx:key="index">
+    <view class="d6g">
+        <view class="df0"> {{region.regionName}}<text class="eeo">({{selectNum}}/{{cityList.length}})</text>
+        </view>
+        <view class="d6h">
+            <view catch:tap="handleCityClick" class="df2 {{item.regionName.length>5?'j6':''}}" data-city="{{item}}" data-index="{{index}}" wx:for="{{cityList}}" wx:key="index">
                 <m useNewTheme disabled="{{item.checkStatus===CheckStatus.DISABLED}}" select="{{item.checkStatus!==CheckStatus.UNSELECT}}"></m>
-                <v class="df3">{{item.regionName}}</v>
-            </v>
-        </v>
-        <v class="ha">
-            <v class="cy6">
-                <v bind:tap="handleSelectAll" class="azs">
+                <view class="df3">{{item.regionName}}</view>
+            </view>
+        </view>
+        <view class="ha">
+            <view class="cy6">
+                <view bind:tap="handleSelectAll" class="azs">
                     <m select="{{selectAll}}"></m>
-                    <v class="dsz">全选</v>
-                </v>
-                <v bind:tap="handleConfirm" class="lm"> 确定<text wx:if="{{selectNum>0}}">（已选{{selectNum}}个市）</text>
-                </v>
-            </v>
+                    <view class="dsz">全选</view>
+                </view>
+                <view bind:tap="handleConfirm" class="lm"> 确定<text wx:if="{{selectNum>0}}">（已选{{selectNum}}个市）</text>
+                </view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

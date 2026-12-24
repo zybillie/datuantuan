@@ -1,5 +1,5 @@
-<v bindtap="showGoodsList" class="aqi">
+<view bindtap="showGoodsList" class="aqi">
     <a src="{{imgUtil.getCDNImgURL('wx/a97b')}}" vClass="aqj"></a>
-    <v class="aql" wx:if="{{showEditTips}}"></v>
-    <v class="aqk" wx:elif="{{goodsCount}}">{{goodsCount}}</v>
-</v>
+    <view class="aql" wx:if="{{showEditTips}}"></view>
+    <view class="aqk" wx:elif="{{goodsCount}}">{{goodsCount}}</view>
+</view>

@@ -1,22 +1,22 @@
 <template name="smsPermTipBar">
-    <v class="b2r"> 如需管理员发送短信通知，可提前为其开通权限 <v bindtap="Va" class="bh3">开通</v>
-    </v>
+    <view class="b2r"> 如需管理员发送短信通知，可提前为其开通权限 <view bindtap="Va" class="bh3">开通</view>
+    </view>
 </template>
 <template name="smsFeeTipBar">
-    <v class="b2r">{{smsNoticeNeedFeeStartTimeStr}}起，短信发送成本将由团长自行承担<v bindtap="iD" class="bh3" wx:if="{{isSelf}}">充值</v>
-    </v>
+    <view class="b2r">{{smsNoticeNeedFeeStartTimeStr}}起，短信发送成本将由团长自行承担<view bindtap="iD" class="bh3" wx:if="{{isSelf}}">充值</view>
+    </view>
 </template>
 <r style="display: contents">
     <el usePlace title="通知"></el>
-    <v class="gl_">
-        <v class="fwn" wx:if="{{!isCommunity}}">
-            <v bind:tap="handleSwitchTab" class="tab-item" data-notice-channel="{{notificationType.SERVICE}}">
-                <v class="{{noticeChannel===notificationType.SERVICE?'lz':''}} lj">服务通知</v>
-            </v>
-            <v bind:tap="handleSwitchTab" class="tab-item" data-notice-channel="{{notificationType.MESSAGE}}">
-                <v class="{{noticeChannel===notificationType.MESSAGE?'lz':''}} lj">短信通知</v>
-            </v>
-        </v>
+    <view class="gl_">
+        <view class="fwn" wx:if="{{!isCommunity}}">
+            <view bind:tap="handleSwitchTab" class="tab-item" data-notice-channel="{{notificationType.SERVICE}}">
+                <view class="{{noticeChannel===notificationType.SERVICE?'lz':''}} lj">服务通知</view>
+            </view>
+            <view bind:tap="handleSwitchTab" class="tab-item" data-notice-channel="{{notificationType.MESSAGE}}">
+                <view class="{{noticeChannel===notificationType.MESSAGE?'lz':''}} lj">短信通知</view>
+            </view>
+        </view>
         <swiper circular vertical autoplay="{{smsNoticeNeedFeeStartTimeStr&&isSelf&&smsNoticePermInfo.forceCheckTime}}" class="nw" duration="{{1000}}" easingFunction="linear" interval="{{5000}}" wx:if="{{noticeChannel===notificationType.MESSAGE&&(smsNoticeNeedFeeStartTimeStr||isSelf&&smsNoticePermInfo.forceCheckTime)}}">
             <swiper-item catch:touchmove="U_" wx:if="{{noticeChannel===notificationType.MESSAGE&&smsNoticeNeedFeeStartTimeStr}}">
                 <template is="smsFeeTipBar" data="{{smsNoticeNeedFeeStartTimeStr:smsNoticeNeedFeeStartTimeStr,isSelf:isSelf}}"></template>
@@ -25,30 +25,30 @@
                 <template is="smsPermTipBar" data></template>
             </swiper-item>
         </swiper>
-        <v class="bm_">
-            <v bindtap="U6" class="gl-">
-                <v class="gma">选择通知对象</v>
-                <v class="cqk" wx:if="{{hadSelectedMembersNum>0}}">已选择{{hadSelectedMembersNum}}个团员</v>
-                <v class="gmb" wx:else>去选择</v>
-            </v>
-            <v bindtap="U7" class="gl-">
-                <v class="gma">选择消息模板</v>
-                <v class="{{hadSelectedTemplateData.title?'cqk':'gmb'}}">{{hadSelectedTemplateData.title||'去选择'}}</v>
-            </v>
-        </v>
-        <v class="gmc" wx:if="{{hadSelectedTemplateData.example}}">
-            <v class="gj4">{{hadSelectedTemplateData.example}}</v>
-        </v>
-        <v class="gr">
-            <v class="t">温馨提示</v>
-            <v class="a83">
-                <v class="c33" wx:for="{{noticeChannel===notificationType.SERVICE?notificationTips.SERVICE_NOTIFICATION_TIPS:smsNoticeNeedFee?notificationTips.NEED_FEE_MESSAGE_NOTIFICATION_TIPS:notificationTips.MESSAGE_NOTIFICATION_TIPS}}" wx:key="index">{{item}}</v>
-            </v>
-        </v>
-        <v class="ha">
+        <view class="bm_">
+            <view bindtap="U6" class="gl-">
+                <view class="gma">选择通知对象</view>
+                <view class="cqk" wx:if="{{hadSelectedMembersNum>0}}">已选择{{hadSelectedMembersNum}}个团员</view>
+                <view class="gmb" wx:else>去选择</view>
+            </view>
+            <view bindtap="U7" class="gl-">
+                <view class="gma">选择消息模板</view>
+                <view class="{{hadSelectedTemplateData.title?'cqk':'gmb'}}">{{hadSelectedTemplateData.title||'去选择'}}</view>
+            </view>
+        </view>
+        <view class="gmc" wx:if="{{hadSelectedTemplateData.example}}">
+            <view class="gj4">{{hadSelectedTemplateData.example}}</view>
+        </view>
+        <view class="gr">
+            <view class="t">温馨提示</view>
+            <view class="a83">
+                <view class="c33" wx:for="{{noticeChannel===notificationType.SERVICE?notificationTips.SERVICE_NOTIFICATION_TIPS:smsNoticeNeedFee?notificationTips.NEED_FEE_MESSAGE_NOTIFICATION_TIPS:notificationTips.MESSAGE_NOTIFICATION_TIPS}}" wx:key="index">{{item}}</view>
+            </view>
+        </view>
+        <view class="ha">
             <button bindtap="handleSubmit" class="lf">发送通知</button>
-        </v>
-    </v>
+        </view>
+    </view>
     <c bind:close="iB" canBgClose="{{false}}" closeType="inner" wx:if="{{smsRechargeDialog.show}}">
         <t1 bind:confirm="iE" isDirectRecharge="{{smsRechargeDialog.directRecharge}}" smsBalanceInfo="{{smsBalanceInfo}}" smsNoticeNeedFee="{{smsNoticeNeedFee}}" smsNoticeNeedFeeStartTimeStr="{{smsNoticeNeedFeeStartTimeStr}}"></t1>
     </c>

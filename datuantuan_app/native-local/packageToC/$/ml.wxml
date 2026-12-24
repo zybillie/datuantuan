@@ -1,19 +1,19 @@
-<v class="_5 {{isSoldOut?'aa-':''}}">
-    <v class="buf" wx:if="{{currentDetailType.type!=='base'}}">
-        <v class="ud">
-            <v class="ue a48" wx:for="{{singleGroupBuyShareData.joinGroupUsers}}" wx:key="index">
+<view class="_5 {{isSoldOut?'aa-':''}}">
+    <view class="buf" wx:if="{{currentDetailType.type!=='base'}}">
+        <view class="ud">
+            <view class="ue a48" wx:for="{{singleGroupBuyShareData.joinGroupUsers}}" wx:key="index">
                 <a src="{{item.avatar||DEFAULT_ICON}}" vClass="uf"></a>
-            </v>
-            <v class="ue" wx:for="{{remainGroupNum||[]}}">
+            </view>
+            <view class="ue" wx:for="{{remainGroupNum||[]}}">
                 <a src="{{item.avatar||DEFAULT_ICON}}" vClass="uf"></a>
-            </v>
-        </v>
-        <v class="bug">再邀{{remainGroupNum.length}}人即可成团</v>
-    </v>
-    <v class="buh" wx:if="{{currentDetailType.type=='needGroup'}}">
+            </view>
+        </view>
+        <view class="bug">再邀{{remainGroupNum.length}}人即可成团</view>
+    </view>
+    <view class="buh" wx:if="{{currentDetailType.type=='needGroup'}}">
         <cz bind:onTimeEnd="handleCountDownEnd" endTime="{{singleGroupBuyShareData.expireTime}}" secAccuracy="1"></cz>
         <text>后结束</text>
-    </v>
-    <v class="u1" wx:else>
-        <text class="bui">{{groupParticipantsNum}}</text>人成团即可享受拼团价</v>
-</v>
+    </view>
+    <view class="u1" wx:else>
+        <text class="bui">{{groupParticipantsNum}}</text>人成团即可享受拼团价</view>
+</view>

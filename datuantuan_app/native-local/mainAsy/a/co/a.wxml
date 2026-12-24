@@ -1,15 +1,15 @@
 <c useDefaultBg bind:close="handleClose" closeType="inner">
-    <v class="bxb">
-        <v class="t">帮卖关系迁移邀请</v>
-        <v class="dl">{{bizToastData.originInfo.nickName}}邀请你继续为其新账号帮卖</v>
+    <view class="bxb">
+        <view class="t">帮卖关系迁移邀请</view>
+        <view class="dl">{{bizToastData.originInfo.nickName}}邀请你继续为其新账号帮卖</view>
         <a mode="aspectFill" src="{{bizToastData.originInfo.avatar}}" vClass="h"></a>
-        <v class="j">{{bizToastData.originInfo.nickName}}</v>
-        <v bind:tap="vz" class="bxc">
-            <v class="bxd">去迁移</v>
-        </v>
-        <v bind:tap="vy" class="bxe">
-            <v class="skip-text">暂不处理</v>
+        <view class="j">{{bizToastData.originInfo.nickName}}</view>
+        <view bind:tap="vz" class="bxc">
+            <view class="bxd">去迁移</view>
+        </view>
+        <view bind:tap="vy" class="bxe">
+            <view class="skip-text">暂不处理</view>
             <a src="https://promotion.pddpic.com/promo/ktt/779c55fd-be52-4397-a108-a8a0102e497b.png.slim.png" vClass="d"></a>
-        </v>
-    </v>
+        </view>
+    </view>
 </c>

@@ -1,38 +1,38 @@
 <r style="display: contents">
     <el usePlace title="效果预览"></el>
     <block wx:if="{{informChat}}">
-        <v class="b1m">
-            <v class="ewy">
+        <view class="b1m">
+            <view class="ewy">
                 <j externalClass="h" src="{{avatar}}"></j>
-                <v class="ewz">
-                    <v class="ew0">{{nickName}}</v>
-                    <v class="ew1">{{customMsgContent}}</v>
-                </v>
-            </v>
-        </v>
-        <v class="ew2">
-            <v class="ew3">
+                <view class="ewz">
+                    <view class="ew0">{{nickName}}</view>
+                    <view class="ew1">{{customMsgContent}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="ew2">
+            <view class="ew3">
                 <j externalClass="h" src="{{avatar}}"></j>
-                <v class="ew4">
-                    <v class="j2">{{nickName}}</v>
-                    <v class="ba4">{{customMsgContent}}</v>
-                </v>
-            </v>
-            <v class="ew3">
+                <view class="ew4">
+                    <view class="j2">{{nickName}}</view>
+                    <view class="ba4">{{customMsgContent}}</view>
+                </view>
+            </view>
+            <view class="ew3">
                 <j externalClass="h" src="{{avatar}}"></j>
-                <v class="ew4">
-                    <v class="j2">{{nickName}}</v>
-                    <v class="nd">
+                <view class="ew4">
+                    <view class="j2">{{nickName}}</view>
+                    <view class="nd">
                         <j externalClass="h" src="{{avatar}}"></j>
-                        <v class="ew5">
-                            <v class="ew6">{{nickName}}</v>
-                            <v class="ew7">加入我的团,享受品质好货</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        <view class="ew5">
+                            <view class="ew6">{{nickName}}</view>
+                            <view class="ew7">加入我的团,享受品质好货</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
     </block>
-    <v class="ew8" wx:if="{{informNotice}}"></v>
+    <view class="ew8" wx:if="{{informNotice}}"></view>
     <t></t>
 </r>

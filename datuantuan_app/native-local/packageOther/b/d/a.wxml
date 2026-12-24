@@ -1,37 +1,37 @@
-<v class="fgu {{isLeft?'azt':''}}">
-    <v class="fgw" wx:if="{{sourceUserInfo.name&&selfRole!=GROUP_MEMBER&&!isLeft}}">{{messageItem.from.uid===messageItem.from.hostId?'团长-'+sourceUserInfo.name:'管理员-'+sourceUserInfo.name}}</v>
-    <v class="fgx" wx:if="{{selfRole===GROUP_MEMBER&&isLeft&&csNicknameSet}}">{{sourceUserInfo.name}}</v>
-    <v bind:longpress="hD" class="fgz {{messageItem.from.userType===selfRole?'fg1':''}}" wx:if="{{messageItem.type===MESSAGE_TYPE.TEXT&&!videoUrl}}">
-        <v class="fgv" wx:if="{{isLeft}}"></v>
-        <v class="fgy" wx:else></v>
+<view class="fgu {{isLeft?'azt':''}}">
+    <view class="fgw" wx:if="{{sourceUserInfo.name&&selfRole!=GROUP_MEMBER&&!isLeft}}">{{messageItem.from.uid===messageItem.from.hostId?'团长-'+sourceUserInfo.name:'管理员-'+sourceUserInfo.name}}</view>
+    <view class="fgx" wx:if="{{selfRole===GROUP_MEMBER&&isLeft&&csNicknameSet}}">{{sourceUserInfo.name}}</view>
+    <view bind:longpress="hD" class="fgz {{messageItem.from.userType===selfRole?'fg1':''}}" wx:if="{{messageItem.type===MESSAGE_TYPE.TEXT&&!videoUrl}}">
+        <view class="fgv" wx:if="{{isLeft}}"></view>
+        <view class="fgy" wx:else></view>
         <block wx:for="{{messageItem.parsedComment||parsedComment}}" wx:key="index">
             <text style="word-break: break-word;" wx:if="{{item.type===1}}">
                 <text class="fg0" wx:if="{{messageItem.templateName==='ktt_auto_reply_card'}}">[自动回复]</text>{{item.content}}</text>
-            <v style="display: inline-block; width: {{lineHeight}}px; height: {{lineHeight}}px" wx:if="{{item.type===2}}">
-                <v class="__{{item.imageClass}}" style="background-image: url({{emojiSource}});transform-origin: 0 0; transform: scale({{lineHeight/64}});"></v>
-            </v>
+            <view style="display: inline-block; width: {{lineHeight}}px; height: {{lineHeight}}px" wx:if="{{item.type===2}}">
+                <view class="__{{item.imageClass}}" style="background-image: url({{emojiSource}});transform-origin: 0 0; transform: scale({{lineHeight/64}});"></view>
+            </view>
         </block>
         <pz bind:handleLongpress="hD" bind:switchMsgWithdrawOperation="hE" chatTextLinkWhite="{{chatTextLinkWhite}}" idx="{{idx}}" isLeft="{{isLeft}}" messageItem="{{messageItem}}" show="{{showMessageItemOperator}}"></pz>
-    </v>
+    </view>
     <py bigCommanderUserNo="{{bigCommanderUserNo}}" bind:handleLongpress="hD" bind:send="send" bind:switchMsgWithdrawOperation="hE" idx="{{idx}}" isLeft="{{isLeft}}" messageItem="{{messageItem}}" selfRole="{{selfRole}}" showMessageItemOperator="{{showMessageItemOperator}}" wx:elif="{{messageItem.type===MESSAGE_TYPE.CARD||messageItem.type===MESSAGE_TYPE.FLOOR_CARD||messageItem.type===MESSAGE_TYPE.ENTERPRISE_WECHAT||messageItem.type===MESSAGE_TYPE.LEGO}}"></py>
-    <v bind:longpress="hD" bind:tap="showVideo" class="b4b" wx:elif="{{messageItem.type===MESSAGE_TYPE.TEXT&&videoUrl}}">
+    <view bind:longpress="hD" bind:tap="showVideo" class="b4b" wx:elif="{{messageItem.type===MESSAGE_TYPE.TEXT&&videoUrl}}">
         <a mode="aspectFit" src="{{videoCover||defaultVideoCover}}" vClass="ix"></a>
         <a src="wx/e98b.png" vClass="ea"></a>
-        <v class="fg6">
+        <view class="fg6">
             <a mode="aspectFill" src="{{videoCover||defaultVideoCover}}" vClass="iy"></a>
-        </v>
+        </view>
         <pz noCopy bind:handleLongpress="hD" bind:switchMsgWithdrawOperation="hE" idx="{{idx}}" isLeft="{{isLeft}}" messageItem="{{messageItem}}" show="{{showMessageItemOperator&!isLeft}}"></pz>
-    </v>
-    <v style="position: relative" wx:elif="{{messageItem.type===MESSAGE_TYPE.IMAGE}}">
+    </view>
+    <view style="position: relative" wx:elif="{{messageItem.type===MESSAGE_TYPE.IMAGE}}">
         <p0 bind:longpress="hD" bindload="imgLoad" bindtap="handleviewImg" data-url="{{messageItem.content}}" externalClass="fg2" src="{{messageItem.content}}?imageMogr2/strip%7CimageView2/2/w/300/q/60" style="height:{{messageItem.info.height}}rpx;width:{{messageItem.info.width}}rpx"></p0>
         <pz noCopy bind:handleLongpress="hD" bind:switchMsgWithdrawOperation="hE" idx="{{idx}}" isLeft="{{isLeft}}" messageItem="{{messageItem}}" show="{{showMessageItemOperator&!isLeft}}"></pz>
-    </v>
-    <v class="fg7 {{isLeft?'fg8':''}}" wx:if="{{messageItem.type===MESSAGE_TYPE.RICH_TEXT&&messageItem.info.content.length}}">
-        <v class="fgv" wx:if="{{isLeft}}"></v>
-        <v class="fgy" wx:else></v>
-        <v class="fg9" wx:for="{{messageItem.info.content}}" wx:key="index">
-            <v class="t" wx:if="{{item.type==='text'}}">{{item.text}}</v>
-            <v bind:tap="handleClickMenuItem" class="fg_" data-click-action="{{item.clickAction}}" data-menu-text="{{item.text}}" data-show-text="{{item.clickShowText}}" wx:if="{{item.type==='menu_item'}}">{{item.text}}</v>
-        </v>
-    </v>
-</v>
+    </view>
+    <view class="fg7 {{isLeft?'fg8':''}}" wx:if="{{messageItem.type===MESSAGE_TYPE.RICH_TEXT&&messageItem.info.content.length}}">
+        <view class="fgv" wx:if="{{isLeft}}"></view>
+        <view class="fgy" wx:else></view>
+        <view class="fg9" wx:for="{{messageItem.info.content}}" wx:key="index">
+            <view class="t" wx:if="{{item.type==='text'}}">{{item.text}}</view>
+            <view bind:tap="handleClickMenuItem" class="fg_" data-click-action="{{item.clickAction}}" data-menu-text="{{item.text}}" data-show-text="{{item.clickShowText}}" wx:if="{{item.type==='menu_item'}}">{{item.text}}</view>
+        </view>
+    </view>
+</view>

@@ -1,9 +1,9 @@
 <i overDialog bind:cancel="cancel" bind:confirm="confirm" cancelText="仍然创建" confirmText="去修改" contentClass="lt">
-    <v class="dd">
-        <v class="dl">满减优惠比例低于<text>5%</text>可能会损伤客户体验，建议修改哦</v>
-        <v catchtap="oG" class="gm">
+    <view class="dd">
+        <view class="dl">满减优惠比例低于<text>5%</text>可能会损伤客户体验，建议修改哦</view>
+        <view catchtap="oG" class="gm">
             <m select="{{noNotice}}"></m>
             <text class="v1">不再提醒</text>
-        </v>
-    </v>
+        </view>
+    </view>
 </i>

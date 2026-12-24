@@ -1,32 +1,32 @@
-<v class="d95 {{logisticsMethodsMap[logisticsMethods.local].isSelected?'lz':''}}" wx:if="{{expressControl[EXPRESS_TYPE.local].display}}">
-    <v class="apx">
-        <v class="a8x">
-            <v class="t">同城配送</v>
-            <v class="abm" wx:if="{{logisticsMethodsMap[EXPRESS_TYPE.local].isDefault}}">默认物流</v>
-        </v>
-        <v bindtap="handleSelectLogisticsMethod" class="r8" data-logistics-type="{{logisticsMethods.local}}"></v>
-    </v>
+<view class="d95 {{logisticsMethodsMap[logisticsMethods.local].isSelected?'lz':''}}" wx:if="{{expressControl[EXPRESS_TYPE.local].display}}">
+    <view class="apx">
+        <view class="a8x">
+            <view class="t">同城配送</view>
+            <view class="abm" wx:if="{{logisticsMethodsMap[EXPRESS_TYPE.local].isDefault}}">默认物流</view>
+        </view>
+        <view bindtap="handleSelectLogisticsMethod" class="r8" data-logistics-type="{{logisticsMethods.local}}"></view>
+    </view>
     <block wx:if="{{logisticsMethodsMap[logisticsMethods.local].isSelected}}">
-        <v class="gr" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">团长配送时请引导团员扫码核销或确认收货<v bindtap="handleToGuide" class="cvy"></v>
-        </v>
-        <v class="d7j">
-            <v bindtap="handleChangeLocalDistribution" class="a6o">
-                <v class="t">设置配送运费</v>
-                <v class="dd d96" wx:if="{{cannotSetShipping}}">每笔<text>0</text>元运费</v>
+        <view class="gr" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">团长配送时请引导团员扫码核销或确认收货<view bindtap="handleToGuide" class="cvy"></view>
+        </view>
+        <view class="d7j">
+            <view bindtap="handleChangeLocalDistribution" class="a6o">
+                <view class="t">设置配送运费</view>
+                <view class="dd d96" wx:if="{{cannotSetShipping}}">每笔<text>0</text>元运费</view>
                 <block wx:else>
-                    <v class="dd {{!logisticsMethodsMap[logisticsMethods.local].intraCityCostDesc||logisticsMethodsMap[logisticsMethods.local].intraCityCostDesc==='未设置'?'bm-':''}}"> {{logisticsMethodsMap[logisticsMethods.local].intraCityCostDesc||'未设置'}} </v>
-                    <v class="d"></v>
+                    <view class="dd {{!logisticsMethodsMap[logisticsMethods.local].intraCityCostDesc||logisticsMethodsMap[logisticsMethods.local].intraCityCostDesc==='未设置'?'bm-':''}}"> {{logisticsMethodsMap[logisticsMethods.local].intraCityCostDesc||'未设置'}} </view>
+                    <view class="d"></view>
                 </block>
-            </v>
-            <v bindtap="handleAddUserExtraInfo" class="a6o" data-logistics-method="{{logisticsMethods.local}}">
-                <v class="t">需要用户填写信息</v>
-                <v class="dd {{!logisticsMethodsMap[logisticsMethods.local].customText||logisticsMethodsMap[logisticsMethods.local].customText==='未设置'?'bm-':''}}"> {{logisticsMethodsMap[logisticsMethods.local].customText}} </v>
-                <v class="d"></v>
-            </v>
-            <v class="a6o">
-                <v class="t">设置默认物流(下单页优先展示)</v>
+            </view>
+            <view bindtap="handleAddUserExtraInfo" class="a6o" data-logistics-method="{{logisticsMethods.local}}">
+                <view class="t">需要用户填写信息</view>
+                <view class="dd {{!logisticsMethodsMap[logisticsMethods.local].customText||logisticsMethodsMap[logisticsMethods.local].customText==='未设置'?'bm-':''}}"> {{logisticsMethodsMap[logisticsMethods.local].customText}} </view>
+                <view class="d"></view>
+            </view>
+            <view class="a6o">
+                <view class="t">设置默认物流(下单页优先展示)</view>
                 <switch bindchange="handleSetDefault" bindtap="handClickDefault" checked="{{logisticsMethodsMap[EXPRESS_TYPE.local].isDefault}}" class="deu" color="#07C160" data-logistics-method="{{EXPRESS_TYPE.local}}" disabled="{{isHelpSell}}" style="scale: 0.88;position:relative;transform: translateX(1px);" type="switch"></switch>
-            </v>
-        </v>
+            </view>
+        </view>
     </block>
-</v>
+</view>

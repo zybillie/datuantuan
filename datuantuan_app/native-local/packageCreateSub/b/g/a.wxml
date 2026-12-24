@@ -1,32 +1,32 @@
 <p bind:close="setDataBooleanChange" data-path="show" show="{{show}}" title="筛选">
-    <v class="eem" slot="body">
+    <view class="eem" slot="body">
         <scroll-view scrollY class="een">
-            <v class="c_a">时间</v>
-            <v class="a-m">
+            <view class="c_a">时间</view>
+            <view class="a-m">
                 <cb bindchange="changeStartTime" value="{{startTimeStr}}">
-                    <v class="a6o eeq {{startTimeStr?'':'v4'}}"> {{startTimeStr?startTimeStr:'开始日期'}} </v>
+                    <view class="a6o eeq {{startTimeStr?'':'v4'}}"> {{startTimeStr?startTimeStr:'开始日期'}} </view>
                 </cb>
-                <v class="fl"></v>
+                <view class="fl"></view>
                 <cb bindchange="changeEndTime" value="{{endTimeStr}}">
-                    <v class="a6o eeq {{endTimeStr?'':'v4'}}"> {{endTimeStr?endTimeStr:'结束时间'}} </v>
+                    <view class="a6o eeq {{endTimeStr?'':'v4'}}"> {{endTimeStr?endTimeStr:'结束时间'}} </view>
                 </cb>
-            </v>
-            <v class="c_a"> 标签 </v>
+            </view>
+            <view class="c_a"> 标签 </view>
             <s bind:loadMore="ku" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="transparent" noMoreText="">
-                <v class="ees" wx:for="{{list}}">
-                    <v class="eet">
-                        <v class="due">{{item.categoryName}}</v>
-                    </v>
-                    <v class="eeu">
-                        <v bindtap="handleSelect" class="f9 {{selectMap[label.labelId]?'gu':''}}" data-id="{{label.labelId}}" wx:for="{{item.labelVolist}}" wx:for-item="label">{{label.labelName}}</v>
-                    </v>
-                </v>
+                <view class="ees" wx:for="{{list}}">
+                    <view class="eet">
+                        <view class="due">{{item.categoryName}}</view>
+                    </view>
+                    <view class="eeu">
+                        <view bindtap="handleSelect" class="f9 {{selectMap[label.labelId]?'gu':''}}" data-id="{{label.labelId}}" wx:for="{{item.labelVolist}}" wx:for-item="label">{{label.labelName}}</view>
+                    </view>
+                </view>
             </s>
         </scroll-view>
-        <v class="b4o">
-            <v bindtap="handleReset" class="eer btn">重置</v>
-            <v bindtap="handleFilter" class="uo btn">确定</v>
-        </v>
+        <view class="b4o">
+            <view bindtap="handleReset" class="eer btn">重置</view>
+            <view bindtap="handleFilter" class="uo btn">确定</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

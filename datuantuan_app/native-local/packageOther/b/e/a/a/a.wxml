@@ -1,5 +1,5 @@
-<v catch:tap="Ps" class="aiy">
-    <v class="hvj">{{messageItem.info.data.title}}</v>
+<view catch:tap="Ps" class="aiy">
+    <view class="hvj">{{messageItem.info.data.title}}</view>
     <a src="{{messageItem.info.data.imageUrl}}" vClass="hvk"></a>
-    <v class="ib1">{{messageItem.info.data.button.text}}</v>
-</v>
+    <view class="ib1">{{messageItem.info.data.button.text}}</view>
+</view>

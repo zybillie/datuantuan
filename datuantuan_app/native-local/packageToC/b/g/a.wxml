@@ -1,24 +1,24 @@
-<v catch:touchmove="disableScroll" class="b0c">
+<view catch:touchmove="disableScroll" class="b0c">
     <e longObserver bind:onEnter="Mb" bind:onLeave="Ma" rootTop="{{-kttHeader.navBarHeightRpx+rootTopDiff}}"></e>
-    <v class="eet {{showDistrictSelect?'gzd':''}}" style="{{subTabList.length>1?'padding-bottom: 24rpx':''}}">
-        <v bind:tap="ui" class="axq {{districtId?'gze':''}}" wx:if="{{showDistrictSelect}}"> {{locationText}} <a src="wx/2c4f" vClass="c9o {{regionsSelectVisible?'zt':''}}"></a>
-        </v>
+    <view class="eet {{showDistrictSelect?'gzd':''}}" style="{{subTabList.length>1?'padding-bottom: 24rpx':''}}">
+        <view bind:tap="ui" class="axq {{districtId?'gze':''}}" wx:if="{{showDistrictSelect}}"> {{locationText}} <a src="wx/2c4f" vClass="c9o {{regionsSelectVisible?'zt':''}}"></a>
+        </view>
         <do enableFlex scrollWithAnimation scrollXAnchor reCalcDomInfoTrigger="{{reCalcDomInfoTrigger}}" style="flex:1; width: 1px;" wrapStyle="height: 60rpx;">
-            <v style="width: 32rpx;" wx:if="{{!showDistrictSelect}}"></v>
+            <view style="width: 32rpx;" wx:if="{{!showDistrictSelect}}"></view>
             <kt key="{{item.categoryId}}" wx:for="{{fmtTabs}}" wx:key="categoryId">
-                <v bind:tap="changeTab" class="__tab-item {{selectIdx===index?'h7':''}}" data-idx="{{index}}" id="{{'tab'+item.categoryId}}">
-                    <a src="{{selectIdx===index?item.iconForSelectedStatus:item.iconForUnSelectedStatus}}" vClass="gp" wx:if="{{item.iconForSelectedStatus}}"></a>{{item.categoryName}} </v>
+                <view bind:tap="changeTab" class="__tab-item {{selectIdx===index?'h7':''}}" data-idx="{{index}}" id="{{'tab'+item.categoryId}}">
+                    <a src="{{selectIdx===index?item.iconForSelectedStatus:item.iconForUnSelectedStatus}}" vClass="gp" wx:if="{{item.iconForSelectedStatus}}"></a>{{item.categoryName}} </view>
             </kt>
         </do>
-    </v>
-    <v class="a9_" wx:if="{{subTabList.length>1&&!isHelpSeller}}">
-        <v bind:tap="YI" class="a9- {{subTabIdx===index?'lz':''}}" data-idx="{{index}}" wx:for="{{subTabList}}" wx:key="tabId">{{item.tabName}}</v>
-    </v>
-    <v class="city-select-region" wx:if="{{regionsSelectVisible}}">
+    </view>
+    <view class="a9_" wx:if="{{subTabList.length>1&&!isHelpSeller}}">
+        <view bind:tap="YI" class="a9- {{subTabIdx===index?'lz':''}}" data-idx="{{index}}" wx:for="{{subTabList}}" wx:key="tabId">{{item.tabName}}</view>
+    </view>
+    <view class="city-select-region" wx:if="{{regionsSelectVisible}}">
         <scroll-view scrollY class="gzf" scrollIntoView="{{activeScrollViewEleId}}">
-            <v class="d6h">
-                <v bind:tap="YG" class="gzg {{districtId===item.id?'lz':''}}" data-info="{{item}}" id="region_{{item.id}}" wx:for="{{districts}}" wx:key="regionId"> {{item.region_name}} </v>
-            </v>
+            <view class="d6h">
+                <view bind:tap="YG" class="gzg {{districtId===item.id?'lz':''}}" data-info="{{item}}" id="region_{{item.id}}" wx:for="{{districts}}" wx:key="regionId"> {{item.region_name}} </view>
+            </view>
         </scroll-view>
-    </v>
-</v>
+    </view>
+</view>

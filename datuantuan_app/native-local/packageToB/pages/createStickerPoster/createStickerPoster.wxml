@@ -1,66 +1,66 @@
 <r style="display: contents">
     <el>
-        <v class="bun" wx:if="{{showPageData}}">生成寄样贴纸 <g catch:tap="UZ" externalClass="fn3" src="https://promotion.pddpic.com/promo/ktt/wx/ef09.png.slim.png"></g>
-        </v>
+        <view class="bun" wx:if="{{showPageData}}">生成寄样贴纸 <g catch:tap="UZ" externalClass="fn3" src="https://promotion.pddpic.com/promo/ktt/wx/ef09.png.slim.png"></g>
+        </view>
     </el>
-    <v wx:if="{{showPageData}}">
-        <v class="aga gj_">
-            <v class="c8z">选择团购</v>
-            <v bind:tap="handleSelectActivity" class="by_">
-                <v class="gu" wx:if="{{activityTitle}}">{{activityTitle}}</v>
-                <v class="dl" wx:else>选择寄样产品对应的团购 (非必选)</v>
-                <v class="im"></v>
-            </v>
-        </v>
-        <v class="aga">
-            <v class="c8z">上传微信二维码</v>
+    <view wx:if="{{showPageData}}">
+        <view class="aga gj_">
+            <view class="c8z">选择团购</view>
+            <view bind:tap="handleSelectActivity" class="by_">
+                <view class="gu" wx:if="{{activityTitle}}">{{activityTitle}}</view>
+                <view class="dl" wx:else>选择寄样产品对应的团购 (非必选)</view>
+                <view class="im"></view>
+            </view>
+        </view>
+        <view class="aga">
+            <view class="c8z">上传微信二维码</view>
             <cr anti noProcessUrl addTitle="添加图片" bind:onImgChange="handleImgChange" data="{{wxCodeImg}}" itemHeight="{{116}}" itemWidth="{{116}}"></cr>
-        </v>
-        <v class="bf4"></v>
-        <v class="t">使用说明</v>
-        <v class="e1h">
-            <v>1. 团购非必选项，如选择了团购，贴纸上可展示团购码，如未选择则只展示微信二维码。</v>
-            <v>2. 点击生成按钮可预览样式，选择心仪的贴纸样式下载。</v>
-            <v>3. 下载好贴纸素材后可去打印店制作成贴纸或卡片，推荐打印大小为70*107mm。</v>
-            <v>4. 打印完毕后，将贴纸贴在产品包裹上或将卡片放置在产品的包裹内。</v>
-        </v>
+        </view>
+        <view class="bf4"></view>
+        <view class="t">使用说明</view>
+        <view class="e1h">
+            <view>1. 团购非必选项，如选择了团购，贴纸上可展示团购码，如未选择则只展示微信二维码。</view>
+            <view>2. 点击生成按钮可预览样式，选择心仪的贴纸样式下载。</view>
+            <view>3. 下载好贴纸素材后可去打印店制作成贴纸或卡片，推荐打印大小为70*107mm。</view>
+            <view>4. 打印完毕后，将贴纸贴在产品包裹上或将卡片放置在产品的包裹内。</view>
+        </view>
         <e useNew log="9226404">
             <hw bind:confirm="handleConfirm" okText="生成寄样贴纸"></hw>
         </e>
-    </v>
+    </view>
     <c bind:close="handleClose" showClose="{{false}}" wx:if="{{showPosterDialog}}">
-        <v class="asp">
-            <v class="b91">寄样贴纸预览 <v catch:tap="handleSave" class="bhw" wx:if="{{isModify}}">保存</v>
-                <v catch:tap="handleModify" class="bhw" wx:else>修改</v>
-            </v>
+        <view class="asp">
+            <view class="b91">寄样贴纸预览 <view catch:tap="handleSave" class="bhw" wx:if="{{isModify}}">保存</view>
+                <view catch:tap="handleModify" class="bhw" wx:else>修改</view>
+            </view>
             <swiper bindanimationfinish="UX" current="{{currentIndex}}" duration="250" nextMargin="100rpx" previousMargin="100rpx" style="width: 100%;height: 800rpx;">
                 <swiper-item class="asy" wx:for="{{shareImages}}" wx:key="index">
-                    <v class="gk" style="transform: scale({{currentIndex===index?1:1-depth}})">
+                    <view class="gk" style="transform: scale({{currentIndex===index?1:1-depth}})">
                         <g showImgLoading bind:imgLoadFinish="sb" externalStyle="width: 520rpx; border-radius: 8rpx;" mode="widthFix" src="{{item.url}}"></g>
-                        <v class="gj- {{item.name===POSTER_TYPE.ACT_QRCODE?'gka':''}} {{item.name===POSTER_TYPE.ONLY_QRCODE?'gkb':''}}" wx:if="{{isModify&&currentIndex===index}}">
-                            <v class="ah4">
+                        <view class="gj- {{item.name===POSTER_TYPE.ACT_QRCODE?'gka':''}} {{item.name===POSTER_TYPE.ONLY_QRCODE?'gkb':''}}" wx:if="{{isModify&&currentIndex===index}}">
+                            <view class="ah4">
                                 <input bindblur="L" bindinput="handleStandardBlur" class="bvx" data-maxlength="{{8}}" data-maxlength-message="最多可以输入8个字" data-path="posterTitle" placeholder="标题最多8个字" placeholderStyle="color:#9c9c9c" value="{{posterTitle}}"></input>
-                            </v>
-                            <v class="ah4 cvf" wx:if="{{item.name!==POSTER_TYPE.ONLY_QRCODE}}">
+                            </view>
+                            <view class="ah4 cvf" wx:if="{{item.name!==POSTER_TYPE.ONLY_QRCODE}}">
                                 <input bindblur="L" bindinput="handleStandardBlur" class="d37" data-maxlength="{{16}}" data-maxlength-message="最多可以输入16个字" data-path="posterDesc" placeholder="标题最多16个字" placeholderStyle="color:#9c9c9c" value="{{posterDesc}}"></input>
-                            </v>
-                        </v>
-                    </v>
+                            </view>
+                        </view>
+                    </view>
                 </swiper-item>
             </swiper>
-            <v class="as6" wx:if="{{shareImages.length>1}}">
-                <v class="ly {{currentIndex===index?'lz':''}}" wx:for="{{shareImages}}" wx:key="*this"></v>
-            </v>
-            <v class="jr {{shareImages.length>1?'':'gkc'}}">
+            <view class="as6" wx:if="{{shareImages.length>1}}">
+                <view class="ly {{currentIndex===index?'lz':''}}" wx:for="{{shareImages}}" wx:key="*this"></view>
+            </view>
+            <view class="jr {{shareImages.length>1?'':'gkc'}}">
                 <block wx:if="{{!isModify}}">
-                    <v catch:tap="saveImage" class="btn">
+                    <view catch:tap="saveImage" class="btn">
                         <e useNew log="9226405">保存图片</e>
-                    </v>
-                    <v catch:tap="sc" class="btn b-">
+                    </view>
+                    <view catch:tap="sc" class="btn b-">
                         <e useNew log="9226751">分享给好友</e>
-                    </v>
+                    </view>
                 </block>
-            </v>
-        </v>
+            </view>
+        </view>
     </c>
 </r>

@@ -1,170 +1,170 @@
 <r style="display: contents">
     <el usePlace title="实际经营地址核验"></el>
-    <v class="verify-page">
+    <view class="verify-page">
         <block wx:if="{{isEdit}}">
-            <v class="b2r">
-                <v class="b2s">核验所需材料以当前页面提示为准</v>
-                <v bindtap="wL" class="bh3">常见问题</v>
-            </v>
-            <v class="b23">
+            <view class="b2r">
+                <view class="b2s">核验所需材料以当前页面提示为准</view>
+                <view bindtap="wL" class="bh3">常见问题</view>
+            </view>
+            <view class="b23">
                 <hu bindchange="wu" value="{{deliveryAddress}}">
-                    <v class="b24">
-                        <v class="b26">所在地区<text class="b3a">*</text>
-                        </v>
-                        <v class="ru">
-                            <v class="b29 {{deliveryAddressText?'':'b2_'}}">{{deliveryAddressText||'请选择'}}</v>
-                            <v class="b3h"></v>
-                        </v>
-                    </v>
+                    <view class="b24">
+                        <view class="b26">所在地区<text class="b3a">*</text>
+                        </view>
+                        <view class="ru">
+                            <view class="b29 {{deliveryAddressText?'':'b2_'}}">{{deliveryAddressText||'请选择'}}</view>
+                            <view class="b3h"></view>
+                        </view>
+                    </view>
                 </hu>
-                <v class="b28"></v>
-                <v class="b24 b25">
-                    <v class="b26">详细地址<text class="b3a">*</text>
-                    </v>
+                <view class="b28"></view>
+                <view class="b24 b25">
+                    <view class="b26">详细地址<text class="b3a">*</text>
+                    </view>
                     <textarea autoHeight disableDefaultPadding bind:blur="wv" bind:input="L" class="b27" data-path="detailAddress" maxlength="100" placeholder="详细地址需具体到路名（村组）、门牌号、楼层、房室号" placeholderClass="b2_" value="{{detailAddress}}"></textarea>
-                </v>
-            </v>
-            <v class="b3i">
-                <v class="b3j">
-                    <v class="b3k">
-                        <v class="b3l">地址使用证明<text class="b3a">*</text>
-                        </v>
-                        <v class="b3m">{{addressUsageProofList.length}}/{{MAX_IMAGE_COUNT}}</v>
-                    </v>
-                    <v class="b3n"> 请上传有效凭证扫描件，如房屋租赁合同、房产证名或其他辅助证明 <text bindtap="wB" class="b3o" data-type="address">查看示例</text>
-                    </v>
-                    <v class="b3p">
+                </view>
+            </view>
+            <view class="b3i">
+                <view class="b3j">
+                    <view class="b3k">
+                        <view class="b3l">地址使用证明<text class="b3a">*</text>
+                        </view>
+                        <view class="b3m">{{addressUsageProofList.length}}/{{MAX_IMAGE_COUNT}}</view>
+                    </view>
+                    <view class="b3n"> 请上传有效凭证扫描件，如房屋租赁合同、房产证名或其他辅助证明 <text bindtap="wB" class="b3o" data-type="address">查看示例</text>
+                    </view>
+                    <view class="b3p">
                         <ee useDefaultUpload bind:onGalleryUrlChange="ww" countOneLine="{{3}}" data-path="addressUsageProofList" galleryUrl="{{addressUsageProofList}}" isRect="{{false}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{MAX_IMAGE_COUNT}}" needAnti="{{false}}"></ee>
-                    </v>
-                </v>
-                <v class="b3q"></v>
-                <v class="b3j">
-                    <v class="b3k">
-                        <v class="b3l">门头照片<text class="b3a">*</text>
-                        </v>
-                        <v class="b3m">{{storefrontImgList.length}}/{{MAX_IMAGE_COUNT}}</v>
-                    </v>
-                    <v class="b3n"> 请至少上传1张远景门头照片和一张近景门头照片，单张大小不超过5M <text bindtap="wB" class="b3o" data-type="store">查看示例</text>
-                    </v>
-                    <v class="b3p">
+                    </view>
+                </view>
+                <view class="b3q"></view>
+                <view class="b3j">
+                    <view class="b3k">
+                        <view class="b3l">门头照片<text class="b3a">*</text>
+                        </view>
+                        <view class="b3m">{{storefrontImgList.length}}/{{MAX_IMAGE_COUNT}}</view>
+                    </view>
+                    <view class="b3n"> 请至少上传1张远景门头照片和一张近景门头照片，单张大小不超过5M <text bindtap="wB" class="b3o" data-type="store">查看示例</text>
+                    </view>
+                    <view class="b3p">
                         <ee useDefaultUpload bind:onGalleryUrlChange="ww" countOneLine="{{3}}" data-path="storefrontImgList" galleryUrl="{{storefrontImgList}}" isRect="{{false}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{MAX_IMAGE_COUNT}}" needAnti="{{false}}"></ee>
-                    </v>
-                </v>
-                <v class="b3q"></v>
-                <v class="b3j">
-                    <v class="b3k">
-                        <v class="b3l">经营场所视频<text class="b3a">*</text>
-                        </v>
-                    </v>
-                    <v class="b3n"> 请确保画面清晰、无剪辑，时长建议在1-3分钟，画面内容满足平台要求，不超过100M <text bindtap="wz" class="b3o">查看拍摄内容</text>
-                    </v>
-                    <v class="b3p">
+                    </view>
+                </view>
+                <view class="b3q"></view>
+                <view class="b3j">
+                    <view class="b3k">
+                        <view class="b3l">经营场所视频<text class="b3a">*</text>
+                        </view>
+                    </view>
+                    <view class="b3n"> 请确保画面清晰、无剪辑，时长建议在1-3分钟，画面内容满足平台要求，不超过100M <text bindtap="wz" class="b3o">查看拍摄内容</text>
+                    </view>
+                    <view class="b3p">
                         <hv customAdd addHeight="{{212}}" addWidth="{{212}}" bind:add="wx" bind:onDelete="wy" height="{{212}}" itemContent="{{videoInfo}}"></hv>
-                    </v>
-                </v>
-            </v>
-            <v bindtap="wE" class="b3r">
-                <v class="b26">定位核验<text class="b3a">*</text>
-                </v>
-                <v class="ru">
-                    <v class="b29">
+                    </view>
+                </view>
+            </view>
+            <view bindtap="wE" class="b3r">
+                <view class="b26">定位核验<text class="b3a">*</text>
+                </view>
+                <view class="ru">
+                    <view class="b29">
                         <text class="b2_" wx:if="{{!locationCheckStatus}}">去核验</text>
                         <text wx:elif="{{locationCheckStatus===LOCATION_CHECK_STATUS.PASS}}">核验通过</text>
                         <text class="b2-" wx:else>核验不通过，重新核验</text>
-                    </v>
-                    <v class="b3h"></v>
-                </v>
-            </v>
-            <v class="b3s">
-                <v class="b3t">备注</v>
+                    </view>
+                    <view class="b3h"></view>
+                </view>
+            </view>
+            <view class="b3s">
+                <view class="b3t">备注</view>
                 <textarea autoHeight disableDefaultPadding bind:blur="handleStandardBlur" bind:input="L" class="b3u" data-path="remark" maxlength="500" placeholder="您可对提交的材料内容进行补充说明" placeholderClass="b2_" value="{{remark}}"></textarea>
-            </v>
+            </view>
             <hw bind:confirm="handleSubmit" okDisable="{{submitting}}" okText="提交">
-                <v class="ha" slot="body">
-                    <v bindtap="wF" class="b3v">
+                <view class="ha" slot="body">
+                    <view bindtap="wF" class="b3v">
                         <m select="{{agreed}}"></m>
-                        <v class="s2">我已阅读并同意<text catch:tap="wK" class="b3b">《实际经营地址承诺函》</text>
-                        </v>
-                    </v>
-                </v>
+                        <view class="s2">我已阅读并同意<text catch:tap="wK" class="b3b">《实际经营地址承诺函》</text>
+                        </view>
+                    </view>
+                </view>
             </hw>
         </block>
         <block wx:else>
-            <v class="b2t">
+            <view class="b2t">
                 <block wx:if="{{auditStatus===VERIFY_STATUS.PASS}}">
                     <g externalClass="b2u" src="https://promotion.pddpic.com/promo/ktt/wx/611b55.png.slim.png"></g>
-                    <v class="b2v">审核通过</v>
-                    <v class="b2w">如果店铺主体或地址信息发生变化，需重新核验</v>
+                    <view class="b2v">审核通过</view>
+                    <view class="b2w">如果店铺主体或地址信息发生变化，需重新核验</view>
                 </block>
                 <block wx:elif="{{auditStatus===VERIFY_STATUS.CHECKING}}">
                     <g externalClass="b2u" src="https://promotion.pddpic.com/promo/ktt/wx/27a211.png.slim.png"></g>
-                    <v class="b2v">审核中</v>
-                    <v class="b2w">您提交的信息进入审核状态，预计3个工作日完成</v>
+                    <view class="b2v">审核中</view>
+                    <view class="b2w">您提交的信息进入审核状态，预计3个工作日完成</view>
                 </block>
                 <block wx:elif="{{auditStatus===VERIFY_STATUS.REJECT}}">
                     <g externalClass="b2u" src="https://promotion.pddpic.com/promo/ktt/wx/7bc840.png.slim.png"></g>
-                    <v class="b2v">审核驳回</v>
-                    <v class="b3c" wx:if="{{refuseModules.length}}">
-                        <v class="b3d">驳回原因</v>
-                        <v class="b3e" wx:for="{{refuseModules}}" wx:key="index">
-                            <v class="b3f" wx:if="{{item.moduleName}}">{{item.moduleName}}</v>
-                            <v class="vq" wx:for="{{item.checkRefuseReasonList}}" wx:for-item="reasonItem" wx:key="index">
-                                <v class="h12">{{reasonItem.reasonLabel}}</v>
-                                <v class="b3g" wx:if="{{reasonItem.remark}}">{{reasonItem.remark}}</v>
-                            </v>
-                        </v>
-                    </v>
+                    <view class="b2v">审核驳回</view>
+                    <view class="b3c" wx:if="{{refuseModules.length}}">
+                        <view class="b3d">驳回原因</view>
+                        <view class="b3e" wx:for="{{refuseModules}}" wx:key="index">
+                            <view class="b3f" wx:if="{{item.moduleName}}">{{item.moduleName}}</view>
+                            <view class="vq" wx:for="{{item.checkRefuseReasonList}}" wx:for-item="reasonItem" wx:key="index">
+                                <view class="h12">{{reasonItem.reasonLabel}}</view>
+                                <view class="b3g" wx:if="{{reasonItem.remark}}">{{reasonItem.remark}}</view>
+                            </view>
+                        </view>
+                    </view>
                 </block>
                 <block wx:else>
                     <g externalClass="b2u" src="https://promotion.pddpic.com/promo/ktt/wx/22f222.png.slim.png"></g>
-                    <v class="b2v">重新核验</v>
-                    <v class="b2w">因店铺主体或地址信息变化，需重新核验</v>
+                    <view class="b2v">重新核验</view>
+                    <view class="b2w">因店铺主体或地址信息变化，需重新核验</view>
                 </block>
-            </v>
-            <v class="b2x">
+            </view>
+            <view class="b2x">
                 <g externalClass="b2y" src="{{VERIFY_ICON[auditStatus]}}" wx:if="{{VERIFY_ICON[auditStatus]}}"></g>
-                <v class="b2z">经营地址信息</v>
-                <v class="b20">{{deliveryAddress.provinceName}}{{deliveryAddress.cityName}}{{deliveryAddress.districtName}}{{detailAddress}}</v>
-                <v class="b21">
-                    <v class="d-" wx:for="{{storefrontImgList}}" wx:key="index">
+                <view class="b2z">经营地址信息</view>
+                <view class="b20">{{deliveryAddress.provinceName}}{{deliveryAddress.cityName}}{{deliveryAddress.districtName}}{{detailAddress}}</view>
+                <view class="b21">
+                    <view class="d-" wx:for="{{storefrontImgList}}" wx:key="index">
                         <g externalClass="vj" mode="aspectFill" src="{{item.url}}"></g>
-                    </v>
-                    <v class="d-" wx:for="{{addressUsageProofList}}" wx:key="index">
+                    </view>
+                    <view class="d-" wx:for="{{addressUsageProofList}}" wx:key="index">
                         <g externalClass="vj" mode="aspectFill" src="{{item.url}}"></g>
-                    </v>
-                    <v class="d-" wx:if="{{videoInfo.videoUrl}}">
+                    </view>
+                    <view class="d-" wx:if="{{videoInfo.videoUrl}}">
                         <g externalClass="vj" mode="aspectFill" src="{{videoInfo.cover}}"></g>
-                        <v class="ea"></v>
-                    </v>
-                </v>
-                <v class="b22">提交时间：{{submitTime}}</v>
-            </v>
+                        <view class="ea"></view>
+                    </view>
+                </view>
+                <view class="b22">提交时间：{{submitTime}}</view>
+            </view>
             <hw bind:confirm="wI" okText="撤销核验申请" wx:if="{{auditStatus===VERIFY_STATUS.CHECKING&&canCancel}}"></hw>
             <hw bind:confirm="wJ" okText="重新核验" wx:elif="{{auditStatus!==VERIFY_STATUS.CHECKING}}"></hw>
         </block>
-    </v>
+    </view>
     <p bind:close="wA" show="{{showVideoGuidePanel}}" title="经营场所视频上传要求">
-        <v class="b3y" slot="body">
+        <view class="b3y" slot="body">
             <scroll-view scrollY class="b3w">
-                <v class="b3x">1、请确保画面清晰、内容连贯、无拼接剪辑，时长建议在1-3分钟；</v>
-                <v class="b3x">2、从门店/公司大门外部开始录制，镜头对准门牌号、街道标识或大厦楼层指引牌，停留3-5秒确保标识文字清晰可见；</v>
-                <v class="b3x">3、环绕拍摄周边环境，展示门店/公司所处位置及周边街景；保持拍摄不中断，进入内部办公区/营业区/打包区；</v>
-                <v class="b3x">4、前往营业执照展示处，拍摄营业执照等证件并至少停留5-8秒，确保证件上的“企业名称”及“住所/经营场所”字样清晰可见；</v>
-                <v class="b3x">5、如为大型厂房、园区或仓储中心等场景，无需从大门处开始拍摄，可在就近的楼层指引牌、车间入口或部门门牌前开始录制，镜头先特写该指引牌停留3~5秒，随后走入办公区或生产区拍摄营业执照等证件并至少停留5-8秒，确保证件上的“企业名称”及“住所/经营场所”字样清晰可见；</v>
-                <v class="b3x">6、<text>如为个人店（未上传营业执照）：</text>完成上述第1至3步的外部环境及内部经营区拍摄后，必须前往电脑前或手机前展示快团团团长后台页面。保持镜头不中断，拍摄屏幕并至少停留5-8秒，确保页面上的“团长名称”等字样清晰可见。</v>
+                <view class="b3x">1、请确保画面清晰、内容连贯、无拼接剪辑，时长建议在1-3分钟；</view>
+                <view class="b3x">2、从门店/公司大门外部开始录制，镜头对准门牌号、街道标识或大厦楼层指引牌，停留3-5秒确保标识文字清晰可见；</view>
+                <view class="b3x">3、环绕拍摄周边环境，展示门店/公司所处位置及周边街景；保持拍摄不中断，进入内部办公区/营业区/打包区；</view>
+                <view class="b3x">4、前往营业执照展示处，拍摄营业执照等证件并至少停留5-8秒，确保证件上的“企业名称”及“住所/经营场所”字样清晰可见；</view>
+                <view class="b3x">5、如为大型厂房、园区或仓储中心等场景，无需从大门处开始拍摄，可在就近的楼层指引牌、车间入口或部门门牌前开始录制，镜头先特写该指引牌停留3~5秒，随后走入办公区或生产区拍摄营业执照等证件并至少停留5-8秒，确保证件上的“企业名称”及“住所/经营场所”字样清晰可见；</view>
+                <view class="b3x">6、<text>如为个人店（未上传营业执照）：</text>完成上述第1至3步的外部环境及内部经营区拍摄后，必须前往电脑前或手机前展示快团团团长后台页面。保持镜头不中断，拍摄屏幕并至少停留5-8秒，确保页面上的“团长名称”等字样清晰可见。</view>
             </scroll-view>
             <t></t>
-        </v>
+        </view>
     </p>
     <p bind:close="wC" show="{{showExamplePanel}}" title="{{exampleTitle}}">
-        <v class="b3y" slot="body">
+        <view class="b3y" slot="body">
             <scroll-view scrollY class="b3z">
-                <v class="b30" wx:for="{{exampleList}}" wx:key="index">
+                <view class="b30" wx:for="{{exampleList}}" wx:key="index">
                     <g externalClass="a4j" mode="widthFix" src="{{item}}"></g>
-                </v>
+                </view>
             </scroll-view>
             <t></t>
-        </v>
+        </view>
     </p>
     <an id="_wxModal"></an>
 </r>

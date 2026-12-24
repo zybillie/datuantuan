@@ -1,77 +1,77 @@
 <template name="MultiInputs">
-    <v class="d6n">
-        <v class="d6o">
+    <view class="d6n">
+        <view class="d6o">
             <text>订单低于</text>
             <mi bind:blur="handleInput" bind:input="handleInput" class="v5 ah0" data-key="{{prePath}}.basicShippingStandard" suffixText="{{suffixText}}" type="{{inputType}}" value="{{basicShippingStandard}}"></mi>
-        </v>
-        <v class="d6o">
+        </view>
+        <view class="d6o">
             <text>配送运费</text>
             <mi bind:blur="handleInput" bind:input="handleInput" class="v5 ah0" data-key="{{prePath}}.basicShippingCost" inputClass="an6" suffixText="元" type="digit" value="{{basicShippingCost}}"></mi>
-        </v>
-    </v>
-    <v class="d6n">
-        <v class="d6o">
+        </view>
+    </view>
+    <view class="d6n">
+        <view class="d6o">
             <text>每次增加</text>
             <mi bind:blur="handleInput" bind:input="handleInput" class="v5 ah0" data-key="{{prePath}}.addShippingStandard" suffixText="{{suffixText}}" type="{{inputType}}" value="{{addShippingStandard}}"></mi>
-        </v>
-        <v class="d6o">
+        </view>
+        <view class="d6o">
             <text>运费增加</text>
             <mi bind:blur="handleInput" bind:input="handleInput" class="v5 ah0" data-key="{{prePath}}.addShippingCost" inputClass="an6" suffixText="元" type="digit" value="{{addShippingCost}}"></mi>
-        </v>
-    </v>
+        </view>
+    </view>
 </template>
 <r style="display: contents">
     <el usePlace title="运费规则"></el>
-    <v class="b6p">
-        <v class="aiy">
-            <v class="baf">
-                <v class="bkl">运费设置</v>
-            </v>
-            <v class="ctr">
-                <v class="b50">
+    <view class="b6p">
+        <view class="aiy">
+            <view class="baf">
+                <view class="bkl">运费设置</view>
+            </view>
+            <view class="ctr">
+                <view class="b50">
                     <mh bind:disabled="handleDeliverTypeDisabled" bind:select="handleDeliverTypeSelect" disableItem="{{disabledType}}" items="{{deliverTypeList}}" radioClass="d6l" value="{{deliverType}}"></mh>
-                </v>
-                <v class="dd">
-                    <v class="d6n" wx:if="{{deliverType===DELIVER_FIXED_CHARGE.value}}">
-                        <v class="d6o">
+                </view>
+                <view class="dd">
+                    <view class="d6n" wx:if="{{deliverType===DELIVER_FIXED_CHARGE.value}}">
+                        <view class="d6o">
                             <text>设置固定运费金额</text>
                             <mi bind:blur="handleInput" bind:input="handleInput" class="v5 a47" data-key="fixedCost" inputClass="an6" suffixText="元" type="digit" value="{{fixedCost}}"></mi>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                     <template is="MultiInputs" data="{{...pieceData,prePath:'pieceData',inputType:'number',suffixText:'件'}}" wx:elif="{{deliverType===DELIVER_PIECE_CHARGE.value}}"></template>
                     <template is="MultiInputs" data="{{...weightData,prePath:'weightData',inputType:'digit',suffixText:'kg'}}" wx:elif="{{deliverType===DELIVER_WEIGHT_CHARGE.value}}"></template>
-                </v>
-            </v>
-        </v>
-        <v class="aiy">
-            <v class="baf">
-                <v class="bkl">指定条件包邮</v>
-                <v class="d6q">
+                </view>
+            </view>
+        </view>
+        <view class="aiy">
+            <view class="baf">
+                <view class="bkl">指定条件包邮</view>
+                <view class="d6q">
                     <switch bindchange="handleFreeSwitchChange" checked="{{enableFree}}" color="#07C160"></switch>
-                </v>
-            </v>
-            <v class="ctr" wx:if="{{enableFree}}">
-                <v class="b50" wx:if="{{deliverType!==DELIVER_WEIGHT_CHARGE.value}}">
+                </view>
+            </view>
+            <view class="ctr" wx:if="{{enableFree}}">
+                <view class="b50" wx:if="{{deliverType!==DELIVER_WEIGHT_CHARGE.value}}">
                     <mh bind:select="handleFreeTypeSelect" items="{{freeTypeList}}" radioClass="d6l" value="{{freeType}}"></mh>
-                </v>
-                <v class="dd {{deliverType===DELIVER_WEIGHT_CHARGE.value?'d6m':''}}">
-                    <v class="d6n">
-                        <v class="d6o">
+                </view>
+                <view class="dd {{deliverType===DELIVER_WEIGHT_CHARGE.value?'d6m':''}}">
+                    <view class="d6n">
+                        <view class="d6o">
                             <text>订单满</text>
                             <mi bind:blur="handleInput" bind:input="handleInput" class="v5 ah0" data-key="freeShippingGoodsNumStandard" suffixText="件" type="number" value="{{freeShippingGoodsNumStandard}}" wx:if="{{freeType===DELIVER_FREE_COUNT.value}}"></mi>
                             <mi bind:blur="handleInput" bind:input="handleInput" class="v5 ah0" data-key="freeShippingPriceStandard" inputClass="an6" suffixText="元" type="digit" value="{{freeShippingPriceStandard}}" wx:else></mi>
                             <text>可包邮</text>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
         <t></t>
-    </v>
-    <v class="dt1">
-        <v class="dt2">
-            <v bindtap="handleSubmitTap" class="bcp">确定</v>
-        </v>
+    </view>
+    <view class="dt1">
+        <view class="dt2">
+            <view bindtap="handleSubmitTap" class="bcp">确定</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </r>

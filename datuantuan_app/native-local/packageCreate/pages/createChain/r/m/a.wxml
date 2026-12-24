@@ -1,84 +1,84 @@
 <template name="service-promise">
-    <v class="content-list-item">
-        <v class="promise-card">
-            <v class="dxu">
-                <v class="dxy dx1" wx:if="{{promiseTemplate.deliveryAddress.provinceName||promiseTemplate.deliveryExpress||promiseTemplate.deliveryTimeType&&promiseTemplate.deliveryTimeType!==ExpressTypeEnum.None}}">
-                    <v class="dx0">物流配送</v>
-                    <v>
+    <view class="content-list-item">
+        <view class="promise-card">
+            <view class="dxu">
+                <view class="dxy dx1" wx:if="{{promiseTemplate.deliveryAddress.provinceName||promiseTemplate.deliveryExpress||promiseTemplate.deliveryTimeType&&promiseTemplate.deliveryTimeType!==ExpressTypeEnum.None}}">
+                    <view class="dx0">物流配送</view>
+                    <view>
                         <text class="sy dtw" wx:if="{{promiseTemplate.deliveryTimeType&&promiseTemplate.deliveryTimeType!==ExpressTypeEnum.None}}">下单后{{ExpressTypeMap[promiseTemplate.deliveryTimeType]}}内发货</text>
                         <text class="dtw" wx:if="{{promiseTemplate.deliveryAddress&&promiseTemplate.deliveryAddress.provinceName}}">{{promiseTemplate.deliveryAddress.provinceName+promiseTemplate.deliveryAddress.cityName+promiseTemplate.deliveryAddress.districtName}}发出</text>
-                    </v>
-                    <v wx:if="{{promiseTemplate.deliveryExpress}}">发货快递: {{promiseTemplate.deliveryExpress}}</v>
-                </v>
-                <v class="dxy dx1" wx:if="{{promiseTemplate.afterSaleService}}">
-                    <v class="dx0">售后标准</v>
+                    </view>
+                    <view wx:if="{{promiseTemplate.deliveryExpress}}">发货快递: {{promiseTemplate.deliveryExpress}}</view>
+                </view>
+                <view class="dxy dx1" wx:if="{{promiseTemplate.afterSaleService}}">
+                    <view class="dx0">售后标准</view>
                     <text>{{promiseTemplate.afterSaleService}}</text>
-                </v>
-                <v class="dxy dx1" wx:if="{{promiseTemplate.otherInfo}}">
-                    <v class="dx0">服务详情</v>
+                </view>
+                <view class="dxy dx1" wx:if="{{promiseTemplate.otherInfo}}">
+                    <view class="dx0">服务详情</view>
                     <rich-text class="dx4" nodes="{{nodes}}"></rich-text>
-                </v>
-            </v>
-        </v>
-    </v>
+                </view>
+            </view>
+        </view>
+    </view>
 </template>
 <template name="image-content">
-    <v class="ao5 content-image-item {{data.type===MediaType.DESCRIBE||data.type===MediaType.PROMISE_CARD?'dx3':''}} {{list.length-1===index&&!(promiseTemplate.showLocationType===ShopLocationTypeEnum.Bottom)?'dx2':''}}">
-        <v class="b4t {{index===0&&!(promiseTemplate.showLocationType===ShopLocationTypeEnum.Top)?'a6a':''}}" wx:if="{{!isCoronaGroup}}">
-            <v class="dzo">{{MediaTypeName[data.type]}}</v>
-            <v class="das"></v>
+    <view class="ao5 content-image-item {{data.type===MediaType.DESCRIBE||data.type===MediaType.PROMISE_CARD?'dx3':''}} {{list.length-1===index&&!(promiseTemplate.showLocationType===ShopLocationTypeEnum.Bottom)?'dx2':''}}">
+        <view class="b4t {{index===0&&!(promiseTemplate.showLocationType===ShopLocationTypeEnum.Top)?'a6a':''}}" wx:if="{{!isCoronaGroup}}">
+            <view class="dzo">{{MediaTypeName[data.type]}}</view>
+            <view class="das"></view>
             <text bindtap="handleItemContentPositionChange" class="{{index===0?'ab':''}}" data-index="{{index}}" data-type="up">上移</text>
             <text bindtap="handleItemContentPositionChange" class="{{index===list.length-1?'ab':''}}" data-index="{{index}}" data-type="down">下移</text>
             <text bindtap="handleItemContentPositionChange" class="{{index===0?'ab':''}}" data-index="{{index}}" data-type="top">置顶</text>
             <text bindtap="handleAddItemContent" class="a1a" data-index="{{index}}">{{data.type===MediaType.PROMISE_CARD?'修改':'添加'}}</text>
             <text bindtap="handleItemContentPositionChange" data-type="delete" data-unique="{{data.unique}}">删除</text>
-        </v>
-        <v class="content-list-item">
-            <v class="dxt" wx:if="{{data.type===MediaType.FANS_CARD}}">
+        </view>
+        <view class="content-list-item">
+            <view class="dxt" wx:if="{{data.type===MediaType.FANS_CARD}}">
                 <g externalClass="bal" mode="aspectFill" resizeWidth="120" src="{{data.fansCard.cardUrl}}"></g>
-                <v class="bkj">
-                    <v class="bkl">{{data.fansCard.cardName}}</v>
-                    <v class="bkm">{{data.fansCard.cardDesc}}</v>
-                </v>
-            </v>
+                <view class="bkj">
+                    <view class="bkl">{{data.fansCard.cardName}}</view>
+                    <view class="bkm">{{data.fansCard.cardDesc}}</view>
+                </view>
+            </view>
             <lt bind:changeMediaInfo="changeMediaInfo" data-in-view-index="{{index}}" itemContent="{{data}}" wx:elif="{{data.type===MediaType.POSTER}}"></lt>
             <ly bind:add="appendThumbByUnique" bind:changeMediaInfo="changeMediaInfo" bind:onContentChange="handleItemContentChange" data-in-view-index="{{index}}" itemContent="{{data}}" wx:elif="{{data.type===MediaType.THUMBNAIL}}"></ly>
-            <v wx:elif="{{data.type===MediaType.DESCRIBE}}">
+            <view wx:elif="{{data.type===MediaType.DESCRIBE}}">
                 <textarea autoHeight bindblur="onDescribeBlur" bindinput="handleDescribeInput" class="dxl" cursorSpacing="40" data-unique="{{data.unique}}" disabled="{{showHelpImageContent&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" maxlength="5000" placeholder="请输入{{chainName}}活动内容" placeholderStyle="color: #9C9C9C" value="{{data.content}}"></textarea>
-                <v class="dxn" wx:if="{{data.isGenFromAI&&data.content}}">
-                    <v class="dxo"></v>AI生成内容仅供参考，建议检查并调整后使用 </v>
-            </v>
+                <view class="dxn" wx:if="{{data.isGenFromAI&&data.content}}">
+                    <view class="dxo"></view>AI生成内容仅供参考，建议检查并调整后使用 </view>
+            </view>
             <hv customAdd customDelete customPlay bind:add="appendVideoByUnique" bind:changeMediaInfo="changeMediaInfo" bind:ended="endedVideoByUnique" content="{{data.content}}" cover="{{data.cover}}" data-in-view-index="{{index}}" data-unique="{{data.unique}}" isPlaying="{{data.unique===currentPlayingUnique}}" itemContent="{{data}}" needUploadingCover="{{false}}" tmpFilePath="{{data.tmpFilePath}}" type="{{MediaType.VIDEO}}" wx:elif="{{data.type===MediaType.VIDEO}}"></hv>
             <h7 bind:manageLabel="manageLabel" bind:removeLabel="removeLabel" contentList="{{data.contentList}}" itemContent="{{data}}" type="{{MediaType.LABEL}}" wx:elif="{{data.type===MediaType.LABEL}}"></h7>
-        </v>
-    </v>
+        </view>
+    </view>
 </template>
-<v data-value capture-bind:tap="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER?'toggleImageContentExpend':''}}" class="activity-container {{showImageContentExpend&&!imageContentExpend?'dxr':''}}">
-    <v catchtap="disableEditImageContent" class="dxs" wx:if="{{showHelpImageContent&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}"></v>
-    <v class="dxj">
+<view data-value capture-bind:tap="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER?'toggleImageContentExpend':''}}" class="activity-container {{showImageContentExpend&&!imageContentExpend?'dxr':''}}">
+    <view catchtap="disableEditImageContent" class="dxs" wx:if="{{showHelpImageContent&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}"></view>
+    <view class="dxj">
         <textarea autoHeight disableDefaultPadding adjustPosition="{{false}}" bindblur="handleEditTitleBlur" bindinput="L" class="dxm" cursorSpacing="40" data-maxlength="210" data-path="title" disabled="{{showHelpImageContent&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" maxlength="-1" placeholder="请输入{{chainName}}活动标题" placeholderStyle="color: #9C9C9C" value="{{title}}"></textarea>
-    </v>
+    </view>
     <block wx:if="{{!showImageContentExpend||imageContentExpend}}">
         <lu bind:onGalleryUrlChange="handleFansCardListChange" id="fans-qr-code" isFansCardListInValid="{{isFansCardListInValid}}" itemContent="{{frontFansCardList}}" msg="{{fansCardListInValidMsg}}" wx:if="{{isNearbyGroup}}"></lu>
-        <v class="dxq" wx:if="{{!(useRecycleImageContent?visibleImageContentList.length:imageContentList.length)}}">
+        <view class="dxq" wx:if="{{!(useRecycleImageContent?visibleImageContentList.length:imageContentList.length)}}">
             <textarea autoHeight disableDefaultPadding bindblur="onFirstDescribeBlur" class="dxl" cursorSpacing="40" disabled="{{showHelpImageContent&&activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" maxlength="5000" placeholder="请输入{{chainName}}活动内容" placeholderStyle="color: #9C9C9C"></textarea>
-        </v>
-        <v class="ao5 dxh" wx:if="{{promiseTemplate.showLocationType===ShopLocationTypeEnum.Top}}">
-            <v class="b4t a6a">
-                <v class="dzo">服务承诺</v>
-                <v class="das"></v>
+        </view>
+        <view class="ao5 dxh" wx:if="{{promiseTemplate.showLocationType===ShopLocationTypeEnum.Top}}">
+            <view class="b4t a6a">
+                <view class="dzo">服务承诺</view>
+                <view class="das"></view>
                 <text bindtap="handleBottomServicePromise" data-type="top" wx:if="{{useRecycleImageContent?visibleImageContentList.length:imageContentList.length}}">置底</text>
                 <text bindtap="handleEditServicePromise" class="a1a" data-id="{{promiseTemplate.promiseTemplateId}}">修改</text>
                 <text bindtap="handleDeleteServicePromise" data-id="{{promiseTemplate.promiseTemplateId}}" data-type="delete" wx:if="{{editControl[EDIT_CONFIG.showDeleteServicePromise]||!promiseTemplate.deliveryAddress&&!promiseTemplate.deliveryExpress&&!promiseTemplate.deliveryTimeType}}">删除</text>
-            </v>
+            </view>
             <template is="service-promise" data="{{ promiseTemplate:promiseTemplate,ExpressTypeEnum:ExpressTypeEnum,ExpressTypeMap:ExpressTypeMap,nodes:tools.getPromiseRichText(promiseTemplate.otherInfo) }}"></template>
-        </v>
+        </view>
         <lw batch="{{batch}}" id="recycleId" wx:if="{{useRecycleImageContent}}">
-            <v slot="itemSize">
+            <view slot="itemSize">
                 <lx itemSize index="{{item.index}}" wx:for="{{visibleImageContentListSize}}" wx:key="data">
                     <template is="image-content" data="{{data:visibleImageContentMap[item.data],list:visibleImageContentListSize,index:item.index,isCoronaGroup:isCoronaGroup,MediaType:MediaType,promiseTemplate:promiseTemplate,ShopLocationTypeEnum:ShopLocationTypeEnum,MediaTypeName:MediaTypeName,chainName:chainName,showHelpImageContent:showHelpImageContent,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,currentPlayingUnique:currentPlayingUnique}}"></template>
                 </lx>
-            </v>
+            </view>
             <lx index="{{item.index}}" wx:for="{{visibleImageContentList}}" wx:key="data">
                 <template is="image-content" data="{{data:visibleImageContentMap[item.data],list:visibleImageContentList,index:item.index,isCoronaGroup:isCoronaGroup,MediaType:MediaType,promiseTemplate:promiseTemplate,ShopLocationTypeEnum:ShopLocationTypeEnum,MediaTypeName:MediaTypeName,chainName:chainName,showHelpImageContent:showHelpImageContent,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,currentPlayingUnique:currentPlayingUnique}}"></template>
             </lx>
@@ -86,52 +86,52 @@
         <block wx:else>
             <template is="image-content" data="{{data:imageContentMap[item],list:imageContentList,index:index,isCoronaGroup:isCoronaGroup,MediaType:MediaType,promiseTemplate:promiseTemplate,ShopLocationTypeEnum:ShopLocationTypeEnum,MediaTypeName:MediaTypeName,chainName:chainName,showHelpImageContent:showHelpImageContent,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,currentPlayingUnique:currentPlayingUnique}}" wx:for="{{imageContentList}}" wx:key="*this"></template>
         </block>
-        <v class="ao5 dxh item-last" wx:if="{{promiseTemplate.showLocationType===ShopLocationTypeEnum.Bottom}}">
-            <v class="b4t {{!(useRecycleImageContent?visibleImageContentList.length:imageContentList.length)?'a6a':''}}">
-                <v class="dzo">服务承诺</v>
-                <v class="das"></v>
+        <view class="ao5 dxh item-last" wx:if="{{promiseTemplate.showLocationType===ShopLocationTypeEnum.Bottom}}">
+            <view class="b4t {{!(useRecycleImageContent?visibleImageContentList.length:imageContentList.length)?'a6a':''}}">
+                <view class="dzo">服务承诺</view>
+                <view class="das"></view>
                 <text bindtap="handleTopServicePromise" data-type="top" wx:if="{{useRecycleImageContent?visibleImageContentList.length:imageContentList.length}}">置顶</text>
                 <text bindtap="handleEditServicePromise" class="a1a" data-id="{{promiseTemplate.promiseTemplateId}}">修改</text>
                 <text bindtap="handleDeleteServicePromise" data-id="{{promiseTemplate.promiseTemplateId}}" data-type="delete" wx:if="{{editControl[EDIT_CONFIG.showDeleteServicePromise]||!promiseTemplate.deliveryAddress&&!promiseTemplate.deliveryExpress&&!promiseTemplate.deliveryTimeType}}">删除</text>
-            </v>
+            </view>
             <template is="service-promise" data="{{ promiseTemplate:promiseTemplate,ExpressTypeEnum:ExpressTypeEnum,ExpressTypeMap:ExpressTypeMap,nodes:tools.getPromiseRichText(promiseTemplate.otherInfo) }}"></template>
-        </v>
+        </view>
         <block wx:if="{{!isCoronaGroup}}">
-            <v class="dy7">
-                <v bindtap="addPoster" class="item b4z">
-                    <v class="gp"></v>
+            <view class="dy7">
+                <view bindtap="addPoster" class="item b4z">
+                    <view class="gp"></view>
                     <text class="j2">大图</text>
-                </v>
-                <v bindtap="addThumbnails" class="item b40">
-                    <v class="gp"></v>
+                </view>
+                <view bindtap="addThumbnails" class="item b40">
+                    <view class="gp"></view>
                     <text class="j2">小图</text>
-                </v>
-                <v bindtap="addVideo" class="item b41">
-                    <v class="gp"></v>
+                </view>
+                <view bindtap="addVideo" class="item b41">
+                    <view class="gp"></view>
                     <text class="j2">视频</text>
-                </v>
-                <v bindtap="onAddDescClick" class="item bvn">
-                    <v class="gp"></v>
+                </view>
+                <view bindtap="onAddDescClick" class="item bvn">
+                    <view class="gp"></view>
                     <text class="j2">文字</text>
-                </v>
-                <v bindtap="addLabel" class="item b42 {{hasLabelItem?'b43':''}}">
-                    <v class="gp"></v>
+                </view>
+                <view bindtap="addLabel" class="item b42 {{hasLabelItem?'b43':''}}">
+                    <view class="gp"></view>
                     <text class="j2">标签</text>
-                </v>
-            </v>
-            <v class="dy7 dy_" wx:if="{{editControl[EDIT_CONFIG.showAddFans]||editControl[EDIT_CONFIG.showServicePromise]}}">
-                <v bindtap="addFans" class="item dy8" wx:if="{{editControl[EDIT_CONFIG.showAddFans]}}">
-                    <v class="gp"></v>
+                </view>
+            </view>
+            <view class="dy7 dy_" wx:if="{{editControl[EDIT_CONFIG.showAddFans]||editControl[EDIT_CONFIG.showServicePromise]}}">
+                <view bindtap="addFans" class="item dy8" wx:if="{{editControl[EDIT_CONFIG.showAddFans]}}">
+                    <view class="gp"></view>
                     <e useNew log="9186991">
                         <text class="j2">加粉</text>
                     </e>
-                </v>
-                <v bindtap="addServicePromise" class="item dy9" wx:if="{{editControl[EDIT_CONFIG.showServicePromise]}}">
-                    <v class="gp"></v>
+                </view>
+                <view bindtap="addServicePromise" class="item dy9" wx:if="{{editControl[EDIT_CONFIG.showServicePromise]}}">
+                    <view class="gp"></view>
                     <text class="j2">承诺</text>
-                    <v class="dx5" wx:if="{{freqShowStore.servicePromiseTip.show}}">减少客服咨询</v>
-                </v>
-            </v>
+                    <view class="dx5" wx:if="{{freqShowStore.servicePromiseTip.show}}">减少客服咨询</view>
+                </view>
+            </view>
         </block>
     </block>
-</v>
+</view>

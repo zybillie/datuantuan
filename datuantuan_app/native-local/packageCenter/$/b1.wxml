@@ -1,32 +1,32 @@
-<v bind:tap="ng" class="item external-class {{item.sort?' p0 top-class':''}}">
-    <v class="s6">
-        <v class="s7" wx:if="{{item.imageUrlList.length>0&&item.imageUrlList.length<=3}}">
+<view bind:tap="ng" class="item external-class {{item.sort?' p0 top-class':''}}">
+    <view class="s6">
+        <view class="s7" wx:if="{{item.imageUrlList.length>0&&item.imageUrlList.length<=3}}">
             <g lazyLoad externalClass="left" externalStyle="{{item.imageUrlList.length>=2?'width:420rpx':''}}" mode="aspectFill" src="{{item.imageUrlList[0]}}"></g>
             <g lazyLoad externalStyle="height:300rpx;width:278rpx;" mode="aspectFill" src="{{item.imageUrlList[1]}}" wx:if="{{item.imageUrlList.length===2}}"></g>
-            <v class="right" wx:elif="{{item.imageUrlList.length>2}}">
+            <view class="right" wx:elif="{{item.imageUrlList.length>2}}">
                 <g lazyLoad externalClass="s8" mode="aspectFill" src="{{item.imageUrlList[1]}}"></g>
                 <g lazyLoad externalClass="s8" mode="aspectFill" src="{{item.imageUrlList[2]}}"></g>
-            </v>
-        </v>
-        <v class="s9" wx:elif="{{item.imageUrlList.length>3&&item.imageUrlList.length<=6}}">
-            <v class="s_">
+            </view>
+        </view>
+        <view class="s9" wx:elif="{{item.imageUrlList.length>3&&item.imageUrlList.length<=6}}">
+            <view class="s_">
                 <g lazyLoad externalClass="s8" externalStyle="{{tools.getImageUrlListFor(item.imageUrlList)>=3?'width:230rpx':'width:348rpx'}}" mode="aspectFill" src="{{item.imageUrlList[index]}}" wx:for="{{tools.getImageUrlListFor(item.imageUrlList)}}" wx:for-item="imgItem"></g>
-            </v>
-            <v class="s_">
+            </view>
+            <view class="s_">
                 <g lazyLoad externalClass="s8" externalStyle="{{tools.getImageUrlListFor(item.imageUrlList)>=3||item.imageUrlList.length===5?'width:230rpx':'width:348rpx'}}" mode="aspectFill" src="{{item.imageUrlList[ index+( item.imageUrlList.length===5?2:tools.getImageUrlListFor(item.imageUrlList) ) ]}}" wx:for="{{item.imageUrlList.length===5?3:tools.getImageUrlListFor(item.imageUrlList)}}" wx:for-item="imgItem"></g>
-            </v>
-        </v>
-        <v class="gn">
-            <v class="t">{{item.title}}</v>
-            <v class="dl">{{item.subTitle}}</v>
-            <v class="s-">
-                <v class="ta">{{item.fmtUpdatedAt}}发布</v>
-                <v class="right">
-                    <v catch:tap="moreOperate" class="f1" wx:if="{{showOperate}}"></v>
+            </view>
+        </view>
+        <view class="gn">
+            <view class="t">{{item.title}}</view>
+            <view class="dl">{{item.subTitle}}</view>
+            <view class="s-">
+                <view class="ta">{{item.fmtUpdatedAt}}发布</view>
+                <view class="right">
+                    <view catch:tap="moreOperate" class="f1" wx:if="{{showOperate}}"></view>
                     <button catch:tap="share" class="b-" data-info="{{item}}" data-share-position="topic_feeds_item" data-share-type="topicActivity">
-                        <v class="e1"></v>分享 </button>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                        <view class="e1"></view>分享 </button>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

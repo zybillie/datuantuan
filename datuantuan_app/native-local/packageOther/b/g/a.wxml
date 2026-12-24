@@ -1,13 +1,13 @@
 <c useDefaultBg bind:close="close" showClose="{{false}}">
-    <v class="div">
-        <v class="t">{{config.title}}</v>
-        <v class="dd" style="{{config.contentStyle}}" wx:if="{{config.content}}">
+    <view class="div">
+        <view class="t">{{config.title}}</view>
+        <view class="dd" style="{{config.contentStyle}}" wx:if="{{config.content}}">
             <text>{{config.content}}</text>
-        </v>
-        <v class="z">
-            <v bindtap="close" class="a76">{{config.cancelText||'取消'}}</v>
-            <v bindtap="confirm" class="uo">{{config.confirmText||'确定'}}</v>
-        </v>
-    </v>
+        </view>
+        <view class="z">
+            <view bindtap="close" class="a76">{{config.cancelText||'取消'}}</view>
+            <view bindtap="confirm" class="uo">{{config.confirmText||'确定'}}</view>
+        </view>
+    </view>
 </c>
 >

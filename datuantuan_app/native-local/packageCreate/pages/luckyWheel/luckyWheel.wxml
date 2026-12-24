@@ -1,88 +1,88 @@
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="handleCustomBack" title="抽奖活动"></el>
-    <v class="d_m" wx:if="{{showGuide}}">
+    <view class="d_m" wx:if="{{showGuide}}">
         <a src="wx/0c88.png" vClass="cql"></a>
         <a src="wx/3729.png" vClass="cqm"></a>
         <a src="wx/6854.png" vClass="d_n"></a>
         <t deltaHeight="138"></t>
-        <v class="d_p">
+        <view class="d_p">
             <a bind:tap="hideGuidePage" src="wx/2128.png" vClass="d_o"></a>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <block wx:else>
-        <v bind:tap="subscribe" class="acd" style="{{guideContainerStyle}}" wx:if="{{showCouponCannotTake}}">
-            <v class="ba0">您设置的优惠券奖品已过期，请重新设置</v>
-            <v catchtap="closeCouponCanTake" class="ba2"></v>
-        </v>
-        <v class="d_0" wx:if="{{luckyStatus===LUCKY_STATUS.created}}">
+        <view bind:tap="subscribe" class="acd" style="{{guideContainerStyle}}" wx:if="{{showCouponCannotTake}}">
+            <view class="ba0">您设置的优惠券奖品已过期，请重新设置</view>
+            <view catchtap="closeCouponCanTake" class="ba2"></view>
+        </view>
+        <view class="d_0" wx:if="{{luckyStatus===LUCKY_STATUS.created}}">
             <block wx:if="{{wheelStatus!==WHEEL_STATUS.notBind}}">
-                <v class="sl">
+                <view class="sl">
                     <block wx:if="{{wheelStatus===WHEEL_STATUS.going}}">
-                        <v class="t">{{WHEEL_STYLE_MAP[wheelStyle].name}}运行中</v>
-                        <v bindtap="switchLuckyWheel" class="btn">关闭</v>
+                        <view class="t">{{WHEEL_STYLE_MAP[wheelStyle].name}}运行中</view>
+                        <view bindtap="switchLuckyWheel" class="btn">关闭</view>
                     </block>
                     <block wx:else>
-                        <v class="t">{{WHEEL_STYLE_MAP[wheelStyle].name}}已暂停</v>
-                        <v bindtap="switchLuckyWheel" class="btn">开启</v>
+                        <view class="t">{{WHEEL_STYLE_MAP[wheelStyle].name}}已暂停</view>
+                        <view bindtap="switchLuckyWheel" class="btn">开启</view>
                     </block>
-                </v>
+                </view>
                 <mq bind:prizeRecordLoad="handlePrizeRecordLoaded" collectionActivityNo="{{collectionActivityNo}}" id="usingLucky" prizeList="{{prizeList}}" wheelId="{{wheelId}}"></mq>
             </block>
-            <v class="d_1">
-                <v class="d_2">
-                    <v class="d_3">{{WHEEL_STYLE_MAP[wheelStyle].name}}{{wheelStatus===WHEEL_STATUS.notBind?'已创建':'规则'}}</v>
-                    <v class="d_4">
-                        <v bindtap="deleteLuckWheel" class="by1 b34" wx:if="{{wheelStatus===WHEEL_STATUS.notBind}}">删除</v>
-                        <v bindtap="goToModify" class="by1 bhw">修改</v>
-                    </v>
-                </v>
+            <view class="d_1">
+                <view class="d_2">
+                    <view class="d_3">{{WHEEL_STYLE_MAP[wheelStyle].name}}{{wheelStatus===WHEEL_STATUS.notBind?'已创建':'规则'}}</view>
+                    <view class="d_4">
+                        <view bindtap="deleteLuckWheel" class="by1 b34" wx:if="{{wheelStatus===WHEEL_STATUS.notBind}}">删除</view>
+                        <view bindtap="goToModify" class="by1 bhw">修改</view>
+                    </view>
+                </view>
                 <mp setted expressList="{{expressList}}" freeLotteryNumber="{{freeLotteryNumber}}" orderAddNumber="{{orderAddNumber}}" prizeLimitNumber="{{prizeLimitNumber}}" prizeList="{{prizeList}}" wheelStyle="{{wheelStyle}}"></mp>
-            </v>
-            <v class="d_v" wx:if="{{wheelStatus!==WHEEL_STATUS.notBind}}">
-                <v class="d_w">
-                    <v bindtap="goToConfirmPrizes" class="d_y d_z">奖品核销</v>
+            </view>
+            <view class="d_v" wx:if="{{wheelStatus!==WHEEL_STATUS.notBind}}">
+                <view class="d_w">
+                    <view bindtap="goToConfirmPrizes" class="d_y d_z">奖品核销</view>
                     <button class="d_y daw" openType="share" wx:if="{{wheelStatus===WHEEL_STATUS.going&&collectionActivityNo}}"> 邀请团员抽奖 </button>
-                </v>
+                </view>
                 <t></t>
-            </v>
-        </v>
-        <v class="d_r" id="luck-whell-wrap" wx:else>
-            <v class="b0m">
+            </view>
+        </view>
+        <view class="d_r" id="luck-whell-wrap" wx:else>
+            <view class="b0m">
                 <text>抽奖活动可以有效促进团员活跃，带来更多订单</text>
-                <v bindtap="toggleGuidePageShow" class="b9s">查看详情</v>
-            </v>
-            <v class="c8_">
+                <view bindtap="toggleGuidePageShow" class="b9s">查看详情</view>
+            </view>
+            <view class="c8_">
                 <block wx:for="{{stepList}}" wx:key="step">
-                    <v class="d" wx:if="{{index}}"></v>
-                    <v class="cr- {{item.step===activeStep?'lz':''}}">
-                        <v class="ka">{{item.step}}</v>
+                    <view class="d" wx:if="{{index}}"></view>
+                    <view class="cr- {{item.step===activeStep?'lz':''}}">
+                        <view class="ka">{{item.step}}</view>
                         <text>{{item.label}}</text>
-                    </v>
+                    </view>
                 </block>
-            </v>
+            </view>
             <mn expressList="{{expressList}}" id="setPrizeComp" prizeList="{{prizeList}}" wheelStyle="{{wheelStyle}}" wheelStyleList="{{wheelStyleList}}" wx:if="{{activeStep===SET_STEP.step1}}"></mn>
             <mo freeLotteryNumber="{{freeLotteryNumber}}" id="setPrizeNumberComp" orderAddNumber="{{orderAddNumber}}" prizeLimitNumber="{{prizeLimitNumber}}" wx:elif="{{activeStep===SET_STEP.step2}}"></mo>
             <block wx:elif="{{activeStep===SET_STEP.step3}}">
-                <v class="d_u">
-                    <v class="baf">抽奖玩法</v>
-                    <v class="nd">
-                        <v class="item">
+                <view class="d_u">
+                    <view class="baf">抽奖玩法</view>
+                    <view class="nd">
+                        <view class="item">
                             <text>活动皮肤</text>
                             <text>{{WHEEL_STYLE_MAP[wheelStyle].name}}</text>
-                        </v>
-                    </v>
-                </v>
+                        </view>
+                    </view>
+                </view>
                 <mp expressList="{{expressList}}" freeLotteryNumber="{{freeLotteryNumber}}" orderAddNumber="{{orderAddNumber}}" prizeLimitNumber="{{prizeLimitNumber}}" prizeList="{{prizeList}}" titleClass="d_t a9d" wheelStyle="{{wheelStyle}}"></mp>
-                <v class="d_s">请检查设置的内容，确认无误后点击“确认并体验”</v>
+                <view class="d_s">请检查设置的内容，确认无误后点击“确认并体验”</view>
             </block>
             <block wx:if="{{luckyStatus===LUCKY_STATUS.preview}}">
                 <block wx:if="{{lwAmimation}}">
                     <e1 selfMock bind:close="toggleLwAmimation" bind:myPrize="toggleLwPrizeDialog" bind:rollingEnd="rollingEnd" lwStatus="{{lwStatus}}" prizeCount="{{lwPrizelist.length}}" times="{{lwChance}}" wx:if="{{wheelStyle===WHEEL_STYLE.wheel}}">
-                        <v catch:tap="toggleWheelStylePanel" class="d_5 d_6" slot="bottom">选择玩法皮肤</v>
+                        <view catch:tap="toggleWheelStylePanel" class="d_5 d_6" slot="bottom">选择玩法皮肤</view>
                     </e1>
                     <e2 selfMock bind:close="toggleLwAmimation" bind:myPrize="toggleLwPrizeDialog" bind:rollingEnd="rollingEnd" lwPrizelist="{{lwPrizelist}}" lwStatus="{{lwStatus}}" prizeCount="{{lwPrizelist.length}}" times="{{lwChance}}" wx:elif="{{wheelStyle===WHEEL_STYLE.machine}}">
-                        <v catch:tap="toggleWheelStylePanel" class="d_5 d_7" slot="bottom">选择玩法皮肤</v>
+                        <view catch:tap="toggleWheelStylePanel" class="d_5 d_7" slot="bottom">选择玩法皮肤</view>
                     </e2>
                 </block>
                 <block wx:elif="{{lwDialog}}">
@@ -91,34 +91,34 @@
                 </block>
                 <mr bind:close="toggleLwPrizeDialog" expressList="{{expressList}}" prizeList="{{lwPrizelist}}" wx:elif="{{lwPrizeDialog}}"></mr>
             </block>
-            <v class="ha">
-                <v class="d_q">
+            <view class="ha">
+                <view class="d_q">
                     <block wx:if="{{luckyStatus===LUCKY_STATUS.preview}}">
-                        <v bind:tap="goBackStatus" class="btn u6">返回修改</v>
-                        <v bind:tap="goNextStatus" class="btn lm">创建</v>
+                        <view bind:tap="goBackStatus" class="btn u6">返回修改</view>
+                        <view bind:tap="goNextStatus" class="btn lm">创建</view>
                     </block>
                     <block wx:else>
-                        <v bind:tap="goBackStep" class="btn u6" wx:if="{{activeStep!==SET_STEP.step1}}">上一步</v>
-                        <v bind:tap="goNextStep" class="btn lm">{{activeStep===SET_STEP.step3?'确认并体验':'下一步'}}</v>
+                        <view bind:tap="goBackStep" class="btn u6" wx:if="{{activeStep!==SET_STEP.step1}}">上一步</view>
+                        <view bind:tap="goNextStep" class="btn lm">{{activeStep===SET_STEP.step3?'确认并体验':'下一步'}}</view>
                     </block>
-                </v>
+                </view>
                 <t></t>
-            </v>
-        </v>
+            </view>
+        </view>
         <t deltaHeight="162"></t>
     </block>
     <an id="_wxModal"></an>
     <p slow bind:close="toggleWheelStylePanel" show="{{showWheelStylePanel}}" title="选择玩法皮肤">
-        <v class="d_8" slot="body">
-            <v class="br4">
+        <view class="d_8" slot="body">
+            <view class="br4">
                 <mm bind:wheelStyleChange="handleStandardBlur" data-path="wheelStyleTemp" wheelStyle="{{wheelStyleTemp}}" wheelStyleList="{{wheelStyleList}}"></mm>
-                <v class="h9"></v>
-            </v>
-            <v class="rv">
-                <v bind:tap="switchWheelStyle" class="lm">确认</v>
-            </v>
+                <view class="h9"></view>
+            </view>
+            <view class="rv">
+                <view bind:tap="switchWheelStyle" class="lm">确认</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <ca bind:cancel="handleContinue" bind:confirm="aQ" wx:if="{{showCouponControlModal}}"></ca>
 </r>

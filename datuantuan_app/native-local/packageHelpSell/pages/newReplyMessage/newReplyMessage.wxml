@@ -1,29 +1,29 @@
 <r style="display: contents">
     <el usePlace title="新消息"></el>
-    <v class="ezg">
+    <view class="ezg">
         <s bind:loadMore="queryReplyMsg" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" wx:if="{{messageList.length||hasMore}}">
             <e useNew bind:onImpr="handleImpr" data-id="{{item.id}}" wx:for="{{messageList}}" wx:key="index">
-                <v bindtap="handleToDetail" class="message-item" data-content-no="{{item.contentNo}}">
-                    <v class="apx">
+                <view bindtap="handleToDetail" class="message-item" data-content-no="{{item.contentNo}}">
+                    <view class="apx">
                         <j externalClass="h" src="{{item.avatar}}"></j>
-                        <v class="gn">
-                            <v class="j2">{{item.nickName}}</v>
-                            <v class="d1">{{item.pushTime}}</v>
-                        </v>
-                    </v>
-                    <v class="gk">
-                        <v class="cl_">回复我：<text>{{item.message}}</text>
-                        </v>
+                        <view class="gn">
+                            <view class="j2">{{item.nickName}}</view>
+                            <view class="d1">{{item.pushTime}}</view>
+                        </view>
+                    </view>
+                    <view class="gk">
+                        <view class="cl_">回复我：<text>{{item.message}}</text>
+                        </view>
                         <j externalClass="fj">
                             <g class="fj" externalClass="fj" mode="aspectFill" resizeWidth="132" src="{{item.activityPicUrl}}"></g>
                         </j>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </e>
         </s>
         <t></t>
-    </v>
-    <v class="tt" wx:if="{{!messageList.length&&!hasMore}}">
+    </view>
+    <view class="tt" wx:if="{{!messageList.length&&!hasMore}}">
         <bw hintText="当前暂无新消息"></bw>
-    </v>
+    </view>
 </r>

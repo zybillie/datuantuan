@@ -1,23 +1,23 @@
 <import src="../../../../d/i/a.wxml"></import>
 <block wx:if="{{showResource&&(starLeaderActivityInfo.starActivityList.length||rankInfo.title)}}">
-    <v class="hr8" wx:if="{{hsellResourceTabIdList.length}}">
+    <view class="hr8" wx:if="{{hsellResourceTabIdList.length}}">
         <e useNew log="5213804" wx:if="{{hsellResourceTabIdList[0]===1}}">
-            <v bindtap="handleToDetail" class="hse">
+            <view bindtap="handleToDetail" class="hse">
                 <a externalStyle="{{starLeaderActivityInfo.entryIcon.style}}" src="{{starLeaderActivityInfo.entryIcon.img}}" vClass="evb" wx:if="{{starLeaderActivityInfo.entryIcon&&starLeaderActivityInfo.entryIcon.img}}"></a>
-                <v class="hsb hsc" wx:else>今日上新<text wx:if="{{starLeaderActivityInfo.starTotalNewNum}}">{{starLeaderActivityInfo.starTotalNewNum}}</text>
-                    <v class="hsf"></v>
-                </v>
+                <view class="hsb hsc" wx:else>今日上新<text wx:if="{{starLeaderActivityInfo.starTotalNewNum}}">{{starLeaderActivityInfo.starTotalNewNum}}</text>
+                    <view class="hsf"></view>
+                </view>
                 <scroll-view enableFlex scrollX style="height: 148rpx; white-space: nowrap;position: absolute;top: 120rpx;left: 0;">
-                    <v class="e75">
-                        <v class="hr_" wx:for="{{starLeaderActivityInfo.starActivityList}}" wx:key="index">
+                    <view class="e75">
+                        <view class="hr_" wx:for="{{starLeaderActivityInfo.starActivityList}}" wx:key="index">
                             <j externalClass="hr-">
                                 <a resizeWidth="{{148}}" src="{{item.goodsPicUrl||DEFAULT_GOODS_IMG}}" vClass="hr-" webp="{{false}}"></a>
                             </j>
                             <template is="label-base" data="{{label:item.showLabelVo.bottomBannerLabelList[0],__preClass:'__bouns'}}" wx:if="{{item.showLabelVo.bottomBannerLabelList&&item.showLabelVo.bottomBannerLabelList[0]}}"></template>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </scroll-view>
-            </v>
+            </view>
         </e>
-    </v>
+    </view>
 </block>

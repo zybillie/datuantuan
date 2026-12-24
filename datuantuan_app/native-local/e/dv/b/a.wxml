@@ -1,4 +1,4 @@
-<v bind:tap="sd" class="bvz">
+<view bind:tap="sd" class="bvz">
     <g catch:tap="confirm" data-share-id="{{item.id}}" externalClass="bv0" src="{{headerNavigation.getData($isAcgTheme,item)}}" wx:for="{{copyLinkItems}}"></g>
-    <v class="dl">链接有效期30天</v>
-</v>
+    <view class="dl">链接有效期30天</view>
+</view>

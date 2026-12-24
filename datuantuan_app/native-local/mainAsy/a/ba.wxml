@@ -1,7 +1,7 @@
 <i highlightBtn overDialog showClose wxModal bind:close="close" id="recoHelpSellDialog">
-    <v>
-        <v class="a6b">设置可以带来更多帮卖团长哦</v>
+    <view>
+        <view class="a6b">设置可以带来更多帮卖团长哦</view>
         <a src="wx/c4b0" vClass="a6c"></a>
-        <v class="a6d">以2%的推荐佣金为例，帮卖团长A推荐团长B成为你的帮卖团长，B通过后每帮卖100元你将给A团长2元推荐佣金作为回报</v>
-    </v>
+        <view class="a6d">以2%的推荐佣金为例，帮卖团长A推荐团长B成为你的帮卖团长，B通过后每帮卖100元你将给A团长2元推荐佣金作为回报</view>
+    </view>
 </i>

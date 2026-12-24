@@ -1,9 +1,9 @@
 <c show bind:close="close" closeType="inner">
-    <v class="bv1">
-        <v class="t">
-            <v class="gp"></v>口令复制成功 </v>
-        <v class="dd"> 粘贴至外部渠道后，<text class="yw">需引导用户</text>在快团团小程序<text class="yw">首页搜索框粘贴口令</text>，粘贴后才能跳转至对应页面 </v>
-        <v class="ba8"></v>
-        <v bind:tap="close" class="lm"> 知道了 </v>
-    </v>
+    <view class="bv1">
+        <view class="t">
+            <view class="gp"></view>口令复制成功 </view>
+        <view class="dd"> 粘贴至外部渠道后，<text class="yw">需引导用户</text>在快团团小程序<text class="yw">首页搜索框粘贴口令</text>，粘贴后才能跳转至对应页面 </view>
+        <view class="ba8"></view>
+        <view bind:tap="close" class="lm"> 知道了 </view>
+    </view>
 </c>

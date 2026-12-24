@@ -1,2 +1,2 @@
-<v style="height: {{deltaHeight}}rpx; background-color: {{bgColor}}" wx:if="{{deltaHeight>0}}"></v>
-<v style="height: 0; height: calc({{-cutHeight}}rpx + constant(safe-area-inset-bottom)); height: calc({{-cutHeight}}rpx + env(safe-area-inset-bottom)); background-color: {{bgColor}}"></v>
+<view style="height: {{deltaHeight}}rpx; background-color: {{bgColor}}" wx:if="{{deltaHeight>0}}"></view>
+<view style="height: 0; height: calc({{-cutHeight}}rpx + constant(safe-area-inset-bottom)); height: calc({{-cutHeight}}rpx + env(safe-area-inset-bottom)); background-color: {{bgColor}}"></view>

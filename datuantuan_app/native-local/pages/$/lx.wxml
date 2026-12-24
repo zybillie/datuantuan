@@ -1,58 +1,58 @@
 <template name="small-address-info">
-    <v class="bml">
-        <v class="bmn">
-            <v class="bmo">{{addressInfo.name}}</v>，<v class="bmp">{{addressInfo.mobile}}，{{addressInfo.address}}</v>
-        </v>
+    <view class="bml">
+        <view class="bmn">
+            <view class="bmo">{{addressInfo.name}}</view>，<view class="bmp">{{addressInfo.mobile}}，{{addressInfo.address}}</view>
+        </view>
         <block wx:if="{{!isCustomAddress}}">
-            <v class="bms" wx:if="{{addressInfo.invalidType===ADDRESS_INVALID_TYPE.NO_SHIPPING}}"> {{addressInfo.invalidTip||'超出配送范围'}} </v>
-            <v class="bmt" wx:elif="{{addressInfo.invalidType===ADDRESS_INVALID_TYPE.INVALID_VAL}}"> {{addressInfo.invalidTip||'行政区划有变动，需更新地址信息'}} </v>
+            <view class="bms" wx:if="{{addressInfo.invalidType===ADDRESS_INVALID_TYPE.NO_SHIPPING}}"> {{addressInfo.invalidTip||'超出配送范围'}} </view>
+            <view class="bmt" wx:elif="{{addressInfo.invalidType===ADDRESS_INVALID_TYPE.INVALID_VAL}}"> {{addressInfo.invalidTip||'行政区划有变动，需更新地址信息'}} </view>
         </block>
-    </v>
+    </view>
 </template>
 <template name="address-info">
-    <v class="bml">
-        <v class="bmm"> {{addressInfo.province}} {{addressInfo.city}} {{addressInfo.district}} </v>
-        <v class="bmq">{{addressInfo.address}}</v>
-        <v class="bmr">{{addressInfo.name}} {{addressInfo.mobile}}</v>
+    <view class="bml">
+        <view class="bmm"> {{addressInfo.province}} {{addressInfo.city}} {{addressInfo.district}} </view>
+        <view class="bmq">{{addressInfo.address}}</view>
+        <view class="bmr">{{addressInfo.name}} {{addressInfo.mobile}}</view>
         <block wx:if="{{!isCustomAddress}}">
-            <v class="bms" wx:if="{{addressInfo.invalidType===ADDRESS_INVALID_TYPE.NO_SHIPPING}}"> {{addressInfo.invalidTip||'超出配送范围'}} </v>
-            <v class="bmt" wx:elif="{{addressInfo.invalidType===ADDRESS_INVALID_TYPE.INVALID_VAL}}"> {{addressInfo.invalidTip||'行政区划有变动，需更新地址信息'}} </v>
+            <view class="bms" wx:if="{{addressInfo.invalidType===ADDRESS_INVALID_TYPE.NO_SHIPPING}}"> {{addressInfo.invalidTip||'超出配送范围'}} </view>
+            <view class="bmt" wx:elif="{{addressInfo.invalidType===ADDRESS_INVALID_TYPE.INVALID_VAL}}"> {{addressInfo.invalidTip||'行政区划有变动，需更新地址信息'}} </view>
         </block>
-    </v>
+    </view>
 </template>
 <block wx:if="{{isRelativesAddr}}">
-    <v class="bmx external-class" wx:if="{{addressInfo.addressId}}">
-        <v class="bmy {{smallSize?'bmz':''}}"></v>
-        <v class="bm0">
+    <view class="bmx external-class" wx:if="{{addressInfo.addressId}}">
+        <view class="bmy {{smallSize?'bmz':''}}"></view>
+        <view class="bm0">
             <template is="small-address-info" data="{{addressInfo:addressInfo,ADDRESS_INVALID_TYPE:ADDRESS_INVALID_TYPE}}" wx:if="{{smallSize}}"></template>
             <template is="address-info" data="{{addressInfo:addressInfo,ADDRESS_INVALID_TYPE:ADDRESS_INVALID_TYPE}}" wx:else></template>
-        </v>
-        <v class="z">
-            <v bindtap="chooseAddress" class="bm1">修改</v>
-            <v bindtap="removeAddress" class="bm1">移除</v>
-        </v>
-    </v>
-    <v bindtap="chooseAddress" class="bmx external-class" wx:else>
-        <v class="bmy {{smallSize?'bmz':''}}"></v>
-        <v class="bm2">多买一份送给你爱的人</v>
-        <v class="bm3">选择地址</v>
-        <v class="ev"></v>
-    </v>
+        </view>
+        <view class="z">
+            <view bindtap="chooseAddress" class="bm1">修改</view>
+            <view bindtap="removeAddress" class="bm1">移除</view>
+        </view>
+    </view>
+    <view bindtap="chooseAddress" class="bmx external-class" wx:else>
+        <view class="bmy {{smallSize?'bmz':''}}"></view>
+        <view class="bm2">多买一份送给你爱的人</view>
+        <view class="bm3">选择地址</view>
+        <view class="ev"></view>
+    </view>
 </block>
-<v bindtap="chooseAddress" class="bm4 external-class" wx:elif="{{isCustomAddress}}">
-    <v class="ah-" wx:if="{{addressInfo.addressId}}">
+<view bindtap="chooseAddress" class="bm4 external-class" wx:elif="{{isCustomAddress}}">
+    <view class="ah-" wx:if="{{addressInfo.addressId}}">
         <template is="small-address-info" data="{{addressInfo:addressInfo,isCustomAddress:isCustomAddress,ADDRESS_INVALID_TYPE:ADDRESS_INVALID_TYPE}}" wx:if="{{smallSize}}"></template>
         <template is="address-info" data="{{addressInfo:addressInfo,isCustomAddress:isCustomAddress,ADDRESS_INVALID_TYPE:ADDRESS_INVALID_TYPE}}" wx:else></template>
-    </v>
-    <v class="a9p" wx:else>请填写收货地址</v>
-    <v class="ev"></v>
-</v>
-<v bindtap="chooseAddress" class="bmu external-class {{$isAcgTheme?'gc':''}}" wx:else>
-    <v class="bmv {{smallSize?'bmw':''}}"></v>
-    <v class="ah-" wx:if="{{addressInfo.addressId}}">
+    </view>
+    <view class="a9p" wx:else>请填写收货地址</view>
+    <view class="ev"></view>
+</view>
+<view bindtap="chooseAddress" class="bmu external-class {{$isAcgTheme?'gc':''}}" wx:else>
+    <view class="bmv {{smallSize?'bmw':''}}"></view>
+    <view class="ah-" wx:if="{{addressInfo.addressId}}">
         <template is="small-address-info" data="{{addressInfo:addressInfo,ADDRESS_INVALID_TYPE:ADDRESS_INVALID_TYPE}}" wx:if="{{smallSize}}"></template>
         <template is="address-info" data="{{addressInfo:addressInfo,ADDRESS_INVALID_TYPE:ADDRESS_INVALID_TYPE}}" wx:else></template>
-    </v>
-    <v class="a9p" wx:else>请填写收货地址</v>
-    <v class="ev"></v>
-</v>
+    </view>
+    <view class="a9p" wx:else>请填写收货地址</view>
+    <view class="ev"></view>
+</view>

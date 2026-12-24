@@ -1,18 +1,18 @@
 <r style="display: contents">
     <el usePlace title="凭证对账"></el>
-    <v class="a93" style="top: {{kttHeader.navBarHeight}}px">
-        <v class="fk4">
-            <v bindtap="handleChangeTab" class="tab-item {{currentTab===item.type?'lz':''}}" data-tab="{{item.type}}" wx:for="{{orderTabList}}" wx:key="type">
-                <v class="a97"> {{item.title}}{{item.count!==''?'('+item.count+')':''}} </v>
-            </v>
-        </v>
+    <view class="a93" style="top: {{kttHeader.navBarHeight}}px">
+        <view class="fk4">
+            <view bindtap="handleChangeTab" class="tab-item {{currentTab===item.type?'lz':''}}" data-tab="{{item.type}}" wx:for="{{orderTabList}}" wx:key="type">
+                <view class="a97"> {{item.title}}{{item.count!==''?'('+item.count+')':''}} </view>
+            </view>
+        </view>
         <b1 bind:showActivityPanel="showActivityPanel" bind:showTimePanel="showTimePanel" changeTimePanelVisible="{{changeTimePanelVisible}}" endDateStr="{{endDateStr}}" filterList="{{['ACTIVITY','TIME']}}" selectActivity="{{selectActivity}}" startDateStr="{{startDateStr}}" tabItemClass="giy" tabsClass="gs-" timeLabel="{{timeLabel}}"></b1>
-        <v class="lq" wx:if="{{currentTab===CheckType.error}}"> 对账异常的原因有哪些？ <v bindtap="setDataBooleanChange" class="giz" data-path="showReasonDialog">查看说明</v>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{!isFetching&&!hasMore&&!orderList.length}}">
+        <view class="lq" wx:if="{{currentTab===CheckType.error}}"> 对账异常的原因有哪些？ <view bindtap="setDataBooleanChange" class="giz" data-path="showReasonDialog">查看说明</view>
+        </view>
+    </view>
+    <view class="tt" wx:if="{{!isFetching&&!hasMore&&!orderList.length}}">
         <bw hintText="暂无相关订单~" type="order"></bw>
-    </v>
+    </view>
     <s bind:loadMore="loadMoreFunc" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isFetching}}" noMoreText="" rootMargin="{{1000}}" wx:else>
         <b2 bind:updateListItem="updateListItem" bind:updateListItemWithData="updateListItemWithData" index="{{index}}" item="{{item}}" itemWrapClass="item-wrap" wx:for="{{orderList}}" wx:key="*this"></b2>
     </s>
@@ -21,15 +21,15 @@
     <b3 bind:changeTime="onTimeChange" bind:close="e8" id="change-time-panel" show="{{changeTimePanelVisible}}"></b3>
     <an id="_wxModal"></an>
     <c bind:close="setDataBooleanChange" closeType="inner" data-path="showReasonDialog" wx:if="{{showReasonDialog}}">
-        <v class="blw">
-            <v class="t">对账异常的几种状态</v>
-            <v class="h9">
-                <text class="ll">金额不一致：</text>账单流水金额、凭证总金额与订单总金额只有全部一致才会对账成功。</v>
-            <v class="h9">
-                <text class="ll">流水不在账单中：</text>比如上传了一个月范围内的账单，其中一个付款凭证的流水也在这个时间范围内，但没在账单中，说明流水号有误。</v>
-            <v class="h9">
-                <text class="ll">注意：</text>目前微信智能识别仅支持二维码扫码转账流水号，其他类型如红包，经营码等暂未支持，将会后续加入；</v>
-            <v class="h9">团长可手动再确认一下识别的流水号是否正确，防止因为识别误差导致的流水号判断错误（比如因为不同手机字体原因，7识别成了1之类的误差）。</v>
-        </v>
+        <view class="blw">
+            <view class="t">对账异常的几种状态</view>
+            <view class="h9">
+                <text class="ll">金额不一致：</text>账单流水金额、凭证总金额与订单总金额只有全部一致才会对账成功。</view>
+            <view class="h9">
+                <text class="ll">流水不在账单中：</text>比如上传了一个月范围内的账单，其中一个付款凭证的流水也在这个时间范围内，但没在账单中，说明流水号有误。</view>
+            <view class="h9">
+                <text class="ll">注意：</text>目前微信智能识别仅支持二维码扫码转账流水号，其他类型如红包，经营码等暂未支持，将会后续加入；</view>
+            <view class="h9">团长可手动再确认一下识别的流水号是否正确，防止因为识别误差导致的流水号判断错误（比如因为不同手机字体原因，7识别成了1之类的误差）。</view>
+        </view>
     </c>
 </r>

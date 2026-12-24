@@ -1,44 +1,44 @@
 <r style="display: contents">
     <el usePlace title=""></el>
-    <v class="agg-container">
-        <v class="fo">
-            <v class="czs">
+    <view class="agg-container">
+        <view class="fo">
+            <view class="czs">
                 <a bind:tap="handle2Captain" src="{{captainData.avatar}}" vClass="h"></a>
-                <v class="all">
-                    <v class="gz8">
-                        <v class="amt">{{captainData.nickName}}</v>
-                        <v class="gz9">
-                            <v class="er">成员{{captainData.followerCount}}</v>
-                            <v class="_w"></v>
-                            <v class="part-num">跟团人次{{captainData.orderCount}}</v>
-                        </v>
-                    </v>
-                    <v class="gz_"> 我发布了<text class="hh">{{totalNum>=20?'20+':totalNum}}</text>个新的{{isHelpSellAggrMsg?'帮卖':''}}团购 <v class="gz-"></v>
-                        <v class="g0a"></v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="b6j" wx:if="{{listData.length}}">
+                <view class="all">
+                    <view class="gz8">
+                        <view class="amt">{{captainData.nickName}}</view>
+                        <view class="gz9">
+                            <view class="er">成员{{captainData.followerCount}}</view>
+                            <view class="_w"></view>
+                            <view class="part-num">跟团人次{{captainData.orderCount}}</view>
+                        </view>
+                    </view>
+                    <view class="gz_"> 我发布了<text class="hh">{{totalNum>=20?'20+':totalNum}}</text>个新的{{isHelpSellAggrMsg?'帮卖':''}}团购 <view class="gz-"></view>
+                        <view class="g0a"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="b6j" wx:if="{{listData.length}}">
             <s bind:loadMore="loadMoreListData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="">
                 <block wx:for="{{listData}}" wx:for-index="pageIndex" wx:for-item="pageList">
                     <h0 showSubscribe showVipTag bind:onClick="handleItemClick" bind:onShare="handleShare" canCreateModifyGroup="{{canCreateModifyGroup}}" data-index="{{index}}" data-key="listData" data-page-index="{{pageIndex}}" externalClass="g0b" goodsBottomBarClass="g0c" item="{{item}}" showAuthor="{{false}}" trackingInfo="{{trackingInfo}}" wx:for="{{pageList}}" wx:key="index"></h0>
                 </block>
             </s>
-        </v>
-        <v class="rec-feeds" wx:if="{{recList.length}}">
-            <v class="g0d">
-                <v class="me"></v>
-                <v class="alw">“<text class="b__">{{captainData.nickName}}</text>”的更多好团</v>
-                <v class="a8u"></v>
-            </v>
+        </view>
+        <view class="rec-feeds" wx:if="{{recList.length}}">
+            <view class="g0d">
+                <view class="me"></view>
+                <view class="alw">“<text class="b__">{{captainData.nickName}}</text>”的更多好团</view>
+                <view class="a8u"></view>
+            </view>
             <s bind:loadMore="loadMoreRecFeeds" hasMore="{{hasMoreRec}}" loading="{{isLoadingRec}}" noMoreText="没有更多了">
                 <block wx:for="{{recList}}" wx:for-index="pageIndex" wx:for-item="pageList">
                     <h0 bind:onClick="handleItemClick" bind:onShare="handleShare" canCreateModifyGroup="{{canCreateModifyGroup}}" data-index="{{index}}" data-key="recList" data-page-index="{{pageIndex}}" externalClass="g0b" goodsBottomBarClass="g0c" item="{{item}}" showAuthor="{{false}}" trackingInfo="{{trackingInfo}}" wx:for="{{pageList}}" wx:key="index"></h0>
                 </block>
             </s>
-        </v>
+        </view>
         <t deltaHeight="{{24}}"></t>
-    </v>
+    </view>
     <eu bind:close="hideShare" shareInfo="{{shareInfo}}" show="{{showShare}}"></eu>
 </r>

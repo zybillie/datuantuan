@@ -1,69 +1,69 @@
 <r style="display: contents">
-    <v class="set-water-mark-container">
+    <view class="set-water-mark-container">
         <el customBackHandle usePlace bindback="back" title="批量水印设置"></el>
-        <v class="de0 {{waterMarkEnable?'de1':'de2'}}">
-            <v class="title-label"> 为所有团图片添加水印 <v class="abi" wx:if="{{!waterMarkEnable}}">一键设置专属水印，保护您的图片版权</v>
-            </v>
-            <v class="de3">
+        <view class="de0 {{waterMarkEnable?'de1':'de2'}}">
+            <view class="title-label"> 为所有团图片添加水印 <view class="abi" wx:if="{{!waterMarkEnable}}">一键设置专属水印，保护您的图片版权</view>
+            </view>
+            <view class="de3">
                 <switch bind:change="onActiveChange" checked="{{waterMarkEnable}}" class="dzj" color="#07C160"></switch>
-            </v>
-        </v>
-        <view hidden="{{!waterMarkEnable}}">
-            <v class="de4">
-                <v class="ah4">
-                    <v class="de5">
-                        <v class="blb">水印内容</v>
-                        <input bindblur="handleBlur" bindfocus="handleFocus" bindinput="handleInput" focus="{{focus}}" maxlength="12" placeholder="请输入你想设置的水印内容" placeholderStyle="color: #9c9c9c" value="{{waterMarkText}}"></input>
-                    </v>
-                    <v class="dfe">
-                        <v bindtap="handleDelete" class="bq" wx:if="{{waterMarkText}}"></v>
-                    </v>
-                </v>
-                <v class="de6">
-                    <v class="lj">水印样式</v>
-                    <v class="de7">
-                        <v bind:tap="handleSelect" class="de8" data-value="{{WATER_MARK_TYPE_MAP.CENTER}}">
-                            <image class="de9" src="{{centerWaterMark}}"></image>
-                            <v class="de_">
-                                <v class="de- {{waterMarkType===WATER_MARK_TYPE_MAP.CENTER?'lz':''}}"></v>
-                            </v>
-                        </v>
-                        <v bind:tap="handleSelect" class="de8" data-value="{{WATER_MARK_TYPE_MAP.BATCH_RATATE}}">
-                            <image class="de9" src="{{batchWaterMark}}"></image>
-                            <v class="de_">
-                                <v class="de- {{waterMarkType===WATER_MARK_TYPE_MAP.BATCH_RATATE?'lz':''}}"></v>
-                            </v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="dfa">
-                <v class="dfb">注意事项</v>
-                <v class="dfc">
-                    <v class="c33">
-                        <v class="lj">1.</v>
-                        <v class="dd">您设置水印后，团内所有图片均带有您的专属水印；</v>
-                    </v>
-                    <v class="c33">
-                        <v class="lj">2.</v>
-                        <v class="dd">其中复制帮卖团不会带有水印，分享帮卖团会带有供货团长水印；</v>
-                    </v>
-                    <v class="c33">
-                        <v class="lj">3.</v>
-                        <v class="dd"> 若您设置了「允许用户复制团购」，其他用户复制该团购时，也不会带有您的专属水印。 </v>
-                    </v>
-                </v>
-            </v>
-            <v class="dfd"></v>
-            <t></t>
-            <v bind:tap="submitWaterMarkConfig" class="lf">
-                <v class="btn">确定</v>
-                <t></t>
-            </v>
+            </view>
         </view>
-        <v class="dff">
+        <view hidden="{{!waterMarkEnable}}">
+            <view class="de4">
+                <view class="ah4">
+                    <view class="de5">
+                        <view class="blb">水印内容</view>
+                        <input bindblur="handleBlur" bindfocus="handleFocus" bindinput="handleInput" focus="{{focus}}" maxlength="12" placeholder="请输入你想设置的水印内容" placeholderStyle="color: #9c9c9c" value="{{waterMarkText}}"></input>
+                    </view>
+                    <view class="dfe">
+                        <view bindtap="handleDelete" class="bq" wx:if="{{waterMarkText}}"></view>
+                    </view>
+                </view>
+                <view class="de6">
+                    <view class="lj">水印样式</view>
+                    <view class="de7">
+                        <view bind:tap="handleSelect" class="de8" data-value="{{WATER_MARK_TYPE_MAP.CENTER}}">
+                            <image class="de9" src="{{centerWaterMark}}"></image>
+                            <view class="de_">
+                                <view class="de- {{waterMarkType===WATER_MARK_TYPE_MAP.CENTER?'lz':''}}"></view>
+                            </view>
+                        </view>
+                        <view bind:tap="handleSelect" class="de8" data-value="{{WATER_MARK_TYPE_MAP.BATCH_RATATE}}">
+                            <image class="de9" src="{{batchWaterMark}}"></image>
+                            <view class="de_">
+                                <view class="de- {{waterMarkType===WATER_MARK_TYPE_MAP.BATCH_RATATE?'lz':''}}"></view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="dfa">
+                <view class="dfb">注意事项</view>
+                <view class="dfc">
+                    <view class="c33">
+                        <view class="lj">1.</view>
+                        <view class="dd">您设置水印后，团内所有图片均带有您的专属水印；</view>
+                    </view>
+                    <view class="c33">
+                        <view class="lj">2.</view>
+                        <view class="dd">其中复制帮卖团不会带有水印，分享帮卖团会带有供货团长水印；</view>
+                    </view>
+                    <view class="c33">
+                        <view class="lj">3.</view>
+                        <view class="dd"> 若您设置了「允许用户复制团购」，其他用户复制该团购时，也不会带有您的专属水印。 </view>
+                    </view>
+                </view>
+            </view>
+            <view class="dfd"></view>
+            <t></t>
+            <view bind:tap="submitWaterMarkConfig" class="lf">
+                <view class="btn">确定</view>
+                <t></t>
+            </view>
+        </view>
+        <view class="dff">
             <image binderror="loadWaterMarkFromCache" bindload="loadWaterMarkFromCache" class="de9" data-src="{{preloadCenterMarkImg}}" data-type="center" src="{{preloadCenterMarkImg}}"></image>
             <image binderror="loadWaterMarkFromCache" bindload="loadWaterMarkFromCache" class="de9" data-src="{{preloadBatchWaterMarkImg}}" data-type="batch" src="{{preloadBatchWaterMarkImg}}"></image>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

@@ -1,53 +1,53 @@
-<v class="evx" wx:if="{{lhbAvatarList.length>1&&hotSuggestGuideEntry}}">
-    <v bindtap="Ik" class="a30 hrw">
-        <v class="bkj">
+<view class="evx" wx:if="{{lhbAvatarList.length>1&&hotSuggestGuideEntry}}">
+    <view bindtap="Ik" class="a30 hrw">
+        <view class="bkj">
             <block wx:if="{{waitingRewardCount}}">{{waitingRewardCount}}个龙虎榜将开奖</block>
             <block wx:elif="{{newAddAwardCnt}}">今日新增{{newAddAwardCnt}}个龙虎榜</block>
             <block wx:elif="{{pkAwardCnt}}">{{pkAwardCnt}}个龙虎榜正在PK</block>
             <block wx:else>去冲榜拿大奖</block>
-        </v>
-        <v class="e9">
-            <v class="uz" wx:if="{{index<3}}" wx:for="{{lhbAvatarList}}" wx:key="index">
+        </view>
+        <view class="e9">
+            <view class="uz" wx:if="{{index<3}}" wx:for="{{lhbAvatarList}}" wx:key="index">
                 <j externalClass="h" src="{{item}}"></j>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
     <e useNew bindtap="m2" log="8705596" observerClass="a30 hrx">
-        <v class="bkj">年货专区新上线</v>
-        <v class="e9">
-            <v class="uz" wx:if="{{index<3}}" wx:for="{{hotImgList}}" wx:key="index">
+        <view class="bkj">年货专区新上线</view>
+        <view class="e9">
+            <view class="uz" wx:if="{{index<3}}" wx:for="{{hotImgList}}" wx:key="index">
                 <j externalClass="h" mode="aspectFill" src="{{item}}"></j>
-            </v>
-        </v>
+            </view>
+        </view>
     </e>
-</v>
-<v class="evx" wx:elif="{{lhbAvatarList.length&&hotSuggestGuideEntry}}">
-    <v bindtap="Ik" class="dq2 hry">
+</view>
+<view class="evx" wx:elif="{{lhbAvatarList.length&&hotSuggestGuideEntry}}">
+    <view bindtap="Ik" class="dq2 hry">
         <j externalClass="hr0" src="{{item}}" wx:if="{{index===0}}" wx:for="{{lhbAvatarList}}" wx:key="index"></j>
-    </v>
+    </view>
     <e useNew bindtap="m2" log="8705596" observerClass="dq2 hrz">
         <j externalClass="hr0" src="{{item}}" wx:if="{{index===0}}" wx:for="{{hotImgList}}" wx:key="index"></j>
     </e>
-</v>
+</view>
 <e useNew log="8705596" wx:elif="{{hotSuggestGuideEntry}}">
-    <v bindtap="m2" class="hr1 hr2">
-        <v class="hr4">年货专区新上线</v>
-        <v class="hr5">
-            <v class="hr6" wx:if="{{index<3}}" wx:for="{{hotImgList}}" wx:key="index">
+    <view bindtap="m2" class="hr1 hr2">
+        <view class="hr4">年货专区新上线</view>
+        <view class="hr5">
+            <view class="hr6" wx:if="{{index<3}}" wx:for="{{hotImgList}}" wx:key="index">
                 <j externalClass="hr7" mode="aspectFill" src="{{item}}"></j>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </e>
-<v bindtap="Ik" class="hr1 hr3" wx:elif="{{lhbAvatarList.length}}">
-    <v class="hr4">
+<view bindtap="Ik" class="hr1 hr3" wx:elif="{{lhbAvatarList.length}}">
+    <view class="hr4">
         <block wx:if="{{waitingRewardCount}}">{{waitingRewardCount}}个龙虎榜将开奖</block>
         <block wx:elif="{{newAddAwardCnt}}">今日新增{{newAddAwardCnt}}个龙虎榜</block>
         <block wx:elif="{{pkAwardCnt}}">{{pkAwardCnt}}个龙虎榜正在PK</block>
-    </v>
-    <v class="hr5">
-        <v class="hr6" wx:if="{{index<3}}" wx:for="{{lhbAvatarList}}" wx:key="index">
+    </view>
+    <view class="hr5">
+        <view class="hr6" wx:if="{{index<3}}" wx:for="{{lhbAvatarList}}" wx:key="index">
             <j externalClass="hr7" src="{{item}}"></j>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

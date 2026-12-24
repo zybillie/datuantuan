@@ -1,10 +1,10 @@
-<v catchtouchmove="move" class="h3g">
-    <v class="h3i" style="margin-top: {{marginTop}}px;">
+<view catchtouchmove="move" class="h3g">
+    <view class="h3i" style="margin-top: {{marginTop}}px;">
         <mt contentClass="h3h" curUserNo="{{curUserNo}}" item="{{item}}"></mt>
-    </v>
-    <v class="h3j">
+    </view>
+    <view class="h3j">
         <a src="{{imgUtil.getCDNImgURL('wx/87f6')}}" vClass="h3k"></a>
         <text>点击可设置帮卖团团长</text>
-    </v>
-    <v bindtap="close" class="h3l">我知道了</v>
-</v>
+    </view>
+    <view bindtap="close" class="h3l">我知道了</view>
+</view>

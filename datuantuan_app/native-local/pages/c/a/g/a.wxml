@@ -1,33 +1,33 @@
-<v class="h93 external-class">
+<view class="h93 external-class">
     <block wx:if="{{redPacketInfo}}">
-        <v bind:tap="showSuperiseReceiveRecord" class="gz" wx:if="{{isB&&redPacketInfo.totalNum}}">
+        <view bind:tap="showSuperiseReceiveRecord" class="gz" wx:if="{{isB&&redPacketInfo.totalNum}}">
             <g externalClass="h94" src="https://promotion.pddpic.com/promo/ktt/wx/ded8.png.slim.png"></g>
-            <v class="h95">
-                <v class="h96">惊喜红包领取进度{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}}</v>
-                <v class="ev"></v>
-            </v>
-        </v>
-        <v bind:tap="openSuperiseRedpacket" class="de {{redPacketInfo.hasValidCoupon?'awy':''}}" wx:elif="{{redPacketInfo.totalNum}}">
+            <view class="h95">
+                <view class="h96">惊喜红包领取进度{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}}</view>
+                <view class="ev"></view>
+            </view>
+        </view>
+        <view bind:tap="openSuperiseRedpacket" class="de {{redPacketInfo.hasValidCoupon?'awy':''}}" wx:elif="{{redPacketInfo.totalNum}}">
             <block wx:if="{{redPacketInfo.hasValidCoupon||redPacketInfo.canReceiveCoupon}}">
-                <v class="d_g {{hasDoubleElevenActivity?'aww':''}}">
-                    <g externalClass="h97" src="{{redPacketInfo.canReceiveCoupon?'https://promotion.pddpic.com/promo/ktt/wx/a0aa.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/a34a.png.slim.png'}}" wx:if="{{hasDoubleElevenActivity}}"></g>惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}} </v>
-                <v class="eiy {{hasDoubleElevenActivity?'awx':''}}">
+                <view class="d_g {{hasDoubleElevenActivity?'aww':''}}">
+                    <g externalClass="h97" src="{{redPacketInfo.canReceiveCoupon?'https://promotion.pddpic.com/promo/ktt/wx/a0aa.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/a34a.png.slim.png'}}" wx:if="{{hasDoubleElevenActivity}}"></g>惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}} </view>
+                <view class="eiy {{hasDoubleElevenActivity?'awx':''}}">
                     <e useNew bind:onImpr="ad6"> {{redPacketInfo.canReceiveCoupon?'领取':'已领'}} </e>
-                </v>
+                </view>
             </block>
             <block wx:else>
-                <v class="d_g ctp" wx:if="{{redPacketInfo.totalNum}}">惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}}</v>
+                <view class="d_g ctp" wx:if="{{redPacketInfo.totalNum}}">惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}}</view>
             </block>
-        </v>
+        </view>
     </block>
-    <v bind:tap="showReceiveRecord" class="h98" wx:if="{{isB&&mallCouponEventInfo&&mallCouponEventInfo.couponAmountDesc}}">
-        <v class="first-coupon-progress">新人立减{{mallCouponEventInfo.couponAmountDesc}}元</v>
-        <v class="ev"></v>
-    </v>
-    <v bind:tap="openFirstRedpacket" class="de {{validFirstCoupon?'awy':''}}" wx:elif="{{validFirstCoupon||mallCouponVO&&mallCouponVO.duration}}">
-        <v class="d_g hd7">新人立减{{mallCouponVO.couponAmountDesc||0}}元</v>
-        <v class="eiy">
+    <view bind:tap="showReceiveRecord" class="h98" wx:if="{{isB&&mallCouponEventInfo&&mallCouponEventInfo.couponAmountDesc}}">
+        <view class="first-coupon-progress">新人立减{{mallCouponEventInfo.couponAmountDesc}}元</view>
+        <view class="ev"></view>
+    </view>
+    <view bind:tap="openFirstRedpacket" class="de {{validFirstCoupon?'awy':''}}" wx:elif="{{validFirstCoupon||mallCouponVO&&mallCouponVO.duration}}">
+        <view class="d_g hd7">新人立减{{mallCouponVO.couponAmountDesc||0}}元</view>
+        <view class="eiy">
             <e useNew bind:onImpr="ad7"> {{validFirstCoupon?'已领':'领取'}} </e>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

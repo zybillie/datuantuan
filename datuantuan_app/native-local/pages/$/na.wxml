@@ -1,17 +1,17 @@
-<v class="hcw">
-    <v class="t">支付成功!</v>
-    <v class="hcx">
-        <v class="d5p">
+<view class="hcw">
+    <view class="t">支付成功!</view>
+    <view class="hcx">
+        <view class="d5p">
             <j externalClass="aco" src="{{goodsInfo.thumbnailUrl}}"></j>
-        </v>
-        <v class="cml">
-            <v class="a8x">
-                <v class="bnl"></v>
-                <v class="_a">{{goodsInfo.goodsName}}</v>
-            </v>
-            <v class="hcy">
-                <text class="acl">¥</text>{{goodsInfo.fmtSkuPrice||0}}</v>
-        </v>
-    </v>
+        </view>
+        <view class="cml">
+            <view class="a8x">
+                <view class="bnl"></view>
+                <view class="_a">{{goodsInfo.goodsName}}</view>
+            </view>
+            <view class="hcy">
+                <text class="acl">¥</text>{{goodsInfo.fmtSkuPrice||0}}</view>
+        </view>
+    </view>
     <button class="b-" openType="share">立即分享</button>
-</v>
+</view>

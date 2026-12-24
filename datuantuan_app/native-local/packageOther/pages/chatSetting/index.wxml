@@ -1,76 +1,76 @@
 <r style="display: contents">
     <el usePlace title="客服管理"></el>
-    <v class="fku" wx:if="{{isB&&fromBannerSetting}}">
-        <v bindtap="gotoChatSystemGuide" class="fkv"> 了解客服聊天系统使用方法，及时处理售后信息 <text>立即查看</text>
-        </v>
-        <v bind:tap="nvToEditGroup" class="des" style="border: none">
+    <view class="fku" wx:if="{{isB&&fromBannerSetting}}">
+        <view bindtap="gotoChatSystemGuide" class="fkv"> 了解客服聊天系统使用方法，及时处理售后信息 <text>立即查看</text>
+        </view>
+        <view bind:tap="nvToEditGroup" class="des" style="border: none">
             <text class="t">快捷回复设置</text>
-            <v class="right">
-                <v class="d"></v>
-            </v>
-        </v>
-        <v bind:tap="forwardAutoReplySetting" class="des">
+            <view class="right">
+                <view class="d"></view>
+            </view>
+        </view>
+        <view bind:tap="forwardAutoReplySetting" class="des">
             <text class="t">自动回复设置</text>
-            <v class="right">
+            <view class="right">
                 <b4 dot pureText externalClass="nl" wx:if="{{!showChatAutoReplyTips}}"></b4>
-                <v class="d"></v>
-            </v>
-        </v>
-        <v bind:tap="forwardChatSetting" class="des">
+                <view class="d"></view>
+            </view>
+        </view>
+        <view bind:tap="forwardChatSetting" class="des">
             <text class="t">消息接收人设置<text class="abm">推荐</text>
             </text>
-            <v class="right">
+            <view class="right">
                 <b4 dot pureText externalClass="nl" wx:if="{{!showChatManagerTips}}"></b4>
-                <v class="d"></v>
-            </v>
-        </v>
-        <v bind:tap="forwardChatTransfer" class="des">
+                <view class="d"></view>
+            </view>
+        </view>
+        <view bind:tap="forwardChatTransfer" class="des">
             <text class="t">会话转移设置<text class="abm">推荐</text>
             </text>
-            <v class="right">
+            <view class="right">
                 <b4 dot pureText externalClass="nl" wx:if="{{!showChatTransferTips}}"></b4>
-                <v class="d"></v>
-            </v>
-        </v>
-        <v bind:tap="forwardCustomerServiceStatistics" class="des">
+                <view class="d"></view>
+            </view>
+        </view>
+        <view bind:tap="forwardCustomerServiceStatistics" class="des">
             <text class="t">客服数据统计</text>
-            <v class="right">
+            <view class="right">
                 <b4 dot pureText externalClass="nl" wx:if="{{!showCustomerServiceStatistics}}"></b4>
-                <v class="d"></v>
-            </v>
-        </v>
-        <v bind:tap="forwardAfterSalesTel" class="des" wx:if="{{!proxyUserNo}}">
+                <view class="d"></view>
+            </view>
+        </view>
+        <view bind:tap="forwardAfterSalesTel" class="des" wx:if="{{!proxyUserNo}}">
             <text class="t">售后电话设置</text>
-            <v class="right">
+            <view class="right">
                 <b4 dot pureText externalClass="nl" wx:if="{{!showAfterSalesTelTips}}"></b4>
-                <v class="d"></v>
-            </v>
-        </v>
-    </v>
-    <v class="ct0" style="border: none" wx:if="{{!isB&&!isS}}">
-        <v class="left">
-            <v class="t">接收该团长的群发消息</v>
-            <v class="dl">开启后，可获得更多优质团购通知</v>
-        </v>
+                <view class="d"></view>
+            </view>
+        </view>
+    </view>
+    <view class="ct0" style="border: none" wx:if="{{!isB&&!isS}}">
+        <view class="left">
+            <view class="t">接收该团长的群发消息</view>
+            <view class="dl">开启后，可获得更多优质团购通知</view>
+        </view>
         <switch bindchange="changeValue" checked="{{receiveMsgActive}}" color="#07C160" style="scale: 0.88"></switch>
-    </v>
-    <v wx:if="{{!fromBannerSetting}}">
+    </view>
+    <view wx:if="{{!fromBannerSetting}}">
         <block wx:if="{{fromLeaf}}">
-            <v class="ct0" wx:for="{{noDisturbList}}">
-                <v class="left">
-                    <v class="t">{{item.name}}</v>
-                    <v class="dl">开启后，此类通知将用红点显示，不显示未读数字</v>
-                </v>
+            <view class="ct0" wx:for="{{noDisturbList}}">
+                <view class="left">
+                    <view class="t">{{item.name}}</view>
+                    <view class="dl">开启后，此类通知将用红点显示，不显示未读数字</view>
+                </view>
                 <switch bindchange="changeNoDisturbValue" checked="{{item.noDisturb}}" color="#07C160" data-account-id="{{item.accountId}}" style="scale: 0.88"></switch>
-            </v>
+            </view>
         </block>
-        <v class="ct0" wx:else>
-            <v class="left">
-                <v class="t">消息免打扰</v>
-                <v class="dl" wx:if="{{isS}}">开启后，此类通知将用红点显示，不显示未读数字</v>
-                <v class="dl" wx:else>开启后该{{isB?'团员':'团长'}}信息将不会通过公众号推送，且不计入未读数</v>
-            </v>
+        <view class="ct0" wx:else>
+            <view class="left">
+                <view class="t">消息免打扰</view>
+                <view class="dl" wx:if="{{isS}}">开启后，此类通知将用红点显示，不显示未读数字</view>
+                <view class="dl" wx:else>开启后该{{isB?'团员':'团长'}}信息将不会通过公众号推送，且不计入未读数</view>
+            </view>
             <switch bindchange="changeNoDisturbValue" checked="{{noDisturbActive}}" color="#07C160" style="scale: 0.88"></switch>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

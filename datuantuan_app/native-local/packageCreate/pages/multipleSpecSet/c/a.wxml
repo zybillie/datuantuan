@@ -1,61 +1,61 @@
 <p show slow bind:close="close" title="批量设置">
-    <v class="hqx" slot="body">
+    <view class="hqx" slot="body">
         <scroll-view scrollY class="hqy">
-            <v class="drj">
-                <v class="va">选择规格<text>(可多选)</text>
-                </v>
-                <v class="hqz" wx:for="{{batchSkuInfoList}}" wx:key="index">
-                    <v class="hq0">{{item.parentName}}</v>
-                    <v class="hq1">
-                        <v bind:tap="handleSelectAll" class="hq2 {{item.isSelectAll?'arl':''}}" data-index="{{index}}">全部</v>
-                        <v bind:tap="G7" class="hq2 {{subItem.isSelect&&!item.isSelectAll?'arl':''}}" data-index="{{index}}" data-sub-index="{{subIndex}}" wx:for="{{item.specList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="index">
-                            <v class="hq3">{{subItem.name}}</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="bf4"></v>
-            <v class="drj">
-                <v class="va">对已选规格批量设置</v>
-                <v class="aga">
-                    <v class="bz0">价格</v>
-                    <v class="by_">
+            <view class="drj">
+                <view class="va">选择规格<text>(可多选)</text>
+                </view>
+                <view class="hqz" wx:for="{{batchSkuInfoList}}" wx:key="index">
+                    <view class="hq0">{{item.parentName}}</view>
+                    <view class="hq1">
+                        <view bind:tap="handleSelectAll" class="hq2 {{item.isSelectAll?'arl':''}}" data-index="{{index}}">全部</view>
+                        <view bind:tap="G7" class="hq2 {{subItem.isSelect&&!item.isSelectAll?'arl':''}}" data-index="{{index}}" data-sub-index="{{subIndex}}" wx:for="{{item.specList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="index">
+                            <view class="hq3">{{subItem.name}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="bf4"></view>
+            <view class="drj">
+                <view class="va">对已选规格批量设置</view>
+                <view class="aga">
+                    <view class="bz0">价格</view>
+                    <view class="by_">
                         <input bindblur="handleStandardBlur" bindinput="L" class="dlx" cursorSpacing="{{56}}" data-path="curBatchPrice" data-type="price" placeholder="请输入价格" placeholderClass="aam" type="digit" value="{{curBatchPrice}}"></input>
                         <text class="ep0">元</text>
-                    </v>
-                </v>
-                <v class="aga" wx:if="{{editConfig.showCostPrice&&editConfig.canEditCostPrice}}">
-                    <v class="bz0">成本价</v>
-                    <v class="by_">
+                    </view>
+                </view>
+                <view class="aga" wx:if="{{editConfig.showCostPrice&&editConfig.canEditCostPrice}}">
+                    <view class="bz0">成本价</view>
+                    <view class="by_">
                         <input bindblur="handleCostPriceBlur" bindinput="handleCostPriceInput" class="dlx" cursorSpacing="{{56}}" data-path="curBatchCostPrice" placeholder="请输入成本价" placeholderClass="aam" type="digit" value="{{curBatchCostPrice}}"></input>
                         <text class="ep0">元</text>
-                    </v>
-                </v>
-                <v class="aga" wx:if="{{!disableEditQuantityMsg&&editConfig.canEditQuantity}}">
-                    <v class="bz0">库存</v>
-                    <v class="by_ hq4">
+                    </view>
+                </view>
+                <view class="aga" wx:if="{{!disableEditQuantityMsg&&editConfig.canEditQuantity}}">
+                    <view class="bz0">库存</view>
+                    <view class="by_ hq4">
                         <input bindblur="Gb" bindinput="Gb" class="dlx" cursorSpacing="{{56}}" placeholder="请输入库存" placeholderClass="aam" type="number" value="{{curBatchQuantity}}"></input>
-                    </v>
-                    <v bindtap="G8" class="hq5" data-path="curBatchUnLimit">
+                    </view>
+                    <view bindtap="G8" class="hq5" data-path="curBatchUnLimit">
                         <m select="{{curBatchUnLimit}}"></m>
                         <text>不限</text>
-                    </v>
-                </v>
-                <v class="hq6" wx:if="{{editConfig.canEditImage}}">
-                    <v class="bz0">图片</v>
-                    <v class="a-f">
+                    </view>
+                </view>
+                <view class="hq6" wx:if="{{editConfig.canEditImage}}">
+                    <view class="bz0">图片</view>
+                    <view class="a-f">
                         <cr isRect catch:onImgChange="G9" data="{{curBatchImgUrl}}" itemHeight="{{116}}" itemWidth="{{116}}"></cr>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
             <block wx:if="{{skuPropertyList.length}}">
-                <v class="bf4"></v>
+                <view class="bf4"></view>
                 <mv goodsPropDataMp="{{goodsPropDataMp}}" id="skuPropertyFeatures" skuPropertyList="{{skuPropertyList}}"></mv>
             </block>
         </scroll-view>
-        <v class="jr">
-            <v bindtap="handleConfirm" class="btn">确定</v>
-        </v>
+        <view class="jr">
+            <view bindtap="handleConfirm" class="btn">确定</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

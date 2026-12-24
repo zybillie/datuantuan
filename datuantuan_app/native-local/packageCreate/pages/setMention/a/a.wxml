@@ -1,7 +1,7 @@
-<v class="hq9">
+<view class="hq9">
     <scroll-view scrollWithAnimation scrollX class="hq_" scrollLeft="{{scrollLeft}}">
-        <v class="hra">
-            <v bindtap="nn" class="category-item {{selectCategoryId===item.categoryId+''?'b8a':''}}" data-index="{{index}}" wx:for="{{tabs}}" wx:key="categoryId">{{item.categoryName}}</v>
-        </v>
+        <view class="hra">
+            <view bindtap="nn" class="category-item {{selectCategoryId===item.categoryId+''?'b8a':''}}" data-index="{{index}}" wx:for="{{tabs}}" wx:key="categoryId">{{item.categoryName}}</view>
+        </view>
     </scroll-view>
-</v>
+</view>

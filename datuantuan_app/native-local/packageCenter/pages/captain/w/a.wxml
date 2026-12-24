@@ -1,12 +1,12 @@
 <c useDefaultBg bind:close="close" closeType="inner">
-    <v class="bqr">
-        <v class="t">
-            <a src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/2f87.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/d4c3.png.slim.png'}}"></a>订阅成功 </v>
-        <v class="dl">快去逛逛团长有哪些爆款好物</v>
-        <v class="gn">
+    <view class="bqr">
+        <view class="t">
+            <a src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/2f87.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/d4c3.png.slim.png'}}"></a>订阅成功 </view>
+        <view class="dl">快去逛逛团长有哪些爆款好物</view>
+        <view class="gn">
             <a src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/1175.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/9879.png.slim.png'}}" vClass="emz"></a>
-            <v class="ka">当前共有<text>{{lookNum}}</text>人在逛</v>
-        </v>
-        <v bind:tap="Dm" class="btn">去逛逛</v>
-    </v>
+            <view class="ka">当前共有<text>{{lookNum}}</text>人在逛</view>
+        </view>
+        <view bind:tap="Dm" class="btn">去逛逛</view>
+    </view>
 </c>

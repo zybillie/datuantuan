@@ -1,34 +1,34 @@
 <r style="display: contents">
     <el usePlace title="导出设置"></el>
-    <v class="b9e">
-        <v>1.为保护团员信息安全，导出带有团员信息的报表时，需输入密码查看。密码由团长本人设置，可提供给有导出权限的管理员使用。</v>
-        <v>2.报表包含：带有收件人信息的订单报表、发货物流模板、异常物流报表。</v>
-    </v>
-    <v class="c-f">
-        <v class="a27 {{curPassword?'c-h':''}}">
+    <view class="b9e">
+        <view>1.为保护团员信息安全，导出带有团员信息的报表时，需输入密码查看。密码由团长本人设置，可提供给有导出权限的管理员使用。</view>
+        <view>2.报表包含：带有收件人信息的订单报表、发货物流模板、异常物流报表。</view>
+    </view>
+    <view class="c-f">
+        <view class="a27 {{curPassword?'c-h':''}}">
             <text class="lj">报表密码</text>
             <text class="c-g" wx:if="{{inited}}">{{curPassword||'暂未设置'}}</text>
-        </v>
+        </view>
         <e useNew bindtap="Ep" log="{{tracking.EDIT_BTN}}" observerClass="zj" wx:if="{{inited&&!currentProxyUserNo}}"></e>
-    </v>
-    <v class="c-i" wx:if="{{historyList.length>0}}">
-        <v class="c-j">
-            <v class="t">历史修改记录</v>
-            <v class="h1">已导出的报表需使用导出时的密码查看</v>
-        </v>
-        <v class="c-k">
-            <v class="c-l">
-                <v class="mk">
-                    <v class="mm">报表密码</v>
-                    <v class="mm">修改时间</v>
-                </v>
-                <v class="mk" wx:for="{{historyList}}" wx:key="index">
-                    <v class="mm">{{item.password}}</v>
-                    <v class="mm">{{item.opTimeStr}}</v>
-                </v>
-            </v>
-        </v>
-    </v>
+    </view>
+    <view class="c-i" wx:if="{{historyList.length>0}}">
+        <view class="c-j">
+            <view class="t">历史修改记录</view>
+            <view class="h1">已导出的报表需使用导出时的密码查看</view>
+        </view>
+        <view class="c-k">
+            <view class="c-l">
+                <view class="mk">
+                    <view class="mm">报表密码</view>
+                    <view class="mm">修改时间</view>
+                </view>
+                <view class="mk" wx:for="{{historyList}}" wx:key="index">
+                    <view class="mm">{{item.password}}</view>
+                    <view class="mm">{{item.opTimeStr}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
     <j_ bind:close="Eq" bind:submitSuccess="Eo" curPassword="{{curPassword}}" wx:if="{{showEditDialog}}"></j_>
     <an id="_wxModal"></an>
 </r>

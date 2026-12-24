@@ -1,10 +1,10 @@
-<v class="ed-">
+<view class="ed-">
     <block wx:for="{{list}}">
-        <v class="_w" wx:if="{{index>=1}}"></v>
-        <v class="csa {{index<=current?'lz':''}}">
+        <view class="_w" wx:if="{{index>=1}}"></view>
+        <view class="csa {{index<=current?'lz':''}}">
             <m select height="32" width="32" wx:if="{{index<current}}"></m>
-            <v class="emv" wx:else>{{index+1}}</v>
-            <v class="hx">{{item}}</v>
-        </v>
+            <view class="emv" wx:else>{{index+1}}</view>
+            <view class="hx">{{item}}</view>
+        </view>
     </block>
-</v>
+</view>

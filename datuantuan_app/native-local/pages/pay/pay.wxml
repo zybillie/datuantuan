@@ -1,5 +1,5 @@
 <r style="display: contents">
     <el usePlace title="微信支付"></el>
-    <v class="gp" style="opacity: {{payStatus==='success'?1:0}}"></v>
-    <v class="t">{{payStatus==='success'?'支付成功':'正在支付'}}</v>
+    <view class="gp" style="opacity: {{payStatus==='success'?1:0}}"></view>
+    <view class="t">{{payStatus==='success'?'支付成功':'正在支付'}}</view>
 </r>

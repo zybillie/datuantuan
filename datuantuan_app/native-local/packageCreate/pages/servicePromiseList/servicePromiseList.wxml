@@ -1,49 +1,49 @@
 <r style="display: contents">
     <el usePlace title="团购服务承诺"></el>
-    <v class="t-">快递订单发货时间大于72h， 团员订单将展示承诺发货时间</v>
-    <v class="list-container">
+    <view class="t-">快递订单发货时间大于72h， 团员订单将展示承诺发货时间</view>
+    <view class="list-container">
         <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" rootMargin="{{200}}">
-            <v class="aiy" wx:for="{{list}}">
-                <v class="fo">
-                    <v class="t">{{item.promiseTemplateName}}</v>
-                    <v class="ebw">
-                        <v bindtap="edit" class="btn" data-id="{{item.promiseTemplateId}}">编辑</v>
-                        <v bindtap="delete" class="btn" data-id="{{item.promiseTemplateId}}">删除</v>
-                        <v bindtap="active" class="btn {{item.isInUse?'b':'b2n'}}" data-id="{{item.promiseTemplateId}}">{{item.isInUse?'已使用':'立即使用'}}</v>
-                    </v>
-                </v>
-                <v class="dd">
+            <view class="aiy" wx:for="{{list}}">
+                <view class="fo">
+                    <view class="t">{{item.promiseTemplateName}}</view>
+                    <view class="ebw">
+                        <view bindtap="edit" class="btn" data-id="{{item.promiseTemplateId}}">编辑</view>
+                        <view bindtap="delete" class="btn" data-id="{{item.promiseTemplateId}}">删除</view>
+                        <view bindtap="active" class="btn {{item.isInUse?'b':'b2n'}}" data-id="{{item.promiseTemplateId}}">{{item.isInUse?'已使用':'立即使用'}}</view>
+                    </view>
+                </view>
+                <view class="dd">
                     <block wx:if="{{item.deliveryAddress&&item.deliveryAddress.provinceName||item.deliveryExpress||item.deliveryTimeType&&item.deliveryTimeType!==ExpressTypeEnum.None}}">
-                        <v class="t">物流配送</v>
-                        <v class="dl">
-                            <v>
+                        <view class="t">物流配送</view>
+                        <view class="dl">
+                            <view>
                                 <text class="sy dtw" wx:if="{{item.deliveryTimeType&&item.deliveryTimeType!==ExpressTypeEnum.None}}">下单后{{ExpressTypeMap[item.deliveryTimeType]}}内发货</text>
                                 <text class="dtw" wx:if="{{item.deliveryAddress&&item.deliveryAddress.provinceName}}">{{item.deliveryAddress.provinceName+item.deliveryAddress.cityName+item.deliveryAddress.districtName}}发出</text>
-                            </v>
-                            <v wx:if="{{item.deliveryExpress}}">发货快递: {{item.deliveryExpress}}</v>
-                        </v>
+                            </view>
+                            <view wx:if="{{item.deliveryExpress}}">发货快递: {{item.deliveryExpress}}</view>
+                        </view>
                     </block>
                     <block wx:if="{{item.afterSaleService}}">
-                        <v class="t">售后标准</v>
-                        <v class="dl">
+                        <view class="t">售后标准</view>
+                        <view class="dl">
                             <rich-text class="lk" nodes="{{item.serviceRichText}}"></rich-text>
-                        </v>
+                        </view>
                     </block>
                     <block wx:if="{{item.otherInfo}}">
-                        <v class="t">服务详情</v>
-                        <v class="dl">
+                        <view class="t">服务详情</view>
+                        <view class="dl">
                             <rich-text class="lk" nodes="{{item.richText}}"></rich-text>
-                        </v>
+                        </view>
                     </block>
-                </v>
-            </v>
+                </view>
+            </view>
         </s>
         <t deltaHeight="{{138}}"></t>
-    </v>
-    <v class="fe">
-        <v bindtap="create" class="a4p">
-            <v class="ax3"></v>创建新的服务承诺 </v>
+    </view>
+    <view class="fe">
+        <view bindtap="create" class="a4p">
+            <view class="ax3"></view>创建新的服务承诺 </view>
         <t></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

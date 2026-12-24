@@ -1,7 +1,7 @@
-<v class="lj">
-    <v class="afs">
-        <v class="f9" wx:for="{{contentList}}" wx:key="index"> {{item}} <v catchtap="remove" class="aft" data-index="{{index}}"></v>
-        </v>
-        <v bindtap="manage" class="f9 dr">添加标签</v>
-    </v>
-</v>
+<view class="lj">
+    <view class="afs">
+        <view class="f9" wx:for="{{contentList}}" wx:key="index"> {{item}} <view catchtap="remove" class="aft" data-index="{{index}}"></view>
+        </view>
+        <view bindtap="manage" class="f9 dr">添加标签</view>
+    </view>
+</view>

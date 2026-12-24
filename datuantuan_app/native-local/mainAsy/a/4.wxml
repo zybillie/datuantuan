@@ -1,11 +1,11 @@
 <c showClose="{{false}}">
-    <v class="a5p">
-        <v class="gr">
-            <v>新团长福利</v>
-            <v>将于<text decode style="color:#FF6722;">&nbsp;10月25日23:59:59&nbsp;</text>失效</v>
-            <v>同步返还已支付费用，可在「微</v>
-            <v>信账户」查看</v>
-        </v>
-        <v bind:tap="close" class="lm">我知道了</v>
-    </v>
+    <view class="a5p">
+        <view class="gr">
+            <view>新团长福利</view>
+            <view>将于<text decode style="color:#FF6722;">&nbsp;10月25日23:59:59&nbsp;</text>失效</view>
+            <view>同步返还已支付费用，可在「微</view>
+            <view>信账户」查看</view>
+        </view>
+        <view bind:tap="close" class="lm">我知道了</view>
+    </view>
 </c>

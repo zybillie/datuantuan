@@ -1,22 +1,22 @@
 <r style="display: contents">
     <el usePlace title="经营技巧"></el>
-    <v class="dnm">
-        <v class="acj" wx:for="{{cols}}" wx:for-item="colItem">
-            <v bind:tap="hanldePlayVideo" class="ack" data-idx="{{index}}" wx:if="{{item.col===colItem}}" wx:for="{{courseInfoList}}">
-                <v class="bbw">
-                    <v class="ad3">
+    <view class="dnm">
+        <view class="acj" wx:for="{{cols}}" wx:for-item="colItem">
+            <view bind:tap="hanldePlayVideo" class="ack" data-idx="{{index}}" wx:if="{{item.col===colItem}}" wx:for="{{courseInfoList}}">
+                <view class="bbw">
+                    <view class="ad3">
                         <e useNew bind:onImpr="handleImpr" data-idx="{{index}}">{{item.dateStr}}</e>
-                    </v>
+                    </view>
                     <a src="wx/0f45" vClass="ea"></a>
                     <a mode="aspectFill" src="{{item.coverUrl}}" vClass="iy"></a>
-                    <v class="ha">
-                        <v class="c7t">{{item.viewCnt}}人次已学</v>
-                        <v class="bzn" wx:if="{{item.duration}}">{{item.duration}}</v>
-                    </v>
-                </v>
-                <v class="t">{{item.name}}</v>
-            </v>
-        </v>
-    </v>
+                    <view class="ha">
+                        <view class="c7t">{{item.viewCnt}}人次已学</view>
+                        <view class="bzn" wx:if="{{item.duration}}">{{item.duration}}</view>
+                    </view>
+                </view>
+                <view class="t">{{item.name}}</view>
+            </view>
+        </view>
+    </view>
     <video binderror="handleError" bindfullscreenchange="handleFullScreenChange" bindloadedmetadata="onLoadedMetaData" class="e-" id="my-video" objectFit="contain" src="{{curVideoInfo.videoUrl}}" title="{{curVideoInfo.name}}" wx:if="{{showVideoPlayer}}"></video>
 </r>

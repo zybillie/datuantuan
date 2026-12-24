@@ -1,7 +1,7 @@
-<v class="cy0">
-    <v class="left">
-        <v class="t">{{title}}</v>
-        <v class="dl">{{desc}}</v>
-    </v>
+<view class="cy0">
+    <view class="left">
+        <view class="t">{{title}}</view>
+        <view class="dl">{{desc}}</view>
+    </view>
     <switch bindtap="handleSwitch" checked="{{checked}}" color="#07C160" style="scale: 0.88"></switch>
-</v>
+</view>

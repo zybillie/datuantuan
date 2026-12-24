@@ -1,67 +1,67 @@
-<v>
-    <v class="age">
-        <v class="bni">
+<view>
+    <view class="age">
+        <view class="bni">
             <j externalClass="{{disabled||skuInfo.isSoldOut||goodsInfo.isLimitBuyUseUp||goodsInfo.isSpikeGoodsInactive?'b':''}}" src="{{skuInfo.thumbnailUrl}}"></j>
-            <v class="bny" wx:if="{{skuInfo.isSoldOut}}"></v>
-            <v class="bnz" wx:elif="{{goodsInfo.isLimitBuyUseUp}}"></v>
-            <v class="bn0" wx:elif="{{goodsInfo.isSpikeGoodsInactive}}"></v>
-        </v>
-        <v class="{{disabled||skuInfo.isSoldOut||goodsInfo.isLimitBuyUseUp||goodsInfo.isSpikeGoodsInactive?' adg b':'adg'}}">
-            <v class="gg3">
-                <v class="bnk">
-                    <v class="bnl" wx:if="{{goodsInfo.hasTierPrice}}"></v>
-                    <v class="bnm" wx:if="{{goodsInfo.giftConfigured}}"></v>
-                    <v class="ayt" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">兑换券</v>
+            <view class="bny" wx:if="{{skuInfo.isSoldOut}}"></view>
+            <view class="bnz" wx:elif="{{goodsInfo.isLimitBuyUseUp}}"></view>
+            <view class="bn0" wx:elif="{{goodsInfo.isSpikeGoodsInactive}}"></view>
+        </view>
+        <view class="{{disabled||skuInfo.isSoldOut||goodsInfo.isLimitBuyUseUp||goodsInfo.isSpikeGoodsInactive?' adg b':'adg'}}">
+            <view class="gg3">
+                <view class="bnk">
+                    <view class="bnl" wx:if="{{goodsInfo.hasTierPrice}}"></view>
+                    <view class="bnm" wx:if="{{goodsInfo.giftConfigured}}"></view>
+                    <view class="ayt" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">兑换券</view>
                     <text class="d0">{{goodsInfo.goodsName}}</text>
-                </v>
-                <v class="dl">{{skuInfo.selectSkuName||goodsInfo.goodsDesc}}</v>
-                <v class="dl bnn" wx:if="{{goodsInfo.ignoreVipDiscount}}">不参与会员折扣<block wx:if="{{goodsInfo.ignoreFullReduction}}">/满减优惠</block>
-                </v>
-                <v class="dl bnn" wx:elif="{{goodsInfo.ignoreFullReduction}}">不参与满减优惠</v>
-                <v class="bnw" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.LOTTERY}}">
-                    <v class="_t {{goodsInfo.hadEndGoodsSpike?'bnx':''}}" wx:if="{{goodsInfo.limitBuy}}"> 限购{{goodsInfo.limitBuy}}件 <text wx:if="{{goodsInfo.purchasedNum}}">,已购{{goodsInfo.purchasedNum}}件</text>
-                    </v>
-                    <v class="_t" wx:elif="{{goodsInfo.minBuy}}">必须购买</v>
-                    <v class="_t" wx:if="{{goodsInfo.startBuy}}">{{goodsInfo.startBuy}}件起购</v>
-                </v>
-            </v>
-            <v class="tm">
-                <v class="bno">
-                    <v class="ag1">
-                        <v class="ep" wx:if="{{skuInfo.fmtSkuPrice}}">
+                </view>
+                <view class="dl">{{skuInfo.selectSkuName||goodsInfo.goodsDesc}}</view>
+                <view class="dl bnn" wx:if="{{goodsInfo.ignoreVipDiscount}}">不参与会员折扣<block wx:if="{{goodsInfo.ignoreFullReduction}}">/满减优惠</block>
+                </view>
+                <view class="dl bnn" wx:elif="{{goodsInfo.ignoreFullReduction}}">不参与满减优惠</view>
+                <view class="bnw" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.LOTTERY}}">
+                    <view class="_t {{goodsInfo.hadEndGoodsSpike?'bnx':''}}" wx:if="{{goodsInfo.limitBuy}}"> 限购{{goodsInfo.limitBuy}}件 <text wx:if="{{goodsInfo.purchasedNum}}">,已购{{goodsInfo.purchasedNum}}件</text>
+                    </view>
+                    <view class="_t" wx:elif="{{goodsInfo.minBuy}}">必须购买</view>
+                    <view class="_t" wx:if="{{goodsInfo.startBuy}}">{{goodsInfo.startBuy}}件起购</view>
+                </view>
+            </view>
+            <view class="tm">
+                <view class="bno">
+                    <view class="ag1">
+                        <view class="ep" wx:if="{{skuInfo.fmtSkuPrice}}">
                             <text class="a4o">¥</text>
                             <text class="dj">{{groupBuyParams?skuInfo.fmtGroupPrice:skuInfo.fmtSkuPrice}}</text>
-                        </v>
-                        <v class="_z" wx:if="{{goodsInfo.marketPrice}}">{{goodsInfo.fmtMarketPrice}}</v>
-                    </v>
-                    <v class="bnp" wx:if="{{goodsInfo.goodsShowLabelForOrder.length}}">
-                        <a src="{{goodsInfo.goodsShowLabelForOrder[0].iconUrl}}" vClass="bnq"></a>{{goodsInfo.goodsShowLabelForOrder[0].text}} </v>
-                </v>
-                <v class="aak">
-                    <v class="y5" wx:if="{{displayType===DISPLAY_TYPE.pointMall}}"> {{goods.goodsNum}}件 </v>
-                    <v catchtap="emptyFunction" class="aal" wx:else>
-                        <v bindtap="decreaseCount" class="gp {{goodsInfo.startBuy&&goods.goodsNum<=goodsInfo.startBuy||goods.goodsNum===1||tools.disableEditCount(subActivityType,DISABLE_EDIT_SUB_ACTIVITY_TYPES)?'bns':'aan'}}" wx:if="{{goods.goodsNum}}"></v>
+                        </view>
+                        <view class="_z" wx:if="{{goodsInfo.marketPrice}}">{{goodsInfo.fmtMarketPrice}}</view>
+                    </view>
+                    <view class="bnp" wx:if="{{goodsInfo.goodsShowLabelForOrder.length}}">
+                        <a src="{{goodsInfo.goodsShowLabelForOrder[0].iconUrl}}" vClass="bnq"></a>{{goodsInfo.goodsShowLabelForOrder[0].text}} </view>
+                </view>
+                <view class="aak">
+                    <view class="y5" wx:if="{{displayType===DISPLAY_TYPE.pointMall}}"> {{goods.goodsNum}}件 </view>
+                    <view catchtap="emptyFunction" class="aal" wx:else>
+                        <view bindtap="decreaseCount" class="gp {{goodsInfo.startBuy&&goods.goodsNum<=goodsInfo.startBuy||goods.goodsNum===1||tools.disableEditCount(subActivityType,DISABLE_EDIT_SUB_ACTIVITY_TYPES)?'bns':'aan'}}" wx:if="{{goods.goodsNum}}"></view>
                         <f3 customInput focus bindblur="handleCountChange" bindtap="handleInputClick" cursorSpacing="{{50}}" disabled="{{disabled||skuInfo.isSoldOut||tools.disableEditCount(subActivityType,DISABLE_EDIT_SUB_ACTIVITY_TYPES)||goodsInfo.isLimitBuyUseUp||goodsInfo.isSpikeGoodsInactive}}" inputValue="{{goods.goodsNum}}" inputareaClass="y5" maxlength="{{5}}" type="number" wx:if="{{goods.goodsNum}}"></f3>
-                        <v bindtap="increaseCount" class="gp {{quantity<$gray.quantityThreshold&&goods.goodsNum===quantity||tools.disableEditCount(subActivityType,DISABLE_EDIT_SUB_ACTIVITY_TYPES)?'bnr':'aar'}}"></v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="bn1" wx:if="{{givingGoods.goodsName}}">
-        <v class="bn2" wx:if="{{givingGoods.goodsCover}}">
+                        <view bindtap="increaseCount" class="gp {{quantity<$gray.quantityThreshold&&goods.goodsNum===quantity||tools.disableEditCount(subActivityType,DISABLE_EDIT_SUB_ACTIVITY_TYPES)?'bnr':'aar'}}"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="bn1" wx:if="{{givingGoods.goodsName}}">
+        <view class="bn2" wx:if="{{givingGoods.goodsCover}}">
             <a src="{{givingGoods.goodsCover}}" vClass="fj"></a>
-        </v>
-        <v class="adg {{givingGoods.goodsCover?'bn3':''}}">
-            <v class="d0">
-                <v class="abm">赠品</v>
-                <v class="j2">{{givingGoods.goodsName}}</v>
-            </v>
-            <v class="z_">
-                <v class="qb"> ¥0 <v class="bn4" wx:if="{{givingGoods.marketPrice}}">¥{{givingGoods.fmtMarketPrice}}</v>
-                </v>
-                <v class="bn5">×{{givingGoods.givingGoodsNumber}}</v>
-            </v>
-        </v>
-    </v>
-</v>
+        </view>
+        <view class="adg {{givingGoods.goodsCover?'bn3':''}}">
+            <view class="d0">
+                <view class="abm">赠品</view>
+                <view class="j2">{{givingGoods.goodsName}}</view>
+            </view>
+            <view class="z_">
+                <view class="qb"> ¥0 <view class="bn4" wx:if="{{givingGoods.marketPrice}}">¥{{givingGoods.fmtMarketPrice}}</view>
+                </view>
+                <view class="bn5">×{{givingGoods.givingGoodsNumber}}</view>
+            </view>
+        </view>
+    </view>
+</view>

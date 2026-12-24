@@ -1,53 +1,53 @@
-<v bindtap="handleItemChoose" class="adi">
-    <v class="dx" wx:if="{{useCheckBox}}">
+<view bindtap="handleItemChoose" class="adi">
+    <view class="dx" wx:if="{{useCheckBox}}">
         <m select="{{isSelected}}"></m>
-    </v>
-    <v catchtap="gotoCaptainPage" class="avatar-back">
+    </view>
+    <view catchtap="gotoCaptainPage" class="avatar-back">
         <j externalClass="h" src="{{item.avatar}}" wx:if="{{item.avatar}}"></j>
-    </v>
-    <v class="right">
-        <v class="a88">
-            <v class="dd">
-                <v class="et">
+    </view>
+    <view class="right">
+        <view class="a88">
+            <view class="dd">
+                <view class="et">
                     <text class="j2">{{item.nickname}}</text>
                     <text class="adk" wx:if="{{item.remark}}">({{item.remark}})</text>
                     <a src="wx/297a" vClass="adj" wx:if="{{item.isEnterpriseTagUser}}"></a>
-                    <v class="adl" wx:if="{{item.isDedicated}}">专属</v>
+                    <view class="adl" wx:if="{{item.isDedicated}}">专属</view>
                     <cp externalClass="vk" organizer="{{item}}" wx:if="{{showCargoGrade}}"></cp>
-                    <v class="adm" wx:if="{{item.isPotent}}"></v>
-                    <v class="adn" wx:if="{{item.isHigh}}"></v>
-                    <v class="dr" wx:if="{{item.isNewer}}"></v>
-                </v>
-                <v class="adz" wx:if="{{!useCheckBox}}">
+                    <view class="adm" wx:if="{{item.isPotent}}"></view>
+                    <view class="adn" wx:if="{{item.isHigh}}"></view>
+                    <view class="dr" wx:if="{{item.isNewer}}"></view>
+                </view>
+                <view class="adz" wx:if="{{!useCheckBox}}">
                     <a catch:tap="goToChat" data-user-no="{{item.userNo}}" src="{{imgUtil.getCDNImgURL('wx/d644')}}" vClass="gp adp"></a>
-                </v>
-            </v>
-            <v class="adq">
-                <v class="adr">
+                </view>
+            </view>
+            <view class="adq">
+                <view class="adr">
                     <text class="ads">总帮卖<text class="dj">¥{{item.helpSellAmountYuan}}</text>
                     </text>
                     <text class="ads">成员<text class="dj">{{item.followerCntStr||item.followerCnt||0}}</text>
                     </text>
                     <text class="ads">推荐团长<text class="dj">{{item.recUserCnt||0}}</text>
                     </text>
-                </v>
-                <v class="adr">
+                </view>
+                <view class="adr">
                     <text class="ads" wx:if="{{item.recentOpenTimes}}">最近开团<text class="dj">{{item.recentOpenTimes}}内</text>
                     </text>
                     <text class="ads" wx:if="{{item.recentViewTimes}}">最近浏览<text class="dj">{{item.recentViewTimes}}内</text>
                     </text>
-                </v>
-            </v>
-            <v class="adt" wx:if="{{item.helpSellCountTimeText}}">
+                </view>
+            </view>
+            <view class="adt" wx:if="{{item.helpSellCountTimeText}}">
                 <text>{{item.helpSellCountTimeText}}：帮卖金额</text>
                 <text class="adu">¥{{item.filterHelpSellAmountYuan}}</text>
                 <text class="adv">(开团{{item.filterActivityCnt||0}}次)</text>
                 <text class="adw" wx:if="{{item.helpAmtSequentialRate}}">环比{{item.helpAmtSequentialRate}}</text>
-            </v>
-            <v class="adx" wx:if="{{item.regionInfo}}">
+            </view>
+            <view class="adx" wx:if="{{item.regionInfo}}">
                 <a src="wx/cc20" vClass="ady"></a>
-                <v class="d4">{{item.regionInfo}}</v>
-            </v>
-        </v>
-    </v>
-</v>
+                <view class="d4">{{item.regionInfo}}</view>
+            </view>
+        </view>
+    </view>
+</view>

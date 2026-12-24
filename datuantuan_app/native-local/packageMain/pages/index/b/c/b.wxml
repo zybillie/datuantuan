@@ -1,18 +1,18 @@
 <el enableScrollTop hideBack hideHome needResetOnShow bind:showHeaderChange="Mp" bind:tap="Mq" hiddenBorder="{{hsTabsStickied||!isBannerInHeader}}" showHeader="{{false}}" usePlace="{{!isBannerInHeader}}" v2="{{!isBannerInHeader}}">
-    <v class="bhv {{showGrayModal?'b2j':''}}">
-        <v class="ibo ibq">
+    <view class="bhv {{showGrayModal?'b2j':''}}">
+        <view class="ibo ibq">
             <g externalClass="un" src="{{isBannerInHeader&&!headerShown?'https://promotion.pddpic.com/promo/ktt/wx/a095.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/615b.png.slim.png'}}"></g>
-            <v catchtap="Mn" class="epk {{isBannerInHeader&&!headerShown?'lw':''}}" data-log="4683512" style="{{headerStyle.newSearchStyle}}">
+            <view catchtap="Mn" class="epk {{isBannerInHeader&&!headerShown?'lw':''}}" data-log="4683512" style="{{headerStyle.newSearchStyle}}">
                 <g externalClass="e2g" src="{{imgUtil.getCDNImgURL('wx/ab4a')}}"></g>
                 <block wx:if="{{ifShowText}}">
                     <swiper circular vertical autoplay="{{searchScrollWord.length>1}}" bindanimationfinish="Mo" catch:touchmove="doNothing" class="kr" current="{{current}}" interval="3000" wx:if="{{showScroll&&searchScrollWord.length}}">
                         <swiper-item skipHiddenItemLayout class="l0" wx:for="{{searchScrollWord}}" wx:key="item">
-                            <v class="bu3">{{item.value}}</v>
+                            <view class="bu3">{{item.value}}</view>
                         </swiper-item>
                     </swiper>
                     <text wx:elif="{{!searchScrollWord.length}}">搜索</text>
                 </block>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </el>

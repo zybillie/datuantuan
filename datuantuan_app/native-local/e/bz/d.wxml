@@ -1,4 +1,4 @@
 <image binderror="handleError" bindload="imgLoadFinish" class="e9 external-class {{showImgLoading&&!loaded?'aeb':''}} {{mask?'aes':''}}" lazyLoad="{{lazyLoad}}" mode="{{mode}}" showMenuByLongpress="{{showMenuByLongpress}}" src="{{url}}" style="{{style}}" webp="{{webpEnable}}">
-    <v class="k3" wx:if="{{mask}}"></v>
+    <view class="k3" wx:if="{{mask}}"></view>
     <slot></slot>
 </image>

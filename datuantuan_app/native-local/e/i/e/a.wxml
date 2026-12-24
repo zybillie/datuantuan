@@ -1,20 +1,20 @@
 <import src="../../../c/b2/b.wxml"></import>
-<v class="ads item-wrap-class" style="min-height: {{item.displayType===DISPLAY_TYPE.localLifeServer?400:800}}rpx">
+<view class="ads item-wrap-class" style="min-height: {{item.displayType===DISPLAY_TYPE.localLifeServer?400:800}}rpx">
     <e bind:onImpr="nR"></e>
     <block wx:if="{{!lazyRender||impred}}">
         <gk showActivity bind:onTapWrap="en" helpSellName="{{item.helpSellNickname}}" ignoreEmoji="{{ignoreEmoji}}" item="{{item}}"></gk>
         <gl bind:onTapWrap="en" ignoreEmoji="{{ignoreEmoji}}" item="{{item}}" tracking="{{trackingData}}"></gl>
-        <v class="btk" wx:if="{{item.applicationInfoList&&item.applicationInfoList.length>0}}">
+        <view class="btk" wx:if="{{item.applicationInfoList&&item.applicationInfoList.length>0}}">
             <gt applicationInfoList="{{item.applicationInfoList}}"></gt>
-        </v>
-        <v class="btj" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+        </view>
+        <view class="btj" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
             <gm canCopyAddress showSecretRemark showPurchaseCancelRemark showMentionDetail showLogisticInfo canCopyRemark canCallMentionPhone bind:onModifySite="eh" bind:onToggleEditAddressDialog="em" bind:showApplyVirtualMobileDialog="showApplyVirtualMobileDialog" bind:showModifyAddressPanel="changeModifyOrderAddressPanel" bind:showProductCodeInputDialog="showProductCodeInputDialog" bind:showRemarkDialog="showRemarkDialog" bind:toggleRealReceiveInfo="toggleRealReceiveInfo" bind:updateItem="updateListItem" bind:updateLogistics="ek" bind:viewExpress="el" canCallPhone="{{operationControl.canCallPhone}}" canEditAddressInfo="{{operationControl.canEditAddressInfo}}" canEditMentionAddress="{{operationControl.canEditMentionAddress}}" canEditRemark="{{operationControl.canEditRemark}}" item="{{item}}" showPrivateBtn="{{operationControl.showPrivateBtn}}" showReceiveAddress="{{operationControl.showReceiveAddress}}"></gm>
-        </v>
-        <v class="btl">
+        </view>
+        <view class="btl">
             <gr bind:cancel="a_" bind:confirmAcgPaid="eG" bind:processRefund="eD" bind:refund="ep" bind:showAfterSalesDetail="showAfterSalesDetail" bind:toDetail="en" item="{{item}}" operationControl="{{operationControl}}" trackingData="{{trackingData}}"></gr>
-        </v>
+        </view>
     </block>
-</v>
+</view>
 <ct bind:close="hideRemarkDialog" bind:submit="submitRemark" businessRemarkMediaList="{{item.businessRemarkMediaList}}" canEditPrivateRemark="{{operationControl.canEditPrivateRemark}}" isModify="{{!!item.businessNote}}" isSelectPrivateRemark="{{isSelectPrivateRemark}}" privateRemark="{{item.secretRemark}}" remark="{{item.businessNote}}" wx:if="{{remarkDialogVisible}}"></ct>
 <gn bind:close="eH" bind:update="updateListItem" parentOrderSn="{{item.parentOrderSn}}" virtualMobileStatus="{{item.virtualMobileStatus}}" wx:if="{{applyVirtualMobileDialogVisible}}"></gn>
 <c9 afterFullRefund="{{cancelOrderDialogIsAfterFullRefund}}" bind:cancel="closeCancelOrderDialog" bind:confirm="handleCancelOrder" wx:if="{{cancelOrderDialogVisible}}"></c9>

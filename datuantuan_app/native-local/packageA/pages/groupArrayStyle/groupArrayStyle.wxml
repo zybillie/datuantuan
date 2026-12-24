@@ -1,19 +1,19 @@
 <r style="display: contents">
     <el usePlace title="团购排列样式"></el>
-    <v class="style-page">
-        <v class="b1k">选择排列样式</v>
-        <v bindtap="hanldeStyle" class="aiy" data-type="{{LIST_STYLE.LEFT_RIGHT}}">
+    <view class="style-page">
+        <view class="b1k">选择排列样式</view>
+        <view bindtap="hanldeStyle" class="aiy" data-type="{{LIST_STYLE.LEFT_RIGHT}}">
             <m select="{{listStyle===LIST_STYLE.LEFT_RIGHT}}"></m>
             <g externalClass="e_" src="{{imgUtil.getCDNImgURL('wx/7586')}}"></g>
-        </v>
-        <v bindtap="hanldeStyle" class="aiy" data-type="{{LIST_STYLE.UP_DOWN}}">
+        </view>
+        <view bindtap="hanldeStyle" class="aiy" data-type="{{LIST_STYLE.UP_DOWN}}">
             <m select="{{listStyle===LIST_STYLE.UP_DOWN}}"></m>
             <g externalClass="e_" src="{{imgUtil.getCDNImgURL('wx/3c49')}}"></g>
-        </v>
-        <v class="s-">
-            <v bindtap="handleSubmit" class="btn">确认</v>
+        </view>
+        <view class="s-">
+            <view bindtap="handleSubmit" class="btn">确认</view>
             <t></t>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
 </r>

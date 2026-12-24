@@ -1,23 +1,23 @@
 <p overHeader show slow bindclose="close" title="筛选">
-    <v class="v7" slot="body">
-        <v class="cw_">
-            <v class="t">统计时间</v>
-            <v class="ekx">
-                <v bindtap="selectTime" class="eky {{showFilterSelector.timeLimitIndex===index?'lz':''}}" data-index="{{index}}" wx:for="{{TIME_LIMIT_ARRAY}}" wx:key="text"> {{item.text}} </v>
-            </v>
-        </v>
-        <v class="cw_">
-            <v class="t">{{limitPriceText}}</v>
-            <v class="ekx">
-                <v bindtap="HC" class="eky {{showFilterSelector.priceLimitIndex===index?'lz':''}}" data-index="{{index}}" wx:for="{{PRICE_LIMIR_ARRAY}}" wx:key="text"> {{item.text}} </v>
-            </v>
-            <v class="bpp">
+    <view class="v7" slot="body">
+        <view class="cw_">
+            <view class="t">统计时间</view>
+            <view class="ekx">
+                <view bindtap="selectTime" class="eky {{showFilterSelector.timeLimitIndex===index?'lz':''}}" data-index="{{index}}" wx:for="{{TIME_LIMIT_ARRAY}}" wx:key="text"> {{item.text}} </view>
+            </view>
+        </view>
+        <view class="cw_">
+            <view class="t">{{limitPriceText}}</view>
+            <view class="ekx">
+                <view bindtap="HC" class="eky {{showFilterSelector.priceLimitIndex===index?'lz':''}}" data-index="{{index}}" wx:for="{{PRICE_LIMIR_ARRAY}}" wx:key="text"> {{item.text}} </view>
+            </view>
+            <view class="bpp">
                 <input alwaysEmbed bindblur="handlePriceChange" bindinput="L" class="y3" cursorSpacing="24" data-path="showFilterSelector.minPriceYuan" placeholder="最小金额" placeholderClass="c" placeholderStyle="color: #9C9C9C;" type="digit" value="{{showFilterSelector.minPriceYuan}}"></input> - <input alwaysEmbed bindblur="handlePriceChange" bindinput="L" class="y3" cursorSpacing="24" data-path="showFilterSelector.maxPriceYuan" placeholder="最大金额" placeholderClass="c" type="digit" value="{{showFilterSelector.maxPriceYuan}}"></input>
-            </v>
-        </v>
-        <v class="ekz">
+            </view>
+        </view>
+        <view class="ekz">
             <button bindtap="handleConfirm" class="lf">确定</button>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

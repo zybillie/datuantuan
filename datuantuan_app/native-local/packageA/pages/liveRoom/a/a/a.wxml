@@ -1,12 +1,12 @@
-<v class="air {{isIphoneX?'iphoneX':''}}" wx:if="{{liveInfo.status===LIVE_STATUS.END}}">
+<view class="air {{isIphoneX?'iphoneX':''}}" wx:if="{{liveInfo.status===LIVE_STATUS.END}}">
     <g webp externalClass="ais" src="{{organizer.avatar}}?imageView2/2/w/192/q/80/format/webp"></g>
-    <v class="ait">{{organizer.nickName}}</v>
-    <v class="aip">直播已结束</v>
-    <v bindtap="goDetail" class="aiu">{{canBack?'返回':organizer.userNo?'返回团长主页':'返回首页'}}{{time?'（'+time+'秒）':''}}</v>
-</v>
-<v class="aiv" wx:if="{{liveInfo.status===LIVE_STATUS.NETWORKDOWN}}">
+    <view class="ait">{{organizer.nickName}}</view>
+    <view class="aip">直播已结束</view>
+    <view bindtap="goDetail" class="aiu">{{canBack?'返回':organizer.userNo?'返回团长主页':'返回首页'}}{{time?'（'+time+'秒）':''}}</view>
+</view>
+<view class="aiv" wx:if="{{liveInfo.status===LIVE_STATUS.NETWORKDOWN}}">
     <g externalClass="aiw" src="{{NETWORK_ICON}}"></g>
-    <v class="aip">手机网络有问题</v>
-    <v class="aiu">请检查网络</v>
+    <view class="aip">手机网络有问题</view>
+    <view class="aiu">请检查网络</view>
     <view bindtap="qr" class="aix" hoverClass="hover-btn">刷新</view>
-</v>
+</view>

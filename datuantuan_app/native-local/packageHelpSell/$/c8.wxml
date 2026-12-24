@@ -1,23 +1,23 @@
 <s bind:loadMore="loadMore" exClsNoMoreClass="__{{exClsNoMoreClass}}" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreBgColor="{{noMoreBgColor}}" noMoreText="{{listData.length>1?'没有更多了':''}}" rootMargin="{{2000}}" wx:if="{{listData.length||hasMore}}">
-    <v class="can-sell-act" wx:if="{{!listData.length}}">
+    <view class="can-sell-act" wx:if="{{!listData.length}}">
         <slot name="first"></slot>
-    </v>
-    <v class="{{useFrom==='summerRankActivity'?'ac1':''}}" id="help-sell-item-{{index}}" wx:for="{{listData}}" wx:key="index">
-        <v bindtap="fc" class="act" wx:if="{{showObserve&&index===preFirstIndex&&lastLookData.firstCreatedAt}}">
-            <v class="acu">跳到上次浏览位置</v>
+    </view>
+    <view class="{{useFrom==='summerRankActivity'?'ac1':''}}" id="help-sell-item-{{index}}" wx:for="{{listData}}" wx:key="index">
+        <view bindtap="fc" class="act" wx:if="{{showObserve&&index===preFirstIndex&&lastLookData.firstCreatedAt}}">
+            <view class="acu">跳到上次浏览位置</view>
             <a vClass="acv"></a>
-        </v>
+        </view>
         <cn activeOptFeedNo="{{activeOptFeedNo}}" activitySrc="{{activitySrc}}" bind:handleBlackGroup="_overWriteHandleBlackGroup" bind:handleCardEnter="handleCardEnter" bind:handleCardLeave="handleCardLeave" bind:handleObserve="handleObserve" bind:handleShare="cG" bind:handleShowPublicPraise="cG" bind:handleShowTips="handleShowTips" bind:onCardClick="pN" bind:updateFeedsItem="updateFeedsItem" bind:updateFeedsItemEvent="ci" canCreateModifyGroup="{{canCreateModifyGroup}}" curObIndex="{{curObIndex}}" data-list-name="listData" enableSimilarRec="{{enableSimilarRec}}" followTemplateData="{{followTemplateData}}" hadPromiseTag="{{hadPromiseTag}}" helpSellFeedsSupportCardAb="{{helpSellFeedsSupportCardAb}}" id="feeds-{{item.activityNo}}" index="{{index}}" item="{{item}}" keepHelpSelledItem="{{keepHelpSelledItem}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" lockSubStatus="{{lockSubStatus}}" lockSubStatusInited="{{lockSubStatusInited}}" lockSubStatusVal="{{lockSubStatusVal}}" noMarginTop="{{firstNoMargin&&index===0}}" recUniversalSrc="{{recUniversalSrc}}" showAuthor="{{showAuthor}}" showFeedsOp="{{showFeedsOp}}" showObserve="{{showObserve}}" showShareHelpSellBtn="{{currentTab!==TABS.canTab}}" showSubscribe="{{showSubscribe}}" sortType="{{currentTab===TABS.canTab&&queryParams.sortType!==null?(tab?tab:tab+'_')+queryParams.sortType:tab}}" subUniversalSrc="{{activitySrc||queryParams.sortType||3}}" titleBottomBg="#fff" trackingData="{{trackingData}}">
             <slot name="first" wx:if="{{index===0}}"></slot>
         </cn>
-    </v>
+    </view>
 </s>
-<v class="acw {{firstNoMargin?'acx':''}}" wx:elif="{{preLoading}}">
-    <v class="acy"></v>
-    <v class="acy"></v>
-</v>
-<v class="can-sell-act" wx:else>
+<view class="acw {{firstNoMargin?'acx':''}}" wx:elif="{{preLoading}}">
+    <view class="acy"></view>
+    <view class="acy"></view>
+</view>
+<view class="can-sell-act" wx:else>
     <slot name="first"></slot>
-</v>
+</view>
 <include src="bm.wxml"></include>
 <an id="_wxModal"></an>

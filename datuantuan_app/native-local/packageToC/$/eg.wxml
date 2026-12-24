@@ -1,175 +1,175 @@
 <template name="activity">
-    <v class="eh" slot="body">
-        <v style="height: {{topHeightRpx}}rpx;flex-shrink: 0" wx:if="{{inPage}}"></v>
-        <v class="tt" wx:if="{{activityInfoLoadError||goodsLoadError}}">
+    <view class="eh" slot="body">
+        <view style="height: {{topHeightRpx}}rpx;flex-shrink: 0" wx:if="{{inPage}}"></view>
+        <view class="tt" wx:if="{{activityInfoLoadError||goodsLoadError}}">
             <bw hintText="加载失败，请刷新" type="network">
-                <v bindtap="handleReloadPage" class="aqf">刷新</v>
+                <view bindtap="handleReloadPage" class="aqf">刷新</view>
             </bw>
-        </v>
-        <v class="tt" wx:elif="{{beShield}}">
+        </view>
+        <view class="tt" wx:elif="{{beShield}}">
             <bw hintText="您当前非该团长的社群团员" type="default">
-                <v bindtap="sU" class="axe">查看更多团购</v>
+                <view bindtap="sU" class="axe">查看更多团购</view>
             </bw>
-        </v>
-        <v class="tt" wx:elif="{{status===ActivityStatus.DELETE}}">
+        </view>
+        <view class="tt" wx:elif="{{status===ActivityStatus.DELETE}}">
             <bw content="查看Ta的更多团购" title="该团购已被团长删除" type="default">
-                <v bindtap="sV" class="axf">点击查看</v>
+                <view bindtap="sV" class="axf">点击查看</view>
             </bw>
-        </v>
+        </view>
         <block wx:else>
-            <v class="fo" wx:if="{{!inPage}}">
-                <v class="dy">
-                    <v bind:tap="sN" class="awl">
-                        <v class="ur">
+            <view class="fo" wx:if="{{!inPage}}">
+                <view class="dy">
+                    <view bind:tap="sN" class="awl">
+                        <view class="ur">
                             <a src="{{organizer.avatar}}" vClass="h"></a>
-                        </v>
-                        <v class="ek">{{title}}</v>
-                    </v>
-                    <v bind:tap="sL" class="awm">
-                        <v class="view-text">查看团购详情</v>
-                        <v class="ev"></v>
-                    </v>
-                </v>
+                        </view>
+                        <view class="ek">{{title}}</view>
+                    </view>
+                    <view bind:tap="sL" class="awm">
+                        <view class="view-text">查看团购详情</view>
+                        <view class="ev"></view>
+                    </view>
+                </view>
                 <block wx:if="{{isFromVideoSwiper}}">
-                    <v class="awr" wx:if="{{redPacketInfo.totalNum||validFirstCoupon||mallCouponVO&&mallCouponVO.duration||!(validFirstCoupon||mallCouponVO&&mallCouponVO.duration)&&mallCouponEventInfo&&mallCouponEventInfo.couponAmountDesc||discountInfoList.length}}">
-                        <v class="jn desc-line-tag" wx:if="{{discountInfoList.length||redPacketInfo||validFirstCoupon||mallCouponVO&&mallCouponVO.duration}}">
-                            <v class="j0">
+                    <view class="awr" wx:if="{{redPacketInfo.totalNum||validFirstCoupon||mallCouponVO&&mallCouponVO.duration||!(validFirstCoupon||mallCouponVO&&mallCouponVO.duration)&&mallCouponEventInfo&&mallCouponEventInfo.couponAmountDesc||discountInfoList.length}}">
+                        <view class="jn desc-line-tag" wx:if="{{discountInfoList.length||redPacketInfo||validFirstCoupon||mallCouponVO&&mallCouponVO.duration}}">
+                            <view class="j0">
                                 <block wx:if="{{redPacketInfo}}">
-                                    <v bind:tap="openSuperiseRedpacket" class="de {{redPacketInfo.hasValidCoupon?'awy':'awu'}}" wx:if="{{redPacketInfo.totalNum}}">
+                                    <view bind:tap="openSuperiseRedpacket" class="de {{redPacketInfo.hasValidCoupon?'awy':'awu'}}" wx:if="{{redPacketInfo.totalNum}}">
                                         <block wx:if="{{redPacketInfo.hasValidCoupon||redPacketInfo.canReceiveCoupon}}">
-                                            <v class="akd ah- {{hasDoubleElevenActivity?'aww':''}}" wx:if="{{redPacketInfo.totalNum}}">{{hasDoubleElevenActivity?'12.12':''}}惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}}</v>
-                                            <v class="akd awt {{hasDoubleElevenActivity?'awx':''}}">
+                                            <view class="akd ah- {{hasDoubleElevenActivity?'aww':''}}" wx:if="{{redPacketInfo.totalNum}}">{{hasDoubleElevenActivity?'12.12':''}}惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}}</view>
+                                            <view class="akd awt {{hasDoubleElevenActivity?'awx':''}}">
                                                 <e useNew log="{{tracking.SUPRISE_PACKET}}"> {{redPacketInfo.canReceiveCoupon?'领取':'已领'}} </e>
-                                            </v>
+                                            </view>
                                         </block>
                                         <block wx:else>
-                                            <v class="akd ah- awv" wx:if="{{redPacketInfo.totalNum}}">惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}}</v>
+                                            <view class="akd ah- awv" wx:if="{{redPacketInfo.totalNum}}">惊喜红包{{redPacketInfo.sendNum}}/{{redPacketInfo.totalNum}}</view>
                                         </block>
-                                    </v>
+                                    </view>
                                 </block>
-                                <v bind:tap="openFirstRedpacket" class="de aws {{validFirstCoupon?'awy':''}}" wx:if="{{validFirstCoupon||mallCouponVO&&mallCouponVO.duration}}">
-                                    <v class="akd ah-">新人立减{{mallCouponVO.couponAmountDesc||0}}元</v>
-                                    <v class="akd awt">
+                                <view bind:tap="openFirstRedpacket" class="de aws {{validFirstCoupon?'awy':''}}" wx:if="{{validFirstCoupon||mallCouponVO&&mallCouponVO.duration}}">
+                                    <view class="akd ah-">新人立减{{mallCouponVO.couponAmountDesc||0}}元</view>
+                                    <view class="akd awt">
                                         <e useNew log="{{tracking.FIRST_COUPON}}"> {{validFirstCoupon?'已领':'领取'}} </e>
-                                    </v>
-                                </v>
-                                <v class="dd ab8" wx:elif="{{mallCouponEventInfo&&mallCouponEventInfo.couponAmountDesc}}">新人立减{{mallCouponEventInfo.couponAmountDesc}}元</v>
+                                    </view>
+                                </view>
+                                <view class="dd ab8" wx:elif="{{mallCouponEventInfo&&mallCouponEventInfo.couponAmountDesc}}">新人立减{{mallCouponEventInfo.couponAmountDesc}}元</view>
                                 <block wx:if="{{discountInfoList.length}}">
-                                    <v class="dd" wx:for="{{discountInfoList}}" wx:key="index">{{item.discountDesc}}</v>
+                                    <view class="dd" wx:for="{{discountInfoList}}" wx:key="index">{{item.discountDesc}}</view>
                                 </block>
-                            </v>
-                        </v>
-                    </v>
+                            </view>
+                        </view>
+                    </view>
                 </block>
-            </v>
-            <v class="w_" wx:if="{{showTabs}}">
+            </view>
+            <view class="w_" wx:if="{{showTabs}}">
                 <do bind:onTabSelect="handleTabSelect" height="80" selectTabKey="{{selectTabKey}}" tabItemContainer="av8" tabs="{{tabs}}" tabsClass="av7" tabsMap="{{tabsMap}}"></do>
-            </v>
+            </view>
             <scroll-view enhanced scrollY class="ux {{showTabs?'awn':''}}" id="scroll-view-container" scrollIntoView="{{scrollIntoView}}" scrollTop="{{scrollTop}}">
                 <dp bind:activityLessThanThreeMin="fv" bind:changeSpikeSubscribe="adH" bind:immeditateBuy="sS" bind:onAssistGoing="j3" bind:onAssistStart="jE" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" bind:onRedeemReward="jD" bind:onShowDetail="handleShowDetailById" bind:remindCaptain="fs" bind:spikeActivityStart="ft" bind:spikeActivityStop="fu" canPartHelpSell="{{canPartHelpSell}}" collectionActivityNo="{{collectionActivityNo}}" curPlayGoodsId="{{targetGoodsId}}" goodsMap="{{topGoodsInfo.isSoldout?topGoodsInfo.goodsMap:tabsIndexGoodsMap[topGoodsInfo.tabKey][topGoodsInfo.tabsIndex]}}" goodsRemindedMap="{{goodsRemindedMap}}" goodsSubscribeNumMap="{{goodsSubscribeNumMap}}" isDistributionHelper="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" isHelpSellAct="{{isHelpSellAct}}" isShareHelpSellActivity="{{isShareHelpSellActivity}}" isSoldOut="{{topGoodsInfo.isSoldout}}" list="{{topGoodsInfo.list}}" serverTime="{{serverTime}}" showGoodsStockType="{{showGoodsStockType}}" status="{{status}}" watermark="{{watermark}}" wx:if="{{targetGoodsId}}"></dp>
                 <s bind:loadMore="loadMoreCacheList" hasMore="{{hasMore}}" noMoreText="" rootMargin="{{900}}">
-                    <v class="eji" id="cate-{{index}}" wx:if="{{tabsMap[tabItem].visibleCount>0&&tabsIndexGoodsMap[tabItem][0][ tabsMap[tabItem].list[0][0] ].index<=tabsLoadIndex}}" wx:for="{{tabs}}" wx:for-item="tabItem" wx:key="index">
-                        <v class="cate-name {{tabsMap[tabItem].showTopLine?'awo':''}}" id="category-{{index}}" wx:if="{{showTabs&&tabsMap[tabItem].visibleCount>0}}">
-                            <v>{{tabsMap[tabItem].categoryName}}</v>
+                    <view class="eji" id="cate-{{index}}" wx:if="{{tabsMap[tabItem].visibleCount>0&&tabsIndexGoodsMap[tabItem][0][ tabsMap[tabItem].list[0][0] ].index<=tabsLoadIndex}}" wx:for="{{tabs}}" wx:for-item="tabItem" wx:key="index">
+                        <view class="cate-name {{tabsMap[tabItem].showTopLine?'awo':''}}" id="category-{{index}}" wx:if="{{showTabs&&tabsMap[tabItem].visibleCount>0}}">
+                            <view>{{tabsMap[tabItem].categoryName}}</view>
                             <ds bind:onAttached="onCateDetectorAttached" tabsIndex="{{index}}"></ds>
-                        </v>
+                        </view>
                         <block wx:if="{{list.length>0&&tabsIndexGoodsMap[tabItem][tabsIndex][ list[0] ].index<=tabsLoadIndex}}" wx:for="{{tabsMap[tabItem].list}}" wx:for-index="tabsIndex" wx:for-item="list" wx:key="index">
                             <block wx:if="{{isUseRecyle}}">
-                                <v class="observer-line" id="top-{{index}}-{{tabsIndex}}"></v>
+                                <view class="observer-line" id="top-{{index}}-{{tabsIndex}}"></view>
                                 <ds bind:onAttached="sE" tabKey="{{tabItem}}" tabsIndex="{{tabsIndex}}"></ds>
                             </block>
-                            <v class="aw8 aw9" style="height: {{frageHeightMap[index][tabsIndex]}}px" wx:if="{{isUseRecyle&&frageHeightMap[index][tabsIndex]}}"></v>
-                            <v id="frag-{{index}}-{{tabsIndex}}" wx:else>
+                            <view class="aw8 aw9" style="height: {{frageHeightMap[index][tabsIndex]}}px" wx:if="{{isUseRecyle&&frageHeightMap[index][tabsIndex]}}"></view>
+                            <view id="frag-{{index}}-{{tabsIndex}}" wx:else>
                                 <dp bind:activityLessThanThreeMin="fv" bind:changeSpikeSubscribe="adH" bind:immeditateBuy="sS" bind:onAssistGoing="j3" bind:onAssistStart="jE" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" bind:onRedeemReward="jD" bind:onShowDetail="handleShowDetailById" bind:spikeActivityStart="ft" bind:spikeActivityStop="fu" canPartHelpSell="{{canPartHelpSell}}" collectionActivityNo="{{collectionActivityNo}}" goodsMap="{{tabsIndexGoodsMap[tabItem][tabsIndex]}}" goodsSubscribeNumMap="{{goodsSubscribeNumMap}}" isDistributionHelper="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" isHelpSellAct="{{isHelpSellAct}}" isShareHelpSellActivity="{{isShareHelpSellActivity}}" list="{{list}}" serverTime="{{serverTime}}" showGoodsStockType="{{showGoodsStockType}}" status="{{status}}" watermark="{{watermark}}"></dp>
-                            </v>
-                            <v class="observer-line" id="bottom-{{index}}-{{tabsIndex}}" wx:if="{{isUseRecyle}}"></v>
+                            </view>
+                            <view class="observer-line" id="bottom-{{index}}-{{tabsIndex}}" wx:if="{{isUseRecyle}}"></view>
                         </block>
-                    </v>
+                    </view>
                 </s>
-                <v class="aw4" wx:if="{{hasMore}}">正在加载中</v>
-                <v class="sold-out-goods-list" wx:elif="{{soldOutGoodsCnt>0}}">
+                <view class="aw4" wx:if="{{hasMore}}">正在加载中</view>
+                <view class="sold-out-goods-list" wx:elif="{{soldOutGoodsCnt>0}}">
                     <block wx:if="{{isSoldOutBlockExpended}}">
-                        <v class="axg" id="sold-out-observer"></v>
-                        <v class="l_" wx:if="{{showSoldOutTopLine}}"></v>
-                        <v class="aw8 aw9" style="height: {{soldoutFragHeight}}px" wx:if="{{isUseRecyle&&soldoutFragHeight}}"></v>
-                        <v id="sold-out-area" wx:else>
+                        <view class="axg" id="sold-out-observer"></view>
+                        <view class="l_" wx:if="{{showSoldOutTopLine}}"></view>
+                        <view class="aw8 aw9" style="height: {{soldoutFragHeight}}px" wx:if="{{isUseRecyle&&soldoutFragHeight}}"></view>
+                        <view id="sold-out-area" wx:else>
                             <dp isSoldOut bind:onShowDetail="handleShowDetailById" bind:remindCaptain="fs" canPartHelpSell="{{canPartHelpSell}}" collectionActivityNo="{{collectionActivityNo}}" goodsMap="{{soldOutGoodsMap}}" goodsRemindedMap="{{goodsRemindedMap}}" goodsSubscribeNumMap="{{goodsSubscribeNumMap}}" isDistributionHelper="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" isHelpSellAct="{{isHelpSellAct}}" isHelpSellActivity="{{isHelpSellActivity}}" isShareHelpSellActivity="{{isShareHelpSellActivity}}" list="{{soldOutGoodsList}}" serverTime="{{serverTime}}" showGoodsStockType="{{showGoodsStockType}}" status="{{status}}" watermark="{{watermark}}"></dp>
-                        </v>
-                        <v bindtap="toggleSoldOutBlock" class="aw5" wx:if="{{goodsCnt}}"> 收起全部 <v class="aw7"></v>
-                        </v>
+                        </view>
+                        <view bindtap="toggleSoldOutBlock" class="aw5" wx:if="{{goodsCnt}}"> 收起全部 <view class="aw7"></view>
+                        </view>
                     </block>
                     <block wx:else>
-                        <v class="l_" wx:if="{{goodsCnt>soldOutGoodsCnt}}"></v>
-                        <v bindtap="toggleSoldOutBlock" class="aw5"> 有{{soldOutGoodsCnt}}款商品被抢光，点击查看 <v class="aw6"></v>
-                        </v>
+                        <view class="l_" wx:if="{{goodsCnt>soldOutGoodsCnt}}"></view>
+                        <view bindtap="toggleSoldOutBlock" class="aw5"> 有{{soldOutGoodsCnt}}款商品被抢光，点击查看 <view class="aw6"></view>
+                        </view>
                     </block>
-                </v>
+                </view>
             </scroll-view>
-            <v class="aw_" wx:if="{{status===ActivityStatus.STOPPED}}">
-                <v bindtap="goToMyOrderListOfActivity" class="btn axb">我的订单</v>
-                <v class="btn axa">团购已结束</v>
-            </v>
-            <v class="aw_" wx:elif="{{status===ActivityStatus.DELETE}}">
-                <v bindtap="goToMyOrderListOfActivity" class="btn axb">我的订单</v>
-                <v class="btn axa">团购已删除</v>
-            </v>
-            <v class="axc" wx:elif="{{status===ActivityStatus.PREVIEW}}">
-                <v class="axd">活动尚未发布</v>
-            </v>
-            <v class="__shopping-bar" wx:else>
+            <view class="aw_" wx:if="{{status===ActivityStatus.STOPPED}}">
+                <view bindtap="goToMyOrderListOfActivity" class="btn axb">我的订单</view>
+                <view class="btn axa">团购已结束</view>
+            </view>
+            <view class="aw_" wx:elif="{{status===ActivityStatus.DELETE}}">
+                <view bindtap="goToMyOrderListOfActivity" class="btn axb">我的订单</view>
+                <view class="btn axa">团购已删除</view>
+            </view>
+            <view class="axc" wx:elif="{{status===ActivityStatus.PREVIEW}}">
+                <view class="axd">活动尚未发布</view>
+            </view>
+            <view class="__shopping-bar" wx:else>
                 <dr showShopCartEntry bind:goActivityOwnerHome="sN" bind:goToMyOrderListOfActivity="goToMyOrderListOfActivity" bind:handleActivityStart="handleActivityStart" bind:handleSubmit="handleSubmit" bind:subscribeActivityStart="subscribeActivityStart" bind:toggleShoppingCart="toggleShoppingCart" countTagExternalCalss="awj" couponPrice="{{couponPrice}}" currentPrice="{{currentPrice}}" endTime="{{endTime}}" isSubscribed="{{isSubscribed}}" lessThan3Minutes="{{lessThan3Minutes}}" minPrice="{{minPrice}}" needsCheckMinPrice="{{needsCheckMinPrice&&fromType!==FROM_TYPE.orderAddGoods}}" orderPrice="{{orderPrice}}" organizer="{{organizer}}" payPrice="{{payPrice}}" serverTime="{{serverTime}}" shopCartExternalClass="awi" shopCartBarEmptyText="{{shopCartBarEmptyText}}" showCaptainEntry="{{fromType!==FROM_TYPE.orderAddGoods}}" showOrderEntry="{{fromType!==FROM_TYPE.orderAddGoods}}" startTime="{{startTime}}" status="{{status}}" submitButtonText="{{fromType!==FROM_TYPE.orderAddGoods?'跟团购买':'完成追加'}}" subscribedNum="{{subscribedNum}}" totalCount="{{totalCount}}"></dr>
-            </v>
-            <v class="aw0 {{shoppingCartVisible?'h4':''}}" wx:if="{{!inPage}}">
-                <v class="av2" slot="body">
-                    <v class="fo">
-                        <v class="t"> 已选{{totalCount}}件商品 </v>
-                        <v bind:tap="toggleShoppingCart" class="l5">
-                            <v class="g0"></v>
-                        </v>
-                    </v>
-                    <v class="aw2">
+            </view>
+            <view class="aw0 {{shoppingCartVisible?'h4':''}}" wx:if="{{!inPage}}">
+                <view class="av2" slot="body">
+                    <view class="fo">
+                        <view class="t"> 已选{{totalCount}}件商品 </view>
+                        <view bind:tap="toggleShoppingCart" class="l5">
+                            <view class="g0"></view>
+                        </view>
+                    </view>
+                    <view class="aw2">
                         <scroll-view scrollY class="arz">
-                            <v class="abd" wx:if="{{totalCount>0}}">
-                                <v class="awk" wx:for="{{selectedList}}" wx:key="*this">
+                            <view class="abd" wx:if="{{totalCount>0}}">
+                                <view class="awk" wx:for="{{selectedList}}" wx:key="*this">
                                     <du bind:countChange="handleCountBlur" bind:decrease="handleCountDecrease" bind:increase="handleCountIncrease" bind:onShowDetail="handleShowDetailById" goodsInfo="{{selectedGoodInfoMap[item]}}" selectSkuInfo="{{selectSkuMap[item]}}" skuId="{{item}}" skuInfo="{{selectedListSkuMap[item]}}"></du>
-                                </v>
-                            </v>
+                                </view>
+                            </view>
                             <bw hintText="购物车还是空的~" type="shoppingCard" wx:else></bw>
                         </scroll-view>
-                    </v>
+                    </view>
                     <t></t>
-                </v>
-            </v>
+                </view>
+            </view>
         </block>
-    </v>
+    </view>
 </template>
-<v class="{{inPage?'awh':''}}" style="{{style.attachCssVars( {isAcgTheme:$isAcgTheme} )}}">
+<view class="{{inPage?'awh':''}}" style="{{style.attachCssVars( {isAcgTheme:$isAcgTheme} )}}">
     <template is="activity" data="{{FROM_TYPE:FROM_TYPE,fromType:fromType,topHeightRpx:topHeightRpx,inPage:inPage,activityInfoLoadError:activityInfoLoadError,goodsLoadError:goodsLoadError,beShield:beShield,status:status,ActivityStatus:ActivityStatus,organizer:organizer,title:title,isFromVideoSwiper:isFromVideoSwiper,redPacketInfo:redPacketInfo,validFirstCoupon:validFirstCoupon,mallCouponVO:mallCouponVO,mallCouponEventInfo:mallCouponEventInfo,discountInfoList:discountInfoList,hasDoubleElevenActivity:hasDoubleElevenActivity,tracking:tracking,showTabs:showTabs,tabs:tabs,tabsMap:tabsMap,selectTabKey:selectTabKey,scrollIntoView:scrollIntoView,scrollTop:scrollTop,targetGoodsId:targetGoodsId,topGoodsInfo:topGoodsInfo,tabsIndexGoodsMap:tabsIndexGoodsMap,isHelpSellAct:isHelpSellAct,canPartHelpSell:canPartHelpSell,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,goodsSubscribeNumMap:goodsSubscribeNumMap,isShareHelpSellActivity:isShareHelpSellActivity,collectionActivityNo:collectionActivityNo,serverTime:serverTime,watermark:watermark,showGoodsStockType:showGoodsStockType,goodsRemindedMap:goodsRemindedMap,hasMore:hasMore,tabsLoadIndex:tabsLoadIndex,isUseRecyle:isUseRecyle,frageHeightMap:frageHeightMap,soldOutGoodsCnt:soldOutGoodsCnt,isSoldOutBlockExpended:isSoldOutBlockExpended,showSoldOutTopLine:showSoldOutTopLine,soldoutFragHeight:soldoutFragHeight,soldOutGoodsList:soldOutGoodsList,soldOutGoodsMap:soldOutGoodsMap,isHelpSellActivity:isHelpSellActivity,goodsCnt:goodsCnt,totalCount:totalCount,currentPrice:currentPrice,minPrice:minPrice,couponPrice:couponPrice,payPrice:payPrice,orderPrice:orderPrice,needsCheckMinPrice:needsCheckMinPrice,endTime:endTime,startTime:startTime,lessThan3Minutes:lessThan3Minutes,isSubscribed:isSubscribed,subscribedNum:subscribedNum,shopCartBarEmptyText:shopCartBarEmptyText,shoppingCartVisible:shoppingCartVisible,selectedList:selectedList,selectedListSkuMap:selectedListSkuMap,selectSkuMap:selectSkuMap,selectedGoodInfoMap:selectedGoodInfoMap}}" wx:if="{{inPage}}"></template>
     <p useCustomClose bind:close="close" customIndex="{{activityDetailLevel}}" show="{{show}}" wx:else>
         <template is="activity" data="{{FROM_TYPE:FROM_TYPE,fromType:fromType,topHeightRpx:topHeightRpx,inPage:inPage,activityInfoLoadError:activityInfoLoadError,goodsLoadError:goodsLoadError,beShield:beShield,status:status,ActivityStatus:ActivityStatus,organizer:organizer,title:title,isFromVideoSwiper:isFromVideoSwiper,redPacketInfo:redPacketInfo,validFirstCoupon:validFirstCoupon,mallCouponVO:mallCouponVO,mallCouponEventInfo:mallCouponEventInfo,discountInfoList:discountInfoList,hasDoubleElevenActivity:hasDoubleElevenActivity,tracking:tracking,showTabs:showTabs,tabs:tabs,tabsMap:tabsMap,selectTabKey:selectTabKey,scrollIntoView:scrollIntoView,scrollTop:scrollTop,targetGoodsId:targetGoodsId,topGoodsInfo:topGoodsInfo,tabsIndexGoodsMap:tabsIndexGoodsMap,isHelpSellAct:isHelpSellAct,canPartHelpSell:canPartHelpSell,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,goodsSubscribeNumMap:goodsSubscribeNumMap,isShareHelpSellActivity:isShareHelpSellActivity,collectionActivityNo:collectionActivityNo,serverTime:serverTime,watermark:watermark,showGoodsStockType:showGoodsStockType,goodsRemindedMap:goodsRemindedMap,hasMore:hasMore,tabsLoadIndex:tabsLoadIndex,isUseRecyle:isUseRecyle,frageHeightMap:frageHeightMap,soldOutGoodsCnt:soldOutGoodsCnt,isSoldOutBlockExpended:isSoldOutBlockExpended,showSoldOutTopLine:showSoldOutTopLine,soldoutFragHeight:soldoutFragHeight,soldOutGoodsList:soldOutGoodsList,soldOutGoodsMap:soldOutGoodsMap,isHelpSellActivity:isHelpSellActivity,goodsCnt:goodsCnt,totalCount:totalCount,currentPrice:currentPrice,minPrice:minPrice,couponPrice:couponPrice,payPrice:payPrice,orderPrice:orderPrice,needsCheckMinPrice:needsCheckMinPrice,endTime:endTime,startTime:startTime,lessThan3Minutes:lessThan3Minutes,isSubscribed:isSubscribed,subscribedNum:subscribedNum,shopCartBarEmptyText:shopCartBarEmptyText,shoppingCartVisible:shoppingCartVisible,selectedList:selectedList,selectedListSkuMap:selectedListSkuMap,selectSkuMap:selectSkuMap,selectedGoodInfoMap:selectedGoodInfoMap}}"></template>
     </p>
     <p bind:close="toggleShoppingCart" customIndex="{{customIndex}}" maskBgColor="{{inPage?'rgba(0, 0, 0, .5)':'transparent'}}" show="{{shoppingCartVisible}}" wx:if="{{inPage}}">
-        <v class="aw0 aw1" slot="body">
-            <v class="av2">
-                <v class="fo">
-                    <v class="t"> 已选{{totalCount}}件商品 </v>
-                    <v bind:tap="toggleShoppingCart" class="l5">
-                        <v class="g0"></v>
-                    </v>
-                </v>
-                <v class="aw2">
+        <view class="aw0 aw1" slot="body">
+            <view class="av2">
+                <view class="fo">
+                    <view class="t"> 已选{{totalCount}}件商品 </view>
+                    <view bind:tap="toggleShoppingCart" class="l5">
+                        <view class="g0"></view>
+                    </view>
+                </view>
+                <view class="aw2">
                     <scroll-view scrollY class="arz">
-                        <v class="abd" wx:if="{{totalCount>0}}">
-                            <v class="awk" wx:for="{{selectedList}}" wx:key="*this">
+                        <view class="abd" wx:if="{{totalCount>0}}">
+                            <view class="awk" wx:for="{{selectedList}}" wx:key="*this">
                                 <du bind:countChange="handleCountBlur" bind:decrease="handleCountDecrease" bind:increase="handleCountIncrease" bind:onShowDetail="handleShowDetailById" goodsInfo="{{selectedGoodInfoMap[item]}}" selectSkuInfo="{{selectSkuMap[item]}}" skuId="{{item}}" skuInfo="{{selectedListSkuMap[item]}}"></du>
-                            </v>
-                        </v>
+                            </view>
+                        </view>
                         <bw hintText="购物车还是空的~" type="shoppingCard" wx:else></bw>
                     </scroll-view>
-                </v>
+                </view>
                 <t></t>
-            </v>
-        </v>
+            </view>
+        </view>
     </p>
     <dq isActivityC inActivity groupBuyCanUse enableAssist bind:close="closeSkuSelector" bind:handleCheckBuyGroup="handleCheckBuyGroup" bind:onAssistConfirm="jE" bind:onSelectSku="handleSelectSku" bind:remindCaptain="fs" class="ayc" collectionActivityNo="{{collectionActivityNo}}" currentPrice="{{currentPrice}}" goodsInfo="{{selectGoodsInfo}}" goodsRemindedMap="{{goodsRemindedMap}}" groupVideoDownloadMod="{{organizer.groupVideoDownloadMod}}" id="sku-selector" minPrice="{{minPrice}}" needsCheckMinPrice="{{needsCheckMinPrice}}" orderGroupSn="{{orderGroupSn}}" selectSkuMap="{{selectSkuMap}}" selectedList="{{selectedList}}" selectedSkuId="{{selectGoodsInfo.selectedSkuId}}" show="{{showDetail}}" singleGroupBuyShareData="{{groupBuyShareData[selectGoodsInfo.goodsId]}}" skuMap="{{skuSelectMap}}" skuTrackingInfo="{{skuTrackingInfo}}" status="{{status}}" totalCount="{{totalCount}}" watermark="{{watermark}}"></dq>
     <dv bind:close="hideSubscribeGuide" bind:subscribe="subscribeMessage" wx:if="{{subscribeGuideVisible}}"></dv>
@@ -177,4 +177,4 @@
     <dw bind:close="sw" bind:receive="sx" captainData="{{organizer}}" doubleEleActivitiesRedPacket="{{$gray.doubleEleActivitiesRedPacket}}" redPacketInfo="{{redPacketType===RED_PACKET_TYPE.superise?superiseRedPacketInfo:subscribeRedPacketInfo}}" redPacketType="{{redPacketType}}" showActivitySkin="{{redPacketSkin[201]}}" wx:if="{{showRedPacketPop&&!canReceiveFirstCoupon}}"></dw>
     <ao inActivity bind:close="sz" bind:receiveSuccess="sz" bind:success="sy" globalDiscountInfo="{{globalDiscountInfo}}" isGlobalDiscount="{{globalFirstCouponPop}}" mallCouponEventInfo="{{mallCouponEventInfo}}" mallCouponVO="{{mallCouponVO}}" organizer="{{organizer}}" wx:if="{{canReceiveFirstCoupon}}"></ao>
     <dx bind:close="sv" bind:usePacket="sv" doubleEleActivitiesRedPacket="{{$gray.doubleEleActivitiesRedPacket}}" isHelpSell="{{activityType===allActivityType.DISTRIBUTION_HELPER}}" maxAmount="{{couponAmount}}" redPacketInfo="{{couponInfoV2}}" redPacketType="{{redPacketType}}" superiseRedPacketInfo="{{superiseRedPacketInfo}}" userName="{{organizer.userName}}" wx:if="{{showOpenPacket}}"></dx>
-</v>
+</view>

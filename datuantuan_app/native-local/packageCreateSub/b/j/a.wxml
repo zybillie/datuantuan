@@ -1,4 +1,4 @@
-<v class="fo"> 相册素材库 <v bindtap="setDataBooleanChange" class="cvy" data-path="show">
-        <v class="lq" wx:if="{{show}}"> 素材内容来自快团团App </v>
-    </v>
-</v>
+<view class="fo"> 相册素材库 <view bindtap="setDataBooleanChange" class="cvy" data-path="show">
+        <view class="lq" wx:if="{{show}}"> 素材内容来自快团团App </view>
+    </view>
+</view>

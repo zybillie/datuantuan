@@ -1,14 +1,14 @@
 <r style="display: contents">
     <el usePlace title="退款权限开通通知"></el>
-    <v class="t">
-        <v class="gya">
-            <v class="j2">{{userInfo.nickName}}</v> 团长 </v>
-        <v class="abi">您好，您的退款权限已开通，可为团员处理退</v>
-    </v>
-    <v class="ach">
-        <v class="ads" wx:for="{{orderSns}}" wx:key="item">
-            <v class="w2">{{item}}</v>
-            <v bind:tap="copy" class="c-0" data-sn="{{item}}">复制</v>
-        </v>
-    </v>
+    <view class="t">
+        <view class="gya">
+            <view class="j2">{{userInfo.nickName}}</view> 团长 </view>
+        <view class="abi">您好，您的退款权限已开通，可为团员处理退</view>
+    </view>
+    <view class="ach">
+        <view class="ads" wx:for="{{orderSns}}" wx:key="item">
+            <view class="w2">{{item}}</view>
+            <view bind:tap="copy" class="c-0" data-sn="{{item}}">复制</view>
+        </view>
+    </view>
 </r>

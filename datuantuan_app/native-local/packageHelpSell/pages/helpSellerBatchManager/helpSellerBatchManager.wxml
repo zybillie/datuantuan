@@ -1,47 +1,47 @@
 <r style="display: contents">
     <el usePlace title="管理帮卖团长"></el>
-    <v class="etm" wx:if="{{ready}}">
+    <view class="etm" wx:if="{{ready}}">
         <og useCheckBox bind:onListChange="handleListChange" class="ek3" filterSelector="{{showFilterSelector}}" id="list-content" selectMap="{{selectMap}}" sortType="{{helpActiveTab}}" tracking="{{tracking}}"></og>
-    </v>
-    <v class="ha">
-        <v class="eo8">
-            <v bindtap="handleSelectAll" class="b-c">
+    </view>
+    <view class="ha">
+        <view class="eo8">
+            <view bindtap="handleSelectAll" class="b-c">
                 <m select="{{allSelected}}"></m>
-                <v class="lj">全选</v>
-            </v>
-            <v bindtap="handleDelete" class="bm1 etn">解除关系</v>
-            <v bindtap="handleMessage" class="bm1 eto {{restChance?'':'ab'}}" wx:if="{{showEntry}}">推送帮卖团</v>
-        </v>
+                <view class="lj">全选</view>
+            </view>
+            <view bindtap="handleDelete" class="bm1 etn">解除关系</view>
+            <view bindtap="handleMessage" class="bm1 eto {{restChance?'':'ab'}}" wx:if="{{showEntry}}">推送帮卖团</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <t></t>
     <i overDialog wxModal id="delete-dialog">
-        <v class="b5l">
-            <v class="ee8">解除后，{{selectList.length===1?'':'他们'}}将无法继续为你帮卖</v>
-            <v class="db4 {{isOneLine?'s_':'etp'}}">
-                <v class="etq">总帮卖金额：¥<text>{{allHelpSellAmountYuan}}</text>
-                </v>
-                <v class="h9" wx:if="{{isOneLine}}"></v>
-                <v class="etq">总推荐团长数：<text>{{allRecUserCnt}}</text>
-                </v>
-            </v>
-            <v class="etr" wx:if="{{selectList.length===1}}">
+        <view class="b5l">
+            <view class="ee8">解除后，{{selectList.length===1?'':'他们'}}将无法继续为你帮卖</view>
+            <view class="db4 {{isOneLine?'s_':'etp'}}">
+                <view class="etq">总帮卖金额：¥<text>{{allHelpSellAmountYuan}}</text>
+                </view>
+                <view class="h9" wx:if="{{isOneLine}}"></view>
+                <view class="etq">总推荐团长数：<text>{{allRecUserCnt}}</text>
+                </view>
+            </view>
+            <view class="etr" wx:if="{{selectList.length===1}}">
                 <j externalClass="ett">
                     <g externalClass="ets" src="{{selectList[0].avatar}}"></g>
                 </j>
-                <v class="amt">{{selectList[0].nickname}}</v>
-            </v>
+                <view class="amt">{{selectList[0].nickname}}</view>
+            </view>
             <scroll-view scrollY class="etu" wx:else>
-                <v class="eib">
-                    <v class="a5o" wx:for="{{selectList}}" wx:key="userNo">
+                <view class="eib">
+                    <view class="a5o" wx:for="{{selectList}}" wx:key="userNo">
                         <j externalClass="etw">
                             <g externalClass="etv" src="{{item.avatar}}"></g>
                         </j>
-                        <v class="amt">{{item.nickname}}</v>
-                    </v>
-                </v>
+                        <view class="amt">{{item.nickname}}</view>
+                    </view>
+                </view>
             </scroll-view>
-        </v>
+        </view>
     </i>
     <an id="_wxModal"></an>
 </r>

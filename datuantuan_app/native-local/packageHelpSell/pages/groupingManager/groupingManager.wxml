@@ -1,23 +1,23 @@
 <r style="display: contents">
     <el usePlace title="管理分组"></el>
-    <v class="t">
-        <v>已有推荐组</v>
-        <v bindtap="handleListSort" class="eo7 {{draging?'draging':''}}" data-path="draging">
-            <a src="wx/e398" vClass="dk8" webp="{{false}}" wx:if="{{!draging}}"></a>{{draging?'完成':'调整顺序'}} </v>
-    </v>
+    <view class="t">
+        <view>已有推荐组</view>
+        <view bindtap="handleListSort" class="eo7 {{draging?'draging':''}}" data-path="draging">
+            <a src="wx/e398" vClass="dk8" webp="{{false}}" wx:if="{{!draging}}"></a>{{draging?'完成':'调整顺序'}} </view>
+    </view>
     <n1 bind:handleModify="handleModify" bind:onListChange="handleListChange" countOneLine="1" enableDrag="{{draging}}" grap="0" itemHeight="96" itemWidth="0" list="{{list}}" wx:if="{{list.length}}"></n1>
-    <v class="tt" wx:else>
+    <view class="tt" wx:else>
         <bw hintText="暂无分组" type="search"></bw>
-    </v>
+    </view>
     <t deltaHeight="138"></t>
-    <v class="cy5" wx:if="{{!draging}}">
-        <v class="eo8">
-            <v bindtap="handleToRecycle" class="eo9">
+    <view class="cy5" wx:if="{{!draging}}">
+        <view class="eo8">
+            <view bindtap="handleToRecycle" class="eo9">
                 <a src="wx/420d" vClass="eo_" webp="{{false}}"></a>
-                <v>回收站</v>
-            </v>
-            <v bindtap="handleAdd" class="btn">添加推荐组({{list.length}}/200)</v>
-        </v>
+                <view>回收站</view>
+            </view>
+            <view bindtap="handleAdd" class="btn">添加推荐组({{list.length}}/200)</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </r>

@@ -1,19 +1,19 @@
 <p slow bind:close="close" show="{{show}}" title="选择自提点">
-    <v class="ico" slot="body">
+    <view class="ico" slot="body">
         <scroll-view scrollY class="scroll-container">
             <s bind:loadMore="loadMoreSite" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{100}}">
-                <v bind:tap="changeSite" class="ads" data-index="{{index}}" wx:for="{{mentionAddressList}}" wx:key="index">
-                    <v class="j2">
+                <view bind:tap="changeSite" class="ads" data-index="{{index}}" wx:for="{{mentionAddressList}}" wx:key="index">
+                    <view class="j2">
                         <text class="aki">{{item.siteName}}</text>
                         <text class="y5" wx:if="{{item.orderCnt>0}}">({{showSiteCancelNumber?item.orderCnt-item.orderCancelNumber:item.orderCnt}})</text>
-                    </v>
-                    <v wx:if="{{selectAddress.siteNo===item.siteNo}}">
-                        <v class="gu"></v>
-                    </v>
-                </v>
+                    </view>
+                    <view wx:if="{{selectAddress.siteNo===item.siteNo}}">
+                        <view class="gu"></view>
+                    </view>
+                </view>
             </s>
         </scroll-view>
-        <v class="gr">{{tips}}</v>
+        <view class="gr">{{tips}}</view>
         <t></t>
-    </v>
+    </view>
 </p>

@@ -1,4 +1,4 @@
-<v class="gk">
-    <v bindtap="handleType" class="dn9 input-class {{value?'':'aam'}}" style="{{value?'':placeholderStyle}}" wx:if="{{!focus&&!typing&&!extTyping}}">{{viewValue===''||viewValue===null?placeholder:viewValue}}</v>
+<view class="gk">
+    <view bindtap="handleType" class="dn9 input-class {{value?'':'aam'}}" style="{{value?'':placeholderStyle}}" wx:if="{{!focus&&!typing&&!extTyping}}">{{viewValue===''||viewValue===null?placeholder:viewValue}}</view>
     <input bindblur="handleBlur" bindconfirm="handleConfirm" bindfocus="handleFocus" bindinput="handleInput" bindtap="handleBeforeFocus" class="dn9 input-class" cursorSpacing="{{cursorSpacing}}" disabled="{{disabled}}" focus="{{focus}}" maxlength="{{maxlength}}" placeholder="{{placeholder}}" placeholderClass="aam" placeholderStyle="{{placeholderStyle}}" type="{{type}}" value="{{value}}" wx:else></input>
-</v>
+</view>

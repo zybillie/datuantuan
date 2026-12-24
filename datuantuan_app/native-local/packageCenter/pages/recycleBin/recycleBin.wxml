@@ -1,91 +1,91 @@
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="handleBack" title="回收站"></el>
-    <v class="fo" style="top: {{kttHeader.navBarHeightRpx-1}}rpx">
-        <v class="t7">
+    <view class="fo" style="top: {{kttHeader.navBarHeightRpx-1}}rpx">
+        <view class="t7">
             <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" externalClass="cp3 {{canClearGroupRecycleBin?isFeedsEditing?'ad2':'auv':''}}" placeholder="搜索团购标题" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
             <block wx:if="{{canClearGroupRecycleBin}}">
-                <v bind:tap="handleEnterFeedsEdit" class="dbe" wx:if="{{!isFeedsEditing}}">
-                    <v>编辑</v>
-                    <v class="dbf"></v>
-                </v>
-                <v bind:tap="showOrderPanel" class="co6" wx:else>
-                    <v class="lj">{{ORDER_OPTIONS_MAP[curOrderSubOption.parentType].name}}</v>
-                    <v class="aic">
-                        <v class="dbg {{curOrderSubOption.order==='asc'?'lz':''}}"></v>
-                        <v class="dbh {{curOrderSubOption.order==='desc'?'lz':''}}"></v>
-                    </v>
-                </v>
+                <view bind:tap="handleEnterFeedsEdit" class="dbe" wx:if="{{!isFeedsEditing}}">
+                    <view>编辑</view>
+                    <view class="dbf"></view>
+                </view>
+                <view bind:tap="showOrderPanel" class="co6" wx:else>
+                    <view class="lj">{{ORDER_OPTIONS_MAP[curOrderSubOption.parentType].name}}</view>
+                    <view class="aic">
+                        <view class="dbg {{curOrderSubOption.order==='asc'?'lz':''}}"></view>
+                        <view class="dbh {{curOrderSubOption.order==='desc'?'lz':''}}"></view>
+                    </view>
+                </view>
             </block>
-        </v>
-        <v class="cy3" wx:if="{{groupFeedsFixedFilterVisible}}">
-            <v bindtap="handleSwitchOpenedActivityTabs" class="cy4 {{item.isActive?'lz':''}}" data-type="{{item.type}}" wx:for="{{openedActivityTabsConfigs}}" wx:key="index">{{item.name}}</v>
-        </v>
-    </v>
-    <v class="bah">
+        </view>
+        <view class="cy3" wx:if="{{groupFeedsFixedFilterVisible}}">
+            <view bindtap="handleSwitchOpenedActivityTabs" class="cy4 {{item.isActive?'lz':''}}" data-type="{{item.type}}" wx:for="{{openedActivityTabsConfigs}}" wx:key="index">{{item.name}}</view>
+        </view>
+    </view>
+    <view class="bah">
         <s reload bind:loadMore="loadRelease" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{releaseList.length}}">
-            <v bindtap="handleClick" class="ack" data-id="{{item.goodsInfo.goodsId}}" data-no="{{item.collectionActivityNo}}" data-participate-count="{{item.participateCount}}" wx:for="{{releaseList}}" wx:key="collectionActivityNo">
+            <view bindtap="handleClick" class="ack" data-id="{{item.goodsInfo.goodsId}}" data-no="{{item.collectionActivityNo}}" data-participate-count="{{item.participateCount}}" wx:for="{{releaseList}}" wx:key="collectionActivityNo">
                 <hz showRestore activityNo="{{item.collectionActivityNo}}" bind:handleRestoreGroup="recoverActivity" data-item="{{item}}" index="{{index}}" isActive="{{activityNoListCacheMap[item.collectionActivityNo]}}" isFeedsEditing="{{isFeedsEditing}}" item="{{item}}" viewGroupbalance="{{viewGroupbalance}}" viewSupplyInfo="{{viewSupplyInfo}}"></hz>
-            </v>
+            </view>
         </s>
         <block wx:else>
-            <v class="tt" wx:if="{{isFinishLoading}}">
+            <view class="tt" wx:if="{{isFinishLoading}}">
                 <bw hintText="{{searchValue?'暂无搜索结果':'暂时还没有发布的团购'}}" type="goods"></bw>
-            </v>
-            <v class="acw" wx:else>
-                <v class="acy"></v>
-                <v class="acy"></v>
-            </v>
+            </view>
+            <view class="acw" wx:else>
+                <view class="acy"></view>
+                <view class="acy"></view>
+            </view>
         </block>
-    </v>
+    </view>
     <t deltaHeight="{{isFeedsEditing?140:0}}"></t>
-    <v class="cy5" wx:if="{{isFeedsEditing}}">
-        <v class="cy6">
-            <v class="aru">
-                <v bindtap="checkBatchDelete" class="dbi {{batchDeleteChecked?'b4-':''}}"></v>
-                <v class="cy7">
-                    <v bindtap="showBatchDelete" class="cy8">选中前{{curBatchDeleteAmount}}条</v>
-                    <v class="cy9"></v>
-                </v>
-            </v>
-            <v bindtap="handleBatchDeleteGroup" class="lm {{activityNoListCacheLength?'':'b'}}">批量清空{{activityNoListCacheLength?'('+activityNoListCacheLength+')':''}}</v>
-        </v>
+    <view class="cy5" wx:if="{{isFeedsEditing}}">
+        <view class="cy6">
+            <view class="aru">
+                <view bindtap="checkBatchDelete" class="dbi {{batchDeleteChecked?'b4-':''}}"></view>
+                <view class="cy7">
+                    <view bindtap="showBatchDelete" class="cy8">选中前{{curBatchDeleteAmount}}条</view>
+                    <view class="cy9"></view>
+                </view>
+            </view>
+            <view bindtap="handleBatchDeleteGroup" class="lm {{activityNoListCacheLength?'':'b'}}">批量清空{{activityNoListCacheLength?'('+activityNoListCacheLength+')':''}}</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <p slow bindclose="hideBatchDelete" bodyClass="dbj" show="{{batchDeleteVisible}}" title="请选择选中条数">
-        <v slot="body">
+        <view slot="body">
             <scroll-view scrollY class="dbk">
-                <v bindtap="handleSelectBatchDeleteOption" class="dbl" data-index="{{index}}" wx:for="{{BATCH_DELETE_CONF}}" wx:key="index">
-                    <v class="dbm">选中前{{item}}条</v>
-                    <v class="r8 {{curBatchDeleteAmount===item?'b4-':''}}"></v>
-                </v>
+                <view bindtap="handleSelectBatchDeleteOption" class="dbl" data-index="{{index}}" wx:for="{{BATCH_DELETE_CONF}}" wx:key="index">
+                    <view class="dbm">选中前{{item}}条</view>
+                    <view class="r8 {{curBatchDeleteAmount===item?'b4-':''}}"></view>
+                </view>
             </scroll-view>
             <t></t>
-        </v>
+        </view>
     </p>
     <p slow bindclose="hideOrderPanel" bodyClass="dbn" show="{{orderPanelVisible}}" title="排序">
-        <v slot="body">
-            <v class="dbo">
-                <v class="left">
-                    <v bindtap="handleSelectOrderOption" class="item {{tempOrderOption.type===item.type?'lz':''}}" data-option="{{item}}" wx:for="{{ORDER_OPTIONS}}" wx:key="type"> {{item.name}} </v>
-                </v>
-                <v class="right">
-                    <v bindtap="handleSelectOrderSubOption" class="dbq" data-option="{{item}}" wx:for="{{ORDER_OPTIONS_MAP[tempOrderOption.type].subOptions}}" wx:key="index">
-                        <v class="dbm">{{item.name}}</v>
-                        <v class="r8 {{tempOrderSubOption.type===item.type?'b4-':''}}"></v>
-                    </v>
-                </v>
-            </v>
-            <v class="dbp">
-                <v bind:tap="handleConfirmSelectOrder" class="btn {{!tempOrderSubOption?'b':''}}">确定</v>
-            </v>
+        <view slot="body">
+            <view class="dbo">
+                <view class="left">
+                    <view bindtap="handleSelectOrderOption" class="item {{tempOrderOption.type===item.type?'lz':''}}" data-option="{{item}}" wx:for="{{ORDER_OPTIONS}}" wx:key="type"> {{item.name}} </view>
+                </view>
+                <view class="right">
+                    <view bindtap="handleSelectOrderSubOption" class="dbq" data-option="{{item}}" wx:for="{{ORDER_OPTIONS_MAP[tempOrderOption.type].subOptions}}" wx:key="index">
+                        <view class="dbm">{{item.name}}</view>
+                        <view class="r8 {{tempOrderSubOption.type===item.type?'b4-':''}}"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="dbp">
+                <view bind:tap="handleConfirmSelectOrder" class="btn {{!tempOrderSubOption?'b':''}}">确定</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <i customWXContentSlot overDialog wxModal id="wx_confirm_delete_modal">
-        <v class="dbr">
-            <v class="dbs">确定清空已选中的团购活动？</v>
-            <v class="dbt">清空后将无法恢复，请谨慎操作！</v>
-        </v>
+        <view class="dbr">
+            <view class="dbs">确定清空已选中的团购活动？</view>
+            <view class="dbt">清空后将无法恢复，请谨慎操作！</view>
+        </view>
     </i>
     <an id="_wxModal"></an>
 </r>

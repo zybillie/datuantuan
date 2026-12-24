@@ -1,19 +1,19 @@
 <r style="display: contents">
     <el usePlace title="更换模版"></el>
-    <v class="h6">
-        <v bindtap="toggleCategoryId" class="tab-item {{curCategoryId===item.categoryId?'lz':''}}" data-id="{{item.categoryId}}" wx:for="{{categoryModels}}" wx:key="index">
-            <v class="a97">{{item.categoryName}}</v>
-        </v>
-    </v>
-    <v class="fwb">
-        <v bindtap="selectTemplate" class="dt_" data-template="{{item}}" wx:for="{{categoryTemplatesMap[curCategoryId]}}" wx:key="index">
-            <v class="gp {{curTemplate.templateId===item.templateId?'b4-':''}}"></v>
-            <v class="gj4">{{item.showContent}}</v>
-        </v>
-    </v>
+    <view class="h6">
+        <view bindtap="toggleCategoryId" class="tab-item {{curCategoryId===item.categoryId?'lz':''}}" data-id="{{item.categoryId}}" wx:for="{{categoryModels}}" wx:key="index">
+            <view class="a97">{{item.categoryName}}</view>
+        </view>
+    </view>
+    <view class="fwb">
+        <view bindtap="selectTemplate" class="dt_" data-template="{{item}}" wx:for="{{categoryTemplatesMap[curCategoryId]}}" wx:key="index">
+            <view class="gp {{curTemplate.templateId===item.templateId?'b4-':''}}"></view>
+            <view class="gj4">{{item.showContent}}</view>
+        </view>
+    </view>
     <t deltaHeight="{{140+24}}"></t>
-    <v class="cy5">
+    <view class="cy5">
         <button bindtap="handleConfirm" class="lm">确认</button>
         <t></t>
-    </v>
+    </view>
 </r>

@@ -1,50 +1,50 @@
 <r style="display: contents">
     <el usePlace title="邀请推荐人"></el>
-    <v class="aea" wx:if="{{!isEmpty}}">
+    <view class="aea" wx:if="{{!isEmpty}}">
         <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" customClass="no-margin-search" placeholder="请输入团员昵称" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
-    </v>
-    <v bind:tap="select" class="exa" data-idx="{{index}}" wx:for="{{listData}}" wx:key="userNo">
-        <v class="gn">
-            <v class="d_h">
+    </view>
+    <view bind:tap="select" class="exa" data-idx="{{index}}" wx:for="{{listData}}" wx:key="userNo">
+        <view class="gn">
+            <view class="d_h">
                 <m disabled="{{item.disabled}}" select="{{item.select}}" wx:if="{{isBatchInvite}}"></m>
-            </v>
-            <v class="h">
+            </view>
+            <view class="h">
                 <j src="{{item.avatar}}"></j>
-            </v>
-            <v class="ah-">
-                <v class="esb">
-                    <v class="j2">{{item.nickName}}</v>
-                </v>
-            </v>
-        </v>
+            </view>
+            <view class="ah-">
+                <view class="esb">
+                    <view class="j2">{{item.nickName}}</view>
+                </view>
+            </view>
+        </view>
         <button catchtap="standardLogClick" class="btn" data-log="8223232" openType="share" wx:if="{{!isBatchInvite}}">
             <e useNew log="8223232">邀请TA</e>
         </button>
-    </v>
+    </view>
     <bw hintText="{{searchValue?'暂无搜索结果':'暂无可邀请团员'}}" type="{{searchValue?'search':'default'}}" wx:if="{{!listData.length&&finishLoading}}"></bw>
     <t deltaHeight="{{144}}"></t>
-    <v class="ha" wx:if="{{!isEmpty}}">
-        <v bind:tap="handleBatchInvite" class="btn" wx:if="{{!isBatchInvite}}">
-            <v class="t"> 批量邀请 </v>
-            <v class="dl"> 通过小程序「消息」通知团员，每人1次/天 </v>
-        </v>
-        <v class="eyq" wx:else>
-            <v bind:tap="quitBatch" class="es1">退出操作</v>
-            <v bind:tap="handleShowInviteDialog" class="aim" style="{{selectCnt===0?'opacity:0.5':''}}">邀请({{selectCnt}})</v>
-        </v>
+    <view class="ha" wx:if="{{!isEmpty}}">
+        <view bind:tap="handleBatchInvite" class="btn" wx:if="{{!isBatchInvite}}">
+            <view class="t"> 批量邀请 </view>
+            <view class="dl"> 通过小程序「消息」通知团员，每人1次/天 </view>
+        </view>
+        <view class="eyq" wx:else>
+            <view bind:tap="quitBatch" class="es1">退出操作</view>
+            <view bind:tap="handleShowInviteDialog" class="aim" style="{{selectCnt===0?'opacity:0.5':''}}">邀请({{selectCnt}})</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <e7 pageSn="{{pageSn}}"></e7>
     <c bind:close="closeInviteDialog" closeType="inner" wx:if="{{showInviteDialog}}">
-        <v class="em0">
-            <v class="t">批量邀请团员</v>
-            <v class="dd">将通过小程序「消息」通知团员</v>
-            <v class="eyr">
+        <view class="em0">
+            <view class="t">批量邀请团员</view>
+            <view class="dd">将通过小程序「消息」通知团员</view>
+            <view class="eyr">
                 <g lazyLoad externalClass="as-" src="{{previewShareImg}}"></g>
-            </v>
-            <v catchtap="handleSendInvite" class="fp" data-log="8223233">
+            </view>
+            <view catchtap="handleSendInvite" class="fp" data-log="8223233">
                 <e useNew log="8223233">发送邀请</e>
-            </v>
-        </v>
+            </view>
+        </view>
     </c>
 </r>

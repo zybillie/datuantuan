@@ -1,9 +1,9 @@
 <p slow bindclose="close" show="{{show}}" title="配送服务">
-    <v class="dns" slot="body">
-        <v bindtap="toggleSelect" class="y_" data-express-type="{{item.expressType}}" wx:for="{{expressList}}" wx:key="index">
-            <v class="amm">{{EXPRESS_NAME[item.expressType]}}</v>
-            <v class="vr" wx:if="{{item.expressType===expressType}}"></v>
-        </v>
+    <view class="dns" slot="body">
+        <view bindtap="toggleSelect" class="y_" data-express-type="{{item.expressType}}" wx:for="{{expressList}}" wx:key="index">
+            <view class="amm">{{EXPRESS_NAME[item.expressType]}}</view>
+            <view class="vr" wx:if="{{item.expressType===expressType}}"></view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

@@ -1,12 +1,12 @@
 <c bind:close="close" showClose="{{false}}">
-    <v catchtap="move" class="ba3">
+    <view catchtap="move" class="ba3">
         <slot name="body" wx:if="{{useSlotBody}}"></slot>
-        <v class="aw2" wx:else>
-            <v class="ba4">{{title}}</v>
-        </v>
-        <v class="ha">
-            <v bindtap="cancel" class="u6">{{cancelText}}</v>
-            <v bindtap="confirm" class="lf">{{confirmText}}</v>
-        </v>
-    </v>
+        <view class="aw2" wx:else>
+            <view class="ba4">{{title}}</view>
+        </view>
+        <view class="ha">
+            <view bindtap="cancel" class="u6">{{cancelText}}</view>
+            <view bindtap="confirm" class="lf">{{confirmText}}</view>
+        </view>
+    </view>
 </c>

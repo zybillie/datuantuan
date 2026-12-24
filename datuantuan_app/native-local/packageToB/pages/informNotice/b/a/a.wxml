@@ -1,16 +1,16 @@
 <i overDialog wxModal contentClass="lt" id="checkSmsNoticePermModal" wrapClass="h1o">
-    <v slot class="fk2">
+    <view slot class="fk2">
         <block wx:if="{{smsNoticePermInfo.forceCheckPerm}}">
-            <v class="t">
-                <v>暂无短信通知权限，请联系团长</v>
-                <v class="d90">「 <g externalClass="bd9" mode="aspectFill" src="{{curUserInfo.avatar}}" wx:if="{{curUserInfo.avatar}}"></g>
-                    <v class="b_d">{{curUserInfo.nickName||''}}</v>」开通 </v>
-            </v>
-            <v class="dd">团长设置路径：「个人中心-团员-管理员-权限设置/订单管理，开启短信通知权限</v>
+            <view class="t">
+                <view>暂无短信通知权限，请联系团长</view>
+                <view class="d90">「 <g externalClass="bd9" mode="aspectFill" src="{{curUserInfo.avatar}}" wx:if="{{curUserInfo.avatar}}"></g>
+                    <view class="b_d">{{curUserInfo.nickName||''}}</view>」开通 </view>
+            </view>
+            <view class="dd">团长设置路径：「个人中心-团员-管理员-权限设置/订单管理，开启短信通知权限</view>
         </block>
         <block wx:elif="{{smsNoticePermInfo.willCheckPerm}}">
-            <v class="t">{{smsNoticePermInfo.forceCheckTimeStr}}起，仅开通【<text class="an6">短信通知</text>】权限的管理员可发送短信，请及时联系团长开通</v>
-            <v class="dd">团长设置路径:「个人中心-团员-管理员-权限设置/订单管理」开启短信通知权限</v>
+            <view class="t">{{smsNoticePermInfo.forceCheckTimeStr}}起，仅开通【<text class="an6">短信通知</text>】权限的管理员可发送短信，请及时联系团长开通</view>
+            <view class="dd">团长设置路径:「个人中心-团员-管理员-权限设置/订单管理」开启短信通知权限</view>
         </block>
-    </v>
+    </view>
 </i>

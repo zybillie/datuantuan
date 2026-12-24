@@ -3,25 +3,25 @@
     <hl>
         <hn audienceCountTip="{{baseInfo.audienceCnt+'人观看'}}" bind:subscribeLive="triggerSubscribe" isSubscribed="{{baseInfo.isSubscribed||isSelf}}" organizer="{{baseInfo.userInfoVo}}" slot="nav-item" track="{{tracking}}" wx:if="{{baseInfo.userInfoVo}}"></hn>
     </hl>
-    <v class="b31">
-        <v class="ll"></v>
-        <v class="b32"> 回放中 </v>
-    </v>
-    <v class="b33">
-        <v bind:tap="sharePanelTap" class="b-" data-type="share-video" openType="share"></v>
-        <v bind:tap="deleteVideo" class="b34" wx:if="{{isSelf}}"></v>
-    </v>
+    <view class="b31">
+        <view class="ll"></view>
+        <view class="b32"> 回放中 </view>
+    </view>
+    <view class="b33">
+        <view bind:tap="sharePanelTap" class="b-" data-type="share-video" openType="share"></view>
+        <view bind:tap="deleteVideo" class="b34" wx:if="{{isSelf}}"></view>
+    </view>
     <eu newVersion bind:close="hideSharePanel" shareParams="{{shareParams}}" show="{{showSharePanel}}" type="{{shareType}}"></eu>
     <an id="_wxModal"></an>
-    <v class="b35" wx:if="{{showEndUp}}">
-        <v class="b36">
+    <view class="b35" wx:if="{{showEndUp}}">
+        <view class="b36">
             <g src="{{baseInfo.userInfoVo.avatar||avatar}}"></g>
-        </v>
-        <v class="b37">
-            <v class="b38">{{baseInfo.userInfoVo.nickName||nickName}}</v>
-            <v class="b39">{{errorMsg||'直播回放已过期'}}</v>
-            <v bindtap="back" class="b3_"> 返回团长主页 {{exitTime>0?exitTime+'(秒)':''}} </v>
-        </v>
-    </v>
+        </view>
+        <view class="b37">
+            <view class="b38">{{baseInfo.userInfoVo.nickName||nickName}}</view>
+            <view class="b39">{{errorMsg||'直播回放已过期'}}</view>
+            <view bindtap="back" class="b3_"> 返回团长主页 {{exitTime>0?exitTime+'(秒)':''}} </view>
+        </view>
+    </view>
     <bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0"></bp>
 </r>

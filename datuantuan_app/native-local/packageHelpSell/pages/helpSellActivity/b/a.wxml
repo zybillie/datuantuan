@@ -1,19 +1,19 @@
 <c bind:close="close" showClose="{{false}}">
-    <v class="hrr">
-        <v bind:tap="close" class="bq"></v>
-        <v class="hrs">{{missionTitle}}</v>
-        <v class="hrt">
-            <v class="bo4">再帮卖<text>{{valueDiff}}</text>团</v>
-            <v class="esr">即可完成今日开团目标</v>
-        </v>
-        <v class="cpl">
-            <v class="hru" style="left: {{hadAchieveNumber-62}}rpx" wx:if="{{doneValue>0&&targetValue!==doneValue}}"> 仅差{{valueDiff}}团 <v class="gr"></v>
-            </v>
-            <v class="bbe" style="width: {{totalProgressBarWidthRpx}}rpx">
-                <v class="hrv" style="width: {{hadAchieveNumber}}rpx"></v>
-            </v>
-        </v>
-        <v bind:tap="close" class="c2f">继续帮卖</v>
-        <v bind:tap="handleBack" class="dml">暂时退出</v>
-    </v>
+    <view class="hrr">
+        <view bind:tap="close" class="bq"></view>
+        <view class="hrs">{{missionTitle}}</view>
+        <view class="hrt">
+            <view class="bo4">再帮卖<text>{{valueDiff}}</text>团</view>
+            <view class="esr">即可完成今日开团目标</view>
+        </view>
+        <view class="cpl">
+            <view class="hru" style="left: {{hadAchieveNumber-62}}rpx" wx:if="{{doneValue>0&&targetValue!==doneValue}}"> 仅差{{valueDiff}}团 <view class="gr"></view>
+            </view>
+            <view class="bbe" style="width: {{totalProgressBarWidthRpx}}rpx">
+                <view class="hrv" style="width: {{hadAchieveNumber}}rpx"></view>
+            </view>
+        </view>
+        <view bind:tap="close" class="c2f">继续帮卖</view>
+        <view bind:tap="handleBack" class="dml">暂时退出</view>
+    </view>
 </c>

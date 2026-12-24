@@ -1,39 +1,39 @@
-<v class="ctl {{showOperate?'hss':''}}">
-    <v bindtap="{{showSelect?'handleItem':''}}" class="b91">
-        <v class="b0c" wx:if="{{showSelect}}">
-            <v class="vr {{isSelected?'es2':''}}"></v>
-        </v>
-        <v class="h5">
-            <v catchtap="handleToCaptain" class="ur">
+<view class="ctl {{showOperate?'hss':''}}">
+    <view bindtap="{{showSelect?'handleItem':''}}" class="b91">
+        <view class="b0c" wx:if="{{showSelect}}">
+            <view class="vr {{isSelected?'es2':''}}"></view>
+        </view>
+        <view class="h5">
+            <view catchtap="handleToCaptain" class="ur">
                 <j externalClass="h" src="{{item.avatar}}"></j>
-            </v>
-            <v class="bkw">
-                <v class="ahj">
-                    <v class="aiz">{{item.nickname}}</v>
+            </view>
+            <view class="bkw">
+                <view class="ahj">
+                    <view class="aiz">{{item.nickname}}</view>
                     <a bind:tap="goToCargoGrade" src="{{LEVEL_TO_ARROW[item.curCaptLevel.level]}}" vClass="cw7" webp="{{false}}" wx:if="{{item.curCaptLevel.level}}"></a>
-                </v>
-                <v class="f2z">
-                    <v class="ea5">团成员<text>{{item.followerCntStr}}</text>
-                    </v>
-                    <v class="ea5">开团次<text>{{item.activityCntStr}}</text>
-                    </v>
-                    <v class="ea5">跟团人次<text>{{item.followActivityCntStr}}</text>
-                    </v>
-                </v>
-                <v class="hst" wx:if="{{item.inviteNickname||item.remark}}">
-                    <v class="b5j" wx:if="{{item.inviteNickname}}">
+                </view>
+                <view class="f2z">
+                    <view class="ea5">团成员<text>{{item.followerCntStr}}</text>
+                    </view>
+                    <view class="ea5">开团次<text>{{item.activityCntStr}}</text>
+                    </view>
+                    <view class="ea5">跟团人次<text>{{item.followActivityCntStr}}</text>
+                    </view>
+                </view>
+                <view class="hst" wx:if="{{item.inviteNickname||item.remark}}">
+                    <view class="b5j" wx:if="{{item.inviteNickname}}">
                         <a src="wx/2d87.png" vClass="hsu" webp="{{false}}"></a>
-                        <v class="hsv">{{item.inviteNickname}}</v>
-                    </v>
-                    <v class="am1" wx:if="{{item.remark}}">备注：{{item.remark}}</v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="hsw" wx:if="{{showOperate}}">
-        <v class="hsx">{{item.time}}申请<text wx:if="{{item.cancelHelpSellTag}}">(取消过关系)</text>
-        </v>
-        <v bindtap="handleReject" class="by1 hsy">驳回</v>
-        <v bindtap="handlePass" class="by1 hsz">通过</v>
-    </v>
-</v>
+                        <view class="hsv">{{item.inviteNickname}}</view>
+                    </view>
+                    <view class="am1" wx:if="{{item.remark}}">备注：{{item.remark}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="hsw" wx:if="{{showOperate}}">
+        <view class="hsx">{{item.time}}申请<text wx:if="{{item.cancelHelpSellTag}}">(取消过关系)</text>
+        </view>
+        <view bindtap="handleReject" class="by1 hsy">驳回</view>
+        <view bindtap="handlePass" class="by1 hsz">通过</view>
+    </view>
+</view>

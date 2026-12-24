@@ -1,16 +1,16 @@
-<v bindtap="kE" class="__{{position}}" wx:if="{{!( hasFollow&&($gray.locationSubscribeMessage&&useIsSubscribe?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )&&loadFinish}}">
-    <v class="ag" wx:if="{{canReceiveSubscribeCoupon}}">
+<view bindtap="kE" class="__{{position}}" wx:if="{{!( hasFollow&&($gray.locationSubscribeMessage&&useIsSubscribe?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )&&loadFinish}}">
+    <view class="ag" wx:if="{{canReceiveSubscribeCoupon}}">
         <a src="{{imgMap[position]['redpacket']}}" vClass="ak"></a>
-    </v>
-    <v class="ag" wx:elif="{{canReceiveGrowthValue}}">
+    </view>
+    <view class="ag" wx:elif="{{canReceiveGrowthValue}}">
         <a src="{{imgMap[position]['czz']}}" vClass="al"></a>
-    </v>
-    <v class="ag" wx:elif="{{canReceiveMallPoint}}">
+    </view>
+    <view class="ag" wx:elif="{{canReceiveMallPoint}}">
         <a src="{{imgMap[position]['jf']}}" vClass="aj"></a>
-    </v>
-    <v class="ag {{shortSubscribeTip?'':'ah'}}" wx:elif="{{visible&&!subscribeChange&&hasSubscribed&&lockSubStatusVal!==SUBSCRIBE_STATUS.ACCEPT&&cloudStorageShowToast}}">
+    </view>
+    <view class="ag {{shortSubscribeTip?'':'ah'}}" wx:elif="{{visible&&!subscribeChange&&hasSubscribed&&lockSubStatusVal!==SUBSCRIBE_STATUS.ACCEPT&&cloudStorageShowToast}}">
         <a src="{{imgMap[position][shortSubscribeTip?'shortSubscribe':'subscribe']}}" vClass="{{shortSubscribeTip?'ai':'ah'}}"></a>
         <e bind:onImpr="kG"></e>
-    </v>
-    <v class="am" wx:else></v>
-</v>
+    </view>
+    <view class="am" wx:else></view>
+</view>

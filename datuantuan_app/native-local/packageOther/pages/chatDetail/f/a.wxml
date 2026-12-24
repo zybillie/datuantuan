@@ -1,7 +1,7 @@
-<v class="hvm">
-    <v class="left">
-        <v class="t"> 团长还未回复？ </v>
-        <v class="dl"> 点击订阅，团长回复及时通知，消息不遗漏！ </v>
-    </v>
-    <v catch:tap="handleSubscribe" class="btn {{isSubscribed?'fzk':'hvo'}}">{{isSubscribed?'已':''}}订阅</v>
-</v>
+<view class="hvm">
+    <view class="left">
+        <view class="t"> 团长还未回复？ </view>
+        <view class="dl"> 点击订阅，团长回复及时通知，消息不遗漏！ </view>
+    </view>
+    <view catch:tap="handleSubscribe" class="btn {{isSubscribed?'fzk':'hvo'}}">{{isSubscribed?'已':''}}订阅</view>
+</view>

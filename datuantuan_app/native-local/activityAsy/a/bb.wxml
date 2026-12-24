@@ -1,6 +1,6 @@
-<v class="gm">
+<view class="gm">
     <a bind:imgLoadFinish="imgLoadFinish" bind:tap="handlePreviewImage" mode="aspectFill" src="{{url}}"></a>
-    <v class="k2" wx:if="{{showMask}}">
+    <view class="k2" wx:if="{{showMask}}">
         <a bind:tap="handlePreviewImage" src="wx/d7b5" vClass="k3"></a>
-    </v>
-</v>
+    </view>
+</view>

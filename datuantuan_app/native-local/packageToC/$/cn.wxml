@@ -1,23 +1,23 @@
 <e useNew bind:onImpr="onImpr" wx:if="{{paymentList&&paymentList.length>0}}">
-    <v class="v7">
-        <v bindtap="oH" class="v9" wx:if="{{isV2}}"> 使用 <a src="{{PAYMENT_INFO[selectedPaymentInfo.payMethod].icon}}"></a>{{PAYMENT_INFO[selectedPaymentInfo.payMethod].desc}}，更换支付方式 <v class="v_"></v>
-        </v>
+    <view class="v7">
+        <view bindtap="oH" class="v9" wx:if="{{isV2}}"> 使用 <a src="{{PAYMENT_INFO[selectedPaymentInfo.payMethod].icon}}"></a>{{PAYMENT_INFO[selectedPaymentInfo.payMethod].desc}}，更换支付方式 <view class="v_"></view>
+        </view>
         <block wx:else>
-            <v bindtap="handleChange" class="v-" data-pay-method="{{item.payMethod}}" wx:for="{{paymentList}}" wx:key="payMethod">
-                <v class="wa" style="background-image: url('{{PAYMENT_INFO[item.payMethod].icon}}')"></v>
-                <v class="wb">{{PAYMENT_INFO[item.payMethod].desc}}</v>
-                <v class="wc" wx:if="{{selectedPaymentInfo.payMethod===item.payMethod}}"></v>
-            </v>
+            <view bindtap="handleChange" class="v-" data-pay-method="{{item.payMethod}}" wx:for="{{paymentList}}" wx:key="payMethod">
+                <view class="wa" style="background-image: url('{{PAYMENT_INFO[item.payMethod].icon}}')"></view>
+                <view class="wb">{{PAYMENT_INFO[item.payMethod].desc}}</view>
+                <view class="wc" wx:if="{{selectedPaymentInfo.payMethod===item.payMethod}}"></view>
+            </view>
         </block>
-    </v>
+    </view>
 </e>
 <p show slow bindclose="oH" title="选择支付方式" wx:if="{{showChangePanel}}">
-    <v class="v7 v8" slot="body">
-        <v bindtap="handleChange" class="v-" data-pay-method="{{item.payMethod}}" wx:for="{{paymentList}}" wx:key="payMethod">
-            <v class="wa" style="background-image: url('{{PAYMENT_INFO[item.payMethod].icon}}')"></v>
-            <v class="wb">{{PAYMENT_INFO[item.payMethod].desc}}</v>
-            <v class="wc" wx:if="{{selectedPaymentInfo.payMethod===item.payMethod}}"></v>
-        </v>
+    <view class="v7 v8" slot="body">
+        <view bindtap="handleChange" class="v-" data-pay-method="{{item.payMethod}}" wx:for="{{paymentList}}" wx:key="payMethod">
+            <view class="wa" style="background-image: url('{{PAYMENT_INFO[item.payMethod].icon}}')"></view>
+            <view class="wb">{{PAYMENT_INFO[item.payMethod].desc}}</view>
+            <view class="wc" wx:if="{{selectedPaymentInfo.payMethod===item.payMethod}}"></view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

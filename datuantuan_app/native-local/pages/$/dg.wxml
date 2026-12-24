@@ -1,13 +1,13 @@
-<v class="af5 {{isSoldOut?'aa-':''}}">
-    <v class="afw">
-        <v class="afx" wx:for="{{showAllStatus?stepList:shortStepList}}" wx:key="*this"> 已团≥{{item.buyNum}}，价格<text class="{{diffCountObj.price===item.price?'af1':''}}">¥{{stepPrice.formatPrice(item.price)}}</text>
+<view class="af5 {{isSoldOut?'aa-':''}}">
+    <view class="afw">
+        <view class="afx" wx:for="{{showAllStatus?stepList:shortStepList}}" wx:key="*this"> 已团≥{{item.buyNum}}，价格<text class="{{diffCountObj.price===item.price?'af1':''}}">¥{{stepPrice.formatPrice(item.price)}}</text>
             <block wx:if="{{!isSoldOut&&diffCountObj.nextStep===item.price&&diffCountObj.diffCount}}">
                 <a src="wx/8aa9" vClass="af6"></a>
                 <text class="afz">差{{diffCountObj.diffCount}}件</text>
             </block>
-        </v>
-    </v>
-    <v class="gr">*截团后差价原路退</v>
-    <v capture-catch:tap="qk" class="af2" wx:if="{{stepList.length>3}}"> {{showAllStatus?'收起':'展开全部'}} <a src="wx/c337" vClass="af3 {{showAllStatus?'af7':''}}"></a>
-    </v>
-</v>
+        </view>
+    </view>
+    <view class="gr">*截团后差价原路退</view>
+    <view capture-catch:tap="qk" class="af2" wx:if="{{stepList.length>3}}"> {{showAllStatus?'收起':'展开全部'}} <a src="wx/c337" vClass="af3 {{showAllStatus?'af7':''}}"></a>
+    </view>
+</view>

@@ -1,44 +1,44 @@
 <r style="display: contents">
-    <v class="ghu">
+    <view class="ghu">
         <el usePlace title="快递信息"></el>
-        <v class="du8" wx:if="{{isJoinOrderRecordExist}}"> 拼团订单添加物流信息后将自动免拼 </v>
-        <v class="ze">
-            <v class="ghv">快递单号</v>
-            <v class="ghw">
+        <view class="du8" wx:if="{{isJoinOrderRecordExist}}"> 拼团订单添加物流信息后将自动免拼 </view>
+        <view class="ze">
+            <view class="ghv">快递单号</view>
+            <view class="ghw">
                 <input bindblur="Un" bindfocus="onFocus" bindinput="Uo" class="express-no-input y4" placeholder="请输入" placeholderClass="aam" value="{{expressNo}}"></input>
-                <v bindtap="handleClear" class="ar_" wx:if="{{expressNo}}"></v>
-                <v bindtap="handleScan" class="fpr"></v>
-            </v>
-        </v>
-        <v bindtap="Uy" class="ze">
-            <v class="ghv">快递公司</v>
-            <v class="ghw">
-                <v class="cxn">
+                <view bindtap="handleClear" class="ar_" wx:if="{{expressNo}}"></view>
+                <view bindtap="handleScan" class="fpr"></view>
+            </view>
+        </view>
+        <view bindtap="Uy" class="ze">
+            <view class="ghv">快递公司</view>
+            <view class="ghw">
+                <view class="cxn">
                     <text class="{{expressCompany?'gh1':'gh2'}}">{{expressCompany?expressCompany:'未选择'}}</text>
                     <g externalClass="c8e" src="https://promotion.pddpic.com/promo/ktt/wx/7044.png.slim.png"></g>
-                </v>
-            </v>
-        </v>
-        <v class="pg">
-            <v bindtap="confirm" class="ghz">保存</v>
-            <v bindtap="delete" class="gh0" wx:if="{{showDeleteBtn}}">删除</v>
-        </v>
-    </v>
+                </view>
+            </view>
+        </view>
+        <view class="pg">
+            <view bindtap="confirm" class="ghz">保存</view>
+            <view bindtap="delete" class="gh0" wx:if="{{showDeleteBtn}}">删除</view>
+        </view>
+    </view>
     <p slow bind:close="Uz" show="{{showSelectCompanyPanel}}" title="选择快递公司">
-        <v class="a3_" slot="body">
+        <view class="a3_" slot="body">
             <eg bind:onSearch="UA" exClsSearchClass="gh3" placeholder="请输入快递公司" placeholderStyle="color: #9C9C9C;" searchValue="{{searchCompany}}"></eg>
             <scroll-view scrollY class="gh4" wx:if="{{searchCompanys.length>0}}">
-                <v catchtap="UB" class="gh6" data-item="{{item}}" wx:for="{{searchCompanys}}" wx:key="index">
+                <view catchtap="UB" class="gh6" data-item="{{item}}" wx:for="{{searchCompanys}}" wx:key="index">
                     <text class="f1s">{{item}}</text>
                     <g externalClass="h7" src="https://promotion.pddpic.com/promo/ktt/wx/9e6a.png.slim.png" wx:if="{{item===expressCompany}}"></g>
-                </v>
+                </view>
             </scroll-view>
-            <v class="gh5" wx:else>
+            <view class="gh5" wx:else>
                 <g src="https://promotion.pddpic.com/promo/ktt/wx/8288.png.slim.png"></g>
                 <p>暂无搜索结果，请检查快递名称是否输入正确或选择【其他】物流方式</p>
-            </v>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <tq bind:close="closeCompanyDialog" bind:confirm="Uq" companyList="{{suggestCompanyList}}" wx:if="{{showSuggestionCompanyDialog}}"></tq>
     <an id="_wxModal"></an>

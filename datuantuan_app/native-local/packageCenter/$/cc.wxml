@@ -1,26 +1,26 @@
 <p bind:close="close" maskBgColor="{{maskBgColor}}" show="{{show}}">
-    <v class="uw" slot="body">
-        <v class="t">{{title}}</v>
+    <view class="uw" slot="body">
+        <view class="t">{{title}}</view>
         <scroll-view scrollX class="ux" style="padding: 0 24rpx">
-            <v class="uy">
-                <v bind:tap="chooseImg" class="uz u2">
-                    <v class="tq">
-                        <v class="u3"></v>
-                        <v class="u4">从相册选择</v>
-                        <v class="gr">建议尺寸(750*{{backgroundType===1?400:580}})</v>
-                    </v>
-                </v>
-                <v bind:tap="nY" class="uz" data-img-src="{{item}}" data-index="{{index}}" wx:for="{{backgroundImgList}}" wx:key="index">
+            <view class="uy">
+                <view bind:tap="chooseImg" class="uz u2">
+                    <view class="tq">
+                        <view class="u3"></view>
+                        <view class="u4">从相册选择</view>
+                        <view class="gr">建议尺寸(750*{{backgroundType===1?400:580}})</view>
+                    </view>
+                </view>
+                <view bind:tap="nY" class="uz" data-img-src="{{item}}" data-index="{{index}}" wx:for="{{backgroundImgList}}" wx:key="index">
                     <a mode="aspectFill" src="{{item}}" vClass="u0"></a>
-                    <v class="dx">
+                    <view class="dx">
                         <m useWhiteTheme height="40" select="{{selectImgIndex===index}}" width="40"></m>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
         </scroll-view>
-        <v class="u5">
-            <v bind:tap="cancel" class="btn u6">取消</v>
-            <v bind:tap="submit" class="btn lf">确认使用</v>
-        </v>
-    </v>
+        <view class="u5">
+            <view bind:tap="cancel" class="btn u6">取消</view>
+            <view bind:tap="submit" class="btn lf">确认使用</view>
+        </view>
+    </view>
 </p>

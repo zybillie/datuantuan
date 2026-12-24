@@ -1,5 +1,5 @@
 <c bind:close="close" closeType="inner">
-    <v class="bax">
-        <v bindtap="subscribe" class="bay"></v>
-    </v>
+    <view class="bax">
+        <view bindtap="subscribe" class="bay"></view>
+    </view>
 </c>

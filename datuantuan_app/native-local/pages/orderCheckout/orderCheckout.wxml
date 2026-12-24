@@ -2,106 +2,106 @@
     <el customBackHandle usePlace bindback="backDialog" title="{{showBroadcast&&bubbleList.length>0?'':pageDisplayInfo.title}}">
         <b bubbleList="{{bubbleList}}" wx:if="{{showBroadcast&&bubbleList.length>0}}"></b>
     </el>
-    <v class="gk" style="{{style.attachCssVars( {isAcgTheme:subActivityType===9,kttFontScale:kttFontScale} )}}">
+    <view class="gk" style="{{style.attachCssVars( {isAcgTheme:subActivityType===9,kttFontScale:kttFontScale} )}}">
         <fz addressInfoVo="{{addressInfoVo}}" bind:removeRelativesAddress="removeRelativesAddress" bindchange="c4" bindchangeMentionAddress="changeMentionAddress" bindchangeRelativesAddress="changeRelativesAddress" bindchooseAddress="chooseAddress" cityDeliveryDesc="{{cityDeliveryDesc}}" expressList="{{expressList}}" expressType="{{expressType}}" gapHeightRpx="{{0}}" intraCityDeliveryCostDesc="{{intraCityDeliveryCostDesc}}" relativesAddressInfo="{{relativesAddressInfo}}" selfAddressInfo="{{selfAddressInfo}}" showAddressSelector="{{showAddressSelector}}" subActivityType="{{subActivityType}}" supportBuyForRelatives="{{supportBuyForRelatives}}"></fz>
         <fv bind:update="dP" realNameCardInfo="{{realNameCardInfo}}" wx:if="{{needIdCard}}"></fv>
-        <v class="bj5">
-            <v class="bjw" wx:if="{{followTips}}">团长温馨提示：{{followTips}}</v>
-            <v bindtap="openFirstOrderPanel" class="bj7" wx:elif="{{firstOrderServicePromiseText&&expressType===EXPRESS_TYPE.express}}">
-                <v class="left">
+        <view class="bj5">
+            <view class="bjw" wx:if="{{followTips}}">团长温馨提示：{{followTips}}</view>
+            <view bindtap="openFirstOrderPanel" class="bj7" wx:elif="{{firstOrderServicePromiseText&&expressType===EXPRESS_TYPE.express}}">
+                <view class="left">
                     <g src="https://promotion.pddpic.com/promo/ktt/wx/2c47.png.slim.png"></g>
                     <text>首单无忧：{{firstOrderServicePromiseText}}</text>
-                </v>
+                </view>
                 <g externalClass="d" src="https://promotion.pddpic.com/promo/ktt/wx/b64f.png.slim.png"></g>
-            </v>
-            <v class="bj6" wx:elif="{{util.getPromiseContent(promiseList,expressType)}}">
+            </view>
+            <view class="bj6" wx:elif="{{util.getPromiseContent(promiseList,expressType)}}">
                 <g src="https://promotion.pddpic.com/promo/ktt/wx/2c47.png.slim.png"></g>
                 <text>团长承诺：{{util.getPromiseContent(promiseList,expressType)}}</text>
-            </v>
-        </v>
-        <v class="bju" wx:if="{{subActivityType===9}}">
-            <v class="j">团内昵称<text>*</text>
-            </v>
+            </view>
+        </view>
+        <view class="bju" wx:if="{{subActivityType===9}}">
+            <view class="j">团内昵称<text>*</text>
+            </view>
             <f3 customInput focus bindblur="handleStandardBlur" bindinput="L" data-maxlength="{{8}}" data-maxlength-message="最多不能超过8个字" data-path="acgGroupNickname" inputValue="{{acgGroupNickname}}" inputareaClass="bjv" placeholder="请输入团内昵称，将展示在排表中" placeholderStyle="color:#9c9c9c"></f3>
-        </v>
+        </view>
         <fl addressInfo="{{selfAddressInfo}}" bind:chooseAddress="chooseAddress" bind:customImgChange="handleCustomImgChange" bind:inputChange="handleInput" bind:openCustomSelectPanel="openCustomSelectPanel" displayCustomList="{{displayCustomList}}" expressType="{{expressType}}" showAddressSelector="{{showAddressSelector}}"></fl>
         <f0 acgExpressInfo="{{acgExpressInfoWithGroup.acgExpressInfo}}" addrName="{{name}}" bind:countBlur="handleCountBlur" bind:countDecrease="handleCountDecrease" bind:countIncrease="handleCountIncrease" couponInfoText="{{couponInfoText}}" displayPromotionList="{{displayPromotionList}}" displayType="{{displayType}}" goodsMap="{{goodsMap}}" groupBuyParams="{{groupBuyParams}}" isZeroSignUpActivity="{{isZeroSignUpActivity}}" mallCouponText="{{mallCouponText}}" multiDiscountText="{{multiDiscountText}}" numberSum="{{numberSum}}" orderAmountVO="{{orderAmountVO}}" orderingSkuGivingGoodsMap="{{orderingSkuGivingGoodsMap}}" relativesAddressInfo="{{relativesAddressInfo}}" relativesSkuGoodsList="{{relativesSkuGoodsList}}" shipAmountDesc="{{shipAmountDesc}}" skuGoodsList="{{skuGoodsList}}" subActivityType="{{subActivityType}}" useOrderAmountVO="{{useOrderAmountVO}}" vipInfoText="{{vipInfoText}}"></f0>
         <fw bindchange="dv" signUpCustomList="{{signUpCustomList}}" signUpCustomValMap="{{signUpCustomValMap}}" wx:if="{{signUpCustomList&&signUpCustomList.length}}"></fw>
-        <v class="am1" wx:if="{{!pageDisplayInfo.disableRemark}}">
+        <view class="am1" wx:if="{{!pageDisplayInfo.disableRemark}}">
             <text>备注</text>
             <f3 adjustPosition customInput focus bindblur="handleBuyerMemoBlur" bindinput="dS" bindonTap="handleBuyerMemoTap" cursorSpacing="{{200}}" inputValue="{{buyerMemo}}" inputareaClass="y4" placeholder="请输入您需要备注的内容" placeholderStyle="color:#9c9c9c"></f3>
-        </v>
-        <v class="bjj" wx:if="{{customPaymentList.length>0&&subActivityType!==9}}">
+        </view>
+        <view class="bjj" wx:if="{{customPaymentList.length>0&&subActivityType!==9}}">
             <f2 bindchange="bN" paymentList="{{customPaymentList}}" trackingInfo="{{tracking}}"></f2>
-        </v>
-        <v class="bjk">
+        </view>
+        <view class="bjk">
             <bn checked="{{kttIsAgree}}" isB="{{false}}" wrapStyle="padding: 24rpx"></bn>
-        </v>
-        <v class="bis">
-            <v class="bjx" wx:if="{{util.hasBottomBarTip(expressType,selfAddressInfo,relativesAddressInfo,ADDRESS_INVALID_TYPE,EXPRESS_TYPE,hasLadderPriceGoods)}}"></v>
-            <v class="bjy" wx:elif="{{subActivityType===9}}"></v>
-        </v>
-        <v class="ha {{buyerMemoFocus?'t6':''}}">
-            <v class="bj2" wx:if="{{subActivityType===9}}">下单无需支付，后续收款方式请与团长自行沟通，商品和服务由团长独立提供并承担全部责任</v>
-            <v class="gr" wx:if="{{util.showNoExpressTip(expressType,selfAddressInfo,ADDRESS_INVALID_TYPE,EXPRESS_TYPE)&&expressType===EXPRESS_TYPE.express}}">该商品不支持配送到当前地址</v>
-            <v class="gr" wx:elif="{{util.showNoExpressTip(expressType,relativesAddressInfo,ADDRESS_INVALID_TYPE,EXPRESS_TYPE)&&expressType===EXPRESS_TYPE.express}}">该商品不支持配送到当前地址</v>
-            <v class="gr" wx:elif="{{hasLadderPriceGoods}}">本订单含参与阶梯价优惠商品，截团后为您退还阶梯价差价</v>
-            <v class="bj3" wx:elif="{{showLocalLifeTips}}">
+        </view>
+        <view class="bis">
+            <view class="bjx" wx:if="{{util.hasBottomBarTip(expressType,selfAddressInfo,relativesAddressInfo,ADDRESS_INVALID_TYPE,EXPRESS_TYPE,hasLadderPriceGoods)}}"></view>
+            <view class="bjy" wx:elif="{{subActivityType===9}}"></view>
+        </view>
+        <view class="ha {{buyerMemoFocus?'t6':''}}">
+            <view class="bj2" wx:if="{{subActivityType===9}}">下单无需支付，后续收款方式请与团长自行沟通，商品和服务由团长独立提供并承担全部责任</view>
+            <view class="gr" wx:if="{{util.showNoExpressTip(expressType,selfAddressInfo,ADDRESS_INVALID_TYPE,EXPRESS_TYPE)&&expressType===EXPRESS_TYPE.express}}">该商品不支持配送到当前地址</view>
+            <view class="gr" wx:elif="{{util.showNoExpressTip(expressType,relativesAddressInfo,ADDRESS_INVALID_TYPE,EXPRESS_TYPE)&&expressType===EXPRESS_TYPE.express}}">该商品不支持配送到当前地址</view>
+            <view class="gr" wx:elif="{{hasLadderPriceGoods}}">本订单含参与阶梯价优惠商品，截团后为您退还阶梯价差价</view>
+            <view class="bj3" wx:elif="{{showLocalLifeTips}}">
                 <g externalClass="aio" src="https://promotion.pddpic.com/promo/ktt/wx/a04d.png.slim.png"></g>
-                <v>下单后请及时和团长确认卡券使用时间。若未退款，卡券使用时间到后的第三天团长可提现对应资金</v>
-            </v>
+                <view>下单后请及时和团长确认卡券使用时间。若未退款，卡券使用时间到后的第三天团长可提现对应资金</view>
+            </view>
             <bn bind:checkboxChange="checkboxChange" checked="{{kttIsAgree}}" isB="{{false}}" wrapStyle="padding: 24rpx"></bn>
-            <v bindtap="submit" class="bj4" wx:if="{{subActivityType===9}}"> 确认下单 </v>
-            <v class="bjo az0" wx:else>
-                <v class="avd az0">
+            <view bindtap="submit" class="bj4" wx:if="{{subActivityType===9}}"> 确认下单 </view>
+            <view class="bjo az0" wx:else>
+                <view class="avd az0">
                     <block wx:if="{{useOrderAmountVO&&orderAmountVO.orderAmount||isZeroSignUpActivity}}">
-                        <v class="bjp">
+                        <view class="bjp">
                             <text>实际支付：</text>
                             <text class="di">¥</text>
                             <text class="g5">{{orderAmountVO.orderAmount||0}}</text>
-                        </v>
-                        <v class="bjq" wx:if="{{orderAmountVO.couponPriceYuan>0}}">
+                        </view>
+                        <view class="bjq" wx:if="{{orderAmountVO.couponPriceYuan>0}}">
                             <text>已优惠¥{{orderAmountVO.couponPriceYuan}}</text>
-                        </v>
+                        </view>
                     </block>
-                </v>
-                <v bindtap="submit" class="lf {{needIdCard&&!realNameCardInfo.cardSnapshotId||!isZeroSignUpActivity&&(!useOrderAmountVO||!orderAmountVO.orderAmount)||expressType===EXPRESS_TYPE.express&&(selfAddressInfo.invalidType!==ADDRESS_INVALID_TYPE.VALID||relativesAddressInfo.invalidType!==ADDRESS_INVALID_TYPE.VALID)?'bjs':''}} az0">{{selectedPaymentInfo.payMethod===PAY_TYPES.FRIEND_PAY?'找好友代付':pageDisplayInfo.payBtn}}</v>
-            </v>
-            <v class="bjz" wx:if="{{orderAmountVO.couponPrice>0}}">
-                <v class="gp bj0"></v>
+                </view>
+                <view bindtap="submit" class="lf {{needIdCard&&!realNameCardInfo.cardSnapshotId||!isZeroSignUpActivity&&(!useOrderAmountVO||!orderAmountVO.orderAmount)||expressType===EXPRESS_TYPE.express&&(selfAddressInfo.invalidType!==ADDRESS_INVALID_TYPE.VALID||relativesAddressInfo.invalidType!==ADDRESS_INVALID_TYPE.VALID)?'bjs':''}} az0">{{selectedPaymentInfo.payMethod===PAY_TYPES.FRIEND_PAY?'找好友代付':pageDisplayInfo.payBtn}}</view>
+            </view>
+            <view class="bjz" wx:if="{{orderAmountVO.couponPrice>0}}">
+                <view class="gp bj0"></view>
                 <text class="j0">已优惠¥{{orderAmountVO.couponPriceYuan}}</text>
-            </v>
+            </view>
             <block wx:elif="{{payBtnLabelTag}}">
-                <v class="bjz" wx:if="{{payBtnLabelTag.oneSkuQuantity&&payBtnLabelTag.oneSkuQuantity<=20}}">
-                    <v class="gp bag"></v>
+                <view class="bjz" wx:if="{{payBtnLabelTag.oneSkuQuantity&&payBtnLabelTag.oneSkuQuantity<=20}}">
+                    <view class="gp bag"></view>
                     <text class="j0">最后{{payBtnLabelTag.oneSkuQuantity}}件</text>
-                </v>
-                <v class="bjz" wx:elif="{{payBtnLabelTag.oneSkuQuantity>20&&payBtnLabelTag.oneSkuQuantity<=50}}">
-                    <v class="gp bj1"></v>
+                </view>
+                <view class="bjz" wx:elif="{{payBtnLabelTag.oneSkuQuantity>20&&payBtnLabelTag.oneSkuQuantity<=50}}">
+                    <view class="gp bj1"></view>
                     <text class="j0">马上卖完</text>
-                </v>
-                <v class="bjz" wx:elif="{{payBtnLabelTag.closeTag}}">
-                    <v class="gp bj1"></v>
+                </view>
+                <view class="bjz" wx:elif="{{payBtnLabelTag.closeTag}}">
+                    <view class="gp bj1"></view>
                     <text class="j0">即将截团</text>
-                </v>
-                <v class="bjz" wx:elif="{{payBtnLabelTag.nhourDeliveryTag}}">
-                    <v class="gp bj0"></v>
+                </view>
+                <view class="bjz" wx:elif="{{payBtnLabelTag.nhourDeliveryTag}}">
+                    <view class="gp bj0"></view>
                     <text class="j0">{{payBtnLabelTag.nhourDeliveryTag}}内发货</text>
-                </v>
-                <v class="bjz" wx:elif="{{payBtnLabelTag.orderPersonGroupTag}}">
-                    <v class="gp bag"></v>
+                </view>
+                <view class="bjz" wx:elif="{{payBtnLabelTag.orderPersonGroupTag}}">
+                    <view class="gp bag"></view>
                     <text class="j0">{{payBtnLabelTag.orderPersonGroupTag}}人在抢</text>
-                </v>
+                </view>
             </block>
             <t></t>
-        </v>
+        </view>
         <t></t>
-        <v catchtap="cX" class="bjt" wx:if="{{showDisableOperateMask}}"></v>
-    </v>
-    <v style="{{style.attachCssVars( {isAcgTheme:subActivityType===9} )}}">
+        <view catchtap="cX" class="bjt" wx:if="{{showDisableOperateMask}}"></view>
+    </view>
+    <view style="{{style.attachCssVars( {isAcgTheme:subActivityType===9} )}}">
         <fx activityNo="{{activityNo}}" addressInfoVo="{{addressInfoVo}}" bind:back="back" bind:close="dr" cmShareData="{{cmShareData}}" createOrderRes="{{createOrderRes}}" displayType="{{displayType}}" goodsInfo="{{firstLadderPriceGoods}}" hasLadderPriceGoods="{{hasLadderPriceGoods}}" ownerUserNo="{{ownerUserNo}}" subActivityType="{{subActivityType}}" subPopExtra="{{subPopExtra}}" sucPopConfig="{{sucPopConfig}}" wheelStyle="{{wheelStyle}}" wx:if="{{paySuccessVisible}}"></fx>
         <an id="_wxModal"></an>
-    </v>
+    </view>
     <fr bind:close="closePayTimeoutPop" wx:if="{{payTimeoutVisible}}"></fr>
     <fy bind:cancel="c2" bind:confirm="chooseAddress" wx:if="{{showChangeAddress}}"></fy>
     <ft bind:closeOrder="closeOrderToPay" bind:goDetail="goDetailToPay" bind:reCheckout="reCheckoutToPay" bind:rePay="rePayToPay" defaultAvatarList="{{waitToPaySaleTipMap[activityNo].avatarList}}" endTime="{{waitToPayEndTime}}" salesTip="{{waitToPaySaleTipMap[activityNo].salesTip}}" wx:if="{{showWaitToPayPop}}"></ft>

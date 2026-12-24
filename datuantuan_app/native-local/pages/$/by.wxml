@@ -1,20 +1,20 @@
 <p overHeader slow bind:close="close" show="{{show}}">
-    <v class="rn" slot="body">
-        <v class="m7">
-            <v class="rq">
+    <view class="rn" slot="body">
+        <view class="m7">
+            <view class="rq">
                 <a src="wx/5a46" vClass="lj"></a>
-                <v class="rr">首单无忧</v>
-            </v>
+                <view class="rr">首单无忧</view>
+            </view>
             <a bindtap="close" src="wx/b849" vClass="bq"></a>
-        </v>
+        </view>
         <scroll-view scrollY class="ro">
-            <v class="rp">
-                <v class="t" wx:if="{{groupServicePromiseInfo.afterSaleService}}">售后标准</v>
-                <v class="dd" wx:if="{{groupServicePromiseInfo.afterSaleService}}">
+            <view class="rp">
+                <view class="t" wx:if="{{groupServicePromiseInfo.afterSaleService}}">售后标准</view>
+                <view class="dd" wx:if="{{groupServicePromiseInfo.afterSaleService}}">
                     <text>{{groupServicePromiseInfo.afterSaleService}}</text>
-                </v>
-            </v>
+                </view>
+            </view>
         </scroll-view>
-    </v>
+    </view>
     <t></t>
 </p>

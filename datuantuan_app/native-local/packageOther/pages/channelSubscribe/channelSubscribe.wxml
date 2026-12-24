@@ -2,50 +2,50 @@
     <el usePlace title="渠道订阅码"></el>
     <block wx:if="{{showPageContent}}">
         <s bind:loadMore="loadChannelSubscribeList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" wx:if="{{listData.length>0}}">
-            <v bind:tap="goToChannelData" class="eqj" data-idx="{{index}}" wx:for="{{listData}}" wx:key="codeNo">
-                <v class="bk6">
+            <view bind:tap="goToChannelData" class="eqj" data-idx="{{index}}" wx:for="{{listData}}" wx:key="codeNo">
+                <view class="bk6">
                     <g lazyLoad showImgLoading catch:tap="handlePreviewImg" data-idx="{{index}}" externalClass="att" mode="aspectFill" quality="{{50}}" resizeMaxWidth="{{140}}" src="{{item.codeUrl}}"></g>
-                    <v class="right">
-                        <v class="b50">
-                            <v class="e0h">
+                    <view class="right">
+                        <view class="b50">
+                            <view class="e0h">
                                 <text>{{item.codeName}}</text>
                                 <g catch:tap="handleMore" data-idx="{{index}}" externalClass="f1" src="{{imgUtil.getCDNImgURL('wx/08b8')}}"></g>
-                            </v>
-                            <v class="fi3">投放页面：{{item.codeType===2?'专题':'个人主页'}}</v>
-                            <v class="fi3">{{item.createStr}}</v>
-                        </v>
-                        <v catch:tap="handleSaveSubscribe" class="fi4" data-idx="{{index}}"> 保存订阅码 </v>
-                    </v>
-                </v>
-                <v class="s-">
-                    <v class="fi5">
+                            </view>
+                            <view class="fi3">投放页面：{{item.codeType===2?'专题':'个人主页'}}</view>
+                            <view class="fi3">{{item.createStr}}</view>
+                        </view>
+                        <view catch:tap="handleSaveSubscribe" class="fi4" data-idx="{{index}}"> 保存订阅码 </view>
+                    </view>
+                </view>
+                <view class="s-">
+                    <view class="fi5">
                         <text class="fi6" wx:for="{{item.statList}}">{{item}}</text>
-                    </v>
-                    <v class="d dv7"></v>
-                </v>
-            </v>
+                    </view>
+                    <view class="d dv7"></view>
+                </view>
+            </view>
         </s>
-        <v class="tt" wx:else>
+        <view class="tt" wx:else>
             <bw hintText="暂无渠道订阅码" type="search"></bw>
-        </v>
+        </view>
         <t deltaHeight="140"></t>
-        <v class="ha">
-            <v class="fi7">
-                <v bind:tap="goToIntro" class="fi8">
+        <view class="ha">
+            <view class="fi7">
+                <view bind:tap="goToIntro" class="fi8">
                     <g externalClass="gp" src="{{imgUtil.getCDNImgURL('wx/96d4')}}"></g>
                     <text class="t">功能介绍</text>
-                </v>
-                <v bind:tap="goToCreate" class="btn">
-                    <g externalClass="a-u" src="{{imgUtil.getCDNImgURL('wx/e14a')}}"></g> 新建 </v>
-            </v>
+                </view>
+                <view bind:tap="goToCreate" class="btn">
+                    <g externalClass="a-u" src="{{imgUtil.getCDNImgURL('wx/e14a')}}"></g> 新建 </view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </block>
     <i wxModal bind:cancel="cancelDeleteModal" bind:confirm="confirmDeleteModal" cancelText="取消" confirmText="确定" show="{{showDeleteModal}}">
-        <v class="d5h">
-            <v class="t">确定删除“<text style="color:#07C160">{{deleteName}}</text>”吗？</v>
-            <v class="dd">删除后，将无法统计该订阅码的订阅和下单数据</v>
-        </v>
+        <view class="d5h">
+            <view class="t">确定删除“<text style="color:#07C160">{{deleteName}}</text>”吗？</view>
+            <view class="dd">删除后，将无法统计该订阅码的订阅和下单数据</view>
+        </view>
     </i>
     <d2 bind:close="switchOperationPanel" bind:onValueChange="handleOperateChange" options="{{operatePanelOptions}}" show="{{showOperatePanel}}"></d2>
 </r>

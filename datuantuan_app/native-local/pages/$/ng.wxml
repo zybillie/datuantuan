@@ -1,37 +1,37 @@
-<v class="hdh">
-    <v class="fo">
-        <v class="a27">
-            <v class="hdi"></v>
-            <v class="fl"></v>
+<view class="hdh">
+    <view class="fo">
+        <view class="a27">
+            <view class="hdi"></view>
+            <view class="fl"></view>
             <a mode="aspectFill" src="{{activityInfo.ownerAvatar}}" vClass="h" wx:if="{{activityInfo.ownerAvatar}}"></a>
             <block wx:if="{{activityInfo.ownerNickName}}">
-                <v class="j">{{activityInfo.ownerNickName}}</v>
-                <v class="hdj">推荐</v>
+                <view class="j">{{activityInfo.ownerNickName}}</view>
+                <view class="hdj">推荐</view>
             </block>
-        </v>
-        <v bindtap="handleSwitch" class="flv" wx:if="{{showSwitchBtn}}">
+        </view>
+        <view bindtap="handleSwitch" class="flv" wx:if="{{showSwitchBtn}}">
             <e useNew bind:onImpr="onImpr" data-el-sn="{{trackingInfo&&trackingInfo.BUY_ONE_MORE_SWITCH_BTN}}" observerClass="hdk" rootBottom="{{108}}">
-                <v class="dzj"></v>换一换 </e>
-        </v>
-    </v>
+                <view class="dzj"></view>换一换 </e>
+        </view>
+    </view>
     <e useNew bind:onImpr="onImpr" bindtap="toggleSelect" data-el-sn="{{trackingInfo&&trackingInfo.BUY_ONE_MORE_SELECTOR}}" id="buyOneMoreObserver" observerClass="r5" rootBottom="{{108}}">
         <j catchtap="previewImg" class="fj" mode="aspectFill" src="{{activityInfo.goodsMap[skuInfo.goodsId].skuMap[skuInfo.skuId].thumbnailUrl}}"></j>
-        <v class="adg">
-            <v class="a0x">
-                <v class="d0">{{activityInfo.goodsMap[skuInfo.goodsId].goodsName}}</v>
-                <v class="ax_" wx:if="{{activityInfo.goodsMap[skuInfo.goodsId].skuMap[skuInfo.skuId].selectSkuName}}"> {{activityInfo.goodsMap[skuInfo.goodsId].skuMap[skuInfo.skuId].selectSkuName}} </v>
-                <v class="hdl" wx:if="{{activityInfo.buyPercent>0}}">“{{activityInfo.buyPercent}}%的团员顺手买过”</v>
-            </v>
-            <v class="e9-">
+        <view class="adg">
+            <view class="a0x">
+                <view class="d0">{{activityInfo.goodsMap[skuInfo.goodsId].goodsName}}</view>
+                <view class="ax_" wx:if="{{activityInfo.goodsMap[skuInfo.goodsId].skuMap[skuInfo.skuId].selectSkuName}}"> {{activityInfo.goodsMap[skuInfo.goodsId].skuMap[skuInfo.skuId].selectSkuName}} </view>
+                <view class="hdl" wx:if="{{activityInfo.buyPercent>0}}">“{{activityInfo.buyPercent}}%的团员顺手买过”</view>
+            </view>
+            <view class="e9-">
                 <wg afterDiscountPriceYuan="{{activityInfo.afterDiscountPriceYuan}}" fontSizeRpx="{{28}}" orderPriceYuan="{{activityInfo.orderPriceYuan}}" skuPrice="{{activityInfo.goodsMap[skuInfo.goodsId].skuMap[skuInfo.skuId].skuPrice}}"></wg>
-                <v class="hdm">包邮</v>
-            </v>
-        </v>
-        <v class="dyu">
+                <view class="hdm">包邮</view>
+            </view>
+        </view>
+        <view class="dyu">
             <m select="{{isSelected}}"></m>
-        </v>
+        </view>
     </e>
-    <v class="e22">
+    <view class="e22">
         <gh bindclick="mH" bindimpr="onImpr" data-el-sn="{{trackingInfo&&trackingInfo.BUY_ONE_MORE_PROMOTION_BAR}}" displayPromotionList="{{activityInfo.displayPromotionList}}" totalPromotionPriceYuan="{{activityInfo.totalPromotionPriceYuan}}"></gh>
-    </v>
-</v>
+    </view>
+</view>

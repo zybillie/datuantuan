@@ -1,82 +1,82 @@
 <r style="display: contents">
     <el title="创建团购服务承诺"></el>
-    <v class="dt3" style="margin-top: {{kttHeader.navBarHeight}}px;">
+    <view class="dt3" style="margin-top: {{kttHeader.navBarHeight}}px;">
         <form bindreset="handleReset" bindsubmit="handleSubmit">
-            <v class="aiy" wx:if="{{!entity}}">
-                <v class="bq3 dt7">
-                    <v class="bq4">标题</v>
+            <view class="aiy" wx:if="{{!entity}}">
+                <view class="bq3 dt7">
+                    <view class="bq4">标题</view>
                     <input name="promiseTemplateName" placeholder="请输入所需填写信息" placeholderClass="dt6" value="{{promiseTemplateName}}"></input>
-                </v>
-            </v>
-            <v class="aiy">
-                <v class="baf">
-                    <v class="left">
-                        <v class="t">物流配送</v>
-                        <v class="dl">填写物流信息可减少客服咨询</v>
-                    </v>
-                </v>
-                <v bindtap="handleCheckValid" class="bq3" data-path="deliveryTimeType">
-                    <v class="bq4">
-                        <v class="o5">发货时间<v bindtap="handleShowIntro" class="b0w"></v>
-                        </v>
-                        <v class="dt5" wx:if="{{expressTimeUnSelected&&(!deliveryTimeType||deliveryTimeType===100000)}}">用户下单后在对应时间内上传物流单号</v>
-                    </v>
+                </view>
+            </view>
+            <view class="aiy">
+                <view class="baf">
+                    <view class="left">
+                        <view class="t">物流配送</view>
+                        <view class="dl">填写物流信息可减少客服咨询</view>
+                    </view>
+                </view>
+                <view bindtap="handleCheckValid" class="bq3" data-path="deliveryTimeType">
+                    <view class="bq4">
+                        <view class="o5">发货时间<view bindtap="handleShowIntro" class="b0w"></view>
+                        </view>
+                        <view class="dt5" wx:if="{{expressTimeUnSelected&&(!deliveryTimeType||deliveryTimeType===100000)}}">用户下单后在对应时间内上传物流单号</view>
+                    </view>
                     <picker bindchange="bindExpressTimeChange" disabled="{{disableControl.deliveryTimeType}}" mode="selector" name="deliveryTimeType" range="{{timeRange}}" rangeKey="name" value="{{deliveryTimeTypePickerValue}}">
-                        <v class="{{expressTimeUnSelected&&(!deliveryTimeType||deliveryTimeType===100000)?'dt-':'cus'}}">{{deliveryTimeTypeShowText}} <v class="d"></v>
-                        </v>
+                        <view class="{{expressTimeUnSelected&&(!deliveryTimeType||deliveryTimeType===100000)?'dt-':'cus'}}">{{deliveryTimeTypeShowText}} <view class="d"></view>
+                        </view>
                     </picker>
-                </v>
-                <v bindtap="handleCheckValid" class="bq3 s_" data-path="deliveryAddress">
-                    <v class="bq4">发货地区</v>
+                </view>
+                <view bindtap="handleCheckValid" class="bq3 s_" data-path="deliveryAddress">
+                    <view class="bq4">发货地区</view>
                     <hu bindchange="bindRegionChange" disabled="{{disableControl.deliveryAddress}}" name="deliveryAddress" value="{{deliveryAddress}}">
-                        <v class="{{deliveryAddressUnSelected&&!deliveryAddress.provinceId?'dt-':'cus'}}">{{deliveryAddressUnSelected&&!deliveryAddress.provinceId?'未选择':deliveryAddressFormatValue}} <v class="d"></v>
-                        </v>
+                        <view class="{{deliveryAddressUnSelected&&!deliveryAddress.provinceId?'dt-':'cus'}}">{{deliveryAddressUnSelected&&!deliveryAddress.provinceId?'未选择':deliveryAddressFormatValue}} <view class="d"></view>
+                        </view>
                     </hu>
-                </v>
-                <v bindtap="handleCheckValid" class="bq3" data-path="deliveryExpress">
-                    <v class="bq4">发货快递</v>
+                </view>
+                <view bindtap="handleCheckValid" class="bq3" data-path="deliveryExpress">
+                    <view class="bq4">发货快递</view>
                     <textarea autoHeight disableDefaultPadding class="a1x" disabled="{{disableControl.deliveryExpress}}" name="deliveryExpress" placeholder="请输入所需填写信息" placeholderClass="dt6" value="{{deliveryExpress}}"></textarea>
-                </v>
-            </v>
-            <v class="aiy">
-                <v class="baf">
-                    <v class="left">
-                        <v class="t">售后标准</v>
-                    </v>
-                    <v bindtap="handleShowTemplate" class="st">导入模版</v>
-                </v>
-                <v class="bq3 dt4">
-                    <v class="bt7">
+                </view>
+            </view>
+            <view class="aiy">
+                <view class="baf">
+                    <view class="left">
+                        <view class="t">售后标准</view>
+                    </view>
+                    <view bindtap="handleShowTemplate" class="st">导入模版</view>
+                </view>
+                <view class="bq3 dt4">
+                    <view class="bt7">
                         <textarea autoHeight disableDefaultPadding bindblur="handleSetAfterSaleService" bindinput="handleSetAfterSaleService" class="bt5" maxlength="{{500}}" name="afterSaleService" placeholder="请输入所需填写信息" placeholderClass="dt6" value="{{afterSaleService}}"></textarea>
-                        <v class="bt8">
-                            <v class="bt9">{{delayAfterSaleService.length}}</v>/{{500}} </v>
-                    </v>
-                </v>
-            </v>
-            <v class="aiy">
-                <v class="baf">
-                    <v class="left">
-                        <v class="t">服务详情</v>
-                    </v>
-                </v>
-                <v class="bq3 dt4">
+                        <view class="bt8">
+                            <view class="bt9">{{delayAfterSaleService.length}}</view>/{{500}} </view>
+                    </view>
+                </view>
+            </view>
+            <view class="aiy">
+                <view class="baf">
+                    <view class="left">
+                        <view class="t">服务详情</view>
+                    </view>
+                </view>
+                <view class="bq3 dt4">
                     <lo richTextAble bindchange="handleOtherInfoChange" class="dt8" maxLength="{{1000}}" name="otherInfo" placeholder="请输入所需填写信息" placeholderClass="form-input-placeholder" value="{{otherInfo}}"></lo>
-                </v>
-            </v>
+                </view>
+            </view>
             <t deltaHeight="{{162}}"></t>
-            <v class="as5">
+            <view class="as5">
                 <button class="hk" formType="submit">保存</button>
                 <t></t>
-            </v>
+            </view>
         </form>
-    </v>
+    </view>
     <p bind:close="setDataBooleanChange" data-path="showTemplatePanel" show="{{showTemplatePanel}}" title="售后标准模版库">
         <scroll-view scrollY class="dt9" slot="body">
-            <v bindtap="handleSwitchChoose" class="dt_" data-index="{{index}}" wx:for="{{templateList}}" wx:key="title">
-                <v class="t">{{item.title}} <m select="{{selectMap[index]}}"></m>
-                </v>
-                <v class="dl">{{item.desc}}</v>
-            </v>
+            <view bindtap="handleSwitchChoose" class="dt_" data-index="{{index}}" wx:for="{{templateList}}" wx:key="title">
+                <view class="t">{{item.title}} <m select="{{selectMap[index]}}"></m>
+                </view>
+                <view class="dl">{{item.desc}}</view>
+            </view>
             <hw bind:confirm="handleTemplateConfirm"></hw>
         </scroll-view>
     </p>

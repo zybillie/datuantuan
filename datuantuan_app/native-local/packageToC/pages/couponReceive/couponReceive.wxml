@@ -1,31 +1,31 @@
 <r style="display: contents">
     <el>
-        <v bindtap="Y6" class="a8x"> 领券中心 <a src="wx/2a45" vClass="ia"></a>
-            <v catch:tap="Y6" class="g0v" wx:if="{{showTitleTip}}"></v>
-        </v>
+        <view bindtap="Y6" class="a8x"> 领券中心 <a src="wx/2a45" vClass="ia"></a>
+            <view catch:tap="Y6" class="g0v" wx:if="{{showTitleTip}}"></view>
+        </view>
     </el>
-    <v class="cxc" wx:if="{{receiveCouponList.length||receiveHasMore}}">
-        <v class="bww">
-            <v class="ezd">领券跟团更优惠</v>
-            <v bindtap="Y5" class="b9t">我的优惠券 <a src="wx/9c24" vClass="duq"></a>
-            </v>
-        </v>
+    <view class="cxc" wx:if="{{receiveCouponList.length||receiveHasMore}}">
+        <view class="bww">
+            <view class="ezd">领券跟团更优惠</view>
+            <view bindtap="Y5" class="b9t">我的优惠券 <a src="wx/9c24" vClass="duq"></a>
+            </view>
+        </view>
         <s bind:loadMore="queryReceiveCouponList" hasMore="{{receiveHasMore}}" loading="{{isReceiveLoading}}" noMoreText="没有更多了" rootMargin="{{250}}">
             <vh item="{{item}}" wx:for="{{receiveCouponList}}" wx:key="index"></vh>
         </s>
-    </v>
-    <v class="tt {{hotFeedsListData.length?'g0x':''}}" wx:elif="{{!isReceiveLoading}}">
+    </view>
+    <view class="tt {{hotFeedsListData.length?'g0x':''}}" wx:elif="{{!isReceiveLoading}}">
         <bw hintText="暂无可领的优惠券" type="goods"></bw>
-    </v>
+    </view>
     <block wx:if="{{!receiveCouponList.length&&!receiveHasMore&&!isReceiveLoading&&hotFeedsListData.length}}">
         <e useNew log="9483694">
-            <v class="e46"></v>
+            <view class="e46"></view>
         </e>
-        <v class="e47" id="activity-container">
+        <view class="e47" id="activity-container">
             <s bind:loadMore="bs" hasMore="{{hotFeedsHasMore}}" loading="{{hotFeedsLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
                 <h0 enableFeedsHpV1G2 showHelpSellSelfGroup bind:onClick="navToGroupByEvent" bind:onShare="bt" bind:updateFeedsItemEvent="ci" data-list-name="hotFeedsListData" externalClass="{{index===0?'e48':''}}" index="{{index}}" item="{{item}}" trackingInfo="{{hotTrackingInfo}}" wx:for="{{hotFeedsListData}}" wx:key="activityNo"></h0>
             </s>
-        </v>
+        </view>
     </block>
     <t></t>
     <eu canShowShortLink externalLink newVersion bind:close="bu" shareParams="{{hotShareParams}}" sharePosition="sharepanelc" show="{{hotShowShare}}" type="{{hotShareParams.shareScene}}"></eu>

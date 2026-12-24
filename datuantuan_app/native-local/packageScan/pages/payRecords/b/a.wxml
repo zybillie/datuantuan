@@ -1,19 +1,19 @@
 <p slow bind:close="close" show="{{show}}" title="收款码筛选">
-    <v class="hx1" slot="body">
+    <view class="hx1" slot="body">
         <scroll-view scrollY class="scroll-container">
             <s bind:loadMore="loadList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{200}}">
-                <v bind:tap="changeCode" class="fpj" data-code="{{item}}" wx:for="{{codeList}}" wx:key="index">
-                    <v class="j2">
-                        <v class="cr0">{{item.codeName}}</v>
-                        <v class="d6c" wx:if="{{item.isDefault}}">默认</v>
-                        <v class="hx2" wx:if="{{item.disable}}">已停用</v>
-                    </v>
-                    <v wx:if="{{selectedCode.codeNo===item.codeNo}}">
-                        <v class="gu"></v>
-                    </v>
-                </v>
+                <view bind:tap="changeCode" class="fpj" data-code="{{item}}" wx:for="{{codeList}}" wx:key="index">
+                    <view class="j2">
+                        <view class="cr0">{{item.codeName}}</view>
+                        <view class="d6c" wx:if="{{item.isDefault}}">默认</view>
+                        <view class="hx2" wx:if="{{item.disable}}">已停用</view>
+                    </view>
+                    <view wx:if="{{selectedCode.codeNo===item.codeNo}}">
+                        <view class="gu"></view>
+                    </view>
+                </view>
             </s>
         </scroll-view>
         <t></t>
-    </v>
+    </view>
 </p>

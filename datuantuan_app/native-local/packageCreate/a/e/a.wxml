@@ -1,24 +1,24 @@
 <p slow bind:close="close" show="{{show}}" title="更换分类">
-    <v class="dnl" slot="body">
-        <v class="dnr" wx:if="{{isPromotion}}">当前商品分类为「活动」，更换分类后活动自动失效</v>
+    <view class="dnl" slot="body">
+        <view class="dnr" wx:if="{{isPromotion}}">当前商品分类为「活动」，更换分类后活动自动失效</view>
         <scroll-view scrollY class="dnm">
-            <v bindtap="agL" class="dnn dno">
-                <v class="ax3"></v>
-                <v>添加分类</v>
-            </v>
-            <v bindtap="changeType" class="dnn {{selectCategoryName===item.categoryName?'h7':''}}" data-index="{{index}}" wx:for="{{categoryList}}" wx:key="index"> {{item.categoryName}} </v>
+            <view bindtap="agL" class="dnn dno">
+                <view class="ax3"></view>
+                <view>添加分类</view>
+            </view>
+            <view bindtap="changeType" class="dnn {{selectCategoryName===item.categoryName?'h7':''}}" data-index="{{index}}" wx:for="{{categoryList}}" wx:key="index"> {{item.categoryName}} </view>
         </scroll-view>
-        <v class="lf">
+        <view class="lf">
             <e useNew log="{{trackingData.batchBtn}}" wx:if="{{showBatchBtn}}">
-                <v bindtap="IT" class="btn dnp">批量分类</v>
+                <view bindtap="IT" class="btn dnp">批量分类</view>
             </e>
-            <v bind:tap="submit" class="btn {{showBatchBtn?'':'dnq'}}">确认</v>
-        </v>
+            <view bind:tap="submit" class="btn {{showBatchBtn?'':'dnq'}}">确认</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>
 <i overDialog wxModal id="promotionCatChangeModal">
-    <v>本商品为{{catChangePromotionName}}商品，更换普通商品分类后{{catChangePromotionName}}<text>自动失效</text>
-    </v>
+    <view>本商品为{{catChangePromotionName}}商品，更换普通商品分类后{{catChangePromotionName}}<text>自动失效</text>
+    </view>
 </i>
 <la bind:add="handleCreateNewCate" bind:close="agL" wx:if="{{showAddCategory}}"></la>

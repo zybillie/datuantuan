@@ -1,47 +1,47 @@
 <p bind:close="hide" show="{{show}}">
-    <v class="hq" slot="body">
-        <v class="cj">
-            <v class="t">快团团认证产品</v>
-            <v bind:tap="hide" class="bq"></v>
-        </v>
-        <v class="dd">
-            <v class="hr">
-                <text>6道</text>流程严选，仅<text>1%</text>的商品能成为认证商品 </v>
-            <v class="hs">
-                <v class="ht" data-text="商家精选">
+    <view class="hq" slot="body">
+        <view class="cj">
+            <view class="t">快团团认证产品</view>
+            <view bind:tap="hide" class="bq"></view>
+        </view>
+        <view class="dd">
+            <view class="hr">
+                <text>6道</text>流程严选，仅<text>1%</text>的商品能成为认证商品 </view>
+            <view class="hs">
+                <view class="ht" data-text="商家精选">
                     <a src="wx/e84b" vClass="hu"></a>
-                </v>
-                <v class="hv"></v>
-                <v class="ht">
+                </view>
+                <view class="hv"></view>
+                <view class="ht">
                     <a src="wx/cafb" vClass="hu"></a>
-                </v>
-                <v class="hv"></v>
-                <v class="ht special">
+                </view>
+                <view class="hv"></view>
+                <view class="ht special">
                     <a src="wx/b391" vClass="hu"></a>
-                </v>
-                <v class="hv"></v>
-                <v class="ht">
+                </view>
+                <view class="hv"></view>
+                <view class="ht">
                     <a src="wx/5358" vClass="hu"></a>
-                </v>
-                <v class="hv"></v>
-                <v class="ht">
+                </view>
+                <view class="hv"></view>
+                <view class="ht">
                     <a src="wx/4a7b" vClass="hu"></a>
-                </v>
-            </v>
-            <v class="hw">
-                <v class="hx">商家精选</v>
-                <v class="hx">寄样试用</v>
-                <v class="hx">选品团队严选</v>
-                <v class="hx">用户试买</v>
-                <v class="hx">好评95%+</v>
-            </v>
-            <v class="hy">
+                </view>
+            </view>
+            <view class="hw">
+                <view class="hx">商家精选</view>
+                <view class="hx">寄样试用</view>
+                <view class="hx">选品团队严选</view>
+                <view class="hx">用户试买</view>
+                <view class="hx">好评95%+</view>
+            </view>
+            <view class="hy">
                 <a src="wx/ffd9" vClass="hz"></a>
-            </v>
-            <v class="h0"></v>
-            <v class="h1"> 成为认证商品，<text>官方认证，品质百里挑一</text>
-            </v>
+            </view>
+            <view class="h0"></view>
+            <view class="h1"> 成为认证商品，<text>官方认证，品质百里挑一</text>
+            </view>
             <a src="wx/ef22" vClass="h2"></a>
-        </v>
-    </v>
+        </view>
+    </view>
 </p>

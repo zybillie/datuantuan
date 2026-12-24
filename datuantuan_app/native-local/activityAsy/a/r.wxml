@@ -1,21 +1,21 @@
 <template name="replyContent">
     <block wx:if="{{replyInfo.replyUserInfo&&(replyInfo.replyUserInfo.avatar||replyInfo.replyUserInfo.nickName)}}">
-        <v class="gh" wx:if="{{replyInfo.replyUserInfo.avatar}}">
+        <view class="gh" wx:if="{{replyInfo.replyUserInfo.avatar}}">
             <j externalClass="h" src="{{replyInfo.replyUserInfo.avatar}}"></j>
-        </v>
+        </view>
         <text class="j" wx:if="{{replyInfo.replyUserInfo.nickName}}">{{replyInfo.replyUserInfo.nickName}}</text>
-        <v class="gi">
-            <v>团长</v>
-        </v>
+        <view class="gi">
+            <view>团长</view>
+        </view>
         <text> ：</text>
     </block>{{replyInfo.replyContent}}</template>
-<v class="gg {{useBubbleTheme?'gj':''}}" wx:if="{{replyInfo&&replyInfo.replyContent}}">
+<view class="gg {{useBubbleTheme?'gj':''}}" wx:if="{{replyInfo&&replyInfo.replyContent}}">
     <o color="#58595B" fontSizeRpx="{{28}}" lineHeightRpx="{{44}}">
-        <v slot="content" style="display:inline">
+        <view slot="content" style="display:inline">
             <template is="replyContent" data="{{replyInfo:replyInfo}}"></template>
-        </v>
-        <v slot="content-observer" style="display:inline">
+        </view>
+        <view slot="content-observer" style="display:inline">
             <template is="replyContent" data="{{replyInfo:replyInfo}}"></template>
-        </v>
+        </view>
     </o>
-</v>
+</view>

@@ -1,29 +1,29 @@
 <p overHeader slow bind:close="close" show="{{show}}">
-    <v class="ge5" slot="body">
-        <v class="fo">
-            <v class="t">{{containerTitle}}</v>
-            <v bindtap="close" class="bq"></v>
-        </v>
-        <v class="bs6">
-            <v class="ww">
-                <v bindtap="selectDefaultTime" class="wx {{item.selected&&!isCustomTime?'lz':''}}" data-index="{{index}}" data-selected="{{item.selected}}" wx:for="{{defaultDateOptions}}" wx:key="type">{{item.title}}</v>
-            </v>
-            <v class="wy">
-                <v class="t">自定义时间:</v>
-                <v class="ad3">
-                    <v class="a5c {{startDate&&isCustomTime?'lz':''}}">
-                        <v bind:tap="onStartClick" style="color:{{isCustomTime?'#fff':'#9c9c9c'}}"> {{isCustomTime?startDate:'开始时间'}} </v>
-                    </v>
-                    <v class="w5">-</v>
-                    <v class="ge6 {{endDate&&isCustomTime?'lz':''}}">
-                        <v bind:tap="onEndClick" style="color:{{isCustomTime?'#fff':'#9c9c9c'}}"> {{isCustomTime?endDate:'结束时间'}} </v>
-                    </v>
-                </v>
-            </v>
+    <view class="ge5" slot="body">
+        <view class="fo">
+            <view class="t">{{containerTitle}}</view>
+            <view bindtap="close" class="bq"></view>
+        </view>
+        <view class="bs6">
+            <view class="ww">
+                <view bindtap="selectDefaultTime" class="wx {{item.selected&&!isCustomTime?'lz':''}}" data-index="{{index}}" data-selected="{{item.selected}}" wx:for="{{defaultDateOptions}}" wx:key="type">{{item.title}}</view>
+            </view>
+            <view class="wy">
+                <view class="t">自定义时间:</view>
+                <view class="ad3">
+                    <view class="a5c {{startDate&&isCustomTime?'lz':''}}">
+                        <view bind:tap="onStartClick" style="color:{{isCustomTime?'#fff':'#9c9c9c'}}"> {{isCustomTime?startDate:'开始时间'}} </view>
+                    </view>
+                    <view class="w5">-</view>
+                    <view class="ge6 {{endDate&&isCustomTime?'lz':''}}">
+                        <view bind:tap="onEndClick" style="color:{{isCustomTime?'#fff':'#9c9c9c'}}"> {{isCustomTime?endDate:'结束时间'}} </view>
+                    </view>
+                </view>
+            </view>
             <button bindtap="submitDate" class="lf">确认</button>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </p>
 <g3 hideText bind:change="changeStartDate" id="picker-start" value="{{startDate}}"></g3>
 <g3 hideText bind:change="changeEndDate" id="picker-end" value="{{endDate}}"></g3>

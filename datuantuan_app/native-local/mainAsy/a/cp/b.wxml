@@ -1,16 +1,16 @@
 <e useNew bind:onImpr="tt" wx:if="{{topingList&&topingList.length>0}}">
-    <v class="bxf external-class">
+    <view class="bxf external-class">
         <text class="t">常帮卖团长</text>
         <scroll-view enableFlex scrollWithAnimation scrollX scrollLeft="{{scrollLeft}}">
-            <v class="bxg">
-                <v bind:tap="clickTopingItem" class="bxh" data-index="{{index}}" data-user-no="{{item.userNo}}" id="toping-{{index}}" wx:for="{{topingList}}" wx:key="index">
-                    <v class="bxi" wx:if="{{oftenSoldSupplyOwnerUerNo===item.userNo}}">
+            <view class="bxg">
+                <view bind:tap="clickTopingItem" class="bxh" data-index="{{index}}" data-user-no="{{item.userNo}}" id="toping-{{index}}" wx:for="{{topingList}}" wx:key="index">
+                    <view class="bxi" wx:if="{{oftenSoldSupplyOwnerUerNo===item.userNo}}">
                         <a src="wx/59f9" vClass="d"></a>
-                    </v>
+                    </view>
                     <j externalClass="bxj" src="{{item.avatar}}"></j>
                     <text class="bxk {{oftenSoldSupplyOwnerUerNo===item.userNo?'lz':''}}">{{item.nickName}}</text>
-                </v>
-            </v>
+                </view>
+            </view>
         </scroll-view>
-    </v>
+    </view>
 </e>

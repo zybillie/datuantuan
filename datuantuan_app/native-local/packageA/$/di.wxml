@@ -1,66 +1,66 @@
-<v class="agc">
-    <v class="agd" wx:if="{{isLive&&showLiveBg}}"></v>
-    <v bindtap="ps" class="r5 goods-card-live">
-        <v class="sk" data-value="{{goodsInfo.originIndex}}">
+<view class="agc">
+    <view class="agd" wx:if="{{isLive&&showLiveBg}}"></view>
+    <view bindtap="ps" class="r5 goods-card-live">
+        <view class="sk" data-value="{{goodsInfo.originIndex}}">
             <j>
                 <a lazyLoad mode="aspectFill" resizeWidth="200" src="{{goodsInfo.imgUrl}}" vClass="un"></a>
             </j>
-            <v class="agg {{(isHorizonTab?goodsInfo.originIndex+1:goodsInfo.globalIdx)>100?'agh':''}}" wx:if="{{showIndex}}">{{isHorizonTab?goodsInfo.originIndex+1:goodsInfo.globalIdx}}</v>
-            <v class="z9" wx:if="{{isLive}}">
+            <view class="agg {{(isHorizonTab?goodsInfo.originIndex+1:goodsInfo.globalIdx)>100?'agh':''}}" wx:if="{{showIndex}}">{{isHorizonTab?goodsInfo.originIndex+1:goodsInfo.globalIdx}}</view>
+            <view class="z9" wx:if="{{isLive}}">
                 <a mode="widthFix" src="{{imgUtil.getCDNImgURL('wx/3707.gif')}}" vClass="av"></a>
                 <text>讲解中</text>
-            </v>
-        </v>
-        <v class="age">
-            <v class="z_">
-                <v class="jn" wx:if="{{goodsInfo.goodsActivityType===1}}">
-                    <v class="agj {{goodsInfo.hadEndGoodsSpike?'agk':''}}"></v>
-                    <v class="agi" wx:if="{{!goodsInfo.hadEndGoodsSpike}}">
+            </view>
+        </view>
+        <view class="age">
+            <view class="z_">
+                <view class="jn" wx:if="{{goodsInfo.goodsActivityType===1}}">
+                    <view class="agj {{goodsInfo.hadEndGoodsSpike?'agk':''}}"></view>
+                    <view class="agi" wx:if="{{!goodsInfo.hadEndGoodsSpike}}">
                         <q afterText="{{goodsInfo.noStartGoodsSpike?'后开始':'后结束'}}" bind:activityStart="pz" bind:activityStop="pA" endTime="{{goodsInfo.spikeEndTime}}" notStart="{{goodsInfo.noStartGoodsSpike&&!goodsInfo.goodsSpikeGoing}}" startTime="{{goodsInfo.spikeStartTime}}"></q>
-                    </v>
-                    <v class="agi ko" wx:else>已结束</v>
-                </v>
-                <v class="_a {{goodsInfo.hadEndGoodsSpike?'agl':''}}">{{goodsInfo.goodsName}}</v>
-                <v class="agm">
-                    <v class="agn">
-                        <v class="agr __{{showGoodsStock.showQuantityStress(goodsInfo,isB)&&'stress'}}" wx:if="{{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).status}}">
+                    </view>
+                    <view class="agi ko" wx:else>已结束</view>
+                </view>
+                <view class="_a {{goodsInfo.hadEndGoodsSpike?'agl':''}}">{{goodsInfo.goodsName}}</view>
+                <view class="agm">
+                    <view class="agn">
+                        <view class="agr __{{showGoodsStock.showQuantityStress(goodsInfo,isB)&&'stress'}}" wx:if="{{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).status}}">
                             <text wx:if="{{goodsInfo.quantityType===1}}">库存不限</text>
                             <text wx:elif="{{goodsItemTools.getGoodsQuantity(isB,goodsInfo)>=100}}">剩{{isB?goodsItemTools.getGoodsQuantity(isB,goodsInfo):'100+'}}件</text>
-                            <v class="agu" wx:elif="{{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).text}}">
-                                <a src="{{imgUtil.getCDNImgURL('wx/bec4')}}" vClass="agv"></a> {{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).text}} </v>
+                            <view class="agu" wx:elif="{{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).text}}">
+                                <a src="{{imgUtil.getCDNImgURL('wx/bec4')}}" vClass="agv"></a> {{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).text}} </view>
                             <text wx:else>{{goodsItemTools.getGoodsQuantity(isB,goodsInfo)<=20?'仅剩':'剩'}}<text class="agp">{{goodsItemTools.getGoodsQuantity(isB,goodsInfo)}}</text>件</text>
-                        </v>
-                        <v class="vy ddy {{goodsInfo.hadEndGoodsSpike?'agt':''}}" wx:if="{{goodsInfo.limitBuy}}"> 限购{{goodsInfo.limitBuy}}件 <text wx:if="{{goodsInfo.purchasedNum}}">,已购{{goodsInfo.purchasedNum}}件</text>
-                        </v>
-                    </v>
-                    <v class="agw {{goodsInfo.hadEndGoodsSpike?'agx':''}}" wx:if="{{goodsItemTools.getGoodsSoldQuantity(isB,goodsInfo)}}">已团{{goodsItemTools.getGoodsSoldQuantity(isB,goodsInfo)}}</v>
-                </v>
-            </v>
-            <v class="ag_" wx:if="{{goodsInfo.goodsActivityType!==1||!goodsInfo.hadEndGoodsSpike}}">
-                <v class="agy">
-                    <v class="ep" wx:if="{{goodsInfo.skuNum<=1&&goodsInfo.selectSkuName}}">
+                        </view>
+                        <view class="vy ddy {{goodsInfo.hadEndGoodsSpike?'agt':''}}" wx:if="{{goodsInfo.limitBuy}}"> 限购{{goodsInfo.limitBuy}}件 <text wx:if="{{goodsInfo.purchasedNum}}">,已购{{goodsInfo.purchasedNum}}件</text>
+                        </view>
+                    </view>
+                    <view class="agw {{goodsInfo.hadEndGoodsSpike?'agx':''}}" wx:if="{{goodsItemTools.getGoodsSoldQuantity(isB,goodsInfo)}}">已团{{goodsItemTools.getGoodsSoldQuantity(isB,goodsInfo)}}</view>
+                </view>
+            </view>
+            <view class="ag_" wx:if="{{goodsInfo.goodsActivityType!==1||!goodsInfo.hadEndGoodsSpike}}">
+                <view class="agy">
+                    <view class="ep" wx:if="{{goodsInfo.skuNum<=1&&goodsInfo.selectSkuName}}">
                         <text class="di {{goodsInfo.hadEndGoodsSpike?'ag0':''}}">￥</text>
-                        <text class="ep {{goodsInfo.hadEndGoodsSpike?'ag2':''}}">{{goodsInfo.fmtPrice}}</text> /{{goodsInfo.selectSkuName}} </v>
-                    <v class="ep agz" wx:else>
-                        <v class="ag1">
+                        <text class="ep {{goodsInfo.hadEndGoodsSpike?'ag2':''}}">{{goodsInfo.fmtPrice}}</text> /{{goodsInfo.selectSkuName}} </view>
+                    <view class="ep agz" wx:else>
+                        <view class="ag1">
                             <text class="di {{goodsInfo.hadEndGoodsSpike?'ag0':''}}">¥</text>
                             <text class="ep {{goodsInfo.hadEndGoodsSpike?'ag2':''}}">{{goodsInfo.fmtPrice}}</text>
-                        </v>
-                        <v class="ag3" wx:if="{{isHelpCommander&&goodsInfo.canPartHelpSell&&goodsInfo.isHelpSellAct&&goodsInfo.fmtCommissionPrice}}">
+                        </view>
+                        <view class="ag3" wx:if="{{isHelpCommander&&goodsInfo.canPartHelpSell&&goodsInfo.isHelpSellAct&&goodsInfo.fmtCommissionPrice}}">
                             <text class="ag4">{{goodsInfo.fmtCommissionPrice}}</text>
-                        </v>
-                        <v class="_z" wx:elif="{{goodsInfo.fmtMarketPrice}}"> ¥{{goodsInfo.fmtMarketPrice}} </v>
-                    </v>
-                </v>
-                <v class="ahc">
-                    <v class="ag-" wx:if="{{isB}}">
-                        <v catch:tap="afl" class="btn">{{isLive?'结束讲解':'立即讲解'}}</v>
-                    </v>
-                    <v class="aag" wx:else>
-                        <v catch:tap="afm" class="aai {{goodsItemTools.getGoodsQuantity(isB,goodsInfo)<=0||goodsInfo.goodsActivityType===1&&goodsInfo.noStartGoodsSpike||status===ActivityStatus.STOPPED||status===ActivityStatus.DELETE?'ahb':''}}" id="goods-buy-{{goodsInfo.goodsId}}"> 跟团购买 </v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                        </view>
+                        <view class="_z" wx:elif="{{goodsInfo.fmtMarketPrice}}"> ¥{{goodsInfo.fmtMarketPrice}} </view>
+                    </view>
+                </view>
+                <view class="ahc">
+                    <view class="ag-" wx:if="{{isB}}">
+                        <view catch:tap="afl" class="btn">{{isLive?'结束讲解':'立即讲解'}}</view>
+                    </view>
+                    <view class="aag" wx:else>
+                        <view catch:tap="afm" class="aai {{goodsItemTools.getGoodsQuantity(isB,goodsInfo)<=0||goodsInfo.goodsActivityType===1&&goodsInfo.noStartGoodsSpike||status===ActivityStatus.STOPPED||status===ActivityStatus.DELETE?'ahb':''}}" id="goods-buy-{{goodsInfo.goodsId}}"> 跟团购买 </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

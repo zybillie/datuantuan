@@ -1,9 +1,9 @@
-<v class="ktt-swiper__window v-class" style="{{externalStyle}}">
-    <v bindtouchcancel="{{gesture.touchend}}" bindtouchend="{{gesture.touchend}}" bindtouchmove="{{gesture.touchmove}}" bindtouchstart="{{gesture.touchstart}}" bindtransitionend="p9" capture-bind:transitionend="{{gesture.onTransitionEnd}}" change:wxsCfg="{{gesture.applyConfig}}" change:wxsCmd="{{gesture.runCmd}}" class="aew {{vertical?'':'aex'}}" data-role="track" style="{{trackStyle}}" wxsCfg="{{wxsCfg}}" wxsCmd="{{wxsCmd}}">
+<view class="ktt-swiper__window v-class" style="{{externalStyle}}">
+    <view bindtouchcancel="{{gesture.touchend}}" bindtouchend="{{gesture.touchend}}" bindtouchmove="{{gesture.touchmove}}" bindtouchstart="{{gesture.touchstart}}" bindtransitionend="p9" capture-bind:transitionend="{{gesture.onTransitionEnd}}" change:wxsCfg="{{gesture.applyConfig}}" change:wxsCmd="{{gesture.runCmd}}" class="aew {{vertical?'':'aex'}}" data-role="track" style="{{trackStyle}}" wxsCfg="{{wxsCfg}}" wxsCmd="{{wxsCmd}}">
         <slot></slot>
-    </v>
-    <v class="aey {{vertical?'aez':''}} v-indicator-class" wx:if="{{indicatorDots&&dots.length>0}}">
-        <v class="ae0 {{index===curIndex?'v-dot-active-class':'v-dot-class'}}" style="background: {{index===curIndex?indicatorActiveColor:indicatorColor}};" wx:for="{{dots}}" wx:key="*this"></v>
-    </v>
+    </view>
+    <view class="aey {{vertical?'aez':''}} v-indicator-class" wx:if="{{indicatorDots&&dots.length>0}}">
+        <view class="ae0 {{index===curIndex?'v-dot-active-class':'v-dot-class'}}" style="background: {{index===curIndex?indicatorActiveColor:indicatorColor}};" wx:for="{{dots}}" wx:key="*this"></view>
+    </view>
     <slot name="indicator"></slot>
-</v>
+</view>

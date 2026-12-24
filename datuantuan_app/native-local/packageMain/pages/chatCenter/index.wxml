@@ -1,114 +1,114 @@
 <template name="mobilizable">
     <oy bindbuttontap="KW" bindhide="gS" bindshow="gR" buttons="{{isB?tools.slideButtonsB(conversation):tools.slideButtonsC()}}" convId="{{conversation.convId}}" data-conv-id="{{conversation.convId}}" data-conversation-type="{{dataConversationType}}" data-product-index="{{idx}}" disable="{{manualTransferring}}" duration="{{200}}" restore="{{manualTransferring}}" show="{{conversation.show}}">
-        <v bind:tap="{{manualTransferring&&dataConversationType!=='collectConversations'?'gY':''}}" class="e4p {{manualTransferring?'e4q':''}}" data-conv-id="{{conversation.convId}}" data-conversation-type="{{dataConversationType}}" data-product-index="{{idx}}" style="{{manualTransferring&&dataConversationType==='collectConversations'?'background-color: #f5f5f5;':''}}">
-            <v class="vr {{imgUtil.includes(transferChatSelected,conversation.convUid)?'lz':''}} {{manualTransferring&&dataConversationType==='collectConversations'?'c3t':''}}" data-conversation="{{conversation}}" wx:if="{{manualTransferring}}"></v>
+        <view bind:tap="{{manualTransferring&&dataConversationType!=='collectConversations'?'gY':''}}" class="e4p {{manualTransferring?'e4q':''}}" data-conv-id="{{conversation.convId}}" data-conversation-type="{{dataConversationType}}" data-product-index="{{idx}}" style="{{manualTransferring&&dataConversationType==='collectConversations'?'background-color: #f5f5f5;':''}}">
+            <view class="vr {{imgUtil.includes(transferChatSelected,conversation.convUid)?'lz':''}} {{manualTransferring&&dataConversationType==='collectConversations'?'c3t':''}}" data-conversation="{{conversation}}" wx:if="{{manualTransferring}}"></view>
             <ox bind:onClickChat="{{manualTransferring?'':'K_'}}" conversation="{{conversation}}" customChatDetail="e4r" idx="{{idx}}" noDisturbUserList="{{isB?noDisturbUserNoListB:noDisturbUserNoListC}}" role="{{currentRoleType}}" style="{{manualTransferring?'flex:1;':''}}" userTags="{{userTagsMap[conversation.convUid]}}"></ox>
-        </v>
+        </view>
     </oy>
 </template>
 <r style="display: contents">
     <el hideHome usePlace>
-        <v class="l4">消息 <v bindtap="Lm" class="ar_" wx:if="{{currentRoleType!=='isB'}}"></v>
-        </v>
+        <view class="l4">消息 <view bindtap="Lm" class="ar_" wx:if="{{currentRoleType!=='isB'}}"></view>
+        </view>
     </el>
     <cs publicNumber="{{ACTION_PROP.CHAT_CENTER}}" userNo="{{userInfo.userNo}}"></cs>
-    <v class="b51" style="top: {{navBarHeight}}px">
+    <view class="b51" style="top: {{navBarHeight}}px">
         <he bind:cancel="closeRolesEditorSheet" bind:chooseChange="onTabChange" bind:closeSystemTips="closeSystemTips" currentRoleType="{{currentRoleType}}" hasHotCake="{{hasHotCake}}" isSelf="{{isSelf}}" msgboxChatInfo="{{msgboxChatInfo}}" options="{{roleOptions}}" showChatSettingTips="{{showChatSettingTips}}" showSystemTip="{{freqShowStore.systemMsgTips.show}}"></he>
-    </v>
-    <v class="e4t" wx:if="{{currentRoleType!=='isS'}}">
-        <v bind:tap="Lf" class="byr" wx:if="{{currentRoleType==='isB'}}">
-            <v class="e4u">
-                <v class="epk"></v>
-                <v class="v4">{{transferMode===TRANSFER_MODE.HANDLE?'':'搜索'}}快团团昵称/微信昵称/聊天记录</v>
-            </v>
-        </v>
+    </view>
+    <view class="e4t" wx:if="{{currentRoleType!=='isS'}}">
+        <view bind:tap="Lf" class="byr" wx:if="{{currentRoleType==='isB'}}">
+            <view class="e4u">
+                <view class="epk"></view>
+                <view class="v4">{{transferMode===TRANSFER_MODE.HANDLE?'':'搜索'}}快团团昵称/微信昵称/聊天记录</view>
+            </view>
+        </view>
         <cq backStyle="background:rgba(0, 0, 0, 0.03)!important" bind:onSearch="handleSearch" externalClass="{{currentRoleType==='isB'?'search-wrap-optons':'byr'}} " placeholder="搜索快团团昵称/微信昵称" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}" wx:elif="{{currentRoleType==='isC'}}"></cq>
-        <v bind:tap="gZ" class="cy0" wx:if="{{currentRoleType==='isB'&&transferMode===TRANSFER_MODE.HANDLE}}">
+        <view bind:tap="gZ" class="cy0" wx:if="{{currentRoleType==='isB'&&transferMode===TRANSFER_MODE.HANDLE}}">
             <g externalClass="e4v" src="{{imgUtil.getCDNImgURL('wx/d941')}}"></g>
-            <v class="b9g" wx:if="{{freqShowStore.showChatTransferTips.show}}">批量转移会话</v>
-        </v>
-        <v bind:tap="goToSetting" class="cy0" wx:if="{{currentRoleType==='isB'}}">
+            <view class="b9g" wx:if="{{freqShowStore.showChatTransferTips.show}}">批量转移会话</view>
+        </view>
+        <view bind:tap="goToSetting" class="cy0" wx:if="{{currentRoleType==='isB'}}">
             <g externalClass="e4w" src="{{imgUtil.getCDNImgURL('wx/6dc7')}}"></g>
-            <v class="e4x" wx:if="{{freqShowStore.showChatSettingTips.show&&transferMode===TRANSFER_MODE.HANDLE||transferMode===TRANSFER_MODE.AUTO&&freqShowStore.showChatTransferTips.show}}">客服设置和客服数据都在这里</v>
-        </v>
-    </v>
-    <v class="e4-" wx:if="{{currentRoleType==='isC'}}">
-        <v bind:tap="K_" class="e5a" data-conversation="{{conversation}}" wx:for="{{cSystemConv}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
-            <v class="e9">
+            <view class="e4x" wx:if="{{freqShowStore.showChatSettingTips.show&&transferMode===TRANSFER_MODE.HANDLE||transferMode===TRANSFER_MODE.AUTO&&freqShowStore.showChatTransferTips.show}}">客服设置和客服数据都在这里</view>
+        </view>
+    </view>
+    <view class="e4-" wx:if="{{currentRoleType==='isC'}}">
+        <view bind:tap="K_" class="e5a" data-conversation="{{conversation}}" wx:for="{{cSystemConv}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
+            <view class="e9">
                 <j externalClass="h">
                     <g lazyLoad externalStyle="width:100%;height:100%;" src="{{conversation.convInfo.avatar}}"></g>
                 </j>
                 <b4 dot externalClass="e5b" wx:if="{{tools.noDisturbUser(conversation.convUid,cNoDisturbInnerNoticeList)&&conversation.convInfo.unreadCount>0}}"></b4>
                 <b4 content="{{conversation.convInfo.unreadCount>99?'99+':conversation.convInfo.unreadCount||1}}" externalClass="nl" wx:elif="{{conversation.convInfo.unreadCount>0}}"></b4>
-            </v>
-            <v class="g4">{{conversation.convInfo.name}}</v>
-        </v>
-    </v>
+            </view>
+            <view class="g4">{{conversation.convInfo.name}}</view>
+        </view>
+    </view>
     <block wx:if="{{currentRoleType==='isB'}}">
-        <v class="e4y">
-            <v bind:tap="gU" class="e4z {{selectedChatStatus=='all'?'h7':''}}" data-selected="all"> 全部会话 </v>
-            <v bind:tap="gU" class="e40 {{selectedChatStatus=='unread'?'h7':''}}" data-selected="unread"> 未读会话 </v>
-        </v>
-        <v class="eyn" wx:if="{{showSubscribeBar&&!alwayRejectSubscribeMessage}}">
-            <v class="eyo">担心不在线漏回消息？点击订阅消息定时通知</v>
-            <v class="eyp">
+        <view class="e4y">
+            <view bind:tap="gU" class="e4z {{selectedChatStatus=='all'?'h7':''}}" data-selected="all"> 全部会话 </view>
+            <view bind:tap="gU" class="e40 {{selectedChatStatus=='unread'?'h7':''}}" data-selected="unread"> 未读会话 </view>
+        </view>
+        <view class="eyn" wx:if="{{showSubscribeBar&&!alwayRejectSubscribeMessage}}">
+            <view class="eyo">担心不在线漏回消息？点击订阅消息定时通知</view>
+            <view class="eyp">
                 <e useNew log="{{tracking.SUBSCRIBE_GUIDE_BAR}}">
-                    <v bind:tap="triggerSubscribe" class="bj_">订阅</v>
+                    <view bind:tap="triggerSubscribe" class="bj_">订阅</view>
                 </e>
                 <g bind:tap="Lj" externalClass="bq" src="https://promotion.pddpic.com/promo/ktt/wx/e041.png.slim.png"></g>
-            </v>
-        </v>
+            </view>
+        </view>
     </block>
     <s bind:loadMore="{{searchValue?'loadMoreGroup':'Ld'}}" hasMore="{{searchValue?hasMoreLeaderGroup:isB&&selectedChatStatus==='unread'?unreadHasMore:hasMore}}" isLoading="{{isLoadingLeaderGroup}}" noMoreText="" rootMargin="{{200}}" styles="{{manualTransferring&&!(currentRoleType==='isS'&&systemConv&&systemConv.length===0||currentRoleType!=='isS'&&noConversations||!hasUnreadList&&selectedChatStatus==='unread'&&currentRoleType=='isB')?'padding-bottom:208rpx;padding-bottom:calc(208rpx + constant(safe-area-inset-bottom));padding-bottom:calc(208rpx + env(safe-area-inset-bottom));':''}}">
         <block wx:if="{{currentRoleType==='isS'}}">
-            <v class="system-list-item" style="position: relative;" wx:for="{{systemConv}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
+            <view class="system-list-item" style="position: relative;" wx:for="{{systemConv}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
                 <e log="{{tracking.VIRTUAL_GROUP}}" style="position:absolute;width:100%;" wx:if="{{conversation.accountId==='ktt_group_chat'}}"></e>
                 <ox bind:onClickChat="K_" conversation="{{conversation}}" idx="{{idx}}" noDisturbUserList="{{noDisturbInnerNoticeList}}"></ox>
-            </v>
+            </view>
         </block>
-        <v class="ahz" wx:else>
+        <view class="ahz" wx:else>
             <block wx:if="{{currentRoleType==='isB'}}">
-                <v class="e4s" wx:if="{{conversation.isCollected&&(selectedChatStatus==='all'||conversation.isUnreadListItem)&&tools.showCurrentRoleConv(currentRoleType,conversation.convUserType)}}" wx:for="{{conversations}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
+                <view class="e4s" wx:if="{{conversation.isCollected&&(selectedChatStatus==='all'||conversation.isUnreadListItem)&&tools.showCurrentRoleConv(currentRoleType,conversation.convUserType)}}" wx:for="{{conversations}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
                     <template is="mobilizable" data="{{conversation:conversation,slideButtons:slideButtons,idx:idx,currentRoleType:currentRoleType,conversations:conversations,searchValue:searchValue,isB:isB,noDisturbUserNoListB:noDisturbUserNoListB,noDisturbUserNoListC:noDisturbUserNoListC,dataConversationType:'collectConversations',manualTransferring:manualTransferring,transferChatSelected:transferChatSelected,selectedChatStatus:selectedChatStatus,userTagsMap:userTagsMap}}"></template>
-                </v>
+                </view>
             </block>
-            <v wx:if="{{currentRoleType==='isC'}}">
-                <v bind:tap="forwardOfficialCustomer" class="system-list-item" style="position: relative">
-                    <v class="e5c">
+            <view wx:if="{{currentRoleType==='isC'}}">
+                <view bind:tap="forwardOfficialCustomer" class="system-list-item" style="position: relative">
+                    <view class="e5c">
                         <g externalClass="e5d" src="https://promotion.pddpic.com/promo/ktt/wx/21cf.png.slim.png"></g>
-                        <v class="j" style=" border-bottom: {{conversations.length?'2rpx solid rgba(0, 0, 0, 0.04)':'none'}}">官方客服</v>
-                    </v>
-                </v>
-            </v>
-            <v class="e4s" wx:if="{{tools.calcListShowStatus(conversation,selectedChatStatus,isB)&&tools.showCurrentRoleConv(currentRoleType,conversation.convUserType||conversation.message.convUserType)}}" wx:for="{{conversations}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
+                        <view class="j" style=" border-bottom: {{conversations.length?'2rpx solid rgba(0, 0, 0, 0.04)':'none'}}">官方客服</view>
+                    </view>
+                </view>
+            </view>
+            <view class="e4s" wx:if="{{tools.calcListShowStatus(conversation,selectedChatStatus,isB)&&tools.showCurrentRoleConv(currentRoleType,conversation.convUserType||conversation.message.convUserType)}}" wx:for="{{conversations}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
                 <template is="mobilizable" data="{{slideButtons:slideButtons,conversation:conversation,conversations:conversations,idx:idx,currentRoleType:currentRoleType,searchValue:searchValue,isB:isB,noDisturbUserNoListB:noDisturbUserNoListB,noDisturbUserNoListC:noDisturbUserNoListC,dataConversationType:'conversations',manualTransferring:manualTransferring,transferChatSelected:transferChatSelected,selectedChatStatus:selectedChatStatus,userTagsMap:userTagsMap}}"></template>
-            </v>
-        </v>
+            </view>
+        </view>
     </s>
-    <v class="tt" style="{{manualTransferring?'margin-bottom:'+tabBarHeight+'px':''}}" wx:if="{{currentRoleType==='isS'&&systemConv&&systemConv.length===0||currentRoleType!=='isS'&&noConversations||!hasUnreadList&&selectedChatStatus==='unread'&&currentRoleType=='isB'}}">
+    <view class="tt" style="{{manualTransferring?'margin-bottom:'+tabBarHeight+'px':''}}" wx:if="{{currentRoleType==='isS'&&systemConv&&systemConv.length===0||currentRoleType!=='isS'&&noConversations||!hasUnreadList&&selectedChatStatus==='unread'&&currentRoleType=='isB'}}">
         <bw hintText="暂无消息" type="message" wx:if="{{initLoadFinish}}"></bw>
-    </v>
-    <v class="e41" wx:if="{{loadingStatus}}"></v>
+    </view>
+    <view class="e41" wx:if="{{loadingStatus}}"></view>
     <oz bind:cancel="gZ" bind:confirm="showTransferChatPanel" show="{{manualTransferring}}" transferChatSelected="{{transferChatSelected}}" transferSize="{{transferSize}}"></oz>
-    <v bind:tap="scrollToTop" class="c16" wx:if="{{showScrollToTop}}"></v>
-    <v class="e45" wx:if="{{currentRoleType=='isC'&&msgboxChatInfo.hasMemberConversation&&hotFeedsListData.length&&!isLoadingLeaderGroup}}">
+    <view bind:tap="scrollToTop" class="c16" wx:if="{{showScrollToTop}}"></view>
+    <view class="e45" wx:if="{{currentRoleType=='isC'&&msgboxChatInfo.hasMemberConversation&&hotFeedsListData.length&&!isLoadingLeaderGroup}}">
         <e useNew log="9483694">
-            <v class="e46"></v>
+            <view class="e46"></view>
         </e>
-        <v class="e47" id="activity-container">
+        <view class="e47" id="activity-container">
             <s bind:loadMore="bs" hasMore="{{hotFeedsHasMore}}" loading="{{hotFeedsLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
                 <h0 enableFeedsHpV1G2 showHelpSellSelfGroup bind:onClick="navToGroupByEvent" bind:onShare="bt" bind:updateFeedsItemEvent="ci" data-list-name="hotFeedsListData" externalClass="{{index===0?'e48':''}}" index="{{index}}" item="{{item}}" trackingInfo="{{hotTrackingInfo}}" wx:for="{{hotFeedsListData}}" wx:key="activityNo"></h0>
             </s>
-        </v>
-    </v>
-    <v class="e49" wx:if="{{currentRoleType=='isB'&&msgboxChatInfo.hasLeaderConversation&&hotFeedsListBData.length&&!isLoadingLeaderGroup}}">
-        <v class="e4_"></v>
-        <v class="e47" id="activity-container">
+        </view>
+    </view>
+    <view class="e49" wx:if="{{currentRoleType=='isB'&&msgboxChatInfo.hasLeaderConversation&&hotFeedsListBData.length&&!isLoadingLeaderGroup}}">
+        <view class="e4_"></view>
+        <view class="e47" id="activity-container">
             <s bind:loadMore="gO" hasMore="{{hotFeedsBHasMore}}" loading="{{hotFeedsBLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
                 <h0 enableFeedsHpV1G2 showHelpSellSelfGroup bind:onClick="navToGroupByEvent" bind:onShare="bt" bind:updateFeedsItemEvent="ci" data-list-name="hotFeedsListBData" externalClass="{{index===0?'e48':''}}" index="{{index}}" item="{{item}}" recChainSrc="200012" trackingInfo="{{hotTrackingInfo}}" wx:for="{{hotFeedsListBData}}" wx:key="activityNo"></h0>
             </s>
-        </v>
-    </v>
+        </view>
+    </view>
     <t></t>
     <eu canShowShortLink externalLink newVersion bind:close="bu" shareParams="{{hotShareParams}}" show="{{hotShowShare}}" type="{{hotShareParams.shareScene}}"></eu>
     <o0 bind:closePanel="showTransferChatPanel" bind:transferChatSuccess="transferChatSuccess" hadSelectConvIdList="{{hadSelectConvIdList}}" show="{{showTransferChatPanel}}" userList="{{transferChatSelected}}"></o0>

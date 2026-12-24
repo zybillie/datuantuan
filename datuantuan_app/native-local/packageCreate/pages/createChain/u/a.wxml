@@ -1,19 +1,19 @@
 <p show slow bind:close="close" title="发货时间">
-    <v class="hou" slot="body">
-        <v class="b91">
-            <v>请准确填写发货时间，24或48小时发货将展示在团员下单页，与实际发货时间多次差距过大将不会展示给团员。</v>
+    <view class="hou" slot="body">
+        <view class="b91">
+            <view>请准确填写发货时间，24或48小时发货将展示在团员下单页，与实际发货时间多次差距过大将不会展示给团员。</view>
             <image class="x2" src="https://promotion.pddpic.com/promo/ktt/wx/c44b.png.slim.png"></image>
-        </v>
+        </view>
         <scroll-view scrollY class="hov">
-            <v bindtap="GI" class="b5g" data-id="{{item.id}}" wx:for="{{rangeData}}" wx:key="index">
-                <v class="j2">{{item.name}}</v>
-                <v class="gr">{{item.tips||''}}</v>
-                <v class="h7" wx:if="{{activeId===item.id}}"></v>
-            </v>
+            <view bindtap="GI" class="b5g" data-id="{{item.id}}" wx:for="{{rangeData}}" wx:key="index">
+                <view class="j2">{{item.name}}</view>
+                <view class="gr">{{item.tips||''}}</view>
+                <view class="h7" wx:if="{{activeId===item.id}}"></view>
+            </view>
         </scroll-view>
-        <v class="jr">
-            <v bindtap="handleConfirm" class="btn">确定</v>
-        </v>
+        <view class="jr">
+            <view bindtap="handleConfirm" class="btn">确定</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

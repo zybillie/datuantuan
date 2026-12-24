@@ -1,167 +1,167 @@
 <template name="goodsImg">
-    <v class="alb">
+    <view class="alb">
         <j>
             <g quality="{{100}}" src="{{subOrderItem.thumbUrl||DEFAULT_GOODS_IMG}}"></g>
         </j>
-        <v class="ald" wx:if="{{subOrderItem.isGift}}"> 赠品 </v>
-        <v class="alc" wx:if="{{!item.isOrderCancel&&orderUtils.getGoodsNumberDetailForCList(subOrderItem,item.aggregateStatus===ORDER_STATUS.CANCEL,SHIPPING_STATUS)}}"> {{orderUtils.getGoodsNumberDetailForCList(subOrderItem,item.aggregateStatus===ORDER_STATUS.CANCEL,SHIPPING_STATUS)}} </v>
-    </v>
+        <view class="ald" wx:if="{{subOrderItem.isGift}}"> 赠品 </view>
+        <view class="alc" wx:if="{{!item.isOrderCancel&&orderUtils.getGoodsNumberDetailForCList(subOrderItem,item.aggregateStatus===ORDER_STATUS.CANCEL,SHIPPING_STATUS)}}"> {{orderUtils.getGoodsNumberDetailForCList(subOrderItem,item.aggregateStatus===ORDER_STATUS.CANCEL,SHIPPING_STATUS)}} </view>
+    </view>
 </template>
 <template name="chatBtn">
-    <v catch:tap="q8" class="e5" wx:if="{{!isToPay}}">
-        <v class="ak-" wx:if="{{callHintVisible}}">点击可联系团长 <v catch:tap="handleCloseCallHint" class="ala"></v>
-        </v>
-    </v>
+    <view catch:tap="q8" class="e5" wx:if="{{!isToPay}}">
+        <view class="ak-" wx:if="{{callHintVisible}}">点击可联系团长 <view catch:tap="handleCloseCallHint" class="ala"></view>
+        </view>
+    </view>
 </template>
-<v class="ads" style="min-height: {{item.displayType===DISPLAY_TYPE.localLifeServer?400:530}}rpx;">
+<view class="ads" style="min-height: {{item.displayType===DISPLAY_TYPE.localLifeServer?400:530}}rpx;">
     <e bind:onImpr="nR"></e>
-    <v class="alf" wx:if="{{isToPay&&!isClosed&&item.subActivityType!==9}}"> 请在 <cx bind:end="autoCloseOrder" endTime="{{item.payTimeout}}" externalClass="alg"></cx> 内支付，过期订单自动关闭 </v>
-    <v class="ale" wx:if="{{!lazyRender||impred}}">
-        <v bindtap="qN" class="abe">
-            <v catchtap="{{toReceiveView?'toggleSelect':'qN'}}" class="t {{item.displayType===DISPLAY_TYPE.wheel?'alh':''}}" data-source="{{FORWARD_SOURCE.TITLE}}">
-                <v class="ali" wx:if="{{toReceiveView}}">
+    <view class="alf" wx:if="{{isToPay&&!isClosed&&item.subActivityType!==9}}"> 请在 <cx bind:end="autoCloseOrder" endTime="{{item.payTimeout}}" externalClass="alg"></cx> 内支付，过期订单自动关闭 </view>
+    <view class="ale" wx:if="{{!lazyRender||impred}}">
+        <view bindtap="qN" class="abe">
+            <view catchtap="{{toReceiveView?'toggleSelect':'qN'}}" class="t {{item.displayType===DISPLAY_TYPE.wheel?'alh':''}}" data-source="{{FORWARD_SOURCE.TITLE}}">
+                <view class="ali" wx:if="{{toReceiveView}}">
                     <m select="{{selected}}"></m>
-                </v>
-                <v class="r7">
-                    <v class="alj" wx:if="{{item.isMallActivityNo||item.displayType===DISPLAY_TYPE.pointMall}}">
-                        <v class="alk">
+                </view>
+                <view class="r7">
+                    <view class="alj" wx:if="{{item.isMallActivityNo||item.displayType===DISPLAY_TYPE.pointMall}}">
+                        <view class="alk">
                             <j>
                                 <g lazyLoad externalClass="h" mode="aspectFill" resizeWidth="{{64}}" src="{{item.ownerAvatar}}"></g>
                             </j>
-                        </v>
-                        <v class="all">
-                            <v class="alm" wx:if="{{item.isMallActivityNo}}">
-                                <v class="aln" style="{{captainInfoStyle.nameMaxWidth}}">{{item.ownerNickName}}的小店 <v class="ak5 ak6" style="{{captainInfoStyle.nameMaxLeft}}" wx:if="{{captainInfoStyle.nameMaxLeft}}"></v>
-                                </v>
-                                <v catch:tap="q8" class="e5" wx:if="{{!isToPay&&!toReceiveView}}">
-                                    <v class="ak-" wx:if="{{callHintVisible}}">点击可联系团长 <v catch:tap="handleCloseCallHint" class="ala"></v>
-                                    </v>
-                                </v>
-                            </v>
-                            <v class="alm" wx:elif="{{item.displayType===DISPLAY_TYPE.pointMall}}">
-                                <v class="aln" style="{{captainInfoStyle.nameMaxWidth}}">{{item.ownerNickName}}的积分商城 <v class="ak5 ak6" style="{{captainInfoStyle.nameMaxLeft}}" wx:if="{{captainInfoStyle.nameMaxLeft}}"></v>
-                                </v>
+                        </view>
+                        <view class="all">
+                            <view class="alm" wx:if="{{item.isMallActivityNo}}">
+                                <view class="aln" style="{{captainInfoStyle.nameMaxWidth}}">{{item.ownerNickName}}的小店 <view class="ak5 ak6" style="{{captainInfoStyle.nameMaxLeft}}" wx:if="{{captainInfoStyle.nameMaxLeft}}"></view>
+                                </view>
+                                <view catch:tap="q8" class="e5" wx:if="{{!isToPay&&!toReceiveView}}">
+                                    <view class="ak-" wx:if="{{callHintVisible}}">点击可联系团长 <view catch:tap="handleCloseCallHint" class="ala"></view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="alm" wx:elif="{{item.displayType===DISPLAY_TYPE.pointMall}}">
+                                <view class="aln" style="{{captainInfoStyle.nameMaxWidth}}">{{item.ownerNickName}}的积分商城 <view class="ak5 ak6" style="{{captainInfoStyle.nameMaxLeft}}" wx:if="{{captainInfoStyle.nameMaxLeft}}"></view>
+                                </view>
                                 <template is="chatBtn" data="{{isToPay:isToPay,callHintVisible:callHintVisible}}"></template>
-                            </v>
-                            <v class="alo">{{item.confirmAtStr}}</v>
-                        </v>
-                    </v>
-                    <v class="alr" wx:elif="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+                            </view>
+                            <view class="alo">{{item.confirmAtStr}}</view>
+                        </view>
+                    </view>
+                    <view class="alr" wx:elif="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
                         <j>
                             <g lazyLoad externalClass="h" mode="aspectFill" resizeWidth="{{56}}" src="{{item.ownerAvatar}}"></g>
                         </j>
-                        <v class="g4" style="{{captainInfoStyle.nameMaxWidth}}">{{item.ownerNickName}} <v class="ak5 ak7" style="{{captainInfoStyle.nameMaxLeft}}" wx:if="{{captainInfoStyle.nameMaxLeft}}"></v>
-                        </v>
+                        <view class="g4" style="{{captainInfoStyle.nameMaxWidth}}">{{item.ownerNickName}} <view class="ak5 ak7" style="{{captainInfoStyle.nameMaxLeft}}" wx:if="{{captainInfoStyle.nameMaxLeft}}"></view>
+                        </view>
                         <template is="chatBtn" data="{{isToPay:isToPay,callHintVisible:callHintVisible}}"></template>
-                    </v>
+                    </view>
                     <block wx:else>
-                        <v class="alp" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}">
+                        <view class="alp" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}">
                             <block wx:if="{{item.participateNo>0}}">
                                 <text class="lj">跟团号:</text>
                                 <text class="alq">{{item.participateNo}}</text>
                             </block>
                             <text class="lj" wx:else>暂无跟团号</text>
-                        </v>
-                        <v class="alo"> {{item.confirmAtStr}} </v>
+                        </view>
+                        <view class="alo"> {{item.confirmAtStr}} </view>
                     </block>
-                </v>
-                <v class="als">
+                </view>
+                <view class="als">
                     <c0 status="{{isClosed?-1:item.aggregateStatus}}"></c0>
-                </v>
-            </v>
-            <v class="alt"></v>
-            <v class="alu" wx:if="{{!(item.isMallActivityNo||item.displayType===DISPLAY_TYPE.pointMall||item.displayType===DISPLAY_TYPE.localLifeServer)&&showActivity}}">
-                <v catchtap="q4" class="left">
-                    <v class="alv">
+                </view>
+            </view>
+            <view class="alt"></view>
+            <view class="alu" wx:if="{{!(item.isMallActivityNo||item.displayType===DISPLAY_TYPE.pointMall||item.displayType===DISPLAY_TYPE.localLifeServer)&&showActivity}}">
+                <view catchtap="q4" class="left">
+                    <view class="alv">
                         <j>
                             <g lazyLoad externalClass="h" mode="aspectFill" resizeWidth="{{48}}" src="{{item.ownerAvatar}}"></g>
                         </j>
-                    </v>
-                    <v class="alw" style="{{captainInfoStyle.nameMaxWidth}}">{{item.ownerNickName}} <v class="ak5" style="{{captainInfoStyle.nameMaxLeft}}" wx:if="{{captainInfoStyle.nameMaxLeft}}"></v>
-                    </v>
+                    </view>
+                    <view class="alw" style="{{captainInfoStyle.nameMaxWidth}}">{{item.ownerNickName}} <view class="ak5" style="{{captainInfoStyle.nameMaxLeft}}" wx:if="{{captainInfoStyle.nameMaxLeft}}"></view>
+                    </view>
                     <template is="chatBtn" data="{{isToPay:isToPay,callHintVisible:callHintVisible}}"></template>
-                </v>
-                <v catchtap="q6" class="right">
-                    <v class="alx" style="{{captainInfoStyle.titleMaxWidth}}">
-                        <v class="no" wx:if="{{item.subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">报名</v>
-                        <v class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">抽奖</v>
-                        <v class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.TEST}}">测评</v>
-                        <v class="xz">{{item.activityTitle}}</v>
-                        <v class="ak5" style="{{captainInfoStyle.titleMaxLeft}}" wx:if="{{captainInfoStyle.titleMaxLeft}}"></v>
-                    </v>
-                    <v class="d"></v>
-                </v>
-            </v>
-            <v class="alz {{item.isOrderCancel?'al0':''}}">
+                </view>
+                <view catchtap="q6" class="right">
+                    <view class="alx" style="{{captainInfoStyle.titleMaxWidth}}">
+                        <view class="no" wx:if="{{item.subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">报名</view>
+                        <view class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">抽奖</view>
+                        <view class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.TEST}}">测评</view>
+                        <view class="xz">{{item.activityTitle}}</view>
+                        <view class="ak5" style="{{captainInfoStyle.titleMaxLeft}}" wx:if="{{captainInfoStyle.titleMaxLeft}}"></view>
+                    </view>
+                    <view class="d"></view>
+                </view>
+            </view>
+            <view class="alz {{item.isOrderCancel?'al0':''}}">
                 <scroll-view enableFlex scrollX class="amb" wx:if="{{subOrderList&&subOrderList.length>1}}">
-                    <v class="amd {{!item.isOrderCancel&&order.isCancel?'al0':''}}" wx:for="{{subOrderList}}" wx:for-item="order" wx:key="index">
+                    <view class="amd {{!item.isOrderCancel&&order.isCancel?'al0':''}}" wx:for="{{subOrderList}}" wx:for-item="order" wx:key="index">
                         <template is="goodsImg" data="{{subOrderItem:order,item:item,SHIPPING_STATUS:SHIPPING_STATUS}}"></template>
-                        <v class="ai0">{{order.goodsName}}<block wx:if="{{order.goodsSpecification}}">({{order.goodsSpecification||''}})</block>
-                        </v>
-                        <v class="ame"> +{{order.goodsNumber}}件 </v>
-                    </v>
-                    <v class="amc"></v>
+                        <view class="ai0">{{order.goodsName}}<block wx:if="{{order.goodsSpecification}}">({{order.goodsSpecification||''}})</block>
+                        </view>
+                        <view class="ame"> +{{order.goodsNumber}}件 </view>
+                    </view>
+                    <view class="amc"></view>
                 </scroll-view>
-                <v class="al6" wx:elif="{{item.displayType===DISPLAY_TYPE.wheel}}">
-                    <v class="al7">
-                        <v class="al8">转盘奖品</v>
-                        <v class="al9">{{subOrderList[0].goodsName}}</v>
-                    </v>
-                    <v class="wheel-order-item__right">
-                        <v class="al_">¥{{item.orderAmountStr}}</v>
-                    </v>
-                </v>
-                <v class="al- {{!item.isOrderCancel&&subOrderList[0].isCancel?'al0':''}}" wx:elif="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+                <view class="al6" wx:elif="{{item.displayType===DISPLAY_TYPE.wheel}}">
+                    <view class="al7">
+                        <view class="al8">转盘奖品</view>
+                        <view class="al9">{{subOrderList[0].goodsName}}</view>
+                    </view>
+                    <view class="wheel-order-item__right">
+                        <view class="al_">¥{{item.orderAmountStr}}</view>
+                    </view>
+                </view>
+                <view class="al- {{!item.isOrderCancel&&subOrderList[0].isCancel?'al0':''}}" wx:elif="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
                     <template is="goodsImg" data="{{subOrderItem:subOrderList[0],item:item,SHIPPING_STATUS:SHIPPING_STATUS}}"></template>
-                    <v class="ai0">{{subOrderList[0].goodsName}}</v>
-                </v>
-                <v class="ama {{!item.isOrderCancel&&subOrderList[0].isCancel?'al0':''}}" wx:else>
+                    <view class="ai0">{{subOrderList[0].goodsName}}</view>
+                </view>
+                <view class="ama {{!item.isOrderCancel&&subOrderList[0].isCancel?'al0':''}}" wx:else>
                     <template is="goodsImg" data="{{subOrderItem:subOrderList[0],item:item,SHIPPING_STATUS:SHIPPING_STATUS}}"></template>
-                    <v class="ai0">{{subOrderList[0].goodsName}}<block wx:if="{{subOrderList[0].goodsSpecification}}">({{subOrderList[0].goodsSpecification||''}})</block>
-                    </v>
-                </v>
-                <v class="al5" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
-                    <v class="al2">￥{{subOrderList[0].goodsAmountStr}}</v>
-                </v>
-                <v class="al1" wx:elif="{{item.displayType!==DISPLAY_TYPE.wheel}}">
-                    <v class="al2">
-                        <text class="vn" wx:if="{{item.subActivityType===9}}">应付</text>￥{{item.orderAmountStr}}</v>
-                    <v class="al3">共{{item.subActivityType===9?item.validGoodsQuantity:item.goodsNumber}}件</v>
-                    <v class="al4" wx:if="{{subOrderList.length>=4}}"></v>
-                </v>
-            </v>
-            <v class="amf" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
-                <v class="alo">{{item.confirmAtStr}}</v>
-                <v class="al3">共{{item.goodsNumber}}件</v>
-                <v class="al2">实收<text>¥{{item.orderAmountStr}}</text>
-                </v>
-            </v>
-        </v>
-        <v class="amg" wx:if="{{item.gameplayOrderGroupInfo}}">
-            <v class="left">
-                <v class="uq">
+                    <view class="ai0">{{subOrderList[0].goodsName}}<block wx:if="{{subOrderList[0].goodsSpecification}}">({{subOrderList[0].goodsSpecification||''}})</block>
+                    </view>
+                </view>
+                <view class="al5" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+                    <view class="al2">￥{{subOrderList[0].goodsAmountStr}}</view>
+                </view>
+                <view class="al1" wx:elif="{{item.displayType!==DISPLAY_TYPE.wheel}}">
+                    <view class="al2">
+                        <text class="vn" wx:if="{{item.subActivityType===9}}">应付</text>￥{{item.orderAmountStr}}</view>
+                    <view class="al3">共{{item.subActivityType===9?item.validGoodsQuantity:item.goodsNumber}}件</view>
+                    <view class="al4" wx:if="{{subOrderList.length>=4}}"></view>
+                </view>
+            </view>
+            <view class="amf" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+                <view class="alo">{{item.confirmAtStr}}</view>
+                <view class="al3">共{{item.goodsNumber}}件</view>
+                <view class="al2">实收<text>¥{{item.orderAmountStr}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="amg" wx:if="{{item.gameplayOrderGroupInfo}}">
+            <view class="left">
+                <view class="uq">
                     <g lazyLoad externalClass="amh" mode="aspectFill" resizeWidth="{{48}}" src="{{userItem.avatar}}" wx:for="{{item.gameplayOrderGroupInfo.joinGroupUsers}}" wx:for-item="userItem" wx:key="avatar"></g>
-                    <v class="ami" wx:if="{{item.gameplayOrderGroupInfo.remainGroupNum>0}}"></v>
-                </v>
-                <v class="amj">
-                    <v class="amk"> {{groupBuyUtil.getGroupStatusText(item.gameplayOrderGroupInfo,GROUP_BUY_ORDER_STATUS)}} </v>
-                    <v class="kd" wx:if="{{item.gameplayOrderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.ONGOING&&showGroupBuyCountDown}}"> 还剩 <cz bind:onTimeEnd="handleCountDownEnd" endTime="{{item.gameplayOrderGroupInfo.expireTime}}" secAccuracy="1"></cz>
-                    </v>
-                </v>
-            </v>
+                    <view class="ami" wx:if="{{item.gameplayOrderGroupInfo.remainGroupNum>0}}"></view>
+                </view>
+                <view class="amj">
+                    <view class="amk"> {{groupBuyUtil.getGroupStatusText(item.gameplayOrderGroupInfo,GROUP_BUY_ORDER_STATUS)}} </view>
+                    <view class="kd" wx:if="{{item.gameplayOrderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.ONGOING&&showGroupBuyCountDown}}"> 还剩 <cz bind:onTimeEnd="handleCountDownEnd" endTime="{{item.gameplayOrderGroupInfo.expireTime}}" secAccuracy="1"></cz>
+                    </view>
+                </view>
+            </view>
             <button bindtap="groupBuyShare" class="right" data-info="{{dataShareInfo}}" openType="share" wx:if="{{item.gameplayOrderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.ONGOING}}"> 邀请好友 </button>
-        </v>
-        <v class="ak9" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
-            <v catch:tap="od" class="aml">
-                <v class="amm">{{item.expressName}}</v>
-                <v class="amn" wx:if="{{item.logisticsList&&item.logisticsList.length}}"> 共{{item.logisticsList.length}}个包裹，查看物流 <v class="ev"></v>
-                </v>
-                <v class="amn" wx:elif="{{noteMessage}}"> 查看 <v class="ev"></v>
-                </v>
-            </v>
-            <v catch:tap="od" class="amo" wx:if="{{item.logisticsList.length&&!item.logisticTraceShowStatus}}">
-                <v class="amp" wx:if="{{logisticsIndex<3}}" wx:for="{{item.logisticsList}}" wx:for-index="logisticsIndex" wx:for-item="logisticsItem" wx:key="logisticsIndex">
-                    <v class="zr">
+        </view>
+        <view class="ak9" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+            <view catch:tap="od" class="aml">
+                <view class="amm">{{item.expressName}}</view>
+                <view class="amn" wx:if="{{item.logisticsList&&item.logisticsList.length}}"> 共{{item.logisticsList.length}}个包裹，查看物流 <view class="ev"></view>
+                </view>
+                <view class="amn" wx:elif="{{noteMessage}}"> 查看 <view class="ev"></view>
+                </view>
+            </view>
+            <view catch:tap="od" class="amo" wx:if="{{item.logisticsList.length&&!item.logisticTraceShowStatus}}">
+                <view class="amp" wx:if="{{logisticsIndex<3}}" wx:for="{{item.logisticsList}}" wx:for-index="logisticsIndex" wx:for-item="logisticsItem" wx:key="logisticsIndex">
+                    <view class="zr">
                         <text style="color: #07c160">【{{logisticsItem.showTrace?logisticsItem.traceStatusName:'已发货'}}】</text>
                         <block wx:if="{{item.logisticsList.length>1}}">
                             <text>包裹{{logisticsIndex+1}}</text>
@@ -169,122 +169,122 @@
                         </block>
                         <text>{{logisticsItem.shippingCompany||'无配送方'}}：</text>
                         <text>{{logisticsItem.description||'暂无物流信息'}}</text>
-                    </v>
-                </v>
-            </v>
-            <v catch:tap="od" class="amo" wx:elif="{{noteMessage}}">
-                <v class="amp">
-                    <v class="zr"> {{noteMessage}} </v>
-                </v>
-            </v>
-            <v class="amr gn" data-site-no="{{item.selfPickSiteNo}}" wx:if="{{item.selfPickSiteNo&&item.shippingStatus!==SHIPPING_STATUS.RECEIVED}}">
-                <v class="ams vy">
+                    </view>
+                </view>
+            </view>
+            <view catch:tap="od" class="amo" wx:elif="{{noteMessage}}">
+                <view class="amp">
+                    <view class="zr"> {{noteMessage}} </view>
+                </view>
+            </view>
+            <view class="amr gn" data-site-no="{{item.selfPickSiteNo}}" wx:if="{{item.selfPickSiteNo&&item.shippingStatus!==SHIPPING_STATUS.RECEIVED}}">
+                <view class="ams vy">
                     <text>自提点: {{item.selfPickUpSiteName}}</text>
-                    <v catchtap="call" class="ak_" data-phone="{{item.selfPickUpContactMobile}}" wx:if="{{item.selfPickUpContactMobile}}"></v>
-                </v>
-                <v class="h8h vy" wx:if="{{item.selfPickUpAddress}}">
+                    <view catchtap="call" class="ak_" data-phone="{{item.selfPickUpContactMobile}}" wx:if="{{item.selfPickUpContactMobile}}"></view>
+                </view>
+                <view class="h8h vy" wx:if="{{item.selfPickUpAddress}}">
                     <text>{{item.selfPickUpAddress}}</text>
-                </v>
-            </v>
-            <v class="amy">
-                <v class="amz vy" wx:if="{{item.acgExclusiveNickName}}">
-                    <v class="am0">
+                </view>
+            </view>
+            <view class="amy">
+                <view class="amz vy" wx:if="{{item.acgExclusiveNickName}}">
+                    <view class="am0">
                         <text class="lj">团内昵称: </text>
                         <text>{{item.acgExclusiveNickName}}</text>
-                    </v>
-                    <v class="am2"></v>
-                    <v catch:tap="handleAcgNickname" class="zj"></v>
-                </v>
-            </v>
+                    </view>
+                    <view class="am2"></view>
+                    <view catch:tap="handleAcgNickname" class="zj"></view>
+                </view>
+            </view>
             <c6 appointmentTime="{{item.appointmentTime}}" bind:update="updateItem" parentOrderSn="{{item.parentOrderSn}}"></c6>
-            <v class="amy">
-                <v class="amz vy">
-                    <v class="am0">
+            <view class="amy">
+                <view class="amz vy">
+                    <view class="am0">
                         <text class="lj">团员备注: </text>
                         <text class="am1" wx:if="{{item.buyerMemo}}">{{item.buyerMemo}}</text>
                         <text wx:else>无备注</text>
-                    </v>
+                    </view>
                     <block wx:if="{{!isToPay&&!toReceiveView}}">
-                        <v class="am2"></v>
-                        <v catch:tap="showRemarkDialog" class="zj"></v>
+                        <view class="am2"></view>
+                        <view catch:tap="showRemarkDialog" class="zj"></view>
                     </block>
-                </v>
-                <v class="vy" wx:if="{{item.businessNote}}"> 团长备注: <text class="am3">{{item.businessNote}}</text>
-                </v>
+                </view>
+                <view class="vy" wx:if="{{item.businessNote}}"> 团长备注: <text class="am3">{{item.businessNote}}</text>
+                </view>
                 <c_ businessRemarkMediaList="{{item.businessRemarkMediaList}}"></c_>
-            </v>
-        </v>
-        <v bindtap="qN" class="am4" wx:if="{{item.aggregateStatus===ORDER_STATUS.TO_PAY&&item.acgPaymentDetailList&&item.acgPaymentDetailList.length}}">
-            <v class="left">凭证已智能识别<text class="y5">({{item.acgPaymentDetailList.length}})</text>
-            </v>
-            <v class="right">查看凭证<v class="ev"></v>
-            </v>
-        </v>
-        <v class="rj" wx:if="{{isToPay&&!isClosed&&item.subActivityType!==9}}">
+            </view>
+        </view>
+        <view bindtap="qN" class="am4" wx:if="{{item.aggregateStatus===ORDER_STATUS.TO_PAY&&item.acgPaymentDetailList&&item.acgPaymentDetailList.length}}">
+            <view class="left">凭证已智能识别<text class="y5">({{item.acgPaymentDetailList.length}})</text>
+            </view>
+            <view class="right">查看凭证<view class="ev"></view>
+            </view>
+        </view>
+        <view class="rj" wx:if="{{isToPay&&!isClosed&&item.subActivityType!==9}}">
             <e bind:onImpr="re" observerClass="am5"></e>
-            <v class="am_">
-                <v bind:tap="rc" class="btn bk1"> 关闭订单 </v>
-                <v bind:tap="handlePay" class="btn call-captain"> 去支付￥{{item.orderAmountStr}} </v>
-            </v>
-        </v>
-        <v class="rj" wx:if="{{!isToPay&&btnList.length>0}}">
-            <v class="am_">
-                <v catch:tap="showMoreBtn" class="am-" wx:if="{{moreBtnList.length>0}}"> 更多 <bq bind:close="hideMoreBtn" popoverClass="of" wx:if="{{showMoreBtnList}}">
-                        <v catch:tap="doNothing" class="og">
-                            <v catch:tap="handleBtnClick" class="oh" data-btn="{{btn}}" wx:for="{{moreBtnList}}" wx:for-item="btn" wx:key="index"> {{btn.title}} </v>
-                        </v>
+            <view class="am_">
+                <view bind:tap="rc" class="btn bk1"> 关闭订单 </view>
+                <view bind:tap="handlePay" class="btn call-captain"> 去支付￥{{item.orderAmountStr}} </view>
+            </view>
+        </view>
+        <view class="rj" wx:if="{{!isToPay&&btnList.length>0}}">
+            <view class="am_">
+                <view catch:tap="showMoreBtn" class="am-" wx:if="{{moreBtnList.length>0}}"> 更多 <bq bind:close="hideMoreBtn" popoverClass="of" wx:if="{{showMoreBtnList}}">
+                        <view catch:tap="doNothing" class="og">
+                            <view catch:tap="handleBtnClick" class="oh" data-btn="{{btn}}" wx:for="{{moreBtnList}}" wx:for-item="btn" wx:key="index"> {{btn.title}} </view>
+                        </view>
                     </bq>
-                </v>
-                <v class="ana">
-                    <v catch:tap="handleBtnClick" class="btn __{{btn.active&&btn.isLast?'green':''}}" data-btn="{{btn}}" wx:for="{{btnList}}" wx:for-item="btn" wx:key="index">
-                        <v class="anb" wx:if="{{btn.isShare}}"></v> {{item.subActivityType===SUB_ACTIVITY_TYPE.TEST?btn.specialTitle||btn.title:btn.title}} <e log="{{btn.log}}" observerClass="anj" wx:if="{{btn.impr}}"></e>
+                </view>
+                <view class="ana">
+                    <view catch:tap="handleBtnClick" class="btn __{{btn.active&&btn.isLast?'green':''}}" data-btn="{{btn}}" wx:for="{{btnList}}" wx:for-item="btn" wx:key="index">
+                        <view class="anb" wx:if="{{btn.isShare}}"></view> {{item.subActivityType===SUB_ACTIVITY_TYPE.TEST?btn.specialTitle||btn.title:btn.title}} <e log="{{btn.log}}" observerClass="anj" wx:if="{{btn.impr}}"></e>
                         <block wx:if="{{btn.isShare&&postRewardAmountYuan&&!hidePostRewardTip}}">
-                            <v class="anc">
+                            <view class="anc">
                                 <e useNew bind:onImpr="handlePostRewardTipImpr" observerClass="and">
-                                    <v>{{postRewardAmountYuan}}元晒单奖励待领取</v>
-                                    <v catchtap="closePostRewardTip" class="bq"></v>
+                                    <view>{{postRewardAmountYuan}}元晒单奖励待领取</view>
+                                    <view catchtap="closePostRewardTip" class="bq"></view>
                                 </e>
-                            </v>
-                            <v class="ane"></v>
+                            </view>
+                            <view class="ane"></view>
                         </block>
                         <block wx:if="{{afterSaleDesc}}">
-                            <v class="anf" wx:if="{{btn.key===BTN_TYPE.AFTER_SALES_DETAIL||btn.key===BTN_TYPE.APPLY_AFTER_SALES}}"></v>
+                            <view class="anf" wx:if="{{btn.key===BTN_TYPE.AFTER_SALES_DETAIL||btn.key===BTN_TYPE.APPLY_AFTER_SALES}}"></view>
                         </block>
                         <block wx:elif="{{promiseDeadLine}}">
-                            <v class="anf" wx:if="{{btn.key===BTN_TYPE.BUY_MORE}}"></v>
+                            <view class="anf" wx:if="{{btn.key===BTN_TYPE.BUY_MORE}}"></view>
                         </block>
-                    </v>
-                </v>
-            </v>
-            <v bindtap="showAfterSalesDetail" class="am6 {{item.afterSalesStatus===AFTER_SALES_STATUS.RETURN_GOODS_WAITING?'lz':''}}" wx:if="{{afterSaleDesc}}">
-                <v>{{afterSaleDesc}}</v>
-                <v class="am8"></v>
-            </v>
-            <v class="am7" wx:elif="{{promiseDeadLine}}">
-                <block wx:if="{{item.isPreSell}}">预售 <v class="am9"></v>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="showAfterSalesDetail" class="am6 {{item.afterSalesStatus===AFTER_SALES_STATUS.RETURN_GOODS_WAITING?'lz':''}}" wx:if="{{afterSaleDesc}}">
+                <view>{{afterSaleDesc}}</view>
+                <view class="am8"></view>
+            </view>
+            <view class="am7" wx:elif="{{promiseDeadLine}}">
+                <block wx:if="{{item.isPreSell}}">预售 <view class="am9"></view>
                 </block>
-                <v>{{promiseDeadLine}}</v>
-            </v>
-        </v>
-    </v>
-</v>
+                <view>{{promiseDeadLine}}</view>
+            </view>
+        </view>
+    </view>
+</view>
 <c1 bind:close="aV" bind:confirm="handleSelectReason" show="{{orderCloseReasonPanelVisible}}" wx:if="{{orderCloseReasonPanelVisible}}"></c1>
 <include src="../db/a.wxml"></include>
 <c3 id="orderReceiveModal-{{item.parentOrderSn}}" modalId="_receiveModal-{{item.parentOrderSn}}" wx:if="{{showOrderReceiveModal}}"></c3>
 <c4 bind:shijuanbaoRefresh="rj" bind:shijuanbaoTimeEnd="rk" bindclose="rl" couponInfo="{{localLifeCouponDialog.couponInfo}}" goodsInfo="{{localLifeCouponDialog.goodsInfo}}" wx:if="{{localLifeCouponDialog.show}}"></c4>
 <c5 bind:close="onLocalLifeCouponAppointmentClose" bind:update="updateItem" parentOrderSn="{{item.parentOrderSn}}" wx:if="{{isShowLocalLifeCouponAppointmentPopup}}"></c5>
 <i customWXContentSlot overDialog wxModal id="confirmLocallifeModal">
-    <v class="ank">
-        <v class="anl">为保障您的权益，请<text>确认享受服务后兑换</text>，兑换后的权益问题请联系团长</v>
-        <v class="anm">
+    <view class="ank">
+        <view class="anl">为保障您的权益，请<text>确认享受服务后兑换</text>，兑换后的权益问题请联系团长</view>
+        <view class="anm">
             <j externalClass="ann" src="{{subOrderList[0].thumbUrl||DEFAULT_GOODS_IMG}}"></j>
-            <v class="ano">
-                <v class="anp">{{subOrderList[0].goodsName}}</v>
-                <v class="anq">共{{item.goodsNumber}}件</v>
-                <v class="anr">¥{{subOrderList[0].goodsAmountStr}}</v>
-            </v>
-        </v>
-    </v>
+            <view class="ano">
+                <view class="anp">{{subOrderList[0].goodsName}}</view>
+                <view class="anq">共{{item.goodsNumber}}件</view>
+                <view class="anr">¥{{subOrderList[0].goodsAmountStr}}</view>
+            </view>
+        </view>
+    </view>
 </i>
 <h useWxShareImageMenu bind:save="saveQrCode" shareImage="{{qrCodeData}}" show="{{showQrCode}}" wx:if="{{showQrCode}}"></h>
 <c7 bind:cancelAll="bg" bind:cancelSingle="bf" bind:hide="ba" subActivityType="{{item.subActivityType}}" wx:if="{{chooseCancelDialogVisible}}"></c7>

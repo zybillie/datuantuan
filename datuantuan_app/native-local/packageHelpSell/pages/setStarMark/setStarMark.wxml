@@ -1,66 +1,66 @@
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="Ib" title="{{isSearchStatus?'搜索团长':'团长设置'}}"></el>
-    <v class="byr" wx:if="{{isSearchStatus}}">
+    <view class="byr" wx:if="{{isSearchStatus}}">
         <eg focus bind:onSearch="handleSearch" exClsSearchClass="bys" onBlurSearch="{{false}}" placeholder="搜索团长昵称添加星标/隐藏" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
-    </v>
-    <v class="b91" wx:else>
-        <v class="rr">添加星标团长/隐藏团长</v>
-        <v class="e1u">
+    </view>
+    <view class="b91" wx:else>
+        <view class="rr">添加星标团长/隐藏团长</view>
+        <view class="e1u">
             <a src="wx/c426" vClass="dij" webp="{{false}}"></a>
-            <v>
-                <v class="b9t">搜索符合标准可推荐的团长来添加星标或隐藏</v>
-                <v class="b9t">添加/取消星标、隐藏/展示团长后，操作将在<text>次日生效</text>
-                </v>
-            </v>
-        </v>
-        <v bindtap="handleFocus" class="ar7">
-            <a src="wx/d6cf" vClass="epk" webp="{{false}}"></a>搜索团长昵称添加星标/隐藏 </v>
-    </v>
-    <v class="e1v">
+            <view>
+                <view class="b9t">搜索符合标准可推荐的团长来添加星标或隐藏</view>
+                <view class="b9t">添加/取消星标、隐藏/展示团长后，操作将在<text>次日生效</text>
+                </view>
+            </view>
+        </view>
+        <view bindtap="handleFocus" class="ar7">
+            <a src="wx/d6cf" vClass="epk" webp="{{false}}"></a>搜索团长昵称添加星标/隐藏 </view>
+    </view>
+    <view class="e1v">
         <block wx:if="{{!isSearchStatus}}">
-            <v class="ewv"></v>
-            <v class="do0" style="top: {{kttHeader.navBarHeightRpx}}rpx">
-                <v class="tab-wrap">
-                    <v bindtap="changeTab" class="tab-item {{tabKey===item.key?'a0l':''}}" data-key="{{item.key}}" wx:for="{{tabList}}" wx:key="index">{{item.name}}</v>
-                </v>
-                <v class="gr">{{tabKey===SET_STATUS.MARK?'星标团长默认展示在可推荐供货团长中，最多添加100个星标':'团长隐藏后将不展示在可推荐供货团长中，且星标团长隐藏后自动取消星标'}}</v>
-            </v>
+            <view class="ewv"></view>
+            <view class="do0" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+                <view class="tab-wrap">
+                    <view bindtap="changeTab" class="tab-item {{tabKey===item.key?'a0l':''}}" data-key="{{item.key}}" wx:for="{{tabList}}" wx:key="index">{{item.name}}</view>
+                </view>
+                <view class="gr">{{tabKey===SET_STATUS.MARK?'星标团长默认展示在可推荐供货团长中，最多添加100个星标':'团长隐藏后将不展示在可推荐供货团长中，且星标团长隐藏后自动取消星标'}}</view>
+            </view>
         </block>
         <block wx:if="{{(listData.length||hasMore)&&showData}}">
             <s bind:loadMore="KE" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}">
-                <v class="a30" wx:for="{{listData}}" wx:key="index">
+                <view class="a30" wx:for="{{listData}}" wx:key="index">
                     <j externalClass="h" src="{{item.avatar}}"></j>
-                    <v class="btm">
-                        <v class="ahj">
-                            <v class="j2">{{item.nickName}}</v>
-                            <v class="abm" wx:if="{{item.nextEffect}}">次日生效</v>
-                        </v>
-                        <v class="dl1">
+                    <view class="btm">
+                        <view class="ahj">
+                            <view class="j2">{{item.nickName}}</view>
+                            <view class="abm" wx:if="{{item.nextEffect}}">次日生效</view>
+                        </view>
+                        <view class="dl1">
                             <block wx:if="{{item.recCommissionRate}}">
                                 <a src="wx/5aa9" vClass="gp" webp="{{false}}"></a>
-                                <v class="bbm">{{item.recCommissionRate}}%</v>
+                                <view class="bbm">{{item.recCommissionRate}}%</view>
                             </block>
                             <a src="wx/78d5" vClass="gp" webp="{{false}}"></a>
-                            <v class="bbm">{{item.totalCommission||0}}元</v>
+                            <view class="bbm">{{item.totalCommission||0}}元</view>
                             <block wx:if="{{item.orderCnt}}">
                                 <a src="wx/4c1b" vClass="gp" webp="{{false}}"></a>
-                                <v class="bbm">{{item.orderCnt}}次</v>
+                                <view class="bbm">{{item.orderCnt}}次</view>
                             </block>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                     <a catchtap="KF" data-index="{{index}}" src="{{item.isMarkStar?'wx/bc43':'wx/9c0a'}}" vClass="b0t ety" webp="{{false}}" wx:if="{{isSearchStatus&&!item.isHide||tabKey===SET_STATUS.MARK}}"></a>
                     <a catchtap="KF" data-index="{{index}}" data-set-hide="hide" src="{{item.isHide?'wx/98b7':'wx/f11e'}}" vClass="b0t" webp="{{false}}" wx:if="{{isSearchStatus||tabKey===SET_STATUS.HIDE}}"></a>
-                </v>
+                </view>
             </s>
             <t></t>
         </block>
-    </v>
+    </view>
     <block wx:if="{{!listData.length&&!isLoading&&!hasMore}}">
-        <v class="tt" wx:if="{{searchValue}}">
+        <view class="tt" wx:if="{{searchValue}}">
             <bw hintText="暂无满足条件的可推荐供货团长" type="search"></bw>
-        </v>
-        <v class="tt e1w" wx:elif="{{!isSearchStatus}}">
+        </view>
+        <view class="tt e1w" wx:elif="{{!isSearchStatus}}">
             <bw hintText="暂无团长"></bw>
-        </v>
+        </view>
     </block>
 </r>

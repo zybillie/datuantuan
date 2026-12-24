@@ -1,66 +1,66 @@
 <template name="bottomBar">
-    <v class="fe">
-        <v class="ff" wx:if="{{showPostInfo&&postInfo&&postInfo.commentsId}}">
-            <v class="dy">
+    <view class="fe">
+        <view class="ff" wx:if="{{showPostInfo&&postInfo&&postInfo.commentsId}}">
+            <view class="dy">
                 <j externalClass="h" mode="aspectFill" src="{{postInfo.userInfo.avatar}}" style="flex-shrink: 0"></j>
-                <v class="fg">
-                    <v class="j">{{postInfo.userInfo.nickName}}</v>
-                </v>
-            </v>
-            <v class="fh" wx:if="{{postInfo.commentsInfo.doc}}">
+                <view class="fg">
+                    <view class="j">{{postInfo.userInfo.nickName}}</view>
+                </view>
+            </view>
+            <view class="fh" wx:if="{{postInfo.commentsInfo.doc}}">
                 <o color="#fff" content="{{postInfo.commentsInfo.doc}}" showArrow="{{false}}"></o>
-            </v>
-        </v>
+            </view>
+        </view>
         <e useNew catchtap="handleFollow" data-activity-no="{{activityInfo.activityNo}}" log="{{tracking.mediaPreviewActivityCard}}" observerClass="fi" wx:if="{{showActivityCard&&activityInfo.activityNo&&activityInfo.activityTitle}}">
             <j externalClass="fj" mode="aspectFill" src="{{activityInfo.hdImgUrl}}" style="flex-shrink: 0"></j>
-            <v class="fk">
-                <v class="ek">{{activityInfo.activityTitle}}</v>
-                <v class="em">
-                    <v>{{activityInfo.participateCount||0}}人跟团</v>
-                    <v class="fl"></v>
-                    <v>{{activityInfo.visitCount||0}}人看过</v>
-                </v>
-                <v class="fm">
+            <view class="fk">
+                <view class="ek">{{activityInfo.activityTitle}}</view>
+                <view class="em">
+                    <view>{{activityInfo.participateCount||0}}人跟团</view>
+                    <view class="fl"></view>
+                    <view>{{activityInfo.visitCount||0}}人看过</view>
+                </view>
+                <view class="fm">
                     <text>￥</text>
                     <text class="ep">{{activityInfo.goodsPriceYuanRange}}</text>
-                </v>
-                <v class="fn">立即跟团</v>
-            </v>
+                </view>
+                <view class="fn">立即跟团</view>
+            </view>
         </e>
-    </v>
+    </view>
 </template>
-<v class="e6" style="z-index: {{zIndex}}" wx:if="{{displayMediaList.length>0}}">
+<view class="e6" style="z-index: {{zIndex}}" wx:if="{{displayMediaList.length>0}}">
     <swiper circular bindchange="k9" class="e7" current="{{curSwiperIdx}}">
         <swiper-item wx:for="{{displayMediaList}}" wx:key="index">
-            <v class="e8">
+            <view class="e8">
                 <video controls showCenterPlayBtn showPlayBtn bindended="handleEnd" binderror="la" bindpause="handlePause" bindplay="kL" class="e-" data-media-idx="{{item.mediaIdx}}" id="video_{{item.mediaIdx}}" playBtnPosition="center" poster="{{item.coverUrl||DEFAULT_VIDEO_COVER}}" showFullscreenBtn="{{false}}" src="{{item.url}}" wx:if="{{item.type===ELEMENTS_TYPE.AUDIO}}"></video>
-                <v catchtap="close" class="e9" wx:else>
+                <view catchtap="close" class="e9" wx:else>
                     <a mode="aspectFit" src="{{item.url}}" vClass="e_" webp="{{false}}"></a>
                     <a showMenuByLongpress mode="aspectFit" src="{{item.originUrl}}" vClass="e_" webp="{{false}}"></a>
-                </v>
-            </v>
-            <v class="fa"></v>
-            <v class="fb"></v>
-            <v catchtap="handleShare" class="b-" data-post-info="{{item.postInfo}}" wx:if="{{showShareBtn}}">
+                </view>
+            </view>
+            <view class="fa"></view>
+            <view class="fb"></view>
+            <view catchtap="handleShare" class="b-" data-post-info="{{item.postInfo}}" wx:if="{{showShareBtn}}">
                 <e useNew log="{{tracking.shareBtn}}" observerClass="fc">
-                    <v class="fd"></v>
-                    <v>分享</v>
+                    <view class="fd"></view>
+                    <view>分享</view>
                 </e>
-            </v>
+            </view>
             <template is="bottomBar" data="{{postInfo:item.postInfo,activityInfo:item.activityInfo,showPostInfo:showPostInfo,showActivityCard:showActivityCard,tracking:tracking}}"></template>
         </swiper-item>
     </swiper>
-    <v class="fo" style="top: {{kttHeader.statusBarHeight}}px; height: {{kttHeader.navBarHeight-kttHeader.statusBarHeight}}px">
-        <v bindtap="close" class="fp"></v>
-        <v class="fq">{{curIdx+1}}/{{total}}</v>
-    </v>
-    <v catchtap="k_" class="fr" style="top: {{kttHeader.navBarHeightRpx+48}}rpx" wx:if="{{showOnlyMediaEntry}}">
+    <view class="fo" style="top: {{kttHeader.statusBarHeight}}px; height: {{kttHeader.navBarHeight-kttHeader.statusBarHeight}}px">
+        <view bindtap="close" class="fp"></view>
+        <view class="fq">{{curIdx+1}}/{{total}}</view>
+    </view>
+    <view catchtap="k_" class="fr" style="top: {{kttHeader.navBarHeightRpx+48}}rpx" wx:if="{{showOnlyMediaEntry}}">
         <e useNew log="{{tracking.mediaPreviewOnlyMediaEntry}}">
-            <v class="fs">
+            <view class="fs">
                 <a mode="aspectFill" src="{{firstImg}}" vClass="ft"></a>
-                <v class="fu">{{total}}</v>
-            </v>
-            <v class="d4">全部图片</v>
+                <view class="fu">{{total}}</view>
+            </view>
+            <view class="d4">全部图片</view>
         </e>
-    </v>
-</v>
+    </view>
+</view>

@@ -2,59 +2,59 @@
     <f3 customInput focus bind:blur="{{onBlur}}" bind:confirm="closeCompanyDropdown" bind:input="{{onInput}}" bind:onTap="onInputTap" cursorSpacing="{{cursorSpacing}}" data-index="{{index}}" data-input-key="{{inputKey}}" disabled="{{activeInputKey&&activeInputKey!==inputKey}}" inputValue="{{value}}" inputareaClass="gzy" placeholder="{{placeholder}}" placeholderStyle="color: #9c9c9c"></f3>
 </template>
 <r style="display: contents">
-    <v bindtap="onPageTap" class="be5" mut-bind:touchend="onPageTouch" mut-bind:touchmove="onPageTouch" mut-bind:touchstart="onPageTouch">
+    <view bindtap="onPageTap" class="be5" mut-bind:touchend="onPageTouch" mut-bind:touchmove="onPageTouch" mut-bind:touchstart="onPageTouch">
         <el usePlace title="填写物流单号"></el>
-        <v class="ciu">
-            <v class="dwc">1. 请将退货商品寄到以下地址</v>
-            <v class="gzx cgu" wx:if="{{addressInfo}}">
-                <v class="bml">
-                    <v class="gin">
+        <view class="ciu">
+            <view class="dwc">1. 请将退货商品寄到以下地址</view>
+            <view class="gzx cgu" wx:if="{{addressInfo}}">
+                <view class="bml">
+                    <view class="gin">
                         <text class="bmo">{{addressInfo.name}}</text>
                         <text class="fts">{{addressInfo.mobile}}</text>
-                    </v>
-                    <v class="gio"> {{addressInfo.addressDetail}} </v>
-                </v>
-                <v bind:tap="copyAddress" class="fsk"> 复制 </v>
-            </v>
-        </v>
-        <v class="ciu">
-            <v class="dwc">2. 请填写退货物流单号<text class="gr">(最多3条)</text>
-            </v>
-            <v class="boo">
-                <v class="y_" id="{{'express_'+index}}" wx:for="{{expressList}}" wx:key="index">
-                    <v class="bvw ghw">
-                        <v class="lj">快递单号</v>
-                        <v class="y4">
+                    </view>
+                    <view class="gio"> {{addressInfo.addressDetail}} </view>
+                </view>
+                <view bind:tap="copyAddress" class="fsk"> 复制 </view>
+            </view>
+        </view>
+        <view class="ciu">
+            <view class="dwc">2. 请填写退货物流单号<text class="gr">(最多3条)</text>
+            </view>
+            <view class="boo">
+                <view class="y_" id="{{'express_'+index}}" wx:for="{{expressList}}" wx:key="index">
+                    <view class="bvw ghw">
+                        <view class="lj">快递单号</view>
+                        <view class="y4">
                             <template is="input" data="{{index:index,value:item.trackNo,inputKey:'track_no_'+index,activeInputKey:activeInputKey,placeholder:'请输入快递单号',onInput:'onTrackNoChange',onBlur:'handleTrackNoBlur',cursorSpacing:cursorSpacing}}"></template>
-                        </v>
-                        <v bind:tap="handleScan" class="fpr" data-index="{{index}}"></v>
-                    </v>
-                    <v class="bvw ghy">
-                        <v class="lj">快递公司</v>
-                        <v class="y4">
+                        </view>
+                        <view bind:tap="handleScan" class="fpr" data-index="{{index}}"></view>
+                    </view>
+                    <view class="bvw ghy">
+                        <view class="lj">快递公司</view>
+                        <view class="y4">
                             <template is="input" data="{{index:index,value:item.company,inputKey:'company_'+index,activeInputKey:activeInputKey,placeholder:'请输入快递公司',onInput:'handleCompanyInput',onBlur:'handleCompanyBlur',cursorSpacing:cursorSpacing}}"></template>
-                        </v>
-                        <v bindtap="handleCompanyClear" class="bq" data-index="{{index}}" wx:if="{{item.company}}"></v>
-                    </v>
-                    <v class="gzz" mut-bind:touchend="handleDropdownTouch" mut-bind:touchmove="handleDropdownTouch" mut-bind:touchstart="handleDropdownTouch" wx:if="{{suggestCompanyDropdown.show&&suggestCompanyDropdown.expressIdx===index&&suggestCompanyDropdown.companyList.length>0}}">
-                        <v catchtap="confirmDropDownCompany" class="gz0" data-item="{{item}}" wx:for="{{suggestCompanyDropdown.companyList}}" wx:key="index">{{item.company}}</v>
-                    </v>
-                    <v bind:tap="removeExpress" class="b5t" data-index="{{index}}" wx:if="{{index>0}}"></v>
-                </v>
-            </v>
-            <v bind:tap="addExpress" class="gz1" wx:if="{{expressList.length<3}}">
-                <v class="c1o"></v>
-                <v class="ezx">添加快递单号</v>
-            </v>
-        </v>
-        <v class="zu">
+                        </view>
+                        <view bindtap="handleCompanyClear" class="bq" data-index="{{index}}" wx:if="{{item.company}}"></view>
+                    </view>
+                    <view class="gzz" mut-bind:touchend="handleDropdownTouch" mut-bind:touchmove="handleDropdownTouch" mut-bind:touchstart="handleDropdownTouch" wx:if="{{suggestCompanyDropdown.show&&suggestCompanyDropdown.expressIdx===index&&suggestCompanyDropdown.companyList.length>0}}">
+                        <view catchtap="confirmDropDownCompany" class="gz0" data-item="{{item}}" wx:for="{{suggestCompanyDropdown.companyList}}" wx:key="index">{{item.company}}</view>
+                    </view>
+                    <view bind:tap="removeExpress" class="b5t" data-index="{{index}}" wx:if="{{index>0}}"></view>
+                </view>
+            </view>
+            <view bind:tap="addExpress" class="gz1" wx:if="{{expressList.length<3}}">
+                <view class="c1o"></view>
+                <view class="ezx">添加快递单号</view>
+            </view>
+        </view>
+        <view class="zu">
             <t deltaHeight="{{108}}"></t>
-        </v>
-        <v class="s-" wx:if="{{!activeInputKey}}">
-            <v bind:tap="handleSubmit" class="lm">确认提交</v>
+        </view>
+        <view class="s-" wx:if="{{!activeInputKey}}">
+            <view bind:tap="handleSubmit" class="lm">确认提交</view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <an id="_wxModal"></an>
     <tq bind:close="closeCompanyDialog" bind:confirm="confirmDialogCompany" companyList="{{suggestCompanyDialog.companyList}}" wx:if="{{suggestCompanyDialog.show}}"></tq>
 </r>

@@ -1,9 +1,9 @@
-<v class="h6e" wx:if="{{show}}">
-    <v class="dd">{{toShipRemindCount}}个快递/同城配送订单超72小时未发货</v>
-    <v class="right">
-        <v bind:tap="XB" class="h6f">
+<view class="h6e" wx:if="{{show}}">
+    <view class="dd">{{toShipRemindCount}}个快递/同城配送订单超72小时未发货</view>
+    <view class="right">
+        <view bind:tap="XB" class="h6f">
             <e bind:onImpr="XD"> 去发货 </e>
-        </v>
-        <v bind:tap="XC" class="bq"></v>
-    </v>
-</v>
+        </view>
+        <view bind:tap="XC" class="bq"></view>
+    </view>
+</view>

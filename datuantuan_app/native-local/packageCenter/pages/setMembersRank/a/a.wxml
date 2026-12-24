@@ -1,27 +1,27 @@
 <c useDefaultBg bind:close="close" showClose="{{false}}">
-    <v class="yo">
-        <v class="t">确认关闭会员功能吗？</v>
-        <v class="dfa">
-            <v class="c33">
-                <v class="ly"></v>
-                <v class="dd">功能关闭后，所有会员身份会取消</v>
-            </v>
-            <v class="c33">
-                <v class="ly"></v>
-                <v class="dd">功能关闭后，团员下单不会获得成长值</v>
-            </v>
-            <v class="c33">
-                <v class="ly"></v>
-                <v class="dd">该操作会影响会员的购物体验</v>
-            </v>
-            <v class="c33">
-                <v class="ly"></v>
-                <v class="dd">建议您优先修改数值，尽量不关闭功能</v>
-            </v>
-        </v>
-    </v>
-    <v class="lm">
-        <v bind:tap="close" class="_">再想想</v>
-        <v bind:tap="confirm" class="aa">确认关闭</v>
-    </v>
+    <view class="yo">
+        <view class="t">确认关闭会员功能吗？</view>
+        <view class="dfa">
+            <view class="c33">
+                <view class="ly"></view>
+                <view class="dd">功能关闭后，所有会员身份会取消</view>
+            </view>
+            <view class="c33">
+                <view class="ly"></view>
+                <view class="dd">功能关闭后，团员下单不会获得成长值</view>
+            </view>
+            <view class="c33">
+                <view class="ly"></view>
+                <view class="dd">该操作会影响会员的购物体验</view>
+            </view>
+            <view class="c33">
+                <view class="ly"></view>
+                <view class="dd">建议您优先修改数值，尽量不关闭功能</view>
+            </view>
+        </view>
+    </view>
+    <view class="lm">
+        <view bind:tap="close" class="_">再想想</view>
+        <view bind:tap="confirm" class="aa">确认关闭</view>
+    </view>
 </c>

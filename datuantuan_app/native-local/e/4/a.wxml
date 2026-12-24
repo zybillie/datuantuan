@@ -1,5 +1,5 @@
-<v catchtouchmove="{{mask?'_oI':''}}" catchtouchstart="{{mask?'_oI':''}}" class="wd __{{mask?'wt-mask':''}}" wx:if="{{visible}}">
-    <v class="we __{{animClass}}">
-        <v class="wf" style="-webkit-line-clamp: {{lineClamp}};">{{title}}</v>
-    </v>
-</v>
+<view catchtouchmove="{{mask?'_oI':''}}" catchtouchstart="{{mask?'_oI':''}}" class="wd __{{mask?'wt-mask':''}}" wx:if="{{visible}}">
+    <view class="we __{{animClass}}">
+        <view class="wf" style="-webkit-line-clamp: {{lineClamp}};">{{title}}</view>
+    </view>
+</view>

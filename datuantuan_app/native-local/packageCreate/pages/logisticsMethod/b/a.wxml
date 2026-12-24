@@ -1,36 +1,36 @@
-<v class="d95 {{logisticsMethodsMap[logisticsMethods.express].isSelected?'lz':''}}" wx:if="{{expressControl[EXPRESS_TYPE.express].display}}">
-    <v bindtap="handleSelectLogisticsMethod" class="apx" data-logistics-type="{{logisticsMethods.express}}">
-        <v class="a8x">
-            <v class="t">快递</v>
-            <v class="abm" wx:if="{{logisticsMethodsMap[EXPRESS_TYPE.express].isDefault}}">默认物流</v>
-        </v>
-        <v class="r8" wx:if="{{!expressControl[EXPRESS_TYPE.express].hideCheckBox}}"></v>
-    </v>
+<view class="d95 {{logisticsMethodsMap[logisticsMethods.express].isSelected?'lz':''}}" wx:if="{{expressControl[EXPRESS_TYPE.express].display}}">
+    <view bindtap="handleSelectLogisticsMethod" class="apx" data-logistics-type="{{logisticsMethods.express}}">
+        <view class="a8x">
+            <view class="t">快递</view>
+            <view class="abm" wx:if="{{logisticsMethodsMap[EXPRESS_TYPE.express].isDefault}}">默认物流</view>
+        </view>
+        <view class="r8" wx:if="{{!expressControl[EXPRESS_TYPE.express].hideCheckBox}}"></view>
+    </view>
     <block wx:if="{{logisticsMethodsMap[logisticsMethods.express].isSelected}}">
-        <v class="gr" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">发货后请上传物流单号<v bindtap="handleToGuide" class="cvy"></v>
-        </v>
-        <v class="d7j">
-            <v bindtap="handleChangeFreightTemplate" class="a6o">
-                <v class="t">{{useMallTemplate?'设置默认运费模板':'设置运费模板'}}</v>
-                <v class="dd d96" wx:if="{{cannotSetShipping}}">全国包邮</v>
+        <view class="gr" wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">发货后请上传物流单号<view bindtap="handleToGuide" class="cvy"></view>
+        </view>
+        <view class="d7j">
+            <view bindtap="handleChangeFreightTemplate" class="a6o">
+                <view class="t">{{useMallTemplate?'设置默认运费模板':'设置运费模板'}}</view>
+                <view class="dd d96" wx:if="{{cannotSetShipping}}">全国包邮</view>
                 <block wx:else>
-                    <v class="o5 h5">
-                        <v class="dd d96" wx:if="{{!logisticsMethodsMap[logisticsMethods.express].costTemplateDesc||logisticsMethodsMap[logisticsMethods.express].costTemplateDesc==='默认全国包邮'}}">默认全国包邮</v>
-                        <v class="dd {{logisticsMethodsMap[logisticsMethods.express].costTemplateDesc==='未设置'?'bm-':''}}" wx:else> {{logisticsMethodsMap[logisticsMethods.express].costTemplateDesc}} </v>
-                        <v class="d9u" wx:if="{{logisticsMethodsMap[logisticsMethods.express].isTemplateDefault}}">默认</v>
-                    </v>
-                    <v class="d"></v>
+                    <view class="o5 h5">
+                        <view class="dd d96" wx:if="{{!logisticsMethodsMap[logisticsMethods.express].costTemplateDesc||logisticsMethodsMap[logisticsMethods.express].costTemplateDesc==='默认全国包邮'}}">默认全国包邮</view>
+                        <view class="dd {{logisticsMethodsMap[logisticsMethods.express].costTemplateDesc==='未设置'?'bm-':''}}" wx:else> {{logisticsMethodsMap[logisticsMethods.express].costTemplateDesc}} </view>
+                        <view class="d9u" wx:if="{{logisticsMethodsMap[logisticsMethods.express].isTemplateDefault}}">默认</view>
+                    </view>
+                    <view class="d"></view>
                 </block>
-            </v>
-            <v bindtap="handleAddUserExtraInfo" class="a6o" data-logistics-method="{{logisticsMethods.express}}">
-                <v class="t">需要用户填写信息</v>
-                <v class="dd {{!logisticsMethodsMap[logisticsMethods.express].customText||logisticsMethodsMap[logisticsMethods.express].customText==='未设置'?'bm-':''}}"> {{logisticsMethodsMap[logisticsMethods.express].customText}} </v>
-                <v class="d"></v>
-            </v>
-            <v class="a6o" wx:if="{{!isNearbyGroup}}">
-                <v class="t">设置默认物流(下单页优先展示)</v>
+            </view>
+            <view bindtap="handleAddUserExtraInfo" class="a6o" data-logistics-method="{{logisticsMethods.express}}">
+                <view class="t">需要用户填写信息</view>
+                <view class="dd {{!logisticsMethodsMap[logisticsMethods.express].customText||logisticsMethodsMap[logisticsMethods.express].customText==='未设置'?'bm-':''}}"> {{logisticsMethodsMap[logisticsMethods.express].customText}} </view>
+                <view class="d"></view>
+            </view>
+            <view class="a6o" wx:if="{{!isNearbyGroup}}">
+                <view class="t">设置默认物流(下单页优先展示)</view>
                 <switch bindchange="handleSetDefault" bindtap="handClickDefault" checked="{{logisticsMethodsMap[EXPRESS_TYPE.express].isDefault}}" class="deu" color="#07C160" data-logistics-method="{{EXPRESS_TYPE.express}}" disabled="{{isHelpSell}}" style="scale: 0.88;position:relative;transform: translateX(1px);" type="switch"></switch>
-            </v>
-        </v>
+            </view>
+        </view>
     </block>
-</v>
+</view>

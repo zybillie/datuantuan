@@ -1,22 +1,22 @@
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="handleBack" title="{{isEdit?'修改':'新增'}}常用{{showSpecName}}"></el>
-    <v class="dsx">
-        <v class="aga">
-            <v class="j2 aiz">{{showSpecName}}组名称</v>
+    <view class="dsx">
+        <view class="aga">
+            <view class="j2 aiz">{{showSpecName}}组名称</view>
             <textarea autoHeight disableDefaultPadding bindblur="handleStandardBlur" bindinput="L" class="a_e" data-maxlength="{{MAX_NAME_LENGTH}}" data-maxlength-message="不能超过{{MAX_NAME_LENGTH}}个字" data-path="parentName" placeholder="请输入" placeholderStyle="color: #9c9c9c;" value="{{parentName}}"></textarea>
-        </v>
-        <v class="dua">
-            <v class="aga" wx:for="{{specList}}" wx:key="index">
-                <v class="j2">{{showSpecName}}{{index+1}}</v>
+        </view>
+        <view class="dua">
+            <view class="aga" wx:for="{{specList}}" wx:key="index">
+                <view class="j2">{{showSpecName}}{{index+1}}</view>
                 <textarea autoHeight disableDefaultPadding bindblur="handleStandardBlur" bindinput="L" class="a_e" data-maxlength="{{MAX_NAME_LENGTH}}" data-maxlength-message="不能超过{{MAX_NAME_LENGTH}}字" data-path="specList[{{index}}].name" placeholder="请输入" placeholderStyle="color: #9c9c9c;" value="{{item.name}}"></textarea>
-                <v bindtap="handleDelete" class="b34" data-index="{{index}}" wx:if="{{specList.length>1}}">删除</v>
-            </v>
-            <v class="jr">
-                <v bindtap="handleAddSpecAttr" class="a1a">
-                    <v class="ax3"></v>{{isFromAcg?'添加角色':'添加具体规格'}} </v>
-            </v>
-        </v>
+                <view bindtap="handleDelete" class="b34" data-index="{{index}}" wx:if="{{specList.length>1}}">删除</view>
+            </view>
+            <view class="jr">
+                <view bindtap="handleAddSpecAttr" class="a1a">
+                    <view class="ax3"></view>{{isFromAcg?'添加角色':'添加具体规格'}} </view>
+            </view>
+        </view>
         <hw bindconfirm="handleConfirm" okText="保存" type="confirm"></hw>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

@@ -1,72 +1,72 @@
 <r style="display: contents">
     <el hideHeader usePlace useTitleLogo v2 showHeader="{{false}}"></el>
-    <v class="byr {{ifShowBorder?'h4':'ae2'}}" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+    <view class="byr {{ifShowBorder?'h4':'ae2'}}" style="top: {{kttHeader.navBarHeightRpx}}rpx">
         <eg bind:input="handleSearchInput" bind:onSearch="handleSearch" onBlurSearch="{{false}}" placeholder="{{searchType===SEARCH_TYPE.topic?'搜索专题名称':'搜索团购标题'}}" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}" showScrollPlaceholder="{{from===searchPageFromEnum.index||from===searchPageFromEnum.captain}}" wordList="{{searchScrollWord}}"></eg>
-        <v class="g2t" style="padding-bottom: {{kttHeader.navBarHeightRpx+112}}rpx;" wx:if="{{showAssociatedWordList&&associatedWordList.length}}">
+        <view class="g2t" style="padding-bottom: {{kttHeader.navBarHeightRpx+112}}rpx;" wx:if="{{showAssociatedWordList&&associatedWordList.length}}">
             <e useNew bind:onImpr="bh" bindtap="handleWordSearch" data-log="7436491" data-original-keyword="{{searchValue}}" data-request-id="{{associatedWord.requestId}}" data-type="associatedWord" data-value="{{associatedWord.word}}" observerClass="g2u" wx:for="{{associatedWordList}}" wx:for-item="associatedWord">
-                <v>
+                <view>
                     <block wx:for="{{associatedWord.list}}" wx:for-index="pointIndex">
                         <text class="ll" wx:if="{{pointIndex!==0}}">{{associatedWord.value}}</text>
                         <text>{{item}}</text>
                     </block>
-                </v>
-                <v class="j-" wx:if="{{associatedWord.hot}}">近期热搜</v>
+                </view>
+                <view class="j-" wx:if="{{associatedWord.hot}}">近期热搜</view>
             </e>
             <t></t>
-        </v>
-    </v>
-    <v class="g3p" wx:if="{{searchKeywordCorrection}}">
+        </view>
+    </view>
+    <view class="g3p" wx:if="{{searchKeywordCorrection}}">
         <a src="wx/69b6" vClass="g3q"></a> 已为您展示<text class="g3r">“{{searchKeywordCorrection}}”</text>的搜索结果，仍可搜索：<text bindtap="ZB" class="g3s">{{searchValue}}</text>
-    </v>
-    <v class="tab-wrap" wx:if="{{showHomepageHelpSellTab&&searchValue&&showTab}}">
-        <v bindtap="handleChangeTab" class="a1f {{tab===HomeFeedsTabs.HELPSELL?'a0l':''}}" data-tab="{{HomeFeedsTabs.HELPSELL}}">帮卖</v>
-        <v bindtap="handleChangeTab" class="a1f {{tab===HomeFeedsTabs.CANBUY?'a0l':''}}" data-tab="{{HomeFeedsTabs.CANBUY}}">购买</v>
-    </v>
+    </view>
+    <view class="tab-wrap" wx:if="{{showHomepageHelpSellTab&&searchValue&&showTab}}">
+        <view bindtap="handleChangeTab" class="a1f {{tab===HomeFeedsTabs.HELPSELL?'a0l':''}}" data-tab="{{HomeFeedsTabs.HELPSELL}}">帮卖</view>
+        <view bindtap="handleChangeTab" class="a1f {{tab===HomeFeedsTabs.CANBUY?'a0l':''}}" data-tab="{{HomeFeedsTabs.CANBUY}}">购买</view>
+    </view>
     <view class="g3t" hidden="{{!showTab&&!listData.length}}" wx:if="{{from===searchPageFromEnum.index}}">
         <n2 bind:onSearch="ZC" itemClass="search-item" mainClass="t7" searchValue="{{searchValue}}"></n2>
     </view>
-    <v bind:touchend="$onPageViewTouchEnd" wx:if="{{listData.length||hasMore}}">
+    <view bind:touchend="$onPageViewTouchEnd" wx:if="{{listData.length||hasMore}}">
         <s reload bind:loadMore="loadMoreListData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="{{loadMoreError||showRecommend?'':'没有更多了'}}" rootMargin="{{2000}}">
-            <v class="b6j">
+            <view class="b6j">
                 <block wx:if="{{searchType===SEARCH_TYPE.topic}}">
                     <jw bind:showTopicActivityMoreOperate="d7" bind:showTopicActivityShare="handleShowTopicActivityShare" data-idx="{{index}}" item="{{item}}" showOperate="{{showTopicActivityCreateIcon}}" wx:for="{{listData}}" wx:key="feedsKey"></jw>
                 </block>
                 <block wx:else>
                     <h0 showFeedsOp showSubscribe showVipTag hadPromiseTag data-enable-preload bind:handleBlackGroup="_overWriteHandleBlackGroup" bind:moreOperate="d5" bind:onClick="handleItemClick" bind:onItemPosition="cF" bind:onShare="handleShare" bind:updateFeedsItemEvent="ci" data-item="{{item}}" data-list-name="listData" enablePosition="{{from===searchPageFromEnum.captain}}" enableSwiper="{{!pageHide&&index>=enableSwiperIndex&&index<enableSwiperIndex+3}}" followTemplateData="{{followTemplateData}}" index="{{index}}" isHelpSellTab="{{tab===HomeFeedsTabs.HELPSELL}}" item="{{item}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" lockSubStatus="{{lockSubStatus}}" lockSubStatusInited="{{lockSubStatusInited}}" lockSubStatusVal="{{lockSubStatusVal}}" searchTopic="{{searchType===SEARCH_TYPE.topic}}" showAuthor="{{from!==searchPageFromEnum.captain}}" showHelpSellSelfGroup="{{from===searchPageFromEnum.captain||from===searchPageFromEnum.index}}" showMoreOp="{{from===searchPageFromEnum.captain}}" showTopIcon="{{from===searchPageFromEnum.captain}}" trackingInfo="{{trackingInfo}}" wx:for="{{listData}}" wx:key="feedsKey"></h0>
                 </block>
-                <v wx:if="{{loadMoreError}}">
-                    <v class="e6g">
-                        <v bind:tap="loadMoreListData" class="erc">重新加载</v>
-                    </v>
-                </v>
-            </v>
+                <view wx:if="{{loadMoreError}}">
+                    <view class="e6g">
+                        <view bind:tap="loadMoreListData" class="erc">重新加载</view>
+                    </view>
+                </view>
+            </view>
         </s>
-    </v>
+    </view>
     <block wx:if="{{searchValue&&!listData.length&&!isLoading&&!hasMore||from===searchPageFromEnum.index&&showRecommend}}">
         <block wx:if="{{from===searchPageFromEnum.index&&(recommendList[CHARACTER.buy].list.length||recommendList[CHARACTER.helpSell].list.length)}}">
-            <v class="g3u {{listData.length?'g3v':''}}">
-                <v class="d4">为你推荐以下好团</v>
-            </v>
-            <v class="tab-wrap b5j" wx:if="{{showRecommendTab&&recommendList[CHARACTER.helpSell].list.length}}">
-                <v bindtap="jt" class="a1f {{recommendTab===CHARACTER.helpSell?'a0l':''}}" data-tab="{{CHARACTER.helpSell}}">帮卖</v>
-                <v bindtap="jt" class="a1f {{recommendTab===CHARACTER.buy?'a0l':''}}" data-tab="{{CHARACTER.buy}}">购买</v>
-            </v>
-            <v bind:touchend="$onPageViewTouchEnd" class="ci_" wx:if="{{recommendList[recommendTab].list.length}}">
+            <view class="g3u {{listData.length?'g3v':''}}">
+                <view class="d4">为你推荐以下好团</view>
+            </view>
+            <view class="tab-wrap b5j" wx:if="{{showRecommendTab&&recommendList[CHARACTER.helpSell].list.length}}">
+                <view bindtap="jt" class="a1f {{recommendTab===CHARACTER.helpSell?'a0l':''}}" data-tab="{{CHARACTER.helpSell}}">帮卖</view>
+                <view bindtap="jt" class="a1f {{recommendTab===CHARACTER.buy?'a0l':''}}" data-tab="{{CHARACTER.buy}}">购买</view>
+            </view>
+            <view bind:touchend="$onPageViewTouchEnd" class="ci_" wx:if="{{recommendList[recommendTab].list.length}}">
                 <s reload bind:loadMore="loadMoreRecommendData" hasMore="{{recommendList[recommendTab].hasMoreRecommend}}" loading="{{recommendList[recommendTab].isLoadingRecommend}}" noMoreText="{{recommendList[recommendTab].loadMoreRecommendError?'':'没有更多了'}}" rootMargin="{{1000}}">
-                    <v class="b6j">
+                    <view class="b6j">
                         <h0 hadPromiseTag showVipTag showSubscribe showHelpSellSelfGroup showFeedsOp bind:handleBlackGroup="_overWriteHandleBlackGroup" bind:moreOperate="d5" bind:onClick="handleItemClick" bind:onShare="handleShare" bind:updateFeedsItemEvent="ci" data-item="{{item}}" data-list-name="recommendList.{{recommendTab}}.list" externalClass="te" id="feeds-{{item.activityNo}}" index="{{index}}" isHelpSellTab="{{recommendTab===CHARACTER.helpSell}}" item="{{item}}" showTopIcon="{{from===searchPageFromEnum.captain}}" trackingInfo="{{trackingInfo}}" wx:for="{{recommendList[recommendTab].list}}" wx:key="index"></h0>
-                        <v wx:if="{{recommendList[recommendTab].loadMoreRecommendError}}">
-                            <v class="e6g">
-                                <v bind:tap="loadMoreRecommendData" class="erc">重新加载</v>
-                            </v>
-                        </v>
-                    </v>
+                        <view wx:if="{{recommendList[recommendTab].loadMoreRecommendError}}">
+                            <view class="e6g">
+                                <view bind:tap="loadMoreRecommendData" class="erc">重新加载</view>
+                            </view>
+                        </view>
+                    </view>
                 </s>
-            </v>
+            </view>
         </block>
-        <v class="tt" wx:elif="{{from!==searchPageFromEnum.index||!recommendList[recommendTab].isLoadingRecommend&&!recommendList[recommendTab].hasMoreRecommend}}">
+        <view class="tt" wx:elif="{{from!==searchPageFromEnum.index||!recommendList[recommendTab].isLoadingRecommend&&!recommendList[recommendTab].hasMoreRecommend}}">
             <bw hintText="暂无搜索结果" type="search"></bw>
-        </v>
+        </view>
     </block>
     <t></t>
     <eu alwaysFmtMomentsInfo canShowShortLink resetShareImage bind:close="hideShare" bind:sharePosterbtnAction="sharePosterbtnAction" externalLink="{{showExternalLink}}" preLoad="{{preLoad}}" relateInfo="{{shareRelateInfo}}" shareInfo="{{shareInfo}}" shareParams="{{shareParams}}" show="{{showShare}}" supportPreview="{{newSharePanel}}" type="{{type}}" wx:if="{{searchType===SEARCH_TYPE.topic}}"></eu>

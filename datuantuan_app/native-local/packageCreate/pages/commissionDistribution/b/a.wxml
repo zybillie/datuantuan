@@ -1,27 +1,27 @@
 <i customWXContentSlot overDialog show wxModal bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="确认设置" title="批量设置商品佣金比例" wx:if="{{needSetMultiRate}}">
-    <v class="a5p">
-        <v class="item" wx:if="{{noLimitCommissionGoods}}">
-            <v class="lj">二级帮卖佣金</v>
-            <v class="ckq">
+    <view class="a5p">
+        <view class="item" wx:if="{{noLimitCommissionGoods}}">
+            <view class="lj">二级帮卖佣金</view>
+            <view class="ckq">
                 <input bindblur="Gw" bindinput="inputChange" placeholder="请输入佣金比例" placeholderClass="v4" type="digit" value="{{rate}}"></input>
                 <text class="v6">%</text>
-            </v>
-        </v>
-        <v class="item">
-            <v class="lj">三级帮卖佣金（选填）</v>
-            <v class="ckq">
+            </view>
+        </view>
+        <view class="item">
+            <view class="lj">三级帮卖佣金（选填）</view>
+            <view class="ckq">
                 <input data-is-multi bindblur="Gw" bindinput="inputChange" placeholder="请输入佣金比例" placeholderClass="v4" type="digit" value="{{multiRate}}"></input>
                 <text class="v6">%</text>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </i>
 <i bind:cancel="cancel" bind:confirm="confirm" cancelClass="s0" cancelText="取消" confirmText="确认设置" modalOptsClass="hn9" wx:else>
-    <v class="yo">
-        <v class="t">批量设置商品佣金比例</v>
-        <v class="gn">
+    <view class="yo">
+        <view class="t">批量设置商品佣金比例</view>
+        <view class="gn">
             <input bindblur="Gw" bindinput="inputChange" placeholder="请输入佣金比例" placeholderClass="aam" style="text-align: {{isCenter?'center':'left'}}" type="digit" value="{{rate}}"></input>
             <text>%</text>
-        </v>
-    </v>
+        </view>
+    </view>
 </i>

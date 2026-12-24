@@ -1,39 +1,39 @@
-<v class="gzn">
+<view class="gzn">
     <swiper circular autoplay="{{autoplay}}" bindanimationfinish="handleSwiperChange" class="gzo" current="{{current}}" interval="{{interval}}" style="{{resourceList.length>1?'':'height: 324rpx;'}}">
         <swiper-item class="l0" wx:for="{{resourceList}}" wx:for-index="idx" wx:for-item="reItem" wx:key="*this">
-            <v bind:tap="more" class="gzp" data-resource-sn="{{reItem.resourceSn}}" style="background-image: url({{reItem.entranceImageUrl}}); {{resourceList.length>1?'':'height: 324rpx;'}}">
-                <v class="b50">
-                    <v class="f1">更多 <v class="ev"></v>
-                    </v>
-                </v>
-                <v class="gzq">
-                    <v bind:tap="goToLocalLivingActivity" class="item" data-idx="{{index}}" wx:for="{{reItem.topGoodsList}}">
+            <view bind:tap="more" class="gzp" data-resource-sn="{{reItem.resourceSn}}" style="background-image: url({{reItem.entranceImageUrl}}); {{resourceList.length>1?'':'height: 324rpx;'}}">
+                <view class="b50">
+                    <view class="f1">更多 <view class="ev"></view>
+                    </view>
+                </view>
+                <view class="gzq">
+                    <view bind:tap="goToLocalLivingActivity" class="item" data-idx="{{index}}" wx:for="{{reItem.topGoodsList}}">
                         <j>
-                            <v class="e9">
+                            <view class="e9">
                                 <g lazyLoad externalClass="s7" mode="aspectFill" src="{{item.imageList[0]}}"></g>
-                                <v class="e0s">
-                                    <v class="gzr">{{item.goodsName}}</v>
-                                </v>
-                            </v>
+                                <view class="e0s">
+                                    <view class="gzr">{{item.goodsName}}</view>
+                                </view>
+                            </view>
                         </j>
-                        <v class="s-">
-                            <v class="agy">
-                                <v class="left">
-                                    <v class="fxy">
+                        <view class="s-">
+                            <view class="agy">
+                                <view class="left">
+                                    <view class="fxy">
                                         <text wx:if="{{type==='b'}}">赚</text>
                                         <text style="transform: translateY(2rpx);font-weight: 500; ">¥</text>
                                         <text class="dj" style="transform:translateY(2rpx);">{{type==='b'?item.fmtEarnPrice:item.fmtSalePrice}}</text>
-                                    </v>
-                                    <v class="gzm" wx:if="{{type==='c'}}">¥{{item.fmtMarketPrice}}</v>
-                                </v>
-                            </v>
-                        </v>
-                    </v>
-                </v>
-            </v>
+                                    </view>
+                                    <view class="gzm" wx:if="{{type==='c'}}">¥{{item.fmtMarketPrice}}</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
         </swiper-item>
     </swiper>
-    <v class="lx" wx:if="{{resourceList.length>1}}">
-        <v class="ly {{current===index?'lz':''}}" wx:for="{{resourceList}}" wx:key="index"></v>
-    </v>
-</v>
+    <view class="lx" wx:if="{{resourceList.length>1}}">
+        <view class="ly {{current===index?'lz':''}}" wx:for="{{resourceList}}" wx:key="index"></view>
+    </view>
+</view>

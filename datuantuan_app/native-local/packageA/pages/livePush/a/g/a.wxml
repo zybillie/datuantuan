@@ -1,7 +1,7 @@
 <live-pusher autopush zoom beauty="{{pusherConfig.config.beauty}}" binderror="onError" bindnetstatus="wg" bindstatechange="wh" class="ias" devicePosition="{{pusherConfig.config.devicePosition}}" enableMic="{{pusherConfig.config.enableMic}}" filter="{{pusherConfig.config.filter}}" maxBitrate="2000" mirror="{{pusherConfig.config.mirror}}" mode="{{'FHD'}}" muted="{{!pusherConfig.config.enableMic}}" pictureInPictureMode="{{pictureInPictureMode}}" pushUrl="{{start.url}}" remoteMirror="{{pusherConfig.config.mirror}}" url="{{start.url}}" videoHeight="1280" videoWidth="720" whiteness="{{pusherConfig.config.whiteness}}"></live-pusher>
-<v class="iat" style="top: {{bottom}};" wx:if="{{realLiving}}">
-    <v class="d1">{{time}}</v>
-    <v class="_w"></v>
+<view class="iat" style="top: {{bottom}};" wx:if="{{realLiving}}">
+    <view class="d1">{{time}}</view>
+    <view class="_w"></view>
     <g externalClass="iav" src="{{imgUtil.getCDNImgURL('wx/db41')}}"></g>
-    <v class="iau">网络:{{netStatus}}</v>
-</v>
+    <view class="iau">网络:{{netStatus}}</view>
+</view>

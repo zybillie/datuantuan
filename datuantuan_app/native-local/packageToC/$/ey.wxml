@@ -1,196 +1,196 @@
 <include src="ex.wxml" wx:if="{{isFromActivity&&!isBrand}}"></include>
-<v bindtouchstart="tz" class="gk" wx:else>
+<view bindtouchstart="tz" class="gk" wx:else>
     <include src="ez.wxml" wx:if="{{isBrand}}"></include>
-    <v class="a3i {{visibleArr.length>2?'a2x':''}}" style="margin-top: {{marginTop}}" wx:elif="{{visibleArr.length>1}}">
+    <view class="a3i {{visibleArr.length>2?'a2x':''}}" style="margin-top: {{marginTop}}" wx:elif="{{visibleArr.length>1}}">
         <e useNew log="{{tracking.publicPraiseCell}}" wx:if="{{wordMouthInfo.markId}}">
-            <v bindtap="tC" class="a2y" data-log="{{tracking.publicPraiseCell}}">
-                <v class="a27">
-                    <v class="a29">
+            <view bindtap="tC" class="a2y" data-log="{{tracking.publicPraiseCell}}">
+                <view class="a27">
+                    <view class="a29">
                         <a mode="heightFix" src="{{wordMouthInfo.iconUrl}}" vClass="a3s"></a>
-                    </v>
-                    <v class="d4" wx:if="{{showPraiseInfo}}">
-                        <text>{{publicPraiseInfo.posEvalRto}}%</text>好评</v>
-                    <v class="d4" wx:elif="{{wordMouthInfo.status===PUBLIC_PRAISR_STATUS.LOCKED&&!showPraiseInfo}}">未解锁</v>
-                </v>
-                <v class="a3d">
-                    <v class="a3e" wx:if="{{wordMouthInfo.status===PUBLIC_PRAISR_STATUS.LOCKED&&!showPraiseInfo}}"></v>
-                    <v class="ev"></v>
-                </v>
-            </v>
+                    </view>
+                    <view class="d4" wx:if="{{showPraiseInfo}}">
+                        <text>{{publicPraiseInfo.posEvalRto}}%</text>好评</view>
+                    <view class="d4" wx:elif="{{wordMouthInfo.status===PUBLIC_PRAISR_STATUS.LOCKED&&!showPraiseInfo}}">未解锁</view>
+                </view>
+                <view class="a3d">
+                    <view class="a3e" wx:if="{{wordMouthInfo.status===PUBLIC_PRAISR_STATUS.LOCKED&&!showPraiseInfo}}"></view>
+                    <view class="ev"></view>
+                </view>
+            </view>
         </e>
-        <v bindtap="{{helpSellApplyIsUnderReview?'showApplyToast':'e9'}}" class="a3k" wx:if="{{(showSupplyIntro||helpSellApplyIsUnderReview)&&isFromActivity}}">
-            <v class="a27">
-                <v class="a3b"></v>
-                <v class="t">申请帮卖</v>
-                <v class="a28" wx:if="{{helpSellApplyIsUnderReview}}"></v>
-            </v>
-            <v class="a3d">
-                <v class="ev"></v>
-            </v>
-        </v>
-        <v bindtap="tm" class="a3k" wx:if="{{showHelpSellBtn}}">
-            <v class="a27">
-                <v class="a2-"></v>
-                <v class="t">推荐赚佣金</v>
-            </v>
-            <v class="a3d">
-                <v class="ev"></v>
-            </v>
-        </v>
+        <view bindtap="{{helpSellApplyIsUnderReview?'showApplyToast':'e9'}}" class="a3k" wx:if="{{(showSupplyIntro||helpSellApplyIsUnderReview)&&isFromActivity}}">
+            <view class="a27">
+                <view class="a3b"></view>
+                <view class="t">申请帮卖</view>
+                <view class="a28" wx:if="{{helpSellApplyIsUnderReview}}"></view>
+            </view>
+            <view class="a3d">
+                <view class="ev"></view>
+            </view>
+        </view>
+        <view bindtap="tm" class="a3k" wx:if="{{showHelpSellBtn}}">
+            <view class="a27">
+                <view class="a2-"></view>
+                <view class="t">推荐赚佣金</view>
+            </view>
+            <view class="a3d">
+                <view class="ev"></view>
+            </view>
+        </view>
         <e useNew bind:onImpr="onImpr" data-tracking-key="GROUP_VIP_ENTRY" wx:if="{{vipEntryInfo.visible}}">
-            <v bindtap="goToMyMemberCard" class="a2y vip {{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED?'a3h':''}}" data-tracking-key="GROUP_VIP_ENTRY" wx:if="{{!mallStyle}}">
-                <v class="a27">
+            <view bindtap="goToMyMemberCard" class="a2y vip {{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED?'a3h':''}}" data-tracking-key="GROUP_VIP_ENTRY" wx:if="{{!mallStyle}}">
+                <view class="a27">
                     <block wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.OPEN&&vipEntryInfo.isVip}}">
-                        <v class="a3a"></v>
-                        <v class="t">VIP{{vipEntryInfo.vipLevel}}会员</v>
-                        <v class="d4">可享<text>{{vipEntryInfo.discount}}</text>折</v>
+                        <view class="a3a"></view>
+                        <view class="t">VIP{{vipEntryInfo.vipLevel}}会员</view>
+                        <view class="d4">可享<text>{{vipEntryInfo.discount}}</text>折</view>
                     </block>
                     <block wx:else>
-                        <v class="a3a"></v>
-                        <v class="t">会员权益</v>
-                        <v class="d4" wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED}}">团长调整中</v>
-                        <v class="d4" wx:else>最高<text>{{vipEntryInfo.maxDiscount}}</text>折</v>
+                        <view class="a3a"></view>
+                        <view class="t">会员权益</view>
+                        <view class="d4" wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED}}">团长调整中</view>
+                        <view class="d4" wx:else>最高<text>{{vipEntryInfo.maxDiscount}}</text>折</view>
                     </block>
-                </v>
-                <v class="ev" wx:if="{{!disableVipForward}}"></v>
-            </v>
-            <v bindtap="goToMyMemberCard" class="a3p vip {{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED?'a3h':''}}" data-tracking-key="GROUP_VIP_ENTRY" wx:else>
-                <v class="a27">
+                </view>
+                <view class="ev" wx:if="{{!disableVipForward}}"></view>
+            </view>
+            <view bindtap="goToMyMemberCard" class="a3p vip {{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED?'a3h':''}}" data-tracking-key="GROUP_VIP_ENTRY" wx:else>
+                <view class="a27">
                     <block wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.OPEN&&vipEntryInfo.isVip}}">
-                        <v class="t">会员VIP{{vipEntryInfo.vipLevel}} ·</v>
-                        <v class="d4">购物<text>{{vipEntryInfo.discount}}</text>折</v>
+                        <view class="t">会员VIP{{vipEntryInfo.vipLevel}} ·</view>
+                        <view class="d4">购物<text>{{vipEntryInfo.discount}}</text>折</view>
                     </block>
                     <block wx:else>
-                        <v class="t">会员权益 ·</v>
-                        <v class="d4" wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED}}">团长调整中</v>
-                        <v class="d4" wx:else>最高<text>{{vipEntryInfo.maxDiscount}}</text>折</v>
+                        <view class="t">会员权益 ·</view>
+                        <view class="d4" wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED}}">团长调整中</view>
+                        <view class="d4" wx:else>最高<text>{{vipEntryInfo.maxDiscount}}</text>折</view>
                     </block>
-                </v>
-                <v class="ev" wx:if="{{!disableVipForward}}"></v>
-            </v>
+                </view>
+                <view class="ev" wx:if="{{!disableVipForward}}"></view>
+            </view>
         </e>
         <e useNew bind:onImpr="onImpr" data-tracking-key="GROUP_POINT_MALL_ENTRY" wx:if="{{pointMallEntryInfo.visible}}">
-            <v bindtap="goToPointMall" class="a2y ll {{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE?'a3h':''}}" data-tracking-key="GROUP_POINT_MALL_ENTRY" wx:if="{{!mallStyle}}">
-                <v class="a27">
-                    <v class="a3c"></v>
-                    <v class="t">积分商城</v>
-                    <v class="d4" wx:if="{{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE}}">团长调整中</v>
-                    <v class="d4" wx:elif="{{pointMallEntryInfo.point>0}}">可用<text>{{pointMallEntryInfo.point>99999?'99999+':pointMallEntryInfo.pointDesc}}</text>分</v>
-                    <v class="d4" wx:else>跟团赢积分</v>
-                </v>
-                <v class="ev"></v>
-            </v>
-            <v bindtap="goToPointMall" class="a3p ll {{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE?'a3h':''}}" data-tracking-key="GROUP_POINT_MALL_ENTRY" wx:else>
-                <v class="a27">
-                    <v class="t">积分商城 ·</v>
-                    <v class="d4" wx:if="{{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE}}">团长调整中</v>
-                    <v class="d4" wx:elif="{{pointMallEntryInfo.point>0}}">
-                        <text>{{pointMallEntryInfo.point>99999?'99999+':pointMallEntryInfo.pointDesc}}</text>分</v>
-                    <v class="d4" wx:else>跟团赢积分</v>
-                </v>
-                <v class="ev"></v>
-            </v>
+            <view bindtap="goToPointMall" class="a2y ll {{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE?'a3h':''}}" data-tracking-key="GROUP_POINT_MALL_ENTRY" wx:if="{{!mallStyle}}">
+                <view class="a27">
+                    <view class="a3c"></view>
+                    <view class="t">积分商城</view>
+                    <view class="d4" wx:if="{{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE}}">团长调整中</view>
+                    <view class="d4" wx:elif="{{pointMallEntryInfo.point>0}}">可用<text>{{pointMallEntryInfo.point>99999?'99999+':pointMallEntryInfo.pointDesc}}</text>分</view>
+                    <view class="d4" wx:else>跟团赢积分</view>
+                </view>
+                <view class="ev"></view>
+            </view>
+            <view bindtap="goToPointMall" class="a3p ll {{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE?'a3h':''}}" data-tracking-key="GROUP_POINT_MALL_ENTRY" wx:else>
+                <view class="a27">
+                    <view class="t">积分商城 ·</view>
+                    <view class="d4" wx:if="{{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE}}">团长调整中</view>
+                    <view class="d4" wx:elif="{{pointMallEntryInfo.point>0}}">
+                        <text>{{pointMallEntryInfo.point>99999?'99999+':pointMallEntryInfo.pointDesc}}</text>分</view>
+                    <view class="d4" wx:else>跟团赢积分</view>
+                </view>
+                <view class="ev"></view>
+            </view>
         </e>
-    </v>
+    </view>
     <block wx:elif="{{visibleArr.length==1}}">
-        <v bindtap="{{helpSellApplyIsUnderReview?'showApplyToast':'e9'}}" class="a3k" wx:if="{{(showSupplyIntro||helpSellApplyIsUnderReview)&&isFromActivity}}">
-            <v class="a27">
-                <v class="a3b"></v>
-                <v class="t">申请帮卖</v>
-                <v class="a28" wx:if="{{helpSellApplyIsUnderReview}}"></v>
-            </v>
-            <v class="a3d">
-                <v class="ev"></v>
-            </v>
-        </v>
-        <v class="a3i" style="margin-top: {{marginTop}}" wx:if="{{vipEntryInfo.visible}}">
+        <view bindtap="{{helpSellApplyIsUnderReview?'showApplyToast':'e9'}}" class="a3k" wx:if="{{(showSupplyIntro||helpSellApplyIsUnderReview)&&isFromActivity}}">
+            <view class="a27">
+                <view class="a3b"></view>
+                <view class="t">申请帮卖</view>
+                <view class="a28" wx:if="{{helpSellApplyIsUnderReview}}"></view>
+            </view>
+            <view class="a3d">
+                <view class="ev"></view>
+            </view>
+        </view>
+        <view class="a3i" style="margin-top: {{marginTop}}" wx:if="{{vipEntryInfo.visible}}">
             <e useNew bind:onImpr="onImpr" data-tracking-key="VIP_ENTRY" style="width: 100%">
-                <v bindtap="goToMyMemberCard" class="a2y vip-ext-cls a26 vip {{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED?'a3h':''}}" data-tracking-key="VIP_ENTRY">
-                    <v class="a27">
-                        <v class="a29">
-                            <v class="a3a"></v>
-                            <v class="t" wx:if="{{!vipEntryInfo.useDot}}">会员权益</v>
-                            <v class="a3o" wx:else>会员权益 · </v>
-                        </v>
+                <view bindtap="goToMyMemberCard" class="a2y vip-ext-cls a26 vip {{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED?'a3h':''}}" data-tracking-key="VIP_ENTRY">
+                    <view class="a27">
+                        <view class="a29">
+                            <view class="a3a"></view>
+                            <view class="t" wx:if="{{!vipEntryInfo.useDot}}">会员权益</view>
+                            <view class="a3o" wx:else>会员权益 · </view>
+                        </view>
                         <block wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.OPEN}}">
-                            <v class="d4" wx:if="{{vipEntryInfo.isVip}}"> 当前等级VIP{{vipEntryInfo.vipLevel}}，可享购物<text>{{vipEntryInfo.discount}}</text>折 </v>
-                            <v class="d4" wx:else> 成为团长会员，最高可享购物<text>{{vipEntryInfo.maxDiscount}}</text>折 </v>
+                            <view class="d4" wx:if="{{vipEntryInfo.isVip}}"> 当前等级VIP{{vipEntryInfo.vipLevel}}，可享购物<text>{{vipEntryInfo.discount}}</text>折 </view>
+                            <view class="d4" wx:else> 成为团长会员，最高可享购物<text>{{vipEntryInfo.maxDiscount}}</text>折 </view>
                         </block>
-                        <v class="d4" wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED}}"> 团长调整中 </v>
-                    </v>
-                    <v class="ev vip-ext-right-arrow-cls" wx:if="{{!disableVipForward}}"></v>
-                </v>
+                        <view class="d4" wx:if="{{vipEntryInfo.vipRuleStatus===VIP_STATUS_MAP.CLOSED}}"> 团长调整中 </view>
+                    </view>
+                    <view class="ev vip-ext-right-arrow-cls" wx:if="{{!disableVipForward}}"></view>
+                </view>
             </e>
-        </v>
-        <v class="a3i" style="margin-top: {{marginTop}}" wx:elif="{{pointMallEntryInfo.visible}}">
+        </view>
+        <view class="a3i" style="margin-top: {{marginTop}}" wx:elif="{{pointMallEntryInfo.visible}}">
             <e useNew bind:onImpr="onImpr" data-tracking-key="POINT_MALL_ENTRY" style="width: 100%">
-                <v bindtap="goToPointMall" class="a2y vip-ext-cls a26 ll {{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE?'a3h':''}}" data-tracking-key="POINT_MALL_ENTRY" wx:if="{{!mallStyle}}">
-                    <v class="a27">
-                        <v class="a29">
-                            <v class="a3c"></v>
-                            <v class="t">积分商城</v>
-                        </v>
-                        <v class="d4" wx:if="{{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE}}"> 团长调整中 </v>
-                        <v class="d4" wx:elif="{{pointMallEntryInfo.point>0}}">当前<text>{{pointMallEntryInfo.pointDesc}}</text>积分，点击兑换超值奖品</v>
-                        <v class="d4" wx:else>跟团购买可获得积分奖励，兑换超值奖品</v>
-                    </v>
-                    <v class="ev vip-ext-right-arrow-cls"></v>
-                </v>
-                <v bindtap="goToPointMall" class="a2y vip-ext-cls a26 ll {{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE?'a3h':''}}" data-tracking-key="POINT_MALL_ENTRY" wx:else>
-                    <v class="a27">
-                        <v class="a29">
-                            <v class="a3c"></v>
-                            <v class="a3w">积分商城 ·</v>
-                        </v>
-                        <v class="d4" wx:if="{{pointMallEntryInfo.point>0}}">可用积分<text>{{pointMallEntryInfo.pointDesc}}</text>分</v>
-                        <v class="d4" wx:else>赢积分</v>
-                    </v>
-                    <v class="ev vip-ext-right-arrow-cls"></v>
-                </v>
+                <view bindtap="goToPointMall" class="a2y vip-ext-cls a26 ll {{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE?'a3h':''}}" data-tracking-key="POINT_MALL_ENTRY" wx:if="{{!mallStyle}}">
+                    <view class="a27">
+                        <view class="a29">
+                            <view class="a3c"></view>
+                            <view class="t">积分商城</view>
+                        </view>
+                        <view class="d4" wx:if="{{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE}}"> 团长调整中 </view>
+                        <view class="d4" wx:elif="{{pointMallEntryInfo.point>0}}">当前<text>{{pointMallEntryInfo.pointDesc}}</text>积分，点击兑换超值奖品</view>
+                        <view class="d4" wx:else>跟团购买可获得积分奖励，兑换超值奖品</view>
+                    </view>
+                    <view class="ev vip-ext-right-arrow-cls"></view>
+                </view>
+                <view bindtap="goToPointMall" class="a2y vip-ext-cls a26 ll {{pointMallEntryInfo.status===POINT_MALL_STATUS.CLOSE?'a3h':''}}" data-tracking-key="POINT_MALL_ENTRY" wx:else>
+                    <view class="a27">
+                        <view class="a29">
+                            <view class="a3c"></view>
+                            <view class="a3w">积分商城 ·</view>
+                        </view>
+                        <view class="d4" wx:if="{{pointMallEntryInfo.point>0}}">可用积分<text>{{pointMallEntryInfo.pointDesc}}</text>分</view>
+                        <view class="d4" wx:else>赢积分</view>
+                    </view>
+                    <view class="ev vip-ext-right-arrow-cls"></view>
+                </view>
             </e>
-        </v>
-        <v class="a3i" style="margin-top: {{marginTop}}" wx:elif="{{wordMouthInfo.markId}}">
+        </view>
+        <view class="a3i" style="margin-top: {{marginTop}}" wx:elif="{{wordMouthInfo.markId}}">
             <e useNew log="{{tracking.publicPraiseCell}}" style="width: 100%">
-                <v bindtap="tC" class="a2y a26 ll" data-log="{{tracking.publicPraiseCell}}">
-                    <v class="a27" wx:if="{{showPraiseInfo}}">
-                        <v class="a29">
+                <view bindtap="tC" class="a2y a26 ll" data-log="{{tracking.publicPraiseCell}}">
+                    <view class="a27" wx:if="{{showPraiseInfo}}">
+                        <view class="a29">
                             <a mode="heightFix" src="{{wordMouthInfo.iconUrl}}" vClass="a3s"></a>
-                        </v>
-                        <v class="d4" wx:if="{{bubbleList.length}}">
+                        </view>
+                        <view class="d4" wx:if="{{bubbleList.length}}">
                             <block wx:if="{{bubbleList[bubbleIndex].showCount}}">
                                 <text>{{bubbleList[bubbleIndex].count}}人</text>评价他“{{bubbleList[bubbleIndex].name}}”</block>
                             <block wx:else>团长们评价他“{{bubbleList[bubbleIndex].name}}”</block>
-                        </v>
-                    </v>
-                    <v class="a27" wx:else>
-                        <v class="a29">
+                        </view>
+                    </view>
+                    <view class="a27" wx:else>
+                        <view class="a29">
                             <a mode="heightFix" src="{{wordMouthInfo.iconUrl}}" vClass="a3s"></a>
-                        </v>
-                        <v class="d4" wx:if="{{reputationData.isUnlk}}">恭喜解锁帮卖口碑，快去看看吧</v>
-                        <v class="d4" wx:elif="{{reputationData.shpRtoDiff}}">需提高<text wx:if="{{reputationData.shpRto!==-1}}">{{reputationData.shpRtoDiff}}%</text>发货率可解锁(自己可见)</v>
-                        <v class="d4" wx:elif="{{reputationData.weightedCrtAfsRtoDiff}}">需提高<text wx:if="{{reputationData.weightedCrtAfsRto!==-1}}">{{reputationData.weightedCrtAfsRtoDiff}}%</text>售后率可解锁(自己可见)</v>
-                        <v class="d4" wx:elif="{{reputationData.scrCnt}}">还需<text>{{reputationData.scrCnt}}</text>条评价有机会解锁(自己可见)</v>
-                        <v class="d4" wx:elif="{{reputationData.ngtiveScrRtoDiff}}">需降低<text wx:if="{{reputationData.ngtiveScrRto!==-1}}">{{reputationData.ngtiveScrRtoDiff}}%</text>差评率可解锁(自己可见)</v>
-                    </v>
-                    <v class="a3d">
-                        <v class="a3e" wx:if="{{wordMouthInfo.status===PUBLIC_PRAISR_STATUS.LOCKED&&!showPraiseInfo}}"></v>
-                        <v class="a3f" wx:elif="{{isHelpSell}}">{{hasNoScoreList?'去评价':'去查看'}}</v>
-                        <v class="a3g"></v>
-                    </v>
-                </v>
+                        </view>
+                        <view class="d4" wx:if="{{reputationData.isUnlk}}">恭喜解锁帮卖口碑，快去看看吧</view>
+                        <view class="d4" wx:elif="{{reputationData.shpRtoDiff}}">需提高<text wx:if="{{reputationData.shpRto!==-1}}">{{reputationData.shpRtoDiff}}%</text>发货率可解锁(自己可见)</view>
+                        <view class="d4" wx:elif="{{reputationData.weightedCrtAfsRtoDiff}}">需提高<text wx:if="{{reputationData.weightedCrtAfsRto!==-1}}">{{reputationData.weightedCrtAfsRtoDiff}}%</text>售后率可解锁(自己可见)</view>
+                        <view class="d4" wx:elif="{{reputationData.scrCnt}}">还需<text>{{reputationData.scrCnt}}</text>条评价有机会解锁(自己可见)</view>
+                        <view class="d4" wx:elif="{{reputationData.ngtiveScrRtoDiff}}">需降低<text wx:if="{{reputationData.ngtiveScrRto!==-1}}">{{reputationData.ngtiveScrRtoDiff}}%</text>差评率可解锁(自己可见)</view>
+                    </view>
+                    <view class="a3d">
+                        <view class="a3e" wx:if="{{wordMouthInfo.status===PUBLIC_PRAISR_STATUS.LOCKED&&!showPraiseInfo}}"></view>
+                        <view class="a3f" wx:elif="{{isHelpSell}}">{{hasNoScoreList?'去评价':'去查看'}}</view>
+                        <view class="a3g"></view>
+                    </view>
+                </view>
             </e>
-        </v>
-        <v bindtap="tm" class="a3k" wx:elif="{{showHelpSellBtn}}">
-            <v class="a27">
-                <v class="a2-"></v>
-                <v class="t">推荐赚佣金</v>
-            </v>
-            <v class="a3d">
-                <v class="ev"></v>
-            </v>
-        </v>
+        </view>
+        <view bindtap="tm" class="a3k" wx:elif="{{showHelpSellBtn}}">
+            <view class="a27">
+                <view class="a2-"></view>
+                <view class="t">推荐赚佣金</view>
+            </view>
+            <view class="a3d">
+                <view class="ev"></view>
+            </view>
+        </view>
     </block>
-    <v bindtap="tz" class="a22" wx:if="{{!isBrand&&reputationHintVisible&&wordMouthInfo.markId&&!showPraiseInfo}}">点击查看我的数据</v>
-</v>
+    <view bindtap="tz" class="a22" wx:if="{{!isBrand&&reputationHintVisible&&wordMouthInfo.markId&&!showPraiseInfo}}">点击查看我的数据</view>
+</view>
 <ea isFromApplyHelpSell bind:close="bC" bind:submit="submitApplyHelpSellDialog" organizer="{{captainData}}" wx:if="{{auditHelpSell}}"></ea>
 <eb bind:close="handleShowPublicPraise" publicPraiseInfo="{{publicPraiseInfo}}" wx:if="{{showPublicPraise}}"></eb>

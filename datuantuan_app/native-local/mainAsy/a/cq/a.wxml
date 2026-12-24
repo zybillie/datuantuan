@@ -1,20 +1,20 @@
 <c bind:close="close" showClose="{{false}}">
-    <v class="bxl">
-        <v class="fo">
-            <v class="t">邀请到{{pullNewDataDialog.pullNewNum}}位好友 获得<text>{{pullNewDataDialog.totalSubsidyAmountDesc}}</text>红包 </v>
-            <v catchtap="close" class="g0">
+    <view class="bxl">
+        <view class="fo">
+            <view class="t">邀请到{{pullNewDataDialog.pullNewNum}}位好友 获得<text>{{pullNewDataDialog.totalSubsidyAmountDesc}}</text>红包 </view>
+            <view catchtap="close" class="g0">
                 <a src="{{imgUtil.getCDNImgURL('wx/751a')}}"></a>
-            </v>
-        </v>
+            </view>
+        </view>
         <scroll-view scrollY class="bxm">
-            <v class="aiy" wx:for="{{pullNewDataDialog.detailList}}" wx:key="index">
-                <v class="left">
+            <view class="aiy" wx:for="{{pullNewDataDialog.detailList}}" wx:key="index">
+                <view class="left">
                     <a src="{{item.avatar}}" vClass="a9k"></a>
-                    <v class="j2">{{item.nickName}}</v>
-                </v>
-                <v class="right">{{item.subsidyAmountDesc}}</v>
-            </v>
+                    <view class="j2">{{item.nickName}}</view>
+                </view>
+                <view class="right">{{item.subsidyAmountDesc}}</view>
+            </view>
         </scroll-view>
-        <v catchtap="vD" class="btn">去查看</v>
-    </v>
+        <view catchtap="vD" class="btn">去查看</view>
+    </view>
 </c>

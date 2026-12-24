@@ -1,4 +1,4 @@
-<v class="qb __size-{{fontSizeRpx}}">
+<view class="qb __size-{{fontSizeRpx}}">
     <block wx:if="{{afterDiscountPriceYuan&&afterDiscountPriceYuan!=='0'&&afterDiscountPriceYuan!==orderPriceYuan}}">
         <text class="fb5">
             <text class="hdn">券后</text>¥<text class="azy">{{afterDiscountPriceYuan}}</text>
@@ -9,4 +9,4 @@
     </text>
     <text class="fb5" wx:else>¥<text class="azy">{{skuTotalPriceYuan}}</text>
     </text>
-</v>
+</view>

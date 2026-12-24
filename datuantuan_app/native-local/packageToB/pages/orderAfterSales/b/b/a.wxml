@@ -1,12 +1,12 @@
 <p slow bind:close="close" show="{{show}}" title="复制订单信息">
-    <v class="a-z" slot="body">
-        <v class="a-0">
-            <v catch:tap="vb" class="a6o" data-index="{{index}}" data-option="{{item}}" wx:for="{{optionsList}}" wx:key="index">
+    <view class="a-z" slot="body">
+        <view class="a-0">
+            <view catch:tap="vb" class="a6o" data-index="{{index}}" data-option="{{item}}" wx:for="{{optionsList}}" wx:key="index">
                 <m select="{{selectOptionsMap[item.type]}}"></m>
-                <v class="a-1">{{item.name}}</v>
-            </v>
-        </v>
-        <v catch:tap="ahM" class="lm">确认并复制</v>
+                <view class="a-1">{{item.name}}</view>
+            </view>
+        </view>
+        <view catch:tap="ahM" class="lm">确认并复制</view>
         <t></t>
-    </v>
+    </view>
 </p>

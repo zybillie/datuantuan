@@ -1,77 +1,77 @@
 <c bind:close="closeDialog" showClose="{{false}}">
-    <v class="ci">
-        <v bindtap="closeDialog" class="bq"></v>
-        <v class="cj">我的奖品({{displayList.length}})</v>
+    <view class="ci">
+        <view bindtap="closeDialog" class="bq"></view>
+        <view class="cj">我的奖品({{displayList.length}})</view>
         <scroll-view scrollY class="ck">
             <block wx:if="{{displayList&&displayList.length}}">
-                <v class="cp" wx:for="{{displayList}}" wx:key="index">
-                    <v class="{{item.prizeStatus===PRIZE_STATUS.NORMAL?'cr':'cs'}}" style="{{index===displayList.length-1?'margin-bottom: 0rpx;':''}}" wx:if="{{item.prizeType===LW_PRIZE_TYPE.CUSTOM_PRIZE}}">
-                        <v class="cx" wx:if="{{item.prizeStatus===PRIZE_STATUS.EXPIRED}}"></v>
-                        <v class="cv" wx:if="{{item.prizeStatus===PRIZE_STATUS.USED}}"></v>
-                        <v class="cz">
-                            <v class="c1">{{item.titleText}}</v>
-                            <v class="b5">{{item.discountText}}</v>
-                        </v>
-                        <v class="c7">
-                            <v class="c8">
-                                <v>兑奖微信:</v>
-                                <v class="c9">{{item.redeemWxId}} <v bindtap="k2" class="b0" data-wxId="{{item.redeemWxId}}">复制</v>
-                                </v>
-                            </v>
-                            <v class="c_">如何兑奖<v capture-catch:tap="aeD" class="c-" data-index="{{index}}"></v>
-                            </v>
-                            <v class="b8">{{item.redeemDeadline}}</v>
-                        </v>
-                    </v>
-                    <v class="{{item.isAfterSale&&item.orderStatus?'cq':'co'}}" style="{{index===displayList.length-1?'margin-bottom: 0rpx;':''}}" wx:elif="{{item.prizeType===LW_PRIZE_TYPE.PHYSICAL_PRIZE}}">
-                        <v class="{{item.isAfterSale?'cu':'ct'}}" wx:if="{{item.orderStatus}}">{{item.orderStatusText}}</v>
-                        <v class="cz">
-                            <v class="c0">{{item.titleText}}</v>
-                        </v>
-                        <v class="c2">
+                <view class="cp" wx:for="{{displayList}}" wx:key="index">
+                    <view class="{{item.prizeStatus===PRIZE_STATUS.NORMAL?'cr':'cs'}}" style="{{index===displayList.length-1?'margin-bottom: 0rpx;':''}}" wx:if="{{item.prizeType===LW_PRIZE_TYPE.CUSTOM_PRIZE}}">
+                        <view class="cx" wx:if="{{item.prizeStatus===PRIZE_STATUS.EXPIRED}}"></view>
+                        <view class="cv" wx:if="{{item.prizeStatus===PRIZE_STATUS.USED}}"></view>
+                        <view class="cz">
+                            <view class="c1">{{item.titleText}}</view>
+                            <view class="b5">{{item.discountText}}</view>
+                        </view>
+                        <view class="c7">
+                            <view class="c8">
+                                <view>兑奖微信:</view>
+                                <view class="c9">{{item.redeemWxId}} <view bindtap="k2" class="b0" data-wxId="{{item.redeemWxId}}">复制</view>
+                                </view>
+                            </view>
+                            <view class="c_">如何兑奖<view capture-catch:tap="aeD" class="c-" data-index="{{index}}"></view>
+                            </view>
+                            <view class="b8">{{item.redeemDeadline}}</view>
+                        </view>
+                    </view>
+                    <view class="{{item.isAfterSale&&item.orderStatus?'cq':'co'}}" style="{{index===displayList.length-1?'margin-bottom: 0rpx;':''}}" wx:elif="{{item.prizeType===LW_PRIZE_TYPE.PHYSICAL_PRIZE}}">
+                        <view class="{{item.isAfterSale?'cu':'ct'}}" wx:if="{{item.orderStatus}}">{{item.orderStatusText}}</view>
+                        <view class="cz">
+                            <view class="c0">{{item.titleText}}</view>
+                        </view>
+                        <view class="c2">
                             <block wx:if="{{item.prizeStatus===PHYSICAL_PRIZE_STATUS.LOGISTICS||item.prizeStatus===PHYSICAL_PRIZE_STATUS.SUCCESS}}">
-                                <v catchtap="k0" class="c5" data-current-index="{{index}}" data-current-prize="{{item}}"> {{item.prizeStatus===PHYSICAL_PRIZE_STATUS.LOGISTICS?'填写收货地址':'查看奖品发放详情'}} <v class="c6"></v>
-                                </v>
-                                <v class="c3" wx:if="{{item.prizeStatus===PHYSICAL_PRIZE_STATUS.LOGISTICS}}">请在截团前填写物流信息，方便团长及时发货</v>
+                                <view catchtap="k0" class="c5" data-current-index="{{index}}" data-current-prize="{{item}}"> {{item.prizeStatus===PHYSICAL_PRIZE_STATUS.LOGISTICS?'填写收货地址':'查看奖品发放详情'}} <view class="c6"></view>
+                                </view>
+                                <view class="c3" wx:if="{{item.prizeStatus===PHYSICAL_PRIZE_STATUS.LOGISTICS}}">请在截团前填写物流信息，方便团长及时发货</view>
                             </block>
-                            <v class="c4" wx:else>暂不可填写地址，请联系团长提供收货信息</v>
-                        </v>
-                    </v>
-                    <v class="{{item.prizeStatus===PRIZE_STATUS.NORMAL?'co':'cq'}}" style="{{index===displayList.length-1?'margin-bottom: 0rpx;':''}}" wx:else>
-                        <v class="cx" wx:if="{{item.prizeStatus===PRIZE_STATUS.EXPIRED}}"></v>
-                        <v class="cw" wx:if="{{item.prizeStatus===PRIZE_STATUS.USED}}"></v>
-                        <v class="cz">
-                            <v class="b3">
-                                <v>¥</v>
-                                <v class="b4">{{item.discountAmount}}</v>
-                            </v>
-                            <v class="b5">{{item.discountText}}</v>
-                        </v>
-                        <v class="c7">
-                            <v class="b8">{{item.timeText}}</v>
-                            <v class="b7">可在该团长的团购中使用</v>
-                        </v>
-                    </v>
-                </v>
-                <v bindtap="aeF" class="da" wx:if="{{showExplainTip}}">优惠券说明<v class="db"></v>
-                </v>
+                            <view class="c4" wx:else>暂不可填写地址，请联系团长提供收货信息</view>
+                        </view>
+                    </view>
+                    <view class="{{item.prizeStatus===PRIZE_STATUS.NORMAL?'co':'cq'}}" style="{{index===displayList.length-1?'margin-bottom: 0rpx;':''}}" wx:else>
+                        <view class="cx" wx:if="{{item.prizeStatus===PRIZE_STATUS.EXPIRED}}"></view>
+                        <view class="cw" wx:if="{{item.prizeStatus===PRIZE_STATUS.USED}}"></view>
+                        <view class="cz">
+                            <view class="b3">
+                                <view>¥</view>
+                                <view class="b4">{{item.discountAmount}}</view>
+                            </view>
+                            <view class="b5">{{item.discountText}}</view>
+                        </view>
+                        <view class="c7">
+                            <view class="b8">{{item.timeText}}</view>
+                            <view class="b7">可在该团长的团购中使用</view>
+                        </view>
+                    </view>
+                </view>
+                <view bindtap="aeF" class="da" wx:if="{{showExplainTip}}">优惠券说明<view class="db"></view>
+                </view>
             </block>
-            <v class="cl" wx:else>
-                <v class="cm"></v>
-                <v class="cn">暂无奖品</v>
-            </v>
+            <view class="cl" wx:else>
+                <view class="cm"></view>
+                <view class="cn">暂无奖品</view>
+            </view>
         </scroll-view>
-    </v>
+    </view>
 </c>
 <i overDialog bind:confirm="aeE" confirmText="知道了" wx:if="{{showRedeemMethodDialog}}">
-    <v class="dc">
-        <v class="t">微信兑奖流程</v>
-        <v class="dd">
-            <v>
-                <v>第一步：复制微信号</v>
-                <v>第一步：添加团长微信</v>
-                <v>第三步：将保存的照片或截图发给团长</v>
-            </v>
-        </v>
-    </v>
+    <view class="dc">
+        <view class="t">微信兑奖流程</view>
+        <view class="dd">
+            <view>
+                <view>第一步：复制微信号</view>
+                <view>第一步：添加团长微信</view>
+                <view>第三步：将保存的照片或截图发给团长</view>
+            </view>
+        </view>
+    </view>
 </i>

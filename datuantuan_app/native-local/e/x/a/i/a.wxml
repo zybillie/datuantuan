@@ -1,18 +1,18 @@
 <c bind:close="close" closeType="inner">
-    <v class="hee">
-        <v class="cj">输入商品识别码</v>
-        <v class="eml">基于商品真实数量上传对应的正确SN码，一物一码，发货商品需对应</v>
+    <view class="hee">
+        <view class="cj">输入商品识别码</view>
+        <view class="eml">基于商品真实数量上传对应的正确SN码，一物一码，发货商品需对应</view>
         <scroll-view scrollY class="hef">
             <block wx:for="{{subSnList}}" wx:key="subOrderSn">
-                <v class="bvw" wx:for="{{item.snList}}" wx:for-index="idx" wx:for-item="snItem" wx:key="index">
-                    <v class="a9s">
-                        <v class="heg">商品{{item.count+idx+1}}</v>
-                        <v class="boe">{{item.goodsName}}</v>
-                    </v>
+                <view class="bvw" wx:for="{{item.snList}}" wx:for-index="idx" wx:for-item="snItem" wx:key="index">
+                    <view class="a9s">
+                        <view class="heg">商品{{item.count+idx+1}}</view>
+                        <view class="boe">{{item.goodsName}}</view>
+                    </view>
                     <input bindblur="handleStandardBlur" bindinput="L" class="heh" data-path="subSnList[{{index}}].snList[{{idx}}]" placeholder="请输入SN码" placeholderClass="aam" type="text" value="{{snItem}}"></input>
-                </v>
+                </view>
             </block>
         </scroll-view>
-        <v bindtap="handleSubmit" class="lf">提交</v>
-    </v>
+        <view bindtap="handleSubmit" class="lf">提交</view>
+    </view>
 </c>

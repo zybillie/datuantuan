@@ -1,8 +1,8 @@
 <c bindclose="handleClose" showClose="{{false}}">
-    <v class="gk">
-        <v class="t">图片装饰</v>
-        <v class="ah-">图片装饰主要用于团购商品列表，突出商品特性，吸引用户下单（添加装饰不影响用户查看图片详情)</v>
-        <v class="a4j"></v>
-        <v bindtap="handleClose" class="fp"></v>
-    </v>
+    <view class="gk">
+        <view class="t">图片装饰</view>
+        <view class="ah-">图片装饰主要用于团购商品列表，突出商品特性，吸引用户下单（添加装饰不影响用户查看图片详情)</view>
+        <view class="a4j"></view>
+        <view bindtap="handleClose" class="fp"></view>
+    </view>
 </c>

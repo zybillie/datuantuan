@@ -1,15 +1,15 @@
 <c showClose bind:close="closeDialog" closeType="inner">
-    <v class="bk">
-        <v class="br">
+    <view class="bk">
+        <view class="br">
             <a catch:tap="qC" mode="widthFix" src="{{url}}" vClass="{{orderChance?'':'bvi'}}"></a>
-        </v>
-        <v class="o">
-            <v class="bvj">{{firstTitle}}</v>
-            <v class="bvk">{{secondTitle}}</v>
-        </v>
-        <v class="b_">
-            <v bindtap="rotate" class="ca">{{buttonText}}</v>
-        </v>
-        <v bind:tap="qD" class="bvl" wx:if="{{noChance&&showMyPrizeEntry}}">我的奖品</v>
-    </v>
+        </view>
+        <view class="o">
+            <view class="bvj">{{firstTitle}}</view>
+            <view class="bvk">{{secondTitle}}</view>
+        </view>
+        <view class="b_">
+            <view bindtap="rotate" class="ca">{{buttonText}}</view>
+        </view>
+        <view bind:tap="qD" class="bvl" wx:if="{{noChance&&showMyPrizeEntry}}">我的奖品</view>
+    </view>
 </c>

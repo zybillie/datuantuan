@@ -1,23 +1,23 @@
 <c bind:close="close" showClose="{{false}}">
-    <v class="h7m">
-        <v class="cj">
-            <v class="t"> 以下商品已全额退款 </v>
-            <v class="gr"> 是否归还库存 </v>
-        </v>
+    <view class="h7m">
+        <view class="cj">
+            <view class="t"> 以下商品已全额退款 </view>
+            <view class="gr"> 是否归还库存 </view>
+        </view>
         <scroll-view scrollY class="arz">
-            <v class="abd">
-                <v class="h7n" wx:for="{{showList}}" wx:key="index">
-                    <v class="d0"> {{item.showGoodsName}} </v>
-                    <v class="adg">
+            <view class="abd">
+                <view class="h7n" wx:for="{{showList}}" wx:key="index">
+                    <view class="d0"> {{item.showGoodsName}} </view>
+                    <view class="adg">
                         <text>已退<text class="aqw">￥{{item.realGoodsAmountStr}}</text>
                         </text>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
         </scroll-view>
-        <v class="z">
-            <v bind:tap="close" class="u6 btn">取消</v>
-            <v bind:tap="confirm" class="lm btn">确定</v>
-        </v>
-    </v>
+        <view class="z">
+            <view bind:tap="close" class="u6 btn">取消</view>
+            <view bind:tap="confirm" class="lm btn">确定</view>
+        </view>
+    </view>
 </c>

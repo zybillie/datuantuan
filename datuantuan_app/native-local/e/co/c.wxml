@@ -1,50 +1,50 @@
-<v class="t2">
+<view class="t2">
     <b5 bind:destroy="nC" bind:hide="hideSkeletonImg" data-time-key="skeletonDestroyTime" firstLoaded="{{firstLoaded}}" wx:if="{{showSkeletonImg}}"></b5>
-</v>
-<v class="t3" id="header-block" style="{{headerBlockFixed?'position:fixed;top:'+kttHeader.navBarHeight+topTipsHeight+'px;':''}}">
-    <v class="t7">
+</view>
+<view class="t3" id="header-block" style="{{headerBlockFixed?'position:fixed;top:'+kttHeader.navBarHeight+topTipsHeight+'px;':''}}">
+    <view class="t7">
         <by bind:onSearch="handleSearch" inputClass="search-input" placeholder="商品名/手机号/订单号/快递单号" searchClass="t8" searchValue="{{searchValue}}" supportList="{{[ORDER_SEARCH_CONDITION.ALL,ORDER_SEARCH_CONDITION.GOODS,ORDER_SEARCH_CONDITION.PHONE,ORDER_SEARCH_CONDITION.ORDER_SN,ORDER_SEARCH_CONDITION.TRACKING_NO]}}"></by>
-    </v>
+    </view>
     <cu bind:onTabChange="handleTabChange" currentTab="{{currentTab}}" hideUnPaidTab="{{hideUnPaidTab}}" orderTabNumMap="{{orderTabNumMap}}" pickUpNumber="{{pickUpNumber}}" toRefundCount="{{toRefundCount}}" unPaidCount="{{unPaidCount}}" wx:if="{{firstLoaded}}"></cu>
-    <v class="aj9" wx:if="{{couponList.length}}">
+    <view class="aj9" wx:if="{{couponList.length}}">
         <swiper circular vertical autoplay="{{couponList.length}}" bindchange="qV" class="aj_" indicatorDots="{{false}}" interval="{{3000}}">
             <swiper-item class="aj-" wx:for="{{couponList}}" wx:key="index">
-                <v class="dd">
+                <view class="dd">
                     <a src="{{item.ownerAvatar}}" vClass="tj"></a>
-                    <v class="aka" wx:if="{{item.expired}}"> 你有一张 <v class="akb">{{item.couponAmount}}元优惠券</v> 将在 <v class="kp">
-                            <q endTime="{{item.effectiveTimeEnd}}" startTime="{{item.effectiveTimeStart}}"></q> 后过期 </v>
-                    </v>
+                    <view class="aka" wx:if="{{item.expired}}"> 你有一张 <view class="akb">{{item.couponAmount}}元优惠券</view> 将在 <view class="kp">
+                            <q endTime="{{item.effectiveTimeEnd}}" startTime="{{item.effectiveTimeStart}}"></q> 后过期 </view>
+                    </view>
                     <text wx:if="{{!item.expired}}">你有一张<text class="akb">{{item.couponAmount}}元优惠券</text>待使用</text>
-                </v>
+                </view>
             </swiper-item>
         </swiper>
-        <v catch:tap="qS" class="btn">
-            <a src="{{'https://promotion.pddpic.com/promo/ktt/wx/be4a.png.slim.png'}}" vClass="akc"></a> 去使用 </v>
-    </v>
-    <v></v>
-</v>
-<v class="t4" style="height: {{headerBlockHeight}}px" wx:if="{{headerBlockFixed}}">
-    <v class="t5 {{pullDownLoadingVisible?'':'t6'}}">
-        <v class="ly"></v>
-        <v class="ly"></v>
-        <v class="ly"></v>
-    </v>
-</v>
-<v class="aj6">
+        <view catch:tap="qS" class="btn">
+            <a src="{{'https://promotion.pddpic.com/promo/ktt/wx/be4a.png.slim.png'}}" vClass="akc"></a> 去使用 </view>
+    </view>
+    <view></view>
+</view>
+<view class="t4" style="height: {{headerBlockHeight}}px" wx:if="{{headerBlockFixed}}">
+    <view class="t5 {{pullDownLoadingVisible?'':'t6'}}">
+        <view class="ly"></view>
+        <view class="ly"></view>
+        <view class="ly"></view>
+    </view>
+</view>
+<view class="aj6">
     <e bind:onImpr="nC" data-time-key="firstLoadedImprTime" wx:if="{{firstLoaded}}"></e>
     <block wx:if="{{firstLoaded||orderIdList.length}}">
         <cv activityList="{{hotSellActicityList}}" bind:reload="qP" hotSellListId="{{hotSellListId}}" hotSellRecommendSn="{{hotSellRecommendSn}}" hotSellRequestId="{{hotSellRequestId}}" hotSellUseCache="{{hotSellUseCache}}" wx:if="{{currentTab.id===C_ORDER_TAB_MAP.ALL&&hotSellActicityList.length}}"></cv>
         <s bind:loadMore="loadMoreOrder" hasMore="{{currentTab.id===C_ORDER_TAB_MAP.TO_PAY?acgHasMore:hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreBgColor="#F0F0F0" noMoreText="{{orderIdList.length>1?'没有更多了':''}}" rootMargin="{{1000}}" wx:if="{{firstLoaded&&orderIdList.length}}">
-            <v class="aj7" data-index="{{index}}" wx:for="{{orderIdList}}" wx:key="*this">
+            <view class="aj7" data-index="{{index}}" wx:for="{{orderIdList}}" wx:key="*this">
                 <b2 needAutoSendCard bind:handleAcgNickname="handleAcgNicknameDialog" bind:onPublishShareOrder="onPublishShareOrder" bind:remark="selectEditRemark" bind:remove="qO" bind:update="updateOrderListItem" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" index="{{index}}" item="{{orderMap[item]}}" tracking="{{trackingData}}"></b2>
-            </v>
+            </view>
         </s>
     </block>
     <t wx:if="{{orderIdList.length}}"></t>
-</v>
-<v class="tt" style="height: calc(100vh - {{kttHeader.navBarHeight+topTipsHeight+headerBlockHeight}}px - {{currentTab.id===C_ORDER_TAB_MAP.ALL&&hotSellActicityList.length?306:0}}rpx)" wx:if="{{!hasMore&&!orderIdList.length&&firstLoaded}}">
+</view>
+<view class="tt" style="height: calc(100vh - {{kttHeader.navBarHeight+topTipsHeight+headerBlockHeight}}px - {{currentTab.id===C_ORDER_TAB_MAP.ALL&&hotSellActicityList.length?306:0}}rpx)" wx:if="{{!hasMore&&!orderIdList.length&&firstLoaded}}">
     <bw hintText="暂无相关订单~" type="order"></bw>
-</v>
+</view>
 <cs bind:closeDialog="eV" publicNumber="{{publicNumber}}" refresh="{{publicNumberDialogShow}}" userNo="{{userInfo.userNo}}" wx:if="{{publicNumberDialogShow&&publicNumber}}"></cs>
 <ct bind:close="hideRemarkDialog" bind:submit="submitRemark" isModify="{{!!selectItem.buyerMemo}}" remark="{{selectItem.buyerMemo}}" wx:if="{{remarkDialogVisible}}"></ct>
 <cw activityNo="{{selectItem.activityNo}}" bind:close="qU" bind:modify="modifyAcgNickname" nickname="{{selectItem.acgExclusiveNickName}}" wx:if="{{showOrderNicknameDialog}}"></cw>

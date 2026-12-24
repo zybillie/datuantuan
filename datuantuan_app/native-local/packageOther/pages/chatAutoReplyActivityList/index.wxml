@@ -1,28 +1,28 @@
 <r style="display: contents">
     <el usePlace title="选择团购"></el>
-    <v class="fi9">
-        <v wx:if="{{releaseList.length}}">
+    <view class="fi9">
+        <view wx:if="{{releaseList.length}}">
             <s bind:loadMore="loadRelease" hasMore="{{hasMore}}" isLoading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
-                <v class="ef" wx:for="{{releaseList}}" wx:key="collectionActivityNo">
-                    <v class="t">
+                <view class="ef" wx:for="{{releaseList}}" wx:key="collectionActivityNo">
+                    <view class="t">
                         <text class="ek" wx:if="{{item.activityTitle}}">{{item.activityTitle}}</text>
                         <text class="d1">{{item.timeSpan}}</text>
-                    </v>
-                    <v class="ep" wx:if="{{item.goodsMaxPrice}}">
-                        <text>¥</text>{{item.fmtPrice}}</v>
-                    <v class="fj">
-                        <v class="e9" wx:for="{{item.imageList||[]}}" wx:for-item="imageItem" wx:key="*this">
+                    </view>
+                    <view class="ep" wx:if="{{item.goodsMaxPrice}}">
+                        <text>¥</text>{{item.fmtPrice}}</view>
+                    <view class="fj">
+                        <view class="e9" wx:for="{{item.imageList||[]}}" wx:for-item="imageItem" wx:key="*this">
                             <a lazyLoad src="{{imageItem.picUrl}}" vClass="e_"></a>
                             <a src="{{playIcon}}" vClass="ea" wx:if="{{item.type===FEEDS_IMG_DISPLAY_TYPE.VIDEO_COVER_NO_ICON&&item.picUrl}}"></a>
-                        </v>
-                    </v>
-                    <v bind:tap="handleSelect" class="gu" data-activity-info="{{item}}">选择该团</v>
-                </v>
+                        </view>
+                    </view>
+                    <view bind:tap="handleSelect" class="gu" data-activity-info="{{item}}">选择该团</view>
+                </view>
             </s>
-        </v>
-        <v class="acb" wx:else>
-            <v class="bl4"></v>
-            <v class="fi_">暂无可选团购</v>
-        </v>
-    </v>
+        </view>
+        <view class="acb" wx:else>
+            <view class="bl4"></view>
+            <view class="fi_">暂无可选团购</view>
+        </view>
+    </view>
 </r>

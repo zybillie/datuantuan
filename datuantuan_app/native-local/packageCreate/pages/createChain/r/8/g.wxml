@@ -1,25 +1,25 @@
 <template name="goodsSku">
-    <v bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditSkuInfo}}" data-focus="{{item}}_sku" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}">
-        <v class="bfw j2">{{name}}</v>
+    <view bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditSkuInfo}}" data-focus="{{item}}_sku" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}">
+        <view class="bfw j2">{{name}}</view>
         <block wx:if="{{goodsMap[item].needGoToMulSku}}">
-            <v class="c2x">
-                <v class="c2z" wx:for="{{goodsMap[item].skuInfoList}}" wx:for-item="specItem" wx:key="parentName">
+            <view class="c2x">
+                <view class="c2z" wx:for="{{goodsMap[item].skuInfoList}}" wx:for-item="specItem" wx:key="parentName">
                     <text wx:if="{{specItem.parentName&&specItem.parentName!=='默认规格'}}">{{specItem.parentName}}:</text>
                     <text wx:for="{{specItem.specList}}" wx:for-index="idx" wx:for-item="specName" wx:key="idx">{{idx!==0?',':''}}{{specName.name}}</text>
-                </v>
-            </v>
-            <v class="d don" wx:if="{{isSupplyChain}}"></v>
-            <v data-force class="don" wx:elif="{{!goodsMap[item].disableEditGoodsMsg&&editControl[EDIT_CONFIG.canEditMultiSpecs]}}">修改多规格</v>
+                </view>
+            </view>
+            <view class="d don" wx:if="{{isSupplyChain}}"></view>
+            <view data-force class="don" wx:elif="{{!goodsMap[item].disableEditGoodsMsg&&editControl[EDIT_CONFIG.canEditMultiSpecs]}}">修改多规格</view>
         </block>
-        <v class="c2x" wx:elif="{{isSupplyChain}}">
-            <v class="dr_">{{goodsMap[item].skuInfoList[0].specList[0]&&goodsMap[item].skuInfoList[0].specList[0].name||''}}</v>
-        </v>
+        <view class="c2x" wx:elif="{{isSupplyChain}}">
+            <view class="dr_">{{goodsMap[item].skuInfoList[0].specList[0]&&goodsMap[item].skuInfoList[0].specList[0].name||''}}</view>
+        </view>
         <block wx:else>
-            <v class="c2x">
-                <v class="dr_" wx:if="{{goodsMap[item].disableEditQuantityMsg||goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditSkuInfo]}}">{{goodsMap[item].skuInfoList[0].specList[0].name}}</v>
+            <view class="c2x">
+                <view class="dr_" wx:if="{{goodsMap[item].disableEditQuantityMsg||goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditSkuInfo]}}">{{goodsMap[item].skuInfoList[0].specList[0].name}}</view>
                 <input bindblur="onGoodsSkuSpecBlur" bindinput="onGoodsInfoEdit" class="dr_" confirmType="next" data-focus="{{item}}_sku" data-target="skuInfoList[0].specList[0].name" data-unique="{{item}}" placeholder="{{isAcgChain?'请输入角色等':'请输入尺寸，颜色等'}}" placeholderClass="c" value="{{goodsMap[item].skuInfoList[0].specList[0].name}}" wx:else></input>
-            </v>
-            <v data-add-new data-force class="don" wx:if="{{!goodsMap[item].disableEditGoodsMsg&&editControl[EDIT_CONFIG.canEditMultiSpecs]&&editControl[EDIT_CONFIG.canEditSkuInfo]}}">添加多规格</v>
+            </view>
+            <view data-add-new data-force class="don" wx:if="{{!goodsMap[item].disableEditGoodsMsg&&editControl[EDIT_CONFIG.canEditMultiSpecs]&&editControl[EDIT_CONFIG.canEditSkuInfo]}}">添加多规格</view>
         </block>
-    </v>
+    </view>
 </template>

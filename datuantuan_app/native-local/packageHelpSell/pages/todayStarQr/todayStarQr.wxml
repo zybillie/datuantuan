@@ -1,11 +1,11 @@
 <r style="display: contents">
     <el usePlace title="地推二维码"></el>
-    <v style="position: relative">
+    <view style="position: relative">
         <a noProcessUrl bindtap="KT" mode="widthFix" src="{{url}}" vClass="m1" webp="{{false}}" wx:if="{{url}}"></a>
-        <v class="dl">
-            <v>实时更新，若二维码跳转异常或无法扫描可手动点击二维码更新</v>
-            <v>注意：分享或保存后的二维码仅供1人扫码开通权限</v>
-        </v>
-    </v>
+        <view class="dl">
+            <view>实时更新，若二维码跳转异常或无法扫描可手动点击二维码更新</view>
+            <view>注意：分享或保存后的二维码仅供1人扫码开通权限</view>
+        </view>
+    </view>
     <hw bindcancel="saveImg" bindconfirm="shareImg" cancelText="保存" okText="分享" type="cancel-confirm"></hw>
 </r>

@@ -1,44 +1,44 @@
-<v class="gm-">
-    <v class="ey4">
+<view class="gm-">
+    <view class="ey4">
         <j catchtap="gotoCaptainPage" externalClass="h" src="{{item.avatar}}"></j>
-        <v catchtap="handleItemChoose" class="right">
-            <v class="f6">
-                <v class="dy">
-                    <v class="bwv agn">
-                        <v class="et">
+        <view catchtap="handleItemChoose" class="right">
+            <view class="f6">
+                <view class="dy">
+                    <view class="bwv agn">
+                        <view class="et">
                             <text class="j2">{{item.nickname}}</text>
                             <text class="adk" wx:if="{{item.remark}}">({{item.remark}})</text>
                             <a src="wx/297a" vClass="adj" webp="{{false}}" wx:if="{{item.isEnterpriseTagUser}}"></a>
-                            <v class="am0" wx:if="{{!!item.fromRemark}}">
+                            <view class="am0" wx:if="{{!!item.fromRemark}}">
                                 <text class="r0">(</text>
                                 <text class="am1">{{item.fromRemark}}</text>
                                 <text class="r0">)</text>
-                            </v>
-                        </v>
-                        <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
-                        <v class="abm bb7" wx:if="{{item.isDedicated}}">专属</v>
+                            </view>
+                        </view>
+                        <view class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></view>
+                        <view class="abm bb7" wx:if="{{item.isDedicated}}">专属</view>
                         <a catchtap="handleShowPublicPraise" data-user-no="{{item.userNo}}" mode="heightFix" src="{{MARK_OTHER_INFO[item.wordMouthTagInfo.subType].icon}}" vClass="e2p" webp="{{false}}" wx:if="{{item.showWordMouthTag}}"></a>
-                    </v>
-                </v>
-                <v class="hs_">
+                    </view>
+                </view>
+                <view class="hs_">
                     <text class="rec-rate">帮卖佣金</text>
                     <text class="hs-">￥{{item.helpSellCommissionAmount||0}}</text>
-                </v>
-                <v class="hs9">
-                    <v class="hs_">
+                </view>
+                <view class="hs9">
+                    <view class="hs_">
                         <text class="rec-rate">推荐佣金</text>
                         <text class="hs-">￥{{item.totalCommission||0}}</text>
                         <text class="hta">(佣金比例{{item.commissionRate||0}}%)</text>
-                    </v>
-                    <v catchtap="handlePromotion" class="htb" data-user="{{item}}">
+                    </view>
+                    <view catchtap="handlePromotion" class="htb" data-user="{{item}}">
                         <text class="htc">去推荐</text>
                         <a src="wx/e213" vClass="htd" webp="{{false}}"></a>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="dlh">
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="dlh">
         <a catch:tap="goToChat" data-user-no="{{item.userNo}}" src="wx/57dd.png" vClass="gp" webp="{{false}}"></a>
-    </v>
-</v>
+    </view>
+</view>

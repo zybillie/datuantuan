@@ -1,51 +1,51 @@
 <r style="display: contents">
     <el usePlace title="设置分类"></el>
-    <v class="c44">
-        <v class="left">
-            <v class="t">团购分类展示</v>
-            <v class="dl" wx:if="{{groupCateShowType===GROUP_CATE_SHOW_TYPE.SHOW_CATE}}">已开启，团长主页按以下分类展示给团员</v>
-            <v class="dl" wx:else>开启后，团长主页会分类展示给团员</v>
-        </v>
+    <view class="c44">
+        <view class="left">
+            <view class="t">团购分类展示</view>
+            <view class="dl" wx:if="{{groupCateShowType===GROUP_CATE_SHOW_TYPE.SHOW_CATE}}">已开启，团长主页按以下分类展示给团员</view>
+            <view class="dl" wx:else>开启后，团长主页会分类展示给团员</view>
+        </view>
         <switch bindtap="handleChangeGroupCate" checked="{{groupCateShowType===GROUP_CATE_SHOW_TYPE.SHOW_CATE}}" color="#07C160" style="scale: 0.88"></switch>
-    </v>
-    <v class="c45" wx:if="{{activityCategoryVolist&&activityCategoryVolist.length}}">
-        <v class="c46 {{isSorting?'c48':''}}">
-            <v class="c47">分类管理 <v class="c49" wx:if="{{isSorting}}">长按拖拽可移动顺序</v>
-            </v>
-            <v bind:tap="enterSort" class="c4_" wx:if="{{!isSorting}}">
-                <v>调整顺序</v>
-            </v>
-            <v bindtap="handleSortCategories" class="c5a" wx:else>完成</v>
-        </v>
+    </view>
+    <view class="c45" wx:if="{{activityCategoryVolist&&activityCategoryVolist.length}}">
+        <view class="c46 {{isSorting?'c48':''}}">
+            <view class="c47">分类管理 <view class="c49" wx:if="{{isSorting}}">长按拖拽可移动顺序</view>
+            </view>
+            <view bind:tap="enterSort" class="c4_" wx:if="{{!isSorting}}">
+                <view>调整顺序</view>
+            </view>
+            <view bindtap="handleSortCategories" class="c5a" wx:else>完成</view>
+        </view>
         <movable-area bindtouchend="handleTouchEnd" class="c5b" style="height: {{activityCategoryVolist.length*itemHeight}}px;">
             <movable-view bindchange="handleChange" class="a-7 {{targetId===item.activityCategoryId&&dragging?'p0':''}}" damping="{{40}}" direction="vertical" disabled="{{!isSorting||!dragging}}" style="height: {{itemHeight}}px;" y="{{item.y}}" wx:for="{{activityCategoryVolist}}" wx:key="activityCategoryId">
-                <v class="c5c">
-                    <v class="cate-name">{{item.activityCategoryName}}</v>
-                    <v class="cate-amount">（{{item.activityCount}}）</v>
-                </v>
-                <v class="c5d">
-                    <v class="cpf" wx:if="{{isSorting}}">
-                        <v bindtouchstart="handleDragStart" class="cpe" data-id="{{item.activityCategoryId}}" data-index="{{index}}"></v>
-                    </v>
+                <view class="c5c">
+                    <view class="cate-name">{{item.activityCategoryName}}</view>
+                    <view class="cate-amount">（{{item.activityCount}}）</view>
+                </view>
+                <view class="c5d">
+                    <view class="cpf" wx:if="{{isSorting}}">
+                        <view bindtouchstart="handleDragStart" class="cpe" data-id="{{item.activityCategoryId}}" data-index="{{index}}"></view>
+                    </view>
                     <block wx:elif="{{item.activityCategoryId!==0}}">
-                        <v bind:tap="handleClickDel" class="c5e" data-cate-item="{{item}}">
-                            <v class="c5f c5g"></v>
-                            <v class="operation-text">删除</v>
-                        </v>
-                        <v bind:tap="handleClickModify" class="c5e" data-cate-item="{{item}}">
-                            <v class="c5f c5h"></v>
-                            <v class="operation-text">修改</v>
-                        </v>
+                        <view bind:tap="handleClickDel" class="c5e" data-cate-item="{{item}}">
+                            <view class="c5f c5g"></view>
+                            <view class="operation-text">删除</view>
+                        </view>
+                        <view bind:tap="handleClickModify" class="c5e" data-cate-item="{{item}}">
+                            <view class="c5f c5h"></view>
+                            <view class="operation-text">修改</view>
+                        </view>
                     </block>
-                </v>
+                </view>
             </movable-view>
         </movable-area>
-    </v>
+    </view>
     <t deltaHeight="{{140+24}}"></t>
-    <v class="cy5">
+    <view class="cy5">
         <button bindtap="handleClickAdd" class="lm {{isSorting||activityCategoryVolist.length>=LIST_LIMITED?'b':''}}"> 添加分类 </button>
         <t></t>
-    </v>
+    </view>
     <j_ bind:close="hideEditDialog" bind:confirm="handleEdit" originValue="{{editStatus===EDIT_STATUS.MODIFY?curCateItem.activityCategoryName:''}}" title="{{EDIT_STATUS_MAP[editStatus]}}" wx:if="{{editDialogVisible}}"></j_>
     <an id="_wxModal"></an>
 </r>

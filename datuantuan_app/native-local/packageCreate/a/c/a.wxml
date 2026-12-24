@@ -1,31 +1,31 @@
-<v class="aiy">
-    <v class="b4s">
-        <v class="b9j">
-            <v class="baf {{enablePicture?'dng':''}}">{{specInfo.parentName||'规格名称'}}</v>
-            <v bind:tap="agI" class="rl" data-disable="{{!!disableEditSpecMsg}}" data-msg="{{disableEditSpecMsg}}" data-path="showSpecDialog" wx:if="{{!isPowerBank}}"></v>
-            <v bindtap="setDataBooleanChange" class="dnf" data-path="showPicture" wx:if="{{enablePicture}}">
+<view class="aiy">
+    <view class="b4s">
+        <view class="b9j">
+            <view class="baf {{enablePicture?'dng':''}}">{{specInfo.parentName||'规格名称'}}</view>
+            <view bind:tap="agI" class="rl" data-disable="{{!!disableEditSpecMsg}}" data-msg="{{disableEditSpecMsg}}" data-path="showSpecDialog" wx:if="{{!isPowerBank}}"></view>
+            <view bindtap="setDataBooleanChange" class="dnf" data-path="showPicture" wx:if="{{enablePicture}}">
                 <m height="28" select="{{showPicture}}" width="28"></m>
-                <v class="dnh">添加图片</v>
-            </v>
-        </v>
-        <v class="right">
+                <view class="dnh">添加图片</view>
+            </view>
+        </view>
+        <view class="right">
             <slot></slot>
-        </v>
-    </v>
-    <v class="ctr">
-        <v data-is-edit bindtap="agJ" class="f9" data-active-index="{{index}}" data-default-value="{{item.name}}" data-disable="{{!!disableEditSpecMsg}}" data-msg="{{disableEditSpecMsg}}" wx:for="{{specInfo.specList}}" wx:key="index">
-            <v class="a-f" wx:if="{{showPicture}}">
+        </view>
+    </view>
+    <view class="ctr">
+        <view data-is-edit bindtap="agJ" class="f9" data-active-index="{{index}}" data-default-value="{{item.name}}" data-disable="{{!!disableEditSpecMsg}}" data-msg="{{disableEditSpecMsg}}" wx:for="{{specInfo.specList}}" wx:key="index">
+            <view class="a-f" wx:if="{{showPicture}}">
                 <cr isRect catch:onImgChange="agK" data="{{item.galleryItem}}" data-active-index="{{index}}" data-disable="{{!!disableEditSpecMsg}}" data-msg="{{disableEditSpecMsg}}"></cr>
-            </v>
-            <v class="dni">
-                <v class="dnj">{{item.name}}</v>
-                <v catch:tap="cG" class="dnk" data-confirm-message="确认删除该规格吗？" data-disable="{{!!disableEditSpecMsg}}" data-event-name="specAttrDelete" data-index="{{index}}" data-msg="{{disableEditSpecMsg}}" data-path="{{_prePath}}specList"></v>
-            </v>
-        </v>
-        <v class="h9">
-            <v bind:tap="cG" class="a1a" data-event-name="addSpecAttr">添加具体规格</v>
-        </v>
-    </v>
-</v>
+            </view>
+            <view class="dni">
+                <view class="dnj">{{item.name}}</view>
+                <view catch:tap="cG" class="dnk" data-confirm-message="确认删除该规格吗？" data-disable="{{!!disableEditSpecMsg}}" data-event-name="specAttrDelete" data-index="{{index}}" data-msg="{{disableEditSpecMsg}}" data-path="{{_prePath}}specList"></view>
+            </view>
+        </view>
+        <view class="h9">
+            <view bind:tap="cG" class="a1a" data-event-name="addSpecAttr">添加具体规格</view>
+        </view>
+    </view>
+</view>
 <k_ isEdit bind:close="setDataBooleanChange" bind:confirm="cG" data-event-name="specEdit" data-path="showSpecDialog" data-target-path="{{_prePath}}parentName" defaultValue="{{specInfo.parentName}}" showDialog="{{showSpecDialog}}" showEditWarning="{{showEditWarning}}"></k_>
 <k_ isSpecAttr bind:close="setDataBooleanChange" bind:confirm="handleSpecAttrEdit" data-path="specAttrsDialogData.show" data-target-path="{{_prePath}}specList[{{specAttrsDialogData.activeIndex}}]" defaultValue="{{specAttrsDialogData.defaultValue}}" isEdit="{{specAttrsDialogData.isEdit}}" showDialog="{{specAttrsDialogData.show}}" showEditWarning="{{showEditWarning}}"></k_>

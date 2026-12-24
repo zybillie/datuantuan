@@ -1,32 +1,32 @@
-<v class="bqs">
-    <v class="bqt">
+<view class="bqs">
+    <view class="bqt">
         <g externalClass="bqu" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/f84e5c.png.slim.png"></g>
-        <v class="bqv">
-            <v class="bqw">
+        <view class="bqv">
+            <view class="bqw">
                 <block wx:if="{{realNameCardInfo.idCardName}}">{{realNameCardInfo.idCardName}}，{{realNameCardInfo.idCardNo}}</block>
                 <block wx:else>实名信息</block>
-            </v>
-            <v class="bqx {{realNameCardInfo.idCardName?'bqy':''}}">相关法律法规要求，购买无人机需填写实名信息</v>
-        </v>
-    </v>
-    <v bindtap="handleFillTap" class="bqz" wx:if="{{!realNameCardInfo.idCardName}}">填写</v>
-</v>
+            </view>
+            <view class="bqx {{realNameCardInfo.idCardName?'bqy':''}}">相关法律法规要求，购买无人机需填写实名信息</view>
+        </view>
+    </view>
+    <view bindtap="handleFillTap" class="bqz" wx:if="{{!realNameCardInfo.idCardName}}">填写</view>
+</view>
 <root-portal wx:if="{{showDialog}}">
     <c bind:close="handleCloseDialog" closeType="inner">
-        <v class="bq0">
-            <v class="cj">填写实名信息</v>
-            <v class="bq1">相关法律法规要求，购买无人机需填写实名信息</v>
-            <v class="bq2">
-                <v class="bq3">
-                    <v class="bq4">真实姓名</v>
+        <view class="bq0">
+            <view class="cj">填写实名信息</view>
+            <view class="bq1">相关法律法规要求，购买无人机需填写实名信息</view>
+            <view class="bq2">
+                <view class="bq3">
+                    <view class="bq4">真实姓名</view>
                     <input bindblur="handleStandardBlur" bindinput="L" class="bq5" data-path="realName" placeholder="请输入购买人真实姓名" placeholderClass="bq6" type="text" value="{{realName}}"></input>
-                </v>
-                <v class="bq3">
-                    <v class="bq4">身份证号</v>
+                </view>
+                <view class="bq3">
+                    <view class="bq4">身份证号</view>
                     <input bindblur="handleStandardBlur" bindinput="L" class="bq5" data-path="idCard" placeholder="请输入购买人身份证号" placeholderClass="bq6" type="idcard" value="{{idCard}}"></input>
-                </v>
-            </v>
-            <v bindtap="handleSave" class="bq7">保存</v>
-        </v>
+                </view>
+            </view>
+            <view bindtap="handleSave" class="bq7">保存</view>
+        </view>
     </c>
 </root-portal>

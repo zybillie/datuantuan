@@ -1,41 +1,41 @@
 <p show bind:close="close" title="卡券使用时间">
-    <v class="how" slot="body">
-        <v class="hox">
-            <v class="hoy"></v>开团后不支持修改 </v>
-        <v class="bnf" wx:for="{{LOCAL_CHAIN_TIME_OPTIONS}}" wx:key="index">
-            <v bindtap="GJ" class="bng" data-type="{{item.type}}">
+    <view class="how" slot="body">
+        <view class="hox">
+            <view class="hoy"></view>开团后不支持修改 </view>
+        <view class="bnf" wx:for="{{LOCAL_CHAIN_TIME_OPTIONS}}" wx:key="index">
+            <view bindtap="GJ" class="bng" data-type="{{item.type}}">
                 <m select="{{validityType===item.type}}"></m>
-                <v class="hoz">
-                    <v class="options-name">{{item.name}}</v>
-                    <v class="ho0">{{item.desc}}</v>
-                </v>
-            </v>
-            <v class="ho1" wx:if="{{item.type===LOCAL_CHAIN_TIME_TYPE.SHOR}}">
-                <v bindtap="GK" class="ho2" data-type="{{LOCAL_CHAIN_SHORT_TYPE.FIXED}}">
+                <view class="hoz">
+                    <view class="options-name">{{item.name}}</view>
+                    <view class="ho0">{{item.desc}}</view>
+                </view>
+            </view>
+            <view class="ho1" wx:if="{{item.type===LOCAL_CHAIN_TIME_TYPE.SHOR}}">
+                <view bindtap="GK" class="ho2" data-type="{{LOCAL_CHAIN_SHORT_TYPE.FIXED}}">
                     <m select="{{usageTimeType===LOCAL_CHAIN_SHORT_TYPE.FIXED}}"></m>
-                    <v class="ho3">
-                        <v>固定使用时间</v>
-                        <v class="ho4">所有订单采用统一的使用时间</v>
-                    </v>
-                    <v class="ho5">
+                    <view class="ho3">
+                        <view>固定使用时间</view>
+                        <view class="ho4">所有订单采用统一的使用时间</view>
+                    </view>
+                    <view class="ho5">
                         <cb bind:change="changeEndDate" customStartTime="{{customStartTime}}" value="{{endDateStr||customStartTime}}">
-                            <v class="ho6" style="color: {{endDateStr?'#07C160':'#9c9c9c'}}"> {{endDateStr||'未选择'}} <v class="ho7"></v>
-                            </v>
+                            <view class="ho6" style="color: {{endDateStr?'#07C160':'#9c9c9c'}}"> {{endDateStr||'未选择'}} <view class="ho7"></view>
+                            </view>
                         </cb>
-                    </v>
-                </v>
-                <v bindtap="GK" class="ho2" data-type="{{LOCAL_CHAIN_SHORT_TYPE.FREE}}">
+                    </view>
+                </view>
+                <view bindtap="GK" class="ho2" data-type="{{LOCAL_CHAIN_SHORT_TYPE.FREE}}">
                     <m select="{{usageTimeType===LOCAL_CHAIN_SHORT_TYPE.FREE}}"></m>
-                    <v class="ho3">
-                        <v>团员自由选择时间</v>
-                        <v class="ho4">团员需向团长申请，审核通过后生效</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v bind:tap="handleConfirm" class="jr">
-            <v class="btn">确定</v>
-        </v>
+                    <view class="ho3">
+                        <view>团员自由选择时间</view>
+                        <view class="ho4">团员需向团长申请，审核通过后生效</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view bind:tap="handleConfirm" class="jr">
+            <view class="btn">确定</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

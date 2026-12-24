@@ -1,6 +1,6 @@
-<v class="brd">
-    <v catchtap="handleSelect" class="dor radio-class" data-index="{{index}}" wx:for="{{list}}" wx:key="index">
-        <v class="ld {{item.checked?'lz':''}} {{disableItem&&item[valueKey]===disableItem[valueKey]?'b':''}}"></v>
+<view class="brd">
+    <view catchtap="handleSelect" class="dor radio-class" data-index="{{index}}" wx:for="{{list}}" wx:key="index">
+        <view class="ld {{item.checked?'lz':''}} {{disableItem&&item[valueKey]===disableItem[valueKey]?'b':''}}"></view>
         <text class="brf radio-label-class" wx:if="{{item[labelKey]}}">{{item[labelKey]}}</text>
-    </v>
-</v>
+    </view>
+</view>

@@ -1,77 +1,77 @@
 <r style="display: contents">
     <el customBackHandle usePlace bindback="handleBack" title="{{enableCheckbox?'批量取消置顶':'管理置顶团购'}}"></el>
     <block wx:if="{{!enableCheckbox&&topActivityList.length}}">
-        <v class="c5j">
-            <v class="c5k">已置顶团（{{topActivityList.length}}） <v class="c49" wx:if="{{enableDrag}}">长按拖拽可移动顺序</v>
-            </v>
-            <v bindtap="{{enableDrag?'handleClickConfirm':'setDataBooleanChange'}}" class="c5l" data-path="enableDrag">{{enableDrag?'完成':'调整顺序'}}</v>
-        </v>
-        <v bindtap="handleSwitchTab" class="h6" wx:if="{{enableDrag}}">
-            <v class="a1f {{tab==='0'?'lz':''}}" data-tab="0">综合</v>
-            <v class="a1f {{tab==='1'?'lz':''}}" data-tab="1">销量</v>
-            <v class="a1f {{tab==='2'?'lz':''}}" data-tab="2">上新</v>
-        </v>
+        <view class="c5j">
+            <view class="c5k">已置顶团（{{topActivityList.length}}） <view class="c49" wx:if="{{enableDrag}}">长按拖拽可移动顺序</view>
+            </view>
+            <view bindtap="{{enableDrag?'handleClickConfirm':'setDataBooleanChange'}}" class="c5l" data-path="enableDrag">{{enableDrag?'完成':'调整顺序'}}</view>
+        </view>
+        <view bindtap="handleSwitchTab" class="h6" wx:if="{{enableDrag}}">
+            <view class="a1f {{tab==='0'?'lz':''}}" data-tab="0">综合</view>
+            <view class="a1f {{tab==='1'?'lz':''}}" data-tab="1">销量</view>
+            <view class="a1f {{tab==='2'?'lz':''}}" data-tab="2">上新</view>
+        </view>
         <movable-area bindtouchend="handleTouchEnd" class="c5m" style="height: {{topActivityList.length*itemHeight}}px;">
             <movable-view bindchange="handleChange" class="c5n {{targetId===item.activityNo&&dragging?'p0':''}}" damping="{{40}}" direction="vertical" disabled="{{!dragging||!enableDrag}}" style="height: {{itemHeight}}px;" y="{{item.y}}" wx:for="{{topActivityList}}" wx:key="activityNo">
-                <v bindtap="handleSelectItem" class="c5o" data-index="{{index}}">
-                    <v class="c5p">
-                        <v class="c5q">{{item.title}}</v>
-                        <v class="c5r" wx:if="{{item.status===ActivityStatus.STOPPED}}">已结束</v>
-                    </v>
-                    <v bindtouchstart="handleDragStart" class="c5s" data-id="{{item.activityNo}}" data-index="{{index}}" wx:if="{{enableDrag}}">
-                        <v class="c5u">
-                            <v class="cpe"></v>
-                        </v>
-                    </v>
-                    <v class="c5s" wx:elif="{{!enableCheckbox}}">
-                        <v class="c5u">
-                            <v bindtap="handleUnTop" class="c5t" data-index="{{index}}">取消置顶</v>
-                        </v>
-                    </v>
-                </v>
+                <view bindtap="handleSelectItem" class="c5o" data-index="{{index}}">
+                    <view class="c5p">
+                        <view class="c5q">{{item.title}}</view>
+                        <view class="c5r" wx:if="{{item.status===ActivityStatus.STOPPED}}">已结束</view>
+                    </view>
+                    <view bindtouchstart="handleDragStart" class="c5s" data-id="{{item.activityNo}}" data-index="{{index}}" wx:if="{{enableDrag}}">
+                        <view class="c5u">
+                            <view class="cpe"></view>
+                        </view>
+                    </view>
+                    <view class="c5s" wx:elif="{{!enableCheckbox}}">
+                        <view class="c5u">
+                            <view bindtap="handleUnTop" class="c5t" data-index="{{index}}">取消置顶</view>
+                        </view>
+                    </view>
+                </view>
             </movable-view>
         </movable-area>
     </block>
-    <v class="c5m" wx:elif="{{topActivityList.length}}">
-        <v bindchange="handleChange" class="c5n" wx:if="{{!showEndActivity||item.status===ActivityStatus.STOPPED}}" wx:for="{{topActivityList}}" wx:key="activityNo">
-            <v bindtap="handleSelectItem" class="c5o" data-index="{{index}}">
-                <v class="c5p">
-                    <v class="ali">
+    <view class="c5m" wx:elif="{{topActivityList.length}}">
+        <view bindchange="handleChange" class="c5n" wx:if="{{!showEndActivity||item.status===ActivityStatus.STOPPED}}" wx:for="{{topActivityList}}" wx:key="activityNo">
+            <view bindtap="handleSelectItem" class="c5o" data-index="{{index}}">
+                <view class="c5p">
+                    <view class="ali">
                         <m select="{{item.selected}}"></m>
-                    </v>
-                    <v class="c5q">{{item.title}}</v>
-                    <v class="c5r" wx:if="{{item.status===ActivityStatus.STOPPED}}">已结束</v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{inited&&(!topActivityList.length||enableCheckbox&&showEndActivity&&tools.getStoppedNum(topActivityList,ActivityStatus)===0)}}">
+                    </view>
+                    <view class="c5q">{{item.title}}</view>
+                    <view class="c5r" wx:if="{{item.status===ActivityStatus.STOPPED}}">已结束</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="tt" wx:if="{{inited&&(!topActivityList.length||enableCheckbox&&showEndActivity&&tools.getStoppedNum(topActivityList,ActivityStatus)===0)}}">
         <bw hintText="暂无置顶团购" type="default"></bw>
-    </v>
+    </view>
     <t deltaHeight="{{160}}" wx:if="{{topActivityList.length}}"></t>
-    <v class="cy5" wx:if="{{topActivityList.length}}">
-        <v class="cy6" wx:if="{{enableCheckbox}}">
-            <v class="aru">
-                <v bindtap="handleSelectAll" class="b0c">
+    <view class="cy5" wx:if="{{topActivityList.length}}">
+        <view class="cy6" wx:if="{{enableCheckbox}}">
+            <view class="aru">
+                <view bindtap="handleSelectAll" class="b0c">
                     <m disabled="{{!topActivityList.length||showEndActivity&&tools.getStoppedNum(topActivityList,ActivityStatus)===0}}" select="{{selectAll}}"></m>
-                </v>
-                <v bindtap="handleOperatePanelClose" class="cy7">{{showEndActivity?'全部已结束团':'全部置顶团'}} <v class="x0"></v>
-                </v>
-            </v>
-            <v bindtap="handleBatchUnTopGroup" class="lm {{selectActivityLength?'':'b'}}">取消置顶{{selectActivityLength?'(已选'+selectActivityLength+')':''}}</v>
-        </v>
-        <v class="c5v" wx:elif="{{!enableDrag}}">
-            <v bindtap="handleToSetting" class="cy0">
+                </view>
+                <view bindtap="handleOperatePanelClose" class="cy7">{{showEndActivity?'全部已结束团':'全部置顶团'}} <view class="x0"></view>
+                </view>
+            </view>
+            <view bindtap="handleBatchUnTopGroup" class="lm {{selectActivityLength?'':'b'}}">取消置顶{{selectActivityLength?'(已选'+selectActivityLength+')':''}}</view>
+        </view>
+        <view class="c5v" wx:elif="{{!enableDrag}}">
+            <view bindtap="handleToSetting" class="cy0">
                 <a src="wx/8e45" vClass="c5w"></a>
-                <v>高级设置</v>
-            </v>
-            <v bindtap="handleEnableCheckbox" class="lm"> 批量取消置顶 </v>
-        </v>
+                <view>高级设置</view>
+            </view>
+            <view bindtap="handleEnableCheckbox" class="lm"> 批量取消置顶 </view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <i customWXContentSlot overDialog wxModal id="untopConfirmModal">
-        <v class="c52">
-            <v class="b0j">确定将团购“{{untopConfirmTitle}}</v>”取消置顶吗？ </v>
+        <view class="c52">
+            <view class="b0j">确定将团购“{{untopConfirmTitle}}</view>”取消置顶吗？ </view>
     </i>
     <d2 showSelectIcon bind:cancel="handleOperatePanelClose" bind:chooseChange="onChooseChange" options="{{operatePanelOptions}}" show="{{showOperatePanel}}" title="全选范围" value="{{operatePanelValue}}"></d2>
 </r>

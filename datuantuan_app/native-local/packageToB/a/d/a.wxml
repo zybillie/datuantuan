@@ -1,10 +1,10 @@
 <c useDefaultBg bind:close="close" showClose="{{false}}">
-    <v class="gm">
-        <v class="t">确定同意撤排吗？</v>
-        <v class="ha">
-            <v bind:tap="close" class="btn _">取消</v>
-            <v class="fl"></v>
-            <v bind:tap="Uh" class="btn aa">确定</v>
-        </v>
-    </v>
+    <view class="gm">
+        <view class="t">确定同意撤排吗？</view>
+        <view class="ha">
+            <view bind:tap="close" class="btn _">取消</view>
+            <view class="fl"></view>
+            <view bind:tap="Uh" class="btn aa">确定</view>
+        </view>
+    </view>
 </c>

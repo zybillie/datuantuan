@@ -1,8 +1,8 @@
-<v catch:tap="handleSwitch" class="aop" wx:if="{{isInHeader}}"> {{statusInfo.text}} <v class="aoq" wx:if="{{supplyAndPurchaseStatus}}"> {{supplyAndPurchaseStatus}} </v>
-    <v class="aor" wx:if="{{canSwitch}}"></v>
-</v>
+<view catch:tap="handleSwitch" class="aop" wx:if="{{isInHeader}}"> {{statusInfo.text}} <view class="aoq" wx:if="{{supplyAndPurchaseStatus}}"> {{supplyAndPurchaseStatus}} </view>
+    <view class="aor" wx:if="{{canSwitch}}"></view>
+</view>
 <block wx:else>
-    <v class="aos" wx:if="{{statusTips}}">
-        <block wx:if="{{preTips}}">{{preTips}} <v class="h9"></v>
-        </block>{{statusTips}} </v>
+    <view class="aos" wx:if="{{statusTips}}">
+        <block wx:if="{{preTips}}">{{preTips}} <view class="h9"></view>
+        </block>{{statusTips}} </view>
 </block>

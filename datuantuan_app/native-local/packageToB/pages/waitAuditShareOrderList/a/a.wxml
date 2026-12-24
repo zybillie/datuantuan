@@ -1,13 +1,13 @@
-<v class="h7-">
-    <v bindtap="ahW">
+<view class="h7-">
+    <view bindtap="ahW">
         <ip showChatEntry showMoreTip showReplyInfo showState bind:onSelect="handleSelect" canPreviewMedia="{{false}}" isSelected="{{isSelected}}" item="{{item}}" mediaGapRpx="{{8}}" mediaWidthRpx="{{212}}" replyUseBubbleTheme="{{false}}" showCheckbox="{{showCheckbox}}"></ip>
-    </v>
-    <v bindtap="navToActivity" class="h8a" data-activity-no="{{item.activityNo}}" data-display-type="{{item.displayType}}">
+    </view>
+    <view bindtap="navToActivity" class="h8a" data-activity-no="{{item.activityNo}}" data-display-type="{{item.displayType}}">
         <g externalClass="h8b" mode="aspectFill" src="{{item.hdImgUrl}}"></g>
-        <v class="h8c">{{item.activityName}}</v>
-        <v class="h8d"></v>
-    </v>
-    <v class="h8e" wx:if="{{item.operationBtns&&item.operationBtns.length}}">
+        <view class="h8c">{{item.activityName}}</view>
+        <view class="h8d"></view>
+    </view>
+    <view class="h8e" wx:if="{{item.operationBtns&&item.operationBtns.length}}">
         <button bindtap="handleDealOrderComments" class="cly {{operation.useGreenTheme?'chz':''}}" data-activity-no="{{item.activityNo}}" data-id="{{item.commentsInfo.commentsId}}" data-parent-order-sn="{{item.parentOrderSn}}" data-reply-info="{{item.replyInfo}}" data-share-type="{{SHARE_TYPE.SHARE}}" data-type="{{operation.type}}" openType="{{operation.isShare?'share':''}}" wx:for="{{item.operationBtns}}" wx:for-item="operation" wx:key="index"> {{operation.value}} </button>
-    </v>
-</v>
+    </view>
+</view>

@@ -1,1 +1,1 @@
-<v class="aec" style="{{markStyle}}">{{markText}}</v>
+<view class="aec" style="{{markStyle}}">{{markText}}</view>

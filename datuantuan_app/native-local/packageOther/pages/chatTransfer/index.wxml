@@ -1,34 +1,34 @@
 <r style="display: contents">
     <el usePlace title="会话转移"></el>
-    <v class="fku">
-        <v class="fkv"> 以下为全局设置，将对团长的所有会话生效 </v>
-        <v bind:tap="handleChange" class="des" data-idx="{{index}}" wx:for="{{constant.getChatList()}}" wx:key="index">
-            <v class="ale">
-                <v class="left">
-                    <v class="t">{{item.title}}<text class="abm" wx:if="{{item.tag}}">推荐</text>
-                    </v>
-                    <v class="dl">{{item.desc}}</v>
-                </v>
-                <v class="gu" wx:if="{{transferMode===index+1}}"></v>
-            </v>
-            <v class="fkw" wx:if="{{transferMode===2&&index===1}}">
-                <v bind:tap="autoTransferSetting" class="fkx" data-select="{{item.select}}" wx:for="{{constant.getAutoTransferList()}}" wx:key="index">
-                    <v class="left">
-                        <v class="t">{{item.title}}</v>
-                        <v class="dl">{{item.desc}}</v>
-                    </v>
-                    <v class="right">
+    <view class="fku">
+        <view class="fkv"> 以下为全局设置，将对团长的所有会话生效 </view>
+        <view bind:tap="handleChange" class="des" data-idx="{{index}}" wx:for="{{constant.getChatList()}}" wx:key="index">
+            <view class="ale">
+                <view class="left">
+                    <view class="t">{{item.title}}<text class="abm" wx:if="{{item.tag}}">推荐</text>
+                    </view>
+                    <view class="dl">{{item.desc}}</view>
+                </view>
+                <view class="gu" wx:if="{{transferMode===index+1}}"></view>
+            </view>
+            <view class="fkw" wx:if="{{transferMode===2&&index===1}}">
+                <view bind:tap="autoTransferSetting" class="fkx" data-select="{{item.select}}" wx:for="{{constant.getAutoTransferList()}}" wx:key="index">
+                    <view class="left">
+                        <view class="t">{{item.title}}</view>
+                        <view class="dl">{{item.desc}}</view>
+                    </view>
+                    <view class="right">
                         <text class="t">{{constant[item.func]('show')[ pageData[item.select] ]}}</text>
-                        <v class="d7"></v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="hk">
-            <v bind:tap="handleSubmit" class="lf">确认</v>
+                        <view class="d7"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="hk">
+            <view bind:tap="handleSubmit" class="lf">确认</view>
             <t default="{{32}}"></t>
-        </v>
+        </view>
         <qj bind:changeData="onChangeData" priorityType="{{pageData.priorityType}}" show="{{priorityTypePanel}}"></qj>
         <qk bind:changeData="onChangeData" show="{{transferSizePanel}}" transferSize="{{pageData.transferSize}}"></qk>
-    </v>
+    </view>
 </r>

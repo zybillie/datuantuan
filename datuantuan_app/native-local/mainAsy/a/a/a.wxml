@@ -1,5 +1,5 @@
-<v bind:tap="vt" class="bw0" wx:if="{{isShow}}">
+<view bind:tap="vt" class="bw0" wx:if="{{isShow}}">
     <e useNew log="9937461">
         <g bind:tap="qt" externalClass="a0s" externalStyle="top: {{guidePosition.top+5}}px; right:{{guidePosition.right}}px;" src="https://promotion.pddpic.com/promo/ktt/wx/cfe1.png.slim.png"></g>
     </e>
-</v>
+</view>

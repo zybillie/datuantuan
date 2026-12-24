@@ -1,22 +1,22 @@
 <c useDefaultBg bind:close="close" closeType="inner">
-    <v class="hld">
+    <view class="hld">
         <a src="{{captainData.avatar}}"></a>
-        <v class="j">{{captainData.nickName||captainData.userName||''}}</v>
-        <v class="gn">邀请你成为【<text>{{displaySitName||''}}</text>】自提点管理员</v>
-        <v class="hle" wx:if="{{info.needSignProtocol}}">
+        <view class="j">{{captainData.nickName||captainData.userName||''}}</view>
+        <view class="gn">邀请你成为【<text>{{displaySitName||''}}</text>】自提点管理员</view>
+        <view class="hle" wx:if="{{info.needSignProtocol}}">
             <b8 inModal bind:getPhoneNumber="xR" externalClass="ali" style="display: contents;" wx:if="{{info.needAuth&&!phoneNumberAuthed}}">
                 <m select="{{protocolSelected}}"></m>
             </b8>
-            <v bindtap="Db" class="ali" wx:else>
+            <view bindtap="Db" class="ali" wx:else>
                 <m select="{{protocolSelected}}"></m>
-            </v>
-            <v class="cl3">
+            </view>
+            <view class="cl3">
                 <b8 inModal bind:getPhoneNumber="xR" externalClass="hlf" style="display: contents;" wx:if="{{info.needAuth&&!phoneNumberAuthed}}">我已阅读并同意</b8>
                 <text bindtap="Db" class="hlf" wx:else>我已阅读并同意</text>
                 <text catchtap="rB" class="cnt">{{PROTOCOL_NAME[PROTOCOL_TYPE.ktt_helpsell]}}</text>
-            </v>
-            <v class="lq" wx:if="{{showProtocolTip}}"></v>
-        </v>
-        <v bindtap="confirm" class="lm">接受邀请</v>
-    </v>
+            </view>
+            <view class="lq" wx:if="{{showProtocolTip}}"></view>
+        </view>
+        <view bindtap="confirm" class="lm">接受邀请</view>
+    </view>
 </c>

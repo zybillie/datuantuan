@@ -1,11 +1,11 @@
-<v class="gm-">
-    <v catchtap="ahf" class="gh">
+<view class="gm-">
+    <view catchtap="ahf" class="gh">
         <j externalClass="h" src="{{item.avatar}}"></j>
-    </v>
-    <v class="dy">
-        <v class="j">{{item.nickname}}</v>
-        <v class="e0b">累计推荐佣金<text class="e0c">￥{{item.totalCommission}}</text>
-        </v>
-    </v>
-    <v class="ev"></v>
-</v>
+    </view>
+    <view class="dy">
+        <view class="j">{{item.nickname}}</view>
+        <view class="e0b">累计推荐佣金<text class="e0c">￥{{item.totalCommission}}</text>
+        </view>
+    </view>
+    <view class="ev"></view>
+</view>
