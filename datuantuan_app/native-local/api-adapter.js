@@ -1,10 +1,10 @@
 /**
  * 大团团小程序真实后端请求适配层（feat/mp-real-api-integration）
- * - 核心链路优先对接真实后端（默认 http://10.0.0.12:18330/api/*，可通过 storage '__dttApiBase' 覆盖）
+ * - 核心链路优先对接真实后端（默认 https://pf.ntmanong.cn/api/*，可通过 storage '__dttApiBase' 覆盖）
  * - 自动完成 wx.login -> /api/auth/wx-login（devtools 或 code 不可用时自动回退 /api/auth/dev-login 获取 JWT）
  * - 其余长尾接口及网络异常自动回退 mock-data.js 兜底，不改动任何业务页面布局
  */
-var DEFAULT_API_BASE = 'http://10.0.0.12:18330';
+var DEFAULT_API_BASE = 'https://pf.ntmanong.cn';
 var DEFAULT_TIMEOUT = 5000;
 var JWT_STORAGE_KEY = '__dttJwt';
 var USER_STORAGE_KEY = '__dttUser';
