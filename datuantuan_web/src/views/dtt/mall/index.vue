@@ -531,6 +531,7 @@ import {
   loadShopInfo,
   MINI_QR_SVG,
   saveGoodsRemote,
+  saveShopInfoRemote,
   setGoodsList,
   setShopInfo,
   SHOP_AVATAR_SVG,
@@ -568,8 +569,12 @@ onBeforeUnmount(() => {
 })
 
 onMounted(async () => {
-  shopInfo.value = await loadShopInfo()
-  Object.assign(shopForm, shopInfo.value)
+  try {
+    shopInfo.value = await loadShopInfo()
+    Object.assign(shopForm, shopInfo.value)
+  } catch (err: any) {
+    ElMessage.error(err?.message || '加载店铺资料失败')
+  }
   allGoods.value = await loadGoodsList()
 })
 
@@ -692,15 +697,20 @@ function toggleLogistics() {
   shopForm.logistics = shopForm.logistics === '快递' ? '快递 / 自提' : '快递'
 }
 
-function saveShopInfo() {
+async function saveShopInfo() {
   if (!shopForm.shopName.trim()) {
     ElMessage.warning('请输入店铺名称')
     return
   }
-  shopInfo.value = { ...shopForm }
-  setShopInfo(shopInfo.value)
-  backToList()
-  ElMessage.success('店铺信息已保存')
+  try {
+    shopInfo.value = await saveShopInfoRemote({ ...shopForm })
+    setShopInfo(shopInfo.value)
+    Object.assign(shopForm, shopInfo.value)
+    backToList()
+    ElMessage.success('店铺信息已保存')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '保存店铺信息失败')
+  }
 }
 
 // 手动添加/编辑商品二级页

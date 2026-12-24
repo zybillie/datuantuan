@@ -65,7 +65,9 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { fetchOrders, fetchVerifyLogs, type OrderRecord } from '@/api/dtt/orders'
+import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
+import { fetchVerificationsPage } from '@/api/dtt/remainingOps'
+import { fenToYuan } from '@/api/dtt/money'
 
 interface RecordRow {
     id: string
@@ -113,29 +115,36 @@ function handleReprint() {
 }
 
 onMounted(async () => {
-    const [logsRes, ordersRes] = await Promise.all([fetchVerifyLogs(), fetchOrders()])
-    const logs = logsRes.data || []
-    const orderMap = new Map<string, OrderRecord>()
-    for (const o of ordersRes.data || []) {
-        orderMap.set(o.orderNo, o)
-    }
-    rows.value = logs.map((l, i) => {
-        const ord = orderMap.get(l.orderNo)
-        return {
-            id: l.id || `VR-${i}`,
-            activityTitle: l.activityTitle || ord?.activityTitle || '（店铺）我的好货',
-            followNick: `${l.followNo} / ${l.nickname}`,
-            receiverName: maskName(ord?.receiverName || l.nickname || '团员'),
-            receiverPhone: ord?.virtualPhone || ord?.receiverPhone || '138****0000',
-            receiverAddress: ord?.siteName || ord?.address || '默认自提点',
-            orderTime: ord?.orderTime || l.verifyTime,
-            amount: ord?.amount ?? 39.9,
-            logisticsType: ord?.logisticsType || '顾客自提',
-            orderStatus: ord?.orderStatus || '已提货',
-            verifySummary: `${l.goodsName} × ${l.verifyQty}（${l.way}）`,
-            verifyTime: l.verifyTime
+    try {
+        const [verifyPage, ordersRes] = await Promise.all([
+            fetchVerificationsPage({ page: 1, pageSize: 100, status: 1 }),
+            fetchOrders('group').catch(() => ({ data: [] as OrderRecord[] }))
+        ])
+        const orderMap = new Map<string, OrderRecord>()
+        for (const o of ordersRes.data || []) {
+            orderMap.set(o.orderNo, o)
         }
-    })
+        rows.value = (verifyPage.list || []).map((row) => {
+            const ord = orderMap.get(row.orderSn)
+            return {
+                id: String(row.id),
+                activityTitle: ord?.activityTitle || row.pickupPointName || '团购订单',
+                followNick: `${ord?.followNo || '#' + row.orderId} / ${row.buyerNickname || ord?.nickname || ''}`,
+                receiverName: maskName(ord?.receiverName || row.buyerNickname || '团员'),
+                receiverPhone: ord?.virtualPhone || ord?.receiverPhone || row.buyerPhone || '--',
+                receiverAddress: ord?.siteName || ord?.address || row.pickupPointName || '默认自提点',
+                orderTime: ord?.orderTime || row.createdAt,
+                amount: ord?.amount ?? fenToYuan(row.paidAmountFen || 0),
+                logisticsType: ord?.logisticsType || '顾客自提',
+                orderStatus: ord?.orderStatus || '已提货',
+                verifySummary: `${row.verifyCode}（${row.operatorName || '团长'}）`,
+                verifyTime: row.verifiedAt || row.createdAt
+            }
+        })
+    } catch (err: any) {
+        rows.value = []
+        ElMessage.error(err?.message || '加载核销记录失败')
+    }
 })
 </script>
 

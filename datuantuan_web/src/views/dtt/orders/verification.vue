@@ -262,17 +262,24 @@ import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
     fetchOrders,
-    updateOrdersStore,
-    fetchVerifyLogs,
-    saveVerifyLogs,
+    applyAftersaleRemote,
+    reviewAftersaleRemote,
     type OrderRecord,
     type VerificationLog
 } from '@/api/dtt/orders'
+import {
+    fetchVerificationsPage,
+    mapVerificationToLog,
+    mapVerificationToOrder,
+    verifyOrderApi
+} from '@/api/dtt/remainingOps'
+import { updateOrderStatusApi } from '@/api/dtt/realApi'
 
 const router = useRouter()
 const loading = ref(false)
 const orders = ref<OrderRecord[]>([])
 const logs = ref<VerificationLog[]>([])
+const verificationOrderIds = reactive<Record<string, string>>({})
 const selectedRows = ref<OrderRecord[]>([])
 const verifyInputs = reactive<Record<string, number>>({})
 const revealedRecv = reactive<Record<string, boolean>>({})
@@ -375,52 +382,37 @@ const pagedOrders = computed(() => {
     return tabOrders.value.slice(start, start + pageSize.value)
 })
 
-function nowTs() {
-    const d = new Date()
-    const p = (n: number) => String(n).padStart(2, '0')
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
-}
-
 async function loadData() {
     loading.value = true
     try {
-        const [oRes, lRes] = await Promise.all([fetchOrders(), fetchVerifyLogs()])
-        orders.value = oRes.data || []
-        logs.value = lRes.data || []
+        const [verifyPage, orderRes] = await Promise.all([
+            fetchVerificationsPage({ page: 1, pageSize: 100 }),
+            fetchOrders('group').catch(() => ({ data: [] as OrderRecord[] }))
+        ])
+        const orderMap = new Map((orderRes.data || []).map(item => [item.orderNo, item]))
+        orders.value = (verifyPage.list || []).map(row => {
+            verificationOrderIds[String(row.id)] = String(row.orderId)
+            return mapVerificationToOrder(row, orderMap.get(row.orderSn))
+        })
+        logs.value = (verifyPage.list || [])
+            .filter(row => Number(row.status) === 1)
+            .map(row => mapVerificationToLog(row, orderMap.get(row.orderSn)))
         for (const o of orders.value) {
             verifyInputs[o.id] = Math.max(1, o.quantity - o.verifiedQty)
         }
+    } catch (err: any) {
+        orders.value = []
+        logs.value = []
+        ElMessage.error(err?.message || '加载核销列表失败')
     } finally {
         loading.value = false
     }
 }
 
-async function doVerify(targets: { row: OrderRecord; qty: number }[], way: VerificationLog['way']) {
-    const qtyMap = new Map(targets.map(t => [t.row.id, t.qty]))
-    await updateOrdersStore(all =>
-        all.map(item => {
-            const add = qtyMap.get(item.id)
-            if (!add) return item
-            const nextQty = Math.min(item.quantity, item.verifiedQty + add)
-            const nextStatus = nextQty >= item.quantity ? '已提货' : '部分提货'
-            return { ...item, verifiedQty: nextQty, orderStatus: nextStatus }
-        })
-    )
-    const ts = nowTs()
-    const newLogs: VerificationLog[] = targets.map(t => ({
-        id: 'VL-' + Date.now() + '-' + t.row.id,
-        orderNo: t.row.orderNo,
-        activityTitle: t.row.activityTitle,
-        followNo: t.row.followNo,
-        nickname: t.row.nickname,
-        goodsName: t.row.goodsName,
-        skuName: t.row.skuName,
-        verifyQty: t.qty,
-        verifyTime: ts,
-        operator: '管理员',
-        way
-    }))
-    await saveVerifyLogs([...newLogs, ...logs.value])
+async function doVerify(targets: { row: OrderRecord; qty: number }[], _way: VerificationLog['way']) {
+    for (const target of targets) {
+        await verifyOrderApi(target.row.id)
+    }
     await loadData()
 }
 
@@ -436,8 +428,12 @@ async function verifySingle(row: OrderRecord, withPrint: boolean) {
     } catch {
         return
     }
-    await doVerify([{ row, qty }], withPrint ? '核销并打印' : '后台核销')
-    ElMessage.success(withPrint ? `已核销 ${qty} 件并发送小票打印任务` : `已核销 ${qty} 件`)
+    try {
+        await doVerify([{ row, qty }], withPrint ? '核销并打印' : '后台核销')
+        ElMessage.success(withPrint ? `已核销 ${qty} 件并发送小票打印任务` : `已核销 ${qty} 件`)
+    } catch (err: any) {
+        ElMessage.error(err?.message || '核销失败')
+    }
 }
 
 async function handleBatchVerify(withPrint: boolean) {
@@ -450,9 +446,14 @@ async function handleBatchVerify(withPrint: boolean) {
         row,
         qty: Math.min(row.quantity - row.verifiedQty, Math.max(1, verifyInputs[row.id] || 1))
     }))
-    await doVerify(targets, withPrint ? '核销并打印' : '批量核销')
-    selectedRows.value = []
-    ElMessage.success(withPrint ? `已批量核销 ${targets.length} 单并打印` : `已批量核销 ${targets.length} 单`)
+    try {
+        await doVerify(targets, withPrint ? '核销并打印' : '批量核销')
+        selectedRows.value = []
+        ElMessage.success(withPrint ? `已批量核销 ${targets.length} 单并打印` : `已批量核销 ${targets.length} 单`)
+    } catch (err: any) {
+        ElMessage.error(err?.message || '批量核销失败')
+        await loadData()
+    }
 }
 
 async function handleVerifyAll() {
@@ -467,11 +468,16 @@ async function handleVerifyAll() {
     } catch {
         return
     }
-    await doVerify(
-        pending.map(row => ({ row, qty: row.quantity - row.verifiedQty })),
-        '批量核销'
-    )
-    ElMessage.success('已全部核销完成')
+    try {
+        await doVerify(
+            pending.map(row => ({ row, qty: row.quantity - row.verifiedQty })),
+            '批量核销'
+        )
+        ElMessage.success('已全部核销完成')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '全部核销失败')
+        await loadData()
+    }
 }
 
 function showConfirmWayDialog() {
@@ -497,11 +503,18 @@ async function submitVerRefund() {
         ElMessage.warning('请先勾选需要退款的商品')
         return
     }
-    const id = verRefund.order.id
-    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, refundAmount: verRefund.amount, aftersaleStatus: '已退款' } : o)))
-    verRefund.visible = false
-    await loadData()
-    ElMessage.success('退款已提交')
+    try {
+        const orderId = verificationOrderIds[verRefund.order.id] || verRefund.order.id
+        const created = await applyAftersaleRemote(orderId, verRefund.amount, verRefund.reason || '核销页退款', 1)
+        if (created?.id) {
+            await reviewAftersaleRemote(String(created.id), 'approve', '核销页退款通过')
+        }
+        verRefund.visible = false
+        await loadData()
+        ElMessage.success('退款已提交')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '退款失败')
+    }
 }
 
 function openVerCancel(row: OrderRecord) {
@@ -512,11 +525,15 @@ function openVerCancel(row: OrderRecord) {
 
 async function submitVerCancel() {
     if (!verCancel.order) return
-    const id = verCancel.order.id
-    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, orderStatus: '已取消' } : o)))
-    verCancel.visible = false
-    await loadData()
-    ElMessage.success('订单已取消')
+    try {
+        const orderId = verificationOrderIds[verCancel.order.id] || verCancel.order.id
+        await updateOrderStatusApi(orderId, { status: 50 })
+        verCancel.visible = false
+        await loadData()
+        ElMessage.success('订单已取消')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '取消订单失败')
+    }
 }
 
 function openVerRemark(row: OrderRecord) {
@@ -529,9 +546,8 @@ function openVerRemark(row: OrderRecord) {
 async function submitVerRemark() {
     if (!verRemark.order) return
     const id = verRemark.order.id
-    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, remark: verRemark.text.trim() } : o)))
+    orders.value = orders.value.map(o => (o.id === id ? { ...o, remark: verRemark.text.trim() } : o))
     verRemark.visible = false
-    await loadData()
     ElMessage.success('备注已更新')
 }
 

@@ -216,6 +216,11 @@ import {
   saveReturnAddress,
   setDefaultReturnAddress
 } from '@/api/supplierTrackB'
+import {
+  fetchSupplierAftersaleSettings,
+  updateSupplierAftersaleSettingsApi,
+  type SupplierAftersaleSettings
+} from '@/api/dtt/remainingOps'
 import type { SupplierReturnAddress } from '@/mock/supplierTrackB/apiFixtures'
 
 const GOODS_TABS = ['全部', '在售中', '已下架', '已驳回']
@@ -240,6 +245,14 @@ const REGION_OPTIONS = [
         children: [
           { value: '玄武区', label: '玄武区' },
           { value: '鼓楼区', label: '鼓楼区' }
+        ]
+      },
+      {
+        value: '苏州市',
+        label: '苏州市',
+        children: [
+          { value: '昆山市', label: '昆山市' },
+          { value: '工业园区', label: '工业园区' }
         ]
       }
     ]
@@ -290,6 +303,7 @@ const REGION_OPTIONS = [
 ]
 
 const allAddresses = ref<SupplierReturnAddress[]>([])
+const aftersaleSettings = ref<SupplierAftersaleSettings | null>(null)
 const defaultAddresses = computed(() => allAddresses.value.filter(a => a.isDefault))
 const otherAddresses = computed(() => allAddresses.value.filter(a => !a.isDefault))
 
@@ -330,7 +344,31 @@ const addGoodsFilter = reactive({
 })
 
 const loadAddresses = async () => {
-  allAddresses.value = await fetchReturnAddresses()
+  try {
+    const [addresses, settings] = await Promise.all([
+      fetchReturnAddresses(),
+      fetchSupplierAftersaleSettings()
+    ])
+    allAddresses.value = addresses
+    aftersaleSettings.value = settings
+  } catch (err: any) {
+    allAddresses.value = []
+    ElMessage.error(err?.message || '加载退货地址失败')
+  }
+}
+
+const persistAftersaleSettings = async () => {
+  if (!aftersaleSettings.value) return
+  aftersaleSettings.value = await updateSupplierAftersaleSettingsApi({
+    autoApproveRefundOnly: aftersaleSettings.value.autoApproveRefundOnly,
+    autoApproveLimitFen: aftersaleSettings.value.autoApproveLimitFen,
+    allowBuyerReturnDays: aftersaleSettings.value.allowBuyerReturnDays,
+    returnShippingPayer: aftersaleSettings.value.returnShippingPayer,
+    autoConfirmReceiveDays: aftersaleSettings.value.autoConfirmReceiveDays,
+    contactName: aftersaleSettings.value.contactName,
+    contactPhone: aftersaleSettings.value.contactPhone,
+    remark: aftersaleSettings.value.remark
+  })
 }
 
 const openAddModal = () => {
@@ -354,30 +392,47 @@ const openEditModal = (row: SupplierReturnAddress) => {
 const handleSaveAddress = async () => {
   if (!addrFormRef.value) return
   await addrFormRef.value.validate()
-  allAddresses.value = await saveReturnAddress({
-    id: editingId.value,
-    receiver: addrForm.receiver.trim(),
-    phone: addrForm.phone.trim(),
-    region: [...addrForm.region],
-    detailAddress: addrForm.detailAddress.trim()
-  })
-  addrModalVisible.value = false
-  ElMessage.success(editingId.value ? '地址已更新' : '地址已添加')
+  try {
+    allAddresses.value = await saveReturnAddress({
+      id: editingId.value,
+      receiver: addrForm.receiver.trim(),
+      phone: addrForm.phone.trim(),
+      region: [...addrForm.region],
+      detailAddress: addrForm.detailAddress.trim()
+    })
+    await persistAftersaleSettings()
+    addrModalVisible.value = false
+    ElMessage.success(editingId.value ? '地址已更新' : '地址已添加')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '保存退货地址失败')
+  }
 }
 
 const handleDelete = async (row: SupplierReturnAddress) => {
-  await ElMessageBox.confirm('确定删除该退货地址吗？', '删除确认', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning'
-  })
-  allAddresses.value = await deleteReturnAddress(row.id)
-  ElMessage.success('已删除退货地址')
+  try {
+    await ElMessageBox.confirm('确定删除该退货地址吗？', '删除确认', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+  } catch {
+    return
+  }
+  try {
+    allAddresses.value = await deleteReturnAddress(row.id)
+    ElMessage.success('已删除退货地址')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '删除退货地址失败')
+  }
 }
 
 const handleSetDefault = async (row: SupplierReturnAddress) => {
-  allAddresses.value = await setDefaultReturnAddress(row.id)
-  ElMessage.success('已设为默认退货地址')
+  try {
+    allAddresses.value = await setDefaultReturnAddress(row.id)
+    ElMessage.success('已设为默认退货地址')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '设置默认退货地址失败')
+  }
 }
 
 const openGoodsDrawer = (row: SupplierReturnAddress) => {

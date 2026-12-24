@@ -147,13 +147,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { QuestionFilled } from '@element-plus/icons-vue'
 import { getViolationList, type DttViolationItem } from '@/api/dtt/coreData'
 
 const router = useRouter()
-const list = ref<DttViolationItem[]>(getViolationList())
+const list = ref<DttViolationItem[]>([])
 
 const tabs = ['全部', '待申诉', '待完善资料', '处理中', '申诉成功', '申诉失败', '确认违规', '超时未申诉']
 const statusOptions = ['待处理', '生效中', '已结束/已处置']
@@ -233,6 +234,15 @@ function openAppeal(row: DttViolationItem) {
 function editGoods(row: DttViolationItem) {
   router.push({ path: '/goods_list', query: { editGoodsId: row.goodsId } })
 }
+
+onMounted(async () => {
+  try {
+    list.value = await getViolationList()
+  } catch (err: any) {
+    list.value = []
+    ElMessage.error(err?.message || '加载违规记录失败')
+  }
+})
 </script>
 
 <style scoped lang="scss">

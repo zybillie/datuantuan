@@ -668,14 +668,13 @@ export async function saveAftersales(list: AftersaleRecord[]) {
 }
 
 export async function fetchBatchRefundTasks() {
-    return dttRequest<BatchRefundTask[]>(
-        { url: '/ktt_order/business/pc/search_batch_refund_order', method: 'POST' },
-        () => loadMockData<BatchRefundTask[]>('orders_batch_refund_tasks', DEFAULT_REFUND_TASKS)
-    )
+    const { fetchBatchRefundTasksPage, mapBatchRefundTaskToView } = await import('./remainingOps')
+    const page = await fetchBatchRefundTasksPage({ page: 1, pageSize: 100 })
+    return { code: 0, msg: 'ok', data: page.list.map(mapBatchRefundTaskToView) }
 }
 
-export async function saveBatchRefundTasks(list: BatchRefundTask[]) {
-    saveMockData('orders_batch_refund_tasks', list)
+export async function saveBatchRefundTasks(_list: BatchRefundTask[]) {
+    // 批量退款任务由 POST /api/orders/batch-refund-tasks 落库，前端不再写本地 mock
 }
 
 export async function fetchGroupOrders() {
@@ -690,14 +689,13 @@ export async function saveGroupOrders(list: GroupOrderRecord[]) {
 }
 
 export async function fetchVerifyLogs() {
-    return dttRequest<VerificationLog[]>(
-        { url: '/ktt_order/business/pc/search_order_for_verification', method: 'POST' },
-        () => loadMockData<VerificationLog[]>('orders_verify_logs', DEFAULT_VERIFY_LOGS)
-    )
+    const { fetchVerificationsPage, mapVerificationToLog } = await import('./remainingOps')
+    const page = await fetchVerificationsPage({ page: 1, pageSize: 100, status: 1 })
+    return { code: 0, msg: 'ok', data: page.list.map((row) => mapVerificationToLog(row)) }
 }
 
-export async function saveVerifyLogs(list: VerificationLog[]) {
-    saveMockData('orders_verify_logs', list)
+export async function saveVerifyLogs(_list: VerificationLog[]) {
+    // 核销结果由 POST /api/verifications/:id/verify 落库，前端不再写本地 mock
 }
 
 function mapPickupSiteRow(row: Record<string, any>): PickupSiteRecord {
@@ -745,12 +743,24 @@ export async function saveSiteCategories(list: string[]) {
 }
 
 export async function fetchDistributionRoutes() {
-    return dttRequest<DistributionRouteRecord[]>(
-        { url: '/ktt_gateway/delivery_route/page_query_route', method: 'POST' },
-        () => loadMockData<DistributionRouteRecord[]>('distribution_routes', DEFAULT_ROUTES)
-    )
+    const { fetchDistributionRoutes: fetchRemoteRoutes } = await import('./remainingOps')
+    const page = await fetchRemoteRoutes()
+    return {
+        code: 0,
+        msg: 'ok',
+        data: page.list.map((row) => ({
+            id: row.id,
+            routeName: row.name,
+            siteIds: row.pickupPointIds.map(String),
+            siteNames: row.sites,
+            driverName: row.driver,
+            driverPhone: row.phone,
+            remark: row.remark,
+            createTime: '',
+        })),
+    }
 }
 
-export async function saveDistributionRoutes(list: DistributionRouteRecord[]) {
-    saveMockData('distribution_routes', list)
+export async function saveDistributionRoutes(_list: DistributionRouteRecord[]) {
+    // 配送路线由 /api/distribution-routes CRUD 落库，前端不再写本地 mock
 }

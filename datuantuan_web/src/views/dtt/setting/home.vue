@@ -91,6 +91,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { fetchCurrentUser, manualDevLogin } from '@/api/dtt/request'
+import { fetchShopProfile, updateShopProfileApi } from '@/api/dtt/remainingOps'
 
 const form = reactive({
     name: '鲜果邻里严选',
@@ -113,18 +114,26 @@ async function handleSave() {
     }
     try {
         await manualDevLogin()
-        const me = await fetchCurrentUser()
-        if (me?.nickname) form.name = String(me.shopName || me.nickname || form.name)
+        const profile = await updateShopProfileApi({
+            shopName: form.name.trim(),
+            intro: form.intro.trim(),
+        })
+        form.name = String(profile.shopName || form.name)
+        form.intro = String(profile.intro || form.intro)
         ElMessage.success('主页设置已保存')
     } catch (err: any) {
-        ElMessage.error(err?.message || '登录或拉取店铺信息失败')
+        ElMessage.error(err?.message || '保存店铺资料失败')
     }
 }
 
 onMounted(async () => {
     try {
-        const me = await fetchCurrentUser()
-        form.name = String(me.shopName || me.nickname || form.name)
+        const [profile, me] = await Promise.all([
+            fetchShopProfile(),
+            fetchCurrentUser().catch(() => null),
+        ])
+        form.name = String(profile.shopName || me?.shopName || me?.nickname || form.name)
+        form.intro = String(profile.intro || form.intro)
     } catch {
         // 保持原表单展示，等待手动保存时再登录
     }

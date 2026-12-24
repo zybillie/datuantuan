@@ -369,10 +369,14 @@ import {
   GOODS_CATEGORY_LIST,
   PREDEFINED_SPEC_LIST,
   INITIAL_DRAFT_LIST,
-  RETURN_ADDRESS_LIST,
   type GoodsCategorySpec,
   type ReturnAddressItem,
 } from '@/api/supplier/trackAData'
+import {
+  createSupplierReturnAddressApi,
+  fetchSupplierAftersaleSettings,
+  fetchSupplierReturnAddresses,
+} from '@/api/dtt/remainingOps'
 import {
   createSupplierGoodsApi,
   fetchSupplierCategories,
@@ -405,7 +409,7 @@ const currentCategory = computed(() => {
   return categories.value.find((c) => c.category_id === currentCategoryId.value) || null
 })
 
-const addresses = ref<ReturnAddressItem[]>([...RETURN_ADDRESS_LIST])
+const addresses = ref<ReturnAddressItem[]>([])
 const addrKeyword = ref('')
 const addrSearchText = ref('')
 
@@ -442,7 +446,7 @@ const form = reactive({
   commissionRate: '',
   enableLimit: false,
   limitCount: '',
-  returnAddressId: RETURN_ADDRESS_LIST[0]?.address_id || '',
+  returnAddressId: '',
 })
 
 const errors = reactive<Record<string, string>>({})
@@ -512,26 +516,45 @@ function applyCategory() {
   catModalVisible.value = false
 }
 
-function saveNewAddr() {
+async function loadReturnAddresses() {
+  const list = await fetchSupplierReturnAddresses()
+  addresses.value = list.map((row) => ({
+    address_id: String(row.id),
+    name: row.receiverName,
+    mobile: row.receiverPhone,
+    province_name: row.province,
+    city_name: row.city,
+    district_name: row.district,
+    address: row.detailAddress,
+    is_default: Boolean(row.isDefault),
+  }))
+  if (!form.returnAddressId) {
+    const preferred = addresses.value.find((item) => item.is_default) || addresses.value[0]
+    form.returnAddressId = preferred?.address_id || ''
+  }
+}
+
+async function saveNewAddr() {
   if (!newAddr.name || !newAddr.mobile || !newAddr.address) {
     ElMessage.warning('请填写完整的退货地址信息')
     return
   }
-  addresses.value.push({
-    address_id: String(Date.now()),
-    name: newAddr.name,
-    mobile: newAddr.mobile,
-    province_name: '',
-    city_name: '',
-    district_name: '',
-    address: newAddr.address,
-    is_default: false,
-  })
-  newAddr.name = ''
-  newAddr.mobile = ''
-  newAddr.address = ''
-  addAddrVisible.value = false
-  ElMessage.success('退货地址已添加（本地演示态）')
+  try {
+    const created = await createSupplierReturnAddressApi({
+      receiverName: newAddr.name.trim(),
+      receiverPhone: newAddr.mobile.trim(),
+      detailAddress: newAddr.address.trim(),
+    })
+    await loadReturnAddresses()
+    form.returnAddressId = String(created.id)
+    newAddr.name = ''
+    newAddr.mobile = ''
+    newAddr.address = ''
+    addAddrVisible.value = false
+    ElMessage.success('退货地址已添加')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '保存退货地址失败')
+  }
 }
 
 async function validateAndSubmit(mode: 'publish' | 'draft') {
@@ -607,6 +630,7 @@ async function validateAndSubmit(mode: 'publish' | 'draft') {
 
 onMounted(async () => {
   try {
+    await Promise.all([loadReturnAddresses(), fetchSupplierAftersaleSettings()])
     const catRes = await fetchSupplierCategories()
     if (Array.isArray(catRes.category_list) && catRes.category_list.length) {
       categories.value = catRes.category_list
