@@ -1,3 +1,4 @@
+<wxs module="tools" src="./x.wxs"/>
 <r style="display: contents">
     <v bind:transitionend="hideSkeletonImg" class="czl {{loadCaptainInfoFinish||cacheLoadCaptainFinish?'t6':''}} {{skeletonStyle===2?'czm':''}}" wx:if="{{showSkeletonImg}}"></v>
     <v style="{{captainData.isEnterpriseTagUser?'margin-top:0;':''}} {{style.attachCssVars( {isAcgTheme:$isAcgTheme} )}}">
