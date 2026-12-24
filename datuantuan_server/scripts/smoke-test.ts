@@ -795,8 +795,243 @@ async function run() {
     });
     assert.equal(overWithdrawRes.statusCode, 400);
 
+    // 22. Violations list (2 seeds) + appeal status transition
+    const vioListRes = await app.inject({
+      method: 'GET',
+      url: '/api/violations',
+      headers: authHeaders,
+    });
+    assert.equal(vioListRes.statusCode, 200);
+    assert.ok(vioListRes.json().result.total >= 2);
+    const firstVioId = vioListRes.json().result.list[0].id;
+
+    const vioAppealRes = await app.inject({
+      method: 'POST',
+      url: `/api/violations/${firstVioId}/appeal`,
+      headers: authHeaders,
+      payload: {
+        appealReason: '已替换合规主图并补充检测报告',
+        appealEvidence: [jsonUploadData.url],
+      },
+    });
+    assert.equal(vioAppealRes.statusCode, 200);
+    assert.equal(vioAppealRes.json().result.status, 2);
+    assert.equal(vioAppealRes.json().result.appealEvidence.length, 1);
+
+    // Duplicate appeal while already appealing -> 409
+    const vioDupAppeal = await app.inject({
+      method: 'POST',
+      url: `/api/violations/${firstVioId}/appeal`,
+      headers: authHeaders,
+      payload: { appealReason: '重复提交' },
+    });
+    assert.equal(vioDupAppeal.statusCode, 409);
+
+    // 23. Shop profile & license GET/PUT persistence
+    const shopGetRes = await app.inject({
+      method: 'GET',
+      url: '/api/shop/profile',
+      headers: authHeaders,
+    });
+    assert.equal(shopGetRes.statusCode, 200);
+    assert.ok(shopGetRes.json().result.shopName.length > 0);
+
+    const shopPutRes = await app.inject({
+      method: 'PUT',
+      url: '/api/shop/profile',
+      headers: authHeaders,
+      payload: {
+        shopName: '大团团严选旗舰店',
+        intro: '产地直发，次日达社区自提',
+        logoUrl: jsonUploadData.url,
+        servicePhone: '400-800-1833',
+        licenseNo: '91310115MA1K99999X',
+        licenseImageUrl: jsonUploadData.url,
+        licenseStatus: 2,
+      },
+    });
+    assert.equal(shopPutRes.statusCode, 200);
+    assert.equal(shopPutRes.json().result.shopName, '大团团严选旗舰店');
+    assert.equal(shopPutRes.json().result.servicePhone, '400-800-1833');
+
+    // 24. Distribution routes CRUD (2 seeds + captain isolation) & Verifications query
+    const routeListRes = await app.inject({
+      method: 'GET',
+      url: '/api/distribution-routes',
+      headers: authHeaders,
+    });
+    assert.equal(routeListRes.statusCode, 200);
+    assert.ok(routeListRes.json().result.total >= 2);
+
+    const routeCreateRes = await app.inject({
+      method: 'POST',
+      url: '/api/distribution-routes',
+      headers: authHeaders,
+      payload: {
+        name: '徐汇-静安晚班补货线',
+        driverName: '赵师傅',
+        driverPhone: '13800138333',
+        vehicleNo: '沪A·D7777',
+        pickupPointIds: [1],
+        stops: ['阳光花园东门自提点'],
+        scheduleTime: '17:30',
+      },
+    });
+    assert.equal(routeCreateRes.statusCode, 201);
+    const createdRouteId = routeCreateRes.json().result.id;
+
+    // Member B cannot see or edit captain A's route
+    const routeCrossEdit = await app.inject({
+      method: 'PUT',
+      url: `/api/distribution-routes/${createdRouteId}`,
+      headers: memberHeaders,
+      payload: { name: '越权修改' },
+    });
+    assert.equal(routeCrossEdit.statusCode, 404);
+
+    const routeUpdateRes = await app.inject({
+      method: 'PUT',
+      url: `/api/distribution-routes/${createdRouteId}`,
+      headers: authHeaders,
+      payload: { scheduleTime: '18:00', remark: '已调整晚班发车时间' },
+    });
+    assert.equal(routeUpdateRes.statusCode, 200);
+    assert.equal(routeUpdateRes.json().result.scheduleTime, '18:00');
+
+    const routeDelRes = await app.inject({
+      method: 'DELETE',
+      url: `/api/distribution-routes/${createdRouteId}`,
+      headers: authHeaders,
+    });
+    assert.equal(routeDelRes.statusCode, 200);
+
+    // Verifications query by code/phone/status
+    const verifyListRes = await app.inject({
+      method: 'GET',
+      url: '/api/verifications?verifyCode=HX',
+      headers: authHeaders,
+    });
+    assert.equal(verifyListRes.statusCode, 200);
+    assert.ok(verifyListRes.json().result.total >= 1);
+
+    // 25. Batch refund tasks POST & GET
+    const brtOrderRes = await app.inject({
+      method: 'POST',
+      url: '/api/orders',
+      headers: memberHeaders,
+      payload: {
+        activityId: capData.activities[0].id,
+        buyerNickname: '批量退款买家',
+        buyerPhone: '13900139099',
+        items: [{ goodsId: capData.activities[0].goods[0].id, quantity: 1 }],
+      },
+    });
+    assert.equal(brtOrderRes.statusCode, 201);
+    const brtOrderId = brtOrderRes.json().result.id;
+
+    const brtCreateRes = await app.inject({
+      method: 'POST',
+      url: '/api/orders/batch-refund-tasks',
+      headers: authHeaders,
+      payload: {
+        reason: '缺货批量退款测试',
+        items: [
+          { orderId: brtOrderId, amountFen: 200 },
+          { orderId: 999999, amountFen: 100 },
+        ],
+      },
+    });
+    assert.equal(brtCreateRes.statusCode, 201);
+    assert.equal(brtCreateRes.json().result.succeededCount, 1);
+    assert.equal(brtCreateRes.json().result.failedCount, 1);
+    assert.equal(brtCreateRes.json().result.totalRefundFen, 200);
+
+    const brtListRes = await app.inject({
+      method: 'GET',
+      url: '/api/orders/batch-refund-tasks',
+      headers: authHeaders,
+    });
+    assert.equal(brtListRes.statusCode, 200);
+    assert.ok(brtListRes.json().result.total >= 1);
+
+    // 26. Supplier return addresses CRUD + aftersale settings + purchase orders
+    const supAddrList1 = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/return-addresses',
+      headers: authHeaders,
+    });
+    assert.equal(supAddrList1.statusCode, 200);
+    assert.ok(supAddrList1.json().result.total >= 1);
+
+    const supAddrCreate = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/return-addresses',
+      headers: authHeaders,
+      payload: {
+        receiverName: '华南退货中心',
+        receiverPhone: '13800138777',
+        province: '广东省',
+        city: '广州市',
+        district: '白云区',
+        detailAddress: '物流大道88号2号仓',
+        isDefault: true,
+      },
+    });
+    assert.equal(supAddrCreate.statusCode, 201);
+    const supAddrId = supAddrCreate.json().result.id;
+    assert.equal(supAddrCreate.json().result.isDefault, true);
+
+    const supAddrUpdate = await app.inject({
+      method: 'PUT',
+      url: `/api/supplier/return-addresses/${supAddrId}`,
+      headers: authHeaders,
+      payload: { detailAddress: '物流大道88号3号仓' },
+    });
+    assert.equal(supAddrUpdate.statusCode, 200);
+    assert.equal(supAddrUpdate.json().result.detailAddress, '物流大道88号3号仓');
+
+    const supAddrDel = await app.inject({
+      method: 'DELETE',
+      url: `/api/supplier/return-addresses/${supAddrId}`,
+      headers: authHeaders,
+    });
+    assert.equal(supAddrDel.statusCode, 200);
+
+    const supSetGet = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/aftersale-settings',
+      headers: authHeaders,
+    });
+    assert.equal(supSetGet.statusCode, 200);
+
+    const supSetPut = await app.inject({
+      method: 'PUT',
+      url: '/api/supplier/aftersale-settings',
+      headers: authHeaders,
+      payload: {
+        autoApproveRefundOnly: true,
+        autoApproveLimitFen: 10000,
+        allowBuyerReturnDays: 15,
+        returnShippingPayer: 'supplier',
+        contactName: '陈经理',
+        contactPhone: '13800138669',
+      },
+    });
+    assert.equal(supSetPut.statusCode, 200);
+    assert.equal(supSetPut.json().result.autoApproveLimitFen, 10000);
+    assert.equal(supSetPut.json().result.returnShippingPayer, 'supplier');
+
+    const supPoRes = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/purchase-orders',
+      headers: authHeaders,
+    });
+    assert.equal(supPoRes.statusCode, 200);
+    assert.ok(supPoRes.json().result.total >= 1);
+    assert.ok(Array.isArray(supPoRes.json().result.list[0].items));
+
     console.log(
-      'ALL SMOKE TESTS PASSED (health, categories, goods-library, auth/profile, follows/captains, uploads, addresses, pickup-points, goods, activities, orders, members, finance/withdraw+400-guard, batch-ship, buyer+captain after-sales, stats/overview, supplier)',
+      'ALL SMOKE TESTS PASSED (all 26 sections including violations, shop-profile, distribution-routes, verifications, batch-refund-tasks, supplier return-addresses/aftersale-settings/purchase-orders)',
     );
   } finally {
     await app.close();

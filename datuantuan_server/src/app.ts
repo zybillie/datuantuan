@@ -14,6 +14,7 @@ import { registerHealthRoutes } from './routes/health.js';
 import { registerMemberRoutes } from './routes/members.js';
 import { registerOrderRoutes } from './routes/orders.js';
 import { registerPcOpsRoutes } from './routes/pc-ops.js';
+import { registerPcRemainingRoutes } from './routes/pc-remaining.js';
 import { registerSupplierRoutes } from './routes/supplier.js';
 import { registerUploadRoutes } from './routes/uploads.js';
 import { fail } from './utils/response.js';
@@ -70,6 +71,7 @@ export async function buildApp(options?: {
   registerFinanceRoutes(app, db);
   registerFollowRoutes(app, db);
   registerPcOpsRoutes(app, db);
+  registerPcRemainingRoutes(app, db);
   registerSupplierRoutes(app, db);
 
   return { app, db };
