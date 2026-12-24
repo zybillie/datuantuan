@@ -306,6 +306,10 @@ const loadData = async () => {
     })
     rows.value = res.result.order_list || []
     total.value = res.result.total || 0
+  } catch (err: any) {
+    rows.value = []
+    total.value = 0
+    ElMessage.error(err?.message || '加载采购订单失败')
   } finally {
     loading.value = false
   }

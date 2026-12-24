@@ -157,7 +157,8 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { applyAftersaleRemote, fetchOrders, reviewAftersaleRemote } from '@/api/dtt/orders'
+import { fetchOrders } from '@/api/dtt/orders'
+import { createBatchRefundTaskApi } from '@/api/dtt/remainingOps'
 
 interface BatchRefundOrder {
     id: string
@@ -272,14 +273,18 @@ function handleBatchRefund() {
     })
         .then(async () => {
             try {
-                for (const order of orders.value) {
-                    if (!selectedIds.value.includes(order.id) || order.refundStatus === '已退款') continue
-                    const amountYuan = Number((order.unitPrice * order.cancelQty).toFixed(2))
-                    const created = await applyAftersaleRemote(order.id, amountYuan, '批量退款', 1)
-                    if (created?.id) {
-                        await reviewAftersaleRemote(String(created.id), 'approve', '批量退款通过')
-                    }
+                const items = orders.value
+                    .filter(order => selectedIds.value.includes(order.id) && order.refundStatus !== '已退款')
+                    .map(order => ({
+                        orderId: Number(order.id),
+                        amountFen: Math.round(Number((order.unitPrice * order.cancelQty).toFixed(2)) * 100),
+                        reason: '批量退款'
+                    }))
+                if (!items.length) {
+                    ElMessage.warning('所选订单均无有效可退金额或状态不可退款')
+                    return
                 }
+                await createBatchRefundTaskApi({ items, reason: '批量退款' })
                 selectedIds.value = []
                 await loadRefundOrders()
                 ElMessage.success('批量退款任务已提交')

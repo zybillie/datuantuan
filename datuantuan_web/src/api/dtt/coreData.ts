@@ -9,7 +9,6 @@ import {
   fetchGoodsDetail,
   fetchGoodsPage,
   fetchLibraryCategories,
-  fetchShopInfoFromMe,
   updateActivityApi,
   updateActivityStatusApi,
   updateGoodsApi,
@@ -298,32 +297,15 @@ const DEFAULT_GROUPS: DttGroupActivity[] = [
   }
 ]
 
-const DEFAULT_VIOLATIONS: DttViolationItem[] = [
-  {
-    id: 'v_1',
-    violationNo: '15949848697',
-    targetType: '商品',
-    groupName: '我的好货',
-    goodsName: '苏北农家散养初生草鸡蛋 30枚防震装',
-    goodsId: '1045386732524',
-    punishContent: '商品屏蔽',
-    violationType: '商品包装标签图存在不符合法律法规或平台规定等信息',
-    suggestion: '--',
-    limitStartTime: '2026/12/22 19:06:09',
-    limitEndTime: '--',
-    status: '生效中'
-  }
-]
-
 const DEFAULT_SHOP_INFO: DttShopInfo = {
-  shopName: '我的好货',
+  shopName: '',
   logistics: '快递',
-  notice: '我的好货',
+  notice: '',
   shareDesc: '',
   deliveryScope: '',
   pickupName: '',
   orderTip: '',
-  shopNo: 'DTT-880102'
+  shopNo: ''
 }
 
 let categoriesCache: string[] | null = null
@@ -499,31 +481,32 @@ export async function updateGroupStatusRemote(id: string, status: DttGroupActivi
   await updateActivityStatusApi(id, activityStatusToCode(status))
 }
 
-export function getViolationList(): DttViolationItem[] {
-  return loadMockData<DttViolationItem[]>('core_violations_v2', DEFAULT_VIOLATIONS)
-}
-export function setViolationList(list: DttViolationItem[]): void {
-  saveMockData('core_violations_v2', list)
+export async function getViolationList(): Promise<DttViolationItem[]> {
+  const { fetchViolationsPage } = await import('./remainingOps')
+  const page = await fetchViolationsPage({ page: 1, pageSize: 100 })
+  return page.list
 }
 
 export function getShopInfo(): DttShopInfo {
-  return shopCache ?? (USE_MOCK ? loadMockData<DttShopInfo>('core_shop_info_v2', DEFAULT_SHOP_INFO) : DEFAULT_SHOP_INFO)
+  return shopCache ?? DEFAULT_SHOP_INFO
 }
 export function setShopInfo(info: DttShopInfo): void {
   shopCache = info
-  saveMockData('core_shop_info_v2', info)
 }
 
 export async function loadShopInfo(): Promise<DttShopInfo> {
-  if (USE_MOCK) {
-    shopCache = loadMockData<DttShopInfo>('core_shop_info_v2', DEFAULT_SHOP_INFO)
-    return shopCache
-  }
-  try {
-    shopCache = await fetchShopInfoFromMe()
-    return shopCache
-  } catch {
-    shopCache = loadMockData<DttShopInfo>('core_shop_info_v2', DEFAULT_SHOP_INFO)
-    return shopCache
-  }
+  const { fetchShopProfile, mapShopProfileToInfo } = await import('./remainingOps')
+  const profile = await fetchShopProfile()
+  shopCache = mapShopProfileToInfo(profile, shopCache ?? DEFAULT_SHOP_INFO)
+  return shopCache
+}
+
+export async function saveShopInfoRemote(info: DttShopInfo): Promise<DttShopInfo> {
+  const { updateShopProfileApi, mapShopProfileToInfo } = await import('./remainingOps')
+  const profile = await updateShopProfileApi({
+    shopName: info.shopName,
+    intro: info.notice,
+  })
+  shopCache = mapShopProfileToInfo(profile, info)
+  return shopCache
 }

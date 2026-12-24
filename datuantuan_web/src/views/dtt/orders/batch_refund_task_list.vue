@@ -43,13 +43,30 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { fetchBatchRefundTasks } from '@/api/dtt/orders'
 
 const router = useRouter()
 const pageSize = ref(20)
 const tasks = ref<Array<{ operatedAt: string; taskNo: string; refundAmount: string; refundCount: number; operator: string }>>([])
+
+onMounted(async () => {
+    try {
+        const res = await fetchBatchRefundTasks()
+        tasks.value = (res.data || []).map((row: any) => ({
+            operatedAt: row.operatedAt || row.createTime || '',
+            taskNo: row.taskNo || row.id || '',
+            refundAmount: row.refundAmount || `¥${Number(row.totalAmount || 0).toFixed(2)}`,
+            refundCount: Number(row.refundCount ?? row.count ?? 0),
+            operator: row.operator || ''
+        }))
+    } catch (err: any) {
+        tasks.value = []
+        ElMessage.error(err?.message || '加载批量退款任务失败')
+    }
+})
 </script>
 
 <style scoped lang="scss">

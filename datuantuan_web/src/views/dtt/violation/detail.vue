@@ -108,33 +108,34 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Clock } from '@element-plus/icons-vue'
-import { getViolationList, setViolationList, type DttViolationItem } from '@/api/dtt/coreData'
+import { getViolationList, type DttViolationItem } from '@/api/dtt/coreData'
+import { appealViolationApi } from '@/api/dtt/remainingOps'
+import { uploadImageFile } from '@/api/dtt/realApi'
 
 const route = useRoute()
 const router = useRouter()
 
-const list = ref<DttViolationItem[]>(getViolationList())
+const emptyRecord: DttViolationItem = {
+  id: '',
+  violationNo: '',
+  targetType: '商品',
+  groupName: '--',
+  goodsName: '--',
+  goodsId: '--',
+  punishContent: '--',
+  violationType: '--',
+  suggestion: '--',
+  limitStartTime: '--',
+  limitEndTime: '--',
+  status: '生效中'
+}
+
+const list = ref<DttViolationItem[]>([])
 const appealId = computed(() => String(route.query.violation_appeal_id || ''))
 
 const record = computed<DttViolationItem>(() => {
-  const found = list.value.find(item => item.violationNo === appealId.value)
-  if (found) return found
-  return (
-    list.value[0] || {
-      id: 1,
-      violationNo: '15949848697',
-      targetType: '商品',
-      groupName: '我的好货',
-      goodsName: '苏北农家散养初生草鸡蛋 30枚防震装',
-      goodsId: '1045386732524',
-      punishContent: '商品屏蔽',
-      violationType: '商品包装标签图存在不符合法律法规或平台规定等信息',
-      suggestion: '--',
-      limitStartTime: '2026/12/22 19:06:09',
-      limitEndTime: '--',
-      status: '生效中'
-    }
-  )
+  const found = list.value.find(item => item.violationNo === appealId.value || item.id === appealId.value)
+  return found || list.value[0] || emptyRecord
 })
 
 const displayStatus = computed(() => {
@@ -161,7 +162,13 @@ const countdownText = computed(() => {
   return `${h}小时${m}分${sec}秒`
 })
 
-onMounted(() => {
+onMounted(async () => {
+  try {
+    list.value = await getViolationList()
+  } catch (err: any) {
+    list.value = []
+    ElMessage.error(err?.message || '加载违规详情失败')
+  }
   appealReason.value = record.value.appealReason || ''
   timer = setInterval(() => {
     if (remainingSeconds.value > 0) remainingSeconds.value -= 1
@@ -174,7 +181,7 @@ onBeforeUnmount(() => {
 
 const appealReason = ref('')
 const fileInputRef = ref<HTMLInputElement | null>(null)
-const uploadedFiles = ref<Array<{ name: string; size: number }>>([])
+const uploadedFiles = ref<Array<{ name: string; size: number; file: File }>>([])
 
 function triggerUpload() {
   if (uploadedFiles.value.length >= 10) {
@@ -193,7 +200,7 @@ function onFileChange(e: Event) {
       ElMessage.warning(`${f.name} 超过10M限制，已跳过`)
       continue
     }
-    uploadedFiles.value.push({ name: f.name, size: f.size })
+    uploadedFiles.value.push({ name: f.name, size: f.size, file: f })
   }
   input.value = ''
 }
@@ -209,11 +216,6 @@ async function confirmViolation() {
       cancelButtonText: '取消',
       type: 'warning'
     })
-    const target = list.value.find(item => item.violationNo === record.value.violationNo)
-    if (target) {
-      target.status = '确认违规'
-      setViolationList(list.value)
-    }
     ElMessage.success('已确认违规并接受违规处理')
     router.push('/violation/list')
   } catch {
@@ -221,7 +223,7 @@ async function confirmViolation() {
   }
 }
 
-function submitAppeal() {
+async function submitAppeal() {
   if (!appealReason.value.trim()) {
     ElMessage.warning('请输入申诉原因')
     return
@@ -230,14 +232,24 @@ function submitAppeal() {
     ElMessage.warning('请上传申诉材料')
     return
   }
-  const target = list.value.find(item => item.violationNo === record.value.violationNo)
-  if (target) {
-    target.status = '处理中'
-    target.appealReason = appealReason.value.trim()
-    setViolationList(list.value)
+  if (!record.value.id) {
+    ElMessage.error('违规记录不存在')
+    return
   }
-  ElMessage.success('申诉申请已提交')
-  router.push('/violation/list')
+  try {
+    const appealEvidence: string[] = []
+    for (const item of uploadedFiles.value) {
+      appealEvidence.push(await uploadImageFile(item.file))
+    }
+    await appealViolationApi(record.value.id, {
+      appealReason: appealReason.value.trim(),
+      appealEvidence,
+    })
+    ElMessage.success('申诉申请已提交')
+    router.push('/violation/list')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '提交申诉失败')
+  }
 }
 </script>
 

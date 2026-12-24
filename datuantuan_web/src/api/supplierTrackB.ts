@@ -6,16 +6,11 @@ import {
     DATA_CENTER_GOODS_FIXTURE,
     DATA_CENTER_OVERVIEW_FIXTURE,
     DATA_CENTER_UNPAY_FIXTURE,
-    FUNDS_FLOW_FIXTURE,
-    FUNDS_OVERVIEW_FIXTURE,
-    FUNDS_WITHDRAW_LIST_FIXTURE,
     HELP_CENTER_CATEGORIES,
-    INITIAL_RETURN_ADDRESSES,
     PRINT_ORDER_LIST_FIXTURE,
     PRINT_TEMPLATE_LIST_FIXTURE,
     PRINT_USER_INFO_FIXTURE,
     PURCHASE_ORDER_COUNTERS_FIXTURE,
-    PURCHASE_ORDER_LIST_FIXTURE,
     PURCHASE_PAY_LIST_FIXTURE,
     SUPPLIER_USER_FIXTURE,
     type SupplierReturnAddress
@@ -23,9 +18,31 @@ import {
 
 const clone = <T>(val: T): T => JSON.parse(JSON.stringify(val))
 
-// In-memory store for interactive Track B flows (e.g. return addresses & chat settings)
-let returnAddressesState: SupplierReturnAddress[] = clone(INITIAL_RETURN_ADDRESSES)
 let transferModeState: number = CHAT_TRANSFER_PREF_FIXTURE.result.transfer_mode
+
+function mapReturnAddress(row: {
+    id: number | string
+    receiverName?: string
+    receiverPhone?: string
+    province?: string
+    city?: string
+    district?: string
+    detailAddress?: string
+    isDefault?: boolean
+}): SupplierReturnAddress {
+    const region = [row.province, row.city, row.district].map((item) => String(item || '').trim()).filter(Boolean)
+    const detailAddress = String(row.detailAddress || '')
+    return {
+        id: String(row.id),
+        receiver: String(row.receiverName || ''),
+        phone: String(row.receiverPhone || ''),
+        region,
+        detailAddress,
+        fullAddress: region.join('') + detailAddress,
+        isDefault: Boolean(row.isDefault),
+        boundGoodsCount: 0,
+    }
+}
 
 export async function fetchSupplierUserInfo() {
     const { fetchFinanceSummary } = await import('@/api/dtt/realApi')
@@ -39,8 +56,36 @@ export async function fetchSupplierUserInfo() {
     }
 }
 
-export async function queryPurchaseOrderList(_params?: Record<string, any>) {
-    return clone(PURCHASE_ORDER_LIST_FIXTURE)
+export async function queryPurchaseOrderList(params?: Record<string, any>) {
+    const { fetchSupplierPurchaseOrders, mapPurchaseOrderToView } = await import('@/api/dtt/remainingOps')
+    const query: Record<string, unknown> = {
+        page: 1,
+        pageSize: params?.pageSize || 100,
+    }
+    const keyword = String(params?.orderSn || params?.keyword || '').trim()
+    if (keyword) query.keyword = keyword
+    const shipStatus = String(params?.shipStatus || '')
+    const quickFilter = String(params?.quickFilter || '')
+    if (shipStatus === '待发货' || quickFilter === '待发货' || quickFilter === '已支付待发货') query.status = 20
+    if (shipStatus === '已发货') query.status = 30
+    const page = await fetchSupplierPurchaseOrders(query)
+    let list = (page.list || []).map(mapPurchaseOrderToView)
+    if (params?.payStatus === '已支付') list = list.filter((row) => row.payStatus === '已支付')
+    if (params?.payStatus === '未支付') list = list.filter((row) => row.payStatus === '未支付')
+    if (params?.trackingNo) {
+        const tracking = String(params.trackingNo).trim()
+        list = list.filter((row) => String(row.logisticsInfo || '').includes(tracking))
+    }
+    return {
+        success: true,
+        error_code: 0,
+        result: {
+            total: list.length,
+            has_more: false,
+            order_list: list,
+            summary: page.summary,
+        },
+    }
 }
 
 export async function queryPurchaseOrderCounters() {
@@ -100,46 +145,42 @@ export async function queryBatchRefundOrders(_params?: Record<string, any>) {
 }
 
 export async function fetchReturnAddresses() {
-    return clone(returnAddressesState)
+    const { fetchSupplierReturnAddresses } = await import('@/api/dtt/remainingOps')
+    const list = await fetchSupplierReturnAddresses()
+    return list.map(mapReturnAddress)
 }
 
 export async function saveReturnAddress(payload: Omit<SupplierReturnAddress, 'id' | 'fullAddress' | 'isDefault' | 'boundGoodsCount'> & { id?: string }) {
-    const fullAddress = payload.region.join('') + payload.detailAddress
-    if (payload.id) {
-        returnAddressesState = returnAddressesState.map(item =>
-            item.id === payload.id
-                ? { ...item, ...payload, fullAddress }
-                : item
-        )
-    } else {
-        returnAddressesState = [
-            ...returnAddressesState,
-            {
-                id: 'addr-' + Date.now(),
-                receiver: payload.receiver,
-                phone: payload.phone,
-                region: [...payload.region],
-                detailAddress: payload.detailAddress,
-                fullAddress,
-                isDefault: false,
-                boundGoodsCount: 0
-            }
-        ]
+    const {
+        createSupplierReturnAddressApi,
+        updateSupplierReturnAddressApi,
+    } = await import('@/api/dtt/remainingOps')
+    const body = {
+        receiverName: payload.receiver,
+        receiverPhone: payload.phone,
+        province: payload.region[0] || '',
+        city: payload.region[1] || '',
+        district: payload.region[2] || '',
+        detailAddress: payload.detailAddress,
     }
-    return clone(returnAddressesState)
+    if (payload.id) {
+        await updateSupplierReturnAddressApi(payload.id, body)
+    } else {
+        await createSupplierReturnAddressApi(body)
+    }
+    return fetchReturnAddresses()
 }
 
 export async function deleteReturnAddress(id: string) {
-    returnAddressesState = returnAddressesState.filter(item => item.id !== id)
-    return clone(returnAddressesState)
+    const { deleteSupplierReturnAddressApi } = await import('@/api/dtt/remainingOps')
+    await deleteSupplierReturnAddressApi(id)
+    return fetchReturnAddresses()
 }
 
 export async function setDefaultReturnAddress(id: string) {
-    returnAddressesState = returnAddressesState.map(item => ({
-        ...item,
-        isDefault: item.id === id
-    }))
-    return clone(returnAddressesState)
+    const { updateSupplierReturnAddressApi } = await import('@/api/dtt/remainingOps')
+    await updateSupplierReturnAddressApi(id, { isDefault: true })
+    return fetchReturnAddresses()
 }
 
 export async function fetchPrintUserInfo() {

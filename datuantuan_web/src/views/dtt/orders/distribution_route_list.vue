@@ -71,8 +71,16 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import {
+    createDistributionRouteApi,
+    deleteDistributionRouteApi,
+    fetchDistributionRoutes,
+    fetchPickupPointOptions,
+    updateDistributionRouteApi,
+    type DistributionRouteItem
+} from '@/api/dtt/remainingOps'
 
 interface DistRoute {
     id: string
@@ -83,11 +91,7 @@ interface DistRoute {
     remark: string
 }
 
-const availableSites = [
-    '星光耀广场西门邻里提货点',
-    '印象城南门生鲜驿站',
-    '中南世纪城东门便民自提点'
-]
+const availableSites = ref<Array<{ id: number; name: string }>>([])
 
 const creating = ref(false)
 const editingId = ref('')
@@ -121,16 +125,47 @@ function editRoute(row: DistRoute) {
     creating.value = true
 }
 
+function mapRoute(row: DistributionRouteItem): DistRoute {
+    return {
+        id: row.id,
+        name: row.name,
+        sites: [...row.sites],
+        driver: row.driver,
+        phone: row.phone,
+        remark: row.remark
+    }
+}
+
+function selectedPickupPointIds() {
+    return form.sites
+        .map((name) => availableSites.value.find((site) => site.name === name)?.id)
+        .filter((id): id is number => Number.isFinite(id) && Number(id) > 0)
+}
+
+async function loadRoutes() {
+    try {
+        const [routePage, sites] = await Promise.all([
+            fetchDistributionRoutes(),
+            fetchPickupPointOptions()
+        ])
+        availableSites.value = sites
+        routes.value = routePage.list.map(mapRoute)
+    } catch (err: any) {
+        routes.value = []
+        ElMessage.error(err?.message || '加载配送路线失败')
+    }
+}
+
 function addSitePoint() {
-    const next = availableSites.find(s => !form.sites.includes(s))
+    const next = availableSites.value.find(s => !form.sites.includes(s.name))
     if (!next) {
         ElMessage.info('全部可用提货点已添加')
         return
     }
-    form.sites.push(next)
+    form.sites.push(next.name)
 }
 
-function submitRoute() {
+async function submitRoute() {
     if (!form.name.trim()) {
         ElMessage.warning('请输入路线名称')
         return
@@ -139,34 +174,40 @@ function submitRoute() {
         ElMessage.warning('请至少添加一个提货点路线')
         return
     }
-    if (editingId.value) {
-        const target = routes.value.find(r => r.id === editingId.value)
-        if (target) {
-            target.name = form.name.trim()
-            target.sites = [...form.sites]
-            target.driver = form.driver.trim()
-            target.phone = form.phone.trim()
-            target.remark = form.remark.trim()
-        }
-        ElMessage.success('配送路线已更新')
-    } else {
-        routes.value.unshift({
-            id: 'route_' + Date.now(),
-            name: form.name.trim(),
-            sites: [...form.sites],
-            driver: form.driver.trim(),
-            phone: form.phone.trim(),
-            remark: form.remark.trim()
-        })
-        ElMessage.success('配送路线已创建')
+    const payload = {
+        name: form.name.trim(),
+        driverName: form.driver.trim(),
+        driverPhone: form.phone.trim(),
+        pickupPointIds: selectedPickupPointIds(),
+        stops: [...form.sites],
+        remark: form.remark.trim()
     }
-    creating.value = false
+    try {
+        if (editingId.value) {
+            await updateDistributionRouteApi(editingId.value, payload)
+            ElMessage.success('配送路线已更新')
+        } else {
+            await createDistributionRouteApi(payload)
+            ElMessage.success('配送路线已创建')
+        }
+        creating.value = false
+        await loadRoutes()
+    } catch (err: any) {
+        ElMessage.error(err?.message || '保存配送路线失败')
+    }
 }
 
-function removeRoute(id: string) {
-    routes.value = routes.value.filter(r => r.id !== id)
-    ElMessage.success('已删除配送路线')
+async function removeRoute(id: string) {
+    try {
+        await deleteDistributionRouteApi(id)
+        ElMessage.success('已删除配送路线')
+        await loadRoutes()
+    } catch (err: any) {
+        ElMessage.error(err?.message || '删除配送路线失败')
+    }
 }
+
+onMounted(loadRoutes)
 </script>
 
 <style scoped lang="scss">

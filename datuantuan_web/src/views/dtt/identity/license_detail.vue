@@ -199,26 +199,24 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Close } from '@element-plus/icons-vue'
-import { dttRequest } from '@/api/dtt/request'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
+import { fetchShopProfile, licenseStatusText, updateShopProfileApi } from '@/api/dtt/remainingOps'
+import { fetchAuthMe } from '@/api/dtt/realApi'
 import qrModify from '@/assets/dtt/license_realname_qr_modify.png'
 import qrChange from '@/assets/dtt/license_realname_qr_change.png'
 
-const STORAGE_KEY = 'identity_license_detail_v2'
-
-const state = reactive(
-    loadMockData(STORAGE_KEY, {
-        auditStatus: '审核通过',
-        ownerName: '尹*',
-        ownerIdNo: '32**************38',
-        exemptionChoices: ['self_farm'] as string[],
-        permits: [] as Array<{ name: string; licenseNo: string; expireDate: string; status: string }>,
-        brands: [] as Array<{ brandName: string; authType: string; expireDate: string; status: string }>
-    })
-)
+const state = reactive({
+    auditStatus: '未提交',
+    ownerName: '--',
+    ownerIdNo: '--',
+    exemptionChoices: [] as string[],
+    permits: [] as Array<{ name: string; licenseNo: string; expireDate: string; status: string }>,
+    brands: [] as Array<{ brandName: string; authType: string; expireDate: string; status: string }>,
+    licenseImageUrl: '',
+    foodLicenseImageUrl: ''
+})
 
 // 原站「审核记录」弹窗为 0 条（暂无数据 / 共有 0 条）
 const auditRecordRows = computed<Array<{ type: string; result: string; submitTime: string; auditTime: string; opinion: string }>>(() => [])
@@ -237,20 +235,63 @@ const permitForm = reactive({ name: '', licenseNo: '', expireDate: '2028-12-31' 
 const brandForm = reactive({ brandName: '', authType: '品牌授权书', expireDate: '2027-12-31' })
 
 async function persist(msg: string) {
-    await dttRequest({ url: '/identity/license_detail/save', method: 'post', data: { ...state } }, () => {
-        saveMockData(STORAGE_KEY, JSON.parse(JSON.stringify(state)))
-        return true
+    const firstPermit = state.permits[0]
+    await updateShopProfileApi({
+        licenseType: firstPermit?.name || '企业营业执照',
+        licenseNo: firstPermit?.licenseNo || '',
+        licenseImageUrl: state.licenseImageUrl,
+        foodLicenseImageUrl: state.foodLicenseImageUrl,
+        licenseStatus: firstPermit?.licenseNo ? (state.auditStatus === '审核通过' ? 2 : 1) : 0
     })
+    await loadLicenseProfile()
     ElMessage.success(msg)
 }
 
-function submitExemption() {
-    state.exemptionChoices = [...exemptionDraft.value]
-    exemptionVisible.value = false
-    persist('免登声明已提交')
+async function loadLicenseProfile() {
+    const [profile, me] = await Promise.all([fetchShopProfile(), fetchAuthMe().catch(() => null)])
+    state.auditStatus = licenseStatusText(profile.licenseStatus)
+    state.ownerName = String(me?.realName || me?.nickname || '--')
+    state.licenseImageUrl = String(profile.licenseImageUrl || '')
+    state.foodLicenseImageUrl = String(profile.foodLicenseImageUrl || '')
+    const permits: Array<{ name: string; licenseNo: string; expireDate: string; status: string }> = []
+    if (profile.licenseNo || profile.licenseType) {
+        permits.push({
+            name: profile.licenseType || '企业营业执照',
+            licenseNo: profile.licenseNo || '--',
+            expireDate: '--',
+            status: licenseStatusText(profile.licenseStatus)
+        })
+    }
+    if (profile.foodLicenseImageUrl) {
+        permits.push({
+            name: '食品经营许可证',
+            licenseNo: profile.licenseNo || '--',
+            expireDate: '--',
+            status: licenseStatusText(profile.licenseStatus)
+        })
+    }
+    state.permits = permits
 }
 
-function submitPermit() {
+onMounted(async () => {
+    try {
+        await loadLicenseProfile()
+    } catch (err: any) {
+        ElMessage.error(err?.message || '加载资质信息失败')
+    }
+})
+
+async function submitExemption() {
+    state.exemptionChoices = [...exemptionDraft.value]
+    exemptionVisible.value = false
+    try {
+        await persist('免登声明已提交')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '提交免登声明失败')
+    }
+}
+
+async function submitPermit() {
     if (!permitForm.name.trim() || !permitForm.licenseNo.trim()) {
         ElMessage.warning('请填写许可证名称和编号')
         return
@@ -259,15 +300,19 @@ function submitPermit() {
         name: permitForm.name.trim(),
         licenseNo: permitForm.licenseNo.trim(),
         expireDate: permitForm.expireDate || '2028-12-31',
-        status: '审核通过'
+        status: '审核中'
     })
     permitForm.name = ''
     permitForm.licenseNo = ''
     addPermitVisible.value = false
-    persist('经营许可证已提交')
+    try {
+        await persist('经营许可证已提交')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '保存经营许可证失败')
+    }
 }
 
-function submitBrand() {
+async function submitBrand() {
     if (!brandForm.brandName.trim()) {
         ElMessage.warning('请填写品牌名称')
         return
@@ -276,11 +321,15 @@ function submitBrand() {
         brandName: brandForm.brandName.trim(),
         authType: brandForm.authType,
         expireDate: brandForm.expireDate || '2027-12-31',
-        status: '审核通过'
+        status: '审核中'
     })
     brandForm.brandName = ''
     addBrandVisible.value = false
-    persist('品牌资质已提交')
+    try {
+        await persist('品牌资质已提交')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '保存品牌资质失败')
+    }
 }
 </script>
 
