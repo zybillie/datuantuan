@@ -39,6 +39,29 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.filter(item => !STANDALO
 // 独立二级详情页路由（不重复占用左侧菜单）
 const subpageRoutes: RouteRecordRaw[] = [
     {
+        path: '/violation/detail',
+        name: 'violation_detail',
+        component: () => import('@/views/dtt/violation/detail.vue'),
+        meta: {
+            title: '待申诉',
+            breadcrumbs: [{ label: '违规信息', to: '/violation/list' }, { label: '待申诉' }],
+            activeMenu: '/violation/list',
+            slug: 'violation_detail',
+            viewKey: 'violation/detail'
+        }
+    },
+    {
+        path: '/data/report_form/report_group',
+        name: 'data_report_form_report_group',
+        component: () => import('@/views/dtt/data/report_group.vue'),
+        meta: {
+            title: '团经营数据报表',
+            breadcrumbs: [{ label: '数据报表', to: '/data/report_form/report_list' }, { label: '团经营数据报表' }],
+            activeMenu: '/data/report_form/report_list',
+            slug: 'data_report_form_report_group',
+            viewKey: 'data/report_group'
+        }
+    },    {
         path: '/groups/batch-move-category',
         name: 'groups_batch_move_category',
         component: () => import('@/views/dtt/groups/batch_move_category.vue'),
@@ -180,3 +203,4 @@ router.afterEach(() => {
 })
 
 export default router
+
