@@ -475,6 +475,69 @@ async function run() {
     assert.equal(refollowRes.statusCode, 200);
     assert.equal(refollowRes.json().result.isFollowing, true);
 
+    // 17. Seed goods HTTPS images & POST/PUT coverUrl/cover_url/images/images_json
+    const seedGoodsRes = await app.inject({ method: 'GET', url: '/api/goods' });
+    assert.equal(seedGoodsRes.statusCode, 200);
+    const seedGoodsList = seedGoodsRes.json().result.list as Array<{ id: number; cover_url: string; images_json: string }>;
+    const seed1 = seedGoodsList.find((g) => g.id === 1);
+    const seed2 = seedGoodsList.find((g) => g.id === 2);
+    assert(seed1 && seed1.cover_url.startsWith('https://'), 'seed goods #1 should have https cover_url');
+    assert(seed2 && seed2.cover_url.startsWith('https://'), 'seed goods #2 should have https cover_url');
+    assert(JSON.parse(seed1.images_json).length >= 1, 'seed goods #1 should have non-empty images_json');
+    assert(JSON.parse(seed2.images_json).length >= 1, 'seed goods #2 should have non-empty images_json');
+
+    const imgUrlA = 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=800&q=80';
+    const imgUrlB = 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80';
+    const createImgGoods = await app.inject({
+      method: 'POST',
+      url: '/api/goods',
+      headers: authHeaders,
+      payload: {
+        title: '图片读写测试商品',
+        priceFen: 1990,
+        stock: 10,
+        cover_url: imgUrlA,
+        images_json: JSON.stringify([imgUrlA]),
+      },
+    });
+    assert.equal(createImgGoods.statusCode, 201);
+    const imgGoodsId = createImgGoods.json().result.id as number;
+    assert.equal(createImgGoods.json().result.cover_url, imgUrlA);
+    assert.deepEqual(JSON.parse(createImgGoods.json().result.images_json), [imgUrlA]);
+
+    const updateCamelImg = await app.inject({
+      method: 'PUT',
+      url: `/api/goods/${imgGoodsId}`,
+      headers: authHeaders,
+      payload: {
+        coverUrl: imgUrlB,
+        images: [imgUrlB, imgUrlA],
+      },
+    });
+    assert.equal(updateCamelImg.statusCode, 200);
+    assert.equal(updateCamelImg.json().result.cover_url, imgUrlB);
+    assert.deepEqual(JSON.parse(updateCamelImg.json().result.images_json), [imgUrlB, imgUrlA]);
+
+    const updateSnakeImg = await app.inject({
+      method: 'PUT',
+      url: `/api/goods/${imgGoodsId}`,
+      headers: authHeaders,
+      payload: {
+        cover_url: imgUrlA,
+        images_json: JSON.stringify([imgUrlA, imgUrlB]),
+      },
+    });
+    assert.equal(updateSnakeImg.statusCode, 200);
+    assert.equal(updateSnakeImg.json().result.cover_url, imgUrlA);
+    assert.deepEqual(JSON.parse(updateSnakeImg.json().result.images_json), [imgUrlA, imgUrlB]);
+
+    const delImgGoods = await app.inject({
+      method: 'DELETE',
+      url: `/api/goods/${imgGoodsId}`,
+      headers: authHeaders,
+    });
+    assert.equal(delImgGoods.statusCode, 200);
+
     console.log(
       'ALL SMOKE TESTS PASSED (health, categories, goods-library custom categories, auth/multi-account, follows/home-feed, goods, activities, orders, members, finance/withdraw, batch-ship, after-sales+refund, stats/overview, supplier goods & settlements)',
     );
