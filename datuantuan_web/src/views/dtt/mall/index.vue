@@ -24,7 +24,6 @@
                 ×
               </button>
             
-  <GoodsCategoryPickerModal v-model="categoryPickerVisible" @select="onSelectGoodsCategory" />
 </template>
             <div v-else class="upload-tile" style="width: 80px; height: 80px" @click="hasShopAvatar = true">+上传</div>
           </div>
@@ -501,6 +500,7 @@
         <el-button @click="batchCatDialogVisible = false">取消</el-button>
       </template>
     </el-dialog>
+      <GoodsCategoryPickerModal v-model="categoryPickerVisible" @select="onSelectGoodsCategory" />
   </div>
 </template>
 

@@ -132,7 +132,6 @@
             <span class="sep">~</span>
             <el-input-number v-model="maxPrice" :min="0" :precision="2" :controls="false" placeholder="最高价" style="width: 96px" />
           
-  <GoodsCategoryPickerModal v-model="categoryPickerVisible" @select="onSelectGoodsCategory" />
 </template>
         </div>
         <div class="filter-item">
@@ -300,6 +299,7 @@
         <el-button @click="batchCatDialogVisible = false">取消</el-button>
       </template>
     </el-dialog>
+      <GoodsCategoryPickerModal v-model="categoryPickerVisible" @select="onSelectGoodsCategory" />
   </div>
 </template>
 
