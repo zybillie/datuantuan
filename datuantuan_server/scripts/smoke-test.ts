@@ -293,10 +293,12 @@ async function run() {
     assert.equal(createSettleRes.json().result.order_count, 1);
     assert.equal(createSettleRes.json().result.amount_fen, 7480);
 
+    // Verify empty body with Content-Type: application/json does not fail with FST_ERR_CTP_EMPTY_JSON_BODY
     const settleDoneRes = await app.inject({
       method: 'PUT',
       url: `/api/supplier/settlements/${settleId}/settle`,
-      headers: authHeaders,
+      headers: { ...authHeaders, 'content-type': 'application/json' },
+      payload: '',
     });
     assert.equal(settleDoneRes.statusCode, 200);
     assert.equal(settleDoneRes.json().result.status, 2);
@@ -308,6 +310,39 @@ async function run() {
     });
     assert.equal(listSettleRes.statusCode, 200);
     assert.equal(listSettleRes.json().result.summary.settledAmountFen, 7480);
+
+    // 14. PUT /api/activities/:id full/partial edit
+    const editActRes = await app.inject({
+      method: 'PUT',
+      url: `/api/activities/${newActId}`,
+      headers: authHeaders,
+      payload: {
+        title: '周末精选生鲜水果团（已更新）',
+        description: '更新后的活动说明',
+        endTime: '2026-12-31 23:59:59',
+        status: 2,
+      },
+    });
+    assert.equal(editActRes.statusCode, 200);
+    assert.equal(editActRes.json().result.title, '周末精选生鲜水果团（已更新）');
+    assert.equal(editActRes.json().result.end_time, '2026-12-31 23:59:59');
+    assert.equal(editActRes.json().result.status, 2);
+
+    const badTitleActRes = await app.inject({
+      method: 'PUT',
+      url: `/api/activities/${newActId}`,
+      headers: authHeaders,
+      payload: { title: '   ' },
+    });
+    assert.equal(badTitleActRes.statusCode, 400);
+
+    const missingActRes = await app.inject({
+      method: 'PUT',
+      url: '/api/activities/999999',
+      headers: authHeaders,
+      payload: { title: '不存在活动' },
+    });
+    assert.equal(missingActRes.statusCode, 404);
 
     console.log(
       'ALL SMOKE TESTS PASSED (health, 5 category APIs, auth, goods, activities, orders, members, finance/withdraw, batch-ship, after-sales+refund, stats/overview, supplier goods & settlements)',

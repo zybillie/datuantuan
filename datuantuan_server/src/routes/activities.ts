@@ -95,6 +95,94 @@ export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient)
     return reply.code(201).send(ok({ ...created, goods }));
   });
 
+  app.put<{
+    Params: { id: string };
+    Body: {
+      title?: string;
+      description?: string;
+      coverUrl?: string;
+      cover_url?: string;
+      status?: number;
+      endTime?: string;
+      end_time?: string;
+      goods?: Array<{ goodsId: number; priceFen: number; limitPerUser?: number; stock?: number }>;
+    };
+  }>('/api/activities/:id', { preHandler: requireAuth }, async (request, reply) => {
+    const id = Number(request.params.id);
+    const existing = db.get<Record<string, unknown>>('SELECT * FROM activities WHERE id = ?', [id]);
+    if (!existing) {
+      return reply.code(404).send(fail(40403, '团购活动不存在'));
+    }
+    const b = request.body || {};
+    const fields: string[] = [];
+    const params: SqlValue[] = [];
+
+    if (b.title !== undefined) {
+      const title = String(b.title).trim();
+      if (!title) {
+        return reply.code(400).send(fail(40003, '团购活动标题不能为空'));
+      }
+      fields.push('title = ?');
+      params.push(title);
+    }
+    if (b.description !== undefined) {
+      fields.push('description = ?');
+      params.push(String(b.description));
+    }
+    const cover = b.coverUrl !== undefined ? b.coverUrl : b.cover_url;
+    if (cover !== undefined) {
+      fields.push('cover_url = ?');
+      params.push(String(cover));
+    }
+    if (b.status !== undefined) {
+      const status = Number(b.status);
+      if (![1, 2, 3].includes(status)) {
+        return reply.code(400).send(fail(40004, '活动状态非法（仅支持 1/2/3）'));
+      }
+      fields.push('status = ?');
+      params.push(status);
+    }
+    const endTime = b.endTime !== undefined ? b.endTime : b.end_time;
+    if (endTime !== undefined) {
+      fields.push('end_time = ?');
+      params.push(String(endTime));
+    }
+
+    db.transaction(() => {
+      if (fields.length > 0) {
+        fields.push("updated_at = datetime('now')");
+        db.run(`UPDATE activities SET ${fields.join(', ')} WHERE id = ?`, [...params, id]);
+      }
+      if (Array.isArray(b.goods)) {
+        db.run('DELETE FROM activity_goods WHERE activity_id = ?', [id]);
+        for (const item of b.goods) {
+          db.run(
+            `INSERT INTO activity_goods (activity_id, goods_id, price_fen, limit_per_user, stock)
+             VALUES (?, ?, ?, ?, ?)`,
+            [
+              id,
+              Number(item.goodsId),
+              Math.max(0, Number(item.priceFen)),
+              Math.max(0, Number(item.limitPerUser ?? 0)),
+              Math.max(0, Number(item.stock ?? 0)),
+            ],
+          );
+        }
+      }
+    });
+
+    const updated = db.get<Record<string, unknown>>('SELECT * FROM activities WHERE id = ?', [id]);
+    const goods = db.all(
+      `SELECT ag.*, g.title, g.cover_url, g.platform_category_path
+       FROM activity_goods ag
+       LEFT JOIN goods g ON g.id = ag.goods_id
+       WHERE ag.activity_id = ?
+       ORDER BY ag.id ASC`,
+      [id],
+    );
+    return ok({ ...updated, goods });
+  });
+
   app.put<{ Params: { id: string }; Body: { status?: number } }>(
     '/api/activities/:id/status',
     { preHandler: requireAuth },
