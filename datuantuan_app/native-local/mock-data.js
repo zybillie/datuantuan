@@ -1,5 +1,4 @@
-// 真实接口抓包回放数据（由 build_mock.py 从 flows.jsonl 生成；path -> 响应体）
-// app.js 顶部 devtools 分支的 wx.request 拦截按 path 查这张表返回。
+// Auto-generated local mock data from captured PC WeChat KTT fixtures
 module.exports = {
   "/api/ktt_gateway/fe_config/query": {
     "success": true,
@@ -4591,9 +4590,117 @@ module.exports = {
     "error_code": 1000000,
     "result": {
       "has_more": false,
-      "list": [],
-      "list_id": "s-1be1b783-fe1d-11f1-9fb9-adc28a0e624d",
-      "request_id": "r-1be1b782-fe1d-11f1-9fb9-739d32c61262"
+      "list": [
+        {
+          "activity_no": "1bstm94uu-LzROMnzZxp8tWGQX2z27Sg",
+          "activity_status": 1,
+          "created_at": 1797996659000,
+          "participate_count": 1,
+          "visit_count": 2,
+          "title": "取快递 方便",
+          "owner_avatar": "https://avatar3.pddpic.com/a/Q0FvcklZRExlNnVlRU9LWWxqQ2pWdkorZGcwQkZZcUMyZz09djA0-1774665508?imageMogr2/thumbnail/100x",
+          "owner_nick_name": "鲜果邻里严选",
+          "owner_user_no": "oA3wSrjvRYtlcUyfGvMb6Q==",
+          "goods_max_price": 100,
+          "goods_min_price": 100,
+          "display_image_list": [
+            {
+              "type": 0,
+              "pic_url": "https://commimg.pddpic.com/activity-image/2026-12-23/485085a8-fc31-496f-8162-ada5f9d482b5.png.suffix.png"
+            }
+          ],
+          "preload_bg_url": "",
+          "participant_list": [
+            {
+              "avatar": "https://avatar3.pddpic.com/a/Q0NETHI1dlljVDdKWFJkdkhGbGJmVzBGVkhWdXZOZFlXQT09djA0-1712379860?imageMogr2/thumbnail/100x",
+              "nick_name": "Biu biu ",
+              "created_at": 1797996772000,
+              "participate_no": 1,
+              "goods_name": "邻里代取快递服务",
+              "goods_specification": "",
+              "goods_number": 1
+            }
+          ],
+          "activity_type": 0,
+          "display_type": 0,
+          "ban_status": 0,
+          "server_time": 1798036137623,
+          "sort": 0,
+          "red_packet_group": false,
+          "start_at": 1797996574000,
+          "end_at": 1798601374000,
+          "is_share": 1,
+          "is_show": 1,
+          "is_supply_chain_activity": false,
+          "is_admin": 0,
+          "is_subscribe": 0,
+          "sub_activity_type": 0,
+          "supply_type_list": [],
+          "inform_type": 1,
+          "activity_category": 0,
+          "prize_nos": [],
+          "prize_deco": {},
+          "can_multi_level_help_sell": false,
+          "can_multi_copy_hs": false,
+          "multi_copy_hs": 0,
+          "is_delay_commission": false,
+          "can_one_create_help_sell": false,
+          "mark_ext_info": [],
+          "label_list": [],
+          "is_enterprise_tag_user": false,
+          "activity_tag_vo": {
+            "is_star": false,
+            "tag_show_volist": [],
+            "traceable_act": false,
+            "is_default_free_express": true
+          },
+          "is_corona_group": false,
+          "express_type_list": [
+            10
+          ],
+          "show_label_vo": {
+            "before_title_label_list": [],
+            "after_price_label_list": [],
+            "over_price_label_list": [
+              {
+                "label_id": 10208,
+                "label_type": 1,
+                "text": "全国包邮",
+                "style": "color: #07C160; border-color: rgba(7,193,96,0.4);background-color: #FFFFFF;"
+              }
+            ],
+            "bottom_banner_label_list": [],
+            "under_banner_label_list": []
+          },
+          "feeds_label_info": {
+            "over_price_label_list": [
+              {
+                "label_id": 10208,
+                "label_type": 1,
+                "text": "全国包邮",
+                "style": "color: #07C160; border-color: rgba(7,193,96,0.4);background-color: #FFFFFF;",
+                "label_source": 1
+              }
+            ]
+          },
+          "comments_infos": [],
+          "comments_data_info_list": [],
+          "feeds_type": 1,
+          "feed_goods_list": [
+            {
+              "goods_name": "邻里代取快递服务",
+              "goods_cover": "https://commimg.pddpic.com/activity-image/2026-12-23/485085a8-fc31-496f-8162-ada5f9d482b5.png.suffix.png"
+            }
+          ],
+          "rec_report_goods_id_list": [
+            1045667183823
+          ],
+          "is_self_pricing": false,
+          "is_supply_support": false
+        }
+      ],
+      "list_id": "s-303170eb-fedd-11f1-86a1-354571d427f0",
+      "request_id": "r-303170ea-fedd-11f1-86a1-b17c9175ac61"
     }
   },
   "/api/ktt_rec/rec_feeds/query_personal_page_is_show_video_tab": {
@@ -6482,7 +6589,7 @@ module.exports = {
     "errorCode": 1000000,
     "errorMsg": null,
     "result": {
-      "token": "mock_microbusiness_token_placeholder",
+      "token": "microbusiness_1-V6Cof3U0kFM8aoAleSccJ5bSum0s2Uenk23nPjRQjiNM4VuPie1vp6KROqKV2HTC36KWtbDQ/lxGykZGJhHWzL+pURj2h4DvafmnChzf4t4_20194005347_7145995714",
       "mallId": 20194005347
     }
   },
@@ -11763,5 +11870,174 @@ module.exports = {
         }
       }
     }
+  },
+  "/api/ktt/papeete/activity/statistics": {
+    "success": true,
+    "error_code": 1000000,
+    "errorCode": 1000000,
+    "error_msg": "",
+    "errorMsg": "",
+    "income_analysis": {
+      "actual_income": "1.98",
+      "total_income": "2.00",
+      "total_refund_amount": "0.00",
+      "total_service_fee": "0.02",
+      "self_income": "2.00",
+      "help_sell_income": "0.00",
+      "commission_income": "0.00",
+      "channel_and_plat_commission": "0.00"
+    },
+    "participation_analysis": {
+      "order_count": 2,
+      "order_user_count": 2,
+      "order_tot_amt": 200,
+      "view_count": 12,
+      "conversion_rate": 0.17
+    },
+    "push_msg_analysis": {},
+    "request_view_type_list": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "result": {
+      "baseVo": {
+        "totalIncome": "1.98",
+        "orderAmount": 200,
+        "orderRefundAmount": 0,
+        "orderCnt": 2,
+        "orderUserCnt": 2
+      },
+      "supplyVo": {
+        "totalServiceFee": "0.02",
+        "selfSellAmount": "2.00",
+        "helpSellAmount": "0.00",
+        "totalRefund": "0.00",
+        "commissionStatisticVolist": []
+      }
+    }
+  },
+  "/api/ktt/papeete/activity/query/commodity_warehouse_data": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "order_amount": 200,
+      "order_refund_amount": 0
+    }
+  },
+  "/api/ktt/papeete/activity/query_activity_customs_statistics": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "order_user_analysis": {
+        "new_user_cnt": 2,
+        "old_user_cnt": 0,
+        "return_user_cnt": 0
+      },
+      "flow_stats_analysis_vo": {
+        "visit_cnt": 2,
+        "share_cnt": 0
+      },
+      "potential_user_analysis_vo": {
+        "non_activate_user_cnt": 0,
+        "high_potential_user_cnt": 0,
+        "repeat_order_user_cnt": 0
+      }
+    }
+  },
+  "/api/ktt/papeete/commission_briefly": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "total_commission": {
+        "actual_commission": 0,
+        "pre_commission_cnt": 0,
+        "pre_commission_amount": 0,
+        "commission": 0
+      }
+    }
+  },
+  "/api/ktt_gateway/api/user/mall/query_mall_audit_info": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "mall_id": "548025921",
+      "audit_status": 2,
+      "has_apply": true,
+      "can_bind_card": true,
+      "subject_type": 1,
+      "c_mall_audit_info": {
+        "audit_status": 2,
+        "audit_msg": "",
+        "refuse_reason_list": []
+      }
+    }
+  },
+  "/api/collection_activity/activity/withdraw/query_balance_ontheway": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "balance_ontheway": 0,
+      "has_ontheway": false
+    }
+  },
+  "/api/ktt_gateway/earth/cmall/query_mall_change_status": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "status": 0
+    }
+  },
+  "/api/ktt_gateway/user/exempt/entry/query": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "show_entry": false
+    }
+  },
+  "/api/collection_activity/activity/withdraw/valid_billing_start_date": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "valid_billing_start_date": "2026-12-01"
+    }
+  },
+  "/api/ktt/safe/complaint/frozen_order/has_new": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "has_new": false
+    }
+  },
+  "/api/ktt_gateway/charge_entry/query_validation": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "valid": false
+    }
+  },
+  "/api/ktt_penalty/query/list": {
+    "success": true,
+    "error_code": 1000000,
+    "result": {
+      "list": [],
+      "total": 0,
+      "has_more": false
+    }
+  },
+  "/api/ktt/safe/with_draw/check": {
+    "success": true,
+    "error_code": 1000000,
+    "status": 1,
+    "has_manual_review": false,
+    "meet_black": false,
+    "tip_info": "",
+    "result": {
+      "status": 1,
+      "has_manual_review": false,
+      "meet_black": false,
+      "tip_info": ""
+    }
   }
-}
+};
