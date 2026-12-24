@@ -249,7 +249,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Calendar, InfoFilled, WarningFilled } from '@element-plus/icons-vue'
 import { MINI_QR_SVG } from '@/api/dtt/coreData'
-import { fetchFinanceLedgers, fetchFinanceSummary, fetchFinanceWithdraws } from '@/api/dtt/realApi'
+import { applyFinanceWithdraw, fetchFinanceLedgers, fetchFinanceSummary, fetchFinanceWithdraws } from '@/api/dtt/realApi'
 import { fenToYuan, fenToYuanText } from '@/api/dtt/money'
 
 const subView = ref<'home' | 'bills' | 'invoice'>('home')
@@ -276,7 +276,10 @@ async function loadFinance() {
       fetchFinanceLedgers({ page: 1, pageSize: 100 }),
       fetchFinanceWithdraws({ page: 1, pageSize: 100 })
     ])
-    balanceText.value = summary.availableBalanceYuan || fenToYuanText(summary.availableBalanceFen)
+    const balanceFen = Number(summary.availableBalanceFen)
+    balanceText.value = Number.isFinite(balanceFen)
+      ? fenToYuanText(balanceFen)
+      : (summary.availableBalanceYuan || '0.00')
     const list = ledgers.list || []
     ledgerRows.value = list.map((row: any) => ({
       entryTime: String(row.created_at || ''),
@@ -293,11 +296,26 @@ async function loadFinance() {
     expenseAmountText.value = fenToYuanText(Math.abs(expenses.reduce((s: number, r: any) => s + Number(r.amount_fen || 0), 0)))
     withdrawRows.value = (withdraws.list || []).map((row: any) => ({
       withdrawTime: String(row.created_at || ''),
-      amount: fenToYuan(row.amount_fen).toFixed(2),
+      amount: fenToYuanText(row.amount_fen),
       status: Number(row.status) === 2 ? '已到账' : Number(row.status) === 3 ? '已驳回' : '处理中'
     }))
   } catch (err: any) {
     ElMessage.error(err?.message || '加载资金数据失败')
+  }
+}
+
+async function submitWithdraw(amountYuan: number) {
+  const fen = Math.round(Number(amountYuan) * 100)
+  if (!Number.isFinite(fen) || fen <= 0) {
+    ElMessage.warning('提现金额必须大于 0')
+    return
+  }
+  try {
+    await applyFinanceWithdraw(fen / 100)
+    await loadFinance()
+    ElMessage.success('提现申请已提交')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '提现失败')
   }
 }
 

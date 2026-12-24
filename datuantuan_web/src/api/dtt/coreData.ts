@@ -6,6 +6,7 @@ import {
   deleteGoodsApi,
   fetchActivitiesPage,
   fetchActivityDetail,
+  fetchGoodsDetail,
   fetchGoodsPage,
   fetchLibraryCategories,
   fetchShopInfoFromMe,
@@ -35,6 +36,7 @@ export interface DttGoodsItem {
   shippingTemplate?: string
   inMall: boolean
   image?: string
+  images?: string[]
   updatedAt: string
 }
 
@@ -380,6 +382,8 @@ export async function saveGoodsRemote(
   editingId?: string | null,
 ) {
   if (USE_MOCK) return null
+  const images = (item.images || (item.image ? [item.image] : [])).map((url) => String(url || '').trim()).filter(Boolean)
+  const coverUrl = String(item.image || images[0] || '').trim()
   if (editingId) {
     return updateGoodsApi(editingId, {
       title: item.title,
@@ -389,6 +393,8 @@ export async function saveGoodsRemote(
       platformCategoryPath: item.category,
       platformCategoryId: item.platformCategoryId,
       status: item.status === '已下架' ? 2 : 1,
+      coverUrl,
+      images,
     })
   }
   return createGoodsApi({
@@ -399,7 +405,17 @@ export async function saveGoodsRemote(
     stock: item.stock,
     platformCategoryPath: item.category,
     platformCategoryId: item.platformCategoryId,
+    coverUrl,
+    images,
   })
+}
+
+export async function loadGoodsDetail(id: string) {
+  if (USE_MOCK) {
+    return getGoodsList().find((g) => g.id === id || g.goodsId === id) || null
+  }
+  const detail = await fetchGoodsDetail(id)
+  return detail
 }
 
 export async function deleteGoodsRemote(ids: string[]) {

@@ -154,9 +154,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { applyAftersaleRemote, fetchOrders, reviewAftersaleRemote } from '@/api/dtt/orders'
 
 interface BatchRefundOrder {
     id: string
@@ -203,27 +204,41 @@ const page = ref(1)
 const pageSize = ref(20)
 const selectedIds = ref<string[]>([])
 
-const orders = ref<BatchRefundOrder[]>([
-    {
-        id: '261223-626891200031108',
-        ownerName: '鲜果邻里严选',
-        followNo: 1,
-        nickname: '呵呵',
-        activity: '（店铺）我的好货',
-        goodsName: '邻里代取快递服务',
-        unitPrice: 1,
-        qty: 1,
-        canceledQty: 0,
-        refundedAmount: 0,
-        cancelQty: 1,
-        totalAmount: 1,
-        paidAmount: 1,
-        orderStatus: '已支付',
-        refundStatus: '',
-        pickupSite: '',
-        itemChecked: false
+const orders = ref<BatchRefundOrder[]>([])
+
+async function loadRefundOrders() {
+    try {
+        const res = await fetchOrders('group')
+        orders.value = (res.data || []).map((item) => {
+            const qty = Number(item.quantity || 1)
+            const paid = Number(item.amount || 0)
+            const refunded = Number(item.refundAmount || 0)
+            const unitPrice = qty > 0 ? Number((paid / qty).toFixed(2)) : paid
+            return {
+                id: String(item.id),
+                ownerName: item.ownerName || '团长',
+                followNo: Number(String(item.followNo || '').replace('#', '')) || 0,
+                nickname: item.nickname || '',
+                activity: item.activityTitle || '',
+                goodsName: item.goodsName || '',
+                unitPrice,
+                qty,
+                canceledQty: 0,
+                refundedAmount: refunded,
+                cancelQty: qty,
+                totalAmount: paid,
+                paidAmount: paid,
+                orderStatus: item.orderStatus,
+                refundStatus: item.aftersaleStatus === '已退款' || refunded > 0 ? '已退款' : '待退款',
+                pickupSite: item.siteName || '',
+                itemChecked: false
+            } as BatchRefundOrder
+        })
+    } catch (err: any) {
+        orders.value = []
+        ElMessage.error(err?.message || '加载可退款订单失败')
     }
-])
+}
 
 const filteredOrders = computed(() => {
     return orders.value.filter(item => {
@@ -255,19 +270,30 @@ function handleBatchRefund() {
         cancelButtonText: '取消',
         type: 'warning'
     })
-        .then(() => {
-            orders.value.forEach(o => {
-                if (selectedIds.value.includes(o.id)) {
-                    o.refundStatus = '已退款'
-                    o.canceledQty = o.cancelQty
-                    o.refundedAmount = o.unitPrice * o.cancelQty
+        .then(async () => {
+            try {
+                for (const order of orders.value) {
+                    if (!selectedIds.value.includes(order.id) || order.refundStatus === '已退款') continue
+                    const amountYuan = Number((order.unitPrice * order.cancelQty).toFixed(2))
+                    const created = await applyAftersaleRemote(order.id, amountYuan, '批量退款', 1)
+                    if (created?.id) {
+                        await reviewAftersaleRemote(String(created.id), 'approve', '批量退款通过')
+                    }
                 }
-            })
-            selectedIds.value = []
-            ElMessage.success('批量退款任务已提交')
+                selectedIds.value = []
+                await loadRefundOrders()
+                ElMessage.success('批量退款任务已提交')
+            } catch (err: any) {
+                ElMessage.error(err?.message || '批量退款失败')
+                await loadRefundOrders()
+            }
         })
         .catch(() => {})
 }
+
+onMounted(() => {
+    loadRefundOrders()
+})
 
 function goTaskList() {
     router.push('/orders/batch_refund/task_list')

@@ -93,6 +93,12 @@ function applyAuthHeaders(config: InternalAxiosRequestConfig, token: string) {
 
 service.interceptors.request.use((config) => {
   applyAuthHeaders(config, getStoredToken())
+  if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+    if (config.headers) {
+      delete (config.headers as Record<string, unknown>)['Content-Type']
+      delete (config.headers as Record<string, unknown>)['content-type']
+    }
+  }
   return config
 })
 
