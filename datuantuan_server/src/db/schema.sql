@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS goods_library_categories (
   captain_id INTEGER NOT NULL DEFAULT 1,
   name TEXT NOT NULL,
   sort_order INTEGER NOT NULL DEFAULT 0,
+  is_sys_default INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -198,3 +199,15 @@ CREATE TABLE IF NOT EXISTS supplier_settlements (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS captain_follows (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  follower_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL,
+  visit_count INTEGER NOT NULL DEFAULT 1,
+  last_visit_at TEXT NOT NULL DEFAULT (datetime('now')),
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (follower_id, captain_id)
+);
+CREATE INDEX IF NOT EXISTS idx_captain_follows_follower ON captain_follows (follower_id, last_visit_at DESC);
+CREATE INDEX IF NOT EXISTS idx_captain_follows_captain ON captain_follows (captain_id);

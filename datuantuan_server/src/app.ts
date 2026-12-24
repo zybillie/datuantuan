@@ -7,6 +7,7 @@ import { registerActivityRoutes } from './routes/activities.js';
 import { registerAuthRoutes } from './routes/auth.js';
 import { registerCategoryRoutes } from './routes/categories.js';
 import { registerFinanceRoutes } from './routes/finance.js';
+import { registerFollowRoutes } from './routes/follows.js';
 import { registerGoodsRoutes } from './routes/goods.js';
 import { registerHealthRoutes } from './routes/health.js';
 import { registerMemberRoutes } from './routes/members.js';
@@ -56,6 +57,7 @@ export async function buildApp(options?: { dbPath?: string; logger?: boolean }):
   registerOrderRoutes(app, db);
   registerMemberRoutes(app, db);
   registerFinanceRoutes(app, db);
+  registerFollowRoutes(app, db);
   registerPcOpsRoutes(app, db);
   registerSupplierRoutes(app, db);
 

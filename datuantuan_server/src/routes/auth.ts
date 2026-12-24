@@ -12,6 +12,18 @@ interface WxSessionResp {
   errmsg?: string;
 }
 
+function formatUser(user: Record<string, unknown> | undefined) {
+  return {
+    id: Number(user?.id),
+    role: user?.role,
+    nickname: user?.nickname,
+    avatarUrl: user?.avatar_url,
+    phone: user?.phone,
+    realName: user?.real_name,
+    shopName: user?.shop_name,
+  };
+}
+
 export function registerAuthRoutes(app: FastifyInstance, db: DatabaseClient): void {
   // Real WeChat mini-program login via jscode2session
   app.post<{ Body: { code?: string; nickname?: string; avatarUrl?: string } }>(
@@ -58,6 +70,14 @@ export function registerAuthRoutes(app: FastifyInstance, db: DatabaseClient): vo
           ],
         );
         user = db.get<Record<string, unknown>>('SELECT * FROM users WHERE id = ?', [res.lastInsertRowid]);
+        // Auto-follow default captain A for newly created WeChat members so homepage feed is ready
+        if (user) {
+          db.run(
+            `INSERT OR IGNORE INTO captain_follows (follower_id, captain_id, visit_count)
+             VALUES (?, 1, 1)`,
+            [Number(user.id)],
+          );
+        }
       }
 
       const token = signToken({
@@ -68,36 +88,72 @@ export function registerAuthRoutes(app: FastifyInstance, db: DatabaseClient): vo
 
       return ok({
         token,
-        user: {
-          id: Number(user?.id),
-          role: user?.role,
-          nickname: user?.nickname,
-          avatarUrl: user?.avatar_url,
-          phone: user?.phone,
-          realName: user?.real_name,
-          shopName: user?.shop_name,
-        },
+        user: formatUser(user),
       });
     },
   );
 
-  // PC / QA dev login (disabled when ALLOW_DEV_LOGIN=false)
-  app.post<{ Body: { phone?: string; role?: string } }>(
+  // List preset test accounts for dual-account switching (captain A / member B)
+  app.get('/api/auth/test-accounts', async (_request, reply) => {
+    if (!config.allowDevLogin) {
+      return reply.code(403).send(fail(40301, '当前环境已关闭开发登录'));
+    }
+    const rows = db.all<Record<string, unknown>>(
+      `SELECT id, role, nickname, avatar_url, phone, real_name, shop_name
+       FROM users
+       WHERE status = 1 AND phone != ''
+       ORDER BY CASE role WHEN 'captain' THEN 0 WHEN 'member' THEN 1 ELSE 2 END, id ASC
+       LIMIT 20`,
+    );
+    const list = rows.map((u) => {
+      const role = String(u.role || 'member');
+      const roleLabel = role === 'captain' ? '团长号' : role === 'member' ? '团员号' : role;
+      return {
+        ...formatUser(u),
+        label: `${roleLabel} · ${String(u.nickname || u.phone)}`,
+      };
+    });
+    return ok({ list, total: list.length });
+  });
+
+  // PC / QA dev login & multi-account switching (disabled when ALLOW_DEV_LOGIN=false)
+  app.post<{ Body: { userId?: number; phone?: string; role?: string; nickname?: string } }>(
     '/api/auth/dev-login',
     async (request, reply) => {
       if (!config.allowDevLogin) {
         return reply.code(403).send(fail(40301, '当前环境已关闭开发登录'));
       }
-      const phone = String(request.body?.phone || '13800138000').trim();
-      let user = db.get<Record<string, unknown>>('SELECT * FROM users WHERE phone = ?', [phone]);
-      if (!user) {
-        const role = String(request.body?.role || 'captain');
-        const res = db.run(
-          `INSERT INTO users (openid, role, nickname, phone) VALUES (?, ?, ?, ?)`,
-          [`dev_${phone}`, role, `用户${phone.slice(-4)}`, phone],
-        );
-        user = db.get<Record<string, unknown>>('SELECT * FROM users WHERE id = ?', [res.lastInsertRowid]);
+      const b = request.body || {};
+      let user: Record<string, unknown> | undefined;
+
+      if (b.userId !== undefined && Number(b.userId) > 0) {
+        user = db.get<Record<string, unknown>>('SELECT * FROM users WHERE id = ?', [Number(b.userId)]);
+        if (!user) {
+          return reply.code(404).send(fail(40401, '测试账号不存在'));
+        }
+      } else {
+        const reqRole = String(b.role || '').trim();
+        const defaultPhone = reqRole === 'member' ? '13900139001' : '13800138000';
+        const phone = String(b.phone || defaultPhone).trim();
+        user = db.get<Record<string, unknown>>('SELECT * FROM users WHERE phone = ?', [phone]);
+        if (!user) {
+          const role = reqRole || 'captain';
+          const nickname = String(b.nickname || '').trim() || `用户${phone.slice(-4)}`;
+          const res = db.run(
+            `INSERT INTO users (openid, role, nickname, phone) VALUES (?, ?, ?, ?)`,
+            [`dev_${phone}`, role, nickname, phone],
+          );
+          user = db.get<Record<string, unknown>>('SELECT * FROM users WHERE id = ?', [res.lastInsertRowid]);
+          if (user && role === 'member') {
+            db.run(
+              `INSERT OR IGNORE INTO captain_follows (follower_id, captain_id, visit_count)
+               VALUES (?, 1, 1)`,
+              [Number(user.id)],
+            );
+          }
+        }
       }
+
       const token = signToken({
         userId: Number(user?.id),
         role: String(user?.role || 'captain'),
@@ -105,15 +161,7 @@ export function registerAuthRoutes(app: FastifyInstance, db: DatabaseClient): vo
       });
       return ok({
         token,
-        user: {
-          id: Number(user?.id),
-          role: user?.role,
-          nickname: user?.nickname,
-          avatarUrl: user?.avatar_url,
-          phone: user?.phone,
-          realName: user?.real_name,
-          shopName: user?.shop_name,
-        },
+        user: formatUser(user),
       });
     },
   );
@@ -125,14 +173,6 @@ export function registerAuthRoutes(app: FastifyInstance, db: DatabaseClient): vo
     if (!user) {
       return reply.code(404).send(fail(40401, '用户不存在'));
     }
-    return ok({
-      id: Number(user.id),
-      role: user.role,
-      nickname: user.nickname,
-      avatarUrl: user.avatar_url,
-      phone: user.phone,
-      realName: user.real_name,
-      shopName: user.shop_name,
-    });
+    return ok(formatUser(user));
   });
 }

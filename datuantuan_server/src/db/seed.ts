@@ -1,6 +1,19 @@
 import fs from 'node:fs';
 import type { DatabaseClient } from './database.js';
 
+export const DEFAULT_UNCATEGORIZED_ID = 22775221;
+const DEFAULT_FRESH_FRUIT_ID = 28407218;
+const DEFAULT_DAILY_GOODS_ID = 28407221;
+
+const FALLBACK_GOODS_LIBRARY_CATEGORIES = [
+  { category_id: 28407219, category_name: '肉禽蛋奶', priory: 6, is_sys_default: false },
+  { category_id: 28407218, category_name: '时令鲜果', priory: 5, is_sys_default: false },
+  { category_id: 28407220, category_name: '休闲零食', priory: 4, is_sys_default: false },
+  { category_id: 28407221, category_name: '粮油日用', priory: 3, is_sys_default: false },
+  { category_id: 28408457, category_name: '花', priory: 2, is_sys_default: false },
+  { category_id: DEFAULT_UNCATEGORIZED_ID, category_name: '未分类', priory: 1, is_sys_default: true },
+];
+
 interface PcCategoryNode {
   id: number;
   name: string;
@@ -20,14 +33,35 @@ interface SupplierCategoryNode {
   goodsPropertyList?: unknown[];
 }
 
+interface GoodsLibraryCategorySeed {
+  id?: number;
+  name?: string;
+  category_id?: number;
+  category_name?: string;
+  priory?: number;
+  is_sys_default?: boolean;
+}
+
 interface CategoriesJson {
   pcCategories?: PcCategoryNode[];
   supplierCategories?: SupplierCategoryNode[];
-  goodsLibraryCategories?: Array<{ id?: number; name?: string; category_id?: number; category_name?: string }>;
+  goodsLibraryCategories?: GoodsLibraryCategorySeed[];
+}
+
+function ensureGoodsLibraryCategoriesSchema(db: DatabaseClient): void {
+  const cols = db.all<{ name: string }>('PRAGMA table_info(goods_library_categories)');
+  const hasSysDefault = cols.some((c) => c.name === 'is_sys_default');
+  if (!hasSysDefault) {
+    db.run('ALTER TABLE goods_library_categories ADD COLUMN is_sys_default INTEGER NOT NULL DEFAULT 0');
+  }
 }
 
 export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): void {
+  ensureGoodsLibraryCategoriesSchema(db);
+
   db.transaction(() => {
+    let libSeedList: GoodsLibraryCategorySeed[] = FALLBACK_GOODS_LIBRARY_CATEGORIES;
+
     // 1. Seed categories from data/goods-categories.json (idempotent upsert)
     if (fs.existsSync(categoriesJsonPath)) {
       const raw = JSON.parse(fs.readFileSync(categoriesJsonPath, 'utf8')) as CategoriesJson;
@@ -80,18 +114,37 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
         }
       }
 
-      if (Array.isArray(raw.goodsLibraryCategories)) {
-        let libSort = 0;
-        for (const item of raw.goodsLibraryCategories) {
-          libSort += 1;
-          db.run(
-            `INSERT OR IGNORE INTO goods_library_categories (id, captain_id, name, sort_order)
-             VALUES (?, 1, ?, ?)`,
-            [item.category_id ?? item.id ?? libSort, item.category_name ?? item.name ?? "", libSort],
-          );
-        }
+      if (Array.isArray(raw.goodsLibraryCategories) && raw.goodsLibraryCategories.length > 0) {
+        libSeedList = raw.goodsLibraryCategories;
       }
     }
+
+    // Seed captain's goods library custom categories (idempotent, never overwrites user edits)
+    const existingLibCount = Number(
+      db.get<{ c: number }>('SELECT COUNT(*) AS c FROM goods_library_categories')?.c ?? 0,
+    );
+    if (existingLibCount === 0) {
+      let libSort = 0;
+      for (const item of libSeedList) {
+        libSort += 1;
+        const catId = Number(item.category_id ?? item.id ?? libSort);
+        const catName = String(item.category_name ?? item.name ?? '').trim();
+        if (!catName) continue;
+        const isSysDefault = item.is_sys_default || catId === DEFAULT_UNCATEGORIZED_ID ? 1 : 0;
+        db.run(
+          `INSERT OR IGNORE INTO goods_library_categories (id, captain_id, name, sort_order, is_sys_default)
+           VALUES (?, 1, ?, ?, ?)`,
+          [catId, catName, libSort, isSysDefault],
+        );
+      }
+    }
+    // Always ensure the system default "未分类" row exists and is flagged
+    db.run(
+      `INSERT OR IGNORE INTO goods_library_categories (id, captain_id, name, sort_order, is_sys_default)
+       VALUES (?, 1, '未分类', 9999, 1)`,
+      [DEFAULT_UNCATEGORIZED_ID],
+    );
+    db.run('UPDATE goods_library_categories SET is_sys_default = 1 WHERE id = ?', [DEFAULT_UNCATEGORIZED_ID]);
 
     // 2. Seed initial captain & sample members if users table is empty
     const userCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM users')?.c ?? 0);
@@ -115,15 +168,52 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
     if (goodsCount === 0) {
       db.run(
         `INSERT INTO goods (id, captain_id, library_category_id, platform_category_id, platform_category_path, title, subtitle, price_fen, original_price_fen, stock, sales_count, status)
-         VALUES (1, 1, 1, 423, '男装 > 衬衫 > 衬衫', '新疆长绒棉免烫白衬衫', '纯棉透气 经典版型', 12900, 16900, 100, 12, 1)`,
+         VALUES (1, 1, ?, 423, '男装 > 衬衫 > 衬衫', '新疆长绒棉免烫白衬衫', '纯棉透气 经典版型', 12900, 16900, 100, 12, 1)`,
+        [DEFAULT_DAILY_GOODS_ID],
       );
       db.run(
         `INSERT INTO goods (id, captain_id, library_category_id, platform_category_id, platform_category_path, title, subtitle, price_fen, original_price_fen, stock, sales_count, status)
-         VALUES (2, 1, 2, 1, '时令鲜果', '丹东红颜九九草莓 3斤装', '产地直发 现摘现发', 5990, 7990, 80, 26, 1)`,
+         VALUES (2, 1, ?, 1, '时令鲜果', '丹东红颜九九草莓 3斤装', '产地直发 现摘现发', 5990, 7990, 80, 26, 1)`,
+        [DEFAULT_FRESH_FRUIT_ID],
       );
       db.run(
         `INSERT INTO goods_skus (goods_id, sku_name, price_fen, stock, sku_code)
          VALUES (1, 'L码 白色', 12900, 50, 'SKU-1-L'), (1, 'XL码 白色', 12900, 50, 'SKU-1-XL'), (2, '3斤礼盒装', 5990, 80, 'SKU-2-3J')`,
+      );
+    } else {
+      // Repair legacy persisted rows whose library_category_id is NULL or points to a non-existent category (e.g. old 1/2)
+      const hasFreshFruit = Boolean(
+        db.get('SELECT id FROM goods_library_categories WHERE id = ?', [DEFAULT_FRESH_FRUIT_ID]),
+      );
+      const hasDailyGoods = Boolean(
+        db.get('SELECT id FROM goods_library_categories WHERE id = ?', [DEFAULT_DAILY_GOODS_ID]),
+      );
+      if (hasFreshFruit) {
+        db.run(
+          `UPDATE goods
+           SET library_category_id = ?
+           WHERE status != 3
+             AND (library_category_id IS NULL OR library_category_id NOT IN (SELECT id FROM goods_library_categories))
+             AND (library_category_id = 2 OR title LIKE '%草莓%' OR platform_category_path LIKE '%鲜果%')`,
+          [DEFAULT_FRESH_FRUIT_ID],
+        );
+      }
+      if (hasDailyGoods) {
+        db.run(
+          `UPDATE goods
+           SET library_category_id = ?
+           WHERE status != 3
+             AND (library_category_id IS NULL OR library_category_id NOT IN (SELECT id FROM goods_library_categories))
+             AND library_category_id = 1`,
+          [DEFAULT_DAILY_GOODS_ID],
+        );
+      }
+      db.run(
+        `UPDATE goods
+         SET library_category_id = ?
+         WHERE status != 3
+           AND (library_category_id IS NULL OR library_category_id NOT IN (SELECT id FROM goods_library_categories))`,
+        [DEFAULT_UNCATEGORIZED_ID],
       );
     }
 
@@ -150,6 +240,14 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
       db.run(
         `INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark)
          VALUES (1, 'tech_service_fee', 'SEED-ORD-001', -2, 198, '技术服务费 0.6%')`,
+      );
+    }
+    // 6. Seed default captain follow relationships (member B -> captain A) if empty
+    const followCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM captain_follows')?.c ?? 0);
+    if (followCount === 0) {
+      db.run(
+        `INSERT OR IGNORE INTO captain_follows (follower_id, captain_id, visit_count)
+         VALUES (2, 1, 5), (3, 1, 2)`,
       );
     }
   });

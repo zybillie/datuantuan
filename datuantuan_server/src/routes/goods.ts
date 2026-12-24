@@ -1,8 +1,18 @@
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
+import { DEFAULT_UNCATEGORIZED_ID } from '../db/seed.js';
 import { requireAuth } from '../middleware/auth.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+
+function resolveLibraryCategoryId(db: DatabaseClient, rawId: unknown): number {
+  const num = Number(rawId);
+  if (Number.isFinite(num) && num > 0) {
+    const exists = db.get<{ id: number }>('SELECT id FROM goods_library_categories WHERE id = ?', [num]);
+    if (exists) return num;
+  }
+  return DEFAULT_UNCATEGORIZED_ID;
+}
 
 export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): void {
   app.get<{ Querystring: Record<string, unknown> }>('/api/goods', async (request) => {
@@ -14,9 +24,13 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       where.push('status = ?');
       params.push(Number(request.query.status));
     }
-    if (request.query.libraryCategoryId) {
+    const libCatRaw =
+      request.query.libraryCategoryId ??
+      request.query.library_category_id ??
+      request.query.category_id;
+    if (libCatRaw !== undefined && libCatRaw !== '' && Number(libCatRaw) > 0) {
       where.push('library_category_id = ?');
-      params.push(Number(request.query.libraryCategoryId));
+      params.push(Number(libCatRaw));
     }
     if (request.query.platformCategoryId) {
       where.push('platform_category_id = ?');
@@ -54,6 +68,8 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       title?: string;
       subtitle?: string;
       libraryCategoryId?: number;
+      library_category_id?: number;
+      category_id?: number;
       platformCategoryId?: number;
       platformCategoryPath?: string;
       coverUrl?: string;
@@ -72,6 +88,10 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
     }
     const priceFen = Math.max(0, Number(b.priceFen ?? 0));
     const stock = Math.max(0, Number(b.stock ?? 0));
+    const libCatId = resolveLibraryCategoryId(
+      db,
+      b.libraryCategoryId ?? b.library_category_id ?? b.category_id,
+    );
 
     const goodsId = db.transaction(() => {
       const res = db.run(
@@ -80,7 +100,7 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           request.authUser!.userId,
-          b.libraryCategoryId ?? null,
+          libCatId,
           b.platformCategoryId ?? null,
           String(b.platformCategoryPath || ''),
           title,
@@ -119,6 +139,12 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       return reply.code(404).send(fail(40402, '商品不存在'));
     }
     const b = request.body || {};
+    const incomingLibCat = b.libraryCategoryId ?? b.library_category_id ?? b.category_id;
+    const nextLibCat =
+      incomingLibCat !== undefined
+        ? resolveLibraryCategoryId(db, incomingLibCat)
+        : (existing.library_category_id as SqlValue);
+
     db.run(
       `UPDATE goods SET
         title = ?, subtitle = ?, library_category_id = ?, platform_category_id = ?,
@@ -127,7 +153,7 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       [
         b.title !== undefined ? String(b.title) : String(existing.title),
         b.subtitle !== undefined ? String(b.subtitle) : String(existing.subtitle),
-        b.libraryCategoryId !== undefined ? Number(b.libraryCategoryId) : (existing.library_category_id as SqlValue),
+        nextLibCat,
         b.platformCategoryId !== undefined ? Number(b.platformCategoryId) : (existing.platform_category_id as SqlValue),
         b.platformCategoryPath !== undefined ? String(b.platformCategoryPath) : String(existing.platform_category_path),
         b.priceFen !== undefined ? Number(b.priceFen) : Number(existing.price_fen),

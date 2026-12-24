@@ -344,8 +344,139 @@ async function run() {
     });
     assert.equal(missingActRes.statusCode, 404);
 
+    // 15. Goods Library Custom Categories (KTT + REST CRUD, sort, goods filter, delete fallback)
+    const kttLibCatRes = await app.inject({
+      method: 'GET',
+      url: '/api/ktt_group/goods_library/category/query?is_show_goods_count=true',
+    });
+    assert.equal(kttLibCatRes.statusCode, 200);
+    const kttLibBody = kttLibCatRes.json().result;
+    assert.ok(Array.isArray(kttLibBody.list) && kttLibBody.list.length >= 6);
+    assert.ok(Array.isArray(kttLibBody.predefined_category_names) && kttLibBody.predefined_category_names.length > 0);
+    assert.equal(kttLibBody.upper_limit, 200);
+    const freshFruitCat = kttLibBody.list.find((c: { category_name: string }) => c.category_name === '时令鲜果');
+    assert.ok(freshFruitCat && freshFruitCat.goods_material_count >= 1);
+
+    const kttCreateCatRes = await app.inject({
+      method: 'POST',
+      url: '/api/ktt_group/goods_library/category/create',
+      headers: authHeaders,
+      payload: { categoryName: '应季烘焙' },
+    });
+    assert.equal(kttCreateCatRes.statusCode, 200);
+    const createdLibCatId = Number(kttCreateCatRes.json().result.category_id);
+    assert.ok(createdLibCatId > 0);
+
+    const kttUpdateCatRes = await app.inject({
+      method: 'POST',
+      url: '/api/ktt_group/goods_library/category/update',
+      headers: authHeaders,
+      payload: { categoryId: createdLibCatId, categoryName: '现烤烘焙' },
+    });
+    assert.equal(kttUpdateCatRes.statusCode, 200);
+    assert.equal(kttUpdateCatRes.json().result.category_name, '现烤烘焙');
+
+    const catGoodsRes = await app.inject({
+      method: 'POST',
+      url: '/api/goods',
+      headers: authHeaders,
+      payload: { title: '现烤黄油可颂', priceFen: 2990, stock: 30, libraryCategoryId: createdLibCatId },
+    });
+    assert.equal(catGoodsRes.statusCode, 201);
+    const catGoodsId = Number(catGoodsRes.json().result.id);
+
+    const filterByCatRes = await app.inject({
+      method: 'GET',
+      url: `/api/goods?libraryCategoryId=${createdLibCatId}`,
+    });
+    assert.equal(filterByCatRes.statusCode, 200);
+    assert.equal(filterByCatRes.json().result.total, 1);
+
+    const kttSortCatRes = await app.inject({
+      method: 'POST',
+      url: '/api/ktt_group/goods_library/category/sort',
+      headers: authHeaders,
+      payload: { category_id_list: [createdLibCatId, freshFruitCat.category_id] },
+    });
+    assert.equal(kttSortCatRes.statusCode, 200);
+    assert.equal(kttSortCatRes.json().result.list[0].category_id, createdLibCatId);
+
+    // Deleting custom category reassigns its goods to system default 未分类 (22775221)
+    const kttDelCatRes = await app.inject({
+      method: 'POST',
+      url: '/api/ktt_group/goods_library/category/delete',
+      headers: authHeaders,
+      payload: { categoryId: createdLibCatId },
+    });
+    assert.equal(kttDelCatRes.statusCode, 200);
+    const movedGoodsRes = await app.inject({ method: 'GET', url: `/api/goods/${catGoodsId}` });
+    assert.equal(movedGoodsRes.json().result.library_category_id, 22775221);
+
+    // System default category cannot be deleted
+    const delDefaultCatRes = await app.inject({
+      method: 'DELETE',
+      url: '/api/goods-library/categories/22775221',
+      headers: authHeaders,
+    });
+    assert.equal(delDefaultCatRes.statusCode, 400);
+
+    // 16. Multi-account switching + Captain Follow/Unfollow + Home Feed
+    const testAccountsRes = await app.inject({ method: 'GET', url: '/api/auth/test-accounts' });
+    assert.equal(testAccountsRes.statusCode, 200);
+    assert.ok(testAccountsRes.json().result.list.length >= 2);
+
+    const memberLoginRes = await app.inject({
+      method: 'POST',
+      url: '/api/auth/dev-login',
+      payload: { role: 'member' },
+    });
+    assert.equal(memberLoginRes.statusCode, 200);
+    assert.equal(memberLoginRes.json().result.user.role, 'member');
+    const memberHeaders = { authorization: `Bearer ${memberLoginRes.json().result.token}` };
+
+    const followedCapsRes = await app.inject({
+      method: 'GET',
+      url: '/api/follows/captains',
+      headers: memberHeaders,
+    });
+    assert.equal(followedCapsRes.statusCode, 200);
+    assert.ok(followedCapsRes.json().result.list.some((c: { captainId: number }) => c.captainId === 1));
+
+    const homeFeedRes = await app.inject({
+      method: 'GET',
+      url: '/api/feeds/home?tab=latest',
+      headers: memberHeaders,
+    });
+    assert.equal(homeFeedRes.statusCode, 200);
+    assert.ok(homeFeedRes.json().result.total >= 1);
+    assert.equal(homeFeedRes.json().result.list[0].captain_id, 1);
+
+    const unfollowRes = await app.inject({
+      method: 'DELETE',
+      url: '/api/follows/1',
+      headers: memberHeaders,
+    });
+    assert.equal(unfollowRes.statusCode, 200);
+    assert.equal(unfollowRes.json().result.isFollowing, false);
+
+    const emptyFeedRes = await app.inject({
+      method: 'GET',
+      url: '/api/feeds/home',
+      headers: memberHeaders,
+    });
+    assert.equal(emptyFeedRes.statusCode, 200);
+    assert.equal(emptyFeedRes.json().result.total, 0);
+
+    const refollowRes = await app.inject({
+      method: 'POST',
+      url: '/api/follows/1',
+      headers: memberHeaders,
+    });
+    assert.equal(refollowRes.statusCode, 200);
+    assert.equal(refollowRes.json().result.isFollowing, true);
+
     console.log(
-      'ALL SMOKE TESTS PASSED (health, 5 category APIs, auth, goods, activities, orders, members, finance/withdraw, batch-ship, after-sales+refund, stats/overview, supplier goods & settlements)',
+      'ALL SMOKE TESTS PASSED (health, categories, goods-library custom categories, auth/multi-account, follows/home-feed, goods, activities, orders, members, finance/withdraw, batch-ship, after-sales+refund, stats/overview, supplier goods & settlements)',
     );
   } finally {
     await app.close();
