@@ -1,10 +1,10 @@
 /**
  * 大团团小程序真实后端请求适配层（feat/mp-real-api-integration）
- * - 核心链路优先对接真实后端（默认 http://10.0.0.12:18330/api/*，可通过 storage '__dttApiBase' 覆盖）
+ * - 核心链路优先对接真实后端（默认 https://pf.ntmanong.cn/api/*，可通过 storage '__dttApiBase' 覆盖）
  * - 自动完成 wx.login -> /api/auth/wx-login（devtools 或 code 不可用时自动回退 /api/auth/dev-login 获取 JWT）
  * - 其余长尾接口及网络异常自动回退 mock-data.js 兜底，不改动任何业务页面布局
  */
-var DEFAULT_API_BASE = 'http://10.0.0.12:18330';
+var DEFAULT_API_BASE = 'https://pf.ntmanong.cn';
 var DEFAULT_TIMEOUT = 5000;
 var JWT_STORAGE_KEY = '__dttJwt';
 var USER_STORAGE_KEY = '__dttUser';
@@ -16,7 +16,6 @@ var DIRECT_PASSTHROUGH_PATHS = {
   '/api/ktt_group/group_query/category/query_recent_goods_category': 'POST',
   '/api/ktt_group/group_query/category/query_goods_category_search': 'POST',
   '/api/ktt_group/group_query/category/query_category_property_template': 'POST',
-  '/api/ktt_group/goods_library/category/query': 'GET',
   '/api/purchase/goods/library/supplier/query_cat_list': 'POST'
 };
 
@@ -31,7 +30,10 @@ var DIRECT_NATIVE_PREFIXES = [
   '/api/finance/',
   '/api/after-sales',
   '/api/stats/',
-  '/api/supplier/'
+  '/api/supplier/',
+  '/api/goods-library/',
+  '/api/follows/',
+  '/api/feeds/'
 ];
 
 function safeParseBody(d) {
@@ -255,9 +257,50 @@ function createApiAdapter(deps) {
 
   // ---- 数据模型映射：真实后端行 -> 快团团小程序页面结构 ----
 
+  function resolveImageUrl(url) {
+    if (!url || typeof url !== 'string') return '';
+    var u = url.trim();
+    if (!u) return '';
+    if (/^(https?:)?\/\//i.test(u) || u.indexOf('data:') === 0) return u;
+    var base = getApiBase();
+    return u.charAt(0) === '/' ? (base + u) : (base + '/' + u);
+  }
+
+  function findFallbackGoodsCover(g) {
+    var mockPage = mockData && mockData['/api/ktt_group/goods_library/material/query_page'];
+    var mList = (mockPage && mockPage.result && Array.isArray(mockPage.result.list)) ? mockPage.result.list : [];
+    if (!mList.length) return '';
+    var title = String((g && (g.title || g.goods_name)) || '');
+    var kwMap = [
+      { kw: '草莓', match: '草莓' },
+      { kw: '橙', match: '橙' },
+      { kw: '米', match: '米' },
+      { kw: '蛋', match: '蛋' },
+      { kw: '纸', match: '纸' }
+    ];
+    for (var i = 0; i < kwMap.length; i++) {
+      if (title.indexOf(kwMap[i].kw) >= 0) {
+        for (var j = 0; j < mList.length; j++) {
+          var item = mList[j];
+          var cover = item && (item.goods_cover || (Array.isArray(item.image_urls) && item.image_urls[0]) || '');
+          if (cover && String(item.goods_name || '').indexOf(kwMap[i].match) >= 0) return cover;
+        }
+      }
+    }
+    var idx = Math.abs(Number((g && (g.id || g.goods_id)) || 0)) % mList.length;
+    var pick = mList[idx] || mList[0];
+    return (pick && (pick.goods_cover || (Array.isArray(pick.image_urls) && pick.image_urls[0]))) || '';
+  }
+
   function mapGoodsRow(g) {
-    var imgs = safeParseJsonArray(g.images_json);
-    if (g.cover_url && imgs.indexOf(g.cover_url) < 0) imgs.unshift(g.cover_url);
+    var imgs = safeParseJsonArray(g.images_json).map(resolveImageUrl).filter(Boolean);
+    var cover = resolveImageUrl(g.cover_url);
+    if (cover && imgs.indexOf(cover) < 0) imgs.unshift(cover);
+    if (!imgs.length) {
+      var fb = findFallbackGoodsCover(g);
+      if (fb) imgs.push(fb);
+    }
+    cover = imgs[0] || '';
     var priceFen = Number(g.price_fen || 0);
     var origPriceFen = Number(g.original_price_fen || priceFen);
     var stock = Number(g.stock || 0);
@@ -285,7 +328,10 @@ function createApiAdapter(deps) {
       } : undefined,
       goods_property_list: [],
       image_urls: imgs,
-      thumb_url: imgs[0] || '',
+      pic_url_list: imgs,
+      goods_cover: cover,
+      goodsCover: cover,
+      thumb_url: cover,
       labels: [],
       sku_list: [
         {
@@ -467,13 +513,193 @@ function createApiAdapter(deps) {
     });
   }
 
+  var LOCAL_LIB_CATS_KEY = '__dttLocalLibCats';
+  var DEFAULT_UNCLASSIFIED_CAT_ID = 22775221;
+  var PREDEFINED_LIB_CAT_NAMES = ['时令鲜果', '肉禽蛋奶', '休闲零食', '粮油日用', '家居百货'];
+
+  function normalizeLibCategoryItem(item) {
+    var id = Number(item && (item.categoryId !== undefined ? item.categoryId : (item.category_id !== undefined ? item.category_id : item.id)) || 0);
+    var name = String((item && (item.categoryName !== undefined ? item.categoryName : (item.category_name !== undefined ? item.category_name : item.name))) || '');
+    var isDefault = Boolean(
+      (item && (item.isSysDefault || item.is_sys_default)) ||
+      name === '未分类' ||
+      id === DEFAULT_UNCLASSIFIED_CAT_ID
+    );
+    var count = Number((item && (item.goodsMaterialCount !== undefined ? item.goodsMaterialCount : (item.goods_material_count !== undefined ? item.goods_material_count : item.count))) || 0);
+    return {
+      categoryId: id,
+      categoryName: name,
+      isSysDefault: isDefault,
+      goodsMaterialCount: count
+    };
+  }
+
+  function readLocalLibCatOverlay() {
+    try {
+      var raw = wx.getStorageSync(LOCAL_LIB_CATS_KEY);
+      if (raw && typeof raw === 'object' && Array.isArray(raw.list)) return raw;
+    } catch (e) {}
+    return null;
+  }
+
+  function writeLocalLibCatOverlay(list) {
+    try {
+      wx.setStorageSync(LOCAL_LIB_CATS_KEY, { list: list, updatedAt: Date.now() });
+    } catch (e) {}
+  }
+
+  function clearLocalLibCatOverlay() {
+    try {
+      wx.removeStorageSync(LOCAL_LIB_CATS_KEY);
+    } catch (e) {}
+  }
+
+  function buildLibCategoryQueryResult(rawList, meta) {
+    var list = (rawList || []).map(normalizeLibCategoryItem).filter(function (c) {
+      return c.categoryId > 0 && c.categoryName;
+    });
+    var existingNames = {};
+    for (var i = 0; i < list.length; i++) existingNames[list[i].categoryName] = true;
+    var srcPredefined = (meta && Array.isArray(meta.predefined_category_names) && meta.predefined_category_names.length)
+      ? meta.predefined_category_names
+      : ((meta && Array.isArray(meta.predefinedCategoryNames) && meta.predefinedCategoryNames.length)
+          ? meta.predefinedCategoryNames
+          : PREDEFINED_LIB_CAT_NAMES);
+    var predefined = srcPredefined.filter(function (n) { return !existingNames[n]; });
+    var upper = Number((meta && (meta.upper_limit || meta.upperLimit)) || 200);
+    return {
+      list: list,
+      total: list.length,
+      category_name_list: list.map(function (c) {
+        return { category_id: c.categoryId, category_name: c.categoryName };
+      }),
+      predefinedCategoryNames: predefined,
+      predefined_category_names: predefined,
+      upperLimit: upper,
+      upper_limit: upper
+    };
+  }
+
+  function fetchLibCategoryList(cb) {
+    rawRequest('GET', '/api/ktt_group/goods_library/category/query', undefined, getToken(), function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        cb(err || new Error('cat_query_err'), null);
+        return;
+      }
+      var res = r.data.result;
+      var rawList = Array.isArray(res.list) ? res.list : (Array.isArray(res.category_name_list) ? res.category_name_list : []);
+      var overlay = readLocalLibCatOverlay();
+      if (overlay && Array.isArray(overlay.list) && overlay.list.length > 0) {
+        cb(null, overlay.list.map(normalizeLibCategoryItem));
+        return;
+      }
+      cb(null, rawList.map(normalizeLibCategoryItem), res);
+    });
+  }
+
+  function handleGoodsLibraryCategoryQuery(u, opts) {
+    fetchLibCategoryList(function (err, list, meta) {
+      if (err || !list) {
+        fallbackToMock(u, opts, 'lib_cat_query_err');
+        return;
+      }
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(buildLibCategoryQueryResult(list, meta)), 200);
+    });
+  }
+
+  function handleGoodsLibraryCategoryWrite(u, opts) {
+    var b = safeParseBody(opts.data);
+    var catId = Number(b.categoryId || b.category_id || b.id || 0);
+    var catName = String(b.categoryName || b.category_name || b.name || '').trim();
+    var idList = Array.isArray(b.category_id_list) ? b.category_id_list : (Array.isArray(b.categoryIdList) ? b.categoryIdList : []);
+
+    var forwardBody = {};
+    if (u.indexOf('/create') >= 0) {
+      forwardBody = { categoryName: catName, category_name: catName };
+    } else if (u.indexOf('/update') >= 0) {
+      forwardBody = { categoryId: catId, category_id: catId, categoryName: catName, category_name: catName };
+    } else if (u.indexOf('/delete') >= 0) {
+      forwardBody = { categoryId: catId, category_id: catId };
+    } else if (u.indexOf('/sort') >= 0) {
+      forwardBody = { category_id_list: idList, categoryIdList: idList };
+    }
+
+    authRequest('POST', u, forwardBody, function (err, r) {
+      if (!err && r && r.statusCode >= 200 && r.statusCode < 300 && r.data && r.data.success) {
+        clearLocalLibCatOverlay();
+        recordTrace('__apiHits', u);
+        var resData = r.data.result;
+        if (u.indexOf('/create') >= 0 && resData && typeof resData === 'object') {
+          var newId = Number(resData.categoryId || resData.category_id || resData.id || 0);
+          deliver(opts, kttOk({ categoryId: newId, category_id: newId, categoryName: catName }), 200);
+        } else {
+          deliver(opts, kttOk(resData !== undefined ? resData : true), 200);
+        }
+        return;
+      }
+
+      // 后端尚未部署 category/{create,update,delete,sort}（404）时，基于真实分类列表做本地持久化兜底
+      if (!err && r && r.statusCode === 404) {
+        fetchLibCategoryList(function (qErr, list) {
+          var cats = (!qErr && Array.isArray(list)) ? list.slice() : [];
+          if (u.indexOf('/create') >= 0) {
+            if (!catName) {
+              deliver(opts, { success: false, error_code: 40001, errorCode: 40001, error_msg: '分类名称不能为空', errorMsg: '分类名称不能为空' }, 200);
+              return;
+            }
+            var newId = Date.now() % 100000000;
+            cats.push(normalizeLibCategoryItem({ categoryId: newId, categoryName: catName, isSysDefault: false, goodsMaterialCount: 0 }));
+            writeLocalLibCatOverlay(cats);
+            recordTrace('__apiHits', u);
+            deliver(opts, kttOk({ categoryId: newId, category_id: newId, categoryName: catName }), 200);
+          } else if (u.indexOf('/update') >= 0) {
+            cats = cats.map(function (c) {
+              if (Number(c.categoryId) === catId) {
+                return normalizeLibCategoryItem({ categoryId: c.categoryId, categoryName: catName || c.categoryName, isSysDefault: c.isSysDefault, goodsMaterialCount: c.goodsMaterialCount });
+              }
+              return c;
+            });
+            writeLocalLibCatOverlay(cats);
+            recordTrace('__apiHits', u);
+            deliver(opts, kttOk(true), 200);
+          } else if (u.indexOf('/delete') >= 0) {
+            cats = cats.filter(function (c) { return Number(c.categoryId) !== catId || c.isSysDefault; });
+            writeLocalLibCatOverlay(cats);
+            recordTrace('__apiHits', u);
+            deliver(opts, kttOk(true), 200);
+          } else if (u.indexOf('/sort') >= 0) {
+            var orderMap = {};
+            for (var i = 0; i < idList.length; i++) orderMap[String(idList[i])] = i;
+            cats.sort(function (a, b2) {
+              var ia = Object.prototype.hasOwnProperty.call(orderMap, String(a.categoryId)) ? orderMap[String(a.categoryId)] : 9999;
+              var ib = Object.prototype.hasOwnProperty.call(orderMap, String(b2.categoryId)) ? orderMap[String(b2.categoryId)] : 9999;
+              return ia - ib;
+            });
+            writeLocalLibCatOverlay(cats);
+            recordTrace('__apiHits', u);
+            deliver(opts, kttOk(true), 200);
+          } else {
+            fallbackToMock(u, opts, 'lib_cat_write_404');
+          }
+        });
+        return;
+      }
+
+      fallbackToMock(u, opts, 'lib_cat_write_err');
+    });
+  }
+
   function handleGoodsList(u, opts) {
     var b = safeParseBody(opts.data);
-    var page = Number(b.page_no || b.page || 1);
+    var page = Number(b.page_no || b.page_number || b.pageNumber || b.page || 1);
     var pageSize = Number(b.page_size || b.pageSize || 20);
-    var qs = '?page=' + page + '&pageSize=' + pageSize;
+    var rawCatId = b.category_id !== undefined ? b.category_id : (b.categoryId !== undefined ? b.categoryId : (b.libraryCategoryId !== undefined ? b.libraryCategoryId : b.library_category_id));
+    var catId = Number(rawCatId || 0);
+    var isUnclassified = catId === DEFAULT_UNCLASSIFIED_CAT_ID;
+    var qs = '?page=' + (isUnclassified ? 1 : page) + '&pageSize=' + (isUnclassified ? 100 : pageSize);
     if (b.keyword || b.goods_name) qs += '&keyword=' + encodeURIComponent(String(b.keyword || b.goods_name));
-    if (b.category_id && Number(b.category_id) > 0) qs += '&libraryCategoryId=' + Number(b.category_id);
+    if (catId > 0 && !isUnclassified) qs += '&libraryCategoryId=' + catId;
 
     rawRequest('GET', '/api/goods' + qs, undefined, getToken(), function (err, r) {
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
@@ -482,6 +708,15 @@ function createApiAdapter(deps) {
       }
       var rows = r.data.result.list || [];
       var total = Number(r.data.result.total || rows.length);
+      if (isUnclassified) {
+        rows = rows.filter(function (g) {
+          var lid = g && (g.library_category_id !== undefined ? g.library_category_id : g.libraryCategoryId);
+          return !lid || Number(lid) === DEFAULT_UNCLASSIFIED_CAT_ID;
+        });
+        total = rows.length;
+        var start = (page - 1) * pageSize;
+        rows = rows.slice(start, start + pageSize);
+      }
       var mapped = rows.map(mapGoodsRow);
       recordTrace('__apiHits', u);
       if (u === '/api/ktt_group/goods_library/goods/import/show_list') {
@@ -515,7 +750,7 @@ function createApiAdapter(deps) {
       priceFen: Number(b.goods_price !== undefined ? b.goods_price : (b.priceFen || 0)),
       originalPriceFen: Number(b.market_price !== undefined ? b.market_price : (b.originalPriceFen || 0)),
       stock: Number(b.quantity !== undefined ? b.quantity : (b.stock || 100)),
-      libraryCategoryId: b.category_id || b.libraryCategoryId || undefined,
+      libraryCategoryId: b.category_id || b.categoryId || b.libraryCategoryId || undefined,
       platformCategoryId: b.cat_id || b.platformCategoryId || undefined,
       coverUrl: (Array.isArray(b.image_urls) && b.image_urls[0]) || b.coverUrl || '',
       images: Array.isArray(b.image_urls) ? b.image_urls : (b.images || [])
@@ -529,6 +764,196 @@ function createApiAdapter(deps) {
       }
       recordTrace('__apiHits', u);
       deliver(opts, kttOk(mapGoodsRow(r.data.result || {})), 200);
+    });
+  }
+
+  function parseCaptainIdFromUserNo(userNo) {
+    if (!userNo) return 0;
+    var m = String(userNo).match(/(\d+)$/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  function parseActivityIdFromNo(actNo) {
+    if (!actNo) return 0;
+    var s = String(actNo);
+    if (/^\d+$/.test(s)) return Number(s);
+    var m = s.match(/dtt_act_(\d+)/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  function mapFeedRow(a) {
+    var goods = Array.isArray(a.goods) ? a.goods : [];
+    var imgs = [];
+    var actCover = resolveImageUrl(a.cover_url);
+    if (actCover) imgs.push({ type: 0, pic_url: actCover });
+    for (var i = 0; i < goods.length; i++) {
+      var gc = goods[i] ? (resolveImageUrl(goods[i].cover_url) || findFallbackGoodsCover(goods[i])) : '';
+      if (gc) imgs.push({ type: 0, pic_url: gc });
+    }
+    var minP = Number(a.min_price_fen || 0);
+    var maxP = Number(a.max_price_fen || minP);
+    if (!minP && goods.length > 0) {
+      minP = Number(goods[0].price_fen || 0);
+      maxP = minP;
+      for (var j = 1; j < goods.length; j++) {
+        var gp = Number(goods[j].price_fen || 0);
+        if (gp > 0 && (minP === 0 || gp < minP)) minP = gp;
+        if (gp > maxP) maxP = gp;
+      }
+    }
+    var ownerName = a.captain_shop_name || a.captain_nickname || '大团团团长';
+    var ownerUserNo = 'dtt-captain-' + (a.captain_id || 1);
+    var createdMs = toTimestampMs(a.created_at || a.start_time) || Date.now();
+    return {
+      activity_no: 'dtt_act_' + a.id,
+      activity_id: Number(a.id),
+      activity_status: Number(a.status) === 2 ? 20 : 1,
+      created_at: createdMs,
+      participate_count: Number(a.order_count || 0),
+      visit_count: Math.max(Number(a.order_count || 0) * 5, 1),
+      title: a.title || '',
+      description: a.description || '',
+      owner_avatar: a.captain_avatar_url || '',
+      owner_nick_name: ownerName,
+      owner_user_no: ownerUserNo,
+      goods_max_price: maxP,
+      goods_min_price: minP,
+      display_image_list: imgs,
+      preload_bg_url: (imgs[0] && imgs[0].pic_url) || '',
+      participant_list: [],
+      activity_type: 0,
+      display_type: 0,
+      ban_status: 0,
+      server_time: Date.now()
+    };
+  }
+
+  function handleOftenBuyOrFollowing(u, opts) {
+    authRequest('GET', '/api/follows/captains', undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        fallbackToMock(u, opts, 'follows_captains_err');
+        return;
+      }
+      var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
+      function sendOften(listRows) {
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({
+          list: listRows.map(function (c) {
+            return {
+              user_no: c.userNo || ('dtt-captain-' + c.captainId),
+              nick_name: c.shopName || c.nickname || '大团团团长',
+              avatar: c.avatarUrl || '',
+              has_order: Number(c.activityCount || 0) > 0,
+              captain_id: Number(c.captainId || 0)
+            };
+          })
+        }), 200);
+      }
+      if (u === '/api/ktt_gateway/activity/query_often_buy_owner_list') {
+        if (rows.length > 0) {
+          sendOften(rows);
+        } else {
+          authRequest('GET', '/api/follows/discover', undefined, function (dErr, dr) {
+            var dRows = (!dErr && dr && dr.statusCode === 200 && dr.data && dr.data.success && dr.data.result && Array.isArray(dr.data.result.list))
+              ? dr.data.result.list
+              : [];
+            sendOften(dRows);
+          });
+        }
+      } else {
+        deliver(opts, kttOk(rows.map(function (c) {
+          return {
+            user_no: c.userNo || ('dtt-captain-' + c.captainId),
+            avatar: c.avatarUrl || '',
+            nick_name: c.shopName || c.nickname || '大团团团长',
+            follower_count: Number(c.followerCount || c.visitCount || 1),
+            subscribed: Boolean(c.isFollowing !== false),
+            is_top: false,
+            is_live_show_now: false,
+            is_enterprise_tag_user: false,
+            ban_activity: false,
+            captain_id: Number(c.captainId || 0)
+          };
+        })), 200);
+      }
+    });
+  }
+
+  function handleHomeFeeds(u, opts) {
+    var b = safeParseBody(opts.data);
+    var page = Number(b.page_no || b.page_number || b.pageNumber || b.page || 1);
+    var pageSize = Number(b.page_size || b.pageSize || 20);
+    var tab = (String(b.tab || '').toLowerCase() === 'latest' || Number(b.feed_type || b.tab_type || 0) === 1) ? 'latest' : 'all';
+    var captainId = Number(b.captain_id || b.captainId || 0);
+    if (!captainId && (b.user_no || b.owner_user_no || b.target_user_no)) {
+      captainId = parseCaptainIdFromUserNo(b.user_no || b.owner_user_no || b.target_user_no);
+    }
+    var qs = '?tab=' + tab + '&page=' + page + '&pageSize=' + pageSize;
+    if (captainId > 0) qs += '&captainId=' + captainId;
+
+    authRequest('GET', '/api/feeds/home' + qs, undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        handleActivitiesList(u, opts);
+        return;
+      }
+      var res = r.data.result;
+      var rows = Array.isArray(res.list) ? res.list : [];
+      var total = Number(res.total || rows.length);
+      var mapped = rows.map(mapFeedRow);
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        has_more: Boolean(res.hasMore !== undefined ? res.hasMore : (page * pageSize < total)),
+        list: mapped,
+        total: total,
+        list_id: 'dtt_feed_' + tab,
+        request_id: 'dtt_feed_req_' + Date.now()
+      }), 200);
+    });
+  }
+
+  function handleActivityDetailForCustomer(u, opts) {
+    var b = safeParseBody(opts.data);
+    var actNo = b.collection_activity_no || b.activity_no || b.activityNo || '';
+    var actId = parseActivityIdFromNo(actNo);
+    if (!actId) {
+      fallbackToMock(u, opts, '');
+      return;
+    }
+    rawRequest('GET', '/api/activities/' + actId, undefined, getToken(), function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        fallbackToMock(u, opts, 'act_detail_err');
+        return;
+      }
+      var a = r.data.result;
+      var base = cloneMockResult(u);
+      var now = Date.now();
+      base.serverTimestamp = now;
+      base.serverTime = now;
+      base.collectionActivityNo = 'dtt_act_' + a.id;
+      base.activityTitle = a.title || base.activityTitle || '';
+      base.title = a.title || base.title || '';
+      base.activityDesc = a.description || base.activityDesc || '';
+      base.activityStatus = Number(a.status) === 2 ? 20 : 1;
+      base.startTime = toTimestampMs(a.start_time || a.created_at) || now;
+      if (base.organizer && typeof base.organizer === 'object') {
+        base.organizer.userName = a.captain_shop_name || a.captain_nickname || '大团团团长';
+        base.organizer.userNo = 'dtt-captain-' + (a.captain_id || 1);
+        if (a.captain_avatar_url) base.organizer.avatar = a.captain_avatar_url;
+      }
+      if (Array.isArray(a.goods) && a.goods.length > 0) {
+        base.goodsList = a.goods.map(function (g) {
+          return {
+            goodsId: Number(g.goods_id || g.id),
+            goodsName: g.title || '',
+            price: Number(g.price_fen || 0),
+            stock: Number(g.stock || 0),
+            soldQuantity: Number(g.sold_count || 0),
+            thumbUrl: g.cover_url || ''
+          };
+        });
+      }
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(base), 200);
     });
   }
 
@@ -770,6 +1195,15 @@ function createApiAdapter(deps) {
     // 3) 核心业务链路映射 -> 真实后端 /api/*
     if (u === '/api/ktt_gateway/user/info/personal_center') {
       handlePersonalCenter(u, opts);
+    } else if (u === '/api/ktt_group/goods_library/category/query') {
+      handleGoodsLibraryCategoryQuery(u, opts);
+    } else if (
+      u === '/api/ktt_group/goods_library/category/create' ||
+      u === '/api/ktt_group/goods_library/category/update' ||
+      u === '/api/ktt_group/goods_library/category/delete' ||
+      u === '/api/ktt_group/goods_library/category/sort'
+    ) {
+      handleGoodsLibraryCategoryWrite(u, opts);
     } else if (u === '/api/ktt_group/goods_library/material/query_page' || u === '/api/ktt_group/goods_library/goods/import/show_list') {
       handleGoodsList(u, opts);
     } else if (
@@ -782,9 +1216,19 @@ function createApiAdapter(deps) {
     ) {
       handleGoodsWrite(u, opts);
     } else if (
-      u === '/api/ktt_group/activity_feeds/query_for_personal_center_old' ||
+      u === '/api/ktt_gateway/activity/query_often_buy_owner_list' ||
+      u === '/api/ktt_gateway/business/follow/list_following'
+    ) {
+      handleOftenBuyOrFollowing(u, opts);
+    } else if (
       u === '/api/ktt_gateway/activity/feeds/home_page/v4' ||
-      u === '/api/ktt_gateway/activity/feeds/personal_home_page/v3' ||
+      u === '/api/ktt_gateway/activity/feeds/personal_home_page/v3'
+    ) {
+      handleHomeFeeds(u, opts);
+    } else if (u === '/api/ktt_group/group_query/weak_auth/query_group_info_for_customer') {
+      handleActivityDetailForCustomer(u, opts);
+    } else if (
+      u === '/api/ktt_group/activity_feeds/query_for_personal_center_old' ||
       u === '/api/ktt_group/activity_query/list_activity'
     ) {
       handleActivitiesList(u, opts);
