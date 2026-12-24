@@ -1,0 +1,115 @@
+<r style="display: contents">
+    <el usePlace title="数据统计"></el>
+    <v class="ddp">
+        <v class="ddq">
+            <v class="dcb">
+                <v class="ddr">
+                    <text>¥</text>{{totalStatInfo.mallCouponUsedAmountYuan||0}}</v>
+                <v class="dds">
+                    <text>团长成本</text>
+                    <v bindtap="handleShowIntr" class="cqr" data-text="{{TEXT_CONTENT.GROUP}}"></v>
+                </v>
+            </v>
+            <v class="dcb">
+                <v class="ddr">
+                    <text>¥</text>{{totalStatInfo.platformCouponUsedAmountYuan||0}}</v>
+                <v class="dds">
+                    <text>官方成本</text>
+                    <v bindtap="handleShowIntr" class="cqr" data-text="{{TEXT_CONTENT.KTT}}"></v>
+                </v>
+            </v>
+        </v>
+        <v class="bzt">
+            <v class="bzu">团员专属红包<v bindtap="handleToUseDetail" class="awe" data-scene-id="2" data-title="团员专属红包">查看明细</v>
+            </v>
+            <v class="bzj">
+                <v class="ah-">
+                    <v class="g5">¥{{exclusiveRdStatInfo.sendAmountYuan||0}}</v>
+                    <v class="dl">已被领取</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{exclusiveRdStatInfo.usedAmountYuan||0}}</v>
+                    <v class="dl">已被使用</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{exclusiveRdStatInfo.orderAmountYuan||0}}</v>
+                    <v class="dl">促进下单</v>
+                </v>
+            </v>
+        </v>
+        <v class="bzt">
+            <v class="bzu">订阅红包<v bindtap="handleToUseDetail" class="awe" data-scene-id="3" data-title="订阅红包">查看明细</v>
+            </v>
+            <v class="bzj">
+                <v class="ah-">
+                    <v class="g5">¥{{subscribeRdStatInfo.sendAmountYuan||0}}</v>
+                    <v class="dl">已被领取</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{subscribeRdStatInfo.usedAmountYuan||0}}</v>
+                    <v class="dl">已被使用</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{subscribeRdStatInfo.orderAmountYuan||0}}</v>
+                    <v class="dl">促进下单</v>
+                </v>
+            </v>
+        </v>
+        <v class="bzt">
+            <v class="bzu">首单优惠<v bindtap="handleToUseDetail" class="awe" data-scene-id="5" data-title="首单优惠">查看明细</v>
+            </v>
+            <v class="bzj">
+                <v class="ah-">
+                    <v class="g5">{{globalFirstDiscountStatInfo.sendNum||0}}</v>
+                    <v class="dl">领取人数</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">{{globalFirstDiscountStatInfo.usedNum||0}}</v>
+                    <v class="dl">使用人数</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{globalFirstDiscountStatInfo.usedAmountYuan||0}}</v>
+                    <v class="dl">已被使用</v>
+                </v>
+            </v>
+        </v>
+        <v class="bzt">
+            <v class="bzu">团购惊喜红包<v bindtap="handleToUseDetail" class="awe" data-scene-id="4" data-title="团购惊喜红包">查看明细</v>
+            </v>
+            <v class="bzj">
+                <v class="ah-">
+                    <v class="g5">¥{{groupRdStatInfo.sendAmountYuan||0}}</v>
+                    <v class="dl">已被领取</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{groupRdStatInfo.usedAmountYuan||0}}</v>
+                    <v class="dl">已被使用</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{groupRdStatInfo.orderAmountYuan||0}}</v>
+                    <v class="dl">促进下单</v>
+                </v>
+            </v>
+        </v>
+        <v class="bzt">
+            <v class="bzu">团购优惠券<v bindtap="handleToUseDetail" class="awe" data-scene-id="1" data-title="团购优惠券">查看明细</v>
+            </v>
+            <v class="bzj">
+                <v class="ah-">
+                    <v class="g5">¥{{inputMethodRdStatInfo.sendAmountYuan||0}}</v>
+                    <v class="dl">已被领取</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{inputMethodRdStatInfo.usedAmountYuan||0}}</v>
+                    <v class="dl">已被使用</v>
+                </v>
+                <v class="ah-">
+                    <v class="g5">¥{{inputMethodRdStatInfo.orderAmountYuan||0}}</v>
+                    <v class="dl">促进下单</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <t></t>
+    <an id="_wxModal"></an>
+</r>

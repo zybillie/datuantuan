@@ -1,0 +1,1 @@
+var e=require("../../c"),r=require("../c");(0,e.f_)({pageProperties:r.a6,data:{},methods:{onSign(r){(0,e.gt)("logisticsInfo",r)}}});

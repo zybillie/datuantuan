@@ -1,0 +1,1 @@
+(0,require("../../c").p)({relations:{d:{type:"parent"}},options:{virtualHost:!0},d:{base:0,itemSize:0,isVertical:!1,jig:1},m:{applyLayout(i){var e=this.data,t=i.base!==e.base||i.itemSize!==e.itemSize||i.isVertical!==e.isVertical;if(t||i.jig){var a={};t&&(a.base=i.base,a.itemSize=i.itemSize,a.isVertical=i.isVertical),i.jig&&(a.jig=1===e.jig?.999:1),this.s(a)}}}});

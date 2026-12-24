@@ -1,0 +1,8 @@
+<v catch:tap="Pt" class="aiy">
+    <v class="t">{{messageItem.info.data.title}}</v>
+    <v class="bee">
+        <a mode="aspectFill" src="{{messageItem.info.data.activityData.url}}" vClass="ib2"></a>
+        <v class="ek">{{messageItem.info.data.activityData.title}}</v>
+    </v>
+    <v class="ib3">{{messageItem.info.data.button.text}}</v>
+</v>

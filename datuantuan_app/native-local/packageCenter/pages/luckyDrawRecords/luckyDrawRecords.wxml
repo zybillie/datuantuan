@@ -1,0 +1,8 @@
+<r style="display: contents">
+    <el usePlace title="中奖记录"></el>
+    <v class="lucky-draw-wrapper">
+        <ke canFetchDrawRecord="{{lotteryInfo.canFetchDrawRecord}}" drawMethod="{{lotteryInfo.drawMethod}}" id="winRecords" lotteryId="{{lotteryInfo.lotteryId}}" lotteryStatsData="{{lotteryInfo.statsData}}"></ke>
+        <include src="../../a/f/a.wxml"></include>
+        <t></t>
+    </v>
+</r>

@@ -1,0 +1,52 @@
+<r style="display: contents">
+    <el usePlace title="调整会员等级"></el>
+    <v bindtap="openAdjustRuleDialog" class="c9i">会员等级如何调整？<v class="ev"></v>
+    </v>
+    <v>
+        <eg bind:onSearch="handleSearchUser" inputClass="search-input" placeholder="搜索微信昵称" placeholderStyle="color: #9C9C9C"></eg>
+    </v>
+    <v class="c24"> 成员列表 <v bindtap="openLevelFilterDialog" class="c9j {{selectedFilterLevels.length?'lz':''}}">筛选<v class="c9k"></v>
+        </v>
+    </v>
+    <block wx:if="{{userList.length||hasMore}}">
+        <v class="b1l">
+            <s bind:loadMore="getMyFollowsList" hasMore="{{hasMore}}" noMoreBgColor="transparent" rootMargin="{{200}}">
+                <v>
+                    <v bindtap="changeSelectStatus" class="a5o" data-user-no="{{item}}" wx:for="{{userList}}" wx:key="userNo">
+                        <m select="{{userMap[item].checkStatus}}"></m>
+                        <v class="dy">
+                            <a src="{{userMap[item].avatar}}" vClass="h"></a>
+                            <v class="j2">{{userMap[item].nickname}}</v>
+                            <a mode="heightFix" src="{{imgUtil.getCDNImgURL(userMap[item].vipTagImg)}}" vClass="ado"></a>
+                        </v>
+                    </v>
+                </v>
+            </s>
+        </v>
+        <t></t>
+    </block>
+    <v class="tt" wx:else>
+        <bw hintText="{{searchKeyWord||selectedFilterLevels.length?'暂无筛选结果':'暂无可添加的成员'}}" type="default"></bw>
+    </v>
+    <v class="ha">
+        <v class="cy6">
+            <v bindtap="handleAllSelectChange" class="c9l {{userList.length?'':'b'}}">
+                <m select="{{allSelected}}"></m>
+                <v class="lj">全选</v>
+            </v>
+            <v bind:tap="handleShowVipList" class="c9m" wx:if="{{targetVipLevel!==null}}">
+                <v class="c9n"> 调整到 <text wx:if="{{targetVipLevel===0}}">非VIP</text>
+                    <text wx:elif="{{targetVipLevel===-1}}">黑名单</text>
+                    <text wx:else>VIP{{targetVipLevel}}</text>
+                </v>
+                <v class="c9o"></v>
+            </v>
+            <v bind:tap="submit" class="hk {{selectUserList.length?'':'c9p'}}">调整{{selectUserList.length?'('+selectUserList.length+')':''}}</v>
+        </v>
+        <t></t>
+    </v>
+    <io bind:close="closeSecondConfirmDialog" bind:confirm="secondSubmit" bindopenAdjustRuleDialog="openAdjustRuleDialog" selectUserList="{{selectUserList}}" targetVipLevel="{{targetVipLevel}}" userMap="{{userMap}}" vipLevelInfoList="{{vipLevelInfoList}}" wx:if="{{showConfirmDialog}}"></io>
+    <km bind:close="handleVipLevelChange" show="{{showVipList}}" targetVipLevel="{{targetVipLevel}}" vipLevelInfoList="{{vipLevelInfoList}}"></km>
+    <kn bindclose="closeAdjustRuleDialog" wx:if="{{showAdjustRuleDialog}}"></kn>
+    <ko bindclose="closeLevelFilterDialog" bindconfirm="handleSelectedFilterLevelChange" selectedFilterLevels="{{selectedFilterLevels}}" show="{{showLevelFilterDialog}}" vipLevelInfoList="{{vipLevelInfoList}}"></ko>
+</r>

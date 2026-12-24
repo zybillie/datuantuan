@@ -1,0 +1,8 @@
+<p slow bind:close="cG" data-event-name="close" show="{{show}}" title="适用团购">
+    <v class="aw2" slot="body">
+        <v bindtap="handleToDetail" class="eh">
+            <hz activityNo="{{activityInfo.collectionActivityNo}}" item="{{activityInfo}}" showEditControl="{{false}}"></hz>
+        </v>
+        <t></t>
+    </v>
+</p>

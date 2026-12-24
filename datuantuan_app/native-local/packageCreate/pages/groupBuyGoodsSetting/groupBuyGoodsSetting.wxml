@@ -1,0 +1,47 @@
+<r style="display: contents">
+    <el usePlace title="拼团商品设置"></el>
+    <v class="d5t">
+        <v class="b2s">设置拼团商品实现裂变，带来更多销量</v>
+        <v class="dzm"></v>
+        <v bindtap="handleGotoGuide" class="d73">查看案例</v>
+    </v>
+    <v class="b9e">
+        <v class="bt-">拼团商品设置</v>
+        <v class="bua">团员以拼团价购买商品，在24小时内拉够人一同拼团即拼团成功，未拉够人则拼团失败。</v>
+    </v>
+    <v class="b9e">
+        <v class="bt-">100%免拼</v>
+        <v class="de3">
+            <v>
+                <v class="bua">开启后，拼团团员将自动拼成，无需退款</v>
+                <v class="bua">关闭后，拼团失败将自动退款</v>
+            </v>
+            <switch bindchange="handleSwitchChange" checked="{{defaultSuccess}}" color="#07C160" style="scale: 0.88"></switch>
+        </v>
+    </v>
+    <v class="a61" data-idx="{{idx}}" wx:for="{{selectedGoodsList}}" wx:for-index="idx">
+        <dp class="d7z" goodsInfo="{{item.goods}}"></dp>
+        <v class="d70">
+            <v class="t">拼团人数(人)</v>
+            <input bindblur="handleGroupPurchase" bindinput="handleGroupPurchase" bindtap="handleCheckModify" class="y4" data-idx="{{idx}}" placeholder="设置拼团人数" placeholderClass="aam" type="number" value="{{item.groupBuyObj.num}}"></input>
+        </v>
+        <v class="d70">
+            <v class="t">拼团价格(¥)</v>
+            <input bindblur="handleGroupPrice" bindinput="handleGroupPrice" bindtap="handleCheckModify" class="y4" data-idx="{{idx}}" data-type="price" disabled="{{item.goods.needGoToMulSku}}" placeholder="设置拼团价格" placeholderClass="aam" type="digit" value="{{item.groupBuyObj.price}}"></input>
+            <v class="right">
+                <v class="an2" wx:if="{{item.groupBuyObj.discount}}">优惠¥{{item.groupBuyObj.discount}}</v>
+                <v class="d" wx:if="{{item.goods.needGoToMulSku}}"></v>
+            </v>
+        </v>
+        <v bindtap="onDelete" class="b34" data-idx="{{idx}}"></v>
+    </v>
+    <v bindtap="handleAddGoods" class="d71">
+        <v class="aar"></v>
+        <text class="d72">添加商品</text>
+    </v>
+    <v class="a4-"></v>
+    <v class="s-">
+        <v bindtap="onConfirm" class="zw">确定{{selectedGoodsList.length>0?'('+selectedGoodsList.length+')':''}}</v>
+    </v>
+    <an id="_wxModal"></an>
+</r>

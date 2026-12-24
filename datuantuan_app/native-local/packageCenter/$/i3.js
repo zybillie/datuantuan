@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.g=function(r){return void 0===r&&(r={}),(0,t.b)(e({url:"/api/ktt/statistics/activity/follow/follower/total",method:"GET",$e:!0,$c:!0},r)).then(function(e){return void 0===e&&(e={}),t.N.toCamel(e||{})})};var e=require("../../@babel/runtime/w"),t=require("../../c");

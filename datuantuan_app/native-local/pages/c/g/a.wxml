@@ -1,0 +1,69 @@
+<v class="eh1">
+    <v class="fo">
+        <v class="eh2"></v>
+        <v class="eh3">
+            <v bind:tap="ah7" class="eh4">
+                <block wx:if="{{totalCount}}">
+                    <text>已有</text>
+                    <text class="eh5">{{totalCount}}</text>
+                    <text>条留言</text>
+                </block>
+                <text wx:else>快来说说感想吧！</text>
+            </v>
+            <v bind:tap="ah5" class="wz" wx:if="{{isB}}">
+                <g src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/3deb.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/604a.png.slim.png'}}"></g> 设置 </v>
+            <v bind:tap="ah7" class="hbe">
+                <g src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/3f68.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/f5fb.png.slim.png'}}"></g> 留言 </v>
+        </v>
+    </v>
+    <v class="eh6" wx:if="{{messageList.length>0}}">
+        <s bind:loadMore="loadMore" hasMore="{{hasMore}}" noMoreText="" observerBgColor="#ffffff">
+            <v class="gm">
+                <v class="ack" wx:for="{{messageList}}" wx:key="commentNo">
+                    <bv avatarUrl="{{item.commenterAvatar}}" disable="{{!isB}}" externalClass="h" userNo="{{item.userNo}}"></bv>
+                    <v class="cml">
+                        <v class="eh7">
+                            <v class="hbf">
+                                <v class="et {{!!item.remark&&isB?'hbg':''}}">
+                                    <text class="j2" wx:if="{{item.commenterName}}">{{item.commenterName}}</text>
+                                    <v class="am0" wx:if="{{!!item.remark&&isB}}">
+                                        <text class="r0">(</text>
+                                        <text class="am1">{{item.remark}}</text>
+                                        <text class="r0">)</text>
+                                    </v>
+                                </v>
+                                <text class="d1">{{item.commentTime}}前</text>
+                            </v>
+                            <v class="hbh">
+                                <v bind:tap="ah_" class="hbj hbm" data-comment-no="{{item.commentNo}}" data-has-thumb-up="{{item.hasThumbUp}}" data-index="{{index}}">
+                                    <g externalClass="hbk {{item.hasThumbUp&&'hbl'}}"></g> {{item.thumbUpNum}} </v>
+                            </v>
+                        </v>
+                        <v class="bvn">
+                            <text class="hbn" space="nbsp" userSelect="{{isAdmin||isSelf}}">{{item.content}}</text>
+                            <v class="hbp" wx:if="{{item.imgUrlList.length>0}}">
+                                <wd item="{{item}}" url="{{url}}" wx:for="{{item.imgUrlList}}" wx:for-index="urlIdx" wx:for-item="url" wx:key="index"></wd>
+                            </v>
+                        </v>
+                        <v class="hbq" wx:if="{{item.replyList.length>0}}">
+                            <v class="hbr">{{isB?'我的回复':'团长回复'}}</v>
+                            <v bind:tap="aia" class="hbs" data-comment="{{item}}" data-reply="{{reply}}" wx:for="{{item.replyList}}" wx:for-item="reply" wx:key="index">
+                                <text space="nbsp" userSelect="{{isAdmin||isSelf}}">{{reply.content}}</text>
+                            </v>
+                        </v>
+                        <v class="hbi" wx:if="{{isB&&!isGroupAdmin}}">
+                            <v bind:tap="goToChat" class="hbj" data-user-no="{{item.userNo}}">
+                                <g src="{{imgUtil.getCDNImgURL('wx/8b51')}}"></g> 聊天 </v>
+                            <v bind:tap="handleDelete" class="hbj" data-item="{{item}}">
+                                <g src="{{imgUtil.getCDNImgURL('wx/b344')}}"></g> 删除 </v>
+                            <v bind:tap="ah7" class="hbj" data-comment-no="{{item.commentNo}}" data-reply-count="{{item.replyList.length}}">
+                                <g src="{{imgUtil.getCDNImgURL('wx/6d4a')}}"></g> 回复 </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </s>
+    </v>
+</v>
+<we active="{{canComment}}" bind:close="ah6" bind:setSuccess="aic" collectionActivityNo="{{collectionActivityNo}}" currentAuth="{{canCommentRole}}" currentSort="{{showCommentOrder}}" currentType="{{commentSettingType}}" wx:if="{{isB&&showOptionDialog}}"></we>
+<wf bind:close="ah8" bind:submitSuccess="onSubmitSuccess" collectionActivityNo="{{collectionActivityNo}}" isB="{{isB}}" replyCommentNo="{{commentNo}}" show="{{showWriteMessageDialog}}"></wf>

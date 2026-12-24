@@ -1,0 +1,75 @@
+<r style="display: contents">
+    <el usePlace title="团长经营许可证"></el>
+    <v class="cxc">
+        <v class="gr">售卖食品、图书等依法应取得经营许可或备案的类目，请务必先上传对应合法有效的经营许可资质</v>
+        <scroll-view enableFlex scrollX class="ux">
+            <v class="tab-wrap">
+                <v bindtap="changeTab" class="tab-item {{activeId===item.id?'a0l':''}}" data-id="{{item.id}}" wx:for="{{tabList}}" wx:key="index">{{item.name}}</v>
+                <v class="cxd"></v>
+            </v>
+        </scroll-view>
+        <s bind:loadMore="loadMoreListData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{listData.length||hasMore}}">
+            <v class="cxe" wx:for="{{listData}}" wx:key="index">
+                <v class="bww">
+                    <v class="cxf">{{item.brandName}}</v>
+                    <v class="cxg" wx:if="{{item.brandType===BRAND_TYPE.publish||item.brandType===BRAND_TYPE.foodBusiness||item.brandType===BRAND_TYPE.foodSales||item.brandType===BRAND_TYPE.foodProduction||item.brandType===BRAND_TYPE.smallWordShop}}">
+                        <v class="cxh">许可证编号：</v>
+                        <v class="cxi">{{item.brandSn||'无'}}</v>
+                    </v>
+                    <v class="cxg">
+                        <v class="cxh">证照名称：</v>
+                        <v>{{item.brandName}}</v>
+                    </v>
+                    <v class="cxg">
+                        <v class="cxh">有效截止日期：</v>
+                        <v class="cxi">{{item.expireAtStr}}</v>
+                        <v class="aka" wx:if="{{item.isExpired}}">已过期</v>
+                        <v class="aka" wx:elif="{{item.willExpired}}">即将过期</v>
+                    </v>
+                    <v class="cxg">
+                        <v class="cxh">审核结果：</v>
+                        <block wx:if="{{activeId===CERTIFIED_STATUS.expiresSoon}}">
+                            <text wx:if="{{item.updateStatus===UPDATE_STATUS.waiting}}">资质更新待提交</text>
+                            <text class="cxj" wx:if="{{item.updateStatus===UPDATE_STATUS.auditing}}">资质更新审核中</text>
+                            <text class="cxl" wx:elif="{{item.updateStatus===UPDATE_STATUS.passed}}">资质更新审核通过</text>
+                            <text class="cxk" wx:elif="{{item.updateStatus===UPDATE_STATUS.rejected}}">资质更新审核驳回</text>
+                        </block>
+                        <block wx:else>
+                            <text class="cxj" wx:if="{{item.certifiedStatus===CERTIFIED_STATUS.auditing}}">审核中</text>
+                            <text class="cxl" wx:elif="{{item.certifiedStatus===CERTIFIED_STATUS.passed}}">审核通过</text>
+                            <text class="cxk" wx:elif="{{item.certifiedStatus===CERTIFIED_STATUS.rejected}}">审核驳回</text>
+                        </block>
+                        <text class="cxj" wx:if="{{item.changeAuditing}}">（修改审核中）</text>
+                    </v>
+                    <v class="cxg">
+                        <v class="cxh">提交时间：</v>
+                        <v class="cxi">{{item.submitAtStr}}</v>
+                    </v>
+                </v>
+                <v class="cxm">
+                    <v bindtap="BI" class="by1 {{item.changeAuditing?'cxo':'cxn'}}" data-index="{{index}}" wx:if="{{item.certifiedStatus===CERTIFIED_STATUS.rejected}}">修改申请</v>
+                    <v bindtap="BI" class="by1 {{item.changeAuditing?'cxo':''}}" data-index="{{index}}" wx:elif="{{item.certifiedStatus===CERTIFIED_STATUS.passed&&activeId!==CERTIFIED_STATUS.expiresSoon}}">修改</v>
+                    <v bindtap="BI" class="by1" data-index="{{index}}" wx:elif="{{activeId===CERTIFIED_STATUS.expiresSoon&&(!item.updateStatus||item.updateStatus===UPDATE_STATUS.rejected)&&!item.changeAuditing}}">更新</v>
+                    <v bindtap="handleDelete" class="by1 {{item.certifiedStatus===CERTIFIED_STATUS.passed?'cxo':''}}" data-index="{{index}}">删除</v>
+                    <v bindtap="AJ" class="by1" data-index="{{index}}">审核记录</v>
+                </v>
+            </v>
+        </s>
+        <v class="aya">
+            <v class="awb">
+                <v bindtap="BJ" class="cxp">
+                    <a src="wx/7dca" vClass="cq9"></a>
+                    <v>操作指南</v>
+                </v>
+                <v bindtap="handleAdd" class="a1a">新增经营许可证</v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <v class="tt" wx:if="{{!listData.length&&!isLoading&&!hasMore}}">
+        <bw hintText="暂无经营许可证"></bw>
+    </v>
+    <t deltaHeight="138"></t>
+    <an id="_wxModal"></an>
+    <ji bind:close="BH" brandUid="{{curLicenseinfo.brandUid}}" wx:if="{{showAuditRecordPanel}}"></ji>
+</r>

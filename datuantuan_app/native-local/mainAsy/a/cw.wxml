@@ -1,0 +1,20 @@
+<c bind:close="close" closeType="inner">
+    <v class="a6f">
+        <a src="wx/8bbc" vClass="auk"></a>
+        <v class="t">订阅成功</v>
+        <v class="ba-">为了避免错过消息提醒，点击继续订阅获取后续消息通知</v>
+        <v class="dd">
+            <v class="bba">
+                <v class="bbe">
+                    <v class="bbf" style="width: {{subscribeTimes/totalTimes*100}}%;"></v>
+                </v>
+            </v>
+            <v class="bbb">
+                <v class="bbc">通知次数</v>
+                <v class="bbd">{{subscribeTimes}}</v>
+                <v class="bbc">/{{totalTimes}}</v>
+            </v>
+        </v>
+        <v bindtap="repeatSubscribe" class="btn"> 继续订阅 </v>
+    </v>
+</c>

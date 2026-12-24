@@ -1,0 +1,36 @@
+<r style="display: contents">
+    <el usePlace title="管理常用规格"></el>
+    <v class="ec-">
+        <block wx:if="{{!hideDefaultSpecs}}">
+            <v class="ds9" wx:for="{{predefinedSpecVos}}" wx:key="specName">
+                <v class="left">
+                    <v class="d-_">{{item.specName}}</v>
+                    <v class="ds_">{{item.specAttrsStr}}</v>
+                </v>
+                <v class="right">
+                    <v bind:tap="handleDisabledTap" class="btn dph b">删除</v>
+                    <v bind:tap="handleDisabledTap" class="btn cxn b">修改</v>
+                </v>
+            </v>
+        </block>
+        <v class="ds9" wx:for="{{customizeSpecVos}}" wx:key="specName">
+            <v class="left">
+                <v class="d-_">{{item.specName}}</v>
+                <v class="ds_">{{item.specAttrsStr}}</v>
+            </v>
+            <v class="right">
+                <v bindtap="handleCustomizeSpecDelete" class="btn dph" data-index="{{index}}">删除</v>
+                <v bindtap="gotoModifySpec" class="btn cxn" data-path="customizeSpecVos[{{index}}]">修改</v>
+            </v>
+        </v>
+    </v>
+    <v class="tt" wx:if="{{hasLoadData&&!customizeSpecVos.length&&(hideDefaultSpecs||!predefinedSpecVos.length)}}">
+        <bw hintText="暂无常用规格"></bw>
+    </v>
+    <t deltaHeight="162"></t>
+    <v class="dt2">
+        <v bindtap="gotoModifySpec" class="lm" data-path="customizeSpecVos[{{customizeSpecVos.length}}]">添加常用规格</v>
+        <t></t>
+    </v>
+    <an id="_wxModal"></an>
+</r>

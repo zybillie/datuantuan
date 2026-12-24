@@ -1,0 +1,23 @@
+<v bindtap="changeStatus" class="hs2">
+    <v class="left">
+        <v class="ld {{curSelected?'h7':'duk'}} {{hasSelected?'hs3':''}}" wx:if="{{showRadio}}"></v>
+        <j externalClass="h" src="{{item.avatar}}"></j>
+    </v>
+    <v class="right">
+        <v class="ek9">
+            <text class="j2">{{item.nickname}}</text>
+            <text class="hs4" wx:if="{{item.remark||item.fromRemark}}">({{item.remark||item.fromRemark}})</text>
+        </v>
+        <v class="a35">
+            <v class="c3v">成员<text>{{item.followerCnt}}</text>
+            </v>
+            <v class="g5">已帮卖<text>￥{{item.helpSellOrderAmtYuan}}</text>(共{{item.helpSellOrderCnt}}单)</v>
+        </v>
+        <v class="am1" wx:if="{{item.applyRemark}}">团长备注：{{item.applyRemark}}</v>
+        <v class="hs5" wx:if="{{item.recByNickName}}">
+            <v class="gp">荐</v>
+            <text class="abm hs6">由{{item.recByNickName}}</text>
+            <text class="abm">推荐</text>
+        </v>
+    </v>
+</v>

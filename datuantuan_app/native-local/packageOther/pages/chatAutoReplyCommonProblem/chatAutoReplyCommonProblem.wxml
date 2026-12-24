@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="常见问题"></el>
+    <v class="fi-">
+        <v class="bxr">
+            <v class="fja" wx:for="{{faqList}}">
+                <v bind:tap="select" class="left" data-faqid="{{item.faqId}}" data-idx="{{index}}">
+                    <m select="{{selectedListMap[item.faqId]}}"></m>
+                    <v class="fjb">
+                        <v class="bxs">{{item.question}}</v>
+                        <v class="fjc">{{item.answer}}</v>
+                    </v>
+                </v>
+                <v bind:tap="PH" class="ak4" data-faqid="{{item.faqId}}">删除</v>
+                <v bind:tap="PG" class="ak4" data-faqid="{{item.faqId}}">修改</v>
+            </v>
+        </v>
+        <v class="fjd">
+            <v bind:tap="PG" class="ax2">
+                <v class="d21"></v>
+                <text class="c2o">新增常见问题</text>
+            </v>
+        </v>
+        <v class="hk">
+            <v bind:tap="handleSubmit" class="lf">确认(已选{{selectedList.length}})</v>
+            <t default="{{32}}"></t>
+        </v>
+        <t default="{{0}}"></t>
+    </v>
+    <an id="_wxModal"></an>
+</r>

@@ -1,0 +1,1 @@
+Component({data:{marginTop:0},properties:{item:{type:Object,value:{}},curUserNo:{type:String,value:""},targetClass:{type:String,value:""}},attached(){var{targetClass:e}=this.data;wx.createSelectorQuery().select(".__"+e).boundingClientRect(e=>{var{top:t=0}=e||{};this.setData({marginTop:t})}).exec()},methods:{move(){},close(){this.triggerEvent("close")}}});

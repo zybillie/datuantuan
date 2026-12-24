@@ -1,0 +1,1 @@
+(0,require("../../c").p)({externalClasses:["tag-list-class"],p:{tagList:[4,[]]}});

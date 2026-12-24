@@ -1,0 +1,25 @@
+<import src="../../../../c/b2/b.wxml"></import>
+<v class="ads item-wrap-class">
+    <e bind:onImpr="nR"></e>
+    <block wx:if="{{!lazyRender||impred}}">
+        <gk showActivity bind:onTapWrap="en" helpSellName="{{item.helpSellNickname}}" ignoreEmoji="{{ignoreEmoji}}" item="{{item}}"></gk>
+        <gl bind:onTapWrap="en" ignoreEmoji="{{ignoreEmoji}}" item="{{item}}" tracking="{{trackingData}}"></gl>
+        <v class="btk" wx:if="{{item.applicationInfoList&&item.applicationInfoList.length>0}}">
+            <gt applicationInfoList="{{item.applicationInfoList}}"></gt>
+        </v>
+        <v class="btj" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+            <gm canCopyRemark showSecretRemark showPurchaseCancelRemark showMentionDetail showLogisticInfo canCopyAddress canCallMentionPhone appointmentType="{{LOCAL_LIFE_COUPON_APPOINTMENT_TYPE.LOCAL_SCAN}}" bind:onModifySite="eh" bind:onToggleEditAddressDialog="em" bind:showModifyAddressPanel="changeModifyOrderAddressPanel" bind:showRemarkDialog="showRemarkDialog" bind:toggleRealReceiveInfo="toggleRealReceiveInfo" bind:updateLogistics="ek" bind:viewExpress="el" canCallPhone="{{operationControl.canCallPhone}}" canEditAddressInfo="{{operationControl.canEditAddressInfo}}" canEditMentionAddress="{{operationControl.canEditMentionAddress}}" canEditRemark="{{operationControl.canEditRemark}}" item="{{item}}" showPrivateBtn="{{operationControl.showPrivateBtn}}" showReceiveAddress="{{operationControl.showReceiveAddress}}"></gm>
+        </v>
+        <c6 appointmentTime="{{item.appointmentTime}}" appointmentType="{{LOCAL_LIFE_COUPON_APPOINTMENT_TYPE.LOCAL_SCAN}}" bind:update="refreshPage" parentOrderSn="{{item.parentOrderSn}}" wx:if="{{item.appointmentTime.applyStatus===APPOINTMENT_APPLY_STATUS.UNHANDLE}}"></c6>
+    </block>
+</v>
+<ct bind:close="hideRemarkDialog" bind:submit="submitRemark" businessRemarkMediaList="{{item.businessRemarkMediaList}}" canEditPrivateRemark="{{operationControl.canEditPrivateRemark}}" isModify="{{!!item.businessNote}}" isSelectPrivateRemark="{{isSelectPrivateRemark}}" privateRemark="{{item.secretRemark}}" remark="{{item.businessNote}}" wx:if="{{remarkDialogVisible}}"></ct>
+<c9 afterFullRefund="{{cancelOrderDialogIsAfterFullRefund}}" bind:cancel="closeCancelOrderDialog" bind:confirm="handleCancelOrder" wx:if="{{cancelOrderDialogVisible}}"></c9>
+<go bind:cancel="eE" bind:confirm="ey" wx:if="{{confirmRefundDialogVisible}}"></go>
+<gs bind:hide="eq" bind:refund="er" bind:refundAndCancel="es" wx:if="{{chooseRefundDialogVisible}}"></gs>
+<gp activityNo="{{item.activityNo}}" bind:close="ej" bind:submit="ei" orderSn="{{item.parentOrderSn}}" selfPickSiteNo="{{item.selfPickSiteNo}}" wx:if="{{mentionAddressDialogVisible}}"></gp>
+<gq bind:close="em" bind:editSuccess="editSuccess" item="{{item}}" show="{{showEditAddressDialog}}" wx:if="{{showEditAddressDialog}}"></gq>
+<c7 bind:cancelAll="bg" bind:cancelSingle="bf" bind:hide="ba" wx:if="{{chooseCancelDialogVisible}}"></c7>
+<c8 bind:close="be" bind:confirm="bb" item="{{item}}" wx:if="{{singleCancelDialogVisible}}"></c8>
+<gu isB bind:close="changeModifyOrderAddressPanel" bind:reviewModifyAddress="eF" customModifyAddress="{{item.customModifyAddress}}" orderInfo="{{item}}" wx:if="{{showModifyOrderAddressPanel}}"></gu>
+<template is="orderBehavior" data="{{item:item,FrontBillStatus:FrontBillStatus}}"></template>

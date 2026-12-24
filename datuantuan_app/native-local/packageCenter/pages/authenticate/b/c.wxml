@@ -1,0 +1,20 @@
+<v class="upload-result" wx:if="{{step===2}}">
+    <v class="cyq">
+        <v wx:if="{{result===1}}">
+            <a src="{{IMG_SUCCESS}}" vClass="cyr"></a>
+            <v class="cys">实名认证成功</v>
+            <v class="cyt">您可以直接返回，继续认证前的操作</v>
+        </v>
+        <v wx:elif="{{result===0}}">
+            <a src="{{IMG_CHECK}}" vClass="cyr"></a>
+            <v class="cys">认证审核中</v>
+            <v class="cyt">审核将在2个工作日内完成，请耐心等待</v>
+        </v>
+        <v wx:elif="{{result===2}}">
+            <a src="{{IMG_FAIR}}" vClass="cyr"></a>
+            <v class="cys">认证失败</v>
+            <v class="cyt">{{failMessage}}</v>
+        </v>
+    </v>
+    <button bindtap="back" class="a">返回</button>
+</v>

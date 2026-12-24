@@ -1,0 +1,81 @@
+<p bind:close="close" customIndex="{{shoppingCartLevel}}" show="{{show}}">
+    <v class="av2 {{isB?'av3':''}}" slot="body">
+        <v class="fo">
+            <v class="h6" wx:if="{{isHelpCommander&&helpSellFeedsItemList.length}}">
+                <do bind:onTabSelect="sq" height="{{108}}" selectTabKey="{{topCategorySelected}}" showCnt="{{false}}" tabItemClass="awg" tabItemContainer="av8" tabs="{{topCategoryTabs}}" tabsMap="{{topCategoryTabsMap}}"></do>
+            </v>
+            <v class="t" wx:else> 直播商品 </v>
+            <v class="right">
+                <v bind:tap="close" wx:if="{{isB}}">
+                    <v class="g0"></v>
+                </v>
+                <block wx:else>
+                    <v bind:tap="sg" class="av9 ach">
+                        <v class="gp ch"></v>
+                        <v>订单</v>
+                    </v>
+                    <v bind:tap="sf" class="av9">
+                        <v class="gp av_" id="shop-cart"></v>
+                        <e useNew log="{{tracking.goShoppingCart}}">
+                            <v>购物车</v>
+                        </e>
+                    </v>
+                </block>
+            </v>
+        </v>
+        <block wx:if="{{topCategorySelected===TOP_CATEGORY_MAP.BROADCAST_GOODS}}">
+            <v class="d5w">
+                <v class="w_" wx:if="{{isColoumTab}}">
+                    <e useNew bind:onImpr="sm">
+                        <do inPanel isInitScollLeft bind:onTabSelect="handleTabSelect" height="{{80}}" selectTabKey="{{selectTabKey}}" show="{{show}}" showCnt="{{false}}" tabItemClass="av1" tabItemContainer="av8" tabs="{{activityNoList}}" tabsClass="av7" tabsMap="{{activityTabsMap}}" wx:if="{{activityNoList.length}}"></do>
+                    </e>
+                </v>
+                <scroll-view refresherEnabled scrollY bindrefresherrefresh="sh" bindscroll="sk" class="av4 {{isColoumTab?'av5':''}}" data-idx="{{0}}" refresherBackground="#f0f0f0" refresherDefaultStyle="white" refresherThreshold="{{100}}" refresherTriggered="{{triggerRefresh}}" scrollTop="{{topCategoryList[0].scrollTop}}" slot="content">
+                    <block wx:if="{{introGoodsInfo.goodsId&&activityInfoMap[introGoodsInfo.activityNo].goodsMap[introGoodsInfo.goodsId]}}">
+                        <v class="av-" wx:if="{{!isColoumTab||selectTabKey===introGoodsInfo.activityNo}}">
+                            <v class="agd">
+                                <dp showLiveBg authGoodsStock="{{false}}" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" bind:onIntroGoods="handleIntroGoods" bind:onShowDetail="handleShowDetailById" bind:spikeActivityStart="ft" bind:spikeActivityStop="fu" goodsInfo="{{activityInfoMap[introGoodsInfo.activityNo].goodsMap[introGoodsInfo.goodsId]}}" isB="{{isB}}" liveIntroId="{{introGoodsInfo.goodsId}}" serverTime="{{activityInfoMap[introGoodsInfo.activityNo].serverTime}}" showGoodsStockType="{{activityInfoMap[introGoodsInfo.activityNo].showGoodsStockType}}" status="{{activityInfoMap[introGoodsInfo.activityNo].status}}"></dp>
+                            </v>
+                        </v>
+                        <v class="awa"></v>
+                    </block>
+                    <s bind:loadMore="loadMoreCacheList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="没有更多了" rootMargin="{{500}}" wx:if="{{loadFinish}}">
+                        <block wx:if="{{isColoumTab}}">
+                            <v bindtap="ss" class="awd" data-activity-no="{{selectTabKey}}">
+                                <v class="t">更多团购详情</v>
+                                <v class="awe">去看看</v>
+                            </v>
+                            <v class="z2" wx:if="{{goodsIndex<=activityLoadIndexMap[selectTabKey]}}" wx:for="{{activityInfoMap[selectTabKey].goodsList}}" wx:for-index="goodsIndex" wx:for-item="goodsId" wx:key="*this">
+                                <dp showIndex isHorizonTab authGoodsStock="{{false}}" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" bind:onIntroGoods="handleIntroGoods" bind:onShowDetail="handleShowDetailById" bind:spikeActivityStart="ft" bind:spikeActivityStop="fu" goodsInfo="{{activityInfoMap[selectTabKey].goodsMap[goodsId]}}" isB="{{isB}}" isHelpCommander="{{isHelpCommander}}" liveIntroId="{{introGoodsInfo.goodsId}}" serverTime="{{activityInfoMap[selectTabKey].serverTime}}" showGoodsStockType="{{activityInfoMap[selectTabKey].showGoodsStockType}}" status="{{activityInfoMap[selectTabKey].status}}"></dp>
+                            </v>
+                        </block>
+                        <v class="awc" wx:else>
+                            <block wx:if="{{activityIndex<=loadActivityIndex}}" wx:for="{{activityNoList}}" wx:for-index="activityIndex" wx:for-item="activityNo" wx:key="*this">
+                                <v bindtap="ss" class="ek" data-activity-no="{{activityNo}}">
+                                    <v class="t">{{activityInfoMap[activityNo].title}}</v>
+                                    <v class="awe">团购详情</v>
+                                </v>
+                                <v class="abd">
+                                    <v class="z2 {{introGoodsInfo.goodsId===goodsId?'live-padding':''}}" wx:if="{{goodsIndex<=activityLoadIndexMap[activityNo]}}" wx:for="{{activityInfoMap[activityNo].goodsList}}" wx:for-index="goodsIndex" wx:for-item="goodsId" wx:key="*this">
+                                        <dp showIndex authGoodsStock="{{false}}" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" bind:onIntroGoods="handleIntroGoods" bind:onShowDetail="handleShowDetailById" bind:spikeActivityStart="ft" bind:spikeActivityStop="fu" goodsInfo="{{activityInfoMap[activityNo].goodsMap[goodsId]}}" isB="{{isB}}" isHelpCommander="{{isHelpCommander}}" liveIntroId="{{introGoodsInfo.goodsId}}" serverTime="{{activityInfoMap[activityNo].serverTime}}" showGoodsStockType="{{activityInfoMap[activityNo].showGoodsStockType}}" status="{{activityInfoMap[activityNo].status}}"></dp>
+                                    </v>
+                                </v>
+                            </block>
+                        </v>
+                    </s>
+                </scroll-view>
+            </v>
+            <v bind:tap="sr" class="awb" wx:if="{{isB}}">
+                <v class="hk">添加团购</v>
+            </v>
+        </block>
+        <scroll-view refresherEnabled scrollY bindrefresherrefresh="fp" bindscroll="sk" class="av6 {{isColoumTab?'av5':''}}" data-idx="{{1}}" refresherBackground="#f0f0f0" refresherDefaultStyle="white" refresherThreshold="{{100}}" refresherTriggered="{{triggerHelpSellRefresh}}" scrollTop="{{topCategoryList[1].scrollTop}}" wx:else>
+            <v class="awf">以下内容仅帮卖团长可见</v>
+            <v class="help-sell-item-container" wx:for="{{helpSellFeedsItemList}}">
+                <cn noMarginTop activitySrc="live" bind:updateFeedsItem="fo" canCreateModifyGroup="{{canCreateModifyGroup}}" index="{{index}}" item="{{item}}" recUniversalSrc="{{recUniversalSrc}}" trackingData="{{tracking}}"></cn>
+            </v>
+        </scroll-view>
+        <t></t>
+    </v>
+</p>
+<dq useDirectBuy inActivity bind:close="closeSkuSelector" bind:onSelectSku="handleSelectSku" bind:onSubmit="su" collectionActivityNo="{{selectGoodsInfo.collectionActivityNo}}" data-collection-activity-no="{{selectGoodsInfo.collectionActivityNo}}" goodsInfo="{{selectGoodsInfo}}" isB="{{isB}}" onlyDirectBuy="{{onlyDirectBuy}}" selectSkuMap="{{activityInfoMap[curActivityNo].selectSkuMap}}" selectedList="{{activityInfoMap[curActivityNo].selectedList}}" selectedSkuId="{{selectGoodsInfo.selectedSkuId}}" show="{{showSkuSelector}}" skuMap="{{selectGoodsInfo.skuMap}}" skuTrackingInfo="{{skuTrackingInfo}}" status="{{activityInfoMap[curActivityNo].status}}"></dq>

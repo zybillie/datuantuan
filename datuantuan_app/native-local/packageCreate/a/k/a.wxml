@@ -1,0 +1,15 @@
+<p overHeader slow bind:close="handleItemCountPanelClose" show="{{show}}" title="设置限购">
+    <v class="gk" slot="body">
+        <v class="_t">
+            <v catchtap="handleMultiLimitBuyOption" class="dn_ {{values[0]===itemIndex?'lz':''}}" data-value="{{itemIndex}}" wx:for="{{options[0]}}" wx:for-index="itemIndex">{{item}}</v>
+        </v>
+        <v class="_t dj" wx:if="{{values[0]>1}}">
+            <v class="dn-">商品数量</v>
+            <lc bind:change="handleLimitBuyCntChange" bind:prevent="Fn" max="{{range[ values[0] ][1]||200}}" min="{{range[ values[0] ][0]||1}}" value="{{values[1]+1}}"></lc>
+        </v>
+        <v class="ha">
+            <v catchtap="handleLimitBuyConfirm" class="aa">确定</v>
+            <v class="doa" style="height: {{$appData.areaBottom||0}}rpx"></v>
+        </v>
+    </v>
+</p>

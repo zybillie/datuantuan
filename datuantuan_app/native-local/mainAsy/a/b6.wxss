@@ -1,0 +1,6 @@
+.a_2{background:#fff;overflow:hidden;width:100%}
+.a_2 .a_3{height:50vh;padding-bottom:12rpx}
+.a_2 .a_4{height:68rpx;height:calc(env(safe-area-inset-bottom) + 20rpx)}
+.list-container .a_5{align-items:center;border-bottom:2rpx solid rgba(0,0,0,.05);color:#151516;display:flex;font-size:30rpx;justify-content:space-between;padding:24rpx;width:100%}
+.list-container .a_5:last-child{border-bottom:none}
+.list-container .a_6{line-height:36rpx;max-width:500rpx;word-break:break-all}

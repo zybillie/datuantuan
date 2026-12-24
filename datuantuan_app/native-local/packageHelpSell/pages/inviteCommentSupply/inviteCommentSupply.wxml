@@ -1,0 +1,53 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bind:back="handleCustomBack" title="帮卖评价"></el>
+    <v bind:touchend="$onPageViewTouchEnd" class="b69">
+        <v class="tab-wrap" wx:if="{{showTab&&(!isFeedsEmpty||hasHelpScore)}}">
+            <v class="a1f">
+                <v bindtap="J1" class="tab-item {{isWaitTab?'a0l':''}}">待评价</v>
+            </v>
+            <v class="a1f">
+                <v bindtap="J2" class="tab-item {{isWaitTab?'':'a0l'}}">已评价</v>
+            </v>
+        </v>
+        <v class="ciu" wx:if="{{!isFeedsEmpty&&!showTab}}">
+            <v class="left">
+                <v class="t"> 邀请您对{{isAll?'供货':'明星'}}团长进行评价 </v>
+                <v class="gr">请根据真实情况进行评分，有助于我们筛选出更优质的{{isAll?'供货':'明星'}}团长哦~ </v>
+            </v>
+            <v class="right"></v>
+        </v>
+        <e useNew log="7175102" wx:if="{{helpNotReadNum&&!isWaitTab}}">
+            <v bindtap="handleToReplayMessage" class="cl_" data-log="7175102">
+                <text>{{helpNotReadNum}}条新消息</text>
+            </v>
+        </e>
+        <block wx:if="{{!isFeedsEmpty&&isWaitTab}}">
+            <s bind:loadMore="loadFeeds" hasMore="{{hasMoreFeeds}}" loadMoreError="{{loadMoreError}}" loading="{{loadingFeeds}}" noMoreText="{{feedList.length>0?'没有更多了':''}}">
+                <nz nvSupplyActivity bind:onFocusComment="handleFocus" data-id="{{COMPONENT_ID_PREFIX+index}}" feedsItem="{{item}}" id="{{COMPONENT_ID_PREFIX+index}}" wx:for="{{feedList}}" wx:key="supplyActivityNo"></nz>
+            </s>
+            <v class="bis"></v>
+            <t></t>
+            <v class="ha">
+                <v bind:tap="handleSubmit" class="btn">提交</v>
+                <t></t>
+            </v>
+        </block>
+        <n0 isHelpSeller class="eo6" id="commentList" wx:if="{{!isWaitTab&&hasHelpScore}}"></n0>
+        <block wx:if="{{isWaitTab&&isFeedsEmpty&&!loadingFeeds}}">
+            <v class="tt" wx:if="{{!showTab}}">
+                <bw hintText="暂无{{isAll?'供货':'明星'}}团长可评价"></bw>
+            </v>
+            <v class="tt" wx:elif="{{showTab}}">
+                <bw hintText="{{hasHelpScore?'已评价完所有可评价的团，快去帮卖吧':'你还没有帮卖过，帮卖后可评价哦'}}">
+                    <v bindtap="handleToHelpSell" class="btn eys">去帮卖</v>
+                </bw>
+            </v>
+        </block>
+        <v class="tt" wx:elif="{{!hasHelpScore&&showTab&&!isWaitTab}}">
+            <bw hintText="你还未评价过任何供货团长的团，快去评价吧">
+                <v bindtap="J1" class="btn eys">去评价</v>
+            </bw>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+</r>

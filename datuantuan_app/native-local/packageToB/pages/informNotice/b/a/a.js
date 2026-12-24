@@ -1,0 +1,1 @@
+(0,require("../../../../../c").p)({p:{smsNoticePermInfo:[3,{}],curUserInfo:[3,{}]},d:{},m:{showModal(){var e;return null===(e=this.selectComponent("#checkSmsNoticePermModal"))||void 0===e?void 0:e.showModal({confirmText:"我知道了"})}}});

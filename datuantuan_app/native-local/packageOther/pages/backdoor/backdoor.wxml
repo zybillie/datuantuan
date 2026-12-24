@@ -1,0 +1,93 @@
+<r style="display: contents">
+    <v class="gk" wx:if="{{$gray.canShowBackdoor}}">
+        <v class="am_">
+            <button bind:tap="onSetAK" class="fh7">设置access_token</button>
+            <button bind:tap="onCopyAK" class="fh7">复制access_token</button>
+            <button bind:tap="onCopyUid" class="fh7">复制uid</button>
+            <button bind:tap="handleScan" class="fh7">扫码</button>
+            <button bind:tap="handleForward" class="fh7">跳转特定页面</button>
+            <button bind:tap="handleForwardEmbedded" class="fh7">打开快团团（体验版）半屏小程序</button>
+            <button bind:tap="goWebDefault" class="fh7">默认h5页</button>
+            <button bind:tap="goWeb" class="fh7">自定义h5页</button>
+            <button bind:tap="traversalPages" class="fh7">遍历页面</button>
+            <button bind:tap="toggleCloudStorage" class="fh7">清除云存储</button>
+            <button bind:tap="toggleTitanHttp" class="fh7"> 长连接灰度：{{titanHttp?'开':'关'}}； 本地禁用：{{titanHttpDisable?'开':'关'}} </button>
+            <v class="dfl">灰度开+本地禁用关=>走长连(但取决于长连状态)</v>
+            <button bind:tap="onNavWxapp" class="fh7">跳转其他小程序</button>
+        </v>
+    </v>
+    <c showClose="{{false}}" wx:if="{{showAKInput}}">
+        <v class="ba3">
+            <v class="aw2">
+                <v class="t">输入uid</v>
+                <input focus bindblur="handleStandardBlur" bindinput="L" class="ans" data-path="uidInputValue" value="{{uidInputValue}}"></input>
+                <v class="t">输入access_token</v>
+                <input bindblur="handleStandardBlur" bindinput="L" class="ans" data-path="akInputValue" value="{{akInputValue}}"></input>
+            </v>
+            <v class="ha">
+                <v bindtap="cancelAKInput" class="u6">取消</v>
+                <v bindtap="confirmAKInput" class="lf">确定</v>
+            </v>
+        </v>
+    </c>
+    <c showClose="{{false}}" wx:if="{{showWebInput}}">
+        <v class="ba3">
+            <v class="aw2">
+                <v class="t">输入h5页面路径</v>
+                <input focus bindblur="webInputChange" bindinput="webInputChange" class="ans" placeholder="如abc.html?d=1" value="{{webPath}}"></input>
+            </v>
+            <v class="ha">
+                <v bindtap="cancelWebInput" class="u6">取消</v>
+                <v bindtap="confirmWebInput" class="lf">确定</v>
+            </v>
+        </v>
+    </c>
+    <c showClose="{{false}}" wx:if="{{forwardDialog}}">
+        <v class="ba3">
+            <v class="aw2">
+                <v class="t">输入URL</v>
+                <input focus bindblur="handleForwardChange" bindinput="handleForwardChange" class="ans" maxlength="-1" value="{{akInputValue}}"></input>
+            </v>
+            <v class="ha">
+                <v bindtap="handleCancelForward" class="u6">取消</v>
+                <v bindtap="handleConfirForward" class="lf">确定</v>
+            </v>
+        </v>
+    </c>
+    <c showClose="{{false}}" wx:if="{{forwardEmbeddedDialog}}">
+        <v class="ba3">
+            <v class="aw2">
+                <v class="t">输入URL</v>
+                <input focus bindblur="handleForwardEmbeddedChange" bindinput="handleForwardEmbeddedChange" class="ans" maxlength="-1" value="{{akInputValue}}"></input>
+            </v>
+            <v class="ha">
+                <v bindtap="handleCancelForwardEmbedded" class="u6">取消</v>
+                <v bindtap="handleConfirForwardEmbedded" class="lf">确定</v>
+            </v>
+        </v>
+    </c>
+    <c showClose="{{false}}" wx:if="{{cloudStorageDialog}}">
+        <v class="ba3">
+            <v class="aw2">
+                <v class="t">输入场景值</v>
+                <input focus bindblur="handleSceneChange" bindinput="handleSceneChange" class="ans" value="{{cloudStorageScene}}"></input>
+            </v>
+            <v class="ha">
+                <v bindtap="toggleCloudStorage" class="u6">取消</v>
+                <v bindtap="handleConfirmScene" class="lf">确定</v>
+            </v>
+        </v>
+    </c>
+    <c showClose="{{false}}" wx:if="{{showAppIDInput}}">
+        <v class="ba3">
+            <v class="aw2">
+                <v class="t">输入appid</v>
+                <input focus bindblur="appidInputChange" bindinput="appidInputChange" class="ans" value="{{appidInputValue}}"></input>
+            </v>
+            <v class="ha">
+                <v bindtap="hideAppIDInput" class="u6">取消</v>
+                <v bindtap="confirmAppIDInput" class="lf">确定</v>
+            </v>
+        </v>
+    </c>
+</r>

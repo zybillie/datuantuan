@@ -1,0 +1,20 @@
+.ewy{background:#fff;display:flex;justify-content:space-between;padding-left:32rpx}
+.ewy.htg{background-color:#f5f5f5}
+.ewy.htg::after{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/5b02.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;content:"";height:22rpx;left:0;position:absolute;top:0;width:22rpx}
+.ewy .a4t{color:#07c160}
+.ewy .e9{height:88rpx;margin-bottom:20rpx;margin-top:20rpx;position:relative}
+.ewy .e9 .e5b,.ewy .e9 .nl{position:absolute;right:0;top:0}
+.ewy .e9 .h{border-radius:8rpx;height:88rpx;width:88rpx}
+.ewy .fn6{border-top:2rpx solid rgba(0,0,0,.04);display:flex;flex-direction:row;height:128rpx;padding-right:32rpx;padding-top:28rpx;width:612rpx}
+.ewy .fn6 .ew2{align-items:stretch;display:flex;flex-direction:column;flex-grow:1;flex-shrink:1;justify-content:space-between;overflow:hidden}
+.ewy .fn6 .ew2 .fn7{display:flex;height:32rpx;line-height:32rpx}
+.ewy .fn6 .ew2 .fn7 .g4{color:#151516;flex-grow:0;font-size:32rpx;overflow:hidden;padding-right:10rpx;text-overflow:ellipsis;white-space:nowrap}
+.ewy .fn6 .ew2 .fn7 .hth{align-items:center;display:flex}
+.ewy .fn6 .ew2 .fn7 .fjn{border-left:1px solid hsla(0,0%,61%,.6);color:#9c9c9c;flex-shrink:0;font-size:30rpx;height:28rpx;line-height:28rpx;padding-left:11rpx;padding-right:6rpx}
+.ewy .fn6 .ew2 .fn7 .hti{align-items:center;border-radius:2px;display:flex;font-size:22rpx;height:30rpx;line-height:30rpx;margin-right:10rpx;padding-left:8rpx;padding-right:8rpx}
+.ewy .fn6 .ew2 .fn7 .hti .c56{height:22rpx;margin-right:6rpx;width:20rpx}
+.ewy .fn6 .ew2 .cl_{color:#9c9c9c;flex-grow:1;flex-shrink:1;font-size:26rpx;height:26rpx;line-height:26rpx;margin-top:16rpx;overflow:hidden;padding-right:10rpx;text-overflow:ellipsis;white-space:nowrap}
+.ewy .fn6 .k4{align-items:flex-end;display:flex;flex-direction:column;flex-grow:1;flex-shrink:0;height:88rpx;position:relative}
+.ewy .fn6 .k4 .d1{color:#b2b2b2;flex-grow:0;flex-shrink:0;font-size:22rpx;line-height:22rpx;margin-top:8rpx}
+.ewy .fn6 .k4 .fn8{height:24rpx;margin-top:24rpx;width:24rpx}
+.ctp,.ewy .ctp{border:none}

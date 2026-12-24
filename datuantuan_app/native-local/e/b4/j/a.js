@@ -1,0 +1,1 @@
+var e=require("../../../c");(0,e.dY)({properties:{content:{type:String,value:"",observer(t){var a=(0,e.d_)(t,this.data.fontSize);this.setData({width:a,duration:a/this.data.speed})}},fontSize:{type:Number,value:24},maxWidth:{type:Number,value:600},speed:{type:Number,value:75},isActive:{type:Boolean,value:!1},delay:{type:Number,value:2}},data:{},methods:{}});

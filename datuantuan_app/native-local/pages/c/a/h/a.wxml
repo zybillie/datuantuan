@@ -1,0 +1,20 @@
+<import src="../../../../d/i/a.wxml"></import>
+<v bind:tap="sN" class="bee" wx:if="{{recLists.length}}">
+    <v class="left">
+        <v class="bvj">
+            <e useNew bind:onImpr="pD">团长其他好货</e>
+        </v>
+        <v class="abi">
+            <v>超多人正在抢购</v>
+            <v class="h99"></v>
+        </v>
+    </v>
+    <v class="right">
+        <v catch:tap="ad8" class="uz" data-activity-no="{{item.activityNo}}" wx:for="{{recLists}}">
+            <e useNew bind:onImpr="handleActivityImpr" data-activity-no="{{item.activityNo}}">
+                <g lazyLoad externalClass="s7" mode="aspectFill" quality="{{50}}" resizeWidth="180" src="{{item.coverImg}}"></g>
+            </e>
+            <template is="label-base" data="{{label:item.showLabelVo.bottomBannerLabelList[0],__preClass:'__tips'}}" wx:if="{{item.showLabelVo.bottomBannerLabelList&&item.showLabelVo.bottomBannerLabelList[0]}}"></template>
+        </v>
+    </v>
+</v>

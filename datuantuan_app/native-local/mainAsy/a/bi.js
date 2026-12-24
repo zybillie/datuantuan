@@ -1,0 +1,1 @@
+(0,require("../../c").p)({d:{},p:{isCreate:[2,!1],isRestart:[2,!1],subsidyInfo:[3,{}]},m:{close(){this.t("close")},t1(){var{isRestart:t}=this.data;t?this.t("create"):this.t("create",{redpacket:!0})},t2(){var{isCreate:t,isRestart:e}=this.data;t||e?this.t("close"):this.t("create",{redpacket:!1})}},lifetimes:{attached(){this.t("onConfirmCommonToast")}}});

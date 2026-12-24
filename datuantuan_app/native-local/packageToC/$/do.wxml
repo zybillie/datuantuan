@@ -1,0 +1,38 @@
+<block wx:if="{{collocationList.length>0}}">
+    <v class="fl" style="background-color: {{splitLineColor||'#f0f0f0'}}" wx:if="{{splitLinePosition!=='bottom'}}"></v>
+    <v class="adc aiy">
+        <v class="t">团购详情</v>
+        <v class="ah-">
+            <v class="group-item" wx:for="{{collocationList}}" wx:for-item="groupItem" wx:key="index">
+                <v class="aiz">{{groupItem.groupName}}</v>
+                <v class="abd" wx:if="{{groupItem.goodsList&&groupItem.goodsList.length}}">
+                    <v class="abe" wx:for="{{groupItem.goodsList}}" wx:for-item="goodsItem" wx:key="index">
+                        <v class="ll"></v>
+                        <v class="ai0">{{goodsItem.goodsName}}</v>
+                        <v class="y5">({{goodsItem.num}}份)</v>
+                        <v class="qb">¥{{goodsItem.priceYuan}}</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="fl" style="background-color: {{splitLineColor||'#f0f0f0'}}" wx:if="{{splitLinePosition==='bottom'}}"></v>
+</block>
+<block wx:if="{{rules.length>0}}">
+    <v class="fl" style="background-color: {{splitLineColor||'#f0f0f0'}}" wx:if="{{splitLinePosition!=='bottom'}}"></v>
+    <v class="ai1 aiy">
+        <v class="t">使用规则</v>
+        <v class="ah-">
+            <v class="ai2" wx:for="{{rules}}" wx:key="index">
+                <v class="ai3">{{item.name}}</v>
+                <v class="ai4">
+                    <v class="ai5" wx:for="{{item.details}}" wx:key="index">
+                        <v class="ll"></v>
+                        <v class="dl">{{item}}</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="fl" style="background-color: {{splitLineColor||'#f0f0f0'}}" wx:if="{{splitLinePosition==='bottom'}}"></v>
+</block>

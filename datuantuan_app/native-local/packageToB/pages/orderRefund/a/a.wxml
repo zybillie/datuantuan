@@ -1,0 +1,37 @@
+<template name="listItem">
+    <v class="ack {{first?'a6a':''}}">
+        <v class="d5p">
+            <v class="f1l" wx:if="{{first}}">
+                <v class="f1m"></v>
+            </v>
+            <v class="f1k" wx:else></v>
+            <v class="f1n {{first?'bt-':''}}" wx:if="{{!last}}"></v>
+        </v>
+        <v class="cml {{last?'czb':''}}">
+            <v class="a9s">
+                <v class="left">
+                    <v class="a9t"> {{item.operatorNickName}}{{item.operation}} </v>
+                    <v class="a9u" wx:if="{{item.operateTimeStr}}"> {{item.operateTimeStr}} </v>
+                </v>
+                <v class="right"></v>
+            </v>
+            <v class="a9w" wx:if="{{item.subOperationList.length>0||item.imageList.length>0}}">
+                <v class="b7" wx:if="{{item.subOperationList.length>0}}">
+                    <v wx:for="{{item.subOperationList}}" wx:for-item="subOperation" wx:key="operation"> {{subOperation.operation}} </v>
+                </v>
+                <v class="a9x" wx:if="{{item.imageList.length>0}}">
+                    <v bind:tap="handleTapImg" class="e9" data-url="{{url}}" data-url-list="{{item.imageList}}" wx:for="{{item.imageList}}" wx:for-item="url" wx:key="*this">
+                        <j externalClass="uz" mode="aspectFill" src="{{url}}"></j>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+</template>
+<v class="f1i">
+    <v class="gm wrap-class {{operationList.length>0?'':'a9p'}}">
+        <v class="a9q" wx:for="{{operationList}}" wx:key="operateTime">
+            <template is="listItem" data="{{item:item,first:index===0,last:index===operationList.length-1}}"></template>
+        </v>
+    </v>
+</v>

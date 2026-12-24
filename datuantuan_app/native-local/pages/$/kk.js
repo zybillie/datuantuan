@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=void 0,exports.q={url:"/api/ktt_gateway/moments/query_moments_detail_with_ktt",$c:!0,$s:!0,$e:!0};

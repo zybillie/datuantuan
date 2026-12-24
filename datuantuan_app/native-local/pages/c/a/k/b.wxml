@@ -1,0 +1,31 @@
+<v bind:tap="aef" class="h_j" data-path="show">
+    <v class="left">
+        <g externalClass="lj" src="https://promotion.pddpic.com/promo/ktt/wx/be89.png.slim.png"></g>
+        <v class="_w"></v>
+        <v class="dd">{{guaranteeSummary}}</v>
+    </v>
+    <v class="ev"></v>
+</v>
+<p showClose bind:close="aef" data-path="show" show="{{show}}" title="服务保障">
+    <v class="hqv" slot="body">
+        <v class="blb">特色保障</v>
+        <g bind:tap="aef" data-path="showStartPromisePanel" externalClass="h_k" src="https://promotion.pddpic.com/promo/ktt/wx/c94a.png.slim.png"></g>
+        <v class="blb">团长保障</v>
+        <v class="h_l">
+            <v bind:tap="aee" class="h_m" data-value-id="{{item.valueId}}" wx:for="{{guaranteeList}}">
+                <v class="bnq">
+                    <g externalClass="gp" src="{{item.icon}}"></g>
+                </v>
+                <v class="gr">
+                    <v class="b11">
+                        <v class="h_n">{{item.promiseShowName}}</v>
+                        <v class="ev" wx:if="{{item.hasEntry}}"></v>
+                    </v>
+                    <v class="abi">{{item.promiseShowContent}}</v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+    </v>
+</p>
+<ot bindclose="aef" data-path="showStartPromisePanel" show="{{showStartPromisePanel}}"></ot>

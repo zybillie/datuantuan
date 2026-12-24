@@ -1,0 +1,23 @@
+<e useNew bind:onImpr="onImpr" wx:if="{{paymentList&&paymentList.length>0}}">
+    <v class="v7">
+        <v bindtap="oH" class="v9" wx:if="{{isV2}}"> 使用 <a src="{{PAYMENT_INFO[selectedPaymentInfo.payMethod].icon}}"></a>{{PAYMENT_INFO[selectedPaymentInfo.payMethod].desc}}，更换支付方式 <v class="v_"></v>
+        </v>
+        <block wx:else>
+            <v bindtap="handleChange" class="v-" data-pay-method="{{item.payMethod}}" wx:for="{{paymentList}}" wx:key="payMethod">
+                <v class="wa" style="background-image: url('{{PAYMENT_INFO[item.payMethod].icon}}')"></v>
+                <v class="wb">{{PAYMENT_INFO[item.payMethod].desc}}</v>
+                <v class="wc" wx:if="{{selectedPaymentInfo.payMethod===item.payMethod}}"></v>
+            </v>
+        </block>
+    </v>
+</e>
+<p show slow bindclose="oH" title="选择支付方式" wx:if="{{showChangePanel}}">
+    <v class="v7 v8" slot="body">
+        <v bindtap="handleChange" class="v-" data-pay-method="{{item.payMethod}}" wx:for="{{paymentList}}" wx:key="payMethod">
+            <v class="wa" style="background-image: url('{{PAYMENT_INFO[item.payMethod].icon}}')"></v>
+            <v class="wb">{{PAYMENT_INFO[item.payMethod].desc}}</v>
+            <v class="wc" wx:if="{{selectedPaymentInfo.payMethod===item.payMethod}}"></v>
+        </v>
+        <t></t>
+    </v>
+</p>

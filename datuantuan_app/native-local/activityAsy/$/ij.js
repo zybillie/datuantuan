@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.l=function(t){return void 0===t&&(t={}),(0,r.b)(e(e({url:"/api/ktt_gameplay/lucky_wheel/cus/rotate"},t),{},{$c:!0,$e:!0})).then(function(e){return void 0===e&&(e={}),e})};var e=require("../../@babel/runtime/w"),r=require("../../c");

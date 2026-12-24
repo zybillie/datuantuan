@@ -1,0 +1,13 @@
+<p useCustomClose bind:close="close" show="{{show}}">
+    <v class="bee" slot="body">
+        <scroll-view scrollY class="ux" scrollTop="{{scrollTop}}">
+            <v class="gk">
+                <v class="fo">
+                    <v class="t">选择团购商品</v>
+                    <v bind:tap="close" class="bq"></v>
+                </v>
+                <gz bind:onSubmit="handleSubmit" id="activity-panel" selectList="{{selectList}}"></gz>
+            </v>
+        </scroll-view>
+    </v>
+</p>

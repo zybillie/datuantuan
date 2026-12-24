@@ -1,0 +1,115 @@
+<v bindtap="closeDialog" catchtouchmove="onTouchMove" class="asl {{show?'asq':''}} {{momentsVolist.length>1?'asm':''}}" data-close-type="bg" style="bottom:240rpx" wx:if="{{supportPreview}}">
+    <v class="asp" wx:if="{{!momentsVolist.length}}">
+        <v class="ass ast" wx:if="{{supportPreview}}">{{posterTitleText}}</v>
+        <a src="wx/9a5d" vClass="bq" wx:if="{{showClose}}"></a>
+        <v class="asv" style="height: {{swiperHeight}}rpx;max-height: 386px;{{loadFinish?'':'display: none'}}">
+            <scroll-view scrollY style="height: {{swiperHeight}}rpx;max-height: 386px">
+                <a showImgLoading bind:imgLoadFinish="sb" externalStyle="width: {{autoFixWidth}}rpx; height:100%; border-radius: 8rpx; max-width:516rpx;margin: 0 auto" mode="widthFix" src="{{shareImage.url}}"></a>
+            </scroll-view>
+            <v bind:tap="goToXCMaterial" class="asw" data-tracking-key="POSTER_GENERATE_XC_MATERIAL" wx:if="{{showXCMaterialEntry&&loadFinish}}">
+                <e log="6081827">
+                    <text>添加本团素材</text>
+                </e>
+                <a src="wx/36ed.png" vClass="asx"></a>
+            </v>
+        </v>
+        <v class="as2" style="width: {{autoFixWidth}}rpx;">
+            <v bind:tap="afR" class="as3" wx:if="{{hasEditBtn}}">修改样式</v>
+            <v bindtap="YR" class="as3" wx:if="{{shareImage.url}}"> {{downloadText}} </v>
+            <v catch:tap="sc" class="as4" wx:if="{{shareImage.url&&canUseWxShareImageMenu}}">分享给好友</v>
+        </v>
+    </v>
+    <v class="asp" wx:else>
+        <v class="asn aso">
+            <v class="ass swiper-title">{{posterTitleText}}</v>
+            <a src="wx/9a5d" vClass="asu" wx:if="{{showClose}}"></a>
+        </v>
+        <swiper bindanimationfinish="UX" current="{{currentIndex}}" duration="250" nextMargin="{{margin}}rpx" previousMargin="{{margin}}rpx" style="width: 100%; height: {{swiperHeight}}rpx;">
+            <swiper-item class="asy" wx:for="{{momentsVolist}}" wx:key="index">
+                <v class="gk" style="transform: scale({{currentIndex===index?1:1-depth}})">
+                    <a showImgLoading bind:imgLoadFinish="sb" externalStyle="width: {{autoFixWidth}}rpx;height:100%; border-radius: 8rpx;" mode="heightFix" src="{{item.imgUrlList[0].url}}" wx:if="{{item.type===RESOURCE_TYPE.POSTER}}"></a>
+                    <v class="h_" wx:else>
+                        <v class="t" wx:if="{{item.desc}}">{{item.desc}}</v>
+                        <scroll-view scrollY class="ux" style="height: {{swiperHeight-(item.descLines?item.descLines*40+90:60)}}rpx;" wx:if="{{item.imgUrlList.length>1}}">
+                            <v class="si">
+                                <a showImgLoading mode="aspectFill" resizeWidth="336" src="{{imgItem.url}}" vClass="as0" wx:for="{{item.imgUrlList}}" wx:for-item="imgItem" wx:key="index"></a>
+                            </v>
+                        </scroll-view>
+                        <a showImgLoading mode="aspectFill" resizeWidth="315" src="{{item.imgUrlList[0].url}}" vClass="id" wx:if="{{item.imgUrlList.length===1}}"></a>
+                    </v>
+                    <v catch:tap="goToXCMaterial" class="as1" data-tracking-key="POSTER_EDIT_XC_MATERIAL" wx:if="{{showXCMaterialEntry&&index===momentsVolist.length-1&&loadFinish}}">
+                        <e log="{{curActBindMoments?'6081826':'6081827'}}">
+                            <text>{{curActBindMoments?'点击查看更多素材':'添加本团素材'}}</text>
+                        </e>
+                        <a src="wx/36ed.png" vClass="asx"></a>
+                    </v>
+                </v>
+            </swiper-item>
+        </swiper>
+        <v class="as6" wx:if="{{momentsVolist.length>1}}">
+            <v class="ly {{currentIndex===index?'lz':''}}" wx:for="{{momentsVolist}}" wx:key="*this"></v>
+        </v>
+        <v class="as8" style="{{momentsVolist.length>1?'':'margin-top: 32rpx'}}">
+            <block wx:if="{{canUseWxShareImageMenu}}">
+                <v catch:tap="YQ" class="btn as9 "> 保存图片 </v>
+                <v catch:tap="sc" class="btn as_ as-"> 分享给好友 </v>
+            </block>
+            <v catch:tap="YQ" class="btn as9" wx:else> {{momentsVolist[currentIndex].type===RESOURCE_TYPE.POSTER?'保存当前图片':'保存当前图文'}} </v>
+        </v>
+    </v>
+    <t wx:if="{{!hasTabBr}}"></t>
+</v>
+<v bindtap="closeDialog" catchtouchmove="onTouchMove" class="ap5 {{show?'asq':''}}" data-close-type="bg" wx:else>
+    <v class="asp" wx:if="{{!momentsVolist.length}}">
+        <v class="ass ast" wx:if="{{title}}">{{title}}</v>
+        <a src="wx/9a5d" vClass="bq" wx:if="{{showClose}}"></a>
+        <v class="asv" style="height: {{swiperHeight}}rpx;max-height: 500px">
+            <scroll-view scrollY style="height: {{swiperHeight}}rpx; max-height: 500px">
+                <a showImgLoading bind:imgLoadFinish="sb" externalStyle="width: {{autoFixWidth}}rpx; border-radius: 8rpx;display:flex; justify-content: center;margin: 0 auto" mode="widthFix" src="{{shareImage.url}}"></a>
+            </scroll-view>
+            <v bind:tap="goToXCMaterial" class="asw" data-tracking-key="POSTER_GENERATE_XC_MATERIAL" wx:if="{{showXCMaterialEntry&&loadFinish}}">
+                <e log="6081827">
+                    <text>添加本团素材</text>
+                </e>
+                <a src="wx/36ed.png" vClass="asx"></a>
+            </v>
+        </v>
+        <v class="as5" style="width: {{autoFixWidth}}rpx;">
+            <v bind:tap="afR" wx:if="{{hasEditBtn}}">修改样式</v>
+            <v bindtap="YR" class="download-btn-class" wx:if="{{shareImage.url}}"> {{downloadText}} </v>
+            <v catch:tap="sc" wx:if="{{shareImage.url&&canUseWxShareImageMenu}}">分享给好友</v>
+        </v>
+    </v>
+    <v class="asp" wx:else>
+        <v class="asn">
+            <v class="ass swiper-title">{{posterTitleText}}</v>
+            <a src="wx/9a5d" vClass="asu" wx:if="{{showClose}}"></a>
+        </v>
+        <swiper bindanimationfinish="UX" current="{{currentIndex}}" duration="250" nextMargin="{{margin}}rpx" previousMargin="{{margin}}rpx" style="width: 100%; height: {{swiperHeight}}rpx;">
+            <swiper-item class="asy" wx:for="{{momentsVolist}}" wx:key="index">
+                <v class="gk" style="transform: scale({{currentIndex===index?1:1-depth}})">
+                    <a showImgLoading bind:imgLoadFinish="sb" externalStyle="width: {{autoFixWidth}}rpx; border-radius: 8rpx;" mode="widthFix" src="{{item.imgUrlList[0].url}}" wx:if="{{item.type===RESOURCE_TYPE.POSTER}}"></a>
+                    <v class="h_" wx:else>
+                        <v class="t" wx:if="{{item.desc}}">{{item.desc}}</v>
+                        <scroll-view scrollY class="ux" style="height: {{swiperHeight-(item.descLines?item.descLines*40+90:60)}}rpx;" wx:if="{{item.imgUrlList.length>1}}">
+                            <v class="si">
+                                <a showImgLoading mode="aspectFill" resizeWidth="336" src="{{imgItem.url}}" vClass="as0" wx:for="{{item.imgUrlList}}" wx:for-item="imgItem" wx:key="index"></a>
+                            </v>
+                        </scroll-view>
+                        <a showImgLoading mode="aspectFill" resizeWidth="315" src="{{item.imgUrlList[0].url}}" vClass="id" wx:if="{{item.imgUrlList.length===1}}"></a>
+                    </v>
+                    <v catch:tap="goToXCMaterial" class="as1" data-tracking-key="POSTER_EDIT_XC_MATERIAL" wx:if="{{showXCMaterialEntry&&index===momentsVolist.length-1&&loadFinish}}">
+                        <e log="{{curActBindMoments?'6081826':'6081827'}}">
+                            <text>{{curActBindMoments?'点击查看更多素材':'添加本团素材'}}</text>
+                        </e>
+                        <a src="wx/36ed.png" vClass="asx"></a>
+                    </v>
+                </v>
+            </swiper-item>
+        </swiper>
+        <v class="as6" wx:if="{{momentsVolist.length>1}}">
+            <v class="ly {{currentIndex===index?'lz':''}}" wx:for="{{momentsVolist}}" wx:key="*this"></v>
+        </v>
+        <v catch:tap="YQ" class="as7" style="{{momentsVolist.length>1?'':'margin-top: 32rpx'}}"> {{momentsVolist[currentIndex].type===RESOURCE_TYPE.POSTER?'保存当前图片':'保存当前图文'}} </v>
+    </v>
+</v>

@@ -1,0 +1,13 @@
+<p bind:close="hidePanel" show="{{showPanel}}" title="已选{{selectList.length}}个团购" titleClass="b0k">
+    <scroll-view scrollY class="scroll-container" slot="body">
+        <block wx:if="{{selectList.length}}">
+            <v class="abe" wx:for="{{selectList}}" wx:key="index">
+                <gx isSelected bind:handleMove="handleMove" bind:handleSelectGoods="handleSelectGoods" index="{{index}}" isFirst="{{index===0}}" isLast="{{index===selectList.length-1}}" isOnlyShow="{{isOnlyShow}}" item="{{goodsMap[item]}}"></gx>
+            </v>
+        </block>
+        <v class="tt" wx:else>
+            <bw hintText="暂无团购"></bw>
+        </v>
+        <t></t>
+    </scroll-view>
+</p>

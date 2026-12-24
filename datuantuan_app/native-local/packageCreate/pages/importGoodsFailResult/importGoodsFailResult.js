@@ -1,0 +1,1 @@
+var s=require("../../$/a5"),e=require("../../../c"),o=require("../../c");(0,s.p)({pageProperties:o.cX,data:{defaultGoodsImg:(0,e.ed)(),successCount:0,failList:[]},onLoad(){this.$eventChannel.on("onImportGoodsSuccess",s=>{var{importGoodsNum:e,failList:o,skuCodeDuplicateGoodsCount:t}=s;this.setData({successCount:e,failList:o,skuCodeDuplicateGoodsCount:t})})}});

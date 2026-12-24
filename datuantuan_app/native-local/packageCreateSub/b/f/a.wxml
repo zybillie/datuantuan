@@ -1,0 +1,36 @@
+<p bind:close="setDataBooleanChange" data-path="show" show="{{show}}" title="筛选">
+    <v class="eem" slot="body">
+        <scroll-view scrollY class="een">
+            <v class="c_a">时间</v>
+            <v class="a-m">
+                <cb bindchange="changeStartTime" value="{{startTimeStr}}">
+                    <v class="a6o eeq {{startTimeStr?'':'v4'}}"> {{startTimeStr?startTimeStr:'开始日期'}} </v>
+                </cb>
+                <v class="fl"></v>
+                <cb bindchange="changeEndTime" value="{{endTimeStr}}">
+                    <v class="a6o eeq {{endTimeStr?'':'v4'}}"> {{endTimeStr?endTimeStr:'结束时间'}} </v>
+                </cb>
+            </v>
+            <v class="c_a">价格区间</v>
+            <v class="a-m">
+                <input bind:blur="handleStandardBlur" bind:input="L" class="a6o eeq" data-max="{{maxPrice||90000}}" data-path="minPrice" data-type="price" placeholder="最低价" placeholderClass="c" type="digit" value="{{minPrice}}"></input>
+                <v class="fl"></v>
+                <input bind:blur="handleStandardBlur" bind:input="L" class="a6o eeq" data-max="90000" data-min="{{minPrice}}" data-path="maxPrice" data-range-min="{{minPrice}}" data-type="price" placeholder="最高价" placeholderClass="c" type="digit" value="{{maxPrice}}"></input>
+            </v>
+            <block wx:for="{{optionList}}" wx:for-index="optionIndex" wx:key="title">
+                <v class="c_a"> {{item.title}} <v class="d8t" wx:if="{{item.isMul}}">已选<text class="eeo">{{item.selectCount}}</text>个</v>
+                </v>
+                <v class="a-m">
+                    <v bindtap="handleOptionSelect" class="a6o {{option.isSelected||option.labelId===item.selectValue?'h7':''}}" data-index="{{index}}" data-label-id="{{option.labelId}}" data-option-index="{{optionIndex}}" wx:for="{{item.list}}" wx:for-item="option" wx:key="labelName"> {{option.labelName}} </v>
+                    <v bindtap="handleChooseLabel" class="a6o eep" data-option-index="{{optionIndex}}" wx:if="{{item.title==='标签'&&item.list.length>1}}">更多标签 <a src="wx/f6db" vClass="a4u"></a>
+                    </v>
+                </v>
+            </block>
+        </scroll-view>
+        <v class="b4o">
+            <v bindtap="handleReset" class="eer btn">重置</v>
+            <v bindtap="handleFilter" class="uo btn">确定</v>
+        </v>
+        <t></t>
+    </v>
+</p>

@@ -1,0 +1,243 @@
+<r style="display: contents">
+    <el usePlace title="企微账号许可购买"></el>
+    <v class="gtz">
+        <v class="dah">
+            <v class="b3l">
+                <v>请确认购买企业信息</v>
+                <v class="gt3">
+                    <g externalClass="gp" src="{{imgUtil.getCDNImgURL('wx/d342')}}"></g>
+                    <v bind:tap="showPanel" class="d4">如何查看企业ID和本人账号</v>
+                </v>
+            </v>
+            <v class="bvw">
+                <v class="lj"> 企业ID <text class="b48">*</text>
+                </v>
+                <input bindblur="onCorpIdChange" bindinput="changeCorpId" class="y4" disabled="{{inputDisabled||renewOpenUserIds.length>0}}" placeholder="请输入企业ID" placeholderClass="v4" value="{{corpId}}"></input>
+            </v>
+            <v class="bvw">
+                <v class="lj"> 企业名称 <text class="b48">*</text>
+                </v>
+                <input bindinput="changeCorpName" class="y4" disabled="{{inputDisabled}}" placeholder="请输入企业名称" placeholderClass="v4" value="{{corpName}}"></input>
+            </v>
+            <v class="bvw" wx:if="{{showUidInput}}">
+                <v class="lj"> 本人账号 <text class="b48">*</text>
+                </v>
+                <input bindinput="changeOpenUserId" class="y4" disabled="{{inputDisabled||renewOpenUserIds.length>0}}" placeholder="请输入本人账号" placeholderClass="v4" value="{{openUserId}}"></input>
+            </v>
+        </v>
+        <v class="dah" wx:if="{{unPay.paySn}}">
+            <v class="b3l" style="color: #FF6722;">您有1笔订单待支付</v>
+            <v class="gt4 gt8">
+                <g externalClass="un" src="{{imgUtil.getCDNImgURL('wx/6db2')}}"></g>
+                <v class="dd">
+                    <v class="t">快团团社群助手许可账号(1年)</v>
+                    <v class="ha">
+                        <v class="left">
+                            <v class="azy">¥</v>
+                            <v class="ep" wx:if="{{price}}">{{price}}</v>
+                            <v class="ep" wx:else>-</v>
+                            <v class="d4">/账号</v>
+                        </v>
+                        <v class="y5">
+                            <text style="font-size: 24rpx;">x</text>{{unPay.number}}</v>
+                    </v>
+                </v>
+            </v>
+            <v class="bwa">
+                <v class="lj">商品总价</v>
+                <v class="lk" wx:if="{{unPay.originPrice}}">¥{{unPay.originPrice}}</v>
+                <v class="lk" wx:else>-</v>
+            </v>
+            <v class="bwa">
+                <v class="lj">优惠</v>
+                <v class="lk" wx:if="{{unPay.discountPrice}}">-¥{{unPay.discountPrice}}</v>
+                <v class="lk" wx:else>-</v>
+            </v>
+            <v class="bc6"></v>
+            <v class="bwa" style="height: 50rpx; padding-top: 8rpx; box-sizing: content-box;">
+                <v class="lj">应付款</v>
+                <v class="lk ep" wx:if="{{unPay.price}}">
+                    <v class="azy">¥</v> {{unPay.price}} </v>
+                <v class="lk ep" wx:else>-</v>
+            </v>
+        </v>
+        <block wx:else>
+            <v class="dah">
+                <v class="b3l" style="margin-bottom: 16rpx;">
+                    <text wx:if="{{renewOpenUserIds.length>0}}">已选择为{{renewOpenUserIds.length}}个账号续期</text>
+                    <text wx:else>请确认购买许可账号数量</text>
+                </v>
+                <v class="ej-" wx:if="{{expireTime||renewOpenUserIds.length>0}}">
+                    <v class="left">
+                        <text wx:if="{{renewOpenUserIds.length>0}}">本次续期账号许可有效期：{{nextExpireTime}}</text>
+                        <text wx:else>本次增购账号许可有效期：{{effectParentOrderNum===2?nextExpireTime:expireTime}}</text>
+                    </v>
+                    <v class="right" wx:if="{{renewOpenUserIds.length>0}}"></v>
+                    <v bind:tap="showRulePanel" class="right" wx:else>
+                        <text>增购规则</text>
+                        <g externalClass="gp" src="{{imgUtil.getCDNImgURL('wx/3d9a')}}"></g>
+                    </v>
+                </v>
+                <v class="gt0" wx:else>
+                    <v class="gt1">建议购买账号数：{{recommend}}</v>
+                    <v class="gt2">(企业近30天有{{recommend}}名员工使用)</v>
+                </v>
+                <v class="gt4">
+                    <g externalClass="un" src="{{imgUtil.getCDNImgURL('wx/6db2')}}"></g>
+                    <v class="dd">
+                        <v class="t">快团团社群助手许可账号(1年)</v>
+                        <v class="gt5">
+                            <v class="gt6">
+                                <g src="{{imgUtil.getCDNImgURL('wx/6742')}}"></g>
+                            </v>
+                            <v>超过1000+头部团长已购买</v>
+                        </v>
+                        <v class="an2" wx:if="{{expireTime&&renewOpenUserIds.length===0}}">已按照有效期折算单价</v>
+                        <v class="ha">
+                            <v class="left">
+                                <v class="azy">¥</v>
+                                <v class="ep" wx:if="{{price}}">{{price}}</v>
+                                <v class="ep" wx:else>-</v>
+                                <v class="d4">/账号</v>
+                                <v class="e_c">￥{{PRICE}}</v>
+                            </v>
+                            <v class="guh">
+                                <v bind:tap="minus" class="aks"></v>
+                                <input bind:blur="onValueBlur" bindinput="onValueChange" class="gui" cursorSpacing="50" disabled="{{renewOpenUserIds.length>0}}" type="number" value="{{count}}"></input>
+                                <v bind:tap="plus" class="a-u"></v>
+                                <v class="b" wx:if="{{renewOpenUserIds.length>0}}"></v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="dah">
+                <v class="b3l">价格明细</v>
+                <v class="bwa">
+                    <v class="lj">商品总价</v>
+                    <v class="lk" wx:if="{{price}}">
+                        <block wx:if="{{corpId&&corpName}}">
+                            <text wx:if="{{!expireTime}}">¥{{tools.stdFormatPrice(sum*1+price*1)}}</text>
+                            <text wx:else>¥{{sum}}</text>
+                        </block>
+                        <text wx:else>¥{{sum}}</text>
+                    </v>
+                    <v class="lk" wx:else>-</v>
+                </v>
+                <v class="bwa">
+                    <v class="lj">优惠</v>
+                    <v class="lk gt9" wx:if="{{price}}">
+                        <block wx:if="{{corpId&&corpName}}">
+                            <text wx:if="{{!expireTime}}">（首次购买免费为管理员开通）-¥{{price}}</text>
+                            <text wx:elif="{{renewOpenUserIds.length>1&&effectParentOrderNum===1}}">（首次续期免费为管理员续期）-¥{{price}}</text>
+                            <text wx:else>-¥0</text>
+                        </block>
+                        <text wx:else>-¥0</text>
+                    </v>
+                    <v class="lk" wx:else>-</v>
+                </v>
+                <v class="bc6"></v>
+                <v class="bwa" style="height: 50rpx; padding-top: 8rpx; box-sizing: content-box;">
+                    <v class="lj">应付款</v>
+                    <v class="lk ep" wx:if="{{price}}">
+                        <v class="azy">¥</v>
+                        <text wx:if="{{renewOpenUserIds.length>1&&effectParentOrderNum===1}}">{{tools.stdFormatPrice(sum*1-price*1)}}</text>
+                        <text wx:else>{{sum}}</text>
+                    </v>
+                    <v class="lk ep" wx:else>-</v>
+                </v>
+            </v>
+        </block>
+        <v bind:tap="goToChat" class="gt_">
+            <g src="{{imgUtil.getCDNImgURL('wx/d766')}}"></g>
+            <v>在线客服</v>
+        </v>
+        <v class="s-">
+            <v class="c8f">支付成功后概不支持退款，请谨慎购买</v>
+            <v class="fhn">
+                <block wx:if="{{unPay.paySn}}">
+                    <v bind:tap="handleCancel" class="gua">取消订单</v>
+                    <v bind:tap="handleUnPay" class="gub">去支付</v>
+                </block>
+                <block wx:else>
+                    <v class="left">
+                        <v wx:if="{{corpId&&corpName&&!expireTime}}">共{{count*1+1}}个账号</v>
+                        <v wx:else>共{{count}}个账号</v>
+                        <v style="margin-left: 20rpx;">合计</v>
+                        <v class="gt-" wx:if="{{price}}">
+                            <v class="azy">¥</v>
+                            <v class="ep">
+                                <text wx:if="{{renewOpenUserIds.length>1&&effectParentOrderNum===1}}">{{tools.stdFormatPrice(sum*1-price*1)}}</text>
+                                <text wx:else>{{sum}}</text>
+                            </v>
+                        </v>
+                        <v class="gt-" wx:else>-</v>
+                    </v>
+                    <v bind:tap="createOrder" class="hk">提交订单</v>
+                </block>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <v class="fum" wx:if="{{closeGuideVisible}}">
+        <v class="k3"></v>
+        <v class="gk" style="top: {{kttHeader.navBarHeight}}px;">
+            <g externalClass="gul" src="https://promotion.pddpic.com/promo/ktt/wx/304d.png.slim.png"></g>
+            <v class="dd">
+                <g externalClass="gum" src="https://promotion.pddpic.com/promo/ktt/wx/8fc1.png.slim.png"></g>
+                <v class="bqr">
+                    <v>点击右上角关闭按钮</v>
+                    <v>去【企微】查看订单详情</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <p slow bind:close="closePanel" show="{{panelVisible}}" showGrayBottomLine="{{false}}" title="如何查看企业ID和本人账号" titleClass="m7">
+        <v class="guc" slot="body">
+            <v class="gud">
+                <v bindtap="handleTeachTabClick" class="gue {{activeTabIndex===1?'lz':''}}" data-index="{{1}}"> 查看企业ID </v>
+                <v bindtap="handleTeachTabClick" class="gue {{activeTabIndex===2?'lz':''}}" data-index="{{2}}"> 查看本人账号 </v>
+            </v>
+            <scroll-view enableFlex scrollY class="br4">
+                <g externalClass="guf gug" src="{{imgUtil.getCDNImgURL('wx/d37c')}}" wx:if="{{activeTabIndex===1}}"></g>
+                <block wx:else>
+                    <v class="c8f">购买后将根据账号开通权限，请勿修改账号信息</v>
+                    <g externalClass="guf m3" src="{{imgUtil.getCDNImgURL('wx/d948')}}"></g>
+                </block>
+                <t></t>
+            </scroll-view>
+        </v>
+    </p>
+    <p slow bind:close="closeRulePanel" show="{{rulePanelVisible}}" showGrayBottomLine="{{false}}" title="增购许可规则" titleClass="m7">
+        <v class="guc" slot="body" style="height: 60vh;">
+            <scroll-view enableFlex scrollY class="br4 b7f">
+                <v class="t">1. 增购介绍</v>
+                <v class="dd">增购是指在在已经购买的账号许可还在有效期内时，额外增加购买账号许可</v>
+                <v class="t">2. 增购许可有效期</v>
+                <v class="dd">增购许可的有效期与已购买的许可有效截止日期相同</v>
+                <v class="gr">如：账户中已购买的许可有效期至2022年6月30日，那么增购的许可有效期也是截至2022年6月30日</v>
+                <v class="t">3. 增购单价规则</v>
+                <v class="dd"> 单个账号的单价为￥100/年，增购账号的单价将依据企业账号有效期截止日期按月进行折算。计算规则为：增购账号单价=企业增购账号剩余有效月份*100/12 </v>
+                <v class="gr"> 如：企业于2022年8月31日首次购买了2个账号，首次购买的账号单价为￥100/个/年，2022年9月1日账号开通，则该企业账号的有效期截止日期为2023年8月31日；若企业于2022年10月30日增购3个账号，此时距离该企业账号有效期截止日期还剩10个月，则此时增购的3个账号的单价为：10*100/12=￥83.88 </v>
+                <t></t>
+            </scroll-view>
+        </v>
+    </p>
+    <c bind:close="closeSuccessDialog" canBgClose="{{false}}" showClose="{{false}}" wx:if="{{successVisible}}">
+        <v class="guj">
+            <g externalClass="gl" src="https://promotion.pddpic.com/promo/ktt/wx/df41.png.slim.png"></g>
+            <v class="guk">支付成功</v>
+            <v class="ep">
+                <text class="azy">￥</text>
+                <text wx:if="{{renewOpenUserIds.length>1&&effectParentOrderNum===1}}">{{tools.stdFormatPrice(sum*1-price*1)}}</text>
+                <text wx:else>{{sum}}</text>
+            </v>
+            <v class="gr">
+                <text wx:if="{{estimateOrderStatus===ESTIMATE_ORDER_STATUS.DONE}}">账号开通成功，若您已购买多个账号，可前去「快团团社群助手主页」绑定其他员工。</text>
+                <text wx:else>您申请的许可账号正在开通中，预计3个工作日内生效，届时会通过企微「快团团社群助手」消息通知您绑定员工账号。</text>
+            </v>
+            <v bind:tap="closeSuccessDialog" class="ha">我知道了</v>
+        </v>
+    </c>
+    <an id="_wxModal"></an>
+</r>

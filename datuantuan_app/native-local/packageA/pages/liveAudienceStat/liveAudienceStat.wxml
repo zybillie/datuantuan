@@ -1,0 +1,18 @@
+<r style="display: contents">
+    <el usePlace title="用户明细"></el>
+    <s bind:loadMore="loadUserList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{500}}" wx:if="{{userList.length}}">
+        <v class="b1l" wx:for="{{userList}}" wx:for-item="list">
+            <v class="a5o" wx:for="{{list}}" wx:key="userNo">
+                <v class="left">
+                    <g externalClass="h" src="{{item.avatar}}"></g>
+                    <v class="amt">{{item.nickName}}</v>
+                    <v bind:tap="handle2Chat" class="b1m" data-order-amount="{{item.fmtAmount}}" data-order-cnt="{{item.orderCnt}}" data-user-no="{{item.userNo}}">
+                        <g externalClass="a13" src="https://promotion.pddpic.com/promo/ktt/wx/f828.png.slim.png"></g>
+                    </v>
+                </v>
+                <v class="right {{item.orderAmount?'lz':''}}">{{item.orderAmount?'跟团¥'+item.fmtAmount:'未跟团'}}</v>
+            </v>
+        </v>
+    </s>
+    <bw hintText="暂无数据" wx:if="{{!userList.length&&!hasMore&&!isLoading}}"></bw>
+</r>

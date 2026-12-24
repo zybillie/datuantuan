@@ -1,0 +1,16 @@
+<v class="h6">
+    <v class="hn8">{{title}}</v>
+    <v class="hn_">*交易服务费由你支付</v>
+</v>
+<v class="hn-">
+    <v bind:tap="handleClickTap" class="gm" data-index="{{index}}" wx:if="{{!hiddenTab||tabIndex===index}}" wx:for="{{content}}" wx:key="index">
+        <v class="left" wx:if="{{!hiddenTab}}">
+            <m disabled="{{item.disabled}}" select="{{tabIndex===index}}"></m>
+        </v>
+        <v class="right">
+            <v class="c_a">{{item.title}}<v catch:tap="agP" class="cjb" data-index="{{index}}" wx:if="{{item.description}}"></v>
+            </v>
+            <v class="a-m">{{item.desc}}</v>
+        </v>
+    </v>
+</v>

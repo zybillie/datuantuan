@@ -1,0 +1,11 @@
+<c useDefaultBg bind:close="handleClose" closeType="inner">
+    <v class="a5v">
+        <a src="wx/e7e0" vClass="t"></a>
+        <scroll-view scrollY bindscrolltolower="n1" class="a5w">
+            <a src="wx/2832" vClass="a5x"></a>
+            <a src="wx/2d8a" vClass="a5y"></a>
+        </scroll-view>
+        <v class="k3" wx:if="{{showMask}}"></v>
+        <a bindtap="tU" src="wx/5258" vClass="btn"></a>
+    </v>
+</c>

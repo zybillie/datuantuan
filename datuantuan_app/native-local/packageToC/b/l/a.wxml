@@ -1,0 +1,78 @@
+<v class="ax7">
+    <v class="bso">
+        <v catch:tap="nl" class="dx">
+            <m disabled="{{selectDisable}}" select="{{selectStatus}}"></m>
+        </v>
+        <v bind:tap="showSkuSelector" class="r5 {{goodsInfo.isOver||isSoldOut?'ahd':''}} {{orderingSkuGivingGoods.givingGoodsNumber?'bsx':''}}">
+            <v class="sk" data-index="{{index}}">
+                <j externalClass="un" maskClass="{{goodsInfo.isOver||isSoldOut?'bsg':''}}">
+                    <g lazyLoad externalClass="sk" mode="aspectFill" resizeWidth="286" src="{{skuInfo.thumbUrl||goodsInfo.imgUrl}}"></g>
+                </j>
+                <v class="agf" wx:if="{{goodsInfo.isOver||isSoldOut||goodsInfo.isOffShelves}}">{{goodsInfo.isOffShelves||goodsInfo.isOver?'已下架':isSoldOut?'已抢光':'已售罄'}}</v>
+                <v class="gzt" wx:else>
+                    <ck goodsInfo="{{skuInfo}}" showGoodsStockType="{{showGoodsStockType}}"></ck>
+                </v>
+            </v>
+            <v class="age">
+                <v class="agc">
+                    <v class="_a">
+                        <e useNew bind:onImpr="ahX" wx:if="{{doImpr}}">{{goodsInfo.goodsName}}</e>
+                        <block wx:else>{{goodsInfo.goodsName}}</block>
+                    </v>
+                    <v class="ai0" wx:if="{{skuInfo.selectSkuName||goodsInfo.goodsDesc}}">{{skuInfo.selectSkuName||goodsInfo.goodsDesc}}</v>
+                    <v class="gzu" wx:if="{{skuInfo.isOnSpike&&!goodsInfo.isOver}}">
+                        <v class="left">秒杀</v>
+                        <v class="right">
+                            <v class="gzv" wx:if="{{skuInfo.isMoreThanTenHours}}">结束时间 {{skuInfo.isMoreThanTenHours}}</v>
+                            <block wx:else>
+                                <v class="gzv">距结束还剩</v>
+                                <q bind:activityStop="handleActivityStop" endTime="{{goodsInfo.spikeEndTime}}" timeWrapStyle="bhf"></q>
+                            </block>
+                        </v>
+                    </v>
+                    <v class="bss" wx:if="{{goodsInfo.limitBuy||goodsInfo.minBuy||goodsInfo.startBuy}}">
+                        <v class="_t" wx:if="{{goodsInfo.limitBuy}}">限购{{goodsInfo.limitBuy}}件</v>
+                        <v class="_t" wx:elif="{{goodsInfo.minBuy}}">必须购买</v>
+                        <v class="_t" wx:elif="{{goodsInfo.startBuy}}">{{goodsInfo.startBuy}}件起购</v>
+                    </v>
+                </v>
+                <v class="goods-content-bottom">
+                    <v class="bst">
+                        <v class="ep">
+                            <text class="bsu" wx:if="{{goodsInfo.sourceType===6}}">活动价</text>
+                            <text>¥</text>{{skuInfo.priceYuan}} <text class="_z" wx:if="{{goodsInfo.fmtMarketPrice}}">¥{{goodsInfo.fmtMarketPrice}}</text>
+                        </v>
+                        <v catch:tap="move" class="ahc" wx:if="{{!(goodsInfo.isOver||isSoldOut||goodsInfo.isOffShelves)}}">
+                            <v class="gp aan" wx:if="{{selectSkuInfo.count}}"></v>
+                            <input bindblur="handleCountChange" class="y5" confirmType="done" maxlength="5" type="number" value="{{selectSkuInfo.count}}" wx:if="{{selectSkuInfo.count}}"></input>
+                            <v class="gp {{tools.increaseAvaliable(isB,skuInfo,selectSkuInfo.count||0,$gray.quantityThreshold)?'aao':''}}"></v>
+                            <v bindtap="decreaseCount" class="bsw" wx:if="{{selectSkuInfo.count}}"></v>
+                            <v bindtap="increaseCount" class="bsv"></v>
+                        </v>
+                    </v>
+                    <v class="gzw" wx:if="{{!(goodsInfo.isOver||isSoldOut||goodsInfo.isOffShelves)&&skuInfo.discountPrice}}">比加入时降价{{skuInfo.discountPrice}}元</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="ay8" wx:if="{{orderingSkuGivingGoods.givingGoodsNumber||orderingSkuGivingGoods.giveNum}}">
+        <v class="ay9" wx:if="{{goodsInfo.giveawayEditable.goodsCover}}">
+            <j>
+                <g data-src="{{goodsInfo.giveawayEditable.goodsCover}}" externalStyle="width:68rpx; height:68rpx" mode="aspectFill" resizeWidth="136" src="{{goodsInfo.giveawayEditable.goodsCover}}"></g>
+            </j>
+        </v>
+        <v class="ay_">
+            <v class="ay-">
+                <v class="aa5">赠品</v>
+                <v class="aa6">{{goodsInfo.giveawayEditable.goodsName}}</v>
+            </v>
+            <v class="aza">
+                <v class="bsy">
+                    <v class="azb">¥0</v>
+                    <v class="azc">¥{{formateModule.formatPrice(goodsInfo.giveawayEditable.marketPrice)}}</v>
+                </v>
+                <v class="bsz" wx:if="{{orderingSkuGivingGoods.givingGoodsNumber}}">×{{orderingSkuGivingGoods.givingGoodsNumber}}</v>
+            </v>
+        </v>
+    </v>
+</v>

@@ -1,0 +1,8 @@
+.a4k .lt{padding:40rpx}
+.a4k .a4l{margin:0 40rpx 40rpx}
+.a4k .ll{color:#151516}
+.a4m{align-items:center;background-color:#f6f6f6;border-radius:8rpx;display:flex;justify-content:flex-start;margin-top:24rpx;padding:24rpx}
+.a4m .h{flex-shrink:0}
+.a4m .h:not(:first-child){margin-left:-32rpx}
+.a4m .h .m4{border:1px solid #fff;border-radius:8rpx;display:block;height:56rpx;width:56rpx}
+.a4m .j{color:#58595b;font-size:28rpx;line-height:64rpx;margin-left:16rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -1,0 +1,25 @@
+<c bind:close="closeDialog" showClose="{{false}}" styles="top: 31%;  transform: translate(-50%, 0);">
+    <v bind:tap="closeDialog" class="ax"></v>
+    <v class="az">{{lwStatus==1&&times==0?'去下单获得抽奖机会':lwShowStatus[lwStatus]}}</v>
+    <a externalStyle="z-index: {{pressUrlStatus?1:0}}" src="wx/4ef4" vClass="he"></a>
+    <a src="wx/deb8" vClass="he"></a>
+    <v class="hf">
+        <v bind:tap="kY" class="a1">{{selfMock?'奖品预览':'我的奖品'}}</v>
+        <v class="hg">当前剩余 <text class="hh">{{localTimes||0}}</text> 次抽奖机会</v>
+        <v class="hn">
+            <v class="hm">
+                <v class="ho" wx:for="{{boxStatus}}" wx:for-item="boxItem" wx:key="index">
+                    <v class="hp" id="wheel-boxs-container" style="top: {{isStart?-( prizeTargetMap[index]*goodsInterval+goodsInterval*(prizeCount<3?3:prizeCount)*(cycleCount-2) )+'rpx':-goodsInterval*(index+1)+'rpx'}}; transition-property: {{isStart?'all':'none'}}; transition-delay: {{(index+1)*150+'ms'}};">
+                        <a src="{{item}}" vClass="fj" wx:for="{{prizeGoodsImgs[index]}}"></a>
+                    </v>
+                </v>
+            </v>
+            <v class="hl" style="background: url({{coverImg?'https://promotion.pddpic.com/promo/ktt/wx/e3d9.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/29aa.png.slim.png'}}); background-size: cover"></v>
+        </v>
+        <v class="start-box">
+            <v bind:tap="ln" class="hk"></v>
+        </v>
+        <v class="hi">快来抽奖吧，专属大奖等你来拿～</v>
+        <slot name="bottom"></slot>
+    </v>
+</c>

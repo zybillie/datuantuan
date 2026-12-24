@@ -1,0 +1,73 @@
+<r style="display: contents">
+    <el usePlace title="管理供货团长"></el>
+    <v class="b69">
+        <v class="bww">
+            <v class="ezd">可帮卖供货团长数上限{{cntLimit}}，当前已有{{auditOwnerCnt+ownerCnt}}（我的供货团长{{ownerCnt}}，申请中{{auditOwnerCnt}}）</v>
+            <v class="b9t">
+                <v class="e2d">管理供货团长数量：</v>
+                <v>1. 删除不常帮卖的供货团长或者撤销长时间未通过的申请 </v>
+                <v>2. 提升带货等级，增加可帮卖供货团长数量 <text bindtap="goToCargoGrade" class="e2e">去提升等级</text>
+                </v>
+            </v>
+        </v>
+        <v class="tab-wrap">
+            <v bindtap="changeTab" class="tab-item" data-type="{{TAB_MAP.HAS}}">
+                <v class="a1f {{activeTab===TAB_MAP.HAS?'a0l':''}}">我的供货<text class="e2c">({{ownerCnt>99?'99+':ownerCnt}})</text>
+                </v>
+            </v>
+            <v bindtap="changeTab" class="tab-item" data-type="{{TAB_MAP.APPLY}}">
+                <v class="a1f {{activeTab===TAB_MAP.APPLY?'a0l':''}}">申请中<text class="e2c">({{auditOwnerCnt>99?'99+':auditOwnerCnt}})</text>
+                </v>
+            </v>
+            <v bindtap="changeTab" class="tab-item" data-type="{{TAB_MAP.NOT}}">
+                <v class="a1f {{activeTab===TAB_MAP.NOT?'a0l':''}}">申请未通过<text class="e2c">({{refuseOwnerCnt>99?'99+':refuseOwnerCnt}})</text>
+                </v>
+            </v>
+        </v>
+        <block wx:if="{{listData.length}}">
+            <e useNew log="{{activeTab===TAB_MAP.HAS?7615307:7615308}}">
+                <s bind:loadMore="loadSupplyerData" hasMore="{{hasMore}}" loading="{{loading}}" rootMargin="{{400}}">
+                    <v bindtap="changeSelect" class="e2f" data-user-no="{{item.ownerUserNo}}" wx:for="{{listData}}" wx:key="index">
+                        <v class="d_h">
+                            <m select="{{selectMap[item.ownerUserNo]}}"></m>
+                        </v>
+                        <j externalClass="h" src="{{item.avatar}}"></j>
+                        <v class="f6">
+                            <v class="ahj">
+                                <v class="j2">{{item.nickName}}<text wx:if="{{item.remark}}">({{item.remark}})</text>
+                                </v>
+                                <v class="dl" wx:if="{{activeTab===TAB_MAP.HAS}}">{{item.timeSpan?item.timeSpan+'帮卖':'从未帮ta卖过'}}</v>
+                                <v class="dl" wx:else>{{item.timeSpan}}申请帮卖</v>
+                            </v>
+                            <v class="g5" wx:if="{{activeTab===TAB_MAP.HAS}}">帮卖金额：<text>¥{{item.helpSellOrderAmtYuan}}</text>
+                            </v>
+                            <v class="g5" wx:elif="{{activeTab===TAB_MAP.NOT&&item.refuseReason}}">未通过原因:{{item.refuseReason}}</v>
+                        </v>
+                    </v>
+                </s>
+            </e>
+            <t></t>
+            <v class="aya">
+                <v class="jr">
+                    <v bindtap="handleAllSelect" class="gu">
+                        <m select="{{allSelect}}"></m>
+                        <v class="b0c">
+                            <text>选择前{{oneNum}}个</text>
+                        </v>
+                    </v>
+                    <v bindtap="handleDelete" class="btn {{selectNum?'':'bk0'}}" wx:if="{{activeTab===TAB_MAP.HAS}}">删除({{selectNum}})</v>
+                    <block wx:elif="{{activeTab===TAB_MAP.APPLY}}">
+                        <v bindtap="handleDelete" class="btn bm1 etn {{selectNum?'':'bk0'}}">撤销申请</v>
+                        <v bindtap="handleSendMessage" class="btn bm1 as9 {{selectNum?'':'bk0'}}" data-action="提醒">提醒团长</v>
+                    </block>
+                    <v bindtap="handleSendMessage" class="btn {{selectNum?'':'bk0'}}" data-action="申请" wx:elif="{{activeTab===TAB_MAP.NOT}}">重新申请</v>
+                </v>
+                <t></t>
+            </v>
+        </block>
+    </v>
+    <v class="tt" wx:if="{{!listData.length&&!loading&&!hasMore}}">
+        <bw hintText="暂无供货团长"></bw>
+    </v>
+    <an id="_wxModal"></an>
+</r>

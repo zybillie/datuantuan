@@ -1,0 +1,75 @@
+<r style="display: contents">
+    <el usePlace title="提现"></el>
+    <k1 wx:if="{{!!withSuccess}}"></k1>
+    <v class="c35">
+        <block wx:if="{{!withSuccess}}">
+            <v class="ctz">
+                <v class="item">
+                    <text class="j2">到账账户</text>
+                    <text class="dl">微信零钱</text>
+                </v>
+                <v class="item">
+                    <text class="j2">账户实名</text>
+                    <input bindinput="changeName" class="dl {{userName?'dif':''}}" placeholder="请输入绑定微信支付的实名" placeholderClass="c" value="{{userName}}"></input>
+                </v>
+            </v>
+            <v class="gk">
+                <v class="bfw">提现金额<text>（0手续费）</text>
+                </v>
+                <v class="g5">
+                    <text class="gp">￥</text>
+                    <text class="aam" wx:if="{{!withdrawAmount}}">请输入</text>
+                    <input bindinput="changeAmount" class="ep {{amount?'clv':''}}" type="digit" value="{{withdrawAmount}}"></input>
+                </v>
+                <v class="h9"></v>
+                <v class="c8o">
+                    <text class="cw-">当前可提现金额￥{{amount}}，</text>
+                    <v bindtap="withdrawAll" class="dih">全部提现</v>
+                </v>
+            </v>
+            <v bindtap="submit" class="lf">确认提现</v>
+            <v class="dii" wx:if="{{showSaleTips}}">注：为保证您的财产安全，此处实名信息与店铺实名信息相同；若微信支付不可使用，建议您使用银行卡提现。</v>
+        </block>
+        <block wx:else>
+            <v class="fq">
+                <v class="left">
+                    <v class="dij"></v>
+                    <v class="bp4"></v>
+                    <v class="dij"></v>
+                    <v class="bp4"></v>
+                    <v class="gp"></v>
+                </v>
+                <v class="dd">
+                    <v class="dl">发起提现申请</v>
+                    <v class="dl">审核阶段</v>
+                    <v class="dl dal">{{tips}}</v>
+                </v>
+            </v>
+            <v class="dik">
+                <v class="dil">
+                    <text class="j2">提现金额</text>
+                    <text class="j2">￥{{withdrawAmount}}</text>
+                </v>
+                <v class="dil">
+                    <text class="j2">到账微信账户</text>
+                    <text class="j2">{{userName}}</text>
+                </v>
+            </v>
+            <v bindtap="backFinance" class="lf">完成</v>
+        </block>
+    </v>
+    <include src="../../a/b/a.wxml"></include>
+    <an id="_wxModal"></an>
+    <c bind:close="closeRemind" closeType="inner" wx:if="{{showRemindModal}}">
+        <v class="dim">
+            <v class="din"></v>
+            <v class="dio">快团团安全助手提醒您</v>
+            <v class="dip">您的提现金额较大，建议使用银行卡提现，极速到账更安全</v>
+            <v bindtap="handleWithdrawCard" class="aab">提现到银行卡(推荐)</v>
+            <v bindtap="handleSubmit" class="diq">仍然提现到零钱</v>
+        </v>
+    </c>
+    <i customWXContentSlot overDialog wxModal id="wx_confirm_withdrw_modal">
+        <v class="dir"> 基于您的交易情况，建议保留<text>{{recommendRemainAmountYuan}}</text>元，便于处理后续的订单售后问题 </v>
+    </i>
+</r>

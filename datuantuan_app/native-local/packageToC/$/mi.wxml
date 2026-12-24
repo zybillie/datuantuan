@@ -1,0 +1,10 @@
+<v class="observer-line"></v>
+<v class="bts {{isFixedSticky?'btu':'btt'}} external-class" style="{{isFixedSticky?'top:'+navBarHeight+'px;':''}}">
+    <v bind:tap="onTap" class="tab-item {{activeTab===item.tabKey?'lz':''}}" data-log="{{item.log}}" data-tab-key="{{item.tabKey}}" wx:for="{{tabs}}" wx:key="index">
+        <e useNew log="{{item.log}}">
+            <v class="a0o"> {{item.tabName}} <v class="btv" wx:if="{{activeTab===item.tabKey}}"></v>
+            </v>
+        </e>
+    </v>
+</v>
+<v class="v4" wx:if="{{isFixedSticky}}"></v>

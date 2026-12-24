@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{},d:{},lifetimes:{},m:{closeDialog(){this.t("close")},handleConfirm(){this.t("confirm")}}});

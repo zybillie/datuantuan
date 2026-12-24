@@ -1,0 +1,9 @@
+.k3{background-color:initial;height:100vh;left:0;position:fixed;top:0;width:100vw;z-index:9998}
+.afo,.k3.afn{z-index:9999}
+.afo{border-radius:24rpx 24rpx 0 0;bottom:0;left:0;overflow:hidden;position:fixed;transform:translateY(100%);transition:transform .2s ease-in-out;width:100%}
+.afo.h4{transform:translateY(0)}
+.afo.afp{transition:all .4s ease-in-out}
+.afo.afq{bottom:-1px}
+.afo .h-{background-color:#fff;color:#151516;font-size:36rpx;font-weight:700;height:108rpx;line-height:108rpx;padding-left:32rpx;position:relative}
+.afo .h-.afr{border-bottom:1px solid rgba(0,0,0,.03)}
+.afo .h- .bq{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/fd4a.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:48rpx;height:108rpx;position:absolute;right:0;top:50%;transform:translate(0,-50%);width:108rpx;z-index:10}

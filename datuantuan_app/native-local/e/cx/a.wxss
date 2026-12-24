@@ -1,0 +1,13 @@
+.an4{align-items:center;display:flex;flex-direction:column}
+.an4 .t{font-size:34rpx;font-weight:700;line-height:1}
+.an4 .t,.an4 .t text{color:#151516}
+.an4 .h1{color:#58595b;font-size:28rpx;line-height:1;margin-top:24rpx}
+.an4 .an5{background-color:rgba(0,0,0,.06);border-radius:8rpx;display:flex;flex-direction:column;margin-top:40rpx;padding:0 16rpx}
+.an4 .an6{color:#ff6722}
+.an4 .an7{align-items:center;display:flex;margin-top:16rpx}
+.an4 .an7:last-child{margin-bottom:16rpx}
+.an4 .ads{border-radius:4rpx;height:144rpx;overflow:hidden;position:relative;width:144rpx}
+.an4 .ads:not(:first-child){margin-left:16rpx}
+.an4 .ads .ame{background-color:rgba(0,0,0,.4);bottom:0;color:#fff;font-size:28rpx;height:42rpx;line-height:42rpx;position:absolute;text-align:center;width:100%}
+.an4 .an8{background-color:rgba(0,0,0,.06);border-radius:8rpx;display:flex;flex-direction:column;height:410rpx;margin-top:40rpx;padding:0 16rpx}
+.an4 .an8 .an9{height:1rpx;width:100%}

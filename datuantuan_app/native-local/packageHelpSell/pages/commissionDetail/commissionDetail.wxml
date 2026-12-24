@@ -1,0 +1,117 @@
+<r style="display: contents">
+    <el usePlace title="{{pageTitle}}"></el>
+    <v class="enc">
+        <v class="end">
+            <v class="ene">
+                <v class="enf">
+                    <j externalClass="eng" src="{{commissionOverview.avatar}}"></j>
+                    <v class="enh">{{commissionOverview.nickname}}</v>
+                    <a catch:tap="goToChat" src="wx/8e42.png" vClass="adp" webp="{{false}}"></a>
+                </v>
+                <v class="eni" wx:if="{{siteNo&&isMention&&siteInfoVoList.length}}">
+                    <v class="enj"></v>
+                    <v class="enk">{{siteInfoVoList[0].siteName}}</v>
+                </v>
+            </v>
+            <v class="enl">
+                <v class="enm">
+                    <block wx:if="{{isMention}}">
+                        <text class="enn">自提点佣金</text>
+                        <text class="eno">¥</text>
+                        <text class="enp">{{commissionOverview.bonusAmountYuan||0}}</text>
+                    </block>
+                    <block wx:else>
+                        <text class="enn">帮卖收入</text>
+                        <text class="eno">¥</text>
+                        <text class="enp">{{commissionOverview.helpSellCommissionInYuan||0}}</text>
+                    </block>
+                </v>
+            </v>
+            <v class="enq" wx:if="{{isMention}}">
+                <v class="enr">
+                    <v class="ens">{{commissionOverview.orderCnt||0}}</v>
+                    <v class="ent">跟团单数</v>
+                </v>
+                <v class="enr">
+                    <v class="ens">¥{{commissionOverview.orderAmountYuan}}</v>
+                    <v class="ent">订单总金额</v>
+                </v>
+                <v class="enr">
+                    <v class="ens">{{commissionOverview.siteBonusPercentRange}}</v>
+                    <v class="ent">当时佣金比例</v>
+                </v>
+            </v>
+            <v class="enq" wx:else>
+                <v class="enr">
+                    <v class="ens">¥{{commissionOverview.orderAmountYuan||0}}</v>
+                    <v class="ent">订单总金额</v>
+                </v>
+                <v class="enr">
+                    <v class="ens">¥{{commissionOverview.helpCommissionYuan}}</v>
+                    <v class="ent">帮卖佣金收入</v>
+                </v>
+                <v class="enr">
+                    <v class="ens">¥{{commissionOverview.extraCommissionYuan}}</v>
+                    <v class="ent">专属佣金</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="enu">
+        <v class="env" wx:if="{{siteNo&&isMention}}"> 订单({{commissionOverview.orderCnt||orderCommissionDetailVoList.length}}) </v>
+        <v bind:tap="HS" class="env" wx:elif="{{!siteNo&&isMention}}"> {{curCheckedSite.siteName||'全部自提点'}} <v class="enw"></v>
+        </v>
+        <v class="env" wx:elif="{{!siteNo&&!isMention}}"> 帮卖订单({{commissionOverview.orderCnt||orderCommissionDetailVoList.length}}) </v>
+        <v class="order-list__list-content" wx:if="{{orderCommissionDetailVoList.length}}">
+            <s bind:loadMore="HR" exClsNoMoreClass="bux" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="transparent" noMoreText="没有更多了">
+                <v class="enz" wx:for="{{orderCommissionDetailVoList}}" wx:key="index">
+                    <v class="en0">
+                        <v class="en1">
+                            <v class="en3">
+                                <v class="en2" src="{{item.avatar}}">
+                                    <a src="{{item.avatar}}" vClass="g3" webp="{{false}}"></a>
+                                </v>
+                                <v class="en4">{{item.nickname}}</v>
+                            </v>
+                            <v class="en5">
+                                <v class="en6">{{item.commissionTime}}</v>
+                            </v>
+                        </v>
+                        <v class="en8">
+                            <v class="en9">
+                                <v class="ens">¥{{item.orderAmountYuan||0}}</v>
+                                <v class="ent">订单金额</v>
+                            </v>
+                            <v class="en9" wx:if="{{commissionOverview.supplyType!==SUPPLY_TYPE.FREE}}">
+                                <v class="ens">{{item.commissionRateRange}}</v>
+                                <v class="ent">当时佣金比例</v>
+                            </v>
+                            <v class="en9">
+                                <v class="ens">¥{{item.commissionAmountYuan||0}}</v>
+                                <v class="ent">佣金</v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </s>
+        </v>
+        <v class="enx" wx:else>
+            <v class="eny"></v>
+            <v>暂无订单</v>
+        </v>
+    </v>
+    <p slow bind:close="HT" show="{{selectMentionPanelVisible}}" title="选择自提点">
+        <v class="en_" slot="body">
+            <scroll-view scrollY class="en-">
+                <v bind:tap="HV" class="eoa" data-index="{{index}}" wx:for="{{siteInfoVoList}}" wx:key="index">
+                    <v class="eob">{{item.siteName}}</v>
+                    <v class="eoc" wx:if="{{item.isChecked}}"></v>
+                </v>
+            </scroll-view>
+            <v class="eod">
+                <button bind:tap="HW" class="eoe">确定</button>
+            </v>
+            <t></t>
+        </v>
+    </p>
+</r>

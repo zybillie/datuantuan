@@ -1,0 +1,17 @@
+<v class="byr {{smallSize?'bok':''}} external-class">
+    <v bindtap="Ny" class="huj">
+        <text wx:if="{{searchType===SEARCH_TYPE.group}}">团购</text>
+        <text wx:elif="{{searchType===SEARCH_TYPE.goodsId}}">商品ID</text>
+        <a src="https://promotion.pddpic.com/promo/ktt/wx/de2e.png.slim.png" vClass="g3f"></a>
+        <bq arrowClass="oe" bind:close="Nx" popoverClass="of" wx:if="{{showPopover}}">
+            <v catch:tap="doNothing" class="og">
+                <v catch:tap="Nz" class="b4r {{searchType===SEARCH_TYPE.group?'lz':''}}" data-type="{{SEARCH_TYPE.group}}">团购</v>
+                <v catch:tap="Nz" class="b4r {{searchType===SEARCH_TYPE.goodsId?'lz':''}}" data-type="{{SEARCH_TYPE.goodsId}}">商品ID</v>
+            </v>
+        </bq>
+        <v class="h9"></v>
+    </v>
+    <v class="huh">
+        <eg isPlaceHolderAlignLeft bindonSearch="handleSearch" data-log="7331188" exClsSearchAreaClass="hug" exClsSearchClass="bys" exClsSearchIconClass="hui" placeholder="{{searchType===SEARCH_TYPE.goodsId?'搜索商品ID':'搜索团购标题'}}" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+    </v>
+</v>

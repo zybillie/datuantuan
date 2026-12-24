@@ -1,0 +1,1 @@
+var e=require("../../../c"),t=require("../../c");(0,e.f_)({pageProperties:t.aU,data:{text:""},methods:{onLoad(){var{text:e}=this.$query;this.s({text:e||"当前页面暂不支持半屏查看"})}}});

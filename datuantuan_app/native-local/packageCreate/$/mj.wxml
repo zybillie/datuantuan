@@ -1,0 +1,22 @@
+<v bindtap="handleClick">
+    <slot></slot>
+</v>
+<v class="x5 {{show?'h4':''}}">
+    <v class="x6 {{show?'yf':'yg'}}">
+        <v class="yc">
+            <v catchtap="o7" class="yd">取消</v>
+            <v catchtap="onChange" class="ye">确认</v>
+        </v>
+        <picker-view bindchange="o8" class="x7" indicatorStyle="height: 38px;" value="{{editValue}}">
+            <picker-view-column>
+                <v style="line-height: 38px; text-align: center" wx:for="{{provinces}}" wx:key="regionId"> {{item.regionName}} </v>
+            </picker-view-column>
+            <picker-view-column>
+                <v style="line-height: 38px; text-align: center" wx:for="{{cities}}" wx:key="regionId"> {{item.regionName}} </v>
+            </picker-view-column>
+            <picker-view-column>
+                <v style="line-height: 38px; text-align: center" wx:for="{{districts}}" wx:key="regionId"> {{item.regionName}} </v>
+            </picker-view-column>
+        </picker-view>
+    </v>
+</v>

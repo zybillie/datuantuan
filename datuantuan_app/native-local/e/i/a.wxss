@@ -1,0 +1,36 @@
+page{display:flex;flex-direction:column;min-height:100vh;width:100%}
+.tt{flex-grow:1;min-height:400rpx;position:relative}
+@keyframes dotLoading{0%{background-color:#7b7b7b}
+25%{background-color:#a9a9a9}
+75%{background-color:#d0d0d0}
+100%{background-color:#7b7b7b}
+}.t2{position:relative}
+.t3{display:initial;z-index:20}
+.t3,.t4{width:100%}
+.t4{position:relative;z-index:0}
+.t4 .t5{align-items:center;bottom:40rpx;display:flex;left:50%;opacity:1;position:absolute;transform:translateX(-50%)}
+.t4 .t5.t6{opacity:0}
+.t4 .t5 .ly{border-radius:50%;height:14rpx;width:14rpx}
+.t4 .t5 .ly:nth-child(1){animation:dotLoading 1s 0s infinite}
+.t4 .t5 .ly:nth-child(2){animation:dotLoading 1s .25s infinite}
+.t4 .t5 .ly:nth-child(3){animation:dotLoading 1s .5s infinite}
+.t4 .t5 .ly:not(:last-child){margin-right:12rpx}
+.t7{background:#fff;position:relative}
+.t7 .t8{border-bottom:1px solid rgba(0,0,0,.03);border-top:1px solid rgba(0,0,0,.03)}
+.t7 .t9{align-items:center;color:#58595b;display:flex;font-size:32rpx;margin-left:32rpx}
+.t7 .t9 .ev{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/993f.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:48rpx;margin-left:8rpx;width:24rpx}
+.t_{width:100%}
+.t-,.t_{height:70rpx}
+.t-{align-items:center;background-color:#fff9e4;display:flex;justify-content:space-between;padding:0 24rpx}
+.t-:empty{background-color:initial;display:none}
+.t- .dd{color:#58595b;font-size:26rpx;line-height:34rpx}
+.t- .dd.ua{color:#ff6722}
+.t- .right{flex-wrap:nowrap}
+.t- .right,.t- .right .l5{align-items:center;display:flex}
+.t- .right .l5{height:70rpx;padding-left:24rpx}
+.t- .right .g0{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/f5ea.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:cover;height:26rpx;margin:auto 0;width:26rpx}
+.t- .btn,.t- .btn::after{background-color:initial!important;border:none;margin:0}
+.t- .btn{border:1px solid rgba(0,0,0,.24);border-radius:4rpx;color:#58595b;font-size:26rpx;line-height:1;padding:8rpx 12rpx}
+.t- .kg{align-items:center;background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;display:flex;font-size:26rpx;height:50rpx;justify-content:center;width:104rpx}
+.ub .item-wrap{border-radius:16rpx;margin:16rpx 24rpx;width:calc(100vw - 2 * 24rpx)}
+.tt{width:100%}

@@ -1,0 +1,8 @@
+.m2{height:66rpx}
+.m2 .bw4,.m2 .d{position:fixed;z-index:999}
+.m2 .bw4{height:66rpx;left:50%;transform:translateX(-50%);width:654rpx}
+.m2 .d{height:10rpx;transform:translateX(10rpx);width:20rpx}
+.bw0{background:rgba(0,0,0,.7);height:100vh;left:0;position:fixed;top:0;width:100vw;z-index:99999}
+.bw0 .gk .bw5,.bw0 .gk .d{position:fixed;z-index:99991}
+.bw0 .gk .d{height:20rpx;transform:translateX(20rpx);width:40rpx}
+.bw0 .gk .bw5{height:796rpx;right:24rpx;width:580rpx}

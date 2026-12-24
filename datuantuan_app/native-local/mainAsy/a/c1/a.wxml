@@ -1,0 +1,13 @@
+<c bind:close="onClose" closeType="inner">
+    <v class="bx7">
+        <v class="bx8">
+            <v class="bx9" wx:for="{{displayImages}}" wx:key="index">
+                <a mode="aspectFit" src="{{item}}" vClass="bx_"></a>
+                <v class="bx-" wx:if="{{extraCount>0&&index===displayImages.length-1}}"> +{{extraCount}} </v>
+            </v>
+        </v>
+        <v class="bya">{{title}}</v>
+        <v class="byb">{{desc}}</v>
+        <v bindtap="onConfirm" class="byc">去重新开团</v>
+    </v>
+</c>

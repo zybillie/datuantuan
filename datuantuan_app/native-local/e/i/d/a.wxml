@@ -1,0 +1,28 @@
+<v class="btc tabs-class">
+    <block wx:for="{{filterList}}" wx:for-item="filterType" wx:key="index">
+        <v bindtap="showActivityPanel" class="tab-item tab-item-class" wx:if="{{filterType===FILTER_TYPE.ACTIVITY}}">
+            <v class="btd">
+                <text wx:if="{{selectActivity.displayType===DISPLAY_TYPE.mall}}">(店铺)</text>{{selectActivity.tagName}} </v>
+            <v class="bte {{changeActivityPanelVisible?'lz':''}}"></v>
+        </v>
+        <v bindtap="showTimePanel" class="tab-item tab-item-class" wx:if="{{filterType===FILTER_TYPE.TIME}}">
+            <v class="btd">
+                <text wx:if="{{timeLabel}}">{{timeLabel}}</text>
+                <v class="fwo" wx:elif="{{startDateStr||endDateStr}}">
+                    <v class="cnc">{{startDateStr}}-</v>
+                    <v class="bl_">{{endDateStr}}</v>
+                </v>
+            </v>
+            <v class="bte {{changeTimePanelVisible?'lz':''}}"></v>
+        </v>
+        <v bindtap="openRemarkPopover" class="tab-item tab-item-class" wx:if="{{filterType===FILTER_TYPE.REMARK}}">
+            <v class="btd">{{selectedRemarkFilter.title}}</v>
+            <v class="bte {{showRemarkPopover?'lz':''}}"></v>
+            <bq arrowClass="btg" bind:close="nQ" popoverClass="btf" wx:if="{{showRemarkPopover}}">
+                <v class="bth">
+                    <v catchtap="handleRemarkFilterChange" class="bti {{selectedRemarkFilter.title===item.title?'lz':''}}" data-item="{{item}}" wx:for="{{REMARK_FILTER_LIST}}" wx:key="index">{{item.filterDisplayTitle||item.title}}</v>
+                </v>
+            </bq>
+        </v>
+    </block>
+</v>

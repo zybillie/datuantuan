@@ -1,0 +1,56 @@
+<template name="chatBtn">
+    <g catch:tap="n7" externalClass="e5" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/130b')}}" wx:if="{{showChatBtn}}"></g>
+</template>
+<template name="helpSellName">
+    <v class="c2f" wx:if="{{helpSellName}}"> (<v class="e7_">{{helpSellName}}</v>帮卖订单) </v>
+</template>
+<template name="orderStatusAtRight">
+    <v class="h-a">
+        <c0 status="{{item.aggregateStatus}}"></c0>
+        <b4 pureText content="{{item.supplyAndPurchaseStatus}}" externalClass="aoq"></b4>
+    </v>
+</template>
+<v bind:tap="n4" class="alr" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+    <v class="l_">
+        <v class="left">
+            <bv avatarUrl="{{item.avatar||''}}" externalClass="h" userNo="{{item.userNo||''}}"></bv>
+            <v class="g4">{{displayNickName}}</v>
+            <template is="helpSellName" data="{{helpSellName:helpSellName}}"></template>
+            <template is="chatBtn" data="{{showChatBtn:showChatBtn}}"></template>
+        </v>
+        <template is="orderStatusAtRight" data="{{item:item}}"></template>
+    </v>
+</v>
+<v bind:tap="n4" class="gm" wx:else>
+    <v class="apx">
+        <v class="left" wx:if="{{item.displayType===DISPLAY_TYPE.wheel}}">
+            <v class="h-b">{{item.payTimeStr}}</v>
+        </v>
+        <v class="left" wx:else>
+            <v class="f4c"> 跟团号： <v class="gcw"> {{item.participateNo}} </v>
+            </v>
+            <template is="helpSellName" data="{{helpSellName:helpSellName}}"></template>
+        </v>
+        <template is="orderStatusAtRight" data="{{item:item}}"></template>
+    </v>
+    <v class="dy">
+        <bv avatarUrl="{{item.avatar||''}}" externalClass="h" userNo="{{item.userNo||''}}"></bv>
+        <v class="ahj">
+            <v class="g4">{{displayNickName}}</v>
+            <v class="gcy" wx:if="{{item.buyerRemark}}">({{item.buyerRemark}})</v>
+        </v>
+        <g externalClass="ado" mode="aspectFit" src="{{imgUtil.getCDNImgURL(item.vipTagImg)}}" wx:if="{{item.vipTagImg}}"></g>
+        <template is="chatBtn" data="{{showChatBtn:showChatBtn}}"></template>
+    </v>
+    <v catch:tap="n8" class="eh" wx:if="{{showActivity}}">
+        <v class="a8x">
+            <v class="no" wx:if="{{item.subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">报名</v>
+            <v class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">抽奖</v>
+            <v class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.TEST}}">测评</v>
+            <v class="ek">
+                <text wx:if="{{item.displayType===DISPLAY_TYPE.mall}}">(店铺)</text>{{displayActivityTitle}}</v>
+        </v>
+        <v class="h-c" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}"> 查看 <g externalClass="h-d" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/7e8c.png"></g>
+        </v>
+    </v>
+</v>

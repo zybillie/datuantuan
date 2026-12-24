@@ -1,0 +1,7 @@
+<v class="akq" style="background-image:url({{item.backgroundImage}})">
+    <v class="__notice-title-{{item.index}}">{{item.title}}</v>
+    <v class="__notice-line1-{{item.index}}">{{item.textLine1}}</v>
+    <v class="__notice-line2-{{item.index}}">{{item.textLine2}}</v>
+    <v class="__notice-line3-{{item.index}}">{{item.textLine3}}</v>
+    <v class="__notice-line4-{{item.index}}">{{item.textLine4}}</v>
+</v>

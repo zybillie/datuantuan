@@ -1,0 +1,2 @@
+<v class="hvm"> {{messageItem.message.info.data.title}}<text bind:tap="handleClick" class="hvn">{{messageItem.message.info.data.richText.text}}</text>
+</v>

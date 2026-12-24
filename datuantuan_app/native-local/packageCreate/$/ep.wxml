@@ -1,0 +1,3 @@
+<v class="a1e {{showPCLinkPrompt?'a1h':''}}">
+    <v bindtap="changeTab" class="a1f {{item.tabKey===selectTabKey?'a1g':''}}" data-tab="{{item.tabKey}}" wx:for="{{tabBarList}}" wx:key="tabKey"> {{item.value}} </v>
+</v>

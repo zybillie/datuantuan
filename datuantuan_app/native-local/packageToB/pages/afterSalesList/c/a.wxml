@@ -1,0 +1,42 @@
+<template name="sub-tab-item">
+    <v bind:tap="handleTapSubTab" class="a9- {{currentTab.subId===subTabItem.subId?'lz':''}} {{subTabItem.small?'j5':''}}" data-tab="{{subTabItem}}" wx:for="{{subTabList}}" wx:for-item="subTabItem" wx:key="index"> {{subTabItem.title}} <text class="h2d" wx:if="{{tabCountMap[subTabItem.subId]}}">({{tabCountMap[subTabItem.subId]}})</text>
+    </v>
+</template>
+<scroll-view scrollX class="h18" style="top: {{kttHeader.navBarHeight}}px" wx:if="{{isAll}}">
+    <v class="a95">
+        <v bind:tap="handleTapTab" class="h1_ {{item.subId===currentTab.subId&&'lz'}}" data-tab="{{item}}" wx:for="{{newTabList}}" wx:key="index">
+            <b4 noExtra pureText content="{{tabCountMap[item.subId]>99?'99+':tabCountMap[item.subId]}}" externalClass="h1-"> {{item.title}} </b4>
+        </v>
+        <v class="h19"></v>
+    </v>
+</scroll-view>
+<block wx:else>
+    <v class="gm a93" style="top: {{kttHeader.navBarHeight}}px">
+        <v bind:tap="handleTapTab" class="tab-item" data-tab="{{item}}" wx:for="{{orderTabList}}" wx:key="id">
+            <v class="bvn {{item.id===currentTab.id&&'lz'}}">
+                <b4 pureText dot="{{item.id===ORDER_TAB_MAP_NEW.TO_REFUND&&toRefundTotal>0}}" externalClass="a97">
+                    <v class="t">{{item.title}}</v>
+                    <v class="fwy" wx:if="{{tabCountMap[item.id]}}">({{tabCountMap[item.id]}})</v>
+                </b4>
+                <v class="btv" wx:if="{{item.id===currentTab.id}}"></v>
+            </v>
+        </v>
+    </v>
+    <v class="h2a" wx:if="{{currentTab.hasSubTab}}">
+        <v class="ux">
+            <scroll-view>
+                <v class="h2b">
+                    <v class="h2c"></v>
+                    <v class="bvu">
+                        <template is="sub-tab-item" data="{{subTabList:currentTab.subTabList,currentTab:currentTab,tabCountMap:tabCountMap}}"></template>
+                    </v>
+                    <v class="h2c"></v>
+                </v>
+            </scroll-view>
+        </v>
+        <v catch:tap="changeTimeSort" class="gij" wx:if="{{!isAll&&currentTab.id===ORDER_TAB_MAP_NEW.TO_REFUND}}">
+            <v class="gik">申请时间</v>
+            <v class="dk8 {{applyTimeDescend?'c3z':'bsc'}}"></v>
+        </v>
+    </v>
+</block>

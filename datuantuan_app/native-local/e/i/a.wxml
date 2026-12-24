@@ -1,0 +1,98 @@
+<template name="mention-order-confirm-tips">
+    <swiper-item catch:touchmove="empty">
+        <v class="t-">
+            <v class="dd ua">订单收货率较低, 团员提货时请扫码核销</v>
+            <v catch:tap="nE" class="kg">核销码</v>
+        </v>
+    </swiper-item>
+</template>
+<template name="order-confirm-tips">
+    <swiper-item catch:touchmove="empty">
+        <v class="t-">
+            <v class="dd">建议生成核销码后引导团员扫码核销</v>
+            <v catch:tap="nE" class="btn">核销码</v>
+        </v>
+    </swiper-item>
+</template>
+<template name="push-receive-tips">
+    <swiper-item catch:touchmove="empty">
+        <e useNew log="{{trackingData.pushReceiveBtn}}" observerClass="t-">
+            <v class="dd">已发货/提货的订单可提醒团员确认收货</v>
+            <v class="right">
+                <button catchtap="nA" class="btn">发送邀请</button>
+                <v bind:tap="nD" class="l5" data-name="push-receive-tips" wx:if="{{showClose}}">
+                    <v class="g0"></v>
+                </v>
+            </v>
+        </e>
+    </swiper-item>
+</template>
+<template name="pc-tips">
+    <swiper-item catch:touchmove="empty">
+        <v class="t-">
+            <v class="dd">跨团导出订单，请前往快团团电脑端操作</v>
+            <v class="right">
+                <v catch:tap="handleCopyPcLink" class="btn">复制网址</v>
+                <v bind:tap="nD" class="l5" data-name="pc-tips" wx:if="{{showClose}}">
+                    <v class="g0"></v>
+                </v>
+            </v>
+        </v>
+    </swiper-item>
+</template>
+<template name="acg-uppay">
+    <swiper-item catch:touchmove="empty">
+        <v class="t-">
+            <v class="dd ua">仅展示拼谷团购的未支付订单</v>
+        </v>
+    </swiper-item>
+</template>
+<template name="ship-tips">
+    <swiper-item catch:touchmove="empty">
+        <v class="t-">
+            <v class="dd">添加物流信息，订单发货状态一目了然</v>
+            <v catch:tap="nx" class="btn">如何发货</v>
+        </v>
+    </swiper-item>
+</template>
+<v class="t2">
+    <b5 bind:destroy="nC" bind:hide="hideSkeletonImg" data-time-key="skeletonDestroyTime" firstLoaded="{{firstLoaded}}" wx:if="{{showSkeletonImg}}"></b5>
+</v>
+<v class="t3" id="header-block" style="{{headerBlockFixed?'position:fixed;top:'+kttHeader.navBarHeight+topTipsHeight+'px;':''}}">
+    <v class="t7">
+        <by bind:onSearch="handleSearch" inputClass="search-input" searchClass="t8" searchValue="{{searchValue}}">
+            <div bindtap="nG" class="t9">
+                <b4 pureText dot="{{afterSalesTotalCount>0}}"> 售后 </b4>
+                <v class="ev"></v>
+            </div>
+        </by>
+    </v>
+    <block wx:if="{{firstLoaded}}">
+        <bz bind:onTabChange="handleTabChange" currentTab="{{currentTab}}" orderTabNumMap="{{orderTabNumMap}}"></bz>
+        <b1 bind:handleRemarkFilterChange="handleRemarkFilterChange" bind:showActivityPanel="showActivityPanel" bind:showTimePanel="showTimePanel" changeActivityPanelVisible="{{changeActivityPanelVisible}}" changeTimePanelVisible="{{changeTimePanelVisible}}" endDateStr="{{endDateStr}}" selectActivity="{{selectActivity}}" selectedRemarkFilter="{{selectedRemarkFilter}}" startDateStr="{{startDateStr}}" timeLabel="{{timeLabel}}"></b1>
+        <swiper autoplay circular vertical class="t_" duration="{{500}}" interval="{{5000}}" wx:if="{{util.tipList(currentTab,showPushReceiveTip,showOrderConfirmTip,ORDER_TAB_MAP,noTips,closedTips,hasFulfillNannerTip).length}}">
+            <template is="{{item.name}}" data="{{trackingData:trackingData,showClose:item.showClose}}" wx:for="{{util.tipList(currentTab,showPushReceiveTip,showOrderConfirmTip,ORDER_TAB_MAP,noTips,closedTips,hasFulfillNannerTip)}}"></template>
+        </swiper>
+    </block>
+</v>
+<v class="t4" style="height: {{headerBlockHeight}}px" wx:if="{{headerBlockFixed}}">
+    <v class="t5 {{pullDownLoadingVisible?'':'t6'}}" wx:if="{{!changeTimePanelVisible}}">
+        <v class="ly"></v>
+        <v class="ly"></v>
+        <v class="ly"></v>
+    </v>
+</v>
+<e bind:onImpr="nC" data-time-key="firstLoadedImprTime" wx:if="{{firstLoaded}}"></e>
+<v class="ub" wx:if="{{firstLoaded&&orderIdList.length}}">
+    <s bind:loadMore="loadMoreOrderList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isFetching}}" noMoreText="{{orderIdList.length>0?'没有更多了':''}}" rootMargin="{{1000}}">
+        <b2 bind:updateListItem="updateListItem" bind:updateListItemWithData="updateListItemWithData" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" index="{{index}}" item="{{orderMap[item]}}" itemWrapClass="item-wrap" trackingInfo="{{trackingData}}" wx:for="{{orderIdList}}" wx:key="*this"></b2>
+    </s>
+</v>
+<v class="tt" style="height: calc(100vh - {{kttHeader.navBarHeight+topTipsHeight}}px - {{headerBlockHeight}}px)" wx:if="{{firstLoaded&&!hasMore&&!orderIdList.length}}">
+    <bw hintText="暂无相关订单~" type="order"></bw>
+</v>
+<b3 bind:changeTime="handleChangeTime" bind:close="e8" id="change-time-panel" show="{{changeTimePanelVisible}}"></b3>
+<bx bind:changeActivity="handleChangeActivity" bind:close="closeActivityPanel" id="activitySelectPanel" selectActivity="{{selectActivity}}" show="{{changeActivityPanelVisible}}" showLocalLifeServerOption="{{showLocalLifeServerOption}}" trackingData="{{trackingData.selectActivityPanel||null}}" wx:if="{{selectActivityInited}}"></bx>
+<b0 visible bind:end="ny" imgList="{{shipGuideImgList}}" wx:if="{{shipGuideVisible}}"></b0>
+<b6 bindclose="nB" pushHelpSellShareInfo="{{pushReceiveSharePanel.pushHelpSellShareInfo}}" pushReceiveShareInfo="{{pushReceiveSharePanel.pushReceiveShareInfo}}" show="{{pushReceiveSharePanel.show}}"></b6>
+<b7 bind:close="nE" showTipDialog="{{showTipDialog}}" wx:if="{{orderConfirmDialogVisible}}"></b7>

@@ -1,0 +1,6 @@
+.bxp{position:relative}
+.bxp,.bxp .bxw{height:670rpx;width:560rpx}
+.bxp .ka{bottom:356rpx;color:#f22;font-family:HYYakuHei-GEW;font-size:56rpx;font-weight:700;left:182rpx;line-height:52rpx;position:absolute}
+.bxp .bxx{align-items:center;bottom:228rpx;color:#3f0505;display:flex;font-family:PingFangSC-Semibold;font-size:42rpx;font-weight:600;justify-content:center;line-height:42rpx;position:absolute;text-align:center;width:100%}
+.bxp .bxx .a4o{color:#f22}
+.bxp .bxx .a59{color:#f22;font-family:PingFangSC-Semibold;font-size:102rpx;font-weight:600;line-height:102rpx;margin:0 6rpx;text-align:center}

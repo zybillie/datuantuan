@@ -1,0 +1,23 @@
+<v class="akd {{discountItem.status===DISCOUNT_STATUS.using?'':'ct4'}}">
+    <v class="gn">
+        <v class="vy">
+            <v class="ka">{{discountItem.receivedNum||0}}</v>
+            <v class="dl">领取人数</v>
+        </v>
+        <v class="vy">
+            <v class="ka">{{discountItem.usedNum||0}}</v>
+            <v class="dl">使用人数</v>
+        </v>
+    </v>
+    <v class="aiy">
+        <v class="left">
+            <v class="g5">新人首单立减{{discountItem.couponAmountYuan}}元</v>
+            <v class="ct5">有效期{{discountItem.period}}天，主页所有团购通用</v>
+            <v class="fq">领取进度{{discountItem.receivedNum}}/{{discountItem.totalNum}}</v>
+        </v>
+        <v class="right">
+            <v class="d1">{{discountItem.createdTime}}创建</v>
+            <v bindtap="handleEnd" class="btn">{{discountItem.status===DISCOUNT_STATUS.using?'结束':'已结束'}}</v>
+        </v>
+    </v>
+</v>

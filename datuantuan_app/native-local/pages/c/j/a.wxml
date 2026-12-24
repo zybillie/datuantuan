@@ -1,0 +1,51 @@
+<p bind:close="toggleRecPanel" show="{{show}}" title="{{isStopped?'当前团购已结束':'本团商品已售罄或下架'}}" titleClass="m7" wx:if="{{hasRecFeeds}}">
+    <v class="br4" slot="body">
+        <scroll-view scrollY class="ux" id="scroll-view">
+            <v class="tr">
+                <v class="t">{{title}}</v>
+                <v class="ep">
+                    <text class="qc">¥</text>
+                    <text class="o6">{{fmtPrice}}</text>
+                </v>
+                <v class="si" wx:if="{{latestThreeImageList.length}}">
+                    <v class="e9" wx:for="{{latestThreeImageList}}">
+                        <j>
+                            <g externalClass="eg" mode="aspectFill" resizeWidth="212" src="{{item}}"></g>
+                        </j>
+                    </v>
+                </v>
+                <v class="hb6">
+                    <g lazyLoad externalClass="hb7" src="{{imgUtil.getCDNImgURL(isStopped?'wx/a5f9':'wx/a756')}}"></g>
+                </v>
+            </v>
+            <v class="e3t">
+                <v class="alu">
+                    <v class="_w"></v>
+                    <v class="a8x">
+                        <v class="ur">
+                            <g externalClass="h" resizeWidth="120" src="{{captainData.avatar}}"></g>
+                        </v>
+                        <e useNew log="8579456">
+                            <v class="xz">团长为你推荐精选好货</v>
+                        </e>
+                    </v>
+                    <v class="_w"></v>
+                </v>
+            </v>
+            <v class="ein">
+                <v class="b6j">
+                    <block wx:for="{{listData}}" wx:for-index="pageIdx" wx:for-item="list" wx:key="activityNo">
+                        <h0 showActivityBuyBtn bind:onClick="goToActivity" data-idx="{{index}}" data-page-idx="{{pageIdx}}" externalClass="{{index?'':'ug'}}" item="{{item}}" showAuthor="{{false}}" showShareBtn="{{false}}" trackingInfo="{{trackingInfo}}" wx:for="{{list}}"></h0>
+                    </block>
+                </v>
+            </v>
+            <v class="ha">
+                <v bind:tap="sN" class="btn">
+                    <e useNew log="8579458">团长更多好货</e>
+                </v>
+                <t></t>
+            </v>
+            <t deltaHeight="138"></t>
+        </scroll-view>
+    </v>
+</p>

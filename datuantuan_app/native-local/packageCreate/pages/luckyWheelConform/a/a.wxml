@@ -1,0 +1,10 @@
+<i bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="确认" contentClass="lt">
+    <v class="b0e">
+        <v class="t">确认核销以下奖品？</v>
+        <scroll-view scrollY class="a6q">
+            <v class="ack" wx:for="{{selectList}}" wx:key="index">
+                <kd externalClass="b6k" item="{{selectMap[item]}}"></kd>
+            </v>
+        </scroll-view>
+    </v>
+</i>

@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="反馈记录"></el>
+    <s bind:loadMore="loadFeedBackList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="感谢您的反馈～" wx:if="{{feedBackList.length}}">
+        <v class="fmh">
+            <v bindtap="forwardDetail" class="fmi" data-feed-back-id="{{item.complaintId}}" wx:for="{{feedBackList}}" wx:key="index">
+                <v class="fmj">
+                    <v class="fmk">{{item.title}}</v>
+                    <v class="ev"></v>
+                </v>
+                <v class="fml">
+                    <v class="fmm">
+                        <text class="fmf" wx:if="{{item.subTitle}}">{{item.subTitle}}</text> {{item.content}} </v>
+                    <v class="si" wx:if="{{item.images&&item.images.length}}">
+                        <v class="uz" wx:for="{{item.images}}" wx:for-item="img" wx:key="index">
+                            <g externalClass="e_" mode="aspectFill" src="{{img}}"></g>
+                        </v>
+                    </v>
+                </v>
+                <v class="fmn">
+                    <v class="d1">{{item.timeStr}}</v>
+                    <v catchtap="handleCancel" class="u6" data-feed-back-id="{{item.complaintId}}">取消投诉</v>
+                </v>
+            </v>
+        </v>
+    </s>
+    <v class="tt" wx:elif="{{!loading}}">
+        <bw hintText="暂无数据"></bw>
+    </v>
+    <an id="_wxModal"></an>
+</r>

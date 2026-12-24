@@ -1,0 +1,26 @@
+<p bind:close="close" maskBgColor="{{maskBgColor}}" show="{{show}}">
+    <v class="uw" slot="body">
+        <v class="t">{{title}}</v>
+        <scroll-view scrollX class="ux" style="padding: 0 24rpx">
+            <v class="uy">
+                <v bind:tap="chooseImg" class="uz u2">
+                    <v class="tq">
+                        <v class="u3"></v>
+                        <v class="u4">从相册选择</v>
+                        <v class="gr">建议尺寸(750*{{backgroundType===1?400:580}})</v>
+                    </v>
+                </v>
+                <v bind:tap="nY" class="uz" data-img-src="{{item}}" data-index="{{index}}" wx:for="{{backgroundImgList}}" wx:key="index">
+                    <a mode="aspectFill" src="{{item}}" vClass="u0"></a>
+                    <v class="dx">
+                        <m useWhiteTheme height="40" select="{{selectImgIndex===index}}" width="40"></m>
+                    </v>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="u5">
+            <v bind:tap="cancel" class="btn u6">取消</v>
+            <v bind:tap="submit" class="btn lf">确认使用</v>
+        </v>
+    </v>
+</p>

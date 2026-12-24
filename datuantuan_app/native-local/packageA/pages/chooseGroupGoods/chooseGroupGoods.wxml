@@ -1,0 +1,4 @@
+<r style="display: contents">
+    <el usePlace title="选择团购商品"></el>
+    <gz bind:onSubmit="handleSubmit" maxSelectCnt="{{maxSelectCnt}}" selectList="{{selectList}}"></gz>
+</r>

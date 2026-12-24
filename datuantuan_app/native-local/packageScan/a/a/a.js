@@ -1,0 +1,1 @@
+var e=require("../../../c");Component({properties:{payContent:{type:String,value:"付款"},canClick:{type:Boolean,value:!0}},data:{numberValue:[[1,2,3],[4,5,6],[7,8,9]]},methods:{setValue(t){var{value:a}=(0,e.g)(t);this.triggerEvent("setValue",{value:a})},clearValue(){this.triggerEvent("clearValue")},submit(){this.data.canClick&&this.triggerEvent("submit")}}});

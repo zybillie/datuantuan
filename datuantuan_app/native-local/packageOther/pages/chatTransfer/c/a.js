@@ -1,0 +1,1 @@
+var t=require("../../../../c");(0,t.p)({p:{show:[2,!1],transferSize:[1,-1,function(t,e){this.s({selectNum:t})}]},d:{selectNum:20},m:{select(e){var{selectNum:s}=this.data,{item:a}=(0,t.g)(e);a.num!==s&&(this.s({selectNum:a.num}),this.t("changeData",{dataPath:"pageData.transferSize",val:a.num})),this.s({show:!1})}}});

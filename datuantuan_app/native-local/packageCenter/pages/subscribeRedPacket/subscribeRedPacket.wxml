@@ -1,0 +1,83 @@
+<template name="packet">
+    <v class="dhw">
+        <v class="b3_ {{!using?'dhx':''}}">
+            <text>{{using?'当前':''}}订阅红包</text>
+            <v catchtap="setEndStatus" class="ej" data-index="{{index}}" wx:if="{{using}}">结束</v>
+            <v class="ej dhy" wx:else>已结束</v>
+        </v>
+        <v class="rt {{!using?'dhz':''}}">
+            <v class="dh0">
+                <text class="dj">
+                    <text>￥</text>{{item.couponAmount}}</text>
+                <text class="dl">单个金额</text>
+            </v>
+            <v class="dh0">
+                <text class="dj">{{item.totalNum}}</text>
+                <text class="dl">红包总数</text>
+            </v>
+            <v class="dh0">
+                <text class="dj">{{item.sendNum}}</text>
+                <text class="dl">已领红包</text>
+            </v>
+            <v class="dh0">
+                <text class="dj">{{item.totalNum-item.sendNum}}</text>
+                <text class="dl">剩余红包</text>
+            </v>
+        </v>
+    </v>
+</template>
+<r style="display: contents">
+    <el customBackHandle usePlace bind:back="handleBack" title="{{step===STEP.create?'订阅红包':'订阅红包历史记录'}}"></el>
+    <v class="dho" wx:if="{{step===STEP.create}}">
+        <v class="c1n">
+            <v class="ctq">
+                <v class="a8x">
+                    <v class="t">创建订阅红包</v>
+                    <v catchtap="lookDetail" class="b9s" wx:if="{{endList.length}}">
+                        <v class="c3j">历史记录</v>
+                        <v class="c3k"></v>
+                    </v>
+                </v>
+                <v class="dl">新用户订阅后即可领取，每人限领1次</v>
+            </v>
+        </v>
+        <block wx:if="{{usingList.length}}">
+            <v class="dhr">
+                <template is="packet" data="{{item:item,index:index,using:true}}" wx:for="{{usingList}}" wx:key="index"></template>
+            </v>
+            <v class="dht">
+                <button class="c1n" data-type="{{shareType}}" openType="share"> 分享给团员 </button>
+                <t></t>
+            </v>
+        </block>
+        <block wx:else>
+            <v class="dhs">
+                <v class="ash">
+                    <v class="j2">单个金额(元)</v>
+                    <input bindblur="changeAmountBlur" bindinput="changeAmount" class="dd c3l mz" placeholder="请输入金额" placeholderClass="c" type="digit" value="{{everyAmount}}"></input>
+                </v>
+                <v class="ash">
+                    <v class="j2">红包个数</v>
+                    <input bindblur="changeNumberBlur" bindinput="changeNumber" class="dd mz" placeholder="请输入个数" placeholderClass="c" type="number" value="{{packetNumber}}"></input>
+                </v>
+                <v class="c3q">共{{packetNumber||0}}个，总计：<text>￥{{payAmount||0}}</text>
+                </v>
+            </v>
+            <v class="ctv">
+                <include src="../../a/h/a.wxml"></include>
+            </v>
+            <v class="dht">
+                <v catchtap="openPacketModal" class="c1n {{payAmount?'':'dhu'}}">确认创建</v>
+                <t></t>
+            </v>
+        </block>
+        <t></t>
+    </v>
+    <v class="dhv" wx:else>
+        <v class="ct4" wx:for="{{endList}}" wx:key="index">
+            <v class="avk">{{item.createdTime}}</v>
+            <template is="packet" data="{{item:item,index:index}}"></template>
+        </v>
+    </v>
+    <j7 bind:cancel="cancelPacketModal" bind:submit="submit" isFromMall="{{type===RED_TYPE.MALL}}" oneAmount="{{everyAmount}}" packetNum="{{packetNumber}}" totalAmount="{{payAmount}}" wx:if="{{showConfirmRedPacketModal}}"></j7>
+</r>

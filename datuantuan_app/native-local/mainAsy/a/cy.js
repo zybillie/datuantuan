@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({p:{showProxyListPanel:[2,!1],proxyList:[4,[]]},componentId:t.al.proxySwitchPanel,d:{},m:{set(t){var{item:e}=t.currentTarget.dataset;e.isActive||this.t("set",e)},vq(){this.t("close")}}});

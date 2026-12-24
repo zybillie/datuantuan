@@ -1,0 +1,67 @@
+<r style="display: contents">
+    <el usePlace title="设置推荐团购"></el>
+    <v class="nb">
+        <v class="fo">
+            <v>团购页好团推荐</v>
+            <v bindtap="handlePreview" class="eb5">预览效果</v>
+        </v>
+        <v class="main-content">
+            <v bindtap="w4" class="item">
+                <v class="left">
+                    <v class="t">选择团购推荐</v>
+                    <v class="dd">选择您心仪的团购展示在团购详情「好团推荐」模块，可提升团购曝光及转化</v>
+                </v>
+                <v class="right">
+                    <v class="cyy" wx:if="{{list.length}}">已选择{{list.length}}个</v>
+                    <v class="dps" wx:else>未选择</v>
+                </v>
+            </v>
+            <v bindtap="Hb" class="item">
+                <v class="left">
+                    <v class="t">
+                        <v class="b8-">开启智能好团推荐<v class="b5j" wx:if="{{showRecActivityType!==2}}">推荐开启</v>
+                        </v>
+                    </v>
+                    <v class="dd">开启后，将智能选择您的优质团购展示在「好团推荐」模块，团员复购率平均<text class="ll">提升10%</text>
+                    </v>
+                </v>
+                <v class="right">
+                    <switch disabled checked="{{showRecActivityType===2}}" color="#07C160"></switch>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="nb" wx:if="{{showBuyOneMore}}">
+        <v class="fo">
+            <v>下单页再带1件</v>
+            <v bindtap="handlePreview" class="eb5">预览效果</v>
+        </v>
+        <v class="main-content">
+            <v bindtap="Hc" class="item" data-log="8496252">
+                <v class="left">
+                    <v class="t">
+                        <v class="b8-">开启智能商品推荐<v class="b5j" wx:if="{{!buyOneMoreType}}">推荐开启</v>
+                        </v>
+                    </v>
+                    <v class="dd">开启后，将智能选择您的优质易成交商品展示在「再带1件」模块，团员客单价平均<text class="ll">提升15%</text>
+                    </v>
+                </v>
+                <v class="right">
+                    <switch disabled checked="{{buyOneMoreType}}" color="#07C160"></switch>
+                </v>
+            </v>
+        </v>
+    </v>
+    <p showClose bind:close="closeGuidePanel" show="{{showGuidePanel}}">
+        <v class="eb6" slot="body">
+            <scroll-view enhanced scrollY bounces="{{false}}" class="arc" showScrollbar="{{false}}">
+                <a externalStyle="width: 750rpx;height: 276rpx;" src="wx/5a0a"></a>
+                <a externalStyle="width: 750rpx;height: 700rpx;" src="wx/24ba"></a>
+                <a externalStyle="width: 750rpx;height: 566rpx;" src="wx/858e" wx:if="{{showBuyOneMore}}"></a>
+                <v bindtap="closeGuidePanel" class="bq"></v>
+            </scroll-view>
+            <hw bind:cancel="closeGuidePanel" bind:confirm="Ha" cancelText="暂不开启" okText="一键开启" type="cancel-confirm" wx:if="{{showPanelBtn}}"></hw>
+            <hw bind:confirm="closeGuidePanel" okText="去设置" wx:else></hw>
+        </v>
+    </p>
+</r>

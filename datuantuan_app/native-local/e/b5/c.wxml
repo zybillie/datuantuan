@@ -1,0 +1,42 @@
+<v bind:tap="qg" class="dw {{v2?'ae1':''}} " style="height: {{usePlace?navBarHeight:0}}px" wx:if="{{show}}">
+    <v class="fo {{_showHeader?'h4':'ae2'}} {{hiddenBorder?'ae4':''}} {{notFixed?'':'ae3'}} " style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px; {{setHeaderPointerEventNone&&!_showHeader?'pointer-events: none;':''}} {{_showHeader&&backgroundColor?'background-color:'+backgroundColor+';':''}} {{customeIndex?'z-index:'+customeIndex:''}}">
+        <v class="ae5" style="padding-left: {{88+boundaryPadding}}rpx;padding-right: {{menuSpace+boundaryPadding}}rpx;" wx:if="{{contentBoundary}}">
+            <v class="ae6" style="width: {{menuSpace-88-boundaryPadding}}rpx;"></v>
+            <slot></slot>
+        </v>
+        <slot wx:else></slot>
+        <v class="ae7 {{!_showHeader&&!noHideTitleWithTop?'ae2':''}}" style="color: {{titleColor&&!_showHeader?titleColor:showHeaderTitleColor?showHeaderTitleColor:'#151516'}};" wx:if="{{title}}">{{title}}</v>
+        <v class="ae8" wx:elif="{{useTitleLogo}}">
+            <a src="{{imgUtil.getCDNImgURL('wx/e09a')}}" vClass="ae9"></a>
+        </v>
+        <v catch:tap="qf" class="ae_" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;" wx:if="{{!hideHome&&!hasLastUrl||showNvHomeButton}}">
+            <v class="wk">
+                <v class="{{useBottomHomeTip?'afb':'afa'}}" wx:if="{{showHomeTip&&!contentBoundary}}">{{customHomeText||'回到首页'}}</v>
+                <a src="{{avatar||imgUtil.getCDNImgURL('wx/e38a')}}" vClass="afc"></a>
+            </v>
+        </v>
+        <block wx:if="{{(back||hasLastUrl)&&!hideBack}}">
+            <v class="afe" wx:if="{{showHeaderNavigationCapsule}}">
+                <v class="aff">
+                    <v catch:tap="backHandle" class="afh"></v>
+                    <v catch:tap="qd" class="afi"></v>
+                    <a src="wx/0348" vClass="afg"></a>
+                </v>
+                <bq arrowClass="oe" bind:close="qc" popoverClass="afj" wx:if="{{headerNavigationCapsuleVisible}}">
+                    <e useNew bind:onImpr="lT" data-nav="{{item}}" wx:for="{{headerNavList}}" wx:key="id">
+                        <v bindtap="qb" class="afk" data-nav="{{item}}">
+                            <a src="{{item.image}}"></a>
+                            <text>{{item.text}}</text>
+                        </v>
+                    </e>
+                </bq>
+            </v>
+            <v catch:tap="backHandle" class="wj" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;" wx:else>
+                <v class="gp {{immersiveBack?'ae-':''}}"></v>
+            </v>
+        </block>
+    </v>
+    <v class="observer-line"></v>
+    <v class="afd" wx:if="{{$gray.panduoduo}}">已染色</v>
+    <a bindtap="qh" src="wx/53d0" vClass="afl" wx:if="{{showFontScaleGuide}}"></a>
+</v>

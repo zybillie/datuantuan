@@ -1,0 +1,1 @@
+var e=require("../../$/a5"),r=require("../../../c"),a=require("../../c"),i=(0,r.u)("wx/401c");(0,e.p)({pageProperties:a.bw,onShareAppMessage(e){return r.gk.call(this,{},{shareinfo:{imageUrl:i,title:"点击查看帮卖群发规则",path:r.L.msgGroupSendLanding}})}});

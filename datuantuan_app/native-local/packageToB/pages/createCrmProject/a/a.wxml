@@ -1,0 +1,44 @@
+<v class="gkt">
+    <v class="gjo">
+        <v class="t">团购推荐</v>
+        <v bindtap="UU" class="ezc"></v>
+    </v>
+    <v class="e9e" wx:if="{{recoActivity&&recoActivity.activityNo}}">
+        <v class="tr">
+            <v class="cln">{{recoActivity.activityTitle}}</v>
+            <v class="gku">
+                <v class="ep">
+                    <text class="eo">¥</text>
+                    <text class="g5">{{recoActivity.goodsPriceRange}}</text>
+                </v>
+                <v class="ad3">{{recoActivity.createTime}}</v>
+            </v>
+            <v class="clo">
+                <v class="a0i" wx:for="{{recoActivity.goodsPicList}}" wx:key="index">
+                    <g externalClass="aco" mode="aspectFill" src="{{item.picUrl}}"></g>
+                    <g externalClass="ea" src="{{ICON_PLAY}}" wx:if="{{item.type===FEEDS_IMG_DISPLAY_TYPE.VIDEO_COVER_NO_ICON&&item.picUrl}}"></g>
+                </v>
+            </v>
+        </v>
+        <v class="h2f">
+            <v bindtap="H2" class="h2g">删除</v>
+            <v bindtap="fJ" class="h2g">更换为其他团购</v>
+            <v bindtap="UV" class="h2g" wx:if="{{hasRecoTopicAct}}">更换为专题团</v>
+        </v>
+    </v>
+    <v class="h2e" wx:elif="{{recoTopicActivity&&recoTopicActivity.activityTopicNo}}">
+        <ny item="{{recoTopicActivity}}"></ny>
+        <v class="h2f">
+            <v bindtap="H1" class="h2g">删除</v>
+            <v bindtap="fJ" class="h2g" wx:if="{{hasRecoAct}}">更换为团购</v>
+            <v bindtap="UV" class="h2g">更换为其他专题团</v>
+        </v>
+    </v>
+    <v class="h2h" wx:elif="{{hasRecoAct||hasRecoTopicAct}}">
+        <v bindtap="fJ" class="a1a {{hasRecoTopicAct?'':'h2i'}}" wx:if="{{hasRecoAct}}">
+            <v class="ax3"></v>选择团购 </v>
+        <v bindtap="UV" class="a1a {{hasRecoAct?'':'h2i'}}" wx:if="{{hasRecoTopicAct}}">
+            <v class="ax3"></v>选择专题团 </v>
+    </v>
+    <v class="h2j" wx:else>暂无可用团购或专题团</v>
+</v>

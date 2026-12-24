@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({externalClasses:["external-class"],p:{item:[3,{}],showSelect:[2,!1],selected:[2,!1],showTag:[2,!1]},d:{},m:{changeStatus(){var{selected:e,showSelect:t,item:s}=this.data;t&&this.t("changeStatus",{selectStatus:!e,item:s})}}});

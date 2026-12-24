@@ -1,0 +1,10 @@
+<v class="bv3">
+    <v class="bv4" wx:if="{{item.values.length}}" wx:for="{{goodsPropertyList}}" wx:key="index">
+        <v class="bv5">{{item.desc}}</v>
+        <block wx:if="{{item.displayType===GOODS_PROP_TYPE.IMAGE}}">
+            <g lazyLoad bindtap="my" data-url="{{imgUrl}}" externalClass="bv6" mode="widthFix" src="{{imgUrl}}" watermark="{{watermark}}" wx:for="{{item.values}}" wx:for-item="imgUrl" wx:key="index"></g>
+        </block>
+        <v class="bv7" wx:elif="{{item.displayType===GOODS_PROP_TYPE.INPUT||item.displayType===GOODS_PROP_TYPE.SELECT}}">{{item.values}}<block wx:if="{{item.unit}}">{{item.unit}}</block>
+        </v>
+    </v>
+</v>

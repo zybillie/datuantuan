@@ -1,0 +1,17 @@
+<v bindtap="close" class="k3 {{forbidInfo.visible?'h4':'t6'}}"></v>
+<v class="h-4 {{forbidInfo.visible?'h4':'t6'}}">
+    <v class="h-5"> 禁言名单（{{forbidInfo.total||0}}） <g bindtap="close" externalClass="bq" src="{{imgUtil.getCDNImgURL('wx/5d61')}}"></g>
+    </v>
+    <v wx:if="{{forbidInfo.list.length>0}}">
+        <scroll-view scrollX scrollY bindscrolltolower="getForbid" class="h-7" lowerThreshold="200" upperThreshold="50">
+            <v class="h-9" item="{{item}}" wx:for="{{forbidInfo.list}}" wx:key="index">
+                <g externalClass="h-_" src="{{item.avatar}}"></g>
+                <v class="h--">{{item.nickName}}</v>
+                <v bindtap="cancelForbid" class="iaa" data-item="{{item}}">取消禁言</v>
+            </v>
+        </scroll-view>
+    </v>
+    <v class="tt" wx:elif="{{!forbidInfo.loading}}">
+        <v class="acs">暂无</v>
+    </v>
+</v>

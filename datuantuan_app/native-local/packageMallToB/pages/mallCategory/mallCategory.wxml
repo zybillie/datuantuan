@@ -1,0 +1,17 @@
+<r style="display: contents">
+    <el usePlace title="分类管理"></el>
+    <v class="be5">
+        <v class="dud">
+            <v class="category-item" wx:for="{{categories}}" wx:key="tabKey">
+                <v class="due">{{item.value}}</v>
+                <v class="duf">
+                    <v bindtap="handleEdit" class="dug ap2" data-index="{{index}}">修改</v>
+                    <v bindtap="positionMoveUp" class="dug feg {{index===0?'ab':''}}" data-index="{{index}}" data-path="categories">上移</v>
+                    <v bindtap="positionMoveDown" class="dug fef {{index===categories.length-1?'ab':''}}" data-index="{{index}}" data-path="categories">下移</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <t></t>
+    <la bind:close="closeAddDialog" bind:edit="fetchEdit" categoryId="{{editCategories.tabKey}}" categoryName="{{editCategories.value}}" editCategories="{{editCategories}}" wx:if="{{showAddCategory}}"></la>
+</r>

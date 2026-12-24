@@ -1,0 +1,19 @@
+<v bindtap="handleClick" class="abe">
+    <j externalClass="fj">
+        <g lazyLoad externalClass="fj" mode="aspectFill" resizeMaxWidth="336" src="{{goodsItem.imgUrl}}"></g>
+    </j>
+    <v class="a57">
+        <v class="adg">
+            <v class="j2">{{goodsItem.goodsName}}</v>
+            <v class="dl">{{goodsItem.goodsDesc}}</v>
+        </v>
+        <v class="ct1">
+            <v class="ep">
+                <text>¥</text>{{goodsItem.fmtPrice}}</v>
+            <v class="g8_" wx:if="{{goodsItem.quantityType===1}}">{{isB?'库存不限':'剩100+件'}}</v>
+            <v class="g8_" wx:elif="{{goodsItemTools.getGoodsQuantity(isB,goodsItem)>=100}}">剩{{isB?goodsItemTools.getGoodsQuantity(isB,goodsItem):'100+'}}件</v>
+            <v class="g8_" wx:elif="{{showGoodsStock.canShow(isB,showGoodsStockType,goodsItem,false).text}}">{{showGoodsStock.canShow(isB,showGoodsStockType,goodsItem,false).text}}</v>
+            <v class="g8_" wx:elif="{{goodsItemTools.getGoodsQuantity(isB,goodsItem)}}">剩{{goodsItemTools.getGoodsQuantity(isB,goodsItem)}}件</v>
+        </v>
+    </v>
+</v>

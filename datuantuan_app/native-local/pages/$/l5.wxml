@@ -1,0 +1,55 @@
+<v class="bow {{smallSize?'small-class':''}} external-class">
+    <v bindtap="changeMentionAddress" class="box {{addressInfoVo.siteName?'':'g7b'}}">
+        <v class="gp {{smallSize?'boy':''}}" wx:if="{{!hideIcon}}"></v>
+        <v class="boz">
+            <block wx:if="{{addressInfoVo.siteName}}">
+                <v class="bo0" wx:if="{{smallSize}}">
+                    <text>{{subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC?'服务小区':'自提点'}}：</text>
+                    <text>{{addressInfoVo.siteName}}</text>
+                    <block wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC}}">
+                        <text>，{{addressInfoVo.provinceName}}{{addressInfoVo.cityName}}{{addressInfoVo.districtName}}{{addressInfoVo.shippingAddress}}</text>
+                        <text>，{{addressInfoVo.receiveName}} {{addressInfoVo.mobile}}</text>
+                    </block>
+                </v>
+                <block wx:else>
+                    <v class="bo1">
+                        <text>{{subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC?'服务小区':'自提点'}}：</text>
+                        <text class="{{subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC?'yw':''}}">{{addressInfoVo.siteName}}</text>
+                    </v>
+                    <block wx:if="{{subActivityType!==SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC}}">
+                        <v class="bo2">{{addressInfoVo.provinceName}}{{addressInfoVo.cityName}}{{addressInfoVo.districtName}}{{addressInfoVo.shippingAddress}}</v>
+                        <v class="bo3" wx:if="{{addressInfoVo.receiveName||addressInfoVo.mobile}}">{{addressInfoVo.receiveName}} {{addressInfoVo.mobile}}</v>
+                    </block>
+                </block>
+                <v class="bo4" wx:if="{{addressInfoVo.distance>100000}}">距你超过100km，请确认自提点无误</v>
+                <v class="bo4" wx:elif="{{addressInfoVo.distanceStr}}">
+                    <block wx:if="{{addressInfoVo.isClosestSite}}">
+                        <text>距离最近</text>
+                        <text class="fl"></text>
+                    </block>{{addressInfoVo.distanceStr}} </v>
+            </block>
+            <v class="bo5" wx:else>
+                <block wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC}}">
+                    <v class="v4">请选择服务小区</v>
+                    <v class="bo6">未选择小区</v>
+                </block>
+                <v class="v4" wx:else>选择自提点后跟团</v>
+            </v>
+        </v>
+        <v class="ev"></v>
+    </v>
+    <block wx:if="{{addressInfoVo.tip||addressInfoVo.showProgress}}">
+        <v class="h9"></v>
+        <v class="gn">
+            <v class="fq" wx:if="{{addressInfoVo.showProgress}}">
+                <v class="bbe">
+                    <v class="bo9" style="width: {{addressInfoVo.progressPercent}}%"></v>
+                </v>
+                <v class="bo_">{{addressInfoVo.progressDesc}}</v>
+            </v>
+            <v class="bo-" wx:if="{{addressInfoVo.tip&&addressInfoVo.showProgress}}"></v>
+            <v class="lq" wx:if="{{addressInfoVo.tip}}"> 请注意： <text>{{addressInfoVo.tip}}</text>
+            </v>
+        </v>
+    </block>
+</v>

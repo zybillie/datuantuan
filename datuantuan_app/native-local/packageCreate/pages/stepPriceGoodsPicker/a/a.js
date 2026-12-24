@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({options:{multipleSlots:!0},p:{title:[0,"提示"],cancelText:[0,"取消"],confirmText:[0,"确认"],useSlotBody:[2,!1]},m:{move(){},close(){this.t("close")},cancel(){this.t("cancel")},confirm(){this.t("confirm")}}});

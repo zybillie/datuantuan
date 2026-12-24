@@ -1,0 +1,40 @@
+<r style="display: contents">
+    <v bind:touchend="$onPageViewTouchEnd" class="be5">
+        <el usePlace title="自提点商品核销"></el>
+        <v class="fwv">
+            <by autoFocus bind:onSearch="handleSearch" inputClass="search-input" placeholder="搜索收货人姓名/手机号查看订单" placeholderStyle="color: #9c9c9c" searchClass="aea" searchValue="{{searchValue}}" supportList="{{[ORDER_SEARCH_CONDITION.ALL,ORDER_SEARCH_CONDITION.PHONE,ORDER_SEARCH_CONDITION.NAME]}}"></by>
+        </v>
+        <block wx:if="{{searchValue}}">
+            <v class="cgv">
+                <e useNew bind:tap="handleChangeNav" data-el-sn="{{TAB_BAR_TRACK[item]}}" data-value="{{item}}" log="{{TAB_BAR_TRACK[item]}}" observerClass="gta" style="flex: 1;" wx:for="{{navList}}" wx:key="index">
+                    <v class="cgw {{selectedNavKey===item?'cgx':''}}"> {{orderNavInfo[item].name}}{{selectedNavKey===item?orderNavInfo[item].count:''}} </v>
+                </e>
+            </v>
+            <vb bind:showSiteSelectPanel="showSiteSelectPanel" bind:showTimePanel="showTimePanel" changeTimePanelVisible="{{changeTimePanelVisible}}" endDateStr="{{endDateStr}}" selectedSite="{{selectedSite}}" siteSelectPanelVisible="{{siteSelectPanelVisible}}" startDateStr="{{startDateStr}}" timeLabel="{{timeLabel}}"></vb>
+            <v class="list-container" wx:if="{{firstLoaded&&orderList.length>0}}">
+                <v class="aj6">
+                    <s bind:loadMore="loadListData" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="">
+                        <v class="ach" wx:for="{{orderList}}" wx:for-item="list" wx:key="index">
+                            <in canForwardActivity isSiteCommission bind:onOrderInfoChange="handleOrderInfoChange" bind:onSelectChange="handleSelectChange" controlInfo="{{tools.getSelectOrder(selectOrderMap,item.parentOrderSn)}}" info="{{item}}" item="{{item}}" wx:for="{{list}}" wx:key="parentOrderSn"></in>
+                        </v>
+                    </s>
+                </v>
+            </v>
+            <v class="tt" wx:else>
+                <bw hintText="暂无订单" type="order"></bw>
+            </v>
+            <block wx:if="{{orderList.length>0}}">
+                <t deltaHeight="{{164}}"></t>
+                <v class="ha">
+                    <v class="cy6">
+                        <e useNew bindtap="handleShowConfirmDialog" data-el-sn="{{trackingData.submitBtn}}" log="{{trackingData.submitBtn}}" observerClass="aa" style="flex:1"> 确认核销({{selectedNumber}}个商品) </e>
+                    </v>
+                    <t></t>
+                </v>
+            </block>
+        </block>
+    </v>
+    <io bind:onClose="handleCloseConfirmDialog" bind:onConfirm="handleSubmit" hasGroupOrder="{{hasGroupOrder}}" manageParentOrderList="{{manageParentOrderList}}" wx:if="{{showConfirmDialog}}"></io>
+    <vc bind:change="Yt" bind:close="Ys" selectedSiteNo="{{selectedSite.siteNo}}" show="{{siteSelectPanelVisible}}"></vc>
+    <b3 bind:changeTime="handleChangeTime" bind:close="e8" id="change-time-panel" show="{{changeTimePanelVisible}}"></b3>
+</r>

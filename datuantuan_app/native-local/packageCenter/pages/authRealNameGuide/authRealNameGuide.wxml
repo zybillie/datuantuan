@@ -1,0 +1,17 @@
+<r style="display: contents">
+    <el showHeader="{{false}}"></el>
+    <a mode="widthFix" src="wx/5b83" vClass="cob"></a>
+    <v class="ba7">
+        <a mode="widthFix" src="wx/3a47" vClass="cxa"></a>
+        <a mode="widthFix" src="wx/4b4a" vClass="cxa"></a>
+    </v>
+    <hw type="none">
+        <v slot="body">
+            <v bindtap="BK" class="btn">立即认证</v>
+            <v class="bze">
+                <text class="d4">如有疑问，可联系</text>
+                <text bindtap="forwardOfficialCustomer" class="a13">官方客服</text>
+            </v>
+        </v>
+    </hw>
+</r>

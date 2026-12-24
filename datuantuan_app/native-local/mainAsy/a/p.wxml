@@ -1,0 +1,8 @@
+<c bind:close="cancel" closeType="inner">
+    <v class="gm">
+        <a src="wx/540e" vClass="gp"></a>
+        <v class="d4">明星团可延长曝光啦！</v>
+        <v class="dl">您的{{extendNum}}个明星团数据较好，可申请延长曝光时间</v>
+        <a catchtap="confirm" src="wx/83eb" vClass="btn"></a>
+    </v>
+</c>

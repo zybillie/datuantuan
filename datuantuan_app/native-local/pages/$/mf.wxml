@@ -1,0 +1,93 @@
+<p show slow bind:close="handleClose" customIndex="{{customIndex}}" data-el-sn="{{trackingInfo.CHECKOUT_PANEL_CLOSE_BTN}}">
+    <e useNew bind:onImpr="handleImpr" data-el-sn="{{trackingInfo.MULTI_SKU_CHECKOUT_PANEL}}" observerClass="br4" slot="body">
+        <d4 barrageList="{{util.getBarrageList(barrageList,promiseList)}}" bind:onClose="handleClose" defaultBarrage="跟团购买"></d4>
+        <scroll-view scrollWithAnimation scrollY class="scroll-container" id="multiSkuCheckoutScrollView" scrollIntoView="{{scrollIntoId}}">
+            <v class="bj5">
+                <v bind:tap="setDataBooleanChange" class="aye" data-path="showDroneGoodsDialog" wx:if="{{showGoodsInfo.isDroneGoods}}">
+                    <v class="left">北京市区域内禁止租、售无人驾驶航空器</v>
+                    <v class="ayg">详情</v>
+                </v>
+                <v class="bjw" wx:elif="{{followTips}}">团长温馨提示：{{followTips}}</v>
+                <v bindtap="mB" class="aye" wx:elif="{{firstOrderServicePromiseText&&expressType===EXPRESS_TYPE.express}}">
+                    <v class="left">
+                        <a src="wx/2c47" vClass="br8"></a>
+                        <text>首单无忧：{{firstOrderServicePromiseText}}</text>
+                    </v>
+                    <a src="wx/b64f" vClass="d"></a>
+                </v>
+                <v class="aye" wx:elif="{{promiseTips&&expressType===EXPRESS_TYPE.express}}">
+                    <v class="ayf"></v>{{promiseTips}} </v>
+            </v>
+            <fz smallSize addressInfoVo="{{addressInfoVo}}" bind:changeMentionAddress="changeMentionAddress" bind:changeRelativesAddress="changeRelativesAddress" bind:chooseAddress="chooseAddress" bind:removeRelativesAddress="removeRelativesAddress" bindchange="c4" cityDeliveryDesc="{{cityDeliveryDesc}}" expressList="{{expressList}}" expressType="{{expressType}}" gapHeightRpx="{{0}}" intraCityDeliveryCostDesc="{{intraCityDeliveryCostDesc}}" relativesAddressInfo="{{relativesAddressInfo}}" selfAddressInfo="{{selfAddressInfo}}" showAddressSelector="{{showAddressSelector}}" subActivityType="{{activityInfo.subActivityType}}" supportBuyForRelatives="{{supportBuyForRelatives&&!isMultiSku}}" trackingInfo="{{trackingInfo}}"></fz>
+            <fv bind:update="dP" realNameCardInfo="{{realNameCardInfo}}" wx:if="{{needIdCard}}"></fv>
+            <fl smallAddress addressInfo="{{selfAddressInfo}}" bind:chooseAddress="chooseAddress" bind:customImgChange="handleCustomImgChange" bind:inputChange="handleInput" bind:openCustomSelectPanel="openCustomSelectPanel" displayCustomList="{{displayCustomList}}" expressType="{{expressType}}" externalClass="br6" headTitleClass="br7" showAddressSelector="{{showAddressSelector}}" trackingInfo="{{trackingInfo}}"></fl>
+            <v class="br9">
+                <v class="br_">
+                    <v class="bn9" wx:if="{{relativesSkuGoodsList.length}}"> 寄给<v class="bmo {{selfAddressInfo.name?'':'bn_'}}">{{selfAddressInfo.name||''}}</v>的商品 </v>
+                    <gf afterDiscountPriceYuan="{{relativesSkuGoodsList.length?'':afterDiscountPriceYuan}}" bind:handlePreviewSkuImage="handlePreviewSkuImage" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" bind:onShareGoods="mC" data-list-name="skuGoodsList" goods="{{skuGoodsList[0]}}" goodsInfo="{{goodsMap[showGoodsInfo.goodsId]}}" hasCouponDiscount="{{hasCouponDiscount}}" index="{{0}}" isShare="{{isShare&&canShareGoods}}" orderPriceYuan="{{relativesSkuGoodsList.length?'':orderPriceYuan}}" pageViewCount="{{pageViewCount}}" participateCount="{{participateCount}}" selectedSkusText="{{selectedSkusText}}" showGoodsInfo="{{showGoodsInfo}}"></gf>
+                    <block wx:if="{{relativesSkuGoodsList.length}}">
+                        <v class="bn8"></v>
+                        <v class="bn9"> 寄给<v class="bmo">{{relativesAddressInfo.name||''}}</v>的商品 </v>
+                        <gf bind:handlePreviewSkuImage="handlePreviewSkuImage" bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" bind:onShareGoods="mC" data-list-name="relativesSkuGoodsList" goods="{{item}}" goodsInfo="{{goodsMap[item.goodsId]}}" hasCouponDiscount="{{hasCouponDiscount}}" index="{{index}}" isShare="{{isShare&&canShareGoods}}" pageViewCount="{{pageViewCount}}" participateCount="{{participateCount}}" showGoodsInfo="{{showGoodsInfo}}" wx:for="{{relativesSkuGoodsList}}" wx:key="index"></gf>
+                    </block>
+                    <gj bind:handleUpdate="mD" bind:openFirstRedpacket="openFirstRedpacket" bind:openSuperiseRedpacket="openSuperiseRedpacket" mallCouponVO="{{mallCouponVO}}" redPacketInfo="{{redPacketInfo}}" validFirstCoupon="{{validFirstCoupon}}" wx:if="{{!isB}}"></gj>
+                    <gh displayPromotionList="{{displayPromotionList}}" shippingFeeList="{{shippingFeeList}}" totalPromotionPriceYuan="{{totalPromotionPriceYuan}}"></gh>
+                </v>
+                <v bind:tap="mE" class="azh" wx:if="{{skuCertificationList.length}}">
+                    <v class="azi"></v>
+                    <v class="azj">商品符合国家标准<text> | </text>已获得产品数字标识</v>
+                    <v class="azk"></v>
+                </v>
+                <e useNew log="{{trackingInfo.SKU_SELECTOR}}" wx:if="{{isMultiSku&&showGoodsInfo.goodsId}}">
+                    <d0 show bind:onSelectedSkuIdChange="handleSelectedSkuIdChange" goodsInfo="{{showGoodsInfo}}" id="sku-spec-selector" selectedSkuId="{{selectedSkuId}}" skuMap="{{showSkuMap}}"></d0>
+                </e>
+            </v>
+            <v style="margin-bottom: 16rpx;" wx:if="{{buyOneMoreSkuInfo&&buyOneMoreSkuInfo.skuId&&isMultiSku}}">
+                <gg activityInfo="{{buyOneMoreActivityInfo}}" bind:switch="dE" bind:toggleSelect="dD" id="buyOneMoreGoodsCard" isSelected="{{buyOneMoreSelected}}" showSwitchBtn="{{buyOneMoreSkuList.length>1}}" skuInfo="{{buyOneMoreSkuInfo}}" trackingInfo="{{trackingInfo}}"></gg>
+            </v>
+            <v class="am1" wx:if="{{!pageDisplayInfo.disableRemark}}">
+                <text>备注</text>
+                <input bindinput="dS" cursorSpacing="{{12}}" placeholder="请输入您需要备注的内容" placeholderClass="br-" value="{{buyerMemo}}"></input>
+            </v>
+            <gi isActivityC bind:downloadVideo="eL" collectionActivityNo="{{activityNo}}" goodsInfo="{{showGoodsInfo}}" groupVideoDownloadMod="{{groupVideoDownloadMod}}" participateCount="{{participateCount}}" watermark="{{watermark}}" wx:if="{{showGoodsInfoDetail}}"></gi>
+            <v class="zu"></v>
+        </scroll-view>
+        <v class="fe">
+            <v catch:tap="dO" class="bsa" wx:if="{{buyOneMoreSkuInfo&&buyOneMoreSkuInfo.skuId&&showBuyOneMoreTip&&isMultiSku}}">
+                <e useNew log="{{trackingInfo.BUY_ONE_MORE_GUIDE_BTN}}" observerClass="bsb">
+                    <v>
+                        <text>顺手带一件，</text>
+                        <text class="ep">¥</text>
+                        <text class="ep azy">{{buyOneMoreActivityInfo.goodsMap[buyOneMoreSkuInfo.goodsId].skuMap[buyOneMoreSkuInfo.skuId].fmtSkuPrice}}</text>
+                        <text class="ep">元</text>
+                        <text> 便宜好物</text>
+                    </v>
+                    <v class="bsc"></v>
+                </e>
+            </v>
+            <v class="gr" wx:if="{{util.showNoExpressTip(expressType,selfAddressInfo,ADDRESS_INVALID_TYPE,EXPRESS_TYPE)}}">该商品不支持配送到当前地址</v>
+            <v class="gr" wx:elif="{{util.showNoExpressTip(expressType,relativesAddressInfo,ADDRESS_INVALID_TYPE,EXPRESS_TYPE)}}">该商品不支持配送到当前地址</v>
+            <v class="gr" wx:if="{{util.showLadderPriceTip(hasLadderPriceGoods)}}">本订单含参与阶梯价优惠商品，截团后为您退还阶梯价差价</v>
+            <bn bind:checkboxChange="checkboxChange" checked="{{kttIsAgree}}" isB="{{false}}" wrapStyle="padding: 24rpx"></bn>
+            <f2 isV2 bindchange="bN" paymentList="{{customPaymentList}}" wx:if="{{customPaymentList.length>0}}"></f2>
+            <include src="me.wxml"></include>
+        </v>
+        <t bgColor="#fff"></t>
+        <v catchtap="cX" class="bjt" wx:if="{{showDisableOperateMask}}"></v>
+    </e>
+</p>
+<fx activityNo="{{activityNo}}" bind:back="back" bind:close="dr" bind:onShareOrderReport="onShareOrderReport" displayType="{{displayType}}" goodsInfo="{{firstLadderPriceGoods}}" hasLadderPriceGoods="{{hasLadderPriceGoods}}" ownerUserNo="{{ownerUserNo}}" subActivityType="{{subActivityType}}" subPopExtra="{{subPopExtra}}" sucPopConfig="{{sucPopConfig}}" wheelStyle="{{wheelStyle}}" wx:if="{{paySuccessVisible}}"></fx>
+<fq activityList="{{multiActivityPaySuccessPop.activityList}}" bind:close="forwardOrderListToC" tracking="{{trackingInfo}}" wx:elif="{{multiActivityPaySuccessPop.show}}"></fq>
+<fr bind:close="closePayTimeoutPop" wx:if="{{payTimeoutVisible}}"></fr>
+<ft bind:closeOrder="closeOrderToPay" bind:goDetail="goDetailToPay" bind:reCheckout="reCheckoutToPay" bind:rePay="rePayToPay" defaultAvatarList="{{waitToPaySaleTipMap[activityNo].avatarList}}" endTime="{{waitToPayEndTime}}" salesTip="{{waitToPaySaleTipMap[activityNo].salesTip}}" trackingInfo="{{trackingInfo}}" wx:if="{{showWaitToPayPop}}"></ft>
+<ft bind:closeOrder="closeOrderToPay" bind:goDetail="goDetailToPay" bind:reCheckout="reCheckoutToPay" bind:rePay="rePayToPay" endTime="{{waitToPayEndTime}}" orderActivityList="{{multiActivityWaitToPayPop.orderActivityList}}" trackingInfo="{{trackingInfo}}" waitToPaySaleTipMap="{{waitToPaySaleTipMap}}" wx:elif="{{multiActivityWaitToPayPop.show}}"></ft>
+<f1 ownerUserNo="{{ownerUserNo}}" wx:if="{{showWholesalerProtocolModal}}"></f1>
+<fu id="riskBigAmountPanel" totalAmountYuan="{{orderAmountVO.orderAmount}}"></fu>
+<d3 bind:close="mz" goodsInfo="{{showGoodsInfo}}" selectedSkuId="{{skuGoodsList[0].skuId}}" skuMap="{{showSkuMap}}" wx:if="{{showSkuPreviewDialog}}"></d3>
+<fs bind:close="closeCustomSelectPanel" bind:selectOptionItem="selectOptionItem" curCustomIndex="{{curCustomIndex}}" optionList="{{curOptionList}}" show="{{isShowCustomSelectPanel}}" title="{{displayCustomList[curCustomIndex].name}}" value="{{displayCustomList[curCustomIndex].value}}" wx:if="{{isShowCustomSelectPanel}}"></fs>
+<fy bind:cancel="c2" bind:confirm="chooseAddress" wx:if="{{showChangeAddress}}"></fy>
+<a1 bind:close="hideAuthSignProtocol" bind:success="X" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+<f4 bind:close="mB" firstOrderPromiseInfo="{{firstOrderPromiseInfo}}" show="{{showFirstOrderPanel}}" wx:if="{{showFirstOrderPanel}}"></f4>
+<d6 bind:close="mE" skuCertificationList="{{skuCertificationList}}" wx:if="{{showSkuCertificationPanel}}"></d6>
+<d7 bind:close="setDataBooleanChange" data-path="showDroneGoodsDialog" wx:if="{{showDroneGoodsDialog}}"></d7>
+<include src="s.wxml"></include>

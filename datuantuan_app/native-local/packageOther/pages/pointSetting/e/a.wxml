@@ -1,0 +1,5 @@
+<v class="hw6" wx:if="{{targetKey==='shareAfterOrderPoint'}}">
+    <text class="a04">团长必读：</text>
+    <text>需团员跟团后立即将卡片分享至群聊，群内任意成员点击卡片后，积分发放给分享的团员</text>
+    <text bind:tap="download" class="yw">下载团员宣传素材</text>
+</v>

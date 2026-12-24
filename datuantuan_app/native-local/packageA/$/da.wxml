@@ -1,0 +1,36 @@
+<v class="t">
+    <v class="ada" wx:if="{{showStarActivityTag}}"></v>{{item.activityTitle}}
+</v>
+<v class="q1" wx:if="{{item.starTagServicePromiseVolist.length}}">
+    <v class="q2">
+        <v class="q3"></v>
+        <v class="d4">服务承诺</v>
+    </v>
+    <v class="q4">
+        <text wx:for="{{item.starTagServicePromiseVolist}}" wx:for-item="promiseItem">· {{promiseItem.guaranteeName}}</text>
+    </v>
+</v>
+<v class="adb">
+    <v class="add">
+        <v class="ep">
+            <text class="di">￥</text>
+            <text>{{item.goodsPriceYuan}}</text>
+        </v>
+    </v>
+    <v class="aax" wx:if="{{item.goodsCommissionPriceYuan}}">佣金¥{{item.goodsCommissionPriceYuan}}</v>
+    <v class="aax" wx:if="{{item.isFreePricing}}">自由定价</v>
+    <v class="adf" wx:if="{{item.activityTagVo&&item.activityTagVo.awardTagVo&&item.activityTagVo.awardTagVo.isAward}}">
+        <v class="e00">帮卖龙虎榜</v>
+    </v>
+    <v class="aax ade" wx:if="{{item.activityTagVo.relatedMmpMoments&&item.activityTagVo.relatedMmpMoments.typeId}}">素材</v>
+</v>
+<v class="adg">
+    <v class="fj" wx:for="{{item.goodsPicList}}" wx:for-item="img" wx:key="index">
+        <v class="e9">
+            <j externalClass="o8">
+                <a mode="aspectFill" resizeWidth="212" src="{{img.picUrl}}" vClass="o8"></a>
+            </j>
+            <a src="{{playIcon}}" vClass="ea" wx:if="{{img.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&img.picUrl}}"></a>
+        </v>
+    </v>
+</v>

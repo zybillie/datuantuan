@@ -1,0 +1,11 @@
+<p overHeader show slow bind:close="close" title="产品数字标识">
+    <scroll-view scrollY class="bv-" slot="body">
+        <v class="t">国家编码中心已核验商品资质，资质符合国家标准</v>
+        <block wx:for="{{skuCertificationList}}" wx:key="index">
+            <v class="bwa">
+                <v class="ly"></v>{{item.skuName}} </v>
+            <g lazyLoad externalClass="uz" mode="widthFix" src="{{item.skuQuantityIdentifyUrl}}"></g>
+        </block>
+        <t deltaHeight="48"></t>
+    </scroll-view>
+</p>

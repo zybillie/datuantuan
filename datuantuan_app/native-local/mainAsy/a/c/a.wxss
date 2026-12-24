@@ -1,0 +1,5 @@
+.aia{position:relative}
+.aia .bq{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/9b16.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:48rpx;position:absolute;right:0;top:-16rpx;transform:translateY(-100%);width:48rpx}
+.aia .bw2{align-items:center;display:flex;flex-direction:column;margin-top:16rpx}
+.aia .bw2 .bw3{color:#fff;font-size:24rpx;line-height:1}
+.aia .bw2 .bw3 text{color:#10ff82}

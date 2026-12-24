@@ -1,0 +1,13 @@
+<v catchtouchmove="move" class="a4h">
+    <v catchtap="move" class="a4i">
+        <v class="t">
+            <v>你已被“</v>
+            <v class="j">{{invitor}}</v>
+            <v>”设置为管理员</v>
+        </v>
+        <v class="dl"> 前往“个人中心页”点击切换身份按钮，以团长身份进行团购管理 </v>
+        <a alt="" src="{{imgUtil.getCDNImgURL('wx/e678')}}" vClass="a4j"></a>
+        <v bindtap="close" class="lm">好的</v>
+        <v bindtap="close" class="bq"></v>
+    </v>
+</v>

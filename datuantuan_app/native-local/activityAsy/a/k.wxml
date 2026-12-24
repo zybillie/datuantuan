@@ -1,0 +1,3 @@
+<v class="cf external-class" wx:if="{{showIcon}}">
+    <v bind:tap="openLuckyWheel" class="cg {{chance===0&&orderChance>0?'ch':''}}"></v>
+</v>

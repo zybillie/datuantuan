@@ -1,0 +1,7 @@
+<v class="h67">
+    <v catch:tap="Yf" class="h68 {{number<=min?'ab':''}}"></v>
+    <v class="h6_">
+        <f3 customInput focus bindblur="handleBlur" bindinput="handleInput" class="item-input" inputValue="{{numValue}}" inputareaClass="h6-" type="number"></f3>
+    </v>
+    <v catch:tap="Ye" class="h69 {{number>=max?'ab':''}}"></v>
+</v>

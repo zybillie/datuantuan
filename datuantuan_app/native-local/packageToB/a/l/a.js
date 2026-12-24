@@ -1,0 +1,1 @@
+Component({properties:{commissionList:{value:[],type:Array},noMoreText:{value:"",type:String}},methods:{loadMoreNumbers(){this.triggerEvent("reqNumbersList")}}});

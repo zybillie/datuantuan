@@ -1,0 +1,1 @@
+.g4b,.vc{background-color:#fff}.g4b{align-items:center;color:#58595b;display:flex;font-size:28rpx;height:96rpx;padding-left:28rpx;position:relative}.g4b::after{border-bottom:1px solid rgba(0,0,0,.031);bottom:0;content:"";left:32rpx;position:absolute;right:32rpx;z-index:2}.g4c{height:36rpx;margin-right:8rpx;width:36rpx}

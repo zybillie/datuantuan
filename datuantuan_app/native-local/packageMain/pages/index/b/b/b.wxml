@@ -1,0 +1,16 @@
+<jr needDisappear elementName="indexFeedsLoading" wx:if="{{!needJumpActivity}}">
+    <v bind:transitionend="onTransitionEnd" class="ibm {{hide?'t6':''}}" wx:if="{{show}}">
+        <v class="he {{isDiscoverTab?'ibn':''}}" style="height: calc(100vh - {{navBarHeight}}px - 44rpx)"></v>
+        <v class="cpa">
+            <g externalClass="cpb" resizeWidth="{{1000}}" src="{{imgUtil.getCDNImgURL('wx/ba44')}}"></g>
+        </v>
+    </v>
+</jr>
+<block wx:else>
+    <v bind:transitionend="onTransitionEnd" class="ibm {{hide?'t6':''}}" wx:if="{{show}}">
+        <v class="he {{isDiscoverTab?'ibn':''}}" style="height: calc(100vh - {{navBarHeight}}px - 44rpx)"></v>
+        <v class="cpa">
+            <g externalClass="cpb" resizeWidth="{{1000}}" src="{{imgUtil.getCDNImgURL('wx/ba44')}}"></g>
+        </v>
+    </v>
+</block>

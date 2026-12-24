@@ -1,0 +1,6 @@
+<p slow bindclose="close" show="{{show}}" title="奖励有效期">
+    <v class="br4" slot="body">
+        <v bindtap="onSelect" class="fl1" data-type="{{type}}" wx:for="{{validTimeTypeList}}" wx:for-item="type" wx:key="index"> {{VALID_TIME_TYPE_DESC[type]}} <v class="bnh" wx:if="{{activeType===type}}"></v>
+        </v>
+    </v>
+</p>

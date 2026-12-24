@@ -1,0 +1,109 @@
+<r style="display: contents">
+    <el usePlace title="设置配送运费"></el>
+    <v class="be5">
+        <v class="d9q">
+            <v bindtap="handleChangeTabType" class="cgw" data-tab-type="{{item.freeType}}" wx:for="{{distributionTabList}}" wx:key="freeType">
+                <v class="wp {{item.isSelected?'lz':''}}">{{item.value}}</v>
+            </v>
+        </v>
+        <v class="aiy de-">
+            <v class="b4s">
+                <v class="t">运费设置</v>
+            </v>
+            <v class="d9r">
+                <mh bind:select="handleChargeTypeSelect" items="{{distributionTabMap[currentTabType].chargeTypeList}}" radioClass="d6l" value="{{distributionTabMap[currentTabType].onlyFirstCharge?1:0}}"></mh>
+            </v>
+        </v>
+        <v class="aiy money-box">
+            <v class="b4s">
+                <v class="t">金额设置</v>
+            </v>
+            <v class="ctr">
+                <block wx:if="{{currentTabType===distributionFreeType.NOT_FREE}}">
+                    <v class="d9r" wx:if="{{!distributionTabMap[currentTabType].onlyFirstCharge}}">
+                        <mh bind:select="handleSetDefault" items="{{[ {value:0,label:'固定运费'},{value:1,label:'按件计费'} ]}}" radioClass="d6l" value="{{switchStatus?1:0}}"></mh>
+                    </v>
+                    <v class="dd" wx:if="{{switchStatus&&!distributionTabMap[currentTabType].onlyFirstCharge}}">
+                        <v class="d6n">
+                            <v class="d6o">
+                                <text>订单低于</text>
+                                <mi bind:input="handleInput" class="v5 ah0" data-key="distributionTabMap.{{currentTabType}}.startStand" inputClass="an6" suffixText="件" type="number" value="{{distributionTabMap[currentTabType].startStand}}"></mi>
+                            </v>
+                            <v class="d6o">
+                                <text>配送运费</text>
+                                <mi bind:input="handleInput" class="v5 ah0" data-key="distributionTabMap.{{currentTabType}}.startFeeYuan" inputClass="an6" suffixText="元" type="digit" value="{{distributionTabMap[currentTabType].startFeeYuan}}"></mi>
+                            </v>
+                        </v>
+                        <v class="d6n">
+                            <v class="d6o">
+                                <text>每次增加</text>
+                                <mi bind:input="handleInput" class="v5 ah0" data-key="distributionTabMap.{{currentTabType}}..addStand" inputClass="an6" suffixText="件" type="number" value="{{distributionTabMap[currentTabType].addStand}}"></mi>
+                            </v>
+                            <v class="d6o">
+                                <text>运费增加</text>
+                                <mi bind:input="handleInput" class="v5 ah0" data-key="distributionTabMap.{{currentTabType}}.addFeeYuan" inputClass="an6" suffixText="元" type="digit" value="{{distributionTabMap[currentTabType].addFeeYuan}}"></mi>
+                            </v>
+                        </v>
+                    </v>
+                    <v class="dd {{distributionTabMap[currentTabType].onlyFirstCharge?'ctp':''}}" wx:else>
+                        <v class="d6n">
+                            <v class="d6o">
+                                <text>设置固定运费金额</text>
+                                <mi bind:input="handleInputBaseCost" class="v5" data-free-type="{{currentTabType}}" inputClass="an6" suffixText="元" type="digit" value="{{distributionTabMap[currentTabType].baseCostYuan}}"></mi>
+                            </v>
+                        </v>
+                    </v>
+                </block>
+                <v class="dd ctp" wx:elif="{{currentTabType===distributionFreeType.AMOUNT}}">
+                    <v class="d6n">
+                        <v class="d6o">
+                            <text>订单总价满</text>
+                            <mi bind:input="handleInputFreeStandard" class="v5" data-free-type="{{currentTabType}}" inputClass="an6" suffixText="元" type="number" value="{{distributionTabMap[currentTabType].freeStandardYuan}}"></mi>
+                            <text>包配送</text>
+                        </v>
+                    </v>
+                    <v class="d6n">
+                        <v class="d6o">
+                            <text>不满足需补</text>
+                            <mi bind:input="handleInputBaseCost" class="v5" data-free-type="{{currentTabType}}" inputClass="an6" suffixText="元" type="digit" value="{{distributionTabMap[currentTabType].baseCostYuan}}"></mi>
+                            <text>配送费</text>
+                        </v>
+                    </v>
+                </v>
+                <v class="dd ctp" wx:elif="{{currentTabType===distributionFreeType.NUM}}">
+                    <v class="d6n">
+                        <v class="d6o">
+                            <text>订单件数满</text>
+                            <mi bind:input="handleInputFreeStandard" class="v5" data-free-type="{{currentTabType}}" inputClass="an6" suffixText="件" type="number" value="{{distributionTabMap[currentTabType].freeStandard}}"></mi>
+                            <text>包配送</text>
+                        </v>
+                    </v>
+                    <v class="d6n">
+                        <v class="d6o">
+                            <text>不满足需补</text>
+                            <mi bind:input="handleInputBaseCost" class="v5" data-free-type="{{currentTabType}}" inputClass="an6" suffixText="元" type="digit" value="{{distributionTabMap[currentTabType].baseCostYuan}}"></mi>
+                            <text>配送费</text>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="aiy d9s">
+            <v class="t">配送说明</v>
+            <v class="ctr">
+                <textarea bindinput="handleInputDesc" maxlength="50" placeholder="请输入配送说明，告诉团员您可配送范围" placeholderClass="aam" value="{{distributionTabMap[currentTabType].intraCityTemplateDesc}}"></textarea>
+                <v class="d9t">
+                    <text class="g5">{{distributionTabMap[currentTabType].intraCityTemplateDesc.length||0}}</text>
+                    <text>/50</text>
+                </v>
+            </v>
+        </v>
+        <t></t>
+    </v>
+    <v class="dt1">
+        <v class="dt2">
+            <v bindtap="handleSubmit" class="lm">确定</v>
+        </v>
+        <t></t>
+    </v>
+</r>

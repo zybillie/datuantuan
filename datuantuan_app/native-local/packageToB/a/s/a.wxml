@@ -1,0 +1,8 @@
+<v class="ggi">
+    <v class="h-">
+        <v class="t">团员晒单说明</v>
+        <v class="ggj"> 设置晒单奖励，邀请团员晒单，提高复购 </v>
+    </v>
+    <v bindtap="yj" class="ggk">查看玩法 <v class="efl"></v>
+    </v>
+</v>

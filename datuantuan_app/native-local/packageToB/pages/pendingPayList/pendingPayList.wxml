@@ -1,0 +1,20 @@
+<r style="display: contents">
+    <el usePlace title="待付款名单"></el>
+    <v class="gur">
+        <s bind:loadMore="loadUnpayList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{userList.length+hasNoticeList.length}}">
+            <u6 bind:onselect="handleSelect" bind:onsendNotice="sendSingleNotice" noticeInfo="{{item}}" select="{{selectMap[item.userNo]}}" wx:for="{{userList}}" wx:key="userNo"></u6>
+            <u6 disabled noticeInfo="{{item}}" select="{{selectMap[item.userNo]}}" wx:for="{{hasNoticeList}}" wx:key="userNo"></u6>
+        </s>
+    </v>
+    <t deltaHeight="164"></t>
+    <v class="tl">
+        <v class="ckr">
+            <v bind:tap="handleSelectAll" class="b-c">
+                <m disabled="{{!userList.length}}" select="{{selectAll}}"></m>
+                <text class="fc5">全选</text>
+            </v>
+            <v bind:tap="handleSubmit" class="lf">催付款（已选{{selectCnt}}人）</v>
+        </v>
+        <t></t>
+    </v>
+</r>

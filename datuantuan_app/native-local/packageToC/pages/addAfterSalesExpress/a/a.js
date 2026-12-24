@@ -1,0 +1,1 @@
+var e=require("../../../../c");Component({properties:{companyList:{type:Array,value:[]}},data:{},methods:{close(){this.triggerEvent("close")},move(){},confirm(r){var{item:t}=(0,e.g)(r);this.triggerEvent("confirm",{company:t})}}});

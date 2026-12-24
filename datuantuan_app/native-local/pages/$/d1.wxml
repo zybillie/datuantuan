@@ -1,0 +1,5 @@
+<v class="price-style apv">
+    <text class="samll-price-style j5">¥</text>
+    <text class="large-price-style j6">{{yuan}}</text>
+    <text class="samll-price-style j5" wx:if="{{jiao}}">{{'.'+jiao}}</text>
+</v>

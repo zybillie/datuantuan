@@ -1,0 +1,1 @@
+var e=require("../../c");require("../../n/bh/a"),(0,e.p)({p:{checkItems:[4,e.c9],showClose:[2,!0],scene:[0,""]},d:{PROTOCOL_NAME:e.cv},lifetimes:{detached(){var e;null===(e=this.$currentPage)||void 0===e||e.$eventChannel.emit("signProtocolSuccess",{success:!1})}},m:{close(){this.t("close")},read(s){var{type:c}=(0,e.g)(s);(0,e.a5)(c)},handleConfirm(){this.t("success")}}});

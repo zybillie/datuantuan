@@ -1,0 +1,38 @@
+<v class="hqh">
+    <v class="hqi">
+        <v class="t">抽奖次数设置</v>
+    </v>
+    <v class="hqj">
+        <v class="dl">免费抽奖次数</v>
+        <v class="right">
+            <v class="hqk">
+                <input bindblur="validateFreeNumber" bindinput="L" class="ash" data-path="freeLotteryNumber" placeholder="请输入" placeholderClass="c" type="number" value="{{freeLotteryNumber}}"></input>
+                <v class="gn">次</v>
+            </v>
+        </v>
+    </v>
+    <v class="hqj">
+        <v class="dl">下单增加次数</v>
+        <v class="right">
+            <v class="f6">下单1次 增加</v>
+            <v class="hqk">
+                <input bindblur="validateAddNumber" bindinput="L" class="ash" data-path="orderAddNumber" placeholder="请输入" placeholderClass="c" type="number" value="{{orderAddNumber}}"></input>
+                <v class="gn">次</v>
+            </v>
+        </v>
+    </v>
+</v>
+<v class="hqh">
+    <v class="hqi">
+        <v class="t">中奖限制</v>
+    </v>
+    <v class="hqj">
+        <v class="dl">每位用户最多中奖次数</v>
+        <v class="right">
+            <v class="hqk">
+                <input bindblur="validatePrizeLimit" bindinput="L" class="ash" data-path="prizeLimitNumber" placeholder="请输入" placeholderClass="c" type="number" value="{{prizeLimitNumber}}"></input>
+                <v class="gn">次</v>
+            </v>
+        </v>
+    </v>
+</v>

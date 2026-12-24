@@ -1,0 +1,56 @@
+<r style="display: contents">
+    <el usePlace title="帮卖团长审核"></el>
+    <v class="be5">
+        <v class="epu">
+            <v class="aga ep6">
+                <v class="epv epw">
+                    <v class="ep0">成为帮卖团长需要通过团长审核</v>
+                    <v class="bz0">开启会增加成为您帮卖团长的难度，请谨慎开启</v>
+                </v>
+                <switch bindchange="handleAuditSwitchChange" checked="{{auditSwitch}}" class="epx epz ep1" color="#07C160" disabled="{{auditSwitchLocking}}" style="scale: 0.88"></switch>
+            </v>
+        </v>
+        <v class="epu" wx:if="{{auditSwitch}}">
+            <v bind:tap="goToSetAutoCheckPreview" class="aga">
+                <v class="epx epy ep0">自动审核</v>
+                <v class="epv">
+                    <text class="ep3" wx:if="{{autoAuditEnable}}">已开启</text>
+                    <text class="ep3" wx:else>去设置</text>
+                    <v class="d"></v>
+                </v>
+            </v>
+        </v>
+        <v class="epu">
+            <v class="aga">
+                <v class="ep4">
+                    <v>允许团长主动申请帮卖</v>
+                    <v catchtap="handleHelpSellExplationModal" class="ep5"></v>
+                </v>
+                <switch disabled bindtap="modifyHelpSellSet" checked="{{allowApplyHelpSellEnable}}" color="#07C160" style="scale: 0.88"></switch>
+            </v>
+        </v>
+        <v class="epu" wx:if="{{allowApplyHelpSellEnable}}">
+            <v class="aga">
+                <v class="ep4">申请帮卖时展示我的帮卖门槛</v>
+                <switch disabled bindtap="changeHelpSellSill" checked="{{helpSellSill}}" color="#07C160" style="scale: 0.88"></switch>
+            </v>
+            <v class="dyl" wx:if="{{helpSellSill}}">
+                <v class="c6v" wx:if="{{autoAuditEnable}}">
+                    <v>{{passRuleText}}：</v>
+                    <v wx:if="{{fansCntMin}}">1.团成员人数需大于{{fansCntMin}}人</v>
+                    <v wx:if="{{orderCntMin}}">{{fansCntMin?'2':'1'}}.跟团次数需大于{{orderCntMin}}次</v>
+                </v>
+                <block wx:else>
+                    <v class="ash">
+                        <textarea autoHeight bindblur="onInput" bindinput="onInput" class="dei" maxlength="40" placeholder="输入帮卖门槛条件,如:帮卖金额超过100元" value="{{description}}"></textarea>
+                        <v class="dqv">
+                            <text>{{description.length}}</text>/40</v>
+                    </v>
+                    <v bindtap="handleConfirm" class="aa">确定</v>
+                </block>
+            </v>
+        </v>
+    </v>
+    <include src="../../g/b/a.wxml"></include>
+    <an id="_wxModal"></an>
+</r>

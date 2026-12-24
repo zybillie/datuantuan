@@ -1,0 +1,12 @@
+<template name="goodsTagsItem">
+    <v class="dpk {{extraClass==='item-small'?'dot':extraClass==='item-main-line'?'d38':extraClass==='edit-item'?'xe':''}}">
+        <text class="b42">标签</text>
+        <v bindtap="gotoAddLabel" class="c2w" data-edit-key="{{EditKey.label}}">
+            <v class="dpl" wx:if="{{labels.length}}">
+                <v class="dpm" wx:for="{{labels}}" wx:key="index">{{item}}</v>
+            </v>
+            <v class="c" wx:else>添加标签会有效提升购买</v>
+            <v class="d"></v>
+        </v>
+    </v>
+</template>

@@ -1,0 +1,24 @@
+<c bind:close="close" closeType="inner">
+    <v class="bt_">
+        <v class="t">
+            <v class="bt-">授权手机号</v>
+            <v class="bua">授权后可获取快团团更加丰富完整的开团及帮卖服务</v>
+        </v>
+        <v class="ap0">
+            <v class="bub">
+                <input alwaysEmbed bindinput="pj" class="mz mobile-number" cursorSpacing="50" maxlength="20" placeholder="请输入手机号" placeholderStyle="color: #9c9c9c;" type="number" value="{{phoneNumber}}"></input>
+                <v bindtap="po" class="ar_" wx:if="{{!!phoneNumber}}"></v>
+            </v>
+            <v class="buc">
+                <input alwaysEmbed bindinput="pk" class="mz csd" cursorSpacing="50" maxlength="6" placeholder="请输入验证码" placeholderStyle="color: #9c9c9c;" type="number" value="{{verifyCode}}"></input>
+                <v bindtap="pm" class="bud {{smsSendStatus===SMS_SEND_STATUS.READY?'bue':''}}" wx:if="{{smsSendStatus!==SMS_SEND_STATUS.WAIT}}"> 获取验证码 </v>
+                <v class="bud" wx:elif="{{smsSendStatus===SMS_SEND_STATUS.WAIT}}">
+                    <cx bind:end="pn" customTexts="{{[ {showTime:false,preText:'重新获取(',formatTime:'s',afterText:'s)'} ]}}" endTime="{{waitEndTime}}"></cx>
+                </v>
+            </v>
+        </v>
+        <v class="a4p {{!phoneNumber?'bnx':''}}">
+            <b9 bindtap="submit" exClsButtonClass="btn" text="确定"></b9>
+        </v>
+    </v>
+</c>

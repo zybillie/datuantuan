@@ -1,0 +1,1 @@
+var r=require("../../../c"),e=require("../../c");(0,r.p)({b:[e.a,r.a]});

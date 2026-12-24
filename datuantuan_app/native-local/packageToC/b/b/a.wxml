@@ -1,0 +1,13 @@
+<s bind:loadMore="onLoadData" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{200}}">
+    <block wx:for="{{nearbyList}}" wx:for-item="addressInfoVo" wx:key="siteNo">
+        <v class="h9" wx:if="{{index!==0}}"></v>
+        <v class="a_5">
+            <vd bind:onSelectChange="handleSelectChange" data="{{addressInfoVo}}" hideAddressDetail="{{hideAddressDetail}}" selectAddress="{{selectAddress}}" showLastTag="{{addressInfoVo.isLastTimeUsed}}" showNearestTag="{{addressInfoVo.isClosestSite}}"></vd>
+        </v>
+    </block>
+    <v class="gye" wx:if="{{farAwayList.length}}">以下自提点距你超过100km</v>
+    <block wx:for="{{farAwayList}}" wx:for-item="addressInfoVo" wx:key="siteNo">
+        <v class="h9"></v>
+        <vd bind:onSelectChange="handleSelectChange" data="{{addressInfoVo}}" hideAddressDetail="{{hideAddressDetail}}" selectAddress="{{selectAddress}}" showLastTag="{{addressInfoVo.isLastTimeUsed}}"></vd>
+    </block>
+</s>

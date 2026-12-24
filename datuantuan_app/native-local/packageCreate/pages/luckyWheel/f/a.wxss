@@ -1,0 +1,1 @@
+.fl1{align-items:center;border-top:1px solid rgba(0,0,0,.03);display:flex;padding:32rpx}.fl1:first-child{border-top:none}.fl1 .hpt{height:76rpx;margin:0 16rpx 0 32rpx;width:76rpx}.fl1 .j2{color:#151516;font-size:30rpx;line-height:38rpx}.fl1 .lq{color:#9c9c9c;font-size:26rpx;line-height:34rpx;margin-top:4rpx}

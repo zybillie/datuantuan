@@ -1,0 +1,1 @@
+var e=require("../$/a5"),r=require("../../c"),i=require("../c");(0,e.p)({pageProperties:i.a8,data:{},onLoad(){(0,r.gt)("videoSwiper",this.$query)}});

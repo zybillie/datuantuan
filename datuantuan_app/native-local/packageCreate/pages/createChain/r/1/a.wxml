@@ -1,0 +1,30 @@
+<import src="../8/e.wxml"></import>
+<import src="../8/c.wxml"></import>
+<import src="../8/f.wxml"></import>
+<import src="../8/i.wxml"></import>
+<import src="../8/a.wxml"></import>
+<v class="baf">{{goodsTitle}}</v>
+<block wx:for="{{tabs}}" wx:for-index="inGoodsIndex" wx:for-item="tab" wx:key="*this">
+    <s bind:loadMore="loadMoreCacheList" hasMore="{{tabsMap[tab].hasMore}}" noMoreText="" rootMargin="{{1800}}">
+        <v class="age dyl" wx:if="{{!tabsMap[tab].hasMore||tabsMap[tab].loadIndex>inViewIndex}}" wx:for="{{tabsMap[tab].list}}" wx:for-index="inViewIndex" wx:key="unique">
+            <v class="dx_">
+                <template is="goodsName" data="{{name:'项目名称',placeholder:'请输入项目名称',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap}}"></template>
+                <template is="goodsDesc" data="{{name:'项目描述',item:item,EDIT_CONFIG:EDIT_CONFIG,goodsMap:goodsMap}}"></template>
+                <template is="goodsPrice" data="{{name:'费用',placeholder:'请输入价格，需低于11元',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap,maxSupplyChainPremiun:maxSupplyChainPremiun,subActivityType:subActivityType,SUB_ACTIVITY_TYPE:SUB_ACTIVITY_TYPE,ActivityGoodsStatus:ActivityGoodsStatus,canFreeSignUp:canFreeSignUp,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,commissionConfigType:commissionConfigType,COMMISSION_CONFIG_TYPE:COMMISSION_CONFIG_TYPE,MAX_GOODS_PRICE:MAX_GOODS_PRICE,chainTitle:chainTitle}}"></template>
+                <template is="quantity" data="{{name:'库存',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap,GOODS_MATERIAL_TYPE:GOODS_MATERIAL_TYPE}}"></template>
+                <v bindtap="checkAllowedByEvent" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-message="{{goodsMap[item].disableEditGoodsMsg}}">
+                    <include src="../o/a.wxml"></include>
+                </v>
+            </v>
+            <v class="dyp" wx:if="{{showController.showGoodsEditBtns( {EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,canFreeSignUp:canFreeSignUp} )}}">
+                <block wx:if="{{!goodsMap[item].goodsStatus||goodsMap[item].goodsStatus!==ActivityGoodsStatus.DELETE}}">
+                    <include src="../h/a.wxml"></include>
+                    <include src="../h/c.wxml"></include>
+                    <include src="../h/d.wxml"></include>
+                    <include src="../h/b.wxml"></include>
+                </block>
+            </v>
+        </v>
+    </s>
+    <template is="goodsControl" data="{{name:'项目',tabsMap:tabsMap,tab:tab,editControl:editControl,EDIT_CONFIG:EDIT_CONFIG,imgUtil:imgUtil,MAX_GOODS_LENGTH:MAX_GOODS_LENGTH,canFreeSignUp:canFreeSignUp,backEndDeletedGoodsNumber:backEndDeletedGoodsNumber}}" wx:if="{{inGoodsIndex===tabs.length-1}}"></template>
+</block>

@@ -1,0 +1,48 @@
+<e useNew log="7472476" observerClass="axh external-class" wx:if="{{storeItem&&!isVerifyView}}">
+    <v class="{{isLocalLiving?'l2':''}}">
+        <v class="axi">
+            <v class="t"> 适用门店（{{storeNum}}家） </v>
+            <v bind:tap="s0" class="axj" data-log="7472491">
+                <v class="axk"> {{isLocalLiving?'':'查看'}}全部门店 </v>
+                <v class="ev"></v>
+            </v>
+        </v>
+        <v class="axl">
+            <v class="b6">
+                <v class="t"> {{storeItem.storeName}} </v>
+                <v class="axm {{isLocalLiving?'':'axn'}}">
+                    <block wx:if="{{storeItem.distanceDesc}}"> 距你<v class="axo">{{storeItem.distanceDesc}}</v>
+                        <v class="axp"></v>
+                    </block>
+                    <text>{{storeItem.provinceName+storeItem.cityName+storeItem.districtName}}{{storeItem.shippingAddress||storeItem.address||''}}</text>
+                </v>
+            </v>
+            <v class="axq">
+                <v bind:tap="callMember" class="axu" data-log="7472534">
+                    <v class="ak_"></v>
+                    <v class="axv"> 电话 </v>
+                </v>
+            </v>
+        </v>
+    </v>
+</e>
+<e useNew log="{{trackingInfo.verifyStoreCard}}" observerClass="axw external-class" wx:if="{{isVerifyView}}">
+    <v class="fo">核销门店</v>
+    <v class="axx" wx:if="{{storeItem}}">
+        <v class="axy">
+            <v class="axz">{{storeItem.storeName}}</v>
+            <e useNew bindtap="s1" data-el-sn="{{trackingInfo.verifyStoreMoreBtn}}" log="{{trackingInfo.verifyStoreMoreBtn}}" observerClass="ax0">更换门店 <v class="ev"></v>
+            </e>
+        </v>
+        <v class="ax1">
+            <block wx:if="{{storeItem.distanceDesc}}"> 距你 <v class="axo">{{storeItem.distanceDesc}}</v>
+                <v class="axp"></v>
+            </block>
+            <text>{{storeItem.provinceName+storeItem.cityName+storeItem.districtName}}{{storeItem.shippingAddress||storeItem.address||''}}</text>
+        </v>
+    </v>
+    <v class="tt" wx:elif="{{firstLoaded}}">
+        <e useNew bindtap="s1" data-el-sn="{{trackingInfo.verifyStoreSelectBtn}}" log="{{trackingInfo.verifyStoreSelectBtn}}" observerClass="ax2">
+            <v class="ax3"></v>选择门店 </e>
+    </v>
+</e>

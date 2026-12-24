@@ -1,0 +1,157 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bind:back="handleBack" title="推荐赚佣金设置"></el>
+    <v class="set-reco-com">
+        <v class="e1a" wx:if="{{showReady}}">
+            <v class="de0">设置推荐佣金比例 <v bindtap="handleShowIntro" class="e0_">规则说明</v>
+            </v>
+            <v class="e1b">比例>0%后开启推荐，快速获取更多帮卖团长哦！</v>
+            <block wx:if="{{!isModify}}">
+                <v class="e1c">
+                    <input bindblur="Gw" bindinput="inputChange" class="ctk" cursorSpacing="20" placeholder="请输入" placeholderClass="c" type="digit" value="{{inputRate}}"></input>
+                    <v class="di">%</v>
+                </v>
+                <v class="e0-" wx:if="{{inputRate&&inputRate<1}}">
+                    <a src="wx/5bb4" vClass="aio" webp="{{false}}"></a>佣金设置过低，建议设置佣金比例≥1%，获取更多曝光与关注 </v>
+                <e useNew log="8223962">
+                    <v class="x2">
+                        <v bindtap="handleChangeRate" class="btn b30" data-log="8223962" data-value="{{3}}">
+                            <text class="ka">3</text>
+                            <text class="def">%</text>(更多曝光)</v>
+                        <v bindtap="handleChangeRate" class="btn b30" data-log="8223963" data-value="{{1}}">
+                            <text class="ka">1</text>
+                            <text class="def">%</text>(基础门槛)</v>
+                    </v>
+                </e>
+                <v bindtap="handleConfirm" class="btn x4">保存设置</v>
+            </block>
+            <v class="bzx" wx:else>
+                <v class="gq">{{curRate}}%</v>
+                <v bindtap="handleModify" class="e1d">修改</v>
+            </v>
+        </v>
+        <v class="a3z">
+            <v class="e1e">累计数据</v>
+            <v class="e1f">
+                <v class="ac3">
+                    <v class="e1g">{{recommendUserCnt}}<text>人</text>
+                    </v>
+                    <v class="ct2">带来帮卖团长数</v>
+                </v>
+                <v class="h9"></v>
+                <v class="ac3">
+                    <v class="e1g">
+                        <text wx:if="{{recoCommOrderAmtYuan!=='-'}}">￥</text>{{recoCommOrderAmtYuan}}</v>
+                    <v class="ct2">带来帮卖总额</v>
+                </v>
+                <v class="h9"></v>
+                <v class="ac3">
+                    <v class="e1g">
+                        <text wx:if="{{recoCommOutYuan!=='-'}}">￥</text>{{recoCommOutYuan}}</v>
+                    <v class="ct2">支出推荐佣金总额</v>
+                </v>
+            </v>
+        </v>
+        <v class="e0t">
+            <v class="reco-info">
+                <v class="a-n">推荐人管理<v bindtap="KB" class="e0_">管理说明 <v class="nl" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.setRecoIntrRedPoint]}}"></v>
+                    </v>
+                </v>
+                <v class="e1h">点击推荐人可查看推荐佣金支出详情</v>
+            </v>
+            <v bindtap="KC" class="btn aim" wx:if="{{hasPtkList&&curRate>0}}">
+                <e useNew log="8223965">邀请推荐人</e>
+            </v>
+        </v>
+    </v>
+    <v class="vc">
+        <eg bind:onSearch="handleSearch" exClsSearchClass="bys" placeholder="请输入推荐人昵称" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+        <v class="tab-wrap">
+            <v catchtap="handleChangeTab" class="tab-item" data-key="{{item.key}}" wx:for="{{TAB_LIST}}" wx:key="index">
+                <v class="a1f {{activeTab===item.key?'a0l':''}}">{{item.name}}</v>
+            </v>
+        </v>
+        <s bind:loadMore="Ky" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}" wx:if="{{recoList.length||hasMore}}">
+            <v class="a30" wx:for="{{recoList}}" wx:key="index">
+                <v bindtap="goToDetail" class="h" data-index="{{index}}">
+                    <j externalClass="h" src="{{item.avatar}}"></j>
+                    <v class="ab" wx:if="{{item.banRec}}">禁止推荐</v>
+                </v>
+                <v bindtap="goToDetail" class="bkw" data-index="{{index}}">
+                    <v class="ahj">
+                        <v class="j2">{{item.nickname}}</v>
+                        <a catchtap="goChat" data-user-no="{{item.userNo}}" src="wx/7aa8" vClass="a13" webp="{{false}}"></a>
+                    </v>
+                    <v class="e1i">支出推荐佣金 ¥{{item.totalCommission}}</v>
+                </v>
+                <a catchtap="KA" data-index="{{index}}" src="wx/2548" vClass="e1j" webp="{{false}}"></a>
+            </v>
+        </s>
+    </v>
+    <v class="tt" wx:if="{{!recoList.length&&!isLoading&&!hasMore}}">
+        <bw hintText="暂无推荐人数据"></bw>
+    </v>
+    <p bind:close="handleShowIntro" show="{{showIntroModal}}" title="推荐佣金发放说明">
+        <v class="e1m" slot="body">
+            <v class="e1o">
+                <v class="e1p">1. 推荐佣金规则说明</v>
+                <v class="e0o">
+                    <a src="wx/eca9.png" vClass="d3t" webp="{{false}}"></a>
+                    <v class="b0w"></v>
+                    <a src="wx/353f.png" vClass="d3t" webp="{{false}}"></a>
+                    <v class="b0w"></v>
+                    <a src="wx/256a.png" vClass="d3t" webp="{{false}}"></a>
+                </v>
+                <v class="e1q">
+                    <text class="e1r">推荐人邀新团长成你的帮卖团长</text>
+                    <text class="e1s">新团长开团卖货</text>
+                    <text class="e1t">你发放推荐佣金给推荐人</text>
+                </v>
+                <v class="e1p">2. 推荐佣金计算说明</v>
+                <v class="b_c">推荐佣金= 新团长帮卖金额 * 推荐佣金比例</v>
+                <v class="x2">例：推荐人A邀请新团长B加入成为你的帮卖团长，B作为你的帮卖团长卖货共2000元，若你设置的推荐佣金比例为2%，则你需要给推荐人A发放40元的推荐佣金</v>
+                <v class="e1p">3. 推荐佣金注意事项</v>
+                <v class="x2">
+                    <v>当推荐人成功推荐新团长成为你的帮卖团长后，以推荐生效时间为起点，你需要按照推荐生效时的推荐佣金比例发放365天推荐佣金给到推荐人，有效期内不受佣金比例调整影响，不受供货-帮卖关系调整影响，保护期外则以实时三方关系的推荐佣金比例发放推荐佣金给到推荐人。</v>
+                    <v>推荐佣金比例≥1%时，更有机会出现在推荐人的批量推荐池里，推荐佣金越高获取的关注度越高哦～</v>
+                </v>
+            </v>
+            <v class="jr">
+                <v bindtap="handleShowIntro" class="e1n">知道了</v>
+            </v>
+            <t></t>
+        </v>
+    </p>
+    <an id="_wxModal"></an>
+    <e7 pageSn="{{pageSn}}"></e7>
+    <c bind:close="handleCancel" closeType="inner" wx:if="{{showModifyModal}}">
+        <v class="c9s">
+            <v class="e1k">设置推荐佣金比例</v>
+            <v class="bhw">
+                <input bindblur="Gw" bindinput="inputChange" class="e1l" placeholder="请输入" placeholderClass="c" type="digit" value="{{inputRate}}"></input>
+                <v class="di">%</v>
+            </v>
+            <v class="e0-" wx:if="{{inputRate&&inputRate<1}}">
+                <a src="wx/5bb4" vClass="aio" webp="{{false}}"></a>佣金设置过低，建议设置佣金比例≥1%，获取更多曝光与关注 </v>
+            <v bindtap="handleConfirm" class="btn cxn">保存设置</v>
+        </v>
+    </c>
+    <d2 haveBefore bind:cancel="handleCancel" bind:chooseChange="onChooseChange" haveBeforeBorder="{{false}}" options="{{operateList}}" show="{{chooseMaskVisible}}">
+        <v class="euo" slot="before">{{recoList[curIndex].banRec?'允许推荐后，推荐人可向其他团长推荐你':'禁止推荐后，推荐人不可向其他团长推荐你'}}</v>
+    </d2>
+    <c bind:close="handleCancel" closeType="inner" wx:if="{{showManageModal}}">
+        <scroll-view scrollY class="drn" style="height: 800rpx">
+            <v class="dro">推荐人管理说明</v>
+            <v class="ck9">
+                <text>推荐人展示说明：</text>当推荐人成功推荐新团长成为你的帮卖团长后，即会展示在列表中。 </v>
+            <v class="ck9">
+                <text>推荐人操作说明：</text>推荐人默认允许推荐，若你想取消该推荐人的推荐能力则点击“···”设置“禁止推荐”，即会关闭该推荐人为你推荐新团长的入口。</v>
+            <v class="ck9">
+                <text>禁止推荐：</text>关闭推荐能力后，该推荐人将无法为你推荐更多新团长，但不影响已经给你推荐的新团长关系。若该推荐人给你推荐的关系仍在保护期内，正常发放推荐佣金；若该推荐人给你推荐的关系在保护期外，停止发放推荐佣金。</v>
+            <v class="ck9">
+                <text>允许推荐：</text>打开推荐能力后，该推荐人可以给你推荐更多新团长，同步支持给推荐人发放推荐佣金。</v>
+            <v class="ck9">
+                <text>邀请推荐人操作说明：</text>供货团长gmv达到一定程度，可以解锁“邀请推荐人”模块。若当前需要更多帮卖团长，你可以点击“邀请推荐人”，通过发送邀请链接或者站内信消息的方式主动向有推荐能力的团长发起邀请，可以提高效率。可邀请推荐人是和你有关注关系，同时已经有一定推荐能力的团长哦</v>
+        </scroll-view>
+    </c>
+    <b0 bind:end="KD" imgList="{{guideImgList}}" visible="{{freqShowStore[FREQUENCY_SHOW_KEY.setRecoCommKey]&&guideImgList[0]}}"></b0>
+</r>

@@ -1,0 +1,48 @@
+<c bind:close="close" closeType="act">
+    <v class="h7m">
+        <v class="cj">
+            <v class="t">
+                <v wx:if="{{hasVoucherUsed}}">该订单券码已核销</v>
+                <block wx:if="{{canCancel}}"> 是否取消<text class="aqw">{{totalCancelNumber}}</text>件商品并退款<text class="aqw">￥{{totalRefundAmount}}</text>
+                </block>
+                <block wx:else> 是否确定退款<text class="aqw">￥{{totalRefundAmount}}</text>
+                </block>
+            </v>
+            <v class="gr" wx:if="{{hasSupplyPurchasedOrder}}"> 已进货<text class="aqw">{{purchasedGoodsNumber}}</text>件，退款可能<text class="aqw">造成资金损失</text>，建议先向商家申请退款后再给团员退款 </v>
+            <v class="gr" wx:elif="{{canCancel}}">商品取消后将归还库存<text wx:if="{{!hasVoucherUsed}}">，无法核销</text>
+            </v>
+        </v>
+        <scroll-view scrollY class="arz">
+            <v class="abd">
+                <v class="h7n" wx:for="{{refundList}}" wx:key="index">
+                    <v class="d0"> {{item.showGoodsName}} </v>
+                    <v class="adg">
+                        <v class="fzd" wx:if="{{item.supplyPurchaseStatus===SUPPLY_PURCHASE_STATUS.PURCHASED}}">
+                            <v class="hx8">已进货</v>
+                        </v>
+                        <v class="operation-info">
+                            <text class="cancel-number" wx:if="{{canCancel}}">取消<text class="aqw">{{item.chooseNumber}}</text>件，</text>
+                            <text>退款<text class="aqw">￥{{item.refundAmountInput}}</text>
+                            </text>
+                        </v>
+                    </v>
+                </v>
+                <v class="h7n" wx:if="{{freightItem.selected}}">
+                    <v class="d0"> 运费 </v>
+                    <v class="adg">
+                        <text>退款<text class="aqw">￥{{freightItem.canRefundAmountStr}}</text>
+                        </text>
+                    </v>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="z" wx:if="{{hasSupplyPurchasedOrder}}">
+            <v bind:tap="confirm" class="u6 btn">仍要退款</v>
+            <v bind:tap="supplyPurchase" class="lm btn">向商家申请退款</v>
+        </v>
+        <v class="z" wx:else>
+            <v bind:tap="close" class="u6 btn">取消</v>
+            <v bind:tap="confirm" class="lm btn">确定</v>
+        </v>
+    </v>
+</c>

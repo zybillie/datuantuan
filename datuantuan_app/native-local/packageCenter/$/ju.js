@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=void 0,exports.q={url:"/api/ktt_group/activity_query/query_user_coupon_list",$e:!0,$c:!0,$s:!0};

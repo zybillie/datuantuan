@@ -1,0 +1,1 @@
+var e=require("../../../../c");Component({externalClasses:["tab-bar-class"],properties:{tabs:{type:Array,value:[]},activeTabKey:{type:Number}},methods:{handleTabChange(a){var{tabKey:t}=(0,e.g)(a),{activeTabKey:r}=this.data;r!==t&&this.triggerEvent("change",{tabKey:t})}}});

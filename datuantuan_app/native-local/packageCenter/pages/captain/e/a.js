@@ -1,0 +1,1 @@
+var a=require("../../../../c");require("../../../../n/bh/a"),(0,a.p)({p:{bubbleList:[4,[]]},d:{curBubble:{activityNo:""}},m:{handleBubbleChange(i){var{bubbleInfo:t}=(0,a.g)(i);this.s({curBubble:t})},navToDetail(){var{curBubble:{activityNo:i}}=this.data;i&&(0,a.O)({url:a.L.activity,params:{collection_activity_no:i}})}}});

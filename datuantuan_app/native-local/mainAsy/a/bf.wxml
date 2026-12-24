@@ -1,0 +1,6 @@
+<c bind:close="cancel" closeType="act">
+    <v class="a6p">
+        <v bindtap="li" class="ve">《售后保障规则协议》</v>
+        <v bindtap="tY" class="btn">点击签署</v>
+    </v>
+</c>

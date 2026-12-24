@@ -1,0 +1,134 @@
+<v class="fhn">
+    <v class="adq">
+        <v class="gf4 apx">
+            <v class="gf5">跟团号：<text class="gfm">{{info.participateNo}}</text>
+            </v>
+            <c0 status="{{info.aggregateStatus}}"></c0>
+        </v>
+        <v class="dy">
+            <bv avatarUrl="{{info.avatar}}" externalClass="h" userNo="{{info.userNo}}"></bv>
+            <v class="j2">{{info.nickName}}</v>
+            <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(info.vipTagImg)}});" wx:if="{{info.vipTagImg}}"></v>
+        </v>
+        <v bind:tap="handleViewActivity" class="gfn" wx:if="{{canForwardActivity}}">
+            <v class="gfo">{{info.activityTitle}}</v>
+            <v class="ely"> 查看 <v class="gp"></v>
+            </v>
+        </v>
+        <v class="ach">
+            <v bind:tap="handleSelect" class="eh_" data-active="{{item.cancelStatus!==suborderCancelStatus.CANCELLED}}" data-can-verify="{{info.canVerify}}" data-forbid-verify-message="{{info.forbidVerifyMessage}}" data-value="{{item.subOrderSn}}" wx:for="{{info.subOrderList}}" wx:key="subOrderSn">
+                <v class="gfp">
+                    <m disabled="{{subOrderControlInfoMap[item.subOrderSn].chooseNumber===0||!info.canVerify}}" select="{{controlInfo[item.subOrderSn]}}"></m>
+                </v>
+                <v class="d0 {{item.cancelStatus===suborderCancelStatus.CANCELLED?'ant':''}}">
+                    <v> {{item.goodsName}}{{item.goodsSpecification?'('+item.goodsSpecification+')':''}} </v>
+                    <v class="z_">
+                        <text class="gfr">+{{item.goodsNumber}}件</text>
+                        <text class="gfq" wx:if="{{item.verificationText}}">({{item.verificationText}})</text>
+                    </v>
+                </v>
+                <v class="gg4" wx:if="{{item.cancelStatus===suborderCancelStatus.CANCELLED}}">已取消</v>
+                <v wx:else>
+                    <v class="dl">本次核销数量</v>
+                    <v catch:tap="emptyFunction" class="gfs">
+                        <v catch:tap="agw" class="gft aan {{subOrderControlInfoMap[item.subOrderSn].canDecrease?'':'ab'}}" data-value="{{item.subOrderSn}}"></v>
+                        <v class="bn5">{{subOrderControlInfoMap[item.subOrderSn].chooseNumber}}</v>
+                        <v catch:tap="handleAdd" class="gft gfu {{subOrderControlInfoMap[item.subOrderSn].canIncrease?'':'ab'}}" data-value="{{item.subOrderSn}}"></v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="gfv">
+            <v class="gfw">
+                <v class="vz">
+                    <text>商品总价</text>
+                    <text>￥{{info.goodsAmountStr}}</text>
+                </v>
+                <v class="vz an2" wx:if="{{info.merchantFullReductionDiscount>0}}">
+                    <text>满减优惠</text>
+                    <text>-￥{{info.merchantFullReductionDiscountYuan}}</text>
+                </v>
+                <v class="vz an2" wx:if="{{info.merchantMultiDiscount>0}}">
+                    <text>多件多折</text>
+                    <text>-￥{{info.merchantMultiDiscountYuan}}</text>
+                </v>
+                <v class="vz an2" wx:if="{{info.merchantMemberDiscount>0}}">
+                    <v>
+                        <text>会员折扣</text>
+                        <text wx:if="{{info.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</text>
+                    </v>
+                    <text>-￥{{info.merchantMemberDiscountYuan}}</text>
+                </v>
+                <v class="vz an2" wx:if="{{info.merchantFirstOrderDiscountYuan>0}}">
+                    <v>
+                        <text>新人立减</text>
+                        <text wx:if="{{info.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</text>
+                    </v>
+                    <text>-￥{{info.merchantFirstOrderDiscountYuan}}</text>
+                </v>
+                <v class="vz an2" wx:if="{{info.merchantAssistOrderDiscount>0}}">
+                    <v>
+                        <text>助力优惠</text>
+                        <text wx:if="{{info.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</text>
+                    </v>
+                    <text>-￥{{info.merchantAssistOrderDiscountYuan}}</text>
+                </v>
+                <v class="vz an2" wx:if="{{info.merchantNoThresholdCoupon>0}}">
+                    <v>
+                        <text>无门槛券</text>
+                        <text wx:if="{{info.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</text>
+                    </v>
+                    <text>-￥{{info.merchantNoThresholdCouponYuan}}</text>
+                </v>
+                <v class="vz an2" wx:if="{{info.merchantFullReductionCoupon>0}}">
+                    <v>
+                        <text>满减券</text>
+                        <text wx:if="{{info.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</text>
+                    </v>
+                    <text>-￥{{info.merchantFullReductionCouponYuan}}</text>
+                </v>
+                <v class="vz" wx:if="{{info.shippingAmountStr>0}}">
+                    <text>运费</text>
+                    <text>￥{{info.shippingAmountStr}}</text>
+                </v>
+                <v class="vz" wx:if="{{info.serviceAmountStr>0}}">
+                    <text>运费</text>
+                    <text>￥{{info.serviceAmountStr}}</text>
+                </v>
+            </v>
+            <v class="ej5">
+                <v class="alo">{{info.payTimeStr}}</v>
+                <text class="vz">已团{{info.subOrderList.length}}件</text>
+                <text class="_w a5d">合计</text>
+                <text class="_w a5d">¥{{info.payAmountYuan}}</text>
+            </v>
+            <v class="gfx" wx:if="{{info.platformDiscount>0}}">含平台补贴{{info.platformDiscountStr}}元</v>
+        </v>
+    </v>
+    <v class="gf0" wx:if="{{info.gameplayOrderGroupInfo}}">
+        <v class="gf1">
+            <g externalClass="gf2" src="{{item.avatar}}" wx:for="{{info.gameplayOrderGroupInfo.joinGroupUsers}}" wx:key="avatar"></g>
+            <v class="ami" wx:if="{{info.gameplayOrderGroupInfo.remainGroupNum>0}}"></v>
+        </v>
+        <v class="gf3">
+            <block wx:if="{{info.gameplayOrderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.ONGOING}}"> 还差{{info.gameplayOrderGroupInfo.remainGroupNum}}人拼团成功 </block>
+            <block wx:elif="{{info.gameplayOrderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.COMPLETED}}"> 拼团成功 </block>
+            <block wx:elif="{{info.gameplayOrderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.EXPIRED}}"> 拼团失败 </block>
+        </v>
+    </v>
+    <v class="gfy">
+        <gm canCopyAddress showSecretRemark bind:showRemarkDialog="showRemarkDialog" bind:toggleRealReceiveInfo="toggleRealReceiveInfo" canCallPhone="{{operationControl.canCallPhone}}" canEditRemark="{{operationControl.canEditRemark}}" item="{{info}}" showPrivateBtn="{{operationControl.showPrivateBtn}}" showReceiveAddress="{{operationControl.showReceiveAddress}}"></gm>
+    </v>
+    <v class="btl" wx:if="{{info&&info.parentOrderSn&&canOperate}}">
+        <gr bind:cancel="a_" bind:processRefund="eD" bind:refund="ep" bind:showAfterSalesDetail="showAfterSalesDetail" bind:toDetail="en" item="{{info}}" operationControl="{{operationControl}}"></gr>
+    </v>
+    <v class="gfz">
+        <tp isB item="{{item}}"></tp>
+    </v>
+</v>
+<ct bind:close="hideRemarkDialog" bind:submit="submitRemark" businessRemarkMediaList="{{item.businessRemarkMediaList}}" canEditPrivateRemark="{{operationControl.canEditPrivateRemark}}" isModify="{{!!info.businessNote}}" isSelectPrivateRemark="{{isSelectPrivateRemark}}" privateRemark="{{item.secretRemark}}" remark="{{info.businessNote}}" wx:if="{{remarkDialogVisible}}"></ct>
+<c7 bind:cancelAll="bg" bind:cancelSingle="bf" bind:hide="ba" wx:if="{{chooseCancelDialogVisible}}"></c7>
+<c8 bind:close="be" bind:confirm="bb" item="{{info}}" wx:if="{{singleCancelDialogVisible}}"></c8>
+<gs bind:hide="eq" bind:refund="er" bind:refundAndCancel="es" wx:if="{{chooseRefundDialogVisible}}"></gs>
+<c9 afterFullRefund="{{cancelOrderDialogIsAfterFullRefund}}" bind:cancel="closeCancelOrderDialog" bind:confirm="handleCancelOrder" wx:if="{{cancelOrderDialogVisible}}"></c9>
+<go bind:cancel="ev" bind:confirm="ey" wx:if="{{confirmRefundDialogVisible}}"></go>

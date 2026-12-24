@@ -1,0 +1,36 @@
+<r style="display: contents">
+    <el usePlace title="订单列表"></el>
+    <v class="t">
+        <a src="wx/9199.png" vClass="ch"></a> 请选择您要咨询的订单
+</v>
+    <s bind:loadMore="loadMore" hasMore="{{hasMore}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{100}}">
+        <v class="ads" data-index="{{index}}" wx:for="{{orderList}}" wx:key="index">
+            <v class="ef">
+                <v class="ek">{{item.activityTitle}}</v>
+            </v>
+            <v class="vc {{item.showAllList?'fkn':''}}">
+                <v class="fko {{idx===0||idx===1&&!item.showAllList?'ctp':''}}" wx:for="{{item.subOrderList}}" wx:for-index="idx" wx:for-item="order" wx:key="idx">
+                    <v class="adq">
+                        <j externalClass="fj" src="{{order.thumbUrl}}"></j>
+                        <v class="adg">
+                            <v class="d0">{{order.goodsName}}</v>
+                            <v class="ahc" wx:if="{{order.spec}}">规格: {{order.spec}}</v>
+                            <v class="a0g">
+                                <v class="ep">
+                                    <text>¥</text>{{formate.formatPrice(order.goodsPrice)}}</v>
+                                <v class="g5">+{{order.goodsNumber}}件</v>
+                            </v>
+                        </v>
+                    </v>
+                    <v class="fkp" wx:if="{{idx===0}}">
+                        <v bind:tap="gotoOrder" class="cly" data-item="{{item}}"> 查看订单 </v>
+                        <v bind:tap="copyOrderSn" class="cly" data-item="{{item}}"> 复制订单编号 </v>
+                        <v bind:tap="handleSelectOrder" class="cly" data-item="{{item}}" wx:if="{{showSendOrder}}"> 发送订单 </v>
+                    </v>
+                </v>
+            </v>
+            <v catch:tap="handleExpend" class="bn-" data-index="{{index}}" wx:if="{{item.subOrderList.length>1&&!item.showAllList}}">展开</v>
+            <v catch:tap="handleFlod" class="fkq" data-index="{{index}}" wx:if="{{item.showAllList}}">折叠</v>
+        </v>
+    </s>
+</r>

@@ -1,0 +1,62 @@
+<r style="display: contents">
+    <el showHeader="{{false}}"></el>
+    <v class="a2k">
+        <v class="ah5"></v>
+        <v bindtap="handleShowXcMaterial" class="egw">素材号是什么</v>
+    </v>
+    <v class="dy">
+        <v class="ur">
+            <j externalClass="h" src="{{avatar}}"></j>
+        </v>
+        <v class="egx">
+            <v class="egy">
+                <v class="egz">{{nickName}}</v>
+                <v class="eg0">
+                    <a src="wx/7546" vClass="eg1"></a> 素材号 </v>
+            </v>
+        </v>
+        <v class="eg2">
+            <n showArrow content="{{introduction}}" expendClass="eg3" showFolder="{{false}}"></n>
+        </v>
+        <v bindtap="go2UpdateAlbum" class="eg4" wx:if="{{!hasDownloadAlbum}}"></v>
+    </v>
+    <e useNew log="6189218" wx:if="{{isSelf&&visibleIndex>=0}}">
+        <v bindtap="handleShowSetting" class="eg5" data-log="6189218">
+            <v>{{visibleSettings[visibleIndex].desc}}·{{transformSettings[transformIndex].desc}}</v>
+            <v class="cy0">去设置 <v class="ev"></v>
+            </v>
+        </v>
+    </e>
+    <v class="egv" wx:if="{{userNo}}">
+        <nj avatar="{{avatar}}" isSelf="{{isSelf}}" nickName="{{nickName}}" userNo="{{userNo}}"></nj>
+    </v>
+    <i bindcancel="setDataBooleanChange" bindconfirm="confirm" cancelText="取消" confirmText="确认设置" contentClass="eg6 eg7" data-path="showSetting" wx:if="{{showSetting}}">
+        <v class="dd">
+            <v class="t">素材号设置</v>
+            <picker bindchange="onVisibleChange" range="{{visibleSettings}}" rangeKey="text" value="{{cacheVisibleIndex}}">
+                <v class="des">
+                    <v class="bfw">我的素材号对谁可见</v>
+                    <v class="dym">
+                        <v class="cyy">{{visibleText}}</v>
+                        <v class="d"></v>
+                    </v>
+                </v>
+            </picker>
+            <picker bindchange="onTransformChange" range="{{transformSettings}}" rangeKey="text" value="{{cacheTransformIndex}}">
+                <v class="des p5">
+                    <v class="bfw">我帮卖时是否转存供货团长素材</v>
+                    <v class="dym">
+                        <v class="cyy">{{transformText}}</v>
+                        <v class="d"></v>
+                    </v>
+                </v>
+            </picker>
+        </v>
+    </i>
+    <i wxModal id="xc_wxModal">
+        <e useNew log="6188532" observerClass="eg8">
+            <v>内容来自「{{nickName}}」快团团App，素材号仅提供快捷下载/转存功能。</v>
+            <v>更多素材同步、抓取、快捷批量分享等功能请使用【快团团App】。</v>
+        </e>
+    </i>
+</r>

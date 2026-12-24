@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{},d:{},m:{close(){this.t("close")},continuePersonalAuth(){this.t("continuePersonalAuth")}}});

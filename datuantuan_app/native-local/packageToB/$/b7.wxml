@@ -1,0 +1,25 @@
+<v class="list-container list-container-external">
+    <v class="tu" wx:if="{{isBlacklist}}">
+        <v class="dd">该团员已被屏蔽，无法查看你的团购</v>
+    </v>
+    <v class="timeline" wx:elif="{{orderDates.length}}">
+        <s bindloadMore="loadMore" hasMore="{{hasMore}}" noMoreBgColor="transparent" noMoreText="仅保留最近3个月的动态" rootMargin="{{250}}">
+            <v class="tv" wx:for="{{orderDates}}" wx:for-item="date" wx:key="*this">
+                <v class="tx">{{date}}</v>
+                <v class="ty" wx:for="{{store[date]}}" wx:key="index">
+                    <v class="d1">{{item.dynamicTimeStr}}</v>
+                    <v class="dd">{{item.dynamicDesc}}</v>
+                    <v class="ly"></v>
+                    <v class="h9"></v>
+                </v>
+            </v>
+            <v class="tw"></v>
+        </s>
+    </v>
+    <v class="tz empty-list-external" wx:elif="{{!loading}}">
+        <v class="t0 tt">
+            <bw hintText="" type="order"></bw>
+        </v>
+        <v class="t1">暂无动态</v>
+    </v>
+</v>

@@ -1,0 +1,65 @@
+<r style="display: contents">
+    <el title="专属红包历史记录" usePlace="{{packetList.length||hasMore}}"></el>
+    <v class="c28" wx:if="{{hasMore||packetList.length}}">
+        <s bind:loadMore="queryExclusiveList" exClsNoMoreClass="b52" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="没有更多了">
+            <v class="kv {{item.status===EXCLUSIVE_STATUS.end?'b37':''}}" wx:for="{{packetList}}" wx:key="index">
+                <v class="b8c">
+                    <v class="agn">
+                        <v class="c29">
+                            <text wx:if="{{item.eventType===EXCLUSIVE_COUPON_TYPE.reduce}}">满{{item.couponThresholdYuan}}减{{item.couponAmountYuan}}</text>
+                            <text wx:else>{{item.couponAmountYuan}}元无门槛券</text>
+                            <v class="h9"></v>
+                            <text>{{item.totalRedNum}}张</text>
+                            <v class="h9"></v>
+                            <text>共计：¥{{item.totalAmountYuan}}</text>
+                        </v>
+                    </v>
+                    <v bindtap="handleViewActivity" class="akj c2_" data-activity-no="{{item.activityNo}}" wx:if="{{item.activityNo}}">指定团购可用</v>
+                    <v class="akj" wx:else>全部团购可用</v>
+                    <v class="aya">
+                        <v class="d1">{{item.createdTime}}</v>
+                        <v catchtap="addMembers" class="btn a1a" data-index="{{index}}">添加成员</v>
+                        <v catchtap="handleDetail" class="btn c2-" data-index="{{index}}">查看详情</v>
+                    </v>
+                </v>
+            </v>
+        </s>
+        <t></t>
+    </v>
+    <v class="tt" wx:else>
+        <bw hintText="暂无数据"></bw>
+    </v>
+    <p slow bind:close="cancelModal" show="{{showRecordDetail}}" title="红包详情" titleClass="bk_">
+        <v class="clp" slot="sup-title" wx:if="{{selectedItem.totalNum}}">共<text>{{selectedItem.totalNum}}</text>人，每人<text>{{selectedItem.userLimit||1}}</text>张</v>
+        <v class="c3a" slot="body">
+            <scroll-view scrollY style="height: 626rpx; padding-bottom: 40rpx; padding-left: 32rpx">
+                <s bind:loadMore="queryDetailRecord" hasMore="{{hasMoreDetail}}" loading="{{detailLoading}}" noMoreText="">
+                    <v class="l7" wx:for="{{recordList}}" wx:key="index">
+                        <v class="c3b">
+                            <j externalClass="h" src="{{item.avatar}}"></j>
+                            <v class="j2">{{item.userName}}</v>
+                        </v>
+                        <v class="c3c" wx:if="{{item.expireTime}}">{{item.expireTimeDesc}}到期</v>
+                        <v class="c3c" wx:else>
+                            <v class="c3d" wx:if="{{item.status===RECORD_STATUS.received}}">已领取</v>
+                            <v class="c3d" wx:elif="{{item.status===RECORD_STATUS.expired}}">已过期</v>
+                            <v class="c3d" wx:elif="{{item.status===RECORD_STATUS.wait}}">未领取</v>
+                        </v>
+                    </v>
+                </s>
+            </scroll-view>
+            <v class="c3e">
+                <button catchtap="clickShare" class="b-" openType="share">提醒团员使用</button>
+                <t></t>
+            </v>
+        </v>
+    </p>
+    <c bind:close="cancelModal" showClose="{{false}}" wx:if="{{showShareModal}}">
+        <v class="ci5 c3g">
+            <v class="t">发送成功</v>
+            <v class="dd">红包接收团员将收到消息提醒，你可以分享给团员提醒他们使用</v>
+            <button class="b- c3h" openType="share">去分享</button>
+        </v>
+    </c>
+    <j6 activityInfo="{{activityInfo}}" bind:close="setDataBooleanChange" data-path="showActivityDetail" show="{{showActivityDetail}}"></j6>
+</r>

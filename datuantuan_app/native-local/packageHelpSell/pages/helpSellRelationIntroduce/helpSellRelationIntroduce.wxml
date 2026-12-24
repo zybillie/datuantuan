@@ -1,0 +1,48 @@
+<r style="display: contents">
+    <el usePlace title="{{isIntroduce?'个人介绍':'帮卖必看'}}"></el>
+    <v class="aiy">
+        <v class="b4s">
+            <v class="t">设置{{isIntroduce?'个人介绍':'帮卖必看'}}</v>
+        </v>
+        <v class="b4x">
+            <f3 autoHeight autoFocus bindblur="handleFirstContentBlur" cursorSpacing="40" data-maxlength="5000" inputType="textarea" inputareaClass="b4y" maxlength="-1" placeholder="{{isIntroduce?'例如：基本背景、选品规则、社群理念等等…':'例如：基本背景、选品规则、社群理念等等…'}}" placeholderStyle="color: #9C9C9C" wx:if="{{!imageContentList.length}}"></f3>
+            <block wx:for="{{imageContentList}}" wx:key="unique">
+                <v class="b4t {{index===0?'a6a':''}}">
+                    <v class="dzo">{{IntroMediaTypeName[imageContentMap[item].type]}}</v>
+                    <v class="b4u">
+                        <text bindtap="positionMoveUp" class="b4v {{index===0?'ab':''}}" data-index="{{index}}" data-path="imageContentList">上移</text>
+                        <text bindtap="positionMoveDown" class="b4v {{index===imageContentList.length-1?'ab':''}}" data-index="{{index}}" data-path="imageContentList">下移</text>
+                        <text bindtap="positionSetTop" class="b4v {{index===0?'ab':''}}" data-index="{{index}}" data-path="imageContentList">置顶</text>
+                        <text bindtap="handleAddItemContent" class="b4v a1a" data-index="{{index}}">添加</text>
+                        <text bindtap="positionDelete" class="b4v" data-index="{{index}}" data-path="imageContentList">删除</text>
+                    </v>
+                </v>
+                <f3 autoHeight autoFocus bindblur="L" bindinput="handleStandardBlur" cursorSpacing="40" data-maxlength="5000" data-path="imageContentMap.{{item}}.contentList[0]" initValue="{{imageContentMap[item].contentList[0]}}" inputType="textarea" inputareaClass="b4y" maxlength="-1" placeholder="{{isIntroduce?'例如：基本背景、选品规则、社群理念等等…':'例如：基本背景、选品规则、社群理念等等…'}}" placeholderStyle="color: #9C9C9C" wx:if="{{imageContentMap[item].type===IntroMediaType.DESCRIBE}}"></f3>
+                <a noProcessUrl bindtap="handlePosterClick" data-unique="{{item}}" mode="widthFix" src="{{imageContentMap[item].contentList[0]}}" wx:elif="{{imageContentMap[item].type===IntroMediaType.POSTER}}"></a>
+                <v class="b4w" wx:elif="{{imageContentMap[item].type===IntroMediaType.THUMBNAIL}}">
+                    <ee data-no-confirm noPreview bind:addImage="addThumbnailByItem" bind:deleteGallery="positionDelete" bind:onImgClick="handleThumbnailClick" data-path="imageContentMap.{{item}}.contentList" data-unique="{{item}}" galleryUrl="{{imageContentMap[item].contentList}}" grap="{{24}}" itemHeight="{{196}}" itemWidth="{{196}}" length="{{100}}"></ee>
+                </v>
+            </block>
+        </v>
+        <v class="wz">
+            <v bindtap="addPoster" class="item b4z">
+                <v class="gp"></v>
+                <text class="a-1">大图</text>
+            </v>
+            <v bindtap="addThumbnails" class="item b40">
+                <v class="gp"></v>
+                <text class="a-1">小图</text>
+            </v>
+            <v bindtap="onAddDescClick" class="item bvn">
+                <v class="gp"></v>
+                <text class="a-1">文字</text>
+            </v>
+        </v>
+    </v>
+    <t deltaHeight="138"></t>
+    <v class="ha">
+        <v bindtap="handleSubmit" class="btn">确定</v>
+        <t></t>
+    </v>
+    <include src="../../$/s.wxml"></include>
+</r>

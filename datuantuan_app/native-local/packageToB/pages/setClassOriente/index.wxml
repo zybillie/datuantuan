@@ -1,0 +1,31 @@
+<r style="display: contents">
+    <el usePlace title="团购分类设置"></el>
+    <v class="gvf">
+        <v class="d5x">
+            <v class="brf">选择分类样式</v>
+            <v class="eb2">
+                <v bind:tap="handleRadioCheck" class="bre" data-type="{{1}}">
+                    <v class="gvg">
+                        <v class="gvh {{orientaion===1?'lz':''}}"></v>
+                    </v>
+                    <v class="setting-preview">
+                        <g externalClass="att" src="{{imgUtil.getCDNImgURL('wx/bcbb')}}"></g>
+                    </v>
+                </v>
+                <v bind:tap="handleRadioCheck" class="bre" data-type="{{0}}">
+                    <v class="gvg">
+                        <v class="gvh {{orientaion===0?'lz':''}}"></v>
+                    </v>
+                    <v class="setting-preview">
+                        <g externalClass="att" src="{{imgUtil.getCDNImgURL('wx/19eb')}}"></g>
+                    </v>
+                </v>
+            </v>
+            <v class="gvi">*当团购内分类数量超过5个，侧边栏分类设置生效。<block wx:if="{{isAcgCapt}}">拼谷团购该设置不生效</block>
+            </v>
+        </v>
+        <v class="bjr">
+            <v bind:tap="submit" class="lf">确认</v>
+        </v>
+    </v>
+</r>

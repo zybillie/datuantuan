@@ -1,0 +1,1 @@
+var e=require("../../../c");(0,e.p)({externalClasses:["input-class","placeholder-class"],p:{value:[0,""],type:[0,"number",void 0,[Number]],suffixText:[0,""]},m:{handleInput(a){var{value:l}=(0,e.g)(a);this.t("input",{value:l})},handleBlur(a){var{value:l}=(0,e.g)(a);this.t("blur",{value:l})}}});

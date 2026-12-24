@@ -1,0 +1,5 @@
+<r style="display: contents">
+    <el usePlace title="{{title}}"></el>
+    <tt actualCommission="{{actualCommission}}" actualHelpSiteCommission="{{actualHelpSiteCommission}}" actualOrderHelpSellCommission="{{actualOrderHelpSellCommission}}" commissionText="{{title}}" extraCommissionAmount="{{extraCommissionAmount}}" recHelpSellCommission="{{recHelpSellCommission}}"></tt>
+    <tu bind:reqNumbersList="reqNumbersList" commissionList="{{commissionList}}" noMoreText="{{noMoreText}}"></tu>
+</r>

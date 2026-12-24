@@ -1,0 +1,1 @@
+var e=require("../../../../c");(0,e.p)({p:{options:[4,[]],show:[2,!1]},m:{nh(i){var{item:t,index:c}=(0,e.g)(i);this.t("chooseChange",{item:t,index:c})},cancel(){this.t("cancel")}}});

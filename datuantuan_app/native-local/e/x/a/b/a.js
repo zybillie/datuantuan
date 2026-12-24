@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{afterFullRefund:[2,!1],subActivityType:[1,0]},m:{cancel(){this.t("cancel")},confirm(){this.t("confirm")}}});

@@ -1,0 +1,1 @@
+var o=require("../../c");(0,o.p)({p:{groupGuideShareInfo:[3,null],type:[0,""]},m:{vg(){(0,o.O)({url:o.L.groupTool})},onClose(){this.t("close")},onConfirm(){this.t("confirm")}},lifetimes:{}});

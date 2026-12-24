@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{isReset:[2,!1],step:[1,1],allWidth:[1,452],staticsList:[4,[]],canRecommend:[2,!0]},d:{showFour:!0},m:{showMore(){this.s({showFour:!this.data.showFour})}}});

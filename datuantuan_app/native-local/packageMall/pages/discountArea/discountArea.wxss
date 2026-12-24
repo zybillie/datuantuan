@@ -1,0 +1,24 @@
+.fo{align-items:center;color:#151516;display:flex;font-size:26rpx;line-height:44rpx;padding:24rpx 32rpx}
+.fo .fci{border:2rpx solid rgba(255,103,34,.6);border-radius:4rpx;color:#ff6722;font-size:24rpx;line-height:32rpx;max-width:400rpx;overflow:hidden;padding:0 6rpx;text-overflow:ellipsis;white-space:nowrap}
+.fo .fci,.fo .fcj{display:inline-block;font-weight:400}
+.fo .fcj{background:rgba(0,0,0,.03);border-radius:8rpx;color:#58595b;font-size:28rpx;line-height:28rpx;padding:16rpx}
+.fo .fcj:not(wx-last-child){margin-right:16rpx}
+.fo .fck{padding:24rpx 0 24rpx 32rpx!important}
+.fo .fcl{white-space:nowrap}
+.fo .lz{background:rgba(255,103,34,.12);color:#ff6722;font-weight:500}
+.d5w{padding:1px 0rpx}
+.a9p{color:#9c9c9c;font-size:28rpx;line-height:40rpx;padding-top:50rpx;text-align:center}
+.a9p::before{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/b6a0.png.slim.png");background-repeat:no-repeat;background-size:contain;content:"";display:block;height:216rpx;margin:160rpx auto 0;width:284rpx}
+.sticky-area{position:-webkit-sticky;position:sticky;z-index:1}
+.fcm,.sticky-area{background-color:#fff}
+.fcm{bottom:0;left:0;position:fixed;width:100%}
+.fcm .ha{align-items:center;border-top:1px solid rgba(0,0,0,.03);display:flex;padding:24rpx 32rpx}
+.fcm .ha .left{flex-grow:1;margin-right:24rpx}
+.fcm .ha .left .bjp{align-items:flex-end;display:flex}
+.fcm .ha .left .bjp .lj{color:#58595b;font-size:28rpx;line-height:36rpx}
+.fcm .ha .left .bjp .azy{color:#ff6722;font-size:32rpx;font-weight:700;line-height:36rpx}
+.fcm .ha .left .bjp .ep{color:#ff6722;font-size:44rpx;font-weight:700;line-height:44rpx}
+.fcm .ha .left .bjq{color:#9c9c9c;font-size:24rpx;line-height:24rpx;margin-top:10rpx}
+.fcm .ha .left .bjq .cww{color:#ff6722}
+.fcm .ha .a4p{align-items:center;background-color:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;display:flex;flex-shrink:0;font-size:34rpx;height:90rpx;justify-content:center;line-height:1;width:234rpx}
+.fav{border-radius:16rpx!important;margin-left:16rpx!important;margin-top:16rpx;overflow:hidden;padding-left:0!important;padding-right:0!important;padding-top:0!important;width:352rpx!important}

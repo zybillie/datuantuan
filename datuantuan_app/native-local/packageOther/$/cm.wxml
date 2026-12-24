@@ -1,0 +1,44 @@
+<c overHeader bind:close="handleClose" closeType="inner">
+    <v class="v2">
+        <v class="fo">发专属红包</v>
+        <v class="rt">
+            <v bind:tap="handleStandardBlur" class="ld" data-path="couponType" data-value="{{EXCLUSIVE_COUPON_TYPE.normal}}">
+                <m select="{{couponType===EXCLUSIVE_COUPON_TYPE.normal}}"></m>
+                <v class="lj">无门槛红包</v>
+            </v>
+            <v bind:tap="handleStandardBlur" class="ld" data-path="couponType" data-value="{{EXCLUSIVE_COUPON_TYPE.reduce}}">
+                <m select="{{couponType===EXCLUSIVE_COUPON_TYPE.reduce}}"></m>
+                <v class="lj">满减红包</v>
+            </v>
+        </v>
+        <v class="rt">
+            <v class="v3">单个金额(元)</v>
+            <input bindblur="handleStandardBlur" bindinput="L" data-path="componAmount" data-type="price" placeholder="请输入金额" placeholderClass="v4" type="digit" value="{{componAmount||null}}" wx:if="{{couponType===EXCLUSIVE_COUPON_TYPE.normal}}"></input>
+            <block wx:else>
+                <v class="v5">
+                    <text class="eo">满</text>
+                    <input bindblur="handleStandardBlur" bindinput="L" data-path="couponThreshold" data-type="price" placeholder="输入" placeholderClass="v4" type="digit" value="{{couponThreshold||null}}"></input>
+                    <text class="v6">元</text>
+                </v>
+                <v class="v5">
+                    <text class="eo">减</text>
+                    <input bindblur="handleStandardBlur" bindinput="L" data-path="componAmount" data-type="price" placeholder="输入" placeholderClass="v4" type="digit" value="{{componAmount||null}}"></input>
+                    <text class="v6">元</text>
+                </v>
+            </block>
+        </v>
+        <v class="rt">
+            <v class="v3">有效期(天)</v>
+            <input bindblur="handleStandardBlur" bindinput="L" data-path="couponPeriod" data-type="number" placeholder="发送次日0点开始计算" placeholderClass="v4" type="number" value="{{couponPeriod||null}}"></input>
+        </v>
+        <v class="rt" wx:if="{{sceneType===EXCLUSIVE_COUPON_SCENE.highPotentialUser}}">
+            <v class="v3">适用范围</v>
+            <v>仅本团购</v>
+        </v>
+        <v class="lq">专属红包将直接发给团员，无需领取；专属红包成本由团长承担</v>
+        <v class="ha">
+            <v bind:tap="lO" class="lm">立即发送</v>
+        </v>
+    </v>
+</c>
+<ca bind:cancel="lS" bind:confirm="aQ" wx:if="{{showCouponControlModal}}"></ca>

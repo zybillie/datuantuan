@@ -1,0 +1,5 @@
+<r style="display: contents">
+    <el usePlace title="短信购买"></el>
+    <t1 isSmsRechargePage bind:confirm="iE" smsBalanceInfo="{{smsBalanceInfo}}" tracking="{{tracking}}" wx:if="{{inited}}"></t1>
+    <an id="_wxModal"></an>
+</r>

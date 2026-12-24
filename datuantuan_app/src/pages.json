@@ -1,0 +1,2995 @@
+{
+  "permission": {
+    "scope.userLocation": {
+      "desc": "小程序将获取你当前所在的位置信息"
+    }
+  },
+  "networkTimeout": {
+    "request": 60000,
+    "connectSocket": 30000,
+    "uploadFile": 60000,
+    "downloadFile": 30000
+  },
+  "preloadRule": {
+    "packageMain/pages/index/index": {
+      "network": "all",
+      "packages": [
+        "mainAsy",
+        "pages"
+      ]
+    },
+    "packageCenter/pages/chainDetail/chainDetail": {
+      "network": "all",
+      "packages": [
+        "packageCreate"
+      ]
+    },
+    "packageCreate/pages/createChain/createChain": {
+      "network": "all",
+      "packages": [
+        "packageCreateSub",
+        "activityAsy"
+      ]
+    },
+    "pages/activity/activity": {
+      "network": "all",
+      "packages": [
+        "packageToC",
+        "packageA",
+        "activityAsy"
+      ]
+    },
+    "pages/chainDetail/chainDetail": {
+      "network": "all",
+      "packages": [
+        "packageCreate",
+        "activityAsy"
+      ]
+    },
+    "packageMain/pages/personCenter/personCenter": {
+      "network": "all",
+      "packages": [
+        "packageToB"
+      ]
+    }
+  },
+  "debugOptions": {
+    "adaptedPCNavBar": true
+  },
+  "resolveAlias": {
+    "~/*": "/*"
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation",
+    "chooseAddress"
+  ],
+  "__usePrivacyCheck__": false,
+  "componentFramework": {
+    "allUsed": [
+      "exparser"
+    ],
+    "default": "exparser"
+  },
+  "tabBar": {
+    "color": "#58595B",
+    "selectedColor": "#07C160",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "packageMain/pages/index/index",
+        "text": "首页",
+        "iconPath": "static/image/home_default.png",
+        "selectedIconPath": "static/image/home_selected.png"
+      },
+      {
+        "pagePath": "packageMain/pages/complexOrderList/complexOrderList",
+        "text": "订单",
+        "iconPath": "static/image/group_default.png",
+        "selectedIconPath": "static/image/group_selected.png"
+      },
+      {
+        "pagePath": "packageMain/pages/createGroup/createGroup",
+        "text": "一键开团",
+        "iconPath": "static/image/create_group.png",
+        "selectedIconPath": "static/image/create_group_selected.png"
+      },
+      {
+        "pagePath": "packageMain/pages/chatCenter/index",
+        "text": "消息",
+        "iconPath": "static/image/common_icons_chats_default.png",
+        "selectedIconPath": "static/image/common_icons_chats.png"
+      },
+      {
+        "pagePath": "packageMain/pages/personCenter/personCenter",
+        "text": "个人中心",
+        "iconPath": "static/image/self_default.png",
+        "selectedIconPath": "static/image/self_selected.png"
+      }
+    ]
+  },
+  "subPackages": [
+    {
+      "root": "packageFriendPay/",
+      "pages": [
+        {
+          "path": "pages/friendPayLanding/friendPayLanding",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageLocalLive/",
+      "pages": [
+        {
+          "path": "pages/localLivingActivity/localLivingActivity",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageVideo/",
+      "pages": [
+        {
+          "path": "pages/videoSwiper/videoSwiper",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "mainAsy/",
+      "pages": [
+        {
+          "path": "pages/empty/empty",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "activityAsy/",
+      "pages": [
+        {
+          "path": "pages/empty",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "pages/",
+      "pages": [
+        {
+          "path": "index/index",
+          "style": {}
+        },
+        {
+          "path": "activity/activity",
+          "style": {}
+        },
+        {
+          "path": "orderCheckout/orderCheckout",
+          "style": {}
+        },
+        {
+          "path": "multiOrderCheckout/multiOrderCheckout",
+          "style": {}
+        },
+        {
+          "path": "pay/pay",
+          "style": {}
+        },
+        {
+          "path": "logisticsInfo/logisticsInfo",
+          "style": {}
+        },
+        {
+          "path": "web/web",
+          "style": {}
+        },
+        {
+          "path": "midShare/midShare",
+          "style": {}
+        },
+        {
+          "path": "h52mp/h52mp",
+          "style": {}
+        },
+        {
+          "path": "chainDetail/chainDetail",
+          "style": {}
+        },
+        {
+          "path": "orderDetail/orderDetail",
+          "style": {}
+        },
+        {
+          "path": "groupBuyDetail/groupBuyDetail",
+          "style": {}
+        },
+        {
+          "path": "address/address",
+          "style": {}
+        },
+        {
+          "path": "orderConfirm/orderConfirm",
+          "style": {}
+        },
+        {
+          "path": "mentionAdress/mentionAdress",
+          "style": {}
+        },
+        {
+          "path": "captain/captain",
+          "style": {}
+        },
+        {
+          "path": "friendPayLanding/friendPayLanding",
+          "style": {}
+        },
+        {
+          "path": "videoSwiper/videoSwiper",
+          "style": {}
+        },
+        {
+          "path": "localLivingActivity/localLivingActivity",
+          "style": {}
+        },
+        {
+          "path": "acgActivitySchedule/acgActivitySchedule",
+          "style": {}
+        },
+        {
+          "path": "paySuccessRecommend/paySuccessRecommend",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageA/",
+      "pages": [
+        {
+          "path": "pages/liveRoom/liveRoom",
+          "style": {}
+        },
+        {
+          "path": "pages/livePush/livePush",
+          "style": {}
+        },
+        {
+          "path": "pages/chooseGroupGoods/chooseGroupGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/createAndModifyLive/createAndModifyLive",
+          "style": {}
+        },
+        {
+          "path": "pages/groupArrayStyle/groupArrayStyle",
+          "style": {}
+        },
+        {
+          "path": "pages/liveTool/liveTool",
+          "style": {}
+        },
+        {
+          "path": "pages/videoEditor/videoEditor",
+          "style": {}
+        },
+        {
+          "path": "pages/createVideo/createVideo",
+          "style": {}
+        },
+        {
+          "path": "pages/videoBackPlay/videoBackPlay",
+          "style": {}
+        },
+        {
+          "path": "pages/liveAudienceStat/liveAudienceStat",
+          "style": {}
+        },
+        {
+          "path": "pages/liveBroadcastPreview/liveBroadcastPreview",
+          "style": {}
+        },
+        {
+          "path": "pages/setBussinessAddress/setBussinessAddress",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageToB/",
+      "pages": [
+        {
+          "path": "pages/setAdmin/index",
+          "style": {}
+        },
+        {
+          "path": "pages/setClassOriente/index",
+          "style": {}
+        },
+        {
+          "path": "pages/guideFollow/guideFollow",
+          "style": {}
+        },
+        {
+          "path": "pages/addExpress/addExpress",
+          "style": {}
+        },
+        {
+          "path": "pages/addressManage/addressManage",
+          "style": {}
+        },
+        {
+          "path": "pages/myGroupMember/myGroupMember",
+          "style": {}
+        },
+        {
+          "path": "pages/checkAcgOrderPay/checkAcgOrderPay",
+          "style": {}
+        },
+        {
+          "path": "pages/acgOrderBillUpload/acgOrderBillUpload",
+          "style": {}
+        },
+        {
+          "path": "pages/crmMemberMarketing/crmMemberMarketing",
+          "style": {}
+        },
+        {
+          "path": "pages/crmMemberDetail/crmMemberDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/crmHistory/crmHistory",
+          "style": {}
+        },
+        {
+          "path": "pages/crmProjectDetail/crmProjectDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/createCrmProject/createCrmProject",
+          "style": {}
+        },
+        {
+          "path": "pages/setAdminPerm/setAdminPerm",
+          "style": {}
+        },
+        {
+          "path": "pages/orderScanConfirm/orderScanConfirm",
+          "style": {}
+        },
+        {
+          "path": "pages/orderManagerBySearch/orderManagerBySearch",
+          "style": {}
+        },
+        {
+          "path": "pages/siteOrderManageBySearch/siteOrderManageBySearch",
+          "style": {}
+        },
+        {
+          "path": "pages/newIncomeStatistic/index",
+          "style": {}
+        },
+        {
+          "path": "pages/userStatistic/userStatistic",
+          "style": {}
+        },
+        {
+          "path": "pages/incomeStatisticUser/incomeStatisticUser",
+          "style": {}
+        },
+        {
+          "path": "pages/potentialUser/potentialUser",
+          "style": {}
+        },
+        {
+          "path": "pages/operationLog/operationLog",
+          "style": {}
+        },
+        {
+          "path": "pages/memberOrderList/memberOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/memberPortrait/memberPortrait",
+          "style": {}
+        },
+        {
+          "path": "pages/logisticsList/index",
+          "style": {}
+        },
+        {
+          "path": "pages/mentionAddressManage/index",
+          "style": {}
+        },
+        {
+          "path": "pages/mentionCategoryLibrary/categoryLibrary",
+          "style": {}
+        },
+        {
+          "path": "pages/pickUpNotifyList/pickUpNotifyList",
+          "style": {}
+        },
+        {
+          "path": "pages/informNotice/informNotice",
+          "style": {}
+        },
+        {
+          "path": "pages/smsRechargeLog/smsRechargeLog",
+          "style": {}
+        },
+        {
+          "path": "pages/smsRechargeLogDetail/smsRechargeLogDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/smsRecharge/smsRecharge",
+          "style": {}
+        },
+        {
+          "path": "pages/expressNotifyList/expressNotifyList",
+          "style": {}
+        },
+        {
+          "path": "pages/allOrderManage/index",
+          "style": {}
+        },
+        {
+          "path": "pages/orderRefund/orderRefund",
+          "style": {}
+        },
+        {
+          "path": "pages/orderBatchRefund/orderBatchRefund",
+          "style": {}
+        },
+        {
+          "path": "pages/afterSalesList/afterSalesList",
+          "style": {}
+        },
+        {
+          "path": "pages/agreeReturnGoods/agreeReturnGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/orderAfterSales/orderAfterSales",
+          "style": {}
+        },
+        {
+          "path": "pages/orderHandleList/orderHandleList",
+          "style": {}
+        },
+        {
+          "path": "pages/customPrint/customPrint",
+          "style": {}
+        },
+        {
+          "path": "pages/orderManage/orderManage",
+          "style": {}
+        },
+        {
+          "path": "pages/hadDeliveredCommission/index",
+          "style": {}
+        },
+        {
+          "path": "pages/mentionAddressSalary/index",
+          "style": {}
+        },
+        {
+          "path": "pages/commissionToBePay/index",
+          "style": {}
+        },
+        {
+          "path": "pages/toServicePage/index",
+          "style": {}
+        },
+        {
+          "path": "pages/pickUpExplanation/pickUpExplanation",
+          "style": {}
+        },
+        {
+          "path": "pages/orderExpressDetail/orderExpressDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/selectInfoTemplates/index",
+          "style": {}
+        },
+        {
+          "path": "pages/messageGroupSend/messageGroupSend",
+          "style": {}
+        },
+        {
+          "path": "pages/msgGroupSendLanding/msgGroupSendLanding",
+          "style": {}
+        },
+        {
+          "path": "pages/orderDetailB/orderDetailB",
+          "style": {}
+        },
+        {
+          "path": "pages/userProfile/userProfile",
+          "style": {}
+        },
+        {
+          "path": "pages/shareOrderSettings/shareOrderSettings",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyComments/supplyComments",
+          "style": {}
+        },
+        {
+          "path": "pages/shareOrderManage/shareOrderManage",
+          "style": {}
+        },
+        {
+          "path": "pages/crmSelectActivity/crmSelectActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/addMsg/addMsg",
+          "style": {}
+        },
+        {
+          "path": "pages/msgTemplate/msgTemplate",
+          "style": {}
+        },
+        {
+          "path": "pages/waitAuditShareOrderList/waitAuditShareOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellActivity/helpSellActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellRecords/helpSellRecords",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellDetail/helpSellDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellWaitReview/helpSellWaitReview",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerRankList/helpSellerRankList",
+          "style": {}
+        },
+        {
+          "path": "pages/commissionDetail/commissionDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/commissionManager/index",
+          "style": {}
+        },
+        {
+          "path": "pages/recHelpSellerManage/recHelpSellerManage",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellAutoCheck/helpSellAutoCheck",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellAutoCheckPreview/helpSellAutoCheckPreview",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerExtraBonus/index",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerFilter/helpSellerFilter",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerGroup/helpSellerGroup",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerManage/helpSellerManage",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerPromotion/helpSellerPromotion",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellMessageReceiverSelect/helpSellMessageReceiverSelect",
+          "style": {}
+        },
+        {
+          "path": "pages/mangeHelpseller/mangeHelpseller",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerSelection/helpSellerSelection",
+          "style": {}
+        },
+        {
+          "path": "pages/setBonusList/setBonusList",
+          "style": {}
+        },
+        {
+          "path": "pages/todayStarCaptains/todayStarCaptains",
+          "style": {}
+        },
+        {
+          "path": "pages/evaluateSingleSupply/evaluateSingleSupply",
+          "style": {}
+        },
+        {
+          "path": "pages/inviteCommentSupply/inviteCommentSupply",
+          "style": {}
+        },
+        {
+          "path": "pages/partCommissionManage/partCommissionManage",
+          "style": {}
+        },
+        {
+          "path": "pages/pendingPayList/pendingPayList",
+          "style": {}
+        },
+        {
+          "path": "pages/bindWorkWechat/bindWorkWechat",
+          "style": {}
+        },
+        {
+          "path": "pages/payWorkWechat/payWorkWechat",
+          "style": {}
+        },
+        {
+          "path": "pages/unAppointmentOrderList/unAppointmentOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/penaltyList/penaltyList",
+          "style": {}
+        },
+        {
+          "path": "pages/myGroupMemberSearch/myGroupMemberSearch",
+          "style": {}
+        },
+        {
+          "path": "pages/continueHelpSell/continueHelpSell",
+          "style": {}
+        },
+        {
+          "path": "pages/withDrawPermissionNotice/withDrawPermissionNotice",
+          "style": {}
+        },
+        {
+          "path": "pages/createStickerPoster/createStickerPoster",
+          "style": {}
+        },
+        {
+          "path": "pages/orderModifyAddress/orderModifyAddress",
+          "style": {}
+        },
+        {
+          "path": "pages/makeGoodsMergeOrder/makeGoodsMergeOrder",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageCenter/",
+      "pages": [
+        {
+          "path": "pages/captainV2/captainV2",
+          "style": {}
+        },
+        {
+          "path": "pages/personCenter/personCenter",
+          "style": {}
+        },
+        {
+          "path": "pages/chainDetail/chainDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/finance/detail",
+          "style": {}
+        },
+        {
+          "path": "pages/mpArticle/mpArticle",
+          "style": {}
+        },
+        {
+          "path": "pages/captain/captain",
+          "style": {}
+        },
+        {
+          "path": "pages/recycleBin/recycleBin",
+          "style": {}
+        },
+        {
+          "path": "pages/personalPageSetting/personalPageSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/weChatFinance/weChatFinance",
+          "style": {}
+        },
+        {
+          "path": "pages/authRealNameResult/authRealNameResult",
+          "style": {}
+        },
+        {
+          "path": "pages/authenticate/submit",
+          "style": {}
+        },
+        {
+          "path": "pages/amountDetail/amountDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/outAuthenticate/outAuthenticate",
+          "style": {}
+        },
+        {
+          "path": "pages/modifyRealName/modifyRealName",
+          "style": {}
+        },
+        {
+          "path": "pages/rechargeFinance/rechargeFinance",
+          "style": {}
+        },
+        {
+          "path": "pages/settingPage/index",
+          "style": {}
+        },
+        {
+          "path": "pages/editPoster/editPoster",
+          "style": {}
+        },
+        {
+          "path": "pages/erpAuthManage/erpAuthManage",
+          "style": {}
+        },
+        {
+          "path": "pages/groupCateShowSetting/groupCateShowSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/orderLogisticsSetting/orderLogisticsSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/mpSubscribeSettings/mpSubscribeSettings",
+          "style": {}
+        },
+        {
+          "path": "pages/memberDistributionList/memberDistributionList",
+          "style": {}
+        },
+        {
+          "path": "pages/vipSettingForHelpSell/vipSettingForHelpSell",
+          "style": {}
+        },
+        {
+          "path": "pages/specialMemberLevelList/specialMemberLevelList",
+          "style": {}
+        },
+        {
+          "path": "pages/redPacket/redPacket",
+          "style": {}
+        },
+        {
+          "path": "pages/newRedPacket/newRedPacket",
+          "style": {}
+        },
+        {
+          "path": "pages/redPacketDetail/redPacketDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/redPacketStatistics/redPacketStatistics",
+          "style": {}
+        },
+        {
+          "path": "pages/videoDownloadSetting/videoDownloadSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/returnAutoCloseSetting/returnAutoCloseSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/subscribeRedPacket/subscribeRedPacket",
+          "style": {}
+        },
+        {
+          "path": "pages/exclusiveSelectMember/exclusiveSelectMember",
+          "style": {}
+        },
+        {
+          "path": "pages/exclusiveRedPacket/exclusiveRedPacket",
+          "style": {}
+        },
+        {
+          "path": "pages/exclusiveHistoryRecord/exclusiveHistoryRecord",
+          "style": {}
+        },
+        {
+          "path": "pages/createInputCoupon/createInputCoupon",
+          "style": {}
+        },
+        {
+          "path": "pages/inputCoupon/inputCoupon",
+          "style": {}
+        },
+        {
+          "path": "pages/newFirstDiscount/newFirstDiscount",
+          "style": {}
+        },
+        {
+          "path": "pages/firstDiscountRecord/firstDiscountRecord",
+          "style": {}
+        },
+        {
+          "path": "pages/setMembersRank/setMembersRank",
+          "style": {}
+        },
+        {
+          "path": "pages/dataCenter/dataCenter",
+          "style": {}
+        },
+        {
+          "path": "pages/myMembershipCards/index",
+          "style": {}
+        },
+        {
+          "path": "pages/areaRankLabelSet/index",
+          "style": {}
+        },
+        {
+          "path": "pages/modifyMemberDistribution/modifyMemberDistribution",
+          "style": {}
+        },
+        {
+          "path": "pages/settingSkin/settingSkin",
+          "style": {}
+        },
+        {
+          "path": "pages/settingFeed/settingFeed",
+          "style": {}
+        },
+        {
+          "path": "pages/settingNoShipping/settingNoShipping",
+          "style": {}
+        },
+        {
+          "path": "pages/settingNoShippingCity/settingNoShippingCity",
+          "style": {}
+        },
+        {
+          "path": "pages/settingNoShippingDistinct/settingNoShippingDistinct",
+          "style": {}
+        },
+        {
+          "path": "pages/promoLinkPreview/promoLinkPreview",
+          "style": {}
+        },
+        {
+          "path": "pages/promoLinkCreate/promoLinkCreate",
+          "style": {}
+        },
+        {
+          "path": "pages/promoLinkHistory/promoLinkHistory",
+          "style": {}
+        },
+        {
+          "path": "pages/promoLinkWorkWechat/promoLinkWorkWechat",
+          "style": {}
+        },
+        {
+          "path": "pages/allVipCards/allVipCards",
+          "style": {}
+        },
+        {
+          "path": "pages/setActivityMallEntrance/setActivityMallEntrance",
+          "style": {}
+        },
+        {
+          "path": "pages/setWaterMark/setWaterMark",
+          "style": {}
+        },
+        {
+          "path": "pages/growthBenefit/growthBenefit",
+          "style": {}
+        },
+        {
+          "path": "pages/viewHistory/viewHistory",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyDrawSet/luckyDrawSet",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyDrawManage/luckyDrawManage",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyDrawRecords/luckyDrawRecords",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyDrawConfirm/luckyDrawConfirm",
+          "style": {}
+        },
+        {
+          "path": "pages/reminderList/reminderList",
+          "style": {}
+        },
+        {
+          "path": "pages/privacySetting/privacySetting",
+          "style": {}
+        },
+        {
+          "path": "pages/adminBankFinance/adminBankFinance",
+          "style": {}
+        },
+        {
+          "path": "pages/groupOrderAdjust/groupOrderAdjust",
+          "style": {}
+        },
+        {
+          "path": "pages/inviteToMakeMoneyV3/inviteToMakeMoneyV3",
+          "style": {}
+        },
+        {
+          "path": "pages/riskCaptainReview/riskCaptainReview",
+          "style": {}
+        },
+        {
+          "path": "pages/wholesalerApply/wholesalerApply",
+          "style": {}
+        },
+        {
+          "path": "pages/redPacketUseDetail/redPacketUseDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/orderAdjustSetting/orderAdjustSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/orderExportSetting/orderExportSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/batchPersonCenterActivity/batchPersonCenterActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/manageStockActivity/manageStockActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/phoneNumberAuthentication/phoneNumberAuthentication",
+          "style": {}
+        },
+        {
+          "path": "pages/autoRefundSetting/autoRefundSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/authRealNameSelect/authRealNameSelect",
+          "style": {}
+        },
+        {
+          "path": "pages/authBusinessLicenseList/authBusinessLicenseList",
+          "style": {}
+        },
+        {
+          "path": "pages/authRealNameGuide/authRealNameGuide",
+          "style": {}
+        },
+        {
+          "path": "pages/authBusinessLicenseGuide/authBusinessLicenseGuide",
+          "style": {}
+        },
+        {
+          "path": "pages/addOrEditLicense/addOrEditLicense",
+          "style": {}
+        },
+        {
+          "path": "pages/batchEditCenterActivity/batchEditCenterActivity",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageActivity/",
+      "pages": [
+        {
+          "path": "pages/toServicePage/index",
+          "style": {}
+        },
+        {
+          "path": "pages/orderConfirm/orderConfirm",
+          "style": {}
+        },
+        {
+          "path": "pages/orderVerifyResult/orderVerifyResult",
+          "style": {}
+        },
+        {
+          "path": "pages/newInviteToMakeMoneyFromC/newInviteToMakeMoneyFromC",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellIntroduce/helpSellIntroduce",
+          "style": {}
+        },
+        {
+          "path": "pages/selfIntroduceSet/selfIntroduceSet",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellCommunityDataSetting/helpSellCommunityDataSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/myOrderListOfCaptain/myOrderListOfCaptain",
+          "style": {}
+        },
+        {
+          "path": "pages/inviteNewToGroupLanding/inviteNewToGroupLanding",
+          "style": {}
+        },
+        {
+          "path": "pages/starApplyLanding/starApplyLanding",
+          "style": {}
+        },
+        {
+          "path": "pages/starApplyPre/starApplyPre",
+          "style": {}
+        },
+        {
+          "path": "pages/starSelectActivity/starSelectActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/starApplyResult/starApplyResult",
+          "style": {}
+        },
+        {
+          "path": "pages/publishShareOrder/publishShareOrder",
+          "style": {}
+        },
+        {
+          "path": "pages/inviteShareOrderToC/inviteShareOrderToC",
+          "style": {}
+        },
+        {
+          "path": "pages/postOrder/postOrder",
+          "style": {}
+        },
+        {
+          "path": "pages/postList/postList",
+          "style": {}
+        },
+        {
+          "path": "pages/postDetail/postDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/postMaterialList/postMaterialList",
+          "style": {}
+        },
+        {
+          "path": "pages/lwLogisticsLanding/lwLogisticsLanding",
+          "style": {}
+        },
+        {
+          "path": "pages/lwPrizeDetail/lwPrizeDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/targetAsk/targetAsk",
+          "style": {}
+        },
+        {
+          "path": "pages/groupTool/groupTool",
+          "style": {}
+        },
+        {
+          "path": "pages/exclusivePlan/exclusivePlan",
+          "style": {}
+        },
+        {
+          "path": "pages/settleInApply/settleInApply",
+          "style": {}
+        },
+        {
+          "path": "pages/pullNewLanding/pullNewLanding",
+          "style": {}
+        },
+        {
+          "path": "pages/myLuckyLottery/myLuckyLottery",
+          "style": {}
+        },
+        {
+          "path": "pages/topicActivity/topicActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/topicActivityCover/topicActivityCover",
+          "style": {}
+        },
+        {
+          "path": "pages/topicActivitySelect/topicActivitySelect",
+          "style": {}
+        },
+        {
+          "path": "pages/inviteToMakeMoneyOldFriends/inviteToMakeMoneyOldFriends",
+          "style": {}
+        },
+        {
+          "path": "pages/starApplyAddress/starApplyAddress",
+          "style": {}
+        },
+        {
+          "path": "pages/newcomerStrategy/newcomerStrategy",
+          "style": {}
+        },
+        {
+          "path": "pages/customThemeActivity/customThemeActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyLeaderSupportPlanApply/supplyLeaderSupportPlanApply",
+          "style": {}
+        },
+        {
+          "path": "pages/selectGoodsCategory/selectGoodsCategory",
+          "style": {}
+        },
+        {
+          "path": "pages/customThemeActivityToC/customThemeActivityToC",
+          "style": {}
+        },
+        {
+          "path": "pages/summerRankActivity/summerRankActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/hotTopicArea/hotTopicArea",
+          "style": {}
+        },
+        {
+          "path": "pages/double11Feeds/double11Feeds",
+          "style": {}
+        },
+        {
+          "path": "pages/double11SetRedPacket/double11SetRedPacket",
+          "style": {}
+        },
+        {
+          "path": "pages/double11HelpSell/double11HelpSell",
+          "style": {}
+        },
+        {
+          "path": "pages/wordPasswordHelp/wordPasswordHelp",
+          "style": {}
+        },
+        {
+          "path": "pages/captainRecommendFeeds/captainRecommendFeeds",
+          "style": {}
+        },
+        {
+          "path": "pages/getRedpacketFromTask/getRedpacketFromTask",
+          "style": {}
+        },
+        {
+          "path": "pages/recommendedGroupLeader/recommendedGroupLeader",
+          "style": {}
+        },
+        {
+          "path": "pages/fissionCoupon/fissionCoupon",
+          "style": {}
+        },
+        {
+          "path": "pages/fissionCouponLanding/fissionCouponLanding",
+          "style": {}
+        },
+        {
+          "path": "pages/postFeaturedImage/postFeaturedImage",
+          "style": {}
+        },
+        {
+          "path": "pages/newcomerStrategyNewVersion/newcomerStrategyNewVersion",
+          "style": {}
+        },
+        {
+          "path": "pages/newComerResearch/newComerResearch",
+          "style": {}
+        },
+        {
+          "path": "pages/oldCommanderRecall/oldCommanderRecall",
+          "style": {}
+        },
+        {
+          "path": "pages/oldCommanderSimilarActivity/oldCommanderSimilarActivity",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageCreate/",
+      "pages": [
+        {
+          "path": "pages/mentionManager/mentionManager",
+          "style": {}
+        },
+        {
+          "path": "pages/mentionAddressCaptainInfo/index",
+          "style": {}
+        },
+        {
+          "path": "pages/categoryLibrary/categoryLibrary",
+          "style": {}
+        },
+        {
+          "path": "pages/importGoods/importGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/goodsLibrary/goodsLibrary",
+          "style": {}
+        },
+        {
+          "path": "pages/addGoods/addGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/createChain/createChain",
+          "style": {}
+        },
+        {
+          "path": "pages/storeListToB/storeListToB",
+          "style": {}
+        },
+        {
+          "path": "pages/deletedGoods/deletedGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/xcMaterialLibrary/xcMaterialLibrary",
+          "style": {}
+        },
+        {
+          "path": "pages/tabsManage/tabsManage",
+          "style": {}
+        },
+        {
+          "path": "pages/addSpecTemplete/addSpecTemplete",
+          "style": {}
+        },
+        {
+          "path": "pages/specTemplateManage/specTemplateManage",
+          "style": {}
+        },
+        {
+          "path": "pages/importGoodsFailResult/importGoodsFailResult",
+          "style": {}
+        },
+        {
+          "path": "pages/promotionSet/index",
+          "style": {}
+        },
+        {
+          "path": "pages/goodsEdit/goodsEdit",
+          "style": {}
+        },
+        {
+          "path": "pages/copyHistoryActivity/index",
+          "style": {}
+        },
+        {
+          "path": "pages/createChainDesc/createChainDesc",
+          "style": {}
+        },
+        {
+          "path": "pages/createDiscount/createDiscount",
+          "style": {}
+        },
+        {
+          "path": "pages/createDiscountAdd/createDiscountAdd",
+          "style": {}
+        },
+        {
+          "path": "pages/createDiscountBindGoods/createDiscountBindGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/goodsPicker/goodsPicker",
+          "style": {}
+        },
+        {
+          "path": "pages/ignoreVipSetting/ignoreVipSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/groupBuyGoodsSetting/groupBuyGoodsSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/groupBuyGuide/groupBuyGuide",
+          "style": {}
+        },
+        {
+          "path": "pages/communityList/communityList",
+          "style": {}
+        },
+        {
+          "path": "pages/multipleSpecSet/multipleSpecSet",
+          "style": {}
+        },
+        {
+          "path": "pages/addGoodsMultiSpec/addGoodsMultiSpec",
+          "style": {}
+        },
+        {
+          "path": "pages/addGoodsImage/addGoodsImage",
+          "style": {}
+        },
+        {
+          "path": "pages/logisticsMethod/logisticsMethod",
+          "style": {}
+        },
+        {
+          "path": "pages/userExtraInfo/userExtraInfo",
+          "style": {}
+        },
+        {
+          "path": "pages/setMention/setMention",
+          "style": {}
+        },
+        {
+          "path": "pages/setMentionBonus/index",
+          "style": {}
+        },
+        {
+          "path": "pages/localDistribution/localDistribution",
+          "style": {}
+        },
+        {
+          "path": "pages/deliverManage/deliverManage",
+          "style": {}
+        },
+        {
+          "path": "pages/deliverTemplateManage/deliverTemplateManage",
+          "style": {}
+        },
+        {
+          "path": "pages/deliverRuleManage/deliverRuleManage",
+          "style": {}
+        },
+        {
+          "path": "pages/deliverManageLocation/deliverManageLocation",
+          "style": {}
+        },
+        {
+          "path": "pages/deliverManageCity/deliverManageCity",
+          "style": {}
+        },
+        {
+          "path": "pages/addMentionAddress/addMentionAddress",
+          "style": {}
+        },
+        {
+          "path": "pages/commissionDistribution/index",
+          "style": {}
+        },
+        {
+          "path": "pages/chooseHelpSell/chooseHelpSell",
+          "style": {}
+        },
+        {
+          "path": "pages/newMemberCouponList/newMemberCouponList",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyWheel/luckyWheel",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyWheelConform/luckyWheelConform",
+          "style": {}
+        },
+        {
+          "path": "pages/mallPay/mallPay",
+          "style": {}
+        },
+        {
+          "path": "pages/createCouponAdd/index",
+          "style": {}
+        },
+        {
+          "path": "pages/imgMarkSet/imgMarkSet",
+          "style": {}
+        },
+        {
+          "path": "pages/stepPriceGoodsPicker/stepPriceGoodsPicker",
+          "style": {}
+        },
+        {
+          "path": "pages/stepPriceSetting/stepPriceSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/addLabel/addLabel",
+          "style": {}
+        },
+        {
+          "path": "pages/setLeadActivity/setLeadActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/groupAdminList/groupAdminList",
+          "style": {}
+        },
+        {
+          "path": "pages/addGifts/addGifts",
+          "style": {}
+        },
+        {
+          "path": "pages/addGiftEdit/addGiftEdit",
+          "style": {}
+        },
+        {
+          "path": "pages/groupAdminSetting/groupAdminSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/addStore/addStore",
+          "style": {}
+        },
+        {
+          "path": "pages/servicePromiseList/servicePromiseList",
+          "style": {}
+        },
+        {
+          "path": "pages/addServicePromise/addServicePromise",
+          "style": {}
+        },
+        {
+          "path": "pages/setLeadActivityConfig/setLeadActivityConfig",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyOrderSet/luckyOrderSet",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyOrderDetail/luckyOrderDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyOrderList/luckyOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/addAcgGoodsEdit/addAcgGoodsEdit",
+          "style": {}
+        },
+        {
+          "path": "pages/acgPosterSliceImage/acgPosterSliceImage",
+          "style": {}
+        },
+        {
+          "path": "pages/multipleSpecSetTutorial/multipleSpecSetTutorial",
+          "style": {}
+        },
+        {
+          "path": "pages/acgSelectGoodsIp/acgSelectGoodsIp",
+          "style": {}
+        },
+        {
+          "path": "pages/acgEditShippingTemplate/acgEditShippingTemplate",
+          "style": {}
+        },
+        {
+          "path": "pages/goodsPartEdit/goodsPartEdit",
+          "style": {}
+        },
+        {
+          "path": "pages/pointGoodsEdit/pointGoodsEdit",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageCreateSub/",
+      "pages": [
+        {
+          "path": "pages/xcAddByActivity/xcAddByActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/xcAddMaterial/xcAddMaterial",
+          "style": {}
+        },
+        {
+          "path": "pages/xcTimelineMaterial/xcTimelineMaterial",
+          "style": {}
+        },
+        {
+          "path": "pages/activityFeaturedMaterial/activityFeaturedMaterial",
+          "style": {}
+        },
+        {
+          "path": "pages/xcMaterialLibrary/xcMaterialLibrary",
+          "style": {}
+        },
+        {
+          "path": "pages/xcMaterialDetail/xcMaterialDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/xcPersonalCenter/xcPersonalCenter",
+          "style": {}
+        },
+        {
+          "path": "pages/xcChooseLabel/xcChooseLabel",
+          "style": {}
+        },
+        {
+          "path": "pages/xcSceneTagIntroduce/xcSceneTagIntroduce",
+          "style": {}
+        },
+        {
+          "path": "pages/xcSceneTagSetting/xcSceneTagSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/addActivityFeaturedMaterial/addActivityFeaturedMaterial",
+          "style": {}
+        },
+        {
+          "path": "pages/addActivityFeaturedMaterialGuide/addActivityFeaturedMaterialGuide",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageScan/",
+      "pages": [
+        {
+          "path": "pages/payScan/payScan",
+          "style": {}
+        },
+        {
+          "path": "pages/payScanInit/payScanInit",
+          "style": {}
+        },
+        {
+          "path": "pages/payRecords/payRecords",
+          "style": {}
+        },
+        {
+          "path": "pages/payRecordDetail/payRecordDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/collectionManage/collectionManage",
+          "style": {}
+        },
+        {
+          "path": "pages/localLifeScan/localLifeScan",
+          "style": {}
+        },
+        {
+          "path": "pages/localLifeVerify/localLifeVerify",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageSupply/",
+      "pages": [
+        {
+          "path": "pages/supplyMessageBox/supplyMessageBox",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyOrderManage/supplyOrderManage",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyAfterSaleApply/supplyAfterSaleApply",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyAfterSaleDetail/supplyAfterSaleDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyAfterSaleDelivery/supplyAfterSaleDelivery",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyAfterSaleReturnGoods/supplyAfterSaleReturnGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/officeGoodsDetail/officeGoodsDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/officeGoodsLibrary/officeGoodsLibrary",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyChainSearch/supplyChainSearch",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyChainReviewList/supplyChainReviewList",
+          "style": {}
+        },
+        {
+          "path": "pages/stockManageV3/stockManageV3",
+          "style": {}
+        },
+        {
+          "path": "pages/stockCheckoutV3/stockCheckoutV3",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyChildOrderList/supplyChildOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyPurchaseOrder/supplyPurchaseOrder",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyAfterSalesSelect/supplyAfterSalesSelect",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyWorkOrderManage/supplyWorkOrderManage",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyWorkOrderSelect/supplyWorkOrderSelect",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyWorkOrderCreate/supplyWorkOrderCreate",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyWorkOrderDetail/supplyWorkOrderDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyWorkOrderAddInfo/supplyWorkOrderAddInfo",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseManage/purchaseManage",
+          "style": {}
+        },
+        {
+          "path": "pages/hasPurchasedList/hasPurchasedList",
+          "style": {}
+        },
+        {
+          "path": "pages/hasPurchasedBatchPay/hasPurchasedBatchPay",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseDetail/purchaseDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseRelate/purchaseRelate",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSelect/purchaseSelect",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseOrderList/purchaseOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseAfterSales/purchaseAfterSales",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseAfterSalesList/purchaseAfterSalesList",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseRelateActivity/purchaseRelateActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseUnbindActivity/purchaseUnbindActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseOrderDetail/purchaseOrderDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseApplyRefund/purchaseApplyRefund",
+          "style": {}
+        },
+        {
+          "path": "pages/officialHelpSellActivityList/officialHelpSellActivityList",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyFavorites/supplyFavorites",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyPayRecords/supplyPayRecords",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseCheckout/purchaseCheckout",
+          "style": {}
+        },
+        {
+          "path": "pages/myPurchaseSupplier/myPurchaseSupplier",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseInviteCaptain/purchaseInviteCaptain",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseInviteSupplier/purchaseInviteSupplier",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyChainRecommend/supplyChainRecommend",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyBatchPay/supplyBatchPay",
+          "style": {}
+        },
+        {
+          "path": "pages/newGoodsCalendar/newGoodsCalendar",
+          "style": {}
+        },
+        {
+          "path": "pages/officialBrandList/officialBrandList",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseAutoPushSetting/purchaseAutoPushSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/quickCreatePurchase/quickCreatePurchase",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyChainCoupon/supplyChainCoupon",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseOrderClose/purchaseOrderClose",
+          "style": {}
+        },
+        {
+          "path": "pages/supplySuperHotPage/supplySuperHotPage",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyHotGoodsDetail/supplyHotGoodsDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyMessageCategory/supplyMessageCategory",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyElectronicEduList/supplyElectronicEduList",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyTemplateActPreview/supplyTemplateActPreview",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierPlatform/purchaseSupplierPlatform",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierHomepageNew/purchaseSupplierHomepageNew",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierFindGoodsPage/purchaseSupplierFindGoodsPage",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierQuotationList/purchaseSupplierQuotationList",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierFindTaskDetail/purchaseSupplierFindTaskDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierQuotationDetail/purchaseSupplierQuotationDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierCreateQuotation/purchaseSupplierCreateQuotation",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierSearchBrand/purchaseSupplierSearchBrand",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierBrandPage/purchaseSupplierBrandPage",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyMaterial/supplyMaterial",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierGoodsDetail/purchaseSupplierGoodsDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyAuthPreview/supplyAuthPreview",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierCaptainReview/purchaseSupplierCaptainReview",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierBrandCategory/purchaseSupplierBrandCategory",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierHotBrands/purchaseSupplierHotBrands",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierContact/purchaseSupplierContact",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierSamplePay/purchaseSupplierSamplePay",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSampleOrderDetail/purchaseSampleOrderDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSampleAddressManage/purchaseSampleAddressManage",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSampleExpressDetail/purchaseSampleExpressDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSampleAddressExport/purchaseSampleAddressExport",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseSupplierSelection/purchaseSupplierSelection",
+          "style": {}
+        },
+        {
+          "path": "pages/purchaseGoodsPriceNotice/purchaseGoodsPriceNotice",
+          "style": {}
+        },
+        {
+          "path": "pages/settleRedPacket/settleRedPacket",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyReopenBrandList/supplyReopenBrandList",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageToC/",
+      "pages": [
+        {
+          "path": "pages/acgPaymentTips/acgPaymentTips",
+          "style": {}
+        },
+        {
+          "path": "pages/orderDetail/orderDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/toPayOrderDetail/toPayOrderDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/exclusiveLandPage/exclusiveLandPage",
+          "style": {}
+        },
+        {
+          "path": "pages/groupBuyDetail/groupBuyDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/personCenterToC/personCenterToC",
+          "style": {}
+        },
+        {
+          "path": "pages/weeklyRecommend/weeklyRecommend",
+          "style": {}
+        },
+        {
+          "path": "pages/myOrderList/myOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/orderAddGoods/orderAddGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/myToReceiveOrderList/myToReceiveOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/orderReceiveConfirm/orderReceiveConfirm",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellIntroduceToC/helpSellIntroduceToC",
+          "style": {}
+        },
+        {
+          "path": "pages/hotSellActivityList/hotSellActivityList",
+          "style": {}
+        },
+        {
+          "path": "pages/inputCouponToC/inputCouponToC",
+          "style": {}
+        },
+        {
+          "path": "pages/myJoinGroup/myJoinGroup",
+          "style": {}
+        },
+        {
+          "path": "pages/logisticsInfo/logisticsInfo",
+          "style": {}
+        },
+        {
+          "path": "pages/orderRefundToC/orderRefundToC",
+          "style": {}
+        },
+        {
+          "path": "pages/addAfterSalesExpress/addAfterSalesExpress",
+          "style": {}
+        },
+        {
+          "path": "pages/address/address",
+          "style": {}
+        },
+        {
+          "path": "pages/indexSearch/indexSearch",
+          "style": {}
+        },
+        {
+          "path": "pages/mentionAdress/mentionAdress",
+          "style": {}
+        },
+        {
+          "path": "pages/couponCenter/couponCenter",
+          "style": {}
+        },
+        {
+          "path": "pages/aggreOpenActivityMsg/aggreOpenActivityMsg",
+          "style": {}
+        },
+        {
+          "path": "pages/shoppingCart/shoppingCart",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellRelationIntroduceToC/helpSellRelationIntroduceToC",
+          "style": {}
+        },
+        {
+          "path": "pages/indexSearchResult/indexSearchResult",
+          "style": {}
+        },
+        {
+          "path": "pages/localLivingGoodsLibrary/localLivingGoodsLibrary",
+          "style": {}
+        },
+        {
+          "path": "pages/captainLocalLivingGoods/captainLocalLivingGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/officialAidStatLand/officialAidStatLand",
+          "style": {}
+        },
+        {
+          "path": "pages/localLivingResourceLand/localLivingResourceLand",
+          "style": {}
+        },
+        {
+          "path": "pages/localLivingSearch/localLivingSearch",
+          "style": {}
+        },
+        {
+          "path": "pages/localLivingSearchResult/localLivingSearchResult",
+          "style": {}
+        },
+        {
+          "path": "pages/storeList/storeList",
+          "style": {}
+        },
+        {
+          "path": "pages/localLivingPosSelect/localLivingPosSelect",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyGroupActivityList/supplyGroupActivityList",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellPushReceive/helpSellPushReceive",
+          "style": {}
+        },
+        {
+          "path": "pages/moments/moments",
+          "style": {}
+        },
+        {
+          "path": "pages/couponReceive/couponReceive",
+          "style": {}
+        },
+        {
+          "path": "pages/luckyOrderToC/luckyOrderToC",
+          "style": {}
+        },
+        {
+          "path": "pages/groupLicensePreview/groupLicensePreview",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageOther/",
+      "pages": [
+        {
+          "path": "pages/risk/risk",
+          "style": {}
+        },
+        {
+          "path": "pages/riskH5/riskH5",
+          "style": {}
+        },
+        {
+          "path": "pages/backdoor/backdoor",
+          "style": {}
+        },
+        {
+          "path": "pages/chatDetail/chatDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/chatOrderList/chatOrderList",
+          "style": {}
+        },
+        {
+          "path": "pages/editGroup/index",
+          "style": {}
+        },
+        {
+          "path": "pages/editReplyMsg/index",
+          "style": {}
+        },
+        {
+          "path": "pages/replyDetailPage/index",
+          "style": {}
+        },
+        {
+          "path": "pages/verifyRisk/verifyRisk",
+          "style": {}
+        },
+        {
+          "path": "pages/chatSetting/index",
+          "style": {}
+        },
+        {
+          "path": "pages/messageReceiveOverview/messageReceiveOverview",
+          "style": {}
+        },
+        {
+          "path": "pages/chatAutoReplySetting/index",
+          "style": {}
+        },
+        {
+          "path": "pages/chatAutoReplySettingList/chatAutoReplySettingList",
+          "style": {}
+        },
+        {
+          "path": "pages/chatAutoReplyCommonProblem/chatAutoReplyCommonProblem",
+          "style": {}
+        },
+        {
+          "path": "pages/chatAutoReplyCommonProblemEdit/chatAutoReplyCommonProblemEdit",
+          "style": {}
+        },
+        {
+          "path": "pages/chatAutoReplyActivityList/index",
+          "style": {}
+        },
+        {
+          "path": "pages/chatSearch/chatSearch",
+          "style": {}
+        },
+        {
+          "path": "pages/chatSearchMessage/chatSearchMessage",
+          "style": {}
+        },
+        {
+          "path": "pages/chatTransfer/index",
+          "style": {}
+        },
+        {
+          "path": "pages/videoPlay/videoPlay",
+          "style": {}
+        },
+        {
+          "path": "pages/chatCenter/index",
+          "style": {}
+        },
+        {
+          "path": "pages/systemChatDetail/systemChatDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/orderConfirm/orderConfirm",
+          "style": {}
+        },
+        {
+          "path": "pages/pointGoodsDetail/pointGoodsDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/pointSetting/pointSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/shareInviteSupplyComments/shareInviteSupplyComments",
+          "style": {}
+        },
+        {
+          "path": "pages/feedBack/feedBack",
+          "style": {}
+        },
+        {
+          "path": "pages/feedBackList/feedBackList",
+          "style": {}
+        },
+        {
+          "path": "pages/feedBackDetail/feedBackDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/channelSubscribe/channelSubscribe",
+          "style": {}
+        },
+        {
+          "path": "pages/createChannelSubscribe/createChannelSubscribe",
+          "style": {}
+        },
+        {
+          "path": "pages/authorizationDocument/authorizationDocument",
+          "style": {}
+        },
+        {
+          "path": "pages/mallLogout/mallLogout",
+          "style": {}
+        },
+        {
+          "path": "pages/mallLogoutOrder/mallLogoutOrder",
+          "style": {}
+        },
+        {
+          "path": "pages/forbidenActivityNoteList/forbidenActivityNoteList",
+          "style": {}
+        },
+        {
+          "path": "pages/deliveryFlowAuth/deliveryFlowAuth",
+          "style": {}
+        },
+        {
+          "path": "pages/captainChatGroup/captainChatGroup",
+          "style": {}
+        },
+        {
+          "path": "pages/captainCourseCenter/captainCourseCenter",
+          "style": {}
+        },
+        {
+          "path": "pages/forbiddenVisit/forbiddenVisit",
+          "style": {}
+        },
+        {
+          "path": "pages/complaintsList/complaintsList",
+          "style": {}
+        },
+        {
+          "path": "pages/complaintDetail/complaintDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/complaintAppeal/complaintAppeal",
+          "style": {}
+        },
+        {
+          "path": "pages/afterSalesTel/afterSalesTel",
+          "style": {}
+        },
+        {
+          "path": "pages/revealList/revealList",
+          "style": {}
+        },
+        {
+          "path": "pages/downloadFile/downloadFile",
+          "style": {}
+        },
+        {
+          "path": "pages/emptyPrivacyPolicyPage/emptyPrivacyPolicyPage",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageMallToB/",
+      "pages": [
+        {
+          "path": "pages/mallSetting/mallSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/mallHome/mallHome",
+          "style": {}
+        },
+        {
+          "path": "pages/mallShare/mallShare",
+          "style": {}
+        },
+        {
+          "path": "pages/mallGoods/mallGoods",
+          "style": {}
+        },
+        {
+          "path": "pages/mallCategory/mallCategory",
+          "style": {}
+        },
+        {
+          "path": "pages/mallDiscountList/mallDiscountList",
+          "style": {}
+        },
+        {
+          "path": "pages/mallDiscountEdit/mallDiscountEdit",
+          "style": {}
+        },
+        {
+          "path": "pages/mallLanding/mallLanding",
+          "style": {}
+        },
+        {
+          "path": "pages/distributionSetting/distributionSetting",
+          "style": {}
+        },
+        {
+          "path": "pages/styleTemplate/styleTemplate",
+          "style": {}
+        },
+        {
+          "path": "pages/styleTemplatePreview/styleTemplatePreview",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageMall/",
+      "pages": [
+        {
+          "path": "pages/captainShop/captainShop",
+          "style": {}
+        },
+        {
+          "path": "pages/shopCart/shopCart",
+          "style": {}
+        },
+        {
+          "path": "pages/shopGoodsDetail/shopGoodsDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/userDetailOfShop/userDetailOfShop",
+          "style": {}
+        },
+        {
+          "path": "pages/discountArea/discountArea",
+          "style": {}
+        },
+        {
+          "path": "pages/spikeArea/spikeArea",
+          "style": {}
+        },
+        {
+          "path": "pages/searchArea/searchArea",
+          "style": {}
+        },
+        {
+          "path": "pages/categoryGood/categoryGood",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageCheckout/",
+      "pages": [
+        {
+          "path": "pages/orderCheckout/orderCheckout",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageHelpSell/",
+      "pages": [
+        {
+          "path": "pages/recoCommDetail/recoCommDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/setRecoCommison/setRecoCommison",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellActivity/helpSellActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellRecords/helpSellRecords",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellDetail/helpSellDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellWaitReview/helpSellWaitReview",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerRankList/helpSellerRankList",
+          "style": {}
+        },
+        {
+          "path": "pages/commissionDetail/commissionDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/commissionManager/index",
+          "style": {}
+        },
+        {
+          "path": "pages/recHelpSellerManage/recHelpSellerManage",
+          "style": {}
+        },
+        {
+          "path": "pages/recHelpSellerCommissionDetail/recHelpSellerCommissionDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellAutoCheck/helpSellAutoCheck",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellAutoCheckPreview/helpSellAutoCheckPreview",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellChangeHistory/helpSellChangeHistory",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellMigrate/helpSellMigrate",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerExtraBonus/index",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerFilter/helpSellerFilter",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerGroup/helpSellerGroup",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerManage/helpSellerManage",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerMessage/helpSellerMessage",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerBatchManager/helpSellerBatchManager",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerGroupSelect/helpSellerGroupSelect",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerPromotion/helpSellerPromotion",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerBatchApply/helpSellerBatchApply",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerBatchApplyReport/helpSellerBatchApplyReport",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerBatchRec/helpSellerBatchRec",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerBatchRecGroup/helpSellerBatchRecGroup",
+          "style": {}
+        },
+        {
+          "path": "pages/mangeHelpseller/mangeHelpseller",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellRewardToC/helpSellRewardToC",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellRewardDetail/helpSellRewardDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellRewardList/helpSellRewardList",
+          "style": {}
+        },
+        {
+          "path": "pages/lhbRecordToC/lhbRecordToC",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellRewardRecord/helpSellRewardRecord",
+          "style": {}
+        },
+        {
+          "path": "pages/setHelpSellReward/setHelpSellReward",
+          "style": {}
+        },
+        {
+          "path": "pages/chooseJoinActivity/chooseJoinActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/noParticipateLhb/noParticipateLhb",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerSelection/helpSellerSelection",
+          "style": {}
+        },
+        {
+          "path": "pages/setBonusList/setBonusList",
+          "style": {}
+        },
+        {
+          "path": "pages/todayStarCaptains/todayStarCaptains",
+          "style": {}
+        },
+        {
+          "path": "pages/recommendStarActivity/recommendStarActivity",
+          "style": {}
+        },
+        {
+          "path": "pages/starActivityZone/starActivityZone",
+          "style": {}
+        },
+        {
+          "path": "pages/hsAllComments/hsAllComments",
+          "style": {}
+        },
+        {
+          "path": "pages/hsActivityComments/hsActivityComments",
+          "style": {}
+        },
+        {
+          "path": "pages/partCommissionManage/partCommissionManage",
+          "style": {}
+        },
+        {
+          "path": "pages/evaluateSingleSupply/evaluateSingleSupply",
+          "style": {}
+        },
+        {
+          "path": "pages/inviteCommentSupply/inviteCommentSupply",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyComments/supplyComments",
+          "style": {}
+        },
+        {
+          "path": "pages/commentDetail/commentDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/newReplyMessage/newReplyMessage",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyCommentFeeds/supplyCommentFeeds",
+          "style": {}
+        },
+        {
+          "path": "pages/starManageCenter/starManageCenter",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellRelationIntroduce/helpSellRelationIntroduce",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellCircle/helpSellCircle",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellCircleCenter/helpSellCircleCenter",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellCircleIntro/helpSellCircleIntro",
+          "style": {}
+        },
+        {
+          "path": "pages/groupingManager/groupingManager",
+          "style": {}
+        },
+        {
+          "path": "pages/lhbRewardPay/lhbRewardPay",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyGroupRecycleList/supplyGroupRecycleList",
+          "style": {}
+        },
+        {
+          "path": "pages/supplyerManage/supplyerManage",
+          "style": {}
+        },
+        {
+          "path": "pages/newRelationList/newRelationList",
+          "style": {}
+        },
+        {
+          "path": "pages/invitationRecommender/invitationRecommender",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerOperationPlan/helpSellerOperationPlan",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerOperationGrouper/helpSellerOperationGrouper",
+          "style": {}
+        },
+        {
+          "path": "pages/createOperationPlan/createOperationPlan",
+          "style": {}
+        },
+        {
+          "path": "pages/operationPlanDetail/operationPlanDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/todayStarEdu/todayStarEdu",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerOperationPreview/helpSellerOperationPreview",
+          "style": {}
+        },
+        {
+          "path": "pages/setStarMark/setStarMark",
+          "style": {}
+        },
+        {
+          "path": "pages/todayStarQr/todayStarQr",
+          "style": {}
+        },
+        {
+          "path": "pages/autoBatchPlan/autoBatchPlan",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellUserDetailToC/helpSellUserDetailToC",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellChannelList/helpSellChannelList",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellChannelData/helpSellChannelData",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "package_c/",
+      "pages": [
+        {
+          "path": "pay/pay",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageCharts/",
+      "pages": [
+        {
+          "path": "pages/groupChatData/groupChatData",
+          "style": {}
+        },
+        {
+          "path": "pages/allGroupChatData/allGroupChatData",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellDetail/helpSellDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/starManageCenter/starManageCenter",
+          "style": {}
+        },
+        {
+          "path": "pages/groupChatDataDesc/groupChatDataDesc",
+          "style": {}
+        },
+        {
+          "path": "pages/helpSellerOperationPlan/helpSellerOperationPlan",
+          "style": {}
+        },
+        {
+          "path": "pages/cargoGrade/cargoGrade",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageAuth/",
+      "pages": [
+        {
+          "path": "pages/modifyMallMobile/modifyMallMobile",
+          "style": {}
+        },
+        {
+          "path": "pages/editRealName/editRealName",
+          "style": {}
+        },
+        {
+          "path": "pages/brandQualificationsList/brandQualificationsList",
+          "style": {}
+        },
+        {
+          "path": "pages/brandQualificationsDetail/brandQualificationsDetail",
+          "style": {}
+        },
+        {
+          "path": "pages/editBrandQualifications/editBrandQualifications",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageLogistics/",
+      "pages": [
+        {
+          "path": "pages/logisticsInfo/logisticsInfo",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "packageDemo/",
+      "pages": [
+        {
+          "path": "pages/activity/activity",
+          "style": {}
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "path": "packageMain/pages/index/index",
+      "style": {
+        "usingComponents": {
+          "s": "../../../e/b4/h/b",
+          "h0": "../../../d/j/c",
+          "eu": "../../../e/dv/d",
+          "e7": "../../../d/e/c",
+          "bw": "../../../e/b4/f/c",
+          "o8": "../../../mainAsy/a/cv/e/a",
+          "cs": "../../../mainAsy/a/ci",
+          "o9": "../../../d/a/a",
+          "g": "../../../e/bz/d",
+          "c2": "../../../e/db/c",
+          "n3": "../../../mainAsy/a/cn/b",
+          "jr": "../../../e/en/a",
+          "o_": "../../../mainAsy/a/c0/a",
+          "e": "../../../e/b1/b",
+          "o5": "../../../mainAsy/a/bx",
+          "a1": "../../../mainAsy/a/d",
+          "pa": "../../../mainAsy/a/cf",
+          "i": "../../../e/cl/b",
+          "an": "../../../e/ep/b",
+          "jv": "../../../mainAsy/a/cx",
+          "pb": "../../../mainAsy/a/cv/d/a",
+          "dx": "../../../activityAsy/a/m",
+          "pc": "../../../mainAsy/a/cm/a",
+          "n8": "../../../mainAsy/a/cp/b",
+          "pd": "../../../mainAsy/a/cu/b",
+          "pe": "../../../mainAsy/a/cv/a/b",
+          "pf": "../../../mainAsy/a/cv/b/b",
+          "pg": "../../../mainAsy/a/cv/c/a",
+          "ph": "./b/b/b",
+          "pi": "./b/c/b",
+          "pj": "./b/e/b",
+          "lw": "../../../e/dh/a",
+          "lx": "../../../e/dg/a",
+          "r": "../../../e/c2/a",
+          "a": "../../../e/bv/e"
+        },
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "black",
+        "navigationBarBackgroundColor": "#FFFFFF",
+        "backgroundTextStyle": "dark",
+        "onReachBottomDistance": 50,
+        "enablePullDownRefresh": true,
+        "handleWebviewPreload": "manual",
+        "componentPlaceholder": {
+          "cs": "view",
+          "o5": "view",
+          "a1": "view",
+          "pa": "view",
+          "jv": "view",
+          "dx": "view",
+          "o8": "view",
+          "o_": "view",
+          "pc": "view",
+          "pf": "view",
+          "pg": "view",
+          "pe": "view",
+          "eu": "view",
+          "an": "view",
+          "i": "view",
+          "n8": "view",
+          "pd": "view",
+          "n3": "view",
+          "pb": "view",
+          "bw": "view"
+        }
+      }
+    },
+    {
+      "path": "packageMain/pages/personCenter/personCenter",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "black",
+        "navigationBarBackgroundColor": "#FFFFFF",
+        "backgroundTextStyle": "dark",
+        "onReachBottomDistance": 50,
+        "enablePullDownRefresh": true,
+        "navigationBarTitleText": "",
+        "usingComponents": {
+          "b4": "../../../e/p/a",
+          "cs": "../../../mainAsy/a/ci",
+          "pk": "../../../mainAsy/a/cy",
+          "el": "../../../e/b5/c",
+          "s": "../../../e/b4/h/b",
+          "bw": "../../../e/b4/f/c",
+          "hz": "../../../d/m/a",
+          "eu": "../../../e/dv/d",
+          "j": "../../../e/b6/b",
+          "aa": "../../../d/f/a",
+          "fe": "../../../mainAsy/a/bu",
+          "d2": "../../../e/cs/a",
+          "pl": "./a/a",
+          "e7": "../../../d/e/c",
+          "e": "../../../e/b1/b",
+          "o9": "../../../d/a/a",
+          "g": "../../../e/bz/d",
+          "an": "../../../e/ep/b",
+          "h5": "../../../e/b4/j/a",
+          "i": "../../../e/cl/b",
+          "gw": "../../../mainAsy/a/cc",
+          "fh": "../../../mainAsy/a/cd",
+          "pm": "./d/b",
+          "c2": "../../../e/db/c",
+          "os": "../../../mainAsy/a/by",
+          "ju": "../../../mainAsy/a/e",
+          "o_": "../../../mainAsy/a/c0/a",
+          "o5": "../../../mainAsy/a/bx",
+          "pn": "../../../e/b4/i/a",
+          "b8": "../../../e/bi/a",
+          "po": "./e/a",
+          "h0": "../../../d/j/c",
+          "fj": "../../../mainAsy/a/ck",
+          "d8": "../../../mainAsy/a/cj",
+          "c": "../../../e/b4/e/a",
+          "pp": "./f/a",
+          "pq": "../../../mainAsy/a/cs/b",
+          "r": "../../../e/c2/a",
+          "a": "../../../e/bv/e"
+        },
+        "componentPlaceholder": {
+          "cs": "view",
+          "pk": "view",
+          "fe": "view",
+          "gw": "view",
+          "fh": "view",
+          "os": "view",
+          "ju": "view",
+          "o5": "view",
+          "fj": "view",
+          "d8": "view",
+          "pq": "view",
+          "o_": "view"
+        }
+      }
+    },
+    {
+      "path": "packageMain/pages/createGroup/createGroup",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "black",
+        "navigationBarBackgroundColor": "#FFFFFF",
+        "backgroundTextStyle": "dark",
+        "onReachBottomDistance": 50,
+        "enablePullDownRefresh": false,
+        "navigationBarTitleText": "",
+        "usingComponents": {
+          "el": "../../../e/b5/c",
+          "o7": "../../../d/g/a",
+          "b4": "../../../e/p/a",
+          "p": "../../../e/b7/c",
+          "ej": "../../../e/d7/a",
+          "e": "../../../e/b1/b",
+          "c": "../../../e/b4/e/a",
+          "e7": "../../../d/e/c",
+          "g": "../../../e/bz/d",
+          "r": "../../../e/c2/a",
+          "a": "../../../e/bv/e"
+        }
+      }
+    },
+    {
+      "path": "packageMain/pages/complexOrderList/complexOrderList",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "black",
+        "navigationBarBackgroundColor": "#FFFFFF",
+        "backgroundTextStyle": "dark",
+        "onReachBottomDistance": 50,
+        "enablePullDownRefresh": true,
+        "navigationBarTitleText": "",
+        "usingComponents": {
+          "b4": "../../../e/p/a",
+          "an": "../../../e/ep/b",
+          "el": "../../../e/b5/c",
+          "bw": "../../../e/b4/f/c",
+          "cs": "../../../mainAsy/a/ci",
+          "o2": "../../../e/co/c",
+          "e7": "../../../d/e/c",
+          "o3": "../../../e/i/a",
+          "o4": "../../../mainAsy/a/b2",
+          "o5": "../../../mainAsy/a/bx",
+          "c2": "../../../e/db/c",
+          "e": "../../../e/b1/b",
+          "c": "../../../e/b4/e/a",
+          "o6": "../../../mainAsy/a/a/a",
+          "r": "../../../e/c2/a",
+          "a": "../../../e/bv/e"
+        },
+        "componentPlaceholder": {
+          "cs": "view",
+          "o4": "view",
+          "o5": "view",
+          "o6": "view"
+        }
+      }
+    },
+    {
+      "path": "packageMain/pages/chatCenter/index",
+      "style": {
+        "usingComponents": {
+          "el": "../../../e/b5/c",
+          "ox": "./c/a",
+          "oy": "./f/a",
+          "he": "./a/a",
+          "oz": "./h/a",
+          "bw": "../../../e/b4/f/c",
+          "s": "../../../e/b4/h/b",
+          "cq": "../../../e/dq/a",
+          "cs": "../../../mainAsy/a/ci",
+          "o0": "../../../mainAsy/a/bz",
+          "an": "../../../e/ep/b",
+          "c2": "../../../e/db/c",
+          "o1": "../../../mainAsy/a/cw",
+          "e": "../../../e/b1/b",
+          "h0": "../../../d/j/c",
+          "t": "../../../e/b4/a/a",
+          "eu": "../../../e/dv/d",
+          "d8": "../../../mainAsy/a/cj",
+          "b4": "../../../e/p/a",
+          "j": "../../../e/b6/b",
+          "g": "../../../e/bz/d",
+          "r": "../../../e/c2/a",
+          "a": "../../../e/bv/e"
+        },
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "black",
+        "navigationBarBackgroundColor": "#FFFFFF",
+        "backgroundTextStyle": "dark",
+        "componentPlaceholder": {
+          "cs": "view",
+          "o0": "view",
+          "o1": "view",
+          "d8": "view"
+        }
+      }
+    }
+  ],
+  "globalStyle": {
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#f0f0f0",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "black"
+  }
+}

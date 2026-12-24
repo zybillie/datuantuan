@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({b:[t.s],p:{initValue:[0,"",function(){this.initValue()}],followerInfo:[3,{}]},d:{text:""},lifetimes:{attached(){this.initValue()}},m:{initValue(){var{initValue:t}=this.data;t&&this.s({text:t})},close(){this.t("close")},onConfirm(){var{text:t=""}=this.data;this.t("confirm",{value:t.trim()})}}});

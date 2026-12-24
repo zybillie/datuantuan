@@ -1,0 +1,136 @@
+<v class="hlx">
+    <v class="bhv">
+        <v class="awl">
+            <a src="wx/1b48.png" vClass="hly"></a>
+        </v>
+        <v class="awm">
+            <v class="fl2">
+                <v class="hlz">{{captainData.nickName}}</v>
+                <v class="hl0">
+                    <v bind:tap="goToChat" class="btn a13">
+                        <a src="wx/ed40.png" vClass="gp"></a>
+                        <text>客服</text>
+                        <v class="nl" wx:if="{{chatRedPointValue}}"></v>
+                    </v>
+                    <v bind:tap="Cm" class="btn ap2" wx:if="{{isSelf||isAdmin}}">
+                        <a src="wx/8726.png" vClass="gp"></a>
+                        <text>编辑</text>
+                    </v>
+                    <block wx:else>
+                        <bp needPendingAfterFollow autoFollow="{{autoFollow}}" bind:onSubscribeChange="handleSubscribeChange" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" loadCaptainInfoFinish="{{loadCaptainInfoFinish}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" refSubCodeNo="{{refSubCodeNo}}" useExternal="0" userNo="{{captainData.userNo}}">
+                            <v class="btn subs {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'co2':''}}">
+                                <a src="wx/bbf3.png" vClass="gp" wx:if="{{!( hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></a>
+                                <text>{{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}}</text>
+                            </v>
+                        </bp>
+                        <i8 bind:onSubscribeChange="handleSubscribeChange" bind:updateSubscribeRedpacketInfo="updateSubscribeRedpacketInfo" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" storageKey="{{followToastCenterKey}}" subscribeChange="{{subscribeChange}}" userNo="{{captainData.userNo}}" wx:if="{{captainData.userNo}}"></i8>
+                    </block>
+                </v>
+            </v>
+            <v class="abi">供应链精选爆款，高额帮卖佣金</v>
+        </v>
+    </v>
+    <v class="hl1">
+        <a src="wx/0444.png" vClass="hl2"></a>
+    </v>
+    <v class="h5" wx:if="{{isSelf||isAdmin}}">
+        <v class="hkg hkh">
+            <v class="hki">
+                <v bindtap="handleToHelpSell" class="e1o">
+                    <a src="{{captainData.showSupplyIntro?imgUtil.getCDNImgURL('wx/4c32'):imgUtil.getCDNImgURL('wx/f94a')}}" vClass="gp"></a>
+                    <v class="hkm">
+                        <v class="t">{{captainData.showSupplyIntro?'帮卖介绍':'团长介绍'}}</v>
+                        <v class="abi">让团员更信任你</v>
+                    </v>
+                </v>
+                <v class="_w"></v>
+                <v bindtap="lb" class="hkj">
+                    <a src="wx/9ca6.png" vClass="gp"></a>
+                    <v class="hkm">
+                        <v class="t">团员晒单({{total}})</v>
+                        <v class="abi">看看大家的评价</v>
+                    </v>
+                </v>
+            </v>
+            <v bind:tap="C5" class="hko" wx:if="{{showXcMaterialEntry}}">
+                <v class="t">我的相册素材号</v>
+                <v class="ev"></v>
+            </v>
+        </v>
+    </v>
+    <v class="h5" wx:elif="{{isHelpSell}}">
+        <v class="hkg">
+            <v class="hki">
+                <v bindtap="C6" class="e1o">
+                    <a src="wx/f94a.png" vClass="gp"></a>
+                    <v class="hkm">
+                        <v class="t">供货团长详请</v>
+                        <v class="abi">官方货源 高佣金</v>
+                    </v>
+                </v>
+                <v class="_w"></v>
+                <v bindtap="lb" class="hkj">
+                    <a src="wx/9ca6.png" vClass="gp"></a>
+                    <v class="hkm">
+                        <v class="t">团员晒单({{total}})</v>
+                        <v class="abi">看看大家的评价</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="h5" wx:elif="{{captainData.showHelpSellSection}}">
+        <v class="hkg hkh">
+            <v class="hki">
+                <v bindtap="handleToHelpSell" class="e1o" wx:if="{{captainData.showSupplyIntro}}">
+                    <a src="wx/4c32.png" vClass="gp"></a>
+                    <v class="hkm">
+                        <v class="t">申请帮卖</v>
+                        <v class="abi">官方货源 高佣金</v>
+                    </v>
+                </v>
+                <v class="_w" wx:if="{{captainData.showSupplyIntro}}"></v>
+                <v bindtap="lb" class="hkj">
+                    <a src="wx/9ca6.png" vClass="gp"></a>
+                    <v class="hkm">
+                        <v class="t">团员晒单({{total}})</v>
+                        <v class="abi">看看大家的评价</v>
+                    </v>
+                </v>
+            </v>
+            <v bind:tap="C5" class="hko" wx:if="{{showXcMaterialEntry}}">
+                <v class="t">我的相册素材号</v>
+                <v class="ev"></v>
+            </v>
+        </v>
+    </v>
+    <v class="h5" wx:elif="{{captainData.showCaptainIntroSection||total}}">
+        <v class="hkg">
+            <v class="hki">
+                <v bindtap="handleToHelpSell" class="e1o" wx:if="{{captainData.showCaptainIntro}}">
+                    <a src="wx/f94a.png" vClass="gp"></a>
+                    <v class="hkm">
+                        <v class="t">团长介绍</v>
+                        <v class="abi">官方团队 值得信赖</v>
+                    </v>
+                </v>
+                <v class="_w" wx:if="{{captainData.showCaptainIntro}}"></v>
+                <v bindtap="lb" class="hkj">
+                    <a src="wx/9ca6.png" vClass="gp"></a>
+                    <v class="hkm">
+                        <v class="t">团员晒单({{total}})</v>
+                        <v class="abi">看看大家的评价</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+</v>
+<i customWXTitleSlot overDialog wxModal id="xc_apply_help_sell">
+    <v class="xc-modal-title">申请成为帮卖团长</v>
+    <v class="xc-modal-title">即可查看团长素材号内容</v>
+</i>
+<i customWXTitleSlot overDialog wxModal id="xc_unlock_help_sell">
+    <v class="xc-modal-title">帮卖团长完成1单</v>
+    <v class="xc-modal-title">可解锁团长相册素材</v>
+</i>

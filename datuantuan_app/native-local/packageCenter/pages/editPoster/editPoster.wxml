@@ -1,0 +1,82 @@
+<r style="display: contents">
+    <el usePlace title="二维码海报设置"></el>
+    <v class="rr">您可以将海报制作成线下物料，用于涨粉哦~</v>
+    <v class="c2d">
+        <image class="c2e {{editType==='helpSell'?'c2f':''}}" src="{{previewImage+'?imageMogr2/thumbnail/!300x300r/quality/100'}}"></image>
+        <v class="c2g">
+            <image class="buz" hidden="{{!showLoading}}" src="{{imgUtil.getCDNImgURL('wx/a239')}}"></image>
+            <v>预览效果</v>
+        </v>
+    </v>
+    <v class="c2h">
+        <v class="c2i bw3">
+            <v class="c2p">
+                <v class="c2q"> {{cellTitle}} </v>
+                <v class="c2w">
+                    <input bindblur="handleEditBlurByKey" bindfocus="handleEditFocus" bindinput="handleEditInputByKey" class="cuu" cursorSpacing="60" maxlength="{{20}}" placeholder="{{!isFocus?defaultCustomSetup.introduction:''}}" placeholderClass="c" value="{{customSetup.introduction}}"></input>
+                </v>
+            </v>
+        </v>
+        <v class="c2i row2">
+            <v class="c2j">
+                <v class="c2k"> 团长标签 </v>
+                <v class="c2l"> (单选) </v>
+            </v>
+            <v class="c2m">
+                <v bind:tap="clickTagCheckBox" class="c2n" data-selected="1">
+                    <m select="{{customSetup.showTagKind==1}}"></m>
+                    <v class="c2o">默认标签</v>
+                </v>
+                <v bind:tap="clickTagCheckBox" class="c2n" data-selected="2" wx:if="{{!isEnterpriseTagUser}}">
+                    <m select="{{customSetup.showTagKind==2}}"></m>
+                    <v class="c2o">我的标签</v>
+                </v>
+            </v>
+        </v>
+        <v class="c2i">
+            <v class="c2j">
+                <v class="c2k"> 团长数据 </v>
+                <v class="c2l"> (多选，最多3项) </v>
+            </v>
+            <v class="c2m">
+                <v bind:tap="clickDataCheckBox" class="c2n" data-selected="{{'member'}}">
+                    <m select="{{imgUtil.includes(customSetup.showDataList,showDataListEnum.member)}}"></m>
+                    <v class="c2o">团员数</v>
+                </v>
+                <v bind:tap="clickDataCheckBox" class="c2n" data-selected="{{'groupNumber'}}" wx:if="{{editType=='homePage'}}">
+                    <m select="{{imgUtil.includes(customSetup.showDataList,showDataListEnum.groupNumber)}}"></m>
+                    <v class="c2o">优质团购</v>
+                </v>
+                <v bind:tap="clickDataCheckBox" class="c2n" data-selected="{{'helpSellCount'}}" wx:if="{{editType=='helpSell'}}">
+                    <m select="{{imgUtil.includes(customSetup.showDataList,showDataListEnum.helpSellCount)}}"></m>
+                    <v class="c2o">帮卖团长数</v>
+                </v>
+                <v bind:tap="clickDataCheckBox" class="c2n" data-selected="{{'brokerage'}}" wx:if="{{editType=='helpSell'}}">
+                    <m select="{{imgUtil.includes(customSetup.showDataList,showDataListEnum.brokerage)}}"></m>
+                    <v class="c2o">累计发放佣金</v>
+                </v>
+                <v bind:tap="clickDataCheckBox" class="c2n" data-selected="{{'salesCount'}}">
+                    <m select="{{imgUtil.includes(customSetup.showDataList,showDataListEnum.salesCount)}}"></m>
+                    <v class="c2o">累计销量</v>
+                </v>
+                <v bind:tap="clickDataCheckBox" class="c2n" data-selected="{{'saleroom'}}">
+                    <m select="{{imgUtil.includes(customSetup.showDataList,showDataListEnum.saleroom)}}"></m>
+                    <v class="c2o">累计销售额</v>
+                </v>
+                <v bind:tap="clickDataCheckBox" class="c2n" data-selected="{{'followCount'}}">
+                    <m select="{{imgUtil.includes(customSetup.showDataList,showDataListEnum.followCount)}}"></m>
+                    <v class="c2o">跟团人次</v>
+                </v>
+            </v>
+        </v>
+        <image binderror="showPreviewImage" bindload="showPreviewImage" class="c2v" mode="widthFix" src="{{cachePreviewImage+'?imageMogr2/thumbnail/!300x300r/quality/100'}}"></image>
+    </v>
+    <v class="ha">
+        <v class="c2s">
+            <v bind:tap="regainPoster" class="c2t">恢复默认</v>
+            <v bindtap="submitChange" class="c2u">确认使用此样式</v>
+        </v>
+        <t></t>
+    </v>
+    <t deltaHeight="{{168}}"></t>
+</r>

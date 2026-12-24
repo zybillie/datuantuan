@@ -1,0 +1,23 @@
+.h93,.h93 .gz{align-items:center;display:flex}
+.h93 .gz{height:48rpx;margin-right:8rpx;position:relative}
+.h93 .gz .h94{height:48rpx;left:0;position:absolute;top:0;width:38rpx}
+.h93 .gz .h95{align-items:center;background:linear-gradient(90deg,#ff794f 0,#ff4b33);border-radius:6rpx;display:flex;height:48rpx;padding-left:40rpx;padding-right:16rpx}
+.h93 .gz .h96{color:#fff;font-size:24rpx;line-height:1}
+.h93 .gz .ev{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/2c46.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:16rpx;margin-left:8rpx;width:8rpx}
+.h93 .de{align-items:center;color:#fff;display:flex;font-size:26rpx;line-height:1;margin-right:8rpx}
+.h93 .de .d_g,.h93 .de .eiy{align-items:center;border-radius:6rpx;display:flex;height:44rpx;justify-content:center}
+.h93 .de .d_g{align-items:center;background:linear-gradient(90deg,#ff794f,#ff4b33);border-right:1px dashed hsla(0,0%,100%,.5);display:flex;padding:0 8rpx 0 12rpx}
+.h93 .de .d_g .h97{height:28rpx;margin-right:8rpx;width:74rpx}
+.h93 .de .d_g.aww{background:linear-gradient(#ff2643,#f43);border-right:1px solid #f56e2d;position:relative}
+.h93 .de .d_g.aww::after{border-right:1px dashed hsla(0,0%,100%,.5);bottom:2px;content:"";position:absolute;right:-1px;top:2px;width:1px}
+.h93 .de .d_g.hd7{background:linear-gradient(90deg,#ff7b23,#ff6722)}
+.h93 .de .d_g.ctp{border:none}
+.h93 .de .eiy{background:#ff4c33;padding:0 16rpx}
+.h93 .de .eiy.awx{background:linear-gradient(#ff2643,#f43)}
+.h93 .de.awy .d_g{background:#ffece4;border:1px solid #ffd6c4;border-right:1px dashed #ffb695;color:#ff6722}
+.h93 .de.awy .eiy{background:#ffece4;border:1px solid #ffd6c4;border-left:none;color:#ffa983}
+.h93 .de.awy .aww{background:rgba(255,64,80,.1);border:1px solid rgba(255,64,80,.16);border-right-color:transparent;color:#ff3b4b}
+.h93 .de.awy .aww::after{border-right:1px dashed rgba(255,64,80,.16)}
+.h93 .de.awy .awx{background:rgba(255,64,80,.1);border:1px solid rgba(255,64,80,.16);border-left:none;color:rgba(255,59,75,.5)}
+.h98{align-items:center;background:linear-gradient(90deg,#ff7b23,#ff6722);border-radius:6rpx;color:#fff;display:flex;font-size:24rpx;height:48rpx;padding:0 16rpx}
+.h98 .ev{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/ad4e.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:16rpx;margin-left:8rpx;width:8rpx}

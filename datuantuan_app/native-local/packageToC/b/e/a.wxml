@@ -1,0 +1,23 @@
+<scroll-view enableBackToTop scrollY bindscroll="TT" class="g4d page-select-index" scrollTop="{{scrollTop}}" style="height: calc(100vh - {{navBarHeight}}px);">
+    <v>
+        <slot></slot>
+    </v>
+    <v class="index_list_item" id="{{item.alpha}}" wx:for="{{list}}" wx:key="alpha">
+        <v class="gy1 font-size-26 tips-color">{{item.alpha}}</v>
+        <v class="gy2">
+            <v class="index-group__list">
+                <view bindtap="choose" class="gy3 gy0" data-item="{{subItem}}" hoverClass="bg-highlight" wx:for="{{item.subItems}}" wx:for-item="subItem" wx:key="name"> {{subItem.name}} </view>
+            </v>
+        </v>
+    </v>
+</scroll-view>
+<v catchtouchend="TS" catchtouchmove="TP" catchtouchstart="TP" class="gy4 gyy">
+    <v class="anchor-bar gyz">
+        <v class="anchor-list">
+            <v class="gy5 {{current==alpha?touching?' h7 gy7':'h7':''}}" data-alpha="{{alpha}}" wx:for="{{alphabet}}" wx:for-item="alpha" wx:key="*this">
+                <v class="gy6">{{alpha}}</v>
+                <v class="gy8">{{alpha}}</v>
+            </v>
+        </v>
+    </v>
+</v>

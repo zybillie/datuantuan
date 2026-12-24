@@ -1,0 +1,6 @@
+.column-classification-search-container{background:#fff;background:#f4f4f4;border-bottom:2rpx solid #f4f4f4;display:flex;flex-direction:column;width:160rpx}
+.column-classification-search-container .tab-container{border-left:6rpx solid transparent;padding:32rpx 13rpx}
+.column-classification-search-container .tab-container.bs2{background:#fff;border-left:6rpx solid var(--theme-color-green,#07c160);color:var(--theme-color-green,#07c160)}
+.column-classification-search-container .tab-container .tab-item{color:#151516;font-size:26rpx;line-height:32rpx;margin-left:-3rpx;max-height:64rpx;overflow:hidden;position:relative;text-align:center;word-break:break-all}
+.h92{height:118rpx}
+::-webkit-scrollbar{color:transparent;height:0;width:0}

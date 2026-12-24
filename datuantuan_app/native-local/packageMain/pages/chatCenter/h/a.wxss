@@ -1,0 +1,6 @@
+.footer-container{background-color:#fff;bottom:0;padding-bottom:calc(env(safe-area-inset-bottom));position:fixed;width:100%;z-index:10}
+.footer-container .gze{background-color:#fff9e4;color:#ff6722;font-size:26rpx;line-height:70rpx;overflow:hidden;padding:0 108rpx 0 32rpx;position:relative;text-overflow:ellipsis;white-space:nowrap}
+.footer-container .ha{align-items:center;display:flex;font-size:34rpx;justify-content:flex-start;padding:0 24rpx 24rpx;position:relative}
+.footer-container .ha .bh1{border:2rpx solid #07c160;border-radius:8rpx;color:#07c160;margin:24rpx 22rpx auto auto}
+.footer-container .ha .bh1,.footer-container .ha .hk{flex:1;height:90rpx;line-height:90rpx;text-align:center;width:702rpx}
+.footer-container .ha .hk{background-color:#07c160;border-radius:8rpx;color:#fff;margin:24rpx auto auto;position:relative}

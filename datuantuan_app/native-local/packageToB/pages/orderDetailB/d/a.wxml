@@ -1,0 +1,52 @@
+<template name="goodsImg">
+    <v class="sk">
+        <j externalClass="o8" mode="aspectFill" src="{{subOrder.thumbUrl}}"></j>
+        <v class="ft8" wx:if="{{subOrder.cancelStatus}}"></v>
+    </v>
+</template>
+<template name="gift-order">
+    <v class="fub">
+        <v class="fud" wx:if="{{giftOrder.thumbUrl}}">
+            <j>
+                <g externalClass="fue" mode="aspectFill" src="{{giftOrder.thumbUrl}}"></g>
+            </j>
+        </v>
+        <v class="fuf">
+            <v class="fug">
+                <text class="fuh">赠品</text> {{giftOrder.goodsName}} </v>
+            <v class="fui"> 共{{giftOrder.goodsNumber}}件 </v>
+        </v>
+    </v>
+</template>
+<v class="gm">
+    <v class="ft7" wx:for="{{item.subOrderList}}" wx:for-item="subOrder" wx:key="subOrderSn">
+        <v class="al-" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+            <template is="goodsImg" data="{{subOrder:subOrder}}"></template>
+            <v class="anh {{subOrder.cancelStatus?'ant':''}}">
+                <v class="bnk">
+                    <text class="d0">{{subOrder.goodsName}}</text>
+                </v>
+                <v class="ep">
+                    <text>￥</text>{{subOrder.goodsAmountYuan}}</v>
+            </v>
+        </v>
+        <block wx:else>
+            <v class="abe">
+                <template is="goodsImg" data="{{subOrder:subOrder}}"></template>
+                <v class="anh {{subOrder.cancelStatus?'ant':''}}">
+                    <v class="bnk">
+                        <text class="d0">{{subOrder.goodsName}}</text>
+                    </v>
+                    <v class="bsr" wx:if="{{subOrder.goodsSpecification.length}}">{{subOrder.goodsSpecification||''}}</v>
+                    <v class="bn5"> 共{{subOrder.goodsNumber}}件 <v class="ft-"> {{orderUtils.getGoodsNumberDetail(subOrder,item.aggregateStatus===ORDER_STATUS.CANCEL,SHIPPING_STATUS)}} </v>
+                    </v>
+                    <v class="ep">
+                        <text>￥</text>{{subOrder.goodsAmountYuan}}</v>
+                </v>
+            </v>
+            <v class="fua" wx:if="{{giftOrderMap[subOrder.subOrderSn]}}">
+                <template is="gift-order" data="{{ giftOrder:giftOrderMap[subOrder.subOrderSn] }}"></template>
+            </v>
+        </block>
+    </v>
+</v>

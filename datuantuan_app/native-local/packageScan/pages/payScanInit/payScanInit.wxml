@@ -1,0 +1,53 @@
+<r style="display: contents">
+    <el usePlace title="线下收款"></el>
+    <v class="fqw">
+        <v class="fqx" wx:if="{{isCreated}}">
+            <v class="fqy">
+                <v class="apm">
+                    <icon class="icon-box-img" size="48" type="success"></icon>
+                </v>
+                <v class="cvo">开启成功，请领取您的收款码</v>
+                <v class="fqz">
+                    <image class="fq0" mode="widthFix" src="{{codeUrl}}"></image>
+                </v>
+            </v>
+            <v class="fe">
+                <v class="d_w">
+                    <v bind:tap="forwardManage" class="btn">
+                        <e bind:onImpr="handleForwardManageImpr">
+                            <text>进入收款管理页</text>
+                        </e>
+                    </v>
+                    <v bind:tap="saveCode" class="btn lz">
+                        <e bind:onImpr="handleSaveCodeImpr">
+                            <text>保存收款码</text>
+                        </e>
+                    </v>
+                </v>
+                <t></t>
+            </v>
+            <v class="zu">
+                <t></t>
+            </v>
+        </v>
+        <v class="fq1" wx:else>
+            <v class="fq2">
+                <v class="fq3"></v>
+                <v class="l4">线下收款码</v>
+                <v class="e57">免费开启打印线下收款码，客户扫码直接支付</v>
+            </v>
+            <v class="fq4">
+                <v class="fq5" wx:for="{{advantageList}}" wx:key="index">
+                    <v class="fq6">
+                        <image class="fq7" src="{{item.icon}}"></image>
+                    </v>
+                    <v class="fq8">
+                        <v class="fq9">{{item.desc}}</v>
+                        <v class="fq_">{{item.tips}}</v>
+                    </v>
+                </v>
+            </v>
+            <v bind:tap="firstOpen" class="fq-"> 一键开启 </v>
+        </v>
+    </v>
+</r>

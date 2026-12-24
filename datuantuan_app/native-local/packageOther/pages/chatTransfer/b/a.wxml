@@ -1,0 +1,10 @@
+<p slow show="{{show}}" title="转移优先级">
+    <v class="hwj" slot="body">
+        <scroll-view scrollY class="ale">
+            <v bind:tap="select" class="item" data-item="{{item}}" wx:for="{{constant.getPriorityType('list')}}" wx:key="id">
+                <v class="t">{{item.title}}</v>
+                <v class="gu" wx:if="{{item.id===selectId}}"></v>
+            </v>
+        </scroll-view>
+    </v>
+</p>

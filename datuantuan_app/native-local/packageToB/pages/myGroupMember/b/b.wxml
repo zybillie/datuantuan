@@ -1,0 +1,57 @@
+<p show slow bind:close="close" title="筛选">
+    <v class="f2h" slot="body">
+        <v class="t">查看时间</v>
+        <v class="h3n">
+            <v bind:tap="handleTapSpecificTime" class="h3o {{item.isActive&&'b8a'}}" data-tap-item="{{item}}" wx:for="{{specificTime}}" wx:key="key"> {{item.text}} </v>
+        </v>
+        <block wx:if="{{isCustom}}">
+            <v class="t">
+                <text class="h3m">最多可选最近{{MAX_LIMIT}}天数据</text>
+            </v>
+            <v class="glt">
+                <picker bindchange="handleBeginChange" class="custom-time-picker" end="{{defaultEndTime}}" headerText="请选择时间" mode="date" start="{{defaultStartTime}}" value="{{startTime||defaultStartTime}}">
+                    <v class="h3q {{isCustom&&'lz'}} o5"> {{startTime||'开始时间'}} </v>
+                </picker>
+                <v class="h3p"></v>
+                <picker bindchange="handleEndChange" class="custom-time-picker" end="{{defaultEndTime}}" headerText="请选择时间" mode="date" start="{{defaultStartTime}}" value="{{endTime||defaultEndTime}}">
+                    <v class="h3q {{isCustom&&'lz'}} o5"> {{endTime||'结束时间'}} </v>
+                </picker>
+            </v>
+        </block>
+        <v class="t">跟团次数</v>
+        <v class="glt">
+            <v class="h3q">
+                <input bindblur="changeValue" bindinput="changeValue" class="y4" cursorSpacing="40" data-path="orderCntMin" placeholder="最低次数" type="number" value="{{orderCntMin}}"></input>
+            </v>
+            <v class="h3p"></v>
+            <v class="h3q">
+                <input bindblur="changeValue" bindinput="changeValue" class="y4" cursorSpacing="40" data-path="orderCntMax" placeholder="最高次数" type="number" value="{{orderCntMax}}"></input>
+            </v>
+        </v>
+        <v class="t">消费总额</v>
+        <v class="glt">
+            <v class="h3q">
+                <input bindblur="changeValue" bindinput="changeValue" class="y4" cursorSpacing="40" data-path="orderAmtMin" placeholder="最低金额" type="digit" value="{{orderAmtMin}}"></input>
+            </v>
+            <v class="h3p"></v>
+            <v class="h3q">
+                <input bindblur="changeValue" bindinput="changeValue" class="y4" cursorSpacing="40" data-path="orderAmtMax" placeholder="最高金额" type="digit" value="{{orderAmtMax}}"></input>
+            </v>
+        </v>
+        <v class="t">带来人数</v>
+        <v class="glt">
+            <v class="h3q">
+                <input bindblur="changeValue" bindinput="changeValue" class="y4" cursorSpacing="40" data-path="bringCntMin" placeholder="最低人数" type="number" value="{{bringCntMin}}"></input>
+            </v>
+            <v class="h3p"></v>
+            <v class="h3q">
+                <input bindblur="changeValue" bindinput="changeValue" class="y4" cursorSpacing="40" data-path="bringCntMax" placeholder="最高人数" type="number" value="{{bringCntMax}}"></input>
+            </v>
+        </v>
+        <v class="bq_">
+            <v bind:tap="handleReset" class="btn eer">重置</v>
+            <v bind:tap="handleFinish" class="btn h3r">完成</v>
+        </v>
+        <v class="doa" style="height: {{$appData.areaBottom||0}}rpx"></v>
+    </v>
+</p>

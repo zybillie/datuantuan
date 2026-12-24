@@ -1,0 +1,6 @@
+<v bind:tap="{{canBgClose?'closeDialog':''}}" catch:touchmove="{{disableScroll?'move':''}}" class="bcr ex-cls-bg-class">
+    <v catch:tap="move" class="bcs {{useDefaultBg?'bur':''}}" style="{{styles}}">
+        <slot></slot>
+        <v bind:tap="closeDialog" class="bq __{{closeType}}-close ex-cls-close-icon-style" wx:if="{{showClose}}"></v>
+    </v>
+</v>

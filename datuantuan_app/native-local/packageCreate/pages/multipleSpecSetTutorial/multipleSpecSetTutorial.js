@@ -1,0 +1,1 @@
+var e=require("../../../c"),r=require("../../c");(0,e.f_)({pageProperties:r.dA,behaviors:[],initProperties:{},data:{},methods:{onSign(){}}});

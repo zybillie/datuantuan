@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=function(t){return void 0===t&&(t={}),(0,r.b)(e(e({url:"/api/ktt_group/activity_query/discount"},t),{},{$e:!0,$c:!0,logFilter:r.kl})).then(function(e){return void 0===e&&(e={}),e.result})};var e=require("../../@babel/runtime/w"),r=require("../../c");

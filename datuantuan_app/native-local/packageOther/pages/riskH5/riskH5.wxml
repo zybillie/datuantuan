@@ -1,0 +1,3 @@
+<r style="display: contents">
+    <web-view binderror="handleWebViewError" bindmessage="handleMessage" src="{{src}}" wx:if="{{src}}"></web-view>
+</r>

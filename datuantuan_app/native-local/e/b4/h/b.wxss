@@ -1,0 +1,17 @@
+@keyframes loading-animation-infinite-list{0%{transform:rotate(0deg)}
+to{transform:rotate(1turn)}
+}.but{box-sizing:border-box}
+.but.buu{position:relative}
+.but.buu .infiniteList-observer{bottom:0;left:0;position:absolute;right:0}
+.but.buv{position:relative}
+.but.buv .infiniteList-observer{left:0;position:absolute;right:0;top:0}
+.but wx-v,.but view{box-sizing:border-box}
+.buw{padding:24rpx 0}
+.ac0{align-items:center;display:flex;flex-direction:row;justify-content:center}
+.aqg{animation:loading-animation-infinite-list 1s linear 0s infinite;background-image:url(https://promotion.pddpic.com/promo/ktt/wx/b34d.png.slim.png);background-repeat:no-repeat;background-size:contain;height:30rpx;margin:0.18rpx 0 0.13rpx;width:30rpx}
+.aqh{font-size:24rpx;line-height:24rpx;padding-left:14rpx}
+.aqh,.bux{color:#ccc}
+.bux{box-sizing:border-box;font-size:28rpx;line-height:34rpx;padding:32rpx 0 60rpx;text-align:center}
+.infiniteList-observer{height:2rpx;width:100%}
+.buy{display:flex;justify-content:center}
+.buy .aqf{border:2rpx solid #07c160;border-radius:8rpx;color:#07c160;font-size:28rpx;height:60rpx;line-height:60rpx;margin:48rpx 0;text-align:center;width:176rpx}

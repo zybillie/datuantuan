@@ -1,0 +1,76 @@
+<p slow bind:close="fW" show="{{showSelectAuth}}" title="{{showPersonalAuth?'请选择您的身份':'请选择主体类型'}}" titleClass="csv">
+    <v class="csw" slot="sup-title" wx:if="{{!showPersonalAuth}}">(提现需要完成实名认证)</v>
+    <v class="csx" slot="body">
+        <v class="csy">
+            <v bindtap="fX" class="crw" data-type="{{item.type}}" wx:for="{{authList}}" wx:key="index">
+                <v class="cry">{{item.name}}<text wx:if="{{item.tips}}">{{item.tips}}</text>
+                </v>
+                <v class="csz" wx:if="{{item.type===authType}}"></v>
+            </v>
+            <v class="cs1" wx:if="{{authType===AUTH_BODY_TYPE.COMPANY}}"> 认证为企业主体后，暂不支持更换为个人或个体工商主体 </v>
+            <v class="cs1" wx:elif="{{authType===AUTH_BODY_TYPE.BUSINESS}}"> 实名认证为个体工商户主体后，暂不支持更换为个人主体 </v>
+        </v>
+        <v class="cs2">
+            <v catchtap="handleNext" class="cs3" wx:if="{{showPersonalAuth}}">下一步</v>
+            <v catchtap="f2" class="cs3" wx:else>确认</v>
+        </v>
+        <t></t>
+    </v>
+</p>
+<c useDefaultBg bind:close="f0" closeType="inner" wx:if="{{showRiskReview}}">
+    <v class="cs4">
+        <v class="cs6">资金正在财务结算流程中</v>
+        <v class="cs9">{{riskViewInfo.tipInfo}}</v>
+        <v bind:tap="f0" class="cta" wx:if="{{!needContactCustomer}}">好的</v>
+        <v catch:tap="f6" class="cta" wx:if="{{needContactCustomer}}">联系客服</v>
+        <v bind:tap="f1" class="ctd">我为什么不能提现</v>
+    </v>
+</c>
+<c bind:close="f7" showClose="{{false}}" wx:if="{{showAdviserModal}}">
+    <v class="cti">
+        <a showMenuByLongpress src="wx/92f6" vClass="ah5"></a>
+        <a showMenuByLongpress src="{{contactQrCode}}" vClass="ctj"></a>
+    </v>
+</c>
+<c useDefaultBg bind:close="f0" closeType="inner" wx:if="{{showManualReview}}">
+    <v class="cs4 cs5">
+        <block wx:if="{{auditReject.rejectType}}">
+            <v class="cs6">
+                <a src="wx/21b0"></a>您的审核暂未通过 </v>
+            <block wx:if="{{auditReject.rejectType===REJECT_TYPE.COMP}}">
+                <v class="cs7">原因：<text>您未处理或已拒绝的售后订单比例过高</text>
+                </v>
+                <v class="cs8">请您及时处理售后订单后再次尝试，审核通过后即可正常提现。</v>
+            </block>
+            <block wx:elif="{{auditReject.rejectType===REJECT_TYPE.PER}}">
+                <v class="cs7">原因：<text>部分订单未发货或团员未确认收货</text>
+                </v>
+                <v class="cs8">
+                    <text>您可以尽快发货并上传物流单号。</text>处理完成后您可以再次提交申请，审核通过后即可正常提现。</v>
+            </block>
+            <block wx:elif="{{auditReject.rejectType===REJECT_TYPE.RISK}}">
+                <v class="cs9">系统评估您的资金交易存在异常，暂时限制您的账户资金提现能力，请您及时向团员退还货款！</v>
+                <v class="cs9">具体依据请参考<text catchtap="f4">《快团团用户服务协议》</text>及平台发布相关规则。</v>
+            </block>
+            <v class="cs9" wx:elif="{{auditReject.rejectType===REJECT_TYPE.LIMIT}}">因账号违反法律法规或发布违禁团品，根据<text catchtap="f4">《快团团用户服务协议》</text>
+                <text bindtap="handleViewBanRule">《快团团禁发商品及信息管理规范》</text>等规则，快团团有权对您的账户资金采取限制提现等措施，请您及时向团员退还货款！</v>
+            <v bindtap="f5" class="cta ctb">{{auditReject.btnText}}</v>
+        </block>
+        <block wx:else>
+            <v class="cs6">尊敬的快团团用户</v>
+            <v class="cs9">
+                <block wx:if="{{approvalStatus===APPROVAL_STATUS.WAIT}}">您的提现申请已提交！预计1-3个工作日到账</block>
+                <block wx:elif="{{approvalStatus===APPROVAL_STATUS.NEED_FILE}}">请立即点击【补充材料】按照指引填写资料，审核通过即可正常提现</block>
+                <block wx:elif="{{approvalStatus===APPROVAL_STATUS.PENDING}}">您的材料已提交！审核通过后即可正常提现</block>
+                <block wx:else>您的提现申请已提交！为了保障您的资金安全，请耐心等待官方审核。</block>
+            </v>
+            <v class="cs_">*此审核为快团团官方正常资金审核，审核通过后，即可正常提现。</v>
+            <v bindtap="f3" class="cta ctb">
+                <block wx:if="{{approvalStatus===APPROVAL_STATUS.NEED_FILE}}">补充材料</block>
+                <block wx:elif="{{approvalStatus===APPROVAL_STATUS.REFUSE}}">知道了</block>
+                <block wx:elif="{{approvalStatus===APPROVAL_STATUS.PENDING}}">审核中</block>
+                <block wx:else>确定</block>
+            </v>
+        </block>
+    </v>
+</c>

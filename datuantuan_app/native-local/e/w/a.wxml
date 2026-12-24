@@ -1,0 +1,17 @@
+<p slow bind:close="close" show="{{show}}" title="请选择关闭原因">
+    <v class="vo" slot="body">
+        <v class="hqv">
+            <v class="vp">
+                <v catch:tap="n3" class="vq" data-item="{{item}}" wx:for="{{reasonList}}" wx:key="index">
+                    <v class="reason-desc">{{item.desc}}</v>
+                    <v class="vr" wx:if="{{item.id===selectedReason.id}}"></v>
+                </v>
+            </v>
+            <v class="vs"> 订单关闭后<text class="lz">无法恢复</text>，你可以重新下单购买 </v>
+            <v class="vt">
+                <v catch:tap="handleConfirm" class="lm">确认关闭订单</v>
+            </v>
+        </v>
+        <t></t>
+    </v>
+</p>

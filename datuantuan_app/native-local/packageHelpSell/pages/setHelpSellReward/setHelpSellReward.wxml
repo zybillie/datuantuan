@@ -1,0 +1,145 @@
+<r style="display: contents">
+    <el usePlace title="设置帮卖龙虎榜"></el>
+    <v class="e0y">
+        <v class="e0z">
+            <v class="bne">
+                <v class="e00">
+                    <text>帮卖龙虎榜</text>
+                    <v bindtap="handleShowIntr" class="azm"></v>
+                </v>
+                <v bindtap="handleLookAll" class="a42">
+                    <text>查看历史龙虎榜</text>
+                    <v class="b9u"></v>
+                </v>
+            </v>
+            <v class="c67">是一种帮卖奖励，可在设定周期内设置帮卖团长的可领取奖励的帮卖金额，从而激励帮卖团长更积极帮卖</v>
+        </v>
+        <v class="buj q_ aiy" wx:if="{{!isModify&&!isGroupLhb}}">
+            <v class="a5d">设置龙虎榜类型</v>
+            <v class="buj q_ d55">
+                <v bindtap="handleChangeType" class="buj q_ {{lhbType===LHB_TYPE.ALL?'cmm':''}}" data-type="{{LHB_TYPE.ALL}}">
+                    <m select="{{lhbType===LHB_TYPE.ALL}}"></m>
+                    <v class="em1">周期通用</v>
+                </v>
+                <v bindtap="handleChangeType" class="buj q_ e0x {{lhbType===LHB_TYPE.SINGLE?'cmm':''}}" data-type="{{LHB_TYPE.SINGLE}}">
+                    <m select="{{lhbType===LHB_TYPE.SINGLE}}"></m>
+                    <v class="em1">单个团购</v>
+                </v>
+            </v>
+        </v>
+        <v class="af-">
+            <v class="de0">设置奖励规则</v>
+            <v bindtap="{{!isModify&&canChooseActivity?'handleChangeActivity':''}}" class="aga" wx:if="{{isGroupLhb||lhbType===LHB_TYPE.SINGLE}}">
+                <v class="dxh">生效团购</v>
+                <v class="buj q_" wx:if="{{!isModify&&canChooseActivity&&!groupTitle}}">去选择<v class="b9u"></v>
+                </v>
+                <v class="buj q_" wx:else>
+                    <v class="aiz">{{groupTitle||'暂未设置团购标题'}}</v>
+                    <v class="b9u"></v>
+                </v>
+            </v>
+            <v class="aga e01">
+                <v class="dxh">统计时间<v bindtap="handleExplainTime" class="cqr"></v>
+                </v>
+                <v class="bzx">
+                    <v class="dp">
+                        <v bindtap="handleChangeTime" class="cus" style="color: #ff6722" wx:if="{{status===REWARD_STATUS.start}}">{{startTimeStr}}</v>
+                        <cb bind:change="changeStartTime" value="{{startTimeStr}}" wx:else>
+                            <v class="cus" style="color: {{startTimeStr?'#ff6722':'#9c9c9c'}}"> {{startTimeStr?startTimeStr:'开始时间'}} </v>
+                        </cb>
+                        <v class="b9u"></v>
+                    </v>
+                    <v class="dp">
+                        <v bindtap="handleChangeTime" class="cus" style="color: #ff6722" wx:if="{{status===REWARD_STATUS.start}}">{{endTimeStr}}</v>
+                        <cb bind:change="changeEndTime" value="{{endTimeStr}}" wx:else>
+                            <v class="cus" style="color: {{endTimeStr?'#ff6722':'#9c9c9c'}}"> {{endTimeStr?endTimeStr:'结束时间'}} </v>
+                        </cb>
+                        <v class="b9u"></v>
+                    </v>
+                </v>
+            </v>
+            <v class="aga">
+                <v class="dxh">奖励设置</v>
+                <v bindtap="changeRewardType" class="b0c {{!isAmountReward?'gv':''}}" data-type="{{false}}" wx:if="{{isGroupLhb||!isModify||!isAmountReward}}">
+                    <m select="{{!isAmountReward}}"></m>
+                    <text>其他奖励</text>
+                </v>
+                <v data-type bindtap="changeRewardType" class="b0c {{isAmountReward?'gv':''}}" wx:if="{{isGroupLhb||!isModify||isModify&&isAmountReward}}">
+                    <m select="{{isAmountReward}}"></m>
+                    <text>金额</text>
+                </v>
+            </v>
+            <v class="e04">
+                <v class="els">
+                    <v class="e05">
+                        <v class="er8">在统计时间内帮卖金额</v>
+                        <v class="esp" wx:for="{{rewardList}}" wx:key="index">
+                            <v class="dh">
+                                <text>满</text>
+                                <f3 focus bindblur="handleAmountBlur" bindinput="handleAmount" data-index="{{index}}" initValue="{{item.ladderAmount}}" inputType="input" inputareaClass="ash" placeholder="请输入" placeholderStyle="color: #9c9c9c" switchType="typing" type="digit"></f3>
+                                <text>元</text>
+                            </v>
+                            <v class="dh e06">
+                                <text>得</text>
+                                <block wx:if="{{isAmountReward}}">
+                                    <f3 focus bindblur="handleRewardBlur" bindinput="handleReward" data-index="{{index}}" initValue="{{item.rewardAmount}}" inputType="input" inputareaClass="ash e07" placeholder="请输入金额" placeholderStyle="color: #9c9c9c" switchType="typing" type="digit"></f3>
+                                    <text>元</text>
+                                </block>
+                                <f3 focus bindblur="handleRewardBlur" bindinput="handleReward" data-index="{{index}}" initValue="{{item.ladderAward}}" inputType="input" inputareaClass="ash e07" placeholder="请输入奖品名称" placeholderStyle="color: #9c9c9c" switchType="typing" type="text" wx:else></f3>
+                            </v>
+                            <v bindtap="handleDelete" class="e08" data-index="{{index}}" wx:if="{{rewardList.length===index+1&&index!==0}}">
+                                <v class="bq"></v>
+                            </v>
+                        </v>
+                        <v bindtap="handleAdd" class="akt" wx:if="{{rewardList.length<MAX_SIZE}}">
+                            <v class="ax3"></v>
+                            <v>添加阶梯奖励</v>
+                        </v>
+                    </v>
+                    <v class="gn">
+                        <block wx:if="{{!isAmountReward}}">阶梯式奖励请按照金额由少到多、奖励由小到大进行设置</block>
+                        <block wx:else>我们支持了批量发放金额奖励功能，开奖后将会以站内信形式通知您，您可在帮卖龙虎榜详情中完成批量奖励支付，帮卖团长获奖后在余额内提现将收取千六手续费</block>
+                    </v>
+                </v>
+            </v>
+            <v class="aga">
+                <v class="dxh">
+                    <v>领奖微信</v>
+                    <v bindtap="handleWxTips" class="azm"></v>
+                </v>
+                <f3 focus bindblur="changeWxValue" bindinput="changeWxValue" cursorSpacing="40" initValue="{{ownerWxAccount}}" inputType="input" inputareaClass="e03" placeholder="请输入微信号或同号手机" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
+            </v>
+            <v class="aga">
+                <v class="dxh">
+                    <v>备注信息</v>
+                </v>
+                <f3 focus bindblur="handleStandardBlur" bindinput="L" cursorSpacing="40" data-maxlength="40" data-path="remark" initValue="{{remark}}" inputType="input" inputareaClass="e03" placeholder="请输入所需填写信息" placeholderStyle="color: #9c9c9c" switchType="typing"></f3>
+            </v>
+            <v class="aga" style="height: 164rpx">
+                <v class="dxh">
+                    <v>微信二维码</v>
+                </v>
+                <cr anti antiOptions="{{antiOptions}}" bind:deleteGallery="handleClearQrCode" bind:onImgChange="handleImgChange" data="{{editInfo}}" itemHeight="{{116}}" itemWidth="{{116}}"></cr>
+            </v>
+        </v>
+        <v bindtap="handleChoose" class="aga e02" wx:if="{{!isGroupLhb&&lhbType===LHB_TYPE.ALL}}">
+            <v class="dxh">不参与的团</v>
+            <v class="ebv" wx:if="{{prohibitActNoList.length}}">已设置{{prohibitActNoList.length}}个</v>
+            <v class="ebv" wx:else>去设置</v>
+            <v class="b9u"></v>
+        </v>
+        <t></t>
+        <v class="aya">
+            <v bindtap="handleNext" class="btn">下一步</v>
+            <t></t>
+        </v>
+    </v>
+    <od bind:close="handleShowIntr" bind:handleSetLhb="handleShowIntr" isGroupLhb="{{isGroupLhb||lhbType===LHB_TYPE.SINGLE}}" wx:if="{{showLhbPanel}}"></od>
+    <an id="_wxModal"></an>
+    <i customWXContentSlot overDialog bindconfirm="handleExplainTime" confirmText="知道了" contentClass="lt" title="统计时间说明" wx:if="{{showTimeModal}}">
+        <v class="e09">
+            <v>开始时间: 你选择当天的0点(如: 10月1日开始，则为10月1日 0:00:00）</v>
+            <v class="bl_">结束时间: 你选择当天的23:39:59(如10月31日结束，则为10月31日23:59:59)</v>
+        </v>
+    </i>
+</r>

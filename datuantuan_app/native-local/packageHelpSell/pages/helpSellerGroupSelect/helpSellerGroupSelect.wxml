@@ -1,0 +1,16 @@
+<r style="display: contents">
+    <el usePlace title="选择团购"></el>
+    <v class="eu5">
+        <bw hintText="暂无可选择的团购" wx:if="{{!list.length&&!hasMore}}"></bw>
+        <s bind:loadMore="getNextPage" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{2000}}" wx:else>
+            <v class="ack" wx:for="{{list}}">
+                <co item="{{item}}"></co>
+                <v class="duf">
+                    <v class="m2">
+                        <text class="ll">{{item.helpSellCopyActivity.alreadyHelpSellCount}}</text>位团长正在帮卖</v>
+                    <v bindtap="handleSelect" class="eu6" data-index="{{index}}">选择此团购</v>
+                </v>
+            </v>
+        </s>
+    </v>
+</r>

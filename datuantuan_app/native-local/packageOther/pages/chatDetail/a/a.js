@@ -1,0 +1,1 @@
+var i=require("../../../c");(0,require("../../../../c").p)({p:{activityCardInfo:[3,{}]},m:{send(){var{activityCardInfo:t}=this.data,a={methodName:i.C.VISITOR_SEND_GROUP_CARD,methodParam:JSON.stringify({activity_no:t.collectionActivityNo}),additionalParams:{activityNo:t.collectionActivityNo}};this.t("send",{clickAction:a})}}});

@@ -1,0 +1,23 @@
+<r style="display: contents">
+    <el usePlace title="推荐组回收站"></el>
+    <s bind:loadMore="loadSupplyGroup" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreText="" rootMargin="{{250}}" wx:if="{{hasMore||loading||loadMoreError||supplyOwnerGroupList.length}}">
+        <v class="ack" wx:for="{{supplyOwnerGroupList}}" wx:key="index">
+            <v class="gn">
+                <v class="t">
+                    <v class="aiz">{{item.groupName}}</v>
+                    <v class="d"></v>
+                </v>
+                <v class="dl">{{item.groupDesc}}</v>
+                <v class="exl">
+                    <a src="{{el.avatar}}" vClass="cwu" webp="{{false}}" wx:if="{{index<3}}" wx:for="{{item.recOwnerUserInfos}}" wx:for-item="el" wx:key="index"></a>
+                    <a mode="aspectFit" src="wx/8b3a" vClass="exm" wx:if="{{item.recOwnerUserInfos.length>3}}"></a>
+                </v>
+            </v>
+            <b9 bindtap="handleRecycle" data-id="{{item.groupId}}" exClsButtonClass="a76" text="还原" type="cancel"></b9>
+        </v>
+    </s>
+    <v class="tt" wx:else>
+        <bw hintText="暂无数据" type="search"></bw>
+    </v>
+    <t></t>
+</r>

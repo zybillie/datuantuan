@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{goodsInfo:[3,{}]},m:{handleEdit(){this.t("onEdit")},handleDelete(){this.t("onDelete")}}});

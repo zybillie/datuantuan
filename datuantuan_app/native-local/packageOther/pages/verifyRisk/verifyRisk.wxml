@@ -1,0 +1,19 @@
+<r style="display: contents">
+    <el hideHome usePlace title=""></el>
+    <v class="foo">
+        <a src="wx/93e7.png" vClass="fop"></a>
+        <v class="foq">出错了~</v>
+    </v>
+    <c showClose="{{false}}">
+        <v class="bpd">
+            <v class="bgt">温馨提示</v>
+            <v class="bgv" wx:if="{{isFakedOrders}}"> 因<text class="for">低金额异常订单较多</text>等异常交易行为，您的账号目前已被限制。您可进入快团团电脑端进行退货退款等售后处理，详情可咨询城市经理或联系快团团官方客服。 </v>
+            <v class="bgv" wx:elif="{{isGroupCommanderRisk||isFinanceRisk}}"> 因违反<text bind:tap="handleViewBanRule" class="ll">《快团团禁发商品和信息管理规范》</text>，您的账号目前已被限制。您可进入快团团电脑端进行退货退款等售后处理，详情可咨询快团团官方客服。 </v>
+            <v class="bgv" wx:else>系统检测到您的账户<text bindtap="handleCopy" class="bgu">{{userInfo.uin}}</text>存在风险，为不影响正常业务的开展，请您与客服联系解决</v>
+            <v class="fos">
+                <v bindtap="handleForwardFinance" class="bgw u6" wx:if="{{isFinanceRisk||isFakedOrders}}">查看资金</v>
+                <v bindtap="forwardChatDetail" class="bgw">联系客服</v>
+            </v>
+        </v>
+    </c>
+</r>

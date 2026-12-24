@@ -1,0 +1,22 @@
+<r style="display: contents">
+    <el usePlace title="邀请团员收货"></el>
+    <v class="g2l">
+        <g externalClass="h" mode="aspectFill" src="{{curUserInfo.avatar}}"></g>
+        <v class="j">{{curUserInfo.nickName}}</v>
+    </v>
+    <v class="dc2">
+        <v>团员仅可看到在您的团购买的订单，下图为示例</v>
+        <v>已收到货的订单可提醒团员点击确认收货</v>
+    </v>
+    <v class="fw8"></v>
+    <v class="zu">
+        <t></t>
+    </v>
+    <v class="fe">
+        <button bindtap="handleShareBtnClick" class="b-" openType="{{pushTicket?'share':''}}">
+            <e useNew log="{{tracking.shareBtn}}" observerClass="a1u">
+                <v class="fd"></v> 分享给团员 </e>
+        </button>
+        <t></t>
+    </v>
+</r>

@@ -1,0 +1,8 @@
+<c useDefaultBg bind:close="handleClose" closeType="inner">
+    <v class="hlj">
+        <a mode="aspectFit" src="bn/b6b844" vClass="apm"></a>
+        <v class="cj">绑定成功</v>
+        <v class="eml">现在可在“<text class="j">{{nickname}}</text>”账号上发起帮卖迁移</v>
+        <v bindtap="handleConfirm" class="lm">我知道了</v>
+    </v>
+</c>

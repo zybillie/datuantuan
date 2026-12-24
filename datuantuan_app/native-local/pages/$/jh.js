@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.g=void 0;var e=require("./lb");exports.g={url:"/api/ktt_group/group_query/weak_auth/query_group_goods_for_customer",auth:!1,anti:"antiContent",logFilter:e.f};

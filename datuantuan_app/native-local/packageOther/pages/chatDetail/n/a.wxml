@@ -1,0 +1,72 @@
+<p slow bind:close="close" show="{{showUserPortrail}}">
+    <v class="eib" slot="body">
+        <v class="m6">
+            <v class="l4">客户画像</v>
+            <v bind:tap="close" class="g0"></v>
+        </v>
+        <scroll-view scrollY scrollTop="{{scrollTop}}" style="height: {{scrollViewHeight}}rpx" wx:if="{{followerInfo.nickName}}">
+            <v>
+                <v class="hv-" wx:if="{{isHelpSeller}}">
+                    <v bind:tap="handleTabClick" class="tab-item {{item.value===selectUserType?'lz':''}}" data-user-type="{{item.value}}" wx:for="{{USER_TAB_LIST}}" wx:key="value">
+                        <v class="e_0">{{item.label}}</v>
+                    </v>
+                </v>
+                <v class="hwa">
+                    <include src="../../../$/ku.wxml"></include>
+                </v>
+                <v class="hwb">
+                    <v class="aiy gm0" wx:if="{{selectUserType===USER_TYPE.MEMBER}}">
+                        <v class="item">
+                            <v class="lk">
+                                <text class="azy">¥</text>{{followStatData.orderAmount}}</v>
+                            <v class="lj">消费总额</v>
+                        </v>
+                        <v class="item">
+                            <v class="lk">{{followStatData.orderCnt}}</v>
+                            <v class="lj">跟团次数</v>
+                        </v>
+                        <v class="item">
+                            <v class="lk">{{followStatData.lastBuyTime}}</v>
+                            <v class="lj">最近购买时间</v>
+                        </v>
+                    </v>
+                    <v class="aiy gm0" wx:else>
+                        <v class="item">
+                            <v class="lk">
+                                <text class="azy">¥</text>{{helpSellOrderAmtYuan}}</v>
+                            <v class="lj">帮卖订单金额</v>
+                        </v>
+                        <v class="item">
+                            <v class="lk">{{helpSellOrderCnt}}</v>
+                            <v class="lj">帮卖订单数</v>
+                        </v>
+                        <v class="item">
+                            <v class="lk">{{memberCnt}}</v>
+                            <v class="lj">成员数</v>
+                        </v>
+                        <v class="item">
+                            <v class="lk">{{monthOpenNum}}</v>
+                            <v class="lj">近30天开团次数</v>
+                        </v>
+                        <v class="item">
+                            <v class="lk">{{recentActivityOpenStr}}</v>
+                            <v class="lj">最近开团时间</v>
+                        </v>
+                        <v class="item">
+                            <v class="lk">{{helpSellTime}}天</v>
+                            <v class="lj">已成为帮卖</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="sub-detail {{isHelpSeller?'hwg':''}}">
+                    <v class="hwc" wx:if="{{selectUserType===USER_TYPE.MEMBER}}">
+                        <v class="ga1">TA的动态</v>
+                        <cm activeTab="0" emptyListExternal="hwe" followerUserNo="{{followerUserNo}}" listContainerExternal="hwd"></cm>
+                    </v>
+                    <k8 emptyWrapExternal="hwf" helpSellUserNo="{{followerUserNo}}" stickyTop="auto" wx:else></k8>
+                </v>
+            </v>
+        </scroll-view>
+    </v>
+</p>
+<k6 bind:close="hN" bind:confirm="setRemark" class="bcq" data-key="showRemarkPopup" followerInfo="{{followerInfo}}" initValue="{{followerInfo.fromRemark}}" wx:if="{{showRemarkPopup}}"></k6>

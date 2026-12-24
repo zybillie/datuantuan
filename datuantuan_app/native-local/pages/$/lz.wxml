@@ -1,0 +1,22 @@
+<v class="bm7 external-class" wx:if="{{showAddressSelector&&expressType!==EXPRESS_TYPE.express||displayCustomList.length>0}}">
+    <v class="bm8 head-title-class">团长还希望你完成以下信息<text>（必填）</text>
+    </v>
+    <e useNew bind:onImpr="handleAddressImpr" observerClass="bm4" wx:if="{{showAddressSelector&&expressType!==EXPRESS_TYPE.express}}">
+        <fk isCustomAddress addressInfo="{{addressInfo}}" bind:chooseAddress="chooseAddress" smallSize="{{smallAddress}}"></fk>
+    </e>
+    <block wx:for="{{displayCustomList}}" wx:key="index">
+        <v bindtap="openCustomSelectPanel" class="bm9" data-index="{{index}}" wx:if="{{item.type===CUSTOM_TYPE.OPTION}}">
+            <v class="bm_ {{item.value?'':'bm-'}}">{{item.value?item.value:item.name}}</v>
+            <v class="d"></v>
+        </v>
+        <v class="bna" data-index="{{index}}" wx:elif="{{item.type===CUSTOM_TYPE.PICTURE}}">
+            <v class="bnb">{{item.name}}{{item.isHidden?'（图片非公开）':''}}</v>
+            <v class="bnc">
+                <f8 bindchange="handleCustomImgChange" data-custom-item-index="{{index}}" grap="{{16}}" imgList="{{item.imageList||[]}}" isRect="{{false}}" length="{{3}}"></f8>
+            </v>
+        </v>
+        <v class="custom-info-item" wx:else>
+            <input bindblur="handleInput" bindinput="handleInput" class="mz" data-index="{{index}}" maxlength="99" placeholder="{{item.name}}" placeholderClass="c" type="{{item.type===CUSTOM_TYPE.PHONE||item.type===CUSTOM_TYPE.NUMBER_FILL_IN?'number':'text'}}" value="{{item.value}}"></input>
+        </v>
+    </block>
+</v>

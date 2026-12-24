@@ -1,0 +1,2 @@
+<v class="btn {{platform.isAndroid?'apy':''}} __{{type}} ex-cls-button-class"> {{text}} <slot></slot>
+</v>

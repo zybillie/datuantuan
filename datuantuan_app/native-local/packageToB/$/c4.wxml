@@ -1,0 +1,38 @@
+<v class="hot-feeds external-class" wx:if="{{show&&(activityFeedList.length||showEmptyList)}}">
+    <slot name="header" wx:if="{{customHotFeedsHeader}}"></slot>
+    <v class="abx" wx:elif="{{inAllFollowerGray}}"></v>
+    <v class="abu" wx:else>
+        <v class="abv"></v>
+        <v class="abw">团长更多好货</v>
+    </v>
+    <s bind:loadMore="loadHotFeeds" hasMore="{{hasMoreHotFeeds}}" loading="{{isLoadingHotFeeds}}" noMoreBgColor="transparent" noMoreText="没有更多团购了" rootMargin="{{250}}" wx:if="{{activityFeedList.length}}">
+        <v bindtap="navToGroupDetail" class="aby" data-index="{{index}}" wx:for="{{activityFeedList}}" wx:for-item="hotFeedsActivity" wx:key="index">
+            <e bind:onImpr="fb" data-activity-no="{{hotFeedsActivity.activityNo}}">
+                <v class="abz">
+                    <text class="ab0 {{hotFeedsActivity.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY?'ab1':''}}" wx:if="{{hotFeedsActivity.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY||hotFeedsActivity.subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">{{hotFeedsActivity.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY?'抽奖':'报名'}}</text> {{hotFeedsActivity.activityTitle}} </v>
+                <v class="ab2">
+                    <v>
+                        <text class="ab3">¥</text>
+                        <text class="ab4">{{hotFeedsActivity.goodsPriceRange}}</text>
+                    </v>
+                    <v class="ab5">{{hotFeedsActivity.participateCount}}次跟团</v>
+                </v>
+                <v class="ab6" wx:if="{{hotFeedsActivity.discountInfoList.length||hotFeedsActivity.redPacketGroup}}">
+                    <v class="j0">
+                        <v class="ab7" wx:if="{{hotFeedsActivity.redPacketGroup}}"></v>
+                        <v class="dd {{coupon.isFirstRedPacket?'ab8':''}}" wx:for="{{hotFeedsActivity.discountInfoList}}" wx:for-item="coupon" wx:key="index"> {{coupon.discountDesc}} </v>
+                    </v>
+                </v>
+                <v class="ab9" wx:if="{{hotFeedsActivity.goodsPicList&&hotFeedsActivity.goodsPicList.length}}">
+                    <v class="ab_" wx:for="{{hotFeedsActivity.goodsPicList}}" wx:key="index">
+                        <j externalClass="ab-" mode="aspectFill" src="{{item.picUrl}}"></j>
+                        <v class="aca" wx:if="{{img.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&img.picUrl}}"></v>
+                    </v>
+                </v>
+            </e>
+        </v>
+    </s>
+    <v class="acb" wx:elif="{{showEmptyList}}">
+        <v class="acc"></v>
+    </v>
+</v>

@@ -1,0 +1,106 @@
+<r style="display: contents">
+    <el usePlace title="本团素材"></el>
+    <v bind:touchend="$onPageViewTouchEnd" class="ee2 {{onlyShareBtn&&selectTabKey===TAB_MAP.TIMELINE?'qz':''}}">
+        <v class="gr">
+            <v>素材仅团长可见，批量分享功能需在快团团App使用</v>
+        </v>
+        <do halfBetween showPop bind:onTabSelect="handleChangeTab" height="{{96}}" normalFont="ee5" selectTabKey="{{selectTabKey}}" showCnt="{{false}}" tabs="{{tabs}}" tabsMap="{{tabsMap}}" wx:if="{{!isloading&&momentsInfoList.length}}"></do>
+        <e useNew log="7436778" wx:if="{{selectTabKey===TAB_MAP.TIMELINE}}" wx:for="{{momentsInfoList}}" wx:key="index">
+            <v class="ch3">
+                <j externalClass="h" src="{{item.isSelf?userInfoVo.avatar:parentUserInfoVo.avatar}}"></j>
+                <v class="gn">
+                    <v class="j2">{{item.isSelf?userInfoVo.nickName:parentUserInfoVo.nickName}}</v>
+                    <ne activityNo="{{activityNo}}" bind:sceneTagChange="handleSceneTagChange" index="{{index}}" item="{{item.tag}}" materialId="{{item.id}}" readonly="{{false}}" unfold="{{index===0&&showSceneTagSwitch}}" upArrow="{{index===momentsInfoList.length-1&&index>0}}" writableExternalClass="ee6" wx:if="{{item.isOwner}}"></ne>
+                    <v bindlongpress="handleCopy" class="ee8 {{item.showAll||!item.showOpenBtn?'':'ee9'}}" data-index="{{index}}">
+                        <v class="ee7" style="width: {{widthUtil.calcSceneTagSelectWidth(item.tag)+8}}rpx !important;" wx:if="{{item.isOwner}}"></v>
+                        <ne readonly activityNo="{{activityNo}}" bind:sceneTagChange="handleSceneTagChange" index="{{index}}" item="{{item.tag}}" materialId="{{item.id}}" upArrow="{{index===momentsInfoList.length-1&&index>0}}" wx:if="{{!item.isOwner&&!(!item.hasTrans&&!item.tag)&&item.tag!==0}}"></ne>{{item.content}} <v bindtap="handleCopy" class="ga" data-index="{{index}}" wx:if="{{(item.showOpenBtn&&item.showAll||!item.showOpenBtn)&&!!item.content.length}}">复制</v>
+                    </v>
+                    <v bindtap="handleShowAll" class="ee_" data-index="{{index}}" wx:if="{{item.showOpenBtn}}">{{item.showAll?'收起':'全文'}}</v>
+                    <nd bind:handlePreview="handlePreview" bind:handleSelect="handleSelect" index="{{index}}" momentsResourceList="{{item.momentsResourceList}}" selectedMap="{{selectedMap}}" showSelect="{{false}}"></nd>
+                    <v class="cxm">
+                        <v class="left">
+                            <v bindtap="handleShowOp" class="dlp" data-index="{{index}}" wx:if="{{isOwner}}"></v>
+                            <bq arrowClass="oe" bind:close="handleCloseRemove" popoverClass="of" wx:if="{{item.showRemove}}">
+                                <v catch:tap="doNothing" class="og">
+                                    <v catch:tap="handleRemove" class="oh" data-id="{{item.id}}"> 移除素材 </v>
+                                </v>
+                            </bq>
+                        </v>
+                        <v class="right">
+                            <block wx:if="{{!item.isOwner||!item.isSelf}}">
+                                <v class="btn efa" wx:if="{{item.hasTrans}}">已转存至为我的</v>
+                                <v bindtap="handleTransform" class="btn ee-" data-index="{{index}}" wx:else>转存为我的</v>
+                            </block>
+                            <v bindtap="handleSave" class="btn bvv" data-content="{{item.content}}" data-index="{{index}}" wx:if="{{item.momentsResourceList.length}}">转发到朋友圈</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </e>
+        <e useNew log="7436774" wx:if="{{selectTabKey===TAB_MAP.SOCIAL}}">
+            <v class="acj">
+                <v bindtap="handleMediaPreview" class="d-" data-index="{{index}}" data-item="{{item}}" wx:for="{{mediaUtil.transformMoments2Media(momentsInfoList)}}">
+                    <g lazyLoad errorSrc="{{DEFAULT_GOODS_IMGS}}" externalClass="{{index===0&&!hasImgMaskClicked?'k3':''}}" externalStyle="width:100%;height:100%;" mode="aspectFit" resizeWidth="246" src="{{item.poster||item.coverUrl||item.url}}"></g>
+                    <v class="eeh" wx:if="{{item.tag}}">{{SCENE_TAG_MAP[item.tag]}}</v>
+                    <v class="aod" wx:if="{{item.type===1}}"></v>
+                    <v class="vl" wx:if="{{item.choose}}"></v>
+                    <v class="efj" wx:elif="{{item.disable}}"></v>
+                    <v catchtap="handleChoose" class="efi" data-index="{{index}}" data-item="{{item}}" data-log="5896493">
+                        <v class="cto cgx" wx:if="{{selectedMap[item.poster||item.url]}}">{{selectedMap[item.poster||item.url].no||0}}</v>
+                        <v class="cto" wx:else></v>
+                    </v>
+                </v>
+            </v>
+        </e>
+    </v>
+    <m8 enableWXPreview bindclose="setDataBooleanChange" current="{{previewIndex}}" data-path="showMediaPreviewer" sources="{{previewMedias}}" wx:if="{{showMediaPreviewer}}"></m8>
+    <v class="ac0" wx:if="{{isloading}}">
+        <v class="aqg"></v>
+    </v>
+    <v class="ee1" wx:if="{{!isloading&&!momentsInfoList.length}}">
+        <bw hintText="暂无素材"></bw>
+    </v>
+    <v class="tt" wx:if="{{!isloading&&!mediaUtil.transformMoments2Media(momentsInfoList).length&&selectTabKey===TAB_MAP.SOCIAL&&momentsInfoList.length}}">
+        <bw hintText="暂无社群素材"></bw>
+    </v>
+    <block wx:if="{{(!isloading||activityNo)&&!(onlyShareBtn&&selectTabKey===TAB_MAP.TIMELINE)}}">
+        <hw bindcancel="handleAdd" bindconfirm="handleSaveImg" cancelClass="ee3" cancelText="添加/修改素材" confirmClass="ee4" okDisable="{{!selectedLen}}" okText="分享到微信群(已选{{selectedLen||0}})" type="cancel-confirm" wx:if="{{isOwner&&selectTabKey===TAB_MAP.SOCIAL&&!onlyShareBtn&&momentsInfoList.length}}"></hw>
+        <hw bindconfirm="handleSaveImg" okDisable="{{!selectedLen}}" okText="分享到微信群(已选{{selectedLen||0}})" type="confirm" wx:elif="{{onlyShareBtn&&selectTabKey===TAB_MAP.SOCIAL||!isOwner}}"></hw>
+        <hw bindcancel="handleAdd" cancelText="添加/修改素材" type="cancel" wx:else></hw>
+    </block>
+    <c showClose bind:close="handleSceneTagIntroduceDialogClose" wx:if="{{showSceneTagIntroduceDialog}}">
+        <v class="efb">
+            <v class="t">设置场景标签，更好利用素材内容</v>
+            <a src="wx/2545" vClass="dd"></a>
+            <e useNew log="6691887">
+                <v bindtap="handleSceneTagIntroduceDialogClick" class="btn">立即查看</v>
+            </e>
+        </v>
+    </c>
+    <c bind:close="handleSaveSuccessPanelClose" showClose="{{false}}" wx:if="{{showSaveSuccessPanel}}">
+        <v class="efc">
+            <a src="wx/af86" vClass="apm"></a>
+            <v class="t">素材保存成功，快去发朋友圈</v>
+            <v class="a_-">文案已复制，图片已保存至相册</v>
+            <e useNew bindtap="handleSaveSuccessPanelClose" log="6691887">
+                <v class="btn" slot="body">我知道了</v>
+            </e>
+        </v>
+    </c>
+    <p bind:close="closePanel" show="{{showPanel}}" title="添加素材" titleStyle="background: #151516;border-bottom:none;">
+        <v class="efd" slot="body">
+            <v class="lq">素材仅【团长本人】【团长的帮卖团长】可见，团员不可见</v>
+            <v bind:tap="handleItemTap" class="efe" data-idx="{{index}}" wx:for="{{menuList}}" wx:key="name">
+                <v class="eff">
+                    <a src="{{item.icon}}" vClass="efg"></a>
+                    <v class="dop">
+                        <v class="efh">{{item.name}}</v>
+                        <v class="dl">{{item.desc}}</v>
+                    </v>
+                </v>
+                <v class="d"></v>
+            </v>
+            <t></t>
+        </v>
+    </p>
+</r>

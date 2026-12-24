@@ -1,0 +1,1 @@
+.emh{align-items:center;display:flex;flex-direction:column;width:100%}.emh .boe{color:#58595b;font-size:24rpx;line-height:34rpx;margin-top:4rpx;max-width:100%;text-align:center;text-overflow:ellipsis;white-space:nowrap}.eia,.emh .boe{overflow:hidden}.eia{border-radius:8rpx;height:92rpx;width:92rpx}

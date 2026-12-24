@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{depsAry:[4,[],function(e){try{var{keyIdxJSON:t}=this.data,r=JSON.parse(t),c=Object.keys(r).reduce((t,c)=>(t[c]=e[r[c]],t),{});this.t("emitter",c)}catch(e){}}],keyIdxJSON:[0,'{"value":0}']}});

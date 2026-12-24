@@ -1,0 +1,15 @@
+<v class="dp external-class">
+    <text class="other-wrapper-class" wx:if="{{preText}}">{{preText}}</text>
+    <slot name="preText"></slot>
+    <block wx:if="{{showTime}}">
+        <text class="d1 a1y time-wrapper-class" wx:if="{{showDay&&day}}">{{day}}天</text>
+        <block wx:if="{{showHour}}">
+            <text class="d1 hhe time-wrapper-class">{{showDay?hour:allHour}}</text>
+            <text class="v0 other-wrapper-class">:</text>
+        </block>
+        <text class="d1 hhf time-wrapper-class">{{min}}</text>
+        <text class="v0 other-wrapper-class">:</text>
+        <text class="d1 epg time-wrapper-class">{{sec}}</text>
+    </block>
+    <text wx:if="{{afterText}}">{{afterText}}</text>
+</v>

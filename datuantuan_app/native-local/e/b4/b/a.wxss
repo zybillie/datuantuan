@@ -1,0 +1,4 @@
+.btn{align-items:center;border-radius:8rpx;display:flex;font-size:34rpx;font-weight:500;height:90rpx;justify-content:center;line-height:1}
+.btn.apy{font-weight:700}
+.__confirm{background-color:#07c160;color:#fff}
+.__cancel{border:1px solid #07c160;color:#07c160}

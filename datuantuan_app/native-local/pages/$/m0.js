@@ -1,0 +1,1 @@
+var e=require("../../c");require("../../n/bh/a"),(0,e.p)({p:{followGroupOrderChainList:[4,[]]},d:{curBubble:{},showBubble:!1},lifetimes:{attached(){this.tv()}},m:{handleBubbleChange(b){var{bubbleInfo:t}=(0,e.g)(b);this.s({curBubble:t})},tv(){setTimeout(()=>{this.s({showBubble:!0})},2e3)}}});

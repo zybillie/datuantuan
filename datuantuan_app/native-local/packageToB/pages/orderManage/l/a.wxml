@@ -1,0 +1,12 @@
+<v class="gm {{hide?'t6':''}}">
+    <v class="aiy">
+        <v class="t"> TA的服务怎么样 <v class="y5" style="opacity: {{commentOpacity}}">(<text class="{{countTwink?'h6r':''}}">{{commentsCount}}</text>人评价过)</v>
+        </v>
+        <v class="dd">
+            <v class="ekw {{starTwink?'h6r':''}}">
+                <ef bind:onValueChange="XN" value="{{totalLevel}}"></ef>
+            </v>
+            <v class="e2a">你的评价将影响供货团长的信用，一起维护更好的帮卖环境</v>
+        </v>
+    </v>
+</v>

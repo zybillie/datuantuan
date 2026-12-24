@@ -1,0 +1,5 @@
+.bx6{bottom:198rpx;position:fixed;right:0;z-index:105}
+.bx6,.bx6 .e_{height:128rpx;width:128rpx}
+.bx6 .gp{height:52rpx;left:50%;position:absolute;top:50%;transform:translate(-50%,-50%);width:52rpx}
+.bx6 .gp image{height:100%;width:100%}
+.bx6 .nl{position:absolute;right:0;top:0}

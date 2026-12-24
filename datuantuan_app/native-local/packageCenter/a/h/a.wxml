@@ -1,0 +1,21 @@
+<v class="ctw">成本来源</v>
+<v catchtap="changeAccountType" class="ctx" data-type="{{RED_TYPE.LIMITED_TIME}}" wx:if="{{remainBudgetAmount&&!noKttPacket}}">
+    <v class="cty">
+        <v class="ctz">
+            <v class="azy">红包余额</v>
+            <v class="ka">(￥{{remainBudgetAmountDesc||0}})</v>
+        </v>
+        <v class="gn">成本由官方承担，红包金额从余额中扣除</v>
+    </v>
+    <m select="{{type===RED_TYPE.LIMITED_TIME}}"></m>
+</v>
+<v catchtap="changeAccountType" class="ctx" data-type="{{RED_TYPE.MALL}}">
+    <v class="cty">
+        <v class="ctz">
+            <v class="azy">订单扣除</v>
+        </v>
+        <v class="gn">成本由团长承担，团员使用红包后，你收到的订单金额=原金额-红包金额</v>
+    </v>
+    <a src="wx/3545.png" vClass="vr" wx:if="{{isExclusive}}"></a>
+    <m select="{{type===RED_TYPE.MALL}}" wx:else></m>
+</v>

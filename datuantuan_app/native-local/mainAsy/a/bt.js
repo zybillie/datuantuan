@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{size:[1,72],showText:[2,!0],noAnim:[2,!1],statusStyle:[0,""]}});

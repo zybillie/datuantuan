@@ -1,0 +1,13 @@
+<c bindclose="handleClose" closeType="inner" wx:if="{{show}}">
+    <v class="fd_">
+        <v class="fd-">
+            <v class="t">{{config.title}}</v>
+            <v class="h1">{{config.subTitle}}</v>
+            <a mode="widthFix" src="{{config.imgUrl}}" vClass="fea"></a>
+        </v>
+        <v class="z">
+            <v bindtap="handleCancel" class="feb bm1">{{config.cancelText}}</v>
+            <v bindtap="handleConfirm" class="lm bm1">{{config.confirmText}}</v>
+        </v>
+    </v>
+</c>

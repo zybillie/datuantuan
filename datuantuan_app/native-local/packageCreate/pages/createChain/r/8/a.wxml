@@ -1,0 +1,8 @@
+<template name="goodsControl">
+    <v class="dyx">
+        <v bindtap="appendGoods" class="dyy akt {{canFreeSignUp?'b':''}}" wx:if="{{editControl[EDIT_CONFIG.canEditGoodsInfo]&&editControl[EDIT_CONFIG.canAddGoodsByEdit]&&tabsMap[tab].list.length<MAX_GOODS_LENGTH}}">
+            <text id="append-goods-btn" style="font-size: 30rpx; line-height: 32rpx">添加{{name}}</text>
+        </v>
+    </v>
+    <v catchtap="gotoDeleteList" class="d1r" wx:if="{{editControl[EDIT_CONFIG.canEditGoodsInfo]&&editControl[EDIT_CONFIG.canDeleteGoods]&&backEndDeletedGoodsNumber}}"> 已删除{{name}}({{backEndDeletedGoodsNumber}}) </v>
+</template>

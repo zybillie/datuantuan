@@ -1,0 +1,186 @@
+<template name="activity-section">
+    <v class="dah nr">
+        <v class="right">
+            <v class="dai">
+                <v class="b3l">
+                    <v>{{title}}</v>
+                    <v catchtap="openActivitySelector" class="dao" wx:if="{{activityData.activityNo}}">更换团购</v>
+                </v>
+                <v class="b3n">{{type===LINK_TYPE.OUT_H5_LINK?'支持站内跳转H5页面落地页对应团详页':'支持站外一键跳转具体团购详情页'}}</v>
+            </v>
+            <v class="daj">
+                <v class="dak" wx:if="{{activityData.activityNo}}">
+                    <j class="s7" src="{{activityData.activityCover}}"></j>
+                    <v class="right">
+                        <v class="j2">{{activityData.activityTitle}}</v>
+                    </v>
+                </v>
+                <v bindtap="openActivitySelector" class="dak a9p" wx:else>
+                    <v class="dap"></v>
+                    <v class="acs">添加团购</v>
+                </v>
+            </v>
+        </v>
+    </v>
+</template>
+<template name="captain-section">
+    <v class="dah nr">
+        <v class="right">
+            <v class="dai">
+                <v class="b3l">{{title}}</v>
+                <v class="b3n">支持站外一键跳转个人主页</v>
+            </v>
+            <v class="daj">
+                <v class="dak" wx:if="{{captainData.userNo}}">
+                    <j class="h" imgClass="g3" src="{{captainData.avatar}}"></j>
+                    <v class="right">
+                        <v class="j2">{{captainData.nickName}}</v>
+                        <v class="c06" wx:if="{{captainData.followerCount||captainData.orderCount}}">
+                            <v class="hkb" wx:if="{{captainData.followerCount}}"> 成员 {{captainData.followerCount}} <text class="ka" wx:if="{{captainData.followerCount>=10&&!isSelf&&!isAdmin}}">+</text>
+                            </v>
+                            <block wx:if="{{captainData.orderCount}}">
+                                <v class="_w"></v>
+                                <v class="hka"> 跟团人次 {{captainData.orderCount}} <text class="ka" wx:if="{{captainData.orderCount>=10&&!isSelf&&!isAdmin}}">+</text>
+                                </v>
+                            </block>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+</template>
+<r style="display: contents">
+    <el usePlace title="{{schemeData.scheme?PROMO_SCENE_TEXT[ promoScene+''+(type||'') ]:TITLE_NO_SCHEME_MAP[type]?TITLE_NO_SCHEME_MAP[type]:'创建推广链接'}}"></el>
+    <v class="promo-link-create">
+        <v class="dad">
+            <v class="dah dal" wx:if="{{schemeData.scheme}}">
+                <v class="apm"></v>
+                <v class="cvo">{{type===LINK_TYPE.GROUP_PASSWORD?'团口令':'链接'}}生成成功</v>
+                <v class="dam {{type===LINK_TYPE.GROUP_PASSWORD?'dan':''}}">
+                    <v class="h9" wx:if="{{schemeData.schemeName}}">
+                        <v class="left">{{type===LINK_TYPE.GROUP_PASSWORD?'团口令内容':'链接内容'}}</v>
+                        <v class="right">{{(type===LINK_TYPE.OUT_H5_LINK?'H5落地页 ':'')+schemeData.schemeName}}</v>
+                    </v>
+                    <v class="h9">
+                        <v class="left">{{type===LINK_TYPE.GROUP_PASSWORD?'团口令':'链接'}}</v>
+                        <v bindtap="copyScheme" class="right ve">{{schemeData.scheme}}</v>
+                    </v>
+                    <v class="h9">
+                        <v class="left">有效期至</v>
+                        <v class="right">{{schemeData.dateText}}</v>
+                    </v>
+                </v>
+            </v>
+            <block wx:else>
+                <v class="dah nr" wx:if="{{promoScene===PROMO_SCENE.WORK_WECHAT}}">
+                    <v class="right">
+                        <v class="dai">
+                            <v class="b3l">{{PROMO_SCENE_TEXT[ promoScene+''+(type||'') ]}}</v>
+                            <v class="b3n">支持站外一键跳转含企微二维码的页面</v>
+                        </v>
+                        <v class="daq">
+                            <cr anti noProcessUrl addBgImg="https://promotion.pddpic.com/promo/ktt/wx/51a7.png.slim.png" bind:onImgChange="handleImgChange" data="{{workWechatData}}" itemHeight="{{212}}" itemWidth="{{212}}"></cr>
+                            <v class="v1">仅支持上传企业微信个人二维码</v>
+                        </v>
+                        <v class="dar">
+                            <v class="das"></v>
+                            <v class="cpu">链接落地页<text>(效果预览)</text>
+                            </v>
+                            <v class="dat">
+                                <v class="aiy" wx:if="{{captainData.userNo}}">
+                                    <j class="h" src="{{captainData.avatar}}"></j>
+                                    <v class="j2">
+                                        <v class="dau">{{captainData.nickName}}</v>邀请你 </v>
+                                    <v class="dl">长按识别二维码，添加团长企业微信</v>
+                                    <v class="bar" wx:if="{{workWechatData.url}}">
+                                        <a src="{{workWechatData.url}}"></a>
+                                    </v>
+                                    <v class="bar" wx:else>尚未上传</v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <v wx:if="{{type===LINK_TYPE.OUT_H5_LINK||type===LINK_TYPE.GROUP_PASSWORD}}">
+                    <v class="dae">
+                        <v class="t">{{type===LINK_TYPE.GROUP_PASSWORD?'团口令':'H5落地页'}}</v>
+                        <v class="h1">{{type===LINK_TYPE.GROUP_PASSWORD?'复制团口令至外部渠道，支持个人主页/团购页':'支持站内跳转H5页面对应个人主页/团购页'}}</v>
+                    </v>
+                    <v class="daf">
+                        <v class="dag">
+                            <m bindtap="switchPromoScene" data-promo-scene="{{PROMO_SCENE.CAPTAIN}}" select="{{promoScene===PROMO_SCENE.CAPTAIN}}" style="width: 36rpx;height:36rpx"></m>
+                        </v>
+                        <template is="captain-section" data="{{title:'个人主页',promoScene:promoScene,type:type,captainData:captainData,isSelf:isSelf,isAdmin:isAdmin}}" wx:if="{{promoScene===PROMO_SCENE.CAPTAIN}}"></template>
+                        <v bindtap="switchPromoScene" class="dah" data-promo-scene="{{PROMO_SCENE.CAPTAIN}}" wx:else>
+                            <v class="right">
+                                <v class="dai">
+                                    <v class="b3l">个人主页</v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                    <v class="b3q"></v>
+                    <v class="daf">
+                        <v class="dag">
+                            <m bindtap="switchPromoScene" data-promo-scene="{{PROMO_SCENE.ACTIVITY}}" select="{{promoScene===PROMO_SCENE.ACTIVITY}}" style="width: 36rpx;height:36rpx"></m>
+                        </v>
+                        <template is="activity-section" data="{{title:'团购页',promoScene:promoScene,type:type,activityData:activityData,LINK_TYPE:LINK_TYPE}}" wx:if="{{promoScene===PROMO_SCENE.ACTIVITY}}"></template>
+                        <v bindtap="switchPromoScene" class="dah" data-promo-scene="{{PROMO_SCENE.ACTIVITY}}" wx:else>
+                            <v class="right">
+                                <v class="dai">
+                                    <v class="b3l">团购页</v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <template is="captain-section" data="{{title:PROMO_SCENE_TEXT[ promoScene+''+(type||'') ],promoScene:promoScene,type:type,captainData:captainData,isSelf:isSelf,isAdmin:isAdmin}}" wx:elif="{{promoScene===PROMO_SCENE.CAPTAIN}}"></template>
+                <template is="activity-section" data="{{title:PROMO_SCENE_TEXT[ promoScene+''+(type||'') ],promoScene:promoScene,type:type,activityData:activityData,LINK_TYPE:LINK_TYPE}}" wx:elif="{{promoScene===PROMO_SCENE.ACTIVITY}}"></template>
+            </block>
+        </v>
+        <t deltaHeight="138"></t>
+        <v class="fe">
+            <v class="by5" wx:if="{{schemeData.scheme}}">
+                <v bindtap="copyScheme" class="daw">复制{{type===LINK_TYPE.GROUP_PASSWORD?'团口令':'链接'}}</v>
+            </v>
+            <v class="by5" wx:else>
+                <v bindtap="goNext" class="daw">{{type===LINK_TYPE.GROUP_PASSWORD?'生成团口令':'生成链接'}}</v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+    <p slow bindclose="closeActivitySelector" show="{{showActivitySelector}}" title="选择团购">
+        <v class="dax" slot="body">
+            <v class="aea">
+                <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" externalClass="cp3" placeholder="搜索团购名称/关键词" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
+            </v>
+            <v class="a9p" wx:if="{{activityList.length<=0&&!actHasMore}}">
+                <v class="bl4"></v>
+                <v class="acs">没有找到相关团购</v>
+            </v>
+            <scroll-view scrollY class="acj" wx:else>
+                <s bind:loadMore="loadMoreActivity" hasMore="{{actHasMore}}" noMoreText="">
+                    <v bindtap="selectAct" class="mw" data-activity-no="{{item.activityNo}}" wx:for="{{activityList}}" wx:key="index">
+                        <m select="{{item.activityNo===selectedActicityNo}}"></m>
+                        <v class="item">
+                            <j class="e_" src="{{item.activityCover}}"></j>
+                            <v class="gn">
+                                <v class="apx">
+                                    <v class="j2">{{item.activityTitle}}</v>
+                                </v>
+                                <v class="x1">
+                                    <v class="m2" wx:if="{{item.hasValidScheme}}">近30天生成过链接</v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </s>
+            </scroll-view>
+            <v class="pg">
+                <v bindtap="confirmAct" class="btn">确定</v>
+                <t></t>
+            </v>
+        </v>
+    </p>
+</r>

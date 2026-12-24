@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="短信明细"></el>
+    <v class="sticky-area" style="top: {{kttHeader.navBarHeight}}px">
+        <v class="gxc">短信退还记录展示存在一定延迟，具体账单实际展示为准</v>
+        <v class="gxd">
+            <picker bindchange="Yv" end="{{pickerEnd}}" fields="month" mode="date" start="{{pickerStart}}" value="{{filterDatePickerVal}}">
+                <v class="ad3">{{filterDateStr}} <v class="hy"></v>
+                </v>
+            </picker>
+            <v class="gxe">账户短信剩余<text class="ghe">{{smsBalanceCnt}}条</text>
+            </v>
+        </v>
+    </v>
+    <s bind:loadMore="VS" exClsNoMoreClass="bux" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="没有更多数据啦~ 可筛选月份查看对应时间明细" rootMargin="{{200}}" wx:if="{{logList.length}}">
+        <v class="f1j">
+            <v bindtap="Yw" class="grl" data-item="{{item}}" wx:for="{{logList}}" wx:key="index">
+                <v class="gxf" style="background-image: url('{{item.iconSrc}}')"></v>
+                <v class="gxg">
+                    <v class="dl">{{item.listDesc}}</v>
+                    <v class="d1">{{item.listTimeStr}}</v>
+                </v>
+                <v class="gxh a04" wx:if="{{item.cntIncrease}}">+<text class="c7t">{{item.cnt}}</text>条</v>
+                <v class="gxh" wx:else>-<text class="c7t">{{item.cnt}}</text>条</v>
+            </v>
+        </v>
+    </s>
+    <v class="tt" wx:elif="{{firstLoaded}}">
+        <bw hintText="暂无数据"></bw>
+    </v>
+</r>

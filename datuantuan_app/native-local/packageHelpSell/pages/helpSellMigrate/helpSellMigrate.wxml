@@ -1,0 +1,79 @@
+<r style="display: contents">
+    <el usePlace title="帮卖迁移"></el>
+    <v class="erg">
+        <v class="erh">
+            <block wx:if="{{migrateState==='completed'}}">
+                <v class="eri">迁移完成</v>
+                <v class="erj">原账号的{{helpSellCount}}位帮卖团长已成功迁移至账号“{{targetName}}”</v>
+            </block>
+            <block wx:elif="{{migrateState==='migrated'}}">
+                <v class="eri">迁移已发起，待团长确认</v>
+                <v class="erj">已通知全部{{helpSellCount}}位帮卖团长，迁入账号“{{targetName}}”</v>
+            </block>
+            <block wx:elif="{{migrateState==='bound'}}">
+                <v class="eri">新旧账号已绑定，发起迁移</v>
+                <v class="erj">发起后将通知全部{{helpSellCount}}位帮卖团长，仅能发起一次，各帮卖团长同意后则关系迁移成功</v>
+                <v class="erk">
+                    <v class="ctz">
+                        <a mode="aspectFill" src="{{originProfile}}" vClass="erm"></a>
+                        <v class="cbu">我</v>
+                    </v>
+                    <a mode="aspectFit" src="{{migrateArrow}}" vClass="ern"></a>
+                    <v class="ctz">
+                        <a mode="aspectFill" src="{{targetProfile}}" vClass="erm"></a>
+                        <v class="cbu">{{targetName}}</v>
+                    </v>
+                </v>
+            </block>
+            <block wx:else>
+                <a mode="aspectFit" src="{{heroImage}}" vClass="erl"></a>
+                <v class="eri">将帮卖关系迁移至新账号</v>
+                <v class="erj">各帮卖团长同意后则关系迁移成功</v>
+            </block>
+        </v>
+        <v class="dah ero" wx:if="{{isStarted}}">
+            <v class="h6">
+                <v bindtap="handleSwitchTab" class="a1f {{activeTab==='migrated'?'erq':''}}" data-tab="migrated">
+                    <v class="erp">已迁移({{finishCnt}})</v>
+                </v>
+                <v bindtap="handleSwitchTab" class="a1f {{activeTab==='pending'?'erq':''}}" data-tab="pending">
+                    <v class="erp">待确认({{waitCnt}})</v>
+                </v>
+            </v>
+            <v class="err" wx:if="{{activeTab==='pending'}}">可点击头像联系帮卖团长尽快确认迁移</v>
+            <block wx:if="{{captainList.length}}">
+                <s bind:loadMore="handleLoadMore" hasMore="{{expanded&&listHasMore}}" loadMoreError="{{listLoadError}}" loading="{{listLoading}}" noMoreText="" rootMargin="{{200}}">
+                    <v class="ers">
+                        <v bindtap="IJ" class="ert" data-user-no="{{item.userNo}}" wx:for="{{visibleList}}" wx:key="userNo">
+                            <oc item="{{item}}"></oc>
+                        </v>
+                    </v>
+                </s>
+                <v bindtap="handleExpand" class="bn-" wx:if="{{showExpand}}">
+                    <text>展开更多团长</text>
+                    <a mode="aspectFit" src="{{expandArrow}}" vClass="c0c"></a>
+                </v>
+            </block>
+            <v class="a9p" wx:else>{{emptyText}}</v>
+        </v>
+        <v class="dah eru">
+            <v class="b3l">迁移流程</v>
+            <v class="erv">
+                <v class="erw" wx:for="{{flowSteps}}" wx:key="label">
+                    <v class="erx" wx:if="{{index>0}}"></v>
+                    <a mode="aspectFit" src="{{item.icon}}" vClass="erz"></a>
+                    <v class="ery">{{item.label}}</v>
+                </v>
+            </v>
+        </v>
+        <v class="dah er0">
+            <v class="b3l">迁移说明</v>
+            <v class="ai2" wx:for="{{migrateRules}}" wx:key="index">{{index+1}}.{{item}}</v>
+        </v>
+    </v>
+    <oa bind:close="IH" bind:confirm="II" targetName="{{targetName}}" targetProfile="{{targetProfile}}" wx:if="{{showMigrateConfirm}}"></oa>
+    <ob bind:close="IG" wx:if="{{showInviteDialog}}"></ob>
+    <t wx:if="{{isStarted}}"></t>
+    <hw bind:confirm="IE" okText="{{migrateState==='bound'?'发起迁移':'绑定新账号'}}" wx:if="{{!isStarted}}"></hw>
+    <an id="_wxModal"></an>
+</r>

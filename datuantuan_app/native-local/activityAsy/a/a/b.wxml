@@ -1,0 +1,102 @@
+<p slow bind:close="cancel" data-path="showCard" show="{{showCard}}" title="{{showEdit?'创建/编辑加粉':'加粉'}}{{fansDesc}}" titleClass="bk_">
+    <block wx:if="{{showEdit}}">
+        <v catchtap="aeK" class="np" slot="sup-title" wx:if="{{!isFromLive}}"></v>
+        <v class="bkd" slot="body">
+            <v class="bke" wx:if="{{isFromLive}}">介绍：将微信的二维码、入群码展示在直播间内，直播观众可直接扫码进群或加您微信。</v>
+            <v class="xe">
+                <v class="bfw">微信昵称/QQ昵称/群昵称</v>
+                <input bindblur="L" bindinput="handleStandardBlur" class="a_e bkg" data-maxlength="{{10}}" data-path="editInfo.cardName" maxlength="{{-1}}" placeholder="请输入" placeholderClass="c" placeholderStyle="font-size: 30rpx; color: #9c9c9c" value="{{editInfo.cardName}}"></input>
+            </v>
+            <v class="xe">
+                <v class="bfw">二维码</v>
+                <cr anti antiOptions="{{antiOptions}}" bind:onImgChange="handleImgChange" data="{{editInfo}}" itemHeight="{{118}}" itemWidth="{{118}}"></cr>
+            </v>
+            <v class="xe">
+                <v class="bfw">引导话</v>
+                <input bindblur="L" bindinput="handleStandardBlur" class="a_e" data-maxlength="{{15}}" data-path="editInfo.introduction" maxlength="{{-1}}" placeholder="扫码添加，联系我更方便" placeholderClass="c" placeholderStyle="font-size: 30rpx; color: #9c9c9c" value="{{editInfo.introduction}}"></input>
+            </v>
+            <block wx:if="{{isFromLive}}">
+                <v class="xe bkf">
+                    <v class="bfw">实际效果</v>
+                    <v bindtap="aeT" class="bkh">预览</v>
+                </v>
+                <v class="bk5">开播后不可取消使用挂件，请谨慎操作</v>
+            </block>
+            <v class="bh1" wx:else>
+                <v class="bfw">效果预览</v>
+                <v class="bki">
+                    <a mode="aspectFill" resizeWidth="120" src="{{editInfo.url}}" vClass="bal" wx:if="{{editInfo.url}}"></a>
+                    <v class="bkk bal" wx:else>
+                        <v>尚未</v>
+                        <v>上传</v>
+                    </v>
+                    <v class="bkj">
+                        <v class="bkl">{{editInfo.cardName||'昵称'}}</v>
+                        <v class="bkm">{{editInfo.introduction||'扫码添加，联系我更方便'}}</v>
+                    </v>
+                    <v bindtap="addWx" class="bkn">添加团长</v>
+                </v>
+            </v>
+            <v class="jr">
+                <v bindtap="aeP" class="aa bk2">保存</v>
+                <v bindtap="aeP" class="aa bk3" data-key="use">保存并使用</v>
+            </v>
+            <t></t>
+        </v>
+    </block>
+    <block wx:elif="{{showCard}}">
+        <v catchtap="aeK" class="np" slot="sup-title" wx:if="{{!isFromLive}}"></v>
+        <v class="nb" slot="body">
+            <v class="bk5" wx:if="{{isFromLive}}">开播后不可取消使用挂件，请谨慎操作</v>
+            <v class="bko" wx:if="{{list.length}}">
+                <v class="bkp">{{fansDesc}}列表</v>
+                <v bindtap="aeR" class="bkq">{{isManage?'退出管理':'管理'}}</v>
+            </v>
+            <scroll-view scrollY class="bkr">
+                <s bind:loadMore="loadMoreList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}" wx:if="{{list.length||hasMore}}">
+                    <v class="a30" wx:for="{{list}}" wx:key="materialCode">
+                        <v class="bks">
+                            <v class="bkt">{{item.cardName}}</v>
+                            <v bindtap="aeO" class="bkv" data-index="{{index}}" wx:if="{{!isManage}}"></v>
+                            <v class="bku" wx:elif="{{useFansCard.cardId===item.materialCode}}">使用中</v>
+                        </v>
+                        <v class="bkw">
+                            <v bindtap="handleDelete" class="bkx bky {{disabelCancel&&useFansCard.cardId===item.materialCode?'bk0':''}}" data-index="{{index}}" wx:if="{{isManage}}">删除</v>
+                            <block wx:else>
+                                <v bindtap="handlePreview" class="bkx bky" data-index="{{index}}" wx:if="{{isFromLive}}">预览</v>
+                                <v bindtap="aeS" class="bkx bkz {{disabelCancel?'bk0':''}}" wx:if="{{useFansCard.cardId===item.materialCode}}">取消使用</v>
+                                <v bindtap="aeJ" class="bkx" data-index="{{index}}" wx:else>使用</v>
+                            </block>
+                        </v>
+                    </v>
+                </s>
+                <bw hintText="暂无数据" wx:elif="{{!isLoading}}"></bw>
+            </scroll-view>
+            <v class="jr" wx:if="{{!isManage}}">
+                <v bindtap="aeL" class="aa bk1">
+                    <a src="wx/02ac" vClass="bk4"></a>创建新{{fansDesc}} </v>
+            </v>
+            <t></t>
+        </v>
+    </block>
+</p>
+<p slow bind:close="cancel" data-path="showGuide" show="{{showGuide}}" title="加粉卡片">
+    <v class="acd" slot="body">
+        <a src="wx/094a" vClass="bk9" wx:if="{{isAcgChain}}"></a>
+        <block wx:else>
+            <v class="bk6">
+                <v class="dl">加粉卡片是包含您二维码的卡片；可以让社群好友关注您的微信/QQ。</v>
+                <v class="bk7">
+                    <v>实际效果案例图如下：</v>
+                </v>
+            </v>
+            <a src="wx/1183" vClass="bk8"></a>
+        </block>
+        <v class="jr">
+            <v bindtap="aeQ" class="aa">立即创建</v>
+        </v>
+        <t></t>
+    </v>
+</p>
+<f7 bind:close="aeU" fansCard="{{previewFansInfo}}" wx:if="{{showPreviewDialog}}"></f7>
+<an id="_wxModal"></an>

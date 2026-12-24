@@ -1,0 +1,56 @@
+<v class="dze {{subActivityType===SUB_ACTIVITY_TYPE.LOTTERY&&isChainSettingBlockExpended?'dz1':''}}">
+    <v class="b8-"> {{isLivestream?'直播'+settingTitle:settingTitle}} </v>
+</v>
+<v class="dz3 {{isChainSettingBlockExpended?'':'dz4'}}">
+    <block wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">
+        <v bindtap="handleToStoreList" class="dot d0q" data-edit-key="{{EDIT_CONFIG.canEditStoreList}}" data-log="7470885">
+            <e useNew log="7470885" observerClass="bfw">适用门店</e>
+            <v class="dym">
+                <text class="cyy">共{{storeList.length||0}}家可用</text>
+                <v class="d"></v>
+            </v>
+        </v>
+        <v bindtap="handleToSetLocalTimeConfig" class="dot d0q" data-edit-key="{{EDIT_CONFIG.canEditLocalTimeConfig}}" wx:if="{{$gray.canSetLocalLifeTime}}">
+            <text class="bfw">卡券使用时间</text>
+            <v class="dym">
+                <text class="cyy {{editControl[EDIT_CONFIG.canEditLocalTimeConfig]?'':'d0-'}}" wx:if="{{voucherTimeConfig.validityType}}">
+                    <block wx:if="{{voucherTimeConfig.validityType===2}}">长期卡券</block>
+                    <block wx:elif="{{voucherTimeConfig.usageTimeType===2}}">团员自由选择时间</block>
+                    <block wx:elif="{{voucherTimeConfig.endDateStr}}">{{voucherTimeConfig.endDateStr}}</block>
+                </text>
+                <v class="dps" wx:else>未选择</v>
+                <v class="d"></v>
+            </v>
+        </v>
+    </block>
+    <include src="../j/a.wxml"></include>
+    <v bindtap="handleToSetDeliveryTime" class="dot d0q" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.NORMAL&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+        <v class="bfw">发货时间</v>
+        <v class="dym">
+            <text class="cyy" wx:if="{{promiseTemplate.deliveryTimeType}}">下单后{{ExpressTypeMap[promiseTemplate.deliveryTimeType]}}内发货</text>
+            <text class="d1c" wx:elif="{{isPreSaleChain}}">需在承诺发货时效内发货</text>
+            <text class="d1c d1d" wx:else>未选择发货时间</text>
+            <v class="d"></v>
+        </v>
+    </v>
+    <include src="../j/c.wxml"></include>
+    <v class="dot dz6" wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER&&(helpSellRelationType===HELP_SELL_RELATION_TYPE.NORMAL||helpSellRelationType===HELP_SELL_RELATION_TYPE.GOODS_GROUP)}}">
+        <v class="d1i">
+            <v class="d1j">同步大团长重开团</v>
+            <v class="d1k">若大团长结束后重开，将同步重开</v>
+        </v>
+        <v class="aqa">
+            <switch bindchange="setDataBooleanChange" checked="{{restartWithParent}}" color="#07C160" data-path="restartWithParent" style="scale: 0.88"></switch>
+        </v>
+    </v>
+    <v class="dot dz6" wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+        <v class="d1i">
+            <v class="d1j">同步大团长内容</v>
+            <v class="d1k">同步大团长图文、跟团提示，无需再次编辑</v>
+        </v>
+        <v class="aqa">
+            <switch bindchange="switchSynHelpImgContent" checked="{{showHelpImageContent}}" color="#07C160" style="scale: 0.88"></switch>
+        </v>
+    </v>
+    <include src="../j/b.wxml"></include>
+</v>

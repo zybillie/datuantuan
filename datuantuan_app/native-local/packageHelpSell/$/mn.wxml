@@ -1,0 +1,38 @@
+<import src="../../d/i/a.wxml"></import>
+<v class="h-">
+    <template is="title-label" data="{{item:item,line:2,fontSize:32,lineHeight:44,showTimeSpan:true,titleBottomBg:titleBottomBg,backgroundColor:backgroundColor}}"></template>
+</v>
+<v class="q1" wx:if="{{item.starTagServicePromiseVolist.length}}">
+    <v class="q2">
+        <v class="q3"></v>
+        <v class="d4">服务承诺</v>
+    </v>
+    <v class="q4">
+        <block wx:for="{{item.starTagServicePromiseVolist}}" wx:for-item="promiseItem">
+            <block wx:if="{{index>0}}"> · </block>{{promiseItem.guaranteeName}} </block>
+    </v>
+</v>
+<v class="r9">
+    <template is="prom-tags" data="{{item:item}}"></template>
+</v>
+<v class="adb">
+    <v class="add">
+        <v class="ep">
+            <text class="di">￥</text>
+            <text>{{item.goodsPriceYuan}}</text>
+        </v>
+    </v>
+    <template is="price-tags" data="{{item:item}}"></template>
+</v>
+<v class="a34">
+    <v class="adg">
+        <v class="fj" wx:for="{{item.goodsPicList}}" wx:for-item="img" wx:key="index">
+            <v class="e9">
+                <j>
+                    <a mode="aspectFill" resizeWidth="212" src="{{img.picUrl}}" vClass="o8"></a>
+                </j>
+                <a src="{{playIcon}}" vClass="ea" wx:if="{{img.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&img.picUrl}}"></a>
+            </v>
+        </v>
+    </v>
+</v>

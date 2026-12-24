@@ -1,0 +1,9 @@
+<c bind:close="close" closeType="inner" styles="{{$appData.isAndroid&&keyboardHeight?'top:auto;bottom:'+keyboardHeight+'px;transform:translate(-50%,0);':''}}">
+    <v class="aq4">
+        <v class="aq5">{{isModify?'修改':'添加'}}备注</v>
+        <v class="aq6">
+            <textarea disableDefaultPadding fixed adjustPosition="{{!$appData.isAndroid}}" bindblur="changeValue" bindinput="changeValue" bindkeyboardheightchange="rD" class="aq7" maxlength="{{100}}" placeholder="最多100个字哦" placeholderStyle="color: #9c9c9c" value="{{remark}}"></textarea>
+        </v>
+        <v bindtap="submit" class="aq8">确认{{isModify?'修改':'添加'}}</v>
+    </v>
+</c>

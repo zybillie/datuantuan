@@ -1,0 +1,6 @@
+<i bind:cancel="cancel" bind:confirm="confirm" cancelText="{{cancelText}}" confirmText="确定" contentClass="lt">
+    <v class="hs1">
+        <v class="t">{{title}}</v>
+        <v class="gn">{{content}}</v>
+    </v>
+</i>

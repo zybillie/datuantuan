@@ -1,0 +1,15 @@
+<p slow bind:close="cancel" show="{{show}}" title="跟团人显示">
+    <v class="bk6" slot="body">
+        <v class="bsf">
+            <v catchtap="fh" class="hod" data-index="{{index}}" wx:for="{{followTypeList}}" wx:key="title">
+                <v class="hoe">
+                    <v class="atk {{selectedIndex===index?'h7':''}}"></v>{{item.value}} </v>
+                <v class="hof">
+                    <image class="ei-" src="{{item.avatar}}" wx:if="{{item.avatar}}"></image> {{item.desc}} </v>
+            </v>
+        </v>
+        <v class="btn">
+            <v bindtap="confirm" class="aa">确定</v>
+        </v>
+    </v>
+</p>

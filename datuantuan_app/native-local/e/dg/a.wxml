@@ -1,0 +1,3 @@
+<v class="wx-recycle-item">
+    <slot></slot>
+</v>

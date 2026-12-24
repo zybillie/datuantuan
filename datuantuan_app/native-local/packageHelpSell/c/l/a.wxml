@@ -1,0 +1,9 @@
+<c useDefaultBg bind:close="handleClose" closeType="inner">
+    <v class="emk">
+        <v class="cj">向新账号发送绑定邀请</v>
+        <v class="eml">对方同意绑定后，将建立新旧账号的绑定关系，绑定成功后可以发起迁移</v>
+        <a mode="aspectFit" src="bn/2b90aa" vClass="bh1"></a>
+        <v class="dnd">*仅能绑定1个账号，绑定后不支持修改</v>
+        <button bindtap="handleClose" class="lm" openType="share">发送邀请</button>
+    </v>
+</c>

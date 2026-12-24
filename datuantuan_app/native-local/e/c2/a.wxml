@@ -1,0 +1,3 @@
+<slot capture-bind:touchend="fe" capture-bind:touchmove="onTouchMove" capture-bind:touchstart="fe"></slot>
+<da></da>
+<db></db>

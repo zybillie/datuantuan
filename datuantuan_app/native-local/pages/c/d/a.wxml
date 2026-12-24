@@ -1,0 +1,43 @@
+<v class="hau">
+    <v class="hav"></v>
+    <v class="ehq">
+        <v class="ehr">
+            <v class="ehs">
+                <g bindtap="j2" externalClass="h" resizeWidth="120" src="{{organizer.avatar}}"></g>
+                <v class="eht">
+                    <v class="ehu">
+                        <v class="ehv">{{organizer.userName}}</v>
+                        <g externalClass="adj" src="https://promotion.pddpic.com/promo/ktt/wx/297a.png.slim.png"></g>
+                    </v>
+                    <v class="c06">
+                        <v class="hkb"> 成员<text style="margin-left:4rpx;">{{ownerFansNum||0}}</text>
+                        </v>
+                        <v class="_w"></v>
+                        <v class="hka">跟团人次<text style="margin-left:4rpx;">{{ownerHisOrderNum||0}}</text>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="ehx">
+            <v class="ehy" wx:if="{{!isB}}">
+                <bp needPendingAfterFollow bind:onSubscribeChange="handleSubscribeChange" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0" userNo="{{organizer.userNo}}">
+                    <v class="eh0 {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'oc':''}}">
+                        <g externalClass="ehz" src="{{imgUtil.getCDNImgURL('wx/1ef8')}}" wx:if="{{!( hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></g>
+                        <v>
+                            <e useNew bind:onImpr="CN">{{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}}</e>
+                        </v>
+                    </v>
+                </bp>
+                <i8 bind:onSubscribeChange="handleSubscribeChange" bind:updateSubscribeRedpacketInfo="updateSubscribeRedpacketInfo" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" position="top" storageKey="{{followToastActivityKey}}" subscribeChange="{{subscribeChange}}" userNo="{{organizer.userNo}}" wx:if="{{organizer.userNo&&pageLoadFinish}}"></i8>
+            </v>
+            <v bind:tap="goToChat" class="c6t" wx:if="{{!isGroupAdmin}}">
+                <g externalClass="td" src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/904b.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/f545.png.slim.png'}}"></g>
+                <v class="nl" wx:if="{{chatRedPointValue}}"></v>
+            </v>
+        </v>
+    </v>
+    <v class="g7d" wx:if="{{!$isGroupAdmin&&(vipEntryInfo.visible||pointMallEntryInfo.visible)||organizer.markExtInfo&&organizer.markExtInfo.length&&!hidePositiveInfo||showHelpSellBtn}}">
+        <jn isFromActivity isBrand bind:goToMyMemberCard="handleGoMyMemberCard" bind:goToPointMall="handleGoToPointMall" bind:showRecommendDialog="tm" bind:submitApplyHelpSellDialog="submitApplyHelpSell" captainData="{{organizer}}" helpSellApplyIsUnderReview="{{helpSellApplyIsUnderReview}}" hidePositiveInfo="{{hidePositiveInfo}}" isB="{{isAdmin||isSelf}}" isHelpSell="{{isHelpSell&&!isAdmin}}" isSelf="{{isSelf}}" markExtInfo="{{markExtInfo}}" pointMallEntryInfo="{{pointMallEntryInfo}}" showHelpSellBtn="{{showHelpSellBtn}}" showSupplyIntro="{{organizer.showSupplyIntro}}" userNo="{{organizer.userNo}}" vipEntryInfo="{{vipEntryInfo}}"></jn>
+    </v>
+</v>

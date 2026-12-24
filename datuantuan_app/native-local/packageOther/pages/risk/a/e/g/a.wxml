@@ -1,0 +1,8 @@
+<v class="idy">
+    <v class="idz" id="gestureImg">
+        <image class="__image-bg" src="{{gestureImgUrl}}"></image>
+        <canvas disableScroll bindtouchend="handleTouchEnd" bindtouchmove="handleTouchMove" bindtouchstart="handleTouchStart" canvasId="gestureCanvas" class="id0" id="gestureCanvas"></canvas>
+    </v>
+    <cover-view catch:tap="onRefresh" class="gp et7"></cover-view>
+    <v class="id1">请沿图中路径绘制</v>
+</v>

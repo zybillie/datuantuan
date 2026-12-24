@@ -1,0 +1,32 @@
+<r style="display: contents">
+    <el usePlace title="不配送地区"></el>
+    <v class="df4">
+        <v class="ck-">
+            <v class="dfy">
+                <v class="dfz">
+                    <v class="df0">{{cityName}}</v>
+                    <v class="df1">({{selectedDistinctCount}}/{{distinctIdList.length}})</v>
+                </v>
+                <v class="dfp">
+                    <v bindtap="handleTapDistinct" class="df5" data-distinct-id="{{item}}" wx:for="{{distinctIdList}}" wx:key="index">
+                        <v class="r8">
+                            <m select="{{distinctMap[item].checkStatus===CheckStatus.SELECTED}}"></m>
+                        </v>
+                        <v class="df6"> {{distinctMap[item].region_name}} </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+        <v class="dfs bcp">
+            <v class="bk6">
+                <v bindtap="handleTapAll" class="b-c">
+                    <v class="r8">
+                        <m select="{{isSelectAll}}"></m>
+                    </v> 全选 </v>
+                <v bindtap="handleSubmit" class="btn">确定</v>
+            </v>
+            <t></t>
+        </v>
+    </v>
+</r>

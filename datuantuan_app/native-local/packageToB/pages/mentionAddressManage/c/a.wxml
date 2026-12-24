@@ -1,0 +1,47 @@
+<v class="mention-act-page" wx:if="{{siteList.length||isLoading}}">
+    <s bind:loadMore="Vt" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}">
+        <v class="h29 {{selectSite===siteNo?'cn6':''}}" wx:for="{{siteList}}" wx:for-item="siteNo" wx:key="index">
+            <v catchtap="Vv" class="h2_" data-site-no="{{siteNo}}">
+                <v class="a27">
+                    <v class="ec4">{{siteMap[siteNo].siteName}}</v>
+                    <v class="h2-"> 团购：{{siteMap[siteNo].activityAmount}} </v>
+                </v>
+                <v catchtap="Vx" class="h3a" data-site-no="{{siteNo}}">商品核销</v>
+                <v class="f5a">
+                    <v class="h3b {{selectSite===siteNo?'h3c':''}}" wx:if="{{siteMap[siteNo].activityAmount>0}}"></v>
+                </v>
+            </v>
+            <v class="bee" wx:if="{{selectSite===siteNo}}">
+                <v catchtap="navToActivity" class="tr" data-index="{{siteNoListIndex}}" data-site-no="{{siteNo}}" wx:for="{{siteMap[siteNo].list}}" wx:for-index="siteNoListIndex">
+                    <v class="t">
+                        <v class="cln">{{item.activityTitle}}</v>
+                        <v class="d1">{{item.createdTime}}</v>
+                    </v>
+                    <v class="dw8">
+                        <v class="ep">
+                            <text class="azy">￥</text>
+                            <text class="ka">{{item.priceYuan}}</text>
+                        </v>
+                    </v>
+                    <v class="dw9">
+                        <a lazyLoad mode="aspectFill" src="{{imageItem.picUrl}}" vClass="h3d" wx:for="{{item.goodsPicList||[]}}" wx:for-item="imageItem" wx:key="*this"></a>
+                    </v>
+                    <v class="ei">
+                        <text class="e2" wx:if="{{item.activityStatus===ActivityStatus.PREVIEW}}">未发布</text>
+                        <text class="e3" wx:elif="{{item.activityStatus===ActivityStatus.STOPPED}}">已结束</text>
+                        <text class="e4" wx:elif="{{item.activityStatus===ActivityStatus.NOT_STARTED}}">未开始</text>
+                        <text wx:else>正在跟团中</text>
+                    </v>
+                </v>
+                <v catchtap="Vw" class="dp-" wx:if="{{siteMap[siteNo].list.length&&siteMap[siteNo].hasMore}}">
+                    <v class="f1">查看更多</v>
+                    <v class="a4u"></v>
+                </v>
+            </v>
+        </v>
+    </s>
+    <t></t>
+</v>
+<v class="tt" wx:else>
+    <bw hintText="暂无数据" type="default"></bw>
+</v>

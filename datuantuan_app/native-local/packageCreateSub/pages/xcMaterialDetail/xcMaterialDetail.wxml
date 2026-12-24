@@ -1,0 +1,13 @@
+<r style="display: contents">
+    <el usePlace title="详情"></el>
+    <block wx:if="{{momentsResourceList}}">
+        <hw bind:cancel="handleNavToXc" cancelText="前往买买相册小程序编辑" type="cancel" wx:if="{{isSelf}}">
+            <include src="a.wxml"></include>
+        </hw>
+        <hw bind:cancel="handleCancel" bind:confirm="handleConfirm" cancelClass="{{hasTrans?'b':''}}" cancelText="{{hasTrans?'已经转存':'转存相册'}}" okText="保存图文" type="cancel-confirm" wx:else>
+            <include src="a.wxml"></include>
+        </hw>
+    </block>
+    <m8 enableWXPreview bindclose="handleClosePreviewer" current="{{previewIndex}}" sources="{{momentsImgaes}}" wx:if="{{showMediaPreviewer}}"></m8>
+    <include src="../../b/a/a.wxml"></include>
+</r>

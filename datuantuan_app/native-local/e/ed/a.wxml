@@ -1,0 +1,4 @@
+<v class="external-class" style="{{data.style||''}}" wx:if="{{data.content}}">{{data.content}}</v>
+<v class="external-class" style="{{data.style||''}}" wx:elif="{{data.list&&data.list.length}}">
+    <br data="{{item}}" wx:for="{{data.list}}" wx:key="index"></br>
+</v>

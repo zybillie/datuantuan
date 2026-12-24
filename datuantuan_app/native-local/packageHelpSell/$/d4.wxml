@@ -1,0 +1,5 @@
+<scroll-view scrollX class="aqb" scrollY="{{false}}" wx:if="{{associatedWordList.length}}">
+    <v class="aqc main-class">
+        <e bind:onImpr="bh" bindtap="handleSearch" class="aqd item-class {{activeKey===item.word?'lz':''}}" data-log="7198598" data-value="{{item.word}}" wx:for="{{associatedWordList}}">{{item.word}}</e>
+    </v>
+</scroll-view>

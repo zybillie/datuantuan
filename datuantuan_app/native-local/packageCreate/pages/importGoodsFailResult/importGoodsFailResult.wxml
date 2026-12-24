@@ -1,0 +1,44 @@
+<r style="display: contents">
+    <el usePlace title="导入商品反馈"></el>
+    <v class="d9i">
+        <v class="d9j"></v>
+        <v>已成功导入{{successCount}}个商品</v>
+    </v>
+    <v class="mj">
+        <v>
+            <text class="ll">以下{{skuCodeDuplicateGoodsCount}}个商品由于商品编码重复，导入失败。</text>已为您展示重复的商品规格及对应商品编码，您可以截图保存，返回团购修改商品编码。</v>
+        <v class="d9k">
+            <v class="d9l">导入失败的商品规格</v>
+            <v class="d9l">重复的商品规格</v>
+        </v>
+        <v class="d9m" wx:for="{{failList}}">
+            <v class="d9n">
+                <j externalClass="fj" mode="aspectFill" src="{{item.importVo.goodsCover||defaultGoodsImg}}"></j>
+                <v class="adg">
+                    <v class="d0">{{item.importVo.goodsName}}</v>
+                    <v class="a-o">规格： <block wx:if="{{item.importVo.skuSpecList.length}}">
+                            <block wx:for="{{item.importVo.skuSpecList}}" wx:for-index="idx" wx:for-item="skuSpec">{{idx!==0?',':''}}{{skuSpec.name}}</block>
+                        </block>
+                        <block wx:else>无</block>
+                    </v>
+                    <v class="d9o ll">商品编码：{{item.importVo.skuCode}}</v>
+                    <v class="d9p">来源：{{item.importVo.sourceFrom}}</v>
+                </v>
+            </v>
+            <v class="d9n">
+                <j externalClass="fj" mode="aspectFill" src="{{item.targetVo.goodsCover||defaultGoodsImg}}"></j>
+                <v class="adg">
+                    <v class="d0">{{item.targetVo.goodsName}}</v>
+                    <v class="a-o">规格： <block wx:if="{{item.targetVo.skuSpecList.length}}">
+                            <block wx:for="{{item.targetVo.skuSpecList}}" wx:for-index="idx" wx:for-item="skuSpec">{{idx!==0?',':''}}{{skuSpec.name}}</block>
+                        </block>
+                        <block wx:else>无</block>
+                    </v>
+                    <v class="d9o ll">商品编码：{{item.targetVo.skuCode}}</v>
+                    <v class="d9p">来源：商品库</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <t></t>
+</r>

@@ -1,0 +1,16 @@
+<p slow bind:close="handleChangeCategory" show="{{showGroupCategoryDialog}}" title="团购分类" titleClass="dy3">
+    <v catch:tap="handleToGroupCategoryIntr" class="b0w" slot="sup-title"></v>
+    <v class="a3_" slot="body">
+        <v class="acj">
+            <v bindtap="handleChangeGroupCategory" class="item {{item.categoryId===activityCategory?'h7':''}}" data-index="{{index}}" wx:for="{{groupAddCategoryList}}" wx:key="categoryId">
+                <v class="ax3" wx:if="{{item.isAddBtn}}"></v> {{item.categoryName}} </v>
+        </v>
+        <v class="m2">
+            <v>更多操作(排序、修改、删除等)，请前往</v>
+            <v bindtap="handleJump2CategoryManage" class="a3-">分类管理</v>
+            <v class="asx"></v>
+        </v>
+        <t></t>
+    </v>
+</p>
+<me bind:close="hideEditDialog" bind:confirm="handleEdit" originValue="" title="添加" wx:if="{{editDialogVisible}}"></me>

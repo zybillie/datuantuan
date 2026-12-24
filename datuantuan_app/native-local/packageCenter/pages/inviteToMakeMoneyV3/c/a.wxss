@@ -1,0 +1,1 @@
+.hgk{background-color:#fff;min-height:50vh}.hgk .by5{max-height:70vh}.hgk .ack{align-items:center;border-bottom:1px solid rgba(0,0,0,.03);color:#58595b;display:flex;font-size:28rpx;height:98rpx;justify-content:space-between;padding:0 24rpx;width:100%}.hgk .ack text{color:#ff6722;font-weight:700}

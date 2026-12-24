@@ -1,0 +1,108 @@
+<r style="display: contents">
+    <el usePlace title="自动审核"></el>
+    <v class="be5">
+        <v class="aiy ep_">
+            <v class="b4s ep7">
+                <v class="t">
+                    <text>审核通过条件</text>
+                    <text class="lq">(请至少设置一项)</text>
+                </v>
+                <v class="brd">
+                    <v bind:tap="handleRuleTypeChange" class="bre" data-value="{{AUTO_CHECK_TYPE.CHECK_ONE}}">
+                        <m select="{{passRule===AUTO_CHECK_TYPE.CHECK_ONE}}"></m>
+                        <text class="lj">满足任一设置条件</text>
+                    </v>
+                    <v bind:tap="handleRuleTypeChange" class="bre" data-value="{{AUTO_CHECK_TYPE.CHECK_ALL}}">
+                        <m select="{{passRule===AUTO_CHECK_TYPE.CHECK_ALL}}"></m>
+                        <text class="lj">满足全部设置条件</text>
+                    </v>
+                </v>
+            </v>
+            <v class="ctr">
+                <v class="des">
+                    <v class="b9f">团成员人数需大于</v>
+                    <v bindtap="disabledBlock" class="ep8">
+                        <input bindblur="handleGroupMemberNumInput" bindinput="handleGroupMemberNumInput" class="setting-input" placeholder="请输入" placeholderClass="v4" type="number" value="{{fansCntMin||null}}"></input>
+                    </v>
+                    <v class="ep9">人</v>
+                </v>
+                <v class="des">
+                    <v class="b9f">跟团次数需大于</v>
+                    <v bindtap="disabledBlock" class="ep8">
+                        <input bindblur="handleMemberOrderNumInput" bindinput="handleMemberOrderNumInput" class="setting-input" placeholder="请输入" placeholderClass="v4" type="number" value="{{orderCntMin||null}}"></input>
+                    </v>
+                    <v class="ep9">次</v>
+                </v>
+            </v>
+        </v>
+        <v class="aiy hmm">
+            <v class="b4s">
+                <text class="t">预计符合条件团长</text>
+                <v bind:tap="togglePreviewPanelShow" class="awm">
+                    <text class="lk">{{previewTotal}}人</text>
+                    <v class="d" wx:if="{{previewTotal}}"></v>
+                </v>
+            </v>
+            <v class="ctr">
+                <v class="ep-" wx:if="{{conditionTexts.length}}"> 满足以下{{rulesNumText}}条件的团长将会自动通过审核 <v></v> {{conditionTexts[0]}} <v></v>
+                    <text wx:if="{{conditionTexts.length>1}}">{{conditionTexts[1]}}</text>
+                </v>
+            </v>
+        </v>
+    </v>
+    <t deltaHeight="162"></t>
+    <v class="dt1">
+        <v class="eqg">每日最多修改5次，请谨慎保存</v>
+        <v class="ha">
+            <block wx:if="{{autoEnable}}">
+                <v bindtap="handleAuditCancel" class="u6 btn">关闭自动审核</v>
+                <v bindtap="handleAuditSave" class="lm btn">保存</v>
+            </block>
+            <v bindtap="handleAuditSave" class="lm btn" wx:else>保存</v>
+        </v>
+        <e bind:onImpr="btnsImpr"></e>
+        <t></t>
+    </v>
+    <p bind:close="togglePreviewPanelShow" show="{{showPreviewPanel}}">
+        <v class="eqa" slot="body">
+            <v class="m6">
+                <text class="t">以下符合条件的帮卖申请将直接通过</text>
+                <v catch:tap="togglePreviewPanelShow" class="bq"></v>
+            </v>
+            <scroll-view scrollY class="br4">
+                <s bind:loadMore="loadCheckPreview" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="没有更多了" rootMargin="{{200}}">
+                    <v class="eqb" wx:for="{{previewList}}" wx:key="userNo">
+                        <v class="h">
+                            <a src="{{item.avatar}}" vClass="g3" webp="{{false}}"></a>
+                        </v>
+                        <v class="dd">
+                            <v class="bb-">
+                                <text class="j">{{item.nickname}}</text>
+                            </v>
+                            <v class="eqc">
+                                <v>团成员数<text class="ka">{{item.followerCnt}}</text>
+                                </v>
+                                <v>跟团人次<text class="ka">{{item.followActivityCnt}}</text>
+                                </v>
+                            </v>
+                            <v class="eqd" wx:if="{{item.inviteNickname}}">
+                                <v class="eqe"></v>
+                                <text>由{{item.inviteNickname}}推荐</text>
+                            </v>
+                            <v class="eqf">备注：{{item.remark}}</v>
+                        </v>
+                    </v>
+                </s>
+            </scroll-view>
+            <t deltaHeight="138"></t>
+            <v class="dt1">
+                <v class="ha">
+                    <v bindtap="togglePreviewPanelShow" class="u6 btn">返回修改</v>
+                    <v bindtap="togglePreviewPanelShow" class="lm btn">确定</v>
+                </v>
+                <t></t>
+            </v>
+        </v>
+    </p>
+    <an id="_wxModal"></an>
+</r>

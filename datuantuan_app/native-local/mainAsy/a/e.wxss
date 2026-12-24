@@ -1,0 +1,8 @@
+.a3_{background-color:#fff;padding:32rpx 0 32rpx 32rpx}
+.a3_ .acj{align-items:center;display:flex;flex-wrap:wrap}
+.a3_ .acj .item{background-color:rgba(0,0,0,.03);border-radius:8rpx;color:#58595b;font-size:28rpx;height:68rpx;line-height:68rpx;margin-bottom:24rpx;margin-right:24rpx;text-align:center;vertical-align:middle;width:212rpx}
+.a3_ .acj .item.h7{background-color:rgba(7,193,96,.08);color:var(--theme-color-green,#07c160)}
+.a3_ .m2{align-items:center;color:#9c9c9c;display:flex;font-size:26rpx;justify-content:center;line-height:1;margin:8rpx 0;text-align:center}
+.a3_ .m2 .a3-{color:#07c160}
+.a3_ .m2 .a3-,.a3_ .m2 .asx{display:inline-block;margin-left:8rpx}
+.a3_ .m2 .asx{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/44ef.png.slim.png");background-position:100%;background-repeat:no-repeat;background-size:contain;height:48rpx;position:relative;width:24rpx}

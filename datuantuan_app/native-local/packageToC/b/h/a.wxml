@@ -1,0 +1,37 @@
+<v bind:tap="goToLocalLivingActivity" class="item">
+    <j>
+        <g externalClass="gzi" externalStyle="{{item.isSoldOut?'opacity: 0.6;':''}} " src="{{item.cover}}"></g>
+    </j>
+    <v class="right {{item.isSoldOut?'gy-':''}}">
+        <v class="apx">
+            <v class="t"> {{item.goodsName}} </v>
+            <v class="gzj">
+                <v class="a02" wx:for="{{item.serviceTagList}}" wx:for-item="tagItem"> {{tagItem}} </v>
+                <v class="ddz" wx:if="{{item.soldQuantityTip}}">已售{{item.soldQuantityTip}}</v>
+            </v>
+        </v>
+        <v class="s- __{{type}} __{{bottomSize}}">
+            <v class="agy">
+                <v class="gzk">
+                    <v class="a4o"> ¥ </v>
+                    <v class="ka"> {{item.fmtSalePrice}} </v>
+                </v>
+                <v class="gzm __{{type}}-scene">¥{{item.fmtMarketPrice}}</v>
+                <v class="an2" wx:if="{{item.fmtDiscount}}">{{item.fmtDiscount}}折</v>
+            </v>
+            <v class="right">
+                <block wx:if="{{type==='c'}}">
+                    <v class="aib" wx:if="{{!item.isSoldOut}}">去抢购</v>
+                    <v class="ayd" wx:else>已售罄</v>
+                </block>
+                <v class="gzl" wx:elif="{{type==='b'}}">
+                    <v class="fxy">
+                        <text style="font-weight: 400;">赚</text>
+                        <text style="transform: translateY(2rpx); ">¥</text>
+                        <text class="dj" style="transform:translateY(2rpx);">{{item.fmtEarnPrice}}</text>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+</v>

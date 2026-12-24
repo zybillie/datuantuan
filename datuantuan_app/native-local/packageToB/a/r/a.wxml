@@ -1,0 +1,44 @@
+<p bind:close="close" show="{{show}}">
+    <v class="gf_" slot="body">
+        <v class="t">
+            <text>{{title}}</text>
+            <v bindtap="close" class="bq"></v>
+        </v>
+        <scroll-view scrollY class="gf-" style="height:{{dialogScrollViewHeight}}rpx">
+            <v bindtap="handleChangeRadio" class="ggb" data-index="{{index}}" data-value="{{item.value}}" wx:for="{{timeList}}" wx:key="index">
+                <v class="ggc {{item.checked?'lz':''}}"></v>
+                <text class="lj">{{item.title}}</text>
+            </v>
+            <v bind:tap="showCustomTime" class="ggb ggd" wx:if="{{!showCustomTime}}">
+                <g externalClass="a-u" src="{{imgUtil.getCDNImgURL('wx/c553')}}"></g>
+                <v class="d4">自定义时间</v>
+            </v>
+            <v class="d7t" wx:if="{{!showCustomTime}}"></v>
+            <v class="ggb" wx:if="{{showCustomTime}}">
+                <v bind:tap="selectCustom" class="ggc {{isCustomTime?'lz':''}}"></v>
+                <v class="ggf">
+                    <v bind:tap="handleSelectCustom" class="ggg">开始时间</v>
+                    <v class="ggh">
+                        <v bind:tap="onStartClick" class="d4"> {{startDate}} </v>
+                        <v class="d"></v>
+                    </v>
+                </v>
+            </v>
+            <v class="ggb gge" wx:if="{{showCustomTime}}">
+                <v class="ggf">
+                    <v bind:tap="handleSelectCustom" class="ggg">结束时间</v>
+                    <v class="ggh">
+                        <v bind:tap="onEndClick" class="d4"> {{endDate}} </v>
+                        <v class="d"></v>
+                    </v>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="ha">
+            <button bind:tap="submit" class="btn lm">确定</button>
+        </v>
+        <t></t>
+    </v>
+</p>
+<g3 hideText bind:change="handleStartTimeChange" height="{{600}}" id="picker-start" startTime="{{pickerStartTime}}" value="{{startDate}}"></g3>
+<g3 hideText bind:change="handleEndTimeChange" height="{{600}}" id="picker-end" startTime="{{pickerStartTime}}" value="{{endDate}}"></g3>

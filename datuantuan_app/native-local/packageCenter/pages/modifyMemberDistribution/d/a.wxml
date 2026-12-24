@@ -1,0 +1,23 @@
+<template name="levelItem">
+    <v bind:tap="El" class="hnj {{levelSelectMap[item.vipLevel]?'lz':''}}" data-vip-level="{{item.vipLevel}}">
+        <block wx:if="{{item.vipLevel===0}}">非VIP</block>
+        <block wx:elif="{{item.vipLevel===-1}}">黑名单</block>
+        <block wx:else>VIP{{item.vipLevel}}</block>
+    </v>
+</template>
+<p slow bind:close="close" show="{{show}}" title="筛选">
+    <v class="afo" slot="body">
+        <scroll-view scrollY class="arz" scrollTop="{{scrollTop}}">
+            <v class="hni">
+                <template is="levelItem" data="{{item:NOT_VIP_INFO,levelSelectMap:levelSelectMap}}"></template>
+                <template is="levelItem" data="{{item:item,levelSelectMap:levelSelectMap}}" wx:for="{{vipLevelInfoList}}" wx:key="index"></template>
+                <template is="levelItem" data="{{item:BLACKLIST_INFO,levelSelectMap:levelSelectMap}}"></template>
+            </v>
+        </scroll-view>
+        <v class="hnk">
+            <v bindtap="handleReset" class="ed8">重置</v>
+            <v bindtap="handleConfirm" class="lm">确定</v>
+        </v>
+        <t></t>
+    </v>
+</p>

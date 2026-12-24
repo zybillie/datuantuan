@@ -1,0 +1,5 @@
+<v class="buw" style="left: {{screenWidthHf}}; top: {{screenHeightHf}};" wx:if="{{showLoadingToast}}">
+    <a src="{{imgUtil.getCDNImgURL('wx/201c')}}" vClass="k3"></a>
+    <a src="{{imgUtil.getCDNImgURL('wx/f692')}}" vClass="buz"></a>
+    <v class="m2">{{title}}…</v>
+</v>

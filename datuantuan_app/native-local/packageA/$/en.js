@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{isSubscribed:[2,!1],needGoToMpSubscribe:[2,!1]},d:{},m:{close(){this.t("close")},subscribeLive(){this.t("subscribeLive")}}});

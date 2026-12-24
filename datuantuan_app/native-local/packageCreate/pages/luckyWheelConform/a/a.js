@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{selectMap:[3,{}],selectList:[4,[]]},d:{},m:{confirm(){this.t("confirm")},cancel(){this.t("cancel")}}});

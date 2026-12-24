@@ -1,0 +1,44 @@
+<r style="display: contents">
+    <el usePlace title="推送帮卖团"></el>
+    <v class="ewr">
+        <v class="h9 ews">
+            <v class="r_">
+                <v class="ic">推送对象</v>
+                <v class="ee8">快团团将发送客服消息通知用户</v>
+            </v>
+            <v class="aqo">{{list.length}}人</v>
+        </v>
+        <v bindtap="handleToMessage" class="h9">
+            <v class="ic">推送团购</v>
+            <v class="aqo"> {{selectGroupInfo?'重新选择':'去选择'}}<v class="d7"></v>
+            </v>
+        </v>
+        <v class="ef" wx:if="{{selectGroupInfo}}">
+            <co backgroundColor="#f7f7f7" item="{{selectGroupInfo}}"></co>
+        </v>
+        <v class="ewv"></v>
+        <v class="h9">
+            <v class="ic">补充说明<text class="ewt">(选填)</text>
+            </v>
+        </v>
+        <v class="ewu">
+            <f3 disableDefaultPadding extTyping bindblur="handleStandardBlur" bindinput="_handleStandardBlur" data-maxlength="200" data-path="remark" inputType="textarea" inputValue="{{remark}}" inputareaClass="a1x" maxlength="{{200}}" placeholder="请补充说明，如帮卖产品独特优势、销量等" placeholderClass="placeholder-text" switchType="external"></f3>
+            <v class="d9t">
+                <text class="g5">{{remark.length||0}}</text>
+                <text>/200</text>
+            </v>
+        </v>
+        <v class="h9">
+            <ee noPreview useDefaultUpload bind:onGalleryUrlChange="handleImgChange" galleryUrl="{{imgList}}" grap="{{24}}" isRect="{{false}}" itemBorderRadius="{{4}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{9}}"></ee>
+        </v>
+    </v>
+    <t></t>
+    <v class="ha">
+        <v bindtap="handleSendMessage" class="footer-container {{selectGroupInfo&&restChance?'':'ab'}}">
+            <v class="eww">确定推送</v>
+            <v class="ewx">今天还剩 {{restChance}} 次机会</v>
+        </v>
+        <t></t>
+    </v>
+    <an id="_wxModal"></an>
+</r>

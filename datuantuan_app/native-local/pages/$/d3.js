@@ -1,0 +1,1 @@
+var o=require("../../c"),s=require("./fq");(0,o.p)({p:{goodsInfo:[3,{}],isB:[2,!1],showGoodsStockType:[1,s.S.LIMIT_20_SHOW],authGoodsStock:[2,!1]},d:{},m:{}});

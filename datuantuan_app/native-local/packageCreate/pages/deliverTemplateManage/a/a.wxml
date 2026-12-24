@@ -1,0 +1,12 @@
+<c bind:close="close" showClose="{{false}}">
+    <v catchtap="move" class="v2">
+        <v class="aw2">
+            <v class="t">{{title}}</v>
+            <v class="dd" wx:if="{{content}}">{{content}}</v>
+        </v>
+        <v class="ha">
+            <v bindtap="cancel" class="u6">{{cancelText}}</v>
+            <v bindtap="confirm" class="lf">{{confirmText}}</v>
+        </v>
+    </v>
+</c>

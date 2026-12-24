@@ -1,0 +1,53 @@
+<template name="goods-item-detail">
+    <v bind:tap="chooseGoodsById" class="h_c" data-goods-id="{{goodsId}}">
+        <v class="eii" style="{{isGray?'opacity:0.55':''}}">
+            <g lazyLoad externalClass="fj" mode="aspectFill" resizeMaxWidth="372" src="{{imgUrl}}" watermark="{{watermark}}"></g>
+        </v>
+        <v class="agc">
+            <v class="d0" style="{{isGray?'color:#9C9C9C':''}}">{{goodsName}}</v>
+            <v class="qb" style="{{isGray?'color:#9C9C9C':''}}">
+                <v class="cke">¥<text>{{fmtPrice}}</text>
+                    <text class="h_d" wx:if="{{!isOnePrice}}">起</text>
+                </v>
+            </v>
+        </v>
+    </v>
+</template>
+<v class="feature-goods-entry {{totalGoodsCnt>=2?'eih':''}}">
+    <v class="h_e" wx:if="{{totalGoodsCnt<=1}}">
+        <v class="a61">
+            <template is="goods-item-detail" data="{{...goodsList[0],watermark:watermark,isGray:isGray}}"></template>
+        </v>
+        <v bind:tap="selectGoods" class="t">
+            <text>本团商品</text>
+            <g src="https://promotion.pddpic.com/promo/ktt/wx/4747.png.slim.png"></g>
+        </v>
+    </v>
+    <v class="h_f {{totalGoodsCnt>2?'h_i':''}}" wx:elif="{{totalGoodsCnt<=5}}">
+        <v class="d5w {{totalGoodsCnt===2?'h_g':''}}">
+            <v class="h_h">
+                <template is="goods-item-detail" data="{{...item,watermark:watermark,isGray:isGray}}" wx:for="{{goodsList}}" wx:key="goodsId"></template>
+            </v>
+        </v>
+        <v bind:tap="selectGoods" class="t">
+            <text>本团商品</text>
+            <g src="https://promotion.pddpic.com/promo/ktt/wx/4747.png.slim.png"></g>
+        </v>
+    </v>
+    <v class="eij" wx:else>
+        <v class="d5w">
+            <v class="d8v">
+                <v bind:tap="chooseGoodsById" class="eii" data-goods-id="{{item.goodsId}}" style="{{isGray?'opacity:0.55':''}}" wx:for="{{goodsList}}" wx:key="goodsId">
+                    <g lazyLoad externalClass="fj" mode="aspectFill" resizeMaxWidth="372" src="{{item.imgUrl}}" watermark="{{watermark}}"></g>
+                </v>
+            </v>
+        </v>
+        <v bind:tap="selectGoods" class="t">
+            <text>本团商品</text>
+            <g src="https://promotion.pddpic.com/promo/ktt/wx/4747.png.slim.png"></g>
+        </v>
+    </v>
+    <v class="hb6" wx:if="{{isGray}}">
+        <g lazyLoad externalClass="hb7" src="{{imgUtil.getCDNImgURL(isStopped?'wx/20f2':'wx/c715')}}"></g>
+    </v>
+</v>

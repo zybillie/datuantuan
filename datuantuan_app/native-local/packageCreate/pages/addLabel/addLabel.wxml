@@ -1,0 +1,56 @@
+<r style="display: contents">
+    <el usePlace title="添加标签"></el>
+    <v class="be5">
+        <v class="sticky-area" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+            <v class="t7">
+                <cq backStyle="background-color: rgba(0,0,0,0.03)" bind:onSearch="handleSearch" externalClass="ar4" placeholder="搜索标签" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
+            </v>
+            <v class="afs h7">
+                <v class="bk-">
+                    <v class="dl">已加标签(<text class="bla">{{selectedList.length}}</text>/{{ADD_LIMIT}})</v>
+                </v>
+                <v class="ees">
+                    <v class="f9" wx:for="{{selectedList}}" wx:key="index"> {{item}} <v catchtap="handleLabelRemove" class="aft" data-index="{{index}}"></v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="afs c8o">
+            <v class="gb" wx:if="{{baseLabelList.length&&!searchValue}}">
+                <v class="blb">
+                    <v class="dl">推荐标签</v>
+                </v>
+                <v bindtap="handleLabelAdd" class="f9 {{item.using?'':'blc'}}" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{baseLabelList}}" wx:key="index"> {{item.labelName}} </v>
+            </v>
+            <v class="g2">
+                <v class="blb" wx:if="{{userLabelList.length}}">
+                    <v class="dl">自定义标签</v>
+                    <v bindtap="toggleLabelManageAuth" class="bkq" wx:if="{{!$isGroupAdmin}}">{{editMode?'完成':'管理'}}</v>
+                </v>
+                <s bind:loadMore="loadLabelList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="" style="width: 100%">
+                    <v bindtap="toggleCreateDialogShow" class="f9 dr {{userLabelList.length?'':'bld'}}" wx:if="{{!$isGroupAdmin&&!searchValue}}">添加新标签</v>
+                    <v bindtap="handleLabelAdd" class="f9 {{item.using?'':'blc'}}" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{userLabelList}}" wx:key="index"> {{item.labelName}} <v catchtap="handleLabelDelete" class="aft" data-label-name="{{item.labelName}}" wx:if="{{item.type===LIST_TYPE.USER&&editMode}}"></v>
+                    </v>
+                </s>
+                <v class="a9p" wx:if="{{!userLabelList.length&&searchValue}}">没有找到相关标签</v>
+            </v>
+        </v>
+    </v>
+    <t deltaHeight="138"></t>
+    <v class="ha">
+        <v bindtap="saveLabel" class="a71">保存</v>
+        <t></t>
+    </v>
+    <c useDefaultBg bind:close="toggleCreateDialogShow" closeType="inner" wx:if="{{showCreateDialog}}">
+        <v class="v2">
+            <v class="cj">添加新标签</v>
+            <v class="blf d27">
+                <input focus bindblur="handleLabelInput" bindinput="handleLabelInput" class="mz" cursorSpacing="110" placeholder="请输入标签名称" placeholderClass="c" type="text" value="{{inputValue}}"></input>
+                <v class="ka">{{inputValue.length}}/10</v>
+            </v>
+            <v class="blg">
+                <v bindtap="handleLabelCreate" class="uo">确定添加</v>
+            </v>
+        </v>
+    </c>
+</r>

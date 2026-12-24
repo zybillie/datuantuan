@@ -1,0 +1,36 @@
+<d bind:close="close" cntLimitNum="{{cntLimit}}" supplyCntNum="{{supplyCnt}}" wx:if="{{showSupplyLimitModal}}"></d>
+<c bind:close="close" showClose="{{false}}" wx:elif="{{hasLoadData&&hasLoadLimitData}}">
+    <v class="o" style="top: {{-cursorSpacing}}rpx;">
+        <v class="p" wx:if="{{bubbleList.length}}">
+            <v class="q">
+                <v class="r"></v>
+                <v class="d4">
+                    <text wx:if="{{bubbleList[bubbleIndex].showCount}}">{{bubbleList[bubbleIndex].count}}人</text>
+                    <text wx:else>团长们</text>
+                    <text>评价他“{{bubbleList[bubbleIndex].name}}”</text>
+                </v>
+            </v>
+        </v>
+        <v class="s">
+            <v class="t">申请成为<v class="j">{{captainName}}</v>的帮卖团长</v>
+            <v class="u" wx:if="{{helpSellSill&&(autoAuditEnable||helpSellSillDesc)}}">
+                <block wx:if="{{autoAuditEnable}}">
+                    <v>我希望{{passRuleText}}：</v>
+                    <v wx:if="{{fansCntMin}}">1.团成员人数需大于{{fansCntMin}}人</v>
+                    <v wx:if="{{orderCntMin}}">{{fansCntMin?'2':'1'}}.跟团次数需大于{{orderCntMin}}次</v>
+                </block>
+                <block wx:else>我的帮卖门槛：{{helpSellSillDesc}}</block>
+            </v>
+            <v class="v">
+                <v class="w">
+                    <textarea disableDefaultPadding fixed bindblur="ky" bindfocus="adjustPosition" bindinput="kx" class="y" maxlength="{{100}}" placeholder="{{placeHolderText}}" placeholderStyle="color:#9C9C9C" value="{{applyText}}"></textarea>
+                    <v class="x">{{applyText.length}}/100</v>
+                </v>
+            </v>
+            <v class="z">
+                <v bindtap="close" class="btn _">取消</v>
+                <v bindtap="confirm" class="btn aa {{!applyText?'ab':''}}">确认</v>
+            </v>
+        </v>
+    </v>
+</c>

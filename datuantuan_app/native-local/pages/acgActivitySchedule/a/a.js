@@ -1,0 +1,1 @@
+var e=require("../../../c"),t=require("../../$/fq");(0,e.p)({p:{isB:[2,!1],goodsItem:[3,{}],showGoodsStockType:[1,t.S.LIMIT_20_SHOW]},d:{},lifetimes:{attached(){}},m:{handleClick(){this.t("handleClick",{goodsInfo:this.data.goodsItem})}}});

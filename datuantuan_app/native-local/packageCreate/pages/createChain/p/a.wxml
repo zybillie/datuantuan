@@ -1,0 +1,47 @@
+<p slow bind:close="hidePanel" show="{{show}}">
+    <v class="hom" slot="body">
+        <v class="m6">
+            <v class="awl">开奖方式设置</v>
+            <v catch:tap="hidePanel" class="bq"></v>
+        </v>
+        <v class="br4">
+            <v class="item">
+                <v bind:tap="handleStandardBlur" class="c_a" data-path="publicType" data-value="{{LOTTERY_PUBLIC_TYPE.TIME}}">
+                    <m select="{{publicType===LOTTERY_PUBLIC_TYPE.TIME}}"></m>
+                    <text class="lj">指定时间开奖</text>
+                </v>
+                <v class="dh_">
+                    <text class="lj">开奖时间</text>
+                    <v class="lk">
+                        <g3 bind:change="handleStandardBlur" customTextColor="#58595b" data-path="timeStrMap.{{LOTTERY_PUBLIC_TYPE.TIME}}" value="{{timeStrMap[LOTTERY_PUBLIC_TYPE.TIME]}}"></g3>
+                    </v>
+                    <v class="asx"></v>
+                </v>
+            </v>
+            <v class="item">
+                <v bind:tap="handleStandardBlur" class="c_a" data-path="publicType" data-value="{{LOTTERY_PUBLIC_TYPE.MEMBER}}">
+                    <m select="{{publicType===LOTTERY_PUBLIC_TYPE.MEMBER}}"></m>
+                    <text class="lj">指定人数开奖</text>
+                </v>
+                <v class="dh_">
+                    <text class="lj">抽奖人数满</text>
+                    <input bind:blur="handleStandardBlur" bind:input="handleStandardBlur" class="lk hon" data-path="publicMemberNum" data-type="number" placeholder="请输入人数" placeholderClass="v4" type="number" value="{{publicMemberNum||null}}"></input>
+                    <text class="v6">人后开奖</text>
+                </v>
+                <v class="dh_">
+                    <text class="lj">人数不满指定时间开奖</text>
+                    <v class="lk">
+                        <g3 bind:change="handleStandardBlur" customTextColor="#58595b" data-path="timeStrMap.{{LOTTERY_PUBLIC_TYPE.MEMBER}}" value="{{timeStrMap[LOTTERY_PUBLIC_TYPE.MEMBER]}}"></g3>
+                    </v>
+                    <v class="asx"></v>
+                </v>
+            </v>
+        </v>
+        <v class="rv">
+            <v class="rw">
+                <v bindtap="handleConfirm" class="lm">保存</v>
+            </v>
+        </v>
+        <t></t>
+    </v>
+</p>

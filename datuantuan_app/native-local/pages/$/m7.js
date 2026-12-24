@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{show:[2,!1],displayPromotionList:[4,[]],totalPromotionPriceYuan:[0,""]},m:{close(){this.t("close")}}});

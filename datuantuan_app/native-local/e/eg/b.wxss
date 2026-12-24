@@ -1,0 +1,8 @@
+.countdown-container{display:none}
+.dp{align-items:center;color:#ff6722;display:flex;font-size:calc(26rpx * var(--ktt-font-scale, 1));line-height:1}
+.dp ._w{margin:0 2rpx}
+.dp .a1y::before{content:var(--time-day)}
+.dp .a1z::before{content:var(--time-hours)}
+.dp .a10::before{content:var(--time-minutes)}
+.dp .a11::before{content:var(--time-seconds)}
+.dp .a12::before{content:var(--time-secFraction)}

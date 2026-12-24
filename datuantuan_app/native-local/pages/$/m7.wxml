@@ -1,0 +1,18 @@
+<p slow bindclose="close" show="{{show}}" title="优惠">
+    <v class="dns" slot="body">
+        <v class="hcs">
+            <v class="hct" wx:for="{{displayPromotionList}}" wx:key="index">
+                <v class="hcu">
+                    <a mode="aspectFit" src="{{item.icon}}" vClass="gzs"></a>
+                    <text>{{item.displayName}}</text>
+                </v>
+                <v class="ep">-¥{{item.discountYuan}}</v>
+            </v>
+        </v>
+        <v class="vz" wx:if="{{displayPromotionList.length>1}}">
+            <text class="hcv">优惠合计：</text>
+            <text class="bq9">-¥{{totalPromotionPriceYuan}}</text>
+        </v>
+        <t></t>
+    </v>
+</p>

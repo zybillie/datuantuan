@@ -1,0 +1,4 @@
+.afm{overflow:hidden;position:relative}
+.afm,.afm .k3{height:100%;width:100%}
+.afm .k3{background-color:rgba(0,0,0,.03);left:0;pointer-events:none;position:absolute;top:0}
+.afm .e_{height:100%;width:100%}

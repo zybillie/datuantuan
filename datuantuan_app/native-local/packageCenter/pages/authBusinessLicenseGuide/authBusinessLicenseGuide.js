@@ -1,0 +1,1 @@
+var e=require("../../$/a5"),s=require("../../c"),i=require("../../../c");(0,e.p)({pageProperties:s.v,onLoad(){(0,i.g2)()},clickBusinessLicenseBtn(){(0,i.O)({url:i.L.authBusinessLicenseList})},forwardOfficialCustomer(){(0,i.es)()},clickGuideBtn(){(0,i.O)({url:i.L.web,params:{src:"https://mp.weixin.qq.com/s/QDue7YxOU-f9mb_z4zaqxw"}})}});

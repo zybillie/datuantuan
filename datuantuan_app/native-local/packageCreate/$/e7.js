@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.D=void 0;var e=require("../../c");exports.D=[{type:e.bF.USER_NAME,name:"联系人",required:!1},{type:e.bF.PHONE,name:"联系电话",required:!0},{type:e.bF.ADDRESS,name:"收货地址",required:!0}];

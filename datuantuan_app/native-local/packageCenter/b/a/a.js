@@ -1,0 +1,1 @@
+var i=require("../../../c");(0,i.p)({b:[i.dM],p:{show:[2,!1],activityInfo:[3,{}]},d:{},m:{handleToDetail(){(0,i.O)({url:i.L.chainDetail,params:{collection_activity_no:this.data.activityInfo.activityNo}})}}});

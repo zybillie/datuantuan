@@ -1,0 +1,28 @@
+<template name="recordItem">
+    <v class="kx">
+        <v class="left">
+            <text class="ky" style="font-size: {{item.rankNo>9999?20:item.rankNo>999?24:28}}rpx">{{item.rankNo}}</text>
+            <a src="{{item.avatar}}" vClass="h"></a>
+            <text class="kz j2">{{item.nickname}}</text>
+            <text class="kz" wx:if="{{isSelf}}">(我自己)</text>
+        </v>
+        <v class="right">
+            <block wx:if="{{item.sellAmount>0}}">
+                <text class="dl">已帮卖</text>
+                <v class="g5">￥{{item.sellAmount}}</v>
+            </block>
+            <text class="dl" wx:else>正在帮卖</text>
+        </v>
+    </v>
+</template>
+<v class="kt">帮卖团长排行</v>
+<v class="kv">
+    <v class="ku" wx:if="{{ownSellRecord.userNo&&hasHelpSell}}">
+        <template is="recordItem" data="{{item:ownSellRecord,isSelf:true}}"></template>
+    </v>
+    <block wx:if="{{recordList.length}}">
+        <v class="kw" wx:for="{{recordList}}" wx:key="index">
+            <template is="recordItem" data="{{item:item}}"></template>
+        </v>
+    </block>
+</v>

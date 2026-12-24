@@ -1,0 +1,54 @@
+<v class="aiy cts">
+    <v class="b4s ctp">
+        <text class="baf">抽奖效果预览</text>
+    </v>
+    <v class="ctr">
+        <v class="hmm">
+            <v class="t">
+                <v class="h">
+                    <a src="{{currentUserInfo.avatar}}"></a>
+                </v>
+                <text class="j">{{currentUserInfo.nickName}}</text> 的幸运抽奖 </v>
+            <v class="hmn">
+                <v class="bl_">{{lotteryInfo.expiredAtStr}} 结束</v>
+                <v class="a-">
+                    <v class="hmo" wx:for="{{prizes}}" wx:key="index">
+                        <a src="{{item.prizeLogo}}" vClass="un"></a>
+                        <v class="bd">{{item.prizeName}}</v>
+                        <v class="hmp" wx:if="{{item.prizeLevel}}">{{item.prizeLevel}}</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+</v>
+<include src="../../../a/f/a.wxml"></include>
+<v class="b39">请检查设置内容，确认无误后点击[确认创建]</v>
+<v class="ha">
+    <v class="pg">
+        <v bind:tap="cG" class="btn c88" data-event-name="back">返回修改</v>
+        <v bind:tap="D0" class="btn">确认创建</v>
+    </v>
+    <t></t>
+</v>
+<i customWXContentSlot overDialog wxModal id="createConfirmModal">
+    <v class="eov">
+        <v class="vy">
+            <text class="lj">开奖方式</text>
+            <text class="lk">{{LUCKY_DRAWING_METHODS_MAP[lotteryInfo.drawMethod].label}}</text>
+        </v>
+        <v class="vy">
+            <text class="lj">抽奖资格</text>
+            <text class="lk">{{LUCKY_DRAWING_JOIN_TYPE_MAP[lotteryInfo.participateUserType].label}}</text>
+        </v>
+        <v class="vy">
+            <text class="lj">总中奖率</text>
+            <text class="lk">{{luckyRate}}%<block wx:if="{{lotteryInfo.winRateType===WIN_RATE_TYPE.EQUAL}}">(所有奖品中奖率相同)</block>
+            </text>
+        </v>
+        <v class="vy">
+            <text class="lj">截止时间</text>
+            <text class="lk">{{lotteryInfo.expiredAtStr}}</text>
+        </v>
+    </v>
+</i>

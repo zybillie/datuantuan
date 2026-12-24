@@ -1,0 +1,121 @@
+<r style="display: contents">
+    <el showHeader="{{false}}" title="帮卖龙虎榜"></el>
+    <v class="esj" wx:if="{{ownerNickname}}">
+        <v class="he"></v>
+        <v class="bww">
+            <v class="bc1">
+                <block wx:if="{{starting}}">
+                    <a src="wx/0138.png" vClass="b2u" webp="{{false}}"></a>
+                    <text class="am6">进行中</text>
+                </block>
+                <block wx:elif="{{unStart}}">
+                    <a src="wx/e6da.png" vClass="b2u" webp="{{false}}"></a>
+                    <text class="am6">待开始</text>
+                </block>
+                <block wx:elif="{{hasReward}}">
+                    <a src="wx/1a47.png" vClass="b2u" webp="{{false}}"></a>
+                    <text class="am6">{{showRewardRank?'已开奖，恭喜上榜':'已上榜，奖励结算中'}}</text>
+                </block>
+                <block wx:elif="{{cancel}}">
+                    <a src="wx/db48.png" vClass="b2u" webp="{{false}}"></a>
+                    <text class="am6">供货团长已取消</text>
+                </block>
+                <block wx:else>
+                    <a src="wx/f2dd.png" vClass="b2u" webp="{{false}}"></a>
+                    <text class="am6">已结束</text>
+                </block>
+            </v>
+            <v class="esk esl">
+                <v class="esm">
+                    <a src="wx/365b" vClass="btp" webp="{{false}}"></a>供货团长： </v>
+                <v class="esm">
+                    <j externalClass="esn" src="{{supplierAvatar}}"></j>
+                    <v class="eso">{{ownerNickname}}</v>
+                </v>
+            </v>
+            <v class="esk" wx:if="{{activityTitle}}">
+                <v class="esm">
+                    <a src="wx/2c5c" vClass="btp" webp="{{false}}"></a>生效团购： </v>
+                <v class="eso">{{activityTitle}}</v>
+            </v>
+            <v class="esk">
+                <v class="esm">
+                    <a src="wx/36e9" vClass="btp" webp="{{false}}"></a>活动时间： </v>
+                <v class="eso">{{startTimeDesc}}-{{endTimeDesc}}</v>
+            </v>
+            <v class="dh">
+                <v class="bz6">
+                    <v class="g5">¥{{curGmvYuan}}</v>
+                    <v class="dl">当前帮卖金额 <a bindtap="handleTips" src="wx/d4a0.png" vClass="azm" webp="{{false}}"></a>
+                    </v>
+                </v>
+                <v class="bz6" wx:if="{{awardIndex===0}}">
+                    <v class="g5">¥{{diffAmountYuan}}</v>
+                    <v class="dl">距下一阶段还差</v>
+                </v>
+                <v class="bz6" wx:elif="{{ladderAward}}">
+                    <v class="g5">{{ladderAward}}</v>
+                    <v class="dl"> {{hasReceiveCashReward?'已':showRewardRank?'可':'预计可'}}领取 </v>
+                </v>
+            </v>
+        </v>
+        <v class="els">
+            <v class="t a6a">
+                <v class="ly"></v>统计时间内帮卖金额 </v>
+            <v class="esp">
+                <v class="esq" wx:for="{{ruleList}}" wx:key="index">
+                    <v class="esr">
+                        <v class="er8">达到<text>¥{{item.ladderAmountYuan}}</text>
+                        </v>
+                    </v>
+                    <v class="ess">
+                        <v class="er8">{{index===0?'可得':'可升级为'}}<text>{{item.ladderAward}}</text>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <block wx:if="{{ownerWxAccount}}">
+                <v class="t">
+                    <v class="ly"></v>领奖微信 </v>
+                <v class="ccl">{{ownerWxAccount}}<v bindtap="handleCopy" class="c-0">复制</v>
+                </v>
+            </block>
+            <block wx:if="{{qrCode}}">
+                <v class="t">
+                    <v class="ly"></v>微信二维码<text>(点击可查看大图)</text>
+                </v>
+                <v class="ccl">
+                    <a bindtap="previewImg" mode="aspectFill" resizeWidth="{{174}}" src="{{qrCode}}" vClass="m4" webp="{{false}}"></a>
+                </v>
+            </block>
+            <block wx:if="{{remark}}">
+                <v class="t">
+                    <v class="ly"></v>备注信息 </v>
+                <v class="ccl">{{remark}}</v>
+            </block>
+        </v>
+        <v class="est">
+            <v bindtap="handleLook" class="dp-">
+                <v class="j2">供货团长历史龙虎榜</v>
+                <v class="look-text">查看</v>
+                <v class="b9u"></v>
+            </v>
+            <v bindtap="handleNoParticipate" class="dp-" wx:if="{{prohibitActivityNoList.length}}">
+                <v class="j2">不参与帮卖龙虎榜的团</v>
+                <v class="look-text">查看</v>
+                <v class="b9u"></v>
+            </v>
+        </v>
+        <v class="s-">
+            <v bindtap="handleToMyAct" class="btn" wx:if="{{helpSellActivityNo}}">查看我的团</v>
+            <v bindtap="handleHelpSell" class="btn" wx:elif="{{starting}}">去帮卖</v>
+            <block wx:if="{{helpSellActivityNo||starting}}">
+                <v class="bze" wx:if="{{leftTime}}">距离开奖还有{{leftTime}}</v>
+                <v class="bze" wx:elif="{{copyHelpSellCount}}">{{copyHelpSellCount}}人正参赛</v>
+            </block>
+            <t></t>
+        </v>
+        <t></t>
+    </v>
+    <an id="_wxModal"></an>
+</r>

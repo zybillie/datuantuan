@@ -1,0 +1,1 @@
+var t=require("../../../../c"),{store:e={}}=getApp(),{main:{isCustom:o}}=e.getState&&e.getState(),{height:s=32,top:p=26}=(0,t.dE)();(0,t.p)({options:{styleIsolation:"apply-shared"},p:{autoBg:[2,!1],userInfo:[3,{}],hideCustomBtn:[2,!1]},d:{headerTop:2*(s+p+10),top:o?2*(s+p):0,height:308},m:{GL(){this.t("openSetBg")}}});

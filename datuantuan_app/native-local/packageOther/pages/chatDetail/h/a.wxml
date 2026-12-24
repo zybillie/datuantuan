@@ -1,0 +1,19 @@
+<p slow show="{{quicklyReplyShow}}">
+    <v class="hvw" slot="body">
+        <v class="hvy">
+            <scroll-view scrollX style="height: 104rpx; width: 640rpx; white-space: nowrap">
+                <v bind:tap="selectGroupAction" class="hv0" data-item="{{item}}" wx:if="{{!(item.quickReplyMessageVolist.length==0&&index==0)}}" wx:for="{{quickReplyGroupVolist}}" wx:key="*this">
+                    <v class="flp {{item.groupId===selectedGroup.groupId?'h7':''}}">{{item.groupName}}</v>
+                    <v class="hv1 {{item.groupId===selectedGroup.groupId?'h7':''}}"></v>
+                </v>
+            </scroll-view>
+            <v bind:tap="nvToEditGroup" class="hvz"></v>
+        </v>
+        <scroll-view scrollY style="height: 70vh; width: 100vw; white-space: nowrap">
+            <v class="hv2" wx:for="{{selectedGroup.quickReplyMessageVolist}}" wx:key="messageId">
+                <v bind:tap="sendMsg" class="flg" data-item="{{item}}"> {{item.messageContent}} </v>
+                <v bind:tap="sendMsg" class="hv3" data-item="{{item}}"> 发送 </v>
+            </v>
+        </scroll-view>
+    </v>
+</p>

@@ -1,0 +1,27 @@
+<v class="_5 {{goodsInfo.isOffShelves?'_4':''}}">
+    <v bind:tap="handleCheckBuyGroup" class="bv9" wx:if="{{singleGroupBuyShareData&&singleGroupBuyShareData.isOthersGroup}}">
+        <v class="jr">
+            <v class="abq" wx:if="{{lastGroupPriceInYuan&&lastGroupPriceInYuan!=='0'}}">
+                <v class="abr">￥</v>
+                <v class="abs">{{lastGroupPriceInYuan}}</v>
+            </v>
+            <v class="avj">参与好友拼团</v>
+        </v>
+    </v>
+    <block wx:else>
+        <v bind:tap="handleCheckBuySimple" class="bv8">
+            <v class="bv_" wx:if="{{lastSkuPriceText&&lastSkuPriceText!=='0'}}">
+                <v class="abr">￥</v>
+                <v class="abs"> {{lastSkuPriceText}}</v>
+            </v>
+            <v class="avj">单独购买</v>
+        </v>
+        <v bind:tap="handleCheckBuyGroup" class="_8">
+            <v class="abq" wx:if="{{lastGroupPriceInYuan&&lastGroupPriceInYuan!=='0'}}">
+                <v class="abr">￥</v>
+                <v class="abs">{{lastGroupPriceInYuan}}</v>
+            </v>
+            <v class="avj">立即拼团</v>
+        </v>
+    </block>
+</v>

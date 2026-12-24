@@ -1,0 +1,42 @@
+<v class="gd0" wx:if="{{hasActivity}}">
+    <v class="gd1">
+        <v class="gd2">
+            <e bind:onImpr="handleImpr">
+                <text>团长更多好货</text>
+            </e>
+        </v>
+        <v bindtap="na" class="gd3">查看更多 <v class="gd4"></v>
+        </v>
+    </v>
+    <v bindtap="navToGroupDetail" class="gd5">
+        <v class="gd6">
+            <v class="gd7">
+                <v class="gd8">
+                    <g src="{{hotFeedsOrganizer.avatar}}"></g>
+                    <g externalClass="gd9" src="{{hotFeedsOrganizer.avatarFrame}}" wx:if="{{hotFeedsOrganizer.avatarFrame}}"></g>
+                </v>
+                <v class="gd_">{{hotFeedsOrganizer.userName}}</v>
+            </v>
+            <v class="group-header__right">
+                <v class="gd-">{{hotFeedsActivity.visitCount}}人查看 <v class="gea"></v> {{hotFeedsActivity.participateCount}}次跟团 </v>
+            </v>
+        </v>
+        <v class="geb">{{hotFeedsActivity.activityTitle}}</v>
+        <v class="gec">
+            <v class="ab3">¥</v>
+            <v class="ab4">{{hotFeedsActivity.goodsPriceRange}}</v>
+        </v>
+        <v class="ged" wx:if="{{hotFeedsActivity.discountInfoList.length||hotFeedsActivity.redPacketGroup}}">
+            <v class="j0">
+                <v class="ab7" wx:if="{{hotFeedsActivity.redPacketGroup}}"></v>
+                <v class="dd {{coupon.isFirstRedPacket?'ab8':''}}" wx:for="{{hotFeedsActivity.discountInfoList}}" wx:for-item="coupon" wx:key="index"> {{coupon.discountDesc}} </v>
+            </v>
+        </v>
+        <v class="gee" wx:if="{{hotFeedsActivity.goodsPicList&&hotFeedsActivity.goodsPicList.length}}">
+            <v class="gef" wx:for="{{hotFeedsActivity.goodsPicList}}" wx:key="index">
+                <g externalClass="geg" mode="aspectFill" src="{{item.picUrl}}"></g>
+                <v class="aca" wx:if="{{img.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&img.picUrl}}"></v>
+            </v>
+        </v>
+    </v>
+</v>

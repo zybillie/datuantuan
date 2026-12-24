@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.f=function(r){if(!r)return+new Date;try{return(0,e.bW)(r).getTime()}catch(t){return(0,e.aJ)({e:t,msg:"invalid "+r}),+new Date}};var e=require("../../c");

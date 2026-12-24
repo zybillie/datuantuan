@@ -1,0 +1,1 @@
+var c=require("../../c");(0,c.p)({b:[c.a,c.cd],p:{show:[2,!1],log:[0,""],confirmLog:[0,""]},d:{guideImg:(0,c.u)("wx/4c45.gif")}});

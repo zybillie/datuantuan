@@ -1,0 +1,1 @@
+var e=require("../../../../../c"),t=require("../../../../c");(0,e.p)({p:{show:[2,!1]},d:{PRIZE_LIST:t.dj,selectType:t.d7.coupon,PRIZE_TYPE:t.d7},m:{close(){this.t("close")},changeType(t){var{type:s}=(0,e.g)(t);this.s({selectType:s})},addPrizeData(){this.t("addPrizeData",{type:this.data.selectType}),this.close()}}});

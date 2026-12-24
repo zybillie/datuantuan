@@ -1,0 +1,45 @@
+<r style="display: contents">
+    <el usePlace title="满减优惠"></el>
+    <v class="mall-discount-container">
+        <v class="fem fel" wx:if="{{canEdit}}">
+            <v class="item" wx:for="{{discountList}}" wx:key="index">
+                <v class="left">
+                    <v class="j2">{{item.promotionName}}</v>
+                    <v class="d4">{{item.isHomepageShow?'已选':'未选'}}首页展示，已设置{{item.discountInfoList.length}}个梯度</v>
+                </v>
+                <v class="right">
+                    <v data-edit bindtap="N8" class="a4p" data-index="{{index}}">修改</v>
+                    <v bindtap="handleDelete" class="a4p" data-index="{{index}}">删除</v>
+                </v>
+            </v>
+        </v>
+        <v class="ari fel" wx:else>
+            <v class="t">
+                <v class="left">选择参与的满减优惠</v>
+                <v bindtap="N6" class="right" wx:if="{{discountList.length}}">满减管理</v>
+            </v>
+            <v class="dd">
+                <v bindtap="handleSelect" class="item feo {{selectIndex===SELECT_NULL_DISCOUNT_INDEX?'lz':''}}" data-index="{{SELECT_NULL_DISCOUNT_INDEX}}">
+                    <v class="j2">不参与满减活动</v>
+                    <v class="fen"></v>
+                </v>
+                <v bindtap="handleSelect" class="item {{selectIndex===index?'lz':''}}" data-index="{{index}}" wx:for="{{discountList}}" wx:key="index">
+                    <v class="j2">{{item.promotionName}}</v>
+                    <v class="d4">{{item.discountText}}</v>
+                    <v class="fen"></v>
+                </v>
+            </v>
+        </v>
+        <v class="fep" wx:if="{{discountList.length<DISCOUNT_ACTIVITY_MAX_NUM}}">
+            <v bindtap="N8" class="fei" data-edit="{{false}}">新增满减优惠</v>
+        </v>
+    </v>
+    <t deltaHeight="{{138}}"></t>
+    <v class="dt1">
+        <v class="ha">
+            <v bindtap="handleSubmit" class="lm"> {{canEdit?'完成':'确定'}} </v>
+        </v>
+        <t></t>
+    </v>
+    <pv bindclose="N3" bindconfirm="N7" contentText="{{selectItemUsedGoodsNum?selectItemUsedGoodsNum+'个商品已设置该满减优惠，删除后，将自动从对应商品中移除该满减优惠':''}}" data-path="showDeleteConfirmDialog" show="{{showDeleteConfirmDialog}}" title="确认删除该满减优惠吗？"></pv>
+</r>

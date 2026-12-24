@@ -1,0 +1,18 @@
+<template name="goodsCostPrice">
+    <v bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditCostPrice}}" data-from="price" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}">
+        <text class="bfw">成本价<text class="dz8">(¥)</text>
+        </text>
+        <block wx:if="{{goodsMap[item].needGoToMulSku}}">
+            <v class="c2x">
+                <block wx:if="{{goodsMap[item].realCostPriceInterval[0]!==goodsMap[item].realCostPriceInterval[1]}}"> {{goodsMap[item].realCostPriceInterval[0]}}-{{goodsMap[item].realCostPriceInterval[1]}} </block>
+                <block wx:elif="{{goodsMap[item].realCostPriceInterval[0]!==''}}">{{goodsMap[item].realCostPriceInterval[0]}}</block>
+                <text class="cyy dsg" wx:else>用于利润核算，仅团长可见</text>
+            </v>
+            <v class="d don"></v>
+        </block>
+        <v class="c2x" wx:else>
+            <v class="dr_" wx:if="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditCostPrice]}}">{{goodsMap[item].skuList[0].costPriceInYuan}}</v>
+            <input bindblur="handleCostPriceBlur" bindinput="handleCostPriceInput" class="dr_" data-path="goodsMap.{{item}}.skuList[0].costPriceInYuan" placeholder="用于利润核算，仅团长可见" placeholderClass="c" style="font-size: 30rpx" type="digit" value="{{goodsMap[item].skuList[0].costPriceInYuan}}" wx:else></input>
+        </v>
+    </v>
+</template>

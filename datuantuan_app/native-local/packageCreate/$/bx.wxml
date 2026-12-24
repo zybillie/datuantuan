@@ -1,0 +1,8 @@
+<i customWXContentSlot highlightBtn overDialog showClose wxModal id="customBanNotice">
+    <v class="nq">
+        <block wx:for="{{banNoticeList}}">
+            <text bind:tap="handleViewBanRule" class="ll" wx:if="{{item.type==='banLink'}}">《快团团禁发商品和信息管理规范》</text>
+            <text class="nr" wx:elif="{{item.type==='text'}}">{{item.text}}</text>
+        </block>
+    </v>
+</i>

@@ -1,0 +1,7 @@
+<c useDefaultBg bind:close="close" showClose="{{false}}">
+    <v class="yo">
+        <v class="t">会员设置中</v>
+        <v class="dfa"> 系统正在完成分组和折扣配置，稍后可进入个人中心-会员管理查看 </v>
+    </v>
+    <v bind:tap="close" class="lm"> 知道了 </v>
+</c>

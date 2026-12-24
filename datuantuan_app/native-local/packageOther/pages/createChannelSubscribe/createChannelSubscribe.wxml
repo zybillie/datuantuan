@@ -1,0 +1,50 @@
+<r style="display: contents">
+    <el usePlace title="{{codeNo?'修改':'新建'}}渠道订阅码"></el>
+    <v class="fk6">
+        <v class="eqj">
+            <v class="lj">渠道名称</v>
+            <input bindinput="handleChanngeInput" class="fk7" maxlength="40" placeholder="请输入渠道名称，如1号门店、公众号" placeholderClass="fk8" value="{{channelName}}"></input>
+        </v>
+        <v class="eqj">
+            <v class="lj">投放页面</v>
+            <v class="right">
+                <v bindtap="handleCodeType" class="fk9" data-type="{{CODE_TYPE.CAPTAIN}}">
+                    <m disabled="{{isModify}}" select="{{codeType===CODE_TYPE.CAPTAIN}}"></m>
+                    <text>个人主页</text>
+                </v>
+                <v bindtap="handleCodeType" class="fk9" data-type="{{CODE_TYPE.TOPIC}}">
+                    <m disabled="{{isModify}}" select="{{codeType===CODE_TYPE.TOPIC}}"></m>
+                    <text>专题</text>
+                </v>
+            </v>
+        </v>
+        <v class="eqj" wx:if="{{codeType===CODE_TYPE.TOPIC}}">
+            <v class="lj">投放的专题</v>
+            <v bindtap="handleNavToTopic" class="right">
+                <block wx:if="{{activityTopicTitle}}">{{activityTopicTitle}}</block>
+                <text class="gu" wx:else>请选择</text>
+                <v class="ev"></v>
+            </v>
+        </v>
+    </v>
+    <v class="fk_"></v>
+    <v class="fk-">
+        <v class="t">效果预览</v>
+        <v class="d8v">
+            <a src="wx/30f7" vClass="att"></a>
+            <v class="b50">
+                <a src="{{userInfo.avatar}}" vClass="h"></a>
+                <v class="right">
+                    <v class="g4">{{fmtNickName}}</v>
+                    <v class="e0h">{{channelName}}</v>
+                </v>
+            </v>
+            <a src="wx/6aba.png" vClass="fla"></a>
+        </v>
+    </v>
+    <t deltaHeight="138"></t>
+    <v class="ha">
+        <v bind:tap="handleConfirm" class="btn">确认</v>
+        <t></t>
+    </v>
+</r>

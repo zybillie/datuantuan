@@ -1,0 +1,1 @@
+(0,require("../../../c").p)({p:{subscribeTimes:[1,2]},d:{},lifetimes:{attached(){}},m:{close(){this.t("close")},repeatSubscribe(){this.t("repeatSubscribe")}}});

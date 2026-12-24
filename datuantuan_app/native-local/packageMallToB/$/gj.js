@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.G=void 0,exports.G={SOLDING:1,DELETE:2,SOLDOUT:4};

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=void 0,exports.q={url:"/api/ktt_gateway/message/bubble/query",method:"GET",$c:!0,$e:!0,noRequestLog:!0};

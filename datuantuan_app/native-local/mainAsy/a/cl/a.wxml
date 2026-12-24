@@ -1,0 +1,9 @@
+<c bind:close="handleClose" closeType="inner">
+    <v class="aq4">
+        <v class="aq5">导出到邮箱</v>
+        <v class="bdt">
+            <input bindblur="lC" bindinput="lC" class="y4" placeholder="请输入邮箱地址" placeholderClass="c" type="text" value="{{email}}"></input>
+        </v>
+        <v bindtap="submitEmail" class="aq8">发送</v>
+    </v>
+</c>

@@ -1,0 +1,5 @@
+.bu0{display:inline-block;padding-right:48rpx;white-space:nowrap}
+.bu1{display:flex;flex-wrap:nowrap}
+@keyframes marquee{0%{transform:translate(0)}
+to{transform:translate(-100%)}
+}

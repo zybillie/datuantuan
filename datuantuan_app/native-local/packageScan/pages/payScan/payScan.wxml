@@ -1,0 +1,45 @@
+<r style="display: contents">
+    <el showHeader="{{codeDisabled}}" showHomeTip="{{false}}" title="付款" usePlace="{{!codeDisabled}}"></el>
+    <v class="fqs" wx:if="{{codeDisabled}}">
+        <v class="fqt"></v>
+        <v class="fqu">
+            <text>抱歉，该收款码已被停用</text>
+            <text>请咨询店长如何支付</text>
+        </v>
+        <v catch:tap="forwardCaptain" class="fqv"> 去看更多好货 </v>
+    </v>
+    <block wx:else>
+        <v class="bjo">
+            <v class="fqm">
+                <v class="ahj">
+                    <v class="dl">付款给商家</v>
+                    <v class="j2">
+                        <text>{{captainInfo.nickName}}</text>
+                        <text wx:if="{{codeDetail}}">（{{codeDetail.codeName}}）</text>
+                    </v>
+                </v>
+                <image class="a9k" src="{{captainInfo.avatar}}"></image>
+            </v>
+            <v class="dh">
+                <v class="dl">金额</v>
+                <v class="g5">
+                    <v class="di">¥</v>
+                    <v class="fqn" wx:if="{{paymentAmount}}">
+                        <v class="dj">{{paymentAmount}}</v>
+                        <v class="h9"></v>
+                    </v>
+                    <v class="fqn" wx:else>
+                        <v class="h9"></v>
+                    </v>
+                </v>
+                <v class="fqp" wx:if="{{overLimit}}"> 单笔最多支付金额{{limitAmount}}元 </v>
+            </v>
+        </v>
+        <v class="fqq">
+            <v class="ezy" wx:if="{{remark}}">{{remark}}</v>
+            <v catch:tap="handleRemark" class="fqr">{{remark?'修改':'添加备注'}}</v>
+        </v>
+        <q4 bind:clearValue="clearValue" bind:setValue="setValue" bind:submit="payAmount" canClick="{{canPay}}" hasLogin="{{hasLogin}}"></q4>
+    </block>
+    <ct bind:close="closeRemarkDialog" bind:submit="submitRemark" remark="{{remark}}" wx:if="{{showRemarkDialog}}"></ct>
+</r>

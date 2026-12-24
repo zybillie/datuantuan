@@ -1,0 +1,7 @@
+<c bind:close="handleClose" showClose="{{false}}">
+    <v class="a4c">
+        <a externalStyle="{{prizeInfo.style}}" src="{{prizeInfo.url}}" vClass="a4g"></a>
+        <v bind:tap="handleClose" class="g0"></v>
+        <v bind:tap="tM" class="btn"></v>
+    </v>
+</c>

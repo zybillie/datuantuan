@@ -1,0 +1,1 @@
+function a(a){if (a.costPoints > 0 && +a.couponAmountYuan > 0 && +a.priceInYuan > 0 && +a.priceInYuan > +a.couponAmountYuan){return(a.costPoints + '积分+' + parseFloat((+a.priceInYuan - +a.couponAmountYuan).toFixed(2) || 0) + '元')};return('')};module.exports.getRuleDesc = a;

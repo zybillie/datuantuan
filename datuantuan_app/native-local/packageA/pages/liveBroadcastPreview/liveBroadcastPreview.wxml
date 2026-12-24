@@ -1,0 +1,10 @@
+<r style="display: contents">
+    <el hideHeader immersiveBack showHeader="{{false}}"></el>
+    <v class="gm" wx:if="{{ready}}">
+        <g4 isB avatar="{{organizer.avatar}}" bind:end="sh" bind:handleRedPacketDetail="handleShowPacketDetail" bind:onShare="wb" bind:start="startLive" endTime="{{liveShowStartTime}}" externalSourceId="{{externalSourceId}}" liveShowStartTime="{{liveShowStartTime}}" nickName="{{organizer.nickName}}" reserveRedPacketVo="{{reserveRedPacketVo}}" showId="{{kttShowId}}" subscribeAccept="{{isSubscribed}}" title="{{liveShowConfigVo.title}}"></g4>
+    </v>
+    <eu canShowShortLink externalLink supportPreview bind:close="hideSharePanel" externalLinkData="{{externalLinkData}}" preLoad="{{false}}" shareParams="{{shareParams}}" show="{{showSharePanel}}"></eu>
+    <a1 bind:close="hideAuthSignProtocol" bind:success="X" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+    <g2 isPreviewLive bind:close="handleShowPacketDetail" bind:handlePause="handlePauseRedPacket" eventNo="{{reserveRedPacketVo.eventNo}}" previewRedPacketInfo="{{reserveRedPacketVo}}" showPacketDetailPanel="{{showPacketDetailPanel}}"></g2>
+    <an id="_wxModal"></an>
+</r>

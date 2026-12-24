@@ -1,0 +1,104 @@
+<r style="display: contents">
+    <el usePlace title="{{isEdit?'修改':'新增'}}{{nickname}}"></el>
+    <v class="dtk {{isCreateNewCommunity?'dtl':''}}">
+        <v class="bml">
+            <v class="cxx dtn" wx:if="{{isNearbyGroup}}">
+                <v class="j2">服务小区</v>
+                <v class="a-m" wx:if="{{isCreateNewCommunity}}">
+                    <v class="s_ ab">{{addressInfoVo.siteName}}</v>
+                    <v bindtap="reChooseCommunity" class="dtm">重新选择</v>
+                </v>
+                <block wx:else>
+                    <v class="ab s_" wx:if="{{isEdit}}">{{addressInfoVo.siteName}}</v>
+                    <v bindtap="handleChooseCommunity" class="c-u dto" wx:else>
+                        <v class="c-v dtp dtq s_" wx:if="{{addressInfoVo.siteName}}">{{addressInfoVo.siteName}}</v>
+                        <v class="ev"></v>
+                    </v>
+                </block>
+            </v>
+            <v class="cxx" wx:else>
+                <v class="j2">{{nickname}}名称<text class="a4a">*</text>
+                </v>
+                <input bindinput="changeValue" class="cx1" data-type="siteName" maxlength="42" placeholder="{{nickname}}简称" placeholderClass="c-1" value="{{addressInfoVo.siteName}}"></input>
+            </v>
+            <v class="h9"></v>
+            <v class="cxx axq">
+                <v class="j2">位置<text class="a4a">*</text>
+                </v>
+                <v class="ab s_" wx:if="{{isCreateNewCommunity||isNearbyGroup&&isEdit}}">{{addressInfoVo.provinceName}}{{addressInfoVo.cityName}}{{addressInfoVo.districtName}}</v>
+                <v bindtap="nearAddressInfo" class="dtx" wx:else>
+                    <v class="cx1" wx:if="{{addressInfoVo.provinceName}}">{{addressInfoVo.provinceName}}{{addressInfoVo.cityName}}{{addressInfoVo.districtName}}</v>
+                    <v class="cx1 c-1" wx:else>{{nickname}}位置</v>
+                    <v class="dty"></v>
+                </v>
+            </v>
+            <v class="h9"></v>
+            <v class="cxx">
+                <v class="j2">详细地址<text class="a4a">*</text>
+                </v>
+                <v class="ab" wx:if="{{isCreateNewCommunity||isNearbyGroup&&isEdit}}">{{addressInfoVo.shippingAddress}}</v>
+                <v class="dtu" wx:else>
+                    <input bindinput="changeValue" class="cx1" data-type="shippingAddress" placeholder="详细地址" placeholderClass="c-1" value="{{addressInfoVo.shippingAddress}}"></input>
+                    <v bindtap="addAddress" class="dtv" wx:if="{{!isNearbyGroup}}">从微信读取</v>
+                </v>
+            </v>
+            <block wx:if="{{!isNearbyGroup}}">
+                <v class="dtw"></v>
+                <v class="cxx">
+                    <v class="j2">{{nickname}}联系人</v>
+                    <input bindinput="changeValue" class="cx1" data-type="receiveName" placeholder="请输入{{nickname}}联系人" placeholderClass="c-1" value="{{addressInfoVo.receiveName}}"></input>
+                </v>
+                <v class="h9"></v>
+                <v class="cxx">
+                    <v class="j2">{{nickname}}电话</v>
+                    <input bindinput="changeValue" class="cx1" data-type="mobile" placeholder="请输入{{nickname}}电话" placeholderClass="c-1" type="digit" value="{{addressInfoVo.mobile}}"></input>
+                </v>
+                <v class="h9"></v>
+                <v class="cxx">
+                    <v class="j2">{{nickname}}分类</v>
+                    <v class="dtz">
+                        <picker bindchange="onCategoryChange" range="{{categories}}" rangeKey="categoryName" value="{{categoryMap[addressInfoVo.categoryId]}}" wx:if="{{categories.length>1}}">
+                            <v class="dt0">
+                                <v class="c_d">{{addressInfoVo.categoryName||'未分类'}}</v>
+                                <v class="ev"></v>
+                            </v>
+                        </picker>
+                        <v bindtap="handleNoCategory" class="dt0" wx:else>
+                            <v class="c_d">未分类</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </v>
+                <v class="h9"></v>
+                <v class="cxx dtn">
+                    <v class="j2">{{nickname}}管理员</v>
+                    <v bindtap="setOrEditCaptain" class="c-u">
+                        <v class="dtr" wx:if="{{addressInfoVo.siteManagerUserNo}}">
+                            <a src="{{addressInfoVo.siteManagerAvatar}}" vClass="h"></a>
+                            <v class="alw">{{addressInfoVo.siteManagerNickname}}</v>
+                        </v>
+                        <v class="c-v dtp" wx:else>未设置</v>
+                        <v class="ev"></v>
+                    </v>
+                </v>
+                <v class="h9"></v>
+                <v class="cxx dts">
+                    <v class="j2">上传图片({{addressInfoVo.imageList.length}}/{{ADD_IMAGE_LIMIT}})</v>
+                    <v class="dtt">
+                        <ee noPreview bind:addImage="addThumbnail" bind:deleteGallery="deleteThumbnail" bind:onGalleryUrlChange="handleGalleryUrlChange" bind:onImgClick="showSelect" closeClass="bq" galleryUrl="{{addressInfoVo.imageList||[]}}" grap="{{16}}" imgClass="doe" itemClass="dtf" itemHeight="{{212}}" itemWidth="{{212}}" length="{{3}}"></ee>
+                    </v>
+                </v>
+            </block>
+        </v>
+        <t deltaHeight="{{138}}"></t>
+    </v>
+    <v class="dt1">
+        <v class="dt2">
+            <v bindtap="deleteAddress" class="lf" wx:if="{{isEdit&&isNearbyGroup}}">删除</v>
+            <v bindtap="submitCreateAddress" class="lf" wx:else>确认</v>
+        </v>
+        <t></t>
+    </v>
+    <lm bind:cancel="closeCreateCategoryDialog" bind:confirm="forwardCreateCategory" wx:if="{{showCreateCategoryDialog}}"></lm>
+    <ln bind:close="closeNoSignedDialog" nextManager="{{metionManagerNoSignDialog.nextManager}}" wx:if="{{metionManagerNoSignDialog.show}}"></ln>
+</r>

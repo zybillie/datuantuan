@@ -1,0 +1,10 @@
+<c bind:close="close" showClose="{{false}}">
+    <v class="hjp">
+        <v class="hjq">确认更换地址吗？</v>
+        <v class="hjr">本年度仅有{{maxModifyCnt}}次更改地址的机会，您还剩<text>{{modifiableCnt}}</text>次。</v>
+        <v class="hjs">
+            <v bind:tap="handleClose" class="_">取消更改</v>
+            <v bind:tap="handleConfirm" class="aa">继续更改</v>
+        </v>
+    </v>
+</c>

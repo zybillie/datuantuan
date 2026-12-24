@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{carouselList:[3,[]],searchInputText:[0,""],curRecommendIndex:[1,0],isFocus:[2,!1,function(e){if(e){var{carouselList:c,index:s}=this.data;this.t("onSearchCarouselFocus",{curRecommendInfo:c[s]||{},curRecommendIndex:s})}}]},d:{placeholder:"",index:0,isFocus:!1},lifetimes:{ready(){},detached(){}},m:{changeIndex(e){this.s({index:e.detail.current})}}});

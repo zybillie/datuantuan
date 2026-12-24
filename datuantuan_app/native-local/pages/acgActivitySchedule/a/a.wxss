@@ -1,0 +1,10 @@
+.abe{align-items:center;background:#fff;border-bottom:1px solid rgba(0,0,0,.03);display:flex;justify-content:space-between;padding:32rpx}
+.abe .fj{border-radius:8rpx;height:188rpx;width:188rpx}
+.abe .a57{display:flex;flex-direction:column;height:188rpx;justify-content:space-between;width:482rpx}
+.abe .a57 .j2{-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#151516;display:-webkit-box;font-size:30rpx;font-weight:700;line-height:40rpx;white-space:normal;word-break:break-all}
+.abe .a57 .dl,.abe .a57 .j2{overflow:hidden;text-overflow:ellipsis;width:482rpx}
+.abe .a57 .dl{color:#58595b;font-size:26rpx;line-height:1;margin-top:12rpx;white-space:nowrap}
+.abe .a57 .ct1{align-items:center;display:flex}
+.abe .a57 .ct1 .ep{color:#ff6722;font-family:ktt-number;font-size:36rpx;line-height:1}
+.abe .a57 .ct1 .ep text{font-size:28rpx;font-weight:700;line-height:1}
+.abe .a57 .ct1 .g8_{align-items:center;border:1px solid rgba(255,103,34,.4);border-radius:4rpx;color:#ff6722;display:flex;font-size:24rpx;height:32rpx;line-height:1;margin-left:8rpx;padding:0 8rpx}

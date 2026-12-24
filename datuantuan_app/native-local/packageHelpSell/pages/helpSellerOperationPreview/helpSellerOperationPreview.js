@@ -1,0 +1,1 @@
+var t=require("../../../c"),a=require("../../c");(0,t.f_)({pageProperties:a.b9,data:{informNotice:!1,informChat:!1,customMsgContent:"",nickName:"",avatar:""},methods:{onLoad(){this.$eventChannel.on(343,t=>{var{informNotice:a,informChat:e,customMsgContent:n,nickName:o,avatar:i}=t;this.s({informNotice:a,informChat:e,customMsgContent:n,nickName:o,avatar:i})})}}});

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.b=void 0;var e=require("../../c");exports.b=function(t){void 0===t&&(t=!1),(getCurrentPages()||[]).length>1&&(0,e.dy)({delta:1,success(){e.J.trigger("payResult",{result:!!t})}})};

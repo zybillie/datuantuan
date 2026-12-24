@@ -1,0 +1,21 @@
+<template name="swiperItem">
+    <v class="l0">
+        <e useNew bind:onImpr="lT" data-banner-id="{{displayBanners[index].id}}" data-idx="{{index}}">
+            <v bindtap="lU" class="l1 {{!isInHeader?'l2':''}}" data-banner-info="{{displayBanners[index]}}" data-idx="{{index}}" style="background-image: url('{{displayBanners[index].imageUrl}}')"></v>
+            <v bindtap="lV" class="fp {{isInHeader?'lw':''}}" data-banner-id="{{displayBanners[index].id}}" data-idx="{{index}}" wx:if="{{displayBanners[index].canClose}}"></v>
+        </e>
+    </v>
+</template>
+<v class="lv external-class {{isInHeader?'lw':''}}" style="{{isInHeader?'margin-top: '+(kttHeader.navBarHeightRpx>168?0:kttHeader.navBarHeightRpx-168)+'rpx':''}}" wx:if="{{displayBanners&&displayBanners.length>0}}">
+    <block wx:if="{{displayBanners.length>1}}">
+        <swiper circular autoplay="{{autoPlay}}" bindchange="handleChange" class="e7 {{isInHeader?'lw':''}}" indicatorDots="{{false}}">
+            <swiper-item wx:for="{{displayBanners}}" wx:key="index">
+                <template is="swiperItem" data="{{displayBanners:displayBanners,index:index,isInHeader:isInHeader}}"></template>
+            </swiper-item>
+        </swiper>
+        <v class="lx {{isInHeader?'lw':''}}">
+            <v class="ly {{current===index?'lz':''}}" wx:for="{{displayBanners}}" wx:key="index"></v>
+        </v>
+    </block>
+    <template is="swiperItem" data="{{displayBanners:displayBanners,index:0,isInHeader:isInHeader}}" wx:else></template>
+</v>

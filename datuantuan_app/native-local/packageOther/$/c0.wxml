@@ -1,0 +1,18 @@
+<v class="gk container-class">
+    <slot name="main"></slot>
+    <t></t>
+    <v class="{{type===''?'':'s-'}}" style="z-index: {{zIndex}};" wx:if="{{!noBottom}}">
+        <slot name="body"></slot>
+        <v class="z" wx:if="{{type!=='none'}}">
+            <v bind:tap="confirm" class="zw confirm-class btn zv {{okDisable?'ab':''}}" wx:if="{{type==='confirm'}}">{{okText}}<text wx:if="{{okTextTips}}">{{okTextTips}}</text>
+            </v>
+            <v bind:tap="cancel" class="zx cancel-class btn zv {{cancelDisable?'ab':''}}" wx:elif="{{type==='cancel'}}">{{cancelText}}</v>
+            <block wx:elif="{{type==='cancel-confirm'}}">
+                <v bind:tap="cancel" class="zx cancel-class btn {{cancelDisable?'ab':''}}">{{cancelText}}</v>
+                <v bind:tap="confirm" class="zw confirm-class btn {{okDisable?'ab':''}}">{{okText}}<text wx:if="{{okTextTips}}">{{okTextTips}}</text>
+                </v>
+            </block>
+        </v>
+        <t></t>
+    </v>
+</v>

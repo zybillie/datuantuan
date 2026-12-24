@@ -1,0 +1,5 @@
+.gm{align-items:center;display:flex}
+.gm .a4a{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/0a28.png.slim.png");background-repeat:no-repeat;background-size:contain;height:56rpx;width:56rpx}
+.gm .a4a.lz{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/2049.png.slim.png")}
+.gm .a4a:not(:first-of-type){margin-left:16rpx}
+.gm .a4b{color:#9c9c9c;font-size:26rpx;margin-left:24rpx}

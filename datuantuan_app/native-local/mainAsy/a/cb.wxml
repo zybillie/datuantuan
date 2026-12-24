@@ -1,0 +1,16 @@
+<p slow bind:close="close" show="{{show}}" title="复制订单信息">
+    <v class="a-z" slot="body">
+        <v class="a-0">
+            <v catch:tap="vb" class="a6o" data-index="{{index}}" data-option="{{item}}" wx:for="{{optionsList}}" wx:key="index">
+                <m select="{{selectOptionsMap[item.type]}}"></m>
+                <v class="a-1">{{item.name}}</v>
+            </v>
+        </v>
+        <v class="a-2">
+            <text>过滤已取消商品</text>
+            <switch bind:change="vc" checked="{{selectOptionsMap[OPTION_TYPES.FILTER_CANCEL]}}" class="deu" color="#07C160" data-type="{{OPTION_TYPES.FILTER_CANCEL}}"></switch>
+        </v>
+        <v catch:tap="or" class="lm">确认并复制</v>
+        <t></t>
+    </v>
+</p>

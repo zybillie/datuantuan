@@ -1,0 +1,22 @@
+<v class="dze">
+    <v class="b8-">团购设置</v>
+</v>
+<v class="dz3 {{isChainSettingBlockExpended?'':'dz4'}}">
+    <include src="../j/a.wxml"></include>
+    <include src="../j/c.wxml"></include>
+    <include src="../j/b.wxml"></include>
+    <v class="dot d0q">
+        <v class="bfw">允许团员撤排</v>
+        <v class="dym">
+            <switch bindchange="setDataBooleanChange" checked="{{canCancelAcgOrder}}" color="#07C160" data-path="canCancelAcgOrder" style="scale: 0.88"></switch>
+        </v>
+    </v>
+    <v bindtap="handleChangeExpressCustom" class="dot d0q d0h" data-express-type="{{EXPRESS_TYPE.express}}">
+        <v class="bfw">下单必填项</v>
+        <v class="dym">
+            <text class="cyy" wx:if="{{expressItemCustomListNum>3}}">已设置</text>
+            <text class="d1c" wx:else>未设置</text>
+            <v class="d"></v>
+        </v>
+    </v>
+</v>

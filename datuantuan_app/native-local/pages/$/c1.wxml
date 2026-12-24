@@ -1,0 +1,239 @@
+<template name="price">
+    <v class="ag_">
+        <v class="aha">
+            <block wx:if="{{goodsMap[item].isAssist}}">
+                <text class="abr">￥</text>
+                <text class="abs">{{goodsMap[item].fmtPrice}}</text>
+                <text class="_2" wx:if="{{goodsMap[item].fmtMarketPrice&&!(isHelpSellAct&&canPartHelpSell||isB&&isDistributionHelper)}}">立省¥{{goodsItemTools.stdFormatPrice(goodsMap[item].fmtMarketPrice-goodsMap[item].fmtPrice)}}</text>
+                <text class="_v" wx:if="{{goodsMap[item].skuNum<=1&&goodsMap[item].selectSkuName}}">/{{goodsMap[item].selectSkuName}}</text>
+            </block>
+            <block wx:else>
+                <text class="text-tag">¥</text>
+                <text class="ep">{{goodsMap[item].fmtPrice}} </text>
+                <text class="_z" wx:if="{{goodsMap[item].fmtMarketPrice}}">
+                    <text class="a62">¥</text>{{goodsMap[item].fmtMarketPrice}} <text class="_0"></text>
+                </text>
+                <text class="_v" wx:if="{{goodsMap[item].skuNum<=1&&goodsMap[item].selectSkuName}}">/{{goodsMap[item].selectSkuName}}</text>
+            </block>
+        </v>
+    </v>
+</template>
+<template name="helpSellRateTag">
+    <v class="help-sell-line" wx:if="{{isHelpSellAct&&canPartHelpSell||isB&&isDistributionHelper||isHelpSellActivity}}">
+        <v class="c2f">
+            <v class="hqt"></v>
+            <v class="goods-sell" wx:if="{{goodsMap[item].fmtCommissionPrice}}">{{isHelpSellActivity&&!isDistributionHelper?goodsMap[item].fmt2BCommissionPrice:goodsMap[item].fmtCommissionPrice}}</v>
+            <v class="goods-sell" wx:else>帮卖无奖励</v>
+        </v>
+    </v>
+</template>
+<template name="ignoreVipDiscount">
+    <v class="bnn" wx:if="{{goodsMap[item].ignoreVipDiscount}}"> 不参与会员折扣<block wx:if="{{goodsMap[item].ignoreFullReduction}}">/满减优惠</block>
+    </v>
+    <v class="bnn" wx:elif="{{goodsMap[item].ignoreFullReduction}}">不参与满减优惠</v>
+    <v class="bnn" wx:elif="{{goodsMap[item].ignoreQuantityDiscount}}">不参与多件多折优惠</v>
+</template>
+<template name="limitBuy">
+    <v class="ag6" wx:if="{{goodsMap[item].limitBuy||goodsMap[item].minBuy||goodsMap[item].startBuy}}">
+        <v class="ag7">
+            <v class="{{goodsMap[item].hadEndGoodsSpike?'dn5':'_t'}}" wx:if="{{goodsMap[item].limitBuy}}"> 限购{{goodsMap[item].limitBuy}}件 <text wx:if="{{goodsMap[item].purchasedNum}}">,已购{{goodsMap[item].purchasedNum}}件</text>
+            </v>
+            <v class="_t" wx:elif="{{goodsMap[item].minBuy}}">必须购买</v>
+            <v class="_t" wx:elif="{{goodsMap[item].startBuy}}">{{goodsMap[item].startBuy}}件起购</v>
+        </v>
+    </v>
+</template>
+<template name="goodsText">
+    <v class="z-">
+        <v class="dn1">
+            <v class="_a">
+                <v class="_b" wx:if="{{goodsMap[item].giveawayEditable&&goodsMap[item].giveawayEditable.quantity>0}}"></v>
+                <block wx:if="{{isDebug}}">{{goodsMap[item].originIndex}}:{{indexLabel}}-{{index}}/</block> {{goodsMap[item].goodsName}} </v>
+            <v class="_i" wx:if="{{goodsMap[item].goodsDesc&&showGoodsDesc}}">{{goodsMap[item].goodsDesc}}</v>
+        </v>
+        <v catchtap="handleShare" class="_g" data-index="{{index}}" wx:if="{{isB||isShareHelpSellActivity||isSiteManagerDistribution}}">
+            <a src="wx/47f2" vClass="fd"></a>
+        </v>
+    </v>
+</template>
+<v bind:animationend="clearAnimationGoodsId" class="z2 goods-card-style __{{'goods-'+item}} {{item===showAnimationGoodsId?'z3':''}} {{isColumnTabs?'z4':''}}" wx:if="{{goodsMap[item].visible||isShow}}" wx:for="{{list}}" wx:key="*this">
+    <e bind:onImpr="pD" data-item="{{item}}" data-tracker="GOODS_ITEM_BLOCK"></e>
+    <v class="z5 {{isColumnTabs?'_y':''}} {{isSoldOut||goodsMap[item].hadEndGoodsSpike&&goodsMap[item].goodsActivityType===1||goodsMap[item].isOffShelves?'aa-':''}}">
+        <v bindtap="ps" class="r5" data-index="{{index}}">
+            <v class="z7">
+                <v class="sk" data-value="{{goodsMap[item].originIndex}}">
+                    <j>
+                        <a lazyLoad mode="aspectFill" resizeMaxWidth="372" src="{{goodsMap[item].imgUrl}}" vClass="un" watermark="{{watermark}}"></a>
+                    </j>
+                    <v class="z9" wx:if="{{curPlayGoodsId&&curPlayGoodsId==item}}">
+                        <a mode="widthFix" src="{{imgUtil.getCDNImgURL('wx/3707.gif')}}" vClass="av"></a>
+                        <text>当前播放</text>
+                    </v>
+                    <v class="z8" wx:else>
+                        <ck authGoodsStock="{{authGoodsStock}}" goodsInfo="{{goodsMap[item]}}" isB="{{isB}}" isSoldOut="{{isSoldOut}}" showGoodsStockType="{{showGoodsStockType}}"></ck>
+                    </v>
+                </v>
+                <ch imgWidthRpx="{{184}}" markInfo="{{goodsMap[item].imageMark}}" wx:if="{{goodsMap[item].imageMark&&goodsMap[item].imageMark.markId}}"></ch>
+                <v catch:tap="pF" class="z6" wx:if="{{goodsMap[item].imageMark&&goodsMap[item].imageMark.markId===STAR_GOODS_MARK_ID}}">认证商品甄选说明</v>
+            </v>
+            <v class="z_">
+                <v class="goods-detail-top">
+                    <v class="z-">
+                        <v class="_a">
+                            <v class="_b" wx:if="{{goodsMap[item].giveawayEditable&&goodsMap[item].giveawayEditable.quantity>0}}"></v>
+                            <v class="_c" wx:if="{{goodsMap[item].isAssist}}"></v>
+                            <v class="_d" wx:if="{{goodsMap[item].goodsGroupPurchase}}"></v>
+                            <v class="_e" wx:if="{{goodsMap[item].goodsStepPrice}}"></v>
+                            <v class="_f" wx:if="{{goodsMap[item].goodsActivityType===1}}"></v>
+                            <block wx:if="{{isDebug}}">{{goodsMap[item].originIndex}}:{{indexLabel}}-{{index}}/</block>
+                            <text>{{goodsMap[item].goodsName}}</text>
+                        </v>
+                        <v catchtap="handleShare" class="_g {{$isAcgTheme?'gc':''}}" data-index="{{index}}" wx:if="{{isB||isShareHelpSellActivity||isSiteManagerDistribution}}">
+                            <a src="{{$isAcgTheme?'wx/1ed5':'wx/47f2'}}" vClass="fd"></a>
+                        </v>
+                    </v>
+                    <v class="_i" wx:if="{{goodsMap[item].goodsDesc}}">{{goodsMap[item].goodsDesc}}</v>
+                    <v class="abb" wx:if="{{isB&&!isDistributionHelper}}">
+                        <text class="dd">ID:{{goodsMap[item].goodsId}}</text>
+                        <v catchtap="copyGoodsId" class="ga" data-goods-id="{{goodsMap[item].goodsId}}">复制</v>
+                    </v>
+                    <v class="_j {{goodsMap[item].goodsActivityType===1?'_k':''}}">
+                        <v class="_l">
+                            <bt tagList="{{goodsMap[item].goodsShowLabelList}}" wx:if="{{goodsMap[item].goodsShowLabelList.length&&goodsItemTools.checkShowGoodsLabels( goodsMap[item] )}}"></bt>
+                            <v class="kd" wx:if="{{goodsMap[item].goodsActivityType===1&&!isSoldOut&&!isStopped}}">
+                                <q afterText="{{goodsMap[item].noStartGoodsSpike?'后开始':'后结束'}}" bind:activitiyLessThanThree="activityLessThanThreeMin" bind:activityStart="pz" bind:activityStop="pA" data-index="{{index}}" dayStyle="_o" endTime="{{goodsMap[item].spikeEndTime}}" notStart="{{goodsMap[item].noStartGoodsSpike&&!goodsMap[item].goodsSpikeGoing}}" onlyShowDay="{{goodsItemTools.checkGoodsSpikeMoreNineDays( goodsMap[item] )}}" startTime="{{goodsMap[item].spikeStartTime}}" stressStyle="_n" wx:if="{{!goodsMap[item].hadEndGoodsSpike}}"></q>
+                                <block wx:else>秒杀已结束</block>
+                            </v>
+                        </v>
+                        <v class="_m" wx:if="{{goodsItemTools.getGoodsSoldQuantity( isB,goodsMap[item] )&&!hiddenSoldQuantity}}">
+                            <v class="ag9"> 已团{{goodsItemTools.getGoodsSoldQuantity( isB,goodsMap[item] )}} </v>
+                        </v>
+                    </v>
+                </v>
+                <v class="_q">
+                    <v class="_r">
+                        <text class="_t" wx:if="{{goodsItemTools.checkShowLimitBuy( goodsMap[item] )}}">
+                            <block wx:if="{{goodsMap[item].limitBuy}}">限购{{goodsMap[item].limitBuy}}件<text wx:if="{{goodsMap[item].purchasedNum}}">,已购{{goodsMap[item].purchasedNum}}件</text>
+                            </block>
+                            <block wx:elif="{{goodsMap[item].minBuy}}">必须购买</block>
+                            <block wx:else>{{goodsMap[item].startBuy}}件起购</block>
+                        </text>
+                        <text class="_w" wx:if="{{goodsItemTools.checkShowLimitBuy( goodsMap[item] )&&goodsItemTools.checkShowDiscountIgnore( goodsMap[item] )}}"></text>
+                        <text class="_u" wx:if="{{goodsItemTools.checkShowDiscountIgnore( goodsMap[item] )}}">
+                            <block wx:if="{{goodsMap[item].ignoreVipDiscount}}">不参与会员折扣<block wx:if="{{goodsMap[item].ignoreFullReduction}}">/满减优惠</block>
+                            </block>
+                            <block wx:elif="{{goodsMap[item].ignoreFullReduction}}">不参与满减优惠</block>
+                            <block wx:else>不参与多件多折优惠</block>
+                        </text>
+                        <text class="_w" wx:if="{{( goodsItemTools.checkShowLimitBuy( goodsMap[item] )||goodsItemTools.checkShowDiscountIgnore( goodsMap[item] ) )&&goodsItemTools.checkShowDefaultSpec( goodsMap[item] )}}"></text>
+                        <text class="_v" wx:if="{{goodsItemTools.checkShowDefaultSpec( goodsMap[item] )}}">{{goodsMap[item].selectSkuName}}</text>
+                    </v>
+                    <v class="_s" wx:if="{{isB&&goodsRemindedMap[item].count&&goodsMap[item].quantity}}">
+                        <cj isB bind:remindCaptain="remindCaptain" collectionActivityNo="{{collectionActivityNo}}" data-index="{{index}}" goodsItem="{{goodsMap[item]}}" goodsRemind="{{goodsRemindedMap[item]}}"></cj>
+                    </v>
+                    <v class="_x">
+                        <v class="qb {{isColumnTabs?'_y':''}}">
+                            <cg minOnSaleGroupPrice="{{goodsMap[item].minOnSaleGroupPrice||goodsMap[item].groupPrice}}" needProvince="{{!(isHelpSellAct&&canPartHelpSell||isB&&isDistributionHelper)}}" needStartTag="{{goodsMap[item].minOnSaleGroupPrice!==goodsMap[item].maxOnSaleGroupPrice}}" parentSpare="{{goodsMap[item].minDiscount}}" wx:if="{{goodsMap[item].goodsGroupPurchase}}"></cg>
+                            <block wx:else>
+                                <v class="ep">
+                                    <text>¥</text>{{goodsMap[item].fmtPrice}} </v>
+                                <v class="_z" wx:if="{{!goodsItemTools.hasPriceRange( goodsMap[item] )&&goodsMap[item].fmtMarketPrice}}">
+                                    <text class="a62">¥</text>{{goodsMap[item].fmtMarketPrice}} <v class="_0"></v>
+                                </v>
+                                <v class="_2" wx:if="{{goodsMap[item].isAssist&&goodsMap[item].fmtMarketPrice&&!(isHelpSellAct&&canPartHelpSell||isB&&isDistributionHelper)}}">
+                                    <text class="{{isAndroid?'_3':''}}">立省¥{{goodsItemTools.stdFormatPrice(goodsMap[item].fmtMarketPrice-goodsMap[item].fmtPrice)}}</text>
+                                </v>
+                            </block>
+                        </v>
+                        <v class="tc {{status===ActivityStatus.STOPPED||status===ActivityStatus.DELETE?'_4':''}}">
+                            <v class="is-off-shelves" wx:if="{{goodsMap[item].isOffShelves||goodsMap[item].hadEndGoodsSpike}}"></v>
+                            <v class="_s" wx:elif="{{visibleControler.checkShowRemindBtn( isB,goodsMap[item] )}}">
+                                <cj bind:remindCaptain="remindCaptain" collectionActivityNo="{{collectionActivityNo}}" data-index="{{index}}" goodsItem="{{goodsMap[item]}}" goodsRemind="{{goodsRemindedMap[item]}}" isB="{{isB}}" wx:if="{{!isB||goodsRemindedMap[item].count}}"></cj>
+                            </v>
+                            <v class="_6" wx:elif="{{goodsMap[item].isAssist&&goodsMap[item].assistInfo.status!==ASSIST_STATUS.CAN_USE_COUPON}}">
+                                <v catchtap="j3" class="_-" data-index="{{index}}" wx:if="{{goodsMap[item].assistInfo.status===ASSIST_STATUS.CURRENT_ONGOING}}">邀请好友</v>
+                                <v catchtap="jD" class="_-" data-index="{{index}}" wx:elif="{{goodsMap[item].assistInfo.status===ASSIST_STATUS.CAN_REDEEM}}">立即领取</v>
+                                <v catchtap="jE" class="_- assist-start-btn" data-index="{{index}}" wx:else>助力低价购</v>
+                            </v>
+                            <v class="_7" wx:elif="{{goodsMap[item].goodsActivityType===1&&goodsMap[item].noStartGoodsSpike&&status!==ActivityStatus.STOPPED}}">
+                                <v catchtap="px" class="aab {{goodsMap[item].subscribe?'_':'aac'}}" data-id="{{goodsMap[item].goodsId}}" data-index="{{index}}" wx:if="{{!goodsMap[item].lessThan3MinutesSpike}}"> {{goodsMap[item].subscribe?'取消提醒':'提醒我'}} </v>
+                                <v class="aab aad" wx:else>即将开始</v>
+                            </v>
+                            <block wx:elif="{{goodsMap[item].goodsGroupPurchase}}">
+                                <v class="_5" wx:if="{{isB||!!isShare}}">
+                                    <block wx:if="{{groupBuyShareData[goodsMap[item].goodsId]}}">
+                                        <v class="_8" wx:if="{{groupBuyShareData[goodsMap[item].goodsId].isOthersGroup}}">参与拼团</v>
+                                        <v catch:tap="pu" class="_8" collectionActivityNo="{{collectionActivityNo}}" data-goodsInfo="{{goodsMap[item]}}" data-index="{{index}}" wx:else>邀请好友</v>
+                                    </block>
+                                    <v catch:tap="pv" collectionActivityNo="{{collectionActivityNo}}" data-goodsInfo="{{goodsMap[item]}}" data-index="{{index}}" wx:else>
+                                        <v class="_9">立即拼团</v>
+                                    </v>
+                                </v>
+                            </block>
+                            <v class="buy-btn-region" wx:elif="{{!isPreview}}">
+                                <v class="aaf {{$isAcgTheme?'gc':''}}">
+                                    <v catch:tap="pt" class="aag {{goodsMap[item].skuNum<=1&&goodsMap[item].count?'aah':''}}" data-index="{{index}}" id="goods-buy-{{goodsMap[item].goodsId}}">
+                                        <v class="aai {{goodsMap[item].goodsActivityType===1&&goodsMap[item].noStartGoodsSpike||status===ActivityStatus.STOPPED||isSoldOut?'aaj':''}} {{$isAcgTheme?'gc':''}}">
+                                            <block wx:if="{{isSingleDirectBuy||canGoodsDirectPay&&(goodsMap[item].canHalfScreenToOrder||goodsMap[item].canLeapToOrder||goodsMap[item].canFastOrder)}}">跟团购买</block>
+                                            <block wx:else>加入购物车</block>
+                                        </v>
+                                    </v>
+                                    <v class="aak {{goodsMap[item].count?'':'aah'}}" wx:if="{{goodsMap[item].skuNum<=1}}">
+                                        <e bind:onImpr="pD" data-tracker="GOODS_ITEM_COUNTER">
+                                            <v catchtap="emptyFunction" class="aal">
+                                                <v bindtap="decreaseCount" class="gp aan {{goodsMap[item].count?'aaq':''}} {{goodsItemTools.getGoodsQuantity( isB,goodsMap[item] )<=0||goodsMap[item].noStartGoodsSpike&&goodsMap[item].goodsActivityType===1||status===ActivityStatus.STOPPED||status===ActivityStatus.DELETE||isSingleDirectBuy?'aap':''}}" data-index="{{index}}"></v>
+                                                <input bindblur="handleCountChange" class="y5" confirmType="done" data-index="{{index}}" disabled="{{goodsMap[item].noStartGoodsSpike&&goodsMap[item].goodsActivityType===1||status===ActivityStatus.STOPPED||status===ActivityStatus.DELETE||isSingleDirectBuy}}" maxlength="5" type="number" value="{{goodsMap[item].count}}" wx:if="{{goodsMap[item].count}}"></input>
+                                                <v class="aam" wx:else></v>
+                                                <v bindtap="increaseCount" class="gp aar {{goodsMap[item].count&&goodsMap[item].skuNum<=1?'aas':''}} {{goodsItemTools.increaseDisableByQuantity(isB,goodsMap[item],$gray.quantityThreshold)||goodsMap[item].noStartGoodsSpike&&goodsMap[item].goodsActivityType===1||status===ActivityStatus.STOPPED||status===ActivityStatus.DELETE||isSingleDirectBuy?'aao':''}}" data-index="{{index}}" id="goods-increase-{{goodsMap[item].goodsId}}"></v>
+                                            </v>
+                                        </e>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                    <v class="_z _1" wx:if="{{goodsItemTools.hasPriceRange( goodsMap[item] )&&!goodsMap[item].goodsGroupPurchase&&goodsMap[item].fmtMarketPrice}}">
+                        <text class="a62">¥</text>{{goodsMap[item].fmtMarketPrice}} <v class="_0"></v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="aat">
+            <v class="aaw">
+                <v class="aax" wx:if="{{goodsItemTools.showCommmissionTag(showCommissionPrice,isHelpSellAct,canPartHelpSell,isB,isDistributionHelper,isHelpSellActivity)}}">
+                    <block wx:if="{{goodsMap[item].fmtCommisionAmount}}">
+                        <v class="aay {{goodsItemTools.getHelpSellTypeText( isHelpSellActivity,isDistributionHelper,goodsMap[item] ).length>2?'len-3':'aaz'}}">{{goodsItemTools.getHelpSellTypeText( isHelpSellActivity,isDistributionHelper,goodsMap[item] )}}</v>
+                        <v class="aa0">¥{{goodsMap[item].fmtCommisionAmount}}</v>
+                    </block>
+                    <block wx:else>
+                        <v class="aay aaz">帮卖</v>
+                        <v class="aa0">无奖励</v>
+                    </block>
+                </v>
+                <v class="aa1">
+                    <v class="aa2" wx:if="{{goodsItemTools.checkShowSpikeRemind(goodsMap[item],isB,status!==ActivityStatus.STOPPED,goodsSubscribeNumMap[item]||0)}}">
+                        <text class="aa3">{{goodsSubscribeNumMap[item]||0}}</text>人已设置提醒 </v>
+                    <v class="_s" wx:if="{{!isB&&goodsRemindedMap[item].count&&isSoldOut}}">
+                        <text class="aa3">{{goodsRemindedMap[item].count}}</text>位团员已提醒补货 </v>
+                </v>
+            </v>
+            <v class="aau" wx:if="{{goodsMap[item].goodsStepPrice}}">
+                <ci goodsItem="{{goodsMap[item]}}" isB="{{isB}}" isSoldOut="{{isSoldOut}}"></ci>
+            </v>
+            <v class="aav" wx:if="{{goodsMap[item].goodsGroupPurchase}}">
+                <cl bind:onConutDownEnd="pB" groupParticipantsNum="{{goodsMap[item].goodsGroupPurchase.groupParticipantsNum}}" isSoldOut="{{isSoldOut}}" singleGroupBuyShareData="{{groupBuyShareData[goodsMap[item].goodsId]}}"></cl>
+            </v>
+            <v class="aa4" wx:if="{{goodsMap[item].giveawayEditable&&goodsMap[item].giveawayEditable.quantity>0}}">
+                <v class="aa5">赠品</v>
+                <v class="aa6">{{goodsMap[item].giveawayEditable.goodsName}}</v>
+            </v>
+            <v class="aa7" wx:if="{{goodsMap[item].isAssist}}">
+                <v class="assist-tips">邀请<text class="aa9">{{goodsMap[item].assistInfo.targetAssistant}}</text>人即可¥{{goodsMap[item].assistInfo.helpPriceYuan}}购买</v>
+                <v class="aa_" wx:if="{{!isSoldOut&&goodsMap[item].assistInfo.status===ASSIST_STATUS.CURRENT_ONGOING||goodsMap[item].assistInfo.status===ASSIST_STATUS.CAN_USE_COUPON||goodsMap[item].assistInfo.status===ASSIST_STATUS.CAN_REDEEM}}">
+                    <q bind:end="jK" data-index="{{index}}" endTime="{{goodsMap[item].assistInfo.expiredAt}}" timeWrapStyle="aa8"></q>
+                    <text>{{goodsMap[item].assistInfo.status===ASSIST_STATUS.CURRENT_ONGOING?'后结束':'后恢复原价'}}</text>
+                </v>
+            </v>
+        </v>
+    </v>
+</v>

@@ -1,0 +1,22 @@
+<r style="display: contents">
+    <el usePlace title="{{nickname}}的推荐佣金"></el>
+    <block wx:if="{{hasMore||list.length}}">
+        <v class="t">推荐的供货团长</v>
+        <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}">
+            <v class="item" wx:for="{{list}}" wx:key="index">
+                <v class="gh">
+                    <j externalClass="h" src="{{item.avatar}}"></j>
+                </v>
+                <v class="dy">
+                    <v class="j">{{item.nickname}}</v>
+                    <v class="e0b"> 佣金比例<text class="e0c">{{item.recCommissionRate/1000}}%</text> 推荐佣金<text class="e0c ll">￥{{item.recCommission}}</text>
+                    </v>
+                </v>
+                <v class="e0a" wx:if="{{item.inProtectTime}}"></v>
+            </v>
+        </s>
+    </block>
+    <v class="tt" wx:elif="{{!isLoading}}">
+        <bw hintText="暂无数据"></bw>
+    </v>
+</r>

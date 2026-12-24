@@ -1,0 +1,1 @@
+var e=require("../../../c"),r=require("../../$/gk");(0,e.p)({p:{},d:{},m:{handleClick(){var d=getCurrentPages()||[],n=d.findIndex(d=>e.L.web.includes(d.route)&&decodeURIComponent(d.options.src||"").includes(r.h.orderCouponTeach));n>=0?(0,e.dy)({delta:d.length-(n+1)}):(0,e.eC)({path:r.h.orderCouponTeach})}}});

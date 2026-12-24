@@ -1,0 +1,36 @@
+<v class="hnq">
+    <v class="hnr" wx:if="{{isReset}}">设置会员规则可参考以下分布</v>
+    <block wx:else>
+        <v class="t">{{step===1?'1、设置成长值':'2、设置会员等级权益'}}</v>
+        <v class="dl" wx:if="{{step===1}}">{{staticsList&&staticsList.length>0?'设置团员成长值获得方式，可参考消费金额分布':'设置团员订阅、下单可获得的成长值'}}</v>
+        <v class="dl" wx:elif="{{step===2&&!canRecommend}}">设置等级数量、门槛和折扣</v>
+        <v class="dl" wx:else>根据成长值分布，设置等级数量、门槛和折扣</v>
+    </block>
+    <v class="hns" wx:if="{{!(step===2&&!canRecommend)&&staticsList&&staticsList.length>0}}">
+        <v class="j2">{{step===1?'我的团员消费金额分布':'我的团员成长值分布'}}</v>
+        <v class="gk" wx:if="{{!showFour||index<4}}" wx:for="{{staticsList}}" wx:key="index">
+            <v class="hnt">
+                <v class="g5" wx:if="{{step===1}}">{{item.priceInterval}}</v>
+                <v class="g5" wx:else>{{item.groupValueInterval}}</v>
+                <v class="gq">{{item.ratio}}%</v>
+            </v>
+            <v class="hnu">
+                <v class="hnv" style="width: {{allWidth}}rpx">
+                    <v class="bp5 __{{'vip-'+item.memberLevel}}" style="width: {{item.progressWidth}}rpx" wx:if="{{canRecommend}}"></v>
+                    <v class="bp5" style="background-color: {{item.minOrderAmount===0?'#FF8650':'#40CC83'}}; width: {{item.progressWidth}}rpx" wx:else></v>
+                </v>
+                <v class="dj">{{item.numbers}}人</v>
+            </v>
+        </v>
+        <block wx:if="{{staticsList.length>4}}">
+            <v catchtap="showMore" class="dp-" wx:if="{{showFour}}">
+                <text>查看更多</text>
+                <v class="x1"></v>
+            </v>
+            <v catchtap="showMore" class="dp-" wx:else>
+                <text>收起</text>
+                <image class="zt"></image>
+            </v>
+        </block>
+    </v>
+</v>

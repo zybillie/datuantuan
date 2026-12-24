@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{useAward:[2,!1],shareInfo:[3,{}]},d:{},m:{close(){this.t("close")},share(){this.t("share")}}});

@@ -1,0 +1,9 @@
+<e useNew bind:onImpr="lc" wx:if="{{total||isB&&collectionActivityNo&&waitCopyMaterialNum}}">
+    <v bindtap="lb" class="fx">
+        <v class="fz">团员晒单</v>
+        <v class="hkp" wx:if="{{postOrderInfo.commentsInfo.doc}}">“{{postOrderInfo.commentsInfo.doc}}</v>
+        <v class="hkq" wx:if="{{postOrderInfo.commentsInfo.doc}}">”</v>
+        <g lazyLoad externalClass="a0n" resizeWidth="{{90}}" src="{{postOrderInfo.commentsInfo.elementsInfo[0].url}}" wx:if="{{postOrderInfo.commentsInfo.elementsInfo[0].url}}"></g>
+        <v class="ev"></v>
+    </v>
+</e>

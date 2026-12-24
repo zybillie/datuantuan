@@ -1,0 +1,29 @@
+<v data-from-bg bindtap="onClose" catchtouchmove="move" class="ajd {{overHeader?'aje':''}} {{overDialog?'ajf':''}} {{lighterMask?'ajg':''}}" wx:if="{{!wxModal||show}}">
+    <v catchtap="move" catchtouchmove="move" class="ajh wrap-class">
+        <v catchtap="onClose" class="bq close-class" wx:if="{{showClose}}"></v>
+        <v class="dd {{wxModal?'aji':''}} content-class">
+            <block wx:if="{{title||content||customWXTitleSlot||customWXContentSlot}}">
+                <v class="ajj">
+                    <slot wx:if="{{customWXTitleSlot}}"></slot>
+                    <v wx:elif="{{title}}">{{title}}</v>
+                    <slot wx:elif="{{!customWXContentSlot}}"></slot>
+                </v>
+                <v class="{{!title?content.length>60?'ajr':'ajq':'ajp'}}" wx:if="{{content||!customWXTitleSlot}}">
+                    <v wx:if="{{content}}">{{content}}</v>
+                    <slot wx:elif="{{!customWXTitleSlot}}"></slot>
+                </v>
+            </block>
+            <slot wx:else></slot>
+        </v>
+        <b8 inModal bind:getPhoneNumber="getPhoneNumber" catch:btnTap="onConfirm" externalClass="ajo high-light-class" openType="{{confirmOpenType}}" style="display: contents;" wx:if="{{highlightBtn&&confirmText}}"> {{confirmText}} </b8>
+        <block wx:else>
+            <v class="ajk modal-opts-class {{buttonNoWrap?'ajl':''}}" wx:if="{{cancelText||confirmText}}">
+                <block wx:if="{{cancelText}}">
+                    <button catchtap="onCancel" class="ajm _ {{wxModal?'ajn':''}} cancel-class" openType="{{cancelOpenType}}" wx:if="{{cancelOpenType}}"> {{cancelText}} </button>
+                    <v catchtap="onCancel" class="ajm _ {{wxModal?'ajn':''}} cancel-class" wx:else> {{cancelText}} </v>
+                </block>
+                <b8 inModal bind:getPhoneNumber="getPhoneNumber" catch:btnTap="onConfirm" customStyle="{{customButtonStyle}}" externalClass="ajm aa {{wxModal?'ajn':''}} confirm-class" openType="{{confirmOpenType}}" style="display: contents"> {{confirmText}} </b8>
+            </v>
+        </block>
+    </v>
+</v>

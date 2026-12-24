@@ -1,0 +1,18 @@
+<v class="list-container">
+    <v class="abd" wx:if="{{list.length}}">
+        <v class="abe" wx:for="{{list}}" wx:key="index">
+            <j externalClass="fj" src="{{item.goodsPic}}"></j>
+            <v class="agc">
+                <v class="d0">{{item.goodsName}}</v>
+                <v class="abh">已购买{{item.buyTimes}}次</v>
+            </v>
+        </v>
+    </v>
+    <v class="tz" wx:elif="{{!loading}}">
+        <v class="t0 tt">
+            <bw bottomMarginRatio="0" hintText="" type="goods"></bw>
+        </v>
+        <v class="t1">暂无常买商品</v>
+        <v class="t1">（购买两次及以上商品）</v>
+    </v>
+</v>

@@ -1,0 +1,6 @@
+<v class="brd">
+    <v catchtap="handleSelect" class="dor radio-class" data-index="{{index}}" wx:for="{{list}}" wx:key="index">
+        <v class="ld {{item.checked?'lz':''}} {{disableItem&&item[valueKey]===disableItem[valueKey]?'b':''}}"></v>
+        <text class="brf radio-label-class" wx:if="{{item[labelKey]}}">{{item[labelKey]}}</text>
+    </v>
+</v>

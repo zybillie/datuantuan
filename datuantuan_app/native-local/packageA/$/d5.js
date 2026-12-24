@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{goodsCount:[1,0],showEditTips:[2,!1]},d:{},m:{showGoodsList(){this.$click({page_el_sn:2674680}),this.t("onShowGoodsList")}}});

@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.G=void 0,exports.G={MAX_NUM:5e4,MAX_AMOUNT:50,MIN_AMOUNT:.01};

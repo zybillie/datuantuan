@@ -1,0 +1,13 @@
+.a1i{flex-wrap:wrap;margin-bottom:-8rpx;width:100%}
+.a1i,.a1i .a02{align-items:center;display:flex}
+.a1i .a02{border-radius:4rpx;color:#bf6600;flex-shrink:0;font-size:24rpx;height:36rpx;line-height:1;margin-bottom:8rpx;margin-right:8rpx}
+.a1i .a02.a1j{height:32rpx}
+.a1i .a02.a1j .a1k{height:28rpx;width:28rpx}
+.a1i .a02.a1j .a1l{height:32rpx;width:32rpx}
+.a1i .a1m{padding:0 8rpx}
+.a1i .a1n{border:1px solid rgba(207,110,0,.4);padding:0 8rpx 0 4rpx}
+.a1i .a1n .a1k{height:32rpx;margin-right:2rpx;width:32rpx}
+.a1i .a1o{border:1px solid rgba(207,110,0,.4);padding-left:40rpx;padding-right:8rpx;position:relative}
+.a1i .a1o.a1j{padding-left:38rpx}
+.a1i .a1o .a1l{height:36rpx;left:-2rpx;position:absolute;top:-2rpx;width:36rpx;z-index:9}
+.a1i .ev{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/e24b.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:20rpx;width:12rpx}

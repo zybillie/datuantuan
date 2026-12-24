@@ -1,0 +1,146 @@
+<v class="fr_ aiy">
+    <v class="h33">
+        <v class="amm">{{orderInfo.expressName}}</v>
+        <v catch:tap="YP" class="amn" wx:if="{{(orderInfo.expressType===EXPRESS_TYPE.mention&&orderInfo.aggregateStatus!==ORDER_STATUS.PAY&&orderInfo.aggregateStatus!==ORDER_STATUS.PART_PICK||orderInfo.expressType===EXPRESS_TYPE.noLogistics)&&orderInfo.subActivityType!==SUB_ACTIVITY_TYPE.LOCAL_LIFE&&orderInfo.aggregateStatus!==ORDER_STATUS.TO_PAY}}">
+            <v class="h8f"></v>
+            <text class="h8g">生成核销码</text>
+        </v>
+        <block wx:else>
+            <v catch:tap="el" class="amn" wx:if="{{orderInfo.logisticsList&&orderInfo.logisticsList.length}}"> 查看物流 <v class="ev"></v>
+            </v>
+        </block>
+    </v>
+    <v catch:tap="el" class="amo" wx:if="{{orderInfo.logisticsList.length}}">
+        <v class="amp" wx:for="{{orderInfo.logisticsList}}" wx:for-index="logisticsIndex" wx:for-item="logisticsItem" wx:key="logisticsIndex">
+            <v class="zr" style="color: #07C160">
+                <text>【{{logisticsItem.showTrace?logisticsItem.traceStatusName:'已发货'}}】</text>
+                <text>包裹{{logisticsIndex+1}}</text>
+                <text class="amq"></text>
+                <text>{{logisticsItem.shippingCompany||'无配送方'}}：</text>
+                <text>{{logisticsItem.description||'暂无物流信息'}}</text>
+            </v>
+        </v>
+        <v class="fsa"></v>
+    </v>
+    <v catch:tap="YO" class="amo" wx:elif="{{messageInfo}}">
+        <v class="amp">
+            <v class="zr"> {{messageInfo}} </v>
+            <v class="d"></v>
+        </v>
+        <v class="fsa"></v>
+    </v>
+    <v class="fsb">
+        <e useNew log="9715745">
+            <v class="h8q" wx:if="{{orderInfo.expressType===EXPRESS_TYPE.mention&&(orderInfo.aggregateStatus===ORDER_STATUS.PAY||orderInfo.aggregateStatus===ORDER_STATUS.PART_PICK)&&orderInfo.subActivityType!==SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">
+                <v class="h8r">
+                    <a src="{{initShareImage}}" vClass="h8s"></a>
+                    <v style="margin: 0 auto">
+                        <v class="v1">
+                            <a src="wx/e69c" vClass="a73"></a>
+                            <v> 请提货时出示二维码图片；若非本人提货可 </v>
+                        </v>
+                        <v class="v1" style="margin-top: 4rpx"> 将图片分享给提货人 </v>
+                    </v>
+                    <v class="f3r" wx:if="{{orderInfo.selfPickSiteNo}}">
+                        <v bind:tap="sc" class="b-">分享给好友</v>
+                        <v bind:tap="YQ" class="as7">保存图片</v>
+                    </v>
+                </v>
+            </v>
+        </e>
+        <v class="amr beq" data-site-no="{{orderInfo.selfPickSiteNo}}" wx:if="{{orderInfo.selfPickSiteNo}}">
+            <v class="h2p"></v>
+            <v class="gn">
+                <v class="ams vy"> 自提点：{{orderInfo.selfPickUpSiteName}} </v>
+                <v class="h8h vy"> {{orderInfo.selfPickUpAddress}} </v>
+                <v class="dy vy">
+                    <v class="amt" wx:if="{{orderInfo.selfPickUpContactName}}">{{orderInfo.selfPickUpContactName}}</v>
+                    <block wx:if="{{orderInfo.selfPickUpContactMobile}}">
+                        <v class="fh2">{{orderInfo.selfPickUpContactMobile}}</v>
+                        <v catch:tap="call" class="ak_" data-phone="{{orderInfo.selfPickUpContactMobile}}"></v>
+                    </block>
+                </v>
+                <v class="amw vy" wx:if="{{orderInfo.selfPickImageList.length>0}}">
+                    <a catch:tap="previewMentionCover" data-url-index="{{index}}" data-url-list="{{orderInfo.selfPickImageList}}" mode="aspectFill" src="{{imageItem}}" vClass="amx" wx:for="{{orderInfo.selfPickImageList}}" wx:for-item="imageItem" wx:key="index"></a>
+                </v>
+            </v>
+        </v>
+        <block wx:if="{{orderInfo.receiverName||orderInfo.receiverMobile||orderInfo.receiveAddress||orderInfo.customItemList.length>0}}">
+            <v class="fse beq">
+                <v class="h2o"></v>
+                <v class="gn hkw">
+                    <v class="fsg vy" wx:if="{{orderInfo.receiverName||orderInfo.receiverMobile}}">
+                        <text class="fsh" wx:if="{{orderInfo.receiverName}}">{{orderInfo.receiverName}}</text>
+                        <text wx:if="{{orderInfo.receiverMobile}}">{{orderInfo.receiverMobile}}</text>
+                        <e useNew bindtap="handleShowVirtualPhone" log="10324304" wx:if="{{orderInfo.receiverMobileVirtualNumber}}">
+                            <button class="h8k">
+                                <text>取件可能需要虚拟号</text>
+                                <v class="e6y"></v>
+                            </button>
+                        </e>
+                        <text class="h64" wx:if="{{customModifyAddress.applyModifyAddressSuccessTime&&customModifyAddress.applyModifyAddressStatus!==0}}">已修改</text>
+                    </v>
+                    <v class="a68 vy" wx:if="{{orderInfo.receiveAddress}}">{{orderInfo.receiveAddress}}</v>
+                    <v class="d24 vy" wx:if="{{!signUpOrderUtil.checkIsSignUpCustomItem(customItem,CUSTOM_TYPE)}}" wx:for="{{orderInfo.customItemList}}" wx:for-item="customItem" wx:key="index">
+                        <v class="fsi">{{customItem.name}}</v>： <block wx:if="{{customItem.type===CUSTOM_TYPE.PICTURE&&customItem.attachmentList.length>0}}">
+                            <v bind:tap="oe" class="fsj" data-attachment-list="{{customItem.attachmentList}}"> {{customItem.attachmentList.length}}张 </v>
+                            <v class="ev"></v>
+                        </block>
+                        <v class="fsj">{{customItem.value}}</v>
+                    </v>
+                </v>
+                <block wx:if="{{orderInfo.aggregateStatus===ORDER_STATUS.PAY&&customModifyAddress.applyModifyAddressStatus!==0&&(orderInfo.expressType===EXPRESS_TYPE.express||orderInfo.expressType===EXPRESS_TYPE.local)}}">
+                    <v class="am2"></v>
+                    <v catch:tap="handleModifyAddress" class="zj"></v>
+                </block>
+            </v>
+            <v bindtap="onShowModifyAddress" class="bsr" wx:if="{{customModifyAddress.applyModifyAddressStatus===0}}">已提交修改申请，待团长审核 <a src="wx/b8e9" vClass="h8l"></a>
+            </v>
+        </block>
+        <v class="h8m beq" wx:if="{{signUpOrderUtil.checkHasSignUpCustomItem(orderInfo.customItemList,CUSTOM_TYPE)}}">
+            <v class="h8n"></v>
+            <v class="gn">
+                <v class="h8o vy" wx:for="{{orderInfo.customItemList}}" wx:for-item="customItem" wx:key="index">
+                    <block wx:if="{{signUpOrderUtil.checkIsSignUpCustomItem(customItem,CUSTOM_TYPE)}}">
+                        <v class="boe">{{customItem.name}}：</v>
+                        <v class="ftb">{{customItem.value}}</v>
+                    </block>
+                </v>
+            </v>
+        </v>
+        <v class="amy beq" wx:if="{{orderInfo.acgExclusiveNickName}}">
+            <v class="h8p"></v>
+            <v class="gn">
+                <v class="amz vy">
+                    <v class="am0">
+                        <text class="lj">团内昵称：</text>
+                        <text>{{orderInfo.acgExclusiveNickName}}</text>
+                    </v>
+                    <v class="am2"></v>
+                    <v catch:tap="handleAcgNickname" class="zj"></v>
+                </v>
+            </v>
+        </v>
+        <v class="amy beq">
+            <v class="ezw"></v>
+            <v class="gn">
+                <v class="amz vy">
+                    <v class="am0">
+                        <text class="lj">团员备注：</text>
+                        <text class="am1" wx:if="{{orderInfo.buyerMemo}}">{{orderInfo.buyerMemo}}</text>
+                        <text class="hcm" wx:else>无备注</text>
+                    </v>
+                    <block wx:if="{{canRemark}}">
+                        <v class="am2"></v>
+                        <v catch:tap="showRemarkDialog" class="zj"></v>
+                    </block>
+                </v>
+                <v class="captain-remark vy" wx:if="{{orderInfo.businessNote}}">
+                    <v class="am0"> 团长备注：<text class="am3">{{orderInfo.businessNote}}</text>
+                    </v>
+                </v>
+                <c_ businessRemarkMediaList="{{orderInfo.businessRemarkMediaList}}"></c_>
+            </v>
+        </v>
+    </v>
+</v>

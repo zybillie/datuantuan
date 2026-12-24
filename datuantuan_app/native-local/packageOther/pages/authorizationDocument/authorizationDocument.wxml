@@ -1,0 +1,9 @@
+<r style="display: contents">
+    <el usePlace title="快团团"></el>
+    <v class="fh5">
+        <v class="alw">{{nickName}} 的授权书</v>
+        <a bind:tap="previewAuthPicture" data-url="{{item}}" mode="aspectFit" src="{{item}}" vClass="fh6" wx:for="{{qualificationList}}" wx:key="item"></a>
+        <v class="gr">注：以上授权书由团长提供，若存在对应疑问，请联系团长或平台客服解决</v>
+    </v>
+    <t></t>
+</r>

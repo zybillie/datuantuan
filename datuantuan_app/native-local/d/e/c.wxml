@@ -1,0 +1,57 @@
+<u bind:onConfirmCommonToast="handleConfirm" bindclose="eM" invitor="{{beAdminNoticeDialog.invitor}}" wx:if="{{beAdminNoticeDialog.visible}}"></u>
+<aa bind:close="hideAuthPhoneDialog" bind:success="hideAuthPhoneDialog" isHelpSell="{{false}}" showAuthPhoneInfo="{{showAuthPhoneInfo}}" wx:if="{{showAuthPhoneDialog}}"></aa>
+<w bind:close="eN" bind:onConfirmCommonToast="handleConfirm" content="{{riskToastDialog.content}}" title="{{riskToastDialog.title}}" wx:if="{{riskToastDialog.visible}}"></w>
+<ad bind:onConfirmCommonToast="handleConfirm" bindclose="eV" bizToastData="{{bizToastData}}" wx:if="{{subKttServiceGuideTst}}"></ad>
+<x isCreateChain bind:close="hideSubsideyStrategyDialog" bind:create="eO" bind:onConfirmCommonToast="handleConfirm" subsidyInfo="{{subsideyStrategyDialog.info}}" wx:if="{{subsideyStrategyDialog.visible}}"></x>
+<z bind:close="hideInviteDialog" bind:invite="eQ" bind:onConfirmCommonToast="handleConfirm" canShare="{{false}}" wx:if="{{inviteDialog.visible}}"></z>
+<y bind:close="eP" bind:onConfirmCommonToast="handleConfirm" data-dialog-name="feeBackDialog" info="{{feeBackDialog.info}}" tip="可在个人中心-余额-资产明细中查看" title="月份手续费补贴已到账" wx:if="{{feeBackDialog.visible}}"></y>
+<y bind:close="eP" bind:onConfirmCommonToast="handleConfirm" data-dialog-name="newFeeBackDialog" info="{{newFeeBackDialog.info}}" tip="可在个人中心-余额-资产明细中查看" title="月份{{newFeeBackDialog.online?'线上团购':'线下收款'}}手续费补贴已到账" wx:if="{{newFeeBackDialog.visible}}"></y>
+<am bind:close="eR" bind:onConfirmCommonToast="handleConfirm" info="{{inviteAmountArriveDialog.info}}" wx:if="{{inviteAmountArriveDialog.visible}}"></am>
+<_ bind:close="hideInvitePanel" bind:onConfirmCommonToast="handleConfirm" pullNewDataDialog="{{pullNewDataDialog}}" wx:if="{{pullNewDataDialog.visible}}"></_>
+<ae activityToastId="{{activityToastId}}" bind:close="eS" bind:onConfirmCommonToast="handleConfirm" bind:onTapCommonToast="mQ" bizToastName="{{bizToastName}}" forwardUrl="{{forwardUrl}}" imageUrl="{{imageUrl}}" isPressScan="{{isPressScan}}" pureImage="{{pureImage}}" showClose="{{showClose}}" showDownload="{{showDownload}}" type="{{type}}" wx:if="{{bigImgTemplateDialog.visible}}"></ae>
+<ay bind:close="eT" bind:onConfirmCommonToast="handleConfirm" isPressScan="{{isPressScan}}" qrCodeContainer="{{qrCodeContainer}}" qrCodeUrl="{{qrCodeUrl}}" showClose="{{showClose}}" wx:if="{{qrCodeConnectDialog.visible}}"></ay>
+<af bind:close="eU" bind:onConfirmCommonToast="handleConfirm" order="{{bizToastData}}" wx:if="{{toPayNoticeDialog}}"></af>
+<ag bind:close="eU" bind:onConfirmCommonToast="handleConfirm" isLocalLife="{{appointmentTimeOrderSurvey}}" orderData="{{bizToastData}}" wx:if="{{receiveGoodsDialog||appointmentTimeOrderSurvey}}"></ag>
+<a6 bind:close="eU" bind:onConfirmCommonToast="handleConfirm" orderData="{{bizToastData}}" wx:if="{{shijuanbaoReceiveDialog}}"></a6>
+<ah bind:close="eU" bind:onConfirmCommonToast="handleConfirm" wx:if="{{openHelpSellDialog}}"></ah>
+<ai bind:close="eU" bind:onConfirmCommonToast="handleConfirm" wx:if="{{recoHelpSellDialog}}"></ai>
+<aj bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" userNo="{{organizer.userNo}}" wx:if="{{beHelpSellDialog}}"></aj>
+<ak bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bind:onUseCoupon="mS" bizToastData="{{bizToastData}}" isExpiredCoupon="{{expiredCouponToast}}" isPenaltyCoupon="{{penaltyCouponToast}}" wx:if="{{groupDetailCouponToast||expiredCouponToast||penaltyCouponToast}}"></ak>
+<al bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{latestBindUserToast}}"></al>
+<ac bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{lhbSimulateToast}}"></ac>
+<ab bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{lhbAwardToast}}"></ab>
+<ao bind:close="eU" bind:receiveSuccess="mR" bind:success="handleConfirm" bizToastData="{{bizToastData}}" organizer="{{organizer}}" wx:if="{{globalFirstDiscountToast}}"></ao>
+<ap bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{newResourceBrandToast}}"></ap>
+<ar bind:close="eU" bind:onConfirmCommonToast="handleConfirm" wx:if="{{multiAuthorizedErp}}"></ar>
+<aq bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{official_goods_new_user_tst}}"></aq>
+<av bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{unshippedStarOrderToast}}"></av>
+<aw bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{supplyTrainSubscribeClassToast}}"></aw>
+<au bind:close="eU" bind:onConfirmCommonToast="handleConfirm" extendNum="{{bizToastData}}" wx:if="{{delayOfflineStarActTst}}"></au>
+<as bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{applyToStarActGenericTstWkd}}"></as>
+<at bind:close="eU" bind:onConfirmCommonToast="handleConfirm" wx:if="{{kttStarCaptSignProtocolTst}}"></at>
+<ax bind:close="eY" bind:onConfirmCommonToast="handleConfirm" type="{{riskCaptainDialog.riskTextType}}" wx:if="{{riskCaptainDialog.visible}}"></ax>
+<az bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" pageSn="{{pageSn}}" wx:if="{{invalidCaptVisitToast}}"></az>
+<a0 bind:close="eU" bind:go2Edit="go2EditActivity" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{rescGoodsChangeTst}}"></a0>
+<a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" scene="forceWarning" showClose="{{false}}" wx:if="{{showAuthSignProtocol}}"></a1>
+<a4 bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{supplyRepuRiskAlarmTst}}"></a4>
+<a2 bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{liveShowStartRemindToast}}"></a2>
+<a3 bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{subscribeLiveShowToast}}"></a3>
+<a5 bind:close="eU" bind:onConfirmCommonToast="handleConfirm" wx:if="{{paidHasRewardToast}}"></a5>
+<a7 bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{queryGuideSubscribeToast}}"></a7>
+<a8 bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{annualRewardBonus}}"></a8>
+<a9 bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{annualStageRewardNotice}}"></a9>
+<a_ bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{annualStageRewardTip}}"></a_>
+<ba bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{annualFinalBonus}}"></ba>
+<bb bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{annualFinalReward}}"></bb>
+<bc bind:close="eU" bind:onConfirmCommonToast="handleConfirm" wx:if="{{shippingTutorialTipTst}}"></bc>
+<bd bind:close="eZ" bind:onConfirmCommonToast="handleConfirm" contentUrl="{{qrCodeUrl}}" frontFixedParam="{{frontFixedParam}}" wx:if="{{staticDynamicModalData.visible}}"></bd>
+<be bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{supplySubsidyWaitReceiveToast}}"></be>
+<bf bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{queryUserPrizeToast}}"></bf>
+<bg bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{queryCredibleAuthToast}}"></bg>
+<bh bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{newUserGuide4TaskProgressToast}}"></bh>
+<bi bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{unpaidOrderToast}}"></bi>
+<bj bind:onConfirmCommonToast="mO" mustDisplayToastList="{{multiAggregatorData.mustDisplayToastList}}" wx:if="{{multiAggregatorData.visible}}"></bj>
+<bk bind:close="e0" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" bizToastName="{{bizToastName}}" wx:if="{{captainEntityChange.visible}}"></bk>
+<bl bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{helpSellMigrationCaptainToast}}"></bl>
+<bm bind:close="eU" bind:onConfirmCommonToast="handleConfirm" bizToastData="{{bizToastData}}" wx:if="{{supplyReopenResourceToast}}"></bm>
+<an id="_wxModal"></an>

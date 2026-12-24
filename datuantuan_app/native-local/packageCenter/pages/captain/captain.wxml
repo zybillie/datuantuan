@@ -1,0 +1,356 @@
+<r style="display: contents">
+    <v bind:transitionend="hideSkeletonImg" class="czl {{loadCaptainInfoFinish||cacheLoadCaptainFinish?'t6':''}} {{skeletonStyle===2?'czm':''}}" wx:if="{{showSkeletonImg}}"></v>
+    <v style="{{captainData.isEnterpriseTagUser?'margin-top:0;':''}} {{style.attachCssVars( {isAcgTheme:$isAcgTheme} )}}">
+        <el enableScrollTop bind:showHeaderChange="handleHeaderShowChange" hideBack="{{showNvHomeButton}}" isFixedTop="{{false}}" showHeader="{{false}}" showHomeTip="{{false}}" showNvHomeButton="{{showNvHomeButton}}">
+            <v class="czs" style="padding-right: {{stickyPaddingRight}}rpx" wx:if="{{loadCaptainInfoFinish||cacheLoadCaptainFinish}}">
+                <v catch:tap="Ch" class="t7">
+                    <v class="czu {{captainData.isOfficialShowUser?'czv':''}} {{!headerShown?'apx':''}}">
+                        <block wx:if="{{ifShowText}}">
+                            <swiper circular vertical autoplay="{{searchScrollWord.length>1}}" bindanimationfinish="changeIndex" catch:touchmove="ignoreTap" class="kr" current="{{current}}" interval="3000" wx:if="{{showScroll&&searchScrollWord.length}}">
+                                <swiper-item skipHiddenItemLayout class="l0" wx:for="{{searchScrollWord}}" wx:key="{{item.value}}">
+                                    <v class="bu3">{{item.value}}</v>
+                                </swiper-item>
+                            </swiper>
+                        </block>
+                        <v class="czw" wx:else>搜索团购名称</v>
+                    </v>
+                </v>
+                <block wx:if="{{!captainData.isEnterpriseTagUser}}">
+                    <v catch:tap="createPoster" class="bdx"></v>
+                    <button class="b-" data-share-position="topshare" openType="share"></button>
+                </block>
+            </v>
+        </el>
+        <view class="czn" hidden="{{!(loadCaptainInfoFinish||cacheLoadCaptainFinish)}}" wx:if="{{captainData.isOfficialShowUser}}">
+            <v class="czo"></v>
+        </view>
+        <view class="czg" hidden="{{!(loadCaptainInfoFinish||cacheLoadCaptainFinish)}}" wx:else>
+            <v class="czh {{thumbBgUrl&&!captainData.isEnterpriseTagUser?'czj':''}}" style="background-image: url('{{thumbBgUrl}}');height:440rpx"></v>
+            <v bind:tap="showBg" class="czh {{bgUrl&&!captainData.isEnterpriseTagUser?'czj':''}}" style="background-image: url('{{tools.getDouble11BgUrl(showPageDouble11,bgUrl)}}');height:440rpx">
+                <v class="czp" wx:if="{{captainData.isEnterpriseTagUser}}"></v>
+                <v catch:tap="Cm" class="nk {{homepageSetting?'':'czi'}}" wx:if="{{(isSelf||isAdmin)&&!captainData.isEnterpriseTagUser&&!captainData.isOfficialShowUser}}"> 编辑主页 </v>
+            </v>
+        </view>
+    </v>
+    <view class="be5" hidden="{{!(loadCaptainInfoFinish||cacheLoadCaptainFinish)}}" style="{{captainData.isEnterpriseTagUser?'margin-top:0;':''}} {{style.attachCssVars( {isAcgTheme:$isAcgTheme} )}}">
+        <block wx:if="{{captainData.isOfficialShowUser}}">
+            <e8 autoFollow="{{autoFollow}}" bind:cacheCompData="CQ" bind:go2Chat="goToChat" bind:go2Edit="Cm" bind:onHelpSell="CD" bind:onSetRedPacketInfo="updateSubscribeRedpacketInfo" bind:onSubscribeChange="handleSubscribeChange" canApplyHelpSell="{{!showApplyHelpSell||isAdmin}}" captainData="{{captainData}}" chatRedPointValue="{{!enterpriseWeChatContactUrl&&allUnReadCount}}" followToastCenterKey="{{followToastCenterKey}}" followTrackingEle="{{trackingInfo.headFollowEle}}" hasFollow="{{hasFollow}}" helpSellApplyIsUnderReview="{{helpSellApplyIsUnderReview}}" isAdmin="{{isAdmin}}" isHelpSell="{{isHelpSell&&!isAdmin}}" isSelf="{{isSelf}}" loadCaptainInfoFinish="{{loadCaptainInfoFinish}}" refSubCodeNo="{{refSubCodeNo}}" total="{{cacheCompData.officialAccountHeader.total}}"></e8>
+            <v class="be4">
+                <eo commanderUserNo="{{userNo}}" id="top-share" shareParams="{{topShareParams}}" shareTrackingInfo="{{topShareTrackingInfo}}"></eo>
+            </v>
+        </block>
+        <block wx:elif="{{captainData.isEnterpriseTagUser}}">
+            <jx autoFollow="{{autoFollow}}" bind:Cw="Cw" bind:cacheCompData="CQ" bind:createPoster="createPoster" bind:go2Chat="goToChat" bind:go2Edit="Cm" bind:goToMyMemberCard="handleGoMyMemberCard" bind:goToPointMall="goToPointMall" bind:handleToMall="goToCaptainShop" bind:onHelpSell="CD" bind:onSetRedPacketInfo="updateSubscribeRedpacketInfo" bind:onSubscribeChange="handleSubscribeChange" bind:showRecommendDialog="showRecommendHelpSellDialog" bind:submitApplyHelpSellDialog="submitApplyHelpSellDialog" canApplyHelpSell="{{!showApplyHelpSell||isAdmin}}" captainData="{{captainData}}" chatRedPointValue="{{!enterpriseWeChatContactUrl&&allUnReadCount}}" commentsList="{{cacheCompData.brandHeader.commentsList}}" followToastCenterKey="{{followToastCenterKey}}" followTrackingEle="{{trackingInfo.headFollowEle}}" hasFollow="{{hasFollow}}" hasMallEntrance="{{mallInfo.shopId&&mallInfo.visible}}" helpSellApplyIsUnderReview="{{helpSellApplyIsUnderReview}}" hidePositiveInfo="{{hidePositiveInfo}}" isAdmin="{{isAdmin}}" isB="{{isAdmin||isSelf}}" isHelpSell="{{isHelpSell&&!isAdmin}}" isSelf="{{isSelf}}" loadCaptainInfoFinish="{{loadCaptainInfoFinish}}" pointMallEntryInfo="{{pointMallEntryInfo}}" refSubCodeNo="{{refSubCodeNo}}" showHelpSellBtn="{{helpSellRate>0&&isHelpSell&&!isAdmin&&!isSelf}}" showXcMaterialEntry="{{cacheCompData.brandHeader.showXcMaterialEntry}}" total="{{cacheCompData.brandHeader.total}}" vipEntryInfo="{{vipEntryInfo}}" wordMouthInfo="{{captainData.wordMouthInfo}}"></jx>
+            <v class="be4">
+                <eo commanderUserNo="{{userNo}}" id="top-share" shareParams="{{topShareParams}}" shareTrackingInfo="{{topShareTrackingInfo}}"></eo>
+            </v>
+        </block>
+        <block wx:else>
+            <v class="dy">
+                <v class="c00">
+                    <v bind:tap="CF" class="ur {{captainData.avatarFrame?'c01':''}} {{captainData.ownerLiveInfo&&captainData.ownerLiveInfo.status===1?'b2e':''}}" data-src="{{captainData.avatar}}">
+                        <a mode="aspectFill" src="{{captainData.avatar}}" vClass="g3"></a>
+                        <a src="{{captainData.avatarFrame}}" vClass="qo" wx:if="{{captainData.avatarFrame}}"></a>
+                        <bs size="120" statusStyle="font-size: 22rpx; height: 28rpx;border-radius: 0 0 10rpx 10rpx; line-height: 28rpx;" style="position: absolute; pointer-events: none; left: 0; top: 0" wx:if="{{captainData.ownerLiveInfo&&captainData.ownerLiveInfo.status===1}}"></bs>
+                    </v>
+                    <v class="c02">
+                        <v class="c03">
+                            <v class="alw {{isSelf||isAdmin?'c04':''}}">
+                                <v class="amt">{{captainData.nickName}}<text wx:if="{{captainData.remark}}">({{captainData.remark}})</text>
+                                </v>
+                                <a src="wx/2eab.png" vClass="c05" wx:if="{{isRealNameCapt}}"></a>
+                            </v>
+                            <v class="c06" wx:if="{{captainData.followerCount||captainData.orderCount}}">
+                                <v class="hkb" wx:if="{{captainData.followerCount}}"> 成员 {{captainData.followerCount}} </v>
+                                <block wx:if="{{captainData.orderCount}}">
+                                    <v class="_w"></v>
+                                    <v class="hka">跟团 {{captainData.orderCount}}</v>
+                                </block>
+                                <block wx:if="{{subscribeCountText&&(isSelf||isAdmin)}}">
+                                    <v class="_w"></v>
+                                    <v class="hka">关注 {{subscribeCountText}}</v>
+                                </block>
+                            </v>
+                        </v>
+                        <block wx:if="{{!isSelf&&!isAdmin}}">
+                            <v bindtap="goToChat" class="beb {{$isAcgTheme?'gc':''}}">
+                                <block wx:if="{{!enterpriseWeChatContactUrl&&allUnReadCount}}">
+                                    <b4 dot externalClass="nl" wx:if="{{isUndisturbed}}"></b4>
+                                    <v class="c07" wx:else>{{allUnReadCount>99?'99+':allUnReadCount}}</v>
+                                </block>
+                                <v class="e5"></v>客服 </v>
+                            <v class="ob">
+                                <e bind:onImpr="CN">
+                                    <bp needPendingAfterFollow showModalToast autoFollow="{{autoFollow}}" bind:onSubscribeChange="handleSubscribeChange" bind:updateLockSubStatus="updateLockSubStatus" followTrackingEle="{{trackingInfo.headFollowEle}}" id="follow" isFollow="{{hasFollow}}" loadCaptainInfoFinish="{{loadCaptainInfoFinish}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" refSubCodeNo="{{refSubCodeNo}}" useExternal="0" userNo="{{captainData.userNo}}">
+                                        <v class="fn {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'co2':'ee'}} {{isAcgTheme?'gc':''}}">
+                                            <v class="co1" wx:if="{{!( hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></v> {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}} </v>
+                                    </bp>
+                                </e>
+                                <i8 showModalToast useIsSubscribe bgImgUrl="{{followToastBgImgUrl}}" bind:onShowSubscribeToast="CA" bind:onSubscribeChange="handleSubscribeChange" bind:triggerSubscribe="triggerSubscribe" bind:updateSubscribeRedpacketInfo="updateSubscribeRedpacketInfo" followTrackingEle="{{trackingInfo.headFollowEle}}" isFollow="{{hasFollow}}" loadDataFinish="{{loadCaptainInfoFinish}}" storageKey="{{followToastCenterKey}}" subscribeChange="{{subscribeChange}}" tagList="{{tagList}}" userNo="{{captainData.userNo}}" wx:if="{{captainData.userNo&&loadCaptainInfoFinish}}"></i8>
+                            </v>
+                        </block>
+                        <v class="top-share-right {{isSelf||isAdmin?'':'be4'}}">
+                            <eo showIconText bind:goToChat="goToChat" bind:showRecommendDialog="showRecommendHelpSellDialog" canShare="{{false}}" chatRedPointValue="{{!enterpriseWeChatContactUrl&&allUnReadCount}}" commanderUserNo="{{userNo}}" hidePositiveInfo="{{hidePositiveInfo}}" id="top-share" isUndisturbed="{{isUndisturbed}}" shareParams="{{topShareParams}}" shareTrackingInfo="{{topShareTrackingInfo}}" showSubscribeInvite="{{isSelf||isAdmin}}" styles="right:20rpx;top:18rpx"></eo>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="cz9">
+                <v class="bo7" wx:if="{{!hidePositiveInfo}}">
+                    <v catchtap="BZ" class="c0b" wx:if="{{tagList.length>0}}">
+                        <v class="coz" wx:if="{{tagList.length>0}}">
+                            <iy tagList="{{tagList}}"></iy>
+                        </v>
+                        <v class="c0c" wx:if="{{!isExpandBaseInfo&&userInfo.isStrictCaptain&&!isAdmin&&!isSelf}}"></v>
+                    </v>
+                    <block wx:if="{{isExpandBaseInfo||!userInfo.isStrictCaptain||isAdmin||isSelf}}">
+                        <v bindtap="Cw" class="dl" wx:if="{{isSelf||isAdmin||specialShowType===SPECIAL_SHOW_TYPE.NORMAL&&captainData.introduction||specialShowType===SPECIAL_SHOW_TYPE.HIDE_PERSONAL_DES&&captainData.publicCaptainTextPreview}}">
+                            <a src="wx/6da3.png" vClass="cz-"></a>
+                            <v class="cz_">{{specialShowType===SPECIAL_SHOW_TYPE.HIDE_PERSONAL_DES?captainData.publicCaptainTextPreview||'我是团长'+captainData.userName+'，欢迎您来到我的团购':captainData.introduction||'介绍自己的店铺更容易获得关注哦'}}</v>
+                            <v class="c0a" wx:if="{{captainData.showCaptainIntro||specialShowType===SPECIAL_SHOW_TYPE.HIDE_PERSONAL_DES&&captainData.publicCaptainTextPreview}}"></v>
+                        </v>
+                        <v class="c0i">
+                            <block wx:if="{{isSelf||isAdmin}}">
+                                <v bind:tap="vx" class="c0j">
+                                    <v class="c0k"></v>
+                                    <v class="d4">{{captainData.position||'添加位置，让更多的人购买'}}</v>
+                                </v>
+                                <v class="fl"></v>
+                            </block>
+                            <v bindtap="C2" class="c0l">更多信息 <v class="ev"></v>
+                            </v>
+                        </v>
+                        <v class="c0d" wx:if="{{globalFirstDiscountInfo.hasValidGlobalDiscount||shareMarketingSn}}">
+                            <v wx:if="{{globalFirstDiscountInfo.hasValidGlobalDiscount}}">
+                                <v bind:tap="toggleReceiveRecordPanel" class="c0h" wx:if="{{isAdmin||isSelf}}"> 新人立减{{globalFirstDiscountInfo.couponAmountStr}}元 </v>
+                                <v bind:tap="handleReceiveGlobalDiscountCoupon" class="c0e {{globalFirstDiscountInfo.hasReceivedCoupon||globalFirstDiscountInfo.canSendCoupon?globalFirstDiscountInfo.canSendCoupon?'':'c0f':'c0g'}} " wx:else>
+                                    <v class="akf">新人立减{{globalFirstDiscountInfo.couponAmountStr}}元</v>
+                                    <v class="akm" wx:if="{{globalFirstDiscountInfo.hasReceivedCoupon||globalFirstDiscountInfo.canSendCoupon}}">
+                                        <e useNew bind:onImpr="CG">{{globalFirstDiscountInfo.canSendCoupon?'领取':'已领'}}</e>
+                                    </v>
+                                </v>
+                            </v>
+                            <v bind:tap="CY" class="c17" style="margin-left: 10rpx" wx:if="{{shareMarketingSn}}">
+                                <v class="c18">{{fissionCouponDiscountAmount}}元券</v>
+                                <v class="c19"> 领取 </v>
+                            </v>
+                        </v>
+                    </block>
+                    <v bindtap="C2" class="c0l c0m" wx:else>更多信息 <v class="ev"></v>
+                    </v>
+                </v>
+                <v class="be0" wx:if="{{userNo&&isSelf}}">
+                    <cs refresh guideContainerStyle="margin-top: 20rpx" publicNumber="{{ACTION_PROP.CAPTAIN}}" userNo="{{userNo}}"></cs>
+                </v>
+                <v class="c0o" wx:if="{{!isSelf&&!isAdmin&&pointMallEntryInfo.visible&&!captainData.showHelpSellSection}}">
+                    <jn isFromCaptain bind:goToMyMemberCard="handleGoMyMemberCard" bind:goToPointMall="goToPointMall" hidePositiveInfo="{{hidePositiveInfo}}" isB="{{isAdmin||isSelf}}" isHelpSell="{{isHelpSell&&!isAdmin}}" isSelf="{{isSelf}}" markExtInfo="{{captainData.markExtInfo}}" pointMallEntryInfo="{{pointMallEntryInfo}}" userNo="{{captainData.userNo}}" vipEntryInfo="{{vipEntryInfo}}"></jn>
+                </v>
+                <v class="c0n" wx:if="{{mallLogoutTip}}">
+                    <v class="gp"></v>
+                    <v>{{mallLogoutTip}}</v>
+                </v>
+                <jt bind:cacheCompData="CQ" bind:goToCaptainShop="goToCaptainShop" bind:onHelpSell="CD" bind:showRecommendDialog="showRecommendHelpSellDialog" bubbleList="{{cacheCompData.captainMessageBlock.bubbleList}}" captainData="{{captainData}}" hasMallEntrance="{{mallInfo.shopId&&mallInfo.visible&&captainData.shopInfo.mallPhpEntLayout==0}}" helpSellApplyIsUnderReview="{{helpSellApplyIsUnderReview}}" isAdmin="{{isAdmin}}" isB="{{isAdmin||isSelf}}" isHelpSell="{{isHelpSell&&!isAdmin}}" isSelf="{{isSelf}}" loadCaptainInfoFinish="{{loadCaptainInfoFinish}}" noBtn="{{!showApplyHelpSell||isAdmin}}" ownerUserNo="{{captainData.userNo}}" posEvalRto="{{cacheCompData.captainMessageBlock.posEvalRto}}" postOrderItemCacheData="{{cacheCompData.postOrderItem}}" showHelpSellBtn="{{canRec&&!userInfo.inRecBlackList}}" shpRto="{{cacheCompData.captainMessageBlock.shpRto}}" statAndRepoStatOption="{{statAndRepoStatOption}}" tabs="{{cacheCompData.captainMessageBlock.tabs}}" userInfo="{{userInfo}}" userNo="{{captainData.userNo}}" weightedCrtAfsRto="{{cacheCompData.captainMessageBlock.weightedCrtAfsRto}}" wordMouthInfo="{{captainData.wordMouthInfo}}"></jt>
+                <v bind:tap="goToCaptainShop" class="c1r" wx:if="{{captainData.shopInfo.mallPhpEntLayout==1}}">
+                    <e useNew log="7688735">
+                        <v class="c1s">
+                            <v class="a27">
+                                <v class="a2_"></v>
+                                <v class="t">店铺好物</v>
+                            </v>
+                            <v class="a3d">
+                                <v class="d4">进店</v>
+                                <v class="ev"></v>
+                            </v>
+                        </v>
+                    </e>
+                    <v class="c1t">
+                        <v class="a61" style="{{index!==3?'margin-right:16rpx;':''}}" wx:for="{{captainData.shopInfo.goodsInfoWithSkuList}}">
+                            <j>
+                                <a mode="aspectFill" resizeWidth="152" src="{{item.goodsCover||'https://testimg.yangkeduo.com/monica/2021-02-03/ba44b891-b6b9-4344-ac4f-d0cdec1f7db3_suffix.jpeg?imageMogr2/strip%7CimageView2/1/w/318/q/80'}}" vClass="c1u"></a>
+                            </j>
+                            <v class="j2"> {{item.goodsName}} </v>
+                            <v class="abf">
+                                <text>￥</text> {{item.priceDisplay}} </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </block>
+        <v class="czq"></v>
+        <v class="czr {{captainData.isOfficialShowUser?'cz7':''}}">
+            <v class="filter-bar-observer"></v>
+            <v class="czz {{filterBarStickied?'cz0':''}}" id="filter-tab" style="top: {{$appData.headerInfo.navBarHeight}}px;">
+                <v class="{{filterBarStickied?'cz1':''}}">
+                    <js activityCategory="{{activityCategory}}" activityCategoryStatList="{{activityCategoryStatList}}" bind:handleChangeHelpSellTab="handleChangeHelpSellTab" bind:handleSelectCate="f8" bind:showGroupCatePanel="b3" bind:switchSort="f_" helpSellTabType="{{helpSellTabType}}" isAdmin="{{isAdmin}}" isHelpSell="{{isHelpSell}}" showPageDouble11="{{showPageDouble11}}" showTopic="{{showTopicActTab}}" showVideo="{{showVideo}}"></js>
+                </v>
+                <v class="cz4" wx:if="{{filterBarStickied&&(vipEntryInfo.visible&&vipEntryInfo.isVip||showCouponInfo.couponAmount)}}">
+                    <block wx:if="{{showCouponInfo.couponAmount}}">
+                        <a src="wx/5372" vClass="azm"></a>
+                        <v class="cz5" wx:if="{{showCouponInfo.showTime}}">你有1张{{showCouponInfo.couponAmount}}元优惠券将在 <q afterText="后过期" endTime="{{showCouponInfo.effectiveTimeEnd}}" startTime="{{showCouponInfo.effectiveTimeStart}}"></q>
+                        </v>
+                        <v class="cz5" wx:else>你有1张<text>{{showCouponInfo.couponAmount}}元优惠券</text>待使用</v>
+                    </block>
+                    <block wx:elif="{{vipEntryInfo.visible&&vipEntryInfo.isVip}}">
+                        <a src="wx/9ac1" vClass="azm"></a>
+                        <v class="cz5">你是VIP{{vipEntryInfo.vipLevel}}，可享受<text>{{vipEntryInfo.discount}}折权益</text>
+                        </v>
+                    </block>
+                </v>
+                <v class="cz2 {{filterBarStickied?'cz3':''}}" style="top: {{$appData.headerInfo.navBarHeight+8}}px;" wx:if="{{showCaptainBubble&&captainBubbleList.length}}">
+                    <j2 bubbleList="{{captainBubbleList}}"></j2>
+                </v>
+            </v>
+            <v bindtap="CE" class="adf" wx:if="{{helpSellRewardInfo.show&&helpSellTabType==='helpSell'&&!captainData.isOfficialShowUser}}">
+                <v class="bg4">
+                    <v class="c0q"></v>
+                    <v class="c0r">周期龙虎榜: <block wx:if="{{helpSellRewardInfo.missionCompleted}}">销售额已达标 可得{{helpSellRewardInfo.awardDesc}} </block>
+                        <block wx:else>还差{{helpSellRewardInfo.gapAmount}}可得{{helpSellRewardInfo.awardDesc}} </block>
+                    </v>
+                    <v class="c0p">
+                        <v class="c0t"></v>
+                    </v>
+                </v>
+            </v>
+            <v class="c1p" id="feeds-wrap-container">
+                <v class="user-detail" wx:if="{{tools.judgeHelpSellTabType(helpSellTabType,userActivityList.length,helpSellActivityList.length,topicActivityList.length,videoList.length)}}">
+                    <jr checkElementHeight="100" elementName="captainFeeds">
+                        <v class="personal" style="{{helpSellTabType==='topic'?'padding-bottom:100rpx':''}}">
+                            <v class="c0u" wx:if="{{tools.showTopFeeds(showTopTopicFeeds,helpSellTabType,sortType)}}">
+                                <j0 isB="{{isSelf||isAdmin}}" isHelpSell="{{isHelpSell}}" topTopicFeedsData="{{topTopicFeedsData}}"></j0>
+                            </v>
+                            <s bind:loadMore="loadMoreActivity" hasMore="{{tools.judgeHelpSellTabType(helpSellTabType,hasMore,helpSellHasMore,topicActivityListHasMore,videoListHasMore)}}" loadMoreError="{{loadMoreError}}" loading="{{tools.judgeHelpSellTabType(helpSellTabType,isLoading,helpSellIsLoading,topicActivityListLoading,videoListLoading)}}" noMoreText="没有更多了" rootMargin="{{2000}}">
+                                <block wx:if="{{helpSellTabType==='all'||helpSellTabType==='helpSell'}}">
+                                    <v style="width: 702rpx; margin: auto; padding: 24rpx; background: white" wx:if="{{helpSellTabType==='all'&&sortType===-11}}">
+                                        <a externalStyle="width: 654rpx; height: 62rpx; display: block" src="mht/b84cbe"></a>
+                                    </v>
+                                    <h0 enablePosition showMoreOp isFromCaptain bind:moreOperate="d5" bind:onClick="handleItemClick" bind:onItemPosition="cF" bind:onShare="handleShare" bind:updateFeedsItemEvent="updateFeedsItemEvent" cateId="{{sortType}}" data-item="{{item}}" data-list-name="{{helpSellTabType==='all'?'userActivityList':'helpSellActivityList'}}" enableFeedsHpV1G2="{{false}}" enableSwiper="{{!pageHide&&index>=enableSwiperIndex&&index<enableSwiperIndex+3}}" externalClass="__{{tools.getFirstFeedsStyle(index,showTopTopicFeeds,helpSellTabType,sortType)}}" index="{{index}}" isHelpSellTab="{{helpSellTabType==='helpSell'}}" item="{{item}}" recUniversalSrc="{{helpSellTabType==='helpSell'?REC_UNIVERSAL_SRC.ktt_captain_help_sell:REC_UNIVERSAL_SRC.ktt_captain_all}}" showAuthor="{{false}}" showTopIcon="{{helpSellTabType==='all'}}" tab="{{helpSellTabType}}" trackingInfo="{{trackingInfo}}" wx:for="{{helpSellTabType==='all'?userActivityList:helpSellActivityList}}" wx:key="index"></h0>
+                                </block>
+                                <jv feedsItemEle="{{trackingInfo.feedsItemEle}}" hasWarnTips="{{false}}" listData="{{videoList}}" tab="captainVideo" wx:elif="{{helpSellTabType==='video'}}"></jv>
+                                <block wx:else>
+                                    <e useNew bind:onImpr="CM" data-idx="{{index}}" wx:for="{{topicActivityList}}" wx:key="activityTopicNo">
+                                        <jw bind:showTopicActivityMoreOperate="d7" bind:showTopicActivityShare="handleShowTopicActivityShare" data-idx="{{index}}" externalClass="{{!index?'czx':''}}" item="{{item}}" showOperate="{{showTopicActivityCreateIcon}}" topClass="{{!index?'czy':''}}"></jw>
+                                    </e>
+                                </block>
+                            </s>
+                        </v>
+                    </jr>
+                </v>
+                <v class="tt" wx:elif="{{isFinishLoading}}">
+                    <bw hintText="暂时还没有发布的团购" type="goods" url="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/bd44.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/5a3a.png.slim.png'}}"></bw>
+                </v>
+                <v class="v4" wx:else></v>
+                <v bind:transitionend="CL" class="acw {{tools.judgeHelpSellTabType(helpSellTabType,userActivityList.length,helpSellActivityList.length,topicActivityList.length,videoList.length)||isFinishLoading?'t6':''}}" wx:if="{{showFeedsSkeleton}}">
+                    <v class="c1q"></v>
+                    <v class="acy"></v>
+                    <v class="acy"></v>
+                </v>
+            </v>
+        </v>
+    </view>
+    <en bind:close="Ck" bind:openRecommendHelpSellSharePanel="Cl" owner="{{captainData}}" recommendCommissionRate="{{helpSellRate}}" show="{{recommendHelpSellDialogVisible}}" wx:if="{{recommendHelpSellDialogVisible}}"></en>
+    <fe bind:cancel="closeChooseMask" bind:chooseChange="CK" disabledMap="{{groupOptDisabledMap}}" options="{{operateList}}" show="{{chooseMaskVisible}}" wx:if="{{loadCaptainInfoFinish}}"></fe>
+    <et bind:changeFollowStatus="changeFollowStatus" bind:close="bB" hasFollow="{{hasFollow}}" organizer="{{captainData}}" wx:if="{{canHelpSell}}"></et>
+    <jk bind:close="Cr" bind:confirm="agreeAdminInvite" captainData="{{captainData}}" wx:if="{{showInviteAdminPopup}}"></jk>
+    <jl bind:close="Cj" captainData="{{captainData}}" info="{{mentionManagerInfo}}" wx:if="{{showMentionManagerPopup}}"></jl>
+    <jm bind:close="gg" bind:onSubscribeChange="handleSubscribeChange" captainUserNo="{{captainData.userNo}}" hasFollowCaptain="{{hasFollow}}" wx:if="{{showHelpSellMessageDialog}}"></jm>
+    <i6 backgroundType="{{0}}" bind:chooseBackground="Ct" bind:close="Cs" bind:submit="Cu" imgList="{{bgImgList}}" mallTheme="{{mallTheme}}" maskBgColor="transparent" show="{{showBgSelector}}" title="请选择个人主页背景图"></i6>
+    <dw bind:close="sw" bind:receive="sx" captainData="{{captainData}}" redPacketInfo="{{subscribeRedPacketInfo}}" redPacketType="{{redPacketType}}" wx:if="{{showRedPacketPop}}"></dw>
+    <dx bind:close="sv" bind:usePacket="CW" couponThresholdDesc="{{couponThresholdDesc}}" maxAmount="{{couponAmount}}" redPacketType="{{redPacketType}}" userName="{{captainData.nickName}}" wx:if="{{showOpenPacket}}"></dx>
+    <v style="{{style.attachCssVars( {hasShopCartWidget:false} )}}">
+        <v bind:tap="Cz" class="c1f dr {{hideCouponSide?'c1h':''}}" wx:if="{{couponList.length&&widgetNumber===1}}">
+            <e useNew log="{{trackingInfo.couponWidget}}">
+                <v class="c1g"></v>
+            </e>
+        </v>
+        <v bind:tap="CJ" class="c1l {{headerShown?'c1m':''}}" wx:if="{{showTopicActivityCreateIcon&&helpSellTabType==='topic'}}">
+            <e useNew log="8784273">
+                <a lazyLoad src="wx/754d.png" vClass="c1o"></a>
+            </e>
+            <v class="c1n">创建</v>
+        </v>
+        <v bind:tap="gi" class="c1i dr" wx:if="{{showFixedLuckyLottery&&widgetNumber===1}}">
+            <e log="{{trackingInfo.luckyLottery}}">
+                <a src="wx/915e" vClass="c1j"></a>
+            </e>
+        </v>
+        <ev liveInfo="{{liveInfo}}" trackInfo="{{liveWindowTrackingInfo}}" wx:if="{{liveInfo.status===1}}"></ev>
+        <jy newStyle couponAmount="{{inviteCouponAmount}}" marketingVo="{{marketingVo}}" wx:elif="{{marketingVo.status===1&&widgetNumber===1}}"></jy>
+        <j4 discountAmount="{{fissionCouponDiscountAmount}}" shareMarketingSn="{{shareMarketingSn}}" wx:elif="{{shareMarketingSn&&widgetNumber===1}}"></j4>
+        <v bindtap="toggleStorageIcon" catch:touchmove="true" class="c15" wx:if="{{widgetNumber<0}}"></v>
+        <v data-expand capture-catch:tap="{{widgetNumber<2?'':'toggleStorageIcon'}}" class="c1w {{widgetNumber<2?'bf_':'bgb'}} {{hideCouponSide?'c1x':''}}">
+            <v bind:tap="toggleStorageIcon" class="c1y" wx:if="{{widgetNumber<0}}">
+                <v data-is-new bind:tap="CY" class="{{widgetNumber<2?'c11':''}}" wx:if="{{shareMarketingSn}}">
+                    <v class="gk">
+                        <v class="akg">
+                            <v class="gp">￥</v>
+                            <v class="g5">{{fissionCouponDiscountAmount}}</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="{{widgetNumber<2?'c11':''}}" wx:if="{{couponList.length}}">
+                    <e useNew bind:onImpr="CT">
+                        <v data-is-new bind:tap="Cz" class="c12"></v>
+                    </e>
+                </v>
+                <v bind:tap="B4" class="{{widgetNumber<2?'c11':''}}" wx:if="{{liveInfo.status!==1&&marketingVo.status===1}}">
+                    <v class="c13">
+                        <v class="akg">
+                            <v class="gp">
+                                <e useNew bind:onImpr="CU">￥</e>
+                            </v>
+                            <v class="g5">{{inviteCouponAmount}}</v>
+                        </v>
+                    </v>
+                </v>
+                <v data-is-new bind:tap="gi" class="{{widgetNumber<2?'c11':''}}" wx:if="{{showFixedLuckyLottery}}">
+                    <e bind:onImpr="CV">
+                        <v class="c14"></v>
+                    </e>
+                </v>
+            </v>
+            <v class="c1z">
+                <v class="gz"></v>
+                <e useNew log="{{trackingInfo.storageWidget}}">
+                    <v class="c10"></v>
+                </e>
+            </v>
+        </v>
+    </v>
+    <v bind:tap="scrollToTop" class="c16 {{showScrollToTop?'h4':''}}"></v>
+    <e7 bind:changeFollowStatus="changeFollowStatus" bind:globalReceiveSuccess="CI" kaInviteCode="{{kaInviteCode}}" organizer="{{captainData}}" pageSn="{{pageSn}}" wx:if="{{captainData&&captainData.userNo}}"></e7>
+    <gw activityCategory="{{activityCategory}}" activityCategoryStatList="{{activityCategoryStatList}}" bind:close="b3" bind:handleSelectCate="f8" isB="{{isSelf||isAdmin}}" showGroupCatePanel="{{showGroupCatePanel}}" wx:if="{{loadCaptainInfoFinish}}"></gw>
+    <jo bind:close="Cx" wx:if="{{showVipInfoDialog}}"></jo>
+    <ea bind:close="bC" bind:submit="submitApplyHelpSell" helpSellTicket="{{helpSellTicket}}" isFromApplyHelpSell="{{isFromApplyHelpSell}}" organizer="{{captainData}}" wx:if="{{auditHelpSell}}"></ea>
+    <cs refresh bind:closeDialog="Cy" publicNumber="{{showApplyHelpSellGuideDialog?ACTION_PROP.APPLY_TO_HELP_SELL_DIALOG:ACTION_PROP.HELP_TO_SELL_DIALOG}}" userNo="{{captainData.userNo}}" wx:if="{{showApplyHelpSellGuideDialog}}"></cs>
+    <an id="_wxModal"></an>
+    <jp bind:close="bB" bind:confirm="ge" helpInfo="{{exclusiveHelpSellInfo}}" wx:if="{{showExHelpSellModal}}"></jp>
+    <ju activityInfo="{{operateActivityInfo}}" bind:afterChangeCategory="afterChangeCategory" bind:close="hideChangeCategoryPanel" show="{{changeGroupCateVisible}}" wx:if="{{loadCaptainInfoFinish}}"></ju>
+    <d bind:close="bB" wx:if="{{showSupplyLimitModal}}"></d>
+    <jz bind:close="gk" couponInfo="{{inviteNewRewardInfo}}" wx:if="{{showInviteNewRewardModal}}"></jz>
+    <es bind:getPhoneNumber="H" wx:if="{{showAuthPhonePage}}"></es>
+    <c showClose="{{false}}" wx:if="{{showSubscribeModal}}">
+        <v class="ba3">
+            <v bindtap="CP" class="bq"></v>
+            <v class="aw2">
+                <v class="ba4">订阅团长，福利抢先通知</v>
+                <v class="gr">团购优惠，商品发货第一时间通知</v>
+            </v>
+            <v class="ha">
+                <v bindtap="CO" class="lf" data-subscribe-type="dialog"> 立即订阅 </v>
+            </v>
+        </v>
+    </c>
+    <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+    <j3 bind:close="Cq" point="{{checkInPoint}}" wx:if="{{showCheckInPopup}}"></j3>
+    <v style="{{style.attachCssVars( {isAcgTheme:$isAcgTheme} )}}">
+        <j1 bind:close="CX" wx:if="{{showSubscribeSuccessModal}}"></j1>
+        <eu alwaysFmtMomentsInfo resetShareImage acgPosterShare="{{subActivityType===9}}" bind:close="hideShare" bind:sharePosterbtnAction="sharePosterbtnAction" canShowShortLink="{{!clickHelpSell}}" directWxShareImage="{{!clickHelpSell}}" externalLink="{{showExternalLink}}" preLoad="{{preLoad}}" relateInfo="{{shareRelateInfo}}" shareInfo="{{shareInfo}}" shareParams="{{shareParams}}" sharePosition="{{panelSharePosition}}" shareTrackingInfo="{{panelShareTrackingInfo}}" sharedUserNo="{{userNo}}" show="{{showShare}}" showMmpMoments="{{isHelpSell&&!isAdmin||isSelf}}" supportPreview="{{newSharePanel}}" type="{{type}}" useWxShareImageMenu="{{shareInfo.shareScene===ACTVITY_SHARE_SCENE}}" wordPassword="{{shareInfo.shareScene===ACTVITY_SHARE_SCENE}}" wx:if="{{reMountSharePanel}}">
+            <v class="bgo" slot="top" wx:if="{{clickHelpSell}}">
+                <v class="bgp">邀请好友，赚取{{helpSellRate}}%佣金</v>
+                <v class="bgq">邀请好友成为帮卖团长，即可持续获得好友卖出金额的{{helpSellRate}}%的推荐佣金</v>
+            </v>
+        </eu>
+    </v>
+    <j5 bind:close="C2" captainData="{{captainData}}" specialShowType="{{specialShowType}}" tagList="{{tagList}}" wx:if="{{showCaptainInfoPanel}}"></j5>
+    <jq bind:close="B7" ticket="{{migrateBindTicket}}" wx:if="{{migrateBindTicket}}"></jq>
+</r>

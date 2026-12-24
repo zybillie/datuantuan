@@ -1,0 +1,57 @@
+<r style="display: contents">
+    <el usePlace title="{{isEdit?'编辑主页':'创建主页'}}"></el>
+    <v class="csa">
+        <n9 list="{{stepsList}}"></n9>
+    </v>
+    <v class="bk6">
+        <v class="dah">
+            <v class="eqq">
+                <v class="eqr">加微二维码 <text class="b48">*</text>
+                </v>
+                <v class="eqs">引导团长加微/加群交流，便于持续推荐赚佣金</v>
+            </v>
+            <v class="eqt">
+                <cr anti antiOptions="{{antiOptions}}" bind:onImgChange="handleImgChange" data="{{editInfo}}" itemBorderRadius="8" itemHeight="116" itemWidth="116"></cr>
+            </v>
+        </v>
+        <v class="dah">
+            <v class="eqq">
+                <v class="eqr">服务承诺 <text class="b48">*</text>
+                </v>
+                <v class="eqs">选择标签，如团长红黑榜、代查代搜团</v>
+            </v>
+            <v bindtap="handleShowAddLabel" class="eqt">
+                <v class="cgx" wx:if="{{promiseLabels.length}}">已选择</v>
+                <v wx:else>未选择</v>
+                <v class="d"></v>
+            </v>
+        </v>
+        <v class="dah">
+            <v class="eqq">
+                <v class="eqr">个人介绍</v>
+                <v class="eqs">完善个人IP，提升团长信任度</v>
+            </v>
+            <v bindtap="handleEditPersonIntro" class="eqt">
+                <v class="cgx" wx:if="{{personIntro.length}}">已填写</v>
+                <v wx:else>未填写</v>
+                <v class="d"></v>
+            </v>
+        </v>
+        <v class="dah">
+            <v class="eqq">
+                <v class="eqr">帮卖必看</v>
+                <v class="eqs">展示帮卖小技巧，助力佣金上涨</v>
+            </v>
+            <v bindtap="handleEditHelpSellIntro" class="eqt">
+                <v class="cgx" wx:if="{{helpSellIntro.length}}">已填写</v>
+                <v wx:else>未填写</v>
+                <v class="d"></v>
+            </v>
+        </v>
+    </v>
+    <v class="ha">
+        <v bindtap="handleNext" class="lm {{isEdit?'':'ac7'}}">下一步</v>
+        <t></t>
+    </v>
+    <h6 show MediaType="{{IntroMediaType}}" bind:close="setDataBooleanChange" bind:onSelected="onUpdateLabel" data-path="isShowAddLabelDialog" imageContentList="{{imageContentList}}" imageContentMap="{{imageContentMap}}" scene="1" textLength="{{6}}" wx:if="{{isShowAddLabelDialog}}"></h6>
+</r>

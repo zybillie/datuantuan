@@ -1,0 +1,1 @@
+function a(a){return(parseFloat(((a || 0) / 100).toFixed(2) || 0))};module.exports.stdFormatPrice = a;

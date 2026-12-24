@@ -1,0 +1,87 @@
+<c bind:close="jF" closeType="inner" wx:if="{{assistInfo.showPopup}}">
+    <v class="hak" wx:if="{{assistInfo.goodsInfo}}">
+        <v class="hal" wx:if="{{assistInfo.currentAssistant}}">
+            <v class="ham">
+                <g externalClass="g47" src="{{item.userInfo.avatar}}" wx:if="{{index<5}}" wx:for="{{assistedRecords}}" wx:key="{{item.userInfo.userNo}}"></g>
+            </v>
+            <v>已有{{assistInfo.currentAssistant}}位好友为你助力</v>
+        </v>
+        <v class="t" wx:if="{{assistInfo.status===ASSIST_STATUS.NONE}}">很遗憾，助力低价购失败</v>
+        <v class="t" wx:elif="{{assistInfo.status===ASSIST_STATUS.CAN_REDEEM}}">恭喜你可<text class="ll">{{assistInfo.helpPriceYuan}}元</text>购买该商品</v>
+        <block wx:else>
+            <v class="t">助力成功即可<text class="ll">{{assistInfo.helpPriceYuan}}元</text>购</v>
+            <v class="han" wx:if="{{assistInfo.helpType===ASSIST_USER_TYPE.NEW}}">
+                <text class="a02">仅限新人助力</text>
+            </v>
+        </block>
+        <v class="r5 {{!assistInfo.currentAssistant?'haa':''}} {{assistInfo.status===ASSIST_STATUS.CAN_REDEEM?'hab':''}}">
+            <v class="ai0">
+                <block wx:if="{{assistInfo.status===ASSIST_STATUS.CAN_REDEEM}}">
+                    <v class="eii">
+                        <g externalClass="fj" src="{{assistInfo.goodsInfo.imgUrl}}"></g>
+                    </v>
+                    <v class="d0">{{assistInfo.goodsInfo.goodsName}}</v>
+                </block>
+                <block wx:elif="{{assistInfo.currentAssistant}}">
+                    <v class="eii">
+                        <g externalClass="fj" src="{{assistInfo.goodsInfo.imgUrl}}"></g>
+                    </v>
+                    <v class="agc">
+                        <v class="d0">{{assistInfo.goodsInfo.goodsName}}</v>
+                        <v class="aha">
+                            <v class="abq">
+                                <v class="abr">￥</v>
+                                <v class="abs">{{assistInfo.helpPriceYuan}}</v>
+                            </v>
+                            <v class="_2">立省 <text>¥{{assistInfo.discountYuan}}</text>
+                            </v>
+                        </v>
+                    </v>
+                </block>
+                <block wx:else>
+                    <v class="eii">
+                        <g externalClass="fj" src="{{assistInfo.goodsInfo.imgUrl}}"></g>
+                    </v>
+                    <v class="d0">{{assistInfo.goodsInfo.goodsName}}</v>
+                </block>
+            </v>
+            <v class="hac" wx:if="{{!assistInfo.currentAssistant||assistInfo.status===ASSIST_STATUS.CAN_REDEEM}}">
+                <v class="akf">
+                    <v class="coupon-price-desc">原价</v>
+                    <v class="b_f">
+                        <text class="had">¥</text>{{assistInfo.goodsInfo.originMinPriceYuan}}</v>
+                </v>
+                <v class="b6r">
+                    <v class="hae">
+                        <v>直降</v>
+                        <v class="b_f">
+                            <text class="had">¥</text>{{assistInfo.discountYuan}}</v>
+                    </v>
+                    <v class="ko">助力价</v>
+                    <v class="qb">
+                        <text class="had">¥</text>{{assistInfo.helpPriceYuan}}</v>
+                </v>
+                <v class="akm">
+                    <v class="coupon-price-desc">原价</v>
+                    <v class="b_f">
+                        <text class="had">¥</text>{{assistInfo.goodsInfo.originMinPriceYuan}}</v>
+                </v>
+            </v>
+        </v>
+        <v class="fq" wx:if="{{assistInfo.currentAssistant&&assistInfo.status===ASSIST_STATUS.CURRENT_ONGOING}}">
+            <v class="hao" style="width: {{70+assistInfo.currentAssistant/assistInfo.targetAssistant*25}}%">
+                <v class="hap">再邀{{assistInfo.targetAssistant-assistInfo.currentAssistant}}{{assistInfo.helpType===ASSIST_USER_TYPE.NEW?'新':''}}人</v>
+            </v>
+        </v>
+        <v class="hai">
+            <v bindtap="jJ" class="haj" wx:if="{{assistInfo.status===ASSIST_STATUS.CAN_USE_COUPON}}">立即购买</v>
+            <v bindtap="jJ" class="haj" wx:elif="{{assistInfo.status===ASSIST_STATUS.CAN_REDEEM}}">立即领取</v>
+            <v bindtap="jJ" class="haj" wx:elif="{{assistInfo.status===ASSIST_STATUS.NONE}}">很遗憾，助力低价购失败</v>
+            <v bindtap="jJ" class="haj" wx:else>邀好友助力</v>
+        </v>
+        <v class="haq" wx:if="{{assistInfo.status===ASSIST_STATUS.CURRENT_ONGOING||assistInfo.status===ASSIST_STATUS.CAN_REDEEM}}">
+            <cx endTime="{{assistInfo.expiredAt}}"></cx> {{assistInfo.status===ASSIST_STATUS.CURRENT_ONGOING?'后活动失效':'后恢复原价'}} </v>
+        <v class="haq" wx:elif="{{assistInfo.status===ASSIST_STATUS.CAN_USE_COUPON}}">
+            <cx endTime="{{assistInfo.couponInfo.endTime}}"></cx> 后恢复原价 </v>
+    </v>
+</c>

@@ -1,0 +1,1 @@
+var t=require("../../../c");(0,t.p)({p:{bizToastData:[3,{}]},d:{awardAmount:0},lifetimes:{attached(){this.t("onConfirmCommonToast");var{bizToastData:a}=this.data,{awardAmount:e}=a;this.s({awardAmount:t.N.price(e||0,100)})}},m:{handleClose(){this.t("close")},agf(){this.handleClose(),(0,t.O)({url:t.L.settleRedPacket})}}});

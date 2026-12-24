@@ -1,0 +1,81 @@
+<r style="display: contents">
+    <el usePlace title="用户分析"></el>
+    <v class="bj-">
+        <bv avatarUrl="{{avatar}}" externalClass="a48" userNo="{{''}}"></bv>
+        <v class="gxt">
+            <v class="dy">
+                <v class="gxu">
+                    <v class="j">{{nickname}}</v>
+                    <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(vipTagImg)}});" wx:if="{{vipTagImg}}"></v>
+                </v>
+                <v class="dl">
+                    <text wx:if="{{visitCount}}">
+                        <text>{{activityText}}</text>
+                        <text class="cld">{{visitCount}}</text>
+                        <text>次</text>
+                    </text>
+                    <v class="fl" wx:if="{{visitCount&&attractCount}}"></v>
+                    <text>分享带来</text>
+                    <text class="cld">{{attractCount}}</text>
+                    <text>人</text>
+                </v>
+            </v>
+            <g catch:tap="goToChat" data-user-no="{{userNo}}" externalClass="adp" src="{{imgUtil.getCDNImgURL('wx/a8c9')}}"></g>
+        </v>
+    </v>
+    <v class="tab-wrap">
+        <v bindtap="switchTab" class="tab-item" data-type="{{item.type}}" wx:for="{{TAB}}" wx:key="index">
+            <v class="e_0 {{item.active?'lz':''}}">{{item.value}}</v>
+        </v>
+    </v>
+    <v class="gxv" wx:if="{{tabVisibleMap[TAB_TYPE.PARTICIPATE]&&behaviorList.length}}">
+        <s bind:loadMore="getUserBehaviorLog" hasMore="{{behaviorListHasMore}}" loading="{{behaviorListPending}}" noMoreText="" observerBgColor="transparent" wx:if="{{behaviorList.length}}">
+            <v class="gxw" wx:for="{{behaviorList}}" wx:key="index">
+                <v class="left">
+                    <v class="ly"></v>
+                </v>
+                <v class="right">
+                    <v class="gxx">{{item.log}}</v>
+                    <v class="d1">{{item.time}}</v>
+                </v>
+            </v>
+        </s>
+    </v>
+    <v class="d0i" wx:if="{{tabVisibleMap[TAB_TYPE.SHARE]}}">
+        <s bind:loadMore="getUsers" hasMore="{{hasMore}}" loading="{{pending}}" noMoreBgColor="#fff" noMoreText="" observerBgColor="transparent" rootMargin="{{200}}" wx:if="{{userList.length}}">
+            <v class="gxy" wx:for="{{userList}}" wx:key="index">
+                <v class="gxz">
+                    <v class="gx0">
+                        <v class="gl9">
+                            <g src="{{item.avatar}}"></g>
+                        </v>
+                        <v catchtap="goToChat" class="fgx" data-user-no="{{item.userNo}}">
+                            <v class="j2">
+                                <v class="b__">{{item.nickname}}</v>
+                                <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
+                                <g externalClass="adp" src="{{imgUtil.getCDNImgURL('wx/f1ac')}}"></g>
+                            </v>
+                            <v class="dl">
+                                <text wx:if="{{item.visitCount}}">
+                                    <text>{{item.activityText}}</text>
+                                    <text class="cld">{{item.visitCount}}</text>
+                                    <text>次</text>
+                                </text>
+                                <v class="fl" wx:if="{{item.visitCount}}"></v>
+                                <text>{{item.formattedTime}}{{item.activityText}}</text>
+                            </v>
+                        </v>
+                    </v>
+                    <v class="gx1">
+                        <text class="gqw lz" wx:if="{{item.hasOrder}}">已跟团</text>
+                        <text class="gqw" wx:else>未跟团</text>
+                    </v>
+                </v>
+            </v>
+        </s>
+    </v>
+    <v class="tt" wx:if="{{(tabVisibleMap[TAB_TYPE.PARTICIPATE]&&!behaviorList.length||tabVisibleMap[TAB_TYPE.SHARE]&&!userList.length)&&firstLoaded}}">
+        <bw hintText="暂无数据" type="default"></bw>
+    </v>
+    <t></t>
+</r>

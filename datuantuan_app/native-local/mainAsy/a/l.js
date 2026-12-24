@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({p:{bizToastData:[3,{}]},d:{level:3},lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{handleClose(){this.t("close")},tM(){this.handleClose(),(0,t.O)({url:t.L.summerRankActivity})}}});

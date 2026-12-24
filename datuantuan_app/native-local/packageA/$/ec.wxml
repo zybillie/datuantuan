@@ -1,0 +1,1 @@
+<i wxModal bind:cancel="hideShareConfirmDialg" bind:close="hideShareConfirmDialg" bind:confirm="hideShareConfirmDialg" cancelText="取消" confirmOpenType="share" confirmText="确定" show="{{showConfirmModal}}" title="当前直播设置了仅帮卖团长可见，确认要分享吗？"></i>

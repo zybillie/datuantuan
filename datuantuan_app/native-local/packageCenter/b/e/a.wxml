@@ -1,0 +1,38 @@
+<v class="bc item-class {{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CUSTOM?'ct_':'ct9'}}">
+    <v class="left">
+        <block wx:if="{{showController.isCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}">
+            <v class="dh" style="font-size: {{fontSize}}rpx;">
+                <text class="di" style="font-size: {{subFontSize}}rpx;">¥</text>
+                <text class="g5">{{item.couponDiscountAmountYuan}}</text>
+            </v>
+            <v class="a8c" wx:if="{{showController.isNormalCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}">无门槛券</v>
+            <v class="a8c" wx:else>满{{item.couponMinAmountYuan}}可用</v>
+        </block>
+        <v class="j2" wx:else>{{item.customPrizeName}}</v>
+        <v class="ct6" wx:if="{{item.prizeLevel}}">{{item.prizeLevel}}</v>
+    </v>
+    <v class="dd">
+        <v class="dj"> 共<text>{{item.totalQuantity}}</text>份 <block wx:if="{{showWinCount}}">，已送出<text>{{item.winQuantity}}</text>份</block>
+            <block wx:elif="{{item.winRateDecimal}}">，中奖率{{item.winRateDecimal}}%</block>
+        </v>
+        <v class="ct7" wx:if="{{item.couponDurationDays}}">
+            <text>使用期限:</text>
+            <text>中奖后{{item.couponDurationDays}}天内</text>
+        </v>
+        <v class="ct7" wx:elif="{{item.redeemDays}}">
+            <text>兑换期限:</text>
+            <text>中奖后{{item.redeemDays}}天内</text>
+        </v>
+        <v class="ct7" wx:if="{{item.redeemWx}}">
+            <text>兑换微信:</text>
+            <text>{{item.redeemWx}}</text>
+        </v>
+        <v class="ct7 ct8" wx:if="{{item.prizePics&&item.prizePics.length}}">
+            <text>奖品图片:</text>
+            <v bind:tap="previewPrizePic">查看图片</v>
+        </v>
+    </v>
+    <v class="right">
+        <slot name="right"></slot>
+    </v>
+</v>

@@ -1,0 +1,1 @@
+var e=require("../../../c");(0,e.p)({p:{followerList:[4,[]],isAdmin:[1,0],ownerUserNo:[0,""],enableSwiper:[2,!1],isOver:[2,!1]},lifetimes:{attached(){(0,e.cf)(this.data.ownerUserNo)&&this.s({isOwner:!0})}},d:{isOwner:!1},m:{}});

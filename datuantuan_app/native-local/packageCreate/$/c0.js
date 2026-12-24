@@ -1,0 +1,1 @@
+(0,require("../../c").p)({options:{multipleSlots:!0},externalClasses:["cancel-class","confirm-class","container-class"],p:{type:[0,"confirm"],okText:[0,"确定"],okTextTips:[0,""],cancelText:[0,"取消"],zIndex:[1,99],okDisable:[2,!1],cancelDisable:[2,!1],noBottom:[2,!1]},m:{confirm(){this.t("confirm")},cancel(){this.t("cancel")}}});

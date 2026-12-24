@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="添加短信内容"></el>
+    <v class="ck- gh9">
+        <v class="fo">
+            <v class="t">短信内容</v>
+            <v bindtap="navToMsgTemplate" class="gh8">更换模版</v>
+        </v>
+        <v class="dd">{{curTemplate.showContent}}</v>
+    </v>
+    <v class="ck- gh_ gh7">
+        <v class="fo">
+            <v class="t">发送时间</v>
+        </v>
+        <v class="dd">
+            <v>计划创建成功后立即发送（同一团员每日只会收到团长的一条营销类短信）</v>
+            <v class="gr">提示：短信发送时间为早9:00-晚10:00，晚上10:00后提交会在次日早9点发送，早上9点前提交会在当日9点发送</v>
+            <v class="gr bw8">短信成本由团长自行承担，短信费用为¥{{fmtSmsUnitPrize}}/条</v>
+        </v>
+    </v>
+    <v bindtap="toggleAgreeProtocol" class="gw">
+        <v class="gp {{kttIsAgree?'b4-':''}}"></v>
+        <v>我已阅读并同意</v>
+        <v catchtap="read" class="gh-">《短信服务与协议》</v>
+    </v>
+    <t deltaHeight="{{140+24}}"></t>
+    <v class="cy5">
+        <button bindtap="handleConfirm" class="lm">确认</button>
+        <t></t>
+    </v>
+</r>

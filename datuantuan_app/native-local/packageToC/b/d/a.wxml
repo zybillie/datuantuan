@@ -1,0 +1,28 @@
+<p useCustomClose bind:close="hide" show="{{show}}" title="邀您评价团长">
+    <v slot="sup-title">
+        <text class="gys">(共{{questionDtlList.length}}题)</text>
+    </v>
+    <v class="gyt" slot="body">
+        <v class="a34">
+            <text class="lj">团长: </text>
+            <a src="{{ownerAvatar}}" vClass="tj"></a>
+            <text>{{ownerNickname}}</text>
+        </v>
+        <v class="dd">
+            <v class="gyu">
+                <text class="gyv">{{questionIndex+1}}. {{currentQuestion.questionDesc}}</text>
+                <text class="arj">{{currentQuestion.isMultiChoice>0?'(多选)':'(单选)'}}</text>
+            </v>
+            <v class="gyw">
+                <v bind:tap="YA" class="{{currentQuestion.isLongAnswer>0?'auv':'ad2'}} {{item.active?'lz':''}}" data-index="{{index}}" data-input="{{item.isSelfDefined}}" wx:for="{{currentQuestion.answerDtlList}}"> {{item.answerDesc}} </v>
+                <v class="ckq" wx:if="{{inputVisible}}">
+                    <textarea autoHeight bind:blur="blur" bind:focus="handleFocus" bind:input="Qz" class="ans" cursorSpacing="50" focus="{{focusOn}}" maxlength="50" placeholder="请输入" placeholderStyle="font-size: 28rpx;" value="{{inputValue}}"></textarea>
+                </v>
+            </v>
+        </v>
+        <v class="ha">
+            <v bind:tap="YB" class="ft1 {{replySelected.length>0?'':'gyx'}} "> {{questionIndex+1<questionDtlList.length?'下一题':'提交'}} </v>
+        </v>
+        <t></t>
+    </v>
+</p>

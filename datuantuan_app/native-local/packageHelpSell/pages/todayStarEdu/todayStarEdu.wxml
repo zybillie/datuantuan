@@ -1,0 +1,8 @@
+<r style="display: contents">
+    <el showHeader="{{false}}" title="【明星团】攻略" usePlace="{{false}}"></el>
+    <hw bind:confirm="handleConfirm" containerClass="{{hideBtn?'e3q':''}}" noBottom="{{hideBtn}}" okText="我知道了，去体验">
+        <v slot="main">
+            <a mode="widthFix" src="{{item}}" vClass="aef" wx:for="{{list}}"></a>
+        </v>
+    </hw>
+</r>

@@ -1,0 +1,11 @@
+<c useDefaultBg bind:close="close" showClose="{{false}}">
+    <e bind:onImpr="onImpr"></e>
+    <v class="d8r">
+        <v class="t">会员等级是如何调整的？</v>
+        <v class="ai2">会员分组的调整是通过调整成长值来实现的。</v>
+        <v class="ai2">举例一：团长设定100成长值达到VIP2，当他将团员小王调整至VIP2时，小王的成长值将被调整至100</v>
+        <v class="ai2">举例二：如果你选择将VIP2的小王降级为非VIP，那么小王的成长值将被降为0</v>
+        <v class="ai2">拉黑（特殊情况）：拉黑后团员将被移出会员体系——成长值清0、不享受会员折扣、消费不累计成长值</v>
+    </v>
+    <v bind:tap="close" class="fp">我知道了</v>
+</c>

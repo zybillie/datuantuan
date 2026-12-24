@@ -1,0 +1,4 @@
+<v bind:tap="nf" class="p-" wx:if="{{showSubscribeGuide}}">
+    <v class="s5"> {{title}} </v>
+    <a externalStyle=" height: {{alertHeightRpx}}rpx" mode="heightFix" src="{{imgSrc}}" vClass="a0p" wx:if="{{imgSrc}}"></a>
+</v>

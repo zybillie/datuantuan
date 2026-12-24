@@ -1,0 +1,43 @@
+<template name="multiGoodsList">
+    <v class="abd">
+        <s bind:loadMore="loadData" hasMore="{{tabGoodsList.hasMore}}" loadMoreError="{{tabGoodsList.loadMoreError}}" loading="{{tabGoodsList.loading}}" noMoreBgColor="#ffffff" noMoreText="">
+            <template is="goodsCard" data="{{list:tabGoodsList.list,showSelect:showSelect,canSelect:canSelect,selectMap:selectMap,isB:isB}}"></template>
+        </s>
+        <v class="tt" wx:if="{{!tabGoodsList.loading&&!tabGoodsList.hasMore&&!tabGoodsList.loadMoreError&&!tabGoodsList.list.length}}">
+            <bw hintText="暂无供货团长" type="search"></bw>
+        </v>
+    </v>
+</template>
+<template name="goodsCard">
+    <v bindtap="{{showSelect?'handleCardSelect':''}}" class="r5 {{item.hide&&isB?'emn':''}}" data-help-sell="{{item.isHelpSell||!canSelect}}" data-index="{{index}}" wx:for="{{list}}">
+        <v class="left" wx:if="{{showSelect}}">
+            <m disabled="{{item.isHelpSell||!canSelect}}" select="{{selectMap[item.userNo]}}"></m>
+        </v>
+        <v class="right">
+            <a mode="aspectFill" src="{{item.avatar}}" vClass="h {{item.isHelpSell||!canSelect?'emo':''}}" webp="{{false}}"></a>
+            <v class="emp">
+                <v catchtap="{{isB?'':'handleToUserDetail'}}" class="ek9" data-user="{{item.userNo}}">
+                    <v class="j2">{{item.nickname}}</v>
+                    <v catchtap="handleShowHide" class="emq" data-index="{{index}}" wx:if="{{isB}}">
+                        <v>{{item.hide?'已隐藏':'已展示'}}</v>
+                        <v class="emr {{item.hide?'ems':''}}"></v>
+                    </v>
+                    <v class="ev" wx:else></v>
+                </v>
+                <v class="th">
+                    <iy tagList="{{item.userTagVolist}}"></iy>
+                </v>
+                <v class="vy">成员：<text class="emt">{{item.desensitiMemberNumStr}}</text>
+                </v>
+                <v class="vy">跟团人次：<text class="emt">{{item.desensitiSupplyOrderCntStr}}</text>
+                </v>
+            </v>
+        </v>
+    </v>
+</template>
+<template name="multiTabList">
+    <v class="emm">
+        <mk bind:onChangeTab="handleChangeTab" selectTabKey="{{selectTabKey}}" style="{{style}}" tabBarList="{{tabBarList}}"></mk>
+        <t></t>
+    </v>
+</template>

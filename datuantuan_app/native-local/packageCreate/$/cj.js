@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.c=void 0,exports.c={data:{showConfirmRedPacketModal:!1},cancelPacketModal(){this.setData({showConfirmRedPacketModal:!1})},openPacketModal(){this.setData({showConfirmRedPacketModal:!0})}};

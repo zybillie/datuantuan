@@ -1,0 +1,44 @@
+<c overHeader bind:close="handleClose" canBgClose="{{false}}" closeType="inner" showClose="{{false}}" wx:if="{{show}}">
+    <v class="a54">
+        <e useNew bind:onImpr="onImpr">
+            <v class="fo">
+                <v class="a55">
+                    <v class="a56"></v>为了你的权益保障 </v>
+                <v class="t">{{isLocalLife?'请确认是否兑换卡券服务？':'请确认是否收到商品？'}}</v>
+            </v>
+            <v class="abd">
+                <v class="abe" wx:for="{{orderGoodsList}}" wx:key="index">
+                    <v class="adg">
+                        <v class="fj">
+                            <g externalClass="m4" mode="aspectFill" resizeWidth="130" src="{{item.thumbUrl}}"></g>
+                        </v>
+                        <v class="a57">
+                            <v class="a58" wx:if="{{item.goodsNameDesc}}">{{item.goodsNameDesc}}</v>
+                            <block wx:else>
+                                <v class="d0">{{item.goodsName}}</v>
+                                <v class="_v">{{item.spec}}</v>
+                            </block>
+                            <v class="adb">
+                                <text class="a59">￥</text>{{item.parentGoodsAmountStr}}</v>
+                        </v>
+                    </v>
+                    <v class="a5_">
+                        <v catch:tap="handleSelect" class="arl a6a" data-index="{{index}}" data-item="{{item}}" data-type="{{CONFIRM_TYPE.RECEIVED}}">
+                            <m select="{{item.selectType===CONFIRM_TYPE.RECEIVED}}"></m>
+                            <text class="a5-">{{item.isLocalLifeOrder?'已兑换':'已收到货'}}</text>
+                        </v>
+                        <v catch:tap="handleSelect" class="arl a6a" data-index="{{index}}" data-item="{{item}}" data-type="{{CONFIRM_TYPE.NOT_RECEIVED}}">
+                            <m select="{{item.selectType===CONFIRM_TYPE.NOT_RECEIVED}}"></m>
+                            <text class="a5-">{{item.isLocalLifeOrder?'未兑换':'尚未收到'}}</text>
+                        </v>
+                        <v catch:tap="handleSelect" class="arl" data-index="{{index}}" data-item="{{item}}" data-type="{{CONFIRM_TYPE.REFUND}}">
+                            <m select="{{item.selectType===CONFIRM_TYPE.REFUND}}"></m>
+                            <text class="a5-">已退款</text>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v catch:tap="handleSubmit" class="lf"> 立即提交 </v>
+        </e>
+    </v>
+</c>

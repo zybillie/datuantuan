@@ -1,0 +1,28 @@
+<c bind:close="closeDialog" showClose="{{false}}">
+    <v class="gk">
+        <a src="wx/5bc4" vClass="gl"></a>
+        <v class="gm">
+            <v class="dd">
+                <v class="t">邀请好友成为“<text>{{owner.userName||owner.nickname}}</text>”的帮卖团长</v>
+                <v class="dl">你将获得推荐佣金：</v>
+                <v class="gn">
+                    <v class="go">好友卖出金额</v>
+                    <v class="gp"></v>
+                    <v class="gq">{{recommendCommissionRate}}%</v>
+                </v>
+                <v class="gr">以2%推荐佣金举例：推荐好友A成为帮卖团长，A每卖出1000元您可获得1000x2%=20元的佣金</v>
+            </v>
+            <v bindtap="handleAgree" class="gs" wx:if="{{showProtocol}}">
+                <v class="gt" wx:if="{{showToast&&!kttIsAgree}}"></v>
+                <v class="gu {{kttIsAgree?'gv':''}}"></v>
+                <v class="gw">我已阅读并同意《<text catchtap="li">快团团推广功能技术服务条款</text>》</v>
+            </v>
+            <v catchtap="lf" class="gx" data-invite-type="helpSell"></v>
+        </v>
+    </v>
+    <v class="q">
+        <j externalClass="h" src="{{bubbleList[bubbleIndex].avatar}}"></j>
+        <v class="d4"> {{bubbleList[bubbleIndex].text}}已推荐团长<text class="gy">{{bubbleList[bubbleIndex].result}}</text>
+        </v>
+    </v>
+</c>

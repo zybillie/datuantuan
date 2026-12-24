@@ -1,0 +1,11 @@
+<r style="display: contents">
+    <el usePlace title="城市选择"></el>
+    <v class="vc">
+        <sv bind:choose="ZF" list="{{fmtRegionModuleList}}" vibrated="{{false}}">
+            <v bind:tap="ZG" class="g4b">
+                <g lazyLoad externalClass="g4c" src="{{imgUtil.getCDNImgURL('wx/194b')}}"></g>
+                <v class="dl">当前定位：{{regionName}}</v>
+            </v>
+        </sv>
+    </v>
+</r>

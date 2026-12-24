@@ -1,0 +1,7 @@
+<v class="fgk" style="height: {{height}}rpx; background-color: {{backgroundColor}}">
+    <v class="fgg {{hasSafeBottom?'fgl':''}}" style="padding-left: {{padding}}px; padding-right: {{padding}}px;">
+        <v bindtap="insertEmoji" class="fgh" data-idx="{{index}}" style="padding-right: {{(index+1)%perLine?extraPadding:0}}px" wx:for="{{emotions}}" wx:key="*this">
+            <v class="fgi __{{item.style}}" style="background-image: url({{source}});"></v>
+        </v>
+    </v>
+</v>

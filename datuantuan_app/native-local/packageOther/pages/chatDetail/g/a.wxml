@@ -1,0 +1,23 @@
+<v class="hvp">
+    <v class="hvq {{showExtendsText?'hvu':''}}">
+        <v catch:tap="handleSelect" class="fhn {{subOrderList.length>1?'hvt':''}} {{showExtendsText?'frd':''}}" data-index="{{index}}" wx:for="{{subOrderList}}" wx:key="index">
+            <v class="vr {{item.isChecked?'lz':''}}" wx:if="{{subOrderList.length>1}}"></v>
+            <v class="dd">
+                <j externalClass="e9" src="{{item.thumbUrl}}"></j>
+                <v class="adg {{subOrderList.length>1?'hvr':''}}">
+                    <v class="d0">{{item.goodsName}}</v>
+                    <v class="fho">
+                        <text class="ep">
+                            <text>¥</text>{{item.goodsPrice}}</text>
+                        <text class="g5">+{{item.goodsNumber}}件</text>
+                    </v>
+                </v>
+            </v>
+            <v class="h9 {{index===0||showExtendsText&&index===2?'hvs':''}}" wx:if="{{subOrderList.length>1}}"></v>
+        </v>
+    </v>
+    <v catch:tap="handleOpen" class="hvv" wx:if="{{showExtendsText}}">展开</v>
+    <v catch:tap="send" class="fhp">
+        <v class="btn">发送该订单</v>
+    </v>
+</v>

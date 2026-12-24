@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{replyInfo:[3,{}],useBubbleTheme:[2,!0]},d:{postOrderInfo:{},total:0,waitCopyMaterialNum:0}});

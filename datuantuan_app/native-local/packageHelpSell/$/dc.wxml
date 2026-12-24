@@ -1,0 +1,29 @@
+<v class="ad0">
+    <v class="aea">
+        <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" customClass="no-margin-search" placeholder="搜索帮卖团长昵称" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
+    </v>
+    <v class="ad1">
+        <v catchtap="pP" class="tab-item help-amount {{showDateSelectorTab?'ad2':''}}">
+            <v class="j2 {{helpActiveTab===HELP_TAB.amountUp||helpActiveTab===HELP_TAB.amountDown?'ad4':''}}">帮卖金额</v>
+            <v class="ad6">
+                <v class="ad7 ad8 {{helpActiveTab===HELP_TAB.amountUp?'ad9':''}}"></v>
+                <v class="ad7 ad_ {{helpActiveTab===HELP_TAB.amountDown?'ad-':''}}"></v>
+            </v>
+        </v>
+        <v class="h9"></v>
+        <v catchtap="pQ" class="tab-item help-order">
+            <v class="j2 {{helpActiveTab===HELP_TAB.orderUp||helpActiveTab===HELP_TAB.orderDown?'ad4':''}}">帮卖订单数量</v>
+            <v class="ad6">
+                <v class="ad7 ad8 {{helpActiveTab===HELP_TAB.orderUp?'ad9':''}}"></v>
+                <v class="ad7 ad_ {{helpActiveTab===HELP_TAB.orderDown?'ad-':''}}"></v>
+            </v>
+        </v>
+        <block wx:if="{{showDateSelectorTab}}">
+            <v class="h9"></v>
+            <v catchtap="pQ" class="tab-item help-order {{showDateSelectorTab?'ad3':''}}" data-source-type="{{SOURCE_TYPE.HELP_SELLER_MANAGE}}">
+                <v class="j2 {{dateRangeVo.displayLabel!=='全部日期'||dateRangeVo.helpSellerType===1?'ad4':''}}"> 筛选 </v>
+                <v class="ad5 {{dateRangeVo.displayLabel!=='全部日期'||dateRangeVo.helpSellerType===1?'lz':''}}"></v>
+            </v>
+        </block>
+    </v>
+</v>

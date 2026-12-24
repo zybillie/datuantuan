@@ -1,0 +1,169 @@
+<p show bind:close="closeSetPanel" title="{{isPreviewLive?'预约红包':'直播红包'}}">
+    <v class="af-" slot="body">
+        <scroll-view scrollY class="bzw">
+            <v class="bzx">
+                <v class="aga">
+                    <v class="bz0 bz1">红包类型</v>
+                    <v bindtap="v5" class="bz2 bz3" data-type="isNormal" data-value="{{1}}">
+                        <m select="{{isNormal}}"></m>
+                        <text>无门槛券</text>
+                    </v>
+                    <v bindtap="v5" class="bz2" data-type="isNormal" data-value="{{false}}">
+                        <m select="{{!isNormal}}"></m>
+                        <text>满减券</text>
+                    </v>
+                </v>
+                <v class="aga">
+                    <v class="bz0">单个金额(元)</v>
+                    <input bindblur="v6" bindinput="v6" class="mz bz4" data-type="couponAmount" placeholder="请输入金额" placeholderStyle="color: #9c9c9c;" type="digit" value="{{couponAmount}}" wx:if="{{isNormal}}"></input>
+                    <block wx:else>
+                        <v class="bz6">
+                            <text>满</text>
+                            <input bindblur="v6" bindinput="v6" class="mz bz5" data-type="couponThreshold" placeholder="请输入" placeholderStyle="color: #9c9c9c;" type="digit" value="{{couponThreshold}}"></input>
+                            <text>元</text>
+                        </v>
+                        <v class="bz6">
+                            <text>减</text>
+                            <input bindblur="v6" bindinput="v6" class="mz bz5" data-type="couponAmount" placeholder="请输入" placeholderStyle="color: #9c9c9c;" type="digit" value="{{couponAmount}}"></input>
+                            <text>元</text>
+                        </v>
+                    </block>
+                </v>
+                <v class="aga">
+                    <v class="bz0">有效期(天)</v>
+                    <input bindblur="v6" bindinput="v6" class="mz" data-type="couponPeriod" placeholder="请输入天数(领取后开始算)" placeholderStyle="color: #9c9c9c;" type="number" value="{{couponPeriod}}"></input>
+                </v>
+                <v class="aga">
+                    <v class="bz0">券总数(张)</v>
+                    <input bindblur="v6" bindinput="v6" class="mz" data-type="couponNum" placeholder="请输入数量" placeholderStyle="color: #9c9c9c;" type="number" value="{{couponNum}}"></input>
+                </v>
+            </v>
+            <v bindtap="v7" class="bz8" wx:if="{{!isPreviewLive}}">
+                <v class="bz9">
+                    <v class="bz_">需满足时长</v>
+                    <v>用户满足设置的观看时长后才可领取红包</v>
+                </v>
+                <v class="bz-">
+                    <block wx:if="{{viewDuration&&viewDuration!=='0'}}">{{viewDuration}}分钟</block>
+                    <block wx:else>无需满足</block>
+                </v>
+                <v class="by_"></v>
+            </v>
+            <v class="aga bzy" wx:if="{{!isPreviewLive}}">
+                <v class="bz0 bz1">领取条件</v>
+                <v bindtap="v5" class="bz2 bz3" data-type="needSubscribe" data-value="{{0}}">
+                    <m select="{{!needSubscribe}}"></m>
+                    <text>无需订阅</text>
+                </v>
+                <v bindtap="v5" class="bz2" data-type="needSubscribe" data-value="{{1}}">
+                    <m select="{{needSubscribe}}"></m>
+                    <text>订阅后可领</text>
+                </v>
+            </v>
+            <v class="aga bzy">
+                <v class="bz0 bz1">适用范围</v>
+                <v bindtap="v5" class="bz2 bz3" data-type="isAllGroup" data-value="{{1}}">
+                    <m select="{{isAllGroup}}"></m>
+                    <text>全部团购可用</text>
+                </v>
+                <v bindtap="v5" class="bz2" data-type="isAllGroup" data-value="{{0}}">
+                    <m select="{{!isAllGroup}}"></m>
+                    <text>指定团购可用</text>
+                </v>
+            </v>
+            <v class="aga bzz" wx:if="{{!isAllGroup}}">
+                <v class="bz0">适用团购</v>
+                <v bindtap="v8" class="bz7">
+                    <v class="ek">
+                        <block wx:if="{{activityNo}}">{{activityTitle}}</block>
+                        <text wx:else>未选择</text>
+                    </v>
+                    <v class="by_"></v>
+                </v>
+            </v>
+            <v class="b0a">
+                <g externalClass="b0b" src="https://promotion.pddpic.com/promo/ktt/wx/4f94.png.slim.png"></g>
+                <v class="cz5">
+                    <v class="gr">红包成本由团长承担，订单扣除，团员使用优惠券后，你收到的订单金额=原金额-红包金额</v>
+                    <v class="gr" wx:if="{{isPreviewLive}}">预约红包并非直播间专享优惠券，团员领取后即刻生效，可直接在指定范围内的团购中使用</v>
+                    <v class="gr" wx:else>红包发送后不会立即在直播间生效，会有1-2分钟的延迟，请耐心等待</v>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="jr">
+            <v bindtap="handleCreate" class="btn">发红包</v>
+            <t></t>
+        </v>
+    </v>
+</p>
+<d2 showGrayBottomLine showSelectIcon bind:cancel="v7" bind:onValueChange="onChooseChange" options="{{operateList}}" show="{{showOperatePanel}}" showCancel="{{false}}" title="需满足时长" value="{{viewDuration}}"></d2>
+<p bind:close="v_" customIndex="{{customIndex}}" show="{{showSelectPanel}}" title="选择团购">
+    <v class="b0c" slot="body">
+        <scroll-view scrollY class="b0d">
+            <eg bindonSearch="handleSearchActivity" exClsSearchClass="bys" placeholder="搜索团购标题" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+            <s bind:loadMore="v9" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#F5F5F5" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{listData.length||hasMore}}">
+                <v bindtap="handleSelectActivity" class="fi" data-index="{{index}}" wx:for="{{listData}}" wx:key="index">
+                    <v class="a8x">
+                        <m select="{{item.activityNo===selectActivityNo}}"></m>
+                        <v class="t">{{item.activityTitle}}</v>
+                    </v>
+                    <v class="ag1">
+                        <text>¥</text>{{item.fmtPrice}}</v>
+                    <v class="e9">
+                        <v class="uz" wx:for="{{item.goodsPicList}}" wx:for-item="imgItem" wx:key="*this">
+                            <j>
+                                <g lazyLoad externalClass="e_" mode="aspectFill" resizeWidth="318" src="{{imgItem.picUrl}}"></g>
+                            </j>
+                            <g externalClass="ea" src="{{playIcon}}" wx:if="{{imgItem.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&imgItem.picUrl}}"></g>
+                        </v>
+                    </v>
+                    <v class="by2">
+                        <text class="e2" wx:if="{{item.isPreview}}">未发布</text>
+                        <text class="e3" wx:elif="{{item.isOver}}">已结束</text>
+                        <text class="e3" wx:elif="{{item.isDelete}}">已删除</text>
+                        <text class="e4" wx:elif="{{item.notStarted}}">未开始</text>
+                        <text wx:else>正在跟团中</text>
+                    </v>
+                </v>
+            </s>
+            <v class="tt" wx:elif="{{!isLoading}}">
+                <bw hintText="暂无团购"></bw>
+            </v>
+        </scroll-view>
+        <v class="a80">最多可选一个团购</v>
+        <v class="jr">
+            <v bindtap="wa" class="btn">确定</v>
+        </v>
+        <t></t>
+    </v>
+</p>
+<i customWXContentSlot overDialog wxModal contentClass="lt" id="confirmCreatePacket">
+    <v class="b0e">
+        <v class="b0f" wx:if="{{isPreviewLive}}">预约红包每场直播只可设置一次且后续无法更改，请确认各项配置</v>
+        <v class="b0f" wx:else>红包为{{isNormal?'无门槛':'满减'}}券，成本由团长承担</v>
+        <v class="b0g">
+            <v class="b0h" wx:if="{{isPreviewLive}}">
+                <v class="b0i">红包类型</v>{{isNormal?'无门槛':'满减'}}券 </v>
+            <v class="b0h">
+                <v class="b0i">单个金额(元)</v>
+                <block wx:if="{{isNormal}}">{{couponAmount}}</block>
+                <block wx:else>满{{couponThreshold}}减{{couponAmount}}</block>
+            </v>
+            <v class="b0h">
+                <v class="b0i">有效期(天)</v>{{couponPeriod}} </v>
+            <v class="b0h">
+                <v class="b0i">券总数(张)</v>{{couponNum}} </v>
+            <block wx:if="{{!isPreviewLive}}">
+                <v class="b0h">
+                    <v class="b0i">需满足时长</v>{{viewDuration&&viewDuration!=='0'?viewDuration+'分钟':'无需满足'}} </v>
+                <v class="b0h">
+                    <v class="b0i">领取条件</v>{{needSubscribe?'订阅后可领':'无需订阅'}} </v>
+            </block>
+            <v class="b0h">
+                <v class="b0i">适用范围</v>
+                <block wx:if="{{isAllGroup}}">全部团购可用</block>
+                <v class="b0j" wx:else>{{activityTitle}}</v>
+            </v>
+        </v>
+    </v>
+</i>

@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{show:[2,!1]},m:{hide(){this.t("hide")}}});

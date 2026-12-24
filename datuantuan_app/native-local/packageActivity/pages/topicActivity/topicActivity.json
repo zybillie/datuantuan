@@ -1,0 +1,15 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "black",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 50,
+  "enablePullDownRefresh": false,
+  "navigationBarTitleText": "",
+  "componentPlaceholder": {
+    "a1": "view",
+    "i8": "view",
+    "dw": "view",
+    "dx": "view"
+  }
+}

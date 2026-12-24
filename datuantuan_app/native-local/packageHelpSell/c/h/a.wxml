@@ -1,0 +1,16 @@
+<v class="elk" wx:if="{{showDetailTab}}">
+    <v class="baf">评价明细</v>
+    <v class="w_">
+        <v bind:tap="handleTabSelect" class="a1f {{activeTab===tab?'lz':''}}" data-tab="{{tab}}" wx:for="{{tabList}}" wx:for-item="tab" wx:key="index">{{tabMap[tab].label}}({{tabMap[tab].count}})</v>
+    </v>
+</v>
+<s bindloadMore="loadMore" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" rootMargin="{{300}}" wx:if="{{listData.length}}">
+    <e useNew log="{{tracking.cardEle}}" wx:for="{{listData}}" wx:key="index">
+        <nx bind:updateMessageList="updateMessageList" externalClass="ek7 {{index===0?'a82':''}}" index="{{index}}" isHelpSeller="{{isHelpSeller}}" item="{{item}}" supplyActivityNo="{{supplyActivityNo}}" tracking="{{tracking}}"></nx>
+        <slot></slot>
+    </e>
+</s>
+<v class="tt" wx:if="{{!hasMore&&!listData.length}}">
+    <bw hintText="你还未评价过该团长，快去评价吧" wx:if="{{!showDetailTab&&showToComment}}"></bw>
+    <bw hintText="暂无{{tabMap[activeTab].hint||tabMap[activeTab].label}}" wx:else></bw>
+</v>

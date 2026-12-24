@@ -1,0 +1,3 @@
+<v class="g9a" wx:if="{{showIcon}}">
+    <v bind:tap="ac2" class="cg external-class"></v>
+</v>

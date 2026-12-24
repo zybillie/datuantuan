@@ -1,0 +1,1 @@
+(0,require("../../../../../c").p)({p:{forbidInfo:[3,{},function(t,i){t.visible&&!i.visible&&this.getData()}]},m:{close(){this.t("close")},getData(){this.t("getforbid")},cancelForbid(t){var{item:i}=t.target.dataset;this.t("cancelforbid",i)},getForbid(){this.t("getforbid")}}});

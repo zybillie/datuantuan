@@ -1,0 +1,97 @@
+<r style="display: contents">
+    <el usePlace title="创建批量自动帮卖计划"></el>
+    <v class="em6" wx:if="{{status===1}}">
+        <a src="wx/b44b" vClass="biw" webp="{{false}}"></a>
+        <v class="t">已开启批量自动帮卖</v>
+        <v class="dl">已为你自动帮卖明星团-昨日上新团<block wx:if="{{showClose}}">，持续日期为<v>{{timeRange}}</v>
+            </block>
+        </v>
+    </v>
+    <v class="em6" wx:elif="{{status===0}}">
+        <a src="wx/f3d7" vClass="ej" webp="{{false}}"></a>
+        <v class="t">批量自动帮卖已结束</v>
+        <v class="dl" wx:if="{{showClose}}">持续日期为{{timeRange}}</v>
+    </v>
+    <v class="em7" wx:if="{{status!==-1&&(todayMaxNum||yesterdayNum||todayNum)}}">
+        <v class="baf">
+            <text class="t">批量自动帮卖数据</text>
+            <text class="dl">数据实时更新</text>
+        </v>
+        <v class="bki">
+            <v class="dl2">
+                <v class="ka">{{yesterdayNum}}</v>
+                <v class="dl">昨日已开团数</v>
+            </v>
+            <v class="dl2">
+                <v class="ka">{{todayMaxNum}}</v>
+                <v class="dl">今日可开团数上限</v>
+            </v>
+            <v class="dl2">
+                <v class="ka">{{todayNum}}</v>
+                <v class="dl">今日已开团数</v>
+            </v>
+        </v>
+    </v>
+    <v class="em2">
+        <v class="baf" wx:if="{{status!==-1}}">
+            <text class="t">批量自动帮卖详情</text>
+        </v>
+        <v class="item">
+            <v class="left">帮卖范围</v>
+            <v class="right">明星团-每日上新</v>
+        </v>
+        <v class="item">
+            <v class="left">帮卖频率</v>
+            <v class="right">每2分钟开1个团</v>
+        </v>
+        <v class="item">
+            <v class="left">持续时间</v>
+            <v class="right">8点-22点</v>
+        </v>
+        <v bindtap="{{status===-1?'HD':''}}" class="item" data-log="8439310" data-type="open" wx:if="{{status===-1||showClose}}">
+            <v class="left">持续日期</v>
+            <v class="right {{timeRange?'':'v4'}}">
+                <v wx:if="{{timeRange}}">{{timeRange}}</v>
+                <block wx:else>
+                    <v>请选择</v>
+                    <v class="d"></v>
+                </block>
+            </v>
+        </v>
+    </v>
+    <hw bind:confirm="setDataBooleanChange" data-disable="{{!timeRange}}" data-log="8439309" data-msg="请先选择持续日期" data-path="showConfirmDialog" okDisable="{{!timeRange}}" okText="开启批量自动帮卖" wx:if="{{status===-1}}"></hw>
+    <hw bind:confirm="HH" okText="重新设置批量自动帮卖" wx:elif="{{status===0}}"></hw>
+    <hw bind:cancel="HF" bind:confirm="HD" cancelText="取消批量自动帮卖" okText="修改自动帮卖时间" type="cancel-confirm" wx:elif="{{showClose}}"></hw>
+    <p bind:close="setDataBooleanChange" data-path="showTimePicker" show="{{showTimePicker}}" title="选择持续日期">
+        <v class="em3" slot="body">
+            <v bindtap="handleChangeTime" class="em4">
+                <v class="em5 {{timePickerInfo.duration===3?'cgx':''}}" data-index="3">3个月</v>
+                <v class="em5 {{timePickerInfo.duration===6?'cgx':''}}" data-index="6">半年</v>
+                <v class="em5 {{timePickerInfo.duration===12?'cgx':''}}" data-index="12">一年</v>
+            </v>
+            <v bindtap="setDataBooleanChange" class="s_" data-path="timePickerInfo.renewal">
+                <m select="{{timePickerInfo.renewal}}"></m>
+                <v class="em1">到期后自动续期</v>
+            </v>
+            <hw bind:confirm="HE" okText="确定"></hw>
+        </v>
+    </p>
+    <c bind:close="setDataBooleanChange" canBgClose="{{false}}" closeType="inner" data-path="showConfirmDialog" wx:if="{{showConfirmDialog}}">
+        <v class="div">
+            <v class="t">温馨提示</v>
+            <v>
+                <v class="ao5">1. 开启批量自动帮卖后，系统将根据你选择的帮卖频率和帮卖数量，进行自动帮卖</v>
+                <v class="ao5">2. 当帮卖团数达到每日最高帮卖团数上限后，将停止自动帮卖</v>
+                <v class="ao5">3. 自动帮卖的为明星团-昨日上新团</v>
+                <v class="ao5">4. 允许随时停止和开启批量自动帮卖</v>
+                <v class="ao5">5. 你开启本功能后，批量自动帮卖将视为你本人的行为，与帮卖团相关的售后等纠纷由你自行处理并承担相应的责任，与快团团无关</v>
+            </v>
+            <v bindtap="setDataBooleanChange" class="by-" data-path="isAccept">
+                <m select="{{isAccept}}"></m>
+                <v class="em1">我已阅读并同意以上内容</v>
+            </v>
+            <v bindtap="{{isAccept?'handleOpen':'disableMessage'}}" class="uo {{isAccept?'':'b'}}" data-log="8439314" data-message="请先勾选“我已阅读并同意以上内容”">确定</v>
+        </v>
+    </c>
+    <an id="_wxModal"></an>
+</r>

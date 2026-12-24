@@ -1,0 +1,5 @@
+<v class="agr {{goodsInfo.quantityType!==1&&goodsInfo.quantity<=20?'dnw':''}}">
+    <text wx:if="{{goodsInfo.quantityType===1}}">库存不限</text>
+    <text wx:elif="{{goodsInfo.quantity>1000000&&goodsInfo.quantityType===0}}">剩100w+件</text>
+    <text wx:else>{{goodsInfo.quantity<=20?'仅剩':'剩'}}<text class="agp">{{goodsInfo.quantity}}</text>件</text>
+</v>

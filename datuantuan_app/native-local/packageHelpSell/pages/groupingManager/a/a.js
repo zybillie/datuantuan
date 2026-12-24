@@ -1,0 +1,1 @@
+var r=require("../../../../c"),e=require("../../../$/q");require("../../../../n/bh/a"),(0,r.p)({b:[e.m],p:{},d:{},m:{handleModify(e){var{index:i}=(0,r.g)(e),{sortList:t}=this.data;this.t("handleModify",{groupInfo:t[i]})}}});

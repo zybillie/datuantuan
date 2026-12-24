@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.q=void 0;var e=require("./lb");exports.q={url:"/api/ktt_group/activity_query/query_group_atmosphere",$c:!0,$e:!0,logFilter:e.a};

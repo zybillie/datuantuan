@@ -1,0 +1,1 @@
+var o=require("../../c");(0,o.p)({p:{},lifetimes:{ready:(0,o._)(function(){var e=this;return e.t("onConfirmCommonToast"),(0,o.f)(e.$showModal({title:"设置推荐团长佣金",confirmText:"去设置",showCancel:!1,id:"recoHelpSellDialog"}),function(t){t.confirm&&(0,o.O)({url:o.L.setRecoCommison}),e.t("close")})})},m:{close(){this.t("close")}}});

@@ -1,0 +1,14 @@
+<v class="eea" style="{{momentsResourceList.length===4?'padding-right:64rpx':''}}" wx:if="{{momentsResourceList&&momentsResourceList.length}}">
+    <j catchtap="handlePreviewImg" data-index="{{index}}" externalClass="eeb {{momentsResourceList.length===1?'eed':'eec'}}" wx:if="{{isFeedsItemDetail||!isFeedsItemDetail&&index<9}}" wx:for="{{momentsResourceList}}" wx:key="*this">
+        <a mode="aspectFill" resizeWidth="{{momentsResourceList.length===1?388:282}}" src="{{item.url}}" vClass="{{momentsResourceList.length===1?'eed':'uz'}}" wx:if="{{item.type===0}}"></a>
+        <block wx:else>
+            <a mode="aspectFill" resizeWidth="{{momentsResourceList.length===1?388:282}}" src="{{item.coverUrl}}" vClass="{{momentsResourceList.length===1?'eed':'uz'}}"></a>
+            <a src="wx/e98b" vClass="ea"></a>
+        </block>
+        <v class="eee" wx:if="{{momentsResourceList.length>9&&index==8}}">
+            <v class="eef"> +{{momentsResourceList.length-9}} </v>
+        </v>
+        <v catchtap="handleSelect" class="gu {{momentsResourceList.length===1?'eeg':''}} {{selectedMap[item.url]?'gv':''}}" data-index="{{index}}" wx:elif="{{showSelect}}"></v>
+    </j>
+</v>
+<m8 enableWXPreview bindclose="setDataBooleanChange" current="{{previewIndex}}" data-path="showMediaPreviewer" sources="{{momentsImgaes}}" wx:if="{{showMediaPreviewer}}"></m8>

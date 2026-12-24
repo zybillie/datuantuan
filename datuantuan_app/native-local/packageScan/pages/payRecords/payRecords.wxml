@@ -1,0 +1,57 @@
+<template name="record-template">
+    <v catch:tap="handleRecordClick" class="fpd" data-record="{{record}}">
+        <v class="d5p">
+            <j externalClass="h" src="{{record.avatar}}"></j>
+        </v>
+        <v class="fpe">
+            <v class="fpf">{{record.nickName}}</v>
+            <v class="eyw">
+                <v class="alo">{{record.dateTimeStr}}</v>
+                <v class="fpg">({{record.codeName}})</v>
+            </v>
+        </v>
+        <v class="cml"> +{{record.orderAmount}} </v>
+    </v>
+</template>
+<r style="display: contents">
+    <el usePlace title="交易记录"></el>
+    <v class="fqe" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+        <v class="fqf" id="filter-condition-bar">
+            <v class="left">
+                <picker bind:change="changeSelectDate" end="{{validEndDate}}" headerText="选择查询日期" mode="date" value="{{currentFilterInfo.date}}">
+                    <v class="fqg">
+                        <v class="fqh"> {{currentFilterInfo.displayDate}} </v>
+                        <v class="fqi"></v>
+                    </v>
+                </picker>
+                <v class="b8c">
+                    <v class="ddj">收入￥{{currentFilterInfo.dayReceiveAmt}}</v>
+                </v>
+            </v>
+            <v catch:tap="handleSelectCode" class="right">
+                <v class="cr0">{{selectedCode.codeName}}</v>
+                <v class="fpn"></v>
+            </v>
+        </v>
+    </v>
+    <v class="fqj">
+        <v class="b8b">
+            <s bind:loadMore="loadMoreRecord" hasMore="{{hasMoreRecord}}" loading="{{isLoading}}" noMoreBgColor="" noMoreText="{{recordList.length>0?'没有更多了':''}}" rootMargin="{{1000}}" wx:if="{{recordList.length}}">
+                <v class="enu">
+                    <v class="l7" wx:for="{{recordList}}" wx:key="index">
+                        <v class="fqk {{index===0?'a6a':''}}" wx:if="{{item.type}}">
+                            <v class="fql">
+                                <q2 bind:enter="handleDayEnter" bind:leave="handleDayLeave" record="{{item}}" topHeight="{{kttHeader.navBarHeightRpx}}"></q2>
+                            </v>
+                        </v>
+                        <template is="record-template" data="{{record:item}}" wx:else></template>
+                    </v>
+                </v>
+            </s>
+            <v class="tt" wx:else>
+                <bw hintText="暂无交易记录" type="default"></bw>
+            </v>
+        </v>
+    </v>
+    <q3 bind:change="changeSelectCode" bind:close="closeSelectCodePanel" selectedCode="{{selectedCode}}" show="{{showSelectCodePanel}}"></q3>
+</r>

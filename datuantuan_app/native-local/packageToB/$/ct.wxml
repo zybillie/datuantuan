@@ -1,0 +1,17 @@
+<v bind:tap="onClick" style="color: {{customTextColor}}" wx:if="{{!hideText}}"> {{showText?showText:value}}
+</v>
+<p overHeader slow bind:close="hide" bodyClass="gk" show="{{show}}">
+    <v class="w_" slot="body">
+        <slot></slot>
+        <v class="w-">
+            <v bindtap="cancel" class="xa _">取消</v>
+            <v bindtap="confirm" class="xa">确定</v>
+        </v>
+        <picker-view immediateChange bindchange="oK" style="width: 100%; height: {{height}}rpx;" value="{{dateTimeArrayIndex}}">
+            <picker-view-column hidden="{{columnIndex.length&&!util.include(columnIndex,index)}}" wx:for="{{dateTimeArray}}" wx:for-item="colArray" wx:key="*this">
+                <v class="tab-item" wx:for="{{colArray}}" wx:key="*this">{{item}}</v>
+            </picker-view-column>
+        </picker-view>
+        <t></t>
+    </v>
+</p>

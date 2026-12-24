@@ -1,0 +1,8 @@
+<v class="doq" wx:if="{{goodsInfo.goodsId||goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}"> (<block wx:if="{{goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">本团已售</block>
+    <block wx:else>已{{groupName}}</block>
+    <text class="ll">{{goodsInfo.soldQuantity||0}}件</text>， <text wx:if="{{goodsInfo.reserveQuantity>0}}">支付中<text class="ll">{{goodsInfo.reserveQuantity||0}}件</text>，</text> 可售卖数量<text class="ll" wx:if="{{goodsInfo.quantityType===1}}">不限</text>
+    <block wx:elif="{{goodsInfo.goodsMaterialType===GOODS_MATERIAL_TYPE.SYNCHRONIZE}}">
+        <text class="ll">{{goodsInfo.quantity}}</text>件</block>
+    <block wx:else>
+        <text class="ll">{{goodsInfo.totalQuantity-goodsInfo.soldQuantity-goodsInfo.reserveQuantity}}</text>件</block>)
+</v>

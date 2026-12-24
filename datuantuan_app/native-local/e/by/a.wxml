@@ -1,0 +1,22 @@
+<v class="aeg" style="width: {{itemWidth}}rpx;height: {{itemHeight}}rpx">
+    <v catchtap="addImage" class="aei" style="{{itemBorderRadius?'border-radius:'+itemBorderRadius+'rpx':''}}" wx:if="{{!(data.url||data.path&&!data.finished)&&(showAddBtn||canEdit||!hideAddBtn)}}">
+        <a src="{{addBgImg}}" vClass="aej" wx:if="{{addBgImg}}"></a>
+        <v class="aek" wx:else>
+            <v class="ael {{itemWidth<130?'aem':''}}"></v>
+            <v class="aen {{itemWidth<130?'aeo':''}}">{{addTitle}}</v>
+        </v>
+    </v>
+    <block wx:elif="{{data.url||data.path&&!data.finished}}">
+        <v class="fs {{noGrayBg?'':'aer'}}" wx:if="{{data.url}}">
+            <a lazyLoad catchtap="previewGalleries" mode="aspectFill" noProcessUrl="{{noProcessUrl}}" resizeWidth="{{itemWidth*1.5}}" src="{{data.url}}" vClass="aef img-class"></a>
+            <ch imgWidthRpx="{{itemWidth}}" markInfo="{{markInfo}}" wx:if="{{markInfo&&markInfo.markId}}"></ch>
+        </v>
+        <v class="aeh" wx:elif="{{data.path}}">
+            <image class="aef img-class" mode="aspectFill" src="{{data.path}}"></image>
+        </v>
+        <v catchtap="deleteGallery" class="bq close-class" wx:if="{{canEdit}}"></v>
+        <v class="aep aeq" style="{{data.hint.style}}" wx:if="{{data.hint}}">
+            <a externalStyle="{{data.hint.logoStyle}}" src="{{data.hint.logo}}" wx:if="{{data.hint.logo}}"></a> {{data.hint.text}} </v>
+        <v bindtap="changeImage" class="aep" wx:elif="{{data.showChangeHint&&canEdit}}">建议点击替换</v>
+    </block>
+</v>

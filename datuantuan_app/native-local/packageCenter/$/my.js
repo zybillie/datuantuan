@@ -1,0 +1,1 @@
+(0,require("../../c").p)({externalClasses:["external-class"],p:{item:[3,[],function(t){var{width:a,height:i}=t||{};if(a&&i){var e=a/i*32;this.s({adjustWidthRpx:e})}}]},d:{adjustWidthRpx:0},m:{handleTap(){var{onClick:t}=this.data.item;t&&t()}}});

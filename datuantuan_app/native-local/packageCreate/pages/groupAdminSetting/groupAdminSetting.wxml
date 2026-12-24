@@ -1,0 +1,37 @@
+<r style="display: contents">
+    <el usePlace title="团管理员设置"></el>
+    <v class="be5">
+        <v class="sticky-area" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+            <v class="t7">
+                <eg bind:onSearch="handleSearch" exClsSearchClass="ar4" placeholder="搜索微信昵称/备注" placeholderStyle="color: #9C9C9C" searchValue="{{searchText}}"></eg>
+            </v>
+        </v>
+        <s bind:loadMore="loadUserList" exClsNoMoreClass="ts" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{userList.length}}">
+            <v class="list-container">
+                <v class="ack" wx:for="{{userList}}" wx:key="index">
+                    <v class="d7w" wx:if="{{index===firstNormalUserIndex}}"></v>
+                    <v class="d7x">
+                        <v class="d7n">
+                            <j externalClass="h" src="{{item.avatar}}"></j>
+                            <v class="abm d7o" wx:if="{{item.isGroupOwner}}">团长</v>
+                            <v class="abm d7p" wx:elif="{{item.isAdmin}}">管理员</v>
+                            <v class="abm d7q" wx:elif="{{item.isGroupAdmin}}">团管理员</v>
+                        </v>
+                        <v class="d7r">
+                            <v class="j2 rt">{{item.nickname}}</v>
+                            <v class="d7s rt" wx:if="{{item.recentVisitStr}}"> {{item.recentVisitStr}}前{{item.activeText||'查看'}}{{item.recentVisitActivityName||''}} </v>
+                        </v>
+                        <v class="d7y" wx:if="{{!item.isGroupOwner&&!item.isAdmin}}">
+                            <v bindtap="toggleUserGroupAdmin" class="u6 btn" data-idx="{{index}}" wx:if="{{item.isGroupAdmin}}">取消团管理员</v>
+                            <v bindtap="toggleUserGroupAdmin" class="agb btn" data-idx="{{index}}" wx:else>设为团管理员</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </s>
+        <v class="tt" wx:elif="{{!loading}}">
+            <a src="wx/ed1f.png" vClass="bl4"></a>
+            <v class="lq">暂无数据</v>
+        </v>
+    </v>
+</r>

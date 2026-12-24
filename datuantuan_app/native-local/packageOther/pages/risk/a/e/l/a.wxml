@@ -1,0 +1,21 @@
+<v bindtouchcancel="onSliderEnd" bindtouchend="onSliderEnd" bindtouchmove="onSliderMove" bindtouchstart="onSliderStart">
+    <v class="ib5" id="captcha">
+        <v class="m4">
+            <image bindload="handleImageLoad" class="__image-bg" src="{{sliderImgBg}}"></image>
+        </v>
+        <v class="iek {{error?'fmy':moving?'yw':'wn'}}">
+            <block wx:if="{{!moving&&!error}}"> 向右拖动滑块填充拼图 </block>
+        </v>
+        <v class="tq">
+            <movable-area class="ieq">
+                <movable-view class="iel" direction="horizontal" style="font-size: 0;" x="{{sliderX}}">
+                    <v class="ier" id="puzzle">
+                        <image class="aef" src="{{sliderImgItem}}" style="top: {{imageItemTop}}px; height: {{type==='22'?'258':'96.75'}}rpx;" wx:if="{{sliderImgItem}}"></image>
+                    </v>
+                    <image class="btn" id="block" src="https://promotion.pddpic.com/vgt/{{error?'red':moving?'green':'white'}}_slider.png"></image>
+                </movable-view>
+            </movable-area>
+        </v>
+        <v catch:tap="onRefresh" class="gp et7"></v>
+    </v>
+</v>

@@ -1,0 +1,1 @@
+var e=require("../../c"),t=require("../$/b3");(0,e.p)({p:{bubbleList:[4,[]],isSkuEternity:[2,!1]},d:{curBubble:{avatar:"",nickname:"",timeStr:"",actionStr:"",actionType:t.B.VISIT},typeText:{1:"正在浏览",2:"已加购",3:"已经跟团",4:"已经订阅"},BUBBLE_ACTION_TYPE:t.B},m:{handleBubbleChange(t){var{bubbleInfo:b}=(0,e.g)(t);this.s({curBubble:b})}}});

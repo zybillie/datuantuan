@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({p:{bizToastData:[3,{}]},lifetimes:{attached(){this.t("onConfirmCommonToast")}},d:{},m:{close(){this.t("close")},tR(){this.close();var{bizToastData:a}=this.data;(0,t.O)({url:t.L.liveBroadcastPreview,params:{ktt_show_id:a.kttShowId,live_extra_id:a.externalSourceId}})}}});

@@ -1,0 +1,1 @@
+var r=require("../../../../c"),e=require("../../../c");(0,r.p)({p:{ownerUserNo:[0,""],ownerAvatar:[0,""],ownerNickname:[0,""],vipBaseInfo:[3,{}]},d:{VIP_CARDS_BG:e.V},m:{na(){(0,r.O)({url:r.L.captain,params:{user_no:this.data.ownerUserNo}})}}});

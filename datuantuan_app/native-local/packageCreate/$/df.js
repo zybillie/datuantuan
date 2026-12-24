@@ -1,0 +1,1 @@
+var e=require("../../c");(0,e.p)({d:{},p:{contentList:[4,[]],itemContent:[3,{}],type:Number},m:{manage(){this.t("manageLabel",{unique:this.data.itemContent.unique})},remove(t){var{index:i}=(0,e.g)(t);this.t("removeLabel",{index:i,unique:this.data.itemContent.unique})}}});

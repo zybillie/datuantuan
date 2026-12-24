@@ -1,0 +1,1 @@
+var s=require("../../c");require("../../n/bh/a"),(0,s.p)({p:{goodsStatusTipList:[4,[]],goodsList:[4,[]],goodsCount:[1,0]},m:{showGoodsList(){this.t("showGoodsList")},pI(o){var{idx:t}=(0,s.g)(o),{goodsId:i,hintType:d}=this.data.goodsStatusTipList[t];2===d?this.t("showIntroDetail",{goodsId:i}):this.showGoodsList()}}});

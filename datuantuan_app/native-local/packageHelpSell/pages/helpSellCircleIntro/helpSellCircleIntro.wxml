@@ -1,0 +1,127 @@
+<r style="display: contents">
+    <el usePlace bind:showHeaderChange="handleHeaderChange" showHeader="{{false}}">
+        <v class="bun">
+            <a src="wx/2b4d" vClass="cob" webp="{{false}}" wx:if="{{showHeader}}"></a>
+            <a src="wx/6441" vClass="cob" webp="{{false}}" wx:else></a>
+        </v>
+    </el>
+    <v class="arn"></v>
+    <v class="bk6">
+        <v class="eq5">
+            <block wx:if="{{isB}}">
+                <v>我的推广主页</v>
+                <v class="z">
+                    <v bindtap="handleToGuide" class="btn">使用攻略</v>
+                    <v bindtap="handleEdit" class="btn">编辑主页</v>
+                </v>
+            </block>
+            <block wx:else>
+                <v>TA的帮卖圈子</v>
+                <button class="btn eq6" openType="share">推荐给更多好友</button>
+            </block>
+        </v>
+        <v class="fo">
+            <v class="bb8">
+                <a src="{{avatar}}" vClass="h" webp="{{false}}"></a>
+                <v class="j2">{{nickname}}</v>
+                <v bind:tap="Iw" class="atx">
+                    <a src="wx/fe9e" vClass="fd" webp="{{false}}"></a>加微 </v>
+            </v>
+            <v class="ees">
+                <v class="lj" wx:for="{{promiseLabels}}">{{item}}</v>
+            </v>
+        </v>
+        <v class="eq7">
+            <v class="t">个人介绍</v>
+            <v bindtap="handleToRelationIntroduce" class="dl" data-introduce="1">
+                <v class="dac">{{previewPersonIntro||'暂无描述'}}</v>
+                <v class="d"></v>
+            </v>
+            <v class="eq9">
+                <block wx:for="{{personIntro}}">
+                    <a lazyLoad mode="aspectFill" src="{{item.contentList[0]}}" vClass="uz" webp="{{false}}" wx:if="{{item.type===IntroMediaType.POSTER}}"></a>
+                    <block wx:elif="{{item.type===IntroMediaType.THUMBNAIL}}">
+                        <a lazyLoad mode="aspectFill" src="{{thumbnail}}" vClass="uz" webp="{{false}}" wx:for="{{item.contentList}}" wx:for-item="thumbnail"></a>
+                    </block>
+                </block>
+            </v>
+        </v>
+        <v bindtap="IA" class="bj3">
+            <a src="wx/388e" vClass="aio" webp="{{false}}"></a>
+            <v class="b2s">助你快速玩转快团团！超多运营秘籍在这里</v>
+            <v class="a42">查看</v>
+        </v>
+        <v class="eq7 eq8">
+            <v bindtap="Iv" class="eq_">
+                <v class="a5d">{{shortNickname}}为你精选优质团长</v>
+            </v>
+            <v bindtap="Iv" class="eq-">
+                <v class="era" wx:for="{{hsellCircleVolist}}">
+                    <v class="left">
+                        <a lazyLoad mode="aspectFill" src="{{item.avatar}}" vClass="h" webp="{{false}}"></a>
+                    </v>
+                    <v class="right">
+                        <v class="j2">{{item.nickname}}</v>
+                        <v class="ees">
+                            <iy tagList="{{item.userTagVolist}}"></iy>
+                        </v>
+                        <v class="dy">
+                            <v class="erb">成员：</v>
+                            <v class="y5">{{item.memberNumStr}}</v>
+                            <v class="erb">跟团人次：</v>
+                            <v class="y5">{{item.supplyOrderCntStr}}</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="erc">
+                <e longObserver useNew bind:onEnter="Ir" bind:onLeave="Is" bindtap="Iv">查看更多</e>
+            </v>
+        </v>
+        <v class="eq7">
+            <v class="t">帮卖必看</v>
+            <v bindtap="handleToRelationIntroduce" class="dl">
+                <v class="dac">{{previewHelpSellIntro||'暂无描述'}}</v>
+                <v class="d"></v>
+            </v>
+            <v class="eq9">
+                <block wx:for="{{helpSellIntro}}">
+                    <a lazyLoad mode="aspectFill" src="{{item.contentList[0]}}" vClass="uz" webp="{{false}}" wx:if="{{item.type===IntroMediaType.POSTER}}"></a>
+                    <block wx:elif="{{item.type===IntroMediaType.THUMBNAIL}}">
+                        <a lazyLoad mode="aspectFill" src="{{thumbnail}}" vClass="uz" webp="{{false}}" wx:for="{{item.contentList}}" wx:for-item="thumbnail"></a>
+                    </block>
+                </block>
+            </v>
+        </v>
+    </v>
+    <block wx:if="{{isB}}">
+        <t deltaHeight="138"></t>
+        <v class="ha">
+            <v bindtap="Iy" class="erd" wx:if="{{showMaskBtn}}"></v>
+            <v bindtap="Iz" class="btn"> 分渠道分享主页 <v class="ehm">统计不同渠道数据</v>
+            </v>
+            <t></t>
+        </v>
+    </block>
+    <hw bind:confirm="Iv" okText="查看更多" type="confirm" wx:elif="{{showCFooter}}"></hw>
+    <t wx:else></t>
+    <c bind:close="setDataBooleanChange" closeType="inner" data-path="showCodePopup" wx:if="{{showCodePopup}}">
+        <v class="ere">
+            <v class="t">加微二维码</v>
+            <v class="dl">扫码加交流群，学习更多帮卖技巧</v>
+            <a noProcessUrl mode="aspectFit" src="{{code}}" vClass="uz" webp="{{false}}"></a>
+            <v bindtap="saveImage" class="a71" data-path="showCodePopup">保存图片</v>
+        </v>
+    </c>
+    <h bind:save="Ix" shareImage="{{shareImage}}" show="{{showShareImage}}"></h>
+    <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" showClose="{{false}}" wx:if="{{showAuthSignProtocol}}"></a1>
+    <c bind:close="setDataBooleanChange" canBgClose="{{false}}" closeType="inner" data-path="showCreateSuccessDialog" wx:if="{{showCreateSuccessDialog}}">
+        <v class="erf">
+            <v class="t">专属主页创建成功！</v>
+            <v class="dd">你可以再次编辑主页，也可以向帮卖团长分享哦</v>
+            <v bindtap="setDataBooleanChange" class="uo" data-path="showCreateSuccessDialog">我知道了</v>
+        </v>
+    </c>
+    <e7 pageSn="{{pageSn}}"></e7>
+    <t></t>
+</r>

@@ -1,0 +1,3 @@
+<v class="ahw {{fade?'us':''}} {{beautify?'ahx':''}}" style="{{topValueInFixedPosition?'top: '+topValueInFixedPosition:''}}" wx:if="{{display&&toastMessage}}">
+    <text>{{toastMessage}}</text>
+</v>

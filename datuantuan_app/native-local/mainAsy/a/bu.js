@@ -1,0 +1,1 @@
+(0,require("../../c").p)({options:{multipleSlots:!0},p:{show:[2,!1],haveBefore:[2,!1],options:[4,[]],disabledMap:[3,{}]},d:{},m:{cancel(){this.t("cancel")},chooseChange(e){this.t("chooseChange",e.detail)}}});

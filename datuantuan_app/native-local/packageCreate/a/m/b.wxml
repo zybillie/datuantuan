@@ -1,0 +1,40 @@
+<block wx:for="{{goodsPropTemplateList}}" wx:key="index">
+    <v catchtap="handleEditItemClick" class="xe" wx:if="{{item.displayType===GOODS_PROP_TYPE.INPUT}}">
+        <v class="boe doj">{{item.desc}}<text class="dok" wx:if="{{goodsPropRequire.checkGoodsPropRequire(item,goodsPropDataMp)}}">*</text>
+        </v>
+        <v class="a-m">
+            <input bindblur="Fw" bindinput="L" class="a_e" data-maxlength="100" data-maxlength-message="{{item.desc}}最多100个字符" data-path="goodsPropDataMp.{{item.name}}" data-prop-name="{{item.name}}" disabled="{{disabled}}" placeholder="{{item.name==='food_sc_license_no'?'请输入以SC或QS开头的许可证号':'请输入'+item.desc}}" placeholderClass="c" value="{{goodsPropDataMp[item.name]}}"></input>
+            <v class="a4o" wx:if="{{item.unit}}">{{item.unit}}</v>
+        </v>
+    </v>
+    <v bindtap="handleEditItemClick" class="xe doc" wx:elif="{{item.displayType===GOODS_PROP_TYPE.IMAGE}}">
+        <v class="dog">
+            <v class="doh">
+                <v class="doi">
+                    <v class="boe">{{item.desc}}<text class="dok" wx:if="{{item.isRequired}}">*</text>
+                    </v>
+                    <g bindtap="Fp" externalClass="cqr" src="https://promotion.pddpic.com/promo/ktt/wx/b1cb44.png.slim.png" wx:if="{{item.name==='pesticide_label_images'}}"></g>
+                </v>
+                <v class="dol">
+                    <text>{{goodsPropDataMp[item.name].length||0}}</text>/10 (长按拖拽可调整顺序)</v>
+            </v>
+            <v bindtap="Fq" class="don" data-list="{{item.exampleImageList}}" wx:if="{{item.exampleImageList.length}}"> 查看示例 </v>
+        </v>
+        <v class="dof">
+            <ee useDefaultUpload useOriginal bind:onGalleryUrlChange="Fr" canEdit="{{!disabled}}" countOneLine="{{5}}" data-path="goodsPropDataMp.{{item.name}}" galleryUrl="{{goodsPropDataMp[item.name]}}" grap="{{24}}" imgClass="doe" isRect="{{false}}" itemClass="dod" itemBorderRadius="{{6}}" itemHeight="{{118}}" itemWidth="{{118}}" length="{{10}}"></ee>
+        </v>
+    </v>
+    <v catchtap="Fu" class="xe" data-index="{{index}}" wx:elif="{{item.displayType===GOODS_PROP_TYPE.SELECT}}">
+        <v class="boe doj">{{item.desc}}<text class="dok" wx:if="{{item.isRequired}}">*</text>
+        </v>
+        <v class="a-m">{{goodsPropDataMp[item.name]||'请选择'+item.desc}}</v>
+        <v class="dom"></v>
+    </v>
+    <v bindtap="Fs" class="xe" wx:elif="{{item.displayType===GOODS_PROP_TYPE.DATE}}">
+        <v class="boe doj"> {{item.desc}}<text class="dok" wx:if="{{goodsPropRequire.checkGoodsPropRequire(item,goodsPropDataMp)}}">*</text>
+        </v>
+        <g3 bind:change="handleDateChange" class="dob" columnIndex="{{DATE_PICKER_COLUMNS}}" customTextColor="{{goodsPropDataMp[item.name]?'#58595b':'#9c9c9c'}}" data-name="{{item.name}}" disabled="{{disabled}}" showText="{{goodsPropDataMp[item.name]||'请选择'+item.desc}}" value="{{goodsPropDataMp[item.name]}}"></g3>
+        <v class="dom"></v>
+    </v>
+</block>
+<d2 show showGrayBottomLine showSelectIcon bind:cancel="setDataBooleanChange" bind:onValueChange="gt" data-path="showOperatePanel" options="{{operateSelectInfo.optionList}}" showCancel="{{false}}" title="{{operateSelectInfo.desc}}" value="{{goodsPropDataMp[operateSelectInfo.name]}}" wx:if="{{showOperatePanel}}"></d2>

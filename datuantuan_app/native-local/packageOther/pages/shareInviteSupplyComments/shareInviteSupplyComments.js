@@ -1,0 +1,1 @@
+var e=require("../../$/a5"),a=require("../../../c");(0,e.p)({pageProperties:{page_sn:0,page_name:""},onShareAppMessage(){return this.$share({type:a.gn.default,defaultShareInfo:{imageUrl:(0,a.u)("wx/b9ba"),title:"邀请您评价明星团长啦~",path:a.L.inviteCommentSupply}})}});

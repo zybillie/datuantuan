@@ -1,0 +1,52 @@
+<c overHeader bind:close="handleClose" canBgClose="{{false}}" closeType="inner">
+    <v class="gk">
+        <v class="a7b" wx:if="{{defaultAvatarList&&salesTip}}">
+            <a src="{{item}}" vClass="h {{index===0?'a7c':''}}" wx:for="{{defaultAvatarList}}"></a>
+            <v class="d4">{{salesTip}}</v>
+        </v>
+        <v class="t">订单将在 <cx bind:end="end" endTime="{{payTimeout}}" externalClass="kd"></cx>后关闭 </v>
+        <v bind:tap="af1" class="a61">
+            <block wx:if="{{subOrderList.length===1}}">
+                <v class="a63" wx:for="{{subOrderList}}" wx:for-item="goods">
+                    <a mode="aspectFill" resizeWidth="390" src="{{goods.thumbUrl}}" vClass="m4"></a>
+                    <v class="right">
+                        <v class="j2">{{goods.goodsName}}</v>
+                        <v class="ahc">{{goods.goodsSpecification}}</v>
+                        <v class="y5">共{{goodsNumber}}件，需支付<text class="a62">￥</text>
+                            <text class="g5">{{orderAmount}}</text>
+                        </v>
+                    </v>
+                </v>
+            </block>
+            <block wx:else>
+                <scroll-view enableFlex scrollX class="amb">
+                    <v class="a64" wx:for="{{subOrderList}}" wx:for-item="goods">
+                        <a mode="aspectFill" resizeWidth="390" src="{{goods.thumbUrl}}" vClass="m4"></a>
+                        <v class="j2">{{goods.goodsName}}</v>
+                        <v class="y5">+{{goods.goodsNumber}}件</v>
+                    </v>
+                    <v class="amc"></v>
+                </scroll-view>
+                <v class="a65">
+                    <v class="g5">
+                        <text class="a62">￥</text>
+                        <text class="g5">{{orderAmount}}</text>
+                    </v>
+                    <v class="y5">共{{goodsNumber}}件</v>
+                </v>
+            </block>
+        </v>
+        <v class="a66" wx:if="{{receiverName||receiverMobile||address}}">
+            <a src="wx/5ea9" vClass="gp"></a>
+            <v class="right d4 {{isMention?'a7a':''}}">
+                <v wx:if="{{receiverName||receiverMobile}}">{{receiverName}}<text class="a6_">{{receiverMobile}}</text>
+                </v>
+                <v class="a67" wx:if="{{address}}">
+                    <text class="a6-" wx:if="{{isMention}}">自提点</text>
+                    <v class="a68 {{isMention?'a69':''}}">{{address}}</v>
+                </v>
+            </v>
+        </v>
+        <v bind:tap="handlePay" class="btn">去支付</v>
+    </v>
+</c>

@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="{{isMallForbid?'店铺封禁通知':'团购封禁通知'}}"></el>
+    <v class="fmq">
+        <v class="fmr">
+            <v class="alw">{{userInfo.nickName}}团长：</v>
+            <v class="ah-" wx:if="{{btlType===BTL_TYPE.EXPIRED}}">以下团内容含过期商品信息，请更新保质期图片或者团详内容后重新开团。</v>
+            <v class="ah-" wx:elif="{{btlType===BTL_TYPE.NO_LICENSE}}">您好，以下团购已被封禁。请根据通知前往违规信息页面处理。请将团内商品发布至正确品类，若实际售卖预包装食品、散装食品等请及时上传食品相关资质。若售卖非食品，请对您团购商品的描述及商品品类进行自查。<text bind:tap="handleToViolationList" class="fms">点击此处可立即跳转违规信息页</text>
+            </v>
+            <v class="ah-" wx:else> 你好，因<text bind:tap="handleViewBanRule" class="fms">《快团团禁发商品和信息管理规范》</text>，{{isMallForbid?'您的店铺已被封禁，':'以下团购已被封禁，'}}您可以在小程序或快团团电脑端处理退款。<text class="{{isMallForbid?'':'fmt'}}">后续请确保发布合规团品，否则您的账号将被永久封禁</text>。 </v>
+        </v>
+        <v class="bah">
+            <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}" wx:if="{{activityList.length}}">
+                <v bind:tap="handle2ChainDetail" class="tr" data-idx="{{index}}" wx:for="{{activityList}}" wx:key="activityNo">
+                    <a src="{{item.firstGoodsImg}}" vClass="s7"></a>
+                    <v class="bd3">
+                        <v class="ek">{{item.activityTitle}}</v>
+                        <v class="fm">
+                            <text class="azy">¥</text>{{item.showPrice}}</v>
+                    </v>
+                    <v class="fmu"></v>
+                </v>
+            </s>
+        </v>
+    </v>
+    <t deltaHeight="138"></t>
+    <v class="ha">
+        <v bind:tap="forwardToArticle" class="btn">被封禁的{{isMallForbid?'店铺':'团'}}如何处理</v>
+        <t></t>
+    </v>
+</r>

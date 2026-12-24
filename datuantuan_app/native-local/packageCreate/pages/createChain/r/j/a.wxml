@@ -1,0 +1,19 @@
+<v bindtap="handleChangeLogistics" class="dot d0q">
+    <text class="bfw">{{expressName}}</text>
+    <v class="dym" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}">
+        <v class="cyy" wx:if="{{acgExpressInfoVo.acgExpressType}}">已设置</v>
+        <v class="dps" wx:else>未设置</v>
+        <v class="d"></v>
+    </v>
+    <v class="dym" wx:else>
+        <v class="d3p" wx:if="{{isNearbyGroup&&maxUserCommAlarm&&freqShowStore[FREQUENCY_SHOW_KEY.maxUserCommAlarm]}}"> 你可以创建{{maxUserCommAlarm}}个小区 </v>
+        <v class="cyy" wx:elif="{{subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">
+            <text>{{selectedExpressValue}}</text>
+        </v>
+        <v class="cyy d09 {{editControl[EDIT_CONFIG.canEditLogistics]?'':'d0-'}}" wx:else>
+            <text>{{selectedExpressValue}}</text>
+        </v>
+        <v class="d1h" wx:if="{{useLastExpressType}}">{{useLastExpressType==='recommend'?'推荐使用':'沿用上次'}}</v>
+        <v class="d"></v>
+    </v>
+</v>

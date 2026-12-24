@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.b=void 0,exports.b={url:"/api/janus-to-c/microbusiness/token/exchange",$e:!0};

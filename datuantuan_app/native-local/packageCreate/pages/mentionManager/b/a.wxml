@@ -1,0 +1,12 @@
+<c useDefaultBg bind:close="handleClose" closeType="inner">
+    <v class="ak3">
+        <v class="br">
+            <v class="d-j">
+                <a mode="widthFix" resizeWidth="{{96}}" src="{{nextManager.avatar}}" vClass="d-k" webp="{{false}}"></a>
+                <v class="g4">{{nextManager.nickname}}</v>
+            </v>
+        </v>
+        <v class="cj">邀请TA成为自提点管理员</v>
+        <button class="lm" openType="share">发送邀请</button>
+    </v>
+</c>

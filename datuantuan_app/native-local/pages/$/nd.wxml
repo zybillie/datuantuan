@@ -1,0 +1,19 @@
+<v bindtap="mg" class="hc1" wx:if="{{isRecording}}">
+    <v class="hc3">
+        <v class="b8e">{{leftSec}}</v>
+        <v class="c3d">录音中</v>
+    </v>
+    <v class="d3b">点击结束录制</v>
+</v>
+<v class="hc4" wx:elif="{{value&&value.tempFilePath}}">
+    <v bindtap="{{isPlaying?'ml':'mk'}}" class="hc5">
+        <v class="hc6 {{isPlaying?'b32':''}}"></v>{{value.durationSec}}″ </v>
+    <v bindtap="mh" class="hc7">
+        <v class="hc8"></v>删除重新录制 </v>
+</v>
+<v bindtap="mf" class="hc2" wx:else>
+    <v class="hc3">
+        <v class="b8g"></v>
+    </v>
+    <v class="d3b">点击开始录制</v>
+</v>

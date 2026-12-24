@@ -1,0 +1,63 @@
+<r style="display: contents">
+    <el usePlace title="自提点佣金支出"></el>
+    <v class="gm2">
+        <v class="d_-" wx:if="{{bonusPercentConfig}}">
+            <v class="d-a">本团购自提点佣金方式：{{bonusPercentConfig}}%提成/单</v>
+        </v>
+        <v class="gm3">
+            <v class="cvu">
+                <v class="gm4"> {{manageNum}} <v class="gm5">人</v>
+                </v>
+                <v class="gm6">自提点管理员</v>
+            </v>
+            <v class="cvu">
+                <v class="gm4"> {{orderTotalAmount}} <v class="gm5">元</v>
+                </v>
+                <v class="gm6">订单总金额</v>
+            </v>
+            <v class="cvu">
+                <v class="gm4"> {{bonusOut}} <v class="gm5">元</v>
+                </v>
+                <v class="gm6">奖励支出</v>
+            </v>
+        </v>
+        <v class="gm8">
+            <v bindtap="handleClickFilterTab" class="cp5 {{item.isSelected?'lz':''}}" data-index="{{index}}" wx:for="{{filterTabMapList}}" wx:key="index">
+                <v class="d4">{{item.label}}</v>
+                <v class="gm9">
+                    <v class="aw7 {{item.isSelected&&item.sortOrder===SORT_ORDER.INCREASE?'lz':''}}"></v>
+                    <v class="aw6 {{item.isSelected&&item.sortOrder===SORT_ORDER.DECREASE?'lz':''}}"></v>
+                </v>
+            </v>
+        </v>
+        <v class="gm_">
+            <s bind:loadMore="getMentionCaptainList" exClsNoMoreClass="b52" hasMore="{{hasMoreMentionCaptainList}}" loading="{{mentionCaptainListLoading}}" noMoreBgColor="{{'transparent'}}" noMoreText="没有更多了～">
+                <v class="gm-" wx:for="{{mentionCaptainList}}" wx:key="index">
+                    <v class="a68"> {{item.siteName}} </v>
+                    <v class="alu">
+                        <v class="lj">当前自提点管理员：</v>
+                        <g externalClass="bd9" src="{{item.avatar}}"></g>
+                        <v class="j2">{{item.nickname}}</v>
+                    </v>
+                    <v class="bf0">
+                        <v class="gna">
+                            <v class="ka"> {{item.orderCnt}} </v>
+                            <v class="gnb">订单数</v>
+                        </v>
+                        <v class="gna">
+                            <v class="ka">
+                                <v class="a4o">¥</v> {{item.orderTotalAmount}} </v>
+                            <v class="gnb">订单总额</v>
+                        </v>
+                        <v bind:tap="nvToMentionAdminCommissionDetail" class="gna" data-site-no="{{item.siteNo}}" data-user-no="{{item.userNo}}">
+                            <v class="ka">
+                                <v class="a4o">¥</v> {{item.bonusOut}} </v>
+                            <v class="gnb">佣金<v class="ajo">明细</v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </s>
+        </v>
+    </v>
+</r>

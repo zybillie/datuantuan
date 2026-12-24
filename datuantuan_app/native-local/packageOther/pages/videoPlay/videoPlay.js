@@ -1,0 +1,1 @@
+var e=require("../../$/a5"),r=require("../../c"),i=require("../../../c"),{navBarHeight:a=0}=(0,i.H)();(0,e.p)({pageProperties:r.bO,data:{navBarHeight:a,videoUrl:"",videoCover:""},onLoad(){var{video_url:e,video_cover:r}=this.$query;this.setData({videoUrl:e||"",videoCover:r||""})}});

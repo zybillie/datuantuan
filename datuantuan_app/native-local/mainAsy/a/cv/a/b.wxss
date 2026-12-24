@@ -1,0 +1,8 @@
+.he1{height:74rpx;position:relative}
+.he1 .he2{height:74rpx;margin:16rpx auto 0;width:702rpx}
+.he1 .he3{height:52rpx;left:0;position:absolute;top:11rpx;width:100%}
+.he4{align-items:center;background:no-repeat 100%/100% url("https://promotion.pddpic.com/promo/ktt/mht/ec8b70.png.slim.png");display:flex;height:74rpx;margin:16rpx auto 4rpx;position:relative;width:702rpx}
+.he5{height:52rpx;width:100%}
+.he6{color:#fff;font-size:24rpx;line-height:52rpx;text-align:right}
+.he7{padding-right:130rpx}
+.he8{padding-right:106rpx}

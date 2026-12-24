@@ -1,0 +1,1 @@
+(0,require("../../../c").p)({p:{targetProfile:[0,""],targetName:[0,""]},m:{handleClose(){this.t("close")},handleConfirm(){this.t("confirm")}}});

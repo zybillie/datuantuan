@@ -1,0 +1,34 @@
+<c bind:close="close" closeType="inner" styles="{{$appData.isAndroid?privateRemarkFocus?'top: calc(50% - 268rpx)':'':''}} {{keyboardHeight==0||!privateRemarkFocus?'':'top: calc(50% - 268rpx)'}}">
+    <v class="a__">
+        <v class="t">{{isModify?'修改':'添加'}}团长备注</v>
+        <v class="a_-"> 团长备注 <v class="am1">(对团员可见)</v>
+        </v>
+        <v class="a-a">
+            <textarea fixed adjustPosition="{{!$appData.isAndroid}}" bindblur="uZ" bindfocus="u0" bindinput="uY" focus="{{remarkFocus}}" maxlength="{{MAX_INPUT_LENGTH}}" placeholder="请输入团长备注" placeholderClass="a-c" value="{{remark}}"></textarea>
+            <v class="y5">
+                <v class="a4t">{{remark.length}}</v>/{{MAX_INPUT_LENGTH}} </v>
+        </v>
+        <v class="vi">
+            <v class="e9 a-e" wx:for="{{businessRemarkMediaList}}" wx:key="url">
+                <j externalClass="vj" mode="aspectFill" src="{{item.type===ELEMENTS_INFO_TYPE.VIDEO?item.coverUrl:item.url}}"></j>
+                <v class="ea" wx:if="{{item.type===ELEMENTS_INFO_TYPE.VIDEO}}"></v>
+                <v bind:tap="handleDeleteMedia" class="bq" data-index="{{index}}"></v>
+            </v>
+            <v bind:tap="handleTapAddImg" class="a-e a-f" wx:if="{{businessRemarkMediaList.length<MAX_IMG_NUM}}"></v>
+        </v>
+        <block wx:if="{{canEditPrivateRemark}}">
+            <v bind:tap="u4" class="a-d" wx:if="{{!showPrivate}}">
+                <v class="ax3"></v> 添加私密备注 </v>
+            <block wx:else>
+                <v class="a_-"> 私密备注 <v class="am1">(仅本团长可见)</v>
+                </v>
+                <v class="a-a">
+                    <textarea fixed adjustPosition="{{!$appData.isAndroid}}" bindblur="u2" bindfocus="u3" bindinput="u1" cursorSpacing="100" focus="{{privateRemarkFocus}}" maxlength="{{MAX_INPUT_LENGTH}}" placeholder="请输入私密备注" placeholderClass="a-b" value="{{privateRemark}}"></textarea>
+                    <v class="y5">
+                        <v class="a4t">{{privateRemark.length}}</v>/{{MAX_INPUT_LENGTH}} </v>
+                </v>
+            </block>
+        </block>
+        <v bind:tap="submit" class="lf">确认</v>
+    </v>
+</c>

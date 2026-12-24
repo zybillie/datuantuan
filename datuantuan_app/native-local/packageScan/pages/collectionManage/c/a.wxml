@@ -1,0 +1,6 @@
+<v class="hxz tab-bar-class">
+    <v bind:tap="handleTabChange" class="tab-item {{activeTabKey===tabItem.tabKey?'lz':''}}" data-tab-key="{{tabItem.tabKey}}" wx:for="{{tabs}}" wx:for-item="tabItem" wx:key="index">
+        <v class="a0o"> {{tabItem.tabName}} <v class="btv" wx:if="{{activeTabKey===tabItem.tabKey}}"></v>
+        </v>
+    </v>
+</v>

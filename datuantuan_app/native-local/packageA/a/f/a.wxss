@@ -1,0 +1,1 @@
+page{display:flex;flex-direction:column;min-height:100vh;width:100%}.tt{flex-grow:1;min-height:400rpx;position:relative}.b0k{align-items:center;display:flex;justify-content:center}.scroll-container{background:#fff;max-height:calc(70vh - 108rpx);min-height:450rpx}.abe{border-top:1px solid rgba(0,0,0,.03)}.abe:first-child{border-top:none}

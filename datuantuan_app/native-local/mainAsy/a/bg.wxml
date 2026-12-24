@@ -1,0 +1,17 @@
+<c bind:close="cancel" closeType="act">
+    <v class="a6p">
+        <v class="gl"></v>
+        <v class="a6q">
+            <scroll-view scrollY class="a5l">
+                <v class="age" wx:for="{{list}}">
+                    <j class="e_" src="{{item.goodsPicUrl}}"></j>
+                    <v class="gn">
+                        <v class="j2">{{item.activityTitle}}</v>
+                        <v class="ep">￥{{item.priceYuan}}</v>
+                    </v>
+                </v>
+            </scroll-view>
+        </v>
+        <v catchtap="confirm" class="btn"></v>
+    </v>
+</c>

@@ -1,0 +1,108 @@
+<template name="orderStatus">
+    <v class="h17">
+        <b4 pureText content="{{item.supplyAndPurchaseStatus}}">
+            <c0 status="{{item.aggregateStatus}}"></c0>
+        </b4>
+    </v>
+</template>
+<v class="h1r">
+    <e useNew bindtap="UR" log="{{tracking.afterSalesCardImpr}}">
+        <v class="h1s" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+            <v class="left">
+                <v class="fqc">
+                    <j externalClass="g3" mode="aspectFill" src="{{item.avatar}}"></j>
+                </v>
+                <v class="g4">{{item.nickName}}</v>
+                <v class="c2f" wx:if="{{item.helpSellNickName}}">(<v class="e7_">{{item.helpSellNickName}}</v>的帮卖订单)</v>
+                <v class="hx9" wx:if="{{item.userNo}}">
+                    <g catch:tap="n7" externalClass="e5" src="{{imgUtil.getCDNImgURL('wx/130b')}}"></g>
+                </v>
+            </v>
+            <v class="awm">
+                <template is="orderStatus" data="{{item:item}}"></template>
+            </v>
+        </v>
+        <block wx:else>
+            <v class="fo">
+                <v class="awl">
+                    <v class="h1t">跟团号：</v>
+                    <v class="h1u">{{item.participateNo}}</v>
+                    <v class="c2f" wx:if="{{item.helpSellNickName}}">(<v class="e7_">{{item.helpSellNickName}}</v>的帮卖订单)</v>
+                </v>
+                <v class="awm">
+                    <template is="orderStatus" data="{{item:item}}"></template>
+                </v>
+            </v>
+            <v class="fjl">
+                <v class="fqc">
+                    <j externalClass="g3" mode="aspectFill" src="{{item.avatar}}"></j>
+                </v>
+                <v class="fpf"> {{item.nickName}} </v>
+                <v class="h1v" wx:if="{{vipTagUrl}}">
+                    <g externalClass="ado" src="{{vipTagUrl}}"></g>
+                </v>
+                <v class="hx9" wx:if="{{item.userNo}}">
+                    <g catch:tap="n7" externalClass="e5" src="{{imgUtil.getCDNImgURL('wx/130b')}}"></g>
+                </v>
+            </v>
+            <v catch:tap="n8" class="ef" wx:if="{{isAll}}">
+                <v class="h1q" wx:if="{{item.starInfo&&item.starInfo.isStar}}"></v>
+                <v class="ek">{{item.activityTitle}}</v>
+                <v class="h1w"> 查看 <v class="ev"></v>
+                </v>
+            </v>
+            <v class="fl">
+                <v class="h9"></v>
+            </v>
+        </block>
+        <v class="h1x">
+            <v class="h1z" wx:if="{{applyInfo.subExtensions.length}}">
+                <v class="f1p" wx:for="{{applyInfo.subExtensions}}" wx:for-item="subItem" wx:key="index">
+                    <v class="f1q">
+                        <v class="h1q" wx:if="{{item.starInfo&&item.starInfo.isStar&&!isAll&&index===0}}"></v> {{subItem.goodsName}} </v>
+                    <v class="f1r" wx:if="{{item.subActivityType===9}}">取消{{subItem.acgCancelNumber}}件</v>
+                    <v class="f1r" wx:else>退款￥{{subItem.refundAmountStr}}</v>
+                </v>
+            </v>
+            <v class="h10">
+                <v class="hsx">申请时间：{{applyInfo.applyTimeStr}}</v>
+                <v class="f-5" wx:if="{{item.subActivityType!==9}}">
+                    <text class="g5">{{applyInfo.refundAmountStr}}</text>
+                </v>
+            </v>
+            <v class="alo">下单时间：{{item.payTimeStr}}</v>
+        </v>
+        <v class="gdb">
+            <v class="h11">
+                <text class="h12">申请原因：</text>
+                <text>{{applyInfo.reason}}</text>
+            </v>
+        </v>
+    </e>
+    <v class="h13" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+        <wx bind:showRemarkDialog="showRemarkDialog" canEditRemark="{{operationControl.canEditRemark}}" item="{{item}}"></wx>
+    </v>
+    <v class="f2x">
+        <v class="h14">
+            <ul bind:end="iK" externalClass="gr0" parentOrderSn="{{item.parentOrderSn}}" starInfo="{{item.starInfo}}" wx:if="{{item.starInfo&&item.starInfo.showChatEntrance}}"></ul>
+            <v catch:tap="UO" class="btn">
+                <v class="a1u">订单详情</v>
+            </v>
+            <v catch:tap="handleAfterSales" class="btn h15" wx:if="{{operationControl.handleAfterSales}}">
+                <v class="a1u">处理售后</v>
+                <v class="hea" wx:if="{{operationControl.refundDescInteractive&&orderDescText}}"></v>
+            </v>
+            <v catch:tap="UQ" class="btn" wx:else>
+                <e useNew log="{{tracking.afterSaleDetailBtn}}" observerClass="a1u"> 售后详情 </e>
+                <v class="hea" wx:if="{{operationControl.refundDescInteractive&&orderDescText}}"></v>
+            </v>
+        </v>
+        <v catch:tap="oq" class="hd- {{operationControl.handleAfterSales?'lz':''}}" wx:if="{{orderDescText}}">
+            <e useNew log="{{tracking.afterSaleDesc}}" observerClass="h16">
+                <text>{{orderDescText}}</text>
+                <v class="am8" wx:if="{{operationControl.refundDescInteractive}}"></v>
+            </e>
+        </v>
+    </v>
+</v>
+<ct bind:close="hideRemarkDialog" bind:submit="submitRemark" businessRemarkMediaList="{{item.businessRemarkMediaList}}" canEditPrivateRemark="{{operationControl.canEditPrivateRemark}}" isModify="{{!!item.businessNote}}" isSelectPrivateRemark="{{isSelectPrivateRemark}}" privateRemark="{{item.secretRemark}}" remark="{{item.businessNote}}" wx:if="{{remarkDialogVisible}}"></ct>

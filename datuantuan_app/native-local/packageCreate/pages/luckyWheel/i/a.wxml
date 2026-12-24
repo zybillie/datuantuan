@@ -1,0 +1,58 @@
+<v class="hql">
+    <v class="hqm">
+        <block wx:if="{{totalCount||searchValue}}">
+            <v class="bun">
+                <v class="awl">
+                    <v class="di5">抽奖概况</v>
+                    <v class="hqn">
+                        <text>{{totalCount}}</text>人已中奖</v>
+                </v>
+            </v>
+            <v class="hqp" wx:if="{{fillCount}}">
+                <v class="hqq">{{fillCount}}人抽中实物奖品未填写物流信息，未生成订单</v>
+                <v bindtap="goToDetail" class="hqr">查看详情</v>
+            </v>
+            <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" externalClass="c8i" placeholder="搜索兑换码/中奖序号" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
+        </block>
+        <block wx:if="{{winRecordList.length}}">
+            <v class="gnu">
+                <v class="ctl" wx:for="{{winRecordList}}" wx:key="index">
+                    <v class="d5p">
+                        <v class="bvn hmd">{{item.serialNo}}</v>
+                        <j externalClass="h" src="{{item.avatar}}"></j>
+                        <v class="bvn j2">{{item.nickname}}</v>
+                        <v class="bvn d1">{{item.createdTime}}</v>
+                    </v>
+                    <v class="cml">
+                        <block wx:if="{{item.prizeType===PRIZE_TYPE.self}}">
+                            <v class="age {{item.statusName?'hqs':''}}">
+                                <text>{{item.customPrizeName}}</text>
+                                <v class="hkm" wx:if="{{item.statusName}}">{{item.statusName}}</v>
+                            </v>
+                            <v class="bvn bal">兑换码：{{item.redeemCode}}</v>
+                        </block>
+                        <v class="age" wx:elif="{{item.prizeType===PRIZE_TYPE.goods}}">
+                            <text>{{item.goodsPrizeName}}</text>
+                        </v>
+                        <v class="age" wx:elif="{{item.prizeType===PRIZE_TYPE.full}}">
+                            <text>满{{item.minAmountYuan}}减{{item.discountAmountYuan}}(满减券)</text>
+                            <v class="hkm" wx:if="{{item.statusName}}">{{item.statusName}}</v>
+                        </v>
+                        <v class="age" wx:else>
+                            <text>{{item.discountAmountYuan}}元(无门槛券)</text>
+                            <v class="hkm" wx:if="{{item.statusName}}">{{item.statusName}}</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v bindtap="ag5" class="c8n" wx:if="{{hasMore}}">
+                <v class="bvn c8o">查看更多</v>
+                <a src="wx/045e.png" vClass="dv7"></a>
+            </v>
+        </block>
+        <v class="tt" wx:else>
+            <bw content="请输入正确的兑换码或中奖序号(如“X782392”或“10”)" title="暂无搜索结果" type="search" wx:if="{{searchValue}}"></bw>
+            <bw hintText="暂无中奖记录" type="order" wx:else></bw>
+        </v>
+    </v>
+</v>

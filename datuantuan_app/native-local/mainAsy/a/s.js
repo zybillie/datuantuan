@@ -1,0 +1,1 @@
+var i=require("../../c");(0,i.p)({p:{canShare:[2,!0]},d:{inviteAction:i.f6},m:{handleClose(){this.t("close")},afZ(){this.$click({page_el_sn:4552169}),this.t("invite")}},lifetimes:{attached(){this.$impr({page_el_sn:4552168}),this.t("onConfirmCommonToast")}}});

@@ -1,0 +1,63 @@
+<r style="display: contents">
+    <el usePlace title="拼团详情页"></el>
+    <v class="g07" wx:if="{{joinStatus===JOIN_STATUS.JOINED}}">
+        <v capture-catch:touchstart="goodsItemTap" class="fhn">
+            <dp goodsMap="{{goodsMap}}" list="{{list}}"></dp>
+        </v>
+        <v class="ghm">
+            <v class="g08" wx:if="{{orderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.COMPLETED}}">
+                <v class="g09"></v>
+                <v class="g0-">恭喜拼团成功</v>
+                <v class="g0_"></v>
+            </v>
+            <block wx:else>
+                <v class="g1a" wx:if="{{joinToOpenReason}}"> {{joinToOpenReason===REOPEN_STATUS.ORIGIN_GROUP_COMPLETED?'好友已成团，你已重新开团':'好友的拼团已结束，您已重新开团'}} </v>
+                <v class="g0-"> {{orderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.EXPIRED?'时间截止，拼团已结束':'还差'+orderGroupInfo.remainGroupNum+'人即可成团，快去邀请好友吧'}} </v>
+                <v class="g1b">
+                    <v class="g1c">时间还剩</v>
+                    <v class="g1d">
+                        <cz bind:onTimeEnd="handleCountDownEnd" endTime="{{orderGroupInfo.expireTime}}" secAccuracy="1"></cz>
+                    </v>
+                </v>
+            </block>
+            <v class="g1e">
+                <v class="g1f" style="{{orderGroupInfo.joinGroupUsers[index]?'background: url('+orderGroupInfo.joinGroupUsers[index].avatar+'); background-size: contain; display: block':'border: 2rpx dotted #979797'}}" wx:for="{{orderGroupInfo.totalGroupNum}}" wx:key="index">
+                    <v class="g1g" wx:if="{{orderGroupInfo.joinGroupUsers[index]}}"></v>
+                    <v class="g1h" wx:if="{{index===0}}">团长</v>
+                    <v class="c1o" wx:if="{{!orderGroupInfo.joinGroupUsers[index]}}"></v>
+                </v>
+            </v>
+            <v bind:tap="jumpToMyOrder" class="g1k" wx:if="{{orderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.COMPLETED}}"> 查看我的订单 </v>
+            <block wx:else>
+                <button bind:tap="tapGroupShare" class="g1i" openType="share" wx:if="{{isShare}}"> 邀请好友参团 </button>
+                <v bind:tap="jumpToMyOrder" class="g1l">
+                    <v class="d4">查看我的订单</v>
+                    <v class="d"></v>
+                </v>
+            </block>
+        </v>
+        <v class="g1m">
+            <v class="xz"> 拼团玩法 </v>
+            <v class="g1n">
+                <v class="g1o">
+                    <v class="g1r"></v>
+                    <v class="g1s">开团/参团</v>
+                    <v class="g1t">拼团享低价</v>
+                </v>
+                <v class="g1u"></v>
+                <v class="g1p">
+                    <v class="g1r"></v>
+                    <v class="g1s">邀请用户参团</v>
+                    <v class="g1t">分享优惠多</v>
+                </v>
+                <v class="g1u"></v>
+                <v class="g1q">
+                    <v class="g1r"></v>
+                    <v class="g1s">人满发货</v>
+                    <v class="g1t">人不满退款</v>
+                </v>
+            </v>
+        </v>
+        <fx isGroupBuy bind:back="back" bind:close="closeDialog" orderGroupInfo="{{orderGroupInfo}}" wx:if="{{paySuccessVisible&&orderGroupInfo.groupStatus===GROUP_BUY_ORDER_STATUS.ONGOING&&isShare}}"></fx>
+    </v>
+</r>

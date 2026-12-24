@@ -1,0 +1,20 @@
+<v bindtap="handleShowDialog" class="dot hn6">
+    <text class="bfw">商品分类</text>
+    <v class="hn7">{{formatTabs[ tabIndexs[0] ].value}}</v>
+    <v class="d"></v>
+</v>
+<p slow bind:close="hide" show="{{show}}">
+    <v class="w_" slot="body">
+        <v class="w-">
+            <v bindtap="handleAdd" class="xa">去添加</v>
+            <v class="hn8">请选择分类</v>
+            <v bindtap="handleConfirm" class="xa">确定</v>
+        </v>
+        <picker-view bindchange="handleChange" style="width: 100%; height: 500rpx" value="{{targetValue}}">
+            <picker-view-column>
+                <v class="tab-item" wx:for="{{formatTabs}}" wx:key="tabKey">{{item.value}}</v>
+            </picker-view-column>
+        </picker-view>
+    </v>
+</p>
+<la bind:add="handleRecommendChoose" bind:close="agO" wx:if="{{showAddCategory}}"></la>

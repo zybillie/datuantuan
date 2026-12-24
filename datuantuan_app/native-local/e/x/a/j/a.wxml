@@ -1,0 +1,29 @@
+<v class="hej" id="search-anchor-point" style="top: -{{navBarHeight||64}}px"></v>
+<v class="t7 {{showSuggestion?'hek':''}}">
+    <v class="aea search-class">
+        <v catchtap="handleTap" class="ar1 search-area-class {{inputValue||focus?'lz':'ar9'}}">
+            <v class="gp"></v>
+            <block wx:if="{{inputValue||focus}}">
+                <v catchtap="ignoreTap" class="ar6" wx:if="{{focus}}">
+                    <input focus bindblur="handleBlur" bindconfirm="handleSearch" bindfocus="handleFocus" bindinput="handleInput" class="ar4 __{{inputClass}}" cursorSpacing="40" placeholder="{{placeholder}}" placeholderStyle="{{placeholderStyle}}" value="{{inputValue}}"></input>
+                </v>
+                <v class="hep" wx:else>
+                    <text wx:if="{{selectType.type>1}}">{{selectType.name}}：</text>
+                    <text>{{inputValue}}</text>
+                </v>
+            </block>
+            <v style="{{placeholderStyle}}" wx:else>{{placeholder}}</v>
+            <v catchtap="handleClear" class="ar_" wx:if="{{inputValue}}"></v>
+            <v catchtap="handleSearch" class="ar7" wx:if="{{!noBtn&&(inputValue||focus)}}">搜索</v>
+        </v>
+        <slot></slot>
+    </v>
+    <v class="hem" wx:if="{{showSuggestion}}">
+        <v catchtap="oD" class="hen" data-item="{{item}}" wx:for="{{suggestionList}}" wx:key="index">
+            <v class="lj">{{item.name}}：</v>
+            <v class="heo">{{inputValue}}</v>
+            <v class="gze" wx:if="{{selectType.type===item.type}}"></v>
+        </v>
+    </v>
+    <v bindtouchmove="handleSearch" class="hel" wx:if="{{showSuggestion}}"></v>
+</v>

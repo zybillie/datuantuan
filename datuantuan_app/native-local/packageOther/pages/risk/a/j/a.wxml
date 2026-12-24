@@ -1,0 +1,33 @@
+<v class="gk">
+    <v class="t" style="padding-top: {{statusHeight}}px; height: {{navHeight+statusHeight}}px; line-height: {{navHeight}}px">
+        <v class="rq"> 安全验证 <v catch:tap="showBackPopup" class="dml"></v>
+        </v>
+    </v>
+    <v catch:touchmove="preventTouchMove" class="dd" wx:if="{{dataReady&&type!==VERIFY_TYPES.Question}}">
+        <v class="ib5">
+            <v class="ib6" wx:if="{{title&&type!==VERIFY_TYPES.Compose}}">{{title}}</v>
+            <v class="ib7">
+                <xg bindhandleVerify="handleVerify" bindrefresh="onRefresh" picImgUrl="{{authInfo.picImgUrl}}" picTextLen="{{authInfo.picTextLen}}" rootSelector="{{rootSelector}}" wx:if="{{type===VERIFY_TYPES.PicEn}}"></xg>
+                <xh arithImgUrl="{{authInfo.arithImgUrl}}" bindhandleVerify="handleVerify" bindrefresh="onRefresh" rootSelector="{{rootSelector}}" wx:elif="{{type===VERIFY_TYPES.Arith}}"></xh>
+                <xi bindhandleVerify="handleVerify" bindrefresh="onRefresh" picImgUrl="{{authInfo.picImgUrl}}" picTextLen="{{authInfo.picTextLen}}" rootSelector="{{rootSelector}}" wx:elif="{{type===VERIFY_TYPES.PicCn}}"></xi>
+                <xj bindhandleVerify="handleVerify" bindrefresh="onRefresh" rootSelector="{{rootSelector}}" selectCharLen="{{authInfo.selectCharLen}}" selectImgUrl="{{authInfo.selectImgUrl}}" selectText="{{authInfo.selectText}}" wx:elif="{{type===VERIFY_TYPES.Select}}"></xj>
+                <xk _height="{{authInfo.height}}" _sign="{{authInfo.sign}}" _sliderImgRealBg="{{authInfo.sliderImgRealBg}}" _sliderImgRealItem="{{authInfo.sliderImgRealItem}}" bindhandleVerify="handleVerify" bindpostVcMidCip="onPostVcMidCip" bindpostVcMidRender="onPostVcMidRender" bindrefresh="onRefresh" rootSelector="{{rootSelector}}" sliderImgBg="{{authInfo.sliderImgBg}}" sliderImgItem="{{authInfo.sliderImgItem}}" type="{{type}}" wx:if="{{type===VERIFY_TYPES.Slider||type===VERIFY_TYPES.SliderV2||type===VERIFY_TYPES.SliderV3}}"></xk>
+                <xq bindhandleVerify="handleVerify" bindrefresh="onRefresh" rootSelector="{{rootSelector}}" sliderImgBg="{{authInfo.sliderImgBg}}" sliderImgItem="{{authInfo.sliderImgItem}}" wx:if="{{type===VERIFY_TYPES.RotateSlider}}"></xq>
+                <xl bindhandleVerify="handleVerify" bindrefresh="onRefresh" gestureImgUrl="{{authInfo.gestureImgUrl}}" rootSelector="{{rootSelector}}" wx:elif="{{type===VERIFY_TYPES.Gesture}}"></xl>
+                <xm bindhandleVerify="handleVerify" bindrefresh="onRefresh" rootSelector="{{rootSelector}}" title="{{title}}" wx:elif="{{type===VERIFY_TYPES.Compose}}"></xm>
+                <xn bindhandleVerify="handleVerify" bindrefresh="onRefresh" jigsawCnt="{{authInfo.jigsawCnt}}" jigsawImgUrl="{{authInfo.jigsawImgUrl}}" rootSelector="{{rootSelector}}" wx:elif="{{type===VERIFY_TYPES.Jigsaw}}"></xn>
+                <xo bindhandleVerify="handleVerify" bindrefresh="onRefresh" cn3dImgUrls="{{authInfo.cn3dImgUrls}}" cn3dTextCnt="{{authInfo.cn3dTextCnt}}" cn3dTexts="{{authInfo.cn3dTexts}}" rootSelector="{{rootSelector}}" wx:elif="{{type===VERIFY_TYPES.Cn3d}}"></xo>
+            </v>
+        </v>
+        <v catch:tap="preventTouchMove" catch:touchmove="preventTouchMove" class="d53" wx:if="{{blocked}}"></v>
+    </v>
+    <v style="height:100%" wx:if="{{dataReady&&type===VERIFY_TYPES.Question}}">
+        <xp authInfo="{{authInfo}}" bindhandleVerify="handleVerify" rootSelector="{{rootSelector}}"></xp>
+    </v>
+</v>
+<xf bind:onCancel="hideBackPopup" bind:onConfirm="onBackPopupConfirm" wx:if="{{backPopupVisible}}"></xf>
+<v class="ib8 {{toast.visible?'ib9':'ib_'}}">
+    <v class="ib-">
+        <v class="ica" wx:for="{{toast.text}}" wx:key="index"> {{item.value}} </v>
+    </v>
+</v>

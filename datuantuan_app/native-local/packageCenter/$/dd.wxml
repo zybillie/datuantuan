@@ -1,0 +1,3 @@
+<v class="observer v-class" style="{{style}}">
+    <slot></slot>
+</v>

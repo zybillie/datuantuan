@@ -1,0 +1,30 @@
+<p slow bind:close="close" show="{{show}}" title="{{displayMonth}}月预估新增奖励" titleClass="hhh">
+    <v class="hhi" slot="sup-title">(数据每天更新1次)</v>
+    <v class="rn" slot="body">
+        <block wx:if="{{inited}}">
+            <block wx:if="{{list.length>0}}">
+                <v class="ack da9">
+                    <v class="m3">头像/昵称</v>
+                    <v class="ess">任务奖励(元)</v>
+                </v>
+                <scroll-view scrollY class="mr">
+                    <s bind:loadMore="DN" hasMore="{{hasMore}}" noMoreBgColor="#fff" rootMargin="{{200}}">
+                        <v class="ack" wx:for="{{list}}" wx:key="index">
+                            <v class="m3">
+                                <v class="h">
+                                    <a src="{{item.userInfo.avatar}}"></a>
+                                </v>
+                                <v class="j2">{{item.userInfo.nickname}}</v>
+                            </v>
+                            <v class="ess">
+                                <text>{{item.monthLadderBonusStr}}</text>
+                            </v>
+                        </v>
+                    </s>
+                </scroll-view>
+            </block>
+            <bw hintText="{{'暂无奖励'}}" type="order" wx:else></bw>
+        </block>
+        <t></t>
+    </v>
+</p>

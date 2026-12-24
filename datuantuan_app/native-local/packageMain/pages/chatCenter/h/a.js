@@ -1,0 +1,1 @@
+var t=require("../../../../c");require("../../../../n/bh/a"),(0,t.p)({p:{show:[2,!1,function(e){e?t.w.hideTabBar({}):t.w.showTabBar({})}],transferChatSelected:[4,[],function(t){this.s({selectNum:t.length})}],transferSize:[1,0,function(t){this.s({totalNum:t})}]},d:{selectNum:0,totalNum:50},m:{cancel(){this.t("cancel")},Lq(){this.data.selectNum>0&&this.t("confirm")}}});

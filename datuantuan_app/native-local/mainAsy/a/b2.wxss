@@ -1,0 +1,34 @@
+@keyframes dotLoading{0%{background-color:#7b7b7b}
+25%{background-color:#a9a9a9}
+75%{background-color:#d0d0d0}
+100%{background-color:#7b7b7b}
+}.a9y{display:initial;z-index:20}
+.a9y,.a9z{width:100%}
+.a9z{position:relative;z-index:0}
+.a9z .t5{align-items:center;bottom:40rpx;display:flex;left:50%;opacity:1;position:absolute;transform:translateX(-50%)}
+.a9z .t5.t6{opacity:0}
+.a9z .t5 .ly{border-radius:50%;height:14rpx;width:14rpx}
+.a9z .t5 .ly:nth-child(1){animation:dotLoading 1s 0s infinite}
+.a9z .t5 .ly:nth-child(2){animation:dotLoading 1s .25s infinite}
+.a9z .t5 .ly:nth-child(3){animation:dotLoading 1s .5s infinite}
+.a9z .t5 .ly:not(:last-child){margin-right:12rpx}
+.t7{background:#fff;position:relative}
+.t7 .t8{border-bottom:1px solid rgba(0,0,0,.03);border-top:1px solid rgba(0,0,0,.03)}
+.t7 .t9{align-items:center;color:#58595b;display:flex;font-size:32rpx;margin-left:32rpx}
+.t7 .t9 .ev{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/993f.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:48rpx;margin-left:8rpx;width:24rpx}
+.t_{width:100%}
+.t-,.t_{height:70rpx}
+.t-{align-items:center;background-color:#fff9e4;display:flex;justify-content:space-between;padding:0 24rpx}
+.t-:empty{background-color:initial;display:none}
+.t- .dd{color:#58595b;font-size:26rpx;line-height:34rpx}
+.t- .dd.ua{color:#ff6722}
+.t- .right{align-items:center;display:flex;flex-wrap:nowrap}
+.t- .btn,.t- .btn::after{background-color:initial!important;border:none;margin:0}
+.t- .btn{border:1px solid rgba(0,0,0,.24);border-radius:4rpx;color:#58595b;font-size:26rpx;line-height:1;padding:8rpx 12rpx}
+.t- .kg{align-items:center;background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;display:flex;font-size:26rpx;height:50rpx;justify-content:center;width:104rpx}
+.a90,.ub .item-wrap{border-radius:16rpx;margin:16rpx 24rpx;width:calc(100vw - 2 * 24rpx)}
+.a90{background-color:#fff;color:#151519;font-size:28rpx;justify-content:space-between;padding:20rpx 24rpx}
+.a90,.a90 .a91{align-items:center;display:flex}
+.a90 .a91::before{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/df4b.png.slim.png");background-repeat:no-repeat;background-size:contain;content:"";height:36rpx;margin-right:8rpx;width:36rpx}
+.a90 .a92{background:#07c160;border-radius:8rpx;color:#fff;height:42rpx;line-height:42rpx;text-align:center;width:84rpx}
+.tt{width:100%}

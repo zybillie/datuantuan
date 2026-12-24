@@ -1,0 +1,11 @@
+<r style="display: contents">
+    <el usePlace title="自提点管理"></el>
+    <v class="chl" style="top: {{kttHeader.navBarHeight}}px">
+        <v bindtap="handleTabChange" class="tab-item {{activeTabKey===item.tabKey?'lz':''}}" data-tab-key="{{item.tabKey}}" wx:for="{{TAB_LIST}}" wx:key="index">
+            <v class="a97">{{item.desc}}</v>
+        </v>
+    </v>
+    <v class="gmt"></v>
+    <t8 id="{{TAB_KEY.CREATOR}}_view" style="flex-grow:1;display:flex;flex-direction:column;" wx:if="{{activeTabKey===TAB_KEY.CREATOR}}"></t8>
+    <t9 id="{{TAB_KEY.MANAGER}}_view" style="flex-grow:1;display:flex;flex-direction:column;" wx:if="{{activeTabKey===TAB_KEY.MANAGER}}"></t9>
+</r>

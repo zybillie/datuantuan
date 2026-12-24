@@ -1,0 +1,22 @@
+.ajs{background:#fff}
+.ajs .ajt{align-items:center;background:#fff9e4;color:#ff6722;display:flex;font-size:26rpx;height:70rpx;line-height:1;padding-left:24rpx}
+.ajs .aju{display:block;height:40rpx;margin:20rpx auto;width:40rpx}
+.ajs .ajv{border-bottom:1px solid rgba(0,0,0,.03);padding:32rpx}
+.ajs .ajv.ajw{border-top:1px solid rgba(0,0,0,.03)}
+.ajs .ajv .ai-{color:#151516;font-size:32rpx;line-height:1}
+.ajs .ajv .ai-.ajx{color:var(--theme-color-green,#07c160)}
+.ajs .ajv .ai_{align-items:flex-start;display:flex;margin-top:24rpx}
+.ajs .ajv .ai_ .ajy{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/dd99.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;flex-shrink:0;height:36rpx;width:36rpx}
+.ajs .ajv .ai_ .ajz{flex:1;margin-left:8rpx}
+.ajs .ajv .ai_ .ajz .ai-{color:#58595b;font-size:28rpx;line-height:36rpx}
+.ajs .ajv .ai_ .ajz .aj0{color:#58595b;font-size:28rpx;line-height:40rpx;margin-top:12rpx}
+.ajs .jr{justify-content:space-between;padding:24rpx;width:100%}
+.ajs .jr,.ajs .jr .btn{align-items:center;display:flex}
+.ajs .jr .btn{border:1px solid rgba(7,193,96,.5);border-radius:8rpx;color:var(--theme-color-green,#07c160);font-size:34rpx;height:90rpx;justify-content:center;width:340rpx}
+.ajs .jr .btn.kg{background:var(--theme-color-green,#07c160);border:none;color:#fff}
+.ajs .aj1{display:flex;width:120rpx}
+.ajs .aj1 .aj2{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/b545.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:34rpx;margin-left:24rpx;position:relative;width:34rpx}
+.ajs .aj1 .aj2::after{box-sizing:initial;content:"";display:block;height:100%;left:50%;padding:16rpx;position:absolute;top:50%;transform:translate(-50%,-50%);width:100%}
+.ajs .aj1 .aj2.aj3{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/80f8.png.slim.png")}
+.ajs .aj1 .aj2.aj3,.ajs .aj1 .aj4{background-position:50%;background-repeat:no-repeat;background-size:contain;height:34rpx;width:34rpx}
+.ajs .aj1 .aj4{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/7b59.png.slim.png");margin-left:32rpx}

@@ -1,0 +1,5 @@
+.buw{border-radius:16rpx;left:50vw;overflow:hidden;position:fixed;top:50vh;transform:translate(-50%,-50%);z-index:999999998}
+.buw,.buw .k3{height:230rpx;width:230rpx}
+.buw .k3{left:0;position:absolute;top:0}
+.buw .buz{height:174rpx;left:28rpx;position:absolute;top:28rpx;width:174rpx}
+.buw .m2{bottom:50rpx;color:rgba(51,51,51,.7);font-size:24rpx;line-height:1;position:absolute;text-align:center;width:100%}

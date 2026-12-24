@@ -1,0 +1,10 @@
+.ibm{left:0;opacity:1;overflow:hidden;pointer-events:none;position:absolute;top:0;transition:opacity .5s ease-in;width:100%;z-index:100}
+.ibm.t6{opacity:0}
+.ibm .he{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/3940.png.slim.png");background-repeat:repeat-y;background-size:702rpx 716rpx;border-radius:20rpx;height:1200rpx;margin:auto;overflow:hidden;width:702rpx}
+.ibm .he.ibn{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/7224.png.slim.png");background-size:708rpx 528rpx;width:708rpx}
+.ibm .cpa{animation:light-indexSkeleton 1.25s linear .5s infinite;height:100%;left:0;opacity:0;pointer-events:none;position:absolute;top:0;transform:translate3d(-100%,-100%,0);width:100%}
+.ibm .cpa .cpb{display:flex;height:1200rpx;pointer-events:none;width:750rpx}
+@keyframes light-indexSkeleton{0%{opacity:1;transform:translate3d(-100%,-100%,0)}
+80%{opacity:1;transform:translate3d(100%,100%,0)}
+100%{opacity:1;transform:translate3d(100%,100%,0)}
+}

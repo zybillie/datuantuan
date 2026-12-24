@@ -1,0 +1,71 @@
+<r style="display: contents">
+    <v bind:touchend="$onPageViewTouchEnd" class="g7c" style="{{style.attachCssVars( {isAcgTheme:subActivityType===9} )}}">
+        <el usePlace title="我的"></el>
+        <v class="be0" wx:if="{{organizer.userNo}}">
+            <cs collectionActivityNo="{{collectionActivityNo}}" publicNumber="{{ACTION_PROP.MY_ORDER_LIST_OF_ACTIVITY}}" refresh="{{organizer.userNo}}" userNo="{{organizer.userNo}}"></cs>
+        </v>
+        <v class="dy">
+            <v class="fo">
+                <a src="{{organizer.avatar||'wx/f49c'}}" vClass="h"></a>
+                <v class="a9l" wx:if="{{organizer.userName}}">{{organizer.userName}}</v>
+            </v>
+            <v class="g7d" wx:if="{{vipInfo.visible||pointMallInfo.visible}}">
+                <jn bind:goToMyMemberCard="_g" bind:goToPointMall="_h" pointMallEntryInfo="{{pointMallInfo}}" vipEntryInfo="{{vipInfo}}"></jn>
+            </v>
+        </v>
+        <v class="chl">
+            <v bind:tap="handleTabChange" class="tab-item {{tab.tabKey===activeTabKey?'lz':''}}" data-tab-key="{{tab.tabKey}}" wx:for="{{TABS}}" wx:for-item="tab" wx:key="index">
+                <v class="eje"> {{tab.tabDesc}} </v>
+                <v class="aku" wx:if="{{tab.isUnPaid&&hasUnPaidOrder}}"></v>
+            </v>
+        </v>
+        <block wx:if="{{activeTabKey===TAB_KEY.ORDER||activeTabKey===TAB_KEY.TO_PAY}}">
+            <v class="acj" wx:if="{{orderList&&orderList.length>0}}">
+                <s bind:loadMore="loadOrderList" hasMore="{{hasMore}}" loading="{{pageLoading}}" noMoreText="" rootMargin="{{250}}">
+                    <v class="ads" data-index="{{index}}" wx:for="{{orderList}}" wx:key="parentOrderSn">
+                        <b2 fromMyOrderList needAutoSendCard bind:onPublishShareOrder="onPublishShareOrder" bind:remark="selectEditRemark" bind:remove="qO" bind:update="updateOrderListItem" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" index="{{index}}" item="{{item}}" showActivity="{{false}}" tracking="{{trackingInfo}}"></b2>
+                    </v>
+                </s>
+                <v class="cbl g7p">
+                    <v class="g7q">
+                        <text>没找到订单？试试</text>
+                        <text catch:tap="forwardToMyOrderList" class="cbm">查看全部</text>
+                    </v>
+                </v>
+            </v>
+            <v class="k0" wx:else>
+                <v class="cbl">
+                    <v class="tt">
+                        <bw hintText="" type="order" url="{{subActivityType===9?'https://promotion.pddpic.com/promo/ktt/wx/34e8.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/5a3a.png.slim.png'}}"></bw>
+                    </v>
+                    <v class="g7q">
+                        <text>没找到订单？试试</text>
+                        <text catch:tap="forwardToMyOrderList" class="cbm">查看全部</text>
+                    </v>
+                </v>
+            </v>
+        </block>
+        <block wx:elif="{{activeTabKey===TAB_KEY.COUPON}}">
+            <v class="g7n">
+                <v bindtap="_i" class="g7o {{activeCouponStatus===item.status?'lz':''}}" data-coupon-status="{{item.status}}" wx:for="{{COUPON_STATUS_TAGS}}" wx:key="index">{{item.statusDesc}}</v>
+            </v>
+            <v class="a7y" wx:if="{{couponList&&couponList.length>0}}">
+                <s bind:loadMore="Y4" hasMore="{{hasMore}}" loading="{{pageLoading}}" noMoreText="" rootMargin="{{250}}">
+                    <vg hideUseBtn item="{{item}}" wx:for="{{couponList}}" wx:key="index"></vg>
+                </s>
+            </v>
+            <v class="k0" wx:else>
+                <v class="c8m d7t">
+                    <v class="tt">
+                        <bw hintText="暂无优惠" type="goods" url="{{subActivityType===9?'https://promotion.pddpic.com/promo/ktt/wx/5266.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/5a3a.png.slim.png'}}"></bw>
+                    </v>
+                </v>
+            </v>
+        </block>
+        <f6 customLoad TRACKING_INFO="{{TRACKING_INFO}}" collectionActivityNo="{{collectionActivityNo}}" externalClass="g05" id="hot-sell-block" wx:if="{{collectionActivityNo}}"></f6>
+        <t wx:if="{{hasActivity||activeTabKey===TAB_KEY.ORDER&&orderList.length||activeTabKey===TAB_KEY.COUPON&&couponList.length||activityFeedList.length||hotFeedsInited&&hasMoreHotFeeds}}"></t>
+    </v>
+    <ct bind:close="hideRemarkDialog" bind:submit="submitRemark" isModify="{{!!selectItem.buyerMemo}}" remark="{{selectItem.buyerMemo}}" wx:if="{{remarkDialogVisible}}"></ct>
+    <cs bind:closeDialog="closeDialog" collectionActivityNo="{{collectionActivityNo}}" publicNumber="{{publicNumber}}" refresh="{{dialogShow}}" userNo="{{selectItem.ownerUserNo}}" wx:if="{{selectItem.ownerUserNo||dialogShow}}"></cs>
+    <an id="_wxModal"></an>
+</r>

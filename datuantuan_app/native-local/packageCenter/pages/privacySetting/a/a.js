@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{name:String,title:[0,""],desc:[0,""],checked:[2,!1]},m:{handleSwitch(){this.t("switch",{value:!this.data.checked,name:this.data.name})}}});

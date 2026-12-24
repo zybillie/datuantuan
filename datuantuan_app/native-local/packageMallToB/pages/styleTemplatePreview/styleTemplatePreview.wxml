@@ -1,0 +1,13 @@
+<r style="display: contents">
+    <el title="模板预览"></el>
+    <v class="e6" style="margin-top: {{kttHeader.navBarHeight}}px">
+        <a mode="widthFix" src="{{previewImg}}" vClass="e_"></a>
+        <t deltaHeight="{{144}}"></t>
+    </v>
+    <v class="fbs">
+        <v bindtap="handleSubmit" class="vt">
+            <v class="btn {{disabled?'b':''}}">{{disabled?'使用中':'立即使用'}}</v>
+        </v>
+        <t></t>
+    </v>
+</r>

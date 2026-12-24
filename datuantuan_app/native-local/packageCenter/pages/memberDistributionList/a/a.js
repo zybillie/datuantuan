@@ -1,0 +1,1 @@
+var i=require("../../../$/ih");(0,require("../../../../c").p)({p:{vipStatus:[1,0]},d:{vipStatusMap:i.V},m:{close(){this.t("close")},confirm(){this.t("confirm")}}});

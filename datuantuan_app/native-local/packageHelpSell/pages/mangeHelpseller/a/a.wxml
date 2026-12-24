@@ -1,0 +1,11 @@
+<c useDefaultBg bind:close="close" showClose="{{false}}">
+    <v class="yo">
+        <v class="t">确认继续群发吗？</v>
+        <v class="dfa">
+            <text>团购已结束</text>，群发次数过多可能会造成对帮卖团长的打扰 </v>
+    </v>
+    <v class="lm">
+        <v bind:tap="close" class="_">再想想</v>
+        <v bind:tap="confirm" class="aa">继续群发</v>
+    </v>
+</c>

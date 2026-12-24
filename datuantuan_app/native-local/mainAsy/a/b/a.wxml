@@ -1,0 +1,5 @@
+<i canBgClose bind:close="close" bind:confirm="{{virtualMobileStatus===VIRTUAL_MOBILE_STATUS.VALID?'close':'apply'}}" confirmText="{{virtualMobileStatus===VIRTUAL_MOBILE_STATUS.VALID?'我知道了':'申请虚拟号'}}">
+    <v class="bw1">
+        <text class="m2">仅支持给团员下单后超30天，或虚拟号已失效的订单申请虚拟号</text>
+    </v>
+</i>

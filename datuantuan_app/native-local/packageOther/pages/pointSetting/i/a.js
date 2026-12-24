@@ -1,0 +1,1 @@
+var e=require("../../../../c");(0,e.p)({p:{pointPerYuan:[0,""],subscribePoint:[0,""],prizeLimitPerDay:[0,""],signInPoint:[0,""],commentsPoint:[0,""],canSetCommentsPoint:[2,!1],shareAfterOrderPoint:[0,""],hasChatPointProgram:[2,!1],shareConditionType:[1,0]},d:{},lifetimes:{},m:{handleRuleModify(t){var{targetKey:i}=(0,e.g)(t);this.t("ruleModify",{targetKey:i})}}});

@@ -1,0 +1,109 @@
+<r style="display: contents">
+    <el customBackHandle hiddenBorder usePlace bind:back="handleBack">
+        <v class="dkz">
+            <v class="aiz">团长进阶基地</v>
+        </v>
+    </el>
+    <v class="fh_" style="{{'height:'+containerHeight+'rpx'}}">
+        <v class="fh9" wx:if="{{showSubscribeBar}}">
+            <v class="left">小助手每日分享精品微课+潜力爆团</v>
+            <v class="right">
+                <v bind:tap="addToCalendar" class="btn">订阅提醒</v>
+                <a bind:tap="closeSubscibeBar" src="wx/e041" vClass="bq"></a>
+            </v>
+        </v>
+        <v bind:tap="gotoNoticeDetail" class="fh-">
+            <v class="notice-left">
+                <v class="fia">{{currentCourse.name}}</v>
+                <v class="abi">
+                    <v class="dl">经营技巧</v>
+                    <v class="fib" wx:if="{{showTodayClassTip}}">今日已更新</v>
+                </v>
+            </v>
+            <v class="fic">
+                <v class="fid">
+                    <a src="{{currentCourse.coverUrl}}" vClass="fie"></a>
+                    <v class="k3"></v>
+                    <a src="wx/c8a1" vClass="ea"></a>
+                </v>
+                <v class="ly" wx:if="{{showTodayClassTip}}"></v>
+                <a src="wx/7549" vClass="ev"></a>
+            </v>
+        </v>
+        <v class="fif">
+            <v bind:tap="goToHistoryNewMsg" class="fig" wx:if="{{firstScreenItemCount<historyUnReadCount}}">
+                <a src="wx/2547.png" vClass="a_b"></a> {{historyUnReadCount}}条新消息 </v>
+            <scroll-view enhanced scrollY bindscroll="handleScroll" bindscrolltolower="loadLower" bindscrolltoupper="loadMoreUp" bounces="{{false}}" class="message-scroll-view" id="scroll-view" lowerThreshold="{{lowerThreshold}}" scrollIntoView="{{viewMsgId}}" scrollTop="{{scrollTop}}" upperThreshold="200">
+                <v>
+                    <v id="start-offset" style="height:{{startOffset}}px;"></v>
+                    <v class="ac0" wx:if="{{showUpLoading}}">正在加载中..</v>
+                    <v class="message-item" data-tindex="{{index+startIndex}}" id="{{'msg'+item.id}}" wx:for="{{renderedMsgList}}" wx:key="id">
+                        <v class="record-is-left" data-msgId="{{item.id}}" wx:if="{{item.message}}">
+                            <g errorSrc="{{imgUtil.getCDNImgURL('wx/6a87.jpeg')}}" externalClass="h" src="{{item.avatar||imgUtil.getCDNImgURL('wx/6a87.jpeg')}}"></g>
+                            <v bind:tap="handleMsgItemTap" class="msg-item-wrapper" data-idx="{{index}}" wx:if="{{item.message.type===MESSAGE_TYPE.TEXT}}">
+                                <p4 csNicknameSet isLeft messageItem="{{item.message}}" selfRole="{{GROUP_MEMBER}}" sourceUserInfo="{{item.sourceUserInfo}}"></p4>
+                            </v>
+                            <p5 messageItem="{{item.message}}" nickName="{{item.sourceUserInfo.name}}" wx:else></p5>
+                        </v>
+                        <v class="b8e" wx:else> {{item.content}} </v>
+                    </v>
+                    <v style="height: 40rpx"></v>
+                </v>
+            </scroll-view>
+        </v>
+        <v class="ha">
+            <v class="fii">
+                <v bind:tap="go2LearningCenter" class="fij {{showGuideStepDialog&&guideStep===1?'fik':''}}">
+                    <a src="wx/438b" vClass="gp"></a>
+                    <text class="lj">团团学堂</text>
+                </v>
+                <v bind:tap="go2ServiceChat" class="fij {{showGuideStepDialog&&guideStep===2?'fik':''}}">
+                    <a src="wx/13c4" vClass="gp"></a>
+                    <text class="lj">专属客服</text>
+                </v>
+            </v>
+            <v class="fil">
+                <v class="fim">全员禁言中</v>
+                <t></t>
+            </v>
+        </v>
+    </v>
+    <v class="fiu" wx:if="{{showGuideStepDialog}}">
+        <v class="fiv" wx:if="{{guideStep===1}}">
+            <v class="gr">
+                <a src="wx/4a28" vClass="fiy"></a>
+                <v class="d9x">
+                    <v>开团、帮卖遇到问题？ 可前往团团学堂自助学习</v>
+                    <v bind:tap="go2NextStep" class="fiz">我知道了</v>
+                </v>
+            </v>
+            <t></t>
+        </v>
+        <v class="fiw" wx:if="{{guideStep===2}}">
+            <v class="gr">
+                <a src="wx/4a28" vClass="fiy"></a>
+                <v class="d9x">
+                    <v>自助学习未解决?专属客服在线指导</v>
+                    <v bind:tap="go2NextStep" class="fiz">我知道了</v>
+                </v>
+            </v>
+            <t></t>
+        </v>
+        <v class="fi0" style="padding-top: {{guideStepPaddingTop}}rpx;" wx:if="{{guideStep===3}}">
+            <a src="wx/18ce" vClass="fi1"></a>
+            <a src="wx/194a" vClass="fi2"></a>
+            <v class="d9x"> 小助手每日分享精品微课+潜力爆团，记得每天开团帮卖哦～ </v>
+            <v class="jr">
+                <v bind:tap="closeGuideDialog" class="btn">我知道了</v>
+                <v bind:tap="addToCalendar" class="btn dn">订阅提醒</v>
+            </v>
+        </v>
+    </v>
+    <c showClose="{{false}}" wx:if="{{showQuitTipPanel}}">
+        <v class="v2">
+            <v class="cj">以后可从消息进入团长进阶基地</v>
+            <a src="wx/52da" vClass="fit"></a>
+            <v bind:tap="closeQuitPanel" class="d23">我知道了</v>
+        </v>
+    </c>
+</r>

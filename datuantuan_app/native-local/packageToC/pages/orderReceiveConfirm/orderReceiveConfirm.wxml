@@ -1,0 +1,40 @@
+<r style="display: contents">
+    <el usePlace title="订单收货确认"></el>
+    <v class="b2r">
+        <v class="a6g"></v>您的订单团长已核销，请确认是否已收货
+</v>
+    <v class="g5w" wx:if="{{captainInfo}}">
+        <a src="{{captainInfo.avatar}}" vClass="h" wx:if="{{captainInfo.avatar}}"></a>
+        <v class="j" wx:if="{{captainInfo.nickname}}">{{captainInfo.nickname}}</v>
+    </v>
+    <block wx:if="{{mainOrderInfo.parentOrderSn||orderList.length}}">
+        <v class="g68" wx:if="{{mainOrderInfo&&mainOrderInfo.parentOrderSn}}">
+            <r8 showOrderStatus bind:toggleSelect="Z6" item="{{mainOrderInfo}}" selected="{{selectMap[mainOrderInfo.parentOrderSn]}}"></r8>
+        </v>
+        <v class="g69" wx:if="{{orderList.length}}">团长还<text class="yw">核销</text>了其他订单，请确认是否收到货</v>
+        <s bind:loadMore="loadOrderList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" rootMargin="{{300}}" wx:if="{{orderList.length>0}}">
+            <v class="ach">
+                <v class="ads" wx:for="{{orderList}}" wx:key="parentOrderSn">
+                    <r8 bind:toggleSelect="Z6" item="{{item}}" selected="{{selectMap[item.parentOrderSn]}}"></r8>
+                </v>
+            </v>
+        </s>
+        <v class="ftc">
+            <t></t>
+        </v>
+        <v class="fe">
+            <v catch:tap="handleSelectAll" class="b-c">
+                <m select="{{selectedAll}}"></m>
+                <v class="dl">选中前20条</v>
+            </v>
+            <v>
+                <e useNew log="{{tracking.batchBtn}}">
+                    <v bindtap="handleSubmit" class="dnp {{selectTotal>0?'':'b'}}"> 确认收货(已选{{selectTotal}}) </v>
+                </e>
+                <t></t>
+            </v>
+        </v>
+    </block>
+    <c3 id="orderReceiveModal"></c3>
+    <an id="_wxModal"></an>
+</r>

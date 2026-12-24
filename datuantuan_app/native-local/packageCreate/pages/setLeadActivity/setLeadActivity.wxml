@@ -1,0 +1,84 @@
+<template name="ActivityItem">
+    <v class="tr">
+        <v class="bb-">
+            <v class="cln">{{activityTitle}}</v>
+            <v class="d1">{{createTimeStr}}</v>
+        </v>
+        <v class="d5y">
+            <v class="left">
+                <v class="ep">
+                    <v class="azy">¥</v>
+                    <v class="bzn">{{goodsPriceRange}}</v>
+                </v>
+                <v class="abm" wx:if="{{!isShow}}">已隐藏</v>
+            </v>
+        </v>
+        <v class="eby" wx:if="{{goodsPicList&&goodsPicList.length}}">
+            <v class="abe" wx:for="{{goodsPicList}}" wx:key="index">
+                <j externalClass="fj" src="{{item.picUrl}}"></j>
+            </v>
+        </v>
+        <v class="ebz" wx:if="{{!isSelect}}">
+            <v class="ei __{{statusClass}}">{{statusText}}</v>
+        </v>
+    </v>
+</template>
+<r style="display: contents">
+    <el usePlace title="选择团购"></el>
+    <block wx:if="{{isSelected}}">
+        <v class="ari" wx:if="{{selectItems.length}}">
+            <v class="de-" wx:for="{{selectItems}}" wx:key="activityNo">
+                <v class="eb0">
+                    <text>推荐团购{{index+1}}</text>
+                    <v class="z">
+                        <v bindtap="handleSelectItemTopSet" class="btn" data-index="{{index}}" wx:if="{{index>0}}">置顶</v>
+                        <v bindtap="showDeleteModal" class="btn" data-index="{{index}}">删除</v>
+                    </v>
+                </v>
+                <template is="ActivityItem" data="{{...item,isSelect:true}}"></template>
+            </v>
+            <t deltaHeight="162"></t>
+            <v class="dt1">
+                <v class="d54 ha">
+                    <v bindtap="gotoReselect" class="lm btn {{selectItems.length===maxSelectNum?'b':''}}"> 添加团购 </v>
+                </v>
+                <t></t>
+            </v>
+        </v>
+        <v class="tt" wx:else>
+            <bw hintText="去选择您想要展示的团购" type="goods">
+                <v bindtap="gotoReselect" class="eb4">添加团购</v>
+            </bw>
+        </v>
+    </block>
+    <block wx:else>
+        <v class="t7">
+            <eg bind:onSearch="handleSearch" exClsSearchClass="ar4" placeholder="搜索团购标题" placeholderStyle="color: #9c9c9c" searchValue="{{searchValue}}"></eg>
+        </v>
+        <v class="list-container" wx:if="{{hasMore||activityList.length}}">
+            <s bind:loadMore="loadActivityList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="没有更多了" rootMargin="{{300}}">
+                <v class="eb1">请选择你要推荐的团购<text class="dl">(最多{{maxSelectNum}}个)</text>
+                </v>
+                <v bindtap="handleActivityItemSelect" class="fi" data-activity="{{item}}" wx:for="{{activityList}}" wx:key="activityNo">
+                    <v class="eb2">
+                        <v class="ld {{selectMap[item.activityNo]?'lz':selectItems.length>=maxSelectNum?'b':''}}"></v>
+                    </v>
+                    <v class="eb3">
+                        <template is="ActivityItem" data="{{...item}}"></template>
+                    </v>
+                </v>
+            </s>
+            <t deltaHeight="162"></t>
+            <v class="dt1">
+                <v class="d54 ha">
+                    <v bindtap="handleSave" class="lm btn">确定</v>
+                </v>
+                <t></t>
+            </v>
+        </v>
+        <v class="tt" wx:else>
+            <bw hintText="暂无可选团购"></bw>
+        </v>
+    </block>
+    <an id="_wxModal"></an>
+</r>

@@ -1,0 +1,35 @@
+<r style="display: contents">
+    <el usePlace title="{{isSetAdminPage?'管理员设置':'帮卖团长设置'}}"></el>
+    <v class="fqe" style="top: {{navBarHeight}}px">
+        <v class="nj" wx:if="{{isSetAdminPage}}">
+            <v class="azl">什么是管理员：</v>
+            <v class="cz_">管理员可以切换为团长身份，替团长完成开团/发货/核销/售后操作(不可提现)，请谨慎设置。</v>
+        </v>
+        <v class="nj" wx:else>
+            <v class="azl">什么是帮卖团长：</v>
+            <v class="cz_">如果团长在开团设置【允许帮卖】，则帮卖团长可发起帮卖团，帮真正的团长卖货，赚取佣金</v>
+        </v>
+        <v class="gu_"></v>
+        <v class="f8l">
+            <input bindconfirm="trySearch" bindinput="onSearchTextChange" class="ar4" confirmType="search" placeholder="搜索微信昵称/备注" placeholderClass="gu-" type="search" value="{{searchInputText}}"></input>
+            <v bindtap="clearSearch" class="u6" wx:if="{{!!searchInputText}}">取消</v>
+        </v>
+    </v>
+    <v class="b6p">
+        <v class="gn8">
+            <s bind:loadMore="loadMore" hasMore="{{hasMore}}" noMoreText="{{followerList.length>0?'没有更多了':''}}" rootMargin="{{200}}" wx:if="{{followerList.length}}">
+                <v class="bsf">
+                    <block wx:for="{{followerList}}" wx:key="index">
+                        <v class="h9" wx:if="{{index!==0}}"></v>
+                        <mt bind:handleItemClick="handleItemClick" curUserNo="{{curUserNo}}" index="{{index}}" isSetAdmin="{{isSetAdminPage}}" item="{{item}}"></mt>
+                    </block>
+                </v>
+            </s>
+            <v class="gn_" wx:elif="{{!hasMore}}">
+                <v class="m4"></v>
+                <v class="dl">暂无搜索结果</v>
+            </v>
+        </v>
+    </v>
+    <an id="_wxModal"></an>
+</r>

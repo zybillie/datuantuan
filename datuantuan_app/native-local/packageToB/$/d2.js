@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{type:[0,""]},d:{},lifetimes:{},m:{handleComplete(){this.t("complete")},goPurchaseList(){this.t("goPurchaseList")},goHasPurchaseList(){this.t("goHasPurchaseList")}}});

@@ -1,0 +1,3 @@
+.bvz{align-items:center;display:flex;flex-direction:column;height:892rpx;justify-content:flex-end;width:750rpx}
+.bvz .bv0{height:294rpx;margin-bottom:16rpx;width:520rpx}
+.bvz .dl{color:#9c9c9c;font-size:24rpx;line-height:28rpx;margin-bottom:48rpx;margin-top:16rpx}

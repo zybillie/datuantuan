@@ -1,0 +1,7 @@
+<r style="display: contents">
+    <el hiddenBorder usePlace title="{{pageTitle}}"></el>
+    <v class="g5v">
+        <o2 id="order-list" query="{{query}}" trackingData="{{trackingData}}" wx:if="{{ready}}"></o2>
+    </v>
+    <an id="_wxModal"></an>
+</r>

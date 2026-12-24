@@ -1,0 +1,403 @@
+<template name="ProfitSet">
+    <v class="bjq">
+        <v class="dvo" wx:if="{{goodsMap[item].minPriceInYuan===goodsMap[item].maxPriceInYuan&&!goodsMap[item].goodsGroupPurchase&&!disable}}">
+            <v bind:tap="handleInput" class="y4" data-unique="{{item}}">
+                <v class="dvv">佣金</v>
+                <input bindblur="handleFixedChange" class="dvq" data-is-multi="{{isMulti}}" data-unique="{{item}}" disabled="{{goodsMap[item].disabled}}" placeholder="请输入" placeholderClass="dvu" type="digit" value="{{isMulti?goodsMap[item].multiMinSalary:goodsMap[item].minSalary}}"></input>
+                <v class="dvv">元</v>
+            </v>
+        </v>
+        <v class="dvm" wx:elif="{{disable}}">*暂不可设置</v>
+        <v class="dvo {{disable?'b':''}}">
+            <v bind:tap="handleInput" class="y4" data-unique="{{item}}">
+                <v class="dvv">比例</v>
+                <input bindblur="handlePercentChange" class="dvq" data-is-multi="{{isMulti}}" data-unique="{{item}}" disabled="{{goodsMap[item].disabled||disable}}" placeholder="请输入" placeholderClass="dvu" type="digit" value="{{isMulti?goodsMap[item].multiShowRate:goodsMap[item].showRate}}"></input>
+                <v class="dvv">%</v>
+            </v>
+        </v>
+    </v>
+    <v class="bjq">
+        <v class="ddj" wx:if="{{disable||goodsMap[item].minPriceInYuan!==goodsMap[item].maxPriceInYuan||goodsMap[item].goodsGroupPurchase}}"> 佣金<text class="dvn">
+                <block wx:if="{{isMulti}}">{{goodsMap[item].multiMinSalary===goodsMap[item].multiMaxSalary?goodsMap[item].multiMinSalary:goodsMap[item].multiMinSalary+'-'+goodsMap[item].multiMaxSalary}}</block>
+                <block wx:else>{{goodsMap[item].minSalary===goodsMap[item].maxSalary?goodsMap[item].minSalary:goodsMap[item].minSalary+'-'+goodsMap[item].maxSalary}}</block>
+            </text>元 </v>
+    </v>
+    <v class="bjq">
+        <v class="ddj" wx:if="{{goodsMap[item].goodsGroupPurchase}}"> 拼团佣金<text class="dvn">
+                <block wx:if="{{isMulti}}">{{goodsMap[item].multiMinGroupBuySalary===goodsMap[item].multiMaxGroupBuySalary?goodsMap[item].multiMinGroupBuySalary:goodsMap[item].multiMinGroupBuySalary+'-'+goodsMap[item].multiMaxGroupBuySalary}}</block>
+                <block wx:else>{{goodsMap[item].minGroupBuySalary===goodsMap[item].maxGroupBuySalary?goodsMap[item].minGroupBuySalary:goodsMap[item].minGroupBuySalary+'-'+goodsMap[item].maxGroupBuySalary}}</block>
+            </text>元 </v>
+    </v>
+</template>
+<template name="settlement">
+    <v class="dv8 aiy">
+        <v class="baf">第{{step}}步：选择佣金发放方式</v>
+        <v bindtap="handleDeliveredTap" class="dv9" data-index="{{0}}">
+            <m select="{{!isDelayCommission}}"></m>
+            <v class="dv_">
+                <v class="dv-">实时结款</v>
+                <v class="dwa">帮卖团长每卖出1单，就能立即获得1笔帮卖佣金</v>
+            </v>
+        </v>
+        <v bindtap="handleDeliveredTap" class="dv9" data-index="{{1}}">
+            <m select="{{isDelayCommission}}"></m>
+            <v class="dv_">
+                <v class="dv-">手动发放</v>
+                <v class="dwa">由你手动发放佣金给帮卖团长，售后更可靠（供货团结束5个自然日后未发放佣金将自动发放）</v>
+            </v>
+        </v>
+    </v>
+</template>
+<template name="commissionRate">
+    <v class="a61 aiy">
+        <v class="du1 {{distributionType===DISTRIBUTION.COPY_STATIC?' du2 baf':''}}">
+            <v class="b8-">{{title}}</v>
+            <v bindtap="showBatchSetDialog" class="agb" wx:if="{{activiTabIndex===0&&(noLimitCommissionGoods||canMultiHelpSell)}}">
+                <text>批量设置</text>
+            </v>
+        </v>
+        <v class="goods-search-wrap">
+            <eg isPlaceHolderAlignLeft bind:onSearch="handleSearchGoods" exClsSearchClass="du4" onBlurSearch="{{false}}" placeholder="搜索商品名称" placeholderStyle="color: #9c9c9c" searchValue="{{searchKeyword}}"></eg>
+        </v>
+        <v class="duw" wx:if="{{distributionType===DISTRIBUTION.COPY_STATIC&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER&&activiTabIndex===1}}">
+            <v class="left">
+                <text>设置控价</text>
+                <v bindtap="showCustomPriceLimitModal" class="dux"></v>
+            </v>
+            <v class="right">
+                <text>{{enableCustomPriceLimit?'已开启':'已关闭'}}</text>
+                <switch bindchange="toggleCustomPriceLimitEnable" checked="{{enableCustomPriceLimit}}" color="#07C160" style="scale: 0.88"></switch>
+            </v>
+        </v>
+        <v class="du3" wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">比例针对你的佣金设置（并非商品价格）</v>
+        <v class="abd">
+            <s bind:loadMore="loadMoreGoodsList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="" observerBgColor="#f0f0f0" rootMargin="{{1800}}">
+                <block wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER&&distributionType===DISTRIBUTION.COPY_STATIC}}">
+                    <v class="dv0" id="goods-{{item}}" wx:for="{{goodsList}}" wx:key="*this">
+                        <v class="r5">
+                            <v class="aco">
+                                <a src="{{goodsMap[item].goodsImg}}" vClass="du6"></a>
+                            </v>
+                            <v class="adg">
+                                <v>
+                                    <v class="d0">{{goodsMap[item].goodsName}}</v>
+                                    <v class="ai0" wx:if="{{goodsMap[item].goodsDesc}}">{{goodsMap[item].goodsDesc}}</v>
+                                </v>
+                                <v class="du_">
+                                    <text wx:if="{{goodsMap[item].minPriceInYuan===goodsMap[item].maxPriceInYuan}}">￥{{goodsMap[item].minPriceInYuan}}</text>
+                                    <text wx:else>￥{{goodsMap[item].minPriceInYuan}}-{{goodsMap[item].maxPriceInYuan}}</text>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="dpe">
+                            <text>你的佣金</text>
+                            <text class="ll" wx:if="{{goodsMap[item].displayMinSecondYuan===goodsMap[item].displayMaxSecondYuan}}">￥{{goodsMap[item].displayMinSecondYuan}}</text>
+                            <text class="ll" wx:else>￥{{goodsMap[item].displayMinSecondYuan}}-{{goodsMap[item].displayMaxSecondYuan}}</text>
+                        </v>
+                        <v class="agc">
+                            <v class="dpe ctp">
+                                <text>给下级帮卖佣金</text>
+                                <v class="a6c" wx:if="{{goodsMap[item].minSalary===goodsMap[item].maxSalary}}">
+                                    <v class="bvy">
+                                        <v class="dvv">佣金</v>
+                                        <input bindblur="handleFixedChange" class="dv1" data-unique="{{item}}" disabled="{{goodsMap[item].disabled}}" placeholder="请输入" placeholderClass="c" type="digit" value="{{goodsMap[item].minSalary}}"></input>
+                                    </v>
+                                    <v bind:tap="handleInput" class="bvy" data-unique="{{item}}">
+                                        <v class="dvv">比例</v>
+                                        <input bindblur="handlePercentChange" class="dv1" data-unique="{{item}}" disabled="{{goodsMap[item].disabled}}" placeholder="请输入" placeholderClass="c" type="digit" value="{{goodsMap[item].showRate}}"></input>
+                                        <v class="dvv">%</v>
+                                    </v>
+                                </v>
+                                <v class="bvy" wx:else>
+                                    <v class="dvv">比例</v>
+                                    <input bindblur="handlePercentChange" class="dv1" data-unique="{{item}}" disabled="{{goodsMap[item].disabled}}" placeholder="请输入" placeholderClass="c" type="digit" value="{{goodsMap[item].showRate}}"></input>
+                                    <v class="dvv">%</v>
+                                </v>
+                            </v>
+                            <v class="dv3" wx:if="{{goodsMap[item].minSalary!==goodsMap[item].maxSalary}}"> 佣金<text class="ll bqf">¥{{goodsMap[item].minSalary===goodsMap[item].maxSalary?goodsMap[item].minSalary:goodsMap[item].minSalary+'-'+goodsMap[item].maxSalary}}</text>
+                            </v>
+                            <v class="dv2">除去下级帮卖佣金后可赚：<text class="bqf" wx:if="{{goodsMap[item].showRate}}">{{goodsMap[item].showSelfSalary}}</text>
+                                <text wx:else>自动计算</text>
+                            </v>
+                        </v>
+                    </v>
+                </block>
+                <block wx:else>
+                    <v class="abe" id="goods-{{item}}" wx:for="{{goodsList}}" wx:key="*this">
+                        <v class="aco">
+                            <a src="{{goodsMap[item].goodsImg}}" vClass="du6"></a>
+                        </v>
+                        <v class="adg">
+                            <v>
+                                <v class="du7">
+                                    <v class="du8" wx:if="{{goodsMap[item].goodsGroupPurchase}}"></v>
+                                    <v class="d0 {{goodsMap[item].goodsGroupPurchase?'du9':''}}">{{goodsMap[item].goodsName}}</v>
+                                </v>
+                                <v class="ai0" wx:if="{{goodsMap[item].goodsDesc}}">{{goodsMap[item].goodsDesc}}</v>
+                                <v class="du_">
+                                    <v class="abf dva">
+                                        <text class="azy">￥</text>
+                                        <text class="ka" wx:if="{{goodsMap[item].minPriceInYuan===goodsMap[item].maxPriceInYuan}}">{{goodsMap[item].minPriceInYuan}}</text>
+                                        <text class="ka" wx:else>{{goodsMap[item].minPriceInYuan}}-{{goodsMap[item].maxPriceInYuan}}</text>
+                                        <block wx:if="{{isSupplyChain&&goodsMap[item].costPriceHighYuan}}">
+                                            <text class="du-" wx:if="{{goodsMap[item].costPriceLowYuan===goodsMap[item].costPriceHighYuan}}">成本价{{goodsMap[item].costPriceHighYuan}}</text>
+                                            <text class="du-" wx:else>成本价{{goodsMap[item].costPriceLowYuan}}-{{goodsMap[item].costPriceHighYuan}}</text>
+                                        </block>
+                                        <block wx:elif="{{isNewSettleChain&&goodsMap[item].realCostPriceInterval[1]}}">
+                                            <text class="du-" wx:if="{{goodsMap[item].realCostPriceInterval[0]===goodsMap[item].realCostPriceInterval[1]}}">成本价{{goodsMap[item].realCostPriceInterval[0]}}</text>
+                                            <text class="du-" wx:else>成本价{{goodsMap[item].realCostPriceInterval[0]}}-{{goodsMap[item].realCostPriceInterval[1]}}</text>
+                                        </block>
+                                    </v>
+                                    <v class="abf dvb" wx:if="{{goodsMap[item].goodsGroupPurchase}}">
+                                        <text>拼团价￥</text>
+                                        <text wx:if="{{goodsMap[item].minGroupBuyPriceInYuan===goodsMap[item].maxGroupBuyPriceInYuan}}">{{goodsMap[item].minGroupBuyPriceInYuan}}</text>
+                                        <text wx:else>{{goodsMap[item].minGroupBuyPriceInYuan}}-{{goodsMap[item].maxGroupBuyPriceInYuan}}</text>
+                                    </v>
+                                </v>
+                            </v>
+                            <v class="dvc" wx:if="{{activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+                                <v class="dvd">
+                                    <text class="bourn">佣金</text>
+                                    <text class="dve" wx:if="{{goodsMap[item].displayMinSecondYuan===goodsMap[item].displayMaxSecondYuan}}">￥{{goodsMap[item].displayMinSecondYuan}}</text>
+                                    <text class="dve" wx:else>￥{{goodsMap[item].displayMinSecondYuan}}-{{goodsMap[item].displayMaxSecondYuan}}</text>
+                                </v>
+                                <v class="dvo">
+                                    <v class="y4">
+                                        <v class="dvv">比例</v>
+                                        <input bindblur="handlePercentChange" class="dvq" data-unique="{{item}}" disabled="{{goodsMap[item].disabled}}" placeholder="请输入" placeholderClass="dvu" type="digit" value="{{goodsMap[item].showRate}}"></input>
+                                        <v class="dvv">%</v>
+                                    </v>
+                                </v>
+                                <v class="dvf">
+                                    <v class="dvi">
+                                        <block wx:if="{{goodsMap[item].minSecondYuan===goodsMap[item].maxSecondYuan&&!goodsMap[item].goodsGroupPurchase}}">
+                                            <v class="dvg">分享帮卖</v>
+                                            <v class="dvo ac2">
+                                                <v class="y4">
+                                                    <v class="dvv">佣金</v>
+                                                    <input bindblur="handleFixedChange" class="dvq" data-unique="{{item}}" disabled="{{goodsMap[item].disabled}}" placeholder="请输入" placeholderClass="dvu" type="digit" value="{{goodsMap[item].minSalary}}"></input>
+                                                    <v class="dvv">元</v>
+                                                </v>
+                                            </v>
+                                        </block>
+                                        <v class="ddj dvh" wx:else> 分享帮卖佣金<text class="dvn">{{goodsMap[item].minSalary===goodsMap[item].maxSalary?goodsMap[item].minSalary:goodsMap[item].minSalary+'-'+goodsMap[item].maxSalary}}</text>元 </v>
+                                    </v>
+                                </v>
+                            </v>
+                            <block wx:else>
+                                <v class="dvj" wx:if="{{activiTabIndex===0}}">
+                                    <block wx:if="{{canMultiHelpSell}}">
+                                        <v class="dvk">二级帮卖佣金</v>
+                                        <template is="ProfitSet" data="{{item:item,goodsMap:goodsMap,disable:goodsMap[item].scCommissionLimitStatus||goodsMap[item].supplierRestrict&&goodsMap[item].supplierRestrict.isCommissionRestrict}}"></template>
+                                        <v class="dvk">
+                                            <text>其中，含三级帮卖佣金(选填)</text>
+                                            <v bind:tap="showProfitIntroDialog" class="dvl"></v>
+                                        </v>
+                                        <template is="ProfitSet" data="{{item:item,goodsMap:goodsMap,isMulti:true}}"></template>
+                                    </block>
+                                    <template is="ProfitSet" data="{{item:item,goodsMap:goodsMap,disable:goodsMap[item].scCommissionLimitStatus||goodsMap[item].supplierRestrict&&goodsMap[item].supplierRestrict.isCommissionRestrict}}" wx:else></template>
+                                </v>
+                                <v class="z_" wx:else>
+                                    <v bind:tap="handleClickCostPrice" class="dvo dvp" data-unique="{{item}}">
+                                        <block wx:if="{{goodsMap[item].needGoToMulSku&&goodsMap[item].costPriceYuanInterval[1]&&goodsMap[item].costPriceYuanInterval[1]!=='0'}}"> 供货价 <v class="dvq dvr" wx:if="{{goodsMap[item].costPriceYuanInterval[0]===goodsMap[item].costPriceYuanInterval[1]}}"> {{goodsMap[item].costPriceYuanInterval[0]}} </v>
+                                            <v class="dvq dvr dvs" wx:else> {{goodsMap[item].costPriceYuanInterval[0]}}-{{goodsMap[item].costPriceYuanInterval[1]}} </v>
+                                            <v class="dvv">元</v>
+                                        </block>
+                                        <block wx:elif="{{!goodsMap[item].needGoToMulSku}}"> 供货价 <input bindblur="handleCostPriceChange" class="dvq dvr" data-unique="{{item}}" placeholder="请输入" placeholderClass="dvu" type="digit" value="{{goodsMap[item].skuList[0].commissionCostPriceYuan}}"></input>
+                                            <v class="dvv">元</v>
+                                        </block>
+                                        <v class="cy0" wx:else>去设置</v>
+                                    </v>
+                                    <v bind:tap="handleClickCostPrice" class="dvw" data-unique="{{item}}" wx:if="{{enableCustomPriceLimit}}">
+                                        <block wx:if="{{goodsMap[item].needGoToMulSku&&goodsMap[item].limitMinPriceYuanInterval[1]&&goodsMap[item].limitMinPriceYuanInterval[1]!=='0'}}">
+                                            <text class="dvx">最低团购价</text>
+                                            <v class="dvo"> 控价 <v class="dvq dvy" wx:if="{{goodsMap[item].limitMinPriceYuanInterval[0]===goodsMap[item].limitMinPriceYuanInterval[1]}}"> {{goodsMap[item].limitMinPriceYuanInterval[0]}} </v>
+                                                <v class="dvq dvt" wx:else> {{goodsMap[item].limitMinPriceYuanInterval[0]}}-{{goodsMap[item].limitMinPriceYuanInterval[1]}} </v>
+                                                <v class="dvv">元</v>
+                                            </v>
+                                        </block>
+                                        <block wx:elif="{{!goodsMap[item].needGoToMulSku}}">
+                                            <text class="dvx">最低团购价</text>
+                                            <v class="dvo"> 控价 <input bindblur="handleCommissionLimitMinPriceChange" class="dvq dvy" data-unique="{{item}}" placeholder="请输入" placeholderClass="dvu" type="digit" value="{{goodsMap[item].skuList[0].commissionLimitMinPriceYuan}}"></input>
+                                                <v class="dvv">元</v>
+                                            </v>
+                                        </block>
+                                        <v class="dvz" wx:elif="{{goodsMap[item].costPriceYuanInterval[1]&&goodsMap[item].costPriceYuanInterval[1]!=='0'}}">去设置最低团购价</v>
+                                    </v>
+                                </v>
+                            </block>
+                        </v>
+                    </v>
+                </block>
+            </s>
+            <v class="du5" wx:if="{{searchResultEmpty}}">
+                <bw hintText="暂无搜索结果" type="search"></bw>
+            </v>
+        </v>
+    </v>
+</template>
+<template name="setting">
+    <v class="aiy">
+        <block wx:if="{{activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+            <v class="dv4">选填项</v>
+            <v class="dv5" wx:if="{{!canMultiHelpSell||multiHelpSellType!==MULTI_SELL.copySell}}">
+                <text>选择团长帮卖</text>
+                <v bind:tap="handleTapPartHelpSell" class="dv6"> {{type===PART_HELP_SELL_TYPE.ALL?'所有团长':'部分团长'}} <a src="wx/5a12.png" vClass="dv7"></a>
+                </v>
+            </v>
+            <block wx:if="{{distributionType===DISTRIBUTION.COPY_STATIC}}">
+                <v bind:tap="checkCanModify" class="dv5 age" wx:if="{{!canMultiHelpSell||multiHelpSellType===MULTI_SELL.shareSell}}">
+                    <text>允许团长任选商品开团</text>
+                    <switch bindchange="changeSwitch" checked="{{allowPartGoodsHelpSell}}" color="#07C160" data-path="allowPartGoodsHelpSell" disabled="{{!canModify}}" style="scale: 0.88"></switch>
+                </v>
+                <v class="dv5 age">
+                    <text>允许展示帮卖团长排行</text>
+                    <switch bindchange="changeSwitch" checked="{{isShowHelpSellRank}}" color="#07C160" data-path="isShowHelpSellRank" style="scale: 0.88"></switch>
+                </v>
+            </block>
+        </block>
+        <v class="dut" wx:else>
+            <text>结款方式</text>
+            <text class="cyy">供货团长设置{{isDelayCommission?'手动发放':'实时结款'}}</text>
+        </v>
+        <v class="dwb" wx:if="{{!promise.isEmpty(helpSellPromiseEditInfo)}}">
+            <v class="dd-" style="display:flex;align-items:center;">
+                <v class="dwk">
+                    <v class="dwc">帮卖承诺</v>
+                    <v class="dwd"> 设置帮卖承诺可提高帮卖团长开团意愿，若未履行承诺，可能会影响帮卖团长开团积极性 </v>
+                </v>
+                <v class="dwl">
+                    <switch checked disabled bindtap="removeHelpSellEditInfo" color="#07C160" style="scale: 0.88; margin-right: -16rpx"></switch>
+                </v>
+            </v>
+            <v class="dwe dwm">
+                <v class="dwk">
+                    <v class="dwf">
+                        <v class="dwg"></v>
+                        <v class="b26">发货时间</v>
+                    </v>
+                    <v class="dwh">用户下单后在对应时间内上传物流单号</v>
+                    <v class="dwi">
+                        <v catch:tap="handlePromiseSelect" class="dwj {{helpSellPromiseEditInfo.deliveryTimeType===item.type?'lz':''}}" data-path="deliveryTimeType" data-type="{{item.type}}" wx:for="{{deliveryTimeList}}" wx:key="index"> {{item.label}} </v>
+                    </v>
+                </v>
+                <v bindtap="checkPromiseTemplate" class="dwl">
+                    <switch disabled bind:change="handlePromiseSelect" checked="{{helpSellPromiseEditInfo.deliverySelected}}" color="#07C160" data-path="deliveryTimeType" style="scale: 0.88; margin-right: -16rpx"></switch>
+                </v>
+            </v>
+            <v class="dwe dwn">
+                <v class="dwk">
+                    <v class="dwf">
+                        <v class="dwg"></v>
+                        <v class="b26">售后处理时间</v>
+                    </v>
+                    <v class="dwh">帮卖团长同意退款后对应时间内操作 <v></v>(同意、拒绝均为操作) </v>
+                    <v class="dwi">
+                        <v catch:tap="handlePromiseSelect" class="dwj {{helpSellPromiseEditInfo.afterSaleManagerTimeType===item.type?'lz':''}}" data-path="afterSaleManagerTimeType" data-type="{{item.type}}" wx:for="{{afterSaleTimeList}}" wx:key="index"> {{item.label}} </v>
+                    </v>
+                </v>
+                <v bindtap="checkPromiseTemplate" class="dwl">
+                    <switch disabled bind:change="handlePromiseSelect" checked="{{helpSellPromiseEditInfo.afterSaleSelected}}" color="#07C160" data-path="afterSaleManagerTimeType" style="scale: 0.88; margin-right: -16rpx"></switch>
+                </v>
+            </v>
+        </v>
+        <v class="dwo">
+            <v class="dwp dwq">帮卖说明</v>
+            <v class="dws">
+                <v class="blb">设置以下帮卖承诺可提高帮卖团长开团量</v>
+                <v class="cdl">
+                    <v catchtap="handleAddIntroduce" class="lj" data-index="{{index}}" wx:for="{{HELP_SELL_PROMISE}}" wx:key="index"> {{item}} </v>
+                </v>
+            </v>
+            <v class="dwr">
+                <textarea bind:blur="handlerTextareaChange" bind:confirm="handlerTextareaChange" bind:input="handlerTextareaInput" class="dei" cursorSpacing="40" maxlength="100" placeholder="请输入想告诉帮卖团长的信息（如：水果破损包赔）" placeholderStyle="color: #9C9C9C" value="{{supplyTips}}"></textarea>
+            </v>
+        </v>
+    </v>
+</template>
+<r style="display: contents">
+    <el usePlace title="{{title}}"></el>
+    <v class="duy">
+        <v bindtap="goToKnownHelpSell" class="duz"> 如何设置帮卖 <text class="btn">查看规则</text>
+        </v>
+        <block wx:if="{{distributionType===DISTRIBUTION.COPY_STATIC&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">
+            <v class="aiy" wx:if="{{canSetMultiHelpSell}}">
+                <v class="baf">第1步：设置复制帮卖类型</v>
+                <v bind:tap="checkCanModify" class="dut">
+                    <text>允许帮卖团长继续设置帮卖</text>
+                    <switch bindchange="changeSecondShareSellSwitch" checked="{{canMultiHelpSell}}" color="#07C160" disabled="{{!canModify}}" style="scale: 0.88"></switch>
+                </v>
+                <v class="dut" wx:if="{{canMultiHelpSell}}">
+                    <text>允许的帮卖方式</text>
+                    <v class="a6c">
+                        <block wx:if="{{currentUserInfo.canMultiCopyHelpSell&&isFirstCanCopyShare}}">
+                            <v bindtap="switchMultiHelpSellType" class="a6c c_2" data-type="{{MULTI_SELL.shareSell}}">
+                                <m disabled="{{!canModify}}" select="{{multiHelpSellType===MULTI_SELL.shareSell}}"></m>
+                                <text class="hj">分享帮卖</text>
+                            </v>
+                            <v bindtap="switchMultiHelpSellType" class="a6c c_2" data-type="{{MULTI_SELL.copySell}}">
+                                <m disabled="{{!canModify}}" select="{{multiHelpSellType===MULTI_SELL.copySell}}"></m>
+                                <text class="hj">复制帮卖</text>
+                            </v>
+                        </block>
+                        <v bindtap="switchMultiHelpSellType" class="a6c c_2" data-type="{{MULTI_SELL.shareSell}}" wx:elif="{{isFirstCanCopyShare}}">
+                            <text class="hj">分享帮卖</text>
+                        </v>
+                        <v bindtap="switchMultiHelpSellType" class="a6c c_2" data-type="{{MULTI_SELL.copySell}}" wx:else>
+                            <text class="hj">复制帮卖</text>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="aiy">
+                <ls bind:handleClick="handleClickTap" content="{{commissionTypeOptions}}" hiddenTab="{{distributionType!==DISTRIBUTION.COPY_STATIC||!canModify||!canShowFreePricingEntry}}" tabIndex="{{activiTabIndex}}" title="第{{canSetMultiHelpSell?'2':'1'}}步：选择佣金类型"></ls>
+            </v>
+            <v class="{{activiTabIndex===0?'duu':'duv'}}">
+                <template is="commissionRate" data="{{title:'第'+(canSetMultiHelpSell?'3':'2')+'步：'+(activiTabIndex===0?'设置佣金比例':'设置供货价'),canMultiHelpSell:canMultiHelpSell,distributionType:distributionType,DISTRIBUTION:DISTRIBUTION,activiTabIndex:activiTabIndex,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,hasMore:hasMore,loading:loading,goodsList:goodsList,noLimitCommissionGoods:noLimitCommissionGoods,enableCustomPriceLimit:enableCustomPriceLimit,isNewSettleChain:isNewSettleChain,goodsMap:goodsMap,searchKeyword:searchKeyword,searchResultEmpty:searchResultEmpty}}"></template>
+                <template is="settlement" data="{{step:canSetMultiHelpSell?'4':'3',isDelayCommission:isDelayCommission,distributionType:distributionType,DISTRIBUTION:DISTRIBUTION}}"></template>
+                <template is="setting" data="{{isDelayCommission:isDelayCommission,HELP_SELL_PROMISE:HELP_SELL_PROMISE,multiHelpSellType:multiHelpSellType,canMultiHelpSell:canMultiHelpSell,MULTI_SELL:MULTI_SELL,activityType:activityType,DISTRIBUTION:DISTRIBUTION,ACTIVITY_TYPE:ACTIVITY_TYPE,type:type,PART_HELP_SELL_TYPE:PART_HELP_SELL_TYPE,distributionType:distributionType,canModify:canModify,allowPartGoodsHelpSell:allowPartGoodsHelpSell,isShowHelpSellRank:isShowHelpSellRank,supplyTips:supplyTips,activiTabIndex:activiTabIndex,deliveryTimeList:deliveryTimeList,afterSaleTimeList:afterSaleTimeList,helpSellPromiseEditInfo:helpSellPromiseEditInfo}}"></template>
+            </v>
+        </block>
+        <block wx:elif="{{distributionType===DISTRIBUTION.COPY_STATIC}}">
+            <v class="aiy">
+                <v class="baf">佣金方式：固定佣金</v>
+                <v class="bki">
+                    <v>1、交易服务费由供货团长进行支付；</v>
+                    <v>2、用户完成支付后，供货团长和帮卖团长将受到货款和对应的佣金；</v>
+                    <v>3、如果用户申请退款成功，将连同供货团长跟帮卖团长的货款和佣金一起退还给用户</v>
+                </v>
+            </v>
+            <v class="{{activiTabIndex===0?'duu':'duv'}}">
+                <template is="commissionRate" data="{{title:'佣金金额',distributionType:distributionType,DISTRIBUTION:DISTRIBUTION,activiTabIndex:activiTabIndex,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,hasMore:hasMore,loading:loading,goodsList:goodsList,noLimitCommissionGoods:noLimitCommissionGoods,isNewSettleChain:isNewSettleChain,goodsMap:goodsMap,searchKeyword:searchKeyword,searchResultEmpty:searchResultEmpty}}"></template>
+                <template is="setting" data="{{isDelayCommission:isDelayCommission,HELP_SELL_PROMISE:HELP_SELL_PROMISE,multiHelpSellType:multiHelpSellType,canMultiHelpSell:canMultiHelpSell,activityType:activityType,DISTRIBUTION:DISTRIBUTION,ACTIVITY_TYPE:ACTIVITY_TYPE,type:type,PART_HELP_SELL_TYPE:PART_HELP_SELL_TYPE,distributionType:distributionType,canModify:canModify,allowPartGoodsHelpSell:allowPartGoodsHelpSell,isShowHelpSellRank:isShowHelpSellRank,supplyTips:supplyTips}}"></template>
+            </v>
+        </block>
+        <block wx:else>
+            <v class="aiy">
+                <ls hiddenTab bind:handleClick="handleClickTap" content="{{SELECTED_COMMISSION_SETTING}}" tabIndex="{{activiTabIndex}}" title="第1步：设置佣金"></ls>
+            </v>
+            <v class="{{activiTabIndex===0?'duu':'duv'}}">
+                <template is="commissionRate" data="{{title:'请设置佣金比例',canMultiHelpSell:canMultiHelpSell,distributionType:distributionType,DISTRIBUTION:DISTRIBUTION,activiTabIndex:activiTabIndex,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,hasMore:hasMore,loading:loading,goodsList:goodsList,noLimitCommissionGoods:noLimitCommissionGoods,isNewSettleChain:isNewSettleChain,goodsMap:goodsMap,searchKeyword:searchKeyword,searchResultEmpty:searchResultEmpty}}"></template>
+                <template is="settlement" data="{{step:2,isDelayCommission:isDelayCommission,distributionType:distributionType,DISTRIBUTION:DISTRIBUTION}}"></template>
+                <template is="setting" data="{{isDelayCommission:isDelayCommission,HELP_SELL_PROMISE:HELP_SELL_PROMISE,multiHelpSellType:multiHelpSellType,canMultiHelpSell:canMultiHelpSell,activityType:activityType,DISTRIBUTION:DISTRIBUTION,ACTIVITY_TYPE:ACTIVITY_TYPE,type:type,PART_HELP_SELL_TYPE:PART_HELP_SELL_TYPE,distributionType:distributionType,canModify:canModify,allowPartGoodsHelpSell:allowPartGoodsHelpSell,isShowHelpSellRank:isShowHelpSellRank,supplyTips:supplyTips}}"></template>
+            </v>
+        </block>
+        <v class="ha">
+            <v class="c9h">
+                <v class="dwu"></v>
+                <v bind:tap="cancelDistribution" class="btn u6">取消帮卖</v>
+                <v class="dwu"></v>
+                <v bind:tap="confirmDistribution" class="btn lm">确认设置</v>
+                <v class="dwu"></v>
+            </v>
+            <t></t>
+        </v>
+        <t></t>
+    </v>
+    <lq bind:cancel="hideBatchSetDialog" bind:confirm="batchSetRate" maxCommissionRate="{{maxCommissionRate}}" needSetMultiRate="{{canMultiHelpSell&&activityType!==ACTIVITY_TYPE.DISTRIBUTION_HELPER}}" noLimitCommissionGoods="{{noLimitCommissionGoods}}" wx:if="{{showBatchSetDialog}}"></lq>
+    <lr bind:cancel="hideBatchSetCostPriceDialog" bind:confirm="batchBatchSetCostPrice" wx:if="{{showBatchSetCostPriceDialog}}"></lr>
+    <an id="_wxModal"></an>
+    <i customWXContentSlot highlightBtn overDialog wxModal id="customPriceLimitDialog">
+        <v class="dwv"> 由你控制团购最低价格，帮卖团长售卖价格将高于你设置的最低价，便于控制售价。 </v>
+    </i>
+</r>

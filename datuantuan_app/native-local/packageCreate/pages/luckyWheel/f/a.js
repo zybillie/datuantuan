@@ -1,0 +1,1 @@
+var e=require("../../../../c"),l=require("../../../$/fr"),t=require("../../../$/fu");(0,e.p)({p:{wheelStyle:[1,l.W.wheel],wheelStyleList:[4,[]]},d:{WHEEL_STYLE_MAP:t.W},m:{setValue(l){var{value:t}=(0,e.g)(l);t!==this.data.wheelStyle&&this.t("wheelStyleChange",{value:t})}}});

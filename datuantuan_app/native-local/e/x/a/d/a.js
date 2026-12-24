@@ -1,0 +1,1 @@
+var e=require("../../../../c"),t={REFUND:"仅退款",REFUND_AND_CANCEL:"取消商品并退款"};Component({data:{options:Object.keys(t).map(e=>t[e]),show:!1},ready(){this.setData({show:!0})},methods:{onChooseChange(r){var{type:s}=(0,e.g)(r);s&&(s===t.REFUND?this.triggerEvent("refund"):s===t.REFUND_AND_CANCEL&&this.triggerEvent("refundAndCancel"))},hide(){this.triggerEvent("hide")}}});

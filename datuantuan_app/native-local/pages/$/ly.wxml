@@ -1,0 +1,13 @@
+<v class="f {{isMultiSku?'bm6':''}}">
+    <b bindbubbleChange="handleBubbleChange" bubbleList="{{bubbleList}}" bubbleType="{{isMultiSku?'default':'scrollUp'}}" turnIntervalTime="{{isMultiSku&&bubbleList.length<=5?1000:0}}">
+        <v class="q">
+            <v class="h" wx:if="{{curBubbleInfo.avatar}}">
+                <a src="{{curBubbleInfo.avatar}}" vClass="bm5"></a>
+            </v>
+            <v class="i">
+                <text class="j" wx:if="{{curBubbleInfo.nickname}}">{{curBubbleInfo.nickname}}</text>
+                <text wx:if="{{curBubbleInfo.actionStr}}">在{{curBubbleInfo.timeStr}}前{{curBubbleInfo.actionStr}}</text>
+            </v>
+        </v>
+    </b>
+</v>

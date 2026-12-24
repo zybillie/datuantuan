@@ -1,0 +1,52 @@
+<v bindtap="handleChoose" class="a0v {{info.existInChainStatus?'hpe':''}} {{highLight?'ajo':''}}">
+    <v class="left">
+        <v class="vr">
+            <m disabled="{{GOODS_MATERIAL_TYPE.SYNCHRONIZE===info.goodsMaterialType&&info.existInChainStatus}}" select="{{choosedGoodsListMap[info.materialId]}}"></m>
+        </v>
+    </v>
+    <v class="right">
+        <v class="gk">
+            <v class="a0w">
+                <j externalClass="sk" mode="aspectFill" src="{{info.goodsCover||info.imageUrls[0]||defaultGoodsImg}}"></j>
+                <text class="dpi" wx:if="{{info.existInChainStatus}}">{{info.existInChainStatus}}</text>
+                <v class="hpa" wx:if="{{GOODS_MATERIAL_TYPE.SYNCHRONIZE===info.goodsMaterialType}}">库存同步</v>
+            </v>
+            <v class="dd">
+                <v class="j2" wx:if="{{info.goodsName}}">{{info.goodsName||''}}</v>
+                <v class="dsl" wx:if="{{info.skuInfoList}}">
+                    <v class="d9d" wx:for="{{info.skuInfoList}}" wx:key="index">
+                        <text class="d-_" wx:if="{{item.parentName&&item.parentName!=='默认规格'}}">{{item.parentName}}：</text>
+                        <text class="ag5">{{item.specs}}</text>
+                    </v>
+                </v>
+                <v class="agp">库存：{{info.quantityType===1?'不限':info.totalQuantity||0}}</v>
+                <block wx:if="{{GOODS_MATERIAL_TYPE.SYNCHRONIZE===info.goodsMaterialType}}">
+                    <v class="hpb">可售库存：{{info.quantityType===1?'不限':info.remainQuantity||0}}</v>
+                    <v class="hpc" wx:if="{{info.quantityType!==1&&(info.remainQuantity||0)<=0}}">该商品已售罄，请及时补充库存</v>
+                    <v class="hpc" wx:elif="{{info.hasSoldOutPartSku}}">部分规格已售罄，请及时补充库存</v>
+                </block>
+                <v class="ct1">
+                    <v class="tm">
+                        <text class="au_">￥</text>
+                        <text class="ep" wx:if="{{info.minPriceYuan===info.maxPriceYuan}}">{{info.minPriceYuan}}</text>
+                        <text class="ep" wx:else>{{info.minPriceYuan}}-{{info.maxPriceYuan}}</text>
+                        <text class="_z" wx:if="{{info.marketPriceYuan}}">{{info.marketPriceYuan}}</text>
+                    </v>
+                </v>
+                <v class="e1j" wx:if="{{!noEditBtns}}">
+                    <v catchtap="handleCopy" class="bm1">
+                        <v class="d4">复制</v>
+                    </v>
+                    <v catchtap="handleEdit" class="bm1">
+                        <v class="d4">编辑</v>
+                    </v>
+                    <v catchtap="handleDelete" class="bm1">
+                        <v class="d4">删除</v>
+                    </v>
+                </v>
+                <v class="hpd" wx:else></v>
+            </v>
+        </v>
+    </v>
+</v>
+<an id="_wxModal"></an>

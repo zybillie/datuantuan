@@ -1,0 +1,74 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bindback="handleBack" data-path="isBackModalShow" title="{{context.pageTitle}}"></el>
+    <v class="be5">
+        <v class="aiy">
+            <v class="d5k">
+                <v class="t">创建{{context.discountName}}</v>
+                <v class="dd">
+                    <block wx:if="{{selectGoodsCount!==goodsList.length}}"> 已选<text class="d5l">{{selectGoodsCount?'部分':'全部'}}</text>商品， </block> 已创建<text class="d5l">{{hasInputCount}}</text>/{{context.maxDiscountItemNum}}个{{context.discountName}} </v>
+            </v>
+            <v bindtap="gotoSelectGoods" class="d5m" wx:if="{{canModifyMultipleDiscount}}">
+                <v class="lj">优惠商品设置</v>
+                <v class="lk" wx:if="{{goodsList.length}}">
+                    <v class="value-content">
+                        <block wx:if="{{selectGoodsCount===goodsList.length}}">全部商品不参与优惠</block>
+                        <block wx:elif="{{selectGoodsCount}}">{{selectGoodsCount}}个商品不参与优惠</block>
+                        <block wx:else>全部商品参与优惠</block>
+                    </v>
+                    <v class="d"></v>
+                </v>
+                <v class="v4" wx:else>该团未添加商品，暂时无法设置</v>
+            </v>
+        </v>
+        <v class="aiy d5n">
+            <v class="b4s">
+                <v class="t">{{context.settingName}}设置</v>
+            </v>
+            <v class="ctr">
+                <v class="d5o" wx:for="{{discountItemList}}" wx:key="index">
+                    <block wx:if="{{discountType===DISCOUNT_PAGE_TYPE.multiple}}">
+                        <v class="d5p">
+                            <v class="eo">满</v>
+                            <input bindblur="handleNumberBlur" bindinput="handleInput" class="ap0 nr" data-path="discountItemList[{{index}}].goodsMinNumber" disabled="{{!canModifyMultipleDiscount}}" type="number" value="{{item.goodsMinNumber||''}}"></input>
+                            <v class="v6">件</v>
+                        </v>
+                        <v class="cml">
+                            <v class="eo">打</v>
+                            <input bindblur="handleDiscountBlur" bindinput="handleInput" class="ap0" data-path="discountItemList[{{index}}].percent" disabled="{{!canModifyMultipleDiscount}}" type="digit" value="{{item.percent||''}}"></input>
+                            <v class="v6">折</v>
+                        </v>
+                    </block>
+                    <block wx:else>
+                        <v class="d5p">
+                            <v class="eo">满</v>
+                            <input bindblur="handlePriceBlur" bindinput="handleInput" class="ap0" data-path="discountItemList[{{index}}].minAmount" type="digit" value="{{item.minAmount||''}}"></input>
+                            <v class="v6">元</v>
+                        </v>
+                        <v class="cml">
+                            <v class="eo">减</v>
+                            <input bindblur="handlePriceBlur" bindinput="handleInput" class="ap0" data-path="discountItemList[{{index}}].discountAmount" type="digit" value="{{item.discountAmount||''}}"></input>
+                            <v class="v6">元</v>
+                        </v>
+                    </block>
+                    <v bindtap="delItem" class="d5q" data-index="{{index}}" wx:if="{{canModifyMultipleDiscount}}"></v>
+                </v>
+            </v>
+            <v class="d5r">
+                <v bindtap="addItem" class="a1a" wx:if="{{discountItemList.length<context.maxDiscountItemNum&&canModifyMultipleDiscount}}">
+                    <v class="d5s"></v>{{discountItemList.length>0?'继续':''}}添加 </v>
+                <v class="bs-" wx:else> *每个团活动最多创建{{context.maxDiscountItemNum}}个{{context.discountName}} </v>
+            </v>
+        </v>
+        <t deltaHeight="162"></t>
+    </v>
+    <v class="dt1" wx:if="{{canModifyMultipleDiscount}}">
+        <v class="pg">
+            <v bindtap="submit" class="btn">保存</v>
+        </v>
+        <t></t>
+    </v>
+    <i overHeader bindcancel="setDataBooleanChange" bindconfirm="handleConfirmBack" cancelText="取消" confirmText="确定" contentClass="d5g" data-path="isBackModalShow" wx:if="{{isBackModalShow}}">
+        <v class="t">当前内容未保存，确定要退出？</v>
+        <v class="dl">删除此模版后需重新添加</v>
+    </i>
+</r>

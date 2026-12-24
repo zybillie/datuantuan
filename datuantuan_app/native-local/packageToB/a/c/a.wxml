@@ -1,0 +1,32 @@
+<v bindtap="gotoSetPerm" class="bsh" data-item="{{item}}">
+    <v class="es">
+        <a src="{{item.avatar}}" vClass="gej"></a>
+        <v class="geh b34" wx:if="{{item.isDeleted}}">已退社群</v>
+        <v class="geh d7o" wx:elif="{{item.userNo===curUserNo}}">团长</v>
+        <v class="geh d7p" wx:elif="{{item.isAdmin}}">管理员</v>
+        <v class="geh cuh" wx:elif="{{item.isBlacklist}}">
+            <v class="gei"></v>
+        </v>
+    </v>
+    <v class="gek">
+        <v class="gel">
+            <v class="gem">
+                <v class="et {{item.vipTagImg&&item.isHelpSell&&item.isSubscribe?'ad2':''}}">
+                    <text class="j2">{{item.nickname}}</text>
+                    <v class="am0" wx:if="{{!!item.remark}}">
+                        <text class="r0">(</text>
+                        <text class="am1">{{item.remark}}</text>
+                        <text class="r0">)</text>
+                    </v>
+                </v>
+                <v class="abm ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
+                <text class="abm bb7" wx:if="{{item.isDedicated}}">专属</text>
+                <text class="abm bb6" wx:elif="{{item.isHelpSell}}">帮</text>
+                <a catch:tap="goToChat" data-user-no="{{item.userNo}}" src="{{imgUtil.getCDNImgURL('wx/100e')}}" vClass="adp"></a>
+            </v>
+            <v class="gep">
+                <v>{{permListStr}}</v>
+            </v>
+        </v>
+    </v>
+</v>

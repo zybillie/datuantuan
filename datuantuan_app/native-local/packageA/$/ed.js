@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{showTip:[2,!1,function(){setTimeout(()=>{this.nD()},5e3)}]},d:{_showTip:!0},m:{nD(){this.s({_showTip:!1})},showSharePanel(){this.t("showSharePanel")}}});

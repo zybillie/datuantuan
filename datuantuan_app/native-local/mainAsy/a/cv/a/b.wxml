@@ -1,0 +1,19 @@
+<e useNew log="8504143" wx:if="{{showDouble11&&tab===HomeFeedsTabs.ALL&&(!cateInfoListMap[tab].list||cateInfoListMap[tab].list.length&&cateInfoListMap[tab].active===cateInfoListMap[tab].list[0].cateId)}}">
+    <v bindtap="vM" class="he1">
+        <g externalClass="he2" src="https://promotion.pddpic.com/promo/ktt/mht/0551ee.png.slim.png"></g>
+        <swiper circular vertical autoplay="{{pageShow}}" bindchange="swiperChange" class="he3" indicatorDots="{{false}}" interval="{{2000}}">
+            <swiper-item wx:for="{{helpSellSwiperList}}" wx:key="index">
+                <v class="he6 he7">{{item}}</v>
+            </swiper-item>
+        </swiper>
+    </v>
+</e>
+<e useNew log="8504145" wx:elif="{{showHelpSellDouble11&&tab===HomeFeedsTabs.HELPSELL}}">
+    <v bindtap="vN" class="he4">
+        <swiper circular vertical autoplay="{{pageShow}}" bindchange="swiperChange" class="he5" indicatorDots="{{false}}" interval="{{2000}}">
+            <swiper-item wx:for="{{helpSellSwiperList}}" wx:key="index">
+                <v class="he6 he8">{{item}}</v>
+            </swiper-item>
+        </swiper>
+    </v>
+</e>

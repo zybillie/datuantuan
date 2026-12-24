@@ -1,0 +1,7 @@
+<v class="kq" wx:if="{{!isFocus&&!searchInputText}}">
+    <swiper autoplay circular vertical bindchange="changeIndex" class="kr" current="{{curRecommendIndex}}" interval="5000">
+        <swiper-item wx:for="{{carouselList}}" wx:key="index">
+            <v class="ks">{{item.goodsName}}</v>
+        </swiper-item>
+    </swiper>
+</v>

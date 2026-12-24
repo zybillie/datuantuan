@@ -1,0 +1,14 @@
+<r style="display: contents">
+    <v class="fnz">
+        <el usePlace title="编辑快捷回复"></el>
+        <v class="c_a">当前分组：{{currentGroup.groupName}}</v>
+        <v class="etk">
+            <textarea disableDefaultPadding autoHeight="{{false}}" bindinput="handleTextareaInput" maxlength="{{maxDescribeCount}}" placeholder="亲，您好，很高兴为您服务，请问有什么可以为您效劳的呢？" style="min-height: 140rpx" value="{{describe}}"></textarea>
+            <text class="etl">{{describe.length}}/{{maxDescribeCount}}</text>
+        </v>
+        <v class="fn0">
+            <v bindtap="deleteEdit" class="a-i"> 删除 </v>
+            <v bindtap="addNewMsg" class="a-i lz {{describe?'':'fn1'}}"> 保存 </v>
+        </v>
+    </v>
+</r>

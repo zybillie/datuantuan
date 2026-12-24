@@ -1,0 +1,11 @@
+.a52{align-items:center;background:#fff;border-radius:8px;display:flex;flex-direction:column;font-size:24rpx;height:auto;line-height:1;padding-bottom:40rpx;padding-top:48rpx;width:580rpx}
+.a52 .t{color:#151516;font-size:36rpx;font-weight:700;margin-bottom:16rpx;text-align:center}
+.a52 .dl{color:#58595b;font-size:30rpx;margin-bottom:56rpx}
+.a52 .a4m{width:478rpx}
+.a52 .a4m,.a52 .a4m .item{display:flex;justify-content:center}
+.a52 .a4m .item{align-items:center;flex-direction:column;margin-right:24rpx}
+.a52 .a4m .item:last-of-type{margin-right:0}
+.a52 .a4m .item .h{border-radius:4px;height:56rpx;width:56rpx}
+.a52 .a4m .item .j2{color:#58595b;font-size:26rpx;margin-top:16rpx;text-align:center;width:104rpx}
+.a52 .btn{align-items:center;background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;display:flex;font-size:34rpx;height:90rpx;justify-content:center;margin-top:56rpx;width:500rpx}
+.a52 .ah-{color:#07c160;font-size:30rpx;line-height:42rpx;margin-top:32rpx}

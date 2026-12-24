@@ -1,0 +1,1 @@
+var a = (function (a,b){var c = b.ONGOING;var d = b.COMPLETED;var e = b.EXPIRED;switch(a.groupStatus){case c:return('距离拼团成功还差' + a.remainGroupNum + '人');case d:return('拼团成功');case e:return('拼团失败');};return('')});module.exports = ({getGroupStatusText:a,});

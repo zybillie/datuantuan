@@ -1,0 +1,10 @@
+<c bind:close="close" closeType="inner">
+    <v class="af-">
+        <v class="t">修改团内昵称</v>
+        <v class="ah4">
+            <input bindblur="L" bindinput="handleStandardBlur" class="ans" data-maxlength="{{8}}" data-maxlength-message="最多不能超过8个字" data-path="inputValue" placeholder="请输入团内昵称" placeholderStyle="color:#9c9c9c" value="{{inputValue}}"></input>
+            <text>{{inputValue.length}}/8</text>
+        </v>
+        <v bindtap="handleSubmit" class="btn">确定</v>
+    </v>
+</c>

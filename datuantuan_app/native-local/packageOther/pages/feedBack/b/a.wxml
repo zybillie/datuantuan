@@ -1,0 +1,78 @@
+<p bindclose="close" show="{{show}}" title="选择你要{{typeKeyWord}}的订单">
+    <v class="b3y" slot="body">
+        <scroll-view scrollY class="scroll-container" scrollTop="{{scrollTop}}">
+            <v class="arz">
+                <v>
+                    <eg bind:onSearch="handleSearch" exClsSearchClass="ar4" id="search_input" placeholder="搜索你要{{typeKeyWord}}的订单" placeholderStyle="color: #9C9C9C" searchValue="{{searchStr}}" wx:if="{{orderList.length>0||typeKeyWord}}"></eg>
+                    <v class="v7" wx:if="{{userInfo.hasOrder&&!activityNo}}">
+                        <v class="cw_">
+                            <v bindtap="Qe" class="dad"> {{ORDER_TYPE_TEXT[activeOrderType]}} <v class="{{showOrderTypeSelectPop?'x0':'hy'}}"></v>
+                                <bq bindclose="Qg" popoverClass="aph" showArrow="{{false}}" wx:if="{{showOrderTypeSelectPop}}">
+                                    <v class="hwo">
+                                        <v catchtap="Qf" class="hwp" data-order-type="{{item.orderType}}" wx:for="{{ORDER_TYPE_OPTIONS}}" wx:key="index"> {{item.desc}} </v>
+                                    </v>
+                                </bq>
+                            </v>
+                        </v>
+                        <v class="cw_" wx:if="{{activeOrderType===ORDER_TYPES.TO_B_HELP_SELL}}">
+                            <v bindtap="showTimePanel" class="dad">
+                                <v class="ad3" wx:if="{{timeLabel}}">{{timeLabel}}</v>
+                                <v class="ad3" wx:else>
+                                    <v class="rt">{{startDateStr}}-</v>
+                                    <v class="rt">{{endDateStr}}</v>
+                                </v>
+                                <v class="hy"></v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+                <s bindloadMore="loadOrderList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" rootMargin="{{200}}" wx:if="{{orderList.length>0}}">
+                    <v class="ach">
+                        <v bindtap="handleSelectChange" class="ads" data-order-sn="{{item.parentOrderSn}}" wx:for="{{orderList}}" wx:key="index">
+                            <v class="ali">
+                                <m select="{{item.parentOrderSn===selectedOrderSn}}"></m>
+                            </v>
+                            <v class="a3d">
+                                <v class="fgt">
+                                    <v class="d1"> 下单时间：{{item.confirmAtStr||item.createdAtStr}} </v>
+                                    <c0 status="{{item.aggregateStatus}}"></c0>
+                                </v>
+                                <v class="fgr">
+                                    <v class="alu" wx:if="{{item.ownerAvatar||item.ownerNickName}}">
+                                        <j externalClass="h" src="{{item.ownerAvatar}}"></j>
+                                        <v class="alw">{{item.ownerNickName}}</v>
+                                    </v>
+                                    <v class="ek">{{item.activityTitle}}</v>
+                                </v>
+                                <v class="abd">
+                                    <v class="abe" wx:for="{{item.subOrderList}}" wx:for-item="order" wx:key="index">
+                                        <j externalClass="fj" src="{{order.thumbUrl||DEFAULT_GOODS_IMG}}"></j>
+                                        <v class="ai0">
+                                            <text>{{order.goodsName}}</text>
+                                            <text wx:if="{{order.goodsSpecification}}">
+                                                ({{order.goodsSpecification||''}})
+                                            </text>
+                                        </v>
+                                        <v class="ej5">
+                                            <v class="g5"> ¥ <text class="azy">{{order.orderAmountStr}}</text>
+                                            </v>
+                                            <v class="ame">共{{order.goodsNumber}}件</v>
+                                        </v>
+                                    </v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </s>
+                <v class="tt" wx:elif="{{listInited}}">
+                    <bw hintText="暂无搜索结果" type="search"></bw>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="fe">
+            <v bindtap="confirm" class="lm">确定</v>
+            <t></t>
+        </v>
+    </v>
+</p>
+<b3 onlyFirstType bind:changeTime="handleTimeChange" bind:close="e8" id="change-time-panel" show="{{changeTimePanelVisible}}"></b3>

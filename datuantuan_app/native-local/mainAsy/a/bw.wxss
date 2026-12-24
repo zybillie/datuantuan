@@ -1,0 +1,26 @@
+.a8v{background:#fff;border-radius:16rpx;position:relative;width:580rpx}
+.a8v .dd{padding:72rpx 40rpx 30rpx}
+.a8v .dd .t{color:#151516;font-size:28rpx;line-height:40rpx}
+.a8v .dd .t text{color:#ff6722}
+.a8v .dd .a8w{display:block;height:292rpx;margin-top:20rpx;width:100%}
+.a8v .dd .abi{color:#9c9c9c;font-size:24rpx;line-height:36rpx;margin-top:20rpx}
+.a8v .ha{align-items:center;border-top:1px solid rgba(0,0,0,.03);color:#07c160;display:flex;font-size:34rpx;font-weight:700;height:112rpx;justify-content:center;line-height:1;width:100%}
+.a8v .gl{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/2e9a.png.slim.png");background-repeat:no-repeat;background-size:contain;height:232rpx;left:48rpx;position:absolute;top:-170rpx;width:480rpx}
+.a8x{border-bottom:1px solid rgba(0,0,0,.03);padding:32rpx;position:relative}
+.a8x .t{color:#151516;font-size:36rpx;font-weight:700;line-height:1}
+.a8x .bq{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/9f98.png.slim.png");height:48rpx;position:absolute;right:32rpx;top:26rpx;width:48rpx}
+.a8x .bq,.a8y{background-position:50%;background-repeat:no-repeat;background-size:contain}
+.a8y{align-items:center;background-image:url("https://promotion.pddpic.com/promo/ktt/wx/fa79.png.slim.png");display:flex;height:64rpx;margin-top:24rpx;padding:0 24rpx;width:686rpx}
+.a8y image{height:32rpx;margin-right:16rpx;width:auto}
+.a8y .a8z{flex-grow:1;height:28rpx}
+.a8y .a80{align-items:center;color:#58595b;display:flex;font-size:24rpx;line-height:1}
+.a8y .a80 text{color:#151516;font-family:ktt-number;font-size:28rpx}
+.a8y .a80 image{height:28rpx;margin-right:4rpx;width:28rpx}
+.a81{background:#fff}
+.a81 .item{border-top:1px solid rgba(0,0,0,.03);display:flex;font-size:28rpx;line-height:44rpx;padding:30rpx 32rpx}
+.a81 .item.a82{border-top:none}
+.a81 .item .gp{height:36rpx;margin-top:4rpx;width:36rpx}
+.a81 .item .dl{color:var(--theme-color-green,#07c160);font-weight:700;margin-left:8rpx;width:136rpx}
+.a81 .item .gn{color:#58595b;max-width:516rpx}
+.a81 .item .gn text,.a83{color:#ff6722}
+.a83{align-items:center;background:#fff9e4;display:flex;font-size:26rpx;line-height:32rpx;padding:24rpx;width:100%}

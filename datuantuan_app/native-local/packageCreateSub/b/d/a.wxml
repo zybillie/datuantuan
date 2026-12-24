@@ -1,0 +1,11 @@
+<movable-area bindtouchend="handleTouchEnd" style="width: {{(itemWidth+grap)*countOneLine}}rpx; height: {{lineCount*itemHeight+grap*(lineCount-1)}}rpx">
+    <movable-view bindchange="handleChange" bindlongpress="handleDragStart" class="movable-item-class eds {{index<countOneLine?'aee':''}} {{dragTargetKey===data.key&&draging?'p0':''}}" damping="{{40}}" data-index="{{index}}" data-key="{{data.key}}" direction="all" disabled="{{data.disabled||!draging}}" style="width: {{itemWidth}}rpx;height: {{itemHeight}}rpx" x="{{data.x}}" y="{{data.y}}" wx:for="{{sortList}}" wx:for-item="data" wx:key="key">
+        <cr noPreview bind:deleteGallery="handleMediaDelete" bind:onImgClick="handlePreviewMedia" canEdit="{{canEdit&&!draging}}" data="{{data}}" data-index="{{index}}" externalClass="close-class media-class" hideAddBtn="{{!canEdit||draging}}" itemHeight="{{itemHeight}}" itemWidth="{{itemWidth}}" useDefaultUpload="{{false}}" wx:if="{{data.type===MediaType.img}}"></cr>
+        <m9 customPlay usePreviewMedia addHeight="{{118}}" addWidth="{{118}}" bind:changeMediaInfo="handlePreviewMedia" bind:onDelete="handleMediaDelete" controls="{{false}}" data-index="{{index}}" enableProgressGesture="{{false}}" height="{{itemHeight}}" itemContent="{{data}}" noVideoPlay="{{noVideoPlay}}" showPlayBtn="{{false}}" wx:elif="{{data.type===MediaType.video}}"></m9>
+        <v catchtap="handleAddMedia" class="edn" data-log="{{logs.addMedia}}" wx:elif="{{data.type===ADD_TYPE&&canEdit}}">
+            <v class="ax3"></v>
+        </v>
+    </movable-view>
+</movable-area>
+<d2 bind:onValueChange="handleChooseMedia" options="{{options}}" show="{{showMediaOperatePanel}}"></d2>
+<m8 enableWXPreview bindclose="handleClosePreviewer" current="{{curPreviewIndex}}" sources="{{previewSources}}" wx:if="{{showMediaPreviewer}}"></m8>

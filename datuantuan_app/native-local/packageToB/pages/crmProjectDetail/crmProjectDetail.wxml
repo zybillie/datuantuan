@@ -1,0 +1,175 @@
+<r style="display: contents">
+    <el usePlace title="运营计划详情"></el>
+    <v class="fo">
+        <v class="a8x">
+            <v class="t">{{planName}}</v>
+            <v class="dl">{{planUserPkgName}}({{planUserPkgDesc}}，共{{planUserPkgCount}}人)</v>
+            <v class="a6l">创建时间：{{createdAtStr}}</v>
+            <v class="gh_">发送时间：{{sendAtStr}}</v>
+        </v>
+        <v class="em6 {{status===PLAN_STATUS_ENUM.PAY_FAILED||status===PLAN_STATUS_ENUM.PAYING?'bw8':''}}">{{PLAN_STATUS_MAP[status]}}</v>
+    </v>
+    <v class="kk">
+        <v class="j0">
+            <v class="akf">
+                <v class="g5">
+                    <text class="eo">¥</text>
+                    <text>{{couponPlan.discountAmountYuan}}</text>
+                </v>
+                <v class="dl" wx:if="{{couponPlan.couponType===COUPON_TYPE.CASH_COUPON}}">无门槛</v>
+                <v class="dl" wx:elif="{{couponPlan.couponType===COUPON_TYPE.DISCOUNT_COUPON}}">满{{couponPlan.minAmountYuan}}元可用</v>
+            </v>
+            <v class="akm">
+                <v class="a8c">团员专属优惠券</v>
+                <v class="kp" wx:if="{{!!couponPlan.formattedMaxExpiredTime}}">{{couponPlan.formattedMaxExpiredTime}}前可使用</v>
+                <v class="ko">仅限“{{nickname}}”团购使用</v>
+            </v>
+        </v>
+    </v>
+    <v class="ak4" wx:if="{{status===PLAN_STATUS_ENUM.INIT&&showDelete}}">
+        <button bindtap="deleteDetail" class="btn" size="mini"> 删除运营计划 </button>
+    </v>
+    <v class="gkt" wx:if="{{promoteActivityVo&&promoteActivityVo.createdAt}}">
+        <v class="gjo">
+            <v class="t">团购推荐</v>
+        </v>
+        <v class="e9e">
+            <ny item="{{promoteActivityVo}}" wx:if="{{isTopicAct}}"></ny>
+            <v class="tr" wx:else>
+                <v class="cln">{{promoteActivityVo.activityTitle}}</v>
+                <v class="gku">
+                    <v class="ep">
+                        <text class="eo">¥</text>
+                        <text class="g5">{{promoteActivityVo.goodsPriceRange}}</text>
+                    </v>
+                    <v class="ad3">{{promoteActivityVo.createTime}}</v>
+                </v>
+                <v class="clo">
+                    <v class="a0i" wx:for="{{promoteActivityVo.goodsPicList}}" wx:key="index">
+                        <g externalClass="aco" mode="aspectFill" src="{{item}}"></g>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="gkv">
+        <v class="t">通知渠道</v>
+        <v class="gkw">
+            <v class="eqj" wx:for="{{informType}}" wx:key="item">
+                <v class="item">
+                    <v class="gkx"></v>
+                    <v class="channel-item-name">{{CHANNEL_TYPE_MAP[item]}}</v>
+                </v>
+                <v class="gky" wx:if="{{item===CHANNEL_TYPE_ENUM.SMS}}">
+                    <v class="sms-count">计划发送：{{planUserPkgCount}}条</v>
+                    <v class="gkz">短信内容：{{smsPaidContent}}</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="gk0" wx:if="{{status===PLAN_STATUS_ENUM.SUCCESS}}">
+        <v class="gk1">
+            <v class="t">运营效果</v>
+            <v class="dl">{{updateTime}}</v>
+        </v>
+        <v class="gk2">
+            <v class="gk3">
+                <v class="g5">
+                    <text class="eo">¥</text>
+                    <text>{{planResultData.totalPayAmountYuan||0}}</text>
+                </v>
+                <v class="dl">订单支付金额</v>
+            </v>
+            <v class="gk3">
+                <v class="g5">{{planResultData.paidOrderCount||0}}</v>
+                <v class="dl">订单数</v>
+            </v>
+            <v class="gk3">
+                <v class="g5">
+                    <text class="eo">¥</text>
+                    <text>{{planResultData.discountAmountYuan||0}}</text>
+                </v>
+                <v class="dl">优惠总金额</v>
+            </v>
+            <v class="gk3">
+                <v class="g5">
+                    <text>{{planResultData.roi||0}}</text>
+                </v>
+                <v class="dl">投入产出比</v>
+            </v>
+        </v>
+        <v class="gk4">
+            <v class="beq">
+                <v class="g5">{{planTransformData.couponSendUserCount||0}}</v>
+                <v class="dl">优惠券发送人数</v>
+            </v>
+            <v class="beq">
+                <v class="g5">{{planTransformData.usedUserCount||0}}</v>
+                <v class="dl">优惠券使用人数</v>
+            </v>
+            <v class="beq">
+                <v class="g5">{{planTransformData.usage||0}}%</v>
+                <v class="dl">使用比例</v>
+            </v>
+            <v class="beq">
+                <v class="g5">{{planUserData.newUserCount||0}}</v>
+                <v class="dl">用券新用户数</v>
+            </v>
+            <v class="beq">
+                <v class="g5">{{planUserData.oldUserCount||0}}</v>
+                <v class="dl">用券老用户数</v>
+            </v>
+            <v class="gk5">
+                <v class="beq">
+                    <v class="g5">{{smsSendData.successCnt||0}}</v>
+                    <v class="dl">发送成功短信数</v>
+                </v>
+                <v class="beq">
+                    <v class="g5">{{smsSendData.failedCnt||0}}</v>
+                    <v class="dl">发送失败短信数 <v bindtap="showFailSmsHint" class="cvy"></v>
+                    </v>
+                </v>
+                <v class="beq">
+                    <v class="g5">
+                        <text class="eo">¥</text>
+                        <text class="eo">{{smsSendData.costCntYuan||0}}</text>
+                    </v>
+                    <v class="dl">短信充值金额 <v bindtap="showSmsCostHint" class="cvy"></v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="gk6" wx:if="{{status===PLAN_STATUS_ENUM.SUCCESS&&showDetailButton}}">
+        <v class="t">
+            <v class="r7">
+                <v class="lj">优惠券使用详情</v>
+                <v class="dl" wx:if="{{updateTime}}">{{updateTime}}</v>
+            </v>
+            <button bindtap="handleRemind" class="aab" openType="share" wx:if="{{curCouponStatus===COUPON_STATUS_ENUM.ALL||curCouponStatus===COUPON_STATUS_ENUM.UNUSED}}">提醒团员使用</button>
+        </v>
+        <v class="een">
+            <v bind:tap="handleChangeCouponStatus" class="cp5 {{item.type===curCouponStatus?'lz':''}}" data-type="{{item.type}}" wx:for="{{FILTER_OPTIONS}}" wx:key="index"> {{item.label}} </v>
+        </v>
+        <s bindloadMore="loadUserUseDetail" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" rootMargin="{{100}}" wx:if="{{couponUseDetailList.length}}">
+            <v class="ack" wx:for="{{couponUseDetailList}}">
+                <v class="d5p">
+                    <v class="h">
+                        <g src="{{item.avatar}}"></g>
+                    </v>
+                    <v class="j">{{item.nickname}}</v>
+                </v>
+                <v class="by2">{{COUPON_STATUS_TEXT[item.status]}}</v>
+            </v>
+        </s>
+        <v class="tt" wx:else>
+            <bw hintText="暂无数据"></bw>
+        </v>
+    </v>
+    <t bgColor="#fff" deltaHeight="{{status===PLAN_STATUS_ENUM.PAYING?164:0}}"></t>
+    <v class="cy5" wx:if="{{status===PLAN_STATUS_ENUM.PAYING}}">
+        <button bindtap="prepareRechargeSms" class="b4o">去支付</button>
+        <t></t>
+    </v>
+    <an id="_wxModal"></an>
+</r>

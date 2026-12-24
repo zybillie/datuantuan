@@ -1,0 +1,25 @@
+<c bind:close="close" showClose="{{false}}" styles="background: transparent;display: flex;flex-direction: column;align-items: center;top: 0;">
+    <v class="dd" style="top: {{kttHeader.navBarHeightRpx+504}}rpx">
+        <v class="hjt">
+            <v class="hju">
+                <v class="hjv">本月排名预测</v>
+                <v class="cwz">
+                    <v class="cw1">设置地址，查看排名</v>
+                    <v class="cw0"></v>
+                    <v class="ev"></v>
+                </v>
+            </v>
+            <v class="cv5">
+                <v class="cv6">
+                    <v class="t r7">全国：</v>
+                    <v class="cv8">100万+</v>
+                    <v class="cv9 cv_"></v>
+                </v>
+            </v>
+            <a src="wx/e8bf.png" vClass="hjw"></a>
+        </v>
+        <a src="wx/d088.png" vClass="hjx"></a>
+        <v class="vn">设置区域后才可查看您的排名哦～</v>
+        <v bind:tap="close" class="aa">我知道了</v>
+    </v>
+</c>

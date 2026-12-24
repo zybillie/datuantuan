@@ -1,0 +1,21 @@
+<c bind:close="closeDialog" closeType="act">
+    <v class="kh">
+        <v bind:tap="handleReceive" class="ki" wx:if="{{inputCouponInfo.receiveStatus===RECEIVE_STATUS.canReceive&&!clickCanReceive}}"></v>
+        <v bind:tap="closeDialog" class="kj" style="{{inputCouponInfo.receiveStatus===RECEIVE_STATUS.received?'background-image: url(https://promotion.pddpic.com/promo/ktt/wx/362d.png.slim.png)':''}}" wx:elif="{{clickCanReceive||inputCouponInfo.receiveStatus===RECEIVE_STATUS.received}}">
+            <v class="kk">
+                <v class="dh">
+                    <v class="km" style="font-size: {{tools.getAmountFontSize(inputCouponInfo.couponAmountYuan)}}rpx">
+                        <text style="font-size: {{tools.getSubFontSize(inputCouponInfo.couponAmountYuan)}}rpx">¥</text>{{inputCouponInfo.couponAmountYuan}}</v>
+                    <v class="kn">
+                        <text wx:if="{{inputCouponInfo.isNormal}}">无门槛</text>
+                        <text wx:else>满{{inputCouponInfo.couponThresholdYuan}}可用</text>
+                    </v>
+                </v>
+                <v class="jn">
+                    <v class="ko">本团下单专享</v>
+                    <v class="kp" wx:if="{{inputCouponInfo.expireTime}}">{{inputCouponInfo.expireTime}}前可用</v>
+                </v>
+            </v>
+        </v>
+    </v>
+</c>

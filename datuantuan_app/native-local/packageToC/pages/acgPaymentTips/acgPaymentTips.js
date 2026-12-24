@@ -1,0 +1,1 @@
+(0,require("../../../c").f_)({pageProperties:{page_name:"acg_payment_tips",page_sn:138665},data:{}});

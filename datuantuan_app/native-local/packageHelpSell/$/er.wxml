@@ -1,0 +1,4 @@
+<v class="a1p tag-list-class">
+    <b_ externalClass="a02" index="{{index}}" item="{{item}}" wx:for="{{tagList}}" wx:key="index"></b_>
+    <slot></slot>
+</v>

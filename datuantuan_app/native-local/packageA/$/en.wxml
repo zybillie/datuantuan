@@ -1,0 +1,18 @@
+<c bind:close="close" showClose="{{false}}">
+    <v class="a0t">
+        <v catch:tap="close" class="g0"></v>
+        <block wx:if="{{!isSubscribed&&needGoToMpSubscribe}}">
+            <v class="t">订阅公众号+主播，下单更方便</v>
+            <v class="dd">订阅后第一时间推送消息哦</v>
+        </block>
+        <block wx:elif="{{isSubscribed&&needGoToMpSubscribe}}">
+            <v class="t">关注公众号，下单更方便</v>
+            <v class="dd">关注后第一时间推送消息哦</v>
+        </block>
+        <block wx:else>
+            <v class="t">订阅主播，下单更方便</v>
+            <v class="dd">订阅后第一时间推送信息哦</v>
+        </block>
+        <v bind:tap="subscribeLive" class="btn">我知道了，去订阅</v>
+    </v>
+</c>

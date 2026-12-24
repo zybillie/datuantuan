@@ -1,0 +1,25 @@
+<e useNew bind:onImpr="tt" wx:if="{{topingList&&topingList.length>0}}">
+    <v class="baf" wx:if="{{currentPageSn===95906}}"> 常看团长 </v>
+    <v class="external-class {{currentPageSn===95906?'bx1':''}}">
+        <scroll-view enableFlex scrollWithAnimation scrollX scrollLeft="{{scrollLeft}}">
+            <v class="bxg">
+                <v bind:tap="clickOftenItem" class="bxh" data-index="{{index}}" data-user-no="{{item.userNo}}" id="often-toping-{{index}}" wx:for="{{topingList}}" wx:key="index">
+                    <v class="bxi" wx:if="{{oftenBuyOwnerUserNo===item.userNo}}">
+                        <a src="wx/59f9" vClass="d"></a>
+                    </v>
+                    <j externalClass="bxj" src="{{item.avatar}}"></j>
+                    <v class="bxy" wx:if="{{item.hasOrder}}">跟团过</v>
+                    <text class="bxk {{oftenBuyOwnerUserNo===item.userNo?'lz':''}}">{{item.nickName}}</text>
+                </v>
+                <v bind:tap="vL" class="bxh" wx:if="{{topingList.length>=5}}">
+                    <j externalClass="bxj" src="https://promotion.pddpic.com/promo/ktt/wx/1558.png.slim.png"></j>
+                    <v class="bxz">
+                        <text class="bx0">全部团长</text>
+                        <a src="wx/08ab" vClass="d"></a>
+                    </v>
+                </v>
+                <v class="bxh bx2"></v>
+            </v>
+        </scroll-view>
+    </v>
+</e>

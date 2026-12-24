@@ -1,0 +1,11 @@
+<p show slow bind:close="close" title="规格属性">
+    <v class="hqw" slot="body">
+        <v class="af-">
+            <mv curSkuPropMap="{{curSkuPropMap}}" goodsPropDataMp="{{goodsPropDataMp}}" id="skuPropertyFeatures" skuPropertyList="{{skuPropertyList}}"></mv>
+        </v>
+        <v class="jr">
+            <v bindtap="confirm" class="btn">确认</v>
+        </v>
+        <t></t>
+    </v>
+</p>

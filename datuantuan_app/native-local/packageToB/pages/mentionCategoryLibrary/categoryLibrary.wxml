@@ -1,0 +1,30 @@
+<r style="display: contents">
+    <el usePlace title="自提点分类管理"></el>
+    <v class="be5" wx:if="{{categories.length>0}}">
+        <v class="dud">
+            <v class="category-item" wx:if="{{!item.isSysDefault}}" wx:for="{{categories}}" wx:key="tabKey">
+                <v class="due">{{item.categoryName}}</v>
+                <v class="duf">
+                    <v bindtap="handleDelete" class="dug b34" data-value="{{index}}">删除</v>
+                    <v bindtap="handleEdit" class="dug ap2" data-index="{{index}}">修改</v>
+                    <v bindtap="handleSetTop" class="dug p0 {{index===0?'ab':''}}" data-index="{{index}}" data-value="{{item.categoryId}}">置顶</v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <v class="tt" wx:else>
+        <bw hintText="暂未添加分类"></bw>
+    </v>
+    <t deltaHeight="138"></t>
+    <v class="ha">
+        <v class="jr">
+            <v class="ka">已有分类 {{categories.length}}<text>/{{max}}</text>
+            </v>
+            <v bindtap="handleAdd" class="btn {{categories.length>=max?'b':''}}">
+                <g src="https://promotion.pddpic.com/promo/ktt/wx/1981.png.slim.png"></g>添加分类 </v>
+        </v>
+        <t></t>
+    </v>
+    <la bind:add="handleCreate" bind:close="closeAddDialog" bind:edit="fetchEdit" categoryId="{{editCategorie.categoryId}}" categoryName="{{editCategorie.categoryName}}" editCategorie="{{editCategorie}}" wx:if="{{showAddCategory}}"></la>
+    <t_ bind:close="closeDeleteDialog" bind:onDelete="handleOnDelete" categoryId="{{deleteCategorie.categoryId}}" categoryName="{{deleteCategorie.categoryName}}" title="确认删除此分类吗" wx:if="{{showDeleteCategory}}"></t_>
+</r>

@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{point:[1,0]},m:{close(){this.t("close")}}});

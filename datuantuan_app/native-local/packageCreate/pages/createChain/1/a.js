@@ -1,0 +1,1 @@
+var i=require("../../../../c");(0,i.p)({b:[i.a],p:{helpSellDiscountEnable:[2,!1],vipDiscountDisable:[2,!1]},d:{},m:{hidePanel(){this.t("close")},handleConfirm(){this.t("confirm",{vipDiscountDisable:this.data.vipDiscountDisable})},GM(){(0,i.O)({url:i.L.vipSettingForHelpSell}),this.t("update")}}});

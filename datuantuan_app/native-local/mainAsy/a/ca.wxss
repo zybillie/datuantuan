@@ -1,0 +1,46 @@
+button,button::after{border:none;margin:0}
+.gm{background-color:#fff}
+.gm .fo{align-items:center;border-bottom:1px solid rgba(0,0,0,.03);color:#151516;display:flex;flex-basis:112rpx;flex-grow:0;flex-shrink:0;font-size:36rpx;font-weight:500;justify-content:space-between;padding:30rpx 26rpx 20rpx 32rpx}
+.gm .fo .bq{height:60rpx;position:relative;width:60rpx}
+.gm .fo .bq .aqn{background:#9c9c9c;height:4rpx;position:absolute;right:0;top:50%;transform-origin:center center;width:40rpx}
+.gm .fo .bq .aqn.r_{transform:rotate(45deg)}
+.gm .fo .bq .aqn.aqo{transform:rotate(-45deg)}
+.gm .abd{height:65vh;padding-bottom:env(safe-area-inset-bottom)}
+.gm .abd .a-k .a-l{border-bottom:24rpx solid #f7f7f7}
+.gm .abd .abe{display:flex}
+.gm .abd .abe .r8{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/9477.png.slim.png");background-position:32rpx 40rpx;background-repeat:no-repeat;background-size:36rpx;box-sizing:initial;height:36rpx;padding:40rpx 16rpx 40rpx 32rpx;width:36rpx}
+.gm .abd .abe .r8.lz{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/d366.png.slim.png")}
+.gm .abd .abe .r8.b{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/a7e7.png.slim.png")}
+.gm .abd .abe .a-m{display:flex;flex:1;justify-content:space-between;padding:16rpx 16rpx 32rpx 0}
+.gm .abd .abe .a-m .left .adg{color:#151516;font-size:28rpx;line-height:1;word-break:break-all}
+.gm .abd .abe .a-m .left .adg .a-n{display:flex;line-height:42rpx;padding-top:20rpx}
+.gm .abd .abe .a-m .left .adg .a-n .a-o{max-width:354rpx}
+.gm .abd .abe .a-m .left .adg .a-n .a-o text{color:#151516;font-size:30rpx}
+.gm .abd .abe .a-m .left .adg .a-n .a-o.a5d{font-weight:700}
+.gm .abd .abe .a-m .left .adg .a-n .dj{color:#151516;font-weight:500;padding-left:10rpx}
+.gm .abd .abe .a-m .left .adg .a-p{padding:14rpx 0 0}
+.gm .abd .abe .a-m .left .adg .a-p .a-q{color:#9c9c9c;font-size:26rpx}
+.gm .abd .abe .a-m .left .adg.ant{color:#9c9c9c}
+.gm .abd .abe .a-m .right{align-items:flex-end;display:flex;flex-direction:column}
+.gm .abd .abe .a-m .right .a-r{color:#9c9c9c;font-size:26rpx;line-height:1;padding:0 16rpx 0 0}
+.gm .abd .abe .a-m .right .a-t{align-items:center;display:flex}
+.gm .abd .abe .a-m .right .a-t button.a-v::after{border:32rpx solid #fff;box-sizing:initial;content:"";display:block;height:88rpx;left:0;position:absolute;top:0;width:96rpx}
+.gm .abd .abe .a-m .right .a-t .aks{background-color:#fff;background-image:url("https://promotion.pddpic.com/promo/ktt/wx/6967.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:48rpx 44rpx;box-sizing:initial;height:44rpx;padding:16rpx;position:relative;width:48rpx}
+.gm .abd .abe .a-m .right .a-t .aks.a-v{background-color:#dedede}
+.gm .abd .abe .a-m .right .a-t .akr{color:#151516;font-size:28rpx;text-align:center;width:50rpx}
+.gm .abd .abe .a-m .right .a-t .akr.ab{color:#9c9c9c}
+.gm .abd .abe .a-m .right .a-t .a-u{background-color:#fff;background-image:url("https://promotion.pddpic.com/promo/ktt/wx/2ac9.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:48rpx 44rpx;box-sizing:initial;height:44rpx;padding:16rpx;width:48rpx}
+.gm .abd .abe .a-m .right .a-t .a-u.a-v{background-color:#dedede}
+.gm .abd .abe:not(:first-of-type) .a-m{border-top:1px solid rgba(0,0,0,.03)}
+.gm .abd .abe.a-w .a-m .left .adg .a-n .a-o text,.gm .abd .abe.a-w .a-m .left .adg .a-n .dj{color:#9c9c9c}
+.gm .ha{background-color:#fff;border-top:1px solid rgba(0,0,0,.03);justify-content:space-between;padding:24rpx 0}
+.gm .ha,.gm .ha .azs{align-items:center;display:flex}
+.gm .ha .azs .a-x{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/9477.png.slim.png");background-position:32rpx 20rpx;background-repeat:no-repeat;background-size:36rpx;box-sizing:initial;height:36rpx;padding:20rpx 16rpx 20rpx 32rpx;width:36rpx}
+.gm .ha .azs .a-x.lz{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/d366.png.slim.png")}
+.gm .ha .azs .a-x.b{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/a7e7.png.slim.png")}
+.gm .ha .azs .lj{color:#58595b;font-size:28rpx}
+.gm .ha .azw{align-items:center;display:flex;padding-right:24rpx}
+.gm .ha .azw .a-y{color:#58595b;font-size:28rpx;padding-right:24rpx}
+.gm .ha .azw .aa{background-color:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;font-size:30rpx;height:90rpx;line-height:90rpx;width:234rpx}
+@media only screen and (min-device-height:812px){.gm .ha{padding-bottom:calc(24rpx + env(safe-area-inset-bottom))!important}
+}

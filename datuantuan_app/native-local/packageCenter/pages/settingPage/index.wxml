@@ -1,0 +1,393 @@
+<r style="display: contents">
+    <el usePlace title="{{isFromCodePoster?'二维码海报':''}}">
+        <v bindtap="toggleHeaderSelect" class="cbt" wx:if="{{!isFromCodePoster}}">
+            <v class="df7"> {{HEADER_TEXT[centerMenuMod]}} <v class="aor" wx:if="{{isSelf}}"></v>
+            </v>
+        </v>
+    </el>
+    <v catch:tap="toggleHeaderSelect" class="aj8" style="top: {{navBarHeight}}px" wx:if="{{pageSelectPanelVisible}}">
+        <v class="df8">
+            <v catch:tap="handlePageSelect" class="df9" data-page="{{item}}" wx:for="{{pageList}}" wx:key="index">
+                <v class="df_">{{item.text}}</v>
+            </v>
+        </v>
+    </v>
+    <ej></ej>
+    <v class="df- {{settingValueInited?'dgm':''}}" style="min-height: calc(100vh - {{kttHeader.navBarHeightRpx}}rpx)">
+        <block wx:if="{{centerMenuMod===PAGE_TYPE.CAPTAIN||isFromCodePoster}}">
+            <block wx:if="{{!isFromCodePoster}}">
+                <v class="b11">主页设置</v>
+                <v>
+                    <v bind:tap="goToPersonalSetting" class="vy">
+                        <v class="j2">个人资料</v>
+                        <v class="nj">
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetTag" class="vy">
+                        <v class="j2">团长标签</v>
+                        <v class="nj">
+                            <v class="dl" wx:if="{{tagSelected}}">已设置</v>
+                            <v class="dgl" wx:else>彰显团长实力</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetGroupCate" class="vy">
+                        <v class="j2">团购分类</v>
+                        <v class="nj">
+                            <v class="dl" wx:if="{{groupCateShowMod==GROUP_CATE_SHOW_TYPE.NO_SHOW}}">未开启</v>
+                            <v class="dl" wx:if="{{groupCateShowMod==GROUP_CATE_SHOW_TYPE.SHOW_CATE}}">已设置</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetPrivacy" class="vy">
+                        <v class="j2">隐私设置</v>
+                        <v class="nj">
+                            <v class="dl">设置</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToErpAuthManage" class="vy">
+                        <v class="j2">ERP授权</v>
+                        <v class="nj">
+                            <v class="dl">查看</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </v>
+                <v class="dga"></v>
+                <v class="b11">账号管理</v>
+                <v bindtap="goLicense" class="vy">
+                    <v class="j2">主体信息</v>
+                    <v class="nj">
+                        <v class="{{licenseDetail.mallAuditStatus===4?'dl':'dgf'}}"> {{licenseDetail.licenseStatusText}} </v>
+                        <v class="ev" wx:if="{{licenseDetail.mallAuditStatus!==4}}"></v>
+                    </v>
+                </v>
+                <v bindtap="goPermitLicence" class="vy">
+                    <v class="j2">团长经营许可证</v>
+                    <v class="nj">
+                        <v class="dl">去添加</v>
+                        <v class="ev"></v>
+                    </v>
+                </v>
+                <v bindtap="goAddBrand" class="vy" wx:if="{{$gray.addBrandQualification}}">
+                    <v class="j2">品牌资质</v>
+                    <v class="nj">
+                        <v class="dl">去添加</v>
+                        <v class="ev"></v>
+                    </v>
+                </v>
+                <v bindtap="goToAddressAudit" class="vy" wx:if="{{showAddressAudit&&isSelf}}">
+                    <v class="j2">地址核验</v>
+                    <v class="nj">
+                        <v class="dl dgg" wx:if="{{addressAuditStatus===1}}">审核中</v>
+                        <v class="dl" wx:elif="{{addressAuditStatus===2}}">已核验</v>
+                        <v class="dl dgf" wx:elif="{{addressAuditStatus===3}}">审核驳回</v>
+                        <v class="dl dgg" wx:elif="{{addressAuditStatus===4||addressAuditStatus===5}}">重新核验</v>
+                        <block wx:else>
+                            <v class="dl">去核验</v>
+                            <b4 dot pureText externalClass="nl"></b4>
+                        </block>
+                        <v class="ev"></v>
+                    </v>
+                </v>
+                <v class="dga"></v>
+                <v class="b11">团购设置</v>
+                <v>
+                    <v bindtap="goToSetSkin" class="vy">
+                        <v class="j2">主题皮肤</v>
+                        <v class="nj">
+                            <v class="dl" wx:if="{{showClassOriention}}">{{settingSkinText}}</v>
+                            <b4 dot pureText externalClass="nl" wx:if="{{showSetSkinRedPoint}}"></b4>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetFeed" class="vy">
+                        <v class="j2">卡片皮肤</v>
+                        <v class="nj">
+                            <v class="dl" wx:if="{{showClassOriention}}">{{feedsTheme}}</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetClassOriente" class="vy">
+                        <v class="j2">分类样式</v>
+                        <v class="nj">
+                            <v class="dl" wx:if="{{showClassOriention}}"> {{classOriention===0?'顶部栏':'侧边栏'}} </v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetWaterMark" class="vy">
+                        <v class="j2">图片水印</v>
+                        <v class="nj">
+                            <v class="dl">{{waterMarkEnable?'已设置':'未设置'}}</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetOrderShareTag" class="vy">
+                        <v class="j2">团员跟团后炫耀展示成就</v>
+                        <v class="nj">
+                            <v class="dl">{{payOrderShareTagSet?'已开启':'未开启'}}</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="handleToVideoDownloadSetting" class="vy">
+                        <v class="j2">视频权限</v>
+                        <v class="nj">
+                            <v class="dl">{{groupVideoDownloadMod?'':'不'}}允许下载</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetActivityMallEntrance" class="vy">
+                        <v class="j2">店铺设置</v>
+                        <v class="nj">
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetNoShipping" class="vy">
+                        <v class="j2">不配送地区</v>
+                        <v class="nj">
+                            <v class="dl">{{nonDyRegionText}}</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="navToMpSubscribeSettings" class="vy">
+                        <v class="j2">订阅通知</v>
+                        <v class="nj">
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </v>
+                <v class="dga"></v>
+                <v class="b11">订单设置</v>
+                <v>
+                    <v bindtap="goToAutoRefundSetting" class="vy" wx:if="{{$gray.autoRefundWhite}}">
+                        <v class="j2">自动退款设置</v>
+                        <v class="nj">
+                            <v class="dl"> {{autoRefundSettingText}} </v>
+                            <a src="wx/0818.png" vClass="dge"></a>
+                        </v>
+                    </v>
+                    <v bindtap="openRefundSettingPanel" class="vy">
+                        <v class="j2">退款设置</v>
+                        <v class="nj">
+                            <v class="dl"> {{REFUND_TEXT_MAP[refundSettingType]}} </v>
+                            <a src="wx/0818.png" vClass="dge"></a>
+                        </v>
+                    </v>
+                    <v bindtap="goToReturnAutoCloseSetting" class="vy">
+                        <v class="j2">退货设置</v>
+                        <v class="nj">
+                            <v class="dl">{{RETURN_AUTO_CLOSE_TEXT_MAP[returnAfsCloseOption]}}</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="navToReceiveAddress" class="vy" wx:if="{{isSelf}}">
+                        <v class="j2">收货地址</v>
+                        <v class="nj">
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="navToReturnAddress" class="vy">
+                        <v class="j2">退货地址</v>
+                        <v class="nj">
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetOrderLogistics" class="vy">
+                        <v class="j2">物流轨迹</v>
+                        <v class="nj">
+                            <v class="dl">{{expressTraceBizMod?'已设置':'未设置'}}</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="navToOrderExportSetting" class="vy" wx:if="{{orderExportSetting}}">
+                        <v class="j2">导出设置</v>
+                        <v class="nj">
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </v>
+                <v class="dga"></v>
+                <v class="b11">推广宣传</v>
+                <v>
+                    <v bindtap="goPromoLink" class="vy">
+                        <v class="j2">推广链接</v>
+                        <v class="nj">
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goRelateWechatPage" class="vy">
+                        <v class="j2">团长主页路径</v>
+                        <v class="nj">
+                            <v class="dl">可用于插入公众号或小程序</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </v>
+                <v class="dga"></v>
+                <v class="b11">权限设置</v>
+                <v>
+                    <v bindtap="goToSetAdmin" class="vy" wx:if="{{isSelf}}">
+                        <v class="j2">管理员</v>
+                        <v class="nj">
+                            <v class="dl">{{showAdmin?adminNumber:0}}<text class="d4">位</text>
+                            </v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetHelpSell" class="vy">
+                        <v class="j2">帮卖团长</v>
+                        <v class="nj">
+                            <v class="dl">{{helpSellGroupOwner?showHelpSell?helpSellNumber:0:'*'}}<text class="d4">位</text>
+                            </v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                    <v bindtap="goToSetAutoPlan" class="vy" wx:if="{{hasAutoPlanEntry}}">
+                        <v class="j2">批量自动帮卖</v>
+                        <v class="nj">
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </v>
+                <v class="dga"></v>
+                <v class="b11">二维码海报</v>
+            </block>
+            <v>
+                <e useNew log="9227839">
+                    <v bindtap="handleStickerPoster" class="vy">
+                        <v class="j2">制作寄样贴纸</v>
+                        <v class="nj">
+                            <v class="dl">寄样推品必备</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </e>
+                <e useNew log="9227840">
+                    <v bindtap="generateQrCode" class="vy" data-can-edit-scene="{{ShareScene.PERSONAL_CENTER_EDIT}}" data-log="9227840" data-scene="{{ShareScene.CAPTAIN_SELF}}">
+                        <v class="j2">主页小程序码<v class="dgd">热</v>
+                        </v>
+                        <v class="nj">
+                            <v class="dl">推广主页必备</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </e>
+                <e useNew log="9227841">
+                    <v bindtap="generateQrCode" class="vy" data-log="9227841" data-scene="{{ShareScene.VERIFY_SITE_CODE}}">
+                        <v class="j2">商品核销码<v class="dgd">热</v>
+                        </v>
+                        <v class="nj">
+                            <v class="dl">团员提货必备</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </e>
+                <e useNew log="9227842">
+                    <v bindtap="generateQrCode" class="vy" data-log="9227842" data-scene="{{ShareScene.LOGISTICS}}">
+                        <v class="j2">物流查询码</v>
+                        <v class="nj">
+                            <v class="dl">用户扫码查询物流</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </e>
+                <e useNew log="9227843">
+                    <v bindtap="generateQrCode" class="vy" data-log="9227843" data-scene="{{ShareScene.SUBSCRIPTION_POSTER}}">
+                        <v class="j2">专属订阅海报</v>
+                        <v class="nj">
+                            <v class="dl">用户扫码订阅</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </e>
+                <e useNew log="9227844">
+                    <v bindtap="generateQrCode" class="vy" data-can-edit-scene="{{ShareScene.HELP_SELL_EDIT}}" data-log="9227844" data-scene="{{ShareScene.HELP_SELL}}">
+                        <v class="j2">邀请帮卖码</v>
+                        <v class="nj">
+                            <v class="dl">邀请更多团长帮卖</v>
+                            <v class="ev"></v>
+                        </v>
+                    </v>
+                </e>
+            </v>
+        </block>
+        <block wx:else>
+            <v class="c96" wx:if="{{subscribeTipsBarVisible&&showSubscribeGuide}}">
+                <v class="c97">关注快团团公众号后可开启以下设置</v>
+                <v class="c98">
+                    <v bindtap="handleSubscribeBtn" class="c99"> 关注 </v>
+                    <v bindtap="hideSubscribeTipsBar" class="c9_"></v>
+                </v>
+            </v>
+            <c bindclose="hideGuideDialog" wx:if="{{guideDialogVisible}}">
+                <v class="c_e">
+                    <v class="t">关注快团团公众号</v>
+                    <v class="d4">即可接受每日运营日报，新订单等通知</v>
+                    <v catchtap="handleForwardArticle" class="btn">立即关注</v>
+                </v>
+            </c>
+            <v>
+                <v bindtap="goToPersonalSetting" class="vy dgb">
+                    <v class="j2">头像</v>
+                    <v class="nj">
+                        <a src="{{avatar}}" vClass="h"></a>
+                        <v class="ev"></v>
+                    </v>
+                </v>
+            </v>
+            <v class="dga"></v>
+            <v class="b11">订阅通知</v>
+            <v>
+                <v class="vy dgc" wx:for="{{msgPushList}}" wx:key="index">
+                    <v class="ct7">
+                        <v class="c_a">{{item.nickname}}</v>
+                        <v class="c_b">{{item.accountDesc}}</v>
+                    </v>
+                    <switch bindchange="modifyMsgPushSetting" catchtap="handleSubscribe" checked="{{item.needPush}}" color="#07C160" data-account-id="{{item.accountId}}" disabled="{{showSubscribeGuide}}"></switch>
+                </v>
+            </v>
+        </block>
+        <v class="dga"></v>
+        <v bind:tap="handleReadProtocol" class="vy" data-type="{{PROTOCOL_TYPE.ktt_privacy}}">
+            <v class="j2">隐私政策</v>
+            <v class="nj">
+                <v class="ev"></v>
+            </v>
+        </v>
+        <v bind:tap="openWebProtocal" class="vy" data-type="{{PROTOCOL_TYPE.KTT_PRIVACY_POLICY_SUMMARY}}">
+            <v class="j2">隐私政策摘要</v>
+            <v class="nj">
+                <v class="ev"></v>
+            </v>
+        </v>
+        <v bind:tap="openWebProtocal" class="vy" data-type="{{PROTOCOL_TYPE.KTT_PERSONAL_INFORMATION_COLLECTION_LIST}}">
+            <v class="j2">个人信息收集清单</v>
+            <v class="nj">
+                <v class="ev"></v>
+            </v>
+        </v>
+        <v bind:tap="handleReadProtocol" class="vy" data-type="{{PROTOCOL_TYPE.KTT_THIRD_PARTY_DATA_SHARING_LIST}}">
+            <v class="j2">第三方共享个人信息清单</v>
+            <v class="nj">
+                <v class="ev"></v>
+            </v>
+        </v>
+        <v bind:tap="goToOtherSetting" class="vy" wx:if="{{centerMenuMod!==PAGE_TYPE.CAPTAIN&&!isFromCodePoster}}">
+            <v class="j2">其他设置</v>
+            <v class="nj">
+                <v class="ev"></v>
+            </v>
+        </v>
+        <v class="c-4" wx:if="{{!isFromCodePoster}}">
+            <v class="gw">
+                <text bind:tap="handleReadProtocol" class="dgj" data-type="{{item}}" wx:for="{{protocolList}}">{{PROTOCOL_NAME[item]}}</text>
+            </v>
+            <v class="dgk">小程序版本V{{APPCONFIG.version}}</v>
+        </v>
+        <t></t>
+    </v>
+    <h bind:editPoster="editPoster" bind:save="saveQrCode" hasEditBtn="{{hasEditBtn}}" shareImage="{{qrCodeData}}" show="{{showQrCode}}" showClose="{{showClose}}" wx:if="{{showQrCode}}"></h>
+    <k0 bind:change="changeRefundSetting" bind:close="closeRefundSettingPanel" options="{{refundSettingList}}" selectedType="{{refundSettingType}}" show="{{showRefundSettingPanel}}"></k0>
+</r>

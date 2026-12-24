@@ -1,0 +1,7 @@
+<v class="h7o" style="top:{{topHeight}}rpx">
+    <v class="{{first?'h7p':showSelect?'h7p':'h7q'}}"> {{record.penaltySuccessTimeStr}} </v>
+    <picker bindchange="changeEndDate" class="h7r" headerText="请选择开始日期" mode="date" style="top:0;height:68rpx;width:90%;" value="{{newDate}}" wx:if="{{first||showSelect}}">
+        <v style="color:transparent;height:68rpx;"> {{record.penaltySuccessTimeStr}} </v>
+    </picker>
+    <v class="observer"></v>
+</v>

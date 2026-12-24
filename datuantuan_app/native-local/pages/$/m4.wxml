@@ -1,0 +1,73 @@
+<v class="tr {{disabled?'b':''}}">
+    <v class="hch">
+        <v class="a27">
+            <a mode="aspectFill" src="{{activityInfo.ownerAvatar||'wx/f9a8'}}" vClass="bd9"></a>
+            <v class="b_d">{{activityInfo.ownerNickName}}</v>
+        </v>
+        <v class="ek">{{activityInfo.title}}</v>
+    </v>
+    <v class="bjw" wx:if="{{activityInfo.followTips}}">
+        <v class="dd">
+            <text>团长温馨提示：</text>{{activityInfo.followTips}} </v>
+    </v>
+    <v class="hci" wx:if="{{activityInfo.invalidReason}}">
+        <v class="cqp"></v> {{activityInfo.invalidReason}} </v>
+    <v class="abd">
+        <v class="abe" wx:for="{{activityItem.skuGoodsList}}" wx:for-item="skuItem" wx:key="index">
+            <dp bind:onCountChange="handleCountBlur" bind:onDecrease="handleCountDecrease" bind:onIncrease="handleCountIncrease" data-sku-idx="{{index}}" disabled="{{disabled}}" displayType="{{activityInfo.displayType}}" givingGoods="{{activityInfo.goodsMap[skuItem.goodsId].skuMap[skuItem.skuId].givingGoods}}" goods="{{skuItem}}" goodsInfo="{{activityInfo.goodsMap[skuItem.goodsId]}}" index="{{index}}" skuInfo="{{activityInfo.goodsMap[skuItem.goodsId].skuMap[skuItem.skuId]}}" subActivityType="{{subActivityType}}"></dp>
+        </v>
+    </v>
+    <block wx:if="{{!disabled}}">
+        <v class="hcj">
+            <v class="hck">
+                <v bindtap="openExpressChoosePanel" class="an7">
+                    <v class="j2">配送服务</v>
+                    <v class="gn">
+                        <v class="dd fr_">
+                            <v class="amm"> {{EXPRESS_NAME[activityInfo.expressType]}} <text wx:if="{{activityInfo.expressType===EXPRESS_TYPE.logistics&&activityInfo.shippingInfo.shippingPriceStr}}">{{activityInfo.shippingInfo.shippingPriceStr}}</text>
+                                <text wx:elif="{{activityInfo.expressType===EXPRESS_TYPE.local&&activityInfo.shippingInfo.servicePriceStr}}">{{activityInfo.shippingInfo.servicePriceStr}}</text>
+                            </v>
+                            <v class="hcl" wx:if="{{activityInfo.expressType===EXPRESS_TYPE.logistics&&activityInfo.shippingInfo.shipAmountDesc}}">{{activityInfo.shippingInfo.shipAmountDesc}}</v>
+                            <v class="hcl" wx:elif="{{activityInfo.expressType===EXPRESS_TYPE.local&&activityInfo.shippingInfo.intraCityDeliveryCostDesc}}">{{activityInfo.shippingInfo.intraCityDeliveryCostDesc}}</v>
+                        </v>
+                        <v class="ev"></v>
+                    </v>
+                </v>
+                <v class="hcn" wx:if="{{activityInfo.expressType===EXPRESS_TYPE.local&&activityInfo.cityDeliveryDesc}}">配送说明：{{activityInfo.cityDeliveryDesc}}</v>
+                <f9 hideIcon smallSize addressInfoVo="{{activityInfo.addressInfoVo}}" bind:changeMentionAddress="changeMentionAddress" externalClass="hco" subActivityType="{{activityInfo.subActivityType}}" wx:if="{{activityInfo.expressType===EXPRESS_TYPE.mention}}"></f9>
+            </v>
+            <v bindtap="openPromotionDisplayPanel" class="hck" wx:if="{{activityInfo.displayPromotionList.length>0}}">
+                <v class="an7">
+                    <v class="j2">优惠</v>
+                    <v class="gn">
+                        <v class="dd j0" wx:if="{{activityInfo.displayPromotionList.length>1}}">
+                            <text space="ensp">已选最佳优惠 </text>
+                            <text class="akg">-¥{{activityInfo.totalPromotionPriceYuan}}</text>
+                        </v>
+                        <v class="dd j0" wx:else>
+                            <a mode="aspectFit" src="{{activityInfo.displayPromotionList[0].icon}}" vClass="boc"></a>
+                            <text class="a8c" space="ensp">{{activityInfo.displayPromotionList[0].displayName}} </text>
+                            <text class="akg">-¥{{activityInfo.displayPromotionList[0].discountYuan}}</text>
+                        </v>
+                        <v class="ev"></v>
+                    </v>
+                </v>
+            </v>
+            <v bindtap="openRemarkEditPanel" class="hck">
+                <v class="an7">
+                    <v class="j2">备注</v>
+                    <v class="gn">
+                        <v class="dd am1">
+                            <block wx:if="{{activityInfo.buyerMemo}}">{{activityInfo.buyerMemo}}</block>
+                            <block wx:else>无备注</block>
+                        </v>
+                        <v class="ev"></v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="hcp" wx:if="{{activityInfo.displayCustomList.length>0}}">
+            <fl bind:customImgChange="handleCustomImgChange" bind:inputChange="handleCustomInput" bind:openCustomSelectPanel="openCustomSelectPanel" displayCustomList="{{activityInfo.displayCustomList}}"></fl>
+        </v>
+    </block>
+</v>

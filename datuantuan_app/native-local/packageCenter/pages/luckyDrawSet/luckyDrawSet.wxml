@@ -1,0 +1,25 @@
+<r style="display: contents">
+    <el usePlace title="幸运抽奖设置"></el>
+    <v class="lucky-draw-wrapper">
+        <v class="aiy c8-">
+            <v class="b0m">
+                <text>抽奖设置完成后会在团长主页显示入口</text>
+                <v bind:tap="DW" class="c89">查看效果</v>
+            </v>
+            <v class="c8_">
+                <block wx:for="{{stepList}}" wx:key="step">
+                    <v class="d" wx:if="{{index}}"></v>
+                    <v class="cr- {{item.step===activeStep?'lz':''}}">
+                        <v class="ka">{{item.step}}</v>
+                        <text>{{item.label}}</text>
+                    </v>
+                </block>
+            </v>
+        </v>
+        <kg bind:ruleSetted="DX" lotteryInfo="{{lotteryInfo}}" onlySpecifyType="{{onlySpecifyType}}" wx:if="{{activeStep===SET_STEP.step1}}"></kg>
+        <kh bind:prizeSetted="DY" lotteryInfo="{{lotteryInfo}}" prizeList="{{prizeList}}" wx:elif="{{activeStep===SET_STEP.step2}}"></kh>
+        <ki bind:back="DZ" isModify="{{isModify}}" lotteryInfo="{{lotteryInfo}}" prizeList="{{prizeList}}" wx:elif="{{activeStep===SET_STEP.step3}}"></ki>
+        <t deltaHeight="162"></t>
+    </v>
+    <an id="_wxModal"></an>
+</r>

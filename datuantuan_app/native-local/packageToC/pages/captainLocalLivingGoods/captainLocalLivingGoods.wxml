@@ -1,0 +1,77 @@
+<r style="display: contents">
+    <v catch:touchmove="{{showSelectMask?'preventScroll':''}}">
+        <el customBackHandle customHomeHandle hiddenBorder noHideTitleWithTop bind:back="handleCustomBack" bind:home="handleCustomBack" bind:showHeaderChange="handleHeaderChange" showHeader="{{false}}">
+            <v class="g0m {{headerSticky?'g0n':''}}">
+                <v class="rr">本地生活</v>
+                <v class="ly"></v>
+                <v bind:tap="selectCity" class="df3">{{cityName}}</v>
+                <a src="{{headerSticky?'wx/2c4f':'wx/35d6'}}" vClass="hy"></a>
+            </v>
+        </el>
+        <v class="ah5" style="background-image:url({{backgroundImg}})"></v>
+        <v class="h5">
+            <v class="b50">
+                <v class="left">
+                    <a bind:tap="goToCaptain" src="{{avatar}}" vClass="h"></a>
+                    <v class="right">
+                        <v class="j2">{{nickName}}</v>
+                        <v class="adb" wx:if="{{saleGoodsNum!==null}}">共{{saleGoodsNum}}件商品</v>
+                    </v>
+                </v>
+                <v bind:tap="goToCOrderList" class="right">
+                    <a src="wx/1d37" vClass="ch"></a>订单 </v>
+            </v>
+            <v class="dd">
+                <v class="g0e" wx:if="{{hasOnlineResource}}"></v>
+                <v class="fy7" wx:else></v>
+                <v class="g0f" wx:if="{{hasOnlineResource}}">
+                    <e useNew log="{{tracking.resourceBlock}}">
+                        <vf entranceImageUrl="{{entranceImageUrl}}" goodsList="{{fmtTopGoodsList}}" ownerUserNo="{{ownerUserNo}}" resourceList="{{resourceList}}" tracking="{{tracking}}" type="c"></vf>
+                    </e>
+                </v>
+                <v class="da0 {{sticky?'b51':''}}" id="__tabs-wrap" style="top:{{kttHeader.navBarHeight-1}}px;">
+                    <ve bind:loadSubTab="handleLoadSubTabFeeds" bind:loadWithParams="loadWithParams" bind:onLocationCity="handleCityLocation" bind:onStickyChange="handleStickyChange" bind:onToggleBackground="toggleMaskVisible" id="localLivingCategoryTabs" rootTopDiff="{{-32}}"></ve>
+                </v>
+                <v class="g0g">
+                    <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="{{listData.length>0&&!loadMoreError?'没有更多了':''}}" rootMargin="{{300}}" styles="position: relative;">
+                        <v class="g0i" id="__store-list">
+                            <block wx:for="{{listData}}" wx:for-index="storeIdx">
+                                <v class="g0h" id="sub-category-{{item.subCategoryTabId}}" wx:if="{{item.subCategoryTabId&&item.isNewSubTabStart}}">
+                                    <v class="g0o" wx:if="{{item.subCategoryTabId===LOCAL_TRAVEL_CATEGORY_ID&&storeIdx>0}}">
+                                        <a src="wx/4429" vClass="ia"></a>
+                                        <v class="xz">周边好去处</v>
+                                    </v>
+                                </v>
+                                <v class="item">
+                                    <v class="b50">
+                                        <v class="axz">
+                                            <a src="wx/ec4c.png" vClass="g0j"></a>
+                                            <v class="g0k"> {{item.storeInfo.storeName}} </v>
+                                        </v>
+                                        <v class="bo4">{{item.positionDesc}}</v>
+                                    </v>
+                                    <s bind:loadMore="loadMoreGoods" data-idx="{{storeIdx}}" hasMore="{{item.fmtHasMore}}" loadMoreError="{{item.loadMoreError}}" loading="{{item.loading}}" noMoreBgColor="transparent" noMoreText="" rootMargin="{{300}}">
+                                        <v class="abd">
+                                            <v class="item-wrap" wx:for="{{item.topGoodsInfoList}}">
+                                                <h0 item="{{item}}" ownerUserNo="{{ownerUserNo}}" tracking="{{tracking}}"></h0>
+                                            </v>
+                                        </v>
+                                    </s>
+                                    <v bind:tap="switchFoldGoods" class="bn-" data-idx="{{storeIdx}}" wx:if="{{item.hasMore}}"> {{!item.expanded?'展开'+item.goodsNum-3+'个商品':'收起'}} <a src="{{!item.expanded?'wx/d54a.png':'wx/3b4e'}}" vClass="dv7"></a>
+                                    </v>
+                                </v>
+                            </block>
+                        </v>
+                    </s>
+                    <v class="tt" wx:if="{{listData.length===0&&!hasMore&&!loading}}">
+                        <v class="acr">
+                            <a src="wx/9245" vClass="bl4"></a>
+                            <v class="acs">暂无商品</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v bind:tap="cancelRegionSelect" class="g0l" style="top: {{$appData.headerInfo.navBarHeight+10}}px;" wx:if="{{showSelectMask}}"></v>
+    </v>
+</r>

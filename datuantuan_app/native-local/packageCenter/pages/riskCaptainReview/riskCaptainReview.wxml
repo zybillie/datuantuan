@@ -1,0 +1,458 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bind:back="handleBack" title="审核通道"></el>
+    <v class="c6w" wx:if="{{status===COMMIT_STATUS.PASS}}">
+        <v class="dd5"></v>
+        <v class="dd7"></v>
+        <v class="bm2">你的账号正常，无需填写申请</v>
+        <v class="dd6"></v>
+    </v>
+    <v class="ckv" wx:elif="{{hasSubmitSuccess||status===COMMIT_STATUS.NO_REVIEWED}}">
+        <v class="apm"></v>
+        <v class="del" wx:if="{{hasSubmitSuccess}}">提交成功</v>
+        <v class="del" wx:else>审核中</v>
+        <v class="vn dem">已接收到你的材料，我们将尽快处理</v>
+        <v catchtap="back" class="ck4">返回</v>
+    </v>
+    <v class="dd8" wx:elif="{{useNewVersion}}">
+        <v class="dd9" wx:if="{{yellowTip}}">{{yellowTip}}</v>
+        <v class="dd_">
+            <block wx:for="{{riskList}}" wx:key="index">
+                <v class="ded" wx:if="{{item.elementType===EL_TYPE}}">
+                    <v class="dee">
+                        <text>{{index+1}}.{{item.elementDesc}}（{{item.required?'必填':'选填'}}）</text>
+                        <text class="def" wx:if="{{item.required}}">*</text>
+                    </v>
+                    <v class="bn2">
+                        <v class="amw">
+                            <kv bind:addImage="newAddImage" bind:deleteGallery="newDeleteGallery" bind:onGalleryUrlChange="newHandleGalleryUrlChange" data-idx="{{index}}" data-type="{{item.elementKey}}" defaultUrl="{{item.exampleImage}}" galleryUrl="{{item.elementValue}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{NEW_MAX}}"></kv>
+                            <v class="deg" wx:if="{{item.elementEncourage}}">示例图说明：{{item.elementEncourage}}</v>
+                        </v>
+                    </v>
+                </v>
+                <v class="aia" wx:else>
+                    <v class="dee">
+                        <text>{{index+1}}.{{item.elementDesc}}（{{item.required?'必填':'选填'}}）</text>
+                        <text class="def" wx:if="{{item.required}}">*</text>
+                    </v>
+                    <v class="deh">
+                        <textarea autoHeight disableDefaultPadding bindblur="newOnInput" bindinput="newOnInput" class="dei" data-idx="{{index}}" maxlength="200" placeholder="请输入文案内容" placeholderClass="b4a" value="{{item.elementValue}}"></textarea>
+                        <v class="dej">
+                            <text>{{note.length||'0'}}</text>/200</v>
+                    </v>
+                </v>
+            </block>
+        </v>
+        <t></t>
+        <v class="dek">
+            <button catchtap="newHandleSubmit" class="hk">提交</button>
+            <t></t>
+        </v>
+    </v>
+    <v class="dd8" wx:elif="{{isPartShow}}">
+        <v class="dd9" wx:if="{{yellowTip}}">{{yellowTip}}</v>
+        <v class="dd_">
+            <v class="aia" wx:if="{{refuseData&&refuseData.note}}">
+                <v class="deh">
+                    <textarea autoHeight disableDefaultPadding bindblur="onInput" bindinput="onInput" class="dei" disabled="{{!canEdit}}" maxlength="200" placeholder="请详细说明生意模式，如与实际情况不符，可能会因此导致申诉不通过【例如：自卖、帮卖；落地配、批发；预售；】 " placeholderClass="b4a" value="{{note}}"></textarea>
+                    <v class="dej">
+                        <text>{{note.length||'0'}}</text>/200</v>
+                </v>
+            </v>
+            <v class="ari" wx:if="{{refuseData&&refuseData.deliveryType}}">
+                <v class="dee">按照生意模式选择发货类型 <text class="dl">(必选)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="b0c">
+                    <v bindtap="setDataBooleanChange" class="arl" data-path="isLogistics">
+                        <m select="{{isLogistics}}"></m>
+                        <text>快递发货</text>
+                    </v>
+                    <v bindtap="setDataBooleanChange" class="arl dec" data-path="isVirtual">
+                        <m select="{{isVirtual}}"></m>
+                        <text>虚拟商品</text>
+                    </v>
+                </v>
+                <v bindtap="setDataBooleanChange" class="arl" data-path="isNoLogistics">
+                    <m select="{{isNoLogistics}}"></m>
+                    <text>非快递发货（自提、同城配送等, 不含虚拟商品）</text>
+                </v>
+            </v>
+            <v>
+                <v class="ded" wx:if="{{refuseData&&refuseData.idCardImages}}">
+                    <v class="dee">团长本人手持身份证照片【请提供包含店铺、货物或者仓库的手持身份证照片，证件信息需清晰可见，如果提供佐证可增加通过率】 <text class="dl">(必填)</text>
+                        <text class="def">*</text>
+                    </v>
+                    <v class="amw">
+                        <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="idCardImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/9341.png.slim.png" galleryUrl="{{idCardImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{3}}"></kv>
+                    </v>
+                </v>
+                <v class="ded" wx:if="{{refuseData&&refuseData.licenseImages}}">
+                    <v class="dee">团长本人手持营业执照在自家门店前照片【如材料不完整，可能会因此导致申诉不通过】</v>
+                    <v class="amw">
+                        <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="licenseImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/23da.png.slim.png" galleryUrl="{{licenseImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{3}}"></kv>
+                    </v>
+                </v>
+                <v class="ded" wx:if="{{refuseData&&refuseData.facadeImages}}">
+                    <v class="dee">实体店门面照片、仓库租赁合同【例如店铺、门店照片，需清晰可见店铺名字或商标名称】</v>
+                    <v class="amw">
+                        <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="facadeImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/ab2a.png.slim.png" galleryUrl="{{facadeImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{3}}"></kv>
+                        <v class="deg">提醒：请尽量多提供材料，可增加材料通过概率 </v>
+                    </v>
+                </v>
+                <v class="ded" wx:if="{{refuseData&&refuseData.signContractImages}}">
+                    <v class="dee">与品牌方的关系证明、签约合同</v>
+                    <v class="amw">
+                        <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="signContractImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/ef19.png.slim.png" galleryUrl="{{signContractImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                    </v>
+                </v>
+                <v class="ded" wx:if="{{refuseData&&refuseData.communicateGoodsDetailText}}">
+                    <v class="dee">在售商品明细【请简述所售商品，如果提供图片佐证可增加通过率】<text class="dl">(必填)</text>
+                        <text class="def">*</text>
+                    </v>
+                    <v class="aia">
+                        <v class="deh">
+                            <textarea autoHeight disableDefaultPadding bindblur="partialRefuseInput" bindinput="partialRefuseInput" class="dei" data-type="communicateGoodsDetailText" disabled="{{!canEdit}}" maxlength="256" placeholderClass="b4a" value="{{communicateGoodsDetailText}}"></textarea>
+                            <v class="dej">
+                                <text>{{communicateGoodsDetailText.length||'0'}}</text>/256</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.environmentImages}}">
+                <v class="dee">快递发货-团长本人与员工办公环境照片，仓库打包图片 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="environmentImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/a93b.png.slim.png" galleryUrl="{{environmentImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                    <v class="deg">提醒：店铺、门店照片，需清晰可见店铺名字或商标名称</v>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.selfPickupDeliveryImages}}">
+                <v class="dee">非快递发货-自提相关配送证明、现场图片等 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="selfPickupDeliveryImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/3ca8.png.slim.png" galleryUrl="{{selfPickupDeliveryImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.virtualDeliveryImages}}">
+                <v class="dee">虚拟商品发货方式证明截图 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="virtualDeliveryImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/250b.png.slim.png" galleryUrl="{{virtualDeliveryImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.receiptImages}}">
+                <v class="dee">近期主要售卖商品进货单据 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="receiptImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/f2fa.png.slim.png" galleryUrl="{{receiptImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.communicateGoodsDetailImages}}">
+                <v class="dee">与用户沟通涉及商品明细的证明 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="communicateGoodsDetailImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/300b.png.slim.png" galleryUrl="{{communicateGoodsDetailImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.communityChatImages}}">
+                <v class="dee">社群聊天售货截图 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="communityChatImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/300b.png.slim.png" galleryUrl="{{communityChatImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.deliveryChatImages}}">
+                <v class="dee">商品交付相关聊天截图【如：团长在居民群发的到货照片等，消费者群内反馈收到货的截图等】 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="deliveryChatImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/300b.png.slim.png" galleryUrl="{{deliveryChatImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.fulfillmentText}}">
+                <v class="dee">当前履约证明【请您简述当前履约方式及履约情况，如果提供图片佐证可增加通过率】<text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="aia">
+                    <v class="deh">
+                        <textarea autoHeight disableDefaultPadding bindblur="partialRefuseInput" bindinput="partialRefuseInput" class="dei" data-type="fulfillmentText" disabled="{{!canEdit}}" maxlength="256" placeholderClass="b4a" value="{{fulfillmentText}}"></textarea>
+                        <v class="dej">
+                            <text>{{fulfillmentText.length||'0'}}</text>/256</v>
+                    </v>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.harvestImages}}">
+                <v class="dee">用户收货相关凭证 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="harvestImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/a7d7.png.slim.png" galleryUrl="{{harvestImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.deliveryImages}}">
+                <v class="dee">自提/同城配送商品货物交付现场照片【如司机送达货品照片、可提供几单当天用户手机订单页面现场提货照片】 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="deliveryImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/a94a.png.slim.png" galleryUrl="{{deliveryImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.transportImages}}">
+                <v class="dee">货运信息，司机沟通截图、货运费用等相关凭证</v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="transportImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/2dfe.png.slim.png" galleryUrl="{{transportImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.payChatImages}}">
+                <v class="dee">涉及大金额的付款截图和沟通记录</v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="payChatImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/6f41.png.slim.png" galleryUrl="{{payChatImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{refuseData&&refuseData.virtualGoodsSellImages}}">
+                <v class="dee">虚拟核销证明 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="virtualGoodsSellImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/b601.png.slim.png" galleryUrl="{{virtualGoodsSellImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                    <v class="deg">提醒: 课程类虚拟商品需提供上课证明(课程安排,课程上课附带时间的照片)，线下活动类虚拟商品需提供活动安排截图/照片，酒店住宿类虚拟商品需提供酒店合作材料/入住证明</v>
+                </v>
+            </v>
+            <v class="ari" wx:if="{{refuseData&&refuseData.completeFulfillment!==null}}">
+                <v class="dee">截止到今日，所有订单是否全部履约、签收 <text class="dl">(必选)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="b0c">
+                    <v bindtap="setCompleteStatusChecked" class="arl" data-path="completeFulfillment">
+                        <m select="{{completeFulfillment}}"></m>
+                        <text>是</text>
+                    </v>
+                    <v bindtap="setCompleteStatusUnChecked" class="arl dec" data-path="completeFulfillment">
+                        <m select="{{!completeFulfillment}}"></m>
+                        <text>否</text>
+                    </v>
+                </v>
+            </v>
+            <v class="dd_" wx:if="{{refuseData&&refuseData.unShipOrders}}">
+                <v class="dee">未发货订单【请整理上传相关订单号并保证订单真实性，否则会影响账号解封进度。如订单过多，请告知具体时间段的未履约订单】 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="aia">
+                    <v class="deh">
+                        <textarea autoHeight disableDefaultPadding bindblur="partialRefuseInput" bindinput="partialRefuseInput" class="dei" data-type="unShipOrders" disabled="{{!canEdit}}" maxlength="4096" placeholderClass="b4a" value="{{unShipOrders}}"></textarea>
+                        <v class="dej">
+                            <text>{{unShipOrders.length||'0'}}</text>/4096</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+        <v class="dek">
+            <button catchtap="partRefuseSubmit" class="hk {{canEdit?'':'b'}}">提交</button>
+            <t></t>
+        </v>
+    </v>
+    <v class="dd8" wx:elif="{{showRiskPage}}">
+        <v class="dd9" wx:if="{{yellowTip}}">{{yellowTip}}</v>
+        <v class="dd_">
+            <v class="dd- dea">一、生意模式说明</v>
+            <v class="aia">
+                <v class="deh">
+                    <textarea autoHeight disableDefaultPadding bindblur="onInput" bindinput="onInput" class="dei" disabled="{{!canEdit}}" maxlength="200" placeholder="请详细说明生意模式，如与实际情况不符，可能会因此导致申诉不通过【例如：自卖、帮卖；落地配、批发；预售；】 " placeholderClass="b4a" value="{{note}}"></textarea>
+                    <v class="dej">
+                        <text>{{note.length||'0'}}</text>/200</v>
+                </v>
+            </v>
+        </v>
+        <v class="dd_">
+            <v class="dd-">二、发货类型</v>
+            <v class="ari">
+                <v class="dee">按照生意模式选择发货类型 <text class="dl">(必选)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="b0c">
+                    <v bindtap="setDataBooleanChange" class="arl" data-path="isLogistics">
+                        <m select="{{isLogistics}}"></m>
+                        <text>快递发货</text>
+                    </v>
+                    <v bindtap="setDataBooleanChange" class="arl dec" data-path="isVirtual">
+                        <m select="{{isVirtual}}"></m>
+                        <text>虚拟商品</text>
+                    </v>
+                </v>
+                <v bindtap="setDataBooleanChange" class="arl" data-path="isNoLogistics">
+                    <m select="{{isNoLogistics}}"></m>
+                    <text>非快递发货（自提、同城配送等, 不含虚拟商品）</text>
+                </v>
+            </v>
+        </v>
+        <v class="dd_">
+            <v class="dd-">三、资质证明</v>
+            <v>
+                <v class="ded">
+                    <v class="dee">团长在货物前手持身份证照片+单独身份证照片（<text class="ll">务必确保身份证上文字清晰</text>） <text class="dl">(必填)</text>
+                        <text class="def">*</text>
+                    </v>
+                    <v class="amw">
+                        <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="idCardImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/9341.png.slim.png" galleryUrl="{{idCardImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{3}}"></kv>
+                    </v>
+                </v>
+                <v class="ded">
+                    <v class="dee">团长在自家门店前手持营业执照照片+单独营业执照照片（<text class="ll">务必确保营业执照上文字清晰</text>）</v>
+                    <v class="amw">
+                        <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="licenseImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/23da.png.slim.png" galleryUrl="{{licenseImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{3}}"></kv>
+                    </v>
+                </v>
+                <v class="ded">
+                    <v class="dee">实体店门面照片、仓库租赁合同【例如店铺、门店照片，需清晰可见店铺名字或商标名称】</v>
+                    <v class="amw">
+                        <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="facadeImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/ab2a.png.slim.png" galleryUrl="{{facadeImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{3}}"></kv>
+                        <v class="deg">提醒：请尽量多提供材料，可增加材料通过概率 </v>
+                    </v>
+                </v>
+                <v class="ded">
+                    <v class="dee">与品牌方的关系证明、签约合同</v>
+                    <v class="amw">
+                        <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="signContractImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/ef19.png.slim.png" galleryUrl="{{signContractImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="dd_">
+            <v class="dd-">四、发货类型证明 </v>
+            <v class="ded" wx:if="{{isLogistics}}">
+                <v class="dee">快递发货-团长本人与员工办公环境照片，仓库打包图片 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="environmentImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/a93b.png.slim.png" galleryUrl="{{environmentImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                    <v class="deg">提醒：店铺、门店照片，需清晰可见店铺名字或商标名称</v>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{isNoLogistics}}">
+                <v class="dee">非快递发货-自提相关配送证明、现场图片等 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="selfPickupDeliveryImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/3ca8.png.slim.png" galleryUrl="{{selfPickupDeliveryImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{isVirtual}}">
+                <v class="dee">虚拟商品发货方式证明截图 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="virtualDeliveryImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/250b.png.slim.png" galleryUrl="{{virtualDeliveryImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+        </v>
+        <v class="dd_">
+            <v class="dd-">五、商品明细 </v>
+            <v class="ded" wx:if="{{isLogistics||isNoLogistics}}">
+                <v class="dee">近期主要售卖商品进货单据 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="receiptImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/f2fa.png.slim.png" galleryUrl="{{receiptImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded">
+                <v class="dee">与用户沟通涉及商品明细的证明 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="communicateGoodsDetailImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/300b.png.slim.png" galleryUrl="{{communicateGoodsDetailImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+        </v>
+        <v class="dd_">
+            <v class="dd-">
+                <v>六、聊天明细<text class="ctq">(聊天证明截图必须带：时间、用户头像)</text>
+                </v>
+                <v class="deb" wx:if="{{orderSnStr}}">
+                    <v>注意：请提供以下订单对应的完整聊天明细 </v>
+                    <v>{{orderSnStr}}</v>
+                </v>
+            </v>
+            <v class="ded">
+                <v class="dee">社群聊天售货截图 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="communityChatImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/300b.png.slim.png" galleryUrl="{{communityChatImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{isLogistics||isNoLogistics}}">
+                <v class="dee">商品交付相关聊天截图【如：团长在居民群发的到货照片等，消费者群内反馈收到货的截图等】 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="deliveryChatImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/300b.png.slim.png" galleryUrl="{{deliveryChatImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+        </v>
+        <v class="dd_">
+            <v class="dd-">
+                <v>七、履约证明<text class="ctq">(履约证明截图必须带：时间、用户头像)</text>
+                </v>
+                <v class="deb" wx:if="{{orderSnStr}}">
+                    <v>注意：请提供以下订单对应的完整履约证明</v>
+                    <v>{{orderSnStr}}</v>
+                </v>
+            </v>
+            <v class="ded">
+                <v class="dee">用户收货凭证（材料务必能<text class="ll">明确表明用户已收到货</text>，例团员买家秀、售后反馈等） <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="harvestImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/a7d7.png.slim.png" galleryUrl="{{harvestImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{isNoLogistics}}">
+                <v class="dee">自提/同城配送商品货物交付现场照片【如司机送达货品照片、可提供几单当天用户手机订单页面现场提货照片】 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="deliveryImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/a94a.png.slim.png" galleryUrl="{{deliveryImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{isNoLogistics}}">
+                <v class="dee">货运信息，司机沟通截图、货运费用等相关凭证</v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="transportImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/2dfe.png.slim.png" galleryUrl="{{transportImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{isLogistics||isNoLogistics}}">
+                <v class="dee">涉及大金额的付款截图和沟通记录</v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="payChatImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/6f41.png.slim.png" galleryUrl="{{payChatImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                </v>
+            </v>
+            <v class="ded" wx:if="{{isVirtual}}">
+                <v class="dee">虚拟核销证明 <text class="dl">(必填)</text>
+                    <text class="def">*</text>
+                </v>
+                <v class="amw">
+                    <kv bind:addImage="addImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" canEdit="{{canEdit}}" data-type="virtualGoodsSellImages" defaultUrl="https://promotion.pddpic.com/promo/ktt/wx/b601.png.slim.png" galleryUrl="{{virtualGoodsSellImages}}" grap="{{24}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{8}}"></kv>
+                    <v class="deg">提醒: 课程类虚拟商品需提供上课证明(课程安排,课程上课附带时间的照片)，线下活动类虚拟商品需提供活动安排截图/照片，酒店住宿类虚拟商品需提供酒店合作材料/入住证明</v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+        <v class="dek">
+            <button catchtap="submit" class="hk {{canEdit?'':'b'}}">提交</button>
+            <t></t>
+        </v>
+    </v>
+    <i bind:cancel="backAndStore" bind:confirm="confirm" cancelText="取消" confirmText="确定" contentClass="den" wx:if="{{showCancelModal}}">
+        <v class="t">审核材料编辑中</v>
+        <v class="dl">您的店铺存在风险，请继续编辑提交相关资质审核</v>
+    </i>
+    <an id="_wxModal"></an>
+</r>

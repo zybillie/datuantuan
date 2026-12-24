@@ -1,0 +1,12 @@
+<c showClose="{{false}}">
+    <v>
+        <v class="bqr">
+            <v catchtap="close" class="g0"></v>
+            <v class="bpd">
+                <v class="bgt">跟团失败，退款中</v>
+                <v class="bgv">由于您超时支付导致跟团失败，该订单金额预计3~5分钟原路退还，您可以重新下单哦~</v>
+                <v bindtap="confirm" class="bgw">重新下单</v>
+            </v>
+        </v>
+    </v>
+</c>

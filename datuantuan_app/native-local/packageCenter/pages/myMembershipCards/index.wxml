@@ -1,0 +1,113 @@
+<r style="display: contents">
+    <el showHeader usePlace title="我的会员卡"></el>
+    <v class="gk">
+        <v class="gm">
+            <v class="bj-">
+                <a src="{{avatar}}" vClass="c_g"></a>
+                <v class="dy">
+                    <v class="amt">
+                        <v class="j2">{{name}}</v>
+                        <a mode="heightFix" src="{{imgUtil.getCDNImgURL(nowVipTag)}}" vClass="a0_" wx:if="{{isVip}}"></a>
+                    </v>
+                    <v class="c_h" wx:if="{{tipText}}">{{tipText}}</v>
+                </v>
+            </v>
+            <swiper skipHiddenItemLayout autoplay="{{false}}" bindchange="handleSwiperChange" class="nb" current="{{nowVipLevel-1>0?nowVipLevel-1:0}}" duration="300" nextMargin="44rpx" previousMargin="44rpx">
+                <swiper-item style="display: flex; justify-content: center" wx:for="{{vipLevelInfoList}}" wx:key="vipLevel">
+                    <v class="aiy" id="card-{{item.vipLevel}}" style="background-image: url('{{imgUtil.getCDNImgURL(item.bgUrl)}}');">
+                        <v class="b4s" wx:if="{{item.vipLevel!==0&&item.vipLevel!==-1}}">
+                            <v class="c_i">VIP{{item.vipLevel}}</v>
+                            <v class="c_j {{item.vipLevel>9?'c_l':''}}">购物享受{{item.discount}}</v>
+                            <v class="c_m" wx:if="{{item.vipLevel===nowVipLevel}}">当前等级</v>
+                            <v class="c_m" wx:if="{{item.vipLevel>nowVipLevel}}">未达到</v>
+                        </v>
+                        <v class="b4s" wx:else>
+                            <v class="c_j c_k">{{item.discount}}</v>
+                        </v>
+                        <v class="bki">
+                            <v class="a34">
+                                <a src="{{groupAvatar}}" vClass="c_n"></a>
+                                <v class="aiz">{{groupName}}</v>
+                            </v>
+                            <v class="full-level" wx:if="{{nowVipLevel===maxLevel&&item.vipLevel===maxLevel}}">
+                                <v class="c_o">恭喜你！已成为团长满级会员</v>
+                                <v class="c_p">待团长开启新权益后，可优先享受</v>
+                            </v>
+                            <v class="not-full-level" wx:elif="{{item.vipLevel===nowVipLevel}}">
+                                <v class="c_t">
+                                    <v class="c_v">V{{nowVipLevel}}</v>
+                                    <v class="c_w">
+                                        <v class="c_x" style="width:{{vipLevelInfoList[index].proportion*100}}%"></v>
+                                        <v class="c_y"></v>
+                                    </v>
+                                    <v class="c_u">V{{vipLevelInfoList[index+1].vipLevel}}</v>
+                                </v>
+                                <v class="c_z">当前 <text>{{score}}</text> 成长值，{{item.vipLevel===0?'成为会员':'升级'}}还需{{vipLevelInfoList[index+1].diffScore}}成长值</v>
+                            </v>
+                            <v class="got-level" wx:elif="{{nowVipLevel>item.vipLevel||score===item.scoreThreshold}}">
+                                <v class="c_q">
+                                    <a src="wx/ce4f.png" vClass="c_r"></a>
+                                    <v>已达到该等级</v>
+                                    <a src="wx/ce4f.png" vClass="c_r c_s"></a>
+                                </v>
+                            </v>
+                            <v class="not-full-level" wx:else>
+                                <v class="c_t">
+                                    <v class="c_v">V{{nowVipLevel}}</v>
+                                    <v class="c_w">
+                                        <v class="c_x" style="width:{{item.proportion*432}}rpx"></v>
+                                        <v class="c_y"></v>
+                                    </v>
+                                    <v class="c_u">V{{item.vipLevel}}</v>
+                                </v>
+                                <v class="c_z" wx:if="{{!item.overThisThreshold}}">当前 <text>{{score}}</text> 成长值，{{item.vipLevel===0?'成为会员':'升级'}}还需{{item.diffScore}}成长值</v>
+                            </v>
+                        </v>
+                        <v class="cpa {{lightLoaded?'c_0':''}}" wx:if="{{curSwiperCardLevel===item.vipLevel&&item.vipLevel>0}}">
+                            <a bindimgLoadFinish="handleLightLoaded" resizeWidth="{{540}}" src="wx/3eeb.png" vClass="cpb"></a>
+                        </v>
+                    </v>
+                </swiper-item>
+            </swiper>
+        </v>
+        <v class="c_1" wx:if="{{subscribeScore||scoreProportion&&moneyProportion}}">
+            <v class="t">会员升级方式</v>
+            <v class="h1">仅统计会员在当前团长的消费</v>
+            <v class="hf">
+                <v class="c_2" wx:if="{{subscribeScore}}">
+                    <a src="wx/599c.png" vClass="gp"></a>
+                    <v class="c_3">首次订阅团长</v>
+                    <v class="c_4">得{{subscribeScore}}成长值</v>
+                    <bp onlyOnce bind:onSubscribeChange="handleSubscribeChange" followTrackingEle="{{0}}" isFollow="{{hasFollow}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0" userNo="{{ownerUserNo}}">
+                        <v class="c_5 {{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'c_6':''}}">{{hasFollow&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已完成':'立即订阅'}}</v>
+                    </bp>
+                </v>
+                <v class="c_2" wx:if="{{scoreProportion&&moneyProportion}}">
+                    <a src="wx/ce8b.png" vClass="gp"></a>
+                    <v class="c_3">跟团购物金额</v>
+                    <v class="c_4">消费{{moneyProportion}}元，得{{scoreProportion}}成长值</v>
+                    <v catchtap="handleOwnerClick" class="c_5">去跟团</v>
+                </v>
+            </v>
+        </v>
+        <v class="c_7" wx:if="{{vipLevelInfoList.length!==0}}">
+            <v class="t">会员等级说明</v>
+            <v class="h1">等级说明与折扣均为团长设置</v>
+            <v class="c_8">
+                <v class="mn">
+                    <v class="c_-">VIP等级</v>
+                    <v class="c_z">所需成长值</v>
+                    <v class="c-a">享受折扣</v>
+                </v>
+                <v class="c_9">
+                    <v class="c__" wx:if="{{item.vipLevel!==0}}" wx:for="{{vipLevelInfoList}}" wx:key="index">
+                        <v class="c_-">VIP{{item.vipLevel}}</v>
+                        <v class="c_z">{{item.scoreThreshold}}</v>
+                        <v class="c-a">{{item.discount}}</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+    </v>
+    <kp bind:close="closeDiaLog" vipLevel="{{nowVipLevel}}" wx:if="{{showTipDialog}}"></kp>
+</r>

@@ -1,0 +1,5 @@
+.gm{align-items:center;display:flex;margin:40rpx 0}
+.gm .h9{background-color:rgba(0,0,0,.08);height:38rpx;width:1px}
+.gm .left{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/5349.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:48rpx}
+.gm .left,.gm .right{flex:1;text-align:center;width:50%}
+.gm .right{color:var(--theme-color-green,#07c160);font-size:26rpx;line-height:48rpx}

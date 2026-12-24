@@ -1,0 +1,1 @@
+page{display:flex;flex-direction:column;width:100%}.tt{flex-grow:1;min-height:400rpx;position:relative}page{background-color:#fff;min-height:100vh}.acj{padding:24rpx 32rpx 0}.acj .cvs{margin:0 auto}.acj .cvs:not(:first-child){margin-top:24rpx}

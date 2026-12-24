@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{skuCertificationList:[4,[]]},d:{},m:{close(){this.t("close")}}});

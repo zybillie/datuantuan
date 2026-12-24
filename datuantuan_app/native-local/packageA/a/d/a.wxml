@@ -1,0 +1,59 @@
+<p bind:close="close" customIndex="{{customIndex}}" show="{{showPacketDetailPanel}}" title="{{panelTitle}}">
+    <v class="bzq" slot="body">
+        <scroll-view scrollY class="bzr {{isPreviewLive&&previewRedPacketInfo.isUsing?'bzs':''}}">
+            <v class="l_"></v>
+            <v class="bzj">
+                <v class="bzt">
+                    <v class="bzu">红包类型</v>
+                    <v wx:if="{{isNormal}}">无门槛券</v>
+                    <v wx:else>满{{couponThreshold}}元可用</v>
+                </v>
+                <v class="bzt">
+                    <v class="bzu">单个金额(元)</v>
+                    <v>{{couponAmount}}</v>
+                </v>
+                <v class="bzt">
+                    <v class="bzu">有效期(天)</v>
+                    <v>{{couponPeriod}}</v>
+                </v>
+                <v class="bzt">
+                    <v class="bzu">券总数(张)</v>
+                    <v>{{totalNum}} (已领取{{sendNum}})</v>
+                </v>
+                <block wx:if="{{!isPreviewLive}}">
+                    <v class="bzt">
+                        <v class="bzu">需满足时长</v>
+                        <v wx:if="{{viewDuration}}">{{viewDuration}}分钟</v>
+                        <v wx:else>无需满足</v>
+                    </v>
+                    <v class="bzt">
+                        <v class="bzu">领取条件</v>
+                        <v>{{needSubscribe?'需要':'无需'}}订阅</v>
+                    </v>
+                </block>
+                <v class="bzt">
+                    <v class="bzu">适用范围</v>
+                    <v class="vx" wx:if="{{title}}">{{title}}</v>
+                    <v wx:else>全部团购</v>
+                </v>
+            </v>
+            <v class="h9"></v>
+            <s bind:loadMore="loadListData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{listData.length||hasMore}}">
+                <v class="beq" wx:for="{{listData}}" wx:key="index">
+                    <j externalClass="h" src="{{item.avatar}}"></j>
+                    <v class="q4">
+                        <v class="j2">{{item.userName}}</v>
+                        <v class="d1">{{item.sendTime}}</v>
+                    </v>
+                </v>
+            </s>
+            <v class="tt" wx:elif="{{!isLoading}}">
+                <bw hintText="暂无用户领取"></bw>
+            </v>
+        </scroll-view>
+        <v class="jr" wx:if="{{isPreviewLive&&previewRedPacketInfo.isUsing}}">
+            <v bindtap="handlePause" class="bzv">停止发红包</v>
+        </v>
+        <t></t>
+    </v>
+</p>

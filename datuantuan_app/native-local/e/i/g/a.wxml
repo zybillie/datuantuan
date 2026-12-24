@@ -1,0 +1,29 @@
+<p bindclose="close" show="{{show}}" title="请选择">
+    <v class="aw2" slot="body">
+        <e log="{{tracking.panelImpr}}">
+            <v class="bto">
+                <v class="btp"></v>
+                <v class="gn">
+                    <v class="t">我是供货团长</v>
+                    <v class="dl">
+                        <v>发送链接给帮卖团长</v>
+                        <v>由帮卖团长提醒团员收货</v>
+                    </v>
+                </v>
+                <button bindtap="handleBtnClick" class="b-" data-el-sn="{{tracking.toHelpSellBtn}}" data-info="{{pushHelpSellShareInfo}}" openType="share">发送给帮卖</button>
+            </v>
+            <v class="bto">
+                <v class="btq"></v>
+                <v class="gn">
+                    <v class="t">我是自卖团长</v>
+                    <v class="dl">
+                        <v>发送链接给团员</v>
+                        <v>提醒团员收货</v>
+                    </v>
+                </v>
+                <button bindtap="handleBtnClick" class="b-" data-el-sn="{{tracking.toMemberBtn}}" data-info="{{pushReceiveShareInfo}}" openType="share">发送给团员</button>
+            </v>
+        </e>
+        <t wx:if="{{!hasTabBar}}"></t>
+    </v>
+</p>

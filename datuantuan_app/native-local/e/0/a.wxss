@@ -1,0 +1,4 @@
+.dp{font-size:28rpx;line-height:1;text-align:center}
+.dp,.dp .d1{display:inline-block}
+.dp .d1{min-width:1.2143em}
+.dp .v0{display:inline-block;width:.4286em}

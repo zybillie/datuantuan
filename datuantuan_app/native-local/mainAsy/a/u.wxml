@@ -1,0 +1,18 @@
+<c useDefaultBg bind:close="handleClose" closeType="inner">
+    <v class="gm">
+        <v class="dd">
+            <v class="t"> 恭喜又绑定<text class="a4t">{{bizToastData.latestBindCount}}位</text>新团长 </v>
+            <v class="uq">
+                <v class="amh" wx:for="{{showLatestBindUsers}}" wx:key="userNo">
+                    <j externalClass="h" src="{{item.avatar}}"></j>
+                    <v class="j">{{item.nickname}}</v>
+                </v>
+                <v class="amh" wx:if="{{bizToastData.latestBindUsers.length>=5}}">
+                    <v class="a4u h"></v>
+                </v>
+            </v>
+            <v bind:tap="tO" class="gx"> 绑定更多团长 <v class="lq">绑定越多赚越多</v>
+            </v>
+        </v>
+    </v>
+</c>

@@ -1,0 +1,6 @@
+.acb{height:100%;position:absolute;width:100%}
+.acb,.acb .bus{align-items:center;display:flex;flex-direction:column}
+.acb .bus .k1{height:260rpx;width:260rpx}
+.acb .bus .m2{color:#9c9c9c;font-size:26rpx;line-height:26rpx}
+.acb .bus .t{color:#151516;font-size:32rpx;line-height:32rpx}
+.acb .bus .dd{color:#9c9c9c;font-size:26rpx;line-height:34rpx;margin-top:20rpx}

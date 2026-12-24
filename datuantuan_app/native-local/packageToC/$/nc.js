@@ -1,0 +1,1 @@
+(0,require("../../c").p)({m:{gotoShare(){this.t("gotoShare")}}});

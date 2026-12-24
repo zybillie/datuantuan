@@ -1,0 +1,1 @@
+(0,require("../../c").p)({p:{price:[1,0,function(e){if(e){var i=String(e),[s,r]=i.split(".");this.s({yuan:s,jiao:r||""})}}]},externalClasses:["price-style","samll-price-style","large-price-style"],d:{yuan:"",jiao:""}});

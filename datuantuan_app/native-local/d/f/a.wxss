@@ -1,0 +1,7 @@
+.m0 .dd{background:#fff;border-radius:16rpx;color:#151516;font-size:34rpx;font-weight:500;line-height:46rpx;padding:64rpx 0;text-align:center;width:630rpx}
+.m0 .m1{display:block;height:352rpx;margin:32rpx auto;width:352rpx}
+.m0 .m2{font-weight:400;line-height:42rpx;padding:0 64rpx}
+.m0 .m2,.m0 .m3{color:#58595b;font-size:30rpx}
+.m0 .m3{align-items:center;display:flex;justify-content:center;margin:32rpx}
+.m0 .m3 .m4{height:64rpx;margin-right:16rpx;width:64rpx}
+.m0 .m3 .j{max-width:270rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

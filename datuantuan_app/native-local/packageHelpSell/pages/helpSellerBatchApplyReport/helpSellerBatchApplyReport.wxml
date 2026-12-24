@@ -1,0 +1,39 @@
+<r style="display: contents">
+    <el usePlace title="投诉与建议"></el>
+    <v class="help-seller-batch-apply-report">
+        <v class="ciu">
+            <v class="bs7">
+                <v>投诉类型</v>
+                <picker bindchange="onChangeReportType" range="{{REPORT_TYPE}}" rangeKey="name" value="{{selectedReportIndex}}">
+                    <v class="eti"> {{REPORT_TYPE[selectedReportIndex].name}} <v class="d"></v>
+                    </v>
+                </picker>
+            </v>
+        </v>
+        <v class="ciu">
+            <v class="bs7">
+                <v> 图片证据 <text>请添加你是群主与对方滥发广告的截图证据</text>
+                </v>
+                <v></v>
+            </v>
+            <v class="etj">
+                <ee useDefaultUpload bind:onGalleryUrlChange="handleGalleryUrlChange" galleryUrl="{{imageUrls}}" grap="{{24}}" imgClass="doe" itemClass="img-item-class" itemBorderRadius="{{8}}" itemHeight="{{212}}" itemWidth="{{212}}"></ee>
+            </v>
+        </v>
+        <v class="ciu">
+            <v class="bs7">
+                <v>投诉内容</v>
+                <v></v>
+            </v>
+            <v class="etk">
+                <textarea autoHeight disableDefaultPadding bindinput="handleTextareaInput" maxlength="{{maxDescribeCount}}" placeholder="请输入投诉内容描述" value="{{describe}}"></textarea>
+                <text class="etl">{{describe.length}}/{{maxDescribeCount}}</text>
+            </v>
+        </v>
+    </v>
+    <t deltaHeight="{{138}}"></t>
+    <v class="s-">
+        <v bind:tap="submit" class="awb">提交</v>
+        <t></t>
+    </v>
+</r>

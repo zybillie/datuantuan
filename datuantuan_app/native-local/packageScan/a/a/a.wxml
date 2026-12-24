@@ -1,0 +1,17 @@
+<v class="ekq">
+    <v class="fou">
+        <v class="fov" wx:for="{{numberValue}}" wx:key="index">
+            <view catchtap="setValue" class="item" data-value="{{num}}" hoverClass="fox" hoverStayTime="30" wx:for="{{item}}" wx:for-index="idx" wx:for-item="num" wx:key="idx">{{num}}</view>
+        </v>
+        <v class="fov">
+            <view catchtap="setValue" class="item fow" data-value="0" hoverClass="fox" hoverStayTime="30">0</view>
+            <view catchtap="setValue" class="item ly" data-value="." hoverClass="fox" hoverStayTime="30">.</view>
+        </v>
+    </v>
+    <v class="foy">
+        <view catchtap="clearValue" class="foz" hoverClass="fox" hoverStayTime="30">
+            <image class="gp" src="{{imgUtil.getCDNImgURL('wx/8468')}}"></image>
+        </view>
+        <v catchtap="submit" class="eyx {{canClick?'':'fo0'}}">{{payContent}}</v>
+    </v>
+</v>

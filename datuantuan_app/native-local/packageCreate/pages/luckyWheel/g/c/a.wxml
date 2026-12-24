@@ -1,0 +1,19 @@
+<p slow bind:close="close" show="{{show}}" title="选择奖品类型">
+    <v class="ibh" slot="body">
+        <v class="ddd">
+            <v bindtap="changeType" class="ibi {{item.type===PRIZE_TYPE.self||item.type===PRIZE_TYPE.goods?'ibj':''}}" data-type="{{item.type}}" wx:for="{{PRIZE_LIST}}" wx:key="index">
+                <v class="dde">
+                    <a src="{{item.icon}}" vClass="gp"></a>
+                    <v class="ek9">
+                        <v class="j2" wx:if="{{item.name}}">{{item.name}}</v>
+                        <v class="gr" wx:if="{{item.tips}}">{{item.tips}}</v>
+                    </v>
+                </v>
+                <v class="gu" wx:if="{{selectType===item.type}}"></v>
+            </v>
+        </v>
+        <v class="jr">
+            <v bindtap="addPrizeData" class="btn">确认</v>
+        </v>
+    </v>
+</p>

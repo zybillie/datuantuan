@@ -1,0 +1,142 @@
+<r style="display: contents">
+    <el usePlace title="{{title}}"></el>
+    <block wx:if="{{tabs.length}}">
+        <v class="c8-">
+            <v bindtap="VI" class="gnz">
+                <a src="{{imgUtil.getCDNImgURL('wx/ed5e')}}" vClass="gn0"></a>
+                <v class="gn1">
+                    <v class="gn2">订阅红包</v>
+                    <v class="gn3">引导订阅涨粉神器</v>
+                </v>
+            </v>
+            <v bindtap="VL" class="gnz">
+                <a src="{{imgUtil.getCDNImgURL('wx/0d39')}}" vClass="gn0"></a>
+                <v class="gn1">
+                    <v class="gn2">专属红包</v>
+                    <v class="gn3">指定团员发送红包</v>
+                </v>
+            </v>
+        </v>
+        <v class="gn4" wx:if="{{viewCrmCreatePlan}}">
+            <v bind:tap="VK" class="b50" data-log="6588963">
+                <v class="left">团员运营<text class="dl">精准划分人群批量发券</text>
+                </v>
+                <v class="right"></v>
+            </v>
+            <v class="dd" wx:if="{{fmtUserGroupDigestList.length}}">
+                <v bind:tap="navToMemberDetail" class="item" data-user-group-sn="{{item.userGroupSn}}" wx:for="{{fmtUserGroupDigestList}}">
+                    <e useNew bind:onImpr="VM" data-idx="{{index}}">
+                        <a lazyLoad src="{{item.imgUrl}}" vClass="gp"></a>
+                    </e>
+                    <v class="right">
+                        <v class="j2">{{item.userGroupName}}</v>
+                        <v class="y5">共{{item.userCount}}人</v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="fqe" style="top: {{navBarHeight}}px">
+            <v class="f8l">
+                <v bind:tap="handleSearch" class="ar4">
+                    <v class="epk"></v>
+                    <text class="v4">搜索微信昵称/备注</text>
+                </v>
+            </v>
+            <v class="h6">
+                <v bind:tap="onTabChange" class="tab-item {{tabItem.tabKey===activeTabKey?'lz':''}}" data-tab-key="{{tabItem.tabKey}}" data-tracking="{{tabItem.tracking}}" wx:for="{{tabs}}" wx:for-item="tabItem" wx:key="tabKey">
+                    <v class="a97 {{tabItem.tabKey===activeTabKey?'btv':''}}">
+                        <text class="a0o">{{tabItem.tabName}}</text>
+                    </v>
+                </v>
+            </v>
+            <v class="scroll-container" wx:if="{{activeTabKey!==TAB_KEY.ADMIN}}">
+                <scroll-view scrollX class="a5l" scrollLeft="{{scrollLeft}}" style="{{activeTabKey===TAB_KEY.ALL?'padding-right:'+tabPaddingRight+'rpx;':''}}">
+                    <v bindtap="VE" class="sort-item" data-type="{{SORT_OPTIONS_KEYS[item].key}}" wx:for="{{optionKeys}}" wx:key="index">
+                        <v class="gik {{sortType===SORT_OPTIONS_KEYS[item].key?'aqw':''}}">{{SORT_OPTIONS_KEYS[item].text}}</v>
+                        <v class="dk8" wx:if="{{sortType!==SORT_OPTIONS_KEYS[item].key}}"></v>
+                        <v class="dk8 {{sortAsc?'c3z':'bsc'}}" wx:else></v>
+                    </v>
+                </scroll-view>
+                <v bindtap="VG" class="gn5" wx:if="{{activeTabKey===TAB_KEY.ALL}}">
+                    <v class="c2o">筛选</v>
+                    <v class="vr"></v>
+                </v>
+            </v>
+        </v>
+        <v class="b6p">
+            <v class="gn8 __{{newbieMaskTargetClass}}">
+                <v class="gn9" wx:if="{{viewMembers&&tabsTotal[activeTabKey]}}"> {{viewMembers&&tabsTotal[activeTabKey]?'共'+tabsTotal[activeTabKey]+'人':''}} </v>
+                <block wx:if="{{followerList.length||hasMore}}">
+                    <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" noMoreText="{{followerList.length>0?'没有更多了':''}}" rootMargin="{{200}}">
+                        <v class="bsf">
+                            <v class="follower-item-container" wx:for="{{followerList}}" wx:key="userNo">
+                                <v class="h9" wx:if="{{index!==0}}"></v>
+                                <uc bind:gotoSetPerm="gotoSetPerm" curUserNo="{{curUserNo}}" index="{{index}}" item="{{item}}" wx:if="{{activeTabKey===allTabKey.ADMIN}}"></uc>
+                                <mt bind:handleItemClick="goToMemberPortrait" curUserNo="{{curUserNo}}" data-log="3433078" index="{{index}}" item="{{item}}" sortType="{{sortType}}" wx:else></mt>
+                            </v>
+                        </v>
+                    </s>
+                    <t deltaHeight="{{activeTabKey===TAB_KEY.SUBSCRIBED?208:138}}"></t>
+                </block>
+            </v>
+            <v class="an9" wx:if="{{activeTabKey===TAB_KEY.ALL||activeTabKey===TAB_KEY.ADMIN&&isSelf||activeTabKey===TAB_KEY.SUBSCRIBED}}">
+                <v bind:tap="VC" class="gn-" wx:if="{{activeTabKey===TAB_KEY.SUBSCRIBED}}">
+                    <text>未关注公众号的团员，将无法收到你的团提醒</text>
+                    <v class="goa">去处理</v>
+                </v>
+                <v class="pg">
+                    <v catchtap="Js" class="agb" wx:if="{{activeTabKey===TAB_KEY.ADMIN}}">设置管理员</v>
+                    <button class="gx goc" openType="share" wx:if="{{activeTabKey===TAB_KEY.ADMIN}}"> 邀请更多管理员 </button>
+                    <button class="gx" openType="share" wx:elif="{{activeTabKey===TAB_KEY.SUBSCRIBED}}"> 微信邀请好友订阅 </button>
+                    <button class="gx god" openType="share" wx:else>邀请更多团员</button>
+                </v>
+                <t bgColor="white"></t>
+            </v>
+            <block wx:if="{{followerList&&followerList.length}}">
+                <ua bind:close="VB" curUserNo="{{curUserNo}}" item="{{followerList&&followerList.length&&followerList[0]}}" targetClass="{{newbieMaskTargetClass}}" wx:if="{{showNewbieMask}}"></ua>
+                <v class="goe" wx:elif="{{showNewCustomeViewGuideMask&&guideStepNumber===1}}">
+                    <v class="gof">
+                        <a src="https://promotion.pddpic.com/promo/ktt/wx/c186.png.slim.png" vClass="h9"></a>
+                        <v class="gog">
+                            <v class="dd">共有{{tabsTotal[activeTabKey]}}人浏览过你的团购或主页，可以点击查看详情哦～</v>
+                            <v bind:tap="VN" class="fiz">我知道了</v>
+                        </v>
+                    </v>
+                    <v class="gn9"> {{viewMembers&&tabsTotal[activeTabKey]?'共'+tabsTotal[activeTabKey]+'人':''}} </v>
+                    <mt curUserNo="{{curUserNo}}" index="{{index}}" item="{{item}}" sortType="{{sortType}}" wx:for="{{top3MemberList}}"></mt>
+                </v>
+            </block>
+        </v>
+        <v class="tt" wx:if="{{!followerList.length&&!hasMore&&!loading}}">
+            <bw hintText="暂无数据" wx:if="{{activeTabKey===allTabKey.SUBSCRIBED}}"></bw>
+            <bw hintText="暂无数据" wx:else></bw>
+        </v>
+    </block>
+    <v class="tt" wx:elif="{{!adminPermLoading}}">
+        <bw hintText="暂无权限，请联系团长开通"></bw>
+    </v>
+    <ub bind:close="VF" bind:confirm="changeTime" id="time-selecter" wx:if="{{showTimeSelecter}}"></ub>
+    <an id="_wxModal"></an>
+    <include src="../../e/a/a.wxml"></include>
+    <v class="fiu" wx:if="{{showNewCustomeViewGuideMask}}">
+        <v class="fiw" style="top: {{navBarHeight}}px;" wx:if="{{guideStepNumber===2}}">
+            <a src="{{imgUtil.getCDNImgURL('wx/4fd9')}}" vClass="goi"></a>
+            <a src="{{imgUtil.getCDNImgURL('wx/e19c')}}" vClass="h9"></a>
+            <v class="dd">给潜力团员发券或发放订阅红包有助于活跃和留存哦～</v>
+            <v class="goh">
+                <v bind:tap="VN" class="fiz">我知道了</v>
+            </v>
+        </v>
+        <v class="fi0" wx:if="{{guideStepNumber===3}}">
+            <v class="gof">
+                <a src="{{imgUtil.getCDNImgURL('wx/7a0f')}}" vClass="h9"></a>
+                <v class="dd">
+                    <v class="gr">点击邀请更多团员吧～</v>
+                    <v bind:tap="VO" class="fiz">我知道了</v>
+                </v>
+            </v>
+            <a src="{{imgUtil.getCDNImgURL('wx/ab45')}}" vClass="ha"></a>
+            <t></t>
+        </v>
+    </v>
+</r>

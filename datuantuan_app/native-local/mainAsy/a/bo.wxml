@@ -1,0 +1,15 @@
+<c bind:close="closeDialog" showClose="{{false}}" styles="top: 55%;">
+    <v class="a7x __{{backGroundClass}}">
+        <v bindtap="closeDialog" class="bq"></v>
+        <v class="rr {{isPenaltyCoupon?'a7z':''}}"></v>
+        <scroll-view scrollY class="a7y">
+            <ed baseFontSize="60" item="{{item}}" itemClass="akd" style="dialog" wx:for="{{couponList}}" wx:key="index">
+                <v bind:tap="af3" class="im" data-index="{{index}}" slot="right" wx:if="{{isExpiredCoupon}}"></v>
+            </ed>
+        </scroll-view>
+        <v class="abi">
+            <v class="bt-">{{aboveButtonText}}</v>
+        </v>
+        <v bind:tap="onUseCoupon" class="ahu"></v>
+    </v>
+</c>

@@ -1,0 +1,13 @@
+<v bind:tap="t5" bind:touchend="handleTouchEnd" bind:touchstart="handleTouchStart" catch:touchmove="handleTouchMove" class="a84 {{show?'h4':''}}">
+    <v class="a85">
+        <a bind:onError="t6" src="{{message.pushImage}}" vClass="a86"></a>
+        <v class="badge" wx:if="{{message.pushType===2}}"> {{message.unreadCount>99?'99+':message.unreadCount}} </v>
+    </v>
+    <v class="a87">
+        <v class="a88">
+            <text class="a89">{{message.pushTitle}}</text>
+            <text class="a8_">{{formatTime}}</text>
+        </v>
+        <text class="a8-">{{message.pushContent}}</text>
+    </v>
+</v>

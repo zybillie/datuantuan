@@ -1,0 +1,232 @@
+<template name="footerFixed">
+    <v capture-catch:tap="{{widgetNumber<2?'':'toggleStorageIcon'}}" class="{{widgetNumber<2?'bf_':'bgb'}}" wx:if="{{showFixedEntry}}">
+        <v bind:tap="{{widgetNumber<0?'toggleStorageIcon':''}}">
+            <v class="bi6 bi7 {{widgetNumber<0?'bf-':'bga'}}" wx:if="{{fixedIconInfo.highPotentialUser}}">
+                <e useNew log="9196816">
+                    <v bindtap="acV" class="biv biy"></v>
+                </e>
+            </v>
+            <v class="bi6 {{widgetNumber<0?'bf-':'bga'}}" wx:if="{{fixedIconInfo.helpSellEntry}}">
+                <v bindtap="acr" class="biv {{managerHasHelpSell?'bix':'biw'}}"></v>
+            </v>
+            <v class="bi4 {{widgetNumber<0?'bf-':'bga'}}" wx:if="{{!$isGroupAdmin&&wheelId}}">
+                <fd bind:fixedIconShow="fixedIconShow" collectionActivityNo="{{collectionActivityNo}}" externalClass="bi0" wheelId="{{wheelId}}"></fd>
+            </v>
+            <v class="bi3 {{widgetNumber<0?'bf-':'bga'}} {{fixedIconInfo.liveShow?'':'bi2'}}" wx:if="{{!$isGroupAdmin&&collectionActivityNo&&status!==ActivityStatus.PREVIEW}}">
+                <ff bind:fixedIconShow="fixedIconShow" canTransform="{{canTransform}}" collectionActivityNo="{{collectionActivityNo}}" cover="{{goodsInfoWithSkuVoList[0].goodsCover||goodsInfoWithSkuVoList[0].picUrlList[0]||userInfo.avatar}}" externalClass="bi1" id="boradCast" informType="{{informType}}" title="{{liveRoomTitle}}" userInfo="{{userInfo}}"></ff>
+            </v>
+            <v class="bi5 {{widgetNumber<0?'bf-':'bga'}}" wx:if="{{fixedIconInfo.assistFreeOrderEntry}}">
+                <v bindtap="acZ" class="biz"></v>
+            </v>
+        </v>
+    </v>
+</template>
+<r style="display: contents">
+    <v class="tt" wx:if="{{activityInfoLoadError}}">
+        <er></er>
+        <bw hintText="页面加载失败，请刷新" type="network">
+            <v bindtap="handleReloadPage" class="aqf">刷新</v>
+        </bw>
+    </v>
+    <ez collectionActivityNo="{{rawActivityNo}}" wx:elif="{{isFromFriendCircle}}"></ez>
+    <v style="{{style.attachCssVars( {isAcgTheme:subActivityType===9,kttFontScale:kttFontScale} )}}" wx:else>
+        <v bind:transitionend="hideSkeletonImg" class="bd1 {{isFinishLoading?'t6':''}} {{showSkeletonImg?'':'os'}}">
+            <include src="../b/j/a.wxml"></include>
+        </v>
+        <v bind:touchend="$onPageViewTouchEnd" class="customer-bg-container {{groupHeadBackgroundNewVersion?'s3':''}}" wx:if="{{isFinishLoading}}">
+            <er enableScrollTop hiddenBorder showHeaderNavigationCapsule useBottomHomeTip bind:enlargeFontScale="enlargeFontScale" bind:goToChat="goToChat" bind:resetFontScale="resetFontScale" bind:showHeaderChange="handleHeaderShowChange" customeIndex="120" headerNavigationCapsuleData="{{headerNavigation.getData(organizer)}}" showHeader="{{false}}" showHomeTip="{{false}}">
+                <v class="bdu bd0" style="padding-right: {{menuRightRpx+16}}rpx;">
+                    <v bind:tap="jC" class="{{isBookmarked?'bdw':'bdv'}}"></v>
+                    <block wx:if="{{!(showXCMaterialIcon&&organizer.isEnterpriseTagUser)}}">
+                        <v bind:tap="abQ" class="bdy" wx:if="{{areaFoodRisk}}"></v>
+                        <v bind:tap="abD" class="bdx" wx:else></v>
+                    </block>
+                    <v bind:tap="abQ" class="bdz" wx:if="{{areaFoodRisk}}"></v>
+                    <v bindtap="d1" class="b-" wx:elif="{{needShowGroupGuide}}"></v>
+                    <button bindtap="acD" class="b-" data-share-position="topshare" data-type="{{chainDetailTopShare}}" openType="share" wx:else></button>
+                </v>
+            </er>
+            <block wx:if="{{(isSelf||isAdmin)&&wxOpenGid&&hasWxGroupAuth}}">
+                <v catch:touchmove="acH" class="bho" wx:if="{{!hasShownGroupChatDataHint}}">
+                    <v bind:tap="acG" class="bht">
+                        <g externalClass="bhu" src="https://promotion.pddpic.com/promo/ktt/wx/1135.png.slim.png"></g>
+                        <v>
+                            <e useNew log="7812949">查看本群数据</e>
+                        </v>
+                    </v>
+                    <v class="bhp">
+                        <g externalClass="bhq" src="https://promotion.pddpic.com/promo/ktt/wx/c399.png.slim.png"></g>
+                        <v class="bhr">点击可查看本群数据</v>
+                        <v bind:tap="acI" class="bhs">知道了</v>
+                    </v>
+                </v>
+                <v wx:else>
+                    <v bind:tap="acG" class="bht">
+                        <g externalClass="bhu" src="https://promotion.pddpic.com/promo/ktt/wx/1135.png.slim.png"></g>
+                        <v>
+                            <e useNew log="7812949">查看本群数据</e>
+                        </v>
+                    </v>
+                </v>
+            </block>
+            <ep activityTopBgUrl="{{activityTopBgUrl}}" groupHeadBackgroundList="{{groupHeadBackgroundList}}" groupHeadBackgroundNewVersion="{{groupHeadBackgroundNewVersion}}" isBrand="{{organizer.isEnterpriseTagUser}}" isOfficialAccount="{{organizer.isOfficialShowUser||organizer.isEnterpriseTagUser}}"></ep>
+        </v>
+        <v class="be4" wx:if="{{isFinishLoading}}">
+            <eo hiddenTopShare isB showMmpMoments bind:goToXCMaterial="ab8" collectionActivityNo="{{collectionActivityNo}}" curActBindMoments="{{curActBindMoments}}" id="top-share" shareParams="{{shareParams}}" shareTrackingInfo="{{topShareBlockShareTrackingInfo}}"></eo>
+        </v>
+        <v bind:touchend="$onPageViewTouchEnd" class="gk" wx:if="{{isFinishLoading}}">
+            <e8 canShare isB showXCMaterialIcon activityTopBgUrl="{{activityTopBgUrl}}" bind:goToChat="goToChat" bind:handleShowPoster="topShareCreatePoster" chatRedPointValue="{{allUnReadCount}}" collectionActivityNo="{{collectionActivityNo}}" isForward="{{!$isGroupAdmin}}" noChat="{{$isGroupAdmin}}" organizer="{{organizer}}" wx:if="{{organizer.isOfficialShowUser}}"></e8>
+            <block wx:elif="{{organizer.isEnterpriseTagUser}}">
+                <ew canShare isAdmin isB showXCMaterialIcon bind:goToChat="goToChat" bind:handleGoMyMemberCard="handleGoMyMemberCard" bind:handleGoToPointMall="handleGoToPointMall" bind:handleShowPoster="topShareCreatePoster" chatRedPointValue="{{allUnReadCount}}" collectionActivityNo="{{collectionActivityNo}}" followerCount="{{followerCount}}" hidePositiveInfo="{{hidePositiveInfo}}" isFollow="{{isFollowing}}" isForward="{{!$isGroupAdmin}}" isGroupAdmin="{{$isGroupAdmin}}" isHelpSell="{{hasRelation}}" markExtInfo="{{organizer.markExtInfo}}" organizer="{{organizer}}" ownerFansNum="{{ownerFansNum}}" ownerHisOrderNum="{{ownerHisOrderNum}}" participateCount="{{participateCount}}" pointMallEntryInfo="{{pointMallEntryInfo}}" userNo="{{organizer.userNo}}" vipEntryInfo="{{vipEntryInfo}}"></ew>
+                <v class="bez">
+                    <v class="be0">
+                        <cs isBrandHeader collectionActivityNo="{{collectionActivityNo}}" externalClass="be3" guideContainerStyle="padding: 14rpx 0rpx 14rpx 4rpx; border-radius: 8rpx;" publicBg="be2" publicNumber="{{ACTION_PROP.CHAIN_DETAIL}}" userNo="{{organizer.userNo}}"></cs>
+                    </v>
+                </v>
+            </block>
+            <ex canShare isAdmin isB showXCMaterialIcon bind:goToChat="goToChat" bind:handleGoMyMemberCard="handleGoMyMemberCard" bind:handleGoToPointMall="handleGoToPointMall" bind:handleShowPoster="topShareCreatePoster" chatRedPointValue="{{allUnReadCount}}" collectionActivityNo="{{collectionActivityNo}}" dualElevenRecord="{{dualElevenRecord}}" followerCount="{{followerCount}}" followerCountText="{{followerCountText}}" hidePositiveInfo="{{hidePositiveInfo}}" isFollow="{{isFollowing}}" isForward="{{!$isGroupAdmin}}" isGroupAdmin="{{$isGroupAdmin}}" isHelpSell="{{hasRelation}}" markExtInfo="{{organizer.markExtInfo}}" organizer="{{organizer}}" ownerFansNum="{{ownerFansNum}}" ownerHisOrderNum="{{ownerHisOrderNum}}" participateCount="{{participateCount}}" pointMallEntryInfo="{{pointMallEntryInfo}}" roomId="{{roomId}}" showHelpSellBtn="{{helpSellCopyActivity.recommendCommissionRate}}" showHelpSellIntroduce="{{!(hidePositiveInfo||$isGroupAdmin)&&isSelf&&isHelpSellActivity&&showHellpSellIntro}}" userNo="{{organizer.userNo}}" vipEntryInfo="{{vipEntryInfo}}" wx:else></ex>
+            <v class="bgx" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.COMMUNITY_PUBLIC}}">
+                <fa collectionActivityNo="{{collectionActivityNo}}" collectionSiteList="{{collectionSiteList}}" supportExpress="{{supportExpress}}"></fa>
+            </v>
+            <eq isB isFollow activityType="{{activityType}}" allowCopy="{{allowCopy}}" authGoodsStock="{{false}}" bind:activityStart="abp" bind:activityStop="handleActivityStop" bind:change="onGoodsListChange" bind:handleRecover="recoverActivity" bind:onAssistStart="jE" bind:onGoodsReload="handleGoodsReload" bind:onRedeemReward="jD" bind:onShare="mC" bind:onShowFirstCouponRecord="acy" bind:onShowRedpacketRecord="acz" bind:refreshFormatMomentsInfoList="refreshFormatMomentsInfoList" bind:restartHelpSell="ab3" bind:submit="acb" bind:subscirbeStartNoteSuccess="abo" bind:toggleStorageIcon="toggleStorageIcon" bubbleList="{{bubbleList}}" canComment="{{canComment}}" canCommentRole="{{canCommentRole}}" canMultiSkuLeapToOrder="{{canMultiSkuLeapToOrder}}" commentSettingType="{{commentSettingType}}" commissionAmountForB="{{commissionAmountForB}}" createTime="{{createTime}}" disableDefaultSpec="{{disableDefaultSpec}}" discountInfoList="{{discountInfoList}}" dragonTigerSn="{{dragonTigerSn}}" effectPromiseInfo="{{effectPromiseInfo}}" endTime="{{endTime}}" expressList="{{expressList}}" featuredMaterialList="{{featuredMaterialList}}" firstPageOfTopGoods="{{firstPageOfTopGoods}}" followShowType="{{followShowType}}" goodsLimitBuyNum="{{goodsLimitBuyNum}}" goodsLoadError="{{goodsLoadError}}" goodsLoading="{{goodsLoading}}" groupHelpSellAward="{{groupHelpSellAward}}" hasFooterTip="{{activityType===allActivityType.SUPPLY_CHAIN&&needReplenish}}" helpSellCopyActivity="{{helpSellToB}}" helpSellRewardInfo="{{helpSellRewardInfo}}" hidePositiveInfo="{{hidePositiveInfot}}" id="activity-detail" isAdmin="{{isAdmin}}" isCopy="{{isCopy}}" isGroupAdmin="{{$isGroupAdmin}}" isHelpSellActivity="{{isHelpSellActivity}}" isHelpSellGroup="{{showOperateBefore}}" isSelf="{{isSelf}}" isSetMentionCommision="{{isSetMentionCommision}}" isShare="{{isShare}}" isShow="{{isShow}}" isSubscribed="{{isSubscribed}}" mallCouponEventInfo="{{mallCouponEventInfo}}" minPrice="{{minPrice}}" needsCheckMinPrice="{{needsCheckMinPrice}}" newParentMoments="{{newParentMoments}}" orderChainListLoaded="{{chainListActive}}" organizer="{{organizer}}" parentGroupMomentsList="{{parentGroupMomentsList}}" query="{{query}}" quickPayCheckoutInfo="{{quickPayCheckoutInfo}}" redPacketInfo="{{groupRedPacketNumInfo}}" saleShowType="{{saleShowType}}" selfPickCommissionAmountRange="{{selfPickCommissionAmountRange}}" selfPickCommissionType="{{selfPickCommissionType}}" selfRankingInfo="{{selfRankingInfo}}" serverTime="{{serverTime}}" showCommentOrder="{{showCommentOrder}}" showCommissionPrice="{{viewSupplyCom}}" showFixedIconMask="{{widgetNumber<0}}" startTime="{{startTime}}" status="{{status}}" storeList="{{storeList}}" storeNum="{{storeNum}}" subActivityType="{{subActivityType}}" submitButtonText="{{submitButtonText}}" subscribedNum="{{subscribedNum}}" title="{{title}}" totalGoodsCnt="{{totalGoodsCnt}}" viewHelpsellbonus="{{viewSupplyCom}}">
+                <v slot="footer-top">
+                    <template is="footerFixed" data="{{assistInfo:assistInfo,wheelId:wheelId,collectionActivityNo:collectionActivityNo,$isGroupAdmin:$isGroupAdmin,status:status,ActivityStatus:ActivityStatus,widgetNumber:widgetNumber,fixedIconInfo:fixedIconInfo,managerHasHelpSell:managerHasHelpSell,showManagerHelpSellEntry:showManagerHelpSellEntry,$gray:$gray,liveRoomTitle:liveRoomTitle,shareMarketingSn:shareMarketingSn,userInfo:userInfo,informType:informType,showFixedEntry:showFixedWidgetEntry&&subActivityType!==SUB_ACTIVITY_TYPE.ACG_GOODS}}"></template>
+                </v>
+                <v slot="footer-bottom">
+                    <v class="ha {{!$isGroupAdmin&&isHelpSellActivity?'biq':''}} {{status===ActivityStatus.PREVIEW?'bh1':''}} {{subActivityType===9?'gc':''}}">
+                        <v class="bh2" wx:if="{{!$isGroupAdmin&&activityType===allActivityType.SUPPLY_CHAIN&&needReplenish}}">
+                            <v class="b2s">您有商品尚未进货</v>
+                            <v bindtap="acl" class="bh3">去进货</v>
+                        </v>
+                        <block wx:if="{{status===ActivityStatus.PREVIEW}}">
+                            <v bindtap="acm" class="bh5 bim">返回修改</v>
+                            <v bindtap="acn" class="bh5 bin">发布开团</v>
+                        </block>
+                        <block wx:else>
+                            <v class="bh5 bh6">
+                                <v bindtap="orderManage" class="bfs">
+                                    <g externalClass="bft" src="{{isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/6fdb.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/b870.png.slim.png'}}"></g>
+                                    <v class="bfu">订单管理</v>
+                                    <v class="bif" wx:if="{{showToRefundFlag}}">待退款</v>
+                                </v>
+                            </v>
+                            <v class="bh5 {{!$isGroupAdmin&&isHelpSellActivity?'':'bh7'}}">
+                                <v bindtap="showOperatePanel" class="bfs bh7">
+                                    <v class="bia">
+                                        <g externalClass="bib" src="{{isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/8f47.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/0a3d.png.slim.png'}}"></g>
+                                        <b4 dot externalClass="bic" wx:if="{{activityManageNewFeatureTips}}"></b4>
+                                    </v>
+                                    <v class="bfu">团管理</v>
+                                </v>
+                            </v>
+                            <v class="bh5 bh8" wx:if="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}">
+                                <v bindtap="handleAcgSchedule" class="bfs">
+                                    <g externalClass="bh_" src="{{isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/d241.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/71fc.png.slim.png'}}"></g>
+                                    <v class="bfu">排表</v>
+                                </v>
+                            </v>
+                            <v bindtap="incomeStatistic" class="bh5 bh8" wx:else>
+                                <v class="bfs">
+                                    <v class="bid">
+                                        <v class="price-list {{actualIncomeListAnimation?'a8q':''}}">
+                                            <v class="ep" wx:for="{{actualIncomeList}}" wx:key="index">
+                                                <block wx:if="{{viewGroupbalance}}">
+                                                    <text class="bfw">¥</text>
+                                                    <text class="g5">{{price.formateNum(item,10000,1)}}</text>
+                                                    <text class="bfw">{{item%1000>0&&item-0>=10000?'万+':item-0>=10000?'万':''}}</text>
+                                                </block>
+                                                <text class="g5" wx:else>*</text>
+                                            </v>
+                                        </v>
+                                    </v>
+                                    <v class="big">
+                                        <v class="uv-list {{uvListAnimation?'bih':''}}">
+                                            <v class="bfu bfv" wx:for="{{uvList}}" wx:key="index"> {{item-0>=10000?price.formateNum(item,10000,1)+'万':item}}人来过 </v>
+                                        </v>
+                                    </v>
+                                </v>
+                                <v class="bio" wx:if="{{!$isGroupAdmin&&freqShowStore[FREQUENCY_SHOW_KEY.userDataHint].show}}">
+                                    <text>流量分析</text>
+                                    <e bind:onImpr="acv"></e>
+                                </v>
+                            </v>
+                            <v class="bh5" wx:if="{{!$isGroupAdmin&&isHelpSellActivity}}">
+                                <e useNew bind:onImpr="acL">
+                                    <v bindtap="ab5" class="bfs ac9">
+                                        <v class="bh-"></v>
+                                        <v class="bfu">邀请帮卖</v>
+                                    </v>
+                                </e>
+                            </v>
+                            <v class="bh5 bje">
+                                <v class="bhj" wx:if="{{showShareTips}}">
+                                    <g externalClass="j-" src="https://promotion.pddpic.com/promo/ktt/wx/a140.png.slim.png"></g>
+                                    <text>{{hotSaleOrderTip}}</text>
+                                    <g externalClass="bhk" src="https://promotion.pddpic.com/promo/ktt/wx/d06e.png.slim.png"></g>
+                                    <g bindtap="abO" externalClass="g0" src="https://promotion.pddpic.com/promo/ktt/wx/4cdc.png.slim.png"></g>
+                                </v>
+                                <v bindtap="abm" class="bfx bir" data-share-position="{{SHARE_POSITION.ACTIVITY_DETAIL_BOTTOM}}">
+                                    <v class="bfy"></v>
+                                    <v class="bfu">分享</v>
+                                </v>
+                            </v>
+                        </block>
+                    </v>
+                </v>
+            </eq>
+            <v class="bhl"></v>
+            <fe bind:cancel="cancel" bind:chooseChange="onChooseChange" disabledMap="{{groupOptDisabledMap}}" haveBefore="{{showOperateBefore}}" options="{{operateList}}" show="{{chooseMaskVisible}}">
+                <v bindtap="onGotoSupplyTap" class="a_7" data-type="{{contactSupplyLeaderText}}" slot="before" wx:if="{{showOperateBefore}}">
+                    <text class="a6j">{{contactSupplyLeaderText}}</text>
+                    <v class="a_8">
+                        <g externalClass="a_9" src="{{supplyInfo.supplyAvatar}}"></g>
+                        <v class="j2">{{supplyInfo.supplyUserName}}<text wx:if="{{supplyInfo.remark}}">({{supplyInfo.remark}})</text>
+                        </v>
+                    </v>
+                </v>
+            </fe>
+            <eu wordPassword useWxShareImageMenu supportPreview showMmpMoments showActivityMaterial canShowShortLink externalLink acgPosterShare="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}" bind:addRefreshMaterial="addMaterialShowcallback" bind:close="cancel" bind:onCustomMessageShare="acR" bind:onGo2Material="acP" bind:onShareMultiCard="acY" bind:sharePosterbtnAction="sharePosterbtnAction" collectionActivityNo="{{collectionActivityNo}}" customMessageShare="{{needShowGroupGuide}}" organizer="{{organizer}}" preLoad="{{false}}" relateInfo="{{shareRelateInfo}}" relatedMmpMoments="{{relatedMmpMoments}}" shareParams="{{shareParams}}" shareSaveImgSize="{{shareSaveImgSize}}" shareTrackingInfo="{{sharePanelShareTrackingInfo}}" sharedUserNo="{{organizer.userNo}}" show="{{chooseShareVisible}}" showAddFansPoster="{{showAddFansPoster||newShowAddFansPoster}}" supplyInfo="{{supplyInfo}}" type="multiShareTemplate"></eu>
+            <eu canShowShortLink externalLink showMmpMoments bind:close="u" bind:onCustomMessageShare="d1" customMessageShare="{{needShowGroupGuide}}" noTimeline="{{$shareConfig.noTimeline}}" preLoad="{{false}}" shareParams="{{$shareInfoPosterMap[$shareConfig.type]}}" show="{{$shareConfig.show}}" type="{{$shareConfig.type}}"></eu>
+        </v>
+        <eu canShowShortLink directWxShareImage externalLink useWxShareImageMenu wordPassword acgPosterShare="{{subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}" bind:close="closeSharePanel" bind:onCustomMessageShare="d1" customMessageShare="{{needShowGroupGuide}}" shareParams="{{shareConfig}}" shareTrackingInfo="{{sharePanelGoodsTrackingInfo}}" sharedUserNo="{{organizer.userNo}}" show="{{showShare}}" wx:if="{{isFinishLoading}}"></eu>
+        <an id="_wxModal"></an>
+    </v>
+    <fc activityNo="{{collectionActivityNo}}" bind:close="ab0" bind:showShareMoments="acC" isExperSuccess="{{isExperSuccess}}" isReOpen="{{isReOpen}}" maxActivitySubsidyAmount="{{maxActivitySubsidyAmount}}" menuShareInfo="{{menuShareInfo}}" shareGoodsInfo="{{shareGoodsInfo}}" showTransMomentsRemind="{{showTransMomentsRemind}}" subActivityType="{{subActivityType}}" waitCopyMaterialNum="{{waitCopyMaterialNum}}" wx:if="{{showShareDialog}}"></fc>
+    <fg bind:close="acA" bind:onShare="xj" collectionActivityNo="{{collectionActivityNo}}" couponType="{{couponType}}" show="{{showCouponRecordPanel}}" wx:if="{{isFinishLoading}}"></fg>
+    <x isRestart bind:close="hideSubsideyStrategyDialog" bind:create="ab4" subsidyInfo="{{subsideyStrategyInfo.info}}" wx:if="{{showSubsidyStrategyDialog}}"></x>
+    <e7 activityNo="{{collectionActivityNo}}" bind:go2EditActivity="acT" pageSn="{{pageSn}}" serverTime="{{serverTime}}" wx:if="{{collectionActivityNo}}"></e7>
+    <include src="../../c/bd/a.wxml"></include>
+    <ey isFollow assistInfo="{{assistInfo}}" bind:onAssistClose="jF" bind:onAssistHelp="ah2" bind:onAssistHelpClose="ah1" bind:onAssistPopupClick="jJ" bind:onGuideClose="ah3" organizer="{{organizer}}"></ey>
+    <cs notClose bind:closeDialog="closeSubscribeDialog" collectionActivityNo="{{collectionActivityNo}}" onShowRefresh="{{false}}" publicNumber="{{operateActivityPublicNumber}}" refresh="{{showSubscribeDialog}}" userNo="{{organizer.userNo}}" wx:if="{{showSubscribeDialog}}"></cs>
+    <fi bind:close="acE" canCreateModifyGroup="{{canCreateModifyGroup}}" supplyInfo="{{supplyInfo}}" wx:if="{{!showShareDialog&&showRecommendPanel&&showRecPanelFromStorage}}"></fi>
+    <c bind:close="acS" closeType="inner" wx:if="{{!relatedMmpMoments&&showAddMomentsDialog}}">
+        <di bind:close="acS" collectionActivityNo="{{collectionActivityNo}}" organizer="{{organizer}}" showBottomArea="{{false}}" supplyInfo="{{supplyInfo}}" track="7446290"></di>
+    </c>
+    <c showClose bind:close="nvBackOrReloadToIndex" wx:if="{{riskErrorMsg}}">
+        <v class="bgs">
+            <v class="bgt">温馨提示</v>
+            <v class="bgv">{{riskErrorMsg}}，具体请查看<text bindtap="handleViewBanRule" class="ll">《快团团禁发商品和信息管理规范》</text>
+            </v>
+            <v bindtap="forwardToArticle" class="bgw">被封禁的团如何处理退款>></v>
+        </v>
+    </c>
+    <c bind:close="acO" showClose="{{false}}" wx:if="{{showShareMomentsGuide}}">
+        <v class="fc">
+            <v class="xz">再分享些图片 促进团员下单</v>
+            <v bind:tap="acO" class="bq"></v>
+            <v bind:tap="acP" class="bi- __num-{{displayMementsResource.length}}">
+                <v class="uz" wx:for="{{displayMementsResource}}" wx:key="url">
+                    <g externalClass="bja" mode="aspectFill" src="{{item.url}}"></g>
+                    <v class="bjb"></v>
+                </v>
+            </v>
+            <v bind:tap="acP" class="bjc">
+                <e useNew log="7430461">去选择更多素材分享</e>
+            </v>
+        </v>
+    </c>
+    <e_ bind:close="ak" bind:confirm="aj" pointShareData="{{pointShareData}}" wx:if="{{pointShareData.show}}"></e_>
+    <en bind:close="Ck" bind:openRecommendHelpSellSharePanel="openRecommendHelpSellSharePanel" owner="{{organizer}}" recommendCommissionRate="{{recHelpSellRate}}" show="{{recommendHelpSellDialogVisible}}" wx:if="{{recommendHelpSellDialogVisible}}"></en>
+    <fj bind:close="ch" bind:showSubscribeGuide="showSubscribeGuide" wx:if="{{showSupplyGroupSubscribeDialog}}"></fj>
+    <d8 bind:updateLockSubStatus="updateLockSubStatus" checkTemplate="{{newGoodsIds}}" guideSrc="{{imgUtil.getCDNImgURL('wx/b51b')}}" id="subscribeGuide" triggerSubscribe="{{triggerSubscribe}}" wx:if="{{isFinishLoading}}"></d8>
+</r>

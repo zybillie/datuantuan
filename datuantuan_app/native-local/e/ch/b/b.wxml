@@ -1,0 +1,54 @@
+<v class="bu9" wx:if="{{appointmentType===LOCAL_LIFE_COUPON_APPOINTMENT_TYPE.LOCAL_SCAN}}">
+    <v class="bu_">
+        <v class="lj" style="color: {{statusConfig.labelColor}}">{{statusConfig.label}}</v>
+        <v class="lk" style="color: {{statusConfig.valueColor}}">{{statusConfig.value}}</v>
+    </v>
+    <v class="bu_">
+        <v bind:tap="qA" class="bu-">拒绝</v>
+        <v bind:tap="qB" class="lm">通过</v>
+    </v>
+</v>
+<v class="gk external-class" wx:elif="{{statusConfig.label}}">
+    <v bind:tap="onTap" class="bu6" style="font-size: {{statusConfig.fontSize}}; line-height: {{statusConfig.fontSize}}">
+        <v class="bu7" wx:if="{{statusConfig.withPrefix}}"></v>
+        <v class="lj" style="color: {{statusConfig.labelColor}}">{{statusConfig.label}}</v>
+        <v class="lk" style="color: {{statusConfig.valueColor}}">{{statusConfig.value}}</v>
+        <v class="d" wx:if="{{statusConfig.withArrow}}"></v>
+    </v>
+    <v class="bu8" wx:if="{{statusConfig.estimatedWithdrawalDate}}">
+        <v class="gp"></v>
+        <v>若未退款，团长预计可在{{statusConfig.estimatedWithdrawalDate}}提现订单资金</v>
+    </v>
+</v>
+<p slow bind:close="qv" show="{{isShowApplyPopup}}" title="申请详情">
+    <v class="bva" slot="body">
+        <v class="bvb">
+            <v>团员昵称</v>
+            <v style="color: #58595B">{{nickName}}</v>
+        </v>
+        <v class="bvb">
+            <v>申请卡券使用时间</v>
+            <v style="color: #FF6722">{{statusConfig.endDateStr}}</v>
+        </v>
+        <v class="pg">
+            <v bind:tap="qA" class="bvc bu-">拒绝</v>
+            <v bind:tap="qB" class="bvc bvd">通过</v>
+        </v>
+        <t></t>
+    </v>
+</p>
+<c showClose bind:close="qy" canBgClose="{{false}}" closeType="inner" disableScroll="{{false}}" wx:if="{{isShowRejectDialog}}">
+    <v class="bve">
+        <v class="t">确定拒绝申请吗?</v>
+        <v class="bvf">
+            <v class="bvg">
+                <textarea disableDefaultPadding fixed bindblur="qx" bindinput="qw" class="bvh" maxlength="{{100}}" placeholder="拒绝理由（选填）" placeholderStyle="color:#9C9C9C" value="{{rejectText}}"></textarea>
+                <v class="x">{{rejectText.length}}/100</v>
+            </v>
+        </v>
+        <v class="z">
+            <v bindtap="qy" class="btn _">再想想</v>
+            <v bindtap="qz" class="btn aa">确定</v>
+        </v>
+    </v>
+</c>

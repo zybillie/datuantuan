@@ -1,0 +1,9 @@
+<button bindtap="showSharePanel" class="ia5"></button>
+<v bind:tap="showSharePanel" class="auc" wx:if="{{showTip&&showShareTips}}">
+    <v class="dd">
+        <v>开始直播啦，快邀请好友来看</v>
+        <v catch:tap="nD" class="l5">
+            <v class="bq"></v>
+        </v>
+    </v>
+</v>

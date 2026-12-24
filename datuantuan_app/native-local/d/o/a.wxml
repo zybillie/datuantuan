@@ -1,0 +1,10 @@
+<v class="s1" style="{{wrapStyle}}" wx:if="{{showStaus||noFilter&&checkItems.length}}">
+    <v bindtap="checkboxChange" class="gs">
+        <v class="gt" wx:if="{{!checked&&!hasChecked&&toast}}">{{toast}}</v>
+        <v class="r8 {{checked?'':'s4'}} {{bigClass?'s3':''}}" style="{{checkboxStyle}}"></v>
+        <v class="s2 {{bigClass?'s3':''}}" style="{{agreementTextStyle}}">
+            <text style="color: #9b9b9b">我已阅读并同意</text>
+            <text catchtap="read" data-type="{{item}}" style="color: #07c160" wx:if="{{noFilter||!protocolStaus[item]}}" wx:for="{{checkItems}}">{{PROTOCOL_NAME[item]}}</text>
+        </v>
+    </v>
+</v>

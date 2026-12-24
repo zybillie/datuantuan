@@ -1,0 +1,70 @@
+<v class="agc {{hadEndGoodsSpike&&goodsInfo.goodsActivityType===1?'dn6':''}}">
+    <v bindtap="{{canEditGoodsInfo?'editGoods':''}}" class="r5">
+        <v class="sk">
+            <g lazyLoad externalClass="un" mode="aspectFill" resizeWidth="160" src="{{goodsInfo.goodsCover||defaultGoodsImg}}"></g>
+            <ch imgWidthRpx="{{168}}" markInfo="{{goodsInfo.imageMark}}" wx:if="{{goodsInfo.imageMark&&goodsInfo.imageMark.markId}}"></ch>
+            <v class="agr {{goodsInfo.quantity<=20?'dnw':''}}">
+                <text wx:if="{{goodsInfo.quantityType===1}}">库存不限</text>
+                <text wx:elif="{{goodsInfo.quantity>1000000&&goodsInfo.quantityType===0}}">剩100w+件</text>
+                <text wx:else>{{goodsInfo.quantity<=20?'仅剩':'剩'}}<text class="agp">{{goodsInfo.quantity}}</text>件</text>
+            </v>
+        </v>
+        <v class="age">
+            <v class="hog" wx:if="{{goodsInfo.goodsActivityType===1}}">
+                <v class="{{hadEndGoodsSpike?'dnz':'dny'}}"></v>
+            </v>
+            <v class="hog" wx:elif="{{goodsInfo.goodsGroupPurchase}}">
+                <v class="du8"></v>
+                <v class="hoh">{{goodsInfo.goodsGroupPurchase.groupParticipantsNum}}人团</v>
+            </v>
+            <v class="z_">
+                <v class="z-">
+                    <v class="dn1">
+                        <v class="hoi">
+                            <v class="_a">{{goodsInfo.goodsName}}</v>
+                            <v catch:tap="editGoods" class="hoj" wx:if="{{canEditGoodsInfo}}"></v>
+                        </v>
+                        <v class="_i" wx:if="{{goodsInfo.goodsDesc}}">{{goodsInfo.goodsDesc}}</v>
+                    </v>
+                </v>
+                <v class="dn2">
+                    <v class="dn3" wx:if="{{goodsInfo.limitBuy||goodsInfo.minBuy||goodsInfo.labels&&goodsInfo.labels.length}}">
+                        <v class="ag6" wx:if="{{goodsInfo.limitBuy||goodsInfo.minBuy}}">
+                            <v class="ag7">
+                                <v class="{{goodsInfo.hadEndGoodsSpike?'dn5':'_t'}}">
+                                    <block wx:if="{{goodsInfo.limitBuy}}">限购{{goodsInfo.limitBuy}}件</block>
+                                    <block wx:elif="{{goodsInfo.minBuy}}">必须购买</block>
+                                </v>
+                            </v>
+                        </v>
+                        <v class="{{goodsInfo.hadEndGoodsSpike?'dn4':'aba'}}" wx:if="{{goodsInfo.labels&&goodsInfo.labels.length}}" wx:for="{{goodsInfo.labels}}" wx:key="index"> {{item}} </v>
+                    </v>
+                    <v class="ag_" wx:else>
+                        <v class="aha">
+                            <v class="ep">
+                                <text>￥</text> {{fmtPrice}} </v>
+                            <v class="_z" wx:if="{{marketPriceYuan}}"> ￥{{marketPriceYuan}} </v>
+                            <v class="_v" wx:if="{{!goodsInfo.skuStrList.length||goodsInfo.skuStrList.length===0}}">
+                                <v class="goods-spec-text" wx:if="{{selectSkuName}}">/{{selectSkuName}}</v>
+                            </v>
+                        </v>
+                    </v>
+                    <v class="ag8" wx:if="{{goodsInfo.totalSoldQuantity}}">
+                        <v class="ag9">已团{{goodsInfo.totalSoldQuantity}}</v>
+                    </v>
+                </v>
+                <v class="ag_" wx:if="{{goodsInfo.limitBuy||goodsInfo.minBuy||goodsInfo.labels&&goodsInfo.labels.length}}">
+                    <v class="aha">
+                        <v class="ep">
+                            <text>￥</text> {{fmtPrice}} </v>
+                        <v class="_z" wx:if="{{marketPriceYuan}}"> ￥{{marketPriceYuan}} </v>
+                        <v class="_v" wx:if="{{!goodsInfo.skuStrList.length||goodsInfo.skuStrList.length===0}}">
+                            <v class="goods-spec-text" wx:if="{{selectSkuName}}">/{{selectSkuName}}</v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="dn7" wx:if="{{goodsInfo.skuStrList&&goodsInfo.skuStrList.length>0}}" wx:for="{{goodsInfo.skuStrList}}" wx:key="index">{{item}}</v>
+        </v>
+    </v>
+</v>

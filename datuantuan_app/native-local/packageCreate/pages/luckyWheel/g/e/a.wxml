@@ -1,0 +1,13 @@
+<i bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="确认" contentClass="lt" wrapClass="h1o">
+    <v class="ibk">
+        <v class="t">{{isCustomize?'自定义奖品':'实物奖品'}}</v>
+        <v class="dd">
+            <input bindinput="changeValue" class="c8z" placeholder="{{isCustomize?'请输入自定义奖品名称':'请输入实物奖品名称'}}" placeholderClass="c" value="{{prizeName}}"></input>
+            <v class="af-">
+                <v bindtap="G4" class="foz" wx:if="{{prizeName.length}}"></v>
+                <v class="ibl">{{prizeName.length}}<text>/12</text>
+                </v>
+            </v>
+        </v>
+    </v>
+</i>

@@ -1,0 +1,30 @@
+@keyframes jump{0%{margin-top:0}
+50%{margin-top:-24rpx}
+100%{margin-top:0}
+}.b4v{position:relative;text-align:center;width:20%}
+.b4v .ht3{align-items:center;display:flex;flex-direction:column;justify-content:flex-end;padding:12rpx 0 20rpx}
+.b4v .ht3 image{display:block;height:56rpx;width:56rpx}
+.b4v .ht3 .dop{color:#58595b;font-size:24rpx;line-height:1;margin-top:12rpx}
+.ck-{background-color:#fff;border-radius:16rpx;margin:16rpx auto;width:702rpx}
+.ck- .dd-{align-items:center;display:flex;height:94rpx;justify-content:space-between;line-height:1;padding:0 24rpx}
+.ck- .dd- .awl{color:#151516;font-size:32rpx;font-weight:700}
+.ck- .dd- .ht6{align-items:center;border:1px solid #ededed;border-radius:8rpx;color:#58595b;display:flex;font-size:24rpx;height:44rpx;padding:0 12rpx 0 8rpx}
+.ck- .dd- .ht6 .ht7{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/bf87.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:32rpx;margin-right:2rpx;width:32rpx}
+.ht8{padding-bottom:24rpx}
+.ht9{align-items:center;background:rgba(0,0,0,.03);border-radius:8rpx;display:flex;height:70rpx;margin:0 auto;padding:0 16rpx;width:654rpx}
+.ht9 .ht_{height:38rpx;width:38rpx}
+.ht9 .ht-{color:#58595b;flex-grow:1;font-size:24rpx;line-height:1;margin-left:8rpx}
+.ht9 .ht- text{color:var(--theme-color-green,#07c160);font-weight:700}
+.ht9 .hua{align-items:center;background:var(--theme-color-green,#07c160);border-radius:8rpx;color:#fff;display:flex;font-size:26rpx;height:50rpx;justify-content:center;line-height:1;width:100rpx}
+.hub{display:flex;flex-wrap:wrap;padding:0 0 12rpx}
+.huc{background-color:#fff;border-radius:16rpx;margin:16rpx 24rpx;overflow:hidden}
+.huc .t{align-items:center;display:flex;justify-content:space-between;padding:32rpx 0 20rpx 24rpx}
+.huc .t .xz{color:#151516;font-size:30rpx;font-weight:700;line-height:1}
+.huc .hud{width:100%}
+.huc .hud .scroll-container{display:flex;height:136rpx;width:100%}
+.huc .hud .b4v{flex-shrink:0}
+.huc .hud .b4v .dop{margin-top:16rpx}
+.huc .zu{padding-bottom:12rpx;width:100%}
+.huc .zu .hue{background-color:rgba(0,0,0,.1);margin:0 auto;width:48rpx}
+.huc .zu .hue,.huc .zu .hue .huf{border-radius:6rpx;height:6rpx;overflow:hidden}
+.huc .zu .hue .huf{background-color:var(--theme-color-green,#07c160);transform:translateX(0);transition:transform .1s;width:50%}

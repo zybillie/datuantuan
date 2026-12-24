@@ -1,0 +1,86 @@
+<template name="infoArea">
+    <v catch:tap="gotoCaptain" class="gn {{isLive?'':'s-'}}" data-index="{{itemIndex}}">
+        <v class="h {{isOwnerLive?'bbo':''}}">
+            <v class="ur">
+                <j externalClass="k3" mode="aspectFill" src="{{info.ownerAvatar}}"></j>
+            </v>
+            <block wx:if="{{isOwnerLive}}">
+                <v class="bbp"></v>
+                <v class="a8p"></v>
+            </block>
+        </v>
+        <v class="j2 {{isOwnerLive?'bbq':''}}">{{info.ownerNickName}}</v>
+        <v class="bbr" wx:if="{{isOwnerLive}}"></v>
+    </v>
+</template>
+<template name="dataArea">
+    <v class="bbm {{isLive?'bbn':''}}" wx:if="{{data.orderCnt||data.visitCnt}}">
+        <v wx:if="{{data.visitCnt}}">{{data.visitCnt}}人看过</v>
+        <v class="h9" wx:if="{{data.visitCnt&&data.orderCnt}}"></v>
+        <v wx:if="{{data.orderCnt}}">{{data.orderCnt}}人跟团</v>
+    </v>
+</template>
+<v class="apw">
+    <v class="acd" wx:if="{{freqShowStore.showDiscoverTip&&hasWarnTips}}">
+        <v class="ba0">仅展示已关注团长的团视频和直播</v>
+        <v catchtap="hideTip" class="ba2"></v>
+    </v>
+    <v class="bbg">
+        <v class="bbh" wx:for="{{cols}}" wx:for-item="colName">
+            <v bind:tap="gotoVideoDetail" class="aiy" data-index="{{itemIndex}}" wx:if="{{item.col===colName}}" wx:for="{{infoList}}" wx:for-index="itemIndex">
+                <e useNew log="8701329" wx:if="{{item.feedTypeCode===2}}">
+                    <v class="bbi" mark:log="8701329" style="background-image: url('{{item.img}}')">
+                        <a mode="widthFix" src="{{imgUtil.getCDNImgURL('wx/3707.gif')}}" vClass="av"></a>
+                        <v class="age">
+                            <v class="abe" mark:sn="{{goods.sn}}" wx:for="{{item.list}}" wx:for-item="goods" wx:key="sn">
+                                <j externalClass="bbj">
+                                    <a mode="aspectFill" resizeWidth="225" src="{{goods.image}}" vClass="bbj"></a>
+                                </j>
+                                <v class="ep">{{goods.content}}</v>
+                                <v class="j2">{{goods.title}}</v>
+                            </v>
+                        </v>
+                    </v>
+                </e>
+                <block wx:else>
+                    <v class="bbw">
+                        <j externalClass="e_ __{{STYLE_MAP[item.height]||'qua'}}" mode="aspectFill" src="{{item.img}}"></j>
+                        <v class="bbx" wx:if="{{showUserInfo}}"></v>
+                        <v class="dy" wx:if="{{listData[itemIndex].type!==VIDEO_TYPE.live&&listData[itemIndex].type!==VIDEO_TYPE.playback&&showUserInfo}}">
+                            <template is="infoArea" data="{{info:listData[itemIndex].ownerInfo,itemIndex:itemIndex,isOwnerLive:listData[itemIndex].ownerLiveInfo.status===1}}"></template>
+                        </v>
+                        <v class="bby" wx:if="{{item.showPlayCnt}}">
+                            <v class="bbz"></v>
+                            <v class="bb0">
+                                <a src="{{imgUtil.getCDNImgURL('wx/ce9a')}}" vClass="ea"></a> {{item.playCnt}} </v>
+                        </v>
+                        <v class="bbk s7" wx:elif="{{!showUserInfo}}"></v>
+                    </v>
+                    <e bind:onImpr="handleFeedsImpr" data-index="{{itemIndex}}"></e>
+                    <block wx:if="{{listData[itemIndex].type===VIDEO_TYPE.live||listData[itemIndex].type===VIDEO_TYPE.playback}}">
+                        <v class="bbs" wx:if="{{listData[itemIndex].type===VIDEO_TYPE.live}}">
+                            <a mode="widthFix" src="wx/8c8e.gif" vClass="gp"></a>
+                            <v class="d4">直播中</v>
+                        </v>
+                        <v class="bbt" wx:elif="{{listData[itemIndex].type===VIDEO_TYPE.playback}}">
+                            <a mode="widthFix" src="wx/c7ea" vClass="gp"></a>
+                            <v class="d4">回放</v>
+                        </v>
+                        <v class="bbu">
+                            <template is="infoArea" data="{{info:listData[itemIndex].ownerInfo,itemIndex:itemIndex,isLive:true}}"></template>
+                            <block wx:if="{{item.orderCnt||item.visitCnt}}">
+                                <v class="bbv"></v>
+                                <template is="dataArea" data="{{data:item,isLive:true}}"></template>
+                            </block>
+                        </v>
+                    </block>
+                    <v class="bbl" wx:else>
+                        <v class="bbk" wx:if="{{showUserInfo}}"></v>
+                        <v class="t {{$appData.isAndroid?'apy':''}}">{{listData[itemIndex].activityInfo.title||listData[itemIndex].contentInfo.contentDesc}}</v>
+                        <template is="dataArea" data="{{data:item}}"></template>
+                    </v>
+                </block>
+            </v>
+        </v>
+    </v>
+</v>

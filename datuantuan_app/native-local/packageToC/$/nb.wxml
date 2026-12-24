@@ -1,0 +1,7 @@
+<v class="hcw">
+    <v class="hcz"></v>
+    <v class="t">支付完成</v>
+    <v class="dd">好物大家一起买，赶快分享到群聊喊你的小伙伴一起来购买吧</v>
+    <button class="b-" openType="share">分享到群聊</button>
+    <v bindtap="goOrderDetail" class="hc0">查看订单详情</v>
+</v>

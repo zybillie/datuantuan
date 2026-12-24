@@ -1,0 +1,35 @@
+<template name="freeChargeEntry">
+    <e useNew log="7797818">
+        <v bindtap="hn" class="htx {{showFreeChargeEntry?'ht2':''}}" id="freeChargeEntry">
+            <v class="bs7">
+                <v class="a27"> 服务费返还 <v class="ftm"> 距离结束 <cx showDay bind:end="ho" endTime="{{freeChargeInfo.expiredAt}}" serverTime="{{freeChargeInfo.serverTime}}" wx:if="{{freeChargeInfo.inDay}}"></cx>
+                        <text wx:else>{{freeChargeInfo.leftTimeStr}}</text>
+                    </v>
+                </v>
+                <v class="c0l">查看</v>
+                <v class="ev"></v>
+            </v>
+            <v class="c4h">
+                <v class="hty" wx:if="{{freeChargeInfo.targetSalesAmount>0}}">
+                    <v class="ht0">
+                        <text class="dl">本月销售额: </text>
+                        <text class="di">¥</text>
+                        <text class="km">{{freeChargeInfo.curSalesAmountYuan}}</text>
+                    </v>
+                    <v class="ht1" wx:if="{{freeChargeInfo.leftSaleAmount}}">
+                        <text class="dl">还差金额: </text>
+                        <text>¥</text>
+                        <text>{{freeChargeInfo.leftSaleAmountYuan}}</text>
+                    </v>
+                    <v class="ht1 bdg" wx:else>暂已达标,请保持到月底</v>
+                </v>
+            </v>
+        </v>
+    </e>
+</template>
+<v class="htw" wx:if="{{showFreeChargeEntry}}">
+    <v class="t">
+        <v class="xz">权益中心</v>
+    </v>
+    <template is="freeChargeEntry" data="{{showFreeChargeEntry:showFreeChargeEntry,freeChargeInfo:freeChargeInfo}}" wx:if="{{showFreeChargeEntry}}"></template>
+</v>

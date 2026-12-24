@@ -1,0 +1,130 @@
+<r style="display: contents">
+    <el usePlace title="{{isCreate?'创建店铺':'店铺信息'}}"></el>
+    <v class="ff0">
+        <v class="ffg">
+            <v class="wz">
+                <v bindtap="Pb" class="dum">
+                    <v class="j2">店铺名称</v>
+                    <v class="ffh">
+                        <v class="ffi" wx:if="{{shopLogo}}"> {{shopName}} <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="wz">
+                <v bindtap="Pa" class="dum">
+                    <v class="j2">店铺头像</v>
+                    <v class="ffh">
+                        <v class="ffi" wx:if="{{shopLogo}}">
+                            <g externalClass="ais" mode="aspectFill" src="{{shopLogo}}"></g>
+                            <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="ffg">
+            <v bindtap="Pf" class="wz">
+                <v class="dum">
+                    <v class="j2">店铺简介</v>
+                    <v class="ffh">
+                        <v class="ffi"> 修改简介 <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="wz" wx:if="{{!isCreate}}">
+                <v bindtap="Pe" class="dum">
+                    <v class="j2">店铺背景</v>
+                    <v class="ffh">
+                        <v class="ffi">
+                            <g externalClass="ff1" mode="aspectFill" src="{{bgUrl}}" wx:if="{{bgUrl}}"></g>
+                            <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="wz" wx:if="{{!isCreate}}">
+                <v bindtap="Pi" class="dum">
+                    <v class="j2">店铺分享设置</v>
+                    <v class="ffh">
+                        <v class="ffi">
+                            <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="wz">
+                <v bindtap="handleChangeLogistics" class="dum">
+                    <v class="j2">店铺物流</v>
+                    <v class="ffh">
+                        <v class="ffi">
+                            <v class="cyy">{{expressText}}</v>
+                            <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+            <v class="wz">
+                <v bindtap="OZ" class="dum">
+                    <v class="j2">帮卖分销</v>
+                    <v class="ffh">
+                        <v class="ffi">
+                            <v class="ffk ffl">{{enableHelpSell?'已开启':'未开启'}}</v>
+                            <v class="d"></v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <v class="ffg" wx:if="{{!isCreate}}">
+            <v class="wz ff4">
+                <v class="dum">
+                    <v class="left">
+                        <v class="j2">店铺地址展示</v>
+                        <v class="dl">开启后，将在店铺首页显示店铺地址</v>
+                    </v>
+                    <v class="right">
+                        <switch bindchange="O8" checked="{{showPosition}}" color="#07C160"></switch>
+                    </v>
+                </v>
+                <v class="ff5" wx:if="{{showPosition}}">
+                    <v class="ff6">
+                        <v class="lj">店铺地址</v>
+                        <input bindblur="Pj" bindinput="Pj" class="y4" placeholder="请填写位置信息" placeholderClass="c" value="{{addressText}}"></input>
+                        <v bindtap="vx" class="aoi"></v>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+        <v class="ha">
+            <v bindtap="handleConfirm" class="lm"> {{isCreate?'一键开店':'保存修改'}} </v>
+            <t></t>
+        </v>
+    </v>
+    <c bind:close="Pc" showClose="{{false}}" wx:if="{{showShopNameEdit}}">
+        <v class="ff7">
+            <v class="t">店铺名称</v>
+            <v class="dd">
+                <input bindblur="handleStandardBlur" bindinput="L" class="ash" data-maxlength="{{15}}" data-path="shopNameValue" placeholder="请输入你的店铺名称" placeholderClass="c" value="{{shopNameValue}}"></input>
+            </v>
+            <v bindtap="Pd" class="lm">确认</v>
+            <v bindtap="Pc" class="a37"></v>
+        </v>
+    </c>
+    <c bind:close="Pg" showClose="{{false}}" wx:if="{{showMallIntrEdit}}">
+        <v class="ff8" style="top: {{-cursorSpacing}}rpx;">
+            <v class="t">店铺简介</v>
+            <v class="dd">
+                <textarea fixed bindblur="handelBlur" bindfocus="Pk" bindinput="handleStandardBlur" class="ff9" data-path="shopIntrValue" maxlength="{{maxlength}}" placeholder="输入店铺简介，跟大家介绍一下你的店铺~~" placeholderStyle="color: #9C9C9C;font-size: 30rpx;" value="{{shopIntrValue}}"></textarea>
+                <v class="ff_">{{shopIntrValue.length}}/{{maxlength}}</v>
+            </v>
+            <v bindtap="Ph" class="lm">确认</v>
+            <v bindtap="Pg" class="a37"></v>
+        </v>
+    </c>
+    <an id="_wxModal"></an>
+    <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
+    <aa bind:close="hideAuthPhoneDialog" bind:success="bn" isHelpSell="{{false}}" showAuthPhoneInfo="{{showAuthPhoneInfo}}" wx:if="{{showAuthPhoneDialog}}"></aa>
+</r>

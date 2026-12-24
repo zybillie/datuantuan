@@ -1,0 +1,54 @@
+<v class="gyf">
+    <v class="gyg">
+        <v bindtap="na" class="gyh">
+            <j externalClass="gyi" src="{{item.avatar}}"></j>
+            <v class="gyj">{{item.nickName}}</v>
+        </v>
+        <e useNew log="9706144">
+            <v bindtap="navToActivity" class="gyk" data-log="9706144">
+                <g externalClass="sk" mode="aspectFill" resizeWidth="288" src="{{item.goodsPicUrl}}"></g>
+                <v class="adg">
+                    <v class="gg3">
+                        <v class="d0">{{item.activityTitle}}</v>
+                        <v class="gyl" wx:if="{{item.hotSaleCount}}">今日热卖{{item.hotSaleCount}}件</v>
+                        <v class="gyl gym" wx:elif="{{item.isDefaultFreeExpress}}">全国包邮</v>
+                    </v>
+                    <v class="qb">
+                        <text>¥</text>{{item.goodsPrice}}</v>
+                </v>
+            </v>
+        </e>
+    </v>
+    <v class="gyn">
+        <block wx:if="{{redPacketInfo.totalNum}}">
+            <block wx:if="{{redPacketInfo.couponAmount}}">
+                <v class="gyo">
+                    <text>¥</text>{{redPacketInfo.couponAmountYuan}}</v>
+                <v class="gyq">
+                    <block wx:if="{{redPacketInfo.couponThresholdYuan}}">满{{redPacketInfo.couponThresholdYuan}}可用</block>
+                    <block wx:else>无门槛</block>
+                </v>
+            </block>
+            <v class="gyp" wx:else>拼手气红包</v>
+            <block wx:if="{{redPacketInfo.isReceived}}">
+                <v bindtap="navToActivity" class="c65 gyr">去使用</v>
+                <v class="awy"></v>
+            </block>
+            <v bindtap="Yx" class="c65" wx:else>
+                <e useNew log="9706143">立即领取</e>
+            </v>
+        </block>
+        <block wx:elif="{{mallCouponEventInfo.couponAmount}}">
+            <v class="gyo">
+                <text>¥</text>{{mallCouponEventInfo.couponAmountDesc}}</v>
+            <v class="gyq">新人立减</v>
+            <block wx:if="{{mallCouponEventInfo.isReceived}}">
+                <v bindtap="navToActivity" class="c65 gyr">去使用</v>
+                <v class="awy"></v>
+            </block>
+            <v bindtap="Yy" class="c65" wx:else>
+                <e useNew log="9706143">立即领取</e>
+            </v>
+        </block>
+    </v>
+</v>

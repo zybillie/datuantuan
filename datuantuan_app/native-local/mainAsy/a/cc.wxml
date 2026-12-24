@@ -1,0 +1,18 @@
+<p slow bind:close="handleClose" show="{{showGroupCatePanel}}" title="选择分类">
+    <v class="a-3" slot="body">
+        <v class="a-4">
+            <scroll-view scrollY class="a-5">
+                <v class="a-6">
+                    <v bind:tap="handleSelect" class="a-7 {{activityCategory==item.categoryId?'lz':''}}" data-id="{{item.categoryId}}" data-name="{{item.categoryName}}" wx:for="{{activityCategoryStatList}}" wx:key="index"> {{item.categoryName}}<text wx:if="{{!noShowNum}}">({{item.activityNum}})</text>
+                    </v>
+                </v>
+            </scroll-view>
+        </v>
+        <v class="m2" wx:if="{{isB}}">
+            <v>更多操作(排序、修改、删除等)，请前往</v>
+            <v bindtap="handleJump2CategoryManage" class="a3-">分类管理</v>
+            <v class="asx"></v>
+        </v>
+        <t wx:if="{{isB}}"></t>
+    </v>
+</p>

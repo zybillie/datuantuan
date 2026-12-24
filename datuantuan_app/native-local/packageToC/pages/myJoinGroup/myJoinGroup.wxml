@@ -1,0 +1,49 @@
+<r style="display: contents">
+    <el usePlace title="共{{followingCount}}个社群"></el>
+    <v>
+        <v class="g5n">
+            <v class="g5r" style="top: {{navBarHeight}}px"> 订阅后，团长发布活动时将第一时间通知您 </v>
+            <v class="g5s"></v>
+            <v class="group-list-container">
+                <v class="t7">
+                    <eg bind:onSearch="handleSearch" exClsSearchClass="g5t" inputClass="search-input" placeholder="输入社群名" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+                </v>
+                <s bind:loadMore="loadMoreGroup" exClsNoMoreClass="f1a" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="{{groupList.length>0?'没有更多了':''}}" rootMargin="{{300}}" wx:if="{{groupList.length}}">
+                    <v class="p6">
+                        <v bindtap="handleItemClick" class="g3g {{item.isTop?'c51':''}}" data-item="{{item}}" wx:for="{{groupList}}" wx:key="index">
+                            <v class="a48 {{item.isLiveShowNow?'g3h':''}}">
+                                <bs style="position: absolute;" wx:if="{{item.isLiveShowNow}}"></bs>
+                                <a src="{{item.avatar}}" vClass="a49"></a>
+                            </v>
+                            <v class="g3i">
+                                <v class="g3j">
+                                    <v class="amt">{{item.nickName||''}}</v>
+                                    <a src="wx/297a" vClass="adj" wx:if="{{item.isEnterpriseTagUser}}"></a>
+                                    <a mode="heightFix" src="{{imgUtil.getCDNImgURL(item.vipTagBg)}}" vClass="ado" wx:if="{{item.vipTagBg}}"></a>
+                                    <cp externalClass="g5u" organizer="{{item}}"></cp>
+                                </v>
+                                <v class="g3k" wx:if="{{item.followerCount>=0}}"> 成员数{{item.followerCountStr||''}} </v>
+                            </v>
+                            <block wx:if="{{!item.self}}">
+                                <v catchtap="Z5" class="g5o g5p" data-index="{{index}}" wx:if="{{item.isSub&&($gray.locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)}}"> 已订阅 </v>
+                                <v catchtap="Z5" class="g5o" data-index="{{index}}" wx:else> 订阅 </v>
+                            </block>
+                            <v bubbles catchtap="Jo" class="g3l" data-index="{{index}}" wx:if="{{!item.self}}">
+                                <v class="g5q"></v>
+                                <v class="g5q"></v>
+                                <v class="g5q"></v>
+                            </v>
+                        </v>
+                    </v>
+                </s>
+            </v>
+        </v>
+    </v>
+    <v class="tt" wx:if="{{!hasMore&&!groupList.length}}">
+        <bw hintText="暂无搜索结果" type="search"></bw>
+    </v>
+    <t></t>
+    <d2 bind:cancel="Z3" bind:chooseChange="onChooseChange" options="{{operateList}}" show="{{chooseMaskVisible}}"></d2>
+    <an id="_wxModal"></an>
+    <bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0"></bp>
+</r>

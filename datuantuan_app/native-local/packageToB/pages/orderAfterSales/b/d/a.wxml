@@ -1,0 +1,47 @@
+<v class="icx" wx:if="{{pickUpInfo.showPickUp}}">
+    <v class="icy" wx:if="{{pickUpInfo.showEntrance}}">
+        <v class="d95">
+            <v class="icz">方式1：预约上门取件 <v catchtap="V6" class="icw"></v>
+            </v>
+            <v bind:tap="clickPickUpCreate" class="ic0 aq3"> {{pickUpInfo.entranceButton}} </v>
+        </v>
+        <v class="fl"></v>
+        <v class="d95">
+            <v class="icz">方式2：自己联系快递寄回，需填写快递单号</v>
+            <v class="gr1" wx:if="{{afterSalesInfo.returnGoodsAddress}}">
+                <v class="ic2">
+                    <v class="bn9"> 退货地址：{{afterSalesInfo.returnGoodsAddress.name}} {{afterSalesInfo.returnGoodsAddress.mobile}} </v>
+                    <v class="ic3">
+                        <text>{{afterSalesInfo.returnGoodsAddress.province}}</text>
+                        <text>{{afterSalesInfo.returnGoodsAddress.city}}</text>
+                        <text>{{afterSalesInfo.returnGoodsAddress.district}}</text>
+                        <text>{{afterSalesInfo.returnGoodsAddress.address}}</text>
+                    </v>
+                </v>
+                <v catch:tap="V8" class="ga">复制</v>
+            </v>
+            <v catch:tap="addReturnExpress" class="ic0 ic1">填写快递单号</v>
+        </v>
+    </v>
+    <v catch:tap="clickPickUpDetail" class="ic4" wx:if="{{pickUpInfo.mailOrderSn}}">
+        <v class="fo">
+            <v class="ic5">
+                <v class="ic6">上门取件</v>
+                <v catchtap="V6" class="icw"></v>
+            </v>
+            <v class="ic7">
+                <v class="ic8">寄件详情</v>
+                <v class="ic9"></v>
+            </v>
+        </v>
+        <v class="b2w" wx:if="{{pickUpInfo.mailOrderStatus===RETURN_MAIL_ORDER_STATUS.DISPATCH}}"> 待快递员上门取件<text class="ic_">查看取件码</text>
+        </v>
+        <v class="b2w" wx:elif="{{pickUpInfo.mailOrderStatus===RETURN_MAIL_ORDER_STATUS.TAKE}}"> 已取件，待快递员确认运费 </v>
+        <v class="b2w" wx:elif="{{(pickUpInfo.mailOrderStatus===RETURN_MAIL_ORDER_STATUS.RETURN_MAIL_NO||pickUpInfo.mailOrderStatus===RETURN_MAIL_ORDER_STATUS.GOT)&&pickUpInfo.mailOrderPayStatus!==RETURN_MAIL_ORDER_PAY_STATUS.PAID}}"> 快递员已取件<text class="ic_">请支付运费</text>
+        </v>
+    </v>
+    <v catch:tap="V7" class="ic-">
+        <v class="ida">退货须知</v>
+        <v class="ev"></v>
+    </v>
+</v>

@@ -1,0 +1,1 @@
+var a=require("../../c");(0,a.p)({p:{tabBarList:[4,[]],selectTabKey:[0,""],showPCLinkPrompt:[2,!1]},m:{changeTab(t){var e=(0,a.g)(t,"tab");this.t("onChangeTab",{tab:e})}}});

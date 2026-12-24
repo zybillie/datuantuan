@@ -1,0 +1,1 @@
+<text class="{{item==keyword?'ex-cls-highlight':''}}" wx:for="{{textArr}}" wx:key="index">{{item}}</text>

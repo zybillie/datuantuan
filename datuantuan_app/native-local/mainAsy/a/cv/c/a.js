@@ -1,0 +1,1 @@
+(0,require("../../../../c").p)({p:{show:[2,!1],hideSide:[2,!1]},m:{handleClick(){this.t("click")},handleClose(){this.t("close")}}});

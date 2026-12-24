@@ -1,0 +1,37 @@
+<r style="display: contents">
+    <el usePlace title="明星团帮卖关系"></el>
+    <v class="a6o" wx:if="{{showAutoPass}}">
+        <v bindtap="J7" class="ezb">
+            <v class="t">允许明星团帮卖团长直接成为我的帮卖</v>
+            <a src="wx/ce98" vClass="ezc" webp="{{false}}"></a>
+        </v>
+        <switch bindchange="J6" checked="{{autoPassStarHelpSell}}" color="#07C160"></switch>
+    </v>
+    <v class="cxc" wx:if="{{listData.length||hasMore}}">
+        <v class="fo">
+            <v class="ezd">帮卖团长</v>
+            <v class="eze">帮卖佣金</v>
+            <v class="ezf">帮卖开团数</v>
+        </v>
+        <s bind:loadMore="loadData" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="">
+            <v class="aiy" wx:for="{{listData}}" wx:key="index">
+                <j externalClass="h" src="{{item.avatar}}"></j>
+                <v class="gn">
+                    <v class="ahj">
+                        <v class="j2">{{item.nickName}}</v>
+                        <a bindtap="J4" data-user-no="{{item.hsellUserNo}}" src="wx/0c4d" vClass="a13" webp="{{false}}"></a>
+                    </v>
+                    <v class="dl" wx:if="{{!item.isHelpSell}}"></v>
+                </v>
+                <v class="g5">
+                    <text>¥</text>{{item.comssAmtYuan}}</v>
+                <v class="ka">{{item.opnGidCnt}}</v>
+            </v>
+        </s>
+        <t></t>
+    </v>
+    <v class="tt" wx:elif="{{!loading}}">
+        <bw hintText="暂无明星团帮卖关系"></bw>
+    </v>
+    <an id="_wxModal"></an>
+</r>

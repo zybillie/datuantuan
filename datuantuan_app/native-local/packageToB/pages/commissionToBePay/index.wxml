@@ -1,0 +1,50 @@
+<r style="display: contents">
+    <el usePlace title="帮卖佣金发放情况"></el>
+    <v class="cmf">帮卖团长佣金到账有10分钟左右延迟，请耐心等待</v>
+    <v class="gi0">
+        <tt showLookdetail actualCommission="{{actualCommission}}" actualHelpSiteCommission="{{actualHelpSiteCommission}}" actualOrderHelpSellCommission="{{actualOrderHelpSellCommission}}" bind:navToDelivered="navToDelivered" commissionText="{{'已发放佣金'}}" extraCommissionAmount="{{extraCommissionAmount}}" recHelpSellCommission="{{recHelpSellCommission}}" showCommisssionDetail="{{false}}"></tt>
+        <v class="gi1">
+            <v class="gey">
+                <text class="gez">待发放佣金</text>
+                <text class="ge0">￥<text>{{preCommissionAmount}}</text>
+                </text>
+            </v>
+            <tu bind:reqNumbersList="loadMoreNumbers" commissionList="{{preOutList}}" noMoreText="{{noMoreText}}"></tu>
+            <v class="gi2">
+                <v class="gi3 gi4">
+                    <v class="content-body-amount-title"> 帮卖佣金 </v>
+                    <v class="gi5"> ￥{{helpSellCommission}} </v>
+                </v>
+                <v class="gi3">
+                    <v class="content-body-amount-title"> 自提点佣金 </v>
+                    <v class="gi5"> ￥{{helpSitCommission}} </v>
+                </v>
+                <v class="gi3">
+                    <v class="content-body-amount-title"> 推荐佣金 </v>
+                    <v class="gi5"> ￥{{recPreCommission}} </v>
+                </v>
+                <v class="gi3">
+                    <v class="content-body-amount-title"> 团长专属佣金 </v>
+                    <v class="gi5"> ￥{{extraCommission}} </v>
+                </v>
+            </v>
+            <v class="gi6">
+                <v class="gi7"> 共{{preCommissionUidCnt}}人， </v>
+                <v class="gi7"> 共计 </v>
+                <v class="gi8"> ￥{{preCommissionAmount}} </v>
+            </v>
+        </v>
+        <v class="gi9" wx:if="{{preCommissionAmount&&preCommissionAmount!=='0'}}">
+            <v class="gi_">
+                <v class="gi-">
+                    <v class="gja">共计:</v>
+                    <v class="gja gjb">￥</v>
+                    <v class="gjc">{{preCommissionAmount}}</v>
+                </v>
+                <v bindtap="submitCommission" class="gjd"> 确认发放 </v>
+            </v>
+            <t></t>
+        </v>
+        <t></t>
+    </v>
+</r>

@@ -1,0 +1,1 @@
+(0,require("../../../c").p)({p:{copyLinkItems:[4,[]]},d:{},m:{sd(){this.t("close")},confirm(t){var i;this.t("confirm",null===(i=null==t?void 0:t.currentTarget)||void 0===i?void 0:i.dataset)}}});

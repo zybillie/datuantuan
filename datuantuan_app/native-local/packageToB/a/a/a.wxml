@@ -1,0 +1,27 @@
+<import src="../../../c/b2/b.wxml"></import>
+<v class="ads item-wrap-class">
+    <gk bind:onTapWrap="en" ignoreEmoji="{{ignoreEmoji}}" item="{{item}}"></gk>
+    <gl bind:onTapWrap="en" ignoreEmoji="{{ignoreEmoji}}" item="{{item}}" tracking="{{trackingData}}"></gl>
+    <tn groupData="{{item.gameplayOrderGroupInfo}}" item="{{item}}" wx:if="{{item.gameplayOrderGroupInfo}}"></tn>
+    <v class="btk" wx:if="{{item.applicationInfoList&&item.applicationInfoList.length>0}}">
+        <gt applicationInfoList="{{item.applicationInfoList}}"></gt>
+    </v>
+    <v class="btj" wx:if="{{item.displayType!==DISPLAY_TYPE.localLifeServer}}">
+        <gm showSecretRemark showPurchaseCancelRemark showMentionDetail showLogisticInfo canCopyRemark canCopyAddress canCallMentionPhone bind:onModifySite="oh" bind:onToggleEditAddressDialog="em" bind:showApplyVirtualMobileDialog="showApplyVirtualMobileDialog" bind:showModifyAddressPanel="changeModifyOrderAddressPanel" bind:showProductCodeInputDialog="showProductCodeInputDialog" bind:showRemarkDialog="showRemarkDialog" bind:toggleRealReceiveInfo="toggleRealReceiveInfo" bind:updateLogistics="ek" bind:viewExpress="el" canCallPhone="{{operationControl.canCallPhone}}" canEditAddressInfo="{{operationControl.canEditAddressInfo}}" canEditMentionAddress="{{operationControl.canEditMentionAddress}}" canEditRemark="{{operationControl.canEditRemark}}" item="{{item}}" showPrivateBtn="{{operationControl.showPrivateBtn}}" showReceiveAddress="{{operationControl.showReceiveAddress}}" trackingData="{{trackingData}}"></gm>
+    </v>
+    <v class="btl" wx:if="{{item&&item.parentOrderSn}}">
+        <gr bind:cancel="Uf" bind:confirmAcgPaid="eG" bind:processRefund="eD" bind:refund="Ug" bind:showAfterSalesDetail="showAfterSalesDetail" bind:toDetail="en" item="{{item}}" operationControl="{{operationControl}}" trackingData="{{trackingData}}"></gr>
+    </v>
+</v>
+<ct bind:close="hideRemarkDialog" bind:submit="submitRemark" businessRemarkMediaList="{{item.businessRemarkMediaList}}" canEditPrivateRemark="{{operationControl.canEditPrivateRemark}}" isModify="{{!!item.businessNote}}" isSelectPrivateRemark="{{isSelectPrivateRemark}}" privateRemark="{{item.secretRemark}}" remark="{{item.businessNote}}" wx:if="{{remarkDialogVisible}}"></ct>
+<gq activityNo="{{activityNo}}" bind:close="em" bind:editSuccess="editSuccess" item="{{item}}" show="{{showEditAddressDialog}}" wx:if="{{showEditAddressDialog}}"></gq>
+<gp activityNo="{{activityNo}}" bind:close="ej" bind:submit="ei" isHelpSellOrder="{{item.isHelpSellOrder}}" itemActivityNo="{{item.activityNo}}" orderSn="{{item.parentOrderSn}}" selfPickSiteNo="{{item.selfPickSiteNo}}" wx:if="{{mentionAddressDialogVisible}}"></gp>
+<gn bind:close="eH" bind:update="updateListItem" parentOrderSn="{{item.parentOrderSn}}" virtualMobileStatus="{{item.virtualMobileStatus}}" wx:if="{{applyVirtualMobileDialogVisible}}"></gn>
+<c9 afterFullRefund="{{cancelOrderDialogIsAfterFullRefund}}" bind:cancel="closeCancelOrderDialog" bind:confirm="handleCancelOrder" wx:if="{{cancelOrderDialogVisible}}"></c9>
+<go bind:cancel="eE" bind:confirm="ey" wx:if="{{confirmRefundDialogVisible}}"></go>
+<gs bind:hide="eq" bind:refund="er" bind:refundAndCancel="es" wx:if="{{chooseRefundDialogVisible}}"></gs>
+<c7 bind:cancelAll="bg" bind:cancelSingle="bf" bind:hide="ba" wx:if="{{chooseCancelDialogVisible}}"></c7>
+<c8 bind:close="be" bind:confirm="bb" item="{{item}}" wx:if="{{singleCancelDialogVisible}}"></c8>
+<gu isB bind:close="changeModifyOrderAddressPanel" bind:reviewModifyAddress="eF" customModifyAddress="{{item.customModifyAddress}}" orderInfo="{{item}}" wx:if="{{showModifyOrderAddressPanel}}"></gu>
+<gv bind:close="eI" bind:success="eJ" parentOrderSn="{{item.parentOrderSn}}" subDroneOrderList="{{subDroneOrderList}}" wx:if="{{productCodeInputDialogVisible}}"></gv>
+<template is="orderBehavior" data="{{item:item,FrontBillStatus:FrontBillStatus}}"></template>

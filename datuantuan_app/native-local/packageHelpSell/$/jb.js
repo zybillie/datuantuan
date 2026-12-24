@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.b=void 0,exports.b={url:"/api/ktt_chat/message/batch/send",$s:!0,$c:!0,$e:!0};

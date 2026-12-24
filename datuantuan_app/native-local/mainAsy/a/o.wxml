@@ -1,0 +1,1 @@
+<i overHeader bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="查看详情" content="您授权了多家ERP，为了您的数据安全，请只选择一家ERP进行授权" contentClass="dd"></i>

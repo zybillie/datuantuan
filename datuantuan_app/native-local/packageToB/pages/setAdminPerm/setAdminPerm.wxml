@@ -1,0 +1,56 @@
+<r style="display: contents">
+    <el customBackHandle usePlace bindback="handleBack" title="管理员信息"></el>
+    <v class="be5">
+        <include src="../../$/ku.wxml"></include>
+        <v class="gk">
+            <v class="sticky-area" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+                <v class="fo">
+                    <text>权限设置</text>
+                    <v bindtap="Yp" class="x4" wx:if="{{needSave}}">保存权限</v>
+                </v>
+            </v>
+            <v class="bk6">
+                <v class="ciu" wx:for="{{permissionIdList}}" wx:key="moduleName">
+                    <v class="t">
+                        <v class="d4">{{item.moduleName}}</v>
+                        <v bindtap="handleModuleSwitchChange" class="gva" data-module-index="{{index}}"> {{item.selected?'全部关闭':'全部打开'}} </v>
+                    </v>
+                    <v class="item" wx:if="{{!(permCode==PermCode.bankWithdraw&&isRealNameAuth&&!isDomestic)}}" wx:for="{{item.idList}}" wx:for-index="idx" wx:for-item="permCode" wx:key="*this">
+                        <v class="d5p">
+                            <v class="j2">{{permissionMap[permCode].permissionDesc}}</v>
+                            <v class="dl">{{permissionMap[permCode].permissionExplanation}}</v>
+                        </v>
+                        <switch bindchange="handleSwitchChange" checked="{{permissionMap[permCode].selected}}" color="#07C160" data-module-index="{{index}}" data-perm-code="{{permCode}}"></switch>
+                    </v>
+                </v>
+            </v>
+        </v>
+        <t></t>
+    </v>
+    <i bind:cancel="handleCancel" bind:confirm="back" cancelText="再想想" confirmText="确认离开" contentClass="den" wx:if="{{showCancelModal}}">
+        <v class="dl">有修改内容尚未保存，确认离开？</v>
+    </i>
+    <include src="../../$/kv.wxml"></include>
+    <an id="_wxModal"></an>
+    <i overDialog wxModal id="wx_confirm_set_admin">
+        <v class="gvb" wx:if="{{confirmModalInfo.permCode===PermCode.bankWithdraw}}">
+            <v class="de0">
+                <text>确定给</text>
+                <j externalClass="gvc" src="{{followerInfo.avatar}}"></j>
+                <text class="gvd">{{followerInfo.nickName}}</text>
+                <text>开通资金权限</text>
+            </v>
+            <v class="epv">开通后管理员有权帮您提现余额到银行卡，无法查看提现进度和账单明细</v>
+        </v>
+        <v class="gvb" wx:elif="{{confirmModalInfo.permCode===PermCode.balancePayment}}">
+            <v class="de0">
+                <text>确定给</text>
+                <j externalClass="gvc" src="{{followerInfo.avatar}}"></j>
+                <text class="gvd">{{followerInfo.nickName}}</text>
+                <text>开通资金权限</text>
+            </v>
+            <v class="epv">开通后，管理员有权帮你余额支付多多商品库订单，需管理员输入支付密码</v>
+            <v class="gve">请谨慎开通权限并保管好支付密码，如出现资金问题，快团团不承担相关责任</v>
+        </v>
+    </i>
+</r>

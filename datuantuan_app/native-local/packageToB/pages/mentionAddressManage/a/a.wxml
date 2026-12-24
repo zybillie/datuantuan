@@ -1,0 +1,12 @@
+<v class="hq9">
+    <scroll-view scrollWithAnimation scrollX class="hq_" id="scrollView" scrollLeft="{{scrollLeft}}">
+        <v class="hra">
+            <v bindtap="handleTabChange" class="category-item {{selectCategoryId===item.categoryId+''?'b8a':''}}" data-index="{{index}}" wx:for="{{tabs}}" wx:key="categoryId">{{item.categoryName}}</v>
+            <v class="h2w"></v>
+        </v>
+    </scroll-view>
+    <v bindtap="forward" class="h2v">
+        <v class="d7e"></v>
+        <v class="equ">管理</v>
+    </v>
+</v>

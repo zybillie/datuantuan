@@ -1,0 +1,1 @@
+var e=require("../../c");(0,e.p)({externalClasses:["external-class"],p:{addressInfoVo:[3,{}],subActivityType:[1,e.S.NORMAL],useGrayTheme:[2,!1],hideIcon:[2,!1],smallSize:[2,!1]},d:{SUB_ACTIVITY_TYPE:e.S},m:{changeMentionAddress(){this.t("changeMentionAddress")}}});

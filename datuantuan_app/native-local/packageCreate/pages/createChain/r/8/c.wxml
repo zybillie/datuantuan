@@ -1,0 +1,15 @@
+<template name="goodsDesc">
+    <v bindtap="handleToDesc" class="dot" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}">
+        <v class="bfw j2">{{name}}</v>
+        <v class="c2x">
+            <v class="d0b {{showSelectCheckBox?'d0c':''}}" wx:if="{{goodsMap[item].goodsDesc}}"> {{goodsMap[item].goodsDesc}} </v>
+            <v class="c" wx:else>添加图片、视频和描述</v>
+        </v>
+        <v class="don d0d">
+            <v class="d0e">
+                <image class="d0f" mode="aspectFill" src="{{goodsMap[item].galleryUrl[0]&&goodsMap[item].galleryUrl[0].url||goodsMap[item].videoList[0]&&(goodsMap[item].videoList[0].cover||goodsMap[item].videoList[0].localCover)}}" wx:if="{{goodsMap[item].galleryUrl[0]&&goodsMap[item].galleryUrl[0].url||goodsMap[item].videoList[0]&&(goodsMap[item].videoList[0].cover||goodsMap[item].videoList[0].localCover)}}"></image>
+                <v class="asx"></v>
+            </v>
+        </v>
+    </v>
+</template>

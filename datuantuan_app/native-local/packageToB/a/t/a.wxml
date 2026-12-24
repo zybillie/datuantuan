@@ -1,0 +1,96 @@
+<p slow bind:close="close" show="{{show}}" title="操作退款">
+    <v class="ggl" slot="body">
+        <scroll-view scrollY class="scroll-container">
+            <v class="ggm">
+                <v class="f12">
+                    <v class="bfw">￥</v>
+                    <input bindblur="checkSubsidyInfo" bindconfirm="checkSubsidyInfo" bindfocus="refundFocus" bindinput="refundInput" class="mz" placeholder="{{refundPlaceHolderText}}{{refundPlaceHolderCount?refundPlaceHolderCount:''}}{{refundPlaceHolderCount?'元':''}}" placeholderClass="c" type="digit" value="{{refundInput}}"></input>
+                    <v bindtap="selectAll" class="b-c" wx:if="{{showSelectAllBtn}}"> 全部 </v>
+                </v>
+                <v class="ggn">
+                    <v class="ggq"> {{refundTips}} </v>
+                    <v class="ggr" wx:if="{{item.platformDiscountYuan>0}}">
+                        <text>其中退还团员</text>
+                        <text wx:if="{{calculateAmount}}">
+                            <text style="color: #151516">{{calculateAmount}}元</text>现金<text wx:if="{{calculateDiscount}}">,</text>
+                        </text>
+                        <text wx:if="{{calculateDiscount}}">
+                            <text style="color: #151516">{{calculateDiscount}}元</text>平台红包</text>
+                    </v>
+                </v>
+            </v>
+            <v class="ggs">
+                <v class="t">退款说明</v>
+                <f3 customInput focus bindinput="handleInputDesc" inputValue="{{refundDesc}}" inputareaClass="ggt" placeholder="选填，请填写您的退款说明" placeholderStyle="color: #9c9c9c"></f3>
+            </v>
+            <v class="ggv">
+                <v class="a-k">
+                    <eh canFold isB isRefund item="{{item}}" parentOrderSn="{{item.parentOrderSn}}" wrapClass="a-l"></eh>
+                </v>
+                <v class="ggw">
+                    <v bindtap="triggerOrderInfo" class="ggx">
+                        <v class="go">明细</v>
+                        <v class="aq2 {{showOrderInfo?'h4':''}}"></v>
+                    </v>
+                    <v class="ggy" wx:if="{{showOrderInfo}}">
+                        <v class="g5 ggz" wx:if="{{item.platformDiscountYuan>0}}">
+                            <text wx:if="{{alreadyTotalAmount}}">已退：{{alreadyTotalAmount}}元 </text>
+                            <text wx:if="{{leftTotalAmount}}">剩余可退：{{leftTotalAmount}}元</text>
+                        </v>
+                        <v class="g5 ggz" wx:else>
+                            <text>已退：{{item.refundAmountStr}}元 </text>
+                            <text>剩余可退：{{item.canRefundAmountStr}}元</text>
+                        </v>
+                        <v class="g5"> 订单金额：{{item.orderAmount}}元 <text wx:if="{{item.platformDiscountYuan>0}}">，包含平台补贴{{item.platformDiscountYuan}}元</text>
+                        </v>
+                        <v class="g5">商品总金额：{{item.goodsAmount}}元</v>
+                        <v class="g5" wx:if="{{item.shippingAmountYuan>0}}">运费：{{item.shippingAmountYuan}}元</v>
+                        <v class="g5" wx:if="{{item.serviceAmountStr>0}}">运费：{{item.serviceAmountStr}}元</v>
+                        <v class="g5" wx:if="{{item.merchantDiscountYuan>0}}">优惠：-{{item.merchantDiscountYuan}}元</v>
+                    </v>
+                </v>
+                <v class="gg0">
+                    <v bindtap="triggerGoodsInfo" class="gg1">
+                        <v class="goods-text">商品信息</v>
+                        <v class="aq2 {{showGoodsInfo?'h4':''}}"></v>
+                    </v>
+                    <v class="gg2" wx:if="{{showGoodsInfo}}">
+                        <v class="abe {{subOrder.cancelStatus===suborderCancelStatus.CANCELLED&&'ant'}}" wx:for="{{item.subOrderList}}" wx:for-item="subOrder" wx:key="index">
+                            <v class="gg3">
+                                <v class="d0"> {{subOrder.goodsName}} <text wx:if="{{subOrder.goodsSpecification}}">({{subOrder.goodsSpecification}})</text>
+                                    <text class="ame">+{{subOrder.goodsNumber}}件</text>
+                                    <text class="gg4" wx:if="{{item.aggregateStatus!==ORDER_STATUS.CANCEL&&subOrder.alreadyCancelNumber}}">
+                                        已取消<text wx:if="{{subOrder.cancelStatus===suborderCancelStatus.PRESERVED}}">{{subOrder.alreadyCancelNumber}}件</text>
+                                    </text>
+                                </v>
+                                <v class="gg5">
+                                    <v class="amount-lab">商品总额</v>
+                                    <v class="g5">￥{{subOrder.goodsAmountYuan}}</v>
+                                </v>
+                                <v class="gg5 f26" wx:if="{{subOrder.merchantDiscountYuan>0}}">
+                                    <v class="amount-lab">优惠</v>
+                                    <v class="g5">￥-{{subOrder.merchantDiscountYuan}}</v>
+                                </v>
+                                <v class="gg5 f26" wx:if="{{subOrder.platformDiscountYuan>0}}">
+                                    <v class="amount-lab">平台补贴</v>
+                                    <v class="g5">￥{{subOrder.platformDiscountYuan}}</v>
+                                </v>
+                            </v>
+                            <v class="gg6">
+                                <v class="rf">
+                                    <v class="gg7">商品实收￥{{subOrder.realPayAmountYuan}}(¥{{subOrder.goodsPriceExcludeMerchantDiscountYuan}}/件)</v>
+                                    <v class="bn5" wx:if="{{subOrder.needVerificationNumber}}">待核销{{subOrder.needVerificationNumber}}件，金额￥{{subOrder.toVerificationAmountStr}}</v>
+                                    <v class="bn5" wx:else>已全部核销</v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="fe">
+            <v bindtap="submit" class="lf {{canSubmit?'':'b'}}">确认退款</v>
+            <t></t>
+        </v>
+    </v>
+</p>

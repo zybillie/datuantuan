@@ -1,0 +1,61 @@
+<p slow bindclose="handleClose" show="{{showPromisePanel}}" title="安心卖承诺">
+    <v class="ekd" slot="body">
+        <scroll-view scrollY class="ekc">
+            <v class="eke">
+                <v class="dxv">
+                    <v class="ayf"></v>
+                    <v class="ekf">
+                        <v class="ekg">押金保障</v>
+                        <v class="ekh">明星团长已缴纳押金，保障履行发货和售后承诺</v>
+                    </v>
+                </v>
+                <v class="dxv">
+                    <v class="ayf"></v>
+                    <v class="ekf">
+                        <v class="ekg">发货承诺</v>
+                        <v class="ekh">明星团商品最晚72小时内发货并上传物流单号</v>
+                    </v>
+                </v>
+                <v class="dxv">
+                    <v class="ayf"></v>
+                    <v class="ekf">
+                        <v class="ekg">品质保障</v>
+                        <v class="ekh">品质优选，品牌授权保障</v>
+                    </v>
+                </v>
+                <v class="dxv">
+                    <v class="ayf"></v>
+                    <v class="ekf">
+                        <v class="ekg">售后无忧</v>
+                        <v class="ekh">如有任何疑问，添加微信联系我们解决</v>
+                    </v>
+                </v>
+            </v>
+            <v class="ekk">
+                <v class="cj">扫码添加官方微信进群</v>
+                <v class="ed-">
+                    <v class="ekl">
+                        <a src="wx/9288.png" vClass="hu" webp="{{false}}"></a>
+                        <a src="wx/5619.png" vClass="ekm" webp="{{false}}"></a>
+                        <a src="wx/711a.png" vClass="hu" webp="{{false}}"></a>
+                        <a src="wx/5619.png" vClass="ekm" webp="{{false}}"></a>
+                        <a src="wx/306f.png" vClass="hu" webp="{{false}}"></a>
+                    </v>
+                    <v class="ekn">
+                        <v>保存二维码 <v></v>到相册 </v>
+                        <v>点击微信右 <v></v>上角扫一扫 </v>
+                        <v>回复<text class="an6">明星团长</text>
+                            <v></v>添加微信 </v>
+                    </v>
+                </v>
+                <v class="m1">
+                    <a noProcessUrl bindtap="handlePreviewImage" src="{{qrCodeUrl}}" vClass="ak2" webp="{{false}}"></a>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="eki">
+            <v bindtap="Hz" class="ekj">保存二维码</v>
+            <t></t>
+        </v>
+    </v>
+</p>

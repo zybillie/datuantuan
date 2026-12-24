@@ -1,0 +1,6 @@
+<v class="vi" wx:if="{{businessRemarkMediaList&&businessRemarkMediaList.length>0}}">
+    <v catchtap="n2" class="e9" data-idx="{{index}}" data-item="{{item}}" wx:for="{{businessRemarkMediaList}}" wx:key="url">
+        <g externalClass="vj" mode="aspectFill" src="{{item.coverUrl||item.url}}"></g>
+        <v class="ea" wx:if="{{item.type===ELEMENTS_INFO_TYPE.VIDEO}}"></v>
+    </v>
+</v>

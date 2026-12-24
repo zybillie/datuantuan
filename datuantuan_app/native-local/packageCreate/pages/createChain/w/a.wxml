@@ -1,0 +1,22 @@
+<p slow bind:close="hidePanel" show="{{show}}">
+    <v class="b0v" slot="body">
+        <v class="m6">
+            <v class="awl">
+                <text>{{title}}</text>
+                <v bindtap="ag1" class="b0w" wx:if="{{showIntro}}"></v>
+            </v>
+            <v catch:tap="hidePanel" class="bq"></v>
+        </v>
+        <v class="br4">
+            <v bind:tap="handleSubsNoticeSelect" class="rt" data-disabled="{{subsInformTypeMap[item].disabled}}" data-value="{{item}}" wx:for="{{list}}" wx:key="index">
+                <text class="lj">{{subsInformTypeMap[item].text}}</text>
+                <m disabled="{{subsInformTypeMap[item].disabled}}" select="{{item===subsInformType}}"></m>
+            </v>
+        </v>
+        <v class="rv">
+            <v class="rw">
+                <v bindtap="handleConfirm" class="lm">确定</v>
+            </v>
+        </v>
+    </v>
+</p>

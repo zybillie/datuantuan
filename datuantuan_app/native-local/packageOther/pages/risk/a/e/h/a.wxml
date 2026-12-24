@@ -1,0 +1,13 @@
+<v class="dd">
+    <image class="__image-bg" src="{{jigsawImgUrl}}"></image>
+    <movable-area class="movable-area">
+        <movable-view animation="{{false}}" bind:touchend="onItemTouchEnd" bind:touchmove="onItemTouchMove" bind:touchstart="onItemTouchStart" class="eds {{index===currentIndex?'h7':''}} {{index===currentIndex&&moving?'id2':''}}" data-index="{{index}}" direction="all" style="height: {{itemHeight}}rpx; width: {{itemWidth}}rpx" x="{{index===currentIndex&&!moving?currentItemStyle.left:itemStyles[index].left}}rpx" y="{{index===currentIndex&&!moving?currentItemStyle.top:itemStyles[index].top}}rpx" wx:for="{{jigsawCnt}}" wx:key="index">
+            <image class="id3" src="{{jigsawImgUrl}}" style="left: -{{itemStyles[index].left}}rpx; top: -{{itemStyles[index].top}}rpx"></image>
+        </movable-view>
+    </movable-area>
+    <v class="id4" style="height: {{itemHeight}}rpx; width: {{itemWidth}}rpx; top: {{mirrorStyle.top}}rpx; left: {{mirrorStyle.left}}rpx">
+        <image class="id5" src="{{jigsawImgUrl}}" style="top: {{mirrorImgStyle.top}}rpx; left: {{mirrorImgStyle.left}}rpx"></image>
+    </v>
+    <v catch:tap="onRefresh" class="gp et7"></v>
+</v>
+<v class="m2">长按并拖动滑块，交换2个以复原图形</v>

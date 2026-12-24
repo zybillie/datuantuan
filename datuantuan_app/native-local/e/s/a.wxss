@@ -1,0 +1,4 @@
+.vi{display:flex}
+.vi .e9{margin-bottom:12rpx;margin-right:16rpx;margin-top:8rpx;position:relative}
+.vi .e9 .vj{background:rgba(0,0,0,.03);border-radius:8rpx;height:116rpx;width:116rpx}
+.vi .e9 .ea{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/8356.png.slim.png");background-size:contain;height:48rpx;left:50%;position:absolute;top:50%;transform:translate(-50%,-50%);width:48rpx}

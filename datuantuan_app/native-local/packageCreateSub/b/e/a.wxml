@@ -1,0 +1,6 @@
+<text class="eeh" data-log="6691912" wx:if="{{readonly}}">{{SCENE_TAG_MAP[item]}}</text>
+<v catchtap="Hj" class="writable-external-class eeh" data-log="6691912" style="width: {{widthUtil.calcSceneTagSelectWidth(item)}}rpx" wx:if="{{!readonly}}"> {{SCENE_TAG_MAP[item]}} <a src="wx/1392" vClass="d {{showSceneTagSelectDialog?'c_s':''}}"></a>
+    <bq bgClickable arrowClass="{{upArrow?'eej':'oe'}}" catch:bgClick="ru" popoverClass="{{upArrow?'eek':'eei'}}" wx:if="{{showSceneTagSelectDialog}}">
+        <v catchtap="handleSelect" class="eel {{scene.value===item?'lz':''}}" data-item="{{scene}}" wx:for="{{SCENE_TAG_DATASOURCE}}" wx:for-item="scene"> {{scene.label}} </v>
+    </bq>
+</v>

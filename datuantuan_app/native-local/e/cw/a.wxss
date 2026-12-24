@@ -1,0 +1,17 @@
+.gm.ant text,.gm.ant wx-v,.gm.ant view{color:#9c9c9c!important}
+.gm.ant .anu{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/0448.png.slim.png")!important}
+.gm.ant .anv{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/a84a.png.slim.png")!important}
+.gm.ant .anw{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/9c7f.png.slim.png")!important}
+.gm.ant .any{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/c494.png.slim.png")!important}
+.gm.ant .anz{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/984f.png.slim.png")!important}
+.gm .adb{align-items:center;color:#151516;display:flex;font-size:28rpx;justify-content:space-between;line-height:1}
+.gm .adb:not(:last-of-type){margin-bottom:20rpx}
+.gm .adb.an0 .an1{color:#ff6722!important}
+.gm .adb .an1{color:#ff6722}
+.gm .adb .an1,.gm .adb .an2{align-items:center;display:flex}
+.gm .adb .an2 .an3{background-position:50%;background-repeat:no-repeat;background-size:contain;flex:none;height:32rpx;margin-right:8rpx;width:32rpx}
+.gm .adb .an2 .an3.anu{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/1732.png.slim.png")}
+.gm .adb .an2 .an3.anv{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/d049.png.slim.png")}
+.gm .adb .an2 .an3.anw{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/2fce.png.slim.png")}
+.gm .adb .an2 .an3.any{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/0a48.png.slim.png")}
+.gm .adb .an2 .an3.anz{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/c548.png.slim.png")}

@@ -1,0 +1,91 @@
+<p overHeader slow bind:close="close" show="{{show}}" title="导出订单数据表格">
+    <v class="h4z" slot="body">
+        <v class="h40">
+            <v bindtap="handleChangeTab" class="cn6 {{item.tabType===lastChoice?'b8a':''}}" data-tabtype="{{item.tabType}}" wx:for="{{ORDER_TITLE}}" wx:key="*this"> {{item.title}} </v>
+        </v>
+        <scroll-view scrollY class="a6q">
+            <v class="h41" wx:if="{{lastChoice===TAB_TYPE.CUSTIOMIZE}}">
+                <scroll-view scrollY style="height: 286rpx">
+                    <v class="h43">
+                        <v class="h44" wx:for="{{CATEGORY_TITLE}}" wx:for-index="titleIndex" wx:for-item="titleItem" wx:key="*this">
+                            <v class="h45">{{titleItem}}</v>
+                            <v class="h46">
+                                <v bind:tap="W8" class="h47" data-array="{{item.typeArray||[]}}" data-type="{{item.type}}" wx:for="{{tools.getRenderData(tableData,titleIndex,isAcgActivity)}}" wx:key="title">
+                                    <m disabled="{{item.type===CUSTOMIZE_TYPE.PRIVATE_REMARK&&isHelpDistributionActivity||item.type===CUSTOMIZE_TYPE.GOODS_SUPPLY_PRICE&&!isDistributionFreePricing}}" select="{{item.isCustomizeDefaultSelected}}"></m>
+                                    <v class="h48 __{{item.textClass||''}}">{{isAcgActivity?item.title:item.specialName||item.title}}</v>
+                                    <v catch:tap="W9" class="dux" data-tip="{{item.tip}}" wx:if="{{item.tip}}"></v>
+                                </v>
+                            </v>
+                        </v>
+                    </v>
+                </scroll-view>
+                <v class="h42"></v>
+            </v>
+            <v class="h49">
+                <v class="d-7">表格示例</v>
+                <v class="h4_">
+                    <v class="a4w">
+                        <scroll-view scrollX style="height: 200rpx">
+                            <v class="mj">
+                                <v class="h4-">
+                                    <v class="h5a" wx:if="{{tools.isVisible(TAB_TYPE,lastChoice,item,isAcgActivity)}}" wx:for="{{tableData}}" wx:key="title">{{item.title}}</v>
+                                </v>
+                                <v class="h4-">
+                                    <v class="h5a {{tools.isMultiline(item.content)?'h5b':''}}" wx:if="{{tools.isVisible(TAB_TYPE,lastChoice,item,isAcgActivity)}}" wx:for="{{tableData}}" wx:key="title">
+                                        <block wx:if="{{tools.isMultiline(item.content)}}">
+                                            <v wx:for="{{tools.splitLines(item.content)}}" wx:for-item="line" wx:key="*this">{{line}}</v>
+                                        </block>
+                                        <block wx:else>{{item.content}}</block>
+                                    </v>
+                                </v>
+                            </v>
+                        </scroll-view>
+                    </v>
+                </v>
+            </v>
+            <v class="e0u">
+                <v class="cp5" wx:if="{{lastChoice!==TAB_TYPE.COMPLETE}}">
+                    <v class="t">合并下单人和收货信息相同的订单</v>
+                    <v class="deu">
+                        <switch bindchange="handleSwitch" checked="{{mergeCustomer}}" color="#07C160" data-filtername="mergeCustomer" style="scale: 0.8"></switch>
+                    </v>
+                </v>
+                <v class="cp5" wx:if="{{lastChoice!==TAB_TYPE.COMPLETE}}">
+                    <v class="t">商品列排展示</v>
+                    <v class="deu">
+                        <switch bindchange="handleSwitch" checked="{{goodsInRow}}" color="#07C160" data-filtername="goodsInRow" style="scale: 0.8"></switch>
+                    </v>
+                </v>
+                <v class="cp5 {{!goodsInRow&&mergeCustomer&&filterCanceledOrder?'h5c':''}}" wx:if="{{lastChoice!==TAB_TYPE.COMPLETE}}">
+                    <v class="t">隐藏已取消订单</v>
+                    <v class="deu">
+                        <switch bindchange="handleSwitch" checked="{{filterCanceledOrder}}" color="#07C160" data-filtername="filterCanceledOrder" disabled="{{mergeCustomer&&!goodsInRow&&filterCanceledOrder}}" style="scale: 0.8"></switch>
+                    </v>
+                </v>
+                <v class="cp5" wx:else>
+                    <v class="t">隐藏已取消订单</v>
+                    <v class="deu">
+                        <switch bindchange="handleSwitch" checked="{{filterCanceledOrder}}" color="#07C160" data-filtername="filterCanceledOrder" style="scale: 0.8"></switch>
+                    </v>
+                </v>
+                <v class="cp5">
+                    <v class="t">导出拼团中的订单</v>
+                    <v catch:tap="W_" class="deu">
+                        <switch disabled checked="{{exportInGameplay}}" color="#07C160" style="scale: 0.8"></switch>
+                    </v>
+                </v>
+            </v>
+        </scroll-view>
+        <v class="fe">
+            <v bindtap="W6" class="h5d" data-preview-type="{{PREVIEW_EXPORT_ORDER_TABLE_TYPE.ONLINE}}">
+                <v class="h5e"></v>
+                <v class="h5h">在线查看</v>
+            </v>
+            <v bindtap="W6" class="c2u" data-preview-type="{{PREVIEW_EXPORT_ORDER_TABLE_TYPE.COPY}}">
+                <v class="h5f"></v>
+                <v class="h5g">下载链接</v>
+            </v>
+            <v bindtap="submit" class="h5i">导出到邮箱</v>
+        </v>
+    </v>
+</p>

@@ -1,0 +1,26 @@
+<r style="display: contents">
+    <el usePlace title="上传账单对账"></el>
+    <v class="apx">
+        <v class="t">需对账的团购</v>
+        <v class="ghm">
+            <v bindtap="handleChangeActivity" class="jv">
+                <g externalClass="ghn" mode="aspectFill" src="{{activityDetail.goodsPicList[0].picUrl}}" wx:if="{{activityDetail.goodsPicList[0]}}"></g>
+                <v class="a1q">{{activityDetail.activityTitle}}</v>
+                <v class="d"></v>
+            </v>
+            <v>团购时间：{{activityDetail.time}}</v>
+        </v>
+    </v>
+    <v class="gho">
+        <v class="t">上传账单</v>
+        <v bindtap="handleChooseFile" class="ghp" data-log="9889435">
+            <v class="gu">从微信选择文件</v>
+            <v>账单格式支持csv</v>
+        </v>
+        <v class="lq">微信账单下载方式：【微信】APP右下角“我的”-服务-钱包-账单-右上角“客服中心”-下载账单。</v>
+        <v class="lq">支付宝账单下载方式：【支付宝】APP右下角“我的”-账单-右上角“···”选择“开具交易流水证明”。</v>
+        <v bindtap="handleToWechatGuide" class="ghq ghr">微信账单导出办法</v>
+        <v bindtap="handleToZFBGuide" class="ghq ghs">支付宝账单导出办法</v>
+    </v>
+    <an id="_wxModal"></an>
+</r>

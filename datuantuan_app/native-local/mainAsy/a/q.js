@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({p:{info:[3,{}],title:[0,""],tip:[0,""]},m:{afY(){this.close(),(0,t.O)({url:t.L.finance})},close(){this.t("close")}},lifetimes:{attached(){this.t("onConfirmCommonToast")}}});

@@ -1,0 +1,32 @@
+<r style="display: contents">
+    <el usePlace title="帮卖团长分析"></el>
+    <v class="exs" wx:if="{{helpSellerList.length}}">
+        <v class="c24">
+            <text class="ext">排名/团长</text>
+            <text class="ext">支付金额/退款</text>
+            <text class="ext">帮卖佣金</text>
+        </v>
+        <s bind:loadMore="getRankStat" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="没有更多了～" rootMargin="{{200}}">
+            <v bindtap="nvToHelpSellerCommissionDetail" class="ack" data-user-no="{{item.userNo}}" wx:for="{{helpSellerList}}" wx:key="index">
+                <v class="exu">
+                    <v class="exv __{{'rank-'+item.rankNo}}" wx:if="{{index<3}}"></v>
+                    <v class="exv" wx:else>{{item.rankNo}}</v>
+                    <v class="left">
+                        <j catchtap="gotoCaptainPage" data-user-no="{{item.userNo}}" externalClass="exw" src="{{item.avatar}}"></j>
+                    </v>
+                    <v class="right">
+                        <v class="exx">{{item.nickname}}<text wx:if="{{item.remark}}">{{item.remark}}</text>
+                        </v>
+                    </v>
+                </v>
+                <v class="exy">
+                    <v class="elu">¥{{item.sellAmountYuan}}</v>
+                    <v class="ry">退¥{{item.refundAmountYuan}}</v>
+                </v>
+                <v class="exz">¥{{item.commissionYuan}} <v class="asx"></v>
+                </v>
+            </v>
+        </s>
+    </v>
+    <bw exClsExternalClass="ex0" hintText="暂无数据" type="default" wx:else></bw>
+</r>

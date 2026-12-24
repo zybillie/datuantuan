@@ -1,0 +1,1 @@
+var t=require("../../c");(0,t.p)({lifetimes:{attached(){this.t("onConfirmCommonToast")}},m:{cancel(){this.t("close")},confirm(){this.t("close"),(0,t.O)({url:t.L.erpAuthManage})}}});

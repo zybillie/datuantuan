@@ -1,0 +1,1 @@
+var e=require("../../@babel/runtime/w"),r=require("../../c");(0,r.p)({properties:{bubbleList:Array,isMultiSku:{type:Boolean,value:!1}},data:{curBubbleInfo:{}},timer:null,methods:{handleBubbleChange(u){var{bubbleInfo:b}=(0,r.g)(u);this.setData({curBubbleInfo:e({},b)})}}});

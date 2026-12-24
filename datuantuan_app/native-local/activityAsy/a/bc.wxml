@@ -1,0 +1,21 @@
+<c bind:close="N3" showClose="{{false}}" wx:if="{{show}}">
+    <v class="gm" style="top: -{{relativeTop}}rpx">
+        <a bind:tap="close" src="wx/e358" vClass="bq"></a>
+        <v class="t">{{replyCommentNo?'回复留言':'发表留言'}}</v>
+        <v class="k4">
+            <textarea autoFocus disableDefaultPadding fixed bindblur="handleBlur" bindfocus="handleFocus" bindinput="handleInput" class="k5" maxlength="140" placeholder="{{replyCommentNo?'请输入回复内容！':'快来说说你的感想吧！'}}" placeholderClass="k6" value="{{textValue}}"></textarea>
+            <v class="k7" wx:if="{{!replyCommentNo}}">
+                <v class="k9 k8" wx:for="{{photoList}}" wx:key="url">
+                    <a mode="aspectFill" src="{{item.url}}" vClass="k_"></a>
+                    <a bind:tap="aeG" data-index="{{index}}" src="wx/a56b" vClass="k-"></a>
+                </v>
+                <v bind:tap="chooseImg" class="la k8" wx:if="{{!replyCommentNo&&photoList.length<maxPhotoCount}}">
+                    <a src="wx/bdeb" vClass="lb"></a>
+                </v>
+            </v>
+        </v>
+        <v bind:tap="aeH" class="lc" wx:if="{{!isB}}">
+            <a vClass="ld {{isPrivate&&'le'}}"></a> 留言内容仅团长可见 </v>
+        <v bind:tap="submit" class="lf">发送</v>
+    </v>
+</c>

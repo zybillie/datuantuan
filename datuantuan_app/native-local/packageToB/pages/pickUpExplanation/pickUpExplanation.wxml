@@ -1,0 +1,31 @@
+<r style="display: contents">
+    <el usePlace title="{{title}}"></el>
+    <v class="gus" wx:if="{{introduce}}">
+        <v class="t"> “上门取件”是一种寄件方式，预约后快递员将上门来取退货包裹 </v>
+        <v class="cr-">
+            <v class="gut">
+                <v class="guu a6a"></v>
+                <v class="csb">预约寄件</v>
+            </v>
+            <v class="ht"> 点击按钮“立即寄回”，核对取件地址、填写快递员上门取件时间后，提交预约 </v>
+            <v class="ckh guw"></v>
+        </v>
+        <v class="cr-">
+            <v class="gut">
+                <v class="guu epg"></v>
+                <v class="csb">快递员上门取件</v>
+            </v>
+            <v class="ht"> 点击按钮“立即寄回”，核对取件地址、填写快递员上门取件时间后，提交预约 </v>
+            <v class="ckh gux"></v>
+        </v>
+        <v class="cr-">
+            <v class="gut">
+                <v class="guu guv"></v>
+                <v class="csb">支付运费</v>
+            </v>
+            <v class="ht"> 快递员确认重量后将把运费金额放回到小程序上，您需支付本次退货运费 </v>
+            <v class="ckh guy"></v>
+        </v>
+        <t></t>
+    </v>
+</r>

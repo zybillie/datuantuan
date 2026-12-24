@@ -1,0 +1,62 @@
+<r style="display: contents">
+    <el usePlace title="选择通知对象"></el>
+    <v class="gl_">
+        <v class="aw2">
+            <v bind:tap="openPickUpAddress" class="glq note-address" wx:if="{{isMention}}">
+                <v class="t">自提点</v>
+                <v class="glr">
+                    <v class="address-hint-text">{{addressHintText}}</v>
+                    <v class="d"></v>
+                </v>
+            </v>
+            <v bind:tap="showSelectGoodsPanel" class="glq note-people">
+                <v class="t">商品名称</v>
+                <v class="glr"> {{goodsDisplayLabel}} <v class="d"></v>
+                </v>
+            </v>
+            <v bind:tap="showSelectDateTime" class="glq note-datetime">
+                <v class="t">订单时间</v>
+                <v class="glr">
+                    <v class="gls">{{dateDisplayLabel}}</v>
+                    <v class="d"></v>
+                </v>
+            </v>
+            <v bind:tap="showSelectOrderTypePanel" class="glq">
+                <v class="t">订单状态</v>
+                <v class="glr">
+                    <v class="cqk">{{buyersListMap[currentVerificationStatus].labelText}}</v>
+                    <v class="d"></v>
+                </v>
+            </v>
+            <v class="glq" wx:if="{{isJoinOrderRecordExist}}">
+                <v class="glu">
+                    <v class="t">过滤拼团未成功的订单</v>
+                    <v class="m2">开启后，拼团未成功的团员不会显示在通知对象中</v>
+                </v>
+                <v class="glv">
+                    <switch bind:change="onSwitchFilterGroupBuyOrder" checked="{{filterGroupingOrder}}" class="deu" color="#07C160" disabled="{{buyersListMap[currentVerificationStatus].loading}}"></switch>
+                </v>
+            </v>
+        </v>
+        <ty bind:onCheckboxChange="checkboxChange" bind:onLoadMore="getPickUpInformList" buyersListMap="{{buyersListMap}}" key="{{currentVerificationStatus}}"></ty>
+    </v>
+    <v class="tt" wx:if="{{buyersListMap[currentVerificationStatus].hasLoad&&buyersListMap[currentVerificationStatus].membersList.length===0}}">
+        <bw hintText="暂无数据"></bw>
+    </v>
+    <v class="bis"></v>
+    <t></t>
+    <v class="ha">
+        <v class="dd">
+            <v bindtap="handleSelectAll" class="c3w">
+                <v class="vr {{buyersListMap[currentVerificationStatus].selectAll?'lz':''}}"></v>
+                <text>全选</text>
+            </v>
+            <v bindtap="handleSubmit" class="hk {{buyersListMap[currentVerificationStatus].curNoticeCount<=0?'c9p':''}}"> 确定(已选{{buyersListMap[currentVerificationStatus].curNoticeCount}}人) </v>
+        </v>
+        <t></t>
+    </v>
+    <u7 bind:close="closePickUpAddress" bind:submitAddress="submitAddress" collectionNo="{{collectionNo}}" selectAllSite="{{selectAllSite}}" show="{{showPickUpAddress}}" siteNoList="{{siteNoList}}" wx:if="{{isMention&&ready&&collectionNo}}"></u7>
+    <tx allOrderSelectedTimeData="{{allOrderSelectedTimeData}}" bind:hide="hideDateTimeContainer" bind:submit="confirmDateTimeContainer" show="{{showDateTimeContainer}}"></tx>
+    <t0 bind:close="hideSelectGoodsPanel" bind:handleSearchGoods="handleSearchGoods" bind:handleSelect="handleGoodsSelect" bind:handleSelectAllGoods="handleSelectAllGoods" bind:handleSubmit="selectedGoodsSubmit" bind:handleTapSelectAllShowGoods="handleTapSelectAllShowGoods" goodsSearchInput="{{goodsSearchInput}}" selectAllGoods="{{selectAllGoods}}" selectAllShowGoods="{{selectAllShowGoods}}" selectedGoodsList="{{goodsList}}" show="{{showGoodsListPanle}}" showGoodsIdMap="{{showGoodsIdMap}}"></t0>
+    <tz bind:onClose="hideSelectOrderTypePanel" bind:onSelect="handleSelectOrderStatus" list="{{ORDER_STATUS_KEY_LIST}}" selectedId="{{currentVerificationStatus}}" wx:if="{{selectOrderStatusPanelVisible}}"></tz>
+</r>

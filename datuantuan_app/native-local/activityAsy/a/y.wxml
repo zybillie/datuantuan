@@ -1,0 +1,7 @@
+<i overDialog show wxModal bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="去管理" wx:if="{{showSupplyLimitModal}}">
+    <v class="is">
+        <v class="it">已{{supplyCnt>cntLimit?'超':'达'}}可帮卖供货团长数上限</v>
+        <v class="iu">当前可帮卖供货团长数：<text>{{supplyCnt}}</text>/{{cntLimit}}</v>
+        <v class="iv">管理建议：1. 删除不常帮卖的供货团长 2. 撤销长时间未通过的申请</v>
+    </v>
+</i>

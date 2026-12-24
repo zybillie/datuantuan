@@ -1,0 +1,1 @@
+var t=require("../../../c");(0,t.p)({p:{goodsInfo:[3,{}],btnText:[3,"添加赠品"]},d:{defaultImg:(0,t.ed)()},m:{handleClick(){this.t("onBtnClick")}}});

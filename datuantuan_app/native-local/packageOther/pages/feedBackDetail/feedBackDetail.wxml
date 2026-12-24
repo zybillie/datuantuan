@@ -1,0 +1,45 @@
+<r style="display: contents">
+    <el usePlace title="记录详情"></el>
+    <v class="bs7">
+        <v class="t">{{type}}</v>
+        <v class="d1">{{timeStr}}</v>
+    </v>
+    <v class="dd">
+        <v class="aq6">
+            <text class="fmf" wx:if="{{subType}}">{{subType}}</text>
+            <text>{{describe}}</text>
+        </v>
+        <v class="si" wx:if="{{imageList.length}}">
+            <v class="uz" wx:for="{{imageList}}" wx:key="index">
+                <g bindtap="handlePreviewImg" data-idx="{{index}}" externalClass="e_" mode="aspectFill" src="{{item}}"></g>
+            </v>
+        </v>
+    </v>
+    <block wx:if="{{orderInfo.parentOrderSn}}">
+        <v class="bs7">
+            <v class="t">投诉订单</v>
+        </v>
+        <qm externalClass="a6h" orderInfo="{{orderInfo}}"></qm>
+    </block>
+    <v class="bs7">
+        <v class="t">联系方式</v>
+    </v>
+    <v class="fl2">
+        <v class="fl3">
+            <v class="fl4">联系人</v>
+            <v class="fl5"> {{contact||'暂无'}} </v>
+        </v>
+        <v class="fl3">
+            <v class="fl4">联系电话</v>
+            <v class="fl5"> {{mobile||'暂无'}} </v>
+        </v>
+    </v>
+    <v class="fmg">
+        <t></t>
+    </v>
+    <v class="fe">
+        <v bindtap="handleCancel" class="u6">取消投诉</v>
+        <t></t>
+    </v>
+    <an id="_wxModal"></an>
+</r>

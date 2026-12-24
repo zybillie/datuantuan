@@ -1,0 +1,25 @@
+.ha5{border-radius:16rpx;overflow:hidden;width:686rpx}
+.ha5 .ha6{align-items:center;display:flex;margin-bottom:22rpx}
+.ha5 .ha7{color:#151516;font-size:30rpx;font-weight:400;height:30rpx;line-height:30rpx}
+.ha5 .b4h{background:rgba(0,0,0,.03);border-top-left-radius:16rpx;border-top-right-radius:16rpx;overflow:hidden}
+.ha5 .ha8{align-items:center;display:flex;flex-direction:row;height:28rpx;margin-top:20rpx;width:680rpx}
+.ha5 .ha8 .ha9{color:#58595b;font-size:28rpx;height:28rpx;line-height:28rpx;margin-left:14rpx}
+.ha5 .ha8 .c6l{height:16rpx;margin-left:68rpx;position:relative;width:220rpx}
+.ha5 .ha8 .c6l .ewv{background-color:#ececec;border-radius:16rpx;width:220rpx}
+.ha5 .ha8 .c6l .ewv,.ha5 .ha8 .c6l .ha_{height:16rpx;left:0;overflow:hidden;position:absolute;top:0}
+.ha5 .ha8 .c6l .ha_{background:#07c160;border-radius:14rpx;max-width:220rpx;width:0rpx}
+.ha5 .gyb{display:flex;flex-direction:column;position:relative;width:686rpx}
+.ha5 .gyb .ha-{left:0;position:absolute;top:0}
+.ha5 .gyb .ha- .hba{background-image:url(https://promotion.pddpic.com/promo/ktt/wx/b24c.png.slim.png);background-position:50%;background-repeat:no-repeat;background-size:contain;height:36rpx;margin:32rpx 4rpx 0 24rpx;width:36rpx}
+.ha5 .gyb .dd{flex:1;margin:32rpx 32rpx 0rpx 72rpx}
+.ha5 .gyb .dd .a0y{align-items:center;display:flex;justify-content:space-between;padding-right:26rpx}
+.ha5 .gyb .dd .a0y .j2{color:#151516;font-size:32rpx;font-weight:500;height:36rpx;line-height:36rpx;overflow:hidden}
+.ha5 .gyb .dd .a0y .bo4{color:#58505b;flex-shrink:0;font-size:28rpx;margin-left:4rpx}
+.ha5 .hbb{align-items:center;background:rgba(0,0,0,.03);color:#07c160;display:flex;flex-direction:row;font-size:28rpx;font-weight:400;height:100rpx;line-height:28rpx;padding-left:24rpx;text-align:center}
+.ha5 .hbb .hbc{height:36rpx;margin-right:8rpx;width:34rpx}
+.ha5 .hbb .hbd{height:22rpx;margin-left:6rpx;width:12rpx}
+.ha5 .dp-{align-items:center;background:rgba(0,0,0,.03);display:flex;justify-content:center;padding:32rpx 0}
+.ha5 .dp- text{color:#9c9c9c;font-size:26rpx;font-weight:400;height:26rpx;line-height:26rpx;margin-right:8rpx}
+.ha5 .dp- .x1{border-right:2rpx solid #9c9c9c;margin-bottom:10rpx;transform:rotate(135deg)}
+.ha5 .dp- .x1,.ha5 .dp- .zt{border-top:2rpx solid #9c9c9c;height:16rpx;width:16rpx}
+.ha5 .dp- .zt{border-left:2rpx solid #9c9c9c;transform:rotate(45deg)}

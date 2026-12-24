@@ -1,0 +1,9 @@
+<d2 bind:cancel="cancel" bind:chooseChange="onChooseChange" haveBefore="{{showOperateBefore}}" options="{{operationList}}" show="{{show}}">
+    <v bind:tap="onGotoSupplyTap" class="a_7" slot="before" wx:if="{{showOperateBefore}}">
+        <text class="a6j">前往供货团长的主页</text>
+        <v class="a_8">
+            <a src="{{supplyInfo.supplyAvatar}}" vClass="a_9"></a>
+            <text class="j2">{{supplyInfo.supplyUserName}}</text>
+        </v>
+    </v>
+</d2>

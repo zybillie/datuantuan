@@ -1,0 +1,15 @@
+<c bind:close="close">
+    <v class="hwk">
+        <v class="aq5">{{isModify?'编辑分组':'添加分组'}}</v>
+        <v class="item">
+            <v class="dd">
+                <input bindinput="changeValue" class="y4" cursorSpacing="120" maxlength="8" placeholder="最多8个字哦" value="{{groupNameVal}}"></input>
+            </v>
+            <v class="hwl">
+                <v class="hwm">{{groupNameVal.length}}</v>
+                <v class="hwn">/8</v>
+            </v>
+        </v>
+        <v bindtap="submit" class="aq8">{{isModify?'确定':'确认添加'}}</v>
+    </v>
+</c>

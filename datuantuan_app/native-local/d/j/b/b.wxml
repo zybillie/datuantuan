@@ -1,0 +1,3 @@
+<import src="../../i/a.wxml"></import>
+<template is="helpSellFooterWithAvatar" data="{{item:item,showHelpSellSelfGroup:showHelpSellSelfGroup,activityTypeText:activityTypeText,trackingInfo:trackingInfo,isFromCaptain:isFromCaptain,isHelpSellTab:isHelpSellTab,oneCreateHelpSellText:oneCreateHelpSellText,btnColor:indexFeedsSupportCardAb&&item.isSupplySupport?'#FF6722':''}}" wx:if="{{item.canHelpSellOrHasSell}}"></template>
+<template is="footerWithAvatarToC" data="{{item:item,SUB_ACTIVITY_TYPE:SUB_ACTIVITY_TYPE,LOTTERY_STATUS:LOTTERY_STATUS,activityTypeText:activityTypeText,showShareBtn:showShareBtn,showActivityBuyBtn:showActivityBuyBtn,trackingInfo:trackingInfo,showMoreOp:showMoreOp}}" wx:else></template>

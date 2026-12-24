@@ -1,0 +1,58 @@
+<r style="display: contents">
+    <el usePlace title="订阅通知设置"></el>
+    <v class="c96" wx:if="{{subscribeTipsBarVisible&&showSubscribeGuide}}">
+        <v class="c97">关注快团团公众号后可开启以下设置</v>
+        <v class="c98">
+            <v bindtap="handleSubscribeBtn" class="c99">
+                <e bind:onImpr="handleSubscribeTipsBarBtnImpr" intersectionRatio="{{0.6}}" observerClass="ca2"></e> 关注 </v>
+            <v bindtap="hideSubscribeTipsBar" class="c9_"></v>
+        </v>
+    </v>
+    <v>
+        <v class="ck-" wx:for="{{msgPushList}}" wx:for-index="listIndex" wx:for-item="listItem" wx:key="listIndex">
+            <v>
+                <v class="c9-" wx:for="{{listItem}}" wx:key="index">
+                    <e bind:onImpr="handleSettingItemImpr" extParams="{{item.extParams}}" intersectionRatio="{{0.6}}" observerClass="ca2"></e>
+                    <v class="ct7">
+                        <v class="c_a">{{item.nickname}}</v>
+                        <v class="c_b">{{item.accountDesc}}</v>
+                    </v>
+                    <v bind:tap="switchSupplyGroupPicker" class="c_c" wx:if="{{item.accountId===HELP_SELL_INFORM_ID}}">
+                        <v class="c_d">{{subscribeAccept?SUPPLY_GROUP_PUSH_TIME_RANGE[ pickerFrequencyIdIdexMap[HELP_SELL_INFORM_ID] ].name:'不开启'}}</v>
+                        <v class="ev"></v>
+                    </v>
+                    <picker bindchange="onPushTimeChange" catchtap="handleSubscribe" data-account-id="{{item.accountId}}" disabled="{{showSubscribeGuide}}" range="{{PUSH_TIME_RANGE}}" rangeKey="name" value="{{pickerFrequencyIdIdexMap[item.accountId]}}" wx:elif="{{item.canSetFrequency}}">
+                        <v class="c_c">
+                            <v class="c_d">{{PUSH_TIME_RANGE[ pickerFrequencyIdIdexMap[item.accountId] ].name}}</v>
+                            <v class="ev"></v>
+                        </v>
+                    </picker>
+                    <switch bindchange="modifyMsgPushSetting" catchtap="handleSubscribe" checked="{{item.needPush}}" color="#07C160" data-account-id="{{item.accountId}}" disabled="{{showSubscribeGuide}}" style="scale: 0.88" wx:else></switch>
+                </v>
+            </v>
+        </v>
+    </v>
+    <c bindclose="handleCloseGuideDlg" wx:if="{{guideDialogVisible}}">
+        <v class="c_e">
+            <v class="t">关注快团团公众号</v>
+            <v class="d4">即可接受每日运营日报，新订单等通知</v>
+            <v catchtap="handleForwardArticle" class="btn">立即关注</v>
+        </v>
+    </c>
+    <p slow bind:close="switchSupplyGroupPicker" show="{{supplyGroupPickerShow}}">
+        <v class="c_f" slot="body">
+            <v class="t">供货团长开团定时通知</v>
+            <v class="dl">为了避免打扰，在晚10点-早7点不做消息推送</v>
+            <picker-view bindchange="handlePickerViewChange" style="width: 100%; height: 336rpx" value="{{[supplyGroupPickerIdx]}}">
+                <picker-view-column>
+                    <v class="bu4" wx:for="{{SUPPLY_GROUP_PUSH_TIME_RANGE}}" wx:key="value">{{item.name}}</v>
+                </picker-view-column>
+            </picker-view>
+            <v class="s-">
+                <v bindtap="switchSupplyGroupPicker" class="btn _">取消</v>
+                <v bindtap="handleConfirmSupplyGroup" class="btn aa">确定</v>
+            </v>
+        </v>
+    </p>
+    <d8 bind:changeSubscribeGuide="changeSubscribeGuide" bind:subscribeInfo="handleSubscribeInfo" bind:updateLockSubStatus="updateLockSubStatus" checkTemplate="{{newGoodsIds}}" guideSrc="{{imgUtil.getCDNImgURL('wx/b51b')}}" id="subscribeGuide" triggerSubscribe="{{triggerSubscribe}}"></d8>
+</r>

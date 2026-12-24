@@ -1,0 +1,20 @@
+<e useNew log="9955075" wx:if="{{!isLoading}}">
+    <v bindtap="close" catch:touchmove="tu" class="ax4">
+        <v class="sku-header" style="top: {{kttHeader.statusBarHeight}}px; height: {{kttHeader.navBarHeight-kttHeader.statusBarHeight}}px"> {{curIdx+1}}/{{total}} </v>
+        <swiper bindchange="handleChange" class="ax5" current="{{curIdx}}">
+            <swiper-item wx:for="{{goodsImgList}}" wx:key="index">
+                <g externalClass="ax6" mode="aspectFill" src="{{item.imageUrl||goodsImg}}"></g>
+            </swiper-item>
+        </swiper>
+        <v class="bwt">
+            <v catch:tap="goToGoods" class="a8x">
+                <v class="t"> {{title}} </v>
+            </v>
+            <v class="ap9">
+                <v class="ep">
+                    <text>¥</text>{{activityPrice}}</v>
+                <v bind:tap="goToGoods" class="btn">跟团购买</v>
+            </v>
+        </v>
+    </v>
+</e>

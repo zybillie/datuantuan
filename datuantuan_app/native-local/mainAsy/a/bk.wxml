@@ -1,0 +1,5 @@
+<c bind:close="close">
+    <v class="a60">
+        <v bind:tap="handleConfirm" class="dn" id="dialog"></v>
+    </v>
+</c>

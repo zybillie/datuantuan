@@ -1,0 +1,58 @@
+<p show bind:close="close">
+    <scroll-view scrollY class="br4" slot="body">
+        <v class="b6-">
+            <v bindtap="close" class="bq"></v>
+            <v class="ur">
+                <a mode="aspectFill" src="{{captainData.avatar}}" vClass="g3"></a>
+                <a src="{{captainData.avatarFrame}}" vClass="qo" wx:if="{{captainData.avatarFrame}}"></a>
+            </v>
+            <v class="j">{{captainData.nickName}}</v>
+        </v>
+        <v class="coz" wx:if="{{tagList.length>0}}">
+            <iy tagListClass="qx" tagList="{{tagList}}"></iy>
+        </v>
+        <v class="hkr" wx:if="{{captainData.followerCount||captainData.orderCount}}">
+            <v class="d_j">
+                <v class="ka">{{captainData.followerCount}}</v>
+                <v class="ea5">团员数</v>
+            </v>
+            <v class="d_j">
+                <v class="ka">{{captainData.userVisibleActivityCount}}</v>
+                <v class="ea5">优质团购</v>
+            </v>
+            <v class="d_j">
+                <v class="ka">{{captainData.orderCount}}</v>
+                <v class="ea5">跟团人次</v>
+            </v>
+        </v>
+        <block wx:if="{{commentsList.length>0}}">
+            <v class="hks">
+                <v class="hkt">团员晒单</v>
+                <v class="hku" wx:for="{{labelList}}" wx:key="index">{{item.labelName}}</v>
+            </v>
+            <v class="chh">
+                <v class="dv" wx:for="{{commentsList}}" wx:key="index">
+                    <v class="d3">“<v class="dd">{{item.commentsInfo.doc}}</v>”</v>
+                    <a lazyLoad resizeWidth="{{63}}" src="{{tools.getElementsUrl( item.commentsInfo.elementsInfo[0] )}}" vClass="gf" wx:if="{{tools.getElementsUrl( item.commentsInfo.elementsInfo[0] )}}"></a>
+                </v>
+            </v>
+        </block>
+        <v class="b2z">基础信息</v>
+        <e useNew log="10332674" wx:if="{{captainData.hasCertification}}">
+            <v bindtap="C7" class="vy">
+                <a src="wx/03cc58" vClass="hkx"></a>
+                <v class="d_a">{{captainData.certifiedType===2?'个人店铺声明':'团长资质'}}</v>
+                <v>已上传</v>
+                <v class="ev"></v>
+            </v>
+        </e>
+        <v class="vy hkv" wx:if="{{specialShowType===SPECIAL_SHOW_TYPE.NORMAL&&captainData.introduction||specialShowType===SPECIAL_SHOW_TYPE.HIDE_PERSONAL_DES&&captainData.publicCaptainTextPreview}}">
+            <v class="hkw">
+                <a src="wx/4e4419" vClass="hkx"></a>
+                <v class="d_a">团长介绍</v>
+            </v>
+            <v class="dzg">{{specialShowType===SPECIAL_SHOW_TYPE.HIDE_PERSONAL_DES?captainData.publicCaptainTextPreview||'我是团长'+captainData.userName+'，欢迎您来到我的团购':captainData.introduction}}</v>
+        </v>
+        <t></t>
+    </scroll-view>
+</p>

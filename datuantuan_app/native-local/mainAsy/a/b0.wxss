@@ -1,0 +1,11 @@
+.tp{background:#fff;overflow:hidden;width:100%}
+.tp .a9m{align-items:center;display:flex;justify-content:space-between;padding:18rpx 32rpx}
+.tp .a9m .a9n{background-color:rgba(0,0,0,.03);border-radius:8rpx;color:#58595b;font-size:28rpx;height:60rpx;line-height:60rpx;text-align:center;width:218rpx}
+.tp .a9m .a9n.lz{background-color:rgba(7,193,96,.12);color:var(--theme-color-green,#07c160)}
+.tp .scroll-container{height:calc(80vh - 108rpx - 96rpx)}
+.tp .scroll-container .tq{padding-left:32rpx}
+.tp .tr{align-items:center;background:#fff;border-bottom:1px solid rgba(0,0,0,.03);display:flex;height:auto;justify-content:space-between;min-height:110rpx;padding:26rpx 32rpx 26rpx 0}
+.tp .tr .j2 .l_{color:#151516;font-size:30rpx;line-height:42rpx;max-height:42rpx;max-width:622rpx;overflow:hidden}
+.tp .tr .j2 .d1{align-items:center;color:#9c9c9c;display:flex;font-size:24rpx;line-height:36rpx;margin-top:4rpx}
+.tp .tr .j2 .d1 .a9o{background-color:rgba(255,103,34,.12);border-radius:4rpx;color:#ff6722;font-size:24rpx;line-height:36rpx;margin-left:18rpx;padding:0 8rpx}
+.tp .tr .gu{background-image:url("https://promotion.pddpic.com/promo/ktt/wx/3fba.png.slim.png");background-position:50%;background-repeat:no-repeat;background-size:contain;height:28rpx;width:32rpx}

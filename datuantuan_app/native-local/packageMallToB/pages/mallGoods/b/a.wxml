@@ -1,0 +1,8 @@
+<v class="a1e" style="padding-top: {{kttHeader.navBarHeightRpx}}rpx;margin-top:-{{kttHeader.navBarHeightRpx}}rpx">
+    <v bindtap="changeTab" class="a1f {{item.tabKey===selectTabKey?'a1g':''}}" data-index="{{index}}" data-tab="{{item.tabKey}}" wx:for="{{tabs}}" wx:key="tabKey">
+        <v class="a97">{{item.value}}</v>
+    </v>
+    <v bindtap="ahj" class="a1f huu">分类管理</v>
+    <v class="huv"></v>
+    <t></t>
+</v>

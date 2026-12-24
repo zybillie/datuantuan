@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.s=void 0,exports.s={url:"/api/ktt_vip/common/share_after_order/report",$c:!0,$e:!0,$s:!0};

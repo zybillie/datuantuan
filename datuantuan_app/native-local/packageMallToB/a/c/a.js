@@ -1,0 +1,1 @@
+(0,require("../../../c").p)({p:{show:[2,!1],config:[3,{}]},m:{handleClose(){this.t("close")},handleCancel(){this.t("close"),this.t("cancel")},handleConfirm(){this.t("confirm")}}});

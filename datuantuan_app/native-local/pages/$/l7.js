@@ -1,0 +1,1 @@
+var e=require("../../c"),t=require("./av");(0,e.p)({attached(){this.$impr({page_el_sn:t.t.payTimeoutPop})},m:{close(){this.$click({page_el_sn:t.t.payTimeoutClose}),this.t("close")},confirm(){this.$click({page_el_sn:t.t.payTimeoutConfirm}),this.t("close")}}});

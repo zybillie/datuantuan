@@ -1,0 +1,1 @@
+var a = (function (a){var b = [];if (!a){return('')};if (a.kttFontScale){b.push('--ktt-font-scale: ' + a.kttFontScale)};if (a.isAcgTheme){b.push('--theme-color-green: #7B4EFF; --theme-color-green-a: 128;--theme-color-green-b: 78;--theme-color-green-c: 255;')};if (a.hasShopCartWidget){b.push('--widget-bottom: 344rpx;')};return(b.join(';'))});module.exports.attachCssVars = a;

@@ -1,0 +1,22 @@
+<scroll-view scrollWithAnimation scrollX class="bs0 tabs-class" scrollLeft="{{scrollLeft}}" style="height: {{height}}rpx" wx:if="{{!halfBetween}}">
+    <slot wx:if="{{customTabItem}}"></slot>
+    <block wx:else>
+        <v bindtap="nn" class="tab-container tab-item-container" data-index="{{index}}" data-log="{{tabsMap[item].log}}" data-value="{{item}}" wx:for="{{tabs}}" wx:key="*this">
+            <v class="tab-item tab-item-class {{selectTabKey===item?' bs2 active-tab-item':' normal-font inactive-tab-item'}} {{showPop&&tabsMap[item].popText?'bs1':''}}" style="height: {{height}}rpx; line-height: {{height}}rpx;"> {{tabsMap[item].formatName}}<block wx:if="{{showCnt}}">({{tabsMap[item].visibleCount}})</block>
+                <v class="bs3" style="top: {{height/2-21}}rpx" wx:if="{{showPop&&tabsMap[item].popText}}"> {{tabsMap[item].popText}} </v>
+            </v>
+        </v>
+    </block>
+</scroll-view>
+<scroll-view scrollWithAnimation scrollX class="bs0 tabs-class" scrollLeft="{{scrollLeft}}" style="height: {{height}}rpx" wx:if="{{halfBetween}}">
+    <slot wx:if="{{customTabItem}}"></slot>
+    <block wx:else>
+        <v class="bs4" wx:for="{{tabs}}" wx:key="*this">
+            <v bindtap="nn" class="tab-container tab-item-container" data-index="{{index}}" data-value="{{item}}">
+                <v class="tab-item tab-item-class {{selectTabKey===item?'bs2':' normal-font inactive-tab-item'}} {{showPop&&tabsMap[item].popText?'bs1':''}}" style="height: {{height}}rpx; line-height: {{height}}rpx;"> {{tabsMap[item].formatName}}<block wx:if="{{showCnt}}">({{tabsMap[item].visibleCount}})</block>
+                    <v class="bs3" style="top: {{height/2-15}}rpx" wx:if="{{showPop&&tabsMap[item].popText}}"> {{tabsMap[item].popText}} </v>
+                </v>
+            </v>
+        </v>
+    </block>
+</scroll-view>

@@ -1,0 +1,20 @@
+<c canBgClose="{{false}}" showClose="{{false}}">
+    <v class="hor">
+        <image class="hos" src="https://promotion.pddpic.com/promo/ktt/wx/047a.png.slim.png"></image>
+        <v>重启团购中…</v>
+        <v class="hot">
+            <v class="lz" style="width: {{width}}%"></v>
+        </v>
+        <swiper class="dl" current="{{current}}">
+            <swiper-item>
+                <v>正在检查您的团购配置</v>
+            </swiper-item>
+            <swiper-item>
+                <v>正在为您累计商品销量，请耐心等待</v>
+            </swiper-item>
+            <swiper-item>
+                <v>团购重启即将完成，请稍后</v>
+            </swiper-item>
+        </swiper>
+    </v>
+</c>

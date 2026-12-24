@@ -1,0 +1,1 @@
+var e=require("../../../c"),i=require("../../c");(0,e.f_)({pageProperties:i.a1,behaviors:[],initProperties:{},data:{},methods:{onSign(){this.$showToast({title:"该功能已关闭"}),setTimeout(()=>{(0,e.dz)({url:e.L.index})},1500)}}});

@@ -1,0 +1,48 @@
+<r style="display: contents">
+    <el usePlace title="提醒补货用户"></el>
+    <v class="ddw">
+        <v class="adg">
+            <v class="fj">
+                <j>
+                    <g externalClass="aco" mode="aspectFill" resizeWidth="276" src="{{goodsInfo.imgUrl}}"></g>
+                </j>
+            </v>
+            <v class="z_">
+                <v class="_a">{{goodsInfo.goodsName}}</v>
+                <v class="ai0">{{goodsInfo.goodsDesc}}</v>
+                <v class="ddx">
+                    <v class="ddy" wx:if="{{goodsInfo.limitBuy}}">限购{{goodsInfo.limitBuy}}件</v>
+                    <v class="ddz" wx:if="{{goodsInfo.purchasedNum}}">已团{{goodsInfo.purchasedNum}}件</v>
+                </v>
+                <v class="dd0">
+                    <v class="dd1">
+                        <text>￥</text>{{goodsInfo.fmtPrice}}</v>
+                    <v class="ax8" wx:if="{{goodsInfo.selectSkuName}}">/{{goodsInfo.selectSkuName}}</v>
+                </v>
+            </v>
+        </v>
+        <v class="dd2">
+            <v class="dd3" wx:if="{{totalRemind}}">
+                <v class="t">以下团员提醒{{quantity?'过':''}}你补货</v>
+                <v class="vz"> 共{{totalRemind}}位团员提醒{{quantity?'过':''}}你补货<text wx:if="{{!hideSelfRemind}}">，其中{{selfRemind}}位是您的团员</text>
+                </v>
+            </v>
+            <v class="acj" wx:if="{{list.length}}">
+                <s bind:loadMore="queryGoodsRemindList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="">
+                    <v class="ack" wx:for="{{list}}" wx:key="createdAt">
+                        <j>
+                            <g externalClass="h" mode="aspectFill" resizeWidth="96" src="{{item.userAvatar}}"></g>
+                        </j>
+                        <v class="dy">
+                            <v class="left">
+                                <v class="amt">{{item.userNickname}}</v>
+                                <v class="d1">{{item.timeSpan}}</v>
+                            </v>
+                            <v bind:tap="goToChat" class="a13" data-user-no="{{item.userNo}}" wx:if="{{item.isMember}}"></v>
+                        </v>
+                    </v>
+                </s>
+            </v>
+        </v>
+    </v>
+</r>

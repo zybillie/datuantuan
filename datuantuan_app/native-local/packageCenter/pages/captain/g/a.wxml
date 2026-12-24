@@ -1,0 +1,115 @@
+<v class="hk7">
+    <block wx:if="{{wordMouthInfo.status===PUBLIC_PRAISR_STATUS.LOCKED&&(isB||isAdmin)}}">
+        <v bindtap="tC" class="a26">
+            <a mode="heightFix" src="wx/5387" vClass="a3s"></a>
+            <v class="a3d">
+                <v class="d4">未解锁</v>
+                <v class="a3e"></v>
+                <v class="hky"></v>
+            </v>
+        </v>
+        <v bindtap="handleToHelpSell" class="b9n">
+            <v class="b9z hk3">
+                <v class="hkz">
+                    <v class="hk0" wx:if="{{statAndRepoStatOption.length}}"> 帮卖介绍： <block wx:for="{{statAndRepoStatOption}}">
+                            <text class="eh2" wx:if="{{index!==0}}"></text>
+                            <text class="hk1">{{item.title}}</text>
+                            <text class="hk2">{{item.num}}</text>
+                            <text class="hk2">{{item.baseUnit}}</text>
+                        </block>
+                    </v>
+                    <v class="b9x intro-arrow">{{captainData.introTextPreview||'我是团长'+captainData.userName+'，邀请您来帮卖'}}</v>
+                </v>
+                <v class="ev" wx:if="{{captainData.showSupplyIntro}}"></v>
+            </v>
+        </v>
+    </block>
+    <v class="b9n b9r" wx:elif="{{wordMouthInfo.status===PUBLIC_PRAISR_STATUS.HAD_RECEIVE}}">
+        <v catchtap="{{isHelpSell?'C6':''}}" class="bww">
+            <a mode="heightFix" src="{{MARK_OTHER_INFO[wordMouthInfo.subType].icon}}" vClass="a3s"></a>
+            <swiper autoplay circular vertical class="a8z" duration="300" easingFunction="easeInOutCubic" interval="3000">
+                <swiper-item>
+                    <v class="b9t">已超越同期<text>{{MARK_OTHER_INFO[wordMouthInfo.subType].rate}}</text>的团长</v>
+                </swiper-item>
+                <swiper-item>
+                    <v class="b9t">
+                        <a src="wx/016a"></a>已开启订单保护期 </v>
+                </swiper-item>
+            </swiper>
+            <block wx:if="{{isHelpSell}}">
+                <v class="b9s">查看详情</v>
+                <a src="wx/fa04.png" vClass="b9u"></a>
+            </block>
+            <v catchtap="e9" class="b9y hk5" wx:elif="{{!noBtn}}">申请帮卖</v>
+            <v catchtap="showApplyToast" class="b9y hk5" wx:elif="{{helpSellApplyIsUnderReview}}">申请中</v>
+        </v>
+        <v catchtap="{{isHelpSell?'':'handleToHelpSell'}}" class="b9o">
+            <v class="a81" data-user-no="{{captainData.userNo}}">
+                <v class="b9p">
+                    <v class="b9q">72小时发货率:</v>
+                    <v class="gq">
+                        <text>{{shpRto}}</text>%</v>
+                </v>
+                <v class="b9p">
+                    <v class="b9q">好评率:</v>
+                    <v class="gq">
+                        <text>{{posEvalRto}}</text>%</v>
+                </v>
+                <v class="b9p">
+                    <v class="b9q">售后率排名:</v>
+                    <v class="gq">前<text>{{weightedCrtAfsRto}}</text>%</v>
+                </v>
+            </v>
+            <v class="hky" wx:if="{{!isHelpSell&&(captainData.showSupplyIntro||isSelf||isAdmin)}}"></v>
+        </v>
+    </v>
+    <v class="b9n" wx:elif="{{isHelpSell||captainData.showHelpSellSection||captainData.showSupplyIntro}}">
+        <v bindtap="C6" class="hk4" style="border-bottom: 0" wx:if="{{isHelpSell}}">
+            <v class="b9v">供货团长详情</v>
+            <v class="b9q" wx:if="{{bubbleList.length}}">
+                <block wx:if="{{bubbleList[bubbleIndex].showCount}}">{{bubbleList[bubbleIndex].count}}人评价他“{{bubbleList[bubbleIndex].name}}”</block>
+                <block wx:else>团长们评价他“{{bubbleList[bubbleIndex].name}}”</block>
+            </v>
+            <v class="ev"></v>
+        </v>
+        <v bindtap="handleToHelpSell" class="b9w" wx:elif="{{captainData.showHelpSellSection||captainData.showSupplyIntro}}">
+            <v class="bs7 {{isSelf&&!captainData.introTextPreview?'hk6':''}}">
+                <v class="t">帮卖介绍</v>
+                <v class="b9y" wx:if="{{isSelf&&!captainData.introTextPreview}}">去填写</v>
+                <v catchtap="e9" class="b9y" data-tracking="{{trackingInfo.applyRecommendHelpSellEle}}" wx:elif="{{!noBtn}}">申请帮卖</v>
+                <v catchtap="showApplyToast" class="b9y" wx:elif="{{helpSellApplyIsUnderReview}}">申请中</v>
+            </v>
+            <v class="b9z" wx:if="{{!(!captainData.introTextPreview&&isSelf)}}">
+                <v class="hkz">
+                    <v class="hk0" wx:if="{{statAndRepoStatOption.length}}">
+                        <block wx:for="{{statAndRepoStatOption}}">
+                            <text class="eh2" wx:if="{{index!==0}}"></text>
+                            <text class="hk1">{{item.title}}</text>
+                            <text class="hk2">{{item.num}}</text>
+                            <text class="hk2">{{item.baseUnit}}</text>
+                        </block>
+                    </v>
+                    <v class="b9x intro-arrow">{{captainData.introTextPreview||'我是团长'+captainData.userName+'，邀请您来帮卖'}}</v>
+                </v>
+                <v class="ev" wx:if="{{captainData.showSupplyIntro}}"></v>
+            </v>
+        </v>
+    </v>
+    <v1 bind:cacheCompData="C_" isB="{{isB}}" loadCaptainInfoFinish="{{loadCaptainInfoFinish}}" ownerUserNo="{{captainData.userNo}}" postOrderInfo="{{postOrderItemCacheData.postOrderInfo}}" total="{{postOrderItemCacheData.total}}" waitCopyMaterialNum="{{postOrderItemCacheData.waitCopyMaterialNum}}"></v1>
+    <v class="hk8" wx:if="{{tabs&&tabs.length}}">
+        <v bind:tap="C9" class="tab-item" data-item="{{item}}" wx:for="{{tabs}}" wx:key="tag">
+            <a src="{{item.icon}}" vClass="a0n"></a>
+            <v class="hk9">
+                <v class="e_0">{{item.text}}</v>
+                <v class="hk_" wx:if="{{(tabs.length===1||tabs.length===2)&&item.ownerDes}}"> {{item.ownerDes}} </v>
+                <v class="ev"></v>
+            </v>
+            <v class="b1c {{tabs.length>2?'hk-':''}}" wx:if="{{tabs.length>1&&index!==tabs.length-1}}"></v>
+        </v>
+    </v>
+</v>
+<i customWXTitleSlot overDialog wxModal id="xc_unlock_help_sell">
+    <v class="xc-modal-title">帮卖团长完成1单</v>
+    <v class="xc-modal-title">可解锁团长相册素材</v>
+</i>
+<ea isFromApplyHelpSell bind:close="bC" bind:submit="submitApplyHelpSellDialog" organizer="{{captainData}}" wx:if="{{auditHelpSell}}"></ea>

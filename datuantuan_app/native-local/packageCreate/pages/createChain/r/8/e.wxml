@@ -1,0 +1,9 @@
+<template name="goodsName">
+    <v class="dot">
+        <v class="bfw j2">{{name}}</v>
+        <v class="c2x">
+            <v class="dr_" wx:if="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditGoodsName]}}">{{goodsMap[item].goodsName}}</v>
+            <input bindblur="handleStandardBlur" bindfocus="onGoodsNameFocus" bindinput="onGoodsNameInput" class="dr_" confirmType="next" data-maxlength="{{120}}" data-maxmessage="{{name}}不能超过120个字符" data-path="goodsMap.{{item}}.goodsName" placeholder="{{placeholder}}" placeholderClass="c" value="{{goodsMap[item].goodsName}}" wx:else></input>
+        </v>
+    </v>
+</template>

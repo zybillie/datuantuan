@@ -1,0 +1,27 @@
+<p show slow bind:close="close" title="{{freeze.desc}}" titleClass="bk_">
+    <v catchtap="Br" class="np" slot="sup-title"></v>
+    <v class="hji" slot="body">
+        <v class="hjj">
+            <v class="mn">
+                <v class="hjk">订单号</v>
+                <v class="hjk">子订单号</v>
+                <v class="hjk">冻结金额</v>
+            </v>
+            <scroll-view scrollY class="dju">
+                <s bind:loadMore="Bo" hasMore="{{hasNext}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{100}}" wx:if="{{freezeList.length>0}}">
+                    <v class="hjl" wx:for="{{freezeList}}" wx:key="index">
+                        <v class="hjk fbz">{{item.parentOrderSn}}</v>
+                        <v class="hjk fbz">{{item.orderSn}}</v>
+                        <v class="hjk fbz">{{item.amount}}</v>
+                    </v>
+                </s>
+                <bw hintText="暂无数据" wx:else></bw>
+            </scroll-view>
+        </v>
+        <hw bindconfirm="Bm" confirmClass="f4n" okText="导出到邮箱" type="confirm"></hw>
+    </v>
+</p>
+<wn bind:close="Bm" exportUrl="/api/ktt_export/order/async_high_risk_frozen_excel" wx:if="{{showEmailDialog}}"></wn>
+<i overDialog bind:confirm="Br" confirmText="知道了" wx:if="{{showGuide}}">
+    <g externalClass="a0s" src="https://promotion.pddpic.com/promo/ktt/mht/bc7613.png.slim.png"></g>
+</i>
