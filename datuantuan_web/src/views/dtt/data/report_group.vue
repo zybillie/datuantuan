@@ -61,13 +61,13 @@
           min-width="100"
         />
         <el-table-column prop="totalCustomers" label="全部客户人数" min-width="110" />
-        <el-table-column prop="totalPayAmount" label="全部客户支付金额" min-width="125" />
-        <el-table-column prop="totalPayOrders" label="全部客户支付订单数" min-width="135" />
-        <el-table-column prop="totalRefundAmount" label="全部客户退款金额" min-width="125" />
-        <el-table-column prop="newCustomers" label="新客户人数" min-width="100" />
-        <el-table-column prop="newPayOrders" label="新客户支付订单数" min-width="125" />
-        <el-table-column prop="newFirstPayAmount" label="新客户首单支付金额" min-width="135" />
-        <el-table-column prop="newFirstRefundAmount" label="新客户首单退款金额" min-width="135" />
+        <el-table-column prop="totalPayAmount" label="全部客户支付金额" min-width="108" />
+        <el-table-column prop="totalPayOrders" label="全部客户支付订单数" min-width="118" />
+        <el-table-column prop="totalRefundAmount" label="全部客户退款金额" min-width="108" />
+        <el-table-column prop="newCustomers" label="新客户人数" min-width="76" />
+        <el-table-column prop="newPayOrders" label="新客户支付订单数" min-width="108" />
+        <el-table-column prop="newFirstPayAmount" label="新客户首单支付金额" min-width="118" />
+        <el-table-column prop="newFirstRefundAmount" label="新客户首单退款金额" min-width="118" />
       </el-table>
 
       <div class="pager-bar">
@@ -318,4 +318,5 @@ function exportReport() {
   margin-top: 14px;
 }
 </style>
+
 
