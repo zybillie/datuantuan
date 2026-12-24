@@ -184,14 +184,14 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
     const goodsCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM goods')?.c ?? 0);
     if (goodsCount === 0) {
       db.run(
-        `INSERT INTO goods (id, captain_id, library_category_id, platform_category_id, platform_category_path, title, subtitle, price_fen, original_price_fen, stock, sales_count, status)
-         VALUES (1, 1, ?, 423, '男装 > 衬衫 > 衬衫', '新疆长绒棉免烫白衬衫', '纯棉透气 经典版型', 12900, 16900, 100, 12, 1)`,
-        [DEFAULT_DAILY_GOODS_ID],
+        `INSERT INTO goods (id, captain_id, library_category_id, platform_category_id, platform_category_path, title, subtitle, cover_url, images_json, price_fen, original_price_fen, stock, sales_count, status)
+         VALUES (1, 1, ?, 423, '男装 > 衬衫 > 衬衫', '新疆长绒棉免烫白衬衫', '纯棉透气 经典版型', ?, ?, 12900, 16900, 100, 12, 1)`,
+        [DEFAULT_DAILY_GOODS_ID, SEED_GOODS_IMAGES.shirt.coverUrl, JSON.stringify(SEED_GOODS_IMAGES.shirt.images)],
       );
       db.run(
-        `INSERT INTO goods (id, captain_id, library_category_id, platform_category_id, platform_category_path, title, subtitle, price_fen, original_price_fen, stock, sales_count, status)
-         VALUES (2, 1, ?, 1, '时令鲜果', '丹东红颜九九草莓 3斤装', '产地直发 现摘现发', 5990, 7990, 80, 26, 1)`,
-        [DEFAULT_FRESH_FRUIT_ID],
+        `INSERT INTO goods (id, captain_id, library_category_id, platform_category_id, platform_category_path, title, subtitle, cover_url, images_json, price_fen, original_price_fen, stock, sales_count, status)
+         VALUES (2, 1, ?, 1, '时令鲜果', '丹东红颜九九草莓 3斤装', '产地直发 现摘现发', ?, ?, 5990, 7990, 80, 26, 1)`,
+        [DEFAULT_FRESH_FRUIT_ID, SEED_GOODS_IMAGES.strawberry.coverUrl, JSON.stringify(SEED_GOODS_IMAGES.strawberry.images)],
       );
       db.run(
         `INSERT INTO goods_skus (goods_id, sku_name, price_fen, stock, sku_code)
@@ -231,6 +231,40 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
          WHERE status != 3
            AND (library_category_id IS NULL OR library_category_id NOT IN (SELECT id FROM goods_library_categories))`,
         [DEFAULT_UNCATEGORIZED_ID],
+      );
+
+      // Idempotent backfill of real HTTPS cover_url & images_json for persisted seed goods with empty images
+      db.run(
+        `UPDATE goods
+         SET cover_url = ?
+         WHERE status != 3
+           AND (id = 1 OR title = '新疆长绒棉免烫白衬衫')
+           AND (cover_url IS NULL OR TRIM(cover_url) = '')`,
+        [SEED_GOODS_IMAGES.shirt.coverUrl],
+      );
+      db.run(
+        `UPDATE goods
+         SET images_json = ?
+         WHERE status != 3
+           AND (id = 1 OR title = '新疆长绒棉免烫白衬衫')
+           AND (images_json IS NULL OR TRIM(images_json) = '' OR TRIM(images_json) = '[]')`,
+        [JSON.stringify(SEED_GOODS_IMAGES.shirt.images)],
+      );
+      db.run(
+        `UPDATE goods
+         SET cover_url = ?
+         WHERE status != 3
+           AND (id = 2 OR title LIKE '丹东红颜九九草莓%')
+           AND (cover_url IS NULL OR TRIM(cover_url) = '')`,
+        [SEED_GOODS_IMAGES.strawberry.coverUrl],
+      );
+      db.run(
+        `UPDATE goods
+         SET images_json = ?
+         WHERE status != 3
+           AND (id = 2 OR title LIKE '丹东红颜九九草莓%')
+           AND (images_json IS NULL OR TRIM(images_json) = '' OR TRIM(images_json) = '[]')`,
+        [JSON.stringify(SEED_GOODS_IMAGES.strawberry.images)],
       );
     }
 
