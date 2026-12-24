@@ -323,4 +323,143 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
       list,
     });
   });
+
+  // 5. 团长主页详情（基本信息、粉丝数、是否已关注、在售团购活动与自提点）
+  app.get<{ Params: { id: string } }>('/api/captains/:id', async (request, reply) => {
+    const captainId = Number(request.params.id);
+    if (!Number.isFinite(captainId) || captainId <= 0) {
+      return reply.code(400).send(fail(40040, '非法团长 ID'));
+    }
+
+    const captain = db.get<{
+      id: number;
+      nickname: string;
+      shop_name: string;
+      avatar_url: string;
+      phone: string;
+      role: string;
+      real_name: string;
+      created_at: string;
+    }>(
+      'SELECT id, nickname, shop_name, avatar_url, phone, role, real_name, created_at FROM users WHERE id = ? AND status = 1',
+      [captainId],
+    );
+    if (!captain) {
+      return reply.code(404).send(fail(40440, '团长不存在'));
+    }
+
+    const authUser = getOptionalAuthUser(request);
+    const followerId = authUser ? authUser.userId : 0;
+
+    const followerCount = Number(
+      db.get<{ c: number }>('SELECT COUNT(*) AS c FROM captain_follows WHERE captain_id = ?', [captainId])?.c ?? 0,
+    );
+    const isFollowing = followerId
+      ? Boolean(
+          db.get<{ id: number }>(
+            'SELECT id FROM captain_follows WHERE follower_id = ? AND captain_id = ?',
+            [followerId, captainId],
+          ),
+        )
+      : false;
+
+    const activityRows = db.all<{
+      id: number;
+      captain_id: number;
+      title: string;
+      description: string;
+      cover_url: string;
+      status: number;
+      start_time: string;
+      end_time: string;
+      order_count: number;
+      gmv_fen: number;
+      created_at: string;
+      updated_at: string;
+    }>(
+      `SELECT id, captain_id, title, description, cover_url, status, start_time, end_time,
+              order_count, gmv_fen, created_at, updated_at
+       FROM activities
+       WHERE captain_id = ? AND status = 1
+       ORDER BY id DESC`,
+      [captainId],
+    );
+
+    const activities = activityRows.map((a) => {
+      const goodsRows = db.all<{
+        goods_id: number;
+        title: string;
+        cover_url: string;
+        price_fen: number;
+        original_price_fen: number;
+        stock: number;
+        sales_count: number;
+      }>(
+        `SELECT g.id AS goods_id, g.title, g.cover_url, g.price_fen, g.original_price_fen, g.stock, g.sales_count
+         FROM activity_goods ag
+         INNER JOIN goods g ON g.id = ag.goods_id
+         WHERE ag.activity_id = ?
+         ORDER BY ag.id ASC`,
+        [a.id],
+      );
+      const prices = goodsRows.map((g) => Number(g.price_fen || 0)).filter((p) => p > 0);
+      return {
+        id: Number(a.id),
+        captainId: Number(a.captain_id),
+        title: a.title,
+        description: a.description,
+        coverUrl: a.cover_url || goodsRows[0]?.cover_url || '',
+        status: Number(a.status),
+        startTime: a.start_time,
+        endTime: a.end_time,
+        orderCount: Number(a.order_count || 0),
+        gmvFen: Number(a.gmv_fen || 0),
+        minPriceFen: prices.length > 0 ? Math.min(...prices) : 0,
+        goodsCount: goodsRows.length,
+        goods: goodsRows.map((g) => ({
+          id: Number(g.goods_id),
+          title: g.title,
+          coverUrl: g.cover_url || '',
+          priceFen: Number(g.price_fen || 0),
+          originalPriceFen: Number(g.original_price_fen || 0),
+          stock: Number(g.stock || 0),
+          salesCount: Number(g.sales_count || 0),
+        })),
+        createdAt: a.created_at,
+        updatedAt: a.updated_at,
+      };
+    });
+
+    const pickupPoints = db
+      .all<Record<string, unknown>>(
+        'SELECT id, name, contact_name, contact_phone, province, city, district, address, business_hours, status FROM pickup_points WHERE captain_id = ? AND status = 1 ORDER BY id DESC',
+        [captainId],
+      )
+      .map((p) => ({
+        id: Number(p.id),
+        name: String(p.name || ''),
+        contactName: String(p.contact_name || ''),
+        contactPhone: String(p.contact_phone || ''),
+        province: String(p.province || ''),
+        city: String(p.city || ''),
+        district: String(p.district || ''),
+        address: String(p.address || ''),
+        businessHours: String(p.business_hours || ''),
+      }));
+
+    return ok({
+      id: Number(captain.id),
+      captainId: Number(captain.id),
+      nickname: captain.nickname || '大团团团长',
+      shopName: captain.shop_name || captain.nickname || '大团团精选店',
+      avatarUrl: captain.avatar_url || '',
+      phone: captain.phone || '',
+      role: captain.role,
+      followerCount,
+      isFollowing,
+      activityCount: activities.length,
+      activities,
+      pickupPoints,
+    });
+  });
 }

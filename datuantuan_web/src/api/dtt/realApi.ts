@@ -559,11 +559,18 @@ export async function applyFinanceWithdraw(amountYuan: number, accountName?: str
   if (!Number.isFinite(amountFen) || amountFen <= 0) {
     throw new Error('提现金额必须大于 0')
   }
-  return apiRequest<Record<string, any>>({
-    url: '/api/finance/withdraw',
-    method: 'POST',
-    data: { amountFen, accountName, channel },
-  })
+  try {
+    return await apiRequest<Record<string, any>>({
+      url: '/api/finance/withdraw',
+      method: 'POST',
+      data: { amountFen, amount_fen: amountFen, accountName, channel },
+    })
+  } catch (err: any) {
+    if (err?.error_code === 40018 || err?.status === 400 && String(err?.message || '').includes('余额不足')) {
+      throw new Error('可提现余额不足')
+    }
+    throw err
+  }
 }
 
 export function pickUploadedImageUrl(payload: unknown): string {
@@ -572,7 +579,7 @@ export function pickUploadedImageUrl(payload: unknown): string {
     if (typeof value === 'string') return value.trim()
     if (typeof value !== 'object') return ''
     const rec = value as Record<string, any>
-    const direct = rec.url || rec.imageUrl || rec.image_url || rec.coverUrl || rec.cover_url
+    const direct = rec.url || rec.fullUrl || rec.imageUrl || rec.image_url || rec.coverUrl || rec.cover_url
     if (typeof direct === 'string' && direct.trim()) return direct.trim()
     return visit(rec.result, depth + 1) || visit(rec.data, depth + 1)
   }
@@ -594,27 +601,44 @@ export async function uploadImageFile(file: File): Promise<string> {
 
 export interface PickupPointPayload {
   name: string
-  location?: string
-  address: string
   contactName?: string
   contactPhone?: string
-  leaderName?: string
-  category?: string
-  imageUrl?: string
+  province?: string
+  city?: string
+  district?: string
+  address: string
+  businessHours?: string
   status?: number | string
 }
 
+export function splitPickupLocation(location: string): { province: string; city: string; district: string } {
+  const parts = String(location || '')
+    .split('/')
+    .map((item) => item.trim())
+    .filter(Boolean)
+  return {
+    province: parts[0] || '',
+    city: parts[1] || '',
+    district: parts[2] || '',
+  }
+}
+
+export function joinPickupLocation(row: Record<string, any>): string {
+  return [row.province, row.city, row.district].map((item) => String(item || '').trim()).filter(Boolean).join('/')
+}
+
 export async function fetchPickupPointsPage(params: Record<string, unknown> = {}) {
-  const result = await apiRequest<PageResult<Record<string, any>>>({
+  const result = await apiRequest<{ captainId?: number; total?: number; list?: Record<string, any>[] }>({
     url: '/api/pickup-points',
     method: 'GET',
-    params: { page: 1, pageSize: 100, ...params },
+    params,
   })
+  const list = pickList(result)
   return {
-    page: Number(result.page || 1),
-    pageSize: Number(result.pageSize || 100),
-    total: Number(result.total || 0),
-    list: pickList(result),
+    page: 1,
+    pageSize: list.length,
+    total: Number(result.total || list.length),
+    list,
   }
 }
 

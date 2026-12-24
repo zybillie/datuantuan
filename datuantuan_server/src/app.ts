@@ -4,6 +4,7 @@ import { config } from './config.js';
 import { DatabaseClient } from './db/database.js';
 import { seedDatabase } from './db/seed.js';
 import { registerActivityRoutes } from './routes/activities.js';
+import { registerAddressRoutes } from './routes/addresses.js';
 import { registerAuthRoutes } from './routes/auth.js';
 import { registerCategoryRoutes } from './routes/categories.js';
 import { registerFinanceRoutes } from './routes/finance.js';
@@ -13,9 +14,8 @@ import { registerHealthRoutes } from './routes/health.js';
 import { registerMemberRoutes } from './routes/members.js';
 import { registerOrderRoutes } from './routes/orders.js';
 import { registerPcOpsRoutes } from './routes/pc-ops.js';
-import { registerPickupPointRoutes } from './routes/pickup-points.js';
 import { registerSupplierRoutes } from './routes/supplier.js';
-import { registerUploadRoutes } from './routes/upload.js';
+import { registerUploadRoutes } from './routes/uploads.js';
 import { fail } from './utils/response.js';
 
 export interface AppContext {
@@ -23,11 +23,18 @@ export interface AppContext {
   db: DatabaseClient;
 }
 
-export async function buildApp(options?: { dbPath?: string; logger?: boolean }): Promise<AppContext> {
+export async function buildApp(options?: {
+  dbPath?: string;
+  uploadsDir?: string;
+  logger?: boolean;
+}): Promise<AppContext> {
   const db = await DatabaseClient.open(options?.dbPath || config.dbPath);
   seedDatabase(db, config.categoriesJsonPath);
 
-  const app = Fastify({ logger: options?.logger ?? true, bodyLimit: 10 * 1024 * 1024 });
+  const app = Fastify({
+    logger: options?.logger ?? true,
+    bodyLimit: 8 * 1024 * 1024, // allow 5MB raw multipart + base64 JSON payloads
+  });
   await app.register(cors, { origin: true, credentials: true });
 
   app.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body, done) => {
@@ -53,6 +60,8 @@ export async function buildApp(options?: { dbPath?: string; logger?: boolean }):
 
   registerHealthRoutes(app, db);
   registerAuthRoutes(app, db);
+  registerUploadRoutes(app, options?.uploadsDir || config.uploadsDir);
+  registerAddressRoutes(app, db);
   registerCategoryRoutes(app, db);
   registerGoodsRoutes(app, db);
   registerActivityRoutes(app, db);
@@ -62,8 +71,6 @@ export async function buildApp(options?: { dbPath?: string; logger?: boolean }):
   registerFollowRoutes(app, db);
   registerPcOpsRoutes(app, db);
   registerSupplierRoutes(app, db);
-  registerUploadRoutes(app);
-  registerPickupPointRoutes(app, db);
 
   return { app, db };
 }

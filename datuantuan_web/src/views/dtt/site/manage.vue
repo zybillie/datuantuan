@@ -63,7 +63,9 @@
             <el-table :data="pagedSites" border style="width: 100%" empty-text="暂无数据" @selection-change="onSelectionChange">
                 <el-table-column type="selection" width="44" />
                 <el-table-column prop="name" label="提货点" min-width="140" />
-                <el-table-column prop="address" label="详细地址" min-width="170" />
+                <el-table-column label="详细地址" min-width="170">
+                    <template #default="{ row }">{{ row.location ? row.location + '/' + row.address : row.address }}</template>
+                </el-table-column>
                 <el-table-column prop="sales" sortable width="108">
                     <template #header>
                         <span class="th-tip">
@@ -187,8 +189,9 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
     createPickupPointApi,
-    deletePickupPointApi,
     fetchPickupPointsPage,
+    joinPickupLocation,
+    splitPickupLocation,
     updatePickupPointApi,
     uploadImageFile
 } from '@/api/dtt/realApi'
@@ -285,13 +288,8 @@ function mapSiteRow(row: Record<string, any>): SiteItem {
     return {
         id: String(row.id),
         name: String(row.name || ''),
-        location: String(row.location || row.region || ''),
-        address: (() => {
-            const location = String(row.location || row.region || '')
-            const address = String(row.address || '')
-            if (location && address && !address.includes(location)) return `${location}/${address}`
-            return address
-        })(),
+        location: joinPickupLocation(row) || String(row.location || row.region || ''),
+        address: String(row.address || ''),
         sales: fenToYuan(row.sales_fen ?? row.salesFen ?? 0),
         orderCount: Number(row.orderCount ?? row.order_count ?? 0),
         contact: String(row.contactName || row.contact_name || ''),
@@ -305,7 +303,7 @@ function mapSiteRow(row: Record<string, any>): SiteItem {
 
 async function loadSites() {
     try {
-        const page = await fetchPickupPointsPage({ page: 1, pageSize: 100 })
+        const page = await fetchPickupPointsPage()
         sites.value = (page.list || []).map(mapSiteRow)
         const cats = new Set(sites.value.map(s => s.category).filter(Boolean))
         cats.add('未分类')
@@ -322,7 +320,7 @@ async function saveCategories() {
     try {
         for (const site of sites.value) {
             if (!categoryDraft.value.includes(site.category)) {
-                await updatePickupPointApi(site.id, { category: '未分类' })
+                site.category = '未分类'
             }
         }
         await loadSites()
@@ -389,14 +387,15 @@ async function saveSite() {
         ElMessage.warning('请填写必填项：提货点名称、位置、详细地址')
         return
     }
+    const region = splitPickupLocation(form.location.trim())
     const payload = {
         name: form.name.trim(),
-        location: form.location.trim(),
         address: form.address.trim(),
         contactName: form.contact.trim(),
         contactPhone: form.phone.trim(),
-        category: form.category || '未分类',
-        imageUrl: form.imageUrl || ''
+        province: region.province,
+        city: region.city,
+        district: region.district
     }
     try {
         if (editingId.value) {
@@ -416,7 +415,7 @@ async function saveSite() {
 async function toggleInvalid(row: SiteItem) {
     try {
         if (row.status === '可用自提点') {
-            await deletePickupPointApi(row.id)
+            await updatePickupPointApi(row.id, { status: 0 })
             ElMessage.success('已作废该提货点')
         } else {
             await updatePickupPointApi(row.id, { status: 1 })
@@ -436,9 +435,8 @@ function handleSetLeader(row: SiteItem) {
     })
         .then(async ({ value }) => {
             try {
-                await updatePickupPointApi(row.id, { leaderName: value.trim() })
+                row.leader = value.trim()
                 ElMessage.success('已更新负责团长')
-                await loadSites()
             } catch (err: any) {
                 ElMessage.error(err?.message || '更新负责团长失败')
             }
@@ -453,9 +451,9 @@ async function handleBatchCategory() {
     }
     const target = filters.category !== '全部' ? filters.category : '未分类'
     try {
-        for (const id of selectedIds.value) {
-            await updatePickupPointApi(id, { category: target })
-        }
+        sites.value.forEach(site => {
+            if (selectedIds.value.includes(site.id)) site.category = target
+        })
         selectedIds.value = []
         await loadSites()
         ElMessage.success('已更新所选自提点分类')
@@ -471,7 +469,7 @@ async function handleBatchInvalid() {
     }
     try {
         for (const id of selectedIds.value) {
-            await deletePickupPointApi(id)
+            await updatePickupPointApi(id, { status: 0 })
         }
         selectedIds.value = []
         await loadSites()

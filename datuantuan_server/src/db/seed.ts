@@ -301,17 +301,14 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
          VALUES (2, 1, 5), (3, 1, 2)`,
       );
     }
-
-    // 7. Seed pickup points if empty
+    // 7. Seed 2 default pickup points for captain A if empty
     const pickupCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM pickup_points')?.c ?? 0);
     if (pickupCount === 0) {
       db.run(
-        `INSERT INTO pickup_points
-          (captain_id, name, location, address, contact_name, contact_phone, leader_name, category, status)
+        `INSERT INTO pickup_points (captain_id, name, contact_name, contact_phone, province, city, district, address, business_hours, status)
          VALUES
-          (1, '星光耀广场西门邻里提货点', '江苏省/南通市/崇川区', '江苏省/南通市/崇川区/崇川路88号星光耀广场西门便利店', '林芳', '13773604418', '', '未分类', 1),
-          (1, '印象城南门生鲜驿站', '江苏省/南通市/崇川区', '江苏省/南通市/崇川区/工农南路155号印象城南门底商12号', '周志强', '13962915532', '', '未分类', 1),
-          (1, '中南世纪城东门便民自提点', '江苏省/南通市/崇川区', '江苏省/南通市/崇川区/桃园路中南世纪城东门菜鸟驿站旁105号', '陈晓梅', '13814628890', '', '未分类', 1)`,
+           (1, '阳光花园东门自提点', '尹祥', '13800138000', '上海市', '上海市', '浦东新区', '世纪大道88号阳光花园东门丰巢旁', '08:30-21:30', 1),
+           (1, '星光里社区生鲜驿站', '王店长', '13800138008', '上海市', '上海市', '浦东新区', '张杨路500号星光里1楼108室', '09:00-22:00', 1)`,
       );
     }
   });

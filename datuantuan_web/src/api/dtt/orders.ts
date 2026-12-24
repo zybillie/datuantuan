@@ -706,7 +706,7 @@ function mapPickupSiteRow(row: Record<string, any>): PickupSiteRecord {
     return {
         id: String(row.id),
         name: String(row.name || ''),
-        region: String(row.location || row.region || ''),
+        region: [row.province, row.city, row.district].map((item) => String(item || '').trim()).filter(Boolean).join('/') || String(row.location || row.region || ''),
         address: String(row.address || ''),
         salesAmount: Number(row.salesAmount ?? ((Number(row.sales_fen ?? row.salesFen) || 0) / 100)),
         orderCount: Number(row.orderCount ?? row.order_count ?? 0),
