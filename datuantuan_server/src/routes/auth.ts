@@ -175,4 +175,54 @@ export function registerAuthRoutes(app: FastifyInstance, db: DatabaseClient): vo
     }
     return ok(formatUser(user));
   });
+
+  app.put<{
+    Body: {
+      nickname?: string;
+      avatarUrl?: string;
+      avatar_url?: string;
+      phone?: string;
+      realName?: string;
+      real_name?: string;
+      shopName?: string;
+      shop_name?: string;
+    };
+  }>('/api/auth/profile', { preHandler: requireAuth }, async (request, reply) => {
+    const userId = request.authUser!.userId;
+    const existing = db.get<Record<string, unknown>>('SELECT * FROM users WHERE id = ?', [userId]);
+    if (!existing) {
+      return reply.code(404).send(fail(40401, '用户不存在'));
+    }
+
+    const b = request.body || {};
+    const nickname =
+      b.nickname !== undefined ? String(b.nickname).trim() : String(existing.nickname || '');
+    const avatarUrl =
+      b.avatarUrl !== undefined || b.avatar_url !== undefined
+        ? String(b.avatarUrl ?? b.avatar_url ?? '').trim()
+        : String(existing.avatar_url || '');
+    const phone =
+      b.phone !== undefined ? String(b.phone).trim() : String(existing.phone || '');
+    const realName =
+      b.realName !== undefined || b.real_name !== undefined
+        ? String(b.realName ?? b.real_name ?? '').trim()
+        : String(existing.real_name || '');
+    const shopName =
+      b.shopName !== undefined || b.shop_name !== undefined
+        ? String(b.shopName ?? b.shop_name ?? '').trim()
+        : String(existing.shop_name || '');
+
+    if (!nickname) {
+      return reply.code(400).send(fail(40015, '昵称不能为空'));
+    }
+
+    db.run(
+      `UPDATE users
+       SET nickname = ?, avatar_url = ?, phone = ?, real_name = ?, shop_name = ?, updated_at = datetime('now')
+       WHERE id = ?`,
+      [nickname, avatarUrl, phone, realName, shopName, userId],
+    );
+    const updated = db.get<Record<string, unknown>>('SELECT * FROM users WHERE id = ?', [userId]);
+    return ok(formatUser(updated));
+  });
 }

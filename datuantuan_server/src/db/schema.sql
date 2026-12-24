@@ -211,3 +211,35 @@ CREATE TABLE IF NOT EXISTS captain_follows (
 );
 CREATE INDEX IF NOT EXISTS idx_captain_follows_follower ON captain_follows (follower_id, last_visit_at DESC);
 CREATE INDEX IF NOT EXISTS idx_captain_follows_captain ON captain_follows (captain_id);
+
+CREATE TABLE IF NOT EXISTS user_addresses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  receiver_name TEXT NOT NULL,
+  receiver_phone TEXT NOT NULL,
+  province TEXT NOT NULL DEFAULT '',
+  city TEXT NOT NULL DEFAULT '',
+  district TEXT NOT NULL DEFAULT '',
+  detail_address TEXT NOT NULL,
+  is_default INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_user_addresses_user ON user_addresses (user_id, is_default DESC, id DESC);
+
+CREATE TABLE IF NOT EXISTS pickup_points (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL DEFAULT 1,
+  name TEXT NOT NULL,
+  contact_name TEXT NOT NULL DEFAULT '',
+  contact_phone TEXT NOT NULL DEFAULT '',
+  province TEXT NOT NULL DEFAULT '',
+  city TEXT NOT NULL DEFAULT '',
+  district TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL,
+  business_hours TEXT NOT NULL DEFAULT '09:00-21:00',
+  status INTEGER NOT NULL DEFAULT 1, -- 1=active, 0=disabled
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_pickup_points_captain ON pickup_points (captain_id, status, id DESC);

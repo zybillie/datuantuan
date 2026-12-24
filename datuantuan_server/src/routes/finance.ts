@@ -90,12 +90,12 @@ export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient):
     },
   );
 
-  app.post<{ Body: { amountFen?: number; channel?: string; accountName?: string } }>(
+  app.post<{ Body: { amountFen?: number; amount_fen?: number; channel?: string; accountName?: string; account_name?: string } }>(
     '/api/finance/withdraw',
     { preHandler: requireAuth },
     async (request, reply) => {
       const userId = request.authUser!.userId;
-      const amountFen = Math.floor(Number(request.body?.amountFen || 0));
+      const amountFen = Math.floor(Number(request.body?.amountFen ?? request.body?.amount_fen ?? 0));
       if (amountFen <= 0) {
         return reply.code(400).send(fail(40007, '提现金额必须大于 0 分'));
       }
@@ -138,7 +138,7 @@ export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient):
         return reply.code(201).send(ok(record));
       } catch (err) {
         if (err instanceof Error && err.message === 'INSUFFICIENT_BALANCE') {
-          return reply.code(409).send(fail(40902, '可提现余额不足'));
+          return reply.code(400).send(fail(40018, '可提现余额不足'));
         }
         throw err;
       }

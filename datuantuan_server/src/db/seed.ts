@@ -301,5 +301,15 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
          VALUES (2, 1, 5), (3, 1, 2)`,
       );
     }
+    // 7. Seed 2 default pickup points for captain A if empty
+    const pickupCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM pickup_points')?.c ?? 0);
+    if (pickupCount === 0) {
+      db.run(
+        `INSERT INTO pickup_points (captain_id, name, contact_name, contact_phone, province, city, district, address, business_hours, status)
+         VALUES
+           (1, '阳光花园东门自提点', '尹祥', '13800138000', '上海市', '上海市', '浦东新区', '世纪大道88号阳光花园东门丰巢旁', '08:30-21:30', 1),
+           (1, '星光里社区生鲜驿站', '王店长', '13800138008', '上海市', '上海市', '浦东新区', '张杨路500号星光里1楼108室', '09:00-22:00', 1)`,
+      );
+    }
   });
 }
