@@ -1,29 +1,29 @@
 <e useNew extParams="{{ {activity_no:item.activityNo} }}" log="{{log}}">
-    <v bind:tap="no" class="te">
-        <v class="gk">
+    <view bind:tap="no" class="te">
+        <view class="gk">
             <g externalClass="tf" mode="aspectFill" src="{{item.goodsUrl}}"></g>
-            <v class="tg">
-                <v class="bpo">
-                    <v class="t"> {{item.title}} </v>
-                    <v class="th">
+            <view class="tg">
+                <view class="bpo">
+                    <view class="t"> {{item.title}} </view>
+                    <view class="th">
                         <bt tagList="{{item.tagList}}" tagScene="goods" wx:if="{{item.tagList.length}}"></bt>
-                    </v>
-                </v>
-                <v class="bottom-part">
-                    <v class="ti">
+                    </view>
+                </view>
+                <view class="bottom-part">
+                    <view class="ti">
                         <g externalClass="tj" mode="aspectFill" src="{{item.ownerAvatar}}"></g>
-                        <v class="tk">{{item.ownerNickName}}</v>
-                    </v>
-                    <v class="tl">
-                        <v class="tm">
-                            <v class="tn">¥</v>
-                            <v class="ep">{{item.goodsMinPrice}}{{item.goodsMaxPrice&&item.goodsMinPrice!==item.goodsMaxPrice?'-'+item.goodsMaxPrice:''}}</v>
-                            <v class="to" wx:if="{{item.participateCount}}">已团{{item.participateCount}}</v>
-                        </v>
-                        <v bind:tap="np" class="btn">跟团</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
+                        <view class="tk">{{item.ownerNickName}}</view>
+                    </view>
+                    <view class="tl">
+                        <view class="tm">
+                            <view class="tn">¥</view>
+                            <view class="ep">{{item.goodsMinPrice}}{{item.goodsMaxPrice&&item.goodsMinPrice!==item.goodsMaxPrice?'-'+item.goodsMaxPrice:''}}</view>
+                            <view class="to" wx:if="{{item.participateCount}}">已团{{item.participateCount}}</view>
+                        </view>
+                        <view bind:tap="np" class="btn">跟团</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
 </e>

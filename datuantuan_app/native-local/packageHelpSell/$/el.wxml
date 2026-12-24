@@ -1,16 +1,16 @@
 <p slow bindclose="close" show="{{show}}">
-    <v class="a0j" slot="body">
-        <v class="a0k">
-            <v bindtap="close" class="bq"></v>
-            <v class="tab-wrap">
-                <v bindtap="changeTab" class="tab-item {{tabKey===item.value?'a0l':''}}" data-key="{{item.value}}" wx:for="{{TAB_LIST}}" wx:key="index">
+    <view class="a0j" slot="body">
+        <view class="a0k">
+            <view bindtap="close" class="bq"></view>
+            <view class="tab-wrap">
+                <view bindtap="changeTab" class="tab-item {{tabKey===item.value?'a0l':''}}" data-key="{{item.value}}" wx:for="{{TAB_LIST}}" wx:key="index">
                     <a src="{{item.activeIcon}}" vClass="a0m" wx:if="{{tabKey===item.value}}"></a>
                     <a src="{{item.icon}}" vClass="a0n" wx:else></a>
-                    <v class="a0o">{{item.label}}</v>
-                </v>
-            </v>
-        </v>
+                    <view class="a0o">{{item.label}}</view>
+                </view>
+            </view>
+        </view>
         <a src="{{TAB_CONTENT[tabKey]}}" vClass="dd"></a>
         <t></t>
-    </v>
+    </view>
 </p>

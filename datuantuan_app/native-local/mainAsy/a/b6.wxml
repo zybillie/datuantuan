@@ -1,16 +1,16 @@
 <p slow bind:close="close" show="{{show}}" title="选择自提点">
-    <v class="a_2" slot="body">
+    <view class="a_2" slot="body">
         <eg bind:onSearch="handleSearch" exClsSearchClass="aea" placeholder="搜索自提点名称" placeholderStyle="color: #9C9C9C"></eg>
         <scroll-view scrollY class="a_3">
             <s bind:loadMore="uW" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#fff" noMoreText="没有更多了" rootMargin="{{100}}">
-                <v class="list-container">
-                    <v bindtap="handleClick" class="a_5" data-item="{{item}}" wx:for="{{showList}}" wx:key="index">
-                        <v class="a_6">{{item.siteName}}</v>
+                <view class="list-container">
+                    <view bindtap="handleClick" class="a_5" data-item="{{item}}" wx:for="{{showList}}" wx:key="index">
+                        <view class="a_6">{{item.siteName}}</view>
                         <icon class="icon-small" color="#07C160" size="18" type="success_no_circle" wx:if="{{item.siteNo===selectSiteNo}}"></icon>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </s>
         </scroll-view>
-        <v class="a_4"></v>
-    </v>
+        <view class="a_4"></view>
+    </view>
 </p>

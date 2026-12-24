@@ -1,39 +1,39 @@
 <c showClose="{{false}}">
-    <v class="i1">
-        <v catchtap="closeDialog" class="i2"></v>
-        <v class="i3"></v>
-        <v class="i4"></v>
-        <v class="i5">
-            <v class="i7" wx:for="{{aggregationList}}" wx:key="index">
-                <v class="{{item.receiveSuccess?'i9':'i_'}}" wx:if="{{receivedAggregateCoupon}}"></v>
+    <view class="i1">
+        <view catchtap="closeDialog" class="i2"></view>
+        <view class="i3"></view>
+        <view class="i4"></view>
+        <view class="i5">
+            <view class="i7" wx:for="{{aggregationList}}" wx:key="index">
+                <view class="{{item.receiveSuccess?'i9':'i_'}}" wx:if="{{receivedAggregateCoupon}}"></view>
                 <block wx:if="{{item.type===PROMOTION_TYPE.ASSIST_HELP}}">
-                    <v class="i8"></v>
-                    <v class="__{{item.classIcon}}" style="{{item.type===PROMOTION_TYPE.ASSIST_HELP?'background-image: url('+item.goodsUrl+')':''}}"></v>
+                    <view class="i8"></view>
+                    <view class="__{{item.classIcon}}" style="{{item.type===PROMOTION_TYPE.ASSIST_HELP?'background-image: url('+item.goodsUrl+')':''}}"></view>
                 </block>
-                <v class="__{{item.classIcon}}" wx:else></v>
-                <v class="i-">
-                    <v class="ja {{item.itemfail?'i6':''}}">{{item.title}}</v>
-                    <v class="jb jc" wx:if="{{receivedAggregateCoupon&&item.usableRange!=null}}">{{item.usableRange===0?'本团长的团购内通用':'本团购内使用'}}</v>
-                    <v class="jb {{item.itemfail?'i6':''}}">{{item.text}}</v>
-                </v>
-                <v class="jf">
-                    <v class="i- {{item.itemfail?'i6':''}}" wx:if="{{item.type===PROMOTION_TYPE.SUPERISE_COUPON&&!item.receiveSuccess}}">{{item.amount}}</v>
+                <view class="__{{item.classIcon}}" wx:else></view>
+                <view class="i-">
+                    <view class="ja {{item.itemfail?'i6':''}}">{{item.title}}</view>
+                    <view class="jb jc" wx:if="{{receivedAggregateCoupon&&item.usableRange!=null}}">{{item.usableRange===0?'本团长的团购内通用':'本团购内使用'}}</view>
+                    <view class="jb {{item.itemfail?'i6':''}}">{{item.text}}</view>
+                </view>
+                <view class="jf">
+                    <view class="i- {{item.itemfail?'i6':''}}" wx:if="{{item.type===PROMOTION_TYPE.SUPERISE_COUPON&&!item.receiveSuccess}}">{{item.amount}}</view>
                     <block wx:elif="{{item.type===PROMOTION_TYPE.NEW_COMMER}}">
-                        <v class="jg {{item.itemfail?'i6':''}}" style="font-size: {{item.fontSize}}rpx;">
-                            <text class="jh {{item.itemfail?'i6':''}}" style="font-size: {{item.item.subFontSize}}rpx">¥</text>{{item.amount}}</v>
-                        <v class="ji {{item.itemfail?'i6':''}}">{{item.amountExplain}}</v>
+                        <view class="jg {{item.itemfail?'i6':''}}" style="font-size: {{item.fontSize}}rpx;">
+                            <text class="jh {{item.itemfail?'i6':''}}" style="font-size: {{item.item.subFontSize}}rpx">¥</text>{{item.amount}}</view>
+                        <view class="ji {{item.itemfail?'i6':''}}">{{item.amountExplain}}</view>
                     </block>
                     <block wx:else>
-                        <v class="jg {{item.itemfail?'i6':''}}">
-                            <text class="jh {{item.itemfail?'i6':''}}">¥</text>{{item.amount}}</v>
-                        <v class="ji {{item.itemfail?'i6':''}}">{{item.amountExplain}}</v>
+                        <view class="jg {{item.itemfail?'i6':''}}">
+                            <text class="jh {{item.itemfail?'i6':''}}">¥</text>{{item.amount}}</view>
+                        <view class="ji {{item.itemfail?'i6':''}}">{{item.amountExplain}}</view>
                     </block>
-                </v>
-            </v>
-            <v class="jj">可叠加使用，每单最多可使用两种优惠</v>
-            <v bindtap="lB" class="jk">
+                </view>
+            </view>
+            <view class="jj">可叠加使用，每单最多可使用两种优惠</view>
+            <view bindtap="lB" class="jk">
                 <text class="jl">{{receivedAggregateCoupon?isAllFail?'去下单':'去使用':'一键领取'}}</text>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </c>

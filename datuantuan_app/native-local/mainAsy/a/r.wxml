@@ -1,9 +1,9 @@
 <c bind:close="handleClose" closeType="act">
-    <v class="a4q">
-        <v class="a4r">{{MONTH[info.month-1]}}月榜新团长得现金奖励</v>
-        <v class="g5">
-            <text class="eo">¥</text>{{info.feeAmount}}</v>
-        <v class="a4s">已自动打款到【个人中心-余额】</v>
-        <v bindtap="tN" class="btn"></v>
-    </v>
+    <view class="a4q">
+        <view class="a4r">{{MONTH[info.month-1]}}月榜新团长得现金奖励</view>
+        <view class="g5">
+            <text class="eo">¥</text>{{info.feeAmount}}</view>
+        <view class="a4s">已自动打款到【个人中心-余额】</view>
+        <view bindtap="tN" class="btn"></view>
+    </view>
 </c>

@@ -1,59 +1,59 @@
 <r style="display: contents">
     <el usePlace title="编辑作品"></el>
-    <v class="bkd">
-        <v class="b3-">
-            <v class="bvx">
+    <view class="bkd">
+        <view class="b3-">
+            <view class="bvx">
                 <textarea bindfocus="handleInputFocus" bindinput="handleUserInput" class="a1x" maxlength="40" placeholder="添加作品描述" placeholderClass="b4a" value="{{contentDesc}}"></textarea>
-            </v>
-            <v class="b4b">
+            </view>
+            <view class="b4b">
                 <g externalClass="a2v" mode="aspectFill" src="{{videoCover}}"></g>
-                <v bind:tap="uploadVideo" class="b4c">更换视频</v>
-            </v>
-        </v>
-        <v class="b4d">
-            <v bind:tap="selectLocation" class="b4e">
-                <v class="b4f">
-                    <v class="aoi"></v>
-                    <v class="b4g">你在哪里</v>
-                </v>
-                <v class="ev"></v>
-            </v>
-            <v class="b4h">
-                <v class="b4i" wx:if="{{poiList.length}}">
-                    <v bind:tap="changePoiInfo" class="aoh {{selectPoiInfo.lat===item.lat&&selectPoiInfo.lng===item.lng?'lz':''}}" data-idx="{{index}}" wx:for="{{poiList}}">{{item.poiName}}</v>
-                </v>
-            </v>
-        </v>
-        <v class="b4j">
-            <v class="b4e">
+                <view bind:tap="uploadVideo" class="b4c">更换视频</view>
+            </view>
+        </view>
+        <view class="b4d">
+            <view bind:tap="selectLocation" class="b4e">
+                <view class="b4f">
+                    <view class="aoi"></view>
+                    <view class="b4g">你在哪里</view>
+                </view>
+                <view class="ev"></view>
+            </view>
+            <view class="b4h">
+                <view class="b4i" wx:if="{{poiList.length}}">
+                    <view bind:tap="changePoiInfo" class="aoh {{selectPoiInfo.lat===item.lat&&selectPoiInfo.lng===item.lng?'lz':''}}" data-idx="{{index}}" wx:for="{{poiList}}">{{item.poiName}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="b4j">
+            <view class="b4e">
                 <g externalClass="iq" src="https://promotion.pddpic.com/promo/ktt/wx/ee48.png.slim.png"></g>
-                <v class="ip">关联团购</v>
-            </v>
-            <v class="abi">浏览视频团购，有助于提高团购下单转化哦</v>
-            <v bind:tap="go2ChooseActivity" class="b4k" wx:if="{{!activityNoList.length}}">
+                <view class="ip">关联团购</view>
+            </view>
+            <view class="abi">浏览视频团购，有助于提高团购下单转化哦</view>
+            <view bind:tap="go2ChooseActivity" class="b4k" wx:if="{{!activityNoList.length}}">
                 <g externalClass="ax3" src="https://promotion.pddpic.com/promo/ktt/wx/ef41.png.slim.png"></g>
-                <v class="b4l">点击添加团购</v>
-            </v>
-            <v class="bee" wx:else>
-                <v class="hzh">
+                <view class="b4l">点击添加团购</view>
+            </view>
+            <view class="bee" wx:else>
+                <view class="hzh">
                     <g externalClass="s7" mode="aspectFill" src="{{selectActivityInfo.activityCover}}"></g>
-                </v>
-                <v class="bd3">
-                    <v class="ek">{{selectActivityInfo.title}}</v>
-                    <v class="b4m">
-                        <v class="fm">
-                            <text class="azy">￥</text>{{selectActivityInfo.fmtPrice}}</v>
-                        <v bind:tap="go2ChooseActivity" class="b4n">更换团购</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="ha">
-            <v class="b4o {{tools.checkShowPreview(contentDesc,videoUrl)?'':'b4p'}}">
-                <v bind:tap="handlePreview" class="btn axd" wx:if="{{tools.checkShowPreview(contentDesc,videoUrl)}}"> 预览 </v>
-                <v bind:tap="handleSubmit" class="btn lf"> 发布 </v>
-            </v>
+                </view>
+                <view class="bd3">
+                    <view class="ek">{{selectActivityInfo.title}}</view>
+                    <view class="b4m">
+                        <view class="fm">
+                            <text class="azy">￥</text>{{selectActivityInfo.fmtPrice}}</view>
+                        <view bind:tap="go2ChooseActivity" class="b4n">更换团购</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="ha">
+            <view class="b4o {{tools.checkShowPreview(contentDesc,videoUrl)?'':'b4p'}}">
+                <view bind:tap="handlePreview" class="btn axd" wx:if="{{tools.checkShowPreview(contentDesc,videoUrl)}}"> 预览 </view>
+                <view bind:tap="handleSubmit" class="btn lf"> 发布 </view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

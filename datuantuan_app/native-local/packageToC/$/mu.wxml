@@ -1,18 +1,18 @@
-<v class="bwh">
-    <v class="bwi"> 阶梯价 </v>
-    <v class="bwj"> 截团后差价原路退 </v>
-</v>
+<view class="bwh">
+    <view class="bwi"> 阶梯价 </view>
+    <view class="bwj"> 截团后差价原路退 </view>
+</view>
 <scroll-view enableFlex scrollX class="bwb external-class" scrollLeft="{{scrollLeft}}" style="{{diffCountObj.diffCount?'height: 164rpx':'height: 128rpx'}}">
     <block wx:for="{{stepList}}" wx:key="*this">
-        <v class="afx" style="{{stepList.length<4&&index==0?'margin-left: 28rpx':''}}">
-            <v class="bwc">
-                <v class="ay4">¥</v>
-                <v class="bwd">{{stepPrice.formatPrice(item.price)}}</v>
+        <view class="afx" style="{{stepList.length<4&&index==0?'margin-left: 28rpx':''}}">
+            <view class="bwc">
+                <view class="ay4">¥</view>
+                <view class="bwd">{{stepPrice.formatPrice(item.price)}}</view>
                 <a src="wx/120a" vClass="bwe" wx:if="{{diffCountObj.currentStep==index}}"></a>
-            </v>
-            <v class="bwf"> 累计跟团≥{{item.buyNum}} </v>
-            <v class="afz" wx:if="{{0==index&&diffCountObj.diffCount!==0}}"> 差{{diffCountObj.diffCount}}件 </v>
-        </v>
-        <v class="bwg" wx:if="{{index!=stepList.length-1}}"></v>
+            </view>
+            <view class="bwf"> 累计跟团≥{{item.buyNum}} </view>
+            <view class="afz" wx:if="{{0==index&&diffCountObj.diffCount!==0}}"> 差{{diffCountObj.diffCount}}件 </view>
+        </view>
+        <view class="bwg" wx:if="{{index!=stepList.length-1}}"></view>
     </block>
 </scroll-view>

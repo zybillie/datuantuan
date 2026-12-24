@@ -1,59 +1,59 @@
 <r style="display: contents">
     <el usePlace title="选择供货团长"></el>
-    <v class="etx">
+    <view class="etx">
         <eg bindonSearch="handleSearchActivity" exClsSearchClass="bys" placeholder="搜索团长名称" placeholderStyle="color: #9C9C9C" searchValue="{{nicknameKeyword}}"></eg>
-        <v class="ad1">
-            <v catchtap="changeTab" class="tab-item" data-key="{{item.key}}" wx:for="{{tabList}}" wx:key="index">
+        <view class="ad1">
+            <view catchtap="changeTab" class="tab-item" data-key="{{item.key}}" wx:for="{{tabList}}" wx:key="index">
                 <a src="{{sortField===item.key?item.activeIcon:item.icon}}" vClass="a0n" webp="{{false}}"></a>
-                <v class="j2 {{sortField===item.key?'ad4':''}}">{{item.name}}</v>
-            </v>
-        </v>
+                <view class="j2 {{sortField===item.key?'ad4':''}}">{{item.name}}</view>
+            </view>
+        </view>
         <e useNew bind:onImpr="listImpr">
-            <v class="list-container" wx:if="{{supplyRecoList.length>0||mineHasMore}}">
+            <view class="list-container" wx:if="{{supplyRecoList.length>0||mineHasMore}}">
                 <s bind:loadMore="IO" hasMore="{{mineHasMore}}" loading="{{mineLoading}}" noMoreText="" rootMargin="{{0}}">
-                    <v bindtap="toggleSelect" class="ack" data-supply-info="{{item}}" wx:for="{{supplyRecoList}}" wx:key="userNo">
-                        <v class="d_h">
+                    <view bindtap="toggleSelect" class="ack" data-supply-info="{{item}}" wx:for="{{supplyRecoList}}" wx:key="userNo">
+                        <view class="d_h">
                             <m select="{{selectedMap[item.userNo]}}"></m>
-                        </v>
+                        </view>
                         <j externalClass="h" src="{{item.avatar}}"></j>
-                        <v class="ah-">
-                            <v class="ahj">
-                                <v class="esb">{{item.nickName}}</v>
+                        <view class="ah-">
+                            <view class="ahj">
+                                <view class="esb">{{item.nickName}}</view>
                                 <a src="wx/f4d9" vClass="ety" webp="{{false}}" wx:if="{{item.isMarkStar}}"></a>
-                            </v>
-                            <v class="etz">
-                                <v class="et0 {{sortField===SORT_FIELD.RATE?'et1':''}}" wx:if="{{item.recCommissionRate}}">
-                                    <a src="{{sortField===SORT_FIELD.RATE?SORT_ICON[SORT_FIELD.RATE].activeIcon:SORT_ICON[SORT_FIELD.RATE].icon}}" vClass="dk8" webp="{{false}}"></a>{{item.recCommissionRate}}% </v>
-                                <v class="et0 {{sortField===SORT_FIELD.AMOUNT?'et1':''}}">
-                                    <a src="{{sortField===SORT_FIELD.AMOUNT?SORT_ICON[SORT_FIELD.AMOUNT].activeIcon:SORT_ICON[SORT_FIELD.AMOUNT].icon}}" vClass="dk8" webp="{{false}}"></a>{{item.totalCommission||0}}元 </v>
-                                <v class="et0 {{sortField===SORT_FIELD.CNT?'et1':''}}" wx:if="{{item.orderCnt}}">
-                                    <a src="{{sortField===SORT_FIELD.CNT?SORT_ICON[SORT_FIELD.CNT].activeIcon:SORT_ICON[SORT_FIELD.CNT].icon}}" vClass="dk8" webp="{{false}}"></a>{{item.orderCnt}}次 </v>
-                            </v>
-                        </v>
-                        <v catchtap="handleToUserDetail" class="ev" data-user="{{item.userNo}}"></v>
-                    </v>
+                            </view>
+                            <view class="etz">
+                                <view class="et0 {{sortField===SORT_FIELD.RATE?'et1':''}}" wx:if="{{item.recCommissionRate}}">
+                                    <a src="{{sortField===SORT_FIELD.RATE?SORT_ICON[SORT_FIELD.RATE].activeIcon:SORT_ICON[SORT_FIELD.RATE].icon}}" vClass="dk8" webp="{{false}}"></a>{{item.recCommissionRate}}% </view>
+                                <view class="et0 {{sortField===SORT_FIELD.AMOUNT?'et1':''}}">
+                                    <a src="{{sortField===SORT_FIELD.AMOUNT?SORT_ICON[SORT_FIELD.AMOUNT].activeIcon:SORT_ICON[SORT_FIELD.AMOUNT].icon}}" vClass="dk8" webp="{{false}}"></a>{{item.totalCommission||0}}元 </view>
+                                <view class="et0 {{sortField===SORT_FIELD.CNT?'et1':''}}" wx:if="{{item.orderCnt}}">
+                                    <a src="{{sortField===SORT_FIELD.CNT?SORT_ICON[SORT_FIELD.CNT].activeIcon:SORT_ICON[SORT_FIELD.CNT].icon}}" vClass="dk8" webp="{{false}}"></a>{{item.orderCnt}}次 </view>
+                            </view>
+                        </view>
+                        <view catchtap="handleToUserDetail" class="ev" data-user="{{item.userNo}}"></view>
+                    </view>
                 </s>
                 <t deltaHeight="138"></t>
-            </v>
+            </view>
         </e>
-        <v class="et2">
+        <view class="et2">
             <e useNew bind:onImpr="bottomImpr">
-                <v class="zt">
-                    <v bindtap="toggleSelectAll" class="bix">
+                <view class="zt">
+                    <view bindtap="toggleSelectAll" class="bix">
                         <m select="{{isSelectAll}}"></m>
-                        <v style="margin-left: 16rpx">选择前{{maxLen}}个</v>
-                    </v>
-                    <v class="bq_">
-                        <v bindtap="IM" class="btn et3" wx:if="{{isEditGroup}}">确定</v>
-                        <v bindtap="IM" class="btn" wx:else> 补充推荐理由 </v>
-                    </v>
-                </v>
+                        <view style="margin-left: 16rpx">选择前{{maxLen}}个</view>
+                    </view>
+                    <view class="bq_">
+                        <view bindtap="IM" class="btn et3" wx:if="{{isEditGroup}}">确定</view>
+                        <view bindtap="IM" class="btn" wx:else> 补充推荐理由 </view>
+                    </view>
+                </view>
             </e>
             <t></t>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{!supplyRecoList.length&&!mineLoading&&!mineHasMore}}">
+        </view>
+    </view>
+    <view class="tt" wx:if="{{!supplyRecoList.length&&!mineLoading&&!mineHasMore}}">
         <bw hintText="暂无数据"></bw>
-    </v>
+    </view>
     <eu newVersion bind:close="hideShare" shareParams="{{shareParams}}" shareTrackingInfo="{{shareTrackingInfo}}" show="{{showSharePanel}}" type="{{shareType}}"></eu>
 </r>

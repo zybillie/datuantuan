@@ -1,35 +1,35 @@
 <r style="display: contents">
     <el usePlace title="短信明细"></el>
     <block wx:if="{{inited}}">
-        <v class="r6">
-            <v class="grn">
-                <v class="gxf" style="background-image: url('{{item.iconSrc}}')"></v>
-                <v class="gxi">{{item.operateDesc}}</v>
-            </v>
-            <v class="gxh">{{item.cntIncrease?'+':'-'}}<text class="c7t">{{item.cnt}}</text>条</v>
-            <v class="gxj">（{{item.unitPriceStr}}元/条）</v>
-        </v>
-        <v class="fl"></v>
-        <v class="fp2">
-            <v class="b25">
-                <v class="lj">流水号</v>
-                <v class="q4 gxk"> {{item.transactionId}} <v class="gxl" wx:if="{{item.transactionId}}">
-                        <v bindtap="handleCopy" class="ga" data-text="{{item.transactionId}}">复制</v>
-                    </v>
-                </v>
-            </v>
-            <v class="b25">
-                <v class="lj">时间</v>
-                <v class="q4">{{item.timeStr}}</v>
-            </v>
-            <v class="b25">
-                <v class="lj">操作人</v>
-                <v class="q4">{{item.admin?'管理员':''}}{{item.userName||'-'}}</v>
-            </v>
-            <v class="b25">
-                <v class="lj">备注</v>
-                <v class="q4">{{item.remark}}</v>
-            </v>
-        </v>
+        <view class="r6">
+            <view class="grn">
+                <view class="gxf" style="background-image: url('{{item.iconSrc}}')"></view>
+                <view class="gxi">{{item.operateDesc}}</view>
+            </view>
+            <view class="gxh">{{item.cntIncrease?'+':'-'}}<text class="c7t">{{item.cnt}}</text>条</view>
+            <view class="gxj">（{{item.unitPriceStr}}元/条）</view>
+        </view>
+        <view class="fl"></view>
+        <view class="fp2">
+            <view class="b25">
+                <view class="lj">流水号</view>
+                <view class="q4 gxk"> {{item.transactionId}} <view class="gxl" wx:if="{{item.transactionId}}">
+                        <view bindtap="handleCopy" class="ga" data-text="{{item.transactionId}}">复制</view>
+                    </view>
+                </view>
+            </view>
+            <view class="b25">
+                <view class="lj">时间</view>
+                <view class="q4">{{item.timeStr}}</view>
+            </view>
+            <view class="b25">
+                <view class="lj">操作人</view>
+                <view class="q4">{{item.admin?'管理员':''}}{{item.userName||'-'}}</view>
+            </view>
+            <view class="b25">
+                <view class="lj">备注</view>
+                <view class="q4">{{item.remark}}</view>
+            </view>
+        </view>
     </block>
 </r>

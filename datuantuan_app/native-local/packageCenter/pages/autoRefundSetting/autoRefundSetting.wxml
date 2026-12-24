@@ -1,59 +1,59 @@
 <r style="display: contents">
     <el usePlace title="自动退款设置"></el>
-    <v class="ciu">
-        <v class="cy0">
-            <v class="left">
-                <v class="t">自动退款功能</v>
-                <v class="dl">部分核销订单不支持自动退款</v>
-            </v>
+    <view class="ciu">
+        <view class="cy0">
+            <view class="left">
+                <view class="t">自动退款功能</view>
+                <view class="dl">部分核销订单不支持自动退款</view>
+            </view>
             <switch bindtap="handleSwitch" checked="{{open}}" color="#07C160" style="scale: 0.88"></switch>
-        </v>
-        <v class="cy0" wx:if="{{open}}">
-            <v class="left">
-                <v class="t">自动退款订单最高金额</v>
-            </v>
-            <v class="v5">
+        </view>
+        <view class="cy0" wx:if="{{open}}">
+            <view class="left">
+                <view class="t">自动退款订单最高金额</view>
+            </view>
+            <view class="v5">
                 <input bindblur="handleStandardBlur" bindinput="L" data-max="100" data-path="amount" data-type="price" placeholder="100以下的金额" placeholderClass="v4" type="digit" value="{{amount}}"></input>
                 <text class="v6">元</text>
-            </v>
-        </v>
-        <v class="cy0" wx:if="{{open}}">
-            <v class="left">
-                <v class="t">申请售后超过时间设置</v>
-            </v>
-            <v class="v5">
+            </view>
+        </view>
+        <view class="cy0" wx:if="{{open}}">
+            <view class="left">
+                <view class="t">申请售后超过时间设置</view>
+            </view>
+            <view class="v5">
                 <input bindblur="BN" bindinput="BN" data-path="afterSaleApplyTimeOut" placeholder="1~24" placeholderClass="v4" type="number" value="{{afterSaleApplyTimeOut}}"></input>
                 <text class="v6">小时</text>
-            </v>
-        </v>
-    </v>
-    <v class="gr" wx:if="{{open}}">
-        <v class="hr">自动退款任务说明：</v>
-        <v>1.订单金额不高于设置自动退款最高金额</v>
-        <v>2.订单状态为已支付、未核销且未收货(如果订单部分核销或者已收货，也不做自动退款)</v>
-        <v>3.申请类型为仅退款，且申请退款金额=订单实付金额</v>
-        <v>4.跑任务时距离订单申请售后时间≥设置的申请售后超过时间</v>
-        <v style="margin-top:16rpx;">
+            </view>
+        </view>
+    </view>
+    <view class="gr" wx:if="{{open}}">
+        <view class="hr">自动退款任务说明：</view>
+        <view>1.订单金额不高于设置自动退款最高金额</view>
+        <view>2.订单状态为已支付、未核销且未收货(如果订单部分核销或者已收货，也不做自动退款)</view>
+        <view>3.申请类型为仅退款，且申请退款金额=订单实付金额</view>
+        <view>4.跑任务时距离订单申请售后时间≥设置的申请售后超过时间</view>
+        <view style="margin-top:16rpx;">
             <text>若</text>
             <text class="cy1">同时满足</text>
             <text>以上条件，系统取消订单并全额退款</text>
-        </v>
-    </v>
-    <v class="fe">
-        <v bindtap="handleConfirm" class="lm">确定</v>
+        </view>
+    </view>
+    <view class="fe">
+        <view bindtap="handleConfirm" class="lm">确定</view>
         <t></t>
-    </v>
+    </view>
     <i overDialog show bind:cancel="BL" bind:confirm="clickConfirmBtn" cancelText="取消" confirmText="确定" wx:if="{{showConfirmModal}}">
-        <v class="bpd">
-            <v class="bgt">
+        <view class="bpd">
+            <view class="bgt">
                 <a src="wx/5026"></a>
                 <text>团长须知</text>
-            </v>
-            <v class="cy2">
+            </view>
+            <view class="cy2">
                 <text>团长理解并同意，系统对符合条件的订单执行取消订单并退款，是基于团长的授权，订单取消并退款后，团长应立即停止处理该订单的备货、核销等工作，如因此与团员或第三方发生任何纠纷，由团长自行处理，并</text>
                 <text class="cld">自行承担</text>
                 <text>相应的后果以及可能发生的任何损失，快团团对此不承担任何责任。</text>
-            </v>
-        </v>
+            </view>
+        </view>
     </i>
 </r>

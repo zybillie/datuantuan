@@ -1,192 +1,192 @@
 <template name="amount-select">
-    <v class="t">数量</v>
-    <v class="right">
-        <v class="aze" wx:if="{{goodsInfo.startBuy}}">{{goodsInfo.startBuy}}件起购</v>
-        <v class="azg" wx:if="{{isSingleDirectBuy}}">卡券类商品单次限购1件。如需购买多件，请多次下单</v>
+    <view class="t">数量</view>
+    <view class="right">
+        <view class="aze" wx:if="{{goodsInfo.startBuy}}">{{goodsInfo.startBuy}}件起购</view>
+        <view class="azg" wx:if="{{isSingleDirectBuy}}">卡券类商品单次限购1件。如需购买多件，请多次下单</view>
         <e bind:onImpr="pD" data-tracker="SKU_SELECTOR_COUNTER">
-            <v class="ayb {{$isAcgTheme?'gc':''}}">
+            <view class="ayb {{$isAcgTheme?'gc':''}}">
                 <button bindtap="decreaseCount" class="gp aan {{!tools.checkCountVaild( (localSelectSkuCountMap[targetSelectedSkuId]||0)-1,goodsInfo,selectedList,skuMap[targetSelectedSkuId],selectSkuMap[targetSelectedSkuId]&&selectSkuMap[targetSelectedSkuId].count||0,status,ActivityStatus,goodsLimitBuyNum,isSingleDirectBuy,$gray.quantityThreshold,isB )?'b':''}}"></button>
                 <input bindblur="handleCountChange" class="y5" confirmType="done" disabled="{{goodsInfo.noStartGoodsSpike||goodsInfo.hadEndGoodsSpike||status===ActivityStatus.STOPPED||tools.getGoodsQuantity(isB,goodsInfo)===0||goodsInfo.startBuy&&tools.getGoodsQuantity(isB,goodsInfo)<goodsInfo.startBuy||isSingleDirectBuy||goodsInfo.isOffShelves}}" maxlength="5" type="number" value="{{localSelectSkuCountMap[targetSelectedSkuId]===0?0:localSelectSkuCountMap[targetSelectedSkuId]?localSelectSkuCountMap[targetSelectedSkuId]:1}}"></input>
                 <button bindtap="increaseCount" class="gp {{!tools.checkCountVaild( (localSelectSkuCountMap[targetSelectedSkuId]||0)+1,goodsInfo,selectedList,skuMap[targetSelectedSkuId],selectSkuMap[targetSelectedSkuId]&&selectSkuMap[targetSelectedSkuId].count||0,status,ActivityStatus,goodsLimitBuyNum,isSingleDirectBuy,$gray.quantityThreshold,isB )?'b':''}}"></button>
-            </v>
+            </view>
         </e>
-    </v>
+    </view>
 </template>
 <view bindtap="closeSkuSelector" catchtouchmove="move" class="k3 {{show?'h4':''}} {{slow?'afp':''}}" hidden="{{!show}}"></view>
-<v bind:transitionend="kA" catchtap="move" catchtouchmove="move" class="ayc {{show?'h4':''}} {{slow?'afp':''}} {{enableAssist&&goodsInfo.isAssist?'az9':''}} {{$isAcgTheme?'gc':''}}">
+<view bind:transitionend="kA" catchtap="move" catchtouchmove="move" class="ayc {{show?'h4':''}} {{slow?'afp':''}} {{enableAssist&&goodsInfo.isAssist?'az9':''}} {{$isAcgTheme?'gc':''}}">
     <d4 barrageList="{{barrageList}}" bind:onClose="closeSkuSelector" defaultBarrage="商品详情"></d4>
-    <v bind:tap="setDataBooleanChange" class="aye" data-path="showDroneGoodsDialog" wx:if="{{goodsInfo.isDroneGoods}}">
-        <v class="left">北京市区域内禁止租、售无人驾驶航空器</v>
-        <v class="ayg">详情</v>
-    </v>
-    <v class="aye" wx:elif="{{promiseTips}}">
-        <v class="ayf"></v>{{promiseTips}} </v>
+    <view bind:tap="setDataBooleanChange" class="aye" data-path="showDroneGoodsDialog" wx:if="{{goodsInfo.isDroneGoods}}">
+        <view class="left">北京市区域内禁止租、售无人驾驶航空器</view>
+        <view class="ayg">详情</view>
+    </view>
+    <view class="aye" wx:elif="{{promiseTips}}">
+        <view class="ayf"></view>{{promiseTips}} </view>
     <scroll-view enhanced scrollWithAnimation scrollY class="scroll-container {{inActivity?'ayk':''}}" scrollTop="{{scrollTop}}">
-        <v class="scroll-container-main">
-            <v class="sku-header">
-                <v class="sku-selector-header {{showFixedAnimation?'ayo':''}}">
-                    <v class="ax6" wx:if="{{targetSkuImage}}">
+        <view class="scroll-container-main">
+            <view class="sku-header">
+                <view class="sku-selector-header {{showFixedAnimation?'ayo':''}}">
+                    <view class="ax6" wx:if="{{targetSkuImage}}">
                         <j>
                             <a bindtap="handlePreviewImage" data-src="{{targetSkuImage}}" mode="aspectFill" resizeWidth="276" src="{{targetSkuImage}}" watermark="{{watermark}}"></a>
                         </j>
                         <ch imgWidthRpx="{{184}}" markInfo="{{goodsInfo.imageMark}}" wx:if="{{showImgMark&&goodsInfo.imageMark&&goodsInfo.imageMark.markId}}"></ch>
-                    </v>
-                    <v class="awm">
-                        <v class="goods-name-ctn {{showFixedAnimation?'ayo':''}} {{isActivityC&&canSimpleGoodsShare?'ayq':''}}" style="height: {{goodsNameHeight?goodsNameHeight+'px':'auto'}};">
-                            <v class="ays" wx:if="{{goodsInfo.goodsStepPrice}}"></v>
-                            <v class="ayr" wx:if="{{goodsInfo.giveawayEditable&&goodsInfo.giveawayEditable.quantity>0}}"></v>
-                            <v class="ayt" wx:if="{{isSingleDirectBuy}}">兑换券</v> {{goodsInfo.goodsName}} </v>
-                        <v class="ayu" wx:if="{{enableAssist&&goodsInfo.isAssist}}">
-                            <v class="ayw">
-                                <v class="ayx">￥</v>
-                                <v class="ayy">{{goodsInfo.assistInfo.helpPriceYuan}}</v>
-                            </v>
-                            <v class="ay0">立省￥{{goodsInfo.assistInfo.discountYuan}}</v>
-                        </v>
+                    </view>
+                    <view class="awm">
+                        <view class="goods-name-ctn {{showFixedAnimation?'ayo':''}} {{isActivityC&&canSimpleGoodsShare?'ayq':''}}" style="height: {{goodsNameHeight?goodsNameHeight+'px':'auto'}};">
+                            <view class="ays" wx:if="{{goodsInfo.goodsStepPrice}}"></view>
+                            <view class="ayr" wx:if="{{goodsInfo.giveawayEditable&&goodsInfo.giveawayEditable.quantity>0}}"></view>
+                            <view class="ayt" wx:if="{{isSingleDirectBuy}}">兑换券</view> {{goodsInfo.goodsName}} </view>
+                        <view class="ayu" wx:if="{{enableAssist&&goodsInfo.isAssist}}">
+                            <view class="ayw">
+                                <view class="ayx">￥</view>
+                                <view class="ayy">{{goodsInfo.assistInfo.helpPriceYuan}}</view>
+                            </view>
+                            <view class="ay0">立省￥{{goodsInfo.assistInfo.discountYuan}}</view>
+                        </view>
                         <cg groupPriceInYuan="{{groupPriceInYuan}}" minOnSaleGroupPrice="{{goodsInfo.minOnSaleGroupPrice||goodsInfo.groupPrice}}" needStartTag="{{goodsInfo.minOnSaleGroupPrice!==goodsInfo.maxOnSaleGroupPrice&&!groupPriceInYuan}}" parentSpare="{{goodsInfo.discountPrice||goodsInfo.minDiscount}}" skuPriceText="{{skuPriceText}}" wx:elif="{{goodsInfo.goodsGroupPurchase&&groupBuyCanUse}}"></cg>
-                        <v class="ay1 {{!targetSkuImage?'ay6':''}} {{showFixedAnimation?'ay2':''}}" wx:else>
+                        <view class="ay1 {{!targetSkuImage?'ay6':''}} {{showFixedAnimation?'ay2':''}}" wx:else>
                             <text class="ay3" wx:if="{{spikeCanUse&&goodsInfo.goodsActivityType===GOODS_ACTIVITY_TYPE.SPIKE}}">秒杀价</text>
                             <text class="ep">
                                 <text class="ay4">¥</text>{{skuPriceText}}</text>
                             <text class="ay5" wx:if="{{showCommissionPrice}}">{{tools.getCommissionText(targetSelectedSkuId,skuMap[targetSelectedSkuId],goodsInfo)}}</text>
-                        </v>
-                        <v class="agp {{showFixedAnimation?'ayo':''}}" wx:if="{{showGoodsStock.canShow(!isActivityC,showGoodsStockType,goodsInfo,authGoodsStock).status}}"> 库存{{targetSelectedSkuId?tools.getShowQuantity( isB,skuMap[targetSelectedSkuId] ):tools.getShowQuantity(isB,goodsInfo)}} </v>
-                        <v class="ayp {{!targetSkuImage?'ay7':''}}">{{selectedSkusText}}</v>
-                    </v>
-                    <v bindtap="s9" class="ayh {{$isAcgTheme?'gc':''}}" wx:if="{{!showFixedAnimation&&isActivityC&&canSimpleGoodsShare}}"></v>
-                    <v class="azd {{showFixedAnimation?'azf':''}}" wx:if="{{( (status===ActivityStatus.DOING||status===ActivityStatus.NOT_STARTED)&&tools.getGoodsQuantity(isB,goodsInfo)>=0||status===ActivityStatus.STOPPED )&&isFixTop}}">
+                        </view>
+                        <view class="agp {{showFixedAnimation?'ayo':''}}" wx:if="{{showGoodsStock.canShow(!isActivityC,showGoodsStockType,goodsInfo,authGoodsStock).status}}"> 库存{{targetSelectedSkuId?tools.getShowQuantity( isB,skuMap[targetSelectedSkuId] ):tools.getShowQuantity(isB,goodsInfo)}} </view>
+                        <view class="ayp {{!targetSkuImage?'ay7':''}}">{{selectedSkusText}}</view>
+                    </view>
+                    <view bindtap="s9" class="ayh {{$isAcgTheme?'gc':''}}" wx:if="{{!showFixedAnimation&&isActivityC&&canSimpleGoodsShare}}"></view>
+                    <view class="azd {{showFixedAnimation?'azf':''}}" wx:if="{{( (status===ActivityStatus.DOING||status===ActivityStatus.NOT_STARTED)&&tools.getGoodsQuantity(isB,goodsInfo)>=0||status===ActivityStatus.STOPPED )&&isFixTop}}">
                         <template is="amount-select" data="{{goodsInfo:goodsInfo,localSelectSkuCountMap:localSelectSkuCountMap,targetSelectedSkuId:targetSelectedSkuId,selectedList:selectedList,skuMap:skuMap,selectSkuMap:selectSkuMap,status:status,ActivityStatus:ActivityStatus,goodsLimitBuyNum:goodsLimitBuyNum,isSingleDirectBuy:isSingleDirectBuy,$gray:$gray,isB:isB,$isAcgTheme:$isAcgTheme}}"></template>
-                    </v>
-                </v>
-            </v>
-            <v class="ay8" wx:if="{{goodsInfo.giveawayEditable&&goodsInfo.giveawayEditable.quantity>0}}">
-                <v class="ay9" wx:if="{{goodsInfo.giveawayEditable.goodsCover}}">
+                    </view>
+                </view>
+            </view>
+            <view class="ay8" wx:if="{{goodsInfo.giveawayEditable&&goodsInfo.giveawayEditable.quantity>0}}">
+                <view class="ay9" wx:if="{{goodsInfo.giveawayEditable.goodsCover}}">
                     <j>
                         <a data-src="{{goodsInfo.giveawayEditable.goodsCover}}" mode="aspectFill" resizeWidth="136" src="{{goodsInfo.giveawayEditable.goodsCover}}"></a>
                     </j>
-                </v>
-                <v class="ay_">
-                    <v class="ay-">
-                        <v class="aa5">赠品</v>
-                        <v class="aa6">{{goodsInfo.giveawayEditable.goodsName}}</v>
-                    </v>
-                    <v class="aza">
-                        <v class="azb">¥0</v>
-                        <v class="azc">¥{{formateModule.formatPrice(goodsInfo.giveawayEditable.marketPrice)}}</v>
-                    </v>
-                </v>
-            </v>
-            <v bind:tap="mE" class="azh" wx:if="{{skuCertificationList.length}}">
-                <v class="azi"></v>
-                <v class="azj">商品符合国家标准<text> | </text>已获得产品数字标识</v>
-                <v class="azk"></v>
-            </v>
-            <v class="q4">
+                </view>
+                <view class="ay_">
+                    <view class="ay-">
+                        <view class="aa5">赠品</view>
+                        <view class="aa6">{{goodsInfo.giveawayEditable.goodsName}}</view>
+                    </view>
+                    <view class="aza">
+                        <view class="azb">¥0</view>
+                        <view class="azc">¥{{formateModule.formatPrice(goodsInfo.giveawayEditable.marketPrice)}}</view>
+                    </view>
+                </view>
+            </view>
+            <view bind:tap="mE" class="azh" wx:if="{{skuCertificationList.length}}">
+                <view class="azi"></view>
+                <view class="azj">商品符合国家标准<text> | </text>已获得产品数字标识</view>
+                <view class="azk"></view>
+            </view>
+            <view class="q4">
                 <dz inActivity addCount="{{localSelectSkuCountMap[selectedSkuId]}}" goodsItem="{{goodsInfo}}" wx:if="{{goodsInfo.goodsStepPrice}}"></dz>
-                <v class="sku-spec-selector" wx:if="{{skuSpecSelectorVisible}}">
+                <view class="sku-spec-selector" wx:if="{{skuSpecSelectorVisible}}">
                     <d0 bind:onSelectedSkuIdChange="handleSelectedSkuIdChange" goodsInfo="{{goodsInfo}}" isB="{{isB}}" selectedSkuId="{{targetSelectedSkuId}}" show="{{skuSpecSelectorVisible}}" skuMap="{{skuMap}}"></d0>
-                </v>
-                <v class="amount-selector-container {{showFixedAnimation?'azf':''}}" wx:if="{{(status===ActivityStatus.DOING||status===ActivityStatus.NOT_STARTED)&&tools.getGoodsQuantity(isB,goodsInfo)>=0||status===ActivityStatus.STOPPED}}">
+                </view>
+                <view class="amount-selector-container {{showFixedAnimation?'azf':''}}" wx:if="{{(status===ActivityStatus.DOING||status===ActivityStatus.NOT_STARTED)&&tools.getGoodsQuantity(isB,goodsInfo)>=0||status===ActivityStatus.STOPPED}}">
                     <template is="amount-select" data="{{goodsInfo:goodsInfo,localSelectSkuCountMap:localSelectSkuCountMap,targetSelectedSkuId:targetSelectedSkuId,selectedList:selectedList,skuMap:skuMap,selectSkuMap:selectSkuMap,status:status,ActivityStatus:ActivityStatus,goodsLimitBuyNum:goodsLimitBuyNum,isSingleDirectBuy:isSingleDirectBuy,$gray:$gray,isB:isB,$isAcgTheme:$isAcgTheme}}"></template>
-                    <v class="amount-observer"></v>
-                </v>
+                    <view class="amount-observer"></view>
+                </view>
                 <d1 collectionActivityNo="{{collectionActivityNo}}" goodsId="{{goodsInfo.goodsId}}" participateCount="{{participateCount}}" title="{{goodsInfo.goodsName}}"></d1>
                 <block wx:if="{{!noDetail}}">
-                    <v class="nj" wx:if="{{goodsInfo.goodsDesc}}">
-                        <v class="azl">
-                            <v class="r7">商品描述</v>
-                            <v bind:tap="showCertificationDialog" class="als" wx:if="{{showImgMark&&goodsInfo.imageMark&&goodsInfo.imageMark.markId===STAR_GOODS_MARK_ID}}"> 快团团认证商品 <a src="{{imgUtil.getCDNImgURL('wx/25cf')}}" vClass="azm"></a>
-                            </v>
-                        </v>
-                        <v bindlongtap="mq" class="azn">
+                    <view class="nj" wx:if="{{goodsInfo.goodsDesc}}">
+                        <view class="azl">
+                            <view class="r7">商品描述</view>
+                            <view bind:tap="showCertificationDialog" class="als" wx:if="{{showImgMark&&goodsInfo.imageMark&&goodsInfo.imageMark.markId===STAR_GOODS_MARK_ID}}"> 快团团认证商品 <a src="{{imgUtil.getCDNImgURL('wx/25cf')}}" vClass="azm"></a>
+                            </view>
+                        </view>
+                        <view bindlongtap="mq" class="azn">
                             <text space="nbsp">{{goodsInfo.goodsDesc}}</text>
-                        </v>
-                    </v>
-                    <v class="azp" wx:if="{{goodsInfo.videoList&&goodsInfo.videoList.length}}">
-                        <v bind:longpress="eL" data-url="{{item.videoUrl}}" wx:for="{{goodsInfo.videoList}}" wx:key="cover">
+                        </view>
+                    </view>
+                    <view class="azp" wx:if="{{goodsInfo.videoList&&goodsInfo.videoList.length}}">
+                        <view bind:longpress="eL" data-url="{{item.videoUrl}}" wx:for="{{goodsInfo.videoList}}" wx:key="cover">
                             <e bind:onImpr="ms" bind:onLeave="mu" data-idx="{{index}}" intersectionRatio="1" longObserver="{{inActivity&&!isB}}" rootBottom="{{videoObserverBottom}}" rootTop="{{VIDEO_TOP_OBSERVER}}">
                                 <k aigcVideo="{{item.aigcVideo}}" bind:onPlayEnded="mv" bind:onPlayVideo="playVideo" bind:onTimeUpdate="mw" cover="{{item.cover}}" data-idx="{{index}}" externalClass="azo" pause="{{videoPauseMap[index]}}" playing="{{isPlayingVideo}}" url="{{item.videoUrl}}"></k>
                             </e>
-                        </v>
-                    </v>
-                    <v class="azp" wx:if="{{goodsInfo.picUrlList.length>0}}">
+                        </view>
+                    </view>
+                    <view class="azp" wx:if="{{goodsInfo.picUrlList.length>0}}">
                         <e useNew bind:onImpr="mx" data-index="{{index}}" wx:for="{{goodsInfo.picUrlList}}" wx:key="*this">
                             <a bindtap="my" data-index="{{index}}" mode="widthFix" resizeMaxWidth="{{1053}}" src="{{item}}" vClass="azq" watermark="{{watermark}}" webp="{{false}}"></a>
                         </e>
-                    </v>
+                    </view>
                 </block>
-                <v class="l-"></v>
+                <view class="l-"></view>
                 <d5 goodsPropertyList="{{goodsInfo.goodsPropertyList}}" watermark="{{watermark}}" wx:if="{{goodsInfo.goodsPropertyList.length}}"></d5>
-            </v>
-        </v>
+            </view>
+        </view>
     </scroll-view>
     <block wx:if="{{status===ActivityStatus.DOING||status===ActivityStatus.NOT_STARTED}}">
-        <v class="footer-container az_" wx:if="{{enableAssist&&goodsInfo.isAssist&&status===ActivityStatus.DOING&&goodsInfo.assistInfo.status!==ASSIST_STATUS.CAN_USE_COUPON}}">
-            <v class="az-">
-                <v bind:tap="handleCheck" class="a0a _-">
-                    <v class="a0b">
-                        <v class="abr">￥</v>
-                        <v>{{goodsInfo.fmtMarketPrice}}</v>
-                    </v>
-                    <v class="a0c">直接购买</v>
-                </v>
-                <v bind:tap="s6" class="a0a a0d">
-                    <v class="a0b">
-                        <v class="abr">￥</v>
-                        <v>{{goodsInfo.assistInfo.helpPriceYuan}}</v>
-                    </v>
-                    <v wx:if="{{goodsInfo.assistInfo.status===ASSIST_STATUS.CURRENT_ONGOING}}">继续邀请</v>
-                    <v class="a0c" wx:else>低价购买</v>
-                </v>
-            </v>
+        <view class="footer-container az_" wx:if="{{enableAssist&&goodsInfo.isAssist&&status===ActivityStatus.DOING&&goodsInfo.assistInfo.status!==ASSIST_STATUS.CAN_USE_COUPON}}">
+            <view class="az-">
+                <view bind:tap="handleCheck" class="a0a _-">
+                    <view class="a0b">
+                        <view class="abr">￥</view>
+                        <view>{{goodsInfo.fmtMarketPrice}}</view>
+                    </view>
+                    <view class="a0c">直接购买</view>
+                </view>
+                <view bind:tap="s6" class="a0a a0d">
+                    <view class="a0b">
+                        <view class="abr">￥</view>
+                        <view>{{goodsInfo.assistInfo.helpPriceYuan}}</view>
+                    </view>
+                    <view wx:if="{{goodsInfo.assistInfo.status===ASSIST_STATUS.CURRENT_ONGOING}}">继续邀请</view>
+                    <view class="a0c" wx:else>低价购买</view>
+                </view>
+            </view>
             <t></t>
-        </v>
-        <v class="footer-container az0" wx:else>
-            <v class="lm az0 az1" wx:if="{{goodsInfo.isOffShelves}}"> 已下架 </v>
-            <v class="_5" wx:elif="{{goodsInfo.goodsGroupPurchase&&tools.getGoodsQuantity(isB,goodsInfo)&&groupBuyCanUse}}">
+        </view>
+        <view class="footer-container az0" wx:else>
+            <view class="lm az0 az1" wx:if="{{goodsInfo.isOffShelves}}"> 已下架 </view>
+            <view class="_5" wx:elif="{{goodsInfo.goodsGroupPurchase&&tools.getGoodsQuantity(isB,goodsInfo)&&groupBuyCanUse}}">
                 <dy bind:handleCheckBuyGroup="handleCheckBuyGroup" bind:handleCheckBuySimple="handleCheckBuySimple" goodsInfo="{{goodsInfo}}" groupPriceInYuan="{{groupPriceInYuan}}" query="{{query}}" singleGroupBuyShareData="{{singleGroupBuyShareData}}" skuPriceText="{{skuPriceText}}" targetSelectedSkuCount="{{localSelectSkuCountMap[targetSelectedSkuId]}}"></dy>
-            </v>
-            <v class="lm az0 az1" wx:elif="{{goodsInfo.hadEndGoodsSpike}}"> 秒杀已结束 </v>
+            </view>
+            <view class="lm az0 az1" wx:elif="{{goodsInfo.hadEndGoodsSpike}}"> 秒杀已结束 </view>
             <block wx:elif="{{!tools.getGoodsQuantity(isB,goodsInfo)&&inActivity}}">
-                <v bind:tap="remindCaptain" class="lm az0 {{isReminded?'ayd':''}}" wx:if="{{!isB}}">
+                <view bind:tap="remindCaptain" class="lm az0 {{isReminded?'ayd':''}}" wx:if="{{!isB}}">
                     <e bind:onImpr="s_"> {{isReminded?'已提醒补货':'提醒补货'}} </e>
-                </v>
-                <v class="lm ayd az0" wx:else> 已抢光 </v>
+                </view>
+                <view class="lm ayd az0" wx:else> 已抢光 </view>
             </block>
-            <v class="lm ayd az0" wx:elif="{{goodsInfo.noStartGoodsSpike}}">秒杀未开始</v>
-            <v wx:elif="{{tools.getGoodsQuantity(isB,goodsInfo)&&(!goodsInfo.startBuy||tools.getGoodsQuantity(isB,goodsInfo)>=goodsInfo.startBuy)}}">
-                <v bind:tap="s5" class="lm az0 az2" wx:if="{{isSingleDirectBuy}}">
-                    <v class="g5" wx:if="{{currentAmount}}">¥{{currentAmount}}</v>
-                    <v class="az3">跟团购买</v>
-                </v>
-                <v bind:tap="s5" class="lm az0" wx:elif="{{onlyDirectBuy}}"> 直接购买 </v>
-                <v class="az4" wx:elif="{{useDirectBuy}}">
-                    <v bind:tap="handleCheck" class="az5">
-                        <v class="az6"></v>
-                        <v class="az7">加入购物车</v>
-                    </v>
-                    <v bind:tap="s5" class="az8" data-log="{{trackingRole>0?'9952395':''}}">
+            <view class="lm ayd az0" wx:elif="{{goodsInfo.noStartGoodsSpike}}">秒杀未开始</view>
+            <view wx:elif="{{tools.getGoodsQuantity(isB,goodsInfo)&&(!goodsInfo.startBuy||tools.getGoodsQuantity(isB,goodsInfo)>=goodsInfo.startBuy)}}">
+                <view bind:tap="s5" class="lm az0 az2" wx:if="{{isSingleDirectBuy}}">
+                    <view class="g5" wx:if="{{currentAmount}}">¥{{currentAmount}}</view>
+                    <view class="az3">跟团购买</view>
+                </view>
+                <view bind:tap="s5" class="lm az0" wx:elif="{{onlyDirectBuy}}"> 直接购买 </view>
+                <view class="az4" wx:elif="{{useDirectBuy}}">
+                    <view bind:tap="handleCheck" class="az5">
+                        <view class="az6"></view>
+                        <view class="az7">加入购物车</view>
+                    </view>
+                    <view bind:tap="s5" class="az8" data-log="{{trackingRole>0?'9952395':''}}">
                         <e useNew log="{{trackingRole>0?'9952395':''}}">跟团购买</e>
-                    </v>
-                </v>
-                <v bind:tap="handleCheck" class="lm az0" wx:else> 加入购物车 </v>
-            </v>
-            <v class="lm ayd az0" wx:else> 已抢光 </v>
+                    </view>
+                </view>
+                <view bind:tap="handleCheck" class="lm az0" wx:else> 加入购物车 </view>
+            </view>
+            <view class="lm ayd az0" wx:else> 已抢光 </view>
             <t></t>
-        </v>
+        </view>
     </block>
-    <v class="footer-container az0" wx:else>
-        <v class="lm ayd az0">
+    <view class="footer-container az0" wx:else>
+        <view class="lm ayd az0">
             <block wx:if="{{status===ActivityStatus.STOPPED}}"> 团购已结束 </block>
             <block wx:elif="{{status===ActivityStatus.PREVIEW}}"> 未发布 </block>
             <block wx:else> 未开始 </block>
-        </v>
+        </view>
         <t></t>
-    </v>
-</v>
-<v class="a0f">
+    </view>
+</view>
+<view class="a0f">
     <include src="s.wxml"></include>
-</v>
+</view>
 <d3 bind:close="mz" goodsInfo="{{goodsInfo}}" isAcg="{{$isAcgTheme}}" selectedSkuId="{{targetSelectedSkuId}}" skuMap="{{skuMap}}" wx:if="{{showSkuPreviewDialog}}"></d3>
 <d6 bind:close="mE" skuCertificationList="{{skuCertificationList}}" wx:if="{{showSkuCertificationPanel}}"></d6>
 <d7 bind:close="setDataBooleanChange" data-path="showDroneGoodsDialog" wx:if="{{showDroneGoodsDialog}}"></d7>

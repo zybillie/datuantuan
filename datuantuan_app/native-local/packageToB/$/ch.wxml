@@ -1,13 +1,13 @@
-<v catchtap="cancel" catchtouchmove="doNothing" class="vl">
-    <v catchtap="doNothing" class="vm">
+<view catchtap="cancel" catchtouchmove="doNothing" class="vl">
+    <view catchtap="doNothing" class="vm">
         <form reportSubmit bindsubmit="nh" data-idx="{{index}}" style="position: relative" wx:for="{{options}}" wx:key="*this">
             <button formType="submit" style="height: 102rpx; width: 100vw"></button>
-            <v class="item">
+            <view class="item">
                 <text>{{item}}</text>
                 <text class="vn" wx:if="{{tips[index]}}">({{tips[index]}})</text>
-            </v>
+            </view>
         </form>
-        <v class="p5"></v>
-        <v bindtap="cancel" class="item">取消</v>
-    </v>
-</v>
+        <view class="p5"></view>
+        <view bindtap="cancel" class="item">取消</view>
+    </view>
+</view>

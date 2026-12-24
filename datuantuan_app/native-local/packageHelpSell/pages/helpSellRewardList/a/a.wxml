@@ -1,78 +1,78 @@
 <template name="rule">
-    <v wx:if="{{showRules}}">
-        <v class="hsp">
-            <v class="left">最高可得<text class="ll">{{topAwardName}}</text>
-            </v>
-            <v class="right">{{helpSellCnt||0}}人正在参与</v>
-        </v>
-        <v class="blz">
-            <v>
-                <v wx:if="{{awardIndex<2}}" wx:for="{{list}}" wx:for-index="awardIndex" wx:for-item="award">{{awardIndex+1}}.帮卖<text class="ll">￥{{award.ladderAmountYuan}}</text>可得<text class="ll">{{award.currentAwardName}}</text>
-                </v>
-            </v>
-            <v class="right">查看全部奖励</v>
-        </v>
-    </v>
-    <v class="bg4" wx:else>
-        <v class="els">
-            <v class="hsq">
-                <v class="elt">已帮卖¥{{helpSellAmountYuan}}，<block wx:if="{{item.hasReceiveCashReward}}">已获得奖励</block>
+    <view wx:if="{{showRules}}">
+        <view class="hsp">
+            <view class="left">最高可得<text class="ll">{{topAwardName}}</text>
+            </view>
+            <view class="right">{{helpSellCnt||0}}人正在参与</view>
+        </view>
+        <view class="blz">
+            <view>
+                <view wx:if="{{awardIndex<2}}" wx:for="{{list}}" wx:for-index="awardIndex" wx:for-item="award">{{awardIndex+1}}.帮卖<text class="ll">￥{{award.ladderAmountYuan}}</text>可得<text class="ll">{{award.currentAwardName}}</text>
+                </view>
+            </view>
+            <view class="right">查看全部奖励</view>
+        </view>
+    </view>
+    <view class="bg4" wx:else>
+        <view class="els">
+            <view class="hsq">
+                <view class="elt">已帮卖¥{{helpSellAmountYuan}}，<block wx:if="{{item.hasReceiveCashReward}}">已获得奖励</block>
                     <block wx:elif="{{item.hasReward}}">可领取奖励</block>
                     <block wx:elif="{{item.nextDiffDmvYuan==='0'}}">已解锁全部奖励</block>
                     <block wx:else>还差<text class="ll">¥</text>
                         <text class="o6">{{item.nextDiffDmvYuan}}</text>即可升级</block>
-                </v>
-                <v class="elw" wx:if="{{item.hasReceiveCashReward||item.hasReward}}">{{currentAwardName}}</v>
-                <v class="elw" wx:elif="{{nextAwardName&&nextAwardName!=='0元'}}">{{nextAwardName}}</v>
-                <v class="elw" wx:else>{{currentAwardName}}</v>
-            </v>
-            <v class="hsr">
-                <v class="elz">
-                    <v class="fq" style="width: {{item.progressWidthPercent}}%;"></v>
-                </v>
-                <v class="elx"></v>
-            </v>
-        </v>
-    </v>
+                </view>
+                <view class="elw" wx:if="{{item.hasReceiveCashReward||item.hasReward}}">{{currentAwardName}}</view>
+                <view class="elw" wx:elif="{{nextAwardName&&nextAwardName!=='0元'}}">{{nextAwardName}}</view>
+                <view class="elw" wx:else>{{currentAwardName}}</view>
+            </view>
+            <view class="hsr">
+                <view class="elz">
+                    <view class="fq" style="width: {{item.progressWidthPercent}}%;"></view>
+                </view>
+                <view class="elx"></view>
+            </view>
+        </view>
+    </view>
 </template>
 <import src="../../../../d/i/a.wxml"></import>
-<v bindtap="DF" class="aiy hsn" wx:if="{{isGroupLhb}}">
-    <v class="elo">
+<view bindtap="DF" class="aiy hsn" wx:if="{{isGroupLhb}}">
+    <view class="elo">
         <j externalClass="h" src="{{item.ownerAvatar}}"></j>
-        <v class="j2">
-            <v class="t">{{item.ownerNickname}}</v>
-            <v class="d1">活动时间：{{item.startTime}}-{{item.endTime}}</v>
-        </v>
-        <v class="elp elq" wx:if="{{item.hasReward}}">已上榜</v>
-        <v class="elp elq" wx:elif="{{item.starting}}">进行中</v>
-        <v class="elp" wx:elif="{{item.unStart}}">待开始</v>
-        <v class="elp elr" wx:elif="{{item.cancel}}">已取消</v>
-        <v class="elp elr" wx:else>已结束</v>
-    </v>
-    <v catchtap="navToActivity" data-activity-no="{{item.activityFeedVo.activityNo}}" data-display-type="{{item.activityFeedVo.displayType}}">
+        <view class="j2">
+            <view class="t">{{item.ownerNickname}}</view>
+            <view class="d1">活动时间：{{item.startTime}}-{{item.endTime}}</view>
+        </view>
+        <view class="elp elq" wx:if="{{item.hasReward}}">已上榜</view>
+        <view class="elp elq" wx:elif="{{item.starting}}">进行中</view>
+        <view class="elp" wx:elif="{{item.unStart}}">待开始</view>
+        <view class="elp elr" wx:elif="{{item.cancel}}">已取消</view>
+        <view class="elp elr" wx:else>已结束</view>
+    </view>
+    <view catchtap="navToActivity" data-activity-no="{{item.activityFeedVo.activityNo}}" data-display-type="{{item.activityFeedVo.displayType}}">
         <co item="{{item.activityFeedVo}}"></co>
-    </v>
-    <v style="padding: 0 24rpx">
+    </view>
+    <view style="padding: 0 24rpx">
         <template is="rule" data="{{item:item,currentAwardName:item.curRewardDesc,nextAwardName:item.nextRewardDesc,helpSellAmountYuan:item.curHelpSellGmvYuan,showRules:!item.activityFeedVo.helpSellCopyActivity.helpSellActivityNo,list:item.missions,helpSellCnt:item.activityFeedVo.helpSellCopyActivity.alreadyHelpSellCount,topAwardName:item.missions[item.missions.length-1].currentAwardName}}"></template>
-        <v style="margin-top: 32rpx">
+        <view style="margin-top: 32rpx">
             <template is="helpSellFooter" data="{{showHelpSellBtn:item.activityFeedVo.canCopyHelpSell,showAlreadyHelpSellCount:false,item:item.activityFeedVo,activityTypeText:'帮卖',oneCreateHelpSellText:'一键帮卖'}}"></template>
-        </v>
-    </v>
-</v>
-<v bindtap="DF" class="aiy hso" wx:else>
-    <v class="elo">
+        </view>
+    </view>
+</view>
+<view bindtap="DF" class="aiy hso" wx:else>
+    <view class="elo">
         <j externalClass="h" src="{{item.ownerAvatar}}"></j>
-        <v class="j2">
-            <v class="t">【{{item.term}}期】{{item.ownerNickname}}</v>
-            <v class="d1">活动时间：{{item.startTime}}-{{item.endTime}}</v>
-        </v>
-        <v class="elp elq" wx:if="{{item.hasReward}}">已上榜</v>
-        <v class="elp elq" wx:elif="{{item.status===REWARD_STATUS.start}}">进行中</v>
-        <v class="elp" wx:elif="{{item.status===REWARD_STATUS.unStart}}">待开始</v>
-        <v class="elp elr" wx:elif="{{item.status===REWARD_STATUS.cacnel}}">已取消</v>
-        <v class="elp elr" wx:else>已结束</v>
-    </v>
+        <view class="j2">
+            <view class="t">【{{item.term}}期】{{item.ownerNickname}}</view>
+            <view class="d1">活动时间：{{item.startTime}}-{{item.endTime}}</view>
+        </view>
+        <view class="elp elq" wx:if="{{item.hasReward}}">已上榜</view>
+        <view class="elp elq" wx:elif="{{item.status===REWARD_STATUS.start}}">进行中</view>
+        <view class="elp" wx:elif="{{item.status===REWARD_STATUS.unStart}}">待开始</view>
+        <view class="elp elr" wx:elif="{{item.status===REWARD_STATUS.cacnel}}">已取消</view>
+        <view class="elp elr" wx:else>已结束</view>
+    </view>
     <template is="rule" data="{{item:item,currentAwardName:item.currentAwardName,nextAwardName:item.nextAwardName,helpSellAmountYuan:item.helpSellAmountYuan,showRules:item.helpSellAmountYuan==='0'&&item.status===REWARD_STATUS.start,list:item.helpSellAwardRuleDetailVolist,helpSellCnt:item.helpSellCnt,topAwardName:item.helpSellAwardRuleDetailVolist[item.helpSellAwardRuleDetailVolist.length-1].currentAwardName}}"></template>
-    <v class="eq4" wx:if="{{item.hasReward}}">领取奖励</v>
-    <v catchtap="handleToCaptain" class="eq4" data-user="{{item.ownerUserNo}}" wx:else>去帮卖</v>
-</v>
+    <view class="eq4" wx:if="{{item.hasReward}}">领取奖励</view>
+    <view catchtap="handleToCaptain" class="eq4" data-user="{{item.ownerUserNo}}" wx:else>去帮卖</view>
+</view>

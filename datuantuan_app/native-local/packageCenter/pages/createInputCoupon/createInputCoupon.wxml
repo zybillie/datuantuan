@@ -1,76 +1,76 @@
 <r style="display: contents">
     <el usePlace title="创建优惠券"></el>
-    <v class="c1_">
-        <v class="tab-wrap">
-            <v bindtap="handleChangeTab" class="tab-item {{eventType===item.type?'a0l':''}}" data-type="{{item.type}}" wx:for="{{TAB_LIST}}" wx:key="index">{{item.name}}</v>
-        </v>
-        <v class="item" wx:if="{{eventType===INPUT_COUPON_TYPE.normal}}">
-            <v class="dl">单个金额(元)</v>
+    <view class="c1_">
+        <view class="tab-wrap">
+            <view bindtap="handleChangeTab" class="tab-item {{eventType===item.type?'a0l':''}}" data-type="{{item.type}}" wx:for="{{TAB_LIST}}" wx:key="index">{{item.name}}</view>
+        </view>
+        <view class="item" wx:if="{{eventType===INPUT_COUPON_TYPE.normal}}">
+            <view class="dl">单个金额(元)</view>
             <input bindblur="handleAmountBlur" bindinput="handleChangeValue" class="ash ctk" data-type="couponAmount" placeholder="请输入金额" placeholderClass="c" type="digit" value="{{couponAmount}}"></input>
-        </v>
-        <v class="item item-wrap" wx:else>
-            <v class="dl">单个金额(元)</v>
-            <v class="ah4">
-                <v class="gn">满</v>
+        </view>
+        <view class="item item-wrap" wx:else>
+            <view class="dl">单个金额(元)</view>
+            <view class="ah4">
+                <view class="gn">满</view>
                 <input bindblur="handleThresholdBlur" bindinput="handleChangeValue" class="ash ctk" data-type="couponThreshold" placeholder="请输入" placeholderClass="c" type="digit" value="{{couponThreshold}}"></input>
-                <v class="gn">元</v>
-            </v>
-            <v class="ah4">
-                <v class="gn">减</v>
+                <view class="gn">元</view>
+            </view>
+            <view class="ah4">
+                <view class="gn">减</view>
                 <input bindblur="handleAmountBlur" bindinput="handleChangeValue" class="ash ctk" data-type="couponAmount" placeholder="请输入" placeholderClass="c" type="digit" value="{{couponAmount}}"></input>
-                <v class="gn">元</v>
-            </v>
-        </v>
-        <v class="item">
-            <v class="dl">有效期(天)</v>
+                <view class="gn">元</view>
+            </view>
+        </view>
+        <view class="item">
+            <view class="dl">有效期(天)</view>
             <input bindblur="hanldePeriodBlur" bindinput="handleChangeValue" class="ash" data-type="couponPeriod" placeholder="请输入天数(领取后开始算)" placeholderClass="c" type="number" value="{{couponPeriod}}"></input>
-        </v>
-        <v class="item">
-            <v class="dl">券库存(张)</v>
+        </view>
+        <view class="item">
+            <view class="dl">券库存(张)</view>
             <input bindblur="handleNumBlur" bindinput="handleChangeValue" class="ash" data-type="couponNum" placeholder="请输入数量" placeholderClass="c" type="number" value="{{couponNum}}"></input>
-        </v>
+        </view>
         <include src="../../a/d/a.wxml"></include>
-        <v class="c1-">
-            <v class="ck9">说明:</v>
-            <v class="cni">
-                <v class="ly"></v>
-                <v>超值优惠券成本由团长自行承担；</v>
-            </v>
-            <v class="cni">
-                <v class="ly"></v>
-                <v>收到领券链接的用户均可领取优惠券；</v>
-            </v>
-            <v class="cni">
-                <v class="ly"></v>
-                <v>默认每个券批次每个团员只能领取一张。</v>
-            </v>
-        </v>
-        <v class="s-">
-            <v bindtap="handleSubmit" class="btn">立即创建</v>
+        <view class="c1-">
+            <view class="ck9">说明:</view>
+            <view class="cni">
+                <view class="ly"></view>
+                <view>超值优惠券成本由团长自行承担；</view>
+            </view>
+            <view class="cni">
+                <view class="ly"></view>
+                <view>收到领券链接的用户均可领取优惠券；</view>
+            </view>
+            <view class="cni">
+                <view class="ly"></view>
+                <view>默认每个券批次每个团员只能领取一张。</view>
+            </view>
+        </view>
+        <view class="s-">
+            <view bindtap="handleSubmit" class="btn">立即创建</view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <an id="_wxModal"></an>
     <ca bind:cancel="handleContinue" bind:confirm="aQ" wx:if="{{showCouponControlModal}}"></ca>
     <c bind:close="handleCloseShareModal" closeType="inner" exClsBgClass="c2a" wx:if="{{showShareModal}}">
-        <v class="buq">
-            <v class="t">创建成功，快分享给团员吧</v>
-            <v class="jn">
-                <v class="akf">
-                    <v class="akg {{couponAmount.length>2?'c2b':''}}">
-                        <text>¥</text>{{couponAmount}}</v>
-                    <v class="ko">
+        <view class="buq">
+            <view class="t">创建成功，快分享给团员吧</view>
+            <view class="jn">
+                <view class="akf">
+                    <view class="akg {{couponAmount.length>2?'c2b':''}}">
+                        <text>¥</text>{{couponAmount}}</view>
+                    <view class="ko">
                         <block wx:if="{{eventType===INPUT_COUPON_TYPE.normal}}">无门槛</block>
                         <block wx:else>满{{couponThreshold}}可用</block>
-                    </v>
-                </v>
-                <v class="akm">
-                    <v class="jq">{{couponRange===COUPON_RANGE.ALL?'团长所有团可用':'指定团购可用'}}</v>
-                    <v class="c2c">领取后{{couponPeriod}}天内有效</v>
-                </v>
-            </v>
-            <v bindtap="handleShare" class="btn b-">立即分享</v>
-        </v>
+                    </view>
+                </view>
+                <view class="akm">
+                    <view class="jq">{{couponRange===COUPON_RANGE.ALL?'团长所有团可用':'指定团购可用'}}</view>
+                    <view class="c2c">领取后{{couponPeriod}}天内有效</view>
+                </view>
+            </view>
+            <view bindtap="handleShare" class="btn b-">立即分享</view>
+        </view>
     </c>
     <eu canShowShortLink bind:close="u" preLoad="{{false}}" shareParams="{{$shareInfoPosterMap[SERVER_SHARE_SCENE.INPUT_COUPON]}}" show="{{$shareConfig.show}}"></eu>
 </r>

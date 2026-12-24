@@ -1,10 +1,10 @@
-<v catch:touchend="doNothing" class="eko">
-    <v class="gk">
-        <v class="b1m {{lineCount<2?'s_':''}}">
+<view catch:touchend="doNothing" class="eko">
+    <view class="gk">
+        <view class="b1m {{lineCount<2?'s_':''}}">
             <textarea autoHeight holdKeyboard fixed adjustPosition="{{false}}" bindblur="onBlur" bindconfirm="onConfirm" bindfocus="onFocus" bindinput="onInput" bindkeyboardheightchange="HA" bindlinechange="HB" class="ekp" confirmType="send" cursorSpacing="8px" focus="{{focus}}" maxlength="{{maxlength}}" placeholder="{{placeholder}}" placeholderStyle="color: #9C9C9C;" showConfirmBar="{{false}}" value="{{chatMsg}}"></textarea>
-        </v>
-        <v catch:tap="sendMsg" class="ekr" wx:if="{{chatMsg}}">发送</v>
-    </v>
-    <v class="ekq" style="height: {{keyboardHeight}}rpx;" wx:if="{{keyboardHeight}}"></v>
+        </view>
+        <view catch:tap="sendMsg" class="ekr" wx:if="{{chatMsg}}">发送</view>
+    </view>
+    <view class="ekq" style="height: {{keyboardHeight}}rpx;" wx:if="{{keyboardHeight}}"></view>
     <t wx:else></t>
-</v>
+</view>

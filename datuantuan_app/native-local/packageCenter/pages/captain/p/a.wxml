@@ -1,16 +1,16 @@
 <movable-area class="ao" style="top: {{navBarHeight}}px; height: calc(100vh - {{navBarHeight}}px - 316rpx - constant(safe-area-inset-bottom)); height: calc(100vh - {{navBarHeight}}px - 316rpx - env(safe-area-inset-bottom));" wx:if="{{!newStyle}}">
     <movable-view animation="{{false}}" bind:tap="B4" bind:touchstart="kQ" bindchange="kP" bindtouchend="kR" class="aq" direction="all" x="{{movableX}}" y="{{movableY}}">
-        <v class="gk">
-            <v class="akg">
-                <v class="gp">￥</v>
-                <v class="g5">{{couponAmount}}</v>
-            </v>
-        </v>
+        <view class="gk">
+            <view class="akg">
+                <view class="gp">￥</view>
+                <view class="g5">{{couponAmount}}</view>
+            </view>
+        </view>
     </movable-view>
 </movable-area>
-<v bind:tap="B4" class="gk dr" wx:else>
-    <v class="akg">
-        <v class="gp">￥</v>
-        <v class="g5">{{couponAmount}}</v>
-    </v>
-</v>
+<view bind:tap="B4" class="gk dr" wx:else>
+    <view class="akg">
+        <view class="gp">￥</view>
+        <view class="g5">{{couponAmount}}</view>
+    </view>
+</view>

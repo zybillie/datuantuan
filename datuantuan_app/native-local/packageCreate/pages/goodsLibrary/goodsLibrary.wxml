@@ -1,86 +1,86 @@
 <r style="display: contents">
     <el title="商品库"></el>
-    <v class="with-goods">
-        <v class="d63" style="padding-top: {{navBarHeight}}px">
-            <v class="d64">
-                <v class="d65">
-                    <v class="d66">
-                        <v bindtap="handleSelectAll" class="b-c" wx:if="{{tabGoodsList[selectTabIndex]&&tabGoodsList[selectTabIndex].showSelectAll&&maxGoodsLimit>1}}">
+    <view class="with-goods">
+        <view class="d63" style="padding-top: {{navBarHeight}}px">
+            <view class="d64">
+                <view class="d65">
+                    <view class="d66">
+                        <view bindtap="handleSelectAll" class="b-c" wx:if="{{tabGoodsList[selectTabIndex]&&tabGoodsList[selectTabIndex].showSelectAll&&maxGoodsLimit>1}}">
                             <m select="{{selectAllMap[selectTabKey]}}"></m>
-                            <v class="dd">全选 ({{choosedGoodsList.length}})</v>
-                        </v>
-                    </v>
-                    <v class="ars">
-                        <v bindtap="handleGoodsBatchDelete" class="d67" wx:if="{{!$isGroupAdmin}}">
+                            <view class="dd">全选 ({{choosedGoodsList.length}})</view>
+                        </view>
+                    </view>
+                    <view class="ars">
+                        <view bindtap="handleGoodsBatchDelete" class="d67" wx:if="{{!$isGroupAdmin}}">
                             <g externalClass="d68" src="https://promotion.pddpic.com/promo/ktt/ab08a0ce-2fdc-47aa-b9cd-e2a8bcbb1f47.png.slim.png"></g>
-                            <v class="d69">批量删除</v>
-                        </v>
-                        <v bindtap="handleOpenGroup" class="hk {{choosedGoodsList.length?'':'c3u'}}"> {{isBackImport?'确认选择':'去开团'}} </v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="fo" style="padding-top: {{navBarHeight}}px">
-            <v class="d6_">
-                <v class="d6-">如需快速编辑商品，前往电脑端 ktt.pinduoduo.com</v>
-                <v bindtap="handleCopy" class="d7a">复制</v>
-            </v>
-            <v class="d7b">
-                <v bindtap="handleImportGoods" class="btn {{!canImportGoodsNum||$isGroupAdmin?'bk0':''}}">
-                    <v class="d7c">导入团购/店铺商品<v class="a1v">({{canImportGoodsNum}})</v>
-                    </v>
-                </v>
-                <v bindtap="handleAddGoods" class="akt btn {{$isGroupAdmin?'bk0':''}}">
-                    <v class="gp"></v>
-                    <v>添加商品</v>
-                </v>
-            </v>
-        </v>
-        <v id="feeds-list"></v>
-        <v class="sticky-area" id="search-wrap" style="top: {{navBarHeight}}px">
-            <v class="t7">
+                            <view class="d69">批量删除</view>
+                        </view>
+                        <view bindtap="handleOpenGroup" class="hk {{choosedGoodsList.length?'':'c3u'}}"> {{isBackImport?'确认选择':'去开团'}} </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="fo" style="padding-top: {{navBarHeight}}px">
+            <view class="d6_">
+                <view class="d6-">如需快速编辑商品，前往电脑端 ktt.pinduoduo.com</view>
+                <view bindtap="handleCopy" class="d7a">复制</view>
+            </view>
+            <view class="d7b">
+                <view bindtap="handleImportGoods" class="btn {{!canImportGoodsNum||$isGroupAdmin?'bk0':''}}">
+                    <view class="d7c">导入团购/店铺商品<view class="a1v">({{canImportGoodsNum}})</view>
+                    </view>
+                </view>
+                <view bindtap="handleAddGoods" class="akt btn {{$isGroupAdmin?'bk0':''}}">
+                    <view class="gp"></view>
+                    <view>添加商品</view>
+                </view>
+            </view>
+        </view>
+        <view id="feeds-list"></view>
+        <view class="sticky-area" id="search-wrap" style="top: {{navBarHeight}}px">
+            <view class="t7">
                 <cq backStyle="background:rgba(0, 0, 0, 0.03);font-size: 28rpx;" bind:onSearch="trySearch" externalClass="aea" placeholder="搜索商品名称" placeholderStyle="color: #9C9C9C" style="flex: 1"></cq>
-                <v bindtap="handManageTab" class="d7d" wx:if="{{!$isGroupAdmin}}">
-                    <v class="d7e"></v>
-                    <v class="bkp">管理分类</v>
-                </v>
-            </v>
-            <v bindtap="setDataBooleanChange" class="d7i" data-path="showQuantitySynchronizeOptions">
+                <view bindtap="handManageTab" class="d7d" wx:if="{{!$isGroupAdmin}}">
+                    <view class="d7e"></view>
+                    <view class="bkp">管理分类</view>
+                </view>
+            </view>
+            <view bindtap="setDataBooleanChange" class="d7i" data-path="showQuantitySynchronizeOptions">
                 <block wx:if="{{synchronizeType===SYNCHRONIZE_TYPE.ALL}}">全部商品</block>
                 <block wx:elif="{{synchronizeType===SYNCHRONIZE_TYPE.SYNC}}">库存同步商品</block>
-                <v class="d {{showQuantitySynchronizeOptions?'ccw':''}}"></v>
-                <v class="d7j" wx:if="{{showQuantitySynchronizeOptions}}">
-                    <v bindtap="handleChangeSynchronize" class="a6o" data-type="{{SYNCHRONIZE_TYPE.ALL}}">全部商品</v>
-                    <v bindtap="handleChangeSynchronize" class="a6o" data-type="{{SYNCHRONIZE_TYPE.SYNC}}">库存同步商品</v>
-                </v>
-            </v>
-            <v bindtap="setDataBooleanChange" class="d7m" data-path="showQuantitySynchronizeOptions" wx:if="{{showQuantitySynchronizeOptions}}"></v>
-            <v class="d7f">
-                <v class="d7g d7h">
+                <view class="d {{showQuantitySynchronizeOptions?'ccw':''}}"></view>
+                <view class="d7j" wx:if="{{showQuantitySynchronizeOptions}}">
+                    <view bindtap="handleChangeSynchronize" class="a6o" data-type="{{SYNCHRONIZE_TYPE.ALL}}">全部商品</view>
+                    <view bindtap="handleChangeSynchronize" class="a6o" data-type="{{SYNCHRONIZE_TYPE.SYNC}}">库存同步商品</view>
+                </view>
+            </view>
+            <view bindtap="setDataBooleanChange" class="d7m" data-path="showQuantitySynchronizeOptions" wx:if="{{showQuantitySynchronizeOptions}}"></view>
+            <view class="d7f">
+                <view class="d7g d7h">
                     <mk bind:onChangeTab="handleChangeTab" selectTabKey="{{selectTabKey}}" tabBarList="{{tabBarList}}"></mk>
-                </v>
-            </v>
-        </v>
-        <v class="main-content">
-            <v class="main-content-area content-had-pc-tips">
+                </view>
+            </view>
+        </view>
+        <view class="main-content">
+            <view class="main-content-area content-had-pc-tips">
                 <block wx:if="{{item.tabKey===selectTabKey}}" wx:for="{{tabGoodsList}}" wx:key="tabKey">
                     <f0 bind:onCopy="handleCopyGoods" bind:onGoodsChoose="handleGoodsChoose" bind:onGoodsDelete="handleGoodsDelete" bind:onGoodsEdit="handleGoodsEdit" bind:onLoadData="handleLoadData" choosedGoodsListMap="{{choosedGoodsListMap}}" goodsMap="{{goodsMap}}" hasMore="{{item.hasMore}}" highLightTarget="{{highLightTarget}}" list="{{item.list}}" loading="{{loading}}" noEditBtns="{{$isGroupAdmin}}" tabKey="{{item.tabKey}}" visible="{{item.tabKey===selectTabKey}}" wx:if="{{item.hasMore||item.list.length>0}}"></f0>
-                    <v class="d7k" wx:if="{{item.list.length===0&&!item.hasMore}}">
-                        <v class="tt">
+                    <view class="d7k" wx:if="{{item.list.length===0&&!item.hasMore}}">
+                        <view class="tt">
                             <bw bottomMarginRatio="0" type="goods"></bw>
-                        </v>
-                        <v class="dl">
+                        </view>
+                        <view class="dl">
                             <block wx:if="{{item.tabKey===AllTabKey}}">
-                                <v>你的商品库还是空的哦</v>
-                                <v>建好商品库，开团更简单！</v>
+                                <view>你的商品库还是空的哦</view>
+                                <view>建好商品库，开团更简单！</view>
                             </block>
-                            <v wx:else>该分类暂无商品</v>
-                        </v>
-                    </v>
+                            <view wx:else>该分类暂无商品</view>
+                        </view>
+                    </view>
                 </block>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
     <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
     <an id="_wxModal"></an>
 </r>

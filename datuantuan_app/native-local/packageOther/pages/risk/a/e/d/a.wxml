@@ -1,8 +1,8 @@
-<v class="ib5">
+<view class="ib5">
     <image class="e_" id="imgId" src="{{picImgUrl}}"></image>
-    <v catch:tap="onRefresh" class="gp et7"></v>
-    <v class="tq">
+    <view catch:tap="onRefresh" class="gp et7"></view>
+    <view class="tq">
         <input bindblur="handleBlur" bindfocus="handleFocus" bindinput="handleInputChange" class="y4" cursorSpacing="100" focus="{{focus}}" id="picInputId" type="text" value="{{inputValue}}"></input>
-        <v catchtap="handleInputClick" class="c_2 {{focus&&activeIndex===index?'lz':''}}" wx:for="{{picTextLen}}" wx:key="index">{{inputArr&&inputArr[index]?inputArr[index]:''}}</v>
-    </v>
-</v>
+        <view catchtap="handleInputClick" class="c_2 {{focus&&activeIndex===index?'lz':''}}" wx:for="{{picTextLen}}" wx:key="index">{{inputArr&&inputArr[index]?inputArr[index]:''}}</view>
+    </view>
+</view>

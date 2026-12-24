@@ -1,27 +1,27 @@
 <r style="display: contents">
-    <v class="fli">
+    <view class="fli">
         <el usePlace title="编辑快捷回复"></el>
-        <v class="flj" style="height: calc(100vh - {{kttHeader.navBarHeightRpx}}rpx)">
+        <view class="flj" style="height: calc(100vh - {{kttHeader.navBarHeightRpx}}rpx)">
             <scroll-view enableFlex scrollY class="fll">
-                <v bind:tap="selectGroupAction" class="flo" data-item="{{item}}" wx:if="{{item.groupId}}" wx:for="{{quickReplyGroupVolist}}" wx:key="*this">
-                    <v class="flp {{item.groupId===selectedGroup.groupId?'h7':''}}"> {{item.groupName}} </v>
-                </v>
-                <v bind:tap="jumpToEditGroup" class="flm">
-                    <v class="fln">编辑</v>
-                    <v class="flk"></v>
-                </v>
+                <view bind:tap="selectGroupAction" class="flo" data-item="{{item}}" wx:if="{{item.groupId}}" wx:for="{{quickReplyGroupVolist}}" wx:key="*this">
+                    <view class="flp {{item.groupId===selectedGroup.groupId?'h7':''}}"> {{item.groupName}} </view>
+                </view>
+                <view bind:tap="jumpToEditGroup" class="flm">
+                    <view class="fln">编辑</view>
+                    <view class="flk"></view>
+                </view>
             </scroll-view>
             <scroll-view enableFlex scrollY class="flq">
-                <v bind:tap="editMsgAction" class="flf" data-item="{{item}}" wx:for="{{selectedGroup.quickReplyMessageVolist}}" wx:key="*this">
-                    <v class="flg"> {{item.messageContent}} </v>
-                    <v class="flk"></v>
-                </v>
-                <v bind:tap="editMsgAction" class="a1a">
+                <view bind:tap="editMsgAction" class="flf" data-item="{{item}}" wx:for="{{selectedGroup.quickReplyMessageVolist}}" wx:key="*this">
+                    <view class="flg"> {{item.messageContent}} </view>
+                    <view class="flk"></view>
+                </view>
+                <view bind:tap="editMsgAction" class="a1a">
                     <a src="wx/f2cb.png" vClass="co1"></a>
-                    <v class="ezx"> 添加快捷回复 </v>
-                </v>
+                    <view class="ezx"> 添加快捷回复 </view>
+                </view>
             </scroll-view>
-        </v>
-    </v>
+        </view>
+    </view>
     <j_ bind:close="closeEditGroupAction" bind:tap="closeEditGroupAction" wx:if="{{editGroupShow}}"></j_>
 </r>

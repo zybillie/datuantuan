@@ -1,35 +1,35 @@
 <template name="star-order-tips">
-    <v class="t-">
-        <v class="dd">您有明星团订单即将逾期发货，请尽快处理</v>
-        <v catch:tap="ee" class="btn">去处理</v>
-    </v>
+    <view class="t-">
+        <view class="dd">您有明星团订单即将逾期发货，请尽快处理</view>
+        <view catch:tap="ee" class="btn">去处理</view>
+    </view>
 </template>
 <r style="display: contents">
     <el hiddenBorder usePlace>
-        <v catch:tap="toggleHeaderSelect" class="cbt">
-            <v class="df7"> {{headerText}} <v class="aor" wx:if="{{canSwitch}}"></v>
-            </v>
-        </v>
+        <view catch:tap="toggleHeaderSelect" class="cbt">
+            <view class="df7"> {{headerText}} <view class="aor" wx:if="{{canSwitch}}"></view>
+            </view>
+        </view>
     </el>
-    <v bind:touchend="$onPageViewTouchEnd" class="all-order-manage-page">
-        <v class="e5e" id="top-tips-container" style="{{topTipsFixed?'position:fixed;top:'+kttHeader.navBarHeight+'px':''}}">
+    <view bind:touchend="$onPageViewTouchEnd" class="all-order-manage-page">
+        <view class="e5e" id="top-tips-container" style="{{topTipsFixed?'position:fixed;top:'+kttHeader.navBarHeight+'px':''}}">
             <template is="star-order-tips" data wx:if="{{showStarOrderTip}}"></template>
-            <v class="e5g {{showStarOrderTip!==false?'t6':''}}">
+            <view class="e5g {{showStarOrderTip!==false?'t6':''}}">
                 <cs bind:closeDialog="ec" bind:update="ec" publicNumber="{{ACTION_PROP.ALL_ORDER_MANAGE}}" userNo="{{userInfo.userNo}}"></cs>
-            </v>
-        </v>
-        <v class="e5f" style="height: {{topTipsHeight}}px" wx:if="{{topTipsFixed}}"></v>
+            </view>
+        </view>
+        <view class="e5f" style="height: {{topTipsHeight}}px" wx:if="{{topTipsFixed}}"></view>
         <o3 id="order-list" noTips="{{showStarOrderTip}}" query="{{query}}" topTipsHeight="{{topTipsHeight}}" trackingData="{{trackingData}}" wx:if="{{selectedPage===PAGE_TYPE.TO_B}}"></o3>
         <o4 id="order-list-b-acg" noTips="{{showStarOrderTip}}" query="{{query}}" topTipsHeight="{{topTipsHeight}}" trackingData="{{toBTracingData}}" wx:if="{{selectedPage===PAGE_TYPE.TO_B_ACG}}"></o4>
-    </v>
+    </view>
     <cs publicNumber="{{ACTION_PROP.ALL_ORDER_MANAGE_DIALOG}}" userNo="{{userInfo.userNo}}"></cs>
     <an id="_wxModal"></an>
-    <v catch:tap="toggleHeaderSelect" catch:touchmove="preventTouchMove" class="aj8" style="top: {{navBarHeight}}px" wx:if="{{pageSelectPanelVisible}}">
-        <v class="df8">
-            <v catch:tap="handlePageSelect" class="df9" data-page="{{item}}" wx:for="{{pageList}}" wx:key="index">
-                <v class="df_"> {{item.text}} <b4 pureText content="{{badgeData[BADGE_ID.COMPLEXT_ORDER_LIST].number}}" externalClass="e5h" wx:if="{{item.type===PAGE_TYPE.TO_B&&badgeData[BADGE_ID.COMPLEXT_ORDER_LIST].number}}"></b4>
-                </v>
-            </v>
-        </v>
-    </v>
+    <view catch:tap="toggleHeaderSelect" catch:touchmove="preventTouchMove" class="aj8" style="top: {{navBarHeight}}px" wx:if="{{pageSelectPanelVisible}}">
+        <view class="df8">
+            <view catch:tap="handlePageSelect" class="df9" data-page="{{item}}" wx:for="{{pageList}}" wx:key="index">
+                <view class="df_"> {{item.text}} <b4 pureText content="{{badgeData[BADGE_ID.COMPLEXT_ORDER_LIST].number}}" externalClass="e5h" wx:if="{{item.type===PAGE_TYPE.TO_B&&badgeData[BADGE_ID.COMPLEXT_ORDER_LIST].number}}"></b4>
+                </view>
+            </view>
+        </view>
+    </view>
 </r>

@@ -1,72 +1,72 @@
 <template name="check-ligistics-number">
-    <v bind:tap="XL" class="h6q">
+    <view bind:tap="XL" class="h6q">
         <m height="{{28}}" select="{{checkAbnormalToken}}" width="{{28}}"></m>
-        <v class="dl"> 校验物流单号 </v>
-    </v>
+        <view class="dl"> 校验物流单号 </view>
+    </view>
 </template>
 <p overHeader slow bind:close="cancel" show="{{show}}" title="{{!isFrom72ToShip?'批量发货':'我要发货'}}">
-    <v class="h4z" slot="body" wx:if="{{!isFrom72ToShip}}">
-        <v class="h6g" wx:if="{{isJoinOrderRecordExist}}">拼团订单添加物流信息后将自动免拼</v>
-        <v class="t">自己填</v>
-        <v class="h6h" style="margin-bottom:{{isAcgActivity?'0':'20rpx'}}">
-            <v class="dh3 h6i">
-                <text class="csa">第1步：</text>导出快递模版</v>
-            <v class="cl5">
-                <v catch:tap="XK" class="dx" data-type="{{EXPORT_TEMPLATE_TYPE.ORDER}}">
+    <view class="h4z" slot="body" wx:if="{{!isFrom72ToShip}}">
+        <view class="h6g" wx:if="{{isJoinOrderRecordExist}}">拼团订单添加物流信息后将自动免拼</view>
+        <view class="t">自己填</view>
+        <view class="h6h" style="margin-bottom:{{isAcgActivity?'0':'20rpx'}}">
+            <view class="dh3 h6i">
+                <text class="csa">第1步：</text>导出快递模版</view>
+            <view class="cl5">
+                <view catch:tap="XK" class="dx" data-type="{{EXPORT_TEMPLATE_TYPE.ORDER}}">
                     <m select="{{fileType===EXPORT_TEMPLATE_TYPE.ORDER}}"></m>
-                    <v class="dyw">按订单号发货</v>
-                </v>
-                <v catch:tap="XK" class="dx" data-type="{{EXPORT_TEMPLATE_TYPE.GOODS}}" wx:if="{{!isAcgActivity}}">
+                    <view class="dyw">按订单号发货</view>
+                </view>
+                <view catch:tap="XK" class="dx" data-type="{{EXPORT_TEMPLATE_TYPE.GOODS}}" wx:if="{{!isAcgActivity}}">
                     <m select="{{fileType===EXPORT_TEMPLATE_TYPE.GOODS}}"></m>
-                    <v class="dyw">按商品发货</v>
-                </v>
-            </v>
-            <v class="dh3">
-                <text class="csa">第2步：</text>导出物流模版</v>
-            <v class="cl5">
+                    <view class="dyw">按商品发货</view>
+                </view>
+            </view>
+            <view class="dh3">
+                <text class="csa">第2步：</text>导出物流模版</view>
+            <view class="cl5">
                 <button bindtap="XG" class="btn ha_">导出到邮箱</button>
-                <v class="d4">或</v>
+                <view class="d4">或</view>
                 <button bindtap="W0" class="btn ha_">复制下载链接</button>
-            </v>
-            <v class="dh3">
-                <text class="csa">第3步：</text>导入运单号（仅支持微信文件） <v catch:tap="XE" class="h4l" wx:if="{{uploadStatus===UPLOAD_SHIP_STATUS.ONGOING}}">
-                    <v class="h6j">刷新</v>
-                </v>
-            </v>
-            <v class="cl5">
+            </view>
+            <view class="dh3">
+                <text class="csa">第3步：</text>导入运单号（仅支持微信文件） <view catch:tap="XE" class="h4l" wx:if="{{uploadStatus===UPLOAD_SHIP_STATUS.ONGOING}}">
+                    <view class="h6j">刷新</view>
+                </view>
+            </view>
+            <view class="cl5">
                 <button bindtap="WH" class="btn ha_"> {{uploadStatus===UPLOAD_SHIP_STATUS.ONGOING?'正在上传运单号':'导入运单号'}} </button>
-            </v>
-        </v>
-        <v catch:tap="XJ" class="t h6k" wx:if="{{!isAcgActivity}}">
-            <v>他人代填</v>
-            <v class="ev {{showSendOther?'x1':''}}"></v>
-        </v>
-        <v class="h6l" wx:if="{{showSendOther}}">
-            <v class="h6m">发送操作链接给好友：好友在电脑上点击链接，输入密码后3小时内下载本团购物流模版，可帮您填写快递单号并上传，完成发货。密码和链接有效期7天哦～</v>
+            </view>
+        </view>
+        <view catch:tap="XJ" class="t h6k" wx:if="{{!isAcgActivity}}">
+            <view>他人代填</view>
+            <view class="ev {{showSendOther?'x1':''}}"></view>
+        </view>
+        <view class="h6l" wx:if="{{showSendOther}}">
+            <view class="h6m">发送操作链接给好友：好友在电脑上点击链接，输入密码后3小时内下载本团购物流模版，可帮您填写快递单号并上传，完成发货。密码和链接有效期7天哦～</view>
             <button bindtap="WW" class="h6n btn ha_">生成链接并复制</button>
-        </v>
+        </view>
         <t bgColor="#fff"></t>
-    </v>
-    <v class="h6o" slot="body" wx:else>
-        <v class="dh3">第1步：选择订单并导出快递模版</v>
-        <v class="crc">
-            <v data-type bind:tap="XI" class="bre">
-                <v class="ld {{onlyExport72ToShip&&'lz'}}"></v> 超过72小时未发货 </v>
-            <v bind:tap="XI" class="bre" data-type="{{false}}">
-                <v class="ld {{!onlyExport72ToShip&&'lz'}}"></v> 全部未发货 </v>
-        </v>
-        <v class="cl5">
+    </view>
+    <view class="h6o" slot="body" wx:else>
+        <view class="dh3">第1步：选择订单并导出快递模版</view>
+        <view class="crc">
+            <view data-type bind:tap="XI" class="bre">
+                <view class="ld {{onlyExport72ToShip&&'lz'}}"></view> 超过72小时未发货 </view>
+            <view bind:tap="XI" class="bre" data-type="{{false}}">
+                <view class="ld {{!onlyExport72ToShip&&'lz'}}"></view> 全部未发货 </view>
+        </view>
+        <view class="cl5">
             <button bind:tap="XG" class="btn ha_">导出到邮箱</button>
             <button bind:tap="W0" class="btn ha_">复制下载链接</button>
-        </v>
-        <v class="fl"></v>
-        <v class="dh3"> 第2步：导入运单号（仅支持微信文件） <v catch:tap="XE" class="h4l" wx:if="{{uploadStatus===UPLOAD_SHIP_STATUS.ONGOING}}">
-                <v class="h6j">刷新</v>
-            </v>
-        </v>
-        <v class="cl5">
+        </view>
+        <view class="fl"></view>
+        <view class="dh3"> 第2步：导入运单号（仅支持微信文件） <view catch:tap="XE" class="h4l" wx:if="{{uploadStatus===UPLOAD_SHIP_STATUS.ONGOING}}">
+                <view class="h6j">刷新</view>
+            </view>
+        </view>
+        <view class="cl5">
             <button bindtap="WH" class="btn ha_"> {{uploadStatus===UPLOAD_SHIP_STATUS.ONGOING?'正在上传运单号':'导入运单号'}} </button>
-        </v>
+        </view>
         <t bgColor="#fff"></t>
-    </v>
+    </view>
 </p>

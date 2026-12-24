@@ -1,66 +1,66 @@
-<v class="ads">
-    <v bindtap="goToActivity" class="ek">
-        <v class="t">{{item.activityTitle}}</v>
-        <v class="ah-"> 查看活动 <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/c032')}}"></g>
-        </v>
-    </v>
-    <v class="adq {{item.aggregateStatus===ORDER_STATUS.CANCEL?'h2k':''}}">
-        <v class="cg8">
-            <v class="h2m">
-                <v class="f4c">{{item.participateNo}}</v>
-                <v class="fqc">
+<view class="ads">
+    <view bindtap="goToActivity" class="ek">
+        <view class="t">{{item.activityTitle}}</view>
+        <view class="ah-"> 查看活动 <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/c032')}}"></g>
+        </view>
+    </view>
+    <view class="adq {{item.aggregateStatus===ORDER_STATUS.CANCEL?'h2k':''}}">
+        <view class="cg8">
+            <view class="h2m">
+                <view class="f4c">{{item.participateNo}}</view>
+                <view class="fqc">
                     <j externalClass="g3" src="{{wxAvatar}}"></j>
-                </v>
-                <v class="fpf">{{wxNickname}}</v>
-                <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
-            </v>
-            <v class="lj __{{labelInfo[item.aggregateStatus].key}}">{{labelInfo[item.aggregateStatus].value}}</v>
-        </v>
-        <v class="eie">
+                </view>
+                <view class="fpf">{{wxNickname}}</view>
+                <view class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></view>
+            </view>
+            <view class="lj __{{labelInfo[item.aggregateStatus].key}}">{{labelInfo[item.aggregateStatus].value}}</view>
+        </view>
+        <view class="eie">
             <wy item="{{item}}"></wy>
-        </v>
-    </v>
-    <v class="h2t" wx:if="{{item.expressName}}"> {{item.expressName}} </v>
-    <v class="amp">
-        <v class="zr" wx:if="{{item.receiverName||item.receiverMobile||item.receiveAddress||item.customList.length>0}}">
-            <v class="h2n h2o"></v>
-            <v class="h2r">
-                <v class="h2s" wx:if="{{item.receiverName||item.receiverMobile}}">
+        </view>
+    </view>
+    <view class="h2t" wx:if="{{item.expressName}}"> {{item.expressName}} </view>
+    <view class="amp">
+        <view class="zr" wx:if="{{item.receiverName||item.receiverMobile||item.receiveAddress||item.customList.length>0}}">
+            <view class="h2n h2o"></view>
+            <view class="h2r">
+                <view class="h2s" wx:if="{{item.receiverName||item.receiverMobile}}">
                     <text style="margin-right: 20rpx" wx:if="{{item.receiverName}}">{{item.receiverName}}</text>
                     <text wx:if="{{item.receiverMobile}}">{{item.receiverMobile}}</text>
-                </v>
-                <v class="h2s" wx:if="{{item.receiveAddress}}">{{item.receiveAddress}}</v>
-                <v class="h2s d3c" wx:for="{{item.customList}}" wx:for-item="customItem" wx:key="index">
+                </view>
+                <view class="h2s" wx:if="{{item.receiveAddress}}">{{item.receiveAddress}}</view>
+                <view class="h2s d3c" wx:for="{{item.customList}}" wx:for-item="customItem" wx:key="index">
                     <text>{{customItem.name}}: </text>
                     <block wx:if="{{customItem.type===CUSTOM_TYPE.PICTURE&&customItem.attachmentList.length>0}}">
                         <text bindtap="oe" class="fsj bnx" data-attachment-list="{{customItem.attachmentList}}">{{customItem.attachmentList.length}}张</text>
-                        <v bindtap="oe" class="ev"></v>
+                        <view bindtap="oe" class="ev"></view>
                     </block>
                     <text class="fsj bnx" wx:else>{{customItem.value}}</text>
-                </v>
-            </v>
-        </v>
-        <v class="zr" wx:if="{{item.selfPickUpSiteName&&item.selfPickUpAddress}}">
-            <v class="h2n h2p"></v>
-            <v class="h2r">
-                <v class="h2s">{{item.selfPickUpSiteName}}</v>
-                <v class="h2s">{{item.selfPickUpAddress}}</v>
-                <v class="h2s" wx:if="{{item.selfPickUpContactMobile||item.selfPickUpContactName}}">
+                </view>
+            </view>
+        </view>
+        <view class="zr" wx:if="{{item.selfPickUpSiteName&&item.selfPickUpAddress}}">
+            <view class="h2n h2p"></view>
+            <view class="h2r">
+                <view class="h2s">{{item.selfPickUpSiteName}}</view>
+                <view class="h2s">{{item.selfPickUpAddress}}</view>
+                <view class="h2s" wx:if="{{item.selfPickUpContactMobile||item.selfPickUpContactName}}">
                     <text style="margin-right: 24rpx" wx:if="{{item.selfPickUpContactName}}">{{item.selfPickUpContactName}}</text>
                     <text wx:if="{{item.selfPickUpContactMobile}}">{{item.selfPickUpContactMobile}}</text>
-                </v>
-                <v class="amw" wx:if="{{item.selfPickImageList.length>0}}">
+                </view>
+                <view class="amw" wx:if="{{item.selfPickImageList.length>0}}">
                     <g catchtap="previewMentionCover" data-url-index="{{index}}" data-url-list="{{item.selfPickImageList}}" externalClass="amx" mode="aspectFill" src="{{imageItem}}" wx:for="{{item.selfPickImageList}}" wx:for-item="imageItem" wx:key="index"></g>
-                </v>
-            </v>
-        </v>
-        <v class="zr">
-            <v class="h2n ezw"></v>
-            <v class="h2r">
-                <v class="h2s a04" wx:if="{{item.buyerMemo}}">{{item.buyerMemo}}</v>
-                <v class="h2s"> 团长备注：<text class="{{item.businessNote?'a04':''}}">{{item.businessNote||'暂无团长备注'}}</text>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                </view>
+            </view>
+        </view>
+        <view class="zr">
+            <view class="h2n ezw"></view>
+            <view class="h2r">
+                <view class="h2s a04" wx:if="{{item.buyerMemo}}">{{item.buyerMemo}}</view>
+                <view class="h2s"> 团长备注：<text class="{{item.businessNote?'a04':''}}">{{item.businessNote||'暂无团长备注'}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

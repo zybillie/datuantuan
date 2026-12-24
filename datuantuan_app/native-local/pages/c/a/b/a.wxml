@@ -1,15 +1,15 @@
-<v class="ei0 {{isOfficialShowUser?'h8_':''}}">
-    <v bindlongpress="ad5" class="t">
+<view class="ei0 {{isOfficialShowUser?'h8_':''}}">
+    <view bindlongpress="ad5" class="t">
         <text class="h9e" wx:if="{{isPreSell}}">预售</text>
         <text class="h9f" wx:if="{{isSignUp}}">报名</text>
         <text class="ada" wx:if="{{showStarActivityTag}}"></text>
         <text class="h9a" wx:if="{{isEvaluatingActivity}}"></text>
         <text class="h9b" wx:if="{{hasDoubleElevenActivity}}"></text>
-        <v class="h9c" wx:if="{{isAcg}}"></v>
+        <view class="h9c" wx:if="{{isAcg}}"></view>
         <text class="ek">{{title}}</text>
         <text wx:if="{{deliveryTimeTypeDis}}">{{deliveryTimeTypeDis}}</text>
-        <v class="ei2"></v>
-        <v class="coz {{showLocalTag?'ajl':''}} {{$isAcgTheme?'gc':''}}">
+        <view class="ei2"></view>
+        <view class="coz {{showLocalTag?'ajl':''}} {{$isAcgTheme?'gc':''}}">
             <text class="ei3 fmy" wx:if="{{showLocalTag}}">兑换券</text>
             <block wx:if="{{expressNames&&expressNames.length}}">
                 <text class="ei3" wx:for="{{expressNames}}" wx:key="index">{{item}}</text>
@@ -18,17 +18,17 @@
                 <text class="ei3 ei4" wx:if="{{canCancelAcgOrder}}">可撤排</text>
                 <text class="ei3 a41" wx:else>不可撤排</text>
             </block>
-        </v>
-    </v>
-    <v bind:transitionend="ad4" class="h9h {{isFinishLoading?'t6':''}}" wx:if="{{showPartialSkeletonImg}}">
-        <v class="bee">
-            <v class="beg"></v>
-            <v class="beh bd4"></v>
-            <v class="h9i bd4"></v>
-            <v class="bei"></v>
-        </v>
-        <v class="cpa">
+        </view>
+    </view>
+    <view bind:transitionend="ad4" class="h9h {{isFinishLoading?'t6':''}}" wx:if="{{showPartialSkeletonImg}}">
+        <view class="bee">
+            <view class="beg"></view>
+            <view class="beh bd4"></view>
+            <view class="h9i bd4"></view>
+            <view class="bei"></view>
+        </view>
+        <view class="cpa">
             <g externalClass="cpb" resizeWidth="{{1000}}" src="{{imgUtil.getCDNImgURL('wx/ba44')}}"></g>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

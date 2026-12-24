@@ -1,5 +1,5 @@
-<v class="a8n" style="width: {{size}}rpx; height: {{size}}rpx;">
-    <v class="a8o" wx:if="{{!noAnim}}"></v>
-    <v class="a8p {{noAnim?'a8r':'a8q'}}"></v>
-    <v class="a8s" style="{{statusStyle}}" wx:if="{{showText}}">直播中</v>
-</v>
+<view class="a8n" style="width: {{size}}rpx; height: {{size}}rpx;">
+    <view class="a8o" wx:if="{{!noAnim}}"></view>
+    <view class="a8p {{noAnim?'a8r':'a8q'}}"></view>
+    <view class="a8s" style="{{statusStyle}}" wx:if="{{showText}}">直播中</view>
+</view>

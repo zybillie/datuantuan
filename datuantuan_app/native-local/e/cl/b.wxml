@@ -1,29 +1,29 @@
-<v data-from-bg bindtap="onClose" catchtouchmove="move" class="ajd {{overHeader?'aje':''}} {{overDialog?'ajf':''}} {{lighterMask?'ajg':''}}" wx:if="{{!wxModal||show}}">
-    <v catchtap="move" catchtouchmove="move" class="ajh wrap-class">
-        <v catchtap="onClose" class="bq close-class" wx:if="{{showClose}}"></v>
-        <v class="dd {{wxModal?'aji':''}} content-class">
+<view data-from-bg bindtap="onClose" catchtouchmove="move" class="ajd {{overHeader?'aje':''}} {{overDialog?'ajf':''}} {{lighterMask?'ajg':''}}" wx:if="{{!wxModal||show}}">
+    <view catchtap="move" catchtouchmove="move" class="ajh wrap-class">
+        <view catchtap="onClose" class="bq close-class" wx:if="{{showClose}}"></view>
+        <view class="dd {{wxModal?'aji':''}} content-class">
             <block wx:if="{{title||content||customWXTitleSlot||customWXContentSlot}}">
-                <v class="ajj">
+                <view class="ajj">
                     <slot wx:if="{{customWXTitleSlot}}"></slot>
-                    <v wx:elif="{{title}}">{{title}}</v>
+                    <view wx:elif="{{title}}">{{title}}</view>
                     <slot wx:elif="{{!customWXContentSlot}}"></slot>
-                </v>
-                <v class="{{!title?content.length>60?'ajr':'ajq':'ajp'}}" wx:if="{{content||!customWXTitleSlot}}">
-                    <v wx:if="{{content}}">{{content}}</v>
+                </view>
+                <view class="{{!title?content.length>60?'ajr':'ajq':'ajp'}}" wx:if="{{content||!customWXTitleSlot}}">
+                    <view wx:if="{{content}}">{{content}}</view>
                     <slot wx:elif="{{!customWXTitleSlot}}"></slot>
-                </v>
+                </view>
             </block>
             <slot wx:else></slot>
-        </v>
+        </view>
         <b8 inModal bind:getPhoneNumber="getPhoneNumber" catch:btnTap="onConfirm" externalClass="ajo high-light-class" openType="{{confirmOpenType}}" style="display: contents;" wx:if="{{highlightBtn&&confirmText}}"> {{confirmText}} </b8>
         <block wx:else>
-            <v class="ajk modal-opts-class {{buttonNoWrap?'ajl':''}}" wx:if="{{cancelText||confirmText}}">
+            <view class="ajk modal-opts-class {{buttonNoWrap?'ajl':''}}" wx:if="{{cancelText||confirmText}}">
                 <block wx:if="{{cancelText}}">
                     <button catchtap="onCancel" class="ajm _ {{wxModal?'ajn':''}} cancel-class" openType="{{cancelOpenType}}" wx:if="{{cancelOpenType}}"> {{cancelText}} </button>
-                    <v catchtap="onCancel" class="ajm _ {{wxModal?'ajn':''}} cancel-class" wx:else> {{cancelText}} </v>
+                    <view catchtap="onCancel" class="ajm _ {{wxModal?'ajn':''}} cancel-class" wx:else> {{cancelText}} </view>
                 </block>
                 <b8 inModal bind:getPhoneNumber="getPhoneNumber" catch:btnTap="onConfirm" customStyle="{{customButtonStyle}}" externalClass="ajm aa {{wxModal?'ajn':''}} confirm-class" openType="{{confirmOpenType}}" style="display: contents"> {{confirmText}} </b8>
-            </v>
+            </view>
         </block>
-    </v>
-</v>
+    </view>
+</view>

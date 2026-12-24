@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace title="评价详情"></el>
-    <v bind:touchend="$onPageViewTouchEnd" class="ah-">
+    <view bind:touchend="$onPageViewTouchEnd" class="ah-">
         <nx showAllMessage bind:updateMessageList="updateMessageList" isHelpSeller="{{isHelpSeller}}" item="{{commentDetail}}"></nx>
         <t></t>
-    </v>
+    </view>
 </r>

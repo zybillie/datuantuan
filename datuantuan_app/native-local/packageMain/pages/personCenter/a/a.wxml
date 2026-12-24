@@ -1,13 +1,13 @@
-<v class="htq">
+<view class="htq">
     <scroll-view scrollWithAnimation scrollX class="htr {{!showCategory?'htt':''}} {{groupFeedsFixedFilterVisible?'hts':''}}" scrollLeft="{{scrollLeft}}">
-        <v class="htu">
-            <v bindtap="nn" class="tab-container" data-index="{{index}}" data-log="{{trackTabInfo[item.queryType]}}" data-value="{{item.queryType}}" wx:for="{{tabs}}" wx:key="index">
-                <v class="tab-item {{item.isActive?'bs2':''}}"> {{item.tabName}} </v>
-            </v>
-            <v class="htv"></v>
-        </v>
+        <view class="htu">
+            <view bindtap="nn" class="tab-container" data-index="{{index}}" data-log="{{trackTabInfo[item.queryType]}}" data-value="{{item.queryType}}" wx:for="{{tabs}}" wx:key="index">
+                <view class="tab-item {{item.isActive?'bs2':''}}"> {{item.tabName}} </view>
+            </view>
+            <view class="htv"></view>
+        </view>
     </scroll-view>
-    <v class="cy3" wx:if="{{groupFeedsFixedFilterVisible}}">
-        <v bindtap="handleSwitchOpenedActivityTabs" class="cy4 {{item.isActive?'lz':''}}" data-log="{{trackFixTabInfo[item.type]}}" data-type="{{item.type}}" wx:for="{{openedActivityTabsConfigs}}" wx:key="index">{{item.name}}</v>
-    </v>
-</v>
+    <view class="cy3" wx:if="{{groupFeedsFixedFilterVisible}}">
+        <view bindtap="handleSwitchOpenedActivityTabs" class="cy4 {{item.isActive?'lz':''}}" data-log="{{trackFixTabInfo[item.type]}}" data-type="{{item.type}}" wx:for="{{openedActivityTabsConfigs}}" wx:key="index">{{item.name}}</view>
+    </view>
+</view>

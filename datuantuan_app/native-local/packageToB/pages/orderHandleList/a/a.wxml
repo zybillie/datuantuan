@@ -1,55 +1,55 @@
-<v class="h1r">
-    <v class="fo">
-        <v class="awl">
-            <v class="h1t">跟团号：</v>
-            <v class="h1u">{{item.participateNo}}</v>
-            <v class="c2f" wx:if="{{item.helpSellNickName}}">(<v class="e7_">{{item.helpSellNickName}}</v>的帮卖订单)</v>
-        </v>
-        <v class="awm">
+<view class="h1r">
+    <view class="fo">
+        <view class="awl">
+            <view class="h1t">跟团号：</view>
+            <view class="h1u">{{item.participateNo}}</view>
+            <view class="c2f" wx:if="{{item.helpSellNickName}}">(<view class="e7_">{{item.helpSellNickName}}</view>的帮卖订单)</view>
+        </view>
+        <view class="awm">
             <c0 status="{{item.aggregateStatus}}"></c0>
-        </v>
-    </v>
+        </view>
+    </view>
     <e useNew bind:onImpr="handleImpr">
-        <v class="fjl">
-            <v class="fqc">
+        <view class="fjl">
+            <view class="fqc">
                 <j externalClass="g3" mode="aspectFill" src="{{item.avatar}}"></j>
-            </v>
-            <v class="fpf"> {{item.nickName}} </v>
-            <v catch:tap="n8" class="ef">
-                <v class="ek">{{item.activityTitle}}</v>
-                <v class="ev"></v>
-            </v>
-        </v>
+            </view>
+            <view class="fpf"> {{item.nickName}} </view>
+            <view catch:tap="n8" class="ef">
+                <view class="ek">{{item.activityTitle}}</view>
+                <view class="ev"></view>
+            </view>
+        </view>
     </e>
-    <v class="alz">
+    <view class="alz">
         <scroll-view enableFlex scrollX class="amb" wx:if="{{item.subOrderList&&item.subOrderList.length>1}}">
-            <v class="amd" wx:for="{{item.subOrderList}}" wx:for-item="order" wx:key="index">
-                <v class="alb">
+            <view class="amd" wx:for="{{item.subOrderList}}" wx:for-item="order" wx:key="index">
+                <view class="alb">
                     <j externalClass="fj" mode="aspectFill" src="{{order.thumbUrl}}"></j>
-                </v>
-                <v class="ai0">
+                </view>
+                <view class="ai0">
                     <text>{{order.goodsName}}</text>
                     <text wx:if="{{order.goodsSpecification}}">({{order.goodsSpecification||''}})</text>
-                </v>
-            </v>
-            <v class="amc"></v>
+                </view>
+            </view>
+            <view class="amc"></view>
         </scroll-view>
-        <v class="ama" wx:else>
-            <v class="alb">
+        <view class="ama" wx:else>
+            <view class="alb">
                 <j externalClass="fj" mode="aspectFill" src="{{item.subOrderList[0].thumbUrl}}"></j>
-            </v>
-            <v class="ai0">
+            </view>
+            <view class="ai0">
                 <text>{{item.subOrderList[0].goodsName}}</text>
                 <text wx:if="{{item.subOrderList[0].goodsSpecification}}">({{item.subOrderList[0].goodsSpecification||''}})</text>
-            </v>
-        </v>
-        <v class="al1">
-            <v class="al2">￥{{item.payAmountStr}}</v>
-        </v>
-    </v>
-    <v class="f2x">
-        <v class="h14">
-            <v catch:tap="handleAfterSales" class="h15 btn">{{isExpress?'去发货':'去处理'}}</v>
-        </v>
-    </v>
-</v>
+            </view>
+        </view>
+        <view class="al1">
+            <view class="al2">￥{{item.payAmountStr}}</view>
+        </view>
+    </view>
+    <view class="f2x">
+        <view class="h14">
+            <view catch:tap="handleAfterSales" class="h15 btn">{{isExpress?'去发货':'去处理'}}</view>
+        </view>
+    </view>
+</view>

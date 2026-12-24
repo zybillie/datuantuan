@@ -1,13 +1,13 @@
-<v bindtap="handleFollow">
+<view bindtap="handleFollow">
     <slot></slot>
-</v>
+</view>
 <cd bind:changeSubscribeGuide="changeSubscribeGuide" bind:subscribe="o2" bind:subscribeInfo="handleSubscribeInfo" bizData="{{subscribeBizData}}" followTemplateData="{{followTemplateData}}" id="subscribeGuideV2" imgSrc="{{SUBSCRIBE_GIF_MAP.NEW}}" scene="{{subscribeScene}}" templateName="{{useExternal==='0'?'feedsMinaSub':''}}" title="点击「允许」，以后不再询问" trigger="{{triggerSubscribe}}" useExternal="{{useExternal}}"></cd>
-<v catch:touchmove="emptyFunction" class="zy {{showSubscribeGuidePanel?'h4':''}}">
-    <v catch:tap="switchGuidePanel" class="h5">
-        <v catch:tap="emptyFunction">
+<view catch:touchmove="emptyFunction" class="zy {{showSubscribeGuidePanel?'h4':''}}">
+    <view catch:tap="switchGuidePanel" class="h5">
+        <view catch:tap="emptyFunction">
             <g lazyLoad externalClass="ih" mode="widthFix" src="{{imgUtil.getCDNImgURL('wx/0388')}}"></g>
             <button catch:tap="goToSetting" class="b-" style="width:512rpx;">去设置</button>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>
 <ce bind:emitter="o0" depsAry="{{[hasFollow,lockSubStatusVal]}}" keyIdxJSON="{{keyIdxJSON}}"></ce>

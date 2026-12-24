@@ -1,59 +1,59 @@
 <c useDefaultBg bind:close="close" showClose="{{false}}">
-    <v class="yo">
+    <view class="yo">
         <block wx:if="{{vipStatus===vipStatusMap.PREVIEW}}">
-            <v class="t">确认开启会员功能吗？</v>
-            <v class="dfa">
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">系统将根据团员历史消费自动完成分组</v>
-                </v>
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">功能开启后，将对全体成员生效</v>
-                </v>
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">请检查所有配置，避免不必要的损失</v>
-                </v>
-            </v>
+            <view class="t">确认开启会员功能吗？</view>
+            <view class="dfa">
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">系统将根据团员历史消费自动完成分组</view>
+                </view>
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">功能开启后，将对全体成员生效</view>
+                </view>
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">请检查所有配置，避免不必要的损失</view>
+                </view>
+            </view>
         </block>
         <block wx:elif="{{vipStatus===vipStatusMap.CLOSED}}">
-            <v class="t">确认开启会员功能吗？</v>
-            <v class="dfa">
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">系统将根据团员历史消费自动完成分组</v>
-                </v>
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">功能开启后，将对全体成员生效</v>
-                </v>
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">请检查所有配置，避免不必要的损失</v>
-                </v>
-            </v>
+            <view class="t">确认开启会员功能吗？</view>
+            <view class="dfa">
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">系统将根据团员历史消费自动完成分组</view>
+                </view>
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">功能开启后，将对全体成员生效</view>
+                </view>
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">请检查所有配置，避免不必要的损失</view>
+                </view>
+            </view>
         </block>
         <block wx:else>
-            <v class="t">确认修改会员规则吗？</v>
-            <v class="dfa">
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">确认修改后，配置将对全体成员生效</v>
-                </v>
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">用户已有成长值保留，等级将重新划分</v>
-                </v>
-                <v class="c33">
-                    <v class="ly"></v>
-                    <v class="dd">请检查所有配置，避免不必要的损失</v>
-                </v>
-            </v>
+            <view class="t">确认修改会员规则吗？</view>
+            <view class="dfa">
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">确认修改后，配置将对全体成员生效</view>
+                </view>
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">用户已有成长值保留，等级将重新划分</view>
+                </view>
+                <view class="c33">
+                    <view class="ly"></view>
+                    <view class="dd">请检查所有配置，避免不必要的损失</view>
+                </view>
+            </view>
         </block>
-    </v>
-    <v class="lm">
-        <v bind:tap="close" class="_">再想想</v>
-        <v bind:tap="confirm" class="aa">确认</v>
-    </v>
+    </view>
+    <view class="lm">
+        <view bind:tap="close" class="_">再想想</view>
+        <view bind:tap="confirm" class="aa">确认</view>
+    </view>
 </c>

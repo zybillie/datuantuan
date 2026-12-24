@@ -1,4 +1,4 @@
-<v bind:tap="handleClick" class="r8" style="width: {{width}}rpx; height: {{height}}rpx">
-    <v class="atk ex-cls-unselected-icon-class {{disabled?' b ex-cls-unselected-icon-disabled-class':''}}" style="width: {{width}}rpx; height: {{height}}rpx" wx:if="{{!select}}"></v>
-    <v class="bnh ex-cls-selected-icon-class {{disabled?'b':''}}" style="width: {{width}}rpx; height: {{height}}rpx" wx:else></v>
-</v>
+<view bind:tap="handleClick" class="r8" style="width: {{width}}rpx; height: {{height}}rpx">
+    <view class="atk ex-cls-unselected-icon-class {{disabled?' b ex-cls-unselected-icon-disabled-class':''}}" style="width: {{width}}rpx; height: {{height}}rpx" wx:if="{{!select}}"></view>
+    <view class="bnh ex-cls-selected-icon-class {{disabled?'b':''}}" style="width: {{width}}rpx; height: {{height}}rpx" wx:else></view>
+</view>

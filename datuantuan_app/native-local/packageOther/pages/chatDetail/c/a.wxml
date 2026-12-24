@@ -1,7 +1,7 @@
 <c bind:close="P0" closeType="inner" showClose="{{false}}">
-    <v bind:tap="P0" class="hvi">
-        <v class="hvj">团长已开通「微信客服」可点击按钮立即发起咨询</v>
+    <view bind:tap="P0" class="hvi">
+        <view class="hvj">团长已开通「微信客服」可点击按钮立即发起咨询</view>
         <a src="wx/8f46.png" vClass="hvk"></a>
-        <v class="hvl">立即咨询</v>
-    </v>
+        <view class="hvl">立即咨询</view>
+    </view>
 </c>

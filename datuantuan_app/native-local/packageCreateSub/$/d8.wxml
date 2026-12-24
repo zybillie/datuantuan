@@ -1,57 +1,57 @@
 <scroll-view scrollY class="arc {{isPanel?'are':''}}">
-    <v class="arg"> 为什么要设置场景标签？ <v bindtap="handleTipClick" class="arh">查看</v>
-    </v>
-    <v class="arf" wx:for="{{xcList}}" wx:for-index="xcIndex" wx:for-item="xc">
-        <v class="ari">
-            <v class="arj">请选择</v>
-            <v class="gu">
+    <view class="arg"> 为什么要设置场景标签？ <view bindtap="handleTipClick" class="arh">查看</view>
+    </view>
+    <view class="arf" wx:for="{{xcList}}" wx:for-index="xcIndex" wx:for-item="xc">
+        <view class="ari">
+            <view class="arj">请选择</view>
+            <view class="gu">
                 <e useNew log="{{tracking[tag.value]}}" wx:for="{{sceneTagOpts}}" wx:for-item="tag" wx:key="tag">
-                    <v bindtap="rG" class="arl {{xc.tag===tag.value?'lz':''}} {{index===sceneTagOpts.length-1?'':'ark'}}" data-index="{{xcIndex}}" data-item="{{tag}}" data-log="{{tracking[tag.value]}}"> {{tag.label}} </v>
+                    <view bindtap="rG" class="arl {{xc.tag===tag.value?'lz':''}} {{index===sceneTagOpts.length-1?'':'ark'}}" data-index="{{xcIndex}}" data-item="{{tag}}" data-log="{{tracking[tag.value]}}"> {{tag.label}} </view>
                 </e>
-            </v>
-        </v>
-        <v class="h-">
-            <v class="t" wx:if="{{xc.content}}">{{xc.content}}</v>
-            <v class="arm" wx:else>暂无描述</v>
-        </v>
-        <v class="fs" wx:if="{{xc.momentsResourceList&&xc.momentsResourceList.length>0}}">
-            <v class="arn" wx:for="{{util.formatImgs(xc.momentsResourceList)}}" wx:for-item="img">
+            </view>
+        </view>
+        <view class="h-">
+            <view class="t" wx:if="{{xc.content}}">{{xc.content}}</view>
+            <view class="arm" wx:else>暂无描述</view>
+        </view>
+        <view class="fs" wx:if="{{xc.momentsResourceList&&xc.momentsResourceList.length>0}}">
+            <view class="arn" wx:for="{{util.formatImgs(xc.momentsResourceList)}}" wx:for-item="img">
                 <a src="{{img.url}}" vClass="e_"></a>
-                <v class="aro" wx:if="{{index===4}}">+{{xc.momentsResourceList.length-4}}</v>
-            </v>
-        </v>
-    </v>
-    <v class="ard"></v>
+                <view class="aro" wx:if="{{index===4}}">+{{xc.momentsResourceList.length-4}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="ard"></view>
     <t></t>
 </scroll-view>
-<v class="ha">
-    <v class="arp">
+<view class="ha">
+    <view class="arp">
         <e log="6705609">
-            <v bindtap="rI" class="arq">
+            <view bindtap="rI" class="arq">
                 <a src="{{imgUtil.getCDNImgURL('wx/5740')}}" vClass="arr"></a>
-                <v class="dd">批量设置</v>
-            </v>
+                <view class="dd">批量设置</view>
+            </view>
         </e>
         <e log="6705608">
-            <v bindtap="handleComplete" class="ars" data-log="6705608">完成</v>
+            <view bindtap="handleComplete" class="ars" data-log="6705608">完成</view>
         </e>
-    </v>
+    </view>
     <t></t>
-</v>
+</view>
 <p show="{{showBatchSet}}" title="将素材批量设置为">
-    <v slot="body">
-        <v class="art">
-            <v class="aru">
-                <v bindtap="rJ" class="arv {{batchSceneTag===tag.value?'lz':''}}" data-item="{{tag}}" wx:for="{{sceneTagOpts}}" wx:for-item="tag" wx:key="tag">
+    <view slot="body">
+        <view class="art">
+            <view class="aru">
+                <view bindtap="rJ" class="arv {{batchSceneTag===tag.value?'lz':''}}" data-item="{{tag}}" wx:for="{{sceneTagOpts}}" wx:for-item="tag" wx:key="tag">
                     <e log="{{trackingBatch[tag.value]}}"> {{tag.label}} </e>
-                </v>
-            </v>
-            <v class="ha">
-                <v class="arw">
-                    <v bindtap="rK" class="arx" data-log="6720508">确定</v>
-                </v>
+                </view>
+            </view>
+            <view class="ha">
+                <view class="arw">
+                    <view bindtap="rK" class="arx" data-log="6720508">确定</view>
+                </view>
                 <t></t>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </p>

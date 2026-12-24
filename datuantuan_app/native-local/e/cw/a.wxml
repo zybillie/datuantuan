@@ -1,82 +1,82 @@
-<v class="gm {{item.aggregateStatus===ORDER_STATUS.CANCEL?'ant':''}}">
-    <v class="adb" wx:if="{{item.subActivityType!==9}}">
-        <v>商品总价</v>
-        <v class="bn5">¥{{item.goodsAmount}}</v>
-    </v>
-    <v class="adb an0" wx:if="{{item.subActivityType===9&&item.acgCAncelTotal}}">
-        <v class="an2">
-            <v class="an1">已取消商品金额</v>
-        </v>
-        <v class="an1">-{{item.acgCAncelTotal}}件，¥{{item.acgCancelAmountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantFullReductionDiscountYuan>0}}">
-        <v class="an2">
-            <v class="anu an3"></v>
-            <v>满减优惠</v>
-        </v>
-        <v class="an1">-¥{{item.merchantFullReductionDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantMultiDiscountYuan>0}}">
-        <v class="an2">
-            <v class="anv an3"></v>
-            <v>多件多折</v>
-        </v>
-        <v class="an1">-¥{{item.merchantMultiDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantMemberDiscountYuan>0}}">
-        <v class="an2">
-            <v class="anw an3"></v>
-            <v>会员折扣</v>
-            <v wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</v>
-        </v>
-        <v class="an1">-¥{{item.merchantMemberDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantFirstOrderDiscountYuan>0}}">
-        <v class="an2">
-            <v class="any an3"></v>
-            <v>新人立减</v>
-            <v wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</v>
-        </v>
-        <v class="an1">-¥{{item.merchantFirstOrderDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantAssistOrderDiscount>0}}">
-        <v class="an2">
-            <v class="any an3"></v>
-            <v>助力优惠</v>
-            <v wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</v>
-        </v>
-        <v class="an1">-¥{{item.merchantAssistOrderDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantNoThresholdCoupon>0}}">
-        <v class="an2">
-            <v class="anz an3"></v>
-            <v>无门槛券</v>
-            <v wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</v>
-        </v>
-        <v class="an1">-¥{{item.merchantNoThresholdCouponYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantGoodsCoupon>0}}">
-        <v class="an2">
-            <v class="anz an3"></v>
-            <v>无门槛券</v>
-            <v wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</v>
-        </v>
-        <v class="an1">-¥{{item.merchantGoodsCouponYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantFullReductionCoupon>0}}">
-        <v class="an2">
-            <v class="anz an3"></v>
-            <v>满减券</v>
-            <v wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</v>
-        </v>
-        <v class="an1">-¥{{item.merchantFullReductionCouponYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.shippingAmountYuan>0}}">
-        <v>运费</v>
-        <v>¥{{item.shippingAmountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.serviceAmountStr>0}}">
-        <v>运费</v>
-        <v>¥{{item.serviceAmountStr}}</v>
-    </v>
-</v>
+<view class="gm {{item.aggregateStatus===ORDER_STATUS.CANCEL?'ant':''}}">
+    <view class="adb" wx:if="{{item.subActivityType!==9}}">
+        <view>商品总价</view>
+        <view class="bn5">¥{{item.goodsAmount}}</view>
+    </view>
+    <view class="adb an0" wx:if="{{item.subActivityType===9&&item.acgCAncelTotal}}">
+        <view class="an2">
+            <view class="an1">已取消商品金额</view>
+        </view>
+        <view class="an1">-{{item.acgCAncelTotal}}件，¥{{item.acgCancelAmountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantFullReductionDiscountYuan>0}}">
+        <view class="an2">
+            <view class="anu an3"></view>
+            <view>满减优惠</view>
+        </view>
+        <view class="an1">-¥{{item.merchantFullReductionDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantMultiDiscountYuan>0}}">
+        <view class="an2">
+            <view class="anv an3"></view>
+            <view>多件多折</view>
+        </view>
+        <view class="an1">-¥{{item.merchantMultiDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantMemberDiscountYuan>0}}">
+        <view class="an2">
+            <view class="anw an3"></view>
+            <view>会员折扣</view>
+            <view wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</view>
+        </view>
+        <view class="an1">-¥{{item.merchantMemberDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantFirstOrderDiscountYuan>0}}">
+        <view class="an2">
+            <view class="any an3"></view>
+            <view>新人立减</view>
+            <view wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</view>
+        </view>
+        <view class="an1">-¥{{item.merchantFirstOrderDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantAssistOrderDiscount>0}}">
+        <view class="an2">
+            <view class="any an3"></view>
+            <view>助力优惠</view>
+            <view wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</view>
+        </view>
+        <view class="an1">-¥{{item.merchantAssistOrderDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantNoThresholdCoupon>0}}">
+        <view class="an2">
+            <view class="anz an3"></view>
+            <view>无门槛券</view>
+            <view wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</view>
+        </view>
+        <view class="an1">-¥{{item.merchantNoThresholdCouponYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantGoodsCoupon>0}}">
+        <view class="an2">
+            <view class="anz an3"></view>
+            <view>无门槛券</view>
+            <view wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</view>
+        </view>
+        <view class="an1">-¥{{item.merchantGoodsCouponYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantFullReductionCoupon>0}}">
+        <view class="an2">
+            <view class="anz an3"></view>
+            <view>满减券</view>
+            <view wx:if="{{item.activityType===ACTIVITY_TYPE.DISTRIBUTION_HELPER}}">(帮卖团长承担)</view>
+        </view>
+        <view class="an1">-¥{{item.merchantFullReductionCouponYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.shippingAmountYuan>0}}">
+        <view>运费</view>
+        <view>¥{{item.shippingAmountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.serviceAmountStr>0}}">
+        <view>运费</view>
+        <view>¥{{item.serviceAmountStr}}</view>
+    </view>
+</view>

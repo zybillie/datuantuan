@@ -1,10 +1,10 @@
 <c useDefaultBg bind:close="close" showClose="{{false}}">
-    <v class="hld">
-        <v class="t">帮卖团长申请已提交</v>
-        <v class="gr">{{showTips}}</v>
-        <v class="ha" wx:if="{{fetchSuccess}}">
-            <v bind:tap="close" class="fp" wx:if="{{closeText}}">{{closeText}}</v>
-            <v bind:tap="confirm" class="lm">{{confirmText}}</v>
-        </v>
-    </v>
+    <view class="hld">
+        <view class="t">帮卖团长申请已提交</view>
+        <view class="gr">{{showTips}}</view>
+        <view class="ha" wx:if="{{fetchSuccess}}">
+            <view bind:tap="close" class="fp" wx:if="{{closeText}}">{{closeText}}</view>
+            <view bind:tap="confirm" class="lm">{{confirmText}}</view>
+        </view>
+    </view>
 </c>

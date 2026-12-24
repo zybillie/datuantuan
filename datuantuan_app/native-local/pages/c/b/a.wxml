@@ -1,42 +1,42 @@
-<v class="ehe" style="margin-top:{{isFromWxGroup?'24rpx':0}}" wx:if="{{followOrderChainList.length>1}}">
-    <v class="b91">
+<view class="ehe" style="margin-top:{{isFromWxGroup?'24rpx':0}}" wx:if="{{followOrderChainList.length>1}}">
+    <view class="b91">
         <g externalClass="auk" src="{{hasCouponDiscount?'https://promotion.pddpic.com/promo/ktt/wx/2b41.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/c448.png.slim.png'}}"></g>
-        <v class="h9"></v>
-        <v class="b9t">{{participateCount}}人已经跟团，快来抢购吧</v>
-    </v>
-    <v class="g--">
-        <v bindtap="onBuy" class="aib"></v>
-    </v>
+        <view class="h9"></view>
+        <view class="b9t">{{participateCount}}人已经跟团，快来抢购吧</view>
+    </view>
+    <view class="g--">
+        <view bindtap="onBuy" class="aib"></view>
+    </view>
     <dd circular vertical autoplay="{{pageVisible}}" duration="400" indicatorDots="{{false}}" interval="{{3000}}" vClass="ehf">
         <de wx:for="{{newIdxList}}" wx:key="index">
-            <v class="ehg" wx:for="{{item}}" wx:for-item="idx" wx:key="index">
-                <v class="uq" wx:if="{{newOrderList[idx].avatarList.length}}">
-                    <v class="ur" wx:for="{{newOrderList[idx].avatarList}}" wx:for-item="avatar" wx:key="index">
+            <view class="ehg" wx:for="{{item}}" wx:for-item="idx" wx:key="index">
+                <view class="uq" wx:if="{{newOrderList[idx].avatarList.length}}">
+                    <view class="ur" wx:for="{{newOrderList[idx].avatarList}}" wx:for-item="avatar" wx:key="index">
                         <j externalClass="amh" src="{{avatar}}"></j>
-                    </v>
-                </v>
-                <v class="ehh">
-                    <v class="bww">
-                        <v class="ehi" wx:if="{{newOrderList[idx].buyOrderCnt&&!newOrderList[idx].isTwo&&!newOrderList[idx].isGroupFriend}}">拼团{{newOrderList[idx].buyOrderCnt}}次</v>
+                    </view>
+                </view>
+                <view class="ehh">
+                    <view class="bww">
+                        <view class="ehi" wx:if="{{newOrderList[idx].buyOrderCnt&&!newOrderList[idx].isTwo&&!newOrderList[idx].isGroupFriend}}">拼团{{newOrderList[idx].buyOrderCnt}}次</view>
                         <g externalClass="g-9" src="https://promotion.pddpic.com/promo/ktt/wx/3cea.png.slim.png" wx:if="{{newOrderList[idx].isGroupFriend&&!newOrderList[idx].isTwo}}"></g>
-                        <v class="right">
-                            <v class="amt {{newOrderList[idx].isTwo?'ehj':''}}" wx:if="{{newOrderList[idx].nameStr}}">{{newOrderList[idx].nameStr}}</v>
-                            <v class="d1" wx:if="{{!newOrderList[idx].isTwo}}">{{newOrderList[idx].createdAt}}跟团</v>
-                        </v>
-                    </v>
-                    <v class="adg">
-                        <v class="d0 {{newOrderList[idx].isTwo?'ehk':''}}">{{newOrderList[idx].goodsName}}</v>
-                        <v class="ame">+{{newOrderList[idx].goodsNumber}}件</v>
-                    </v>
-                </v>
-                <v class="ehl">
+                        <view class="right">
+                            <view class="amt {{newOrderList[idx].isTwo?'ehj':''}}" wx:if="{{newOrderList[idx].nameStr}}">{{newOrderList[idx].nameStr}}</view>
+                            <view class="d1" wx:if="{{!newOrderList[idx].isTwo}}">{{newOrderList[idx].createdAt}}跟团</view>
+                        </view>
+                    </view>
+                    <view class="adg">
+                        <view class="d0 {{newOrderList[idx].isTwo?'ehk':''}}">{{newOrderList[idx].goodsName}}</view>
+                        <view class="ame">+{{newOrderList[idx].goodsNumber}}件</view>
+                    </view>
+                </view>
+                <view class="ehl">
                     <text>去跟团</text>
-                    <v class="ehm" wx:if="{{hasCouponDiscount}}"></v>
-                    <v class="ehm g-_" wx:elif="{{endLess24Hours}}"></v>
-                    <v class="ehm d6" wx:elif="{{participateCount>499}}"></v>
-                    <v class="ehm ehn" wx:elif="{{participateCount>49}}"></v>
-                </v>
-            </v>
+                    <view class="ehm" wx:if="{{hasCouponDiscount}}"></view>
+                    <view class="ehm g-_" wx:elif="{{endLess24Hours}}"></view>
+                    <view class="ehm d6" wx:elif="{{participateCount>499}}"></view>
+                    <view class="ehm ehn" wx:elif="{{participateCount>49}}"></view>
+                </view>
+            </view>
         </de>
     </dd>
-</v>
+</view>

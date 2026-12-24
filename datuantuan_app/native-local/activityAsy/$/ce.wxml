@@ -1,6 +1,6 @@
-<v class="vh {{show?'h4':''}} bubble-class" wx:if="{{bubbleType===BUBBLE_TYPE.SCROLL_UP}}">
+<view class="vh {{show?'h4':''}} bubble-class" wx:if="{{bubbleType===BUBBLE_TYPE.SCROLL_UP}}">
     <slot></slot>
-</v>
-<v class="q {{show?'h4':''}} bubble-class" wx:else>
+</view>
+<view class="q {{show?'h4':''}} bubble-class" wx:else>
     <slot></slot>
-</v>
+</view>

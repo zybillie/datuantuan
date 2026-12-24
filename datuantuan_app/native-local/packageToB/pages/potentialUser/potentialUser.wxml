@@ -1,33 +1,33 @@
 <r style="display: contents">
     <el contentBoundary hiddenBorder usePlace boundaryPadding="{{16}}">
-        <v class="gu4">
+        <view class="gu4">
             <text class="t">潜力下单用户</text>
             <g bindtap="clickHeader" externalClass="gp" src="https://promotion.pddpic.com/promo/ktt/wx/3e29.png.slim.png"></g>
-        </v>
+        </view>
     </el>
-    <v class="gl5">
-        <v bindtap="switchTopTab" class="gl6" data-user-type="{{POTENTIAL_USER_TYPE.NON_ACTIVATE_USER_CNT}}">
-            <v class="f37 {{selectedTab===POTENTIAL_USER_TYPE.NON_ACTIVATE_USER_CNT?'lz':''}}">待激活用户</v>
-        </v>
-        <v bindtap="switchTopTab" class="gl6" data-user-type="{{POTENTIAL_USER_TYPE.HIGH_POTENTIAL_USER_CNT}}">
-            <v class="f37 {{selectedTab===POTENTIAL_USER_TYPE.HIGH_POTENTIAL_USER_CNT?'lz':''}}">高潜下单用户</v>
-        </v>
-        <v bindtap="switchTopTab" class="gl6" data-user-type="{{POTENTIAL_USER_TYPE.REPEAT_ORDER_USER_CNT}}">
-            <v class="f37 {{selectedTab===POTENTIAL_USER_TYPE.REPEAT_ORDER_USER_CNT?'lz':''}}">累计复购用户</v>
-        </v>
-    </v>
-    <v class="gl7">
-        <v class="gl8">{{userDesc}}</v>
+    <view class="gl5">
+        <view bindtap="switchTopTab" class="gl6" data-user-type="{{POTENTIAL_USER_TYPE.NON_ACTIVATE_USER_CNT}}">
+            <view class="f37 {{selectedTab===POTENTIAL_USER_TYPE.NON_ACTIVATE_USER_CNT?'lz':''}}">待激活用户</view>
+        </view>
+        <view bindtap="switchTopTab" class="gl6" data-user-type="{{POTENTIAL_USER_TYPE.HIGH_POTENTIAL_USER_CNT}}">
+            <view class="f37 {{selectedTab===POTENTIAL_USER_TYPE.HIGH_POTENTIAL_USER_CNT?'lz':''}}">高潜下单用户</view>
+        </view>
+        <view bindtap="switchTopTab" class="gl6" data-user-type="{{POTENTIAL_USER_TYPE.REPEAT_ORDER_USER_CNT}}">
+            <view class="f37 {{selectedTab===POTENTIAL_USER_TYPE.REPEAT_ORDER_USER_CNT?'lz':''}}">累计复购用户</view>
+        </view>
+    </view>
+    <view class="gl7">
+        <view class="gl8">{{userDesc}}</view>
         <s bind:loadMore="loadPotentialUsers" hasMore="{{hasMore}}" loading="{{pending}}" noMoreBgColor="transparent" noMoreText="" rootMargin="{{200}}">
-            <v class="list-item-wrap" wx:for="{{userList}}" wx:key="index">
+            <view class="list-item-wrap" wx:for="{{userList}}" wx:key="index">
                 <e useNew log="{{cardPageElSn}}">
-                    <v class="ack">
-                        <v class="aw2">
-                            <v class="left">
+                    <view class="ack">
+                        <view class="aw2">
+                            <view class="left">
                                 <bv avatarUrl="{{item.avatar}}" externalClass="gl9" userNo="{{item.userNo}}"></bv>
-                                <v class="gn">
+                                <view class="gn">
                                     <text class="j2">{{item.nickname}}</text>
-                                    <v class="gr">近7天 <block wx:if="{{selectedTab===POTENTIAL_USER_TYPE.NON_ACTIVATE_USER_CNT}}">
+                                    <view class="gr">近7天 <block wx:if="{{selectedTab===POTENTIAL_USER_TYPE.NON_ACTIVATE_USER_CNT}}">
                                             <block wx:if="{{!!item.visitCnt}}">，</block>
                                             <text class="c8f" wx:if="{{!!item.visitCnt}}">查看{{item.visitCnt}}次</text>
                                             <block wx:if="{{!!item.shareCnt}}">，</block>
@@ -42,32 +42,32 @@
                                             <block wx:if="{{!!item.orderCnt}}">，</block>
                                             <text class="c8f" wx:if="{{!!item.orderCnt}}">本团共跟团{{item.orderCnt}}次</text>
                                         </block>
-                                    </v>
-                                </v>
-                            </v>
-                            <v class="right">
-                                <v bindtap="clickRedPacketBtn" class="gu2" data-user-no="{{item.userNo}}"> 发专属红包 </v>
-                            </v>
-                        </v>
-                        <v class="ha">
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="right">
+                                <view bindtap="clickRedPacketBtn" class="gu2" data-user-no="{{item.userNo}}"> 发专属红包 </view>
+                            </view>
+                        </view>
+                        <view class="ha">
                             <button bindtap="clickChatBtn" class="gu3" data-user-no="{{item.userNo}}">
                                 <g src="https://promotion.pddpic.com/promo/ktt/wx/c155.png.slim.png"></g>分享团购至聊天 </button>
-                            <v class="h9"></v>
+                            <view class="h9"></view>
                             <button bindtap="clickShareBtn" class="gu3 btn" data-nickname="{{item.nickname}}" data-user-no="{{item.userNo}}" openType="share">
                                 <g src="https://promotion.pddpic.com/promo/ktt/wx/c155.png.slim.png"></g>分享团购至微信 </button>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </e>
-            </v>
+            </view>
         </s>
-    </v>
+    </view>
     <qc bind:close="closeCouponSetDialog" bind:exclusiveCouponCreated="exclusiveCouponCreated" clickPageElSn="5446438" currentActivityNo="{{activityNo}}" data-path="showCouponSetDialog" followerUserNo="{{currentUserNo}}" sceneType="{{EXCLUSIVE_COUPON_SCENE.highPotentialUser}}" wx:if="{{showCouponSetDialog}}"></qc>
     <p bind:close="closeGuidePanel" show="{{showGuidePanel}}">
-        <v class="guz" slot="body">
+        <view class="guz" slot="body">
             <g bind:tap="closeGuidePanel" mode="widthFix" src="https://promotion.pddpic.com/promo/ktt/wx/6e71.png.slim.png"></g>
             <button bind:tap="closeGuidePanel" class="yt"> 知道了 </button>
             <t></t>
-        </v>
+        </view>
     </p>
     <an id="_wxModal"></an>
 </r>

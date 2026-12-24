@@ -1,14 +1,14 @@
 <c bind:close="close" closeType="inner">
-    <v class="a5p">
-        <v class="b3t">设置备注</v>
-        <v class="emz">
+    <view class="a5p">
+        <view class="b3t">设置备注</view>
+        <view class="emz">
             <j externalClass="h" src="{{supplyInfo.avatar}}"></j>
-            <v class="j2">{{supplyInfo.nickname}}</v>
-        </v>
-        <v class="ah4">
+            <view class="j2">{{supplyInfo.nickname}}</view>
+        </view>
+        <view class="ah4">
             <input focus bind:blur="L" bind:input="handleStandardBlur" class="y8" cursorSpacing="100" data-maxlength="8" data-maxlength-message="最多可以输入8个字符" data-path="inputValue" placeholder="请输入备注" placeholderClass="aam" type="text" value="{{inputValue}}"></input>
-            <v class="dqv">{{inputValue.length}}/8</v>
-        </v>
-        <v bindtap="onConfirm" class="x4">确定</v>
-    </v>
+            <view class="dqv">{{inputValue.length}}/8</view>
+        </view>
+        <view bindtap="onConfirm" class="x4">确定</view>
+    </view>
 </c>

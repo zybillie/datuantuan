@@ -1,10 +1,10 @@
 <c bind:close="setDataBooleanChange" closeType="inner" data-path="show" wx:if="{{show}}">
     <e useNew log="{{log}}">
-        <v class="a36">
-            <v class="t">如何使用团购素材？</v>
+        <view class="a36">
+            <view class="t">如何使用团购素材？</view>
             <a mode="aspectFill" src="{{guideImg}}" vClass="a0s" wx:if="{{guideImg}}"></a>
-            <v class="m2">你和你的帮卖团长在分享朋友圈时可以下载或者分享时使用</v>
-            <v bind:tap="setDataBooleanChange" class="a37" data-path="show">知道了</v>
-        </v>
+            <view class="m2">你和你的帮卖团长在分享朋友圈时可以下载或者分享时使用</view>
+            <view bind:tap="setDataBooleanChange" class="a37" data-path="show">知道了</view>
+        </view>
     </e>
 </c>

@@ -1,66 +1,66 @@
 <c bind:close="close" closeType="inner">
-    <v class="hcc">
+    <view class="hcc">
         <block wx:if="{{backDialogType===1}}">
-            <v class="t">你已享受优惠<text>{{couponPriceYuan}}元</text>
-            </v>
-            <v class="dl">
+            <view class="t">你已享受优惠<text>{{couponPriceYuan}}元</text>
+            </view>
+            <view class="dl">
                 <block wx:if="{{participateCount>10}}">{{utils.getNumberContent(participateCount)}}人在抢，确定放弃付款吗? </block>
                 <block wx:else>确定放弃付款吗?</block>
-            </v>
-            <v class="d4_" wx:if="{{displayCouponList.length>0}}">
-                <v class="akd" wx:for="{{displayCouponList}}" wx:key="index">
-                    <v class="bob">
+            </view>
+            <view class="d4_" wx:if="{{displayCouponList.length>0}}">
+                <view class="akd" wx:for="{{displayCouponList}}" wx:key="index">
+                    <view class="bob">
                         <g mode="aspectFit" src="{{item.displayImage}}"></g>
                         <text>{{item.displayText}}</text>
-                    </v>
+                    </view>
                     <text class="ka">-¥{{item.displayAmount}}</text>
-                </v>
-            </v>
+                </view>
+            </view>
         </block>
         <block wx:elif="{{backDialogType===2}}">
-            <v class="t">所买商品<text>即将售罄</text>
-            </v>
-            <v class="dl">
+            <view class="t">所买商品<text>即将售罄</text>
+            </view>
+            <view class="dl">
                 <block wx:if="{{participateCount>10}}">{{utils.getNumberContent(participateCount)}}人在抢，确定放弃付款吗? </block>
                 <block wx:else>确定放弃付款吗?</block>
-            </v>
-            <v class="hcg">
+            </view>
+            <view class="hcg">
                 <g src="https://promotion.pddpic.com/promo/ktt/wx/e74a.png.slim.png"></g>
                 <text>
                     <block wx:if="{{isMulti}}">部分</block>商品库存不足50 </text>
-            </v>
+            </view>
         </block>
         <block wx:elif="{{backDialogType===3}}">
-            <v class="t">该团购<text>即将结束</text>
-            </v>
-            <v class="dl">
+            <view class="t">该团购<text>即将结束</text>
+            </view>
+            <view class="dl">
                 <block wx:if="{{participateCount>10}}">{{utils.getNumberContent(participateCount)}}人在抢，确定放弃付款吗? </block>
                 <block wx:else>确定放弃付款吗?</block>
-            </v>
-            <v class="dhv">
+            </view>
+            <view class="dhv">
                 <g externalClass="hcd" src="https://promotion.pddpic.com/promo/ktt/wx/e10b.png.slim.png"></g>
                 <cx showHour endTime="{{endTime}}" externalClass="kd" otherWrapperClass="kf" timeWrapperClass="ke"></cx>
-            </v>
+            </view>
         </block>
         <block wx:elif="{{backDialogType===4}}">
-            <v class="t">所买商品有多人正在抢购</v>
-            <v class="dl">确定放弃付款吗?</v>
-            <v class="au1">
+            <view class="t">所买商品有多人正在抢购</view>
+            <view class="dl">确定放弃付款吗?</view>
+            <view class="au1">
                 <block wx:if="{{participateCount>10}}">
-                    <v class="hce">
+                    <view class="hce">
                         <g externalClass="h" key="item" src="{{item}}" wx:for="{{defaultAvatarList}}"></g>
-                    </v>
+                    </view>
                     <g externalClass="bag" src="https://promotion.pddpic.com/promo/ktt/wx/a5f0.png.slim.png"></g>
-                    <v class="eq">
-                        <text>{{utils.getNumberContent(participateCount)}}</text>人正在抢购</v>
+                    <view class="eq">
+                        <text>{{utils.getNumberContent(participateCount)}}</text>人正在抢购</view>
                 </block>
                 <block wx:else>
                     <g externalClass="hcf" src="https://promotion.pddpic.com/promo/ktt/wx/a5f0.png.slim.png"></g>
-                    <v class="eq"> 跟团火热进行中，请尽快支付</v>
+                    <view class="eq"> 跟团火热进行中，请尽快支付</view>
                 </block>
-            </v>
+            </view>
         </block>
-        <v bindtap="close" class="eyx">继续支付</v>
-        <v bindtap="aeC" class="_">残忍放弃</v>
-    </v>
+        <view bindtap="close" class="eyx">继续支付</view>
+        <view bindtap="aeC" class="_">残忍放弃</view>
+    </view>
 </c>

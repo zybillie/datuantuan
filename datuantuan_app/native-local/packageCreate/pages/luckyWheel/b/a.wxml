@@ -1,76 +1,76 @@
-<v class="dct {{setted?'setted-card-wrap':''}}">
-    <v class="baf title-class">奖品</v>
-    <v class="a30" style="{{item.couponCanTake===false&&(item.prizeType===1||item.prizeType===2)?'opacity: 0.5;':''}}" wx:for="{{list}}" wx:key="index">
-        <v class="hpm {{index>2?'hpn':''}}">{{item.prizeLevelText}}</v>
-        <v class="bks">
+<view class="dct {{setted?'setted-card-wrap':''}}">
+    <view class="baf title-class">奖品</view>
+    <view class="a30" style="{{item.couponCanTake===false&&(item.prizeType===1||item.prizeType===2)?'opacity: 0.5;':''}}" wx:for="{{list}}" wx:key="index">
+        <view class="hpm {{index>2?'hpn':''}}">{{item.prizeLevelText}}</view>
+        <view class="bks">
             <block wx:if="{{item.prizeType===PRIZE_TYPE.coupon||item.prizeType===PRIZE_TYPE.full}}">
-                <v class="dh">
+                <view class="dh">
                     <text class="di">¥</text>
                     <text class="g5">{{item.couponAmountYuan}}</text>
-                </v>
-                <v class="a8c" wx:if="{{item.prizeType===PRIZE_TYPE.coupon}}">无门槛券</v>
-                <v class="a8c" wx:else>满{{item.couponMinAmountYuan}}可用</v>
+                </view>
+                <view class="a8c" wx:if="{{item.prizeType===PRIZE_TYPE.coupon}}">无门槛券</view>
+                <view class="a8c" wx:else>满{{item.couponMinAmountYuan}}可用</view>
             </block>
-            <v class="j2" wx:if="{{item.prizeType===PRIZE_TYPE.self||item.prizeType===PRIZE_TYPE.goods}}">{{item.redeemName}}</v>
-        </v>
-        <v class="bkw">
-            <v class="dj">
+            <view class="j2" wx:if="{{item.prizeType===PRIZE_TYPE.self||item.prizeType===PRIZE_TYPE.goods}}">{{item.redeemName}}</view>
+        </view>
+        <view class="bkw">
+            <view class="dj">
                 <block wx:if="{{item.prizeType===PRIZE_TYPE.self||item.prizeType===PRIZE_TYPE.goods}}">共<text>{{item.totalQuantity}}</text>份，已送出<text>{{item.wonQuantity||0}}</text>份</block>
                 <block wx:else>共<text>{{item.totalQuantity}}</text>张，已送出<text>{{item.wonQuantity||0}}</text>张</block>
-            </v>
-            <v class="ct7">
+            </view>
+            <view class="ct7">
                 <text>中奖概率:</text>
                 <text>{{item.winRate}}%</text>
-            </v>
-            <v class="ct7" wx:if="{{item.couponDurationDays}}">
+            </view>
+            <view class="ct7" wx:if="{{item.couponDurationDays}}">
                 <text>使用期限:</text>
                 <text>中奖后{{item.couponDurationDays}}天内</text>
-            </v>
-            <v class="ct7" wx:if="{{item.redeemDays}}">
+            </view>
+            <view class="ct7" wx:if="{{item.redeemDays}}">
                 <text>兑换期限:</text>
                 <text>中奖后{{item.redeemDays}}天内</text>
-            </v>
-            <v class="ct7" wx:if="{{item.redeemWxId}}">
+            </view>
+            <view class="ct7" wx:if="{{item.redeemWxId}}">
                 <text>兑换微信:</text>
                 <text>{{item.redeemWxId}}</text>
-            </v>
+            </view>
             <block wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">
-                <v class="ct7">
+                <view class="ct7">
                     <text>兑换方式:</text>
                     <text>团长自行发货</text>
-                </v>
-                <v class="ct7">
+                </view>
+                <view class="ct7">
                     <text>物流方式:</text>
                     <text>{{expressText}}</text>
-                </v>
+                </view>
             </block>
-            <v class="ct7 ct8" wx:if="{{item.prizePics&&item.prizePics.length}}">
+            <view class="ct7 ct8" wx:if="{{item.prizePics&&item.prizePics.length}}">
                 <text>奖品图片:</text>
-                <v bind:tap="previewPrizePic" data-pics="{{item.prizePics}}">查看图片</v>
-            </v>
-        </v>
+                <view bind:tap="previewPrizePic" data-pics="{{item.prizePics}}">查看图片</view>
+            </view>
+        </view>
         <a src="wx/1c09.png" vClass="hpo" wx:if="{{item.couponCanTake===false&&(item.prizeType===1||item.prizeType===2)}}"></a>
-    </v>
-</v>
-<v class="d_u {{setted?'hpp':''}}">
-    <v class="baf title-class">抽奖次数设置</v>
-    <v class="nd card-info-first">
-        <v class="item">
+    </view>
+</view>
+<view class="d_u {{setted?'hpp':''}}">
+    <view class="baf title-class">抽奖次数设置</view>
+    <view class="nd card-info-first">
+        <view class="item">
             <text>免费抽奖次数</text>
             <text>{{freeLotteryNumber}}次</text>
-        </v>
-        <v class="item">
+        </view>
+        <view class="item">
             <text>下单增加次数</text>
             <text>下单1次，增加{{orderAddNumber}}次</text>
-        </v>
-    </v>
-</v>
-<v class="d_u {{setted?'hpp':''}}">
-    <v class="baf title-class">中奖限制</v>
-    <v class="nd card-info-first">
-        <v class="item">
+        </view>
+    </view>
+</view>
+<view class="d_u {{setted?'hpp':''}}">
+    <view class="baf title-class">中奖限制</view>
+    <view class="nd card-info-first">
+        <view class="item">
             <text>每位用户最多中奖次数</text>
             <text>{{prizeLimitNumber}}次</text>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

@@ -1,36 +1,36 @@
-<v class="hxg">
-    <v class="hxh">
-        <v class="blx">团员积分获得方式</v>
-        <v class="blz">
-            <v bindtap="handleRuleModify" class="ao5" data-target-key="pointPerYuan">
-                <v class="ic">每消费1元，奖励<text class="ka">{{pointPerYuan}}</text>积分</v>
-                <v class="hxl"></v>
-            </v>
-            <v bindtap="handleRuleModify" class="ao5" data-target-key="subscribePoint">
-                <v class="ic">首次订阅，奖励<text class="ka">{{subscribePoint}}</text>积分</v>
-                <v class="hxl"></v>
-            </v>
-            <v bindtap="handleRuleModify" class="ao5" data-target-key="shareAfterOrderPoint">
-                <v class="ic">{{shareConditionType===1?'跟团后分享':'跟团后分享至群聊'}}，奖励<text class="ka">{{shareAfterOrderPoint}}</text>积分</v>
-                <v class="hxl"></v>
-            </v>
-            <v bindtap="handleRuleModify" class="ao5" data-target-key="commentsPoint" wx:if="{{canSetCommentsPoint}}">
-                <v class="ic">收货后晒单，奖励<text class="ka">{{commentsPoint}}</text>积分</v>
-                <v class="hxl"></v>
-            </v>
-            <v bindtap="handleRuleModify" class="ao5" data-target-key="signInPoint">
-                <v class="ic">每日打卡团长主页，奖励<text class="ka">{{signInPoint}}</text>积分</v>
-                <v class="hxl"></v>
-            </v>
-        </v>
-    </v>
-    <v class="hxi">
-        <v class="blx">团员积分使用限制</v>
-        <v class="blz">
-            <v bindtap="handleRuleModify" class="ao5" data-target-key="prizeLimitPerDay">
-                <v class="ic">每位团员每天最多兑换<text class="ka">{{prizeLimitPerDay}}</text>次奖品</v>
-                <v class="hxl"></v>
-            </v>
-        </v>
-    </v>
-</v>
+<view class="hxg">
+    <view class="hxh">
+        <view class="blx">团员积分获得方式</view>
+        <view class="blz">
+            <view bindtap="handleRuleModify" class="ao5" data-target-key="pointPerYuan">
+                <view class="ic">每消费1元，奖励<text class="ka">{{pointPerYuan}}</text>积分</view>
+                <view class="hxl"></view>
+            </view>
+            <view bindtap="handleRuleModify" class="ao5" data-target-key="subscribePoint">
+                <view class="ic">首次订阅，奖励<text class="ka">{{subscribePoint}}</text>积分</view>
+                <view class="hxl"></view>
+            </view>
+            <view bindtap="handleRuleModify" class="ao5" data-target-key="shareAfterOrderPoint">
+                <view class="ic">{{shareConditionType===1?'跟团后分享':'跟团后分享至群聊'}}，奖励<text class="ka">{{shareAfterOrderPoint}}</text>积分</view>
+                <view class="hxl"></view>
+            </view>
+            <view bindtap="handleRuleModify" class="ao5" data-target-key="commentsPoint" wx:if="{{canSetCommentsPoint}}">
+                <view class="ic">收货后晒单，奖励<text class="ka">{{commentsPoint}}</text>积分</view>
+                <view class="hxl"></view>
+            </view>
+            <view bindtap="handleRuleModify" class="ao5" data-target-key="signInPoint">
+                <view class="ic">每日打卡团长主页，奖励<text class="ka">{{signInPoint}}</text>积分</view>
+                <view class="hxl"></view>
+            </view>
+        </view>
+    </view>
+    <view class="hxi">
+        <view class="blx">团员积分使用限制</view>
+        <view class="blz">
+            <view bindtap="handleRuleModify" class="ao5" data-target-key="prizeLimitPerDay">
+                <view class="ic">每位团员每天最多兑换<text class="ka">{{prizeLimitPerDay}}</text>次奖品</view>
+                <view class="hxl"></view>
+            </view>
+        </view>
+    </view>
+</view>

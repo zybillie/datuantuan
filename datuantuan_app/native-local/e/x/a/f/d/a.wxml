@@ -1,82 +1,82 @@
-<v class="gfy">
-    <v class="aml" wx:if="{{!customHeader}}">
-        <v class="amm">{{item.expressName}}订单</v>
+<view class="gfy">
+    <view class="aml" wx:if="{{!customHeader}}">
+        <view class="amm">{{item.expressName}}订单</view>
         <block wx:if="{{showLogisticInfo}}">
-            <v bind:tap="od" class="amn" wx:if="{{item.orderLogistics&&item.orderLogistics.length}}"> 查看物流 <g externalClass="ev" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/993f.png.slim.png"></g>
-            </v>
-            <v class="h-h" wx:elif="{{hasShippingPromise}}">
-                <v class="dx1" wx:if="{{isPromiseTimeout}}">
-                    <g externalClass="ayf" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/e823.png.slim.png"></g> 承诺时间内未发货 </v>
-                <v class="dx1" wx:elif="{{promiseDeadLine}}"> {{promiseDeadLine}} </v>
-                <v class="dx1" wx:else> 距离承诺时间内发货还有 <cx bind:end="oa" endTime="{{shippingPromise.deadLine}}" externalClass="h-2" timeWrapperClass="promise-time-wrapper"></cx>
-                </v>
-            </v>
+            <view bind:tap="od" class="amn" wx:if="{{item.orderLogistics&&item.orderLogistics.length}}"> 查看物流 <g externalClass="ev" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/993f.png.slim.png"></g>
+            </view>
+            <view class="h-h" wx:elif="{{hasShippingPromise}}">
+                <view class="dx1" wx:if="{{isPromiseTimeout}}">
+                    <g externalClass="ayf" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/e823.png.slim.png"></g> 承诺时间内未发货 </view>
+                <view class="dx1" wx:elif="{{promiseDeadLine}}"> {{promiseDeadLine}} </view>
+                <view class="dx1" wx:else> 距离承诺时间内发货还有 <cx bind:end="oa" endTime="{{shippingPromise.deadLine}}" externalClass="h-2" timeWrapperClass="promise-time-wrapper"></cx>
+                </view>
+            </view>
         </block>
-    </v>
-    <v class="order-logistics-container" wx:if="{{showLogisticInfo&&(item.isLogistics||item.isLocalExpress)}}">
-        <v catch:tap="showProductCodeInputDialog" class="h-i" wx:if="{{item.droneOrderUploadSnStatus===DRONE_ORDER_STATUS.WAIT}}">
+    </view>
+    <view class="order-logistics-container" wx:if="{{showLogisticInfo&&(item.isLogistics||item.isLocalExpress)}}">
+        <view catch:tap="showProductCodeInputDialog" class="h-i" wx:if="{{item.droneOrderUploadSnStatus===DRONE_ORDER_STATUS.WAIT}}">
             <g externalClass="h8w" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/00a9.png.slim.png"></g>
-            <v>上传识别码</v>
-        </v>
-        <v class="h-i h-j" wx:elif="{{item.droneOrderUploadSnStatus===DRONE_ORDER_STATUS.HAS}}">
+            <view>上传识别码</view>
+        </view>
+        <view class="h-i h-j" wx:elif="{{item.droneOrderUploadSnStatus===DRONE_ORDER_STATUS.HAS}}">
             <g externalClass="h8w" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/0fdace.png.slim.png"></g>
-            <v>已上传识别码</v>
-        </v>
-        <v class="h-k">
-            <v class="h-l" wx:for="{{item.orderLogistics}}" wx:for-index="logisticsIndex" wx:for-item="logisticsItem" wx:key="logisticsIndex">
-                <v class="d_a" wx:if="{{logisticsItem.shippingNo}}">
-                    <v class="j2">
+            <view>已上传识别码</view>
+        </view>
+        <view class="h-k">
+            <view class="h-l" wx:for="{{item.orderLogistics}}" wx:for-index="logisticsIndex" wx:for-item="logisticsItem" wx:key="logisticsIndex">
+                <view class="d_a" wx:if="{{logisticsItem.shippingNo}}">
+                    <view class="j2">
                         <text>{{logisticsItem.shippingCompany||'无配送方'}}：</text>
                         <text class="zi">{{logisticsItem.shippingNo}}</text>
-                    </v>
-                    <v class="am2"></v>
+                    </view>
+                    <view class="am2"></view>
                     <g catch:tap="ek" data-logistics-index="{{logisticsIndex}}" externalClass="ap2" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/c314.png.slim.png"></g>
-                </v>
-                <v class="h-m" wx:if="{{item.showExpressTraceConfigOn}}">
+                </view>
+                <view class="h-m" wx:if="{{item.showExpressTraceConfigOn}}">
                     <text>【{{logisticsItem.showTrace?logisticsItem.traceStatusName:'已发货'}}】</text>
                     <text>{{logisticsItem.description||'暂无物流信息'}}</text>
-                </v>
-            </v>
-            <v catch:tap="oc" class="h-n {{!item.orderLogistics.length&&customHeader?'h-o':''}}" wx:if="{{item.orderLogistics.length<25}}">
+                </view>
+            </view>
+            <view catch:tap="oc" class="h-n {{!item.orderLogistics.length&&customHeader?'h-o':''}}" wx:if="{{item.orderLogistics.length<25}}">
                 <g externalClass="ax3" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/00a9.png.slim.png"></g>
                 <text wx:if="{{item.orderLogistics.length}}">继续添加物流信息</text>
                 <text wx:else>添加物流信息</text>
-            </v>
-        </v>
-    </v>
-    <v class="fse gr6" wx:if="{{item.receiverName||item.receiverMobile||showReceiveAddress&&item.receiveAddress||util.getDisplayCustomList(item.customList,CUSTOM_TYPE,showReceiveAddress).length>0}}">
-        <v class="d29">
-            <v class="ze __has_{{util.getCustomAddressOperateNum(showPrivateBtn&&hasPrivateData,canCopyAddress,canEditAddressInfo)}}_btn">
+            </view>
+        </view>
+    </view>
+    <view class="fse gr6" wx:if="{{item.receiverName||item.receiverMobile||showReceiveAddress&&item.receiveAddress||util.getDisplayCustomList(item.customList,CUSTOM_TYPE,showReceiveAddress).length>0}}">
+        <view class="d29">
+            <view class="ze __has_{{util.getCustomAddressOperateNum(showPrivateBtn&&hasPrivateData,canCopyAddress,canEditAddressInfo)}}_btn">
                 <g externalClass="h-p" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/414e.png.slim.png"></g>
-                <v class="dy gf8" wx:if="{{item.receiverName||item.receiverMobile}}">
+                <view class="dy gf8" wx:if="{{item.receiverName||item.receiverMobile}}">
                     <text class="j" wx:if="{{item.receiverName}}">{{item.receiverName}}</text>
                     <text bindtap="{{canCallPhone&&item.isRealReceiveInfo?'call':''}}" class="a6_" data-phone="{{item.receiverMobile}}" wx:if="{{item.receiverMobile}}">{{item.receiverMobile}}</text>
                     <text class="h64" wx:if="{{item.customModifyAddress.applyModifyAddressSuccessTime&&item.customModifyAddress.applyModifyAddressStatus!==0}}">已修改</text>
                     <g bindtap="call" data-phone="{{item.receiverMobile}}" externalClass="ak_" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/154b.png.slim.png" wx:if="{{item.receiverMobile&&canCallPhone&&item.isRealReceiveInfo}}"></g>
-                </v>
-                <v class="h-q" wx:if="{{showVirtualMobileStatus}}">
-                    <v bindtap="showApplyVirtualMobileDialog" class="g7o fh4" wx:if="{{item.virtualMobileStatus===VIRTUAL_MOBILE_STATUS.VALID}}">
+                </view>
+                <view class="h-q" wx:if="{{showVirtualMobileStatus}}">
+                    <view bindtap="showApplyVirtualMobileDialog" class="g7o fh4" wx:if="{{item.virtualMobileStatus===VIRTUAL_MOBILE_STATUS.VALID}}">
                         <text>虚拟号生效中</text>
                         <g externalClass="h-r" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/mht/fa494c.png.slim.png"></g>
-                    </v>
-                    <v bindtap="showApplyVirtualMobileDialog" class="g7o xm" wx:else>
+                    </view>
+                    <view bindtap="showApplyVirtualMobileDialog" class="g7o xm" wx:else>
                         <text>虚拟号已失效</text>
                         <g externalClass="h-r" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/mht/894ac3.png.slim.png"></g>
-                    </v>
-                </v>
+                    </view>
+                </view>
                 <block wx:if="{{showReceiveAddress}}">
-                    <v class="gf8" wx:if="{{item.receiveAddress}}"> {{item.receiveAddress}} </v>
-                    <v class="h-s gf8" wx:if="{{item.invalidAddress}}">
-                        <v catch:tap="oj" class="h-t">疑似异常地址 <g externalClass="h-u" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/c49b.png.slim.png"></g>
-                        </v>
+                    <view class="gf8" wx:if="{{item.receiveAddress}}"> {{item.receiveAddress}} </view>
+                    <view class="h-s gf8" wx:if="{{item.invalidAddress}}">
+                        <view catch:tap="oj" class="h-t">疑似异常地址 <g externalClass="h-u" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/c49b.png.slim.png"></g>
+                        </view>
                         <bq arrowClass="oe" bind:close="ok" popoverClass="afj" wx:if="{{showIllegalityExplain}}">
-                            <v catch:tap="doNothing" class="h-3"> 检测到当前地址疑似异常地址，请核实! </v>
+                            <view catch:tap="doNothing" class="h-3"> 检测到当前地址疑似异常地址，请核实! </view>
                         </bq>
-                    </v>
+                    </view>
                 </block>
-                <v catch:tap="showModifyAddressPanel" class="h-e" wx:if="{{item.customModifyAddress.applyModifyAddressStatus===0}}">团员申请修改收货地址，请及时审核 <g externalClass="h-f" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/9c4d.png.slim.png"></g>
-                </v>
-                <v class="d24 gf8 {{customItem.type===CUSTOM_TYPE.PHONE?'h-v':''}}" wx:if="{{!signUpOrderUtil.checkIsSignUpCustomItem(customItem,CUSTOM_TYPE)}}" wx:for="{{util.getDisplayCustomList(item.customList,CUSTOM_TYPE,showReceiveAddress)}}" wx:for-item="customItem" wx:key="index">
+                <view catch:tap="showModifyAddressPanel" class="h-e" wx:if="{{item.customModifyAddress.applyModifyAddressStatus===0}}">团员申请修改收货地址，请及时审核 <g externalClass="h-f" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/9c4d.png.slim.png"></g>
+                </view>
+                <view class="d24 gf8 {{customItem.type===CUSTOM_TYPE.PHONE?'h-v':''}}" wx:if="{{!signUpOrderUtil.checkIsSignUpCustomItem(customItem,CUSTOM_TYPE)}}" wx:for="{{util.getDisplayCustomList(item.customList,CUSTOM_TYPE,showReceiveAddress)}}" wx:for-item="customItem" wx:key="index">
                     <g externalClass="el4 gf9" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/5d49.png.slim.png" wx:if="{{customItem.type===CUSTOM_TYPE.PICTURE}}"></g>
                     <text class="fsi">{{customItem.name}}: </text>
                     <block wx:if="{{customItem.type===CUSTOM_TYPE.PICTURE&&customItem.attachmentList.length>0}}">
@@ -85,112 +85,112 @@
                     </block>
                     <text bindtap="{{customItem.type===CUSTOM_TYPE.PHONE&&item.isRealReceiveInfo&&canCallPhone?'call':''}}" class="fsj" wx:else>{{customItem.value}}</text>
                     <g bindtap="call" data-phone="{{customItem.value}}" externalClass="ak_" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/154b.png.slim.png" wx:if="{{customItem.type===CUSTOM_TYPE.PHONE&&item.isRealReceiveInfo&&canCallPhone}}"></g>
-                </v>
-            </v>
-            <v class="aj1" wx:if="{{showPrivateBtn&&hasPrivateData||canCopyAddress||canEditAddressInfo}}">
-                <v class="am2"></v>
-                <v class="ehx">
+                </view>
+            </view>
+            <view class="aj1" wx:if="{{showPrivateBtn&&hasPrivateData||canCopyAddress||canEditAddressInfo}}">
+                <view class="am2"></view>
+                <view class="ehx">
                     <g bindtap="toggleRealReceiveInfo" class="h-g" externalClass="aj2" mode="aspectFit" src="{{item.isRealReceiveInfo?'https://promotion.pddpic.com/promo/ktt/wx/5347.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/9c28.png.slim.png'}}" wx:if="{{showPrivateBtn&&hasPrivateData}}"></g>
                     <g bindtap="of" class="h-g" externalClass="aj4" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/7f47.png.slim.png" wx:if="{{canCopyAddress}}"></g>
                     <g bindtap="em" class="h-g" externalClass="zj" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/c314.png.slim.png" wx:if="{{canEditAddressInfo}}"></g>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="h-w gr6" wx:if="{{signUpOrderUtil.checkHasSignUpCustomItem(item.customList,CUSTOM_TYPE)}}">
-        <v class="h-x">
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="h-w gr6" wx:if="{{signUpOrderUtil.checkHasSignUpCustomItem(item.customList,CUSTOM_TYPE)}}">
+        <view class="h-x">
             <g externalClass="h8n" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/4942.png.slim.png"></g>
-            <v class="d24">
-                <v class="h8o" wx:for="{{item.customList}}" wx:for-item="customItem" wx:key="index">
+            <view class="d24">
+                <view class="h8o" wx:for="{{item.customList}}" wx:for-item="customItem" wx:key="index">
                     <block wx:if="{{signUpOrderUtil.checkIsSignUpCustomItem(customItem,CUSTOM_TYPE)}}">
-                        <v class="boe">{{customItem.name}}：</v>
-                        <v class="ftb">{{customItem.value}}</v>
+                        <view class="boe">{{customItem.name}}：</view>
+                        <view class="ftb">{{customItem.value}}</view>
                     </block>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="c0i gr6" wx:if="{{item.selfPickSiteNo}}">
-        <v class="h-y">
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="c0i gr6" wx:if="{{item.selfPickSiteNo}}">
+        <view class="h-y">
             <g externalClass="h2p" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/574b.png.slim.png"></g>
-            <v class="h-z">
-                <v class="bt-">
-                    <v class="cxx">{{item.selfPickUpSiteName}}</v>
+            <view class="h-z">
+                <view class="bt-">
+                    <view class="cxx">{{item.selfPickUpSiteName}}</view>
                     <block wx:if="{{canEditMentionAddress}}">
-                        <v class="am2"></v>
+                        <view class="am2"></view>
                         <g bindtap="oh" externalClass="zj" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/c314.png.slim.png"></g>
                     </block>
-                </v>
-                <v class="ze" wx:if="{{showMentionDetail}}">
-                    <v class="zd">{{item.selfPickUpAddress}}</v>
-                    <v class="dy" wx:if="{{item.selfPickUpContactMobile||item.selfPickUpContactName}}">
+                </view>
+                <view class="ze" wx:if="{{showMentionDetail}}">
+                    <view class="zd">{{item.selfPickUpAddress}}</view>
+                    <view class="dy" wx:if="{{item.selfPickUpContactMobile||item.selfPickUpContactName}}">
                         <text class="j" wx:if="{{item.selfPickUpContactName}}">{{item.selfPickUpContactName}}</text>
                         <text bindtap="{{canCallMentionPhone?'call':''}}" class="a6_" data-phone="{{item.selfPickUpContactMobile}}" wx:if="{{item.selfPickUpContactMobile}}">{{item.selfPickUpContactMobile}}</text>
                         <g bindtap="call" data-phone="{{item.selfPickUpContactMobile}}" externalClass="ak_" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/154b.png.slim.png" wx:if="{{item.selfPickUpContactMobile&&canCallMentionPhone}}"></g>
-                    </v>
-                    <v class="amw" wx:if="{{item.selfPickImageList.length>0}}">
+                    </view>
+                    <view class="amw" wx:if="{{item.selfPickImageList.length>0}}">
                         <g lazyLoad catchtap="previewMentionCover" data-url-index="{{index}}" data-url-list="{{item.selfPickImageList}}" externalClass="amx" mode="aspectFill" resizeWidth="{{144}}" src="{{imageItem}}" wx:for="{{item.selfPickImageList}}" wx:for-item="imageItem" wx:key="index"></g>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="h13 gr6" wx:if="{{item.acgExclusiveNickName}}">
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="h13 gr6" wx:if="{{item.acgExclusiveNickName}}">
         <g externalClass="h8p" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/3f3d.png.slim.png"></g>
-        <v class="amy">
-            <v class="customer-remark fsm">
-                <v class="am0">
+        <view class="amy">
+            <view class="customer-remark fsm">
+                <view class="am0">
                     <text class="h-0">团内昵称：</text>
                     <text>{{item.acgExclusiveNickName}}</text>
-                </v>
-            </v>
-        </v>
-    </v>
+                </view>
+            </view>
+        </view>
+    </view>
     <c6 appointmentTime="{{item.appointmentTime}}" appointmentType="{{appointmentType}}" bind:update="updateItem" nickName="{{item.nickName}}" parentOrderSn="{{item.parentOrderSn}}" wx:if="{{appointmentType!==LOCAL_LIFE_COUPON_APPOINTMENT_TYPE.LOCAL_SCAN}}"></c6>
-    <v class="h13 gr6">
+    <view class="h13 gr6">
         <g externalClass="ezw" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/4546.png.slim.png"></g>
-        <v class="amy">
-            <v class="customer-remark fsm" wx:if="{{item.buyerMemo}}">
-                <v class="am0">
+        <view class="amy">
+            <view class="customer-remark fsm" wx:if="{{item.buyerMemo}}">
+                <view class="am0">
                     <text class="h-0">团员备注：</text>
                     <text class="ezy">{{item.buyerMemo}}</text>
-                </v>
+                </view>
                 <block wx:if="{{canCopyRemark}}">
-                    <v class="am2"></v>
+                    <view class="am2"></view>
                     <g bindtap="oi" externalClass="aj4" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/7f47.png.slim.png"></g>
                 </block>
-            </v>
-            <v bindtap="{{canEditRemark?'showRemarkDialog':''}}" class="owner-remark fsm" data-is-private="{{false}}">
-                <v class="am0">
+            </view>
+            <view bindtap="{{canEditRemark?'showRemarkDialog':''}}" class="owner-remark fsm" data-is-private="{{false}}">
+                <view class="am0">
                     <text class="h-0">团长备注：</text>
                     <text class="{{item.businessNote?'ezy':''}}">{{item.businessNote||'暂无'}}</text>
                     <c_ businessRemarkMediaList="{{item.businessRemarkMediaList}}"></c_>
-                </v>
+                </view>
                 <block wx:if="{{canEditRemark}}">
-                    <v class="am2"></v>
+                    <view class="am2"></view>
                     <g externalClass="zj" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/c314.png.slim.png"></g>
                 </block>
-            </v>
-            <v data-is-private bind:tap="{{canEditRemark?'showRemarkDialog':''}}" class="fsm" wx:if="{{item.secretRemark&&showSecretRemark}}">
-                <v class="am0">
+            </view>
+            <view data-is-private bind:tap="{{canEditRemark?'showRemarkDialog':''}}" class="fsm" wx:if="{{item.secretRemark&&showSecretRemark}}">
+                <view class="am0">
                     <text class="h-0">团长私密备注：</text>
                     <text class="{{item.secretRemark?'ezy':''}}">{{item.secretRemark}}</text>
-                </v>
+                </view>
                 <block wx:if="{{canEditRemark}}">
-                    <v class="am2"></v>
+                    <view class="am2"></view>
                     <g externalClass="zj" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/c314.png.slim.png"></g>
                 </block>
-            </v>
-            <v class="fsm" wx:if="{{item.purchaseCancelRemark&&showPurchaseCancelRemark}}">
-                <v class="am0">
+            </view>
+            <view class="fsm" wx:if="{{item.purchaseCancelRemark&&showPurchaseCancelRemark}}">
+                <view class="am0">
                     <text class="h-0">采购关闭记录：</text>
                     <text class="h-1">{{item.purchaseCancelRemark}}</text>
-                </v>
+                </view>
                 <block wx:if="{{canCopyRemark}}">
-                    <v class="am2"></v>
+                    <view class="am2"></view>
                     <g bindtap="og" externalClass="aj4" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/7f47.png.slim.png"></g>
                 </block>
-            </v>
-        </v>
-    </v>
-</v>
+            </view>
+        </view>
+    </view>
+</view>

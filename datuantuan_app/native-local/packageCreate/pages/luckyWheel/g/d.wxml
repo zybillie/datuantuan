@@ -1,164 +1,164 @@
-<v class="aiy">
-    <v class="b4s">
+<view class="aiy">
+    <view class="b4s">
         <text class="t">设置抽奖玩法</text>
-    </v>
-    <v class="ctr">
+    </view>
+    <view class="ctr">
         <mm bind:wheelStyleChange="handleStandardBlur" data-path="wheelStyle" wheelStyle="{{wheelStyle}}" wheelStyleList="{{wheelStyleList}}"></mm>
-    </v>
-</v>
-<v class="aiy hpu">
-    <v class="hpv">
-        <v class="hpw">
+    </view>
+</view>
+<view class="aiy hpu">
+    <view class="hpv">
+        <view class="hpw">
             <text class="t">设置奖品</text>
-            <v class="dd">已设置<text class="hpx">{{prizeList.length}}</text>
-                <text class="hpy">/{{MAX_PRIZES_NUM}}</text>个奖品</v>
-        </v>
-        <v class="hpz">请设置1-{{MAX_PRIZES_NUM}}个获得概率不同的奖品，奖品将根据概率自动被分成1-{{MAX_PRIZES_NUM}}等奖</v>
-    </v>
-    <v class="cm9" wx:if="{{prizeList.length}}">
-        <v class="hp0" wx:for="{{prizeList}}" wx:key="index">
-            <v class="hpv">
-                <v class="hi1">
+            <view class="dd">已设置<text class="hpx">{{prizeList.length}}</text>
+                <text class="hpy">/{{MAX_PRIZES_NUM}}</text>个奖品</view>
+        </view>
+        <view class="hpz">请设置1-{{MAX_PRIZES_NUM}}个获得概率不同的奖品，奖品将根据概率自动被分成1-{{MAX_PRIZES_NUM}}等奖</view>
+    </view>
+    <view class="cm9" wx:if="{{prizeList.length}}">
+        <view class="hp0" wx:for="{{prizeList}}" wx:key="index">
+            <view class="hpv">
+                <view class="hi1">
                     <block wx:if="{{item.prizeType===PRIZE_TYPE.coupon}}">
                         <a src="wx/ce3a.png" vClass="gp"></a>
-                        <v class="j2">奖品{{index+1}}：无门槛券</v>
+                        <view class="j2">奖品{{index+1}}：无门槛券</view>
                     </block>
                     <block wx:elif="{{item.prizeType===PRIZE_TYPE.full}}">
                         <a src="wx/654e.png" vClass="gp"></a>
-                        <v class="j2">奖品{{index+1}}：满减券</v>
+                        <view class="j2">奖品{{index+1}}：满减券</view>
                     </block>
                     <block wx:elif="{{item.prizeType===PRIZE_TYPE.self}}">
                         <a src="wx/4f4b.png" vClass="gp"></a>
-                        <v class="j2 hp1">奖品{{index+1}}：{{item.redeemName}}</v>
+                        <view class="j2 hp1">奖品{{index+1}}：{{item.redeemName}}</view>
                         <a bind:tap="editPrizeName" data-index="{{index}}" data-prize-name="{{item.redeemName}}" data-prize-type="{{item.prizeType}}" src="wx/f99a.png" vClass="ap2"></a>
                     </block>
                     <block wx:elif="{{item.prizeType===PRIZE_TYPE.goods}}">
                         <a src="wx/ada8.png" vClass="gp"></a>
-                        <v class="j2 hp1">奖品{{index+1}}：实物奖品</v>
+                        <view class="j2 hp1">奖品{{index+1}}：实物奖品</view>
                     </block>
-                </v>
-                <v bind:tap="addOrModifyGoodsPrize" class="b34" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">修改</v>
-                <v bind:tap="deletePrize" class="b34" data-index="{{index}}">删除</v>
-            </v>
-            <v catch:tap="addOrModifyGoodsPrize" class="r5" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">
+                </view>
+                <view bind:tap="addOrModifyGoodsPrize" class="b34" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">修改</view>
+                <view bind:tap="deletePrize" class="b34" data-index="{{index}}">删除</view>
+            </view>
+            <view catch:tap="addOrModifyGoodsPrize" class="r5" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">
                 <a src="{{item.prizePics[0].url||DEFAULT_GOODS_IMGS}}" vClass="fj"></a>
-                <v class="adg">
-                    <v class="d0">{{item.redeemName}}</v>
-                    <v class="hp2">奖品数量：{{item.totalQuantity}} <v class="fl"></v>中奖概率：{{item.winRate}}% </v>
-                    <v class="hp2">物流方式：{{expressText}}</v>
-                </v>
-            </v>
+                <view class="adg">
+                    <view class="d0">{{item.redeemName}}</view>
+                    <view class="hp2">奖品数量：{{item.totalQuantity}} <view class="fl"></view>中奖概率：{{item.winRate}}% </view>
+                    <view class="hp2">物流方式：{{expressText}}</view>
+                </view>
+            </view>
             <block wx:else>
-                <v bindtap="editInterceptor" class="bc" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.coupon}}">
-                    <v class="dl">
+                <view bindtap="editInterceptor" class="bc" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.coupon}}">
+                    <view class="dl">
                         <text>立减金额</text>
                         <text class="def">(¥)</text>
-                    </v>
+                    </view>
                     <input bindblur="changeCouponAmount" bindinput="L" class="ash hp4 {{item.prizeModelId?'hqg':''}}" cursorSpacing="100" data-path="prizeList[{{index}}].couponAmountYuan" disabled="{{item.prizeModelId}}" placeholder="请输入立减金额" placeholderClass="c" type="digit" value="{{item.couponAmountYuan}}"></input>
-                </v>
-                <v bindtap="editInterceptor" class="bc" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.full}}">
-                    <v class="dl">
+                </view>
+                <view bindtap="editInterceptor" class="bc" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.full}}">
+                    <view class="dl">
                         <text>立减金额</text>
                         <text class="def">(¥)</text>
-                    </v>
-                    <v class="hp6">
+                    </view>
+                    <view class="hp6">
                         <text>满</text>
                         <input bindblur="changeMinCouponAmount" bindinput="L" class="hp7 {{item.prizeModelId?'hqg':''}}" cursorSpacing="100" data-path="prizeList[{{index}}].couponMinAmountYuan" disabled="{{item.prizeModelId}}" placeholder="请输入" placeholderClass="c" type="digit" value="{{item.couponMinAmountYuan}}"></input>
                         <text>元</text>
-                    </v>
-                    <v class="hp6 bz5">
+                    </view>
+                    <view class="hp6 bz5">
                         <text>减</text>
                         <input bindblur="changeCouponAmount" bindinput="L" class="hp7 {{item.prizeModelId?'hqg':''}}" cursorSpacing="100" data-path="prizeList[{{index}}].couponAmountYuan" disabled="{{item.prizeModelId}}" placeholder="请输入" placeholderClass="c" type="digit" value="{{item.couponAmountYuan}}"></input>
                         <text>元</text>
-                    </v>
-                </v>
-                <v class="bc" wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">
-                    <v class="dl">商品编码</v>
-                    <v class="ah4 hp3">
+                    </view>
+                </view>
+                <view class="bc" wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">
+                    <view class="dl">商品编码</view>
+                    <view class="ah4 hp3">
                         <input bindblur="handleStandardBlur" bindinput="L" class="ash" cursorSpacing="100" data-maxlength="{{30}}" data-path="prizeList[{{index}}].externalSkuId" placeholder="用于供应链订单统计和追踪" placeholderClass="c" value="{{item.externalSkuId}}"></input>
-                    </v>
-                </v>
-                <v class="bc">
-                    <v class="dl">奖品数量</v>
-                    <v class="ah4 hp3">
+                    </view>
+                </view>
+                <view class="bc">
+                    <view class="dl">奖品数量</view>
+                    <view class="ah4 hp3">
                         <input bindblur="changeTotalQuantity" bindinput="L" class="ash {{item.prizeModelId&&item.totalQuantity?'dry':''}}" cursorSpacing="100" data-index="{{index}}" data-path="prizeList[{{index}}].totalQuantity" maxlength="{{4}}" placeholder="请输入奖品数量" placeholderClass="c" type="number" value="{{item.totalQuantity}}"></input>
                         <text class="gn" wx:if="{{item.prizeModelId&&item.totalQuantity}}">(已发{{item.wonQuantity}}件, 可发放{{item.totalQuantity-item.wonQuantity||'0'}}件)</text>
-                    </v>
-                </v>
-                <v class="bc" data-index="{{index}}">
-                    <v class="dl">
+                    </view>
+                </view>
+                <view class="bc" data-index="{{index}}">
+                    <view class="dl">
                         <text>中奖概率</text>
                         <text class="def">(%)</text>
-                    </v>
-                    <v class="ah4 hp3">
+                    </view>
+                    <view class="ah4 hp3">
                         <input bindblur="changeWinRate" bindinput="setWinRate" class="ash {{item.winRate?'hp5':''}}" cursorSpacing="100" data-index="{{index}}" data-item="winRate" maxlength="{{5}}" placeholder="请输入获得概率百分比" placeholderClass="c" type="digit" value="{{item.winRate}}"></input>
                         <text class="gn" wx:if="{{item.winRate}}">(每{{item.allRateNumber}}人抽奖将有{{item.showRateNumber}}人中奖)</text>
-                    </v>
-                </v>
-                <v bindtap="editInterceptor" class="bc" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.coupon||item.prizeType===PRIZE_TYPE.full}}">
-                    <v class="dl">使用期限</v>
-                    <v class="dp">
+                    </view>
+                </view>
+                <view bindtap="editInterceptor" class="bc" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.coupon||item.prizeType===PRIZE_TYPE.full}}">
+                    <view class="dl">使用期限</view>
+                    <view class="dp">
                         <text>中奖后</text>
                         <input bindblur="changeCouponDurationDays" bindinput="L" class="hp8 {{item.prizeModelId?'hqg':''}}" cursorSpacing="100" data-path="prizeList[{{index}}].couponDurationDays" disabled="{{item.prizeModelId}}" placeholder="请输入" placeholderClass="c" type="number" value="{{item.couponDurationDays}}"></input>
                         <text>天内</text>
-                    </v>
-                </v>
+                    </view>
+                </view>
                 <block wx:if="{{item.prizeType===PRIZE_TYPE.self}}">
-                    <v class="bc">
-                        <v class="dl">兑奖期限</v>
-                        <v class="dp">
+                    <view class="bc">
+                        <view class="dl">兑奖期限</view>
+                        <view class="dp">
                             <text>中奖后</text>
                             <input bindblur="changeRedeemDays" bindinput="L" class="hp8" cursorSpacing="100" data-path="prizeList[{{index}}].redeemDays" placeholder="请输入" placeholderClass="c" type="number" value="{{item.redeemDays}}"></input>
                             <text>天内</text>
-                        </v>
-                    </v>
-                    <v class="bc hp-">
-                        <v class="dl">兑奖微信</v>
-                        <v class="hqa">
+                        </view>
+                    </view>
+                    <view class="bc hp-">
+                        <view class="dl">兑奖微信</view>
+                        <view class="hqa">
                             <input bindblur="changeRedeemWxId" bindinput="L" class="dj" cursorSpacing="100" data-index="{{index}}" data-path="prizeList[{{index}}].redeemWxId" placeholder="请输入微信号或同号手机号" placeholderClass="c" value="{{item.redeemWxId}}"></input>
-                            <v class="gr">(中奖人将添加此微信联系您领取奖品)</v>
-                        </v>
-                    </v>
+                            <view class="gr">(中奖人将添加此微信联系您领取奖品)</view>
+                        </view>
+                    </view>
                 </block>
-                <v class="bc hp9" wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">
-                    <v class="dl">物流方式</v>
-                    <v catch:tap="changeLogistics" class="hp_">
+                <view class="bc hp9" wx:if="{{item.prizeType===PRIZE_TYPE.goods}}">
+                    <view class="dl">物流方式</view>
+                    <view catch:tap="changeLogistics" class="hp_">
                         <text class="{{expressText&&expressText!=='未设置'?'dd':''}}">{{expressText||'请选择'}}</text>
-                        <v class="drz"></v>
-                    </v>
-                </v>
-                <v bind:tap="editInterceptor" class="bc hqb" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.self||item.prizeType===PRIZE_TYPE.goods}}">
-                    <v class="d93">
-                        <v class="dl">
+                        <view class="drz"></view>
+                    </view>
+                </view>
+                <view bind:tap="editInterceptor" class="bc hqb" data-index="{{index}}" wx:if="{{item.prizeType===PRIZE_TYPE.self||item.prizeType===PRIZE_TYPE.goods}}">
+                    <view class="d93">
+                        <view class="dl">
                             <text>奖品图片</text>
                             <text class="def">(选填)</text>
-                        </v>
-                        <v class="v6">
-                            <text>{{item.prizePics.length||0}}</text>/{{MAX_PRIZE_PIC_NUM}}</v>
-                    </v>
+                        </view>
+                        <view class="v6">
+                            <text>{{item.prizePics.length||0}}</text>/{{MAX_PRIZE_PIC_NUM}}</view>
+                    </view>
                     <ee canEdit noGrayBg useDefaultUpload bind:onGalleryUrlChange="changePrizePics" data-index="{{index}}" galleryUrl="{{item.prizePics}}" itemBorderRadius="{{8}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{MAX_PRIZE_PIC_NUM}}"></ee>
-                </v>
+                </view>
             </block>
-        </v>
-    </v>
-    <v catch:tap="showAddPrizePanel" class="ef2" wx:if="{{prizeList.length<MAX_PRIZES_NUM}}">
+        </view>
+    </view>
+    <view catch:tap="showAddPrizePanel" class="ef2" wx:if="{{prizeList.length<MAX_PRIZES_NUM}}">
         <a src="wx/9441.png" vClass="ax3"></a>
         <text>{{prizeList.length?'继续添加':'添加'}}</text>
-    </v>
-    <v class="hqc">
-        <v bind:tap="setDataBooleanChange" class="hqd" data-path="mustBeLucky">
+    </view>
+    <view class="hqc">
+        <view bind:tap="setDataBooleanChange" class="hqd" data-path="mustBeLucky">
             <m select="{{!mustBeLucky}}"></m>
             <text>有不中奖区</text>
-        </v>
-        <v class="hqe" wx:if="{{!mustBeLucky}}">
-            <v class="dl">
+        </view>
+        <view class="hqe" wx:if="{{!mustBeLucky}}">
+            <view class="dl">
                 <text>不中奖概率</text>
                 <text class="def">(%)</text>
-            </v>
-            <v class="hqf">{{unLuckyRate}}</v>
-        </v>
-    </v>
-</v>
+            </view>
+            <view class="hqf">{{unLuckyRate}}</view>
+        </view>
+    </view>
+</view>
 <wq bind:cancel="setDataBooleanChange" bind:setName="setPrizeName" curPrizeName="{{curPrizeName}}" data-path="showSelfSetName" isCustomize="{{curPrizeType===PRIZE_TYPE.self}}" wx:if="{{showSelfSetName}}"></wq>
 <wr bind:addPrizeData="addPrizeData" bind:close="setDataBooleanChange" data-path="showSelectPrize" show="{{showSelectPrize}}"></wr>
 <an id="_wxModal"></an>

@@ -1,24 +1,24 @@
 <r style="display: contents">
     <el customHomeHandle bindhome="handleHome" customHomeText="回到明星团" showHeader="{{!bg}}" title="推荐明星团" usePlace="{{!bg}}"></el>
-    <v class="e0t" style="{{contentStyle}}" wx:if="{{activityList.length||hasMore}}">
-        <v class="bwr" style="{{bg?'background-image: url('+bg+');height:420rpx;margin-bottom:20rpx;':''}}"></v>
-        <v class="dd {{recDesc?'':'c83'}}">
-            <v class="dl" wx:if="{{recDesc}}">
-                <v class="t">快团团选品官推荐理由：</v>
-                <v class="d4">{{recDesc}}</v>
-            </v>
+    <view class="e0t" style="{{contentStyle}}" wx:if="{{activityList.length||hasMore}}">
+        <view class="bwr" style="{{bg?'background-image: url('+bg+');height:420rpx;margin-bottom:20rpx;':''}}"></view>
+        <view class="dd {{recDesc?'':'c83'}}">
+            <view class="dl" wx:if="{{recDesc}}">
+                <view class="t">快团团选品官推荐理由：</view>
+                <view class="d4">{{recDesc}}</view>
+            </view>
             <s bind:loadMore="loadStarActivities" hasMore="{{hasMore}}" loading="{{isloading}}" noMoreText="">
                 <or bUserNo="{{bUserNo}}" bind:updateFeedsItemEvent="fO" canCreateModifyGroup="{{canCreateModifyGroup}}" index="{{index}}" item="{{item}}" wx:for="{{activityList}}" wx:key="index"></or>
             </s>
-        </v>
-        <v bindtap="Io" class="aa" wx:if="{{!hasMore&&activityList.length>1}}">查看更多明星团</v>
+        </view>
+        <view bindtap="Io" class="aa" wx:if="{{!hasMore&&activityList.length>1}}">查看更多明星团</view>
         <t></t>
-        <v bindtap="Io" class="s-" wx:if="{{!hasMore&&activityList.length===1}}">
-            <v bindtap="Io" class="aa">查看更多明星团</v>
+        <view bindtap="Io" class="s-" wx:if="{{!hasMore&&activityList.length===1}}">
+            <view bindtap="Io" class="aa">查看更多明星团</view>
             <t></t>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{!isloading&&!activityList.length&&!hasMore}}">
+        </view>
+    </view>
+    <view class="tt" wx:if="{{!isloading&&!activityList.length&&!hasMore}}">
         <bw hintText="暂无相关团购~"></bw>
-    </v>
+    </view>
 </r>

@@ -1,43 +1,43 @@
 <template name="btnContent">
-    <v class="a1t" style="height:{{lineHeightRpx*(line-1)}}rpx;" wx:if="{{!isExpend}}"></v>
-    <v catch:tap="oY" class="zs __{{btnClass}} {{!isAndroid&&!isExpend?'a1w':''}}" style="color: {{color}}">
-        <v class="a1u" wx:if="{{isExpend}}">
+    <view class="a1t" style="height:{{lineHeightRpx*(line-1)}}rpx;" wx:if="{{!isExpend}}"></view>
+    <view catch:tap="oY" class="zs __{{btnClass}} {{!isAndroid&&!isExpend?'a1w':''}}" style="color: {{color}}">
+        <view class="a1u" wx:if="{{isExpend}}">
             <text class="a1v">收起</text>
-            <v class="x0" wx:if="{{showArrow}}"></v>
-        </v>
-        <v class="a1u" wx:else>
+            <view class="x0" wx:if="{{showArrow}}"></view>
+        </view>
+        <view class="a1u" wx:else>
             <text class="a1v">展开</text>
-            <v class="hy" wx:if="{{showArrow}}"></v>
-        </v>
-    </v>
+            <view class="hy" wx:if="{{showArrow}}"></view>
+        </view>
+    </view>
 </template>
-<v class="apw">
-    <v class="a1s {{!isExpend&&$appData.isAndroid?'ellipsis':''}}" style="{{tools.computeRootStyle(fontSizeRpx,lineHeightRpx,color,isExpend,line,breakAll,$appData.isAndroid)}}">
+<view class="apw">
+    <view class="a1s {{!isExpend&&$appData.isAndroid?'ellipsis':''}}" style="{{tools.computeRootStyle(fontSizeRpx,lineHeightRpx,color,isExpend,line,breakAll,$appData.isAndroid)}}">
         <template is="btnContent" data="{{btnClass:'to-expend',isExpend:isExpend,showArrow:showArrow,lineHeightRpx:lineHeightRpx,line:line,isAndroid:$appData.isAndroid,color:color}}" wx:if="{{showExpendBtn&&!isExpend}}"></template>
         <template is="btnContent" data="{{btnClass:'expended',isExpend:isExpend,showArrow:showArrow,lineHeightRpx:lineHeightRpx,line:line,isAndroid:$appData.isAndroid,color:color}}" wx:if="{{showExpendBtn&&isExpend}}"></template>
-        <v class="a1x">
-            <v class="d4">
+        <view class="a1x">
+            <view class="d4">
                 <block wx:if="{{content}}">
                     <block wx:if="{{breakAll}}">{{content}}</block>
                     <text wx:else>{{content}}</text>
                 </block>
                 <slot name="content" wx:else></slot>
-            </v>
+            </view>
             <template is="btnContent" data="{{btnClass:'expended-blank',isExpend:isExpend,showArrow:showArrow,lineHeightRpx:lineHeightRpx,line:line,isAndroid:$appData.isAndroid,color:color}}" wx:if="{{showExpendBtn&&isExpend}}"></template>
-        </v>
-    </v>
-    <v class="ae2">
-        <v class="a1s" id="observer-root" style="{{tools.computeRootStyle(fontSizeRpx,lineHeightRpx,color,false,line,breakAll,$appData.isAndroid)}}height:{{lineHeightRpx*line}}rpx;">
-            <v class="a1x">
-                <v class="d4">
+        </view>
+    </view>
+    <view class="ae2">
+        <view class="a1s" id="observer-root" style="{{tools.computeRootStyle(fontSizeRpx,lineHeightRpx,color,false,line,breakAll,$appData.isAndroid)}}height:{{lineHeightRpx*line}}rpx;">
+            <view class="a1x">
+                <view class="d4">
                     <block wx:if="{{content}}">
                         <block wx:if="{{breakAll}}">{{content}}</block>
                         <text wx:else>{{content}}</text>
                     </block>
                     <slot name="content-observer" wx:else></slot>
                     <text class="ej" id="observer-end">.</text>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

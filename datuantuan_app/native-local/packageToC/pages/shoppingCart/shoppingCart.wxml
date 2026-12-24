@@ -1,183 +1,183 @@
 <template name="captainRecommendItem">
-    <v bind:tap="goToCaptainRecommend" class="g7s" data-avatar="{{activityItem.avatar}}" data-captain-user-no="{{activityItem.captainMoreList.ownerUserNo}}" wx:if="{{activityItem.captainMoreList}}">
-        <v class="left">
+    <view bind:tap="goToCaptainRecommend" class="g7s" data-avatar="{{activityItem.avatar}}" data-captain-user-no="{{activityItem.captainMoreList.ownerUserNo}}" wx:if="{{activityItem.captainMoreList}}">
+        <view class="left">
             <dm avatarWrapClass="ur" showAnimation="{{false}}" width="{{26}}"></dm>
-            <v class="g5">{{activityItem.captainMoreList.fmtFollowerCnt}}人在逛</v>
-            <v class="f1">更多好货</v>
-        </v>
+            <view class="g5">{{activityItem.captainMoreList.fmtFollowerCnt}}人在逛</view>
+            <view class="f1">更多好货</view>
+        </view>
         <e useNew log="{{tracking.captainMoreActivity}}">
-            <v class="item-wrap">
-                <v class="tr" wx:for="{{activityItem.captainMoreList.moreGoods}}" wx:key="activityNo">
-                    <v class="ccy">
+            <view class="item-wrap">
+                <view class="tr" wx:for="{{activityItem.captainMoreList.moreGoods}}" wx:key="activityNo">
+                    <view class="ccy">
                         <a lazyLoad mode="aspectFill" src="{{item.image}}" vClass="iy"></a>
-                        <v class="ep">{{item.price}}</v>
-                    </v>
-                    <v class="g7t">{{item.abstractTitle}}</v>
-                </v>
-            </v>
+                        <view class="ep">{{item.price}}</view>
+                    </view>
+                    <view class="g7t">{{item.abstractTitle}}</view>
+                </view>
+            </view>
         </e>
-    </v>
+    </view>
 </template>
 <r style="display: contents">
     <el enableScrollTop usePlace title="购物车"></el>
     <block wx:if="{{activityNum}}">
-        <v class="fo" style="top: {{navBarHeight}}px">
-            <v class="total-count">购物车({{totalCount}})</v>
-            <v class="g7r">
-                <v bind:tap="goHistory" class="bkq">我的收藏</v>
-                <v class="h9"></v>
-                <v bind:tap="toggleEditStatus" class="bkq">{{isEdit?'完成':'管理'}}</v>
-            </v>
-        </v>
-        <v class="abd">
+        <view class="fo" style="top: {{navBarHeight}}px">
+            <view class="total-count">购物车({{totalCount}})</view>
+            <view class="g7r">
+                <view bind:tap="goHistory" class="bkq">我的收藏</view>
+                <view class="h9"></view>
+                <view bind:tap="toggleEditStatus" class="bkq">{{isEdit?'完成':'管理'}}</view>
+            </view>
+        </view>
+        <view class="abd">
             <s bind:loadMore="loadMoreShopCart" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}">
                 <block wx:if="{{activityList.length}}">
-                    <v class="g7u" id="activity-{{activityItem.activityNo}}" wx:for="{{activityList}}" wx:for-index="activityIndex" wx:for-item="activityItem" wx:key="activityNo">
-                        <v catch:tap="clickChooseActivity" class="e3t" data-activity-no="{{activityItem.activityNo}}">
-                            <v class="left">
+                    <view class="g7u" id="activity-{{activityItem.activityNo}}" wx:for="{{activityList}}" wx:for-index="activityIndex" wx:for-item="activityItem" wx:key="activityNo">
+                        <view catch:tap="clickChooseActivity" class="e3t" data-activity-no="{{activityItem.activityNo}}">
+                            <view class="left">
                                 <m select="{{activitySelectMap[activityItem.activityNo]}}"></m>
                                 <a src="{{activityItem.avatar}}" vClass="bd9"></a>
-                                <v class="alw">{{activityItem.nickName}}</v>
-                            </v>
-                            <v catch:tap="go2Activiy" class="ek" data-activity-no="{{activityItem.activityNo}}" data-status="{{activityItem.status}}">
-                                <v class="xz">{{activityItem.title}}</v>
+                                <view class="alw">{{activityItem.nickName}}</view>
+                            </view>
+                            <view catch:tap="go2Activiy" class="ek" data-activity-no="{{activityItem.activityNo}}" data-status="{{activityItem.status}}">
+                                <view class="xz">{{activityItem.title}}</view>
                                 <e useNew bind:onImpr="activityImpr" data-status="{{activityItem.status}}">
-                                    <v class="ev"></v>
+                                    <view class="ev"></view>
                                 </e>
-                            </v>
-                        </v>
-                        <v bind:tap="toggleDiscountInfo" class="g7v {{activityItem.showDiscountInfo?'h4':'t6'}}" data-index="{{activityIndex}}" wx:if="{{activityItem.firstLineDiscount.length}}">
-                            <v class="jn">
-                                <v class="j0" wx:for="{{activityItem.firstLineDiscount}}" wx:key="discountDesc">
-                                    <v class="dd">{{item.discountDesc}}</v>
-                                </v>
-                            </v>
+                            </view>
+                        </view>
+                        <view bind:tap="toggleDiscountInfo" class="g7v {{activityItem.showDiscountInfo?'h4':'t6'}}" data-index="{{activityIndex}}" wx:if="{{activityItem.firstLineDiscount.length}}">
+                            <view class="jn">
+                                <view class="j0" wx:for="{{activityItem.firstLineDiscount}}" wx:key="discountDesc">
+                                    <view class="dd">{{item.discountDesc}}</view>
+                                </view>
+                            </view>
                             <a src="wx/22e1" vClass="duq" wx:if="{{activityItem.discountWithWrap}}"></a>
-                        </v>
-                        <v class="jn" wx:if="{{activityItem.secondLineDiscount.length&&activityItem.showDiscountInfo}}">
-                            <v class="j0" wx:for="{{activityItem.secondLineDiscount}}" wx:key="discountDesc">
-                                <v class="dd">{{item.discountDesc}}</v>
-                            </v>
-                        </v>
-                        <v class="g7w" wx:if="{{activityErrorMap[activityItem.activityNo]}}">
+                        </view>
+                        <view class="jn" wx:if="{{activityItem.secondLineDiscount.length&&activityItem.showDiscountInfo}}">
+                            <view class="j0" wx:for="{{activityItem.secondLineDiscount}}" wx:key="discountDesc">
+                                <view class="dd">{{item.discountDesc}}</view>
+                            </view>
+                        </view>
+                        <view class="g7w" wx:if="{{activityErrorMap[activityItem.activityNo]}}">
                             <a src="wx/0abb" vClass="g7x"></a>
                             <text>{{activityErrorMap[activityItem.activityNo]}}</text>
-                        </v>
-                        <v class="beh ay7" wx:if="{{activityItem.showActivityCountdown}}">
-                            <q bind:activityStop="handleActivityStop" endTime="{{activityItem.endTime}}" timeWrapStyle="bhf"></q> 后结束 </v>
-                        <v class="ax7 fh4" wx:for="{{activityItem.validSkuList}}" wx:for-item="skuItem" wx:key="uniKey">
+                        </view>
+                        <view class="beh ay7" wx:if="{{activityItem.showActivityCountdown}}">
+                            <q bind:activityStop="handleActivityStop" endTime="{{activityItem.endTime}}" timeWrapStyle="bhf"></q> 后结束 </view>
+                        <view class="ax7 fh4" wx:for="{{activityItem.validSkuList}}" wx:for-item="skuItem" wx:key="uniKey">
                             <du doImpr activityNo="{{activityItem.activityNo}}" bind:countChange="handleCountInput" bind:decrease="handleCountDecrease" bind:increase="handleCountIncrease" bind:onSelect="handleChooseSku" bind:onShowDetail="handleShowGoodsDetail" goodsInfo="{{goodsInfoMap[skuItem.fakeGoodsId]}}" index="{{index}}" isSoldOut="{{skuInfoMap[skuItem.uniKey].isSoldOut}}" orderingSkuGivingGoods="{{goodsInfoMap[skuItem.fakeGoodsId].giveawayEditable}}" selectDisable="{{!isEdit&&(skuInfoMap[skuItem.uniKey].isSoldOut||goodsInfoMap[skuItem.fakeGoodsId].noStartGoodsSpike)}}" selectSkuInfo="{{skuCountMap[skuItem.uniKey]}}" selectStatus="{{skuSelectMap[skuItem.uniKey]}}" serverTime="{{serverTime}}" showGoodsStockType="{{activityItem.showGoodsStockType}}" skuId="{{skuItem.skuId}}" skuInfo="{{skuInfoMap[skuItem.uniKey]}}"></du>
-                        </v>
-                        <v class="ax7" wx:for="{{activityItem.invalidSkuList}}" wx:for-item="skuItem" wx:key="uniKey">
+                        </view>
+                        <view class="ax7" wx:for="{{activityItem.invalidSkuList}}" wx:for-item="skuItem" wx:key="uniKey">
                             <du doImpr activityNo="{{activityItem.activityNo}}" bind:countChange="handleCountInput" bind:decrease="handleCountDecrease" bind:increase="handleCountIncrease" bind:onSelect="handleChooseSku" bind:onShowDetail="handleShowGoodsDetail" goodsInfo="{{goodsInfoMap[skuItem.fakeGoodsId]}}" index="{{index}}" isSoldOut="{{skuInfoMap[skuItem.uniKey].isSoldOut}}" orderingSkuGivingGoods="{{goodsInfoMap[skuItem.fakeGoodsId].giveawayEditable}}" selectDisable="{{!isEdit&&(skuInfoMap[skuItem.uniKey].isSoldOut||goodsInfoMap[skuItem.fakeGoodsId].noStartGoodsSpike)}}" selectSkuInfo="{{skuCountMap[skuItem.uniKey]}}" selectStatus="{{skuSelectMap[skuItem.uniKey]}}" serverTime="{{serverTime}}" showGoodsStockType="{{activityItem.showGoodsStockType}}" skuId="{{skuItem.skuId}}" skuInfo="{{skuInfoMap[skuItem.uniKey]}}" wx:if="{{activityItem.invalidSkuListExpand?true:index<1}}"></du>
-                            <v class="h9" wx:if="{{index<activityItem.invalidSkuList.length-1&&!(!activityItem.invalidSkuListExpand&&activityItem.invalidSkuList.length>1)}}"></v>
-                            <v bind:tap="expandInvalidSkuList" class="ccw" data-idx="{{activityIndex}}" wx:if="{{!activityItem.invalidSkuListExpand&&activityItem.invalidSkuList.length>1&&index===0}}"> 共{{activityItem.invalidSkuList.length}}个商品不可购买 <v class="gp"></v>
-                            </v>
-                        </v>
+                            <view class="h9" wx:if="{{index<activityItem.invalidSkuList.length-1&&!(!activityItem.invalidSkuListExpand&&activityItem.invalidSkuList.length>1)}}"></view>
+                            <view bind:tap="expandInvalidSkuList" class="ccw" data-idx="{{activityIndex}}" wx:if="{{!activityItem.invalidSkuListExpand&&activityItem.invalidSkuList.length>1&&index===0}}"> 共{{activityItem.invalidSkuList.length}}个商品不可购买 <view class="gp"></view>
+                            </view>
+                        </view>
                         <template is="captainRecommendItem" data="{{activityItem:activityItem,tracking:tracking}}"></template>
-                    </v>
+                    </view>
                 </block>
                 <block wx:if="{{invalidActivityList.length}}">
-                    <v class="g7z">
-                        <v class="total-count">失效团购商品({{invalidSkuCount}})</v>
-                        <v bind:tap="handleDeleteInvalid" class="bkq">
+                    <view class="g7z">
+                        <view class="total-count">失效团购商品({{invalidSkuCount}})</view>
+                        <view bind:tap="handleDeleteInvalid" class="bkq">
                             <e useNew log="8528118">清除失效商品</e>
-                        </v>
-                    </v>
-                    <v class="g7u" wx:for="{{invalidActivityList}}" wx:for-index="activityIndex" wx:for-item="activityItem" wx:key="activityNo">
-                        <v class="e3t">
-                            <v class="left" data-activity-no="{{activityItem.activityNo}}">
+                        </view>
+                    </view>
+                    <view class="g7u" wx:for="{{invalidActivityList}}" wx:for-index="activityIndex" wx:for-item="activityItem" wx:key="activityNo">
+                        <view class="e3t">
+                            <view class="left" data-activity-no="{{activityItem.activityNo}}">
                                 <m></m>
                                 <a src="{{activityItem.avatar}}" vClass="bd9"></a>
-                                <v class="alw">{{activityItem.nickName}}</v>
-                            </v>
-                            <v bind:tap="go2Activiy" class="ek" data-activity-no="{{activityItem.activityNo}}" data-status="{{activityItem.status}}">
-                                <v class="xz">{{activityItem.title}}</v>
+                                <view class="alw">{{activityItem.nickName}}</view>
+                            </view>
+                            <view bind:tap="go2Activiy" class="ek" data-activity-no="{{activityItem.activityNo}}" data-status="{{activityItem.status}}">
+                                <view class="xz">{{activityItem.title}}</view>
                                 <e useNew bind:onImpr="activityImpr" data-status="{{activityItem.status}}">
-                                    <v class="ev"></v>
+                                    <view class="ev"></view>
                                 </e>
-                            </v>
-                        </v>
-                        <v class="ax7" wx:for="{{activityItem.skuList}}" wx:for-item="skuItem" wx:key="uniKey">
+                            </view>
+                        </view>
+                        <view class="ax7" wx:for="{{activityItem.skuList}}" wx:for-item="skuItem" wx:key="uniKey">
                             <du doImpr selectDisable activityNo="{{activityItem.activityNo}}" goodsInfo="{{goodsInfoMap[skuItem.fakeGoodsId]}}" index="{{index}}" orderingSkuGivingGoods="{{goodsInfoMap[skuItem.fakeGoodsId].giveawayEditable}}" selectSkuInfo="{{skuCountMap[skuItem.uniKey]}}" skuId="{{skuItem.skuId}}" skuInfo="{{skuInfoMap[skuItem.uniKey]}}" wx:if="{{activityItem.invalidSkuListExpand?true:index<1}}"></du>
-                            <v class="h9" wx:if="{{index<activityItem.skuList.length-1&&!(!activityItem.invalidSkuListExpand&&activityItem.skuList.length>1)}}"></v>
-                            <v bind:tap="expandInvalidSkuList" class="ccw" data-from="invalid" data-idx="{{activityIndex}}" wx:if="{{!activityItem.invalidSkuListExpand&&activityItem.skuList.length>1&&index===0}}"> 共{{activityItem.skuList.length}}个商品不可购买 <e useNew log="{{tracking.inValidExpand}}">
-                                    <v class="gp"></v>
+                            <view class="h9" wx:if="{{index<activityItem.skuList.length-1&&!(!activityItem.invalidSkuListExpand&&activityItem.skuList.length>1)}}"></view>
+                            <view bind:tap="expandInvalidSkuList" class="ccw" data-from="invalid" data-idx="{{activityIndex}}" wx:if="{{!activityItem.invalidSkuListExpand&&activityItem.skuList.length>1&&index===0}}"> 共{{activityItem.skuList.length}}个商品不可购买 <e useNew log="{{tracking.inValidExpand}}">
+                                    <view class="gp"></view>
                                 </e>
-                            </v>
-                        </v>
+                            </view>
+                        </view>
                         <template is="captainRecommendItem" data="{{activityItem:activityItem,tracking:tracking}}"></template>
-                    </v>
+                    </view>
                 </block>
-                <v class="g76" wx:if="{{bannerText}}"></v>
+                <view class="g76" wx:if="{{bannerText}}"></view>
                 <t deltaHeight="{{162}}"></t>
             </s>
-        </v>
-        <v class="ha">
-            <v class="g75" wx:if="{{bannerText}}">
-                <v class="vn">
+        </view>
+        <view class="ha">
+            <view class="g75" wx:if="{{bannerText}}">
+                <view class="vn">
                     <text>{{bannerText}}</text>
-                </v>
-                <v bind:tap="go2Redit" class="rl" wx:if="{{hasInvalidTips}}">去修改</v>
-            </v>
-            <v class="cy5">
-                <v class="left">
-                    <v bind:tap="handleChooseAll" class="dx" wx:if="{{isEdit}}">
+                </view>
+                <view bind:tap="go2Redit" class="rl" wx:if="{{hasInvalidTips}}">去修改</view>
+            </view>
+            <view class="cy5">
+                <view class="left">
+                    <view bind:tap="handleChooseAll" class="dx" wx:if="{{isEdit}}">
                         <m select="{{isAllSelect}}"></m>
                         <text>全选</text>
-                    </v>
-                    <v class="select-cnt" wx:else>已选{{selectAmount}}件</v>
-                </v>
-                <v class="right">
-                    <v bind:tap="clickMoveHistoryBtn" class="g74" wx:if="{{isEdit}}">移入收藏</v>
-                    <v bind:tap="deleteSelectSku" class="aib" wx:if="{{isEdit}}">删除</v>
+                    </view>
+                    <view class="select-cnt" wx:else>已选{{selectAmount}}件</view>
+                </view>
+                <view class="right">
+                    <view bind:tap="clickMoveHistoryBtn" class="g74" wx:if="{{isEdit}}">移入收藏</view>
+                    <view bind:tap="deleteSelectSku" class="aib" wx:if="{{isEdit}}">删除</view>
                     <block wx:else>
-                        <v class="g70">
-                            <v class="avi">
+                        <view class="g70">
+                            <view class="avi">
                                 <text class="g71">合计:</text>
-                                <text class="g72">¥</text>{{payPrice}}</v>
-                            <v class="an2" wx:if="{{couponPrice}}"> 共优惠 <text class="g73">¥{{couponPrice}}</text>
-                            </v>
-                        </v>
-                        <v bind:tap="handleBuy" class="aib">跟团购买</v>
+                                <text class="g72">¥</text>{{payPrice}}</view>
+                            <view class="an2" wx:if="{{couponPrice}}"> 共优惠 <text class="g73">¥{{couponPrice}}</text>
+                            </view>
+                        </view>
+                        <view bind:tap="handleBuy" class="aib">跟团购买</view>
                     </block>
-                </v>
-            </v>
+                </view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </block>
-    <v class="acr" style="height: calc(100vh - {{navBarHeight}}px)" wx:elif="{{loadError&&!activityNum}}">
-        <v class="tt">
+    <view class="acr" style="height: calc(100vh - {{navBarHeight}}px)" wx:elif="{{loadError&&!activityNum}}">
+        <view class="tt">
             <a src="wx/66c8" vClass="bl4"></a>
-            <v class="g77">加载失败，请重试</v>
-        </v>
-        <v bind:tap="retryLoadCart" class="bzc">重新加载</v>
-    </v>
-    <v class="g78" wx:elif="{{loadFinish&&!activityNum&&hotFeedsListData.length}}">
-        <v class="g79">
-            <v class="tt">
+            <view class="g77">加载失败，请重试</view>
+        </view>
+        <view bind:tap="retryLoadCart" class="bzc">重新加载</view>
+    </view>
+    <view class="g78" wx:elif="{{loadFinish&&!activityNum&&hotFeedsListData.length}}">
+        <view class="g79">
+            <view class="tt">
                 <a src="wx/66c8" vClass="bl4"></a>
-                <v class="g77">购物车暂无商品，快去加购吧～</v>
-            </v>
-        </v>
-        <v class="e45">
+                <view class="g77">购物车暂无商品，快去加购吧～</view>
+            </view>
+        </view>
+        <view class="e45">
             <e useNew log="9483694">
-                <v class="e46"></v>
+                <view class="e46"></view>
             </e>
-            <v class="e47" id="activity-container">
+            <view class="e47" id="activity-container">
                 <s bind:loadMore="bs" hasMore="{{hotFeedsHasMore}}" loading="{{hotFeedsLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
                     <h0 enableFeedsHpV1G2 showHelpSellSelfGroup bind:onClick="navToGroupByEvent" bind:onShare="bt" bind:updateFeedsItemEvent="ci" data-list-name="hotFeedsListData" externalClass="{{index===0?'e48':''}}" index="{{index}}" item="{{item}}" trackingInfo="{{hotTrackingInfo}}" wx:for="{{hotFeedsListData}}" wx:key="activityNo"></h0>
                 </s>
-            </v>
-        </v>
-    </v>
-    <v class="acr" style="height: calc(100vh - {{navBarHeight}}px)" wx:elif="{{loadFinish&&!activityNum&&!hotFeedsListData.length&&!hotFeedsLoading}}">
-        <v class="tt">
+            </view>
+        </view>
+    </view>
+    <view class="acr" style="height: calc(100vh - {{navBarHeight}}px)" wx:elif="{{loadFinish&&!activityNum&&!hotFeedsListData.length&&!hotFeedsLoading}}">
+        <view class="tt">
             <a src="wx/66c8" vClass="bl4"></a>
-            <v class="g77">购物车暂无商品，快去加购吧～</v>
-        </v>
-        <v bind:tap="go2Home" class="bzc">去首页逛逛</v>
-    </v>
+            <view class="g77">购物车暂无商品，快去加购吧～</view>
+        </view>
+        <view bind:tap="go2Home" class="bzc">去首页逛逛</view>
+    </view>
     <eu canShowShortLink externalLink newVersion bind:close="bu" shareParams="{{hotShareParams}}" show="{{hotShowShare}}" type="{{hotShareParams.shareScene}}"></eu>
     <an id="_wxModal"></an>
 </r>

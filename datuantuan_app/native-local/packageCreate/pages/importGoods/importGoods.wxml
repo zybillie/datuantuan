@@ -1,64 +1,64 @@
 <r style="display: contents">
     <el usePlace title="从团购导入商品"></el>
-    <v class="d84">
-        <v class="sticky-area" style="top: {{kttHeader.navBarHeight}}px">
-            <v class="deb">仅支持导入近6个月发布团购内的商品，已导入的商品不支持再次导入</v>
-            <v class="t7">
+    <view class="d84">
+        <view class="sticky-area" style="top: {{kttHeader.navBarHeight}}px">
+            <view class="deb">仅支持导入近6个月发布团购内的商品，已导入的商品不支持再次导入</view>
+            <view class="t7">
                 <eg bind:onSearch="trySearch" exClsSearchClass="aea" placeholder="搜索商品名称" placeholderStyle="color: #9C9C9C"></eg>
-            </v>
-        </v>
+            </view>
+        </view>
         <s bind:loadMore="loadMoreList" hasMore="{{hasMore}}" noMoreBgColor="transparent" noMoreText="{{goodsList.length>1?'没有更多了':''}}" rootMargin="{{400}}" wx:if="{{goodsList&&goodsList.length>0}}">
             <block wx:for="{{goodsList}}" wx:key="index">
-                <v bindtap="handleSelectGoods" class="abe" data-idx="{{index}}">
-                    <v class="d8_">
+                <view bindtap="handleSelectGoods" class="abe" data-idx="{{index}}">
+                    <view class="d8_">
                         <m select="{{item.select}}"></m>
-                    </v>
+                    </view>
                     <j externalClass="d8-" mode="aspectFill" src="{{item.goodsCover||item.picUrlList[0]||defaultGoodsImg}}"></j>
-                    <v class="d9a">
-                        <v class="d9b">{{item.goodsName}}</v>
-                        <v class="d9c">{{item.goodsSpec}}</v>
-                        <v class="dsl" wx:if="{{item.skuInfoList}}">
-                            <v class="d9d" wx:for="{{item.skuInfoList}}" wx:key="index">
+                    <view class="d9a">
+                        <view class="d9b">{{item.goodsName}}</view>
+                        <view class="d9c">{{item.goodsSpec}}</view>
+                        <view class="dsl" wx:if="{{item.skuInfoList}}">
+                            <view class="d9d" wx:for="{{item.skuInfoList}}" wx:key="index">
                                 <text class="ag5" wx:if="{{item.parentName&&item.parentName!=='默认规格'}}">{{item.parentName}}:</text>
                                 <text class="ag5">{{item.specs}}</text>
-                            </v>
-                        </v>
-                        <v class="agp">库存 {{item.quantityType===1?'不限':item.totalQuantity||0}}</v>
-                        <v class="ct1">
-                            <v class="tm">
+                            </view>
+                        </view>
+                        <view class="agp">库存 {{item.quantityType===1?'不限':item.totalQuantity||0}}</view>
+                        <view class="ct1">
+                            <view class="tm">
                                 <text class="au_">￥</text>
                                 <text class="ep" wx:if="{{item.minPriceYuan===item.maxPriceYuan}}">{{item.minPriceYuan}}</text>
                                 <text class="ep" wx:else>{{item.minPriceYuan}}-{{item.maxPriceYuan}}</text>
-                            </v>
-                        </v>
-                    </v>
-                </v>
-                <v class="d89">
-                    <v class="h9"></v>
-                </v>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="d89">
+                    <view class="h9"></view>
+                </view>
             </block>
         </s>
-        <v class="d7k" wx:else>
-            <v class="gp"></v>
-            <v class="dl">
-                <v>暂无搜索结果哦</v>
-            </v>
-        </v>
-    </v>
-    <v class="awb">
-        <v class="d9e">
-            <v class="d9f">
-                <v class="d9g">
+        <view class="d7k" wx:else>
+            <view class="gp"></view>
+            <view class="dl">
+                <view>暂无搜索结果哦</view>
+            </view>
+        </view>
+    </view>
+    <view class="awb">
+        <view class="d9e">
+            <view class="d9f">
+                <view class="d9g">
                     <text>添加到</text>
                     <picker bindchange="handleTabChange" headerText="请选择分类" range="{{tabList}}" rangeKey="value" value="{{selectTab.tabKey}}">
                         <text class="a0o">{{selectTab.value}}</text>
-                        <v class="x0"></v>
+                        <view class="x0"></view>
                     </picker>
-                </v>
-                <v class="tab-num"> 共{{selectTotal}}件 </v>
-            </v>
-            <v bindtap="handleExecuteImport" class="d9h"> 确认添加 </v>
-        </v>
-        <v class="a_4"></v>
-    </v>
+                </view>
+                <view class="tab-num"> 共{{selectTotal}}件 </view>
+            </view>
+            <view bindtap="handleExecuteImport" class="d9h"> 确认添加 </view>
+        </view>
+        <view class="a_4"></view>
+    </view>
 </r>

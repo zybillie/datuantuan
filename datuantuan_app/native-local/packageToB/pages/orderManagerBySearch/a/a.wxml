@@ -1,28 +1,28 @@
 <p slow bind:close="cancel" show="{{show}}" title="选择核销码">
-    <v class="br4" slot="body">
-        <v class="a-0">
-            <v bind:tap="changeSite" catch:tap="X0" class="a6o" data-type="{{item.type}}" wx:for="{{options}}" wx:key="index">
-                <v class="j2">{{item.text}}</v>
-                <v class="gu" wx:if="{{selectedType===item.type}}"></v>
-            </v>
-        </v>
-        <v class="h6s">
-            <v catch:tap="X2" class="egp">
+    <view class="br4" slot="body">
+        <view class="a-0">
+            <view bind:tap="changeSite" catch:tap="X0" class="a6o" data-type="{{item.type}}" wx:for="{{options}}" wx:key="index">
+                <view class="j2">{{item.text}}</view>
+                <view class="gu" wx:if="{{selectedType===item.type}}"></view>
+            </view>
+        </view>
+        <view class="h6s">
+            <view catch:tap="X2" class="egp">
                 <m exClsUnselectedIconClass="b0r" height="28" select="{{customerScanForbidden}}" width="28"></m>
-                <v class="h6t">团员仅可查看订单，不可操作核销</v>
-            </v>
-        </v>
-        <v class="s-">
-            <v catch:tap="confirm" class="lm">确定</v>
-        </v>
+                <view class="h6t">团员仅可查看订单，不可操作核销</view>
+            </view>
+        </view>
+        <view class="s-">
+            <view catch:tap="confirm" class="lm">确定</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>
 <c bind:close="X4" closeType="act" wx:if="{{showQrCode}}">
-    <v class="ak3">
-        <v class="t" wx:if="{{!customerScanForbidden}}">团员核销有利于提升收货率</v>
+    <view class="ak3">
+        <view class="t" wx:if="{{!customerScanForbidden}}">团员核销有利于提升收货率</view>
         <g externalClass="e_" mode="widthFix" src="{{qrCodeData.url}}"></g>
-        <v bind:tap="saveQrCode" class="btn"> {{customerScanForbidden?'保存图片':'保存图片, 团员提货时扫码核销'}} </v>
-    </v>
+        <view bind:tap="saveQrCode" class="btn"> {{customerScanForbidden?'保存图片':'保存图片, 团员提货时扫码核销'}} </view>
+    </view>
 </c>
 <cy bind:close="WP" bind:submit="submitEmail" exportType="SITE_QR_CODE" wx:if="{{isShowEmailDialog}}"></cy>

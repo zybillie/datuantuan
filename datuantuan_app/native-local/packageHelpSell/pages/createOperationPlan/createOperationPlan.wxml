@@ -1,131 +1,131 @@
 <r style="display: contents">
     <el usePlace title="创建运营计划"></el>
-    <v class="cod eoj">
-        <v class="j2">计划名称</v>
+    <view class="cod eoj">
+        <view class="j2">计划名称</view>
         <input bind:blur="handleStandardBlur" bind:input="L" class="eok" data-path="planName" type="text" value="{{planName}}"></input>
-    </v>
-    <v class="cod">
-        <v class="j2">运营人群</v>
-        <v class="item">
-            <v class="ka">{{crowdName}}(共{{crowdCnt}}人)</v>
-            <v class="eol">{{crowdDesc}}</v>
-        </v>
-    </v>
-    <v class="dma">
-        <v class="t">召回方式<text>(每天只可发送一次，请合理利用)</text>
-        </v>
-        <v class="dmb">
-            <v bindtap="HY" class="dmd" data-type="{{RECALL_TYPE.TOPIC}}">
+    </view>
+    <view class="cod">
+        <view class="j2">运营人群</view>
+        <view class="item">
+            <view class="ka">{{crowdName}}(共{{crowdCnt}}人)</view>
+            <view class="eol">{{crowdDesc}}</view>
+        </view>
+    </view>
+    <view class="dma">
+        <view class="t">召回方式<text>(每天只可发送一次，请合理利用)</text>
+        </view>
+        <view class="dmb">
+            <view bindtap="HY" class="dmd" data-type="{{RECALL_TYPE.TOPIC}}">
                 <m select="{{recallType===RECALL_TYPE.TOPIC}}"></m>
-                <v class="dmf">专题团召回</v>
-            </v>
-            <v class="eom" wx:if="{{recallType===RECALL_TYPE.TOPIC}}">
-                <v class="em8" wx:if="{{recoTopicActivity.activityTopicNo}}">
+                <view class="dmf">专题团召回</view>
+            </view>
+            <view class="eom" wx:if="{{recallType===RECALL_TYPE.TOPIC}}">
+                <view class="em8" wx:if="{{recoTopicActivity.activityTopicNo}}">
                     <ny item="{{recoTopicActivity}}" size="helpsell"></ny>
-                    <v class="jr">
-                        <v catchtap="H1" class="btn b34">删除</v>
-                        <v catchtap="H0" class="btn">更换</v>
-                    </v>
-                </v>
-                <v catchtap="H0" class="btn a1a" wx:else>
-                    <v class="ax3"></v>选择专题团 </v>
-            </v>
-        </v>
-        <v class="h9"></v>
-        <v class="dmb">
-            <v bindtap="HY" class="dmd" data-type="{{RECALL_TYPE.HELP}}">
+                    <view class="jr">
+                        <view catchtap="H1" class="btn b34">删除</view>
+                        <view catchtap="H0" class="btn">更换</view>
+                    </view>
+                </view>
+                <view catchtap="H0" class="btn a1a" wx:else>
+                    <view class="ax3"></view>选择专题团 </view>
+            </view>
+        </view>
+        <view class="h9"></view>
+        <view class="dmb">
+            <view bindtap="HY" class="dmd" data-type="{{RECALL_TYPE.HELP}}">
                 <m select="{{recallType===RECALL_TYPE.HELP}}"></m>
-                <v class="dmf">单个团召回</v>
-            </v>
-            <v class="eom" wx:if="{{recallType===RECALL_TYPE.HELP}}">
+                <view class="dmf">单个团召回</view>
+            </view>
+            <view class="eom" wx:if="{{recallType===RECALL_TYPE.HELP}}">
                 <block wx:if="{{recoActivity.activityNo}}">
-                    <v class="eon">
-                        <v class="eoo">{{recoActivity.activityTitle}}</v>
-                        <v class="ag1">
-                            <v class="ep">
-                                <text>¥</text>{{recoActivity.fmtPrice}}</v>
-                            <v class="d1">{{recoActivity.createTime}}</v>
-                        </v>
-                        <v class="e9">
-                            <v class="uz" wx:for="{{recoActivity.goodsPicList}}" wx:key="index">
+                    <view class="eon">
+                        <view class="eoo">{{recoActivity.activityTitle}}</view>
+                        <view class="ag1">
+                            <view class="ep">
+                                <text>¥</text>{{recoActivity.fmtPrice}}</view>
+                            <view class="d1">{{recoActivity.createTime}}</view>
+                        </view>
+                        <view class="e9">
+                            <view class="uz" wx:for="{{recoActivity.goodsPicList}}" wx:key="index">
                                 <a mode="aspectFill" resizeWidth="{{184}}" src="{{item.picUrl}}" vClass="o8" webp="{{false}}"></a>
                                 <a src="{{ICON_PLAY}}" vClass="ea" webp="{{false}}" wx:if="{{item.type===FEEDS_IMG_DISPLAY_TYPE.VIDEO_COVER_NO_ICON&&item.picUrl}}"></a>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="jr">
-                        <v catchtap="H2" class="btn b34">删除</v>
-                        <v catchtap="fJ" class="btn">更换</v>
-                    </v>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="jr">
+                        <view catchtap="H2" class="btn b34">删除</view>
+                        <view catchtap="fJ" class="btn">更换</view>
+                    </view>
                 </block>
-                <v catchtap="fJ" class="btn a1a" wx:else>
-                    <v class="ax3"></v>选择团购 </v>
-            </v>
-        </v>
-        <v class="h9"></v>
-        <v class="dmb">
-            <v bindtap="HY" class="dmd" data-type="{{RECALL_TYPE.TEXT}}">
+                <view catchtap="fJ" class="btn a1a" wx:else>
+                    <view class="ax3"></view>选择团购 </view>
+            </view>
+        </view>
+        <view class="h9"></view>
+        <view class="dmb">
+            <view bindtap="HY" class="dmd" data-type="{{RECALL_TYPE.TEXT}}">
                 <m select="{{recallType===RECALL_TYPE.TEXT}}"></m>
-                <v class="dmf">文字召回</v>
-            </v>
-        </v>
-    </v>
-    <v class="dma">
-        <v class="t">召回渠道<text>(可多选)</text>
-        </v>
-        <v class="dmb">
-            <v bindtap="HZ" class="dmd" data-path="informChat" data-value="{{informChat}}">
+                <view class="dmf">文字召回</view>
+            </view>
+        </view>
+    </view>
+    <view class="dma">
+        <view class="t">召回渠道<text>(可多选)</text>
+        </view>
+        <view class="dmb">
+            <view bindtap="HZ" class="dmd" data-path="informChat" data-value="{{informChat}}">
                 <m select="{{informChat}}"></m>
-                <v class="dmf">消息通知</v>
-            </v>
-            <v class="eom" wx:if="{{informChat}}">
-                <v class="v1">
+                <view class="dmf">消息通知</view>
+            </view>
+            <view class="eom" wx:if="{{informChat}}">
+                <view class="v1">
                     <textarea disableDefaultPadding bindblur="L" bindinput="handleStandardBlur" class="c5i" cursorSpacing="80" data-maxlength="40" data-maxlength-message="通知内容不能超过40个字" data-path="customMsgContent" placeholder="请输入通知内容" placeholderStyle="color: #9c9c9c" value="{{customMsgContent}}"></textarea>
-                    <v class="eop">{{customMsgContent.length}}/40</v>
-                </v>
+                    <view class="eop">{{customMsgContent.length}}/40</view>
+                </view>
                 <block wx:if="{{fansCard.cardId}}">
-                    <v class="eoq">加粉卡片</v>
-                    <v class="eor">
+                    <view class="eoq">加粉卡片</view>
+                    <view class="eor">
                         <j externalClass="eos" src="{{fansCard.cardUrl}}"></j>
-                        <v class="eot">
-                            <v class="bkt">{{fansCard.cardName}}</v>
-                            <v class="eou">{{fansCard.cardDesc}}</v>
-                        </v>
-                    </v>
-                    <v class="jr">
-                        <v catchtap="H3" class="btn b34">删除</v>
-                        <v catchtap="handleChangeAddFans" class="btn">更换</v>
-                    </v>
+                        <view class="eot">
+                            <view class="bkt">{{fansCard.cardName}}</view>
+                            <view class="eou">{{fansCard.cardDesc}}</view>
+                        </view>
+                    </view>
+                    <view class="jr">
+                        <view catchtap="H3" class="btn b34">删除</view>
+                        <view catchtap="handleChangeAddFans" class="btn">更换</view>
+                    </view>
                 </block>
-                <v catchtap="handleChangeAddFans" class="btn a1a" wx:else>设置加粉卡片</v>
-            </v>
-        </v>
-        <v class="h9"></v>
-        <v class="dmb">
-            <v bindtap="HZ" class="dmd" data-path="informNotice" data-value="{{informNotice}}">
+                <view catchtap="handleChangeAddFans" class="btn a1a" wx:else>设置加粉卡片</view>
+            </view>
+        </view>
+        <view class="h9"></view>
+        <view class="dmb">
+            <view bindtap="HZ" class="dmd" data-path="informNotice" data-value="{{informNotice}}">
                 <m select="{{informNotice}}"></m>
-                <v class="dmf">站内信通知</v>
-            </v>
-        </v>
-    </v>
+                <view class="dmf">站内信通知</view>
+            </view>
+        </view>
+    </view>
     <hw bindcancel="H5" bindconfirm="handleToCreate" cancelDisable="{{!informChat&&!informNotice||!recallType}}" cancelText="效果预览" okDisable="{{!informChat&&!informNotice||!recallType}}" okText="确定创建" type="cancel-confirm"></hw>
     <g0 bind:cancel="handleChangeAddFans" bind:onAdd="handleAddFans" show="{{showAddFansPanel}}"></g0>
     <i customWXContentSlot overDialog wxModal id="createConfirmModal">
-        <v class="eov">
-            <v class="eow">
-                <v class="eox">运营人群 <text>{{crowdName}}(共{{crowdCnt}}人)</text>
-                </v>
-                <v class="eox">召回方式 <text wx:if="{{recallType===RECALL_TYPE.TOPIC}}">专题团召回</text>
+        <view class="eov">
+            <view class="eow">
+                <view class="eox">运营人群 <text>{{crowdName}}(共{{crowdCnt}}人)</text>
+                </view>
+                <view class="eox">召回方式 <text wx:if="{{recallType===RECALL_TYPE.TOPIC}}">专题团召回</text>
                     <text wx:elif="{{recallType===RECALL_TYPE.HELP}}">单个团召回</text>
                     <text wx:else>文字召回</text>
-                </v>
-                <v class="eox">召回渠道 <text wx:if="{{informChat&&informNotice}}">消息通知、站内信通知</text>
+                </view>
+                <view class="eox">召回渠道 <text wx:if="{{informChat&&informNotice}}">消息通知、站内信通知</text>
                     <text wx:elif="{{informChat}}">消息通知</text>
                     <text wx:elif="{{informNotice}}">站内信通知</text>
-                </v>
-            </v>
-            <v class="eoy">点击确定后将为你发送站内信及消息通知</v>
-        </v>
+                </view>
+            </view>
+            <view class="eoy">点击确定后将为你发送站内信及消息通知</view>
+        </view>
     </i>
     <an id="_wxModal"></an>
 </r>

@@ -1,18 +1,18 @@
 <c bind:close="close" closeType="inner">
-    <v class="u-">
-        <v class="va">
-            <a src="wx/0949"></a>团购链接 </v>
+    <view class="u-">
+        <view class="va">
+            <a src="wx/0949"></a>团购链接 </view>
         <scroll-view scrollY bindscrolltolower="n1" class="vb">
-            <v class="vc">
-                <v class="vd" wx:for="{{shortLinkList}}" wx:key="index">
-                    <v class="link-name">{{index+1}}、{{item.pageTitle}}</v>
-                    <v class="ve">点击下单<text>{{item.shortLink}}</text>
-                    </v>
-                </v>
-            </v>
-            <v class="vf"></v>
+            <view class="vc">
+                <view class="vd" wx:for="{{shortLinkList}}" wx:key="index">
+                    <view class="link-name">{{index+1}}、{{item.pageTitle}}</view>
+                    <view class="ve">点击下单<text>{{item.shortLink}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="vf"></view>
         </scroll-view>
-        <v class="vg" wx:if="{{showLinkMask&&shortLinkList.length>3}}"></v>
-        <v bindtap="copyLink" class="ga">立即复制</v>
-    </v>
+        <view class="vg" wx:if="{{showLinkMask&&shortLinkList.length>3}}"></view>
+        <view bindtap="copyLink" class="ga">立即复制</view>
+    </view>
 </c>

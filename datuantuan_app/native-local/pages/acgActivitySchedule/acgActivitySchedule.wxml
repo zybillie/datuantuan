@@ -1,168 +1,168 @@
 <r style="display: contents">
     <el usePlace title="排表/汇总表"></el>
-    <v class="bcw">
-        <v class="tab-wrap">
-            <v class="tab-item">
-                <v bindtap="_s" class="a1f {{isSortTab?'a0l':''}}">排表</v>
-            </v>
-            <v class="tab-item">
-                <v bindtap="_t" class="a1f {{!isSortTab?'a0l':''}}">汇总表</v>
-            </v>
-        </v>
+    <view class="bcw">
+        <view class="tab-wrap">
+            <view class="tab-item">
+                <view bindtap="_s" class="a1f {{isSortTab?'a0l':''}}">排表</view>
+            </view>
+            <view class="tab-item">
+                <view bindtap="_t" class="a1f {{!isSortTab?'a0l':''}}">汇总表</view>
+            </view>
+        </view>
         <block wx:if="{{isSortTab}}">
-            <v class="bcx">
+            <view class="bcx">
                 <scroll-view enableFlex scrollX class="bcy" wx:if="{{acgActGoodsList.length>1}}">
-                    <v bindtap="_v" class="bcz {{goodsInfo.goodsId===goods.goodsId?'lz':''}}" data-goods-id="{{goods.goodsId}}" wx:for="{{acgActGoodsList}}" wx:for-item="goods" wx:key="goodsId"> {{goods.goodsName}} </v>
-                    <v class="bc0"></v>
+                    <view bindtap="_v" class="bcz {{goodsInfo.goodsId===goods.goodsId?'lz':''}}" data-goods-id="{{goods.goodsId}}" wx:for="{{acgActGoodsList}}" wx:for-item="goods" wx:key="goodsId"> {{goods.goodsName}} </view>
+                    <view class="bc0"></view>
                 </scroll-view>
                 <em goodsItem="{{goodsInfo}}" isB="{{isB}}"></em>
-            </v>
-            <v class="bcx">
-                <v class="bc1">
-                    <v class="t">当前成盒情况预览</v>
-                    <v class="bc2">
-                        <v class="bc3"></v>已成盒 </v>
-                    <v class="bc2">
-                        <v class="bc4"></v>未成盒 </v>
-                    <v class="bc6"></v>
-                    <v class="bc2">
-                        <v class="bc5"></v>未支付 </v>
-                </v>
+            </view>
+            <view class="bcx">
+                <view class="bc1">
+                    <view class="t">当前成盒情况预览</view>
+                    <view class="bc2">
+                        <view class="bc3"></view>已成盒 </view>
+                    <view class="bc2">
+                        <view class="bc4"></view>未成盒 </view>
+                    <view class="bc6"></view>
+                    <view class="bc2">
+                        <view class="bc5"></view>未支付 </view>
+                </view>
                 <s bindloadMore="_r" hasMore="{{false}}" loading="{{sortIsLoading}}" noMoreText="" rootMargin="{{250}}">
-                    <v class="a4w">
-                        <v class="bc7">
-                            <v class="ky">角色</v>
-                            <v class="ky">单价</v>
-                            <v class="ky {{firstColumn[index]?'bc8':'bc9'}}" wx:for="{{sortList}}" wx:key="index">序号{{index+1}}</v>
-                        </v>
+                    <view class="a4w">
+                        <view class="bc7">
+                            <view class="ky">角色</view>
+                            <view class="ky">单价</view>
+                            <view class="ky {{firstColumn[index]?'bc8':'bc9'}}" wx:for="{{sortList}}" wx:key="index">序号{{index+1}}</view>
+                        </view>
                         <scroll-view enableFlex scrollX class="bc_">
-                            <v class="bc- __table-column-{{sortSkuList.length}}" wx:for="{{sortSkuList}}" wx:for-item="skuItem" wx:key="skuId">
-                                <v class="a4z bda">{{skuItem.specName||'默认规格'}}</v>
-                                <v class="a4z">¥{{skuItem.priceYuan}}</v>
+                            <view class="bc- __table-column-{{sortSkuList.length}}" wx:for="{{sortSkuList}}" wx:for-item="skuItem" wx:key="skuId">
+                                <view class="a4z bda">{{skuItem.specName||'默认规格'}}</view>
+                                <view class="a4z">¥{{skuItem.priceYuan}}</view>
                                 <block wx:for="{{sortList}}" wx:for-index="idx" wx:key="idx">
-                                    <v class="a4z {{sortSkuMap[skuItem.skuId][idx].acgOrderPayStatus?'':'bc5'}}" wx:if="{{sortSkuMap[skuItem.skuId][idx]}}">
+                                    <view class="a4z {{sortSkuMap[skuItem.skuId][idx].acgOrderPayStatus?'':'bc5'}}" wx:if="{{sortSkuMap[skuItem.skuId][idx]}}">
                                         <g src="{{sortSkuMap[skuItem.skuId][idx].avatar}}"></g>
                                         <text>{{sortSkuMap[skuItem.skuId][idx].nickName}}</text>
-                                    </v>
-                                    <v class="a4z" wx:else></v>
+                                    </view>
+                                    <view class="a4z" wx:else></view>
                                 </block>
-                            </v>
+                            </view>
                         </scroll-view>
-                    </v>
+                    </view>
                 </s>
-            </v>
+            </view>
         </block>
-        <v class="bdb bcx" wx:else>
+        <view class="bdb bcx" wx:else>
             <s bindloadMore="_u" hasMore="{{false}}" loading="{{allIsLoading}}" noMoreText="" rootMargin="{{250}}">
-                <v class="schedule-wrap">
+                <view class="schedule-wrap">
                     <scroll-view enableFlex scrollX class="bdj">
-                        <v class="bdc">
-                            <v class="ky bdf bdi">总金额</v>
-                            <v class="ky" wx:for="{{allList}}" wx:key="index">¥{{item.totalAmountYuan}}</v>
-                        </v>
-                        <v class="bdc">
-                            <v class="ky bdf bdi">运费</v>
-                            <v class="ky" wx:for="{{allList}}" wx:key="index">¥{{item.shippingAmount}}</v>
-                        </v>
-                        <v class="bdc">
-                            <v class="ky bdf bdi">商品总额</v>
-                            <v class="ky" wx:for="{{allList}}" wx:key="index">¥{{item.amountYuan}}</v>
-                        </v>
-                        <v class="bdc observer-line">
-                            <v class="ky bdi"></v>
-                            <v class="ky" wx:for="{{allList}}" wx:key="index"></v>
-                        </v>
-                        <v class="bdc bdd v4">
-                            <v class="ky bdi"></v>
-                            <v class="ky" wx:for="{{allList}}" wx:key="index"></v>
-                        </v>
-                        <v class="bdc bdd {{fixedColumn?'ae3':'bde'}}">
-                            <v class="ky bdf">商品</v>
-                            <v class="ky bdf">角色</v>
-                            <v class="ky bdf">单价</v>
-                            <v class="ky bdf ad7">
-                                <v class="bdg">昵称</v>
-                                <v class="bdh">总数</v>
-                            </v>
-                            <v class="ky bdf" wx:for="{{allList}}" wx:key="index">{{item.nickName}}</v>
-                        </v>
-                        <v class="bdo">
-                            <v class="bdp">
-                                <v class="bdk" style="width: calc(128rpx * {{goods.count+1}})" wx:for="{{allGoodsList}}" wx:for-item="goods" wx:key="goodsId">
-                                    <v class="bdl">{{goods.goodsName}}</v>
-                                </v>
-                            </v>
-                            <v class="bdp">
+                        <view class="bdc">
+                            <view class="ky bdf bdi">总金额</view>
+                            <view class="ky" wx:for="{{allList}}" wx:key="index">¥{{item.totalAmountYuan}}</view>
+                        </view>
+                        <view class="bdc">
+                            <view class="ky bdf bdi">运费</view>
+                            <view class="ky" wx:for="{{allList}}" wx:key="index">¥{{item.shippingAmount}}</view>
+                        </view>
+                        <view class="bdc">
+                            <view class="ky bdf bdi">商品总额</view>
+                            <view class="ky" wx:for="{{allList}}" wx:key="index">¥{{item.amountYuan}}</view>
+                        </view>
+                        <view class="bdc observer-line">
+                            <view class="ky bdi"></view>
+                            <view class="ky" wx:for="{{allList}}" wx:key="index"></view>
+                        </view>
+                        <view class="bdc bdd v4">
+                            <view class="ky bdi"></view>
+                            <view class="ky" wx:for="{{allList}}" wx:key="index"></view>
+                        </view>
+                        <view class="bdc bdd {{fixedColumn?'ae3':'bde'}}">
+                            <view class="ky bdf">商品</view>
+                            <view class="ky bdf">角色</view>
+                            <view class="ky bdf">单价</view>
+                            <view class="ky bdf ad7">
+                                <view class="bdg">昵称</view>
+                                <view class="bdh">总数</view>
+                            </view>
+                            <view class="ky bdf" wx:for="{{allList}}" wx:key="index">{{item.nickName}}</view>
+                        </view>
+                        <view class="bdo">
+                            <view class="bdp">
+                                <view class="bdk" style="width: calc(128rpx * {{goods.count+1}})" wx:for="{{allGoodsList}}" wx:for-item="goods" wx:key="goodsId">
+                                    <view class="bdl">{{goods.goodsName}}</view>
+                                </view>
+                            </view>
+                            <view class="bdp">
                                 <block wx:for="{{allGoodsList}}" wx:for-item="goodItem" wx:key="goodsId">
-                                    <v class="bdk">
-                                        <v class="bdl bdn">对应商品总额</v>
-                                        <v class="bdl" wx:for="{{allList}}" wx:key="index">¥{{item.goodsData[goodItem.goodsId]||0}}</v>
-                                    </v>
-                                    <v class="bdk" wx:for="{{goodsSkuMap[goodItem.goodsId].skuList}}" wx:for-item="skuItem" wx:key="skuId">
-                                        <v class="bdl">{{skuItem.specName||'默认规格'}}</v>
-                                        <v class="bdl">¥{{skuItem.priceYuan}}</v>
-                                        <v class="bdl">{{skuItem.total}}</v>
-                                        <v class="bdl" wx:for="{{allList}}" wx:key="index">{{item.skuData[skuItem.skuId]||0}}</v>
-                                    </v>
+                                    <view class="bdk">
+                                        <view class="bdl bdn">对应商品总额</view>
+                                        <view class="bdl" wx:for="{{allList}}" wx:key="index">¥{{item.goodsData[goodItem.goodsId]||0}}</view>
+                                    </view>
+                                    <view class="bdk" wx:for="{{goodsSkuMap[goodItem.goodsId].skuList}}" wx:for-item="skuItem" wx:key="skuId">
+                                        <view class="bdl">{{skuItem.specName||'默认规格'}}</view>
+                                        <view class="bdl">¥{{skuItem.priceYuan}}</view>
+                                        <view class="bdl">{{skuItem.total}}</view>
+                                        <view class="bdl" wx:for="{{allList}}" wx:key="index">{{item.skuData[skuItem.skuId]||0}}</view>
+                                    </view>
                                 </block>
-                            </v>
-                        </v>
+                            </view>
+                        </view>
                     </scroll-view>
-                </v>
+                </view>
             </s>
-        </v>
-    </v>
+        </view>
+    </view>
     <t deltaHeight="138"></t>
-    <v class="aya">
-        <v class="bdr {{isB?'':'bds'}}" wx:if="{{isSortTab}}">
-            <v bindtap="{{isStopped?'':'_C'}}" class="btn {{isStopped?'b':''}}" data-action="cut" wx:if="{{isB}}">
+    <view class="aya">
+        <view class="bdr {{isB?'':'bds'}}" wx:if="{{isSortTab}}">
+            <view bindtap="{{isStopped?'':'_C'}}" class="btn {{isStopped?'b':''}}" data-action="cut" wx:if="{{isB}}">
                 <g src="{{ICON.cut}}"></g>
                 <text>砍配</text>
-            </v>
-            <v bindtap="{{isStopped?'':'_C'}}" class="btn {{isStopped?'b':''}}" data-action="sort" wx:if="{{isB}}">
+            </view>
+            <view bindtap="{{isStopped?'':'_C'}}" class="btn {{isStopped?'b':''}}" data-action="sort" wx:if="{{isB}}">
                 <g src="{{ICON.sort}}"></g>
                 <text>提配</text>
-            </v>
-            <v bindtap="_F" class="btn" wx:if="{{isB}}">
+            </view>
+            <view bindtap="_F" class="btn" wx:if="{{isB}}">
                 <g src="{{ICON.cancel}}"></g>
                 <text>撤排</text>
-            </v>
-            <v bindtap="_C" class="btn {{isStopped?'b':''}}" data-action="cancel" wx:else>
+            </view>
+            <view bindtap="_C" class="btn {{isStopped?'b':''}}" data-action="cancel" wx:else>
                 <g src="{{ICON.cancel}}"></g>
                 <text>撤排</text>
-            </v>
-            <v bindtap="_H" class="btn">
+            </view>
+            <view bindtap="_H" class="btn">
                 <g src="{{ICON.image}}"></g>
                 <text>余量图</text>
-            </v>
-            <v bindtap="_I" class="btn">
+            </view>
+            <view bindtap="_I" class="btn">
                 <g src="{{ICON.list}}"></g>
                 <text>排表图</text>
-            </v>
-            <v bindtap="_w" class="btn">
+            </view>
+            <view bindtap="_w" class="btn">
                 <g src="{{ICON.export}}"></g>
                 <text>导出排表</text>
-            </v>
-        </v>
-        <v class="jr" wx:else>
-            <v bindtap="_A" class="ve">
+            </view>
+        </view>
+        <view class="jr" wx:else>
+            <view bindtap="_A" class="ve">
                 <g externalClass="iq" src="https://promotion.pddpic.com/promo/ktt/wx/0dc4.png.slim.png"></g>
-                <v class="ir">下载链接</v>
-            </v>
-            <v bindtap="_y" class="bdq">导出汇总表到邮箱</v>
-        </v>
+                <view class="ir">下载链接</view>
+            </view>
+            <view bindtap="_y" class="bdq">导出汇总表到邮箱</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <d2 bind:cancel="closeChooseMask" bind:chooseChange="_G" options="{{cancelOperateList}}" show="{{cancelMaskVisible}}"></d2>
     <d2 bind:cancel="closeChooseMask" bind:chooseChange="onOperateChange" options="{{operateList}}" show="{{chooseMaskVisible}}"></d2>
     <c bind:close="_y" closeType="inner" wx:if="{{showAddressDialog}}">
-        <v class="aq4">
-            <v class="aq5">邮箱地址</v>
-            <v class="bdt">
+        <view class="aq4">
+            <view class="aq5">邮箱地址</view>
+            <view class="bdt">
                 <input bindblur="_x" bindinput="_x" class="y4" placeholder="请输入邮箱地址" placeholderClass="c" type="text" value="{{emailValue}}"></input>
-            </v>
-            <v bindtap="submitAddress" class="aq8">发送</v>
-        </v>
+            </view>
+            <view bindtap="submitAddress" class="aq8">发送</view>
+        </view>
     </c>
     <an id="_wxModal"></an>
 </r>

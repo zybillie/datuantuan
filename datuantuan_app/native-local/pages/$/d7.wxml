@@ -1,10 +1,10 @@
-<v catch:tap="rE" class="aq_">
-    <v class="aq-" wx:if="{{isB}}">
-        <v class="ka">
-            <v class="ara">
+<view catch:tap="rE" class="aq_">
+    <view class="aq-" wx:if="{{isB}}">
+        <view class="ka">
+            <view class="ara">
                 <e bind:onImpr="rF">{{goodsRemind.count}}</e>
-            </v> 个团员提醒{{goodsItem.quantity?'过':''}}你补货 </v>
-        <v class="ev"></v>
-    </v>
-    <v catch:tap="remindCaptain" class="btn {{goodsRemind.isReminded?'arb':''}}" wx:else> {{goodsRemind.isReminded?'已提醒':'提醒补货'}} </v>
-</v>
+            </view> 个团员提醒{{goodsItem.quantity?'过':''}}你补货 </view>
+        <view class="ev"></view>
+    </view>
+    <view catch:tap="remindCaptain" class="btn {{goodsRemind.isReminded?'arb':''}}" wx:else> {{goodsRemind.isReminded?'已提醒':'提醒补货'}} </view>
+</view>

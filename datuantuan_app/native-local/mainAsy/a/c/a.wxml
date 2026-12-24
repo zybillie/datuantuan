@@ -1,14 +1,14 @@
 <c showClose="{{false}}" style="{{loaded?'':'display: none'}}">
-    <v class="aia">
-        <v bindtap="close" class="bq" wx:if="{{showClose}}"></v>
+    <view class="aia">
+        <view bindtap="close" class="bq" wx:if="{{showClose}}"></view>
         <a bind:imgLoadFinish="tV" bind:longpress="t0" bindtap="agd" externalStyle="width: {{width}}rpx; height: {{height}}rpx;" showMenuByLongpress="{{isPressScan}}" src="{{imageUrl}}"></a>
-        <v catchtap="download" class="bw2" wx:if="{{showDownload}}">
-            <v class="bw3">
+        <view catchtap="download" class="bw2" wx:if="{{showDownload}}">
+            <view class="bw3">
                 <text>点击保存图片</text>
-            </v>
-        </v>
-        <v class="bw2" wx:if="{{isPressScan&&!pureImage}}">
-            <v class="bw3">若无法添加，请<text catchtap="download">下载二维码</text>，发到微信添加</v>
-        </v>
-    </v>
+            </view>
+        </view>
+        <view class="bw2" wx:if="{{isPressScan&&!pureImage}}">
+            <view class="bw3">若无法添加，请<text catchtap="download">下载二维码</text>，发到微信添加</view>
+        </view>
+    </view>
 </c>

@@ -1,52 +1,52 @@
 <r style="display: contents">
     <el customBackHandle bindback="handleBack" title="选择商品" usePlace="{{settedGoodsList.length+unsettedGoodsList.length>0}}"></el>
     <block wx:if="{{settedGoodsList.length+unsettedGoodsList.length>0}}">
-        <v class="eda">
-            <v class="edb">全民轻松购物，阶梯价拉新效果提升75%</v>
+        <view class="eda">
+            <view class="edb">全民轻松购物，阶梯价拉新效果提升75%</view>
             <e bind:onImpr="onImprLadderPriceTeachBtn">
-                <v bindtap="navToLadderPriceTeach" class="edc">
-                    <v class="edd">查看案例</v>
-                </v>
+                <view bindtap="navToLadderPriceTeach" class="edc">
+                    <view class="edd">查看案例</view>
+                </view>
             </e>
-        </v>
-        <v class="d5w" wx:if="{{settedGoodsList.length>0}}">
-            <v class="ede">
-                <text style="margin-right: 4rpx">{{settedGoodsList.length}}</text>个商品已设置阶梯价</v>
-            <v class="abd edf">
-                <v class="abe" wx:if="{{isExpended||index<EXPEND_LIMIT}}" wx:for="{{settedGoodsList}}" wx:key="*this">
+        </view>
+        <view class="d5w" wx:if="{{settedGoodsList.length>0}}">
+            <view class="ede">
+                <text style="margin-right: 4rpx">{{settedGoodsList.length}}</text>个商品已设置阶梯价</view>
+            <view class="abd edf">
+                <view class="abe" wx:if="{{isExpended||index<EXPEND_LIMIT}}" wx:for="{{settedGoodsList}}" wx:key="*this">
                     <m2 isSetted bindcancelSetting="handleCancelSetting" bindgoToSetting="handleGoToSetting" class="right" goodsInfo="{{goodsMap[item]}}"></m2>
-                </v>
-            </v>
-            <v bindtap="handleExpend" class="d15" wx:if="{{!isExpended&&settedGoodsList.length>EXPEND_LIMIT}}">查看全部<v class="bsc"></v>
-            </v>
-        </v>
-        <v class="d5w" wx:if="{{unsettedGoodsList.length>0}}">
-            <v class="ede"> 以下<text style="margin: 0 4rpx">{{unsettedGoodsList.length}}</text>个商品可设置阶梯价 <v class="h1">已设置多规格/秒杀/助力低价购/拼团的商品不在列表中</v>
-            </v>
-            <v class="abd">
-                <v class="abe" wx:for="{{unsettedGoodsList}}" wx:key="*this">
+                </view>
+            </view>
+            <view bindtap="handleExpend" class="d15" wx:if="{{!isExpended&&settedGoodsList.length>EXPEND_LIMIT}}">查看全部<view class="bsc"></view>
+            </view>
+        </view>
+        <view class="d5w" wx:if="{{unsettedGoodsList.length>0}}">
+            <view class="ede"> 以下<text style="margin: 0 4rpx">{{unsettedGoodsList.length}}</text>个商品可设置阶梯价 <view class="h1">已设置多规格/秒杀/助力低价购/拼团的商品不在列表中</view>
+            </view>
+            <view class="abd">
+                <view class="abe" wx:for="{{unsettedGoodsList}}" wx:key="*this">
                     <m2 bindgoToSetting="handleGoToSetting" class="right" goodsInfo="{{goodsMap[item]}}"></m2>
-                </v>
-            </v>
-        </v>
+                </view>
+            </view>
+        </view>
         <block wx:if="{{showBottomBtn}}">
-            <v class="edg">
+            <view class="edg">
                 <t></t>
-            </v>
-            <v class="fe">
-                <v bindtap="handleConfirm" class="zw">确定</v>
+            </view>
+            <view class="fe">
+                <view bindtap="handleConfirm" class="zw">确定</view>
                 <t></t>
-            </v>
+            </view>
         </block>
     </block>
-    <v class="tt" style="margin-top: {{kttHeader.navBarHeightRpx}}rpx" wx:else>
+    <view class="tt" style="margin-top: {{kttHeader.navBarHeightRpx}}rpx" wx:else>
         <bw hintText="暂无商品" type="search"></bw>
-    </v>
+    </view>
     <io bindcancel="{{confirmDialog.onCancel}}" bindconfirm="{{confirmDialog.onConfirm}}" cancelText="{{confirmDialog.cancelText}}" confirmText="{{confirmDialog.confirmText}}" title="{{confirmDialog.title}}" useSlotBody="{{confirmDialog.dialogType===CONFIRM_DIALOG_TYPE.SOLD_NOTICE}}" wx:if="{{confirmDialog.visible}}">
-        <v class="edh" slot="body" wx:if="{{confirmDialog.dialogType===CONFIRM_DIALOG_TYPE.SOLD_NOTICE}}">
-            <v class="t">{{confirmDialog.title}}</v>
-            <v class="dd" wx:if="{{confirmDialog.goodsInfo.goodsStepPrice}}">修改阶梯价规则发布后，将在已团数量上<text>继续累加</text>，截团后执行最新规则，按<text>已团总数量</text>计算并给所有参团顾客退还差价</v>
-            <v class="dd" wx:else>设置阶梯价发布后，将在已团数量上<text>继续累加</text>，截团后按最终<text>已团总数量</text>计算并给所有参团顾客退还差价</v>
-        </v>
+        <view class="edh" slot="body" wx:if="{{confirmDialog.dialogType===CONFIRM_DIALOG_TYPE.SOLD_NOTICE}}">
+            <view class="t">{{confirmDialog.title}}</view>
+            <view class="dd" wx:if="{{confirmDialog.goodsInfo.goodsStepPrice}}">修改阶梯价规则发布后，将在已团数量上<text>继续累加</text>，截团后执行最新规则，按<text>已团总数量</text>计算并给所有参团顾客退还差价</view>
+            <view class="dd" wx:else>设置阶梯价发布后，将在已团数量上<text>继续累加</text>，截团后按最终<text>已团总数量</text>计算并给所有参团顾客退还差价</view>
+        </view>
     </io>
 </r>

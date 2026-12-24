@@ -1,12 +1,12 @@
-<v class="wg" style="padding-top:{{kttHeader.statusBarHeight}}px;height: {{kttHeader.navBarHeight}}px;">
-    <v class="wi">
-        <v bindtap="aeY" class="wj ws" wx:if="{{enableNavBack}}"></v>
-        <v bindtap="aeZ" class="wl" wx:else>
-            <v class="wj ws" wx:if="{{customeHome}}"></v>
-            <v class="wk wj wt wm" wx:else></v>
-        </v>
-    </v>
-    <v class="wh">
+<view class="wg" style="padding-top:{{kttHeader.statusBarHeight}}px;height: {{kttHeader.navBarHeight}}px;">
+    <view class="wi">
+        <view bindtap="aeY" class="wj ws" wx:if="{{enableNavBack}}"></view>
+        <view bindtap="aeZ" class="wl" wx:else>
+            <view class="wj ws" wx:if="{{customeHome}}"></view>
+            <view class="wk wj wt wm" wx:else></view>
+        </view>
+    </view>
+    <view class="wh">
         <slot name="nav-item"></slot>
-    </v>
-</v>
+    </view>
+</view>

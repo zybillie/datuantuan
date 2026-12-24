@@ -1,18 +1,18 @@
-<v class="aea ex-cls-search-class">
-    <v bindtap="handleTap" class="ar1 ex-cls-search-area-class {{inputValue||focus||isPlaceHolderAlignLeft?'ar2':'ar3'}}">
-        <v class="gp ex-cls-search-icon-class"></v>
-        <v catchtap="ignoreTap" class="ar6" wx:if="{{inputValue||focus}}">
+<view class="aea ex-cls-search-class">
+    <view bindtap="handleTap" class="ar1 ex-cls-search-area-class {{inputValue||focus||isPlaceHolderAlignLeft?'ar2':'ar3'}}">
+        <view class="gp ex-cls-search-icon-class"></view>
+        <view catchtap="ignoreTap" class="ar6" wx:if="{{inputValue||focus}}">
             <input bindblur="handleBlur" bindconfirm="handleSearch" bindfocus="handleFocus" bindinput="handleInput" class="ar4 ex-cls-search-input-class __{{inputClass}}" confirmType="search" cursorSpacing="{{cursorSpacing}}" focus="{{focus}}" placeholder="{{scrollPlaceholder}}" placeholderStyle="{{placeholderStyle}}" type="search" value="{{inputValue}}"></input>
-        </v>
-        <v class="{{showScrollPlaceholder?'bu2':''}}" style="{{placeholderStyle}}" wx:else>
+        </view>
+        <view class="{{showScrollPlaceholder?'bu2':''}}" style="{{placeholderStyle}}" wx:else>
             <swiper bindanimationfinish="changeIndex" class="kr" current="{{current}}" interval="4000" wx:if="{{showScrollPlaceholder&&scrollList.length>0}}">
                 <swiper-item catch:touchmove="ignoreTap" class="l0" wx:for="{{scrollList}}" wx:key="item">
-                    <v class="bu3">{{item}}</v>
+                    <view class="bu3">{{item}}</view>
                 </swiper-item>
             </swiper>
             <block wx:else>{{placeholder}}</block>
-        </v>
-        <v catchtap="handleClear" class="ar_ ex-cls-search-clear-btn-class" wx:if="{{inputValue}}"></v>
-    </v>
-    <v catchtap="handleSearch" class="ar7 ex-cls-search-btn-class" wx:if="{{!noBtn&&(inputValue||focus)}}">搜索</v>
-</v>
+        </view>
+        <view catchtap="handleClear" class="ar_ ex-cls-search-clear-btn-class" wx:if="{{inputValue}}"></view>
+    </view>
+    <view catchtap="handleSearch" class="ar7 ex-cls-search-btn-class" wx:if="{{!noBtn&&(inputValue||focus)}}">搜索</view>
+</view>

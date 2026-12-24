@@ -1,28 +1,28 @@
-<v class="hsg">
-    <v class="left">
+<view class="hsg">
+    <view class="left">
         <g externalClass="fj" mode="aspectFill" src="{{item.displayImageList[0].picUrl||item.feedGoodsList[0].goodsCover||DEFAULT_GOODS_IMGS}}"></g>
-        <v class="lj">易出单</v>
-    </v>
-    <v class="right hsi">
-        <v class="aiz">{{item.title}}</v>
-        <v class="fuq">
-            <v class="hsj">¥</v>{{item.goodsMinPriceYuan}}<block wx:if="{{item.goodsMinPriceYuan!==item.goodsMaxPriceYuan}}">
-                <v>-</v>
-                <v class="hsj">¥</v>{{item.goodsMaxPriceYuan}} </block>
-            <v class="hsk">佣金¥{{item.goodsCommissionAmount||item.goodsCommissionPriceYuan}}</v>
-        </v>
-        <v class="c5z">
-            <v class="left buj">
+        <view class="lj">易出单</view>
+    </view>
+    <view class="right hsi">
+        <view class="aiz">{{item.title}}</view>
+        <view class="fuq">
+            <view class="hsj">¥</view>{{item.goodsMinPriceYuan}}<block wx:if="{{item.goodsMinPriceYuan!==item.goodsMaxPriceYuan}}">
+                <view>-</view>
+                <view class="hsj">¥</view>{{item.goodsMaxPriceYuan}} </block>
+            <view class="hsk">佣金¥{{item.goodsCommissionAmount||item.goodsCommissionPriceYuan}}</view>
+        </view>
+        <view class="c5z">
+            <view class="left buj">
                 <block wx:if="{{!noFollow&&item.participateCount}}">
-                    <v class="b1l" wx:if="{{item.followerList.length}}">
+                    <view class="b1l" wx:if="{{item.followerList.length}}">
                         <j externalClass="a5o" src="{{followerInfo.avatar}}" wx:if="{{followIndex<3}}" wx:for="{{item.followerList}}" wx:for-index="followIndex" wx:for-item="followerInfo"></j>
-                        <v class="a5o hsl"></v>
-                    </v>
-                    <v class="hsm buj">
-                        <v class="yw">{{item.participateCount}}</v>人已跟团 </v>
+                        <view class="a5o hsl"></view>
+                    </view>
+                    <view class="hsm buj">
+                        <view class="yw">{{item.participateCount}}</view>人已跟团 </view>
                 </block>
-            </v>
-            <v bindtap="handleCreateHelpSell" class="ea4" data-activity-no="{{item.activityNo}}"> 一键帮卖 </v>
-        </v>
-    </v>
-</v>
+            </view>
+            <view bindtap="handleCreateHelpSell" class="ea4" data-activity-no="{{item.activityNo}}"> 一键帮卖 </view>
+        </view>
+    </view>
+</view>

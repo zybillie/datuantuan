@@ -1,35 +1,35 @@
 <import src="../../d/i/a.wxml"></import>
-<v class="tr container-class" mark:trackingExtParams="{{item.trackingExtParams}}">
+<view class="tr container-class" mark:trackingExtParams="{{item.trackingExtParams}}">
     <e useNew bind:onImpr="bh" data-log="{{tracking.ACTIVITY_CARD}}" data-log-activity_no="{{item.activityNo}}" data-log-ktt_idx="{{index}}" mark:logRequest_id="{{item.requestId}}">
-        <v bindtap="handleNavToActivity" class="ef" data-item="{{item}}" data-log="{{tracking.ACTIVITY_CARD}}" data-log-activity_no="{{item.activityNo}}" data-log-ktt_idx="{{index}}">
+        <view bindtap="handleNavToActivity" class="ef" data-item="{{item}}" data-log="{{tracking.ACTIVITY_CARD}}" data-log-activity_no="{{item.activityNo}}" data-log-ktt_idx="{{index}}">
             <template is="title-label" data="{{item:item,line:2,fontSize:32,lineHeight:44,titleBottomBg:'#fff',showTimeSpan:true}}"></template>
-            <v class="q1">
-                <v class="q2">
-                    <v class="q3"></v>
-                    <v class="d4">服务承诺</v>
-                </v>
-                <v class="h9"></v>
-                <v class="q4">
+            <view class="q1">
+                <view class="q2">
+                    <view class="q3"></view>
+                    <view class="d4">服务承诺</view>
+                </view>
+                <view class="h9"></view>
+                <view class="q4">
                     <text>{{item.guaranteeStr}}</text>
-                </v>
-            </v>
+                </view>
+            </view>
             <template is="prom-tags" data="{{item:item}}"></template>
-            <v class="adb">
-                <v class="ep">¥<text class="a0g">{{item.goodsPriceYuan}}</text>
-                </v>
+            <view class="adb">
+                <view class="ep">¥<text class="a0g">{{item.goodsPriceYuan}}</text>
+                </view>
                 <template is="price-tags" data="{{item:item}}"></template>
-            </v>
-            <v class="a0h" wx:if="{{item.goodsPicList.length}}">
-                <v class="a0i" wx:for="{{item.goodsPicList}}" wx:for-index="picIndex" wx:for-item="picItem" wx:key="picIndex">
+            </view>
+            <view class="a0h" wx:if="{{item.goodsPicList.length}}">
+                <view class="a0i" wx:for="{{item.goodsPicList}}" wx:for-index="picIndex" wx:for-item="picItem" wx:key="picIndex">
                     <a mode="aspectFill" src="{{picItem.picUrl}}" vClass="aco"></a>
                     <a src="{{ICON_PLAY}}" vClass="ea" wx:if="{{picItem.type===FEEDS_IMG_DISPLAY_TYPE.VIDEO_COVER_NO_ICON&&picItem.picUrl}}"></a>
-                </v>
-            </v>
-        </v>
+                </view>
+            </view>
+        </view>
     </e>
-    <v style="padding: 0 24rpx;">
+    <view style="padding: 0 24rpx;">
         <template is="helpSellFooterWithAvatar" data="{{item:item,index:index,showHelpSellSelfGroup:true,activityTypeText:activityTypeText,trackingInfo:tracking,oneCreateHelpSellText:oneCreateHelpSellText,activitySrc:activitySrc}}"></template>
-    </v>
-</v>
+    </view>
+</view>
 <aa isHelpSell bind:close="hideAuthPhoneDialog" bind:success="bn" showAuthPhoneInfo="{{showAuthPhoneInfo}}" wx:if="{{showAuthPhoneDialog}}"></aa>
 <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>

@@ -1,26 +1,26 @@
 <r style="display: contents">
     <el usePlace title="卡券核销"></el>
-    <v class="tab-wrap">
-        <v bindtap="changeTab" class="tab-item {{tab.tabKey===activeTab?'lz':''}}" data-tab-key="{{tab.tabKey}}" wx:for="{{TABS}}" wx:for-item="tab" wx:key="key"> {{tab.title}} </v>
-    </v>
-    <v class="b69" wx:if="{{activeTab==='scan'}}">
+    <view class="tab-wrap">
+        <view bindtap="changeTab" class="tab-item {{tab.tabKey===activeTab?'lz':''}}" data-tab-key="{{tab.tabKey}}" wx:for="{{TABS}}" wx:for-item="tab" wx:key="key"> {{tab.title}} </view>
+    </view>
+    <view class="b69" wx:if="{{activeTab==='scan'}}">
         <image class="d3t" src="https://promotion.pddpic.com/promo/ktt/wx/efbd.png.slim.png"></image>
         <e useNew bindtap="handleScan" log="{{tracking.scanBtn}}" observerClass="fpq">
-            <v class="fpr"></v> 扫码核销 </e>
-    </v>
-    <v class="b69" wx:elif="{{activeTab==='input'}}">
-        <v class="ah4">
+            <view class="fpr"></view> 扫码核销 </e>
+    </view>
+    <view class="b69" wx:elif="{{activeTab==='input'}}">
+        <view class="ah4">
             <input focus bindblur="changeInput" bindinput="changeInput" class="cvk" placeholder="请输入卡券核销码" placeholderStyle="color: #9c9c9c" type="number" value="{{verifyCode}}"></input>
             <image bindtap="handleClear" class="foz" src="https://promotion.pddpic.com/promo/ktt/wx/55a6.png.slim.png" wx:if="{{verifyCode}}"></image>
-        </v>
-        <v bindtap="handleConfirm" class="fpq {{verifyCode?'':'b'}}">核销</v>
-    </v>
-    <v class="fps" wx:else>
+        </view>
+        <view bindtap="handleConfirm" class="fpq {{verifyCode?'':'b'}}">核销</view>
+    </view>
+    <view class="fps" wx:else>
         <s bind:loadMore="loadMoreOrderList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isFetching}}" noMoreText="{{orderList.length>0?'没有更多了':''}}" rootMargin="{{1000}}">
             <b2 bind:refreshPage="refreshList" bind:updateListItem="updateListItem" bind:updateListItemWithData="updateListItemWithData" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" index="{{index}}" item="{{item}}" itemWrapClass="item-wrap" wx:for="{{orderList}}" wx:key="*this"></b2>
         </s>
-    </v>
-    <v class="tt" wx:if="{{!hasMore&&orderList.length===0}}">
+    </view>
+    <view class="tt" wx:if="{{!hasMore&&orderList.length===0}}">
         <bw hintText="暂无订单" type="order"></bw>
-    </v>
+    </view>
 </r>

@@ -1,33 +1,33 @@
 <c useDefaultBg bind:close="close" showClose="{{false}}">
     <e bind:onImpr="onImpr"></e>
-    <v class="yo" wx:if="{{targetVipLevel===0}}">
-        <v class="t">确认<text>取消</text>{{selectUserList.length}}人的<text>会员资格</text>吗？</v>
-        <v class="dfa"> 调整后，<text>{{selectUserList.length}}人</text>的会员资格将被取消，不再享受会员权益，点击确认立即生效。 </v>
-    </v>
-    <v class="yo" wx:elif="{{targetVipLevel===-1}}">
-        <v class="t">确认将<text>{{selectUserList.length}}人</text>调整至<text>会员黑名单</text>吗？</v>
-        <v class="dfa"> 调整后，成长值清零，且不再累计成长值，不再享受会员折扣 </v>
-    </v>
-    <v class="yo" wx:elif="{{notVipCount===selectUserList.length}}">
-        <v class="t">确认将{{notVipCount}}人<text>添加至会员</text>吗？</v>
-        <v class="dfa"> 调整后，<text>{{notVipCount}}人</text>将会调整至<text>VIP{{targetVipLevel}}</text>，购物享受<text>{{targetDiscountStr}}</text>，点击确认立即生效。 </v>
-    </v>
-    <v class="yo" wx:elif="{{increaseCount===selectUserList.length}}">
-        <v class="t">确认将<text>{{increaseCount}}人</text>升级至<text>VIP{{targetVipLevel}}</text>吗？</v>
-        <v class="dfa"> 调整后，{{increaseCount}}人将会升级至VIP{{targetVipLevel}}，购物享受<text>{{targetDiscountStr}}</text>, 点击确认立即生效。 </v>
-    </v>
-    <v class="yo" wx:elif="{{decreaseCount===selectUserList.length}}">
-        <v class="t">确认将<text>{{decreaseCount}}人</text>降级至<text>VIP{{targetVipLevel}}</text>吗？</v>
-        <v class="dfa"> 调整后，{{decreaseCount}}人将会降级至VIP{{targetVipLevel}}，购物享受<text>{{targetDiscountStr}}</text>, 点击确认立即生效。 </v>
-    </v>
-    <v class="yo" wx:else>
-        <v class="t">确认将<text>{{selectUserList.length}}人</text>调整至<text>VIP{{targetVipLevel}}</text>吗？</v>
-        <v class="dfa"> 调整后，{{selectUserList.length}}人将会调整至VIP{{targetVipLevel}}，购物享受<text>{{targetDiscountStr}}</text>, 点击确认立即生效。 </v>
-    </v>
-    <v bindtap="openAdjustRuleDialog" class="hnh">
-        <v class="e28"></v>会员调整说明 </v>
-    <v class="lm">
-        <v bind:tap="close" class="_">再想想</v>
-        <v bind:tap="confirm" class="aa">确认</v>
-    </v>
+    <view class="yo" wx:if="{{targetVipLevel===0}}">
+        <view class="t">确认<text>取消</text>{{selectUserList.length}}人的<text>会员资格</text>吗？</view>
+        <view class="dfa"> 调整后，<text>{{selectUserList.length}}人</text>的会员资格将被取消，不再享受会员权益，点击确认立即生效。 </view>
+    </view>
+    <view class="yo" wx:elif="{{targetVipLevel===-1}}">
+        <view class="t">确认将<text>{{selectUserList.length}}人</text>调整至<text>会员黑名单</text>吗？</view>
+        <view class="dfa"> 调整后，成长值清零，且不再累计成长值，不再享受会员折扣 </view>
+    </view>
+    <view class="yo" wx:elif="{{notVipCount===selectUserList.length}}">
+        <view class="t">确认将{{notVipCount}}人<text>添加至会员</text>吗？</view>
+        <view class="dfa"> 调整后，<text>{{notVipCount}}人</text>将会调整至<text>VIP{{targetVipLevel}}</text>，购物享受<text>{{targetDiscountStr}}</text>，点击确认立即生效。 </view>
+    </view>
+    <view class="yo" wx:elif="{{increaseCount===selectUserList.length}}">
+        <view class="t">确认将<text>{{increaseCount}}人</text>升级至<text>VIP{{targetVipLevel}}</text>吗？</view>
+        <view class="dfa"> 调整后，{{increaseCount}}人将会升级至VIP{{targetVipLevel}}，购物享受<text>{{targetDiscountStr}}</text>, 点击确认立即生效。 </view>
+    </view>
+    <view class="yo" wx:elif="{{decreaseCount===selectUserList.length}}">
+        <view class="t">确认将<text>{{decreaseCount}}人</text>降级至<text>VIP{{targetVipLevel}}</text>吗？</view>
+        <view class="dfa"> 调整后，{{decreaseCount}}人将会降级至VIP{{targetVipLevel}}，购物享受<text>{{targetDiscountStr}}</text>, 点击确认立即生效。 </view>
+    </view>
+    <view class="yo" wx:else>
+        <view class="t">确认将<text>{{selectUserList.length}}人</text>调整至<text>VIP{{targetVipLevel}}</text>吗？</view>
+        <view class="dfa"> 调整后，{{selectUserList.length}}人将会调整至VIP{{targetVipLevel}}，购物享受<text>{{targetDiscountStr}}</text>, 点击确认立即生效。 </view>
+    </view>
+    <view bindtap="openAdjustRuleDialog" class="hnh">
+        <view class="e28"></view>会员调整说明 </view>
+    <view class="lm">
+        <view bind:tap="close" class="_">再想想</view>
+        <view bind:tap="confirm" class="aa">确认</view>
+    </view>
 </c>

@@ -1,35 +1,35 @@
 <p bind:close="closePanel" bodyClass="br3" show="{{showRecordPanel}}" showGrayBottomLine="{{false}}" title="本场红包记录" titleClass="bk_">
-    <v class="kv" slot="body">
+    <view class="kv" slot="body">
         <scroll-view scrollY class="hjy">
             <s bind:loadMore="loadListData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#f5f5f5" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{listData.length||hasMore}}">
-                <v class="bzt {{item.isUsing?'':'ia4'}}" wx:for="{{listData}}" wx:key="index">
-                    <v class="c51">
-                        <v class="dmo">
-                            <v class="g5">
-                                <text>¥</text>{{item.couponAmount}}</v>
-                            <v class="ko">
+                <view class="bzt {{item.isUsing?'':'ia4'}}" wx:for="{{listData}}" wx:key="index">
+                    <view class="c51">
+                        <view class="dmo">
+                            <view class="g5">
+                                <text>¥</text>{{item.couponAmount}}</view>
+                            <view class="ko">
                                 <block wx:if="{{item.isNormal}}">无门槛</block>
                                 <block wx:else>满{{item.couponThreshold}}元可用</block>
-                            </v>
-                        </v>
-                        <v class="dms">
-                            <v>{{item.activityNo?'指定团购可用':'全部团购可用'}}</v>
-                            <v class="gn">领取后{{item.couponPeriod}}天内有效</v>
-                            <v class="gn">已领取/券总数：{{item.sendNum}}/{{item.totalNum}}</v>
-                        </v>
-                    </v>
-                    <v class="hhm">
-                        <v class="d1">{{item.createdTime}}创建</v>
-                        <v bindtap="handlePause" class="btn" data-event-no="{{item.eventNo}}" data-index="{{index}}" wx:if="{{item.isUsing}}">停用</v>
-                        <v bindtap="handleToDetail" class="btn" data-event-no="{{item.eventNo}}">详情</v>
-                    </v>
-                </v>
+                            </view>
+                        </view>
+                        <view class="dms">
+                            <view>{{item.activityNo?'指定团购可用':'全部团购可用'}}</view>
+                            <view class="gn">领取后{{item.couponPeriod}}天内有效</view>
+                            <view class="gn">已领取/券总数：{{item.sendNum}}/{{item.totalNum}}</view>
+                        </view>
+                    </view>
+                    <view class="hhm">
+                        <view class="d1">{{item.createdTime}}创建</view>
+                        <view bindtap="handlePause" class="btn" data-event-no="{{item.eventNo}}" data-index="{{index}}" wx:if="{{item.isUsing}}">停用</view>
+                        <view bindtap="handleToDetail" class="btn" data-event-no="{{item.eventNo}}">详情</view>
+                    </view>
+                </view>
             </s>
         </scroll-view>
-        <v class="jr">
-            <v bindtap="handleCreate" class="btn">发红包</v>
-        </v>
+        <view class="jr">
+            <view bindtap="handleCreate" class="btn">发红包</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>
 <g2 bind:close="wn" eventNo="{{curEventNo}}" showPacketDetailPanel="{{showPacketDetailPanel}}" wx:if="{{showPacketDetailPanel}}"></g2>

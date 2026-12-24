@@ -1,53 +1,53 @@
 <template name="list-item">
     <e useNew class="dx8" log="{{logs.listItemImpr}}" wx:for="{{goodsList}}" wx:for-index="goodsListIndex" wx:key="id">
-        <v catchtap="handleItemClick" class="abe {{newMomentsId===item.id?'highlight-item':''}}" data-id="{{item.id}}">
-            <v class="b9j">
-                <v class="left">
-                    <v class="dx {{item.choose?'h7':''}}">
+        <view catchtap="handleItemClick" class="abe {{newMomentsId===item.id?'highlight-item':''}}" data-id="{{item.id}}">
+            <view class="b9j">
+                <view class="left">
+                    <view class="dx {{item.choose?'h7':''}}">
                         <block wx:if="{{item.choose}}">{{item.choose}}</block>
-                    </v>
-                </v>
-                <v catchtap="handleToDetail" class="right b9j ahj" data-id="{{item.id}}" data-type="info">
-                    <v class="d0" wx:if="{{item.content}}">{{item.content}}</v>
-                    <v class="ee0" wx:else>暂无描述</v>
-                    <v class="im"></v>
-                </v>
-            </v>
-            <v class="chb">
-                <v class="qb" wx:if="{{showPrice}}">
+                    </view>
+                </view>
+                <view catchtap="handleToDetail" class="right b9j ahj" data-id="{{item.id}}" data-type="info">
+                    <view class="d0" wx:if="{{item.content}}">{{item.content}}</view>
+                    <view class="ee0" wx:else>暂无描述</view>
+                    <view class="im"></view>
+                </view>
+            </view>
+            <view class="chb">
+                <view class="qb" wx:if="{{showPrice}}">
                     <block wx:if="{{item.goodsInfo.maxPriceYuan}}">
                         <text class="au_">￥</text>
                         <text class="ep" wx:if="{{item.goodsInfo.minPriceYuan===item.goodsInfo.maxPriceYuan}}">{{item.goodsInfo.maxPriceYuan}}</text>
                         <text class="ep" wx:else>{{item.goodsInfo.minPriceYuan}}-{{item.goodsInfo.maxPriceYuan}}</text>
                     </block>
-                </v>
-                <v class="amw">
-                    <v catchtap="handlePreviewImg" class="uz" data-goods-list-index="{{goodsListIndex}}" data-index="{{index}}" wx:if="{{index<5}}" wx:for="{{item.momentsResourceList}}" wx:for-item="imgs" wx:key="url">
+                </view>
+                <view class="amw">
+                    <view catchtap="handlePreviewImg" class="uz" data-goods-list-index="{{goodsListIndex}}" data-index="{{index}}" wx:if="{{index<5}}" wx:for="{{item.momentsResourceList}}" wx:for-item="imgs" wx:key="url">
                         <nc externalClass="aef" src="{{imgs.type===1?imgs.coverUrl:imgs.url}}" width="122"></nc>
-                        <v class="b_z" wx:if="{{imgs.type===1}}"></v>
-                        <v catchtap="handleToDetail" class="eez" data-id="{{item.id}}" wx:if="{{index===4&&item.momentsResourceList.length>5}}">+{{item.momentsResourceList.length-5}}</v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        <view class="b_z" wx:if="{{imgs.type===1}}"></view>
+                        <view catchtap="handleToDetail" class="eez" data-id="{{item.id}}" wx:if="{{index===4&&item.momentsResourceList.length>5}}">+{{item.momentsResourceList.length-5}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
     </e>
 </template>
-<v class="apx">
+<view class="apx">
     <slot name="stick-top"></slot>
     <nb bind:onFilter="handleFilter" bind:onSearch="handleSearch" logs="{{logs}}"></nb>
-</v>
-<v class="bk6">
+</view>
+<view class="bk6">
     <template is="list-item" data="{{goodsList:customList}}" wx:if="{{useCustomList}}"></template>
     <bw hintText="未找到“{{keyWords}}”相关素材" type="search" wx:elif="{{keyWords&&!loading&&!hasMore&&!goodsList.length}}"></bw>
     <bw wx:elif="{{!loading&&!hasMore&&!goodsList.length}}">
         <slot name="empty-list-desc" wx:if="{{customEmpty}}"></slot>
         <block wx:else>
-            <v class="bm2">您的素材库为空</v>
-            <v class="bm2">可前往“快团团App”发布动态，自动生成素材</v>
+            <view class="bm2">您的素材库为空</view>
+            <view class="bm2">可前往“快团团App”发布动态，自动生成素材</view>
         </block>
     </bw>
     <s bind:loadMore="loadMoreData" bind:onSearch="handleSearch" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="#ffffff" noMoreText="" wx:else>
         <template is="list-item" data="{{goodsList:goodsList,showPrice:showPrice,logs:logs,newMomentsId:newMomentsId}}"></template>
     </s>
-</v>
+</view>
 <m8 enableWXPreview bindclose="setDataBooleanChange" current="{{previewIndex}}" data-path="showMediaPreviewer" sources="{{momentsImgaes}}" wx:if="{{showMediaPreviewer}}"></m8>

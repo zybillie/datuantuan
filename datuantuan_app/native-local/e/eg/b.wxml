@@ -1,5 +1,5 @@
-<v change:prop="{{countdownWxs.propObserver}}" class="countdown-container" prop="{{timeData}}">
-    <v class="dp time-wrap-style" id="time-count-down">
+<view change:prop="{{countdownWxs.propObserver}}" class="countdown-container" prop="{{timeData}}">
+    <view class="dp time-wrap-style" id="time-count-down">
         <text class="font-text pre-style" wx:if="{{preText}}">{{preText}}</text>
         <block wx:if="{{hasDay}}">
             <text class="a1y day-style day-stress-style"></text>
@@ -19,5 +19,5 @@
             </block>
         </block>
         <text class="font-text after-style" wx:if="{{afterText}}">{{afterText}}</text>
-    </v>
-</v>
+    </view>
+</view>

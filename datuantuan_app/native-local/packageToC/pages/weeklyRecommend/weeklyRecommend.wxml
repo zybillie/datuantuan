@@ -1,11 +1,11 @@
 <r style="display: contents">
     <el immersiveBack noHideTitleWithTop="{{false}}" showHeader="{{false}}" title="本周好物推荐"></el>
-    <v class="gk">
-        <v class="ccq"></v>
+    <view class="gk">
+        <view class="ccq"></view>
         <pj activeTab="{{activeTab}}" bind:onTabChange="onTabChange" tabs="{{TABS}}"></pj>
         <bw hintText="暂无团购" wx:if="{{!hasMore&&!loading&&!feedsList.length}}"></bw>
         <s bind:loadMore="onLoadMore" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="#fff" wx:else>
             <h0 btnLog="9961498" idx="{{index}}" item="{{item}}" log="9964568" wx:for="{{feedsList}}" wx:key="index"></h0>
         </s>
-    </v>
+    </view>
 </r>

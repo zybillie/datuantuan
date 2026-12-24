@@ -1,84 +1,84 @@
 <r style="display: contents">
     <el usePlace title="幸运抽奖管理"></el>
-    <v class="c8q">
+    <view class="c8q">
         <block wx:if="{{lotteryInfoList.length}}">
-            <v class="c8r" wx:for="{{lotteryInfoList}}" wx:key="index">
-                <v class="c8s">
-                    <v class="a8x">
-                        <v class="t">{{LUCKY_DRAWING_METHODS_MAP[item.drawMethod].label}}-<block wx:if="{{item.lotteryStatus===LOTTERY_STATUS.using}}">进行中</block>
+            <view class="c8r" wx:for="{{lotteryInfoList}}" wx:key="index">
+                <view class="c8s">
+                    <view class="a8x">
+                        <view class="t">{{LUCKY_DRAWING_METHODS_MAP[item.drawMethod].label}}-<block wx:if="{{item.lotteryStatus===LOTTERY_STATUS.using}}">进行中</block>
                             <block wx:elif="{{item.lotteryStatus===LOTTERY_STATUS.editing}}">已暂停</block>
                             <block wx:if="{{item.lotteryStatus===LOTTERY_STATUS.creating}}">未开始</block>
-                        </v>
-                        <v bindtap="handleClose" class="g0" data-lottery-id="{{item.lotteryId}}">
-                            <v class="bq"></v>
-                            <v>关闭抽奖</v>
-                        </v>
-                    </v>
-                    <v class="c8t {{item.lotteryStatus!==LOTTERY_STATUS.using?'c8u':''}}">
-                        <v class="c8x">
-                            <v class="c8v">{{item.participateCnt||'-'}}</v>
-                            <v class="c8w">抽奖人次</v>
-                        </v>
-                        <v class="c8x">
-                            <v class="c8v">{{item.winCnt||'-'}}</v>
-                            <v class="c8w">中奖人次</v>
-                        </v>
-                        <v class="c8x">
-                            <v class="c8v"> {{item.restPrizeQuantity}} <text>/{{item.allPrizeQuantity}}</text>
-                            </v>
-                            <v class="c8w">剩余奖品</v>
-                        </v>
-                    </v>
-                    <v class="c8y ab1">
-                        <v class="c8z">抽奖名称：</v>
-                        <v class="bzx">{{item.lotteryName||'默认活动名称'}}</v>
-                    </v>
-                    <v class="c8y">
-                        <v class="c8z">抽奖资格：</v>
-                        <v class="bzx">{{item.participateUserTypeText}}</v>
-                    </v>
-                    <v class="c8y">
-                        <v class="c8z">截止时间：</v>
-                        <v class="bzx">{{item.expiredAtTime}}</v>
-                    </v>
-                </v>
-                <v class="cxm">
-                    <v bindtap="handleModify" class="by1 {{item.lotteryStatus===LOTTERY_STATUS.creating?'c80':''}}" data-index="{{index}}"> 修改抽奖 </v>
+                        </view>
+                        <view bindtap="handleClose" class="g0" data-lottery-id="{{item.lotteryId}}">
+                            <view class="bq"></view>
+                            <view>关闭抽奖</view>
+                        </view>
+                    </view>
+                    <view class="c8t {{item.lotteryStatus!==LOTTERY_STATUS.using?'c8u':''}}">
+                        <view class="c8x">
+                            <view class="c8v">{{item.participateCnt||'-'}}</view>
+                            <view class="c8w">抽奖人次</view>
+                        </view>
+                        <view class="c8x">
+                            <view class="c8v">{{item.winCnt||'-'}}</view>
+                            <view class="c8w">中奖人次</view>
+                        </view>
+                        <view class="c8x">
+                            <view class="c8v"> {{item.restPrizeQuantity}} <text>/{{item.allPrizeQuantity}}</text>
+                            </view>
+                            <view class="c8w">剩余奖品</view>
+                        </view>
+                    </view>
+                    <view class="c8y ab1">
+                        <view class="c8z">抽奖名称：</view>
+                        <view class="bzx">{{item.lotteryName||'默认活动名称'}}</view>
+                    </view>
+                    <view class="c8y">
+                        <view class="c8z">抽奖资格：</view>
+                        <view class="bzx">{{item.participateUserTypeText}}</view>
+                    </view>
+                    <view class="c8y">
+                        <view class="c8z">截止时间：</view>
+                        <view class="bzx">{{item.expiredAtTime}}</view>
+                    </view>
+                </view>
+                <view class="cxm">
+                    <view bindtap="handleModify" class="by1 {{item.lotteryStatus===LOTTERY_STATUS.creating?'c80':''}}" data-index="{{index}}"> 修改抽奖 </view>
                     <block wx:if="{{item.lotteryStatus!==LOTTERY_STATUS.creating}}">
-                        <v bindtap="xa" class="by1" data-lottery-id="{{item.lotteryId}}"> 中奖记录 </v>
-                        <v bindtap="DR" class="by1 c80" data-lottery-id="{{item.lotteryId}}">去抽奖页</v>
+                        <view bindtap="xa" class="by1" data-lottery-id="{{item.lotteryId}}"> 中奖记录 </view>
+                        <view bindtap="DR" class="by1 c80" data-lottery-id="{{item.lotteryId}}">去抽奖页</view>
                     </block>
-                </v>
-            </v>
+                </view>
+            </view>
         </block>
-        <v class="c81" wx:else>
-            <v class="c82 tt">
+        <view class="c81" wx:else>
+            <view class="c82 tt">
                 <bw bottomMarginRatio="0" hintText="" type="order"></bw>
-            </v>
-            <v class="c83">暂无进行中的抽奖</v>
-            <v class="c83">快点击底部按钮创建吧～</v>
-        </v>
-        <v class="kv" wx:if="{{lotteryList.length}}">
-            <v class="t">历史抽奖记录</v>
+            </view>
+            <view class="c83">暂无进行中的抽奖</view>
+            <view class="c83">快点击底部按钮创建吧～</view>
+        </view>
+        <view class="kv" wx:if="{{lotteryList.length}}">
+            <view class="t">历史抽奖记录</view>
             <s bind:loadMore="DQ" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="#ffffff" noMoreText="">
-                <v class="l7" wx:for="{{lotteryList}}" wx:key="index">
-                    <v class="l8">
-                        <v class="b8d">{{LUCKY_DRAWING_METHODS_MAP[item.drawMethod].label}}</v>
-                        <v bindtap="xa" class="c84" data-lottery-id="{{item.lotteryId}}">
-                            <v>中奖记录</v>
-                            <v class="b8g"></v>
-                        </v>
-                    </v>
-                    <v class="c85"> {{item.createdAtTime}}创建，{{item.finishedAtTime}}{{item.finishedReasonText}} </v>
-                    <v class="c85 b8c" wx:if="{{item.statsData}}"> {{item.statsData.participateCnt}}次参与，{{item.statsData.winCnt}}次中奖 </v>
-                </v>
+                <view class="l7" wx:for="{{lotteryList}}" wx:key="index">
+                    <view class="l8">
+                        <view class="b8d">{{LUCKY_DRAWING_METHODS_MAP[item.drawMethod].label}}</view>
+                        <view bindtap="xa" class="c84" data-lottery-id="{{item.lotteryId}}">
+                            <view>中奖记录</view>
+                            <view class="b8g"></view>
+                        </view>
+                    </view>
+                    <view class="c85"> {{item.createdAtTime}}创建，{{item.finishedAtTime}}{{item.finishedReasonText}} </view>
+                    <view class="c85 b8c" wx:if="{{item.statsData}}"> {{item.statsData.participateCnt}}次参与，{{item.statsData.winCnt}}次中奖 </view>
+                </view>
             </s>
-        </v>
-        <v class="jr">
-            <v bindtap="handleCreate" class="ac7 {{lotteryInfoList.length&&!hasMultiLotteryEntry?'c86':''}}"> 创建新抽奖 </v>
+        </view>
+        <view class="jr">
+            <view bindtap="handleCreate" class="ac7 {{lotteryInfoList.length&&!hasMultiLotteryEntry?'c86':''}}"> 创建新抽奖 </view>
             <t></t>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

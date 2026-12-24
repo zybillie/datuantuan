@@ -1,9 +1,9 @@
 <i bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="确认">
-    <v class="yo">
-        <v class="t">批量设置供货价</v>
-        <v class="gn">
+    <view class="yo">
+        <view class="t">批量设置供货价</view>
+        <view class="gn">
             <input bindblur="Gw" bindinput="inputChange" placeholder="请输入给团长的供货价" placeholderClass="aam" type="digit" value="{{commissionCostPriceYuan}}"></input>
             <text>元</text>
-        </v>
-    </v>
+        </view>
+    </view>
 </i>

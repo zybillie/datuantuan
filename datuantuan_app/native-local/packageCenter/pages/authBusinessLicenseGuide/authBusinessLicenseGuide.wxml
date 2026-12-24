@@ -1,22 +1,22 @@
 <r style="display: contents">
     <el showHeader="{{false}}"></el>
     <a mode="widthFix" src="wx/ab43.png" vClass="cob"></a>
-    <v class="ba7">
+    <view class="ba7">
         <a mode="widthFix" src="wx/e142.png" vClass="cxa"></a>
         <a mode="widthFix" src="wx/0a12.png" vClass="cxa"></a>
-        <v class="aia">
-            <v class="d4">如对资质要求或上传流程存在疑问，可<text bindtap="clickGuideBtn" class="cxb">点击查看操作指南。</text>
-            </v>
-            <v class="d4">感谢您的配合与支持！请及时完成资质上传，避免影响正常运营。</v>
-        </v>
-    </v>
+        <view class="aia">
+            <view class="d4">如对资质要求或上传流程存在疑问，可<text bindtap="clickGuideBtn" class="cxb">点击查看操作指南。</text>
+            </view>
+            <view class="d4">感谢您的配合与支持！请及时完成资质上传，避免影响正常运营。</view>
+        </view>
+    </view>
     <hw type="none">
-        <v slot="body">
-            <v bindtap="clickBusinessLicenseBtn" class="btn">立即上传</v>
-            <v class="bze">
+        <view slot="body">
+            <view bindtap="clickBusinessLicenseBtn" class="btn">立即上传</view>
+            <view class="bze">
                 <text class="d4">如有疑问，可联系</text>
                 <text bindtap="forwardOfficialCustomer" class="a13">官方客服</text>
-            </v>
-        </v>
+            </view>
+        </view>
     </hw>
 </r>

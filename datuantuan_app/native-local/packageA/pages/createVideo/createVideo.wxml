@@ -1,44 +1,44 @@
 <r style="display: contents">
     <el usePlace title=""></el>
-    <v class="b0z">
+    <view class="b0z">
         <g bindtap="bindCreateVideoTap" data-type="camera" externalClass="b00" src="https://promotion.pddpic.com/promo/ktt/wx/22a9.png.slim.png"></g>
         <g bindtap="bindCreateVideoTap" data-type="album" externalClass="b01" src="https://promotion.pddpic.com/promo/ktt/wx/2941.png.slim.png"></g>
-    </v>
-    <v class="b02 {{videoList.length?'':'a9p'}}">
-        <v class="b04"> 我的视频 </v>
-        <v class="b05" wx:if="{{videoList.length}}">
+    </view>
+    <view class="b02 {{videoList.length?'':'a9p'}}">
+        <view class="b04"> 我的视频 </view>
+        <view class="b05" wx:if="{{videoList.length}}">
             <s reload bind:loadMore="loadVideoList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
-                <v bind:tap="openVideo" class="iw" data-item="{{item}}" wx:for="{{videoList}}" wx:key="index">
+                <view bind:tap="openVideo" class="iw" data-item="{{item}}" wx:for="{{videoList}}" wx:key="index">
                     <g externalClass="b08" mode="aspectFill" src="{{item.videoCover}}"></g>
                     <g externalClass="b09" mode="aspectFill" src="https://promotion.pddpic.com/promo/ktt/wx/1d46.png.slim.png" wx:if="{{item.auditStatus===AUDIT_STATUS.pass}}"></g>
-                    <v class="b0_" wx:if="{{item.durationDisplay}}">{{item.durationDisplay}}</v>
-                    <v class="b06" wx:if="{{item.auditStatus===AUDIT_STATUS.pending||item.auditStatus===AUDIT_STATUS.refuse}}">
-                        <v class="b07" style="{{item.auditStatus===AUDIT_STATUS.refuse?'padding: 20rpx':''}}"> {{item.auditStatus===AUDIT_STATUS.pending?'审核中':item.auditStatus===AUDIT_STATUS.refuse?'审核失败':''}} </v>
-                    </v>
-                    <v class="b0-">
-                        <v class="h-">
-                            <v class="b1a"> {{item.contentDesc}} </v>
-                            <v class="b1b">
-                                <v wx:if="{{item.formatVideoPv}}">{{item.formatVideoPv}}人观看</v>
-                                <v class="b1c" wx:if="{{item.formatVideoPv&&item.formatThumbUpCount}}"></v>
-                                <v wx:if="{{item.formatThumbUpCount}}">{{item.formatThumbUpCount}}人点赞</v>
-                            </v>
-                        </v>
-                        <v class="b1d">
-                            <v class="b1e"></v>
-                            <v class="b1h">
-                                <v catch:tap="handleDelete" class="b1i" data-idx="{{index}}"> 删除 </v>
-                                <v catch:tap="handleEdit" class="b1j" data-idx="{{index}}"> 编辑 </v>
-                            </v>
-                        </v>
-                    </v>
-                </v>
+                    <view class="b0_" wx:if="{{item.durationDisplay}}">{{item.durationDisplay}}</view>
+                    <view class="b06" wx:if="{{item.auditStatus===AUDIT_STATUS.pending||item.auditStatus===AUDIT_STATUS.refuse}}">
+                        <view class="b07" style="{{item.auditStatus===AUDIT_STATUS.refuse?'padding: 20rpx':''}}"> {{item.auditStatus===AUDIT_STATUS.pending?'审核中':item.auditStatus===AUDIT_STATUS.refuse?'审核失败':''}} </view>
+                    </view>
+                    <view class="b0-">
+                        <view class="h-">
+                            <view class="b1a"> {{item.contentDesc}} </view>
+                            <view class="b1b">
+                                <view wx:if="{{item.formatVideoPv}}">{{item.formatVideoPv}}人观看</view>
+                                <view class="b1c" wx:if="{{item.formatVideoPv&&item.formatThumbUpCount}}"></view>
+                                <view wx:if="{{item.formatThumbUpCount}}">{{item.formatThumbUpCount}}人点赞</view>
+                            </view>
+                        </view>
+                        <view class="b1d">
+                            <view class="b1e"></view>
+                            <view class="b1h">
+                                <view catch:tap="handleDelete" class="b1i" data-idx="{{index}}"> 删除 </view>
+                                <view catch:tap="handleEdit" class="b1j" data-idx="{{index}}"> 编辑 </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
             </s>
-        </v>
-        <v class="tt" wx:elif="{{loadingFinish}}">
+        </view>
+        <view class="tt" wx:elif="{{loadingFinish}}">
             <g externalClass="bl4" src="https://promotion.pddpic.com/promo/ktt/wx/8825.png.slim.png"></g>
-            <v class="qu">暂无视频作品</v>
-        </v>
-    </v>
+            <view class="qu">暂无视频作品</view>
+        </view>
+    </view>
     <an id="_wxModal"></an>
 </r>

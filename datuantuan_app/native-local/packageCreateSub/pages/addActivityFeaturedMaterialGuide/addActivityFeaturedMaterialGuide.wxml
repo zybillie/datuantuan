@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace title="添加素材"></el>
-    <v class="bk6">
+    <view class="bk6">
         <a mode="widthFix" src="{{item}}" vClass="a4j" wx:for="{{images}}"></a>
-    </v>
+    </view>
     <hw bindconfirm="handleConfirm" data-log="7121954" okText="立即添加精选素材" type="confirm" wx:if="{{collectionActivityNo}}"></hw>
 </r>

@@ -1,5 +1,5 @@
-<v class="akr">
-    <v catchtap="q0" class="btn aks {{value<=min?'b':''}}">-</v>
+<view class="akr">
+    <view catchtap="q0" class="btn aks {{value<=min?'b':''}}">-</view>
     <input bindblur="handleInputChange" bindconfirm="handleInputChange" bindkeyboardheightchange="handleKeyboardChange" class="y4" cursorSpacing="19" type="number" value="{{value}}"></input>
-    <v catchtap="handleAdd" class="btn akt {{value>=max?'b':''}}">+</v>
-</v>
+    <view catchtap="handleAdd" class="btn akt {{value>=max?'b':''}}">+</view>
+</view>

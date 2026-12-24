@@ -1,83 +1,83 @@
 <template name="first-activity">
-    <v class="c6o {{rewardStatus===REWARD_STATUS.RECEIVE_SUCCESS?'awy':''}}">
-        <v class="c6q">{{missionName}}</v>
-        <v bind:tap="getFirstActivityReward" class="c6p" data-mission-sn="{{missionSn}}" data-reward-status="{{rewardStatus}}" data-rwd-model-id="{{rwdModelId}}">
-            <v class="a1v">
+    <view class="c6o {{rewardStatus===REWARD_STATUS.RECEIVE_SUCCESS?'awy':''}}">
+        <view class="c6q">{{missionName}}</view>
+        <view bind:tap="getFirstActivityReward" class="c6p" data-mission-sn="{{missionSn}}" data-reward-status="{{rewardStatus}}" data-rwd-model-id="{{rwdModelId}}">
+            <view class="a1v">
                 <block wx:if="{{rewardStatus===REWARD_STATUS.NOT_FINISH}}">未完成</block>
                 <block wx:elif="{{rewardStatus===REWARD_STATUS.CAN_RECEIVE}}">领取</block>
                 <block wx:elif="{{rewardStatus===REWARD_STATUS.RECEIVE_SUCCESS}}">已领取</block>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </template>
 <template name="progress">
-    <v class="c6d">
-        <v class="c6e">
-            <v class="c6f">
-                <v>{{missionName}}</v>
-                <v bind:tap="showSharePanel" class="b-">
-                    <v class="dvg">立即邀请</v>
-                </v>
-            </v>
-            <v class="aq1">
-                <v class="c6g {{rewardItem.hasFinish?'':'c6h'}}" wx:for="{{rewards}}" wx:for-item="rewardItem" wx:key="targetProgress">
-                    <v class="c6i">
-                        <v class="c6k">
-                            <text>¥</text>{{rewardItem.fmtReward}}</v>
-                    </v>
-                    <v class="c6j has-complete"></v>
-                    <v class="bpr">{{rewardItem.targetProgress}}人参团</v>
-                    <v bind:tap="receiveProgressReward" class="ca {{rewardItem.hasReceived?'awy':''}}" data-reward="{{rewardItem}}">{{rewardItem.hasReceived?'已领取':'领取'}}</v>
-                </v>
-                <v class="c6l c6m"></v>
-                <v class="c6l c6n" style="width: {{hasFinishLineWith}}rpx"></v>
-            </v>
-        </v>
-    </v>
+    <view class="c6d">
+        <view class="c6e">
+            <view class="c6f">
+                <view>{{missionName}}</view>
+                <view bind:tap="showSharePanel" class="b-">
+                    <view class="dvg">立即邀请</view>
+                </view>
+            </view>
+            <view class="aq1">
+                <view class="c6g {{rewardItem.hasFinish?'':'c6h'}}" wx:for="{{rewards}}" wx:for-item="rewardItem" wx:key="targetProgress">
+                    <view class="c6i">
+                        <view class="c6k">
+                            <text>¥</text>{{rewardItem.fmtReward}}</view>
+                    </view>
+                    <view class="c6j has-complete"></view>
+                    <view class="bpr">{{rewardItem.targetProgress}}人参团</view>
+                    <view bind:tap="receiveProgressReward" class="ca {{rewardItem.hasReceived?'awy':''}}" data-reward="{{rewardItem}}">{{rewardItem.hasReceived?'已领取':'领取'}}</view>
+                </view>
+                <view class="c6l c6m"></view>
+                <view class="c6l c6n" style="width: {{hasFinishLineWith}}rpx"></view>
+            </view>
+        </view>
+    </view>
 </template>
 <r style="display: contents">
     <el usePlace title="团长成长福利"></el>
-    <v class="c53"> 团长成长福利有效期至2022年6月20日，敬请期待更多活动
-</v>
+    <view class="c53"> 团长成长福利有效期至2022年6月20日，敬请期待更多活动
+</view>
     <block wx:if="{{inited}}">
-        <v class="c54" wx:if="{{!isBanned}}">
-            <v class="c55">
-                <v class="th">
+        <view class="c54" wx:if="{{!isBanned}}">
+            <view class="c55">
+                <view class="th">
                     <a src="wx/0995.png" vClass="c56"></a>
-                    <v class="a03">{{stageName}}</v>
-                </v>
-                <v class="c58">
-                    <v class="f-v">
-                        <v class="c59">
-                            <text>¥</text>{{claimedRedPackAmount}}</v>
-                        <v class="bq9">{{totalRedPackAmount}}元红包，已领取{{claimedRedPackAmount}}元</v>
-                    </v>
-                    <v bind:tap="goToRedpacket" class="c5_"> 去使用 <a src="wx/3700.png" vClass="ev"></a>
-                    </v>
-                </v>
-            </v>
-            <v class="c5-">
-                <v class="left"> 领红包 </v>
-                <v bind:tap="go2Redpacket" class="gn">
-                    <v>红包如何使用</v>
+                    <view class="a03">{{stageName}}</view>
+                </view>
+                <view class="c58">
+                    <view class="f-v">
+                        <view class="c59">
+                            <text>¥</text>{{claimedRedPackAmount}}</view>
+                        <view class="bq9">{{totalRedPackAmount}}元红包，已领取{{claimedRedPackAmount}}元</view>
+                    </view>
+                    <view bind:tap="goToRedpacket" class="c5_"> 去使用 <a src="wx/3700.png" vClass="ev"></a>
+                    </view>
+                </view>
+            </view>
+            <view class="c5-">
+                <view class="left"> 领红包 </view>
+                <view bind:tap="go2Redpacket" class="gn">
+                    <view>红包如何使用</view>
                     <a src="wx/c2ab.png" vClass="c6a"></a>
-                </v>
-            </v>
+                </view>
+            </view>
             <template is="{{item}}" data="{{...missionMap[item]}}" wx:for="{{missionTemplates}}" wx:key="missionModelId"></template>
-        </v>
-        <v class="c6r" wx:else>
+        </view>
+        <view class="c6r" wx:else>
             <a src="wx/b548.png" vClass="bl4"></a>
-            <v class="c6s">账户异常</v>
-            <v class="c6s">账户异常详情请咨询快团团官方客服</v>
-        </v>
+            <view class="c6s">账户异常</view>
+            <view class="c6s">账户异常详情请咨询快团团官方客服</view>
+        </view>
     </block>
     <eu bind:close="changeData" data-path="showSharePanel" data-value="{{false}}" shareParams="{{$shareInfoPosterMap[$shareConfig.type]}}" shareTrackingInfo="{{shareTrackingInfo}}" show="{{showSharePanel}}" type="{{$shareConfig.type}}"></eu>
     <c bind:close="handleClickRiskDialog" closeType="inner" wx:if="{{showReceiveFailDialog}}">
-        <v class="c6u">
-            <v class="c6v">
-                <v class="azn">账户异常，详情请咨询快团团官方客服</v>
-            </v>
+        <view class="c6u">
+            <view class="c6v">
+                <view class="azn">账户异常，详情请咨询快团团官方客服</view>
+            </view>
             <button bind:tap="handleClickRiskDialog" class="c6t">知道了</button>
-        </v>
+        </view>
     </c>
 </r>

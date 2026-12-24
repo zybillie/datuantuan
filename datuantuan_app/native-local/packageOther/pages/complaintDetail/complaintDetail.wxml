@@ -1,62 +1,62 @@
 <r style="display: contents">
-    <v class="ah5"></v>
+    <view class="ah5"></view>
     <el usePlace title="{{title}}"></el>
     <e useNew bindtap="goToOrderDetail" data-element="card" extParams="{{extParams}}" log="{{cardElSn}}" observerClass="dd3" wx:if="{{detail.parentOrderSn}}">
         <a src="{{detail.goodsImg}}" vClass="m4"></a>
-        <v class="fo">
-            <v class="fk3 t">订单编号：{{detail.parentOrderSn}}</v>
-        </v>
-        <v class="ev"></v>
+        <view class="fo">
+            <view class="fk3 t">订单编号：{{detail.parentOrderSn}}</view>
+        </view>
+        <view class="ev"></view>
     </e>
-    <v class="ah-">
-        <v class="dl">
-            <v class="lj">投诉时间：</v>
-            <v class="dd">{{detail.fmtComplaintAt}}</v>
-        </v>
-        <v class="dl">
-            <v class="lj">投诉原因：</v>
-            <v class="dd">{{COMPLAINT_2ND_TYPE_MAP[detail.complaintSecondType]||'其他'}}</v>
-        </v>
-        <v class="dl" wx:if="{{role==='c'}}">
-            <v class="lj">团员诉求：</v>
-            <v class="dd">
-                <v class="complaint-text">{{detail.contentText}}</v>
-                <v class="amw">
+    <view class="ah-">
+        <view class="dl">
+            <view class="lj">投诉时间：</view>
+            <view class="dd">{{detail.fmtComplaintAt}}</view>
+        </view>
+        <view class="dl">
+            <view class="lj">投诉原因：</view>
+            <view class="dd">{{COMPLAINT_2ND_TYPE_MAP[detail.complaintSecondType]||'其他'}}</view>
+        </view>
+        <view class="dl" wx:if="{{role==='c'}}">
+            <view class="lj">团员诉求：</view>
+            <view class="dd">
+                <view class="complaint-text">{{detail.contentText}}</view>
+                <view class="amw">
                     <ee noGrayBg canEdit="{{false}}" galleryUrl="{{detail.fmtContentImg}}" grap="{{16}}" imgClass="att" itemHeight="{{174}}" itemWidth="{{174}}"></ee>
-                </v>
-            </v>
-        </v>
-    </v>
+                </view>
+            </view>
+        </view>
+    </view>
     <t></t>
-    <v class="ha" wx:if="{{detail.parentOrderSn&&detail.orderComplaintStatus!==COMPLAINT_STATUS.COMPLETE}}">
-        <v class="ak4">
+    <view class="ha" wx:if="{{detail.parentOrderSn&&detail.orderComplaintStatus!==COMPLAINT_STATUS.COMPLETE}}">
+        <view class="ak4">
             <block wx:if="{{role==='b'}}">
-                <v bindtap="P7" class="btn as_">
+                <view bindtap="P7" class="btn as_">
                     <e useNew extParams="{{extParams}}" log="{{PAGE_EL_SN.detailAppealBtn}}"> {{APPEAL_STATUS_MAP[detail.appealStatus]||'我要申诉'}} </e>
-                </v>
-                <v bindtap="goToOrderDetail" class="btn as9" data-element="button">
+                </view>
+                <view bindtap="goToOrderDetail" class="btn as9" data-element="button">
                     <e useNew extParams="{{extParams}}" log="{{PAGE_EL_SN.detailHandleBtn}}"> 处理售后 </e>
-                </v>
+                </view>
             </block>
-            <v bindtap="withdraw" class="btn as_" wx:if="{{role==='c'}}">
+            <view bindtap="withdraw" class="btn as_" wx:if="{{role==='c'}}">
                 <e useNew extParams="{{extParams}}" log="{{PAGE_EL_SN.detailWithDrawBtn}}"> 投诉撤销 </e>
-            </v>
-        </v>
+            </view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <c bind:close="P_" closeType="inner" wx:if="{{showAppealFailDialog}}">
-        <v class="ak3">
-            <v class="t">本次申诉失败</v>
+        <view class="ak3">
+            <view class="t">本次申诉失败</view>
             <block wx:if="{{detail.curAppealCount===2}}">
-                <v class="dd"> 本单已申诉失败2次，不再支持申诉。 </v>
-                <v bindtap="P_" class="btn">知道了</v>
-                <v bindtap="forwardOfficialCustomer" class="c6t">
-                    <a src="wx/e468"></a> 联系官方客服 </v>
+                <view class="dd"> 本单已申诉失败2次，不再支持申诉。 </view>
+                <view bindtap="P_" class="btn">知道了</view>
+                <view bindtap="forwardOfficialCustomer" class="c6t">
+                    <a src="wx/e468"></a> 联系官方客服 </view>
             </block>
             <block wx:else>
-                <v class="dd"> {{detail.reply||'您提交的申诉经审核暂未通过。请认真遵守《快团团用户服务协议》等规定，共同创造良好的社群团购环境。'}} </v>
-                <v bindtap="P8" class="btn">再次申诉</v>
+                <view class="dd"> {{detail.reply||'您提交的申诉经审核暂未通过。请认真遵守《快团团用户服务协议》等规定，共同创造良好的社群团购环境。'}} </view>
+                <view bindtap="P8" class="btn">再次申诉</view>
             </block>
-        </v>
+        </view>
     </c>
 </r>

@@ -1,54 +1,54 @@
-<v class="gyf">
-    <v class="gyg">
-        <v bindtap="na" class="gyh">
+<view class="gyf">
+    <view class="gyg">
+        <view bindtap="na" class="gyh">
             <j externalClass="gyi" src="{{item.avatar}}"></j>
-            <v class="gyj">{{item.nickName}}</v>
-        </v>
+            <view class="gyj">{{item.nickName}}</view>
+        </view>
         <e useNew log="9706144">
-            <v bindtap="navToActivity" class="gyk" data-log="9706144">
+            <view bindtap="navToActivity" class="gyk" data-log="9706144">
                 <g externalClass="sk" mode="aspectFill" resizeWidth="288" src="{{item.goodsPicUrl}}"></g>
-                <v class="adg">
-                    <v class="gg3">
-                        <v class="d0">{{item.activityTitle}}</v>
-                        <v class="gyl" wx:if="{{item.hotSaleCount}}">今日热卖{{item.hotSaleCount}}件</v>
-                        <v class="gyl gym" wx:elif="{{item.isDefaultFreeExpress}}">全国包邮</v>
-                    </v>
-                    <v class="qb">
-                        <text>¥</text>{{item.goodsPrice}}</v>
-                </v>
-            </v>
+                <view class="adg">
+                    <view class="gg3">
+                        <view class="d0">{{item.activityTitle}}</view>
+                        <view class="gyl" wx:if="{{item.hotSaleCount}}">今日热卖{{item.hotSaleCount}}件</view>
+                        <view class="gyl gym" wx:elif="{{item.isDefaultFreeExpress}}">全国包邮</view>
+                    </view>
+                    <view class="qb">
+                        <text>¥</text>{{item.goodsPrice}}</view>
+                </view>
+            </view>
         </e>
-    </v>
-    <v class="gyn">
+    </view>
+    <view class="gyn">
         <block wx:if="{{redPacketInfo.totalNum}}">
             <block wx:if="{{redPacketInfo.couponAmount}}">
-                <v class="gyo">
-                    <text>¥</text>{{redPacketInfo.couponAmountYuan}}</v>
-                <v class="gyq">
+                <view class="gyo">
+                    <text>¥</text>{{redPacketInfo.couponAmountYuan}}</view>
+                <view class="gyq">
                     <block wx:if="{{redPacketInfo.couponThresholdYuan}}">满{{redPacketInfo.couponThresholdYuan}}可用</block>
                     <block wx:else>无门槛</block>
-                </v>
+                </view>
             </block>
-            <v class="gyp" wx:else>拼手气红包</v>
+            <view class="gyp" wx:else>拼手气红包</view>
             <block wx:if="{{redPacketInfo.isReceived}}">
-                <v bindtap="navToActivity" class="c65 gyr">去使用</v>
-                <v class="awy"></v>
+                <view bindtap="navToActivity" class="c65 gyr">去使用</view>
+                <view class="awy"></view>
             </block>
-            <v bindtap="Yx" class="c65" wx:else>
+            <view bindtap="Yx" class="c65" wx:else>
                 <e useNew log="9706143">立即领取</e>
-            </v>
+            </view>
         </block>
         <block wx:elif="{{mallCouponEventInfo.couponAmount}}">
-            <v class="gyo">
-                <text>¥</text>{{mallCouponEventInfo.couponAmountDesc}}</v>
-            <v class="gyq">新人立减</v>
+            <view class="gyo">
+                <text>¥</text>{{mallCouponEventInfo.couponAmountDesc}}</view>
+            <view class="gyq">新人立减</view>
             <block wx:if="{{mallCouponEventInfo.isReceived}}">
-                <v bindtap="navToActivity" class="c65 gyr">去使用</v>
-                <v class="awy"></v>
+                <view bindtap="navToActivity" class="c65 gyr">去使用</view>
+                <view class="awy"></view>
             </block>
-            <v bindtap="Yy" class="c65" wx:else>
+            <view bindtap="Yy" class="c65" wx:else>
                 <e useNew log="9706143">立即领取</e>
-            </v>
+            </view>
         </block>
-    </v>
-</v>
+    </view>
+</view>

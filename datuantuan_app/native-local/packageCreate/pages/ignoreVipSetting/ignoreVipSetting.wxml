@@ -1,28 +1,28 @@
 <r style="display: contents">
     <el usePlace title="会员折扣范围设置"></el>
-    <v class="d8s">
-        <v bindtap="handleChangeType" class="h9" data-type="{{VIP_DISCOUNT_GOODS_RANGE_TYPE.ALL}}">
-            <v class="t">{{isLotteryChain?'抽奖商品参与会员折扣':'全部商品参与会员折扣'}}</v>
-            <v class="vr" wx:if="{{vipDiscountGoodsRangeType===VIP_DISCOUNT_GOODS_RANGE_TYPE.ALL}}"></v>
-        </v>
-        <v bindtap="handleChangeType" class="h9" data-type="{{VIP_DISCOUNT_GOODS_RANGE_TYPE.NO}}">
-            <v class="t">{{isLotteryChain?'抽奖商品不参与会员折扣':'全部商品均不参与会员折扣'}}</v>
-            <v class="vr" wx:if="{{vipDiscountGoodsRangeType===VIP_DISCOUNT_GOODS_RANGE_TYPE.NO}}"></v>
-        </v>
-        <v bindtap="handleAddGoods" class="h9" wx:if="{{!isLotteryChain}}">
-            <v class="left">
-                <v class="t">部分商品不参与会员折扣</v>
-                <v class="d8t">
+    <view class="d8s">
+        <view bindtap="handleChangeType" class="h9" data-type="{{VIP_DISCOUNT_GOODS_RANGE_TYPE.ALL}}">
+            <view class="t">{{isLotteryChain?'抽奖商品参与会员折扣':'全部商品参与会员折扣'}}</view>
+            <view class="vr" wx:if="{{vipDiscountGoodsRangeType===VIP_DISCOUNT_GOODS_RANGE_TYPE.ALL}}"></view>
+        </view>
+        <view bindtap="handleChangeType" class="h9" data-type="{{VIP_DISCOUNT_GOODS_RANGE_TYPE.NO}}">
+            <view class="t">{{isLotteryChain?'抽奖商品不参与会员折扣':'全部商品均不参与会员折扣'}}</view>
+            <view class="vr" wx:if="{{vipDiscountGoodsRangeType===VIP_DISCOUNT_GOODS_RANGE_TYPE.NO}}"></view>
+        </view>
+        <view bindtap="handleAddGoods" class="h9" wx:if="{{!isLotteryChain}}">
+            <view class="left">
+                <view class="t">部分商品不参与会员折扣</view>
+                <view class="d8t">
                     <text>{{selectedGoodsList.length?'已选'+selectedGoodsList.length+'件商品':'去选择商品'}}</text>
                     <text class="d"></text>
-                </v>
-            </v>
-            <v class="vr" wx:if="{{vipDiscountGoodsRangeType===VIP_DISCOUNT_GOODS_RANGE_TYPE.PART}}"></v>
-        </v>
+                </view>
+            </view>
+            <view class="vr" wx:if="{{vipDiscountGoodsRangeType===VIP_DISCOUNT_GOODS_RANGE_TYPE.PART}}"></view>
+        </view>
         <t></t>
-        <v class="s-">
-            <v bindtap="onConfirm" class="zw">确定</v>
+        <view class="s-">
+            <view bindtap="onConfirm" class="zw">确定</view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

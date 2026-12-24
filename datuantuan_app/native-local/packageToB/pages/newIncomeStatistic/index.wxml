@@ -1,688 +1,688 @@
 <r style="display: contents">
     <el usePlace title="数据统计"></el>
     <e bind:onImpr="switchTabImprLogger" style="margin-bottom: {{fromMall?24:0}}rpx" wx:if="{{topTab.length}}">
-        <v class="gok">
-            <v bindtap="switchTab" class="gol" data-item="{{item}}" wx:for="{{topTab}}" wx:key="index">
+        <view class="gok">
+            <view bindtap="switchTab" class="gol" data-item="{{item}}" wx:for="{{topTab}}" wx:key="index">
                 <text class="{{item.key===activeTab?'lz':''}}">{{item.desc}}</text>
-            </v>
-        </v>
+            </view>
+        </view>
     </e>
-    <v class="gom go_" wx:if="{{!isUserDataTab}}">
+    <view class="gom go_" wx:if="{{!isUserDataTab}}">
         <e bind:onImpr="bonusHintBarImprLogger" wx:if="{{!(isShareHelpSell||isHelpDistribution||isSiteCommission)&&commissionDtos.preCommissionAmount>0}}">
-            <v bindtap="navToCommissionToBePay" class="gpf">
-                <v class="di2">您有{{commissionDtos.preCommissionAmount}}元帮卖佣金待发放</v>
-                <v class="di4"></v>
-            </v>
+            <view bindtap="navToCommissionToBePay" class="gpf">
+                <view class="di2">您有{{commissionDtos.preCommissionAmount}}元帮卖佣金待发放</view>
+                <view class="di4"></view>
+            </view>
         </e>
         <swiper autoplay circular vertical bindchange="bE" class="nw" duration="1000" easingFunction="linear" interval="{{tipsSwiperInterval}}" wx:if="{{tipsVos.length}}">
             <swiper-item catch:touchmove="bG" wx:for="{{tipsVos}}" wx:key="index">
-                <v bind:tap="bH" class="gpf" data-item="{{item}}">
-                    <v class="di2">
+                <view bind:tap="bH" class="gpf" data-item="{{item}}">
+                    <view class="di2">
                         <h5 content="{{item.content}}" fontSize="{{tipsSwiperMarqueeFontSize}}" isActive="{{tipsSwiperCurrent===index}}" maxWidth="{{tipsSwiperMarqueeMaxWidth}}"></h5>
-                    </v>
-                    <v class="di4" wx:if="{{item.item}}"></v>
-                </v>
+                    </view>
+                    <view class="di4" wx:if="{{item.item}}"></view>
+                </view>
             </swiper-item>
         </swiper>
-        <v class="gon">收入分析</v>
-        <v class="cmf" wx:if="{{isHelpDistribution||isShareHelpSell}}">帮卖团长佣金到账有10分钟左右延迟，请耐心等待</v>
-        <v class="go- {{!isDistribution&&!isShareSelfSell&&!isHelpDistribution&&!isShareHelpSell&&!isSiteCommission&&showMallHelpSell?'goj':''}}">
-            <v class="gpg">
-                <v class="gph">
-                    <v class="gpi gps" wx:if="{{(isShareHelpSell||isHelpDistribution||isSiteCommission)&&commissionDtos.preCommissionAmount>0?'flex-row':''}}">
-                        <v class="gpm">已入账收入</v>
-                        <v class="gpj">
+        <view class="gon">收入分析</view>
+        <view class="cmf" wx:if="{{isHelpDistribution||isShareHelpSell}}">帮卖团长佣金到账有10分钟左右延迟，请耐心等待</view>
+        <view class="go- {{!isDistribution&&!isShareSelfSell&&!isHelpDistribution&&!isShareHelpSell&&!isSiteCommission&&showMallHelpSell?'goj':''}}">
+            <view class="gpg">
+                <view class="gph">
+                    <view class="gpi gps" wx:if="{{(isShareHelpSell||isHelpDistribution||isSiteCommission)&&commissionDtos.preCommissionAmount>0?'flex-row':''}}">
+                        <view class="gpm">已入账收入</view>
+                        <view class="gpj">
                             <text class="gpk">¥</text>
                             <text class="gpl">{{incomeAnalysis.actualIncome}}</text>
-                        </v>
-                    </v>
-                    <v class="gpi" wx:else>
-                        <v class="gpj">
+                        </view>
+                    </view>
+                    <view class="gpi" wx:else>
+                        <view class="gpj">
                             <text class="gpk">¥</text>
                             <text class="gpl">{{incomeAnalysis.actualIncome}}</text>
-                        </v>
-                        <v class="gpm">已入账收入</v>
-                    </v>
-                    <v class="gpn">
+                        </view>
+                        <view class="gpm">已入账收入</view>
+                    </view>
+                    <view class="gpn">
                         <e bind:onImpr="incomeAnalyseImprLogger">
-                            <v bindtap="jumpToDraw" class="gpo">提现</v>
+                            <view bindtap="jumpToDraw" class="gpo">提现</view>
                         </e>
-                    </v>
-                </v>
-                <v class="gpq" wx:if="{{(isShareHelpSell||isHelpDistribution||isSiteCommission)&&commissionDtos.preCommissionAmount>0}}">
-                    <v class="gpi gps">
-                        <v class="gpm">待入账收入</v>
-                        <v class="gpj">
+                    </view>
+                </view>
+                <view class="gpq" wx:if="{{(isShareHelpSell||isHelpDistribution||isSiteCommission)&&commissionDtos.preCommissionAmount>0}}">
+                    <view class="gpi gps">
+                        <view class="gpm">待入账收入</view>
+                        <view class="gpj">
                             <text class="gpk">¥</text>
                             <text class="gpl">{{commissionDtos.preCommissionAmount}}</text>
-                        </v>
-                    </v>
-                    <v class="gpn">
-                        <v class="gpp">何时到账</v>
-                        <v bindtap="openRequestDialog" class="gpr"></v>
-                    </v>
-                </v>
-            </v>
-            <v class="gpt" wx:if="{{isDistribution||isShareSelfSell}}">
-                <v class="gpu">
-                    <v class="gpw">收入 <v bindtap="showStatIncomeHint" class="gpx"></v>
-                    </v>
-                    <v class="dcb" wx:if="{{!isHelpSellTab}}">
-                        <v class="gpy">自卖金额</v>
-                        <v class="gp1">+{{incomeAnalysis.selfIncome}}</v>
-                    </v>
-                    <v class="dcb" wx:if="{{!isSelfTab}}">
-                        <v class="gpy">帮卖金额</v>
-                        <v class="gp1">+{{incomeAnalysis.helpSellIncome}}</v>
-                    </v>
-                </v>
-                <v class="gpv">
-                    <v class="gpw">支出</v>
-                    <v class="dcb" wx:if="{{isSetMentionCommission&&!isHelpSellTab}}">
-                        <v class="gpy">自提点佣金</v>
-                        <v class="gp1">-{{incomeAnalysis.siteBonusRealOut||0}}</v>
-                    </v>
-                    <v class="dcb" wx:if="{{isTotalTab||isHelpSellTab}}">
-                        <v class="gpy">帮卖佣金</v>
-                        <v class="gp1">
+                        </view>
+                    </view>
+                    <view class="gpn">
+                        <view class="gpp">何时到账</view>
+                        <view bindtap="openRequestDialog" class="gpr"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="gpt" wx:if="{{isDistribution||isShareSelfSell}}">
+                <view class="gpu">
+                    <view class="gpw">收入 <view bindtap="showStatIncomeHint" class="gpx"></view>
+                    </view>
+                    <view class="dcb" wx:if="{{!isHelpSellTab}}">
+                        <view class="gpy">自卖金额</view>
+                        <view class="gp1">+{{incomeAnalysis.selfIncome}}</view>
+                    </view>
+                    <view class="dcb" wx:if="{{!isSelfTab}}">
+                        <view class="gpy">帮卖金额</view>
+                        <view class="gp1">+{{incomeAnalysis.helpSellIncome}}</view>
+                    </view>
+                </view>
+                <view class="gpv">
+                    <view class="gpw">支出</view>
+                    <view class="dcb" wx:if="{{isSetMentionCommission&&!isHelpSellTab}}">
+                        <view class="gpy">自提点佣金</view>
+                        <view class="gp1">-{{incomeAnalysis.siteBonusRealOut||0}}</view>
+                    </view>
+                    <view class="dcb" wx:if="{{isTotalTab||isHelpSellTab}}">
+                        <view class="gpy">帮卖佣金</view>
+                        <view class="gp1">
                             <text>-</text>
                             <text wx:if="{{incomeAnalysis.copyFixedCommission>0}}">{{incomeAnalysis.copyFixedCommission}}</text>
                             <text wx:else>{{incomeAnalysis.commissionOut}}</text>
-                        </v>
-                    </v>
-                    <v class="dcb" wx:if="{{isTotalTab||isHelpSellTab}}">
-                        <v class="gpy">推荐佣金</v>
-                        <v class="gp1">-{{incomeAnalysis.recommendCommission}}</v>
-                    </v>
+                        </view>
+                    </view>
+                    <view class="dcb" wx:if="{{isTotalTab||isHelpSellTab}}">
+                        <view class="gpy">推荐佣金</view>
+                        <view class="gp1">-{{incomeAnalysis.recommendCommission}}</view>
+                    </view>
                     <block wx:if="{{isTotalTab}}">
-                        <v class="dcb">
-                            <v class="gpy">退款金额</v>
-                            <v class="gp1">-{{incomeAnalysis.totalRefundAmount}}</v>
-                        </v>
-                        <v class="dcb gpz">
-                            <v bindtap="jumpToFreeService" class="gpy gpz">技术服务费 <v class="gp0"></v>
-                            </v>
-                            <v class="gp1">-{{incomeAnalysis.totalServiceFee}}</v>
-                        </v>
+                        <view class="dcb">
+                            <view class="gpy">退款金额</view>
+                            <view class="gp1">-{{incomeAnalysis.totalRefundAmount}}</view>
+                        </view>
+                        <view class="dcb gpz">
+                            <view bindtap="jumpToFreeService" class="gpy gpz">技术服务费 <view class="gp0"></view>
+                            </view>
+                            <view class="gp1">-{{incomeAnalysis.totalServiceFee}}</view>
+                        </view>
                     </block>
-                    <v class="dcb" wx:if="{{isTotalTab||isHelpSellTab}}">
-                        <v class="gpy">团长专属佣金</v>
-                        <v class="gp1">-{{incomeAnalysis.extraCommission}}</v>
-                    </v>
+                    <view class="dcb" wx:if="{{isTotalTab||isHelpSellTab}}">
+                        <view class="gpy">团长专属佣金</view>
+                        <view class="gp1">-{{incomeAnalysis.extraCommission}}</view>
+                    </view>
                     <block wx:if="{{isTotalTab}}">
-                        <v class="dcb">
-                            <v class="gpy">其他技术服务费</v>
-                            <v class="gp1">-{{incomeAnalysis.supplyCaptTradingCommissionOut}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">附加技术服务费</v>
-                            <v class="gp1">-{{incomeAnalysis.topCaptPlateFeeCommissionOut||0}}</v>
-                        </v>
+                        <view class="dcb">
+                            <view class="gpy">其他技术服务费</view>
+                            <view class="gp1">-{{incomeAnalysis.supplyCaptTradingCommissionOut}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">附加技术服务费</view>
+                            <view class="gp1">-{{incomeAnalysis.topCaptPlateFeeCommissionOut||0}}</view>
+                        </view>
                     </block>
                     <block wx:if="{{isSelfTab}}">
-                        <v class="dcb">
-                            <v class="gpy">退款金额</v>
-                            <v class="gp1">-{{incomeAnalysis.selfRefundAmount}}</v>
-                        </v>
-                        <v class="dcb gpz">
-                            <v bindtap="jumpToFreeService" class="gpy gpz">技术服务费 <v class="gp0"></v>
-                            </v>
-                            <v class="gp1">-{{incomeAnalysis.selfServiceFee}}</v>
-                        </v>
+                        <view class="dcb">
+                            <view class="gpy">退款金额</view>
+                            <view class="gp1">-{{incomeAnalysis.selfRefundAmount}}</view>
+                        </view>
+                        <view class="dcb gpz">
+                            <view bindtap="jumpToFreeService" class="gpy gpz">技术服务费 <view class="gp0"></view>
+                            </view>
+                            <view class="gp1">-{{incomeAnalysis.selfServiceFee}}</view>
+                        </view>
                     </block>
                     <block wx:if="{{isHelpSellTab}}">
-                        <v class="dcb">
-                            <v class="gpy">退款金额</v>
-                            <v class="gp1">-{{incomeAnalysis.helpSellRefundAmount}}</v>
-                        </v>
-                        <v class="dcb gpz">
-                            <v bindtap="jumpToFreeService" class="gpy gpz">技术服务费 <v class="gp0"></v>
-                            </v>
-                            <v class="gp1">-{{incomeAnalysis.helpSellServiceFee}}</v>
-                        </v>
+                        <view class="dcb">
+                            <view class="gpy">退款金额</view>
+                            <view class="gp1">-{{incomeAnalysis.helpSellRefundAmount}}</view>
+                        </view>
+                        <view class="dcb gpz">
+                            <view bindtap="jumpToFreeService" class="gpy gpz">技术服务费 <view class="gp0"></view>
+                            </view>
+                            <view class="gp1">-{{incomeAnalysis.helpSellServiceFee}}</view>
+                        </view>
                     </block>
-                    <v class="dcb" wx:if="{{isDistribution&&incomeAnalysis.channelAndPlatCommissionNumber&&(isTotalTab||isHelpSellTab)}}">
-                        <v class="gpy">管道佣金</v>
-                        <v class="gp1">-{{incomeAnalysis.channelAndPlatCommission}}</v>
-                    </v>
-                </v>
-            </v>
-            <v class="gpt" wx:elif="{{isHelpDistribution||isShareHelpSell}}">
-                <v class="gpu">
-                    <v class="gpw">收入 <v bindtap="showStatIncomeHint" class="gpx"></v>
-                    </v>
+                    <view class="dcb" wx:if="{{isDistribution&&incomeAnalysis.channelAndPlatCommissionNumber&&(isTotalTab||isHelpSellTab)}}">
+                        <view class="gpy">管道佣金</view>
+                        <view class="gp1">-{{incomeAnalysis.channelAndPlatCommission}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="gpt" wx:elif="{{isHelpDistribution||isShareHelpSell}}">
+                <view class="gpu">
+                    <view class="gpw">收入 <view bindtap="showStatIncomeHint" class="gpx"></view>
+                    </view>
                     <block wx:if="{{isSecondLevelHelpSell||isCopyCopyMiddleOwner}}">
-                        <v class="dcb">
-                            <v class="gpy">帮卖佣金收入</v>
-                            <v class="gp1">+{{incomeAnalysis.commissionIn}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">推荐佣金收入</v>
-                            <v class="gp1">+{{incomeAnalysis.recommendCommissionIn}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">专属佣金收入</v>
-                            <v class="gp1">+{{incomeAnalysis.extraCommissionIn}}</v>
-                        </v>
+                        <view class="dcb">
+                            <view class="gpy">帮卖佣金收入</view>
+                            <view class="gp1">+{{incomeAnalysis.commissionIn}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">推荐佣金收入</view>
+                            <view class="gp1">+{{incomeAnalysis.recommendCommissionIn}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">专属佣金收入</view>
+                            <view class="gp1">+{{incomeAnalysis.extraCommissionIn}}</view>
+                        </view>
                     </block>
                     <block wx:else>
-                        <v class="dcb" wx:if="{{!isHelpSellTab}}">
-                            <v class="gpy">帮卖佣金收入</v>
-                            <v class="gp1">
+                        <view class="dcb" wx:if="{{!isHelpSellTab}}">
+                            <view class="gpy">帮卖佣金收入</view>
+                            <view class="gp1">
                                 <text>+</text>
                                 <text wx:if="{{incomeAnalysis.copyFixedCommission>0}}">{{incomeAnalysis.copyFixedCommission}}</text>
                                 <text wx:else>{{incomeAnalysis.commissionIn}}</text>
-                            </v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">推荐佣金收入</v>
-                            <v class="gp1">+{{incomeAnalysis.recommendCommissionIn||0}}</v>
-                        </v>
-                        <v class="dcb" wx:if="{{incomeAnalysis.extraCommission}}">
-                            <v class="gpy">专属佣金收入</v>
-                            <v class="gp1">+{{incomeAnalysis.extraCommission}}</v>
-                        </v>
+                            </view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">推荐佣金收入</view>
+                            <view class="gp1">+{{incomeAnalysis.recommendCommissionIn||0}}</view>
+                        </view>
+                        <view class="dcb" wx:if="{{incomeAnalysis.extraCommission}}">
+                            <view class="gpy">专属佣金收入</view>
+                            <view class="gp1">+{{incomeAnalysis.extraCommission}}</view>
+                        </view>
                     </block>
-                    <v class="dcb" wx:if="{{isSiteCommission}}">
-                        <v class="gpy">自提点佣金收入</v>
-                        <v class="gp1">+{{incomeAnalysis.siteBonusIn}}</v>
-                    </v>
-                </v>
-                <v class="gpv">
-                    <v class="gpw">支出</v>
+                    <view class="dcb" wx:if="{{isSiteCommission}}">
+                        <view class="gpy">自提点佣金收入</view>
+                        <view class="gp1">+{{incomeAnalysis.siteBonusIn}}</view>
+                    </view>
+                </view>
+                <view class="gpv">
+                    <view class="gpw">支出</view>
                     <block wx:if="{{isSecondLevelHelpSell||isCopyCopyMiddleOwner}}">
-                        <v class="dcb">
-                            <v class="gpy">帮卖佣金支出</v>
-                            <v class="gp1">-{{incomeAnalysis.commissionOut}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">推荐佣金</v>
-                            <v class="gp1">-{{incomeAnalysis.recommendCommissionOut}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">专属佣金</v>
-                            <v class="gp1">-{{incomeAnalysis.extraCommissionOut}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">退款帮卖佣金</v>
-                            <v class="gp1">-{{incomeAnalysis.commissionBackByRefund}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">退款专属佣金</v>
-                            <v class="gp1">-{{incomeAnalysis.extraCommissionDrawBack}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">退款推荐佣金</v>
-                            <v class="gp1">-{{incomeAnalysis.recommendCommissionInDrawBack||0}}</v>
-                        </v>
+                        <view class="dcb">
+                            <view class="gpy">帮卖佣金支出</view>
+                            <view class="gp1">-{{incomeAnalysis.commissionOut}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">推荐佣金</view>
+                            <view class="gp1">-{{incomeAnalysis.recommendCommissionOut}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">专属佣金</view>
+                            <view class="gp1">-{{incomeAnalysis.extraCommissionOut}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">退款帮卖佣金</view>
+                            <view class="gp1">-{{incomeAnalysis.commissionBackByRefund}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">退款专属佣金</view>
+                            <view class="gp1">-{{incomeAnalysis.extraCommissionDrawBack}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">退款推荐佣金</view>
+                            <view class="gp1">-{{incomeAnalysis.recommendCommissionInDrawBack||0}}</view>
+                        </view>
                     </block>
                     <block wx:else>
-                        <v class="dcb">
-                            <v class="gpy">退款帮卖佣金</v>
-                            <v class="gp1">
+                        <view class="dcb">
+                            <view class="gpy">退款帮卖佣金</view>
+                            <view class="gp1">
                                 <text>-</text>
                                 <text wx:if="{{incomeAnalysis.copyFixedCommissionDrawBack>0}}">{{incomeAnalysis.copyFixedCommissionDrawBack}}</text>
                                 <text wx:else>{{incomeAnalysis.commissionBackByRefund}}</text>
-                            </v>
-                        </v>
-                        <v class="dcb" wx:if="{{incomeAnalysis.extraCommissionDrawBack}}">
-                            <v class="gpy">退款专属佣金</v>
-                            <v class="gp1">-{{incomeAnalysis.extraCommissionDrawBack}}</v>
-                        </v>
-                        <v class="dcb">
-                            <v class="gpy">退款推荐佣金</v>
-                            <v class="gp1">-{{incomeAnalysis.recommendCommissionInDrawBack||0}}</v>
-                        </v>
+                            </view>
+                        </view>
+                        <view class="dcb" wx:if="{{incomeAnalysis.extraCommissionDrawBack}}">
+                            <view class="gpy">退款专属佣金</view>
+                            <view class="gp1">-{{incomeAnalysis.extraCommissionDrawBack}}</view>
+                        </view>
+                        <view class="dcb">
+                            <view class="gpy">退款推荐佣金</view>
+                            <view class="gp1">-{{incomeAnalysis.recommendCommissionInDrawBack||0}}</view>
+                        </view>
                     </block>
-                    <v class="dcb" wx:if="{{isSiteCommission}}">
-                        <v class="gpy">退款自提点佣金</v>
-                        <v class="gp1">-{{incomeAnalysis.siteBonusBackByRefund}}</v>
-                    </v>
-                </v>
-            </v>
-            <v class="gpt" wx:elif="{{isSiteCommission}}">
-                <v class="gpu">
-                    <v class="gpw">收入</v>
-                    <v class="dcb">
-                        <v class="gpy">自提点佣金</v>
-                        <v class="gp1">+{{incomeAnalysis.siteBonusIn}}</v>
-                    </v>
-                </v>
-                <v class="gpv">
-                    <v class="gpw">支出</v>
-                    <v class="dcb">
-                        <v class="gpy">自提点佣金回收</v>
-                        <v class="gp1">-{{incomeAnalysis.siteBonusBackByRefund}}</v>
-                    </v>
-                </v>
-            </v>
-            <v class="goz" wx:elif="{{!showMallHelpSell}}">
-                <v class="go1">
-                    <v class="go2"> {{incomeAnalysis.totalIncome}} </v>
-                    <v class="go4 gpz">
+                    <view class="dcb" wx:if="{{isSiteCommission}}">
+                        <view class="gpy">退款自提点佣金</view>
+                        <view class="gp1">-{{incomeAnalysis.siteBonusBackByRefund}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="gpt" wx:elif="{{isSiteCommission}}">
+                <view class="gpu">
+                    <view class="gpw">收入</view>
+                    <view class="dcb">
+                        <view class="gpy">自提点佣金</view>
+                        <view class="gp1">+{{incomeAnalysis.siteBonusIn}}</view>
+                    </view>
+                </view>
+                <view class="gpv">
+                    <view class="gpw">支出</view>
+                    <view class="dcb">
+                        <view class="gpy">自提点佣金回收</view>
+                        <view class="gp1">-{{incomeAnalysis.siteBonusBackByRefund}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="goz" wx:elif="{{!showMallHelpSell}}">
+                <view class="go1">
+                    <view class="go2"> {{incomeAnalysis.totalIncome}} </view>
+                    <view class="go4 gpz">
                         <text>总收入</text>
-                        <v bindtap="showIncomeSubsidyHint" class="gpa" wx:if="{{subsidyNumber>0}}">
-                            <v class="gpb" wx:if="{{incomeSubsidyHintVisible}}">
-                                <v>含平台补贴<text>{{subsidyNumber}}</text>元</v>
-                                <v wx:if="{{couponCount}}">，共使用红包{{couponCount}}个</v>
-                                <v catchtap="hideIncomeSubsidyHint" class="gpc"></v>
-                            </v>
-                        </v>
-                    </v>
-                </v>
-                <v class="go1">
-                    <v class="go2"> {{incomeAnalysis.totalRefundAmount}} </v>
-                    <v class="go4">已退款</v>
-                </v>
-                <v class="go1">
-                    <v class="go2"> {{incomeAnalysis.totalServiceFee}} </v>
-                    <v bindtap="jumpToFreeService" class="go4"> 技术服务费<text class="gpe">0.6%</text>
-                        <v class="gpd"></v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
+                        <view bindtap="showIncomeSubsidyHint" class="gpa" wx:if="{{subsidyNumber>0}}">
+                            <view class="gpb" wx:if="{{incomeSubsidyHintVisible}}">
+                                <view>含平台补贴<text>{{subsidyNumber}}</text>元</view>
+                                <view wx:if="{{couponCount}}">，共使用红包{{couponCount}}个</view>
+                                <view catchtap="hideIncomeSubsidyHint" class="gpc"></view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="go1">
+                    <view class="go2"> {{incomeAnalysis.totalRefundAmount}} </view>
+                    <view class="go4">已退款</view>
+                </view>
+                <view class="go1">
+                    <view class="go2"> {{incomeAnalysis.totalServiceFee}} </view>
+                    <view bindtap="jumpToFreeService" class="go4"> 技术服务费<text class="gpe">0.6%</text>
+                        <view class="gpd"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
     <include src="d.wxml"></include>
-    <v class="gom gp2" wx:if="{{followPathAnalyseVisible&&isUserDataTab}}">
-        <v class="gon">
-            <v class="gqg">跟团路径分析</v>
-            <v class="goo">
-                <v bindtap="navToTrafficDictionary" class="gop">流量宝典</v>
-                <v class="goq"></v>
-            </v>
-        </v>
-        <v class="gp3" style="padding-bottom: 32rpx">
-            <v class="gp4">
-                <v class="gp5">
-                    <v class="gp6">团访问人数</v>
-                    <v class="gp7">{{flowStatsAnalysisVO.uv}}</v>
-                </v>
-                <v class="gp5">
-                    <v class="gp6">商品访问人数</v>
-                    <v class="gp7">{{flowStatsAnalysisVO.goodsImprUv}}</v>
-                </v>
-                <v class="gp5">
-                    <v class="gp6">下单页访问人数</v>
-                    <v class="gp7">{{flowStatsAnalysisVO.orderPageUv}}</v>
-                </v>
-                <v class="gp5">
-                    <v class="gp6">支付人数</v>
-                    <v class="gp7">{{flowStatsAnalysisVO.orderUserCnt}}</v>
-                </v>
-                <v class="gp8">
-                    <v class="gp9">
-                        <v class="gp_">转化率</v>
-                        <v class="gp-">{{flowStatsAnalysisVO.activityUvGoodsImprUvRate}}%</v>
-                    </v>
-                    <v class="gp9">
-                        <v class="gp_">转化率</v>
-                        <v class="gp-">{{flowStatsAnalysisVO.goodsImprUvOrderPageUvRate}}%</v>
-                    </v>
-                    <v class="gp9">
-                        <v class="gp_">转化率</v>
-                        <v class="gp-">{{flowStatsAnalysisVO.orderPageUvOrderUserCntRate}}%</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="gom gki" wx:if="{{userSortVisible&&isUserDataTab}}">
-        <v class="gon">
-            <v class="gqg">用户分类</v>
-            <v class="goo">
-                <v bindtap="nvToUserProfile" class="gop">用户画像</v>
-                <v class="goq"></v>
-            </v>
-        </v>
-        <v class="user-sort__type-container">
-            <v class="gqa">
-                <v class="gqb">
-                    <v>已下单用户</v>
-                    <v bindtap="handleUserAnalyseHint" class="gqc" data-hint-type="{{USER_ANALYSE_HINT_TYPE.NEW_OLD_USER}}"></v>
-                </v>
-                <v class="goz go0">
+    <view class="gom gp2" wx:if="{{followPathAnalyseVisible&&isUserDataTab}}">
+        <view class="gon">
+            <view class="gqg">跟团路径分析</view>
+            <view class="goo">
+                <view bindtap="navToTrafficDictionary" class="gop">流量宝典</view>
+                <view class="goq"></view>
+            </view>
+        </view>
+        <view class="gp3" style="padding-bottom: 32rpx">
+            <view class="gp4">
+                <view class="gp5">
+                    <view class="gp6">团访问人数</view>
+                    <view class="gp7">{{flowStatsAnalysisVO.uv}}</view>
+                </view>
+                <view class="gp5">
+                    <view class="gp6">商品访问人数</view>
+                    <view class="gp7">{{flowStatsAnalysisVO.goodsImprUv}}</view>
+                </view>
+                <view class="gp5">
+                    <view class="gp6">下单页访问人数</view>
+                    <view class="gp7">{{flowStatsAnalysisVO.orderPageUv}}</view>
+                </view>
+                <view class="gp5">
+                    <view class="gp6">支付人数</view>
+                    <view class="gp7">{{flowStatsAnalysisVO.orderUserCnt}}</view>
+                </view>
+                <view class="gp8">
+                    <view class="gp9">
+                        <view class="gp_">转化率</view>
+                        <view class="gp-">{{flowStatsAnalysisVO.activityUvGoodsImprUvRate}}%</view>
+                    </view>
+                    <view class="gp9">
+                        <view class="gp_">转化率</view>
+                        <view class="gp-">{{flowStatsAnalysisVO.goodsImprUvOrderPageUvRate}}%</view>
+                    </view>
+                    <view class="gp9">
+                        <view class="gp_">转化率</view>
+                        <view class="gp-">{{flowStatsAnalysisVO.orderPageUvOrderUserCntRate}}%</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="gom gki" wx:if="{{userSortVisible&&isUserDataTab}}">
+        <view class="gon">
+            <view class="gqg">用户分类</view>
+            <view class="goo">
+                <view bindtap="nvToUserProfile" class="gop">用户画像</view>
+                <view class="goq"></view>
+            </view>
+        </view>
+        <view class="user-sort__type-container">
+            <view class="gqa">
+                <view class="gqb">
+                    <view>已下单用户</view>
+                    <view bindtap="handleUserAnalyseHint" class="gqc" data-hint-type="{{USER_ANALYSE_HINT_TYPE.NEW_OLD_USER}}"></view>
+                </view>
+                <view class="goz go0">
                     <e bind:onImpr="orderUserAnalysisImprLogger" observerClass="ca2"></e>
-                    <v bindtap="jumpToUserStatistic" class="go1" data-user-type="{{USER_TYPE.NEW}}">
-                        <v class="go4">新用户 <v class="go5"></v>
-                        </v>
-                        <v class="go2">{{orderUserAnalysis.newCount}}</v>
-                    </v>
-                    <v bindtap="jumpToUserStatistic" class="go1" data-user-type="{{USER_TYPE.OLD}}">
-                        <v class="go4">老用户 <v class="go5"></v>
-                        </v>
-                        <v class="go2">{{orderUserAnalysis.oldDriverCount}}</v>
-                    </v>
-                    <v bindtap="jumpToUserStatistic" class="go1" data-user-type="{{USER_TYPE.RETURN}}">
-                        <v class="go4">回流用户 <v class="go5"></v>
-                        </v>
-                        <v class="go2">{{orderUserAnalysis.backCount}}</v>
-                    </v>
-                </v>
-            </v>
-            <v class="gqa">
-                <v class="gqb">
-                    <v>潜力下单用户</v>
-                    <v bindtap="handleUserAnalyseHint" class="gqc" data-hint-type="{{USER_ANALYSE_HINT_TYPE.POTENTIAL_USER}}"></v>
-                </v>
-                <v class="goz go0">
+                    <view bindtap="jumpToUserStatistic" class="go1" data-user-type="{{USER_TYPE.NEW}}">
+                        <view class="go4">新用户 <view class="go5"></view>
+                        </view>
+                        <view class="go2">{{orderUserAnalysis.newCount}}</view>
+                    </view>
+                    <view bindtap="jumpToUserStatistic" class="go1" data-user-type="{{USER_TYPE.OLD}}">
+                        <view class="go4">老用户 <view class="go5"></view>
+                        </view>
+                        <view class="go2">{{orderUserAnalysis.oldDriverCount}}</view>
+                    </view>
+                    <view bindtap="jumpToUserStatistic" class="go1" data-user-type="{{USER_TYPE.RETURN}}">
+                        <view class="go4">回流用户 <view class="go5"></view>
+                        </view>
+                        <view class="go2">{{orderUserAnalysis.backCount}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="gqa">
+                <view class="gqb">
+                    <view>潜力下单用户</view>
+                    <view bindtap="handleUserAnalyseHint" class="gqc" data-hint-type="{{USER_ANALYSE_HINT_TYPE.POTENTIAL_USER}}"></view>
+                </view>
+                <view class="goz go0">
                     <e bind:onImpr="potentialUserImprLogger" observerClass="ca2"></e>
-                    <v bindtap="navToPotentialUser" class="go1" data-user-type="{{POTENTIAL_USER_TYPE.NON_ACTIVATE_USER_CNT}}">
-                        <v class="go4">待激活用户 <v class="go5"></v>
-                        </v>
-                        <v class="go2">{{potentialUserAnalysisVO.nonActivateUserCnt}}</v>
-                    </v>
-                    <v bindtap="navToPotentialUser" class="go1" data-user-type="{{POTENTIAL_USER_TYPE.HIGH_POTENTIAL_USER_CNT}}">
-                        <v class="go4">高潜下单用户 <v class="go5"></v>
-                        </v>
-                        <v class="go2">{{potentialUserAnalysisVO.highPotentialUserCnt}}</v>
-                    </v>
-                    <v bindtap="navToPotentialUser" class="go1" data-user-type="{{POTENTIAL_USER_TYPE.REPEAT_ORDER_USER_CNT}}">
-                        <v class="go4">复购用户 <v class="go5"></v>
-                        </v>
-                        <v class="go2">{{potentialUserAnalysisVO.repeatOrderUserCnt}}</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
+                    <view bindtap="navToPotentialUser" class="go1" data-user-type="{{POTENTIAL_USER_TYPE.NON_ACTIVATE_USER_CNT}}">
+                        <view class="go4">待激活用户 <view class="go5"></view>
+                        </view>
+                        <view class="go2">{{potentialUserAnalysisVO.nonActivateUserCnt}}</view>
+                    </view>
+                    <view bindtap="navToPotentialUser" class="go1" data-user-type="{{POTENTIAL_USER_TYPE.HIGH_POTENTIAL_USER_CNT}}">
+                        <view class="go4">高潜下单用户 <view class="go5"></view>
+                        </view>
+                        <view class="go2">{{potentialUserAnalysisVO.highPotentialUserCnt}}</view>
+                    </view>
+                    <view bindtap="navToPotentialUser" class="go1" data-user-type="{{POTENTIAL_USER_TYPE.REPEAT_ORDER_USER_CNT}}">
+                        <view class="go4">复购用户 <view class="go5"></view>
+                        </view>
+                        <view class="go2">{{potentialUserAnalysisVO.repeatOrderUserCnt}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
     <block wx:if="{{isTotalTab}}">
-        <v class="gom go9" wx:if="{{orderAmountYuan}}">
-            <v class="gon"> 多多商品库进货 <a bind:tap="setDataBooleanChange" data-path="showSupplyDes" src="https://promotion.pddpic.com/promo/ktt/wx/6c3a.png.slim.png" vClass="dux"></a>
-            </v>
-            <v class="go-">
-                <v class="goz go0">
-                    <v class="go1">
-                        <v class="go4">订单金额</v>
-                        <v class="go2">{{orderAmountYuan}}</v>
-                    </v>
-                    <v class="go1">
-                        <v class="go4">退款金额</v>
-                        <v class="go2">{{orderRefundAmountYuan}}</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="gom gqd" wx:if="{{isSiteCommission}}">
-            <v class="gon">
-                <v class="gqg">自提点佣金数据统计</v>
-                <v bindtap="jumpToOrderDetail" class="goo">
-                    <v class="gop">查看</v>
-                    <v class="goq"></v>
-                </v>
-            </v>
-            <v class="go-">
-                <v class="gor">
-                    <v class="gos">
-                        <v class="got">自提点佣金</v>
-                        <v class="gou">
-                            <text class="gov">¥</text>{{incomeAnalysis.siteBonusRealIn}}</v>
-                    </v>
-                </v>
-                <v class="goz">
-                    <v class="go1">
-                        <v class="go2">{{incomeAnalysis.siteBonusManageOrderCount}}</v>
-                        <v class="go4">跟团总数</v>
-                    </v>
-                    <v class="go1">
-                        <v class="go2">{{incomeAnalysis.siteBonusManageOrderTotalAmount}}</v>
-                        <v class="go4">订单总金额</v>
-                    </v>
-                    <v class="go1">
-                        <v class="go2">{{incomeAnalysis.bonusPercentConfig}}%</v>
-                        <v class="go4">当前佣金比例</v>
-                    </v>
-                </v>
-                <v class="awe">
-                    <v bind:tap="nvToMentionCommissionDetail" class="go7">查看自提点详情</v>
-                    <v class="go8"></v>
-                </v>
-            </v>
-        </v>
-        <v class="gom gqf" wx:if="{{isSetMentionCommission}}">
-            <v class="gon">
-                <v class="gqg">
-                    <v>自提点佣金支出</v>
-                    <v class="gqh"></v>
-                    <v class="gqi" wx:if="{{incomeAnalysis.bonusPercentConfig}}">每单{{incomeAnalysis.bonusPercentConfig}}%提成</v>
-                </v>
-            </v>
-            <v class="go-">
-                <v class="goz go0 go6">
-                    <v class="go1">
-                        <v class="go2">{{incomeAnalysis.siteBonusManageUserNum}}</v>
-                        <v class="go4">自提点管理员(人)</v>
-                    </v>
-                    <v class="go1">
-                        <v class="go2">{{incomeAnalysis.siteBonusOrderTotalAmount}}</v>
-                        <v class="go4">订单总额</v>
-                    </v>
-                    <v class="go1">
-                        <v class="go2">{{incomeAnalysis.siteBonusRealOut}}</v>
-                        <v class="go4">奖励支出</v>
-                    </v>
-                </v>
-                <v class="awe">
-                    <v bind:tap="goToCaptainDetail" class="go7">查看自提点详情</v>
-                    <v class="go8"></v>
-                </v>
-            </v>
-        </v>
+        <view class="gom go9" wx:if="{{orderAmountYuan}}">
+            <view class="gon"> 多多商品库进货 <a bind:tap="setDataBooleanChange" data-path="showSupplyDes" src="https://promotion.pddpic.com/promo/ktt/wx/6c3a.png.slim.png" vClass="dux"></a>
+            </view>
+            <view class="go-">
+                <view class="goz go0">
+                    <view class="go1">
+                        <view class="go4">订单金额</view>
+                        <view class="go2">{{orderAmountYuan}}</view>
+                    </view>
+                    <view class="go1">
+                        <view class="go4">退款金额</view>
+                        <view class="go2">{{orderRefundAmountYuan}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="gom gqd" wx:if="{{isSiteCommission}}">
+            <view class="gon">
+                <view class="gqg">自提点佣金数据统计</view>
+                <view bindtap="jumpToOrderDetail" class="goo">
+                    <view class="gop">查看</view>
+                    <view class="goq"></view>
+                </view>
+            </view>
+            <view class="go-">
+                <view class="gor">
+                    <view class="gos">
+                        <view class="got">自提点佣金</view>
+                        <view class="gou">
+                            <text class="gov">¥</text>{{incomeAnalysis.siteBonusRealIn}}</view>
+                    </view>
+                </view>
+                <view class="goz">
+                    <view class="go1">
+                        <view class="go2">{{incomeAnalysis.siteBonusManageOrderCount}}</view>
+                        <view class="go4">跟团总数</view>
+                    </view>
+                    <view class="go1">
+                        <view class="go2">{{incomeAnalysis.siteBonusManageOrderTotalAmount}}</view>
+                        <view class="go4">订单总金额</view>
+                    </view>
+                    <view class="go1">
+                        <view class="go2">{{incomeAnalysis.bonusPercentConfig}}%</view>
+                        <view class="go4">当前佣金比例</view>
+                    </view>
+                </view>
+                <view class="awe">
+                    <view bind:tap="nvToMentionCommissionDetail" class="go7">查看自提点详情</view>
+                    <view class="go8"></view>
+                </view>
+            </view>
+        </view>
+        <view class="gom gqf" wx:if="{{isSetMentionCommission}}">
+            <view class="gon">
+                <view class="gqg">
+                    <view>自提点佣金支出</view>
+                    <view class="gqh"></view>
+                    <view class="gqi" wx:if="{{incomeAnalysis.bonusPercentConfig}}">每单{{incomeAnalysis.bonusPercentConfig}}%提成</view>
+                </view>
+            </view>
+            <view class="go-">
+                <view class="goz go0 go6">
+                    <view class="go1">
+                        <view class="go2">{{incomeAnalysis.siteBonusManageUserNum}}</view>
+                        <view class="go4">自提点管理员(人)</view>
+                    </view>
+                    <view class="go1">
+                        <view class="go2">{{incomeAnalysis.siteBonusOrderTotalAmount}}</view>
+                        <view class="go4">订单总额</view>
+                    </view>
+                    <view class="go1">
+                        <view class="go2">{{incomeAnalysis.siteBonusRealOut}}</view>
+                        <view class="go4">奖励支出</view>
+                    </view>
+                </view>
+                <view class="awe">
+                    <view bind:tap="goToCaptainDetail" class="go7">查看自提点详情</view>
+                    <view class="go8"></view>
+                </view>
+            </view>
+        </view>
     </block>
-    <v class="gom order-data" wx:if="{{!isSiteCommission&&(isSecondLevelHelpSell||isCopyCopyMiddleOwner||!isShareHelpSellActivity||isShareSelfSell&&isTotalTab)&&!isUserDataTab}}">
-        <v class="gon">
-            <v class="gqg">订单数据</v>
+    <view class="gom order-data" wx:if="{{!isSiteCommission&&(isSecondLevelHelpSell||isCopyCopyMiddleOwner||!isShareHelpSellActivity||isShareSelfSell&&isTotalTab)&&!isUserDataTab}}">
+        <view class="gon">
+            <view class="gqg">订单数据</view>
             <e bind:onImpr="participationAnalyseImprLogger">
-                <v bindtap="jumpToOrderDetailFromMall" class="goo">
-                    <v class="gop">查看</v>
-                    <v class="goq"></v>
-                </v>
+                <view bindtap="jumpToOrderDetailFromMall" class="goo">
+                    <view class="gop">查看</view>
+                    <view class="goq"></view>
+                </view>
             </e>
-        </v>
-        <v class="go-">
-            <v class="gor">
-                <v class="gos">
-                    <v class="got">跟团订单数</v>
-                    <v class="gou">{{participationAnalysis.orderCount}}</v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="gom gqk" wx:if="{{isShareHelpSell}}">
-        <v class="gon">
-            <v class="gqg">分享帮卖佣金分析</v>
-            <v bindtap="nvToCommissionDetail" class="goo" wx:if="{{!isThirdLevelHelpSell}}">
-                <v class="gop">查看</v>
-                <v class="goq"></v>
-            </v>
-        </v>
-        <v class="go-">
-            <v class="gor">
-                <v class="gos">
-                    <v class="got">分享帮卖佣金</v>
-                    <v class="gou">
-                        <text class="gov">¥</text>{{incomeAnalysis.commissionInWithoutDrawBack}}</v>
-                </v>
-            </v>
-            <v class="goz">
-                <v class="go1">
-                    <v class="go2">{{participationAnalysis.visitCount}}</v>
-                    <v class="go4">查看人数</v>
-                </v>
-                <v class="go1">
-                    <v class="go2">{{participationAnalysis.orderCount}}</v>
-                    <v class="go4">跟团单数</v>
-                </v>
-                <v class="go1">
-                    <v class="go2">{{incomeAnalysis.helpSellOrderAmount}}</v>
-                    <v class="go4">订单总额</v>
-                </v>
-                <v class="go1">
-                    <v class="go2">{{participationAnalysis.rateRange}}%</v>
-                    <v class="go4">当前佣金比例</v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="gom gql" wx:if="{{!isSiteCommission&&(isSelfTab||isNormalActivity&&isUserDataTab)}}">
-        <v class="gon">开团通知分析</v>
-        <v class="go-">
-            <v class="goz go0 go6">
-                <v class="go1">
-                    <v class="go2">{{pushMsgAnalysis.uv||0}}</v>
-                    <v class="go4">团访问人数</v>
-                </v>
-                <v class="go1">
-                    <v class="go2">{{pushMsgAnalysis.orderUserCnt||0}}</v>
-                    <v class="go4">跟团人数</v>
-                </v>
-                <v class="go1">
-                    <v class="go2">{{pushMsgAnalysis.orderAmt||0}}</v>
-                    <v class="go4">下单金额</v>
-                </v>
-            </v>
-        </v>
-    </v>
+        </view>
+        <view class="go-">
+            <view class="gor">
+                <view class="gos">
+                    <view class="got">跟团订单数</view>
+                    <view class="gou">{{participationAnalysis.orderCount}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="gom gqk" wx:if="{{isShareHelpSell}}">
+        <view class="gon">
+            <view class="gqg">分享帮卖佣金分析</view>
+            <view bindtap="nvToCommissionDetail" class="goo" wx:if="{{!isThirdLevelHelpSell}}">
+                <view class="gop">查看</view>
+                <view class="goq"></view>
+            </view>
+        </view>
+        <view class="go-">
+            <view class="gor">
+                <view class="gos">
+                    <view class="got">分享帮卖佣金</view>
+                    <view class="gou">
+                        <text class="gov">¥</text>{{incomeAnalysis.commissionInWithoutDrawBack}}</view>
+                </view>
+            </view>
+            <view class="goz">
+                <view class="go1">
+                    <view class="go2">{{participationAnalysis.visitCount}}</view>
+                    <view class="go4">查看人数</view>
+                </view>
+                <view class="go1">
+                    <view class="go2">{{participationAnalysis.orderCount}}</view>
+                    <view class="go4">跟团单数</view>
+                </view>
+                <view class="go1">
+                    <view class="go2">{{incomeAnalysis.helpSellOrderAmount}}</view>
+                    <view class="go4">订单总额</view>
+                </view>
+                <view class="go1">
+                    <view class="go2">{{participationAnalysis.rateRange}}%</view>
+                    <view class="go4">当前佣金比例</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="gom gql" wx:if="{{!isSiteCommission&&(isSelfTab||isNormalActivity&&isUserDataTab)}}">
+        <view class="gon">开团通知分析</view>
+        <view class="go-">
+            <view class="goz go0 go6">
+                <view class="go1">
+                    <view class="go2">{{pushMsgAnalysis.uv||0}}</view>
+                    <view class="go4">团访问人数</view>
+                </view>
+                <view class="go1">
+                    <view class="go2">{{pushMsgAnalysis.orderUserCnt||0}}</view>
+                    <view class="go4">跟团人数</view>
+                </view>
+                <view class="go1">
+                    <view class="go2">{{pushMsgAnalysis.orderAmt||0}}</view>
+                    <view class="go4">下单金额</view>
+                </view>
+            </view>
+        </view>
+    </view>
     <include src="c/a.wxml" wx:if="{{!isSiteCommission&&isHelpDistribution&&isTotalTab}}"></include>
-    <v class="gom gqx" wx:if="{{showHelpSellCaptainRank&&(isTotalTab||isHelpSellTab)&&helpSellerList.length}}">
-        <v class="gon">帮卖团长分析</v>
-        <v class="exs" wx:if="{{isTotalTab||isHelpSellTab}}">
-            <v class="c24">
+    <view class="gom gqx" wx:if="{{showHelpSellCaptainRank&&(isTotalTab||isHelpSellTab)&&helpSellerList.length}}">
+        <view class="gon">帮卖团长分析</view>
+        <view class="exs" wx:if="{{isTotalTab||isHelpSellTab}}">
+            <view class="c24">
                 <text class="ext">排名/团长</text>
                 <text class="ext">支付金额/退款</text>
                 <text class="ext">帮卖佣金</text>
-            </v>
+            </view>
             <s bind:loadMore="getRankStat" hasMore="{{rankStatHasMore}}" loading="{{pendingGetRankList}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{200}}">
-                <v bindtap="nvToHelpSellerCommissionDetail" class="ack" data-user-no="{{item.userNo}}" wx:for="{{helpSellerList}}" wx:key="index">
-                    <v class="exu">
-                        <v class="exv __{{'rank-'+item.rankNo}}" wx:if="{{index<3}}"></v>
-                        <v class="exv" wx:else>{{item.rankNo}}</v>
-                        <v class="left">
+                <view bindtap="nvToHelpSellerCommissionDetail" class="ack" data-user-no="{{item.userNo}}" wx:for="{{helpSellerList}}" wx:key="index">
+                    <view class="exu">
+                        <view class="exv __{{'rank-'+item.rankNo}}" wx:if="{{index<3}}"></view>
+                        <view class="exv" wx:else>{{item.rankNo}}</view>
+                        <view class="left">
                             <j catchtap="gotoCaptainPage" data-user-no="{{item.userNo}}" externalClass="exw" src="{{item.avatar}}"></j>
-                        </v>
-                        <v class="right">
-                            <v class="exx">{{item.nickname}}<text wx:if="{{item.remark}}">{{item.remark}}</text>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="exy">
-                        <v class="elu">¥{{item.sellAmountYuan}}</v>
-                        <v class="ry">退¥{{item.refundAmountYuan}}</v>
-                    </v>
-                    <v class="exz">¥{{item.commissionYuan}} <v class="asx"></v>
-                    </v>
-                </v>
+                        </view>
+                        <view class="right">
+                            <view class="exx">{{item.nickname}}<text wx:if="{{item.remark}}">{{item.remark}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="exy">
+                        <view class="elu">¥{{item.sellAmountYuan}}</view>
+                        <view class="ry">退¥{{item.refundAmountYuan}}</view>
+                    </view>
+                    <view class="exz">¥{{item.commissionYuan}} <view class="asx"></view>
+                    </view>
+                </view>
             </s>
-            <v class="awe" wx:if="{{showMoreShareHelpSeller}}">
-                <v bind:tap="navToHelpSellerRankList" class="go7">查看全部</v>
-                <v class="go8"></v>
-            </v>
-        </v>
-    </v>
-    <v class="gom gqp" wx:if="{{showActivityUserStatistic&&isUserDataTab&&(showSearchInput||userList.length)}}">
-        <v class="gon">用户明细</v>
-        <v class="dac">提示：仅展示近一年用户明细数据</v>
+            <view class="awe" wx:if="{{showMoreShareHelpSeller}}">
+                <view bind:tap="navToHelpSellerRankList" class="go7">查看全部</view>
+                <view class="go8"></view>
+            </view>
+        </view>
+    </view>
+    <view class="gom gqp" wx:if="{{showActivityUserStatistic&&isUserDataTab&&(showSearchInput||userList.length)}}">
+        <view class="gon">用户明细</view>
+        <view class="dac">提示：仅展示近一年用户明细数据</view>
         <e bind:onImpr="actUserStatisticImprLogger">
-            <v class="t7" wx:if="{{showSearchInput}}">
+            <view class="t7" wx:if="{{showSearchInput}}">
                 <eg bind:onSearch="handleSearchUser" exClsSearchAreaClass="epl" exClsSearchClass="bys" inputClass="search-input" placeholder="搜索用户昵称" placeholderStyle="color: #9C9C9C"></eg>
-            </v>
-            <v class="gqq" wx:if="{{userList.length}}">
+            </view>
+            <view class="gqq" wx:if="{{userList.length}}">
                 <s bind:loadMore="getUserStat" hasMore="{{userStatHasMore}}" loading="{{pendingGetUserList}}" noMoreBgColor="#fff" noMoreText="" rootMargin="{{200}}">
-                    <v class="gqr" wx:for="{{userList}}" wx:key="index">
-                        <v class="gqs">
+                    <view class="gqr" wx:for="{{userList}}" wx:key="index">
+                        <view class="gqs">
                             <bv avatarUrl="{{item.avatar}}" externalClass="gl9" userNo="{{item.userNo}}"></bv>
-                            <v class="fgx">
-                                <v catchtap="goToChat" class="fd9" data-user-no="{{item.userNo}}">
-                                    <v class="et">
+                            <view class="fgx">
+                                <view catchtap="goToChat" class="fd9" data-user-no="{{item.userNo}}">
+                                    <view class="et">
                                         <text class="j2">{{item.nickname}}</text>
-                                        <v class="am0" wx:if="{{!!item.remark}}">
+                                        <view class="am0" wx:if="{{!!item.remark}}">
                                             <text class="r0">(</text>
                                             <text class="am1">{{item.remark}}</text>
                                             <text class="r0">)</text>
-                                        </v>
-                                    </v>
-                                    <v class="abm" wx:if="{{item.type===1}}">新用户</v>
-                                    <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
+                                        </view>
+                                    </view>
+                                    <view class="abm" wx:if="{{item.type===1}}">新用户</view>
+                                    <view class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></view>
                                     <a src="{{imgUtil.getCDNImgURL('wx/f1ac')}}" vClass="adp"></a>
-                                </v>
-                                <v catchtap="navToUserStatistic" class="dl" data-item="{{item}}">
+                                </view>
+                                <view catchtap="navToUserStatistic" class="dl" data-item="{{item}}">
                                     <text>{{item.formattedTime}}{{item.activityText}}</text>
                                     <block wx:if="{{item.activeType===MEMBER_ACTIVITY_TYPE.VISIT&&item.visitCount}}">
                                         <text class="cld">{{item.visitCount}}</text>
                                         <text>次</text>
                                     </block>
-                                    <v class="gqt" wx:if="{{item.attractCount}}"></v>
+                                    <view class="gqt" wx:if="{{item.attractCount}}"></view>
                                     <text wx:if="{{item.attractCount}}">
                                         <text>分享带来</text>
                                         <text class="cld">{{item.attractCount}}</text>
                                         <text>人</text>
                                     </text>
-                                    <v class="gqu"></v>
-                                </v>
-                            </v>
-                        </v>
-                        <v class="gqv">
+                                    <view class="gqu"></view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="gqv">
                             <text class="gqw lz" wx:if="{{item.hasOrder}}">已跟团</text>
                             <text class="gqw" wx:else>未跟团</text>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </s>
-            </v>
-            <v class="tt" wx:if="{{showSearchInput&&!userList.length}}">
+            </view>
+            <view class="tt" wx:if="{{showSearchInput&&!userList.length}}">
                 <bw hintText="暂无搜索结果" type="search"></bw>
-            </v>
+            </view>
         </e>
-    </v>
+    </view>
     <t></t>
     <ud bind:close="closeRequestDialog" content="{{requestTip.content}}" title="{{requestTip.title}}" wx:if="{{requestTip.visible}}"></ud>
     <c bind:close="hideStatIncomeHint" showClose="{{false}}" wx:if="{{statIncomeHintVisible}}">
-        <v class="gqy">
-            <v class="dd">
+        <view class="gqy">
+            <view class="dd">
                 <text wx:if="{{isDistribution||isShareSelfSell}}">帮卖团长佣金支出有10分钟左右延迟，请耐心等待，佣金收入以团员实付订单金额计算</text>
                 <text wx:elif="{{isHelpDistribution||isShareHelpSell}}">帮卖佣金收入到账有10分钟左右延迟，请耐心等待，佣金收入以团员实付订单金额计算</text>
                 <text wx:elif="{{isCopyCopyMiddleOwner}}">帮卖佣金到账/支出有10分钟左右延迟，请耐心等待，佣金收入以团员实付订单金额计算</text>
-            </v>
-            <v bindtap="hideStatIncomeHint" class="lm">知道了</v>
-        </v>
+            </view>
+            <view bindtap="hideStatIncomeHint" class="lm">知道了</view>
+        </view>
     </c>
     <c showClose="{{false}}" wx:if="{{userAnalyseHintDialogVisible}}">
-        <v class="gqz">
-            <v class="fxr">
-                <v class="t">{{userAnalyseHint.title}}</v>
-                <v class="h1">{{userAnalyseHint.subTitle}}</v>
-                <v class="dd">
-                    <v class="ao5" wx:for="{{userAnalyseHint.content}}" wx:key="index">
-                        <v class="ly"></v>
-                        <v>
+        <view class="gqz">
+            <view class="fxr">
+                <view class="t">{{userAnalyseHint.title}}</view>
+                <view class="h1">{{userAnalyseHint.subTitle}}</view>
+                <view class="dd">
+                    <view class="ao5" wx:for="{{userAnalyseHint.content}}" wx:key="index">
+                        <view class="ly"></view>
+                        <view>
                             <text class="lj">{{item.label}}</text>
                             <text>{{item.desc}}</text>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                     <text class="gre" wx:if="{{userAnalyseHint.type===2}}">*数据T+1更新</text>
-                </v>
-            </v>
-            <v bindtap="hideUserAnalyseHintDialog" class="lm">知道了</v>
-        </v>
+                </view>
+            </view>
+            <view bindtap="hideUserAnalyseHintDialog" class="lm">知道了</view>
+        </view>
     </c>
     <c bind:close="hideMallIncomeTip" showClose="{{false}}" wx:if="{{showMallIncomeTip}}">
-        <v class="gqy">
-            <v class="dd">
+        <view class="gqy">
+            <view class="dd">
                 <text class="bgq">帮卖佣金收入到账有10分钟左右延迟，请耐心等待，佣金收入以团员实付订单金额计算</text>
-            </v>
-            <v bindtap="hideMallIncomeTip" class="lm">知道了</v>
-        </v>
+            </view>
+            <view bindtap="hideMallIncomeTip" class="lm">知道了</view>
+        </view>
     </c>
     <c bind:close="setDataBooleanChange" data-path="showSupplyDes" showClose="{{false}}" wx:if="{{showSupplyDes}}">
-        <v class="grb">
-            <v class="t">多多商品库进货</v>
-            <v class="h9">
-                <text class="ll">进货订单金额：</text>此团在多多商品库进货支付的总金额（包含退款金额） </v>
-            <v class="h9">
-                <text class="ll">进货订单退款金额：</text>此团在多多商品库已支付订单的退款金额 </v>
-            <v bind:tap="setDataBooleanChange" class="lm" data-path="showSupplyDes">知道了</v>
-        </v>
+        <view class="grb">
+            <view class="t">多多商品库进货</view>
+            <view class="h9">
+                <text class="ll">进货订单金额：</text>此团在多多商品库进货支付的总金额（包含退款金额） </view>
+            <view class="h9">
+                <text class="ll">进货订单退款金额：</text>此团在多多商品库已支付订单的退款金额 </view>
+            <view bind:tap="setDataBooleanChange" class="lm" data-path="showSupplyDes">知道了</view>
+        </view>
     </c>
-    <v bindtap="clickHideHighGuide" class="grc" wx:if="{{showHighGuide}}">
+    <view bindtap="clickHideHighGuide" class="grc" wx:if="{{showHighGuide}}">
         <a src="https://promotion.pddpic.com/promo/ktt/wx/e43c.png.slim.png" vClass="grd"></a>
-    </v>
+    </view>
 </r>

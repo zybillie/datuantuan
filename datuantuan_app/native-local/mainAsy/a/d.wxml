@@ -1,12 +1,12 @@
 <c bind:close="close" canBgClose="{{false}}" closeType="inner" showClose="{{showClose}}">
-    <v class="a38">
-        <v class="t">服务协议</v>
-        <v class="d4">
+    <view class="a38">
+        <view class="t">服务协议</view>
+        <view class="d4">
             <text>请您尽快签署</text>
             <text bindtap="read" data-type="{{item}}" style="color: #07c160" wx:for="{{checkItems}}">{{PROTOCOL_NAME[item]}}</text>
             <text>，签署后可正常进行开团、帮卖等操作，更好保证您的合法权益。</text>
-        </v>
-        <v bindtap="handleConfirm" class="uo">同意并继续</v>
-        <v bindtap="close" class="a39" wx:if="{{showClose}}">不同意</v>
-    </v>
+        </view>
+        <view bindtap="handleConfirm" class="uo">同意并继续</view>
+        <view bindtap="close" class="a39" wx:if="{{showClose}}">不同意</view>
+    </view>
 </c>

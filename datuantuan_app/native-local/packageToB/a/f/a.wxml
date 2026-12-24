@@ -1,34 +1,34 @@
 <p slow bind:close="close" show="{{show}}" title="选择团长">
-    <v class="get" slot="body">
+    <view class="get" slot="body">
         <scroll-view scrollY class="scroll-container">
             <eg bind:onSearch="handleSearch" exClsSearchClass="t8" inputClass="search-input" placeholder="搜索团长名称" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
             <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{1000}}" wx:if="{{helpSellActivityList.length}}">
-                <v bind:tap="changeHelpActivity" class="ads" data-item="{{allUserItem}}" wx:if="{{!searchValue}}">
-                    <v class="j2">
-                        <v class="aki">
-                            <v class="geu">{{allUserItem.label}}</v>
-                            <v class="owner-name-count">({{allUserItem.orderCount}})</v>
-                        </v>
-                    </v>
-                    <v wx:if="{{selectActivity.helpSellUserNo===allUserItem.helpSellUserNo}}">
-                        <v class="gu"></v>
-                    </v>
-                </v>
-                <v bind:tap="changeHelpActivity" class="ads" data-index="{{index}}" data-item="{{item}}" wx:for="{{helpSellActivityList}}" wx:key="index">
-                    <v class="j2">
-                        <v class="aki">
-                            <v class="geu">{{item.label}}</v>
-                            <v class="owner-name-count">({{item.orderCount}})</v>
-                        </v>
-                        <v class="dw6 elq" wx:if="{{item.activityStatus===ActivityStatus.DOING&&!item.isSelf}}">帮卖中</v>
-                        <v class="dw6 gev" wx:elif="{{item.activityStatus===ActivityStatus.STOPPED}}">已结束</v>
-                    </v>
-                    <v wx:if="{{selectActivity.helpSellUserNo===item.helpSellUserNo}}">
-                        <v class="gu"></v>
-                    </v>
-                </v>
+                <view bind:tap="changeHelpActivity" class="ads" data-item="{{allUserItem}}" wx:if="{{!searchValue}}">
+                    <view class="j2">
+                        <view class="aki">
+                            <view class="geu">{{allUserItem.label}}</view>
+                            <view class="owner-name-count">({{allUserItem.orderCount}})</view>
+                        </view>
+                    </view>
+                    <view wx:if="{{selectActivity.helpSellUserNo===allUserItem.helpSellUserNo}}">
+                        <view class="gu"></view>
+                    </view>
+                </view>
+                <view bind:tap="changeHelpActivity" class="ads" data-index="{{index}}" data-item="{{item}}" wx:for="{{helpSellActivityList}}" wx:key="index">
+                    <view class="j2">
+                        <view class="aki">
+                            <view class="geu">{{item.label}}</view>
+                            <view class="owner-name-count">({{item.orderCount}})</view>
+                        </view>
+                        <view class="dw6 elq" wx:if="{{item.activityStatus===ActivityStatus.DOING&&!item.isSelf}}">帮卖中</view>
+                        <view class="dw6 gev" wx:elif="{{item.activityStatus===ActivityStatus.STOPPED}}">已结束</view>
+                    </view>
+                    <view wx:if="{{selectActivity.helpSellUserNo===item.helpSellUserNo}}">
+                        <view class="gu"></view>
+                    </view>
+                </view>
             </s>
         </scroll-view>
-        <v class="a_4"></v>
-    </v>
+        <view class="a_4"></view>
+    </view>
 </p>

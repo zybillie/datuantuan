@@ -1,8 +1,8 @@
-<v bindtap="closeNotice" class="k3 {{chooseNoticeVisible?'h4':'t6'}}"></v>
-<v class="b1t {{chooseNoticeVisible?'h4':'t6'}}">
-    <v class="iaq"> 选择公告贴片 <g bindtap="closeNotice" externalClass="bq" src="{{imgUtil.getCDNImgURL('wx/7418')}}"></g>
-    </v>
-    <v class="iar">
+<view bindtap="closeNotice" class="k3 {{chooseNoticeVisible?'h4':'t6'}}"></view>
+<view class="b1t {{chooseNoticeVisible?'h4':'t6'}}">
+    <view class="iaq"> 选择公告贴片 <g bindtap="closeNotice" externalClass="bq" src="{{imgUtil.getCDNImgURL('wx/7418')}}"></g>
+    </view>
+    <view class="iar">
         <hc bind:tap="editNoticeContext" data-item="{{item}}" item="{{item}}" wx:for="{{billboardVolist}}"></hc>
-    </v>
-</v>
+    </view>
+</view>

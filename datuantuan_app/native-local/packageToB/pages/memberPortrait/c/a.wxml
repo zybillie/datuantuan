@@ -1,12 +1,12 @@
-<v class="list-container">
-    <v class="ach" wx:if="{{list.length}}">
+<view class="list-container">
+    <view class="ach" wx:if="{{list.length}}">
         <s bindloadMore="loadMore" hasMore="{{hasMore}}" noMoreBgColor="transparent" noMoreText="没有更多了～" rootMargin="{{250}}">
             <b2 bind:goToActivity="goToActivity" bind:updateListItemWithData="updateListItemWithData" index="{{index}}" item="{{item}}" wxAvatar="{{wxAvatar}}" wxNickname="{{wxNickname}}" wx:for="{{list}}" wx:key="index"></b2>
         </s>
-    </v>
-    <v class="tz" wx:elif="{{!loading}}">
-        <v class="t1 tt">
+    </view>
+    <view class="tz" wx:elif="{{!loading}}">
+        <view class="t1 tt">
             <bw bottomMarginRatio="0" hintText="暂无订单" type="order"></bw>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

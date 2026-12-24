@@ -1,103 +1,103 @@
 <r style="display: contents">
     <el></el>
-    <v class="ffa">
-        <v bindtap="O0" class="b9e" data-pagekey="mallLanding">
+    <view class="ffa">
+        <view bindtap="O0" class="b9e" data-pagekey="mallLanding">
             <text class="dd">新功能上线啦！快来看看吧~满减、秒杀、分享，让你的店铺蹭蹭蹭涨起来</text>
-            <v class="a4p">查看</v>
-        </v>
-        <v class="ffb">
-            <v class="mall-info-content">
-                <v class="e8u">
+            <view class="a4p">查看</view>
+        </view>
+        <view class="ffb">
+            <view class="mall-info-content">
+                <view class="e8u">
                     <j bindtap="OU" externalClass="ais" mode="aspectFill" src="{{shopLogo}}"></j>
-                    <v class="ffc">
-                        <v class="ait">{{shopName}}</v>
-                        <v bind:tap="toggleMallStatusPanelShow" class="ffd {{mallBizStatus===MALL_STATUS.PAUSED?'c61':'lz'}}"> {{mallBizStatus===MALL_STATUS.PAUSED?'暂停营业':'正在营业'}} </v>
-                    </v>
-                </v>
-            </v>
-            <v bindtap="handlePreview" class="ffe"> 进店 <v class="d"></v>
-            </v>
-            <v class="fff">
+                    <view class="ffc">
+                        <view class="ait">{{shopName}}</view>
+                        <view bind:tap="toggleMallStatusPanelShow" class="ffd {{mallBizStatus===MALL_STATUS.PAUSED?'c61':'lz'}}"> {{mallBizStatus===MALL_STATUS.PAUSED?'暂停营业':'正在营业'}} </view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="handlePreview" class="ffe"> 进店 <view class="d"></view>
+            </view>
+            <view class="fff">
                 <eo isShowTopShareButton mallStyle needRefresh bind:goToChat="OQ" bind:onCustomMessageShare="rP" chatRedPointValue="{{redPointMap[BADGE_ID.CHAT_MESSAGE].value}}" collectionActivityNo="{{collectionActivityNo}}" customMessageShare="{{customMessageShare}}" shareParams="{{shareParams}}"></eo>
-            </v>
-        </v>
-        <v class="wz ffg ffp">
-            <v bindtap="OS" class="dum">
-                <v class="j2">店铺订单</v>
-                <v class="ffh">
-                    <v class="ffi">
-                        <v wx:if="{{redPointMap[BADGE_ID.MALL_ORDER]}}">新订单</v>
-                        <v wx:else>查看全部</v>
-                        <v class="ffm" wx:if="{{redPointMap[BADGE_ID.MALL_ORDER]}}">{{redPointMap[BADGE_ID.MALL_ORDER].value>99?'99+':redPointMap[BADGE_ID.MALL_ORDER].value}}</v>
-                        <v class="ffo"></v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v bindtap="OR" class="wz ffg">
-            <v class="dum">
-                <v class="j2">店铺商品</v>
-                <v class="ffh">
-                    <v class="ffi">
-                        <v>查看全部</v>
-                        <v class="ffo"></v>
-                    </v>
-                </v>
-            </v>
-            <v class="age">
-                <v class="abe">
-                    <v class="ffn">{{shopGoods.normalGoodsNum}}</v>
-                    <v class="ffv">销售中</v>
-                </v>
-                <v class="abe">
-                    <v class="ffn">{{shopGoods.hideGoodsNum}}</v>
-                    <v class="ffv">已下架</v>
-                </v>
-                <v class="abe d42">
-                    <v class="ffn ax3"></v>
-                    <v class="ffv">新增商品</v>
-                </v>
-            </v>
-        </v>
-        <v bindtap="OT" class="wz ffg">
-            <v class="dum">
-                <v class="j2">店铺数据</v>
-                <v class="ffh">
-                    <v class="ffi">
-                        <v>查看全部</v>
-                        <v class="ffo"></v>
-                    </v>
-                </v>
-            </v>
-            <v class="age">
-                <v class="abe">
-                    <v class="ffn">{{shopStatistics.totalIncomeYuan}}</v>
-                    <v class="ffv">总收入</v>
-                </v>
-                <v class="abe">
-                    <v class="ffn">{{shopStatistics.totalOrderNum}}</v>
-                    <v class="ffv">总订单</v>
-                </v>
-                <v class="abe">
-                    <v class="ffn">{{shopStatistics.totalVisitorNum}}</v>
-                    <v class="ffv">总访客</v>
-                </v>
-            </v>
-        </v>
-        <v class="wz ffg">
-            <v class="dum">
-                <v class="j2">更多功能</v>
-            </v>
-            <v class="ffq">
-                <v bindtap="O3" class="ffr {{index!==2?'ffu':''}}" data-key="{{item.key}}" wx:for="{{MORE_OPTS}}">
+            </view>
+        </view>
+        <view class="wz ffg ffp">
+            <view bindtap="OS" class="dum">
+                <view class="j2">店铺订单</view>
+                <view class="ffh">
+                    <view class="ffi">
+                        <view wx:if="{{redPointMap[BADGE_ID.MALL_ORDER]}}">新订单</view>
+                        <view wx:else>查看全部</view>
+                        <view class="ffm" wx:if="{{redPointMap[BADGE_ID.MALL_ORDER]}}">{{redPointMap[BADGE_ID.MALL_ORDER].value>99?'99+':redPointMap[BADGE_ID.MALL_ORDER].value}}</view>
+                        <view class="ffo"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="OR" class="wz ffg">
+            <view class="dum">
+                <view class="j2">店铺商品</view>
+                <view class="ffh">
+                    <view class="ffi">
+                        <view>查看全部</view>
+                        <view class="ffo"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="age">
+                <view class="abe">
+                    <view class="ffn">{{shopGoods.normalGoodsNum}}</view>
+                    <view class="ffv">销售中</view>
+                </view>
+                <view class="abe">
+                    <view class="ffn">{{shopGoods.hideGoodsNum}}</view>
+                    <view class="ffv">已下架</view>
+                </view>
+                <view class="abe d42">
+                    <view class="ffn ax3"></view>
+                    <view class="ffv">新增商品</view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="OT" class="wz ffg">
+            <view class="dum">
+                <view class="j2">店铺数据</view>
+                <view class="ffh">
+                    <view class="ffi">
+                        <view>查看全部</view>
+                        <view class="ffo"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="age">
+                <view class="abe">
+                    <view class="ffn">{{shopStatistics.totalIncomeYuan}}</view>
+                    <view class="ffv">总收入</view>
+                </view>
+                <view class="abe">
+                    <view class="ffn">{{shopStatistics.totalOrderNum}}</view>
+                    <view class="ffv">总订单</view>
+                </view>
+                <view class="abe">
+                    <view class="ffn">{{shopStatistics.totalVisitorNum}}</view>
+                    <view class="ffv">总访客</view>
+                </view>
+            </view>
+        </view>
+        <view class="wz ffg">
+            <view class="dum">
+                <view class="j2">更多功能</view>
+            </view>
+            <view class="ffq">
+                <view bindtap="O3" class="ffr {{index!==2?'ffu':''}}" data-key="{{item.key}}" wx:for="{{MORE_OPTS}}">
                     <b4 content="{{item.tip&&showMallNewStyleTemplate?'NEW':''}}">
                         <a src="{{item.icon}}" vClass="ffs"></a>
                     </b4>
-                    <v class="fft">{{item.text}}</v>
-                </v>
-            </v>
-        </v>
-    </v>
+                    <view class="fft">{{item.text}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
     <t></t>
     <px bindclose="OV" bindconfirm="OW" config="{{customShareDialogConfigObj}}" show="{{showCustomShareDialog}}"></px>
     <kw bind:close="toggleMallStatusPanelShow" bind:succeed="setMallBizStatus" mallBizStatus="{{mallBizStatus}}" show="{{showMallStatusPanel}}"></kw>

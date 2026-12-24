@@ -1,84 +1,84 @@
 <template name="ActivityItem">
-    <v class="tr">
-        <v class="bb-">
-            <v class="cln">{{activityTitle}}</v>
-            <v class="d1">{{createTimeStr}}</v>
-        </v>
-        <v class="d5y">
-            <v class="left">
-                <v class="ep">
-                    <v class="azy">¥</v>
-                    <v class="bzn">{{goodsPriceRange}}</v>
-                </v>
-                <v class="abm" wx:if="{{!isShow}}">已隐藏</v>
-            </v>
-        </v>
-        <v class="eby" wx:if="{{goodsPicList&&goodsPicList.length}}">
-            <v class="abe" wx:for="{{goodsPicList}}" wx:key="index">
+    <view class="tr">
+        <view class="bb-">
+            <view class="cln">{{activityTitle}}</view>
+            <view class="d1">{{createTimeStr}}</view>
+        </view>
+        <view class="d5y">
+            <view class="left">
+                <view class="ep">
+                    <view class="azy">¥</view>
+                    <view class="bzn">{{goodsPriceRange}}</view>
+                </view>
+                <view class="abm" wx:if="{{!isShow}}">已隐藏</view>
+            </view>
+        </view>
+        <view class="eby" wx:if="{{goodsPicList&&goodsPicList.length}}">
+            <view class="abe" wx:for="{{goodsPicList}}" wx:key="index">
                 <j externalClass="fj" src="{{item.picUrl}}"></j>
-            </v>
-        </v>
-        <v class="ebz" wx:if="{{!isSelect}}">
-            <v class="ei __{{statusClass}}">{{statusText}}</v>
-        </v>
-    </v>
+            </view>
+        </view>
+        <view class="ebz" wx:if="{{!isSelect}}">
+            <view class="ei __{{statusClass}}">{{statusText}}</view>
+        </view>
+    </view>
 </template>
 <r style="display: contents">
     <el usePlace title="选择团购"></el>
     <block wx:if="{{isSelected}}">
-        <v class="ari" wx:if="{{selectItems.length}}">
-            <v class="de-" wx:for="{{selectItems}}" wx:key="activityNo">
-                <v class="eb0">
+        <view class="ari" wx:if="{{selectItems.length}}">
+            <view class="de-" wx:for="{{selectItems}}" wx:key="activityNo">
+                <view class="eb0">
                     <text>推荐团购{{index+1}}</text>
-                    <v class="z">
-                        <v bindtap="handleSelectItemTopSet" class="btn" data-index="{{index}}" wx:if="{{index>0}}">置顶</v>
-                        <v bindtap="showDeleteModal" class="btn" data-index="{{index}}">删除</v>
-                    </v>
-                </v>
+                    <view class="z">
+                        <view bindtap="handleSelectItemTopSet" class="btn" data-index="{{index}}" wx:if="{{index>0}}">置顶</view>
+                        <view bindtap="showDeleteModal" class="btn" data-index="{{index}}">删除</view>
+                    </view>
+                </view>
                 <template is="ActivityItem" data="{{...item,isSelect:true}}"></template>
-            </v>
+            </view>
             <t deltaHeight="162"></t>
-            <v class="dt1">
-                <v class="d54 ha">
-                    <v bindtap="gotoReselect" class="lm btn {{selectItems.length===maxSelectNum?'b':''}}"> 添加团购 </v>
-                </v>
+            <view class="dt1">
+                <view class="d54 ha">
+                    <view bindtap="gotoReselect" class="lm btn {{selectItems.length===maxSelectNum?'b':''}}"> 添加团购 </view>
+                </view>
                 <t></t>
-            </v>
-        </v>
-        <v class="tt" wx:else>
+            </view>
+        </view>
+        <view class="tt" wx:else>
             <bw hintText="去选择您想要展示的团购" type="goods">
-                <v bindtap="gotoReselect" class="eb4">添加团购</v>
+                <view bindtap="gotoReselect" class="eb4">添加团购</view>
             </bw>
-        </v>
+        </view>
     </block>
     <block wx:else>
-        <v class="t7">
+        <view class="t7">
             <eg bind:onSearch="handleSearch" exClsSearchClass="ar4" placeholder="搜索团购标题" placeholderStyle="color: #9c9c9c" searchValue="{{searchValue}}"></eg>
-        </v>
-        <v class="list-container" wx:if="{{hasMore||activityList.length}}">
+        </view>
+        <view class="list-container" wx:if="{{hasMore||activityList.length}}">
             <s bind:loadMore="loadActivityList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="没有更多了" rootMargin="{{300}}">
-                <v class="eb1">请选择你要推荐的团购<text class="dl">(最多{{maxSelectNum}}个)</text>
-                </v>
-                <v bindtap="handleActivityItemSelect" class="fi" data-activity="{{item}}" wx:for="{{activityList}}" wx:key="activityNo">
-                    <v class="eb2">
-                        <v class="ld {{selectMap[item.activityNo]?'lz':selectItems.length>=maxSelectNum?'b':''}}"></v>
-                    </v>
-                    <v class="eb3">
+                <view class="eb1">请选择你要推荐的团购<text class="dl">(最多{{maxSelectNum}}个)</text>
+                </view>
+                <view bindtap="handleActivityItemSelect" class="fi" data-activity="{{item}}" wx:for="{{activityList}}" wx:key="activityNo">
+                    <view class="eb2">
+                        <view class="ld {{selectMap[item.activityNo]?'lz':selectItems.length>=maxSelectNum?'b':''}}"></view>
+                    </view>
+                    <view class="eb3">
                         <template is="ActivityItem" data="{{...item}}"></template>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </s>
             <t deltaHeight="162"></t>
-            <v class="dt1">
-                <v class="d54 ha">
-                    <v bindtap="handleSave" class="lm btn">确定</v>
-                </v>
+            <view class="dt1">
+                <view class="d54 ha">
+                    <view bindtap="handleSave" class="lm btn">确定</view>
+                </view>
                 <t></t>
-            </v>
-        </v>
-        <v class="tt" wx:else>
+            </view>
+        </view>
+        <view class="tt" wx:else>
             <bw hintText="暂无可选团购"></bw>
-        </v>
+        </view>
     </block>
     <an id="_wxModal"></an>
 </r>

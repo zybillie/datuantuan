@@ -1,39 +1,39 @@
-<v bindtap="qm" class="ahe {{canReceive?'ahf':''}}" wx:if="{{showRedPacketEntry}}">
-    <v class="ahg" wx:if="{{!canReceive}}">
+<view bindtap="qm" class="ahe {{canReceive?'ahf':''}}" wx:if="{{showRedPacketEntry}}">
+    <view class="ahg" wx:if="{{!canReceive}}">
         <q hideHour notStart bind:activityStart="qp" splitStyle="_p" startTime="{{startTime}}" timeWrapStyle="ahh"></q>
-    </v>
-</v>
+    </view>
+</view>
 <c bind:close="qn" closeType="act" wx:if="{{showRedPacketDialog}}">
-    <v class="gz" wx:if="{{receiveStatus===RECEIVE_STAUS.CAN}}">
+    <view class="gz" wx:if="{{receiveStatus===RECEIVE_STAUS.CAN}}">
         <j externalClass="ahi" src="{{ownerAvatar}}"></j>
-        <v class="ahj">
-            <v class="j2">{{ownerNickName}}</v>的红包 </v>
-        <v class="g5">{{couponAmount}}<text>元</text>
-        </v>
-        <v class="dl" wx:if="{{isNormal}}">无门槛</v>
-        <v class="dl" wx:else>满{{couponThreshold}}可用</v>
-        <v bindtap="qo" class="btn" wx:if="{{viewDuration&&!canReceive}}">再看 <q hideHour notStart bind:activityStart="qp" splitStyle="_p" startTime="{{startTime}}" timeWrapStyle="ahk"></q>后可领 </v>
+        <view class="ahj">
+            <view class="j2">{{ownerNickName}}</view>的红包 </view>
+        <view class="g5">{{couponAmount}}<text>元</text>
+        </view>
+        <view class="dl" wx:if="{{isNormal}}">无门槛</view>
+        <view class="dl" wx:else>满{{couponThreshold}}可用</view>
+        <view bindtap="qo" class="btn" wx:if="{{viewDuration&&!canReceive}}">再看 <q hideHour notStart bind:activityStart="qp" splitStyle="_p" startTime="{{startTime}}" timeWrapStyle="ahk"></q>后可领 </view>
         <a bindtap="qo" src="wx/54d1.gif" vClass="ahl" wx:elif="{{needSubscribe&&(!isSubscribed||locationSubscribeMessage&&lockSubStatusVal!==SUBSCRIBE_STATUS.ACCEPT)}}"></a>
         <a bindtap="qo" src="wx/0040.gif" vClass="ahl" wx:else></a>
-    </v>
-    <v class="ahm" wx:elif="{{receiveStatus===RECEIVE_STAUS.HAS}}">
-        <v class="jn">
-            <v class="ahn">
-                <v class="aho">
-                    <text>¥</text>{{couponAmount}}</v>
-                <v class="ahp">
+    </view>
+    <view class="ahm" wx:elif="{{receiveStatus===RECEIVE_STAUS.HAS}}">
+        <view class="jn">
+            <view class="ahn">
+                <view class="aho">
+                    <text>¥</text>{{couponAmount}}</view>
+                <view class="ahp">
                     <block wx:if="{{isNormal}}">无门槛</block>
                     <block wx:else>满{{couponThreshold}}可用</block>
-                </v>
-            </v>
-            <v class="ahq">
-                <v class="ahr" wx:if="{{activityTitle}}">仅该团长的指定团购可用：{{activityTitle}}</v>
-                <v class="ahs" wx:else>仅该团长团可用</v>
-                <v class="aht">{{expireTime}}前有效</v>
-            </v>
-        </v>
-        <v bindtap="qq" class="ahu"></v>
-    </v>
-    <v bindtap="qn" class="ahv" wx:else></v>
+                </view>
+            </view>
+            <view class="ahq">
+                <view class="ahr" wx:if="{{activityTitle}}">仅该团长的指定团购可用：{{activityTitle}}</view>
+                <view class="ahs" wx:else>仅该团长团可用</view>
+                <view class="aht">{{expireTime}}前有效</view>
+            </view>
+        </view>
+        <view bindtap="qq" class="ahu"></view>
+    </view>
+    <view bindtap="qn" class="ahv" wx:else></view>
 </c>
 <bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{locationSubscribeMessage}}" useExternal="0"></bp>

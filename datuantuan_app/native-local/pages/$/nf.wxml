@@ -1,51 +1,51 @@
 <template name="timeCount">
-    <v class="dp {{small?'bok':''}}" wx:if="{{item.endTime}}"> ( <g externalClass="bol" src="https://promotion.pddpic.com/promo/ktt/wx/11f8.png.slim.png"></g>
+    <view class="dp {{small?'bok':''}}" wx:if="{{item.endTime}}"> ( <g externalClass="bol" src="https://promotion.pddpic.com/promo/ktt/wx/11f8.png.slim.png"></g>
         <block wx:if="{{item.endTimeDay}}">仅剩{{item.endTimeDay}}天</block>
-        <q endTime="{{item.endTime}}" secAccuracy="1" timeWrapStyle="bhf" wx:else></q>) </v>
+        <q endTime="{{item.endTime}}" secAccuracy="1" timeWrapStyle="bhf" wx:else></q>) </view>
 </template>
-<v class="hc_" wx:if="{{displayPromotionList.length>0||shippingFeeList.length>0}}">
-    <v class="hc-" wx:if="{{displayPromotionList.length>0}}">
+<view class="hc_" wx:if="{{displayPromotionList.length>0||shippingFeeList.length>0}}">
+    <view class="hc-" wx:if="{{displayPromotionList.length>0}}">
         <e useNew bind:onImpr="onImpr" bindtap="mF" observerClass="hda">
-            <v class="hdb">优惠</v>
+            <view class="hdb">优惠</view>
             <block wx:if="{{displayPromotionList.length>1}}">
-                <v class="hcv">已选最佳优惠</v>
-                <v class="hdc">
+                <view class="hcv">已选最佳优惠</view>
+                <view class="hdc">
                     <text>-¥</text>
                     <text class="azy">{{totalPromotionPriceYuan}}</text>
-                </v>
+                </view>
             </block>
             <block wx:else>
-                <v class="gzs" style="background-image:url({{displayPromotionList[0].icon}});" wx:if="{{displayPromotionList[0].icon}}"></v>
-                <v class="hcv">{{displayPromotionList[0].displayName}}</v>
-                <v class="hdc">
+                <view class="gzs" style="background-image:url({{displayPromotionList[0].icon}});" wx:if="{{displayPromotionList[0].icon}}"></view>
+                <view class="hcv">{{displayPromotionList[0].displayName}}</view>
+                <view class="hdc">
                     <text>-¥</text>
                     <text class="azy">{{displayPromotionList[0].discountYuan}}</text>
-                </v>
+                </view>
             </block>
             <template is="timeCount" data="{{item:displayEndTimeInfo}}" wx:if="{{!showPromotionDetail}}"></template>
-            <v class="{{showPromotionDetail?'x0':'hy'}}"></v>
+            <view class="{{showPromotionDetail?'x0':'hy'}}"></view>
         </e>
-        <v class="fp2" wx:if="{{showPromotionDetail&&displayPromotionList.length>0}}">
-            <v class="hck" wx:for="{{displayPromotionList}}" wx:key="index">
-                <v class="hdd">
-                    <v class="gzs" style="background-image:url({{item.icon}});" wx:if="{{item.icon}}"></v>
+        <view class="fp2" wx:if="{{showPromotionDetail&&displayPromotionList.length>0}}">
+            <view class="hck" wx:for="{{displayPromotionList}}" wx:key="index">
+                <view class="hdd">
+                    <view class="gzs" style="background-image:url({{item.icon}});" wx:if="{{item.icon}}"></view>
                     <text class="hde">{{item.displayName}}</text>
                     <template is="timeCount" data="{{item:item,small:true}}"></template>
-                </v>
-                <v class="ep">-¥<text class="azy">{{item.discountYuan}}</text>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="hdf" wx:if="{{displayPromotionList.length>0&&shippingFeeList.length>0}}"></v>
-    <v class="hdg" wx:if="{{shippingFeeList.length}}">
-        <v class="hck" wx:for="{{shippingFeeList}}" wx:key="index">
-            <v class="hdd">
+                </view>
+                <view class="ep">-¥<text class="azy">{{item.discountYuan}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="hdf" wx:if="{{displayPromotionList.length>0&&shippingFeeList.length>0}}"></view>
+    <view class="hdg" wx:if="{{shippingFeeList.length}}">
+        <view class="hck" wx:for="{{shippingFeeList}}" wx:key="index">
+            <view class="hdd">
                 <text class="hde">{{item.displayName}}</text>
                 <text class="m2" wx:if="{{item.shipAmountDesc}}">{{item.shipAmountDesc}}</text>
-            </v>
-            <v class="ep">¥<text class="azy">{{item.priceYuan}}</text>
-            </v>
-        </v>
-    </v>
-</v>
+            </view>
+            <view class="ep">¥<text class="azy">{{item.priceYuan}}</text>
+            </view>
+        </view>
+    </view>
+</view>

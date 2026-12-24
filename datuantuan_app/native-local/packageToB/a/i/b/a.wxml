@@ -1,10 +1,10 @@
 <i showClose bind:close="close" bind:confirm="confirm" confirmText="{{ended?'联系客服':'我知道了'}}" contentClass="lt" wrapClass="h1o">
-    <v class="iv">
-        <v class="t">
-            <v class="ccq"></v>
-        </v>
-        <v class="b7f">若供货团长12小时内未完成明星团订单售后，可联系专属客服售后</v>
-        <v class="h1p" wx:if="{{ended}}">点击下方按钮即可联系「专属客服」</v>
-        <v class="h1p" wx:else>该订单<cx bind:end="end" endTime="{{endTime}}" externalClass="kd"></cx>后可联系「专属客服」</v>
-    </v>
+    <view class="iv">
+        <view class="t">
+            <view class="ccq"></view>
+        </view>
+        <view class="b7f">若供货团长12小时内未完成明星团订单售后，可联系专属客服售后</view>
+        <view class="h1p" wx:if="{{ended}}">点击下方按钮即可联系「专属客服」</view>
+        <view class="h1p" wx:else>该订单<cx bind:end="end" endTime="{{endTime}}" externalClass="kd"></cx>后可联系「专属客服」</view>
+    </view>
 </i>

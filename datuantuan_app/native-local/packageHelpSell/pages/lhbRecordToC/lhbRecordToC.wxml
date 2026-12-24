@@ -1,13 +1,13 @@
 <r style="display: contents">
     <el usePlace title="历史龙虎榜"></el>
     <include src="../../g/c/a.wxml"></include>
-    <v class="c28" wx:if="{{lhbList.length}}">
+    <view class="c28" wx:if="{{lhbList.length}}">
         <s bind:loadMore="loadSupplyReward" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="没有更多了~">
             <op isFromDetail="{{isFromDetail}}" isGroupLhb="{{isGroupLhbTab}}" item="{{item}}" wx:for="{{lhbList}}" wx:key="index"></op>
         </s>
         <t></t>
-    </v>
-    <v class="tt" wx:if="{{!lhbList.length&&!hasMore}}">
+    </view>
+    <view class="tt" wx:if="{{!lhbList.length&&!hasMore}}">
         <bw hintText="当前暂无帮卖龙虎榜记录"></bw>
-    </v>
+    </view>
 </r>

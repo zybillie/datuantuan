@@ -1,23 +1,23 @@
 <block wx:if="{{supplyOwnerGroupList.length>0}}">
-    <v bindtap="JS" class="ack" data-group-info="{{item}}" wx:for="{{supplyOwnerGroupList}}" wx:key="index">
-        <v class="gn">
-            <v class="t">
-                <v class="aiz">{{item.groupName}}</v>
-                <v class="d"></v>
-            </v>
-            <v class="dl">{{item.groupDesc}}</v>
-            <v class="exl">
+    <view bindtap="JS" class="ack" data-group-info="{{item}}" wx:for="{{supplyOwnerGroupList}}" wx:key="index">
+        <view class="gn">
+            <view class="t">
+                <view class="aiz">{{item.groupName}}</view>
+                <view class="d"></view>
+            </view>
+            <view class="dl">{{item.groupDesc}}</view>
+            <view class="exl">
                 <a src="{{el.avatar}}" vClass="cwu" webp="{{false}}" wx:if="{{index<3}}" wx:for="{{item.recOwnerUserInfos}}" wx:for-item="el" wx:key="index"></a>
                 <a mode="aspectFit" src="wx/8b3a" vClass="exm" wx:if="{{item.recOwnerUserInfos.length>3}}"></a>
-            </v>
-        </v>
-        <v catchtap="JT" class="btn" data-group-info="{{item}}">
+            </view>
+        </view>
+        <view catchtap="JT" class="btn" data-group-info="{{item}}">
             <e useNew log="8220005">去推荐</e>
-        </v>
-    </v>
+        </view>
+    </view>
 </block>
-<v class="exn" wx:elif="{{groupReady}}">
-    <v class="bl4"></v>
-    <v class="acs">暂无推荐组，快新建一个吧～</v>
-    <v bindtap="JR" class="b-a">立即新建</v>
-</v>
+<view class="exn" wx:elif="{{groupReady}}">
+    <view class="bl4"></view>
+    <view class="acs">暂无推荐组，快新建一个吧～</view>
+    <view bindtap="JR" class="b-a">立即新建</view>
+</view>

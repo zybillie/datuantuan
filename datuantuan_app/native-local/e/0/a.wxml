@@ -1,4 +1,4 @@
-<v class="dp external-class">
+<view class="dp external-class">
     <text class="other-wrapper-class" wx:if="{{preText}}">{{preText}}</text>
     <slot name="preText"></slot>
     <block wx:if="{{showTime}}">
@@ -12,4 +12,4 @@
         <text class="d1 epg time-wrapper-class">{{sec}}</text>
     </block>
     <text wx:if="{{afterText}}">{{afterText}}</text>
-</v>
+</view>

@@ -1,115 +1,115 @@
 <r style="display: contents">
     <el usePlace showHomeTip="{{false}}" title="惊喜红包"></el>
-    <v class="d3-">
-        <v class="c6x" wx:if="{{$gray.doubleEleActivitiesRedPacket}}">12.3-12.16期间设置惊喜红包，享12.12氛围，冲刺大促销售额</v>
-        <v class="boh">
-            <v class="b91">
-                <v class="xz">创建惊喜红包</v>
-                <v bindtap="changeExtraTrafficImprDialog" class="dms">
-                    <v class="b0t"></v> 设置可得额外流量曝光 <v class="cqr"></v>
-                </v>
-            </v>
-            <v class="d4a">进入团购即可获得红包，下单立减</v>
-        </v>
-        <v class="jn">
-            <v class="d4b">
-                <v bindtap="couponTypeChange" class="d4c" data-value="{{key}}" wx:for="{{tabsList}}" wx:for-item="key" wx:key="index">
-                    <v class="d4d {{selectedTab===key?'d4e':''}}">{{COUPON_DATA[key].value}}</v>
-                </v>
-            </v>
-            <v class="d4f" wx:if="{{selectedTab===COUPON_TABS.RANDOM_RED}}">
-                <v class="d4">总金额(元)</v>
+    <view class="d3-">
+        <view class="c6x" wx:if="{{$gray.doubleEleActivitiesRedPacket}}">12.3-12.16期间设置惊喜红包，享12.12氛围，冲刺大促销售额</view>
+        <view class="boh">
+            <view class="b91">
+                <view class="xz">创建惊喜红包</view>
+                <view bindtap="changeExtraTrafficImprDialog" class="dms">
+                    <view class="b0t"></view> 设置可得额外流量曝光 <view class="cqr"></view>
+                </view>
+            </view>
+            <view class="d4a">进入团购即可获得红包，下单立减</view>
+        </view>
+        <view class="jn">
+            <view class="d4b">
+                <view bindtap="couponTypeChange" class="d4c" data-value="{{key}}" wx:for="{{tabsList}}" wx:for-item="key" wx:key="index">
+                    <view class="d4d {{selectedTab===key?'d4e':''}}">{{COUPON_DATA[key].value}}</view>
+                </view>
+            </view>
+            <view class="d4f" wx:if="{{selectedTab===COUPON_TABS.RANDOM_RED}}">
+                <view class="d4">总金额(元)</view>
                 <input bindblur="onAmountChangeBlur" bindinput="onAmountChange" class="d4j a04" confirmType="done" placeholder="请输入总金额" placeholderClass="d4i" type="digit" value="{{totalAmount}}"></input>
-            </v>
-            <v class="d4f" wx:if="{{selectedTab===COUPON_TABS.AVERAGE_RED}}">
-                <v class="d4">单个金额(元)</v>
+            </view>
+            <view class="d4f" wx:if="{{selectedTab===COUPON_TABS.AVERAGE_RED}}">
+                <view class="d4">单个金额(元)</view>
                 <input bindblur="onAmountChangeBlur" bindinput="onAmountChange" class="d4j a04" confirmType="done" placeholder="请输入单个金额" placeholderClass="d4i" type="digit" value="{{oneAmount}}"></input>
-            </v>
-            <v class="d4f">
-                <v class="d4">红包个数</v>
+            </view>
+            <view class="d4f">
+                <view class="d4">红包个数</view>
                 <input bindblur="onNumChangeBlur" bindinput="onNumChange" class="d4j" confirmType="done" placeholder="请输入红包个数" placeholderClass="d4i" type="number" value="{{packetNum}}"></input>
-            </v>
-            <v class="d4f d4g">
-                <v class="d4">使用期限 <v bindtap="handleTimeIntr" class="cni"></v>
-                </v>
-                <v class="by_">
-                    <v class="b0c">
-                        <v bindtap="changeDurationType" class="arl" data-type="{{DURATION_TYPE.HOUR}}">
+            </view>
+            <view class="d4f d4g">
+                <view class="d4">使用期限 <view bindtap="handleTimeIntr" class="cni"></view>
+                </view>
+                <view class="by_">
+                    <view class="b0c">
+                        <view bindtap="changeDurationType" class="arl" data-type="{{DURATION_TYPE.HOUR}}">
                             <m select="{{durationType===DURATION_TYPE.HOUR}}"></m>
                             <text>小时</text>
-                        </v>
-                        <v bindtap="changeDurationType" class="arl" data-type="{{DURATION_TYPE.DAY}}">
+                        </view>
+                        <view bindtap="changeDurationType" class="arl" data-type="{{DURATION_TYPE.DAY}}">
                             <m select="{{durationType===DURATION_TYPE.DAY}}"></m>
                             <text>默认2天</text>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                     <block wx:if="{{durationType===DURATION_TYPE.HOUR}}">
-                        <v class="d4k">
+                        <view class="d4k">
                             <text>获得后</text>
                             <input bindblur="handleStandardBlur" bindinput="L" class="d4l" data-max="{{24}}" data-max-message="使用期限最长24小时" data-path="duration" placeholder="请输入" placeholderStyle="color: #9c9c9c;" type="number" value="{{duration}}"></input>
                             <text>小时内</text>
-                        </v>
-                        <v class="d4m"></v>
+                        </view>
+                        <view class="d4m"></view>
                     </block>
-                </v>
-            </v>
-            <v class="d4n">共{{packetNum||0}}个，总计：<text>￥{{totalAmount||0}}</text>
-            </v>
-        </v>
-        <v class="d4o">
-            <v class="d4p">红包使用范围</v>
-            <v bindtap="changeUseType" class="kk d4q" data-type="{{USE_RANGE.ALL}}">
-                <v class="d4r">主页全部团购通用</v>
+                </view>
+            </view>
+            <view class="d4n">共{{packetNum||0}}个，总计：<text>￥{{totalAmount||0}}</text>
+            </view>
+        </view>
+        <view class="d4o">
+            <view class="d4p">红包使用范围</view>
+            <view bindtap="changeUseType" class="kk d4q" data-type="{{USE_RANGE.ALL}}">
+                <view class="d4r">主页全部团购通用</view>
                 <m select="{{usableRange===USE_RANGE.ALL}}"></m>
-            </v>
-            <v bindtap="changeUseType" class="kk d4q" data-type="{{USE_RANGE.GROUP}}">
-                <v class="d4r">仅限本团购使用</v>
+            </view>
+            <view bindtap="changeUseType" class="kk d4q" data-type="{{USE_RANGE.GROUP}}">
+                <view class="d4r">仅限本团购使用</view>
                 <m select="{{usableRange===USE_RANGE.GROUP}}"></m>
-            </v>
-        </v>
-        <v class="d4o">
-            <v class="d4p">成本来源</v>
-            <v bindtap="changeType" class="kk eleven-coupon-wrap" data-type="{{RED_TYPE.LIMITED_TIME}}" wx:if="{{eventPlatformSubsidy&&eventPlatformSubsidy.remainBudgetAmount}}">
-                <v class="d4s">
-                    <v class="d4t">
-                        <v class="d4r">红包余额</v>
+            </view>
+        </view>
+        <view class="d4o">
+            <view class="d4p">成本来源</view>
+            <view bindtap="changeType" class="kk eleven-coupon-wrap" data-type="{{RED_TYPE.LIMITED_TIME}}" wx:if="{{eventPlatformSubsidy&&eventPlatformSubsidy.remainBudgetAmount}}">
+                <view class="d4s">
+                    <view class="d4t">
+                        <view class="d4r">红包余额</view>
                         <text class="b5">(￥{{eventPlatformSubsidy.remainBudgetAmountDesc||0}})</text>
-                    </v>
-                    <v class="c3p">成本由官方承担，优惠金额从余额中扣除</v>
-                </v>
+                    </view>
+                    <view class="c3p">成本由官方承担，优惠金额从余额中扣除</view>
+                </view>
                 <m select="{{type===RED_TYPE.LIMITED_TIME}}"></m>
-            </v>
-            <v bindtap="changeType" class="kk" data-type="{{RED_TYPE.MALL}}" wx:if="{{!noSetMallRed}}">
-                <v class="d4s">
-                    <v class="d4t">
-                        <v class="d4r">订单扣除</v>
-                        <v catchtap="handleExtrModal" class="d4w" wx:if="{{isHelpSell}}"></v>
-                    </v>
-                    <v class="c3p">成本由团长承担，团员使用红包后，你收到的订单金额=原金额-红包金额</v>
-                </v>
+            </view>
+            <view bindtap="changeType" class="kk" data-type="{{RED_TYPE.MALL}}" wx:if="{{!noSetMallRed}}">
+                <view class="d4s">
+                    <view class="d4t">
+                        <view class="d4r">订单扣除</view>
+                        <view catchtap="handleExtrModal" class="d4w" wx:if="{{isHelpSell}}"></view>
+                    </view>
+                    <view class="c3p">成本由团长承担，团员使用红包后，你收到的订单金额=原金额-红包金额</view>
+                </view>
                 <m select="{{type===RED_TYPE.MALL}}"></m>
-            </v>
-        </v>
+            </view>
+        </view>
         <t></t>
-    </v>
-    <v class="tl">
-        <v bindtap="handleSubmit" class="btn">确认保存</v>
+    </view>
+    <view class="tl">
+        <view bindtap="handleSubmit" class="btn">确认保存</view>
         <t></t>
-    </v>
+    </view>
     <j7 bind:cancel="cancelPacketModal" bind:submit="submit" isFromMall="{{type===RED_TYPE.MALL}}" isRandomRed="{{selectedTab===COUPON_TABS.RANDOM_RED}}" oneAmount="{{oneAmount}}" packetNum="{{packetNum}}" rangeText="{{usableRange===USE_RANGE.ALL?'主页全部团购通用':'仅限本团购使用'}}" showRange="{{type!==RED_TYPE.LIMITED_TIME}}" totalAmount="{{totalAmount}}" wx:if="{{showConfirmRedPacketModal}}"></j7>
     <c bind:close="handleExtrModal" showClose="{{false}}" wx:if="{{showExtrModal}}">
-        <v class="d4x">
-            <v class="d4y">
-                <v>团员使用红包需满足条件：红包金额≤您分佣所得金额</v>
-            </v>
-            <v bindtap="handleExtrModal" class="d4z">知道了</v>
-        </v>
+        <view class="d4x">
+            <view class="d4y">
+                <view>团员使用红包需满足条件：红包金额≤您分佣所得金额</view>
+            </view>
+            <view bindtap="handleExtrModal" class="d4z">知道了</view>
+        </view>
     </c>
     <i customWXContentSlot overDialog wxModal id="wx_confirm_intr_modal">
-        <v class="d40">
-            <v>1.按“小时”设置：获得惊喜红包后开始计算，设置数值小时后过期</v>
-            <v>2.选“默认2天”：获得惊喜红包后第二天23:59:59后过期</v>
-        </v>
+        <view class="d40">
+            <view>1.按“小时”设置：获得惊喜红包后开始计算，设置数值小时后过期</view>
+            <view>2.选“默认2天”：获得惊喜红包后第二天23:59:59后过期</view>
+        </view>
     </i>
     <mg bind:close="changeExtraTrafficImprDialog" wx:if="{{showExtraTrafficImprDialog}}"></mg>
 </r>

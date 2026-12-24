@@ -1,25 +1,25 @@
-<v class="br0" wx:if="{{goodsInfo.goodsDesc||goodsInfo.videoList.length||goodsInfo.picUrlList.length||goodsinfo.goodsPropertyList.length}}">
-    <v class="azl">
-        <v class="r7">商品详情</v>
-        <v bind:tap="showCertificationDialog" class="als" wx:if="{{goodsInfo.imageMark&&goodsInfo.imageMark.markId===STAR_GOODS_MARK_ID}}"> 快团团认证商品 <a src="wx/25cf" vClass="azm"></a>
-        </v>
-    </v>
-    <v class="br1" wx:if="{{goodsInfo.goodsDesc}}">
-        <v bindlongtap="mq" class="azn">
+<view class="br0" wx:if="{{goodsInfo.goodsDesc||goodsInfo.videoList.length||goodsInfo.picUrlList.length||goodsinfo.goodsPropertyList.length}}">
+    <view class="azl">
+        <view class="r7">商品详情</view>
+        <view bind:tap="showCertificationDialog" class="als" wx:if="{{goodsInfo.imageMark&&goodsInfo.imageMark.markId===STAR_GOODS_MARK_ID}}"> 快团团认证商品 <a src="wx/25cf" vClass="azm"></a>
+        </view>
+    </view>
+    <view class="br1" wx:if="{{goodsInfo.goodsDesc}}">
+        <view bindlongtap="mq" class="azn">
             <text space="nbsp">{{goodsInfo.goodsDesc}}</text>
-        </v>
-    </v>
-    <v class="br1" wx:if="{{goodsInfo.videoList&&goodsInfo.videoList.length}}">
-        <v bind:longpress="eL" data-url="{{item.videoUrl}}" wx:for="{{goodsInfo.videoList}}" wx:key="cover">
+        </view>
+    </view>
+    <view class="br1" wx:if="{{goodsInfo.videoList&&goodsInfo.videoList.length}}">
+        <view bind:longpress="eL" data-url="{{item.videoUrl}}" wx:for="{{goodsInfo.videoList}}" wx:key="cover">
             <e bind:onImpr="ms" bind:onLeave="mu" data-idx="{{index}}" intersectionRatio="1" longObserver="{{isActivityC}}" rootBottom="{{videoObserverBottom}}" rootTop="{{videoObserverTop}}">
                 <k aigcVideo="{{item.aigcVideo}}" bind:onPlayEnded="mv" bind:onPlayVideo="playVideo" bind:onTimeUpdate="mw" cover="{{item.cover}}" data-idx="{{index}}" externalClass="azo" pause="{{videoPauseMap[index]}}" url="{{item.videoUrl}}"></k>
             </e>
-        </v>
-    </v>
-    <v class="br1 br2" wx:if="{{goodsInfo.picUrlList.length}}">
+        </view>
+    </view>
+    <view class="br1 br2" wx:if="{{goodsInfo.picUrlList.length}}">
         <e useNew bind:onImpr="mx" data-index="{{index}}" wx:for="{{goodsInfo.picUrlList}}" wx:key="*this">
             <a bindtap="my" data-index="{{index}}" mode="widthFix" resizeMaxWidth="{{1053}}" src="{{item}}" vClass="azq" watermark="{{watermark}}"></a>
         </e>
-    </v>
-</v>
+    </view>
+</view>
 <d5 goodsPropertyList="{{goodsInfo.goodsPropertyList}}" watermark="{{watermark}}" wx:if="{{goodsInfo.goodsPropertyList.length}}"></d5>

@@ -1,50 +1,50 @@
 <r style="display: contents">
     <el usePlace title="选择{{isTopicActivity?'专题团':'团购'}}"></el>
-    <v class="b51" style="top: {{kttHeader.navBarHeightRpx}}rpx;">
+    <view class="b51" style="top: {{kttHeader.navBarHeightRpx}}rpx;">
         <eg bindonSearch="handleSearchActivity" exClsSearchClass="bys" placeholder="搜索团购标题" placeholderStyle="color: #9C9C9C" searchValue="{{searchKeyword}}" wx:if="{{!isTopicActivity}}"></eg>
-        <v class="tab-wrap" wx:if="{{isHelpSellAct}}">
-            <v bindtap="changeTabType" class="tab-item {{item.value===tabKey?'a0l':''}}" data-key="{{item.value}}" wx:for="{{tabList}}" wx:key="index">{{item.name}}</v>
-        </v>
-    </v>
+        <view class="tab-wrap" wx:if="{{isHelpSellAct}}">
+            <view bindtap="changeTabType" class="tab-item {{item.value===tabKey?'a0l':''}}" data-key="{{item.value}}" wx:for="{{tabList}}" wx:key="index">{{item.name}}</view>
+        </view>
+    </view>
     <s bindloadMore="loadFeeds" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="没有更多了~" rootMargin="{{500}}" wx:if="{{activityFeeds.length}}">
-        <v class="bah">
-            <v bindtap="handleSelectActivity" class="tr {{isTopicActivity?'gk8':''}} {{item.imageUrlList&&item.imageUrlList.length>0?'gk9':''}}" data-index="{{index}}" wx:for="{{activityFeeds}}" wx:key="index">
-                <v class="r8 {{item.isDisabled?'b':item.isActive?'lz':''}}"></v>
-                <v catchtap="navToTopic" class="cml" data-index="{{index}}" wx:if="{{isTopicActivity}}">
+        <view class="bah">
+            <view bindtap="handleSelectActivity" class="tr {{isTopicActivity?'gk8':''}} {{item.imageUrlList&&item.imageUrlList.length>0?'gk9':''}}" data-index="{{index}}" wx:for="{{activityFeeds}}" wx:key="index">
+                <view class="r8 {{item.isDisabled?'b':item.isActive?'lz':''}}"></view>
+                <view catchtap="navToTopic" class="cml" data-index="{{index}}" wx:if="{{isTopicActivity}}">
                     <ny item="{{item}}" size="small"></ny>
-                </v>
-                <v class="cml" wx:else>
-                    <v class="cln">{{item.activityTitle}}</v>
-                    <v class="gk7">
-                        <v class="ep">
+                </view>
+                <view class="cml" wx:else>
+                    <view class="cln">{{item.activityTitle}}</view>
+                    <view class="gk7">
+                        <view class="ep">
                             <text class="eo">¥</text>
                             <text class="g5">{{item.fmtPrice}}</text>
-                        </v>
-                        <v class="a6l">{{item.createTime}}</v>
-                    </v>
-                    <v class="clo">
-                        <v class="a0i" wx:for="{{item.goodsPicList}}" wx:for-index="picIndex" wx:for-item="picItem" wx:key="picIndex">
+                        </view>
+                        <view class="a6l">{{item.createTime}}</view>
+                    </view>
+                    <view class="clo">
+                        <view class="a0i" wx:for="{{item.goodsPicList}}" wx:for-index="picIndex" wx:for-item="picItem" wx:key="picIndex">
                             <g externalClass="aco" src="{{picItem.picUrl}}"></g>
                             <g externalClass="ea" src="{{ICON_PLAY}}" wx:if="{{picItem.type===FEEDS_IMG_DISPLAY_TYPE.VIDEO_COVER_NO_ICON&&picItem.picUrl}}"></g>
-                        </v>
-                    </v>
-                    <v class="clp">
-                        <v class="{{item.activityStatus===ACTIVITY_STATUS.DOING?'cmm':''}}">{{ACTIVITY_STATUS_MAP[item.activityStatus]||''}}</v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        </view>
+                    </view>
+                    <view class="clp">
+                        <view class="{{item.activityStatus===ACTIVITY_STATUS.DOING?'cmm':''}}">{{ACTIVITY_STATUS_MAP[item.activityStatus]||''}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
     </s>
-    <v class="tt" wx:else>
+    <view class="tt" wx:else>
         <bw hintText="暂无搜索结果" type="search" wx:if="{{searchKeyword}}"></bw>
         <bw hintText="{{isTopicActivity?'暂无专题团':'暂无团购'}}" type="goods" wx:else></bw>
-    </v>
+    </view>
     <t deltaHeight="164" wx:if="{{activityFeeds.length}}"></t>
-    <v class="ha" wx:if="{{activityFeeds.length}}">
-        <v class="m2" wx:if="{{showOneOnlyHint}}">最多可选一个团购</v>
-        <v class="cl5">
+    <view class="ha" wx:if="{{activityFeeds.length}}">
+        <view class="m2" wx:if="{{showOneOnlyHint}}">最多可选一个团购</view>
+        <view class="cl5">
             <button bindtap="handleConfirm" class="{{activeCount||canCancel?'':'b'}}">确定</button>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
 </r>

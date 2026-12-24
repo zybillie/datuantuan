@@ -1,55 +1,55 @@
-<v class="ek7 external-class">
-    <v class="a9s">
+<view class="ek7 external-class">
+    <view class="a9s">
         <j externalClass="h" src="{{item.scoreAvatar}}"></j>
-        <v class="czs">
-            <v class="ek8 ek_">
-                <v class="ek9">
-                    <v class="j">{{item.scoreName}}</v>
+        <view class="czs">
+            <view class="ek8 ek_">
+                <view class="ek9">
+                    <view class="j">{{item.scoreName}}</view>
                     <e useNew log="{{tracking.chatIcon}}" wx:if="{{!item.isAnonymous||isHelpSeller}}">
                         <a bindtap="J4" data-log="{{tracking.chatIcon}}" src="wx/36b8.png" vClass="e5" webp="{{false}}"></a>
                     </e>
-                </v>
-                <v class="ek-">
-                    <v class="a4a {{score<item.totalScore?'lz':''}}" wx:for="{{TOTAL_SCORE}}" wx:for-item="score" wx:key="*this"></v>
+                </view>
+                <view class="ek-">
+                    <view class="a4a {{score<item.totalScore?'lz':''}}" wx:for="{{TOTAL_SCORE}}" wx:for-item="score" wx:key="*this"></view>
                     <text class="dkf">{{item.totalScore}}分</text>
-                </v>
-            </v>
-            <v class="ek8 ela" wx:if="{{item.totalHelpAmtYuan||item.helpAmtYuan}}">
-                <v class="dcb">累计帮卖<text>¥{{item.totalHelpAmtYuan}}</text>
-                </v>
-                <v class="dcb">本团帮卖<text>¥{{item.helpAmtYuan}}</text>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="elb">
-        <v class="dd" wx:if="{{item.scoreText}}">{{item.scoreText}}</v>
-        <v class="a0h" wx:if="{{item.scoreUrl.length}}">
-            <v class="fs" wx:for="{{item.scoreUrl}}" wx:for-item="picUrl" wx:key="index">
+                </view>
+            </view>
+            <view class="ek8 ela" wx:if="{{item.totalHelpAmtYuan||item.helpAmtYuan}}">
+                <view class="dcb">累计帮卖<text>¥{{item.totalHelpAmtYuan}}</text>
+                </view>
+                <view class="dcb">本团帮卖<text>¥{{item.helpAmtYuan}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="elb">
+        <view class="dd" wx:if="{{item.scoreText}}">{{item.scoreText}}</view>
+        <view class="a0h" wx:if="{{item.scoreUrl.length}}">
+            <view class="fs" wx:for="{{item.scoreUrl}}" wx:for-item="picUrl" wx:key="index">
                 <j externalClass="uz">
                     <a mode="aspectFill" resizeWidth="222" src="{{picUrl}}" vClass="uz" webp="{{false}}"></a>
                 </j>
-            </v>
-        </v>
-        <v class="eld">
-            <v class="elc">{{item.updatedAtStr}}</v>
-            <v catch:tap="ag7" class="ele" data-log="{{tracking.replyIcon}}">
-                <a src="wx/094f.png" vClass="elf" webp="{{false}}"></a>评价 </v>
-        </v>
-    </v>
-    <v class="elg" wx:if="{{item.replyMessageList&&item.replyMessageList.length}}">
+            </view>
+        </view>
+        <view class="eld">
+            <view class="elc">{{item.updatedAtStr}}</view>
+            <view catch:tap="ag7" class="ele" data-log="{{tracking.replyIcon}}">
+                <a src="wx/094f.png" vClass="elf" webp="{{false}}"></a>评价 </view>
+        </view>
+    </view>
+    <view class="elg" wx:if="{{item.replyMessageList&&item.replyMessageList.length}}">
         <block wx:if="{{index<2||isExpand||showAllMessage}}" wx:for="{{item.replyMessageList}}" wx:for-item="messageItem" wx:key="index">
-            <v bindtap="ag8" class="cl_" data-id="{{messageItem.id}}" wx:if="{{messageItem.isSelfSend}}"> 我回复{{messageItem.toNickName}}：<text>{{messageItem.message}}</text>
+            <view bindtap="ag8" class="cl_" data-id="{{messageItem.id}}" wx:if="{{messageItem.isSelfSend}}"> 我回复{{messageItem.toNickName}}：<text>{{messageItem.message}}</text>
                 <bq arrowClass="oe" bind:close="ag8" popoverClass="of" wx:if="{{showPopover&&currentDelId===messageItem.id}}">
-                    <v catch:tap="doNothing" class="og">
-                        <v catch:tap="ag9" class="oh" data-id="{{messageItem.id}}"> 删除 </v>
-                    </v>
+                    <view catch:tap="doNothing" class="og">
+                        <view catch:tap="ag9" class="oh" data-id="{{messageItem.id}}"> 删除 </view>
+                    </view>
                 </bq>
-            </v>
-            <v bindtap="ag7" class="cl_" data-log="{{tracking.replyEle}}" wx:else> {{messageItem.fromNickName}}回复我：<text>{{messageItem.message}}</text>
-            </v>
+            </view>
+            <view bindtap="ag7" class="cl_" data-log="{{tracking.replyEle}}" wx:else> {{messageItem.fromNickName}}回复我：<text>{{messageItem.message}}</text>
+            </view>
         </block>
-        <v catch:tap="handleChangeExpand" class="bn-" wx:if="{{item.replyMessageList.length>2&&!showAllMessage}}">
+        <view catch:tap="handleChangeExpand" class="bn-" wx:if="{{item.replyMessageList.length>2&&!showAllMessage}}">
             <block wx:if="{{isExpand}}">
                 <text>收起</text>
                 <a src="wx/4a5b.png" vClass="elh" webp="{{false}}"></a>
@@ -58,15 +58,15 @@
                 <text>展开剩余{{item.replyMessageList.length-2}}条</text>
                 <a src="wx/be45.png" vClass="elh" webp="{{false}}"></a>
             </block>
-        </v>
-    </v>
-    <v bind:tap="gotoActivityComments" class="activity-container" data-log="{{tracking.toActBtn}}" wx:if="{{item.activity}}">
-        <v class="eli">{{isHelpSeller?'查看相关团购':'查看本团全部评价'}}</v>
-        <v class="fs">
+        </view>
+    </view>
+    <view bind:tap="gotoActivityComments" class="activity-container" data-log="{{tracking.toActBtn}}" wx:if="{{item.activity}}">
+        <view class="eli">{{isHelpSeller?'查看相关团购':'查看本团全部评价'}}</view>
+        <view class="fs">
             <a mode="aspectFill" resizeWidth="64" src="{{item.activity.goodsPicList[0].picUrl||defaultGoodsImg}}" vClass="uz" webp="{{false}}"></a>
             <a src="{{playIcon}}" vClass="ea" webp="{{false}}" wx:if="{{item.activity.goodsPicList[0].type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&item.activity.goodsPicList[0].picUrl}}"></a>
-        </v>
+        </view>
         <a src="wx/3bb8.png" vClass="elj" webp="{{false}}"></a>
-    </v>
-</v>
+    </view>
+</view>
 <nw focus bind:handleSend="ag_" bind:hide="aha" initMessage="{{saveMessage}}" wx:if="{{showChat}}"></nw>

@@ -1,30 +1,30 @@
 <c bind:close="close" closeType="inner">
-    <v class="hla">
-        <v class="t">
-            <text>{{helpInfo.nickname}}</text>邀请你成为他的专属帮卖团长</v>
-        <v class="e1_">
-            <v class="gm">
+    <view class="hla">
+        <view class="t">
+            <text>{{helpInfo.nickname}}</text>邀请你成为他的专属帮卖团长</view>
+        <view class="e1_">
+            <view class="gm">
                 <j externalClass="h" src="{{helpInfo.avatar}}"></j>
-                <v class="j2">{{helpInfo.nickname}}</v>
-            </v>
-            <v class="bbm">
-                <v class="gn">
-                    <v class="ka">{{helpInfo.extraSupplyRate}}<text>%</text>
-                    </v>
-                    <v>专属佣金比例</v>
-                </v>
-                <v class="h9"></v>
-                <v class="gn">
-                    <v class="ka">
-                        <text>￥</text>{{helpInfo.helpSellAmount}}</v>
-                    <v>已为他帮卖金额</v>
-                </v>
-            </v>
-        </v>
-        <v class="ct1">成为专属帮卖后，可享有<text>{{helpInfo.extraSupplyRate}}%</text>的专属佣金，但专属帮卖最多拥有<text>2位</text>供货团长</v>
-        <v class="jr">
-            <v bindtap="close" class="btn _">我再想想</v>
-            <v bindtap="Da" class="btn">接受邀请</v>
-        </v>
-    </v>
+                <view class="j2">{{helpInfo.nickname}}</view>
+            </view>
+            <view class="bbm">
+                <view class="gn">
+                    <view class="ka">{{helpInfo.extraSupplyRate}}<text>%</text>
+                    </view>
+                    <view>专属佣金比例</view>
+                </view>
+                <view class="h9"></view>
+                <view class="gn">
+                    <view class="ka">
+                        <text>￥</text>{{helpInfo.helpSellAmount}}</view>
+                    <view>已为他帮卖金额</view>
+                </view>
+            </view>
+        </view>
+        <view class="ct1">成为专属帮卖后，可享有<text>{{helpInfo.extraSupplyRate}}%</text>的专属佣金，但专属帮卖最多拥有<text>2位</text>供货团长</view>
+        <view class="jr">
+            <view bindtap="close" class="btn _">我再想想</view>
+            <view bindtap="Da" class="btn">接受邀请</view>
+        </view>
+    </view>
 </c>

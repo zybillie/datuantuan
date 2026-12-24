@@ -1,12 +1,12 @@
 <r style="display: contents">
     <el usePlace title="会员管理"></el>
-    <v class="byq">
-        <v class="dex" wx:if="{{isReset}}">
-            <v class="t">会员功能已开启</v>
-            <v class="dd">·目前有{{totalMembers}}位会员</v>
-            <v class="dd">·团员通过购买等行为可获得成长值，享受更多权益</v>
-            <v catchtap="showStopVIPDialog" class="dey">停用会员功能</v>
-        </v>
+    <view class="byq">
+        <view class="dex" wx:if="{{isReset}}">
+            <view class="t">会员功能已开启</view>
+            <view class="dd">·目前有{{totalMembers}}位会员</view>
+            <view class="dd">·团员通过购买等行为可获得成长值，享受更多权益</view>
+            <view catchtap="showStopVIPDialog" class="dey">停用会员功能</view>
+        </view>
         <block wx:else>
             <kj step="{{1}}" wx:if="{{step===1}}"></kj>
             <kj step="{{2}}" wx:else></kj>
@@ -14,11 +14,11 @@
         <kx allWidth="{{PROGRESS_WIDTH}}" canRecommend="{{canRecommend}}" isReset="{{isReset}}" staticsList="{{staticsList}}" step="{{step}}"></kx>
         <ky bind:changeBuyValue="changeBuyValue" bind:changeSubscribeValue="changeSubscribeValue" buyValue="{{buyValue}}" subscribeValue="{{subscribeValue}}" wx:if="{{step===1||isReset}}"></ky>
         <kz bind:addVIPLevel="addVIPLevel" bind:decreaseVIPLevel="decreaseVIPLevel" bind:getRecommendLevel="getRecommendLevel" bind:setVIPDiscount="setVIPDiscount" bind:setVIPValue="setVIPValue" canRecommend="{{canRecommend}}" isReset="{{isReset}}" useRecommend="{{useRecommend}}" vipList="{{vipList}}" wx:if="{{step===2||isReset}}"></kz>
-        <v class="awb">
-            <v catchtap="cancel" class="btn _" wx:if="{{isReset}}">取消</v>
-            <v catchtap="handleBack" class="btn _" wx:if="{{step===2}}">上一步</v>
-            <v catchtap="goToNext" class="btn daw {{isReset||step===2?'':'dez'}}">下一步</v>
-        </v>
-    </v>
+        <view class="awb">
+            <view catchtap="cancel" class="btn _" wx:if="{{isReset}}">取消</view>
+            <view catchtap="handleBack" class="btn _" wx:if="{{step===2}}">上一步</view>
+            <view catchtap="goToNext" class="btn daw {{isReset||step===2?'':'dez'}}">下一步</view>
+        </view>
+    </view>
     <io bind:close="closeStopVIPDialog" bind:confirm="stopVIP" wx:if="{{showStopDialog}}"></io>
 </r>

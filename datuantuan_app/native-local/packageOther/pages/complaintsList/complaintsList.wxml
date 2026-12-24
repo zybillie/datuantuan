@@ -1,49 +1,49 @@
 <r style="display: contents">
-    <v class="ah5">
-        <v class="tt" wx:if="{{noAccess||!listData.length&&!loading}}">
+    <view class="ah5">
+        <view class="tt" wx:if="{{noAccess||!listData.length&&!loading}}">
             <a src="wx/bd48.png" vClass="e_"></a>
-            <v class="d4" wx:if="{{noAccess}}"> 无权限处理 <a src="{{avatar}}" vClass="h"></a>
-                <v class="j">{{nickName}}</v>的投诉 </v>
-            <v class="d4" wx:else> 暂无投诉处理 </v>
-        </v>
-    </v>
+            <view class="d4" wx:if="{{noAccess}}"> 无权限处理 <a src="{{avatar}}" vClass="h"></a>
+                <view class="j">{{nickName}}</view>的投诉 </view>
+            <view class="d4" wx:else> 暂无投诉处理 </view>
+        </view>
+    </view>
     <el usePlace title="投诉处理"></el>
-    <v class="fk4" style="top: {{kttHeader.navBarHeight-1}}px;" wx:if="{{!noAccess&&!loading}}">
-        <v bindtap="onTabChange" class="tab-item" data-type="{{item.type}}" wx:for="{{tabs}}" wx:key="type">
-            <v class="a98 {{item.type===activeTab?'lz':''}}"> {{item.title}}<text class="badge">({{type2Total[item.type]||0}})</text>
-            </v>
-        </v>
-    </v>
-    <v class="list-container" wx:if="{{!noAccess}}">
+    <view class="fk4" style="top: {{kttHeader.navBarHeight-1}}px;" wx:if="{{!noAccess&&!loading}}">
+        <view bindtap="onTabChange" class="tab-item" data-type="{{item.type}}" wx:for="{{tabs}}" wx:key="type">
+            <view class="a98 {{item.type===activeTab?'lz':''}}"> {{item.title}}<text class="badge">({{type2Total[item.type]||0}})</text>
+            </view>
+        </view>
+    </view>
+    <view class="list-container" wx:if="{{!noAccess}}">
         <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreText="" rootMargin="{{300}}">
-            <v bindtap="Qc" class="ack" data-item="{{item}}" wx:for="{{listData}}" wx:key="orderComplaintId">
+            <view bindtap="Qc" class="ack" data-item="{{item}}" wx:for="{{listData}}" wx:key="orderComplaintId">
                 <e useNew extParams="{{item.extParams}}" log="{{PAGE_EL_SN.listItem}}">
-                    <v class="ah-">
+                    <view class="ah-">
                         <a src="{{item.goodsImg}}" vClass="m4"></a>
-                        <v class="dd">
-                            <v class="dl">
-                                <v class="lj">投诉时间：</v>
-                                <v class="d4">{{item.fmtComplaintAt}}</v>
-                            </v>
-                            <v class="dl">
-                                <v class="lj">投诉原因：</v>
-                                <v class="d4">{{COMPLAINT_2ND_TYPE_MAP[item.complaintSecondType]||'其他'}}</v>
-                            </v>
-                        </v>
+                        <view class="dd">
+                            <view class="dl">
+                                <view class="lj">投诉时间：</view>
+                                <view class="d4">{{item.fmtComplaintAt}}</view>
+                            </view>
+                            <view class="dl">
+                                <view class="lj">投诉原因：</view>
+                                <view class="d4">{{COMPLAINT_2ND_TYPE_MAP[item.complaintSecondType]||'其他'}}</view>
+                            </view>
+                        </view>
                         <block wx:if="{{activeTab==='processing'}}">
-                            <v class="abm c8f" wx:if="{{item.appealStatus===APPEAL_STATUS.PENDING}}"> {{APPEAL_STATUS_MAP[APPEAL_STATUS.PENDING]}} </v>
-                            <v class="abm fk5" wx:if="{{item.appealStatus===APPEAL_STATUS.FAIL}}"> {{APPEAL_STATUS_MAP[APPEAL_STATUS.FAIL]}} </v>
+                            <view class="abm c8f" wx:if="{{item.appealStatus===APPEAL_STATUS.PENDING}}"> {{APPEAL_STATUS_MAP[APPEAL_STATUS.PENDING]}} </view>
+                            <view class="abm fk5" wx:if="{{item.appealStatus===APPEAL_STATUS.FAIL}}"> {{APPEAL_STATUS_MAP[APPEAL_STATUS.FAIL]}} </view>
                         </block>
-                    </v>
-                    <v class="ak4">
-                        <v class="btn as9" wx:if="{{activeTab==='pending'}}">
+                    </view>
+                    <view class="ak4">
+                        <view class="btn as9" wx:if="{{activeTab==='pending'}}">
                             <e useNew extParams="{{item.extParams}}" log="{{PAGE_EL_SN.listHandleBtn}}"> 去处理 </e>
-                        </v>
-                        <v class="btn as_" wx:if="{{activeTab==='processing'}}">处理中</v>
-                    </v>
+                        </view>
+                        <view class="btn as_" wx:if="{{activeTab==='processing'}}">处理中</view>
+                    </view>
                 </e>
-            </v>
+            </view>
         </s>
-    </v>
+    </view>
     <t></t>
 </r>

@@ -1,10 +1,10 @@
 <c showClose="{{false}}">
-    <v bindtap="vJ" class="bxn">
-        <v bindtap="close" class="bq" wx:if="{{currentModalData.showClose&&currentDisplaySeconds===0}}"></v>
+    <view bindtap="vJ" class="bxn">
+        <view bindtap="close" class="bq" wx:if="{{currentModalData.showClose&&currentDisplaySeconds===0}}"></view>
         <g bind:imgLoadFinish="vG" mode="widthFix" src="{{currentModalData.imageUrl}}"></g>
-        <v class="lm {{currentDisplaySeconds>0?'b':''}}" wx:if="{{(currentModalData.buttonText||currentDisplaySeconds>0)&&loaded}}">
+        <view class="lm {{currentDisplaySeconds>0?'b':''}}" wx:if="{{(currentModalData.buttonText||currentDisplaySeconds>0)&&loaded}}">
             <text class="bxo">{{currentModalData.buttonText}} </text>
-            <v class="a11" wx:if="{{currentDisplaySeconds>0}}">({{currentDisplaySeconds}})</v>
-        </v>
-    </v>
+            <view class="a11" wx:if="{{currentDisplaySeconds>0}}">({{currentDisplaySeconds}})</view>
+        </view>
+    </view>
 </c>

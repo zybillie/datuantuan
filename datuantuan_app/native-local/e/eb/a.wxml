@@ -1,12 +1,12 @@
-<v class="a1i tag-list-class">
+<view class="a1i tag-list-class">
     <block wx:for="{{tagList}}" wx:key="index">
         <a bindtap="handleClick" data-index="{{index}}" externalStyle="{{item.style}}" mode="heightFix" src="{{item.imgUrl}}" vClass="a02 bwm {{isCard?'a1j':''}}" wx:if="{{item.labelType===2}}"></a>
-        <v bindtap="handleClick" class="a02 {{isV1||item.labelType===3?'a1n':'a1o'}} {{isCard?'a1j':''}}" data-index="{{index}}" style="{{item.style}}" wx:elif="{{item.labelType===3||item.labelType===1}}">
+        <view bindtap="handleClick" class="a02 {{isV1||item.labelType===3?'a1n':'a1o'}} {{isCard?'a1j':''}}" data-index="{{index}}" style="{{item.style}}" wx:elif="{{item.labelType===3||item.labelType===1}}">
             <a src="{{item.iconUrl}}" vClass="a1k" wx:if="{{isV1||item.labelType===3}}"></a>
             <a src="{{item.iconV2Url}}" vClass="a1l" wx:else></a>
             <text>{{item.text}}</text>
-            <v class="ev" wx:if="{{item.jumpUrl&&!isCard}}"></v>
-        </v>
-        <v class="a02 a1m {{isCard?'a1j':''}}" style="{{item.style}}" wx:elif="{{item.labelType===4}}"> {{item.text}} </v>
+            <view class="ev" wx:if="{{item.jumpUrl&&!isCard}}"></view>
+        </view>
+        <view class="a02 a1m {{isCard?'a1j':''}}" style="{{item.style}}" wx:elif="{{item.labelType===4}}"> {{item.text}} </view>
     </block>
-</v>
+</view>

@@ -1,62 +1,62 @@
 <template name="drawRecord">
-    <v class="vc" wx:if="{{verifyData.list.length}}">
+    <view class="vc" wx:if="{{verifyData.list.length}}">
         <s bind:loadMore="loadVerifyRecord" hasMore="{{verifyData.hasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{200}}">
-            <v class="item-wrap" wx:for="{{verifyData.list}}" wx:key="index">
+            <view class="item-wrap" wx:for="{{verifyData.list}}" wx:key="index">
                 <kd bind:changeStatus="changeSelectStatus" item="{{item}}" selected="{{!!selectMap[item.recordSn]}}" showSelect="{{PRIZE_STATUS.verify!==item.customPrize.prizeStatus}}" showTag="{{searchValue&&PRIZE_STATUS.verify===item.customPrize.prizeStatus}}"></kd>
-            </v>
+            </view>
         </s>
-    </v>
-    <v class="tt" wx:elif="{{!verifyData.hasMore}}">
+    </view>
+    <view class="tt" wx:elif="{{!verifyData.hasMore}}">
         <bw content="请输入正确的兑换码或中奖序号(如“X782392”或“10”)" hintText="暂无搜索结果" type="search" wx:if="{{searchValue}}"></bw>
-        <v class="c8m" wx:else>暂无已核销的商品</v>
-    </v>
+        <view class="c8m" wx:else>暂无已核销的商品</view>
+    </view>
 </template>
 <r style="display: contents">
     <el usePlace title="奖品核销"></el>
-    <v class="c8g">
-        <v class="byr" wx:if="{{hasRecord}}">
+    <view class="c8g">
+        <view class="byr" wx:if="{{hasRecord}}">
             <cq backStyle="background-color: rgba(0,0,0,0.03);" bind:onSearch="handleSearch" externalClass="c8i" placeholder="搜索兑换码/中奖序号" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></cq>
-        </v>
-        <v class="c8j c8k" wx:if="{{searchValue}}">
-            <v class="t">搜索结果</v>
+        </view>
+        <view class="c8j c8k" wx:if="{{searchValue}}">
+            <view class="t">搜索结果</view>
             <template is="drawRecord" data="{{verifyData:verifyData,selectMap:selectMap,PRIZE_STATUS:PRIZE_STATUS,searchValue:searchValue}}"></template>
-        </v>
+        </view>
         <block wx:elif="{{hasRecord}}">
-            <v class="c8j">
-                <v class="t">待核销</v>
-                <v class="vc" wx:if="{{waitData.list.length}}">
-                    <v class="item-wrap" wx:for="{{waitData.list}}" wx:key="index">
+            <view class="c8j">
+                <view class="t">待核销</view>
+                <view class="vc" wx:if="{{waitData.list.length}}">
+                    <view class="item-wrap" wx:for="{{waitData.list}}" wx:key="index">
                         <kd showSelect bind:changeStatus="changeSelectStatus" item="{{item}}" selected="{{!!selectMap[item.recordSn]}}"></kd>
-                    </v>
-                </v>
-                <v class="c8m" wx:else>暂无待核销的商品</v>
-                <v bindtap="loadWaitRecord" class="c8n" wx:if="{{waitData.hasMore}}">
-                    <v class="bvn c8o">查看更多</v>
+                    </view>
+                </view>
+                <view class="c8m" wx:else>暂无待核销的商品</view>
+                <view bindtap="loadWaitRecord" class="c8n" wx:if="{{waitData.hasMore}}">
+                    <view class="bvn c8o">查看更多</view>
                     <a src="wx/045e.png"></a>
-                </v>
-            </v>
-            <v class="c8j c8l">
-                <v class="t">已核销</v>
+                </view>
+            </view>
+            <view class="c8j c8l">
+                <view class="t">已核销</view>
                 <template is="drawRecord" data="{{verifyData:verifyData,selectMap:selectMap,PRIZE_STATUS:PRIZE_STATUS,searchValue:searchValue}}"></template>
-            </v>
+            </view>
         </block>
-        <v class="tt" wx:elif="{{!loading}}">
+        <view class="tt" wx:elif="{{!loading}}">
             <bw hintText="暂无可核销商品"></bw>
-        </v>
+        </view>
         <t></t>
-        <v class="aya" wx:if="{{hasRecord}}">
-            <v catchtap="handleConfirm" class="btn {{selectList.length?'':'c8p'}}">奖品核销（{{selectList.length||0}}）</v>
+        <view class="aya" wx:if="{{hasRecord}}">
+            <view catchtap="handleConfirm" class="btn {{selectList.length?'':'c8p'}}">奖品核销（{{selectList.length||0}}）</view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <i bind:cancel="handleCancel" bind:confirm="handleSubmit" cancelText="取消" confirmText="确认" contentClass="lt" wx:if="{{showConfirm}}">
-        <v class="b0e">
-            <v class="t">确认核销以下奖品？</v>
+        <view class="b0e">
+            <view class="t">确认核销以下奖品？</view>
             <scroll-view scrollY class="a6q">
-                <v class="ack" wx:for="{{selectList}}" wx:key="index">
+                <view class="ack" wx:for="{{selectList}}" wx:key="index">
                     <kd externalClass="b6k" item="{{selectMap[item]}}"></kd>
-                </v>
+                </view>
             </scroll-view>
-        </v>
+        </view>
     </i>
 </r>

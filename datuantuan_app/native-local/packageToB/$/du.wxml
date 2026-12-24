@@ -1,22 +1,22 @@
-<v class="aox">
-    <v class="ao3" wx:if="{{recordExtended}}">
-        <v class="aoz">
-            <v class="ao0">核销记录</v>
-            <v bind:tap="rr" class="ao7">收起 <v class="d zt"></v>
-            </v>
-        </v>
-        <v class="ao4">
-            <v class="ao5" wx:for="{{orderVerifyList}}" wx:key="index"> {{item.fmtVerifyDate}} 核销人：{{item.nickName}} 核销商品： <v class="abd" wx:if="{{el.verifyCount!==0}}" wx:for="{{item.goodsDetailList}}" wx:for-index="idx" wx:for-item="el" wx:key="index"> {{idx>0?',':''}} <text>{{el.goodsName}}</text>
+<view class="aox">
+    <view class="ao3" wx:if="{{recordExtended}}">
+        <view class="aoz">
+            <view class="ao0">核销记录</view>
+            <view bind:tap="rr" class="ao7">收起 <view class="d zt"></view>
+            </view>
+        </view>
+        <view class="ao4">
+            <view class="ao5" wx:for="{{orderVerifyList}}" wx:key="index"> {{item.fmtVerifyDate}} 核销人：{{item.nickName}} 核销商品： <view class="abd" wx:if="{{el.verifyCount!==0}}" wx:for="{{item.goodsDetailList}}" wx:for-index="idx" wx:for-item="el" wx:key="index"> {{idx>0?',':''}} <text>{{el.goodsName}}</text>
                     <text wx:if="{{el.specName&&el.specName.length>0}}">({{el.specName}})</text>
                     <text class="ao2">{{el.verifyCount>0?'+'+el.verifyCount:el.verifyCount}}</text>
-                </v>
-            </v>
-            <v class="ao6" wx:if="{{orderVerifyShowText}}">{{orderVerifyShowText}}</v>
-        </v>
-    </v>
-    <v class="aoy" wx:else>
-        <v class="ao0">核销记录</v>
-        <v bind:tap="rp" class="ao7">展开 <v class="d x1"></v>
-        </v>
-    </v>
-</v>
+                </view>
+            </view>
+            <view class="ao6" wx:if="{{orderVerifyShowText}}">{{orderVerifyShowText}}</view>
+        </view>
+    </view>
+    <view class="aoy" wx:else>
+        <view class="ao0">核销记录</view>
+        <view bind:tap="rp" class="ao7">展开 <view class="d x1"></view>
+        </view>
+    </view>
+</view>

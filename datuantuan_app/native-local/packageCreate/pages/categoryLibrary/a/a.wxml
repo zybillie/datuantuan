@@ -1,6 +1,6 @@
-<v class="b5j" wx:if="{{formatRecommend.length}}">
-    <v class="e1b">你可能想添加：</v>
-    <v class="ci_">
-        <v bindtap="Gv" class="yb" data-value="{{item}}" wx:for="{{formatRecommend}}" wx:key="*this"> {{item}} </v>
-    </v>
-</v>
+<view class="b5j" wx:if="{{formatRecommend.length}}">
+    <view class="e1b">你可能想添加：</view>
+    <view class="ci_">
+        <view bindtap="Gv" class="yb" data-value="{{item}}" wx:for="{{formatRecommend}}" wx:key="*this"> {{item}} </view>
+    </view>
+</view>

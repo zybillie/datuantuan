@@ -1,7 +1,7 @@
-<v class="hx0">
-    <v class="fqg"> {{record.displayDate}} </v>
-    <v class="b8c">
-        <v class="ddj">收入￥{{record.dayReceiveAmt}}</v>
-    </v>
-    <v class="observer"></v>
-</v>
+<view class="hx0">
+    <view class="fqg"> {{record.displayDate}} </view>
+    <view class="b8c">
+        <view class="ddj">收入￥{{record.dayReceiveAmt}}</view>
+    </view>
+    <view class="observer"></view>
+</view>

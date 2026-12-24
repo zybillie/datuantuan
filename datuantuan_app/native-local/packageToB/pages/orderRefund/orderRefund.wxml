@@ -1,84 +1,84 @@
 <r style="display: contents">
     <el usePlace title="{{pageTitle}}"></el>
-    <v class="be5">
-        <v class="gte" wx:if="{{canCancel}}">
+    <view class="be5">
+        <view class="gte" wx:if="{{canCancel}}">
             <text wx:if="{{orderItem.subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">商品取消后将归还库存，此订单金额将在全额退款后解冻</text>
             <text wx:else>温馨提示：商品取消后将归还库存，无法核销哦～</text>
-        </v>
-        <v class="gte" wx:elif="{{orderItem.subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">此订单金额将在全额退款后解冻</v>
-        <v class="gtf" wx:if="{{helpSellerSuggestRefundAmountStr||applyRefundAmountStr}}">
-            <v bind:tap="toggleAfterSaleDetail" class="gtg {{afterSalesRefundVisible?'gth':''}}">
-                <v class="gti" wx:if="{{helpSellerSuggestRefundAmountStr}}">帮卖团长建议退款￥{{helpSellerSuggestRefundAmountStr}}</v>
-                <v class="gtj" wx:if="{{applyRefundAmountStr}}"> 团员申请退款￥{{applyRefundAmountStr}} <v catch:tap="handleAutoFillRefund" class="b9y" wx:if="{{showAutoFillBtn}}">自动填写退款金额</v>
-                </v>
-            </v>
-            <v catch:tap="move" class="gtk" wx:if="{{afterSalesRefundVisible}}">
+        </view>
+        <view class="gte" wx:elif="{{orderItem.subActivityType===SUB_ACTIVITY_TYPE.LOCAL_LIFE}}">此订单金额将在全额退款后解冻</view>
+        <view class="gtf" wx:if="{{helpSellerSuggestRefundAmountStr||applyRefundAmountStr}}">
+            <view bind:tap="toggleAfterSaleDetail" class="gtg {{afterSalesRefundVisible?'gth':''}}">
+                <view class="gti" wx:if="{{helpSellerSuggestRefundAmountStr}}">帮卖团长建议退款￥{{helpSellerSuggestRefundAmountStr}}</view>
+                <view class="gtj" wx:if="{{applyRefundAmountStr}}"> 团员申请退款￥{{applyRefundAmountStr}} <view catch:tap="handleAutoFillRefund" class="b9y" wx:if="{{showAutoFillBtn}}">自动填写退款金额</view>
+                </view>
+            </view>
+            <view catch:tap="move" class="gtk" wx:if="{{afterSalesRefundVisible}}">
                 <u3 afterSalesInfo="{{afterSalesInfo}}" item="{{orderItem}}"></u3>
-            </v>
-        </v>
-        <v class="refund-goods-list">
+            </view>
+        </view>
+        <view class="refund-goods-list">
             <u0 bind:change="handleChangeGoods" canCancel="{{canCancel}}" index="{{index}}" item="{{item}}" wx:for="{{refundList}}" wx:key="index"></u0>
-        </v>
-        <v bind:tap="handleSelectFreight" class="gtl {{freightItem.disabled?'b':''}}" wx:if="{{freightItem.show}}">
-            <v class="gtm">
+        </view>
+        <view bind:tap="handleSelectFreight" class="gtl {{freightItem.disabled?'b':''}}" wx:if="{{freightItem.show}}">
+            <view class="gtm">
                 <m select="{{freightItem.selected}}"></m>
-            </v>
-            <v class="gtn"> 运费 </v>
-            <v class="gto">
-                <v class="lj">￥</v>
-                <v class="lk">{{freightItem.freightAmountStr}}</v>
-            </v>
-            <v class="gtp" wx:if="{{freightItem.refundAmount}}"> (已退￥{{freightItem.refundAmountStr}}) </v>
-        </v>
-        <v class="ggs">
-            <v class="azl">退款说明</v>
-            <v class="git">
+            </view>
+            <view class="gtn"> 运费 </view>
+            <view class="gto">
+                <view class="lj">￥</view>
+                <view class="lk">{{freightItem.freightAmountStr}}</view>
+            </view>
+            <view class="gtp" wx:if="{{freightItem.refundAmount}}"> (已退￥{{freightItem.refundAmountStr}}) </view>
+        </view>
+        <view class="ggs">
+            <view class="azl">退款说明</view>
+            <view class="git">
                 <textarea autoHeight disableDefaultPadding bindinput="handleTextareaInput" class="giv" maxlength="{{200}}" placeholder="输入退款原因等信息" value="{{refundDesc}}" wx:if="{{!pagePopupVisible}}"></textarea>
-                <v class="giu">{{refundDesc.length}}/200</v>
-            </v>
-        </v>
-        <v class="gtq" wx:if="{{fetched}}">
-            <v class="d_w">
-                <v bind:tap="handleSelectAll" class="c3w">
+                <view class="giu">{{refundDesc.length}}/200</view>
+            </view>
+        </view>
+        <view class="gtq" wx:if="{{fetched}}">
+            <view class="d_w">
+                <view bind:tap="handleSelectAll" class="c3w">
                     <m select="{{selectedAll}}"></m>
                     <text>全选</text>
-                </v>
-                <v class="c3q">
-                    <v class="gtr">
-                        <v class="gts">共退款：</v>
-                        <v class="fo5">￥</v>
-                        <v class="ry">{{totalRefundAmountStr}}</v>
-                    </v>
-                    <v class="gtt" wx:if="{{totalRefundPlatformDiscountAmount>0}}"> 含平台补贴￥{{totalRefundPlatformDiscountAmountStr}} </v>
-                </v>
-                <v bind:tap="handleRefund" class="gtu"> 退款 </v>
-            </v>
+                </view>
+                <view class="c3q">
+                    <view class="gtr">
+                        <view class="gts">共退款：</view>
+                        <view class="fo5">￥</view>
+                        <view class="ry">{{totalRefundAmountStr}}</view>
+                    </view>
+                    <view class="gtt" wx:if="{{totalRefundPlatformDiscountAmount>0}}"> 含平台补贴￥{{totalRefundPlatformDiscountAmountStr}} </view>
+                </view>
+                <view bind:tap="handleRefund" class="gtu"> 退款 </view>
+            </view>
             <t></t>
-        </v>
-        <v class="gtv">
+        </view>
+        <view class="gtv">
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <an id="_wxModal"></an>
     <u1 bind:close="closeRefundConfirm" bind:confirm="submit" bind:supplyPurchase="handleSupplyPurchase" canCancel="{{canCancel}}" freightItem="{{freightItem}}" hasVoucherUsed="{{hasVoucherUsed}}" refundList="{{refundList}}" totalRefundAmount="{{totalRefundAmountStr}}" wx:if="{{showRefundConfirm}}"></u1>
     <c9 afterFullRefund="{{showCancelOrderIsAfterFullRefund}}" bind:cancel="closeCancelOrderDialog" bind:confirm="doCancelOrder" wx:if="{{showCancelOrder}}"></c9>
     <u2 bind:close="closeSuborderFullRefundConfirmDialogAndBack" bind:confirm="doCancelFullRefundSuborder" fullRefundList="{{fullRefundSuborderList}}" refundList="{{refundList}}" wx:if="{{showSuborderFullRefundConfirmDialog}}"></u2>
     <i wxModal cancelText="取消" confirmText="确定" contentClass="gtw" id="autoFillConfirmModal">
-        <v class="t" wx:if="{{canCancel}}">
-            <v>系统为您自动选中团员申请退款</v>
-            <v>商品并填写退款金额，<text>取消件数</text>
-            </v>
-            <v>
+        <view class="t" wx:if="{{canCancel}}">
+            <view>系统为您自动选中团员申请退款</view>
+            <view>商品并填写退款金额，<text>取消件数</text>
+            </view>
+            <view>
                 <text>仍需您自行确认</text>
-            </v>
-        </v>
-        <v class="t" wx:else>
-            <v>系统为您自动选中团员申请退款</v>
-            <v>商品并填写退款金额</v>
-        </v>
-        <v catch:tap="toggleCheckAutoFillConfirm" class="gtx">
+            </view>
+        </view>
+        <view class="t" wx:else>
+            <view>系统为您自动选中团员申请退款</view>
+            <view>商品并填写退款金额</view>
+        </view>
+        <view catch:tap="toggleCheckAutoFillConfirm" class="gtx">
             <m height="36" select="{{noAutoFillConfirm}}" width="36"></m>
-            <v class="a5-">不再提示</v>
-        </v>
+            <view class="a5-">不再提示</view>
+        </view>
     </i>
 </r>

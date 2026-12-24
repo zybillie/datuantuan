@@ -1,10 +1,10 @@
-<v class="gk" wx:if="{{!useWXPreview}}">
-    <v class="fo" style="height: {{kttHeader.navBarHeightRpx}}rpx" wx:if="{{showBack||showIndex}}">
-        <v bindtap="close" class="dml" wx:if="{{showBack}}"></v>
-        <v class="an_" wx:if="{{showIndex}}">{{current+1}} / {{sources.length}}</v>
-    </v>
+<view class="gk" wx:if="{{!useWXPreview}}">
+    <view class="fo" style="height: {{kttHeader.navBarHeightRpx}}rpx" wx:if="{{showBack||showIndex}}">
+        <view bindtap="close" class="dml" wx:if="{{showBack}}"></view>
+        <view class="an_" wx:if="{{showIndex}}">{{current+1}} / {{sources.length}}</view>
+    </view>
     <slot name="header"></slot>
     <a bindtap="close" catchtouchend="touchend" catchtouchmove="{{disableScroll?'move':''}}" catchtouchstart="touchstart" mode="aspectFit" src="{{sources[current].url}}" vClass="m4" wx:if="{{sources[current].type!=='video'}}"></a>
     <video class="e-" poster="{{sources[current].poster}}" src="{{sources[current].url}}" wx:else></video>
     <slot name="footer"></slot>
-</v>
+</view>

@@ -1,55 +1,55 @@
 <r style="display: contents">
     <el usePlace title="积分商城设置"></el>
-    <v class="fns" wx:if="{{isNew}}">
+    <view class="fns" wx:if="{{isNew}}">
         <qp currentStep="{{currentStep}}" wx:if="{{currentStep>0}}"></qp>
         <qo bind:ruleChange="handleRuleChange" bind:showMaterial="toggleMaterial" canSetCommentsPoint="{{canSetCommentsPoint}}" commentsPoint="{{commentsPoint}}" pointPerYuan="{{pointPerYuan}}" prizeLimitPerDay="{{prizeLimitPerDay}}" shareAfterOrderPoint="{{shareAfterOrderPoint}}" signInPoint="{{signInPoint}}" subscribePoint="{{subscribePoint}}" wx:if="{{currentStep===1}}"></qo>
         <qn bind:add="handlePrizeAdd" bind:delete="handlePrizeDelete" bind:edit="handlePrizeEdit" bind:expressSet="handleExpressSet" bind:setTop="handlePrizeSetTop" prizeList="{{prizeList}}" selectedExpressValue="{{selectedExpressValue}}" wx:elif="{{currentStep===2}}"></qn>
-        <v class="setting-preview" wx:elif="{{currentStep===3}}">
+        <view class="setting-preview" wx:elif="{{currentStep===3}}">
             <qq canSetCommentsPoint="{{canSetCommentsPoint}}" commentsPoint="{{commentsPoint}}" hasChatPointProgram="{{hasChatPointProgram}}" pointPerYuan="{{pointPerYuan}}" prizeLimitPerDay="{{prizeLimitPerDay}}" shareAfterOrderPoint="{{shareAfterOrderPoint}}" shareConditionType="{{shareConditionType}}" signInPoint="{{signInPoint}}" subscribePoint="{{subscribePoint}}"></qq>
             <qr prizeList="{{prizeList}}"></qr>
-        </v>
-        <v wx:if="{{currentStep>0}}">
-            <v class="a4-">
-                <v class="fnv"></v>
-            </v>
-            <v class="fe">
-                <v class="as5">
-                    <v bindtap="handleGoPrev" class="fnw" wx:if="{{currentStep>1}}">上一步</v>
-                    <v bindtap="{{currentStep===3?'handleOpen':'handleGoNext'}}" class="fnx">{{currentStep===3?'确认':'下一步'}}</v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="fns" wx:else>
-        <v class="ffd" wx:if="{{isOn}}">
-            <v class="fnt">积分商城开启中</v>
-            <v bindtap="handleStop" class="fnu">关闭</v>
-        </v>
+        </view>
+        <view wx:if="{{currentStep>0}}">
+            <view class="a4-">
+                <view class="fnv"></view>
+            </view>
+            <view class="fe">
+                <view class="as5">
+                    <view bindtap="handleGoPrev" class="fnw" wx:if="{{currentStep>1}}">上一步</view>
+                    <view bindtap="{{currentStep===3?'handleOpen':'handleGoNext'}}" class="fnx">{{currentStep===3?'确认':'下一步'}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="fns" wx:else>
+        <view class="ffd" wx:if="{{isOn}}">
+            <view class="fnt">积分商城开启中</view>
+            <view bindtap="handleStop" class="fnu">关闭</view>
+        </view>
         <qs bind:ruleModify="handleRuleModify" canSetCommentsPoint="{{canSetCommentsPoint}}" commentsPoint="{{commentsPoint}}" hasChatPointProgram="{{hasChatPointProgram}}" pointPerYuan="{{pointPerYuan}}" prizeLimitPerDay="{{prizeLimitPerDay}}" shareAfterOrderPoint="{{shareAfterOrderPoint}}" shareConditionType="{{shareConditionType}}" signInPoint="{{signInPoint}}" subscribePoint="{{subscribePoint}}"></qs>
-        <v id="setting-prize-container">
+        <view id="setting-prize-container">
             <qn bind:add="handlePrizeAdd" bind:delete="handlePrizeDelete" bind:edit="handlePrizeEdit" bind:expressSet="handleExpressSet" bind:setTop="handlePrizeSetTop" prizeList="{{prizeList}}" selectedExpressValue="{{selectedExpressValue}}"></qn>
-        </v>
+        </view>
         <block wx:if="{{!isOn}}">
-            <v class="a4-">
-                <v class="fnv"></v>
-            </v>
-            <v class="fe">
-                <v class="as5">
-                    <v bindtap="handleBottomCancel" class="fnw">取消</v>
-                    <v bindtap="handleRestart" class="fnx">确认重启</v>
-                </v>
-            </v>
+            <view class="a4-">
+                <view class="fnv"></view>
+            </view>
+            <view class="fe">
+                <view class="as5">
+                    <view bindtap="handleBottomCancel" class="fnw">取消</view>
+                    <view bindtap="handleRestart" class="fnx">确认重启</view>
+                </view>
+            </view>
         </block>
-    </v>
+    </view>
     <qu bind:cancel="closeNewCouponDialog" bind:confirm="handleCouponEditDialogConfirm" prize="{{newCouponDialogConfig.prize}}" wx:if="{{newCouponDialogConfig.visible}}"></qu>
     <qt bind:cancel="closeRuleModifyDialog" bind:confirm="handleRuleModifyDialogConfirm" bind:showMaterial="toggleMaterial" originValue="{{ruleModifyDialogConfig.originValue}}" shareConditionType="{{shareConditionType}}" targetKey="{{ruleModifyDialogConfig.targetKey}}" wx:if="{{ruleModifyDialogConfig.visible}}"></qt>
     <qv bind:cancel="closeConfirmDialog" bind:confirm="{{confirmDialogConfig.handleConfirm}}" config="{{confirmDialogConfig.config}}" wx:if="{{confirmDialogConfig.visible}}"></qv>
     <ca bind:cancel="handleUpdatePrize" bind:confirm="aQ" wx:if="{{showCouponControlModal}}"></ca>
     <c bind:close="toggleMaterial" showClose="{{false}}" wx:if="{{pointTipsDialog.visible}}">
-        <v class="fny">
+        <view class="fny">
             <a src="{{pointTipsDialog.poster}}" vClass="ih"></a>
-            <v catchtap="downloadPoster" class="btn">保存图片至相册</v>
-        </v>
+            <view catchtap="downloadPoster" class="btn">保存图片至相册</view>
+        </view>
     </c>
     <an id="_wxModal"></an>
 </r>

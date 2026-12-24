@@ -1,4 +1,4 @@
-<v class="emh">
+<view class="emh">
     <j externalClass="eia" mode="aspectFill" src="{{item.avatar}}"></j>
-    <v class="boe">{{item.nickName}}</v>
-</v>
+    <view class="boe">{{item.nickName}}</view>
+</view>

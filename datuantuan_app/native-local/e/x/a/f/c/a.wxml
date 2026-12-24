@@ -2,55 +2,55 @@
     <g catch:tap="n7" externalClass="e5" mode="aspectFit" src="{{imgUtil.getCDNImgURL('wx/130b')}}" wx:if="{{showChatBtn}}"></g>
 </template>
 <template name="helpSellName">
-    <v class="c2f" wx:if="{{helpSellName}}"> (<v class="e7_">{{helpSellName}}</v>帮卖订单) </v>
+    <view class="c2f" wx:if="{{helpSellName}}"> (<view class="e7_">{{helpSellName}}</view>帮卖订单) </view>
 </template>
 <template name="orderStatusAtRight">
-    <v class="h-a">
+    <view class="h-a">
         <c0 status="{{item.aggregateStatus}}"></c0>
         <b4 pureText content="{{item.supplyAndPurchaseStatus}}" externalClass="aoq"></b4>
-    </v>
+    </view>
 </template>
-<v bind:tap="n4" class="alr" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
-    <v class="l_">
-        <v class="left">
+<view bind:tap="n4" class="alr" wx:if="{{item.displayType===DISPLAY_TYPE.localLifeServer}}">
+    <view class="l_">
+        <view class="left">
             <bv avatarUrl="{{item.avatar||''}}" externalClass="h" userNo="{{item.userNo||''}}"></bv>
-            <v class="g4">{{displayNickName}}</v>
+            <view class="g4">{{displayNickName}}</view>
             <template is="helpSellName" data="{{helpSellName:helpSellName}}"></template>
             <template is="chatBtn" data="{{showChatBtn:showChatBtn}}"></template>
-        </v>
+        </view>
         <template is="orderStatusAtRight" data="{{item:item}}"></template>
-    </v>
-</v>
-<v bind:tap="n4" class="gm" wx:else>
-    <v class="apx">
-        <v class="left" wx:if="{{item.displayType===DISPLAY_TYPE.wheel}}">
-            <v class="h-b">{{item.payTimeStr}}</v>
-        </v>
-        <v class="left" wx:else>
-            <v class="f4c"> 跟团号： <v class="gcw"> {{item.participateNo}} </v>
-            </v>
+    </view>
+</view>
+<view bind:tap="n4" class="gm" wx:else>
+    <view class="apx">
+        <view class="left" wx:if="{{item.displayType===DISPLAY_TYPE.wheel}}">
+            <view class="h-b">{{item.payTimeStr}}</view>
+        </view>
+        <view class="left" wx:else>
+            <view class="f4c"> 跟团号： <view class="gcw"> {{item.participateNo}} </view>
+            </view>
             <template is="helpSellName" data="{{helpSellName:helpSellName}}"></template>
-        </v>
+        </view>
         <template is="orderStatusAtRight" data="{{item:item}}"></template>
-    </v>
-    <v class="dy">
+    </view>
+    <view class="dy">
         <bv avatarUrl="{{item.avatar||''}}" externalClass="h" userNo="{{item.userNo||''}}"></bv>
-        <v class="ahj">
-            <v class="g4">{{displayNickName}}</v>
-            <v class="gcy" wx:if="{{item.buyerRemark}}">({{item.buyerRemark}})</v>
-        </v>
+        <view class="ahj">
+            <view class="g4">{{displayNickName}}</view>
+            <view class="gcy" wx:if="{{item.buyerRemark}}">({{item.buyerRemark}})</view>
+        </view>
         <g externalClass="ado" mode="aspectFit" src="{{imgUtil.getCDNImgURL(item.vipTagImg)}}" wx:if="{{item.vipTagImg}}"></g>
         <template is="chatBtn" data="{{showChatBtn:showChatBtn}}"></template>
-    </v>
-    <v catch:tap="n8" class="eh" wx:if="{{showActivity}}">
-        <v class="a8x">
-            <v class="no" wx:if="{{item.subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">报名</v>
-            <v class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">抽奖</v>
-            <v class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.TEST}}">测评</v>
-            <v class="ek">
-                <text wx:if="{{item.displayType===DISPLAY_TYPE.mall}}">(店铺)</text>{{displayActivityTitle}}</v>
-        </v>
-        <v class="h-c" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}"> 查看 <g externalClass="h-d" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/7e8c.png"></g>
-        </v>
-    </v>
-</v>
+    </view>
+    <view catch:tap="n8" class="eh" wx:if="{{showActivity}}">
+        <view class="a8x">
+            <view class="no" wx:if="{{item.subActivityType===SUB_ACTIVITY_TYPE.SIGN_UP}}">报名</view>
+            <view class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.LOTTERY}}">抽奖</view>
+            <view class="aly" wx:elif="{{item.subActivityType===SUB_ACTIVITY_TYPE.TEST}}">测评</view>
+            <view class="ek">
+                <text wx:if="{{item.displayType===DISPLAY_TYPE.mall}}">(店铺)</text>{{displayActivityTitle}}</view>
+        </view>
+        <view class="h-c" wx:if="{{item.displayType!==DISPLAY_TYPE.wheel}}"> 查看 <g externalClass="h-d" mode="aspectFit" src="https://promotion.pddpic.com/promo/ktt/wx/7e8c.png"></g>
+        </view>
+    </view>
+</view>

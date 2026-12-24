@@ -1,39 +1,39 @@
 <p show useCustomClose bind:close="close" title="申请详情">
-    <v class="ajs" slot="body">
-        <v class="ajt" wx:if="{{!isB}}">审核结果将在团长聊天中通知您，有问题请及时联系团长处理</v>
-        <v class="ajv">
-            <v class="ai-">原地址</v>
-            <v class="ai_">
-                <v class="ajy"></v>
-                <v class="ajz">
-                    <v class="ai-">{{orderInfo.receiverName}} {{orderInfo.receiverMobile}}</v>
-                    <v class="aj0">{{orderInfo.receiveAddress}}</v>
-                </v>
-                <v class="aj1" wx:if="{{isB}}">
-                    <v bindtap="qE" class="aj2 {{isRealReceiveInfo?'aj3':''}}"></v>
-                    <v bindtap="of" class="aj4"></v>
-                </v>
-            </v>
-        </v>
+    <view class="ajs" slot="body">
+        <view class="ajt" wx:if="{{!isB}}">审核结果将在团长聊天中通知您，有问题请及时联系团长处理</view>
+        <view class="ajv">
+            <view class="ai-">原地址</view>
+            <view class="ai_">
+                <view class="ajy"></view>
+                <view class="ajz">
+                    <view class="ai-">{{orderInfo.receiverName}} {{orderInfo.receiverMobile}}</view>
+                    <view class="aj0">{{orderInfo.receiveAddress}}</view>
+                </view>
+                <view class="aj1" wx:if="{{isB}}">
+                    <view bindtap="qE" class="aj2 {{isRealReceiveInfo?'aj3':''}}"></view>
+                    <view bindtap="of" class="aj4"></view>
+                </view>
+            </view>
+        </view>
         <a src="wx/a550" vClass="aju"></a>
-        <v class="ajv ajw">
-            <v class="ai- ajx">修改后地址</v>
-            <v class="ai_">
-                <v class="ajy"></v>
-                <v class="ajz">
-                    <v class="ai-">{{applyModifyReceiverName}} {{applyModifyReceiverMobile}}</v>
-                    <v class="aj0">{{afterAddress}}</v>
-                </v>
-                <v class="aj1" wx:if="{{isB}}">
-                    <v bindtap="qF" class="aj2 {{isRealAfterReceiveInfo?'aj3':''}}"></v>
-                    <v bindtap="qG" class="aj4"></v>
-                </v>
-            </v>
-        </v>
-        <v class="jr" wx:if="{{isB}}">
-            <v bind:tap="handleReject" class="btn">拒绝申请</v>
-            <v bindtap="handlePass" class="btn kg">通过申请</v>
-        </v>
+        <view class="ajv ajw">
+            <view class="ai- ajx">修改后地址</view>
+            <view class="ai_">
+                <view class="ajy"></view>
+                <view class="ajz">
+                    <view class="ai-">{{applyModifyReceiverName}} {{applyModifyReceiverMobile}}</view>
+                    <view class="aj0">{{afterAddress}}</view>
+                </view>
+                <view class="aj1" wx:if="{{isB}}">
+                    <view bindtap="qF" class="aj2 {{isRealAfterReceiveInfo?'aj3':''}}"></view>
+                    <view bindtap="qG" class="aj4"></view>
+                </view>
+            </view>
+        </view>
+        <view class="jr" wx:if="{{isB}}">
+            <view bind:tap="handleReject" class="btn">拒绝申请</view>
+            <view bindtap="handlePass" class="btn kg">通过申请</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

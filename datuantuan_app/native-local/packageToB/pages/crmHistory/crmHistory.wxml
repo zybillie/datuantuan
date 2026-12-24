@@ -1,26 +1,26 @@
 <r style="display: contents">
     <el usePlace title="运营记录"></el>
-    <v class="acj" wx:if="{{operationPlanList.length}}">
+    <view class="acj" wx:if="{{operationPlanList.length}}">
         <s bindloadMore="loadOperationPlan" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="没有更多了~" rootMargin="{{100}}">
-            <v>
-                <v bindtap="navToProjectDetail" class="ack" data-plan-id="{{item.planId}}" wx:for="{{operationPlanList}}" wx:key="index">
-                    <v class="fs3">
-                        <v class="gke">{{item.planName}}</v>
-                        <v class="em6 {{item.status===PLAN_STATUS_ENUM.PAY_FAILED||item.status===PLAN_STATUS_ENUM.PAYING?'bw8':''}}">{{PLAN_STATUS_MAP[item.status]}}</v>
-                    </v>
-                    <v class="di5">{{item.planUserPkgName}}(共{{item.planUserPkgCount}}人)</v>
-                    <v class="gkd">
-                        <v class="d1">{{item.createTime}}</v>
-                        <v class="ah-">
-                            <v>查看详情</v>
-                            <v class="gkf"></v>
-                        </v>
-                    </v>
-                </v>
-            </v>
+            <view>
+                <view bindtap="navToProjectDetail" class="ack" data-plan-id="{{item.planId}}" wx:for="{{operationPlanList}}" wx:key="index">
+                    <view class="fs3">
+                        <view class="gke">{{item.planName}}</view>
+                        <view class="em6 {{item.status===PLAN_STATUS_ENUM.PAY_FAILED||item.status===PLAN_STATUS_ENUM.PAYING?'bw8':''}}">{{PLAN_STATUS_MAP[item.status]}}</view>
+                    </view>
+                    <view class="di5">{{item.planUserPkgName}}(共{{item.planUserPkgCount}}人)</view>
+                    <view class="gkd">
+                        <view class="d1">{{item.createTime}}</view>
+                        <view class="ah-">
+                            <view>查看详情</view>
+                            <view class="gkf"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
         </s>
-    </v>
-    <v class="tt" wx:else>
+    </view>
+    <view class="tt" wx:else>
         <bw hintText="暂无数据" type="default"></bw>
-    </v>
+    </view>
 </r>

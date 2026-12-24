@@ -1,143 +1,143 @@
 <r style="display: contents">
-    <v bind:touchend="$onPageViewTouchEnd" class="gsk">
+    <view bind:touchend="$onPageViewTouchEnd" class="gsk">
         <el usePlace title="订单管理"></el>
         <block wx:if="{{ready&&orderMgrPerm}}">
-            <v bindtap="navToVirtualNotice" class="f30">
-                <v class="bu1">
+            <view bindtap="navToVirtualNotice" class="f30">
+                <view class="bu1">
                     <h5 isActive content="通知：用户真实手机号将改为“中间4位数字打码”的形式，同时新增“虚拟手机号”" fontSize="26" maxWidth="634"></h5>
-                </v>
-                <v class="f31">查看</v>
-            </v>
-            <v class="be0">
+                </view>
+                <view class="f31">查看</view>
+            </view>
+            <view class="be0">
                 <cs collectionActivityNo="{{collectionActivityNo}}" publicNumber="{{ACTION_PROP.ORDER_MANAGE}}" trackingData="{{trackingData.subscribe}}"></cs>
-            </v>
-            <v bind:tap="goToActivity" class="gsm" wx:if="{{showCollectionTitle&&groupBaseInfo.title}}">
+            </view>
+            <view bind:tap="goToActivity" class="gsm" wx:if="{{showCollectionTitle&&groupBaseInfo.title}}">
                 <text>{{groupBaseInfo.title}}</text>
-                <v class="ev" wx:if="{{!shieldGoToActivity}}"></v>
-            </v>
-            <v class="gso" wx:if="{{supplyInfo&&viewSupplyInfo}}">
-                <v bind:tap="handleToSupplyComments" class="gsp">
-                    <v class="gsq">
+                <view class="ev" wx:if="{{!shieldGoToActivity}}"></view>
+            </view>
+            <view class="gso" wx:if="{{supplyInfo&&viewSupplyInfo}}">
+                <view bind:tap="handleToSupplyComments" class="gsp">
+                    <view class="gsq">
                         <j externalClass="a_9" src="{{supplyInfo.supplyAvatar}}"></j>
                         <text class="j2">{{supplyInfo.supplyUserName}}</text>
                         <text class="dl">(供货团长)</text>
-                    </v>
-                    <v class="gsr" wx:if="{{supplyCommentsInfo&&supplyCommentsInfo.showScoreEntry!==SUPPLY_COMMENTS_STATUS.HIDE}}">
+                    </view>
+                    <view class="gsr" wx:if="{{supplyCommentsInfo&&supplyCommentsInfo.showScoreEntry!==SUPPLY_COMMENTS_STATUS.HIDE}}">
                         <e bind:onImpr="handleSupplyCommentsEntryImpr"></e>
-                        <v class="c1d __{{supplyCommentsInfo.animation}}">{{supplyCommentsInfo.entryText}}</v>
-                        <v class="ev"></v>
-                    </v>
-                </v>
-                <v class="supply-comments-wrap" wx:if="{{supplyCommentsInfo.showScoreCard}}">
+                        <view class="c1d __{{supplyCommentsInfo.animation}}">{{supplyCommentsInfo.entryText}}</view>
+                        <view class="ev"></view>
+                    </view>
+                </view>
+                <view class="supply-comments-wrap" wx:if="{{supplyCommentsInfo.showScoreCard}}">
                     <e bind:onImpr="handleSupplyCommentsBlockImpr"></e>
                     <uv bind:onChangeScore="handleSupplyCommentsChangeScore" bind:onRefresh="handleSupplyCommentsRefresh" commentsCount="{{supplyCommentsInfo.scoreNum}}" groupBaseInfo="{{groupBaseInfo}}" trackingData="{{trackingData.supplyComments}}"></uv>
-                </v>
-            </v>
-            <v class="fwn" wx:if="{{isDistributionActivity||canShowExpressSelector}}">
-                <v bind:tap="openChangeOrderMask" class="tab-item" wx:if="{{isDistributionActivity}}">
-                    <v class="btd">{{selectActivity.label||'全部团长订单'}}</v>
-                    <v class="duq"></v>
-                </v>
-                <v bindtap="openExpressSelector" class="tab-item" wx:if="{{canShowExpressSelector}}">
-                    <v class="btd">{{selectExpress.displayName}}</v>
-                    <v class="duq"></v>
-                </v>
-            </v>
-            <v class="gs1" wx:if="{{commissionTabs&&commissionTabs.length>1}}">
-                <v bind:tap="handleClickCommissionType" class="fl1 {{commissionTabs.length>1&&selectCommissionType===item.type?'gs2':''}}" data-tab="{{item}}" wx:for="{{commissionTabs}}" wx:key="index">
-                    <v class="dl6">{{item.name}}</v>
-                    <v class="gs3" wx:if="{{commissionTabs.length>1&&selectCommissionType===item.type}}"></v>
-                </v>
-            </v>
-            <v class="site-commission-mention-address-tab fwn" wx:if="{{isSiteCommission}}">
-                <v bindtap="openChangeCommissionSiteDrawer" class="gsn">
-                    <v class="btd">{{selectExpress.siteName}}</v>
-                    <v class="duq"></v>
-                </v>
-            </v>
-            <v class="gss" wx:if="{{!isWheelActivity}}">
-                <v class="gst">
-                    <v bind:tap="handleTapOrderSum" class="order-sum">
-                        <v class="order-sum-value gsu">{{viewGroupbalance?orderCountWithoutCancel:'*'}}</v>
-                        <v class="order-sum-text gsv">有效订单 <v class="azm"></v>
-                        </v>
-                    </v>
-                    <v bind:tap="handleTapOrderMoney" class="gsw">
-                        <v class="order-money-value gsu">
+                </view>
+            </view>
+            <view class="fwn" wx:if="{{isDistributionActivity||canShowExpressSelector}}">
+                <view bind:tap="openChangeOrderMask" class="tab-item" wx:if="{{isDistributionActivity}}">
+                    <view class="btd">{{selectActivity.label||'全部团长订单'}}</view>
+                    <view class="duq"></view>
+                </view>
+                <view bindtap="openExpressSelector" class="tab-item" wx:if="{{canShowExpressSelector}}">
+                    <view class="btd">{{selectExpress.displayName}}</view>
+                    <view class="duq"></view>
+                </view>
+            </view>
+            <view class="gs1" wx:if="{{commissionTabs&&commissionTabs.length>1}}">
+                <view bind:tap="handleClickCommissionType" class="fl1 {{commissionTabs.length>1&&selectCommissionType===item.type?'gs2':''}}" data-tab="{{item}}" wx:for="{{commissionTabs}}" wx:key="index">
+                    <view class="dl6">{{item.name}}</view>
+                    <view class="gs3" wx:if="{{commissionTabs.length>1&&selectCommissionType===item.type}}"></view>
+                </view>
+            </view>
+            <view class="site-commission-mention-address-tab fwn" wx:if="{{isSiteCommission}}">
+                <view bindtap="openChangeCommissionSiteDrawer" class="gsn">
+                    <view class="btd">{{selectExpress.siteName}}</view>
+                    <view class="duq"></view>
+                </view>
+            </view>
+            <view class="gss" wx:if="{{!isWheelActivity}}">
+                <view class="gst">
+                    <view bind:tap="handleTapOrderSum" class="order-sum">
+                        <view class="order-sum-value gsu">{{viewGroupbalance?orderCountWithoutCancel:'*'}}</view>
+                        <view class="order-sum-text gsv">有效订单 <view class="azm"></view>
+                        </view>
+                    </view>
+                    <view bind:tap="handleTapOrderMoney" class="gsw">
+                        <view class="order-money-value gsu">
                             <block wx:if="{{viewGroupbalance}}">
                                 <text>￥</text>{{totalAmount}}</block>
                             <block wx:else>*</block>
-                        </v>
-                        <v class="order-money-text gsv">订单总金额 <v class="azm"></v>
-                        </v>
-                        <v class="ad7" wx:if="{{subsidyNumber>0&&!selectExpress.siteNo&&!selectExpress.expressType&&!selectActivity.helpSellUserNo}}"></v>
-                    </v>
-                    <v bind:tap="handleOrderRefund" class="order-refund">
-                        <v class="order-refund-value gsu">
+                        </view>
+                        <view class="order-money-text gsv">订单总金额 <view class="azm"></view>
+                        </view>
+                        <view class="ad7" wx:if="{{subsidyNumber>0&&!selectExpress.siteNo&&!selectExpress.expressType&&!selectActivity.helpSellUserNo}}"></view>
+                    </view>
+                    <view bind:tap="handleOrderRefund" class="order-refund">
+                        <view class="order-refund-value gsu">
                             <block wx:if="{{viewGroupbalance}}">
                                 <text>¥</text>{{orderRefundAmt}}</block>
                             <block wx:else>*</block>
-                        </v>
-                        <v class="order-refund-text gsv">
+                        </view>
+                        <view class="order-refund-text gsv">
                             <block wx:if="{{groupBaseInfo.subActivityType===9}}">取消金额</block>
                             <block wx:else> 退款金额</block>
-                            <v class="azm"></v>
-                        </v>
-                    </v>
-                </v>
-                <v class="gsx" wx:if="{{subsidyNumber>0&&!selectExpress.siteNo&&!selectExpress.expressType&&!selectActivity.helpSellUserNo}}">
+                            <view class="azm"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="gsx" wx:if="{{subsidyNumber>0&&!selectExpress.siteNo&&!selectExpress.expressType&&!selectActivity.helpSellUserNo}}">
                     <text>含平台补贴金额<text class="gsy">{{subsidyNumber}}元</text>
                     </text>
                     <text wx:if="{{couponCount}}">（共使用{{couponCount}}个红包）</text>
-                </v>
-            </v>
-            <v class="gs4" wx:if="{{collectionActivityNo&&!isLocalLife&&groupBaseInfo.subActivityType!==9}}">
+                </view>
+            </view>
+            <view class="gs4" wx:if="{{collectionActivityNo&&!isLocalLife&&groupBaseInfo.subActivityType!==9}}">
                 <ur activityNo="{{collectionActivityNo}}" bind:confirm="handleGoodsSelector" id="goodsSelectorComp" isShareHelpSell="{{isShareHelpSell}}" isSiteCommission="{{isSiteCommission}}" selectActivity="{{selectActivity}}" selectExpress="{{selectExpress}}" trackingData="{{trackingData.goodsSelector}}"></ur>
-            </v>
-            <v class="gsz">
+            </view>
+            <view class="gsz">
                 <by bind:onSearch="handleSearch" inputClass="search-input" searchAreaClass="epl" searchClass="t8" searchValue="{{searchValue}}">
-                    <v bindtap="openRemarkPopover" class="gs0">
-                        <v class="btd">{{selectedRemarkFilter.title}}</v>
-                        <v class="bte {{showRemarkPopover?'lz':''}}"></v>
+                    <view bindtap="openRemarkPopover" class="gs0">
+                        <view class="btd">{{selectedRemarkFilter.title}}</view>
+                        <view class="bte {{showRemarkPopover?'lz':''}}"></view>
                         <bq arrowClass="btg" bind:close="handleRemarkPopover" popoverClass="btf" wx:if="{{showRemarkPopover}}">
-                            <v class="bth">
-                                <v catchtap="handleRemarkFilterChange" class="bti {{selectedRemarkFilter.title===item.title?'lz':''}}" data-item="{{item}}" wx:for="{{REMARK_FILTER_LIST}}" wx:key="index">{{item.filterDisplayTitle||item.title}}</v>
-                            </v>
+                            <view class="bth">
+                                <view catchtap="handleRemarkFilterChange" class="bti {{selectedRemarkFilter.title===item.title?'lz':''}}" data-item="{{item}}" wx:for="{{REMARK_FILTER_LIST}}" wx:key="index">{{item.filterDisplayTitle||item.title}}</view>
+                            </view>
                         </bq>
-                    </v>
+                    </view>
                 </by>
-            </v>
+            </view>
             <bz canToShipSort activityNo="{{collectionActivityNo}}" bind:onSetCurrentTab="handleSetCurrentTab" bind:onTabChange="handleTabChange" canAfterSales="{{canAfterSales}}" currentTab="{{currentTab}}" id="orderTabListComp" isJoinOrderRecordExist="{{isJoinOrderRecordExist}}" subActivityType="{{groupBaseInfo.subActivityType}}"></bz>
-            <v class="aj6">
+            <view class="aj6">
                 <uu bind:onCloseToShip="handleClose72ToShip" bind:onDeal72ToShip="handleDeal72ToShip" currentTab="{{currentTab}}" toShipRemindCount="{{toShipRemindCount}}" trackingData="{{trackingData.shipGuide}}" wx:if="{{toShipRemindCount>0}}"></uu>
-                <v class="a90" wx:if="{{currentTab.id===ORDER_TAB_MAP.ACG_UNPAY}}">
-                    <v class="a91">付款凭证批量对账</v>
-                    <v bindtap="handleToCheckOrderPay" class="a92">查看</v>
-                </v>
-                <v class="ub">
+                <view class="a90" wx:if="{{currentTab.id===ORDER_TAB_MAP.ACG_UNPAY}}">
+                    <view class="a91">付款凭证批量对账</view>
+                    <view bindtap="handleToCheckOrderPay" class="a92">查看</view>
+                </view>
+                <view class="ub">
                     <s bind:loadMore="loadMoreFunc" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isFetching}}" noMoreText="" rootMargin="{{1000}}" wx:if="{{orderList.length}}">
                         <ts activityNo="{{collectionActivityNo}}" bind:updateListItem="updateListItem" bind:updateListItemWithData="updateListItemWithData" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" index="{{index}}" isSiteCommission="{{isSiteCommission}}" item="{{item}}" itemWrapClass="item-wrap" trackingData="{{trackingData.orderCard}}" wx:for="{{orderList}}" wx:key="parentOrderSn"></ts>
                     </s>
-                    <v class="tt" wx:if="{{firstLoaded&&!orderList.length}}">
+                    <view class="tt" wx:if="{{firstLoaded&&!orderList.length}}">
                         <bw hintText="暂无相关订单~" type="order"></bw>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
             <uq bind:refreshList="refreshTabList" collectionActivityNo="{{collectionActivityNo}}" currentTab="{{currentTab}}" expressList="{{expressList}}" groupBaseInfo="{{groupBaseInfo}}" id="bottomBar" isAcgActivity="{{groupBaseInfo.subActivityType===SUB_ACTIVITY_TYPE.ACG_GOODS}}" isCommunity="{{isCommunity}}" isDistributionFreePricing="{{isDistributionFreePricing}}" isGroupAdmin="{{$isGroupAdmin}}" isHelpDistributionActivity="{{isHelpDistributionActivity}}" isJoinOrderRecordExist="{{isJoinOrderRecordExist}}" isLocalLife="{{isLocalLife}}" isSiteCommission="{{isSiteCommission}}" searchValue="{{searchValue}}" selectActivity="{{selectActivity}}" selectExpress="{{selectExpress}}" skuIdList="{{skuIdList}}" skuNameList="{{skuNameList}}" wx:if="{{!isShareHelpSell}}"></uq>
         </block>
-        <v class="gs5" style="height: calc(100vh - {{kttHeader.navBarHeight}}px)" wx:if="{{ready&&!orderMgrPerm}}">
+        <view class="gs5" style="height: calc(100vh - {{kttHeader.navBarHeight}}px)" wx:if="{{ready&&!orderMgrPerm}}">
             <bw content="可联系团长开启" title="暂无相关权限" type="order"></bw>
-        </v>
-    </v>
+        </view>
+    </view>
     <us activityNo="{{collectionActivityNo}}" bind:changeActivityNo="changeActivityNo" bind:close="closeChangeOrderMask" helpSellActivityList="{{helpSellActivityList}}" selectActivity="{{selectActivity}}" show="{{showChangeOrderMask}}" trackingData="{{trackingData.activitySelector}}" wx:if="{{isDistributionActivity}}"></us>
     <ut activityNo="{{collectionActivityNo}}" bind:change="onAddressSiteChange" bind:close="closeChangeCommissionSiteDrawer" selectAddress="{{selectExpress}}" show="{{changeCommissionSiteDrawerVisible}}" wx:if="{{isSiteCommission&&collectionActivityNo}}"></ut>
     <uo activityNo="{{collectionActivityNo}}" bind:change="onExpressChange" bind:close="closeExpressSelector" expressList="{{expressList}}" helpSellActivityNo="{{helpSellActivityNo}}" helpSellUserNo="{{helpSellUserNo}}" id="expressSelectorComp" isCommunity="{{isCommunity}}" selectExpress="{{selectExpress}}" show="{{expressSelectorVisible}}" wx:if="{{canShowExpressSelector&&collectionActivityNo}}"></uo>
     <cs collectionActivityNo="{{collectionActivityNo}}" publicNumber="{{ACTION_PROP.ORDER_MANAGE_DIALOG}}" userNo="{{userInfo.userNo}}" wx:if="{{ready&&orderMgrPerm}}"></cs>
     <an id="_wxModal"></an>
     <i overDialog showTipsDataModal bind:confirm="closeShowTipsDataModal" confirmText="知道了" title="{{tipsData.title}}" wx:if="{{showTipsDataModal}}">
-        <v class="gs6">
-            <v class="dd">{{tipsData.content}}</v>
-            <v class="gr" wx:if="{{tipsData.tips}}">{{tipsData.tips}}</v>
-        </v>
+        <view class="gs6">
+            <view class="dd">{{tipsData.content}}</view>
+            <view class="gr" wx:if="{{tipsData.tips}}">{{tipsData.tips}}</view>
+        </view>
     </i>
 </r>

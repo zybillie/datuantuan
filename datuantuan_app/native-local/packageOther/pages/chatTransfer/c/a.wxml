@@ -1,13 +1,13 @@
 <p slow show="{{show}}" title="转移数量">
-    <v class="hwj" slot="body">
+    <view class="hwj" slot="body">
         <scroll-view scrollY class="ale">
-            <v bind:tap="select" class="item" data-item="{{item}}" wx:for="{{constant.getTransferSize('list')}}" wx:key="num">
-                <v class="t">
+            <view bind:tap="select" class="item" data-item="{{item}}" wx:for="{{constant.getTransferSize('list')}}" wx:key="num">
+                <view class="t">
                     <text class="ka">{{item.num}}</text>
                     <text class="dl">{{item.desc}}</text>
-                </v>
-                <v class="gu" wx:if="{{item.num===selectNum}}"></v>
-            </v>
+                </view>
+                <view class="gu" wx:if="{{item.num===selectNum}}"></view>
+            </view>
         </scroll-view>
-    </v>
+    </view>
 </p>

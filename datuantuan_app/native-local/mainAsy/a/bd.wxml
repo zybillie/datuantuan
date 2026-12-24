@@ -1,49 +1,49 @@
 <template name="orderInfo">
-    <v class="a6i">
-        <v class="ek">{{orderInfo.activityTitle}}</v>
-        <v class="abd">
-            <v class="abe" wx:for="{{orderInfo.subOrderList}}" wx:key="index">
-                <v class="fj">
+    <view class="a6i">
+        <view class="ek">{{orderInfo.activityTitle}}</view>
+        <view class="abd">
+            <view class="abe" wx:for="{{orderInfo.subOrderList}}" wx:key="index">
+                <view class="fj">
                     <g externalClass="m4" mode="aspectFill" resizeWidth="76" src="{{item.thumbUrl}}"></g>
-                </v>
-                <v class="a57">
-                    <v class="a6j">
-                        <v class="d0">{{item.goodsName}}</v>
-                        <v class="qb">¥{{item.goodsAmountYuan}}</v>
-                    </v>
-                    <v class="ame">共{{item.goodsNumber}}件</v>
-                </v>
-            </v>
-        </v>
-        <v class="fl"></v>
-        <v class="a6k">
-            <v class="a6l">{{orderInfo.confirmAtStr}}</v>
-            <v class="ara">共{{orderInfo.goodsNumber}}件</v>
-            <v class="avi">实收：¥{{orderInfo.orderAmountYuan}}</v>
-        </v>
-    </v>
+                </view>
+                <view class="a57">
+                    <view class="a6j">
+                        <view class="d0">{{item.goodsName}}</view>
+                        <view class="qb">¥{{item.goodsAmountYuan}}</view>
+                    </view>
+                    <view class="ame">共{{item.goodsNumber}}件</view>
+                </view>
+            </view>
+        </view>
+        <view class="fl"></view>
+        <view class="a6k">
+            <view class="a6l">{{orderInfo.confirmAtStr}}</view>
+            <view class="ara">共{{orderInfo.goodsNumber}}件</view>
+            <view class="avi">实收：¥{{orderInfo.orderAmountYuan}}</view>
+        </view>
+    </view>
 </template>
 <c overHeader bind:close="close" closeType="inner" wx:if="{{show}}">
-    <v class="ak3">
-        <v class="t">
-            <v class="a6g"></v>订单收货确认 </v>
+    <view class="ak3">
+        <view class="t">
+            <view class="a6g"></view>订单收货确认 </view>
         <e useNew bind:onImpr="tX" data-order-sn="{{fmtOrderInfo.parentOrderSn}}">
-            <v class="a6h">
+            <view class="a6h">
                 <template is="orderInfo" data="{{orderInfo:fmtOrderInfo}}" wx:if="{{fmtOrderInfo.subOrderList.length<=2}}"></template>
                 <scroll-view scrollY class="scroll-container" wx:else>
                     <template is="orderInfo" data="{{orderInfo:fmtOrderInfo}}"></template>
                 </scroll-view>
-            </v>
-            <v class="a6m">此订单是否已成功兑换会员权益？</v>
-            <v class="a6n">
-                <v bindtap="handleSelect" class="a6o" data-val="{{item.val}}" wx:for="{{OPTIONS}}" wx:key="index">
+            </view>
+            <view class="a6m">此订单是否已成功兑换会员权益？</view>
+            <view class="a6n">
+                <view bindtap="handleSelect" class="a6o" data-val="{{item.val}}" wx:for="{{OPTIONS}}" wx:key="index">
                     <m height="{{30}}" select="{{selectedVal===item.val}}" width="{{30}}"></m>
-                    <v class="dl">{{item.desc}}</v>
-                </v>
-            </v>
+                    <view class="dl">{{item.desc}}</view>
+                </view>
+            </view>
         </e>
         <e useNew log="{{fmtOrderInfo.submitBtn}}">
-            <v catch:tap="handleSubmit" class="lf {{!selectedVal?'b':''}}">提交</v>
+            <view catch:tap="handleSubmit" class="lf {{!selectedVal?'b':''}}">提交</view>
         </e>
-    </v>
+    </view>
 </c>

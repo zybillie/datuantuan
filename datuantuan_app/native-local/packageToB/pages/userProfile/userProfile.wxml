@@ -1,51 +1,51 @@
 <r style="display: contents">
     <el usePlace title="用户画像"></el>
-    <v class="gxm">提示：数据统计截止到昨天</v>
-    <v class="a9p" wx:if="{{isEmpty}}">
-        <v class="gxs"></v>
-        <v class="acs">暂无数据</v>
-    </v>
-    <v class="gxn" wx:else>
-        <v class="gxo" wx:if="{{sexList&&sexList.length}}">
-            <v class="e1e">性别</v>
-            <v class="dl2" wx:for="{{sexList}}" wx:key="index">
+    <view class="gxm">提示：数据统计截止到昨天</view>
+    <view class="a9p" wx:if="{{isEmpty}}">
+        <view class="gxs"></view>
+        <view class="acs">暂无数据</view>
+    </view>
+    <view class="gxn" wx:else>
+        <view class="gxo" wx:if="{{sexList&&sexList.length}}">
+            <view class="e1e">性别</view>
+            <view class="dl2" wx:for="{{sexList}}" wx:key="index">
                 <text class="dmq">{{item.itemName}}</text>
                 <text class="gxq">{{item.value}}人</text>
                 <text class="gxr">占{{item.percentStr}}</text>
-            </v>
-        </v>
-        <v class="gxo" wx:if="{{srcList&&srcList.length}}">
-            <v class="e1e">用户来源</v>
-            <v class="dl2" wx:for="{{srcList}}" wx:key="index">
+            </view>
+        </view>
+        <view class="gxo" wx:if="{{srcList&&srcList.length}}">
+            <view class="e1e">用户来源</view>
+            <view class="dl2" wx:for="{{srcList}}" wx:key="index">
                 <text class="dmq">{{item.itemName}}</text>
                 <text class="gxq">{{item.value}}人</text>
                 <text class="gxr">占{{item.percentStr}}</text>
-            </v>
-        </v>
-        <v class="gxo" wx:if="{{userList&&userList.length}}">
-            <v class="e1e">参与活动用户</v>
-            <v class="gxp" wx:if="{{userList&&userList.length}}">以下所有统计，以发生过支付行为为准</v>
-            <v class="dl2" wx:for="{{userList}}" wx:key="index">
+            </view>
+        </view>
+        <view class="gxo" wx:if="{{userList&&userList.length}}">
+            <view class="e1e">参与活动用户</view>
+            <view class="gxp" wx:if="{{userList&&userList.length}}">以下所有统计，以发生过支付行为为准</view>
+            <view class="dl2" wx:for="{{userList}}" wx:key="index">
                 <text class="dmq">{{item.itemName}}</text>
                 <text class="gxq">{{item.value}}人</text>
                 <text class="gxr">占{{item.percentStr}}</text>
-            </v>
-        </v>
-        <v class="gxo" wx:if="{{prvnList&&prvnList.length}}">
-            <v class="e1e">省份</v>
-            <v class="dl2" wx:for="{{prvnList}}" wx:key="index">
+            </view>
+        </view>
+        <view class="gxo" wx:if="{{prvnList&&prvnList.length}}">
+            <view class="e1e">省份</view>
+            <view class="dl2" wx:for="{{prvnList}}" wx:key="index">
                 <text class="dmq">{{item.itemName}}</text>
                 <text class="gxq">{{item.value}}人</text>
                 <text class="gxr">占{{item.percentStr}}</text>
-            </v>
-        </v>
-        <v class="gxo" wx:if="{{cityList&&cityList.length}}">
-            <v class="e1e">城市</v>
-            <v class="dl2" wx:for="{{cityList}}" wx:key="index">
+            </view>
+        </view>
+        <view class="gxo" wx:if="{{cityList&&cityList.length}}">
+            <view class="e1e">城市</view>
+            <view class="dl2" wx:for="{{cityList}}" wx:key="index">
                 <text class="dmq">{{item.itemName}}</text>
                 <text class="gxq">{{item.value}}人</text>
                 <text class="gxr">占{{item.percentStr}}</text>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </r>

@@ -1,9 +1,9 @@
 <c useDefaultBg bind:close="closeDialog" showClose="{{false}}">
-    <v class="mv">
-        <v bindtap="closeDialog" class="bq"></v>
+    <view class="mv">
+        <view bindtap="closeDialog" class="bq"></view>
         <a src="wx/d945.png" vClass="hrp"></a>
-        <v class="t">立即为明星团长帮卖，一键赚取佣金吧</v>
+        <view class="t">立即为明星团长帮卖，一键赚取佣金吧</view>
         <a src="wx/d5fb.png" vClass="hrq" webp="{{false}}"></a>
-        <v bindtap="closeDialog" class="btn">立即开始帮卖赚佣吧</v>
-    </v>
+        <view bindtap="closeDialog" class="btn">立即开始帮卖赚佣吧</view>
+    </view>
 </c>

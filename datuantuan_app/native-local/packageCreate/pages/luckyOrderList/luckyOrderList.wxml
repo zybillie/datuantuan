@@ -1,30 +1,30 @@
 <r style="display: contents">
     <el usePlace title="立享免单"></el>
-    <v class="vc">
-        <v class="bww">
-            <v class="vz">共{{total}}条</v>
-            <v bindtap="G0" class="cni">功能介绍 <v class="ev"></v>
-            </v>
-        </v>
+    <view class="vc">
+        <view class="bww">
+            <view class="vz">共{{total}}条</view>
+            <view bindtap="G0" class="cni">功能介绍 <view class="ev"></view>
+            </view>
+        </view>
         <e log="9667003" wx:if="{{listData.length}}"></e>
         <s bind:loadMore="loadMoreList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}">
-            <v class="d_d" wx:for="{{listData}}" wx:key="index">
-                <v bindtap="handleToDetail" class="jn" data-index="{{index}}">
-                    <text>{{item.assistCnt}}人</text>助力领<text>{{item.couponPackAmount}}元</text>免单券 <v class="ev"></v>
-                </v>
-                <v class="bc1">
-                    <v class="by2 ej" wx:if="{{item.hasReceived}}">已领完</v>
-                    <v class="by2 ej" wx:elif="{{item.status===2}}">已关闭</v>
-                    <v class="by2" wx:elif="{{item.status===1&&!item.isEnd}}">进行中</v>
-                    <v class="by2 ej" wx:else>已结束</v>
-                    <v class="d1">{{item.endTime}}结束</v>
-                </v>
-                <v bindtap="GZ" class="a34" data-index="{{index}}" wx:if="{{item.activityNo}}">
-                    <v class="jv">团购：{{item.activityTitle}}</v>
-                    <v class="ev"></v>
-                </v>
-            </v>
+            <view class="d_d" wx:for="{{listData}}" wx:key="index">
+                <view bindtap="handleToDetail" class="jn" data-index="{{index}}">
+                    <text>{{item.assistCnt}}人</text>助力领<text>{{item.couponPackAmount}}元</text>免单券 <view class="ev"></view>
+                </view>
+                <view class="bc1">
+                    <view class="by2 ej" wx:if="{{item.hasReceived}}">已领完</view>
+                    <view class="by2 ej" wx:elif="{{item.status===2}}">已关闭</view>
+                    <view class="by2" wx:elif="{{item.status===1&&!item.isEnd}}">进行中</view>
+                    <view class="by2 ej" wx:else>已结束</view>
+                    <view class="d1">{{item.endTime}}结束</view>
+                </view>
+                <view bindtap="GZ" class="a34" data-index="{{index}}" wx:if="{{item.activityNo}}">
+                    <view class="jv">团购：{{item.activityTitle}}</view>
+                    <view class="ev"></view>
+                </view>
+            </view>
         </s>
         <hw bind:confirm="handleToCreate" okText="创建活动" type="confirm"></hw>
-    </v>
+    </view>
 </r>

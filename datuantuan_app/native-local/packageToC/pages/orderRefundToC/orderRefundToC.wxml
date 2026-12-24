@@ -1,130 +1,130 @@
 <r style="display: contents">
     <el usePlace title="{{headerTitle}}"></el>
-    <v class="order-refund-to-c-page" wx:if="{{ready}}">
-        <v class="g6_" wx:if="{{showApplyType}}">
-            <v catch:tap="selectApplyType" class="g6-" data-item="{{item}}" wx:for="{{applyTypeList}}" wx:key="index">
-                <v class="f2b">
-                    <v class="dl6">{{item.title}}</v>
-                    <v class="f2c">{{item.desc}}</v>
-                </v>
-                <v class="g7a"></v>
-            </v>
-        </v>
-        <v class="apply-refund-detail" wx:else>
-            <v class="ciu">
-                <v bind:tap="{{applyTypeList.length>1?'showChooseApplyTypeDialog':''}}" class="ao5">
-                    <v class="ic"> 申请类型 </v>
-                    <v class="f1z"> {{APPLY_TYPE_MAP[applyType].title}} </v>
-                    <v class="ev" wx:if="{{applyTypeList.length>1}}"></v>
-                </v>
-                <v bind:tap="showChooseReasonDialog" class="ao5">
-                    <v class="ic"> 申请原因 </v>
-                    <v class="f1z {{REFUND_REASON_MAP[selectedReasonId]?'':'g7b'}}"> {{REFUND_REASON_MAP[selectedReasonId]||'请选择'}} </v>
-                    <v class="ev"></v>
-                </v>
-            </v>
-            <v class="ciu age">
-                <v class="t"> 退款商品 </v>
-                <v class="b6c">
-                    <v class="f10 {{refundSuborderMap[subOrder.subOrderSn].disable?'ab':''}}" wx:for="{{orderInfo.subOrderList}}" wx:for-item="subOrder" wx:key="subOrderSn">
-                        <v bind:tap="handleSelectSubOrder" class="f15 left {{refundSuborderMap[subOrder.subOrderSn].selected&&'h7'}}" data-sub-order-sn="{{subOrder.subOrderSn}}"></v>
-                        <v class="right">
-                            <v bind:tap="handleSelectSubOrder" class="ai0" data-sub-order-sn="{{subOrder.subOrderSn}}">
-                                <v class="ellipsis"> {{subOrder.goodsName}}<text class="dl">{{utils.getSubOrderDesc(subOrder)}}</text>
-                                </v>
-                            </v>
-                            <v class="f11"> 退款金额 </v>
-                            <v class="ah4">
-                                <v class="f12 {{refundSuborderMap[subOrder.subOrderSn].selected&&'h7'}}">
-                                    <v class="ay4">¥</v>
+    <view class="order-refund-to-c-page" wx:if="{{ready}}">
+        <view class="g6_" wx:if="{{showApplyType}}">
+            <view catch:tap="selectApplyType" class="g6-" data-item="{{item}}" wx:for="{{applyTypeList}}" wx:key="index">
+                <view class="f2b">
+                    <view class="dl6">{{item.title}}</view>
+                    <view class="f2c">{{item.desc}}</view>
+                </view>
+                <view class="g7a"></view>
+            </view>
+        </view>
+        <view class="apply-refund-detail" wx:else>
+            <view class="ciu">
+                <view bind:tap="{{applyTypeList.length>1?'showChooseApplyTypeDialog':''}}" class="ao5">
+                    <view class="ic"> 申请类型 </view>
+                    <view class="f1z"> {{APPLY_TYPE_MAP[applyType].title}} </view>
+                    <view class="ev" wx:if="{{applyTypeList.length>1}}"></view>
+                </view>
+                <view bind:tap="showChooseReasonDialog" class="ao5">
+                    <view class="ic"> 申请原因 </view>
+                    <view class="f1z {{REFUND_REASON_MAP[selectedReasonId]?'':'g7b'}}"> {{REFUND_REASON_MAP[selectedReasonId]||'请选择'}} </view>
+                    <view class="ev"></view>
+                </view>
+            </view>
+            <view class="ciu age">
+                <view class="t"> 退款商品 </view>
+                <view class="b6c">
+                    <view class="f10 {{refundSuborderMap[subOrder.subOrderSn].disable?'ab':''}}" wx:for="{{orderInfo.subOrderList}}" wx:for-item="subOrder" wx:key="subOrderSn">
+                        <view bind:tap="handleSelectSubOrder" class="f15 left {{refundSuborderMap[subOrder.subOrderSn].selected&&'h7'}}" data-sub-order-sn="{{subOrder.subOrderSn}}"></view>
+                        <view class="right">
+                            <view bind:tap="handleSelectSubOrder" class="ai0" data-sub-order-sn="{{subOrder.subOrderSn}}">
+                                <view class="ellipsis"> {{subOrder.goodsName}}<text class="dl">{{utils.getSubOrderDesc(subOrder)}}</text>
+                                </view>
+                            </view>
+                            <view class="f11"> 退款金额 </view>
+                            <view class="ah4">
+                                <view class="f12 {{refundSuborderMap[subOrder.subOrderSn].selected&&'h7'}}">
+                                    <view class="ay4">¥</view>
                                     <input bindblur="handleAmountBlur" bindinput="handleAmountInput" data-sub-order-sn="{{subOrder.subOrderSn}}" disabled="{{refundSuborderMap[subOrder.subOrderSn].disable}}" placeholder="请输入退款金额" placeholderClass="aam" value="{{refundSuborderMap[subOrder.subOrderSn].refundGoodsAmountStr}}"></input>
-                                </v>
-                                <v class="cve"> 最多可退¥{{subOrder.realGoodsAmountStr}} </v>
-                            </v>
-                            <v class="f13" wx:if="{{subOrder.platformDiscountAmount}}">(含平台红包)</v>
-                        </v>
-                    </v>
-                </v>
-                <v bind:tap="handleSelectFright" class="f14" wx:if="{{freightItem.freightAmount}}">
-                    <v class="left">
-                        <v class="f15 {{freightItem.selected&&'h7'}}"></v> 运费 </v>
-                    <v class="right"> ¥{{freightItem.freightAmountStr}} </v>
-                </v>
-            </v>
-            <v class="ciu gn">
-                <v class="f16">
-                    <v class="e1h">
-                        <v class="b2z">补充描述</v>
-                        <v class="f17">
-                            <v class="f18"> {{operationDesc.length}} </v> /{{MAX_DESC_LENGTH}} </v>
-                    </v>
-                    <v class="f19">
+                                </view>
+                                <view class="cve"> 最多可退¥{{subOrder.realGoodsAmountStr}} </view>
+                            </view>
+                            <view class="f13" wx:if="{{subOrder.platformDiscountAmount}}">(含平台红包)</view>
+                        </view>
+                    </view>
+                </view>
+                <view bind:tap="handleSelectFright" class="f14" wx:if="{{freightItem.freightAmount}}">
+                    <view class="left">
+                        <view class="f15 {{freightItem.selected&&'h7'}}"></view> 运费 </view>
+                    <view class="right"> ¥{{freightItem.freightAmountStr}} </view>
+                </view>
+            </view>
+            <view class="ciu gn">
+                <view class="f16">
+                    <view class="e1h">
+                        <view class="b2z">补充描述</view>
+                        <view class="f17">
+                            <view class="f18"> {{operationDesc.length}} </view> /{{MAX_DESC_LENGTH}} </view>
+                    </view>
+                    <view class="f19">
                         <text class="cz_" wx:if="{{chooseReasonDialogVisible||confirmDialogVisible}}">{{operationDesc}}</text>
                         <textarea autoHeight disableDefaultPadding bindinput="handleTextareaInput" class="f1_ cz_" maxlength="{{MAX_DESC_LENGTH}}" placeholder="必填，您可以补充申请理由便于团长快速处理哦" value="{{operationDesc}}" wx:else></textarea>
-                        <v class="amw">
+                        <view class="amw">
                             <ee bind:addImage="addThumbnail" bind:deleteGallery="deleteThumbnail" bind:onGalleryUrlChange="handleGalleryUrlChange" closeClass="bq" countOneLine="{{4}}" galleryUrl="{{imageList||[]}}" grap="{{24}}" imgClass="doe" itemClass="dtf" itemHeight="{{152}}" itemWidth="{{152}}" length="{{MAX_IMG_NUM}}"></ee>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="ha">
-                <v class="br1">
-                    <v bind:tap="handleSelectAll" class="left">
-                        <v class="f15 {{isSelectAll&&'h7'}}"></v> 全选 </v>
-                    <v class="right"> 共退款： <v class="ep"> ¥{{totalRefundAmountStr}} </v>
-                        <v bind:tap="handleTapSubmit" class="lf"> {{isEdit?'确认修改':'提交申请'}} </v>
-                    </v>
-                </v>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="ha">
+                <view class="br1">
+                    <view bind:tap="handleSelectAll" class="left">
+                        <view class="f15 {{isSelectAll&&'h7'}}"></view> 全选 </view>
+                    <view class="right"> 共退款： <view class="ep"> ¥{{totalRefundAmountStr}} </view>
+                        <view bind:tap="handleTapSubmit" class="lf"> {{isEdit?'确认修改':'提交申请'}} </view>
+                    </view>
+                </view>
                 <t></t>
-            </v>
-        </v>
-    </v>
-    <v wx:if="{{!showApplyType}}">
+            </view>
+        </view>
+    </view>
+    <view wx:if="{{!showApplyType}}">
         <t></t>
-        <v class="bis"></v>
-    </v>
+        <view class="bis"></view>
+    </view>
     <an id="_wxModal"></an>
     <p bind:close="hideChooseReasonDialog" show="{{chooseReasonDialogVisible}}" title="请选择申请原因">
-        <v class="vp" slot="body">
-            <v bind:tap="handleTapReasonItem" class="vq" data-reason="{{item}}" wx:for="{{refundReasonList}}" wx:key="id"> {{item.desc}} <v class="vr" wx:if="{{selectedReasonId===item.id}}"></v>
-            </v>
+        <view class="vp" slot="body">
+            <view bind:tap="handleTapReasonItem" class="vq" data-reason="{{item}}" wx:for="{{refundReasonList}}" wx:key="id"> {{item.desc}} <view class="vr" wx:if="{{selectedReasonId===item.id}}"></view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <p bind:close="hideChooseApplyTypeDialog" show="{{chooseApplyTypeDialogVisible}}" title="请选择申请类型">
-        <v class="f1-" slot="body">
-            <v bind:tap="selectApplyType" class="f2a" data-item="{{item}}" wx:for="{{applyTypeList}}" wx:key="index">
-                <v class="f2b">
-                    <v class="dl6">{{item.title}}</v>
-                    <v class="f2c">{{item.desc}}</v>
-                </v>
-                <v class="vr" wx:if="{{applyType===item.type}}"></v>
-            </v>
+        <view class="f1-" slot="body">
+            <view bind:tap="selectApplyType" class="f2a" data-item="{{item}}" wx:for="{{applyTypeList}}" wx:key="index">
+                <view class="f2b">
+                    <view class="dl6">{{item.title}}</view>
+                    <view class="f2c">{{item.desc}}</view>
+                </view>
+                <view class="vr" wx:if="{{applyType===item.type}}"></view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <c bind:close="hideConfirmDialog" showClose="{{false}}" wx:if="{{confirmDialogVisible}}">
-        <v class="c8j">
-            <v class="t"> 是否要申请退款 <v class="ep"> ¥{{totalRefundAmountStr}} </v>
-            </v>
+        <view class="c8j">
+            <view class="t"> 是否要申请退款 <view class="ep"> ¥{{totalRefundAmountStr}} </view>
+            </view>
             <scroll-view scrollY class="a6q">
-                <v class="f10" wx:if="{{item.selected}}" wx:for="{{refundSuborderMap}}" wx:key="*this">
-                    <v class="left"> {{item.goodsName}}<block wx:if="{{item.goodsSpecification}}">({{item.goodsSpecification}})</block>
-                    </v>
-                    <v class="right"> 退款 <v class="ep"> ¥{{item.refundGoodsAmountStr}} </v>
-                    </v>
-                </v>
-                <v class="f10" wx:if="{{freightItem.selected}}">
-                    <v class="left"> 运费 </v>
-                    <v class="right"> 退款 <v class="ep"> ¥{{freightItem.freightAmountStr}} </v>
-                    </v>
-                </v>
+                <view class="f10" wx:if="{{item.selected}}" wx:for="{{refundSuborderMap}}" wx:key="*this">
+                    <view class="left"> {{item.goodsName}}<block wx:if="{{item.goodsSpecification}}">({{item.goodsSpecification}})</block>
+                    </view>
+                    <view class="right"> 退款 <view class="ep"> ¥{{item.refundGoodsAmountStr}} </view>
+                    </view>
+                </view>
+                <view class="f10" wx:if="{{freightItem.selected}}">
+                    <view class="left"> 运费 </view>
+                    <view class="right"> 退款 <view class="ep"> ¥{{freightItem.freightAmountStr}} </view>
+                    </view>
+                </view>
             </scroll-view>
-            <v class="z">
-                <v bind:tap="hideConfirmDialog" class="_">取消</v>
-                <v bind:tap="handleConfirmRefund" class="aa">确定</v>
-            </v>
-        </v>
+            <view class="z">
+                <view bind:tap="hideConfirmDialog" class="_">取消</view>
+                <view bind:tap="handleConfirmRefund" class="aa">确定</view>
+            </view>
+        </view>
     </c>
     <dv bind:close="hideSubscribeGuide" bind:subscribe="subscribeMessage" wx:if="{{subscribeGuideVisible}}"></dv>
     <pa bind:hiddenNewSubscribeGuide="hiddenNewSubscribeGuide" limitsLineNumber="{{orderTemplateList.length}}" title="两步操作，退款状态及时同步" wx:if="{{touchAllGuideDialog}}"></pa>

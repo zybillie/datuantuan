@@ -1,52 +1,52 @@
-<v class="eho">
-    <v class="ehp">
-        <v class="ehq">
-            <v class="ehr">
-                <v class="ehs">
-                    <v bindtap="j2" class="bjb">
+<view class="eho">
+    <view class="ehp">
+        <view class="ehq">
+            <view class="ehr">
+                <view class="ehs">
+                    <view bindtap="j2" class="bjb">
                         <g externalClass="h" resizeWidth="120" src="{{organizer.avatar}}"></g>
                         <bs size="70" style="position: absolute; pointer-events: none;left:0;top:0;" wx:if="{{organizer.liveStatus===1}}"></bs>
-                    </v>
-                    <v class="eht">
-                        <v bindtap="aek" class="ehu">
-                            <v class="ehv">{{organizer.userName}}</v>
-                            <v class="ha2" wx:if="{{showWholesaleTag}}">批发商</v>
+                    </view>
+                    <view class="eht">
+                        <view bindtap="aek" class="ehu">
+                            <view class="ehv">{{organizer.userName}}</view>
+                            <view class="ha2" wx:if="{{showWholesaleTag}}">批发商</view>
                             <g externalClass="ehw" src="https://promotion.pddpic.com/promo/ktt/wx/e838.png.slim.png"></g>
-                        </v>
-                        <v class="c06" wx:if="{{ownerFansNum||ownerHisOrderNum}}">
-                            <v class="hkb" wx:if="{{ownerFansNum}}"> 成员<text style="margin-left:4rpx;">{{ownerFansNum||0}}</text>
-                            </v>
+                        </view>
+                        <view class="c06" wx:if="{{ownerFansNum||ownerHisOrderNum}}">
+                            <view class="hkb" wx:if="{{ownerFansNum}}"> 成员<text style="margin-left:4rpx;">{{ownerFansNum||0}}</text>
+                            </view>
                             <block wx:if="{{ownerHisOrderNum&&ownerFansNum}}">
-                                <v class="_w" wx:if="{{ownerFansNum}}"></v>
-                                <v class="hka">跟团人次<text style="margin-left:4rpx;">{{ownerHisOrderNum||0}}</text>
-                                </v>
+                                <view class="_w" wx:if="{{ownerFansNum}}"></view>
+                                <view class="hka">跟团人次<text style="margin-left:4rpx;">{{ownerHisOrderNum||0}}</text>
+                                </view>
                             </block>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="ehx">
-                <v bind:tap="goToChat" class="c6t {{$isAcgTheme?'gc':''}}" wx:if="{{!isGroupAdmin}}">
-                    <v class="td"></v> 客服 <b4 dot externalClass="bic" wx:if="{{chatRedPointValue}}"></b4>
-                </v>
-                <v class="ehy" wx:if="{{!isB}}">
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="ehx">
+                <view bind:tap="goToChat" class="c6t {{$isAcgTheme?'gc':''}}" wx:if="{{!isGroupAdmin}}">
+                    <view class="td"></view> 客服 <b4 dot externalClass="bic" wx:if="{{chatRedPointValue}}"></b4>
+                </view>
+                <view class="ehy" wx:if="{{!isB}}">
                     <bp needPendingAfterFollow bind:onSubscribeChange="handleSubscribeChange" followTemplateData="{{followTemplateData}}" followTrackingEle="{{followTrackingEle}}" id="follow" isFollow="{{hasFollow}}" locationSubscribeMessage="{{locationSubscribeMessage}}" useExternal="1" userNo="{{organizer.userNo}}">
-                        <v class="eh0 {{hasFollow&&(locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'oc':'ha3'}}">
+                        <view class="eh0 {{hasFollow&&(locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'oc':'ha3'}}">
                             <g externalClass="ehz" src="{{imgUtil.getCDNImgURL('wx/1ef8')}}" wx:if="{{!( hasFollow&&(locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true) )}}"></g>
                             <e useNew bind:onImpr="CN">{{hasFollow&&(locationSubscribeMessage?lockSubStatusVal===SUBSCRIBE_STATUS.ACCEPT:true)?'已订阅':'订阅'}}</e>
-                        </v>
+                        </view>
                     </bp>
                     <i8 useIsSubscribe bind:onSubscribeChange="handleSubscribeChange" bind:triggerSubscribe="triggerSubscribe" bind:updateSubscribeRedpacketInfo="updateSubscribeRedpacketInfo" followTrackingEle="{{followTrackingEle}}" isFollow="{{hasFollow}}" loadDataFinish="{{pageLoadFinish}}" position="top" storageKey="{{followToastActivityKey}}" subscribeChange="{{subscribeChange}}" userNo="{{organizer.userNo}}" wx:if="{{organizer.userNo&&pageLoadFinish}}"></i8>
-                </v>
-            </v>
-        </v>
-        <v class="cz8" wx:if="{{labelList.length||showHelpSellIntroduce||showCaptainIntro||showHelpSellSection||showSupplyIntro||showCaptainIntroSection}}">
+                </view>
+            </view>
+        </view>
+        <view class="cz8" wx:if="{{labelList.length||showHelpSellIntroduce||showCaptainIntro||showHelpSellSection||showSupplyIntro||showCaptainIntroSection}}">
             <wc bind:share="tm" bind:submitApplyHelpSellDialog="submitApplyHelpSell" captainData="{{organizer}}" from="activityDetail" hasHelpSellRate="{{hasHelpSellRate}}" helpSellApplyIsUnderReview="{{helpSellApplyIsUnderReview}}" introTextPreview="{{introTextPreview}}" isHelpSell="{{isHelpSell}}" isSelf="{{isAdmin||isB}}" noBtn="{{noBtn}}" showSupplyIntro="{{organizer.showSupplyIntro}}" tagList="{{labelList}}" tagListWithWrap="{{labelListWithWrap}}"></wc>
-        </v>
-        <v class="ha0" wx:if="{{!$isGroupAdmin&&(vipEntryInfo.visible||pointMallEntryInfo.visible||organizer.markExtInfo.length)}}"></v>
-        <v class="ha1" wx:else></v>
-        <v class="g7d" wx:if="{{!$isGroupAdmin&&(vipEntryInfo.visible||pointMallEntryInfo.visible)||organizer.markExtInfo&&organizer.markExtInfo.length&&!hidePositiveInfo}}">
+        </view>
+        <view class="ha0" wx:if="{{!$isGroupAdmin&&(vipEntryInfo.visible||pointMallEntryInfo.visible||organizer.markExtInfo.length)}}"></view>
+        <view class="ha1" wx:else></view>
+        <view class="g7d" wx:if="{{!$isGroupAdmin&&(vipEntryInfo.visible||pointMallEntryInfo.visible)||organizer.markExtInfo&&organizer.markExtInfo.length&&!hidePositiveInfo}}">
             <jn isFromActivity bind:goToMyMemberCard="handleGoMyMemberCard" bind:goToPointMall="handleGoToPointMall" bind:showRecommendDialog="tm" bind:submitApplyHelpSellDialog="submitApplyHelpSell" captainData="{{organizer}}" helpSellApplyIsUnderReview="{{helpSellApplyIsUnderReview}}" hidePositiveInfo="{{hidePositiveInfo}}" isB="{{isAdmin||isSelf}}" isHelpSell="{{isHelpSell&&!isAdmin}}" isSelf="{{isSelf}}" markExtInfo="{{markExtInfo}}" pointMallEntryInfo="{{pointMallEntryInfo}}" showHelpSellBtn="{{showHelpSellBtn}}" showSupplyIntro="{{organizer.showSupplyIntro}}" userNo="{{organizer.userNo}}" vipEntryInfo="{{vipEntryInfo}}"></jn>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

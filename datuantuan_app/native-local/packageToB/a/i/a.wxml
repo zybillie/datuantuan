@@ -1,4 +1,4 @@
-<v catch:tap="Uj" class="btn {{starInfo.chatEntranceCountDown>0?'b':''}} external-class" wx:if="{{starInfo&&starInfo.showChatEntrance}}">
-    <v class="ge3"></v> 专属客服 <cx bind:end="handleEnd" endTime="{{starInfo.endTime}}" externalClass="ge4" wx:if="{{starInfo.chatEntranceCountDown>0}}"></cx>
-</v>
+<view catch:tap="Uj" class="btn {{starInfo.chatEntranceCountDown>0?'b':''}} external-class" wx:if="{{starInfo&&starInfo.showChatEntrance}}">
+    <view class="ge3"></view> 专属客服 <cx bind:end="handleEnd" endTime="{{starInfo.endTime}}" externalClass="ge4" wx:if="{{starInfo.chatEntranceCountDown>0}}"></cx>
+</view>
 <to bind:close="Uk" bind:concatService="Uj" endTime="{{starInfo&&starInfo.endTime}}" wx:if="{{showConcatStarServiceModal}}"></to>

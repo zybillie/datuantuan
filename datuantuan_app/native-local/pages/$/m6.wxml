@@ -1,21 +1,21 @@
 <c bind:close="close" canBgClose="{{false}}" closeType="inner">
-    <v class="ak3">
-        <v class="cj">
-            <v class="hcq"></v>
-            <v>恭喜你，跟团成功</v>
-        </v>
-        <v class="bah">
-            <v class="tr" wx:for="{{activityList}}" wx:key="index">
+    <view class="ak3">
+        <view class="cj">
+            <view class="hcq"></view>
+            <view>恭喜你，跟团成功</view>
+        </view>
+        <view class="bah">
+            <view class="tr" wx:for="{{activityList}}" wx:key="index">
                 <j class="eg" mode="aspectFill" src="{{item.thumbnailUrl}}"></j>
-                <v class="cln">{{item.title}}</v>
+                <view class="cln">{{item.title}}</view>
                 <e useNew log="{{tracking&&tracking.PAY_SUCCESS_POP_SHARE_BTN}}">
                     <button bindtap="l7" class="b-" data-activity-no="{{item.activityNo}}" data-share-position="paysuccess" openType="share">分享到群聊</button>
                 </e>
-            </v>
-        </v>
+            </view>
+        </view>
         <e useNew log="{{tracking&&tracking.PAY_SUCCESS_POP_ORDER_ENTRY}}">
-            <v bindtap="l6" class="hcr"> 查看订单 <v class="st"></v>
-            </v>
+            <view bindtap="l6" class="hcr"> 查看订单 <view class="st"></view>
+            </view>
         </e>
-    </v>
+    </view>
 </c>

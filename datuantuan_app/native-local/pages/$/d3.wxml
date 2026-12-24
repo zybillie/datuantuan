@@ -1,4 +1,4 @@
-<v class="agr __{{goodsItemTools.getGoodsQuantity(isB,goodsInfo)&&showGoodsStock.showQuantityStress(goodsInfo,isB,true)&&'stress'}}" wx:if="{{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).status}}">
+<view class="agr __{{goodsItemTools.getGoodsQuantity(isB,goodsInfo)&&showGoodsStock.showQuantityStress(goodsInfo,isB,true)&&'stress'}}" wx:if="{{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).status}}">
     <text wx:if="{{goodsInfo.isGoodsBlocked}}">商品屏蔽中</text>
     <text wx:elif="{{goodsInfo.isOffShelves}}">已下架</text>
     <text wx:elif="{{goodsInfo.hadEndGoodsSpike}}">秒杀已结束</text>
@@ -8,4 +8,4 @@
         {{showGoodsStock.canShow(isB,showGoodsStockType,goodsInfo,authGoodsStock).text}}
     </text>
     <text wx:else>{{goodsItemTools.getGoodsQuantity(isB,goodsInfo)<=20?'仅剩':'剩'}}<text class="agp">{{goodsItemTools.getGoodsQuantity(isB,goodsInfo)}}</text>件</text>
-</v>
+</view>

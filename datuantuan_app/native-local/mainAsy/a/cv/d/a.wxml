@@ -1,25 +1,25 @@
-<v class="gk" wx:if="{{starResourceList.length}}">
-    <v class="b90"></v>
-    <v class="{{isShow?'hfl':'ekw'}}">
+<view class="gk" wx:if="{{starResourceList.length}}">
+    <view class="b90"></view>
+    <view class="{{isShow?'hfl':'ekw'}}">
         <g bindtap="vS" externalClass="dmw" src="{{collectionInfo.bannerUrl}}" wx:if="{{isShow}}"></g>
-        <v class="g0f">
-            <v bindtap="handleToDetail" class="e2r" data-index="{{index}}" data-log="{{item.log}}" wx:for="{{starResourceList}}" wx:key="index">
-                <v class="e2s">
+        <view class="g0f">
+            <view bindtap="handleToDetail" class="e2r" data-index="{{index}}" data-log="{{item.log}}" wx:for="{{starResourceList}}" wx:key="index">
+                <view class="e2s">
                     <g src="https://promotion.pddpic.com/promo/ktt/wx/9187.png.slim.png"></g>
-                    <v class="j2">{{item.resourceName}}</v>
+                    <view class="j2">{{item.resourceName}}</view>
                     <g src="https://promotion.pddpic.com/promo/ktt/wx/9648.png.slim.png"></g>
-                </v>
-                <v class="e2u">{{item.resourceDesc}}</v>
-                <v class="e2v">
+                </view>
+                <view class="e2u">{{item.resourceDesc}}</view>
+                <view class="e2v">
                     <j externalClass="e2v">
                         <g externalClass="e2v" mode="aspectFill" resizeWidth="{{192}}" src="{{item.goodsInfo.goodsPicInfo.picUrl||DEFAULT_GOODS_IMGS}}"></g>
                     </j>
                     <g externalClass="ea" src="{{imgUtil.getCDNImgURL('wx/2845')}}" wx:if="{{item.goodsInfo.goodsPicInfo.type===1&&item.goodsInfo.goodsPicInfo.picUrl}}"></g>
-                    <v class="e2w" wx:if="{{item.goodsInfo.explosiveGoodsValue}}">转化率{{item.goodsInfo.explosiveGoodsValue}}%</v>
-                    <v class="e2w" wx:elif="{{item.goodsInfo.hotSaleValue}}">热卖{{item.goodsInfo.hotSaleValue}}件</v>
-                    <v class="e2w" wx:else>赚¥{{item.goodsInfo.goodsMaxCommissionPriceYuan||0}}</v>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                    <view class="e2w" wx:if="{{item.goodsInfo.explosiveGoodsValue}}">转化率{{item.goodsInfo.explosiveGoodsValue}}%</view>
+                    <view class="e2w" wx:elif="{{item.goodsInfo.hotSaleValue}}">热卖{{item.goodsInfo.hotSaleValue}}件</view>
+                    <view class="e2w" wx:else>赚¥{{item.goodsInfo.goodsMaxCommissionPriceYuan||0}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

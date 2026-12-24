@@ -1,84 +1,84 @@
 <r style="display: contents">
     <el customBackHandle usePlace bindback="showBackModal" title="{{showCoupon?'团购惊喜红包':'团购满减优惠'}}"></el>
-    <v class="d41">
-        <v class="dpa d42" wx:if="{{showCoupon}}">
-            <v class="d43">
-                <v class="d45">
-                    <v class="d46">团购惊喜红包</v>
-                    <v class="d47">下单立减</v>
-                </v>
-                <v class="d48">团员跟团立减，提高下单率，助您订单翻倍</v>
-                <v bindtap="gotoAddCoupon" class="d44" wx:if="{{!nowCouponList.length}}">创建</v>
-            </v>
-            <v class="d49">
-                <v class="d4_" style="opacity:{{item.status===0?'1':'0.5'}}" wx:for="{{hideEndCoupon?nowCouponList:setCouponList}}" wx:key="index">
-                    <v class="d4-">
-                        <v class="a8c">{{COUPON_TYPE_TEXT[item.eventType]}}</v>
-                        <v class="d5a" wx:if="{{item.usableRange===USE_RANGE.GROUP}}">仅限本团购使用</v>
-                        <v class="d5a" wx:elif="{{item.usableRange===USE_RANGE.ALL}}">主页全部团购通用</v>
-                        <v bindtap="showDeleteCouponModal" class="d5b" data-item="{{item}}">{{item.status===1?'已结束':canModify?'删除':'结束'}}</v>
-                    </v>
-                    <v class="a8e">
-                        <v class="ao5">
-                            <v class="d5c">
-                                <text>¥</text>{{item.totalBudgetAmountDesc}}</v>
-                            <v class="bvn">总金额</v>
-                        </v>
-                        <v class="ao5" wx:if="{{item.totalNum}}">
-                            <v class="d5c">{{item.totalNum}}</v>
-                            <v class="bvn">红包个数</v>
-                        </v>
-                        <v class="ao5">
-                            <v class="d5c">{{item.sendNum||0}}</v>
-                            <v class="bvn">已领红包</v>
-                        </v>
-                    </v>
-                </v>
-                <v bindtap="toggleHideEndCoupon" class="f1" wx:if="{{setCouponList.length-nowCouponList.length>0}}">{{endCouponText}}<v class="{{hideEndCoupon?'s-':'apx'}}"></v>
-                </v>
-            </v>
-        </v>
-        <v class="dpa d42" wx:else>
-            <v bindtap="gotoAdd" class="d43" wx:if="{{canModifyFullReduction}}">
-                <v class="d45">
-                    <v class="d46">团购满减优惠</v>
-                    <v class="d47">凑单优惠</v>
-                </v>
-                <v class="d48">团员在团内购物金额达标，即可享受立减</v>
-                <v class="d44">创建</v>
-            </v>
-            <v class="dvj" wx:if="{{list&&list.length}}">
-                <v class="bvb" wx:for="{{list}}" wx:key="index">
-                    <v class="dxh">
-                        <v class="d5d"> 满<v class="g5">{{item.fmtMinAmount}}</v>元减<v class="g5">{{item.fmtDiscountAmount}}</v>元 </v>
-                    </v>
-                    <v class="d5e" wx:if="{{canModifyFullReduction}}">
-                        <v bindtap="showDeleteModal" class="d5f" data-index="{{index}}">删除</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="tl">
-        <v bindtap="submit" class="btn">确认保存</v>
-    </v>
+    <view class="d41">
+        <view class="dpa d42" wx:if="{{showCoupon}}">
+            <view class="d43">
+                <view class="d45">
+                    <view class="d46">团购惊喜红包</view>
+                    <view class="d47">下单立减</view>
+                </view>
+                <view class="d48">团员跟团立减，提高下单率，助您订单翻倍</view>
+                <view bindtap="gotoAddCoupon" class="d44" wx:if="{{!nowCouponList.length}}">创建</view>
+            </view>
+            <view class="d49">
+                <view class="d4_" style="opacity:{{item.status===0?'1':'0.5'}}" wx:for="{{hideEndCoupon?nowCouponList:setCouponList}}" wx:key="index">
+                    <view class="d4-">
+                        <view class="a8c">{{COUPON_TYPE_TEXT[item.eventType]}}</view>
+                        <view class="d5a" wx:if="{{item.usableRange===USE_RANGE.GROUP}}">仅限本团购使用</view>
+                        <view class="d5a" wx:elif="{{item.usableRange===USE_RANGE.ALL}}">主页全部团购通用</view>
+                        <view bindtap="showDeleteCouponModal" class="d5b" data-item="{{item}}">{{item.status===1?'已结束':canModify?'删除':'结束'}}</view>
+                    </view>
+                    <view class="a8e">
+                        <view class="ao5">
+                            <view class="d5c">
+                                <text>¥</text>{{item.totalBudgetAmountDesc}}</view>
+                            <view class="bvn">总金额</view>
+                        </view>
+                        <view class="ao5" wx:if="{{item.totalNum}}">
+                            <view class="d5c">{{item.totalNum}}</view>
+                            <view class="bvn">红包个数</view>
+                        </view>
+                        <view class="ao5">
+                            <view class="d5c">{{item.sendNum||0}}</view>
+                            <view class="bvn">已领红包</view>
+                        </view>
+                    </view>
+                </view>
+                <view bindtap="toggleHideEndCoupon" class="f1" wx:if="{{setCouponList.length-nowCouponList.length>0}}">{{endCouponText}}<view class="{{hideEndCoupon?'s-':'apx'}}"></view>
+                </view>
+            </view>
+        </view>
+        <view class="dpa d42" wx:else>
+            <view bindtap="gotoAdd" class="d43" wx:if="{{canModifyFullReduction}}">
+                <view class="d45">
+                    <view class="d46">团购满减优惠</view>
+                    <view class="d47">凑单优惠</view>
+                </view>
+                <view class="d48">团员在团内购物金额达标，即可享受立减</view>
+                <view class="d44">创建</view>
+            </view>
+            <view class="dvj" wx:if="{{list&&list.length}}">
+                <view class="bvb" wx:for="{{list}}" wx:key="index">
+                    <view class="dxh">
+                        <view class="d5d"> 满<view class="g5">{{item.fmtMinAmount}}</view>元减<view class="g5">{{item.fmtDiscountAmount}}</view>元 </view>
+                    </view>
+                    <view class="d5e" wx:if="{{canModifyFullReduction}}">
+                        <view bindtap="showDeleteModal" class="d5f" data-index="{{index}}">删除</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="tl">
+        <view bindtap="submit" class="btn">确认保存</view>
+    </view>
     <i overHeader bindcancel="hideBackModal" bindconfirm="handleConfirmBack" cancelText="取消" confirmText="确定" contentClass="d5g" wx:if="{{isBackModalShow}}">
-        <v>
-            <v class="t">当前内容未保存，确定要退出吗</v>
-            <v class="dl">删除此模版后需重新添加</v>
-        </v>
+        <view>
+            <view class="t">当前内容未保存，确定要退出吗</view>
+            <view class="dl">删除此模版后需重新添加</view>
+        </view>
     </i>
     <i overHeader bindcancel="hideDeleteModal" bindconfirm="delItem" cancelText="取消" confirmText="删除" contentClass="d5h" wx:if="{{isDeleteModalShow}}">
-        <v>
-            <v class="t">确定要删除此优惠吗？</v>
-            <v class="dl">
-                <v class="d5i"> 满 <v class="d5j">{{list[delIndex].fmtMinAmount}}元</v> 减 <v class="d5j">{{list[delIndex].fmtDiscountAmount}}元</v>
-                </v>
-            </v>
-        </v>
+        <view>
+            <view class="t">确定要删除此优惠吗？</view>
+            <view class="dl">
+                <view class="d5i"> 满 <view class="d5j">{{list[delIndex].fmtMinAmount}}元</view> 减 <view class="d5j">{{list[delIndex].fmtDiscountAmount}}元</view>
+                </view>
+            </view>
+        </view>
     </i>
     <i overHeader bindcancel="hideDeleteCouponModal" bindconfirm="delCoupon" cancelText="取消" confirmText="结束" contentClass="d5h" wx:if="{{isDeleteCouponModalShow}}">
-        <v class="t">确定结束当前惊喜红包吗？</v>
-        <v class="dd" wx:if="{{isElevenCoupon}}">限时红包未发完的金额将不会退还至账户</v>
+        <view class="t">确定结束当前惊喜红包吗？</view>
+        <view class="dd" wx:if="{{isElevenCoupon}}">限时红包未发完的金额将不会退还至账户</view>
     </i>
 </r>

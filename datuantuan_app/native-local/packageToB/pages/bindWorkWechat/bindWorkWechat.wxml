@@ -1,18 +1,18 @@
 <r style="display: contents">
     <el usePlace title="企业微信绑定"></el>
-    <v class="giw">
+    <view class="giw">
         <g externalClass="gix" src="{{imgUtil.getCDNImgURL('wx/377f')}}"></g>
-        <v class="t">快团团账号绑定</v>
-        <v class="ctz">企业：{{corpName}}</v>
-        <v class="ctz">快团团账号：{{kttNickName}}</v>
-        <v class="dal" wx:if="{{success}}">绑定成功</v>
-        <v bindtap="bindWorkWechat" class="fw9" wx:else>确认绑定</v>
-        <v class="s-">
-            <v class="un">
+        <view class="t">快团团账号绑定</view>
+        <view class="ctz">企业：{{corpName}}</view>
+        <view class="ctz">快团团账号：{{kttNickName}}</view>
+        <view class="dal" wx:if="{{success}}">绑定成功</view>
+        <view bindtap="bindWorkWechat" class="fw9" wx:else>确认绑定</view>
+        <view class="s-">
+            <view class="un">
                 <g externalClass="m4" src="{{imgUtil.getCDNImgURL('wx/b74b')}}"></g>
-                <v class="d4">快团团</v>
-            </v>
-        </v>
-    </v>
+                <view class="d4">快团团</view>
+            </view>
+        </view>
+    </view>
     <an id="_wxModal"></an>
 </r>

@@ -1,214 +1,214 @@
-<v class="hi1">
-    <v class="q_">
-        <v class="efm hms a5d">设置奖品</v>
-        <v class="d55 hmu">已设置<text class="hmt">{{localPrizeList.length}}</text>/5个奖品</v>
-    </v>
-    <v class="dl" wx:if="{{winRateType===WIN_RATE_TYPE.SINGLE}}">建议奖品价值越高，中奖概率越低；系统将根据设置的概率自动将奖品分成1-5等奖</v>
-</v>
-<v class="a-" wx:if="{{localPrizeList.length}}">
+<view class="hi1">
+    <view class="q_">
+        <view class="efm hms a5d">设置奖品</view>
+        <view class="d55 hmu">已设置<text class="hmt">{{localPrizeList.length}}</text>/5个奖品</view>
+    </view>
+    <view class="dl" wx:if="{{winRateType===WIN_RATE_TYPE.SINGLE}}">建议奖品价值越高，中奖概率越低；系统将根据设置的概率自动将奖品分成1-5等奖</view>
+</view>
+<view class="a-" wx:if="{{localPrizeList.length}}">
     <block wx:for="{{localPrizeList}}">
-        <v class="hmw" wx:if="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.PFPNLC||item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}">
-            <v class="hmx">
-                <v class="left">
-                    <a src="wx/9c42" vClass="hm3"></a> 奖品{{index+1}}：无门槛券 </v>
-                <v class="right">
-                    <v bindtap="D8" class="dyo" data-index="{{index}}">删除</v>
-                </v>
-            </v>
-            <v class="hmy ctp">
-                <v class="lj">立减金额</v>
-                <v class="dd">
-                    <v class="ckq">
+        <view class="hmw" wx:if="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.PFPNLC||item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}">
+            <view class="hmx">
+                <view class="left">
+                    <a src="wx/9c42" vClass="hm3"></a> 奖品{{index+1}}：无门槛券 </view>
+                <view class="right">
+                    <view bindtap="D8" class="dyo" data-index="{{index}}">删除</view>
+                </view>
+            </view>
+            <view class="hmy ctp">
+                <view class="lj">立减金额</view>
+                <view class="dd">
+                    <view class="ckq">
                         <input bindblur="handleStandardBlur" bindinput="L" class="hm1" cursorSpacing="100" data-max="50" data-min="0.01" data-path="localPrizeList[{{index}}].couponDiscountAmountYuan" data-range-min="0.01" data-type="price" placeholder="请输入立减金额" placeholderClass="c" type="digit" value="{{item.couponDiscountAmountYuan||null}}"></input>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy">
-                <v class="lj">使用期限</v>
-                <v class="dd">
-                    <v class="ckq hm0">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy">
+                <view class="lj">使用期限</view>
+                <view class="dd">
+                    <view class="ckq hm0">
                         <input bindblur="handleStandardBlur" bindinput="L" cursorSpacing="100" data-max="30" data-max-message="使用期限上限为30日" data-path="localPrizeList[{{index}}].couponDurationDays" placeholder="请输入" placeholderClass="c" type="number" value="{{item.couponDurationDays||null}}"></input>
                         <text class="v6">天内</text>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy hmz">
-                <v class="lj">成本来源</v>
-                <v class="dd" wx:if="{{showController.isNormalCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}">
-                    <v bind:tap="D6" class="ali" data-path="localPrizeList[{{index}}].prizeType" wx:if="{{basicFormula.canUseRedPacketBudget}}">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy hmz">
+                <view class="lj">成本来源</view>
+                <view class="dd" wx:if="{{showController.isNormalCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}">
+                    <view bind:tap="D6" class="ali" data-path="localPrizeList[{{index}}].prizeType" wx:if="{{basicFormula.canUseRedPacketBudget}}">
                         <m class="r8" disabled="{{!basicFormula.remainRedPacketBudgetAmt}}" select="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.PFPNLC}}"></m>
                         <text class="v6">红包余额(¥{{basicFormula.remainRedPacketBudgetAmtYuan}})</text>
-                    </v>
-                    <v bind:tap="handleStandardBlur" class="ali" data-path="localPrizeList[{{index}}].prizeType" data-value="{{LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}">
+                    </view>
+                    <view bind:tap="handleStandardBlur" class="ali" data-path="localPrizeList[{{index}}].prizeType" data-value="{{LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}">
                         <m class="r8" select="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}"></m>
                         <text class="v6">订单扣除</text>
-                    </v>
-                </v>
-                <v class="dd" wx:elif="{{showController.isReductionCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}"> 订单扣除 </v>
-            </v>
-            <v class="hmy ctp">
-                <v class="lj">奖品数量</v>
-                <v class="dd">
-                    <v class="ckq">
+                    </view>
+                </view>
+                <view class="dd" wx:elif="{{showController.isReductionCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}"> 订单扣除 </view>
+            </view>
+            <view class="hmy ctp">
+                <view class="lj">奖品数量</view>
+                <view class="dd">
+                    <view class="ckq">
                         <input bindblur="handleStandardBlur" bindinput="L" cursorSpacing="100" data-max="9999" data-max-message="奖品数量上限为9999" data-path="localPrizeList[{{index}}].totalQuantity" placeholder="请输入奖品数量" placeholderClass="c" type="number" value="{{item.totalQuantity||null}}"></input>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy" wx:if="{{winRateType===WIN_RATE_TYPE.SINGLE}}">
-                <v class="lj">中奖概率</v>
-                <v class="dd">
-                    <v class="ckq hm0">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy" wx:if="{{winRateType===WIN_RATE_TYPE.SINGLE}}">
+                <view class="lj">中奖概率</view>
+                <view class="dd">
+                    <view class="ckq hm0">
                         <input bindblur="D9" bindinput="L" cursorSpacing="100" data-index="{{index}}" data-max="100" data-path="localPrizeList[{{index}}].winRateDecimal" placeholder="请输入" placeholderClass="c" type="number" value="{{item.winRateDecimal||null}}"></input>
                         <text class="v6">%</text>
-                    </v>
-                    <v class="asj" wx:if="{{item.winRateDecimal}}">每{{item.denominator}}人抽奖将有{{item.molecular}}人中奖</v>
-                </v>
-            </v>
-        </v>
-        <v class="hmw" wx:if="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.PFPFRC||item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CTPFRC}}">
-            <v class="hmx">
-                <v class="left">
-                    <a src="wx/9c42" vClass="hm3"></a> 奖品{{index+1}}：满减券 </v>
-                <v class="right">
-                    <v bindtap="D8" class="dyo" data-index="{{index}}">删除</v>
-                </v>
-            </v>
-            <v class="hmy">
-                <v class="lj">满减金额</v>
-                <v class="dd buj">
-                    <v class="ckq hm0">
+                    </view>
+                    <view class="asj" wx:if="{{item.winRateDecimal}}">每{{item.denominator}}人抽奖将有{{item.molecular}}人中奖</view>
+                </view>
+            </view>
+        </view>
+        <view class="hmw" wx:if="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.PFPFRC||item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CTPFRC}}">
+            <view class="hmx">
+                <view class="left">
+                    <a src="wx/9c42" vClass="hm3"></a> 奖品{{index+1}}：满减券 </view>
+                <view class="right">
+                    <view bindtap="D8" class="dyo" data-index="{{index}}">删除</view>
+                </view>
+            </view>
+            <view class="hmy">
+                <view class="lj">满减金额</view>
+                <view class="dd buj">
+                    <view class="ckq hm0">
                         <text class="eo">满</text>
                         <input bindblur="handleStandardBlur" bindinput="L" class="hm1" cursorSpacing="100" data-path="localPrizeList[{{index}}].couponMinAmountYuan" data-type="price" placeholder="请输入" placeholderClass="c" type="digit" value="{{item.couponMinAmountYuan||null}}"></input>
                         <text class="v6">元</text>
-                    </v>
-                    <v class="ckq hm0 em1">
+                    </view>
+                    <view class="ckq hm0 em1">
                         <text class="eo">减</text>
                         <input bindblur="handleStandardBlur" bindinput="L" class="hm1" cursorSpacing="100" data-max="{{50}}" data-max-message="立减金额应小于等于50" data-min="0.01" data-path="localPrizeList[{{index}}].couponDiscountAmountYuan" data-range-min="0.01" data-type="price" placeholder="请输入" placeholderClass="c" type="digit" value="{{item.couponDiscountAmountYuan||null}}"></input>
                         <text class="v6">元</text>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy">
-                <v class="lj">使用期限</v>
-                <v class="dd">
-                    <v class="ckq hm0">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy">
+                <view class="lj">使用期限</view>
+                <view class="dd">
+                    <view class="ckq hm0">
                         <input bindblur="handleStandardBlur" bindinput="L" cursorSpacing="100" data-max="30" data-max-message="使用期限上限为30日" data-path="localPrizeList[{{index}}].couponDurationDays" placeholder="请输入" placeholderClass="c" type="number" value="{{item.couponDurationDays||null}}"></input>
                         <text class="v6">天内</text>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy hmz">
-                <v class="lj">成本来源</v>
-                <v class="dd" wx:if="{{showController.isNormalCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}">
-                    <v bind:tap="D6" class="ali" wx:if="{{basicFormula.canUseRedPacketBudget}}">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy hmz">
+                <view class="lj">成本来源</view>
+                <view class="dd" wx:if="{{showController.isNormalCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}">
+                    <view bind:tap="D6" class="ali" wx:if="{{basicFormula.canUseRedPacketBudget}}">
                         <m class="r8" disabled="{{!basicFormula.remainRedPacketBudgetAmt}}" select="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.PFPNLC}}"></m>
                         <text class="v6">红包余额(¥{{basicFormula.remainRedPacketBudgetAmtYuan}})</text>
-                    </v>
-                    <v bind:tap="handleStandardBlur" class="ali" data-path="localPrizeList[{{index}}].prizeType" data-value="{{LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}">
+                    </view>
+                    <view bind:tap="handleStandardBlur" class="ali" data-path="localPrizeList[{{index}}].prizeType" data-value="{{LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}">
                         <m class="r8" select="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}"></m>
                         <text class="v6">订单扣除</text>
-                    </v>
-                </v>
-                <v class="dd" wx:elif="{{showController.isReductionCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}"> 订单扣除 </v>
-            </v>
-            <v class="hmy ctp">
-                <v class="lj">奖品数量</v>
-                <v class="dd">
-                    <v class="ckq">
+                    </view>
+                </view>
+                <view class="dd" wx:elif="{{showController.isReductionCoupon( {prizeType:item.prizeType,LUCKY_DRAWING_PRIZE_TYPE:LUCKY_DRAWING_PRIZE_TYPE} )}}"> 订单扣除 </view>
+            </view>
+            <view class="hmy ctp">
+                <view class="lj">奖品数量</view>
+                <view class="dd">
+                    <view class="ckq">
                         <input bindblur="handleStandardBlur" bindinput="L" cursorSpacing="100" data-max="9999" data-max-message="奖品数量上限为9999" data-path="localPrizeList[{{index}}].totalQuantity" placeholder="请输入奖品数量" placeholderClass="c" type="number" value="{{item.totalQuantity||null}}"></input>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy" wx:if="{{winRateType===WIN_RATE_TYPE.SINGLE}}">
-                <v class="lj">中奖概率</v>
-                <v class="dd">
-                    <v class="ckq hm0">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy" wx:if="{{winRateType===WIN_RATE_TYPE.SINGLE}}">
+                <view class="lj">中奖概率</view>
+                <view class="dd">
+                    <view class="ckq hm0">
                         <input bindblur="D9" bindinput="L" cursorSpacing="100" data-index="{{index}}" data-max="100" data-path="localPrizeList[{{index}}].winRateDecimal" placeholder="请输入" placeholderClass="c" type="number" value="{{item.winRateDecimal||null}}"></input>
                         <text class="v6">%</text>
-                    </v>
-                    <v class="asj" wx:if="{{item.winRateDecimal}}">每{{item.denominator}}人抽奖将有{{item.molecular}}人中奖</v>
-                </v>
-            </v>
-        </v>
-        <v class="hmw" wx:if="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CUSTOM}}">
-            <v class="hmx">
-                <v class="left">
-                    <a src="wx/9c42" vClass="hm3"></a> 奖品{{index+1}}：自定义奖品 </v>
-                <v class="right">
-                    <v bindtap="D8" class="dyo" data-index="{{index}}">删除</v>
-                </v>
-            </v>
-            <v class="hmy ctp">
-                <v class="lj">奖品名称</v>
-                <v class="dd">
-                    <v class="ckq">
+                    </view>
+                    <view class="asj" wx:if="{{item.winRateDecimal}}">每{{item.denominator}}人抽奖将有{{item.molecular}}人中奖</view>
+                </view>
+            </view>
+        </view>
+        <view class="hmw" wx:if="{{item.prizeType===LUCKY_DRAWING_PRIZE_TYPE.CUSTOM}}">
+            <view class="hmx">
+                <view class="left">
+                    <a src="wx/9c42" vClass="hm3"></a> 奖品{{index+1}}：自定义奖品 </view>
+                <view class="right">
+                    <view bindtap="D8" class="dyo" data-index="{{index}}">删除</view>
+                </view>
+            </view>
+            <view class="hmy ctp">
+                <view class="lj">奖品名称</view>
+                <view class="dd">
+                    <view class="ckq">
                         <input bindblur="handleStandardBlur" bindinput="L" cursorSpacing="100" data-path="localPrizeList[{{index}}].customPrizeName" maxlength="12" placeholder="请输入" placeholderClass="c" value="{{item.customPrizeName}}"></input>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy">
-                <v class="lj">兑换期限</v>
-                <v class="dd">
-                    <v class="ckq hm0">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy">
+                <view class="lj">兑换期限</view>
+                <view class="dd">
+                    <view class="ckq hm0">
                         <input bindblur="handleStandardBlur" bindinput="L" cursorSpacing="100" data-max="99" data-max-message="兑换期限必须小于等于99天" data-path="localPrizeList[{{index}}].redeemDays" placeholder="请输入" placeholderClass="c" type="number" value="{{item.redeemDays||null}}"></input>
                         <text class="v6">天内</text>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy ctp">
-                <v class="lj">奖品数量</v>
-                <v class="dd">
-                    <v class="ckq">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy ctp">
+                <view class="lj">奖品数量</view>
+                <view class="dd">
+                    <view class="ckq">
                         <input bindblur="handleStandardBlur" bindinput="L" cursorSpacing="100" data-max="9999" data-max-message="奖品数量上限为9999" data-path="localPrizeList[{{index}}].totalQuantity" placeholder="请输入奖品数量" placeholderClass="c" type="number" value="{{item.totalQuantity||null}}"></input>
-                    </v>
-                </v>
-            </v>
-            <v class="hmy ctp">
-                <v class="lj">兑奖微信</v>
-                <v class="dd">
-                    <v class="ckq">
+                    </view>
+                </view>
+            </view>
+            <view class="hmy ctp">
+                <view class="lj">兑奖微信</view>
+                <view class="dd">
+                    <view class="ckq">
                         <input bindblur="handleStandardBlur" bindinput="L" cursorSpacing="100" data-path="localPrizeList[{{index}}].redeemWx" placeholder="请输入微信/手机号" placeholderClass="c" value="{{item.redeemWx}}"></input>
-                    </v>
-                    <v class="lq">(获奖人会添加微信联系您领奖)</v>
-                </v>
-            </v>
-            <v class="hmy hm2">
-                <v class="lj">
+                    </view>
+                    <view class="lq">(获奖人会添加微信联系您领奖)</view>
+                </view>
+            </view>
+            <view class="hmy hm2">
+                <view class="lj">
                     <text>奖品图片</text>
-                    <v class="ak1">(选填)</v>
-                </v>
+                    <view class="ak1">(选填)</view>
+                </view>
                 <ee canEdit useDefaultUpload bind:onGalleryUrlChange="changePrizePics" data-path="localPrizeList[{{index}}].prizePics" galleryUrl="{{item.prizePics}}" itemBorderRadius="{{8}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{1}}"></ee>
-            </v>
-            <v class="hmy" wx:if="{{winRateType===WIN_RATE_TYPE.SINGLE}}">
-                <v class="lj">中奖概率</v>
-                <v class="dd">
-                    <v class="ckq hm0">
+            </view>
+            <view class="hmy" wx:if="{{winRateType===WIN_RATE_TYPE.SINGLE}}">
+                <view class="lj">中奖概率</view>
+                <view class="dd">
+                    <view class="ckq hm0">
                         <input bindblur="D9" bindinput="L" cursorSpacing="100" data-index="{{index}}" data-max="100" data-path="localPrizeList[{{index}}].winRateDecimal" placeholder="请输入" placeholderClass="c" type="number" value="{{item.winRateDecimal||null}}"></input>
                         <text class="v6">%</text>
-                    </v>
-                    <v class="asj" wx:if="{{item.winRateDecimal}}">每{{item.denominator}}人抽奖将有{{item.molecular}}人中奖</v>
-                </v>
-            </v>
-        </v>
+                    </view>
+                    <view class="asj" wx:if="{{item.winRateDecimal}}">每{{item.denominator}}人抽奖将有{{item.molecular}}人中奖</view>
+                </view>
+            </view>
+        </view>
     </block>
-</v>
-<v class="hm4">
-    <v bind:tap="D4" class="a1a {{localPrizeList.length>=LUCKY_DRAWING_MAX_PRIZES_NUM?'b':''}}" data-type="{{LUCKY_DRAWING_PRIZE_TYPE.CTPFRC}}">满减券</v>
-    <v bind:tap="D4" class="a1a {{localPrizeList.length>=LUCKY_DRAWING_MAX_PRIZES_NUM?'b':''}}" data-type="{{LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}">无门槛券</v>
-    <v bind:tap="D4" class="a1a {{localPrizeList.length>=LUCKY_DRAWING_MAX_PRIZES_NUM?'b':''}}" data-type="{{LUCKY_DRAWING_PRIZE_TYPE.CUSTOM}}">自定义奖品</v>
-</v>
-<v class="ha">
-    <v class="hmq">
-        <v class="hmr">
-            <v class="lj">当前中奖率<text class="gq">{{luckyRate}}</text>
+</view>
+<view class="hm4">
+    <view bind:tap="D4" class="a1a {{localPrizeList.length>=LUCKY_DRAWING_MAX_PRIZES_NUM?'b':''}}" data-type="{{LUCKY_DRAWING_PRIZE_TYPE.CTPFRC}}">满减券</view>
+    <view bind:tap="D4" class="a1a {{localPrizeList.length>=LUCKY_DRAWING_MAX_PRIZES_NUM?'b':''}}" data-type="{{LUCKY_DRAWING_PRIZE_TYPE.CTPNLC}}">无门槛券</view>
+    <view bind:tap="D4" class="a1a {{localPrizeList.length>=LUCKY_DRAWING_MAX_PRIZES_NUM?'b':''}}" data-type="{{LUCKY_DRAWING_PRIZE_TYPE.CUSTOM}}">自定义奖品</view>
+</view>
+<view class="ha">
+    <view class="hmq">
+        <view class="hmr">
+            <view class="lj">当前中奖率<text class="gq">{{luckyRate}}</text>
                 <text>%</text>
-            </v>
-        </v>
-        <v class="pg">
-            <v data-back bind:tap="D_" class="btn c88">上一步</v>
-            <v bind:tap="D_" class="btn lm">下一步</v>
-        </v>
-    </v>
+            </view>
+        </view>
+        <view class="pg">
+            <view data-back bind:tap="D_" class="btn c88">上一步</view>
+            <view bind:tap="D_" class="btn lm">下一步</view>
+        </view>
+    </view>
     <t></t>
-</v>
+</view>
 <an id="_wxModal"></an>

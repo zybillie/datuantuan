@@ -1,27 +1,27 @@
 <template name="item">
-    <v class="bsi">
-        <v class="bsj" style="{{followerInfo.participateNo>9999?'font-size: 20rpx':''}}">{{followerInfo.participateNo}}</v>
+    <view class="bsi">
+        <view class="bsj" style="{{followerInfo.participateNo>9999?'font-size: 20rpx':''}}">{{followerInfo.participateNo}}</view>
         <j externalClass="bsk" src="{{followerInfo.avatar}}" wx:if="{{followerInfo.avatar}}"></j>
         <text class="amt" wx:if="{{followerInfo.nickName}}">{{followerInfo.nickName}}</text>
         <text class="bsl">{{followerInfo.timeSpan}}</text>
-    </v>
-    <v class="bsm" wx:if="{{followerInfo.isCancelFromB&&(isAdmin||isOwner)}}">
+    </view>
+    <view class="bsm" wx:if="{{followerInfo.isCancelFromB&&(isAdmin||isOwner)}}">
         <text class="bsn">已取消跟团</text>
-    </v>
-    <v class="bsm" wx:else>
-        <v class="bsn">{{followerInfo.goodsName||''}}{{followerInfo.goodsSpecification?'('+followerInfo.goodsSpecification+')':''}}</v>
-        <v class="g5">+{{followerInfo.goodsNumber||0}}</v>
-    </v>
+    </view>
+    <view class="bsm" wx:else>
+        <view class="bsn">{{followerInfo.goodsName||''}}{{followerInfo.goodsSpecification?'('+followerInfo.goodsSpecification+')':''}}</view>
+        <view class="g5">+{{followerInfo.goodsNumber||0}}</view>
+    </view>
 </template>
-<v class="gk bp3 {{isOver?'bsg':''}}">
+<view class="gk bp3 {{isOver?'bsg':''}}">
     <swiper circular vertical autoplay="{{enableSwiper}}" class="o1" displayMultipleItems="3" duration="1600" easingFunction="easeInOutCubic" interval="{{2330}}" wx:if="{{followerList.length>3}}">
         <swiper-item class="bsh" wx:for="{{followerList}}" wx:for-item="followerInfo" wx:key="participateNo">
             <template is="item" data="{{followerInfo:followerInfo,isAdmin:isAdmin,isOwner:isOwner}}"></template>
         </swiper-item>
     </swiper>
-    <v class="bsf" wx:else>
-        <v class="bsh" wx:for="{{followerList}}" wx:for-item="followerInfo" wx:key="participateNo">
+    <view class="bsf" wx:else>
+        <view class="bsh" wx:for="{{followerList}}" wx:for-item="followerInfo" wx:key="participateNo">
             <template is="item" data="{{followerInfo:followerInfo,isAdmin:isAdmin,isOwner:isOwner}}"></template>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

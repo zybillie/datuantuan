@@ -1,13 +1,13 @@
 <c bind:close="close" closeType="inner">
-    <v class="ase">
-        <v class="asf">{{isInvite?'邀请专属帮卖':'邀请TA为专属帮卖'}}</v>
-        <v class="asg">
+    <view class="ase">
+        <view class="asf">{{isInvite?'邀请专属帮卖':'邀请TA为专属帮卖'}}</view>
+        <view class="asg">
             <input bindblur="afP" bindinput="handleChangeValue" class="ash" placeholder="请输入专属帮卖佣金比例" placeholderClass="c" type="digit" value="{{inputValue}}"></input>
             <text>%</text>
-        </v>
-        <v class="asi asj">专属帮卖佣金比例最多为<text>10%</text>
-        </v>
-        <v class="asi">专属帮卖团长是你的私域帮卖，TA最多成为<text>2个</text>供货团长的专属帮卖，成为专属帮卖后无法参与平台活动</v>
-        <v bindtap="handleSubmit" class="ask">去邀请</v>
-    </v>
+        </view>
+        <view class="asi asj">专属帮卖佣金比例最多为<text>10%</text>
+        </view>
+        <view class="asi">专属帮卖团长是你的私域帮卖，TA最多成为<text>2个</text>供货团长的专属帮卖，成为专属帮卖后无法参与平台活动</view>
+        <view bindtap="handleSubmit" class="ask">去邀请</view>
+    </view>
 </c>

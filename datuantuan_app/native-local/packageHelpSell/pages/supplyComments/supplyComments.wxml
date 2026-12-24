@@ -1,39 +1,39 @@
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="handleCustomBack" title="该团服务评价"></el>
-    <v class="ciu vz">
-        <v class="e1_">
+    <view class="ciu vz">
+        <view class="e1_">
             <j externalClass="left" src="{{supplyAvatar}}"></j>
-            <v class="right">
-                <v class="g4">{{supplyUserName}}</v>
-                <v class="gr"> 已有{{scoreNum}}人评价过该团长 </v>
-            </v>
-        </v>
-        <v class="e1-">
-            <v class="emw">
-                <v class="emx">服务评价</v>
+            <view class="right">
+                <view class="g4">{{supplyUserName}}</view>
+                <view class="gr"> 已有{{scoreNum}}人评价过该团长 </view>
+            </view>
+        </view>
+        <view class="e1-">
+            <view class="emw">
+                <view class="emx">服务评价</view>
                 <ef bind:onValueChange="handleTapTotalStar" data-key="total" value="{{levelMap.total}}"></ef>
-            </v>
-            <v class="e2a">供货团长获得的好评越多，越有机会解锁标签 <a src="wx/87bb.png" vClass="abm" webp="{{false}}"></a>
-            </v>
-        </v>
-    </v>
-    <v class="ciu ah-">
-        <v class="t">更多具体评价</v>
-        <v class="br1">
+            </view>
+            <view class="e2a">供货团长获得的好评越多，越有机会解锁标签 <a src="wx/87bb.png" vClass="abm" webp="{{false}}"></a>
+            </view>
+        </view>
+    </view>
+    <view class="ciu ah-">
+        <view class="t">更多具体评价</view>
+        <view class="br1">
             <ns bind:onAddImage="handleAddImage" bind:onDeleteImage="handleDeleteImage" bind:onImageChange="handleImageChange" bind:onLevelChange="handleDetailLevelChange" bind:onTextChange="handleTextChange" imageList="{{imageList}}" inputText="{{inputText}}" levelMap="{{levelMap}}" trackingData="{{trackingData}}"></ns>
-        </v>
-        <v class="e2b">
-            <v bind:tap="setDataBooleanChange" class="dx" data-path="isAnonymous">
+        </view>
+        <view class="e2b">
+            <view bind:tap="setDataBooleanChange" class="dx" data-path="isAnonymous">
                 <m select="{{isAnonymous}}"></m>
-                <v class="lj">匿名评价<text class="lq">团长仅看到你评价的内容</text>
-                </v>
-            </v>
-        </v>
-    </v>
+                <view class="lj">匿名评价<text class="lq">团长仅看到你评价的内容</text>
+                </view>
+            </view>
+        </view>
+    </view>
     <t deltaHeight="162"></t>
-    <v class="ha">
-        <v bind:tap="handleSubmit" class="lf">提交</v>
+    <view class="ha">
+        <view bind:tap="handleSubmit" class="lf">提交</view>
         <t></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

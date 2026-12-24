@@ -1,78 +1,78 @@
 <import src="../../c/m/a.wxml"></import>
 <r style="display: contents">
     <el customHomeHandle usePlace bind:home="handleHome" customHomeText="返回上一页" title="{{isB?isEdit?'编辑主页':'创建主页':'精选优质供货团长'}}"></el>
-    <v class="gk" style="top: {{$appData.headerInfo.navBarHeight}}px;">
+    <view class="gk" style="top: {{$appData.headerInfo.navBarHeight}}px;">
         <block wx:if="{{isB}}">
-            <v class="csa">
+            <view class="csa">
                 <n9 current="1" list="{{stepsList}}"></n9>
-            </v>
-            <v bindtap="handleManageCategory" class="bko">
+            </view>
+            <view bindtap="handleManageCategory" class="bko">
                 <a src="wx/8141.png" vClass="d7e" webp="{{false}}"></a>
-                <v class="equ">管理分组</v>
-                <v>支持添加、修改、删除推荐组</v>
+                <view class="equ">管理分组</view>
+                <view>支持添加、修改、删除推荐组</view>
                 <a src="wx/3339.png" vClass="eqv" webp="{{false}}"></a>
-            </v>
+            </view>
         </block>
         <eg bind:onSearch="handleSearch" exClsSearchClass="aea" placeholder="搜索团长名称" placeholderStyle="color: #9C9C9C" wx:if="{{!isB}}"></eg>
-        <v class="a97" wx:if="{{filterTabList.length}}">
-            <v bindtap="handleFilterTab" class="tab-item {{item.isActive?'eqw':''}}" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{filterTabList}}" wx:key="index">{{item.tabName}}</v>
-        </v>
+        <view class="a97" wx:if="{{filterTabList.length}}">
+            <view bindtap="handleFilterTab" class="tab-item {{item.isActive?'eqw':''}}" data-index="{{index}}" data-type="{{item.type}}" wx:for="{{filterTabList}}" wx:key="index">{{item.tabName}}</view>
+        </view>
         <template is="multiTabList" data="{{tabBarList:tabBarList,selectTabKey:selectTabKey,style:'padding-bottom: '+468+kttHeader.navBarHeightRpx+'rpx'}}"></template>
-    </v>
-    <v class="a61">
+    </view>
+    <view class="a61">
         <template is="multiGoodsList" data="{{tabGoodsList:tabGoodsList,canSelect:!b2c,showSelect:!isB,selectMap:selectMap,isB:isB}}"></template>
         <t deltaHeight="230"></t>
-    </v>
-    <v class="ha">
-        <v class="z" wx:if="{{isB}}">
-            <v bindtap="setDataBooleanChange" class="bh1" data-path="showPreviewDialog">
+    </view>
+    <view class="ha">
+        <view class="z" wx:if="{{isB}}">
+            <view bindtap="setDataBooleanChange" class="bh1" data-path="showPreviewDialog">
                 <a src="wx/b945.png" vClass="eqy" webp="{{false}}"></a>
-                <v>预览</v>
-            </v>
-            <v bind:tap="handlePreStep" class="zx btn">上一步</v>
-            <v bind:tap="handleConfirm" class="zw btn">完成编辑</v>
-        </v>
+                <view>预览</view>
+            </view>
+            <view bind:tap="handlePreStep" class="zx btn">上一步</view>
+            <view bind:tap="handleConfirm" class="zw btn">完成编辑</view>
+        </view>
         <block wx:else>
-            <v class="eqz" wx:if="{{!isB&&!b2c}}">一天最多提交{{applyCntMax}}次帮卖申请，今日已申请（{{alreadyApplyCnt}}/{{applyCntMax}}）</v>
-            <v class="jr">
-                <v wx:if="{{!isB&&!b2c&&( !showSelectAll&&selectTabKey===AllTabKey||selectTabKey!==AllTabKey&&(tabGoodsList.loading||tabGoodsList.hasMore||tabGoodsList.loadMoreError) )}}"></v>
-                <v catchtap="{{isB||b2c?'':'handleSelectAll'}}" class="c3w" wx:else>
+            <view class="eqz" wx:if="{{!isB&&!b2c}}">一天最多提交{{applyCntMax}}次帮卖申请，今日已申请（{{alreadyApplyCnt}}/{{applyCntMax}}）</view>
+            <view class="jr">
+                <view wx:if="{{!isB&&!b2c&&( !showSelectAll&&selectTabKey===AllTabKey||selectTabKey!==AllTabKey&&(tabGoodsList.loading||tabGoodsList.hasMore||tabGoodsList.loadMoreError) )}}"></view>
+                <view catchtap="{{isB||b2c?'':'handleSelectAll'}}" class="c3w" wx:else>
                     <m disabled="{{isB||b2c}}" select="{{isSelectAll}}"></m>
                     <text>全选</text>
-                </v>
-                <v catchtap="handleSendInvite" class="c32">一键申请帮卖(已选{{selectCount}})</v>
-            </v>
+                </view>
+                <view catchtap="handleSendInvite" class="c32">一键申请帮卖(已选{{selectCount}})</view>
+            </view>
         </block>
         <t></t>
-    </v>
+    </view>
     <la bind:add="handleAddCategory" bind:close="setDataBooleanChange" data-path="showAddCategory" wx:if="{{showAddCategory}}"></la>
     <p bind:close="setDataBooleanChange" data-path="showPreviewDialog" show="{{showPreviewDialog}}" title="效果预览">
-        <v class="eqa" slot="body">
-            <v class="m2">全部团长/推荐分组设置后，将在推广主页对团长展示，团长可批量申请成为帮卖。</v>
+        <view class="eqa" slot="body">
+            <view class="m2">全部团长/推荐分组设置后，将在推广主页对团长展示，团长可批量申请成为帮卖。</view>
             <video class="eq0" objectFit="cover" src="https://video3.pddpic.com/upload/ktt_video/0582a0ed-7fc5-486d-9151-02cb11e10650.mp4.f40.mp4"></video>
             <hw bind:confirm="setDataBooleanChange" data-path="showPreviewDialog" okText="我知道了"></hw>
-        </v>
+        </view>
     </p>
     <p bind:close="setDataBooleanChange" data-path="inviteSuccessPanelInfo.show" show="{{inviteSuccessPanelInfo.show}}" title=" " titleClass="eq1">
-        <v class="eq2" slot="body">
-            <v class="h-">
+        <view class="eq2" slot="body">
+            <view class="h-">
                 <m></m>
-                <v class="t">帮卖申请成功</v>
-            </v>
-            <v class="m2">已通过帮卖申请的供货团长数：{{inviteSuccessPanelInfo.accept}}/{{inviteSuccessPanelInfo.all}}</v>
-            <v class="c24">为你推荐相关的热销团购</v>
-            <v class="eq3">
+                <view class="t">帮卖申请成功</view>
+            </view>
+            <view class="m2">已通过帮卖申请的供货团长数：{{inviteSuccessPanelInfo.accept}}/{{inviteSuccessPanelInfo.all}}</view>
+            <view class="c24">为你推荐相关的热销团购</view>
+            <view class="eq3">
                 <block wx:if="{{hasAcceptActivityList.length}}">
                     <n_ bind:onShowAuthSignProtocol="W" item="{{item}}" noFollow="{{noFollow}}" wx:for="{{hasAcceptActivityList}}"></n_>
                 </block>
                 <bw hintText="申请审核中，请耐心等待" type="order" wx:else></bw>
-            </v>
-            <v bindtap="handleToHelpSellActivity" class="eq4">
-                <v>前往可帮卖的团</v>
-                <v class="d"></v>
-            </v>
+            </view>
+            <view bindtap="handleToHelpSellActivity" class="eq4">
+                <view>前往可帮卖的团</view>
+                <view class="d"></view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <d bind:close="C" cntLimitNum="{{cntLimit}}" supplyCntNum="{{supplyCnt}}" wx:if="{{showSupplyLimitModal}}"></d>
     <e7 pageSn="{{pageSn}}"></e7>

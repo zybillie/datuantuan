@@ -1,67 +1,67 @@
 <block wx:if="{{immediateEntrance}}">
-    <v bind:tap="scrollToCaptainArea" class="h9x" wx:if="{{promiseLabelText&&!servicePromiseText}}">
+    <view bind:tap="scrollToCaptainArea" class="h9x" wx:if="{{promiseLabelText&&!servicePromiseText}}">
         <e useNew log="{{SIMPL_CLICK_TRACKING}}">
-            <v catch:tap="toggleStarCaptainPromise" class="h9y">
-                <v class="h9z"></v>
-                <v>团购服务承诺</v>
-            </v>
+            <view catch:tap="toggleStarCaptainPromise" class="h9y">
+                <view class="h9z"></view>
+                <view>团购服务承诺</view>
+            </view>
         </e>
-        <v class="h90">
-            <v class="h91">{{promiseLabelText}}</v>
-            <v class="ev"></v>
-        </v>
-    </v>
-    <v bind:tap="scrollToCaptainArea" class="h9x" wx:elif="{{servicePromiseText}}">
+        <view class="h90">
+            <view class="h91">{{promiseLabelText}}</view>
+            <view class="ev"></view>
+        </view>
+    </view>
+    <view bind:tap="scrollToCaptainArea" class="h9x" wx:elif="{{servicePromiseText}}">
         <e useNew log="{{SIMPL_CLICK_TRACKING}}">
-            <v catch:tap="toggleStarCaptainPromise" class="h9y">
-                <v class="h9z"></v>
-                <v>首单无忧</v>
-            </v>
+            <view catch:tap="toggleStarCaptainPromise" class="h9y">
+                <view class="h9z"></view>
+                <view>首单无忧</view>
+            </view>
         </e>
-        <v class="h90">
-            <v class="h91">{{servicePromiseText}}</v>
-            <v class="ev"></v>
-        </v>
-    </v>
-    <v bind:tap="scrollToCaptainArea" class="h9w" wx:elif="{{groupServicePromiseInfo&&isInServicePromiseGray&&groupServicePromiseInfo.showLocationType===ShopLocationTypeEnum.Bottom&&!starServicePromiseShow}}">
+        <view class="h90">
+            <view class="h91">{{servicePromiseText}}</view>
+            <view class="ev"></view>
+        </view>
+    </view>
+    <view bind:tap="scrollToCaptainArea" class="h9w" wx:elif="{{groupServicePromiseInfo&&isInServicePromiseGray&&groupServicePromiseInfo.showLocationType===ShopLocationTypeEnum.Bottom&&!starServicePromiseShow}}">
         <e useNew log="{{SIMPL_CLICK_TRACKING}}">
-            <v catch:tap="toggleStarCaptainPromise" class="h9k">
-                <v class="h9l"></v>
-                <v>团购服务承诺</v>
-            </v>
+            <view catch:tap="toggleStarCaptainPromise" class="h9k">
+                <view class="h9l"></view>
+                <view>团购服务承诺</view>
+            </view>
         </e>
-        <v class="h9n">
-            <v class="h9u" wx:if="{{groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress||groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None}}">物流配送</v>
-            <v class="ll" wx:if="{{(groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress||groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None)&&groupServicePromiseInfo.afterSaleService}}"></v>
-            <v class="h9u" wx:if="{{groupServicePromiseInfo.afterSaleService}}">售后标准</v>
-            <v class="ll" wx:if="{{(groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress||groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None||groupServicePromiseInfo.afterSaleService)&&groupServicePromiseInfo.otherInfo}}"></v>
-            <v class="h9u" wx:if="{{groupServicePromiseInfo.otherInfo}}">服务详情</v>
-            <v class="ev"></v>
-        </v>
-    </v>
+        <view class="h9n">
+            <view class="h9u" wx:if="{{groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress||groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None}}">物流配送</view>
+            <view class="ll" wx:if="{{(groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress||groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None)&&groupServicePromiseInfo.afterSaleService}}"></view>
+            <view class="h9u" wx:if="{{groupServicePromiseInfo.afterSaleService}}">售后标准</view>
+            <view class="ll" wx:if="{{(groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress||groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None||groupServicePromiseInfo.afterSaleService)&&groupServicePromiseInfo.otherInfo}}"></view>
+            <view class="h9u" wx:if="{{groupServicePromiseInfo.otherInfo}}">服务详情</view>
+            <view class="ev"></view>
+        </view>
+    </view>
 </block>
 <block wx:else>
-    <v class="h9j {{groupServicePromiseBottomShow?'h9v':''}}" wx:if="{{groupServicePromiseInfo&&isInServicePromiseGray&&groupServicePromiseInfo.showLocationType===(groupServicePromiseBottomShow?ShopLocationTypeEnum.Bottom:ShopLocationTypeEnum.Top)}}">
+    <view class="h9j {{groupServicePromiseBottomShow?'h9v':''}}" wx:if="{{groupServicePromiseInfo&&isInServicePromiseGray&&groupServicePromiseInfo.showLocationType===(groupServicePromiseBottomShow?ShopLocationTypeEnum.Bottom:ShopLocationTypeEnum.Top)}}">
         <e useNew log="{{WHOLE_CONTENT_TRACKING}}">
-            <v bind:tap="toggleStarCaptainPromise" class="h9k">
-                <v class="h9l"></v>
-                <v>团购服务承诺</v>
-            </v>
+            <view bind:tap="toggleStarCaptainPromise" class="h9k">
+                <view class="h9l"></view>
+                <view>团购服务承诺</view>
+            </view>
         </e>
-        <v class="h9p" wx:if="{{groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress||groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None}}">
-            <v class="blb">物流配送</v>
-            <v class="h9q h9r" wx:if="{{groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None}}"> 下单后{{ExpressTypeMap[groupServicePromiseInfo.deliveryTimeType]}}内发货 </v>
-            <v class="h9s" wx:if="{{groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None&&(groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress)}}"></v>
-            <v class="h9q" wx:if="{{groupServicePromiseInfo.deliveryAddress.provinceName}}"> {{groupServicePromiseInfo.deliveryAddress.provinceName+groupServicePromiseInfo.deliveryAddress.cityName+groupServicePromiseInfo.deliveryAddress.districtName}} </v>
-            <v class="h9q" wx:if="{{groupServicePromiseInfo.deliveryExpress}}"> 发货快递：{{groupServicePromiseInfo.deliveryExpress}} </v>
-        </v>
-        <v class="h9p" wx:if="{{groupServicePromiseInfo.afterSaleService}}">
-            <v class="blb">售后标准</v>
+        <view class="h9p" wx:if="{{groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress||groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None}}">
+            <view class="blb">物流配送</view>
+            <view class="h9q h9r" wx:if="{{groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None}}"> 下单后{{ExpressTypeMap[groupServicePromiseInfo.deliveryTimeType]}}内发货 </view>
+            <view class="h9s" wx:if="{{groupServicePromiseInfo.deliveryTimeType&&groupServicePromiseInfo.deliveryTimeType!==ExpressTypeEnum.None&&(groupServicePromiseInfo.deliveryAddress.provinceName||groupServicePromiseInfo.deliveryExpress)}}"></view>
+            <view class="h9q" wx:if="{{groupServicePromiseInfo.deliveryAddress.provinceName}}"> {{groupServicePromiseInfo.deliveryAddress.provinceName+groupServicePromiseInfo.deliveryAddress.cityName+groupServicePromiseInfo.deliveryAddress.districtName}} </view>
+            <view class="h9q" wx:if="{{groupServicePromiseInfo.deliveryExpress}}"> 发货快递：{{groupServicePromiseInfo.deliveryExpress}} </view>
+        </view>
+        <view class="h9p" wx:if="{{groupServicePromiseInfo.afterSaleService}}">
+            <view class="blb">售后标准</view>
             <text class="h9q">{{groupServicePromiseInfo.afterSaleService}}</text>
-        </v>
-        <v class="h9p " style="word-break: break-word;" wx:if="{{groupServicePromiseInfo.otherInfo}}">
-            <v class="blb">服务详情</v>
+        </view>
+        <view class="h9p " style="word-break: break-word;" wx:if="{{groupServicePromiseInfo.otherInfo}}">
+            <view class="blb">服务详情</view>
             <rich-text class="h9q" nodes="{{previewContent}}"></rich-text>
-        </v>
-    </v>
+        </view>
+    </view>
 </block>

@@ -1,53 +1,53 @@
 <import src="../../d/i/a.wxml"></import>
-<v catchtap="handleNavToActivity" class="can-sell-act help-sell-wrap {{noMarginTop?'ac2':''}}" data-activity-no="{{item.activityNo}}" data-display-type="{{item.displayType}}" data-log="{{trackingData.navToActivityEle}}" data-rec-universal-src="{{recUniversalSrc}}" mark:logActivity_no="{{item.activityNo}}" mark:logFeed_sn="{{item.feedSn}}" mark:logFeeds_type="{{item.feedTypeCode}}" mark:logKtt_idx="{{index}}" mark:logRequest_id="{{item.requestId}}" mark:logShow_label_ids="{{item.showLabelIds}}" mark:logTab="{{sortType}}" mark:trackingExtParams="{{item.trackingExtParams}}" wx:if="{{show&&!item.isBaned}}">
-    <v style="background-image: url('{{item.backGroundImage}}');background-repeat: no-repeat;background-size: 100%;" wx:if="{{item.feedTypeCode===FeedTypeEnum.COMBINATION}}">
+<view catchtap="handleNavToActivity" class="can-sell-act help-sell-wrap {{noMarginTop?'ac2':''}}" data-activity-no="{{item.activityNo}}" data-display-type="{{item.displayType}}" data-log="{{trackingData.navToActivityEle}}" data-rec-universal-src="{{recUniversalSrc}}" mark:logActivity_no="{{item.activityNo}}" mark:logFeed_sn="{{item.feedSn}}" mark:logFeeds_type="{{item.feedTypeCode}}" mark:logKtt_idx="{{index}}" mark:logRequest_id="{{item.requestId}}" mark:logShow_label_ids="{{item.showLabelIds}}" mark:logTab="{{sortType}}" mark:trackingExtParams="{{item.trackingExtParams}}" wx:if="{{show&&!item.isBaned}}">
+    <view style="background-image: url('{{item.backGroundImage}}');background-repeat: no-repeat;background-size: 100%;" wx:if="{{item.feedTypeCode===FeedTypeEnum.COMBINATION}}">
         <e useNew bind:onImpr="bh" data-log="{{trackingData.navToActivityEle}}" observerClass="buk">
-            <v class="buj q_ t">
-                <v class="buj o5">
-                    <a src="{{item.icon}}" vClass="ia" wx:if="{{item.icon}}"></a> {{item.title}} </v>
-                <v class="buj im o5" wx:if="{{item.linkTitle}}">{{item.linkTitle}}</v>
-            </v>
-            <v class="adg buj q_">
-                <v class="fj" wx:for="{{item.list}}" wx:for-item="img">
-                    <v class="e9">
+            <view class="buj q_ t">
+                <view class="buj o5">
+                    <a src="{{item.icon}}" vClass="ia" wx:if="{{item.icon}}"></a> {{item.title}} </view>
+                <view class="buj im o5" wx:if="{{item.linkTitle}}">{{item.linkTitle}}</view>
+            </view>
+            <view class="adg buj q_">
+                <view class="fj" wx:for="{{item.list}}" wx:for-item="img">
+                    <view class="e9">
                         <j externalClass="o8">
                             <a mode="aspectFill" resizeWidth="212" src="{{img.image}}" vClass="o8"></a>
                         </j>
                         <a src="wx/734a" vClass="bul" wx:if="{{index===0}}"></a>
                         <a src="wx/dec2" vClass="bul" wx:elif="{{index===1}}"></a>
                         <a src="wx/5ca8" vClass="bul" wx:elif="{{index===2}}"></a>
-                    </v>
-                    <v class="ai0">{{img.title}}</v>
-                    <v class="bum"> {{img.content}} </v>
-                </v>
-            </v>
+                    </view>
+                    <view class="ai0">{{img.title}}</view>
+                    <view class="bum"> {{img.content}} </view>
+                </view>
+            </view>
         </e>
-    </v>
+    </view>
     <block wx:else>
         <e bind:onImpr="onImpr" bind:onLeave="handleCardLeave" data-log="{{trackingData.navToActivityEle}}" data-log-ktt_bmkb="{{hadPromiseTag&&item.showWordMouthTag?1:0}}" leaveObserver="{{enableSimilarRec}}"></e>
         <slot></slot>
-        <v class="bun header-line" wx:if="{{showAuthor}}">
+        <view class="bun header-line" wx:if="{{showAuthor}}">
             <block wx:if="{{item.isSupplySupport&&helpSellFeedsSupportCardAb}}">
                 <a src="wx/f95289" vClass="qk"></a>
                 <a src="wx/5e5a50" vClass="qj"></a>
             </block>
             <m catch:tap="selectHelpSellCard" class="buo" disabled="{{item.helpSellCopyActivity.status===CURRENT_HELP_SELL_STATUS.HAS_SELL}}" select="{{selected}}" wx:if="{{canSelect}}"></m>
             <j catchtap="handleOwnerClick" externalClass="qv" src="{{item.ownerAvatar}}"></j>
-            <v class="bup">
+            <view class="bup">
                 <template is="author-info" data="{{name:item.ownerName,remark:item.remark,labels:item.actCardCaptLabels}}"></template>
-            </v>
+            </view>
             <template is="feedsOp" data="{{showPopover:showPopover,isHelpSellTab:true,isBookmarked:item.isBookmarked}}" wx:if="{{showFeedsOp}}"></template>
             <template is="subscribe" data="{{showSubscribe:true,locationSubscribeMessage:locationSubscribeMessage,lockSubStatusVal:lockSubStatusVal,SUBSCRIBE_STATUS:SUBSCRIBE_STATUS,showSubscribeGuide:showSubscribeGuide,isSubscribe:item.isSubscribe,ownerUserNo:item.ownerUserNo,activityNo:item.activityNo,followTemplateData:followTemplateData,lockSubStatus:lockSubStatus,lockSubStatusInited:lockSubStatusInited}}" wx:if="{{showSubscribe&&!isSelf&&(!item.isSubscribe||item.localSubscribe)||locationSubscribeMessage&&(lockSubStatusVal!==SUBSCRIBE_STATUS.ACCEPT||showSubscribeGuide)}}"></template>
-        </v>
+        </view>
         <co item="{{item}}" titleBottomBg="{{titleBottomBg}}"></co>
-        <v style="padding: 0 24rpx;">
+        <view style="padding: 0 24rpx;">
             <template is="helpSellFooterWithAvatar" data="{{item:item,showShareHelpSellBtn:showShareHelpSellBtn,showHelpSellSelfGroup:true,activityTypeText:activityTypeText,trackingInfo:trackingData,oneCreateHelpSellText:oneCreateHelpSellText,activitySrc:activitySrc,btnColor:helpSellFeedsSupportCardAb&&item.isSupplySupport?'#FF6722':''}}"></template>
-        </v>
-        <v style="position: relative" wx:if="{{item.activityMoodImg}}">
+        </view>
+        <view style="position: relative" wx:if="{{item.activityMoodImg}}">
             <a src="{{item.activityMoodImg}}" vClass="pz"></a>
-        </v>
+        </view>
     </block>
-</v>
+</view>
 <template is="combination-feeds-list" data="{{item:item,log:7905263}}"></template>
 <aa isHelpSell bind:close="hideAuthPhoneDialog" bind:success="bn" showAuthPhoneInfo="{{showAuthPhoneInfo}}" wx:if="{{showAuthPhoneDialog}}"></aa>
 <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>

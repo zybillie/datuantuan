@@ -1,27 +1,27 @@
-<v bindtap="close" catchtouchmove="onTouchMove" class="asl" data-close-type="bg" wx:if="{{posterUrl}}">
-    <v catch:tap="onTouchMove" class="asp">
-        <v class="t">加粉海报预览</v>
-        <v class="asv" style="{{loadFinish?'':'display: none'}}">
+<view bindtap="close" catchtouchmove="onTouchMove" class="asl" data-close-type="bg" wx:if="{{posterUrl}}">
+    <view catch:tap="onTouchMove" class="asp">
+        <view class="t">加粉海报预览</view>
+        <view class="asv" style="{{loadFinish?'':'display: none'}}">
             <g showImgLoading bind:imgLoadFinish="sb" externalStyle="width: 520rpx; height:100%; border-radius: 8rpx;" mode="widthFix" src="{{posterUrl}}"></g>
             <block wx:if="{{isModify}}">
-                <v catch:tap="handleSave" class="bvv"></v>
-                <v class="ah4">
-                    <v class="bvw">
+                <view catch:tap="handleSave" class="bvv"></view>
+                <view class="ah4">
+                    <view class="bvw">
                         <input bindblur="L" bindinput="handleStandardBlur" class="bvx" data-maxlength="{{7}}" data-maxlength-message="最多可以输入7个字" data-path="title" placeholder="标题最多7个字" placeholderStyle="color:#9c9c9c" value="{{title}}"></input>
-                    </v>
-                    <v class="bvw">
+                    </view>
+                    <view class="bvw">
                         <input bindblur="L" bindinput="handleStandardBlur" class="bvx bvy" data-maxlength="{{10}}" data-maxlength-message="最多可以输入10个字" data-path="goodsName" placeholder="商品标题4-10个字" placeholderStyle="color:#9c9c9c" value="{{goodsName}}"></input>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </block>
-            <v catch:tap="handleModify" class="bhw" wx:else></v>
-        </v>
-        <v class="jr" wx:if="{{isModify}}"></v>
-        <v class="jr" wx:else>
-            <v catch:tap="saveImage" class="b-"> 保存图片 <v class="gr" wx:if="{{showTips}}"></v>
-            </v>
-            <v catch:tap="sc" class="b- as4">分享给好友</v>
-        </v>
-    </v>
+            <view catch:tap="handleModify" class="bhw" wx:else></view>
+        </view>
+        <view class="jr" wx:if="{{isModify}}"></view>
+        <view class="jr" wx:else>
+            <view catch:tap="saveImage" class="b-"> 保存图片 <view class="gr" wx:if="{{showTips}}"></view>
+            </view>
+            <view catch:tap="sc" class="b- as4">分享给好友</view>
+        </view>
+    </view>
     <t wx:if="{{!hasTabBr}}"></t>
-</v>
+</view>

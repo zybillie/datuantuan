@@ -1,96 +1,96 @@
 <r style="display: contents">
-    <v bind:touchend="$onPageViewTouchEnd" class="eo-">
+    <view bind:touchend="$onPageViewTouchEnd" class="eo-">
         <el customBackHandle usePlace bind:back="handleCustomBack" bind:home="customGoHome" customHomeHandle="{{fromQjlBlitz}}" customHomeText="点击进入主页" title="{{searchStickied||searchValue?'':'可帮卖的团'}}" useTitleLogo="{{searchValue}}">
-            <v class="t7" wx:if="{{searchStickied}}">
-                <v bindtap="b8" class="czu">搜索团购标题</v>
-            </v>
+            <view class="t7" wx:if="{{searchStickied}}">
+                <view bindtap="b8" class="czu">搜索团购标题</view>
+            </view>
         </el>
-        <v style="background: #fff" wx:if="{{!searchValue}}">
+        <view style="background: #fff" wx:if="{{!searchValue}}">
             <n5></n5>
             <n6></n6>
-        </v>
-        <v class="help-activity-page" wx:if="{{!searchValue}}">
-            <v class="byr">
-                <v bind:tap="b8" class="ar4" data-value="{{searchValue}}">
-                    <v class="epk"></v>
+        </view>
+        <view class="help-activity-page" wx:if="{{!searchValue}}">
+            <view class="byr">
+                <view bind:tap="b8" class="ar4" data-value="{{searchValue}}">
+                    <view class="epk"></view>
                     <block wx:if="{{searchValue}}">
-                        <v class="lk">{{searchValue}}</v>
-                        <v catch:tap="b8" class="ar_"></v>
+                        <view class="lk">{{searchValue}}</view>
+                        <view catch:tap="b8" class="ar_"></view>
                     </block>
                     <text class="v4" wx:else>搜索团购标题</text>
-                </v>
-                <v bindtap="handleToRecords" class="bkw">
-                    <v class="epa">帮卖记录</v>
-                    <v class="d7"></v>
-                </v>
-            </v>
-        </v>
-        <v class="dh8" style="top: {{kttHeader.navBarHeight-1}}px">
-            <v class="help-activity-page" wx:if="{{searchValue}}">
-                <v class="byr">
-                    <v bind:tap="b8" class="ar4" data-value="{{searchValue}}">
-                        <v class="epk"></v>
+                </view>
+                <view bindtap="handleToRecords" class="bkw">
+                    <view class="epa">帮卖记录</view>
+                    <view class="d7"></view>
+                </view>
+            </view>
+        </view>
+        <view class="dh8" style="top: {{kttHeader.navBarHeight-1}}px">
+            <view class="help-activity-page" wx:if="{{searchValue}}">
+                <view class="byr">
+                    <view bind:tap="b8" class="ar4" data-value="{{searchValue}}">
+                        <view class="epk"></view>
                         <block wx:if="{{searchValue}}">
-                            <v class="lk">{{searchValue}}</v>
-                            <v catch:tap="b8" class="ar_"></v>
+                            <view class="lk">{{searchValue}}</view>
+                            <view catch:tap="b8" class="ar_"></view>
                         </block>
                         <text class="v4" wx:else>搜索团购标题</text>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
             <e useNew log="5213716" wx:if="{{tabList.length>1}}">
-                <v class="second-tab" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+                <view class="second-tab" style="top: {{kttHeader.navBarHeightRpx}}rpx">
                     <scroll-view enableFlex scrollX class="dk7" wx:if="{{tabList.length>1}}">
-                        <v class="{{tabList.length>3?'':'tab-wrap'}}" wx:for="{{tabList}}" wx:key="index">
+                        <view class="{{tabList.length>3?'':'tab-wrap'}}" wx:for="{{tabList}}" wx:key="index">
                             <e useNew extParams="{{item.extParams}}" log="{{item.impr}}">
-                                <v bindtap="handleChangeType" class="epg {{index===0?'eph':''}} {{item.type===sortType?'lz':''}}" data-tracking="{{item.tracking}}" data-type="{{item.type}}" style="{{item.type===sortType?item.activeTabStyle:item.tabStyle}}">
-                                    <a externalStyle="{{item.iconStyle}}" src="{{item.icon}}" webp="{{false}}" wx:if="{{item.icon}}"></a>{{item.tabLabel}} </v>
+                                <view bindtap="handleChangeType" class="epg {{index===0?'eph':''}} {{item.type===sortType?'lz':''}}" data-tracking="{{item.tracking}}" data-type="{{item.type}}" style="{{item.type===sortType?item.activeTabStyle:item.tabStyle}}">
+                                    <a externalStyle="{{item.iconStyle}}" src="{{item.icon}}" webp="{{false}}" wx:if="{{item.icon}}"></a>{{item.tabLabel}} </view>
                             </e>
-                            <v catchtap="handleHideGuideTips" class="epj" wx:if="{{showSortGuideTips&&freqShowStore[FREQUENCY_SHOW_KEY.helpSellShowSortType].show}}"></v>
-                        </v>
+                            <view catchtap="handleHideGuideTips" class="epj" wx:if="{{showSortGuideTips&&freqShowStore[FREQUENCY_SHOW_KEY.helpSellShowSortType].show}}"></view>
+                        </view>
                     </scroll-view>
                     <scroll-view enableFlex scrollX class="epe" wx:if="{{subTabMap[sortType].list&&subTabMap[sortType].list.length}}">
-                        <v class="epf">
-                            <v bindtap="handleChangeSubTab" class="a9- {{subTabMap[sortType].active.subTabCode===subTab.subTabCode?'lz':''}}" data-code="{{subTab}}" wx:for="{{subTabMap[sortType].list}}" wx:for-index="subTabIndex" wx:for-item="subTab" wx:key="index"> {{subTab.subTabLabel}} </v>
-                        </v>
+                        <view class="epf">
+                            <view bindtap="handleChangeSubTab" class="a9- {{subTabMap[sortType].active.subTabCode===subTab.subTabCode?'lz':''}}" data-code="{{subTab}}" wx:for="{{subTabMap[sortType].list}}" wx:for-index="subTabIndex" wx:for-item="subTab" wx:key="index"> {{subTab.subTabLabel}} </view>
+                        </view>
                     </scroll-view>
-                </v>
+                </view>
             </e>
             <n2 bind:onSearch="handleSearch" scene="2" searchValue="{{searchValue}}" wx:if="{{searchValue}}"></n2>
-        </v>
-        <v style="min-height: 100vh">
+        </view>
+        <view style="min-height: 100vh">
             <n3></n3>
             <n8 bind:clickTopingItem="clickTopingItem" oftenSoldSupplyOwnerUerNo="{{oftenSoldSupplyOwnerUerNo}}" pageElSn="9661060" pageSectionSn="9661059" tab="9999" tableName="{{sortType}}" wx:if="{{sortType===3||sortType===300}}"></n8>
             <hy enableSimilarRec hadPromiseTag showSubscribe isNeedQuery keepHelpSelledItem showFeedsOp activitySrc="help_sell_activity_sort_type_{{sortType}}" bind:firstPageLoaded="firstPageLoaded" bind:handleObserve="handleObserve" bind:handleShowPublicPraise="cL" bind:handleShowTips="handleShowTips" bind:toggleEmpty="toggleEmpty" canCreateModifyGroup="{{canCreateModifyGroup}}" currentTab="{{currentTab}}" helpSellFeedsSupportCardAb="{{helpSellFeedsSupportCardAb}}" helpSellScene="helpSellActivity" id="helpsellFeeds" lastLookData="{{lastLookData}}" queryParams="{{queryParams}}" recUniversalSrc="{{searchValue?searchRecUniversalSrc:recUniversalSrc}}" showObserve="{{sortType===SORT_TYPE.new&&isSelf&&!queryParams.keyword}}" trackingData="{{trackingData}}"></hy>
-        </v>
-        <v class="tt" wx:if="{{emptyVisible}}">
+        </view>
+        <view class="tt" wx:if="{{emptyVisible}}">
             <bw hintText="您暂时还没有可帮卖的团" type="search"></bw>
-        </v>
+        </view>
         <eb bind:close="cL" publicPraiseInfo="{{publicPraiseInfo}}" showPublicPraisePopup="{{freqShowStore[FREQUENCY_SHOW_KEY.showPublicPraisePopup]}}" wx:if="{{showPublicPraise}}"></eb>
         <n7 bind:close="hideAcceptQjlBlitz" wx:if="{{showAcceptQjlBlitz}}"></n7>
         <e6 bind:close="handleCloseHelpSellMission" todayMission="{{todayMission}}" wx:if="{{showBackDialog}}"></e6>
         <an id="_wxModal"></an>
-        <v catchtouchmove="emptyFunction" class="epp" style="padding-top: {{kttHeader.navBarHeightRpx}}rpx" wx:if="{{showLhbGuide}}">
+        <view catchtouchmove="emptyFunction" class="epp" style="padding-top: {{kttHeader.navBarHeightRpx}}rpx" wx:if="{{showLhbGuide}}">
             <a catchtap="handleCloseLhbGuide" src="wx/e857.png" vClass="ba8"></a>
-        </v>
-    </v>
+        </view>
+    </view>
     <c bind:close="closeRelationPopDialog" closeType="inner" wx:if="{{showHsellRetainPopup}}">
-        <v class="epq">
-            <v class="epr">开个团再走吧</v>
-            <v class="eps">
-                <v class="e0d"></v>
-                <v class="cz_">每天百万团长开团，好评如潮</v>
-                <v class="e0d"></v>
-            </v>
-            <v class="ok">
-                <v class="a02 ept">
-                    <a src="wx/b53b.png" vClass="c56" webp="{{false}}"></a>赚到第一桶金(20万) </v>
-                <v class="a02">佣金超高(2万)</v>
-                <v class="a02">推荐团超好卖(8万)</v>
-                <v class="a02">后悔开晚了(10万+)</v>
-            </v>
-            <v bindtap="handleInitFeeds" class="ck4">去开团</v>
-        </v>
+        <view class="epq">
+            <view class="epr">开个团再走吧</view>
+            <view class="eps">
+                <view class="e0d"></view>
+                <view class="cz_">每天百万团长开团，好评如潮</view>
+                <view class="e0d"></view>
+            </view>
+            <view class="ok">
+                <view class="a02 ept">
+                    <a src="wx/b53b.png" vClass="c56" webp="{{false}}"></a>赚到第一桶金(20万) </view>
+                <view class="a02">佣金超高(2万)</view>
+                <view class="a02">推荐团超好卖(8万)</view>
+                <view class="a02">后悔开晚了(10万+)</view>
+            </view>
+            <view bindtap="handleInitFeeds" class="ck4">去开团</view>
+        </view>
     </c>
     <n4 bindonClose="setDataBooleanChange" data-path="showPromisePanel" qrCodeUrl="{{qrCodeUrl}}" showPromisePanel="{{showPromisePanel}}"></n4>
 </r>

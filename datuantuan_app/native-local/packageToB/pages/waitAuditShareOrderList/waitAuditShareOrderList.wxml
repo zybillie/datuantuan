@@ -1,57 +1,57 @@
 <r style="display: contents">
     <el usePlace title="晒单审核"></el>
-    <v class="audit-list">
-        <v class="gx2">
-            <v bindtap="showActivitySelectPanel" class="gx3">
-                <v class="gx4">
-                    <text wx:if="{{selectedActivity.displayType===DISPLAY_TYPE.mall}}">(店铺)</text>{{selectedActivity.activityTitle}}</v>
-                <v class="gx6"></v>
-            </v>
-            <v bindtap="showDateSelectPanel" class="gx3">
-                <v class="gx4 {{selectedDate.isCustomDate&&selectedDate.startDateStr!==selectedDate.endDateStr?'gx5':''}}">
-                    <v wx:if="{{!selectedDate.isCustomDate}}">{{selectedDate.displayLabel}}</v>
+    <view class="audit-list">
+        <view class="gx2">
+            <view bindtap="showActivitySelectPanel" class="gx3">
+                <view class="gx4">
+                    <text wx:if="{{selectedActivity.displayType===DISPLAY_TYPE.mall}}">(店铺)</text>{{selectedActivity.activityTitle}}</view>
+                <view class="gx6"></view>
+            </view>
+            <view bindtap="showDateSelectPanel" class="gx3">
+                <view class="gx4 {{selectedDate.isCustomDate&&selectedDate.startDateStr!==selectedDate.endDateStr?'gx5':''}}">
+                    <view wx:if="{{!selectedDate.isCustomDate}}">{{selectedDate.displayLabel}}</view>
                     <block wx:else>
-                        <v>{{selectedDate.startDateStr}}</v>
-                        <v wx:if="{{selectedDate.startDateStr!==selectedDate.endDateStr}}">~{{selectedDate.endDateStr}}</v>
+                        <view>{{selectedDate.startDateStr}}</view>
+                        <view wx:if="{{selectedDate.startDateStr!==selectedDate.endDateStr}}">~{{selectedDate.endDateStr}}</view>
                     </block>
-                </v>
-                <v class="gx6"></v>
-            </v>
-        </v>
-        <v bindtap="handleClickSearchInput">
+                </view>
+                <view class="gx6"></view>
+            </view>
+        </view>
+        <view bindtap="handleClickSearchInput">
             <eg bindonSearch="handleSearchComments" exClsSearchAreaClass="epl" exClsSearchClass="bys" placeholder="搜索跟团号/手机号/姓名" placeholderStyle="color: #9C9C9C"></eg>
-        </v>
-        <v class="gx7" style="top: {{kttHeader.navBarHeight}}px;">
-            <v bindtap="handleSwitchFilter" class="gx8 {{item.active?'lz':''}}" data-type="{{item.type}}" wx:for="{{filterConfigs}}" wx:key="index">
+        </view>
+        <view class="gx7" style="top: {{kttHeader.navBarHeight}}px;">
+            <view bindtap="handleSwitchFilter" class="gx8 {{item.active?'lz':''}}" data-type="{{item.type}}" wx:for="{{filterConfigs}}" wx:key="index">
                 <text>{{item.label}}</text>
                 <text class="gx9" wx:if="{{commentsNum[item.type]}}">({{commentsNum[item.type]}})</text>
-            </v>
-        </v>
+            </view>
+        </view>
         <s bindloadMore="loadCommentsList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" rootMargin="100" wx:if="{{commentsList.length}}">
             <ip canForwardDetail bind:onSelect="handleSelect" bindoperation="handleDealOrderComments" data-idx="{{index}}" isSelected="{{selectOrderMap[item.commentsInfo.commentsId]}}" item="{{item}}" showCheckbox="{{activeTab!==FILTER_TYPE.ALL}}" wx:for="{{commentsList}}" wx:key="index"></ip>
         </s>
         <block wx:if="{{commentsList.length&&activeTab!==FILTER_TYPE.ALL}}">
             <t deltaHeight="138"></t>
-            <v class="aya">
-                <v class="jr">
-                    <v catch:tap="handleSelectAll" class="gx_">
+            <view class="aya">
+                <view class="jr">
+                    <view catch:tap="handleSelectAll" class="gx_">
                         <m select="{{isSelectAll}}"></m>
                         <text>选前20个</text>
-                    </v>
+                    </view>
                     <block wx:if="{{activeTab===FILTER_TYPE.WILL_AUDIT}}">
-                        <v catch:tap="batchHandleReject" class="btn gx-">不采纳</v>
-                        <v catch:tap="batchHandleAccept" class="btn">采纳</v>
+                        <view catch:tap="batchHandleReject" class="btn gx-">不采纳</view>
+                        <view catch:tap="batchHandleAccept" class="btn">采纳</view>
                     </block>
-                    <v catch:tap="batchHandleDelete" class="btn b34" wx:else>删除<text wx:if="{{selectOrderNum}}">({{selectOrderNum}})</text>
-                    </v>
-                </v>
+                    <view catch:tap="batchHandleDelete" class="btn b34" wx:else>删除<text wx:if="{{selectOrderNum}}">({{selectOrderNum}})</text>
+                    </view>
+                </view>
                 <t></t>
-            </v>
+            </view>
         </block>
-    </v>
-    <v class="tt" wx:if="{{firstLoaded&&!commentsList.length}}">
+    </view>
+    <view class="tt" wx:if="{{firstLoaded&&!commentsList.length}}">
         <bw hintText="暂无晒单" type="order"></bw>
-    </v>
+    </view>
     <bx bindchangeActivity="handleChangeActivity" bindclose="hideActivitySelectPanel" selectActivity="{{selectedActivity}}" show="{{activitySelectPanelVisible}}"></bx>
     <rd bindconfirm="handleChangeDate" bindhide="hideDateSelectPanel" show="{{dateSelectPanelVisible}}"></rd>
     <an id="_wxModal"></an>

@@ -1,17 +1,17 @@
 <r style="display: contents">
     <el usePlace title="{{title}}"></el>
-    <v class="b9e" wx:if="{{goodsPickType===GOODS_PICK_TYPE.GROUP_BUY_GOODS_SETTING}}">
-        <v class="bt-">选择要设置成拼团的商品</v>
-        <v class="bua">已设置秒杀等活动的商品不在以下列表中</v>
-    </v>
-    <v class="b9e" wx:elif="{{goodsPickType===GOODS_PICK_TYPE.IGNORE_VIP_DISCOUNT}}">
-        <v class="bt-">选择不参与会员折扣的商品</v>
-    </v>
+    <view class="b9e" wx:if="{{goodsPickType===GOODS_PICK_TYPE.GROUP_BUY_GOODS_SETTING}}">
+        <view class="bt-">选择要设置成拼团的商品</view>
+        <view class="bua">已设置秒杀等活动的商品不在以下列表中</view>
+    </view>
+    <view class="b9e" wx:elif="{{goodsPickType===GOODS_PICK_TYPE.IGNORE_VIP_DISCOUNT}}">
+        <view class="bt-">选择不参与会员折扣的商品</view>
+    </view>
     <include src="../../e/e/a.wxml"></include>
-    <v class="a4-"></v>
+    <view class="a4-"></view>
     <t></t>
-    <v class="s-">
-        <v bindtap="onBtnConfirm" class="zw">确定{{selectedCnt>0?'('+selectedCnt+')':''}}</v>
+    <view class="s-">
+        <view bindtap="onBtnConfirm" class="zw">确定{{selectedCnt>0?'('+selectedCnt+')':''}}</view>
         <t></t>
-    </v>
+    </view>
 </r>

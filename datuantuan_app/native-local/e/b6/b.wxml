@@ -1,5 +1,5 @@
-<v class="afm external-class">
-    <v class="k3 mask-class"></v>
+<view class="afm external-class">
+    <view class="k3 mask-class"></view>
     <g externalClass="e_ img-class" mode="{{mode}}" src="{{src}}" wx:if="{{src}}"></g>
     <slot></slot>
-</v>
+</view>

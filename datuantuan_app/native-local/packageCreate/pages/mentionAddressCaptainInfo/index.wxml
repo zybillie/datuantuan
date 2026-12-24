@@ -1,88 +1,88 @@
 <r style="display: contents">
     <el usePlace title="自提点管理员"></el>
-    <v class="d_-">
+    <view class="d_-">
         <a src="wx/b468.png" vClass="aoi"></a>
-        <v class="d-a">
-            <v class="j2">{{siteName}}</v>
-            <v class="h9" wx:if="{{siteName&&addressText}}"></v>
-            <v class="d-b">{{addressText}}</v>
-        </v>
-    </v>
-    <v class="aiy">
-        <v class="alu">
+        <view class="d-a">
+            <view class="j2">{{siteName}}</view>
+            <view class="h9" wx:if="{{siteName&&addressText}}"></view>
+            <view class="d-b">{{addressText}}</view>
+        </view>
+    </view>
+    <view class="aiy">
+        <view class="alu">
             <a src="{{avatar}}" vClass="h"></a>
-            <v class="agw">
-                <v class="dy">
-                    <v class="bb-">
-                        <v class="j2">{{nickname}}</v>
-                        <v catchtap="gotoChat" class="adp"></v>
-                    </v>
-                    <v class="d-c">{{manageStartTime}} 成为自提点管理员</v>
-                </v>
-            </v>
-        </v>
-        <v class="d-d">
-            <v class="vy">
-                <v class="ka">{{totalOrderCnt}}</v>
-                <v class="nk">累计订单数</v>
-            </v>
-            <v class="vy">
-                <v class="ka">
-                    <v class="a4o">¥</v>
-                    <v>{{totalBonus}}</v>
-                </v>
-                <v class="nk">自提点佣金</v>
-            </v>
-            <v class="vy">
-                <v class="ka">{{manageDays}}</v>
-                <v class="nk">已管理天数</v>
-            </v>
-        </v>
-        <v class="d-n">
+            <view class="agw">
+                <view class="dy">
+                    <view class="bb-">
+                        <view class="j2">{{nickname}}</view>
+                        <view catchtap="gotoChat" class="adp"></view>
+                    </view>
+                    <view class="d-c">{{manageStartTime}} 成为自提点管理员</view>
+                </view>
+            </view>
+        </view>
+        <view class="d-d">
+            <view class="vy">
+                <view class="ka">{{totalOrderCnt}}</view>
+                <view class="nk">累计订单数</view>
+            </view>
+            <view class="vy">
+                <view class="ka">
+                    <view class="a4o">¥</view>
+                    <view>{{totalBonus}}</view>
+                </view>
+                <view class="nk">自提点佣金</view>
+            </view>
+            <view class="vy">
+                <view class="ka">{{manageDays}}</view>
+                <view class="nk">已管理天数</view>
+            </view>
+        </view>
+        <view class="d-n">
             <text>权限设置</text>
-        </v>
-        <v class="d-o" wx:for="{{permissionIdList}}" wx:key="moduleName">
-            <v class="d-p">
-                <v class="left">
+        </view>
+        <view class="d-o" wx:for="{{permissionIdList}}" wx:key="moduleName">
+            <view class="d-p">
+                <view class="left">
                     <text class="j2">{{item.moduleName}}</text>
-                </v>
-                <v class="left">
+                </view>
+                <view class="left">
                     <switch bindchange="handleModuleSwitchChange" catchtap="tapPermissionItem" checked="{{item.selected}}" color="#07C160" data-module-index="{{index}}" disabled="{{isAdmin}}"></switch>
-                </v>
-            </v>
-            <v class="d-q" wx:for="{{item.idList}}" wx:for-index="idx" wx:for-item="permCode" wx:key="*this">
-                <v class="left">
+                </view>
+            </view>
+            <view class="d-q" wx:for="{{item.idList}}" wx:for-index="idx" wx:for-item="permCode" wx:key="*this">
+                <view class="left">
                     <text class="j2">{{permissionMap[permCode].permissionDesc}}</text>
                     <text class="gr">{{permissionMap[permCode].permissionExplanation}}</text>
-                </v>
-                <v class="left">
+                </view>
+                <view class="left">
                     <switch bindchange="handleSwitchChange" catchtap="tapPermissionItem" checked="{{permissionMap[permCode].selected}}" color="#07C160" data-module-index="{{index}}" data-perm-code="{{permCode}}" disabled="{{isAdmin}}" style="scale: 0.88"></switch>
-                </v>
-            </v>
-        </v>
-    </v>
+                </view>
+            </view>
+        </view>
+    </view>
     <t deltaHeight="162"></t>
-    <v class="dt1">
-        <v class="ha">
-            <v bindtap="onChooseChange" class="dph btn" data-type="remove">移除管理员</v>
-            <v bindtap="onChooseChange" class="d-m btn" data-type="change">更换管理员</v>
-        </v>
+    <view class="dt1">
+        <view class="ha">
+            <view bindtap="onChooseChange" class="dph btn" data-type="remove">移除管理员</view>
+            <view bindtap="onChooseChange" class="d-m btn" data-type="change">更换管理员</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <c useDefaultBg showClose="{{false}}" wx:if="{{showConfirmDialog}}">
-        <v class="div">
-            <v class="br">
-                <v class="d-j">
+        <view class="div">
+            <view class="br">
+                <view class="d-j">
                     <a mode="widthFix" resizeWidth="{{96}}" src="{{avatar}}" vClass="d-k" webp="{{false}}"></a>
-                    <v class="g4">{{nickname}}</v>
-                </v>
-            </v>
-            <v class="cj">确认要移除自提点管理员吗？</v>
-            <v class="d-l">当前自提点管理员的记录将清空</v>
-            <v class="blg">
-                <v bindtap="handleCloseDialog" class="a76" data-type="{{OPTIONS.exchange}}">取消</v>
-                <v bindtap="handleDelete" class="uo">确认设置</v>
-            </v>
-        </v>
+                    <view class="g4">{{nickname}}</view>
+                </view>
+            </view>
+            <view class="cj">确认要移除自提点管理员吗？</view>
+            <view class="d-l">当前自提点管理员的记录将清空</view>
+            <view class="blg">
+                <view bindtap="handleCloseDialog" class="a76" data-type="{{OPTIONS.exchange}}">取消</view>
+                <view bindtap="handleDelete" class="uo">确认设置</view>
+            </view>
+        </view>
     </c>
 </r>

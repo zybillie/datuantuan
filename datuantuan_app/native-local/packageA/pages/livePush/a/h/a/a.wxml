@@ -1,30 +1,30 @@
-<v class="idp {{visible?'h4':'t6'}}">
-    <v class="fo">
-        <v bind:tap="handleBack" class="idq">
-            <v class="d" style="position: absolute; right: 0; left: 32rpx"></v>
-        </v>
-        <v class="a1f">
-            <v bind:tap="changeTab" class="item {{tabIdx===index?'h7':''}}" data-idx="{{index}}" wx:for="{{tabs}}"> {{item.title}} </v>
-        </v>
-    </v>
-    <v class="dd">
-        <v class="iaz" wx:if="{{tabs[tabIdx].key===TAB_KEYS.BEAUTY}}">
-            <v class="iay" wx:for="{{beautyOptions}}">
-                <v class="lj">{{item.title}}</v>
+<view class="idp {{visible?'h4':'t6'}}">
+    <view class="fo">
+        <view bind:tap="handleBack" class="idq">
+            <view class="d" style="position: absolute; right: 0; left: 32rpx"></view>
+        </view>
+        <view class="a1f">
+            <view bind:tap="changeTab" class="item {{tabIdx===index?'h7':''}}" data-idx="{{index}}" wx:for="{{tabs}}"> {{item.title}} </view>
+        </view>
+    </view>
+    <view class="dd">
+        <view class="iaz" wx:if="{{tabs[tabIdx].key===TAB_KEYS.BEAUTY}}">
+            <view class="iay" wx:for="{{beautyOptions}}">
+                <view class="lj">{{item.title}}</view>
                 <slider activeColor="#07C160" backgroundColor="#3C3C3C" bindchange="changeBeauty" bindchanging="wl" blockSize="18" class="g80" data-idx="{{index}}" data-op="{{item.op}}" max="9" min="0" step="{{1e-7}}" value="{{item.value}}">
-                    <v class="g81"></v>
-                    <v class="g82" style="left: {{item.value*12.12}}%">{{item.showValue}}</v>
-                    <v class="g83"></v>
-                    <v class="g84"></v>
+                    <view class="g81"></view>
+                    <view class="g82" style="left: {{item.value*12.12}}%">{{item.showValue}}</view>
+                    <view class="g83"></view>
+                    <view class="g84"></view>
                 </slider>
-            </v>
-        </v>
-        <v class="di8" wx:else>
-            <v bind:tap="changeFilter" class="item" data-idx="{{index}}" wx:for="{{filterOptions}}">
+            </view>
+        </view>
+        <view class="di8" wx:else>
+            <view bind:tap="changeFilter" class="item" data-idx="{{index}}" wx:for="{{filterOptions}}">
                 <g externalClass="e_ {{filterIdx===index?'gu':''}}" src="{{imgUtil.getCDNImgURL(item.imgSrc)}}"></g>
-                <v class="t {{filterIdx===index?'gu':''}}">{{item.title}}</v>
-            </v>
-        </v>
-    </v>
-    <v class="gr" wx:if="{{showTips}}">{{filterOptions[filterIdx].title}}</v>
-</v>
+                <view class="t {{filterIdx===index?'gu':''}}">{{item.title}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="gr" wx:if="{{showTips}}">{{filterOptions[filterIdx].title}}</view>
+</view>

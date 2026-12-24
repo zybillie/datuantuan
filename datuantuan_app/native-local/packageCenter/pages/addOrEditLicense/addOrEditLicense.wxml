@@ -1,397 +1,397 @@
 <r style="display: contents">
     <el usePlace title="{{brandUid?'编辑经营许可证':'新增经营许可证'}}"></el>
-    <v class="bfj">
-        <v class="b0m">仅支持上传账号认证企业自己持有的证照，且证照拍摄完整、清晰、不可遮盖关键信息</v>
+    <view class="bfj">
+        <view class="b0m">仅支持上传账号认证企业自己持有的证照，且证照拍摄完整、清晰、不可遮盖关键信息</view>
         <scroll-view scrollY class="h5">
-            <v class="aga" wx:if="{{!brandUid}}">
-                <v class="t">选择许可证类型</v>
-                <v class="tab-wrap">
-                    <v bindtap="handleTabChange" class="a1f {{tabType===TAB_TYPE.food?'a0l':''}}" data-type="{{TAB_TYPE.food}}">食品经营许可</v>
-                    <v bindtap="handleTabChange" class="a1f {{tabType===TAB_TYPE.publish?'a0l':''}} {{disabledMap[BRAND_TYPE.publish].disable?'ab':''}}" data-type="{{TAB_TYPE.publish}}" data-value="{{BRAND_TYPE.publish}}">出版物经营许可</v>
-                    <v bindtap="handleTabChange" class="a1f {{tabType===TAB_TYPE.agricultural?'a0l':''}} {{disabledMap[BRAND_TYPE.pesticideProductionLicense].disable?'ab':''}}" data-type="{{TAB_TYPE.agricultural}}" data-value="{{BRAND_TYPE.pesticideProductionLicense}}">农资经营许可</v>
-                    <v bindtap="handleTabChange" class="a1f {{tabType===TAB_TYPE.virtual?'a0l':''}}" data-type="{{TAB_TYPE.virtual}}">虚拟商品经营许可</v>
-                </v>
-            </v>
+            <view class="aga" wx:if="{{!brandUid}}">
+                <view class="t">选择许可证类型</view>
+                <view class="tab-wrap">
+                    <view bindtap="handleTabChange" class="a1f {{tabType===TAB_TYPE.food?'a0l':''}}" data-type="{{TAB_TYPE.food}}">食品经营许可</view>
+                    <view bindtap="handleTabChange" class="a1f {{tabType===TAB_TYPE.publish?'a0l':''}} {{disabledMap[BRAND_TYPE.publish].disable?'ab':''}}" data-type="{{TAB_TYPE.publish}}" data-value="{{BRAND_TYPE.publish}}">出版物经营许可</view>
+                    <view bindtap="handleTabChange" class="a1f {{tabType===TAB_TYPE.agricultural?'a0l':''}} {{disabledMap[BRAND_TYPE.pesticideProductionLicense].disable?'ab':''}}" data-type="{{TAB_TYPE.agricultural}}" data-value="{{BRAND_TYPE.pesticideProductionLicense}}">农资经营许可</view>
+                    <view bindtap="handleTabChange" class="a1f {{tabType===TAB_TYPE.virtual?'a0l':''}}" data-type="{{TAB_TYPE.virtual}}">虚拟商品经营许可</view>
+                </view>
+            </view>
             <block wx:if="{{tabType===TAB_TYPE.publish}}">
-                <v class="aga">
-                    <v class="t">出版物经营许可证<text class="cuq">(*请上传原图)</text>
-                        <v bindtap="AS" class="a42">查看示例</v>
-                    </v>
-                    <v class="e9">
+                <view class="aga">
+                    <view class="t">出版物经营许可证<text class="cuq">(*请上传原图)</text>
+                        <view bindtap="AS" class="a42">查看示例</view>
+                    </view>
+                    <view class="e9">
                         <ee useDefaultUpload bind:onGalleryUrlChange="AM" countOneLine="{{5}}" data-path="brandCertificate" galleryUrl="{{brandCertificate}}" isRect="{{false}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{3}}"></ee>
-                    </v>
-                </v>
-                <v class="aga cuj">
-                    <v class="t">许可证编号</v>
+                    </view>
+                </view>
+                <view class="aga cuj">
+                    <view class="t">许可证编号</view>
                     <input bindblur="handleStandardBlur" bindinput="L" class="a_e" data-path="brandSn" placeholder="请输入许可证编号" placeholderClass="c" value="{{brandSn}}"></input>
-                </v>
-                <v class="aga cuj">
-                    <v class="t">有效期截止至</v>
-                    <v class="cur">
+                </view>
+                <view class="aga cuj">
+                    <view class="t">有效期截止至</view>
+                    <view class="cur">
                         <cb bind:change="changeEndDate" value="{{expireAtStr}}">
-                            <v class="crj">
-                                <v class="cus" style="color: {{expireAtStr?'#58595B':'#9c9c9c'}}"> {{expireAtStr?expireAtStr:'选择日期'}} </v>
-                                <v class="crk"></v>
-                            </v>
+                            <view class="crj">
+                                <view class="cus" style="color: {{expireAtStr?'#58595B':'#9c9c9c'}}"> {{expireAtStr?expireAtStr:'选择日期'}} </view>
+                                <view class="crk"></view>
+                            </view>
                         </cb>
-                    </v>
-                </v>
-                <v class="aga">
-                    <v class="t">证件核实方式<text>(选填)</text>
-                    </v>
-                    <v class="cut">
+                    </view>
+                </view>
+                <view class="aga">
+                    <view class="t">证件核实方式<text>(选填)</text>
+                    </view>
+                    <view class="cut">
                         <textarea disableDefaultPadding bindblur="handleStandardBlur" bindinput="L" class="cuu" cursorSpacing="40" data-path="brandSecondProof" maxlength="200" placeholder="请输入证件核实方式" placeholderClass="c" value="{{brandSecondProof}}"></textarea>
-                    </v>
-                    <v class="dl">请填写您证照的官方公式网址并备注查询步骤，若无，请填写官方联系方式(区号+号码)并备注部门</v>
-                    <v class="cuw">
+                    </view>
+                    <view class="dl">请填写您证照的官方公式网址并备注查询步骤，若无，请填写官方联系方式(区号+号码)并备注部门</view>
+                    <view class="cuw">
                         <ee useDefaultUpload addTitle="上传图片" bind:onGalleryUrlChange="AM" countOneLine="{{brandSecondProofImages.length>2?3:brandSecondProofImages.length+1}}" data-path="brandSecondProofImages" galleryUrl="{{brandSecondProofImages}}" isRect="{{false}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{3}}"></ee>
-                        <v class="cux">
+                        <view class="cux">
                             <hv addHeight="{{116}}" addWidth="{{116}}" bind:add="A7" bind:onDelete="A8" height="{{116}}" itemContent="{{brandSecondProofVideos[0]}}"></hv>
-                        </v>
-                    </v>
-                </v>
+                        </view>
+                    </view>
+                </view>
             </block>
             <block wx:elif="{{tabType===TAB_TYPE.food}}">
-                <v class="aga cuj" wx:if="{{!brandUid}}">
-                    <v class="t">许可类型</v>
-                    <v bindtap="setDataBooleanChange" class="cur" data-path="showOperatePanel">
-                        <v class="crj">
-                            <v class="cus" style="color: {{brandType?'#58595B':'#9c9c9c'}}"> {{brandType?BRAND_DATA_MAP[brandType].title:'请选择食品经营许可类型'}} </v>
-                            <v class="crk"></v>
-                        </v>
-                    </v>
-                </v>
+                <view class="aga cuj" wx:if="{{!brandUid}}">
+                    <view class="t">许可类型</view>
+                    <view bindtap="setDataBooleanChange" class="cur" data-path="showOperatePanel">
+                        <view class="crj">
+                            <view class="cus" style="color: {{brandType?'#58595B':'#9c9c9c'}}"> {{brandType?BRAND_DATA_MAP[brandType].title:'请选择食品经营许可类型'}} </view>
+                            <view class="crk"></view>
+                        </view>
+                    </view>
+                </view>
                 <block wx:if="{{brandType}}">
-                    <v class="aga">
-                        <v class="t">{{brandUid?BRAND_DATA_MAP[brandType].title:'证件照片'}}<text class="cuq">(*请上传原图)</text>
-                            <v bindtap="AS" class="a42">查看示例</v>
-                        </v>
-                        <v class="e9">
+                    <view class="aga">
+                        <view class="t">{{brandUid?BRAND_DATA_MAP[brandType].title:'证件照片'}}<text class="cuq">(*请上传原图)</text>
+                            <view bindtap="AS" class="a42">查看示例</view>
+                        </view>
+                        <view class="e9">
                             <ee useDefaultUpload bind:onGalleryUrlChange="AM" countOneLine="{{5}}" data-path="brandCertificate" galleryUrl="{{brandCertificate}}" isRect="{{false}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{3}}"></ee>
-                        </v>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodSales}}">
-                        <v class="t">备案材料编号</v>
-                        <v class="ckq">
+                        </view>
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodSales}}">
+                        <view class="t">备案材料编号</view>
+                        <view class="ckq">
                             <input bindblur="handleStandardBlur" bindinput="L" class="a_e" data-path="brandSn" placeholder="请输入备案材料编号" placeholderClass="c" value="{{brandSn}}"></input>
-                            <v class="dl">1.请填写YB/BZ等开头的预包装备案编号 2.特殊情况：①如您“多证合一”提供营业执照，此处请填写“统一信用代码”；② 如预包装采集表没有备案编号，此处请填写“统一社会信用代码”</v>
-                        </v>
-                    </v>
-                    <v class="aga cuj" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodProduction}}">
-                        <v class="t">许可证编号</v>
+                            <view class="dl">1.请填写YB/BZ等开头的预包装备案编号 2.特殊情况：①如您“多证合一”提供营业执照，此处请填写“统一信用代码”；② 如预包装采集表没有备案编号，此处请填写“统一社会信用代码”</view>
+                        </view>
+                    </view>
+                    <view class="aga cuj" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodProduction}}">
+                        <view class="t">许可证编号</view>
                         <input bindblur="handleStandardBlur" bindinput="L" class="a_e" data-path="brandSn" placeholder="请输入许可证编号" placeholderClass="c" value="{{brandSn}}"></input>
-                    </v>
-                    <v class="aga cuj" wx:if="{{brandType===BRAND_TYPE.smallWordShop}}">
-                        <v class="t">证照编号</v>
+                    </view>
+                    <view class="aga cuj" wx:if="{{brandType===BRAND_TYPE.smallWordShop}}">
+                        <view class="t">证照编号</view>
                         <input bindblur="handleStandardBlur" bindinput="L" class="a_e" data-path="brandSn" placeholder="请输入证照编号" placeholderClass="c" value="{{brandSn}}"></input>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodSales||brandType===BRAND_TYPE.smallWordShop||expireAtType===EXPIRE_TYPE.long}}">
-                        <v class="t">有效期</v>
-                        <v class="select-time-right">
-                            <v class="cul">
-                                <v bindtap="handleChange" class="cum" data-path="expireAtType" data-value="{{EXPIRE_TYPE.short}}">
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodSales||brandType===BRAND_TYPE.smallWordShop||expireAtType===EXPIRE_TYPE.long}}">
+                        <view class="t">有效期</view>
+                        <view class="select-time-right">
+                            <view class="cul">
+                                <view bindtap="handleChange" class="cum" data-path="expireAtType" data-value="{{EXPIRE_TYPE.short}}">
                                     <m select="{{expireAtType===EXPIRE_TYPE.short}}"></m>
                                     <text>有截止日期</text>
-                                </v>
-                                <v bindtap="handleChange" class="cum" data-path="expireAtType" data-value="{{EXPIRE_TYPE.long}}">
+                                </view>
+                                <view bindtap="handleChange" class="cum" data-path="expireAtType" data-value="{{EXPIRE_TYPE.long}}">
                                     <m select="{{expireAtType===EXPIRE_TYPE.long}}"></m>
                                     <text>长期</text>
-                                </v>
-                            </v>
-                            <v class="cun">若无有效截止日期，可选长期</v>
-                        </v>
-                    </v>
-                    <v class="aga cuj" wx:if="{{expireAtType===EXPIRE_TYPE.short}}">
-                        <v class="t">有效期截止至</v>
-                        <v class="cur">
+                                </view>
+                            </view>
+                            <view class="cun">若无有效截止日期，可选长期</view>
+                        </view>
+                    </view>
+                    <view class="aga cuj" wx:if="{{expireAtType===EXPIRE_TYPE.short}}">
+                        <view class="t">有效期截止至</view>
+                        <view class="cur">
                             <cb bind:change="changeEndDate" value="{{expireAtStr}}">
-                                <v class="crj">
-                                    <v class="cus" style="color: {{expireAtStr?'#58595B':'#9c9c9c'}}"> {{expireAtStr?expireAtStr:'选择日期'}} </v>
-                                    <v class="crk"></v>
-                                </v>
+                                <view class="crj">
+                                    <view class="cus" style="color: {{expireAtStr?'#58595B':'#9c9c9c'}}"> {{expireAtStr?expireAtStr:'选择日期'}} </view>
+                                    <view class="crk"></view>
+                                </view>
                             </cb>
-                        </v>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodProduction}}">
-                        <v class="t">食品类别</v>
-                        <v bind:tap="Ba" class="cur" data-path="showCategoryPanel">
-                            <v class="crj">
-                                <v class="cus" style="color: {{selectCategoryStr?'#58595B':'#9c9c9c'}}"> {{selectCategoryStr?selectCategoryStr:'请选择'}} </v>
-                                <v class="crk"></v>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.smallWordShop}}">
-                        <v class="t">注册省份</v>
-                        <v bind:tap="setDataBooleanChange" class="cur" data-path="showSelectProvincePanel">
-                            <v class="crj">
-                                <v class="cus" style="color: {{registerProvinceName?'#58595B':'#9c9c9c'}}"> {{registerProvinceName?registerProvinceName:'请选择'}} </v>
-                                <v class="crk"></v>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodSales||brandType===BRAND_TYPE.smallWordShop}}">
-                        <v class="t">经营范围</v>
-                        <v bind:tap="Bd" class="cur">
-                            <v class="crj">
-                                <v class="cus" style="color: {{selectBusinessStr?'#58595B':'#9c9c9c'}}"> {{selectBusinessStr?selectBusinessStr:'请选择'}} </v>
-                                <v class="crk"></v>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness&&businessScopeMp[FOOD_BUSINESS_MAP.liquor]}}">
-                        <v class="t">酒类制品承诺
-书</v>
-                        <v class="cur">
-                            <v class="cuo">
-                                <v bindtap="handleChange" class="cup" data-path="alcoholProductCommitmentType" data-value="{{ALCOHOL_PRODUCT_COMMITMENT_TYPE.packagingFood}}">
+                        </view>
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodProduction}}">
+                        <view class="t">食品类别</view>
+                        <view bind:tap="Ba" class="cur" data-path="showCategoryPanel">
+                            <view class="crj">
+                                <view class="cus" style="color: {{selectCategoryStr?'#58595B':'#9c9c9c'}}"> {{selectCategoryStr?selectCategoryStr:'请选择'}} </view>
+                                <view class="crk"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.smallWordShop}}">
+                        <view class="t">注册省份</view>
+                        <view bind:tap="setDataBooleanChange" class="cur" data-path="showSelectProvincePanel">
+                            <view class="crj">
+                                <view class="cus" style="color: {{registerProvinceName?'#58595B':'#9c9c9c'}}"> {{registerProvinceName?registerProvinceName:'请选择'}} </view>
+                                <view class="crk"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodSales||brandType===BRAND_TYPE.smallWordShop}}">
+                        <view class="t">经营范围</view>
+                        <view bind:tap="Bd" class="cur">
+                            <view class="crj">
+                                <view class="cus" style="color: {{selectBusinessStr?'#58595B':'#9c9c9c'}}"> {{selectBusinessStr?selectBusinessStr:'请选择'}} </view>
+                                <view class="crk"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness&&businessScopeMp[FOOD_BUSINESS_MAP.liquor]}}">
+                        <view class="t">酒类制品承诺
+书</view>
+                        <view class="cur">
+                            <view class="cuo">
+                                <view bindtap="handleChange" class="cup" data-path="alcoholProductCommitmentType" data-value="{{ALCOHOL_PRODUCT_COMMITMENT_TYPE.packagingFood}}">
                                     <m select="{{alcoholProductCommitmentType===ALCOHOL_PRODUCT_COMMITMENT_TYPE.packagingFood}}"></m>
                                     <text>食品经营许可证的经营范围无“酒类”有“预包装食品”，我承诺已与当地食药监确认，预包装食品可以经营酒类</text>
-                                </v>
-                                <v bindtap="handleChange" class="cup" data-path="alcoholProductCommitmentType" data-value="{{ALCOHOL_PRODUCT_COMMITMENT_TYPE.licenseContainsLiquor}}">
+                                </view>
+                                <view bindtap="handleChange" class="cup" data-path="alcoholProductCommitmentType" data-value="{{ALCOHOL_PRODUCT_COMMITMENT_TYPE.licenseContainsLiquor}}">
                                     <m select="{{alcoholProductCommitmentType===ALCOHOL_PRODUCT_COMMITMENT_TYPE.licenseContainsLiquor}}"></m>
                                     <text>我上传的食品经营许可证的经营范围内含“酒类”</text>
-                                </v>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodSales||brandType===BRAND_TYPE.smallWordShop||brandType===BRAND_TYPE.foodProduction}}">
-                        <v class="t">食品安全管理
-员</v>
-                        <v class="ckq">
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodSales||brandType===BRAND_TYPE.smallWordShop||brandType===BRAND_TYPE.foodProduction}}">
+                        <view class="t">食品安全管理
+员</view>
+                        <view class="ckq">
                             <input bindblur="handleStandardBlur" bindinput="L" class="a_e" data-path="foodSafetyManagerName" placeholder="请输入食品安全管理员姓名" placeholderClass="c" value="{{foodSafetyManagerName}}"></input>
-                            <v class="dl">食品安全管理员需为真实有效个人，可填入营业执照法人或经营者</v>
-                        </v>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodSales||brandType===BRAND_TYPE.smallWordShop||brandType===BRAND_TYPE.foodProduction}}">
-                        <v class="t">我方承诺</v>
-                        <v class="cur">
-                            <v class="cuo">
-                                <v bindtap="setDataBooleanChange" class="cup" data-path="foodSafetyManagerCommitment" data-value="{{foodSafetyManagerCommitment}}">
+                            <view class="dl">食品安全管理员需为真实有效个人，可填入营业执照法人或经营者</view>
+                        </view>
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.foodBusiness||brandType===BRAND_TYPE.foodSales||brandType===BRAND_TYPE.smallWordShop||brandType===BRAND_TYPE.foodProduction}}">
+                        <view class="t">我方承诺</view>
+                        <view class="cur">
+                            <view class="cuo">
+                                <view bindtap="setDataBooleanChange" class="cup" data-path="foodSafetyManagerCommitment" data-value="{{foodSafetyManagerCommitment}}">
                                     <m select="{{foodSafetyManagerCommitment}}"></m>
                                     <text>我方上述食品安全管理员真实合法且具备担任食品安全管理员资格</text>
-                                </v>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="aga" wx:if="{{brandType!==BRAND_TYPE.licenseGroupType}}">
-                        <v class="t">证照核实辅助材料<text>(选填)</text>
-                        </v>
-                        <v class="cuw">
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="aga" wx:if="{{brandType!==BRAND_TYPE.licenseGroupType}}">
+                        <view class="t">证照核实辅助材料<text>(选填)</text>
+                        </view>
+                        <view class="cuw">
                             <ee useDefaultUpload addTitle="上传图片" bind:onGalleryUrlChange="AM" countOneLine="{{brandSecondProofImages.length>2?3:brandSecondProofImages.length+1}}" data-path="brandSecondProofImages" galleryUrl="{{brandSecondProofImages}}" isRect="{{false}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{3}}"></ee>
-                            <v class="cux">
+                            <view class="cux">
                                 <hv addHeight="{{116}}" addWidth="{{116}}" bind:add="A7" bind:onDelete="A8" height="{{116}}" itemContent="{{brandSecondProofVideos[0]}}"></hv>
-                            </v>
-                        </v>
+                            </view>
+                        </view>
                         <input bindblur="handleStandardBlur" bindinput="L" class="cuv" data-path="brandSecondProof" placeholder="证照的官方查询网址" placeholderClass="c" value="{{brandSecondProof}}"></input>
-                        <v class="dl">1.请提供证照在官网的展示链接（您可联系当地发证机关，确认证照核验网址）。 2.若证照上包含二维码，您可以扫描证照上的二维码后，将对应的网页链接复制后提供。</v>
-                    </v>
+                        <view class="dl">1.请提供证照在官网的展示链接（您可联系当地发证机关，确认证照核验网址）。 2.若证照上包含二维码，您可以扫描证照上的二维码后，将对应的网页链接复制后提供。</view>
+                    </view>
                 </block>
             </block>
             <block wx:elif="{{tabType===TAB_TYPE.agricultural}}">
                 <block wx:if="{{brandType}}">
-                    <v class="aga">
-                        <v class="t">农药经营许可证/农药生产许可证<text class="cuq">(*请上传原图)</text>
-                            <v bindtap="AS" class="a42">查看示例</v>
-                        </v>
-                        <v class="e9">
+                    <view class="aga">
+                        <view class="t">农药经营许可证/农药生产许可证<text class="cuq">(*请上传原图)</text>
+                            <view bindtap="AS" class="a42">查看示例</view>
+                        </view>
+                        <view class="e9">
                             <ee useDefaultUpload bind:onGalleryUrlChange="AM" countOneLine="{{5}}" data-path="brandCertificate" galleryUrl="{{brandCertificate}}" isRect="{{false}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{3}}"></ee>
-                        </v>
-                    </v>
-                    <v class="aga cuj">
-                        <v class="t">有效期截止至</v>
-                        <v class="cur">
+                        </view>
+                    </view>
+                    <view class="aga cuj">
+                        <view class="t">有效期截止至</view>
+                        <view class="cur">
                             <cb bind:change="changeEndDate" value="{{expireAtStr}}">
-                                <v class="crj">
-                                    <v class="cus" style="color: {{expireAtStr?'#58595B':'#9c9c9c'}}"> {{expireAtStr?expireAtStr:'选择日期'}} </v>
-                                    <v class="crk"></v>
-                                </v>
+                                <view class="crj">
+                                    <view class="cus" style="color: {{expireAtStr?'#58595B':'#9c9c9c'}}"> {{expireAtStr?expireAtStr:'选择日期'}} </view>
+                                    <view class="crk"></view>
+                                </view>
                             </cb>
-                        </v>
-                    </v>
-                    <v class="aga">
-                        <v class="t">证件核实方式<text>(选填)</text>
-                        </v>
-                        <v class="cut">
+                        </view>
+                    </view>
+                    <view class="aga">
+                        <view class="t">证件核实方式<text>(选填)</text>
+                        </view>
+                        <view class="cut">
                             <textarea disableDefaultPadding bindblur="handleStandardBlur" bindinput="L" class="cuu" cursorSpacing="40" data-path="brandSecondProof" maxlength="200" placeholder="请输入证件核实方式" placeholderClass="c" value="{{brandSecondProof}}"></textarea>
-                        </v>
-                        <v class="dl">请填写您证照的官方公式网址并备注查询步骤，若无，请填写官方联系方式(区号+号码)并备注部门</v>
-                        <v class="cuw">
+                        </view>
+                        <view class="dl">请填写您证照的官方公式网址并备注查询步骤，若无，请填写官方联系方式(区号+号码)并备注部门</view>
+                        <view class="cuw">
                             <ee useDefaultUpload addTitle="上传图片" bind:onGalleryUrlChange="AM" countOneLine="{{brandSecondProofImages.length>2?3:brandSecondProofImages.length+1}}" data-path="brandSecondProofImages" galleryUrl="{{brandSecondProofImages}}" isRect="{{false}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{3}}"></ee>
-                            <v class="cux">
+                            <view class="cux">
                                 <hv addHeight="{{116}}" addWidth="{{116}}" bind:add="A7" bind:onDelete="A8" height="{{116}}" itemContent="{{brandSecondProofVideos[0]}}"></hv>
-                            </v>
-                        </v>
-                    </v>
+                            </view>
+                        </view>
+                    </view>
                 </block>
             </block>
             <block wx:elif="{{tabType===TAB_TYPE.virtual}}">
-                <v class="aga cuj" wx:if="{{!brandUid}}">
-                    <v class="t">许可类型</v>
-                    <v bindtap="setDataBooleanChange" class="cur" data-path="showOperatePanel">
-                        <v class="crj">
-                            <v class="cus" style="color: {{brandType?'#58595B':'#9c9c9c'}}"> {{brandType?BRAND_DATA_MAP[brandType].title:'请选择虚拟商品经营许可类型'}} </v>
-                            <v class="crk"></v>
-                        </v>
-                    </v>
-                </v>
+                <view class="aga cuj" wx:if="{{!brandUid}}">
+                    <view class="t">许可类型</view>
+                    <view bindtap="setDataBooleanChange" class="cur" data-path="showOperatePanel">
+                        <view class="crj">
+                            <view class="cus" style="color: {{brandType?'#58595B':'#9c9c9c'}}"> {{brandType?BRAND_DATA_MAP[brandType].title:'请选择虚拟商品经营许可类型'}} </view>
+                            <view class="crk"></view>
+                        </view>
+                    </view>
+                </view>
                 <block wx:if="{{brandType}}">
-                    <v class="aga">
-                        <v class="t">{{brandUid?BRAND_DATA_MAP[brandType].title:'证件照片'}}<text class="cuq">(*请上传原图)</text>
-                            <v bindtap="AS" class="a42" wx:if="{{BRAND_DATA_MAP[brandType].example}}">查看示例</v>
-                        </v>
-                        <v class="e9">
+                    <view class="aga">
+                        <view class="t">{{brandUid?BRAND_DATA_MAP[brandType].title:'证件照片'}}<text class="cuq">(*请上传原图)</text>
+                            <view bindtap="AS" class="a42" wx:if="{{BRAND_DATA_MAP[brandType].example}}">查看示例</view>
+                        </view>
+                        <view class="e9">
                             <ee useDefaultUpload bind:onGalleryUrlChange="AM" countOneLine="{{5}}" data-path="brandCertificate" galleryUrl="{{brandCertificate}}" isRect="{{false}}" itemHeight="{{116}}" itemWidth="{{116}}" length="{{3}}"></ee>
-                        </v>
-                    </v>
-                    <v class="aga cuk" wx:if="{{brandType===BRAND_TYPE.fireSafety}}">
-                        <v class="t">有效期</v>
-                        <v class="select-time-right">
-                            <v class="cul">
-                                <v bindtap="handleChange" class="cum" data-path="expireAtType" data-value="{{EXPIRE_TYPE.short}}">
+                        </view>
+                    </view>
+                    <view class="aga cuk" wx:if="{{brandType===BRAND_TYPE.fireSafety}}">
+                        <view class="t">有效期</view>
+                        <view class="select-time-right">
+                            <view class="cul">
+                                <view bindtap="handleChange" class="cum" data-path="expireAtType" data-value="{{EXPIRE_TYPE.short}}">
                                     <m select="{{expireAtType===EXPIRE_TYPE.short}}"></m>
                                     <text>有截止日期</text>
-                                </v>
-                                <v bindtap="handleChange" class="cum" data-path="expireAtType" data-value="{{EXPIRE_TYPE.long}}">
+                                </view>
+                                <view bindtap="handleChange" class="cum" data-path="expireAtType" data-value="{{EXPIRE_TYPE.long}}">
                                     <m select="{{expireAtType===EXPIRE_TYPE.long}}"></m>
                                     <text>长期</text>
-                                </v>
-                            </v>
-                            <v class="cun">若无有效截止日期，可选长期</v>
-                        </v>
-                    </v>
-                    <v class="aga cuj" wx:if="{{expireAtType===EXPIRE_TYPE.short}}">
-                        <v class="t">有效期截止至</v>
-                        <v class="cur">
+                                </view>
+                            </view>
+                            <view class="cun">若无有效截止日期，可选长期</view>
+                        </view>
+                    </view>
+                    <view class="aga cuj" wx:if="{{expireAtType===EXPIRE_TYPE.short}}">
+                        <view class="t">有效期截止至</view>
+                        <view class="cur">
                             <cb bind:change="changeEndDate" value="{{expireAtStr}}">
-                                <v class="crj">
-                                    <v class="cus" style="color: {{expireAtStr?'#58595B':'#9c9c9c'}}"> {{expireAtStr?expireAtStr:'选择日期'}} </v>
-                                    <v class="crk"></v>
-                                </v>
+                                <view class="crj">
+                                    <view class="cus" style="color: {{expireAtStr?'#58595B':'#9c9c9c'}}"> {{expireAtStr?expireAtStr:'选择日期'}} </view>
+                                    <view class="crk"></view>
+                                </view>
                             </cb>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </block>
             </block>
         </scroll-view>
-        <v class="jr awb">
-            <v bindtap="handleSubmit" class="btn">提交</v>
+        <view class="jr awb">
+            <view bindtap="handleSubmit" class="btn">提交</view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <d2 show showGrayBottomLine showSelectIcon bind:cancel="setDataBooleanChange" bind:onValueChange="onChooseChange" data-path="showOperatePanel" disabledMap="{{disabledMap}}" options="{{tabType===TAB_TYPE.virtual?virtual:operateList}}" showCancel="{{false}}" title="{{tabType===TAB_TYPE.virtual?'选择虚拟商品经营许可类型':'选择食品经营许可类型'}}" value="{{brandType}}" wx:if="{{showOperatePanel}}"></d2>
     <d2 show showGrayBottomLine showSelectIcon bind:cancel="setDataBooleanChange" bind:onValueChange="A_" data-path="showSelectProvincePanel" options="{{provinceOperateList}}" showCancel="{{false}}" title="选择注册省份" value="{{registerProvinceId}}" wx:if="{{showSelectProvincePanel}}"></d2>
     <p overHeader show slow bind:close="setDataBooleanChange" data-path="showCategoryPanel" title="选择食品类别" wx:if="{{showCategoryPanel}}">
-        <v class="cu9" slot="body">
-            <v class="b0m">食品类别请按照您上传的食品证照如实勾选</v>
+        <view class="cu9" slot="body">
+            <view class="b0m">食品类别请按照您上传的食品证照如实勾选</view>
             <scroll-view scrollY class="cu_">
-                <v bindtap="handleChangeCategory" class="cu-" data-type="{{item.type}}" wx:for="{{selectFoodCategoryList}}" wx:key="index">
-                    <v class="select-type-left">
-                        <v class="cvb">{{item.name}}</v>
-                        <v class="cvc" wx:if="{{item.desc}}">{{item.desc}}</v>
-                    </v>
+                <view bindtap="handleChangeCategory" class="cu-" data-type="{{item.type}}" wx:for="{{selectFoodCategoryList}}" wx:key="index">
+                    <view class="select-type-left">
+                        <view class="cvb">{{item.name}}</view>
+                        <view class="cvc" wx:if="{{item.desc}}">{{item.desc}}</view>
+                    </view>
                     <m select="{{foodCategoryMp[item.type]}}"></m>
-                </v>
+                </view>
             </scroll-view>
-            <v class="jr">
-                <v bindtap="yY" class="btn">确认</v>
-            </v>
+            <view class="jr">
+                <view bindtap="yY" class="btn">确认</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <p overHeader show slow bind:close="setDataBooleanChange" data-path="showBusinessPanel" title="选择经营范围" wx:if="{{showBusinessPanel}}">
-        <v class="cu9" slot="body">
-            <v bindtap="{{brandType===BRAND_TYPE.foodBusiness?'Bb':''}}" class="b0m">经营范围请按照您上传的食品证照如实勾选 <v class="cqr" wx:if="{{brandType===BRAND_TYPE.foodBusiness}}"></v>
-            </v>
+        <view class="cu9" slot="body">
+            <view bindtap="{{brandType===BRAND_TYPE.foodBusiness?'Bb':''}}" class="b0m">经营范围请按照您上传的食品证照如实勾选 <view class="cqr" wx:if="{{brandType===BRAND_TYPE.foodBusiness}}"></view>
+            </view>
             <scroll-view scrollY class="cu_" scrollIntoView="{{businessScrollIntoView}}">
                 <block wx:if="{{brandType===BRAND_TYPE.foodBusiness}}">
                     <block wx:for="{{businessGroupList}}" wx:key="index">
                         <block wx:if="{{item.children}}">
-                            <v bindtap="Bh" class="cu-" data-key="{{item.key}}" id="business-group-{{item.key}}">
-                                <v class="select-type-left">
-                                    <v class="cvb">{{item.name}}</v>
-                                    <v class="cvc" wx:if="{{item.desc}}">{{item.desc}}</v>
-                                </v>
+                            <view bindtap="Bh" class="cu-" data-key="{{item.key}}" id="business-group-{{item.key}}">
+                                <view class="select-type-left">
+                                    <view class="cvb">{{item.name}}</view>
+                                    <view class="cvc" wx:if="{{item.desc}}">{{item.desc}}</view>
+                                </view>
                                 <m select="{{businessGroupMp[item.key]}}"></m>
-                            </v>
+                            </view>
                             <block wx:if="{{businessGroupExpanded[item.key]}}">
-                                <v bindtap="Bi" class="cu- cva" data-extra="{{child.extra?1:0}}" data-key="{{item.key}}" data-type="{{child.type}}" wx:for="{{item.children}}" wx:for-item="child" wx:key="type">
-                                    <v class="select-type-left">
-                                        <v class="cvb">{{child.name}}</v>
-                                        <v class="cvc" wx:if="{{child.desc}}">{{child.desc}}</v>
-                                    </v>
+                                <view bindtap="Bi" class="cu- cva" data-extra="{{child.extra?1:0}}" data-key="{{item.key}}" data-type="{{child.type}}" wx:for="{{item.children}}" wx:for-item="child" wx:key="type">
+                                    <view class="select-type-left">
+                                        <view class="cvb">{{child.name}}</view>
+                                        <view class="cvc" wx:if="{{child.desc}}">{{child.desc}}</view>
+                                    </view>
                                     <m select="{{businessScopeMp[child.type]}}"></m>
-                                </v>
+                                </view>
                             </block>
                         </block>
-                        <v bindtap="Be" class="cu-" data-type="{{item.type}}" wx:else>
-                            <v class="select-type-left">
-                                <v class="cvb">{{item.name}}</v>
-                            </v>
+                        <view bindtap="Be" class="cu-" data-type="{{item.type}}" wx:else>
+                            <view class="select-type-left">
+                                <view class="cvb">{{item.name}}</view>
+                            </view>
                             <m select="{{businessScopeMp[item.type]}}"></m>
-                        </v>
+                        </view>
                     </block>
                 </block>
                 <block wx:else>
-                    <v bindtap="Be" class="cu-" data-type="{{item.type}}" wx:for="{{selectBusinessList}}" wx:key="index">
-                        <v class="select-type-left">
-                            <v class="cvb">{{item.name}}</v>
-                        </v>
+                    <view bindtap="Be" class="cu-" data-type="{{item.type}}" wx:for="{{selectBusinessList}}" wx:key="index">
+                        <view class="select-type-left">
+                            <view class="cvb">{{item.name}}</view>
+                        </view>
                         <m select="{{businessScopeMp[item.type]}}"></m>
-                    </v>
+                    </view>
                 </block>
             </scroll-view>
-            <v class="jr">
-                <v bindtap="Bk" class="btn">确认</v>
-            </v>
+            <view class="jr">
+                <view bindtap="Bk" class="btn">确认</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </p>
     <c bind:close="Bc" canBgClose="{{false}}" closeType="inner" wx:if="{{showBusinessGuide}}">
-        <v class="cuy">
-            <v class="cuz">经营范围选择说明</v>
+        <view class="cuy">
+            <view class="cuz">经营范围选择说明</view>
             <scroll-view scrollY class="cu0">
-                <v class="cu1">
-                    <v class="cu2 cu3">
-                        <v class="cu4">证照上的范围</v>
-                        <v class="cu4">快团团上可勾选范围</v>
-                    </v>
-                    <v class="cu2">
-                        <v class="cu4">仅有<text class="cu5">【预包装食品】</text>
-                        </v>
-                        <v class="cu4"> 2选1 <v class="cu6">*预包装食品(含冷藏冷冻食品)</v>
-                            <v class="cu6">*预包装食品(不含冷藏冷冻食品)</v>
-                        </v>
-                    </v>
-                    <v class="cu2">
-                        <v class="cu4">仅有<text class="cu5">【散装食品】</text>
-                        </v>
-                        <v class="cu4"> 3选1 <v class="cu6">*散装食品(含冷藏冷冻食品)</v>
-                            <v class="cu6">*散装食品(不含冷藏冷冻食品)</v>
-                            <v class="cu6">*散装食品(不含散装熟食)</v>
-                        </v>
-                    </v>
-                    <v class="cu2">
-                        <v class="cu4">仅有<text class="cu5">【预包装食品+散装食品】</text>
-                        </v>
-                        <v class="cu4"> 预包装食品（2选1）： <v class="cu6">· 预包装食品(含冷藏冷冻食品)</v>
-                            <v class="cu6">· 预包装食品(不含冷藏冷冻食品)</v> 散装食品（3选1）： <v class="cu6">· 散装食品(含冷藏冷冻食品)</v>
-                            <v class="cu6">· 散装食品(不含冷藏冷冻食品)</v>
-                            <v class="cu6">· 散装食品(不含散装熟食)</v>
-                        </v>
-                    </v>
-                    <v class="cu2">
-                        <v class="cu4">散装食品(含散装熟食)</v>
-                        <v class="cu4 cu7">证照范围必须明确标注，才可勾选</v>
-                    </v>
-                    <v class="cu2">
-                        <v class="cu4">多个范围</v>
-                        <v class="cu4">证照范围有什么勾什么</v>
-                    </v>
-                </v>
-                <v class="cu8">特殊食品（保健食品、特医食品、婴幼儿配方乳粉等）：证照含预包装食品或明确标注特殊食品，即可勾选</v>
+                <view class="cu1">
+                    <view class="cu2 cu3">
+                        <view class="cu4">证照上的范围</view>
+                        <view class="cu4">快团团上可勾选范围</view>
+                    </view>
+                    <view class="cu2">
+                        <view class="cu4">仅有<text class="cu5">【预包装食品】</text>
+                        </view>
+                        <view class="cu4"> 2选1 <view class="cu6">*预包装食品(含冷藏冷冻食品)</view>
+                            <view class="cu6">*预包装食品(不含冷藏冷冻食品)</view>
+                        </view>
+                    </view>
+                    <view class="cu2">
+                        <view class="cu4">仅有<text class="cu5">【散装食品】</text>
+                        </view>
+                        <view class="cu4"> 3选1 <view class="cu6">*散装食品(含冷藏冷冻食品)</view>
+                            <view class="cu6">*散装食品(不含冷藏冷冻食品)</view>
+                            <view class="cu6">*散装食品(不含散装熟食)</view>
+                        </view>
+                    </view>
+                    <view class="cu2">
+                        <view class="cu4">仅有<text class="cu5">【预包装食品+散装食品】</text>
+                        </view>
+                        <view class="cu4"> 预包装食品（2选1）： <view class="cu6">· 预包装食品(含冷藏冷冻食品)</view>
+                            <view class="cu6">· 预包装食品(不含冷藏冷冻食品)</view> 散装食品（3选1）： <view class="cu6">· 散装食品(含冷藏冷冻食品)</view>
+                            <view class="cu6">· 散装食品(不含冷藏冷冻食品)</view>
+                            <view class="cu6">· 散装食品(不含散装熟食)</view>
+                        </view>
+                    </view>
+                    <view class="cu2">
+                        <view class="cu4">散装食品(含散装熟食)</view>
+                        <view class="cu4 cu7">证照范围必须明确标注，才可勾选</view>
+                    </view>
+                    <view class="cu2">
+                        <view class="cu4">多个范围</view>
+                        <view class="cu4">证照范围有什么勾什么</view>
+                    </view>
+                </view>
+                <view class="cu8">特殊食品（保健食品、特医食品、婴幼儿配方乳粉等）：证照含预包装食品或明确标注特殊食品，即可勾选</view>
             </scroll-view>
-        </v>
+        </view>
     </c>
     <an id="_wxModal"></an>
 </r>

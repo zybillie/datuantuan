@@ -1,15 +1,15 @@
 <c bind:close="cG" closeType="inner" data-event-name="close">
-    <v class="dqg">
-        <v class="va">{{title}}</v>
-        <v class="arq">
+    <view class="dqg">
+        <view class="va">{{title}}</view>
+        <view class="arq">
             <input bindblur="handleStandardBlur" bindinput="L" class="drl" data-max="{{maxExtraRate}}" data-path="inputText" placeholder="请输入" placeholderStyle="color:#9c9c9c" type="digit" value="{{inputText}}"></input>
             <text class="emu">%</text>
-        </v>
-        <v class="m2">专属佣金比例最多为<text class="ll">{{maxExtraRate}}%</text>
-        </v>
-        <v class="z">
-            <v bindtap="handleReset" class="btn a76">重置</v>
-            <v bindtap="handleConfirm" class="btn uo">确定</v>
-        </v>
-    </v>
+        </view>
+        <view class="m2">专属佣金比例最多为<text class="ll">{{maxExtraRate}}%</text>
+        </view>
+        <view class="z">
+            <view bindtap="handleReset" class="btn a76">重置</view>
+            <view bindtap="handleConfirm" class="btn uo">确定</view>
+        </view>
+    </view>
 </c>

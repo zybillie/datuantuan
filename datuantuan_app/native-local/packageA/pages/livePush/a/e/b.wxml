@@ -1,35 +1,35 @@
-<v class="iai">
-    <v bindtap="showOnline" class="iaj">
-        <v class="y5">{{realtimeCount||'-'}}</v>
-        <v class="lq">本场观看 <g externalClass="aio" src="{{imgUtil.getCDNImgURL('wx/2584')}}"></g>
-        </v>
-    </v>
-    <v class="iaj">
-        <v class="y5">{{orderCount||'-'}}</v>
-        <v class="lq"> 购买记录 </v>
-    </v>
-    <v class="iaj">
-        <v class="y5">{{payed||'-'}}</v>
-        <v class="lq">支付金额</v>
-    </v>
-</v>
-<v bindtap="close" class="k3 {{liveSummary.visible?'h4':'t6'}}"></v>
-<v class="iak {{liveSummary.visible?'h4':'t6'}}">
-    <v class="ial">
-        <v bindtap="we" class="ian {{liveSummary.current===0&&'bla'}} iap">本场观众</v>
-    </v>
+<view class="iai">
+    <view bindtap="showOnline" class="iaj">
+        <view class="y5">{{realtimeCount||'-'}}</view>
+        <view class="lq">本场观看 <g externalClass="aio" src="{{imgUtil.getCDNImgURL('wx/2584')}}"></g>
+        </view>
+    </view>
+    <view class="iaj">
+        <view class="y5">{{orderCount||'-'}}</view>
+        <view class="lq"> 购买记录 </view>
+    </view>
+    <view class="iaj">
+        <view class="y5">{{payed||'-'}}</view>
+        <view class="lq">支付金额</view>
+    </view>
+</view>
+<view bindtap="close" class="k3 {{liveSummary.visible?'h4':'t6'}}"></view>
+<view class="iak {{liveSummary.visible?'h4':'t6'}}">
+    <view class="ial">
+        <view bindtap="we" class="ian {{liveSummary.current===0&&'bla'}} iap">本场观众</view>
+    </view>
     <swiper bindanimationfinish="" bindchange="qV" class="iam" current="{{liveSummary.current}}" duration="{{animateDuration}}">
         <swiper-item itemId="0">
-            <v wx:if="{{liveSummary.online.list.length>0}}">
+            <view wx:if="{{liveSummary.online.list.length>0}}">
                 <scroll-view scrollX scrollY class="h-7">
                     <xc item="{{item}}" wx:for="{{liveSummary.online.list}}" wx:key="index"></xc>
-                    <v class="b2m" wx:if="{{liveSummary.online.list.length>=100}}">以上是前100个在线用户</v>
-                    <v class="b2m" wx:if="{{liveSummary.online.list.length<100&&liveSummary.online.list.length>0}}">以上是全部在线观众～</v>
+                    <view class="b2m" wx:if="{{liveSummary.online.list.length>=100}}">以上是前100个在线用户</view>
+                    <view class="b2m" wx:if="{{liveSummary.online.list.length<100&&liveSummary.online.list.length>0}}">以上是全部在线观众～</view>
                 </scroll-view>
-            </v>
-            <v class="tt" wx:elif="{{!liveSummary.online.loading}}">
+            </view>
+            <view class="tt" wx:elif="{{!liveSummary.online.loading}}">
                 <bw bottomMarginRatio="1" hintText="一大波人正在赶来" topMarginRatio="1" type="remove"></bw>
-            </v>
+            </view>
         </swiper-item>
     </swiper>
-</v>
+</view>

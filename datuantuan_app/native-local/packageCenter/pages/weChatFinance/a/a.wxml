@@ -1,5 +1,5 @@
-<v class="p- {{showSubscribeGuide?'':'t6'}}">
+<view class="p- {{showSubscribeGuide?'':'t6'}}">
     <text class="d4">开启消息提醒，获取提现进度</text>
     <button bind:tap="goToMpArticle" class="fq-">开启</button>
-    <v bind:tap="close" class="fp"></v>
-</v>
+    <view bind:tap="close" class="fp"></view>
+</view>

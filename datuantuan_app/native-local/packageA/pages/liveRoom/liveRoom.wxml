@@ -1,18 +1,18 @@
 <r style="display: contents">
-    <v class="dd">
-        <v class="b17" style="{{liveInfo.status===LIVE_STATUS.PLAYING?liveInfo.coverStyle:''}}"></v>
+    <view class="dd">
+        <view class="b17" style="{{liveInfo.status===LIVE_STATUS.PLAYING?liveInfo.coverStyle:''}}"></view>
         <block wx:if="{{isNotStart}}">
             <el hideHeader immersiveBack showHeader="{{false}}"></el>
-            <v class="b16">
+            <view class="b16">
                 <g4 avatar="{{organizer.avatar}}" bind:end="initLive" endTime="{{liveShowConfigVo.liveShowStartTime}}" externalSourceId="{{liveInfo.externalSourceId}}" liveShowStartTime="{{liveShowConfigVo.liveShowStartTime}}" nickName="{{organizer.nickName}}" ownerUserNo="{{organizer.userNo}}" reserveRedPacketVo="{{reserveRedPacketVo}}" showCustomSubscribe="{{showCustomSubscribe}}" showId="{{liveInfo.showId}}" subscribeAccept="{{isSubscribeNotify}}" title="{{liveShowConfigVo.title}}"></g4>
-            </v>
+            </view>
         </block>
         <block wx:else>
             <hm display="{{toastInfo.displayToast}}" toastMessage="{{toastInfo.toastMessage}}" topValueInFixedPosition="{{toastInfo.topValueInFixedPosition}}"></hm>
-            <v class="b19 {{liveTip.visible?'aiq':''}}">
+            <view class="b19 {{liveTip.visible?'aiq':''}}">
                 <g externalClass="aio" src="{{liveTip.icon}}"></g>
-                <v class="aip">{{liveTip.desc}}</v>
-            </v>
+                <view class="aip">{{liveTip.desc}}</view>
+            </view>
             <view hidden="{{isClearScreen}}">
                 <hl customeHome bind:onHome="handle2Captain">
                     <hn audienceCountTip="{{audienceCountTip}}" bind:changeSubscribed="changeSubscribed" bind:subscribeLive="triggerSubscribe" isSubscribed="{{isSubscribed}}" organizer="{{organizer}}" slot="nav-item" wx:if="{{organizer.userNo}}"></hn>
@@ -20,7 +20,7 @@
             </view>
             <block wx:if="{{liveInfo.status===LIVE_STATUS.PLAYING}}">
                 <hk class="at" liveInfo="{{liveInfo}}" performance="{{performance}}" playUrlList="{{playUrlList}}" wx:if="{{canEnter}}"></hk>
-                <v bind:tap="toggleClearScreen" class="b1_ {{isClearScreen?'b1-':''}}" style="top: {{isClearScreen?0:$appData.headerInfo.navBarHeight+20}}px;"></v>
+                <view bind:tap="toggleClearScreen" class="b1_ {{isClearScreen?'b1-':''}}" style="top: {{isClearScreen?0:$appData.headerInfo.navBarHeight+20}}px;"></view>
                 <view hidden="{{isClearScreen}}">
                     <ho chatList="{{liveInfo.chatMessageList}}" live="{{liveInfo}}" showId="{{liveInfo.showId}}" userInfo="{{userInfo}}"></ho>
                 </view>
@@ -28,7 +28,7 @@
                 <hs bind:close="closeToast" bind:subscribeLive="subscribeLive" isSubscribed="{{isSubscribed}}" needGoToMpSubscribe="{{needGoToMpSubscribe}}" wx:if="{{isNeedToast&&canEnter}}"></hs>
             </block>
             <hp bindrefreshLive="refreshLive" liveInfo="{{liveInfo}}" organizer="{{organizer}}" wx:elif="{{liveInfo.status===LIVE_STATUS.END||liveInfo.status===LIVE_STATUS.NETWORKDOWN}}"></hp>
-            <v bindtap="handleShowFansCardDialog" class="at6" wx:if="{{fansCard.cardUrl}}"></v>
+            <view bindtap="handleShowFansCardDialog" class="at6" wx:if="{{fansCard.cardUrl}}"></view>
         </block>
         <block wx:if="{{liveInfo.status===LIVE_STATUS.PLAYING||isNotStart}}">
             <hh showConfirmModal="{{showConfirmModal}}"></hh>
@@ -38,11 +38,11 @@
                 <hq bind:showSharePanel="showSharePanel" showTip="{{showShareTips}}" wx:if="{{canShare&&canEnter}}"></hq>
             </view>
         </block>
-    </v>
+    </view>
     <eu supportPreview bind:close="hideSharePanel" preLoad="{{false}}" shareParams="{{shareParams}}" show="{{showSharePanel}}"></eu>
-    <v class="b15" style="left: {{currentNotice.positionX+16>582?582:currentNotice.positionX+16}}rpx;top: {{currentNotice.positionY+200}}rpx;" wx:if="{{currentNotice&&liveInfo.status===LIVE_STATUS.PLAYING}}">
+    <view class="b15" style="left: {{currentNotice.positionX+16>582?582:currentNotice.positionX+16}}rpx;top: {{currentNotice.positionY+200}}rpx;" wx:if="{{currentNotice&&liveInfo.status===LIVE_STATUS.PLAYING}}">
         <hc item="{{currentNotice}}"></hc>
-    </v>
+    </view>
     <bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0"></bp>
     <f7 bind:close="closeFansCardDialog" fansCard="{{fansCard}}" wx:if="{{showFansCardDialog}}"></f7>
     <ht bind:changeSubscribed="changeSubscribed" bind:toggleGoodsList="toggleGoodsList" isSubscribed="{{isSubscribed}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" ownerUserNo="{{organizer.userNo}}" showId="{{liveInfo.showId}}" wx:if="{{liveInfo.status===LIVE_STATUS.PLAYING}}"></ht>

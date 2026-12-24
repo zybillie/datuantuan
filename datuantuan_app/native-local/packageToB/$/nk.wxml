@@ -1,28 +1,28 @@
-<v class="hd8">
-    <v class="hd9 {{frontBillStatus===FrontBillStatus.match||frontBillStatus===FrontBillStatus.needBill?'':'g6z'}}">
+<view class="hd8">
+    <view class="hd9 {{frontBillStatus===FrontBillStatus.match||frontBillStatus===FrontBillStatus.needBill?'':'g6z'}}">
         <block wx:if="{{isB}}">对账{{frontBillStatus===FrontBillStatus.needCertificate||frontBillStatus===FrontBillStatus.needBill?'建议':'结果'}}：</block>
-        <v class="lq">
+        <view class="lq">
             <block wx:if="{{frontBillStatus===FrontBillStatus.match}}">已对账，账单流水已匹配</block>
             <block wx:elif="{{frontBillStatus===FrontBillStatus.priceNotMatch}}">凭证总金额与订单金额不符</block>
             <block wx:elif="{{frontBillStatus===FrontBillStatus.notMatch}}">账单流水未匹配，请仔细核对！</block>
             <block wx:elif="{{frontBillStatus===FrontBillStatus.needCertificate}}">凭证异常</block>
             <block wx:elif="{{frontBillStatus===FrontBillStatus.needBill}}">凭证已识别<block wx:if="{{isB}}">，请上传账单对账</block>
             </block>
-        </v>
-    </v>
-    <v class="ack" wx:for="{{list}}" wx:key="key">
+        </view>
+    </view>
+    <view class="ack" wx:for="{{list}}" wx:key="key">
         <g bindtap="previewImage" data-index="{{index}}" externalClass="g3" mode="aspectFill" src="{{item.url}}"></g>
-        <v class="ah-">
-            <v class="t">凭证{{index+1}}</v>
-            <v class="dl">支付方式：{{IdentifiedPayTypeMap[item.identifiedPayType]||'--'}}</v>
-            <v class="dl">付款金额：{{item.identifiedAmountYuan}}</v>
-            <v class="dl">付款时间：{{item.identifiedPayTimeStr||'--'}}</v>
-            <v class="dl">识别流水号：{{item.identifiedTransactionId||'--'}}</v>
-            <v class="dl hd_" wx:if="{{item.identifiedResult===IdentifiedResultType.NORMA}}">凭证已识别</v>
-            <v class=" dl g6z" wx:elif="{{item.identifiedResult===IdentifiedResultType.USED}}">凭证流水号重复，团员已上传过该凭证</v>
-            <v class="dl g6z" wx:elif="{{item.identifiedResult===IdentifiedResultType.PRICE_NOT_MATCH}}">凭证总金额与订单金额不符</v>
-            <v class="dl g6z" wx:elif="{{item.identifiedResult===IdentifiedResultType.TIME_ERROR}}">凭证付款时间在下单之前</v>
-        </v>
-        <v bindtap="handleDelete" class="dyo" data-index="{{index}}" wx:if="{{canModify}}">删除</v>
-    </v>
-</v>
+        <view class="ah-">
+            <view class="t">凭证{{index+1}}</view>
+            <view class="dl">支付方式：{{IdentifiedPayTypeMap[item.identifiedPayType]||'--'}}</view>
+            <view class="dl">付款金额：{{item.identifiedAmountYuan}}</view>
+            <view class="dl">付款时间：{{item.identifiedPayTimeStr||'--'}}</view>
+            <view class="dl">识别流水号：{{item.identifiedTransactionId||'--'}}</view>
+            <view class="dl hd_" wx:if="{{item.identifiedResult===IdentifiedResultType.NORMA}}">凭证已识别</view>
+            <view class=" dl g6z" wx:elif="{{item.identifiedResult===IdentifiedResultType.USED}}">凭证流水号重复，团员已上传过该凭证</view>
+            <view class="dl g6z" wx:elif="{{item.identifiedResult===IdentifiedResultType.PRICE_NOT_MATCH}}">凭证总金额与订单金额不符</view>
+            <view class="dl g6z" wx:elif="{{item.identifiedResult===IdentifiedResultType.TIME_ERROR}}">凭证付款时间在下单之前</view>
+        </view>
+        <view bindtap="handleDelete" class="dyo" data-index="{{index}}" wx:if="{{canModify}}">删除</view>
+    </view>
+</view>

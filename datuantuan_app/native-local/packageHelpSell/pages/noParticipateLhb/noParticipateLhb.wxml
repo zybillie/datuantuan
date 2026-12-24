@@ -4,8 +4,8 @@
         <cn bind:handleShare="handleShare" bind:updateFeedsItem="updateFeedsItem" canCreateModifyGroup="{{canCreateModifyGroup}}" index="{{index}}" item="{{item}}" wx:for="{{feedsList}}" wx:key="index"></cn>
         <t></t>
     </block>
-    <v class="tt" wx:elif="{{!isLoading}}">
+    <view class="tt" wx:elif="{{!isLoading}}">
         <bw hintText="暂无数据"></bw>
-    </v>
+    </view>
     <eu bind:close="hideShare" shareInfo="{{shareInfo}}" shareTrackingInfo="{{shareTrackingInfo}}" show="{{showShare}}"></eu>
 </r>

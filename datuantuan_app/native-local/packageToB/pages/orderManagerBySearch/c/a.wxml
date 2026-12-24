@@ -1,32 +1,32 @@
 <c bind:close="handleClose" closeType="inner">
-    <v class="div">
+    <view class="div">
         <block wx:if="{{showActivity}}">
-            <v class="t">提货确认</v>
-            <v class="h6w">团长标记提货不作为团员收货凭证，建议引导团员扫码核销或确认收货</v>
+            <view class="t">提货确认</view>
+            <view class="h6w">团长标记提货不作为团员收货凭证，建议引导团员扫码核销或确认收货</view>
         </block>
         <block wx:else>
-            <v class="t">核销商品确认</v>
-            <v class="h6v" wx:if="{{hasGroupOrder}}">拼团订单核销后将自动免拼</v>
-            <v class="h6w" wx:else>建议引导团员扫码核销或确认收货</v>
+            <view class="t">核销商品确认</view>
+            <view class="h6v" wx:if="{{hasGroupOrder}}">拼团订单核销后将自动免拼</view>
+            <view class="h6w" wx:else>建议引导团员扫码核销或确认收货</view>
         </block>
         <scroll-view scrollY class="acj">
-            <v class="ack" wx:for="{{manageParentOrderList}}" wx:for-item="parentOrder" wx:key="index">
-                <v class="apx">
-                    <v class="dj">{{parentOrder.participateNo}}</v>
+            <view class="ack" wx:for="{{manageParentOrderList}}" wx:for-item="parentOrder" wx:key="index">
+                <view class="apx">
+                    <view class="dj">{{parentOrder.participateNo}}</view>
                     <j externalClass="h" src="{{parentOrder.avatar}}"></j>
-                    <v class="j2">{{parentOrder.nickName}}</v>
-                </v>
-                <v class="s- hhm">
-                    <v class="dzy hhm" wx:if="{{showActivity}}"> {{parentOrder.activityTitle}} </v>
-                    <v class="eh_ hhm" wx:for="{{parentOrder.subOrderList}}" wx:for-item="subOrder" wx:key="subOrderSn">
-                        <v class="j2">{{subOrder.goodsName}}{{subOrder.goodsSpecification?'('+subOrder.goodsSpecification+')':''}}</v>
-                        <v class="g5">{{subOrder.chooseNumber>0?'+':''}}{{subOrder.chooseNumber}}件</v>
-                    </v>
-                </v>
-            </v>
+                    <view class="j2">{{parentOrder.nickName}}</view>
+                </view>
+                <view class="s- hhm">
+                    <view class="dzy hhm" wx:if="{{showActivity}}"> {{parentOrder.activityTitle}} </view>
+                    <view class="eh_ hhm" wx:for="{{parentOrder.subOrderList}}" wx:for-item="subOrder" wx:key="subOrderSn">
+                        <view class="j2">{{subOrder.goodsName}}{{subOrder.goodsSpecification?'('+subOrder.goodsSpecification+')':''}}</view>
+                        <view class="g5">{{subOrder.chooseNumber>0?'+':''}}{{subOrder.chooseNumber}}件</view>
+                    </view>
+                </view>
+            </view>
         </scroll-view>
-        <v class="ha">
-            <v bindtap="handleConfirm" class="lm">{{showActivity?'确认提货':'确认核销'}}</v>
-        </v>
-    </v>
+        <view class="ha">
+            <view bindtap="handleConfirm" class="lm">{{showActivity?'确认提货':'确认核销'}}</view>
+        </view>
+    </view>
 </c>

@@ -1,12 +1,12 @@
 <s bind:loadMore="ku" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="transparent" noMoreText="">
-    <v class="ees" wx:for="{{list}}" wx:key="categoryId">
-        <v class="eet">
-            <v class="due">{{item.categoryName}}</v>
-            <v bindtap="setDataBooleanChange" class="eew" data-path="list[{{index}}].fold"> {{item.fold?'展开':'收起'}} <a src="wx/f6db" vClass="eex {{item.fold?'':'eey'}}"></a>
-            </v>
-        </v>
-        <v class="eeu {{item.fold?'ccw':''}}" style="height: {{item.fold?0:item.height}}rpx">
-            <v bindtap="handleSelect" class="f9 {{selectMap[label.labelId]?'gu':''}}" data-id="{{label.labelId}}" wx:for="{{item.labelVolist}}" wx:for-item="label" wx:key="labelId">{{label.labelName}}</v>
-        </v>
-    </v>
+    <view class="ees" wx:for="{{list}}" wx:key="categoryId">
+        <view class="eet">
+            <view class="due">{{item.categoryName}}</view>
+            <view bindtap="setDataBooleanChange" class="eew" data-path="list[{{index}}].fold"> {{item.fold?'展开':'收起'}} <a src="wx/f6db" vClass="eex {{item.fold?'':'eey'}}"></a>
+            </view>
+        </view>
+        <view class="eeu {{item.fold?'ccw':''}}" style="height: {{item.fold?0:item.height}}rpx">
+            <view bindtap="handleSelect" class="f9 {{selectMap[label.labelId]?'gu':''}}" data-id="{{label.labelId}}" wx:for="{{item.labelVolist}}" wx:for-item="label" wx:key="labelId">{{label.labelName}}</view>
+        </view>
+    </view>
 </s>

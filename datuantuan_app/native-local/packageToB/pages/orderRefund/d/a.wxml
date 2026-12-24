@@ -1,54 +1,54 @@
-<v bind:tap="handleSelect" class="h7a">
-    <v class="hx8 a04" wx:if="{{item.supplyPurchaseStatus===SUPPLY_PURCHASE_STATUS.NOT_PURCHASED}}"> 待进货 </v>
-    <v class="hx8 yw" wx:if="{{item.supplyPurchaseStatus===SUPPLY_PURCHASE_STATUS.PURCHASED}}"> 已进货 </v>
-    <v class="hx8 a04" wx:if="{{item.purchaseStatusText}}"> {{item.purchaseStatusText}} </v>
-    <v class="de-">
+<view bind:tap="handleSelect" class="h7a">
+    <view class="hx8 a04" wx:if="{{item.supplyPurchaseStatus===SUPPLY_PURCHASE_STATUS.NOT_PURCHASED}}"> 待进货 </view>
+    <view class="hx8 yw" wx:if="{{item.supplyPurchaseStatus===SUPPLY_PURCHASE_STATUS.PURCHASED}}"> 已进货 </view>
+    <view class="hx8 a04" wx:if="{{item.purchaseStatusText}}"> {{item.purchaseStatusText}} </view>
+    <view class="de-">
         <m select="{{item.selected}}"></m>
-    </v>
-    <v class="adg {{item.disabled?'b':''}}">
-        <v class="d0"> {{item.showGoodsName}} </v>
-        <v class="h7b">
-            <v class="h7c">
-                <v class="h7d">
+    </view>
+    <view class="adg {{item.disabled?'b':''}}">
+        <view class="d0"> {{item.showGoodsName}} </view>
+        <view class="h7b">
+            <view class="h7c">
+                <view class="h7d">
                     <text class="h7e">有效件数{{item.validGoodsNumber}}件</text>
                     <text class="can-cancel-number">(可取消{{item.availableCancelNumber}}件)</text>
-                </v>
-                <v class="h7f">
+                </view>
+                <view class="h7f">
                     <text class="a-y">共{{item.goodsNumber}}件</text>
                     <text wx:if="{{item.needVerificationNumber>0}}">，待核销{{item.needVerificationNumber}}件</text>
                     <text wx:else>已全部核销</text>
                     <text wx:if="{{item.alreadyCancelNumber>0}}">，已取消{{item.alreadyCancelNumber}}件</text>
-                </v>
-            </v>
-            <v catch:tap="Yg" class="h7g" wx:if="{{canCancel}}">
-                <v class="gdd">取消数量</v>
-                <v class="h7h {{item.selected?'lz':''}}">
+                </view>
+            </view>
+            <view catch:tap="Yg" class="h7g" wx:if="{{canCancel}}">
+                <view class="gdd">取消数量</view>
+                <view class="h7h {{item.selected?'lz':''}}">
                     <xb bind:change="Yi" max="{{item.maxChooseNumber}}" min="{{item.minChooseNumber}}" number="{{item.chooseNumber}}"></xb>
-                </v>
-            </v>
-        </v>
-        <v class="agm">
-            <v class="h7i">
-                <v class="h7j">
+                </view>
+            </view>
+        </view>
+        <view class="agm">
+            <view class="h7i">
+                <view class="h7j">
                     <text class="h7k">剩余可退￥{{item.refundableGoodsAmountStr}}</text>
                     <text wx:if="{{item.refundGoodsAmount>0}}">(已退￥{{item.refundGoodsAmountStr}})</text>
-                </v>
-                <v class="h7l">
+                </view>
+                <view class="h7l">
                     <text class="bq9">商品总价￥{{item.goodsAmountStr}}</text>
                     <text wx:if="{{item.merchantDiscount>0}}">，店铺优惠￥{{item.merchantDiscountStr}}</text>
                     <text>，实收￥{{item.realGoodsAmountStr}}(￥{{item.goodsPriceExcludeMerchantDiscountStr}}/件)</text>
-                </v>
-            </v>
-            <v catch:tap="Yh" class="h0r">
-                <v class="gdd">退款金额</v>
-                <v class="f12 {{item.selected?'lz':''}}">
-                    <v class="ash">
-                        <v class="lj">￥</v>
-                        <v class="bz4" wx:if="{{item.disabled}}"> {{item.refundAmountInput}} </v>
+                </view>
+            </view>
+            <view catch:tap="Yh" class="h0r">
+                <view class="gdd">退款金额</view>
+                <view class="f12 {{item.selected?'lz':''}}">
+                    <view class="ash">
+                        <view class="lj">￥</view>
+                        <view class="bz4" wx:if="{{item.disabled}}"> {{item.refundAmountInput}} </view>
                         <f3 customInput focus bindblur="handleAmountBlur" bindinput="handleAmountInput" class="item-input" inputValue="{{item.refundAmountInput}}" inputareaClass="h0s" placeholder="0" type="digit" wx:else></f3>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

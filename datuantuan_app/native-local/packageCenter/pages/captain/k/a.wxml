@@ -1,21 +1,21 @@
 <import src="../../../../d/i/a.wxml"></import>
-<v catch:tap="ng" class="item">
-    <v class="b50">
-        <v class="left">
-            <v class="abm">专题</v>
-            <v class="t">{{title}}</v>
-        </v>
-        <v class="right">
-            <v class="h1">{{subTitle}}</v>
-        </v>
-    </v>
-    <v class="dd">
-        <v class="tr" wx:for="{{fmtActivityFeedList}}">
-            <v class="hlb">
+<view catch:tap="ng" class="item">
+    <view class="b50">
+        <view class="left">
+            <view class="abm">专题</view>
+            <view class="t">{{title}}</view>
+        </view>
+        <view class="right">
+            <view class="h1">{{subTitle}}</view>
+        </view>
+    </view>
+    <view class="dd">
+        <view class="tr" wx:for="{{fmtActivityFeedList}}">
+            <view class="hlb">
                 <g externalClass="s7" externalStyle="{{fmtActivityFeedList.length>3?'width: 200rpx;':''}}" mode="aspectFill" resizeWidth="318" src="{{item.goodsPic}}"></g>
                 <template is="label-base" data="{{label:item.showLabelVo.bottomBannerLabelList[0],__preClass:'__desc'}}" wx:if="{{item.showLabelVo.bottomBannerLabelList&&item.showLabelVo.bottomBannerLabelList[0]}}"></template>
-            </v>
+            </view>
             <template is="label-base" data="{{label:item.showLabelVo.underBannerLabelList[0],__preClass:'__price-wrap'}}" wx:if="{{item.showLabelVo.underBannerLabelList&&item.showLabelVo.underBannerLabelList[0]}}"></template>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

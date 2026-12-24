@@ -1,27 +1,27 @@
-<v class="id6">
-    <v class="t">请验证该账号的信息</v>
-    <v class="id7">{{authInfo.question_desc}}</v>
-    <v class="id8" wx:if="{{authInfo.question_style===QUESTION_STYLE.TextSelect}}">
-        <v class="id9">
-            <v bind:tap="onSelect" class="id_" data-index="{{index}}" wx:for="{{authInfo.options}}" wx:key="index">
-                <v className="left-item-info">
-                    <v className="left-item-info-text">{{item}}</v>
-                </v>
+<view class="id6">
+    <view class="t">请验证该账号的信息</view>
+    <view class="id7">{{authInfo.question_desc}}</view>
+    <view class="id8" wx:if="{{authInfo.question_style===QUESTION_STYLE.TextSelect}}">
+        <view class="id9">
+            <view bind:tap="onSelect" class="id_" data-index="{{index}}" wx:for="{{authInfo.options}}" wx:key="index">
+                <view className="left-item-info">
+                    <view className="left-item-info-text">{{item}}</view>
+                </view>
                 <image class="gp ieb" src="https://promotion.pddpic.com/promo/ktt/wx/9d5d.jpg" wx:if="{{selected[index]}}"></image>
                 <i class="gp iec" wx:else></i>
-            </v>
-        </v>
-    </v>
-    <v class="ied" wx:elif="{{authInfo.question_style===QUESTION_STYLE.PicSelect}}">
-        <v class="ief">
-            <v bind:tap="onSelect" class="ieg" data-index="{{index}}" wx:for="{{authInfo.options}}" wx:key="index">
+            </view>
+        </view>
+    </view>
+    <view class="ied" wx:elif="{{authInfo.question_style===QUESTION_STYLE.PicSelect}}">
+        <view class="ief">
+            <view bind:tap="onSelect" class="ieg" data-index="{{index}}" wx:for="{{authInfo.options}}" wx:key="index">
                 <image class="ieh" src="{{item}}"></image>
                 <image class="gp iee" src="https://promotion.pddpic.com/promo/ktt/wx/9d5d.jpg" wx:if="{{selected[index]}}"></image>
                 <i class="gp" wx:else></i>
-            </v>
-        </v>
-    </v>
-    <v class="h9">
-        <v catchtap="handleVerify" class="iei">确认</v>
-    </v>
-</v>
+            </view>
+        </view>
+    </view>
+    <view class="h9">
+        <view catchtap="handleVerify" class="iei">确认</view>
+    </view>
+</view>

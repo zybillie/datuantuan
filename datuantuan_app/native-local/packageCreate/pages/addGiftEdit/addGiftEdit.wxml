@@ -1,81 +1,81 @@
 <r style="display: contents">
     <el usePlace title="添加{{isFromLuckyWheel?'奖品':'赠品'}}"></el>
-    <v class="dru">
-        <v class="rr" wx:if="{{!isFromLuckyWheel}}">
-            <v class="t">赠品</v>
-            <v bindtap="handleGoodsImport" class="drw">从商品库导入</v>
-        </v>
-        <v class="dot">
-            <v class="bfw">名称<text class="dok">*</text>
-            </v>
-            <v class="right">
+    <view class="dru">
+        <view class="rr" wx:if="{{!isFromLuckyWheel}}">
+            <view class="t">赠品</view>
+            <view bindtap="handleGoodsImport" class="drw">从商品库导入</view>
+        </view>
+        <view class="dot">
+            <view class="bfw">名称<text class="dok">*</text>
+            </view>
+            <view class="right">
                 <input bindblur="handleStandardBlur" bindinput="L" class="ash" confirmType="next" data-maxlength="{{15}}" data-path="goodsInfo.goodsName" placeholder="请输入名称" placeholderClass="c" value="{{goodsInfo.goodsName}}"></input>
-            </v>
-        </v>
+            </view>
+        </view>
         <li bind:handleCheck="gw" bind:select="changeShowSelectCategoryPanel" canPassQualification="{{canPassQualification}}" checkType="{{qualificationCheckType}}" missingQualificationAuditing="{{missingQualificationAuditing}}" qualificationMsg="{{qualificationMsg}}" showCategoryName="{{goodsInfo.showCategoryName}}"></li>
-        <v class="dot">
-            <v class="bfw">商品编码</v>
-            <v class="right">
+        <view class="dot">
+            <view class="bfw">商品编码</view>
+            <view class="right">
                 <input bindblur="handleStandardBlur" bindinput="L" class="ash" confirmType="next" data-maxlength="{{30}}" data-path="goodsInfo.externalSkuId" placeholder="用于供应链订单统计和追踪" placeholderClass="c" value="{{goodsInfo.externalSkuId}}"></input>
-            </v>
-        </v>
+            </view>
+        </view>
         <block wx:if="{{isFromLuckyWheel}}">
-            <v class="dot">
-                <v class="bfw">奖品数量<text class="dok">*</text>
-                </v>
-                <v class="right">
+            <view class="dot">
+                <view class="bfw">奖品数量<text class="dok">*</text>
+                </view>
+                <view class="right">
                     <input bindblur="handleStandardBlur" bindinput="L" class="ash {{goodsInfo.prizeModelId&&goodsInfo.totalQuantity?'dry':''}}" confirmType="next" data-path="goodsInfo.totalQuantity" maxlength="{{4}}" placeholder="请输入奖品数量" placeholderClass="c" type="digit" value="{{goodsInfo.totalQuantity}}"></input>
                     <text class="gn" wx:if="{{goodsInfo.prizeModelId&&goodsInfo.totalQuantity}}">(已发{{goodsInfo.wonQuantity}}件, 可发放{{goodsInfo.totalQuantity-goodsInfo.wonQuantity||'0'}}件)</text>
-                </v>
-            </v>
-            <v class="dot">
-                <v class="bfw">中奖概率<text class="drx">(%)</text>
+                </view>
+            </view>
+            <view class="dot">
+                <view class="bfw">中奖概率<text class="drx">(%)</text>
                     <text class="dok">*</text>
-                </v>
-                <v class="right">
+                </view>
+                <view class="right">
                     <input bindblur="handleStandardBlur" bindinput="L" class="ash" confirmType="next" data-path="goodsInfo.winRate" data-type="price" maxlength="{{5}}" placeholder="请输入获得概率百分比" placeholderClass="c" type="digit" value="{{goodsInfo.winRate}}"></input>
-                </v>
-            </v>
-            <v class="dot">
-                <v class="bfw">物流方式<text class="dok">*</text>
-                </v>
-                <v catch:tap="changeLogistics" class="right">
+                </view>
+            </view>
+            <view class="dot">
+                <view class="bfw">物流方式<text class="dok">*</text>
+                </view>
+                <view catch:tap="changeLogistics" class="right">
                     <text class="{{expressText&&expressText!=='未设置'?'cx0':''}}">{{expressText||'请选择'}}</text>
-                    <v class="drz"></v>
-                </v>
-            </v>
+                    <view class="drz"></view>
+                </view>
+            </view>
         </block>
         <block wx:else>
-            <v class="dot">
-                <v class="bfw">商品数量</v>
-                <v class="c2x">
+            <view class="dot">
+                <view class="bfw">商品数量</view>
+                <view class="c2x">
                     <input bindblur="handleQuantityChange" bindinput="handleQuantityChange" class="ash" confirmType="next" placeholder="不限" placeholderClass="c" type="number" value="{{goodsInfo.quantityType===1?'':goodsInfo.totalQuantity}}"></input>
                     <lf goodsInfo="{{goodsInfo}}" groupName="售"></lf>
-                </v>
-            </v>
-            <v class="dot">
-                <v class="bfw">价格<text class="drx">(¥)</text>
-                </v>
-                <v class="right">
+                </view>
+            </view>
+            <view class="dot">
+                <view class="bfw">价格<text class="drx">(¥)</text>
+                </view>
+                <view class="right">
                     <input bindblur="handleStandardBlur" bindinput="L" class="ash" confirmType="next" data-max="500000" data-maxMessage="市场价最高500000" data-path="goodsInfo.marketPriceYuan" data-type="price" placeholder="请输入真实市场价，提升下单转化" placeholderClass="c" type="digit" value="{{goodsInfo.marketPriceYuan}}"></input>
-                </v>
-            </v>
+                </view>
+            </view>
         </block>
-        <v class="dr0">
-            <v class="bfw"> 商品图片 <text class="dl">
+        <view class="dr0">
+            <view class="bfw"> 商品图片 <text class="dl">
                     <text class="dp9">{{goodsInfo.goodsImg.url?1:0}}</text>/1</text>
-            </v>
+            </view>
             <cr isRect bind:onImgChange="handleImgChange" data="{{goodsInfo.goodsImg}}" itemHeight="{{212}}" itemWidth="{{212}}"></cr>
-        </v>
-    </v>
-    <v class="drv" wx:if="{{goodsPropTemplateList.length}}">
+        </view>
+    </view>
+    <view class="drv" wx:if="{{goodsPropTemplateList.length}}">
         <lg bind:changeGoodsPropSelect="gt" categoryInfo="{{goodsInfo.categoryInfo}}" disabled="{{goodsInfo.isDroneRegulatedGoods}}" goodsPropDataMp="{{goodsPropDataMp}}" goodsPropTemplateList="{{goodsPropTemplateList}}" id="goods-property-list"></lg>
-    </v>
+    </view>
     <t deltaHeight="152"></t>
-    <v bindtap="submit" class="ha">
-        <v class="b4o">保存</v>
+    <view bindtap="submit" class="ha">
+        <view class="b4o">保存</view>
         <t></t>
-    </v>
+    </view>
     <lh bind:close="gs" bind:select="gq" categoryInfo="{{goodsInfo.categoryInfo}}" categoryScene="{{categoryScene}}" show="{{showSelectCategoryPanel}}"></lh>
     <an id="_wxModal"></an>
 </r>

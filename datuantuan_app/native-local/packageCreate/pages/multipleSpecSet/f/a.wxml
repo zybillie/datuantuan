@@ -1,7 +1,7 @@
-<v class="hq7">
-    <v class="aga" wx:for="{{skuPropertyList}}" wx:key="index">
-        <v class="bz0">{{item.desc}}<text wx:if="{{skuPropRequire.isPropertyRequired(item,goodsPropDataMp)}}">*</text>
-        </v>
+<view class="hq7">
+    <view class="aga" wx:for="{{skuPropertyList}}" wx:key="index">
+        <view class="bz0">{{item.desc}}<text wx:if="{{skuPropRequire.isPropertyRequired(item,goodsPropDataMp)}}">*</text>
+        </view>
         <input bindblur="handleStandardBlur" bindinput="L" class="dlx" data-maxlength="100" data-maxlength-message="不能超过100个字" data-path="skuPropMap.{{item.name}}" placeholder="请输入{{item.desc}}" placeholderClass="aam" value="{{skuPropMap[item.name]}}"></input>
-    </v>
-</v>
+    </view>
+</view>

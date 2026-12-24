@@ -1,48 +1,48 @@
-<v class="aiy fo">
-    <v class="dy">
+<view class="aiy fo">
+    <view class="dy">
         <j externalClass="bb8" src="{{avatar||followerInfo.avatar}}">
-            <v class="bb9 {{followerInfo.isBlacklist?'bb_':''}}" wx:if="{{avatarText}}">{{avatarText}}</v>
+            <view class="bb9 {{followerInfo.isBlacklist?'bb_':''}}" wx:if="{{avatarText}}">{{avatarText}}</view>
         </j>
-        <v class="right">
-            <v class="bb-">
+        <view class="right">
+            <view class="bb-">
                 <text class="j">{{nickName||followerInfo.nickName}}</text>
-                <v class="abm ado" style="background-image: url({{imgUtil.getCDNImgURL(followerInfo.vipTagImg)}});" wx:if="{{followerInfo.vipTagImg}}"></v>
-                <v class="abm bb5" wx:if="{{followerInfo.subscribed}}">订</v>
-                <v class="abm bb7" wx:if="{{followerInfo.isDedicated}}">专属</v>
-                <v class="abm bb6" wx:elif="{{followerInfo.isHelpSell&&!noShowHelpSellTag}}">帮</v>
-            </v>
-            <v class="bca">
-                <v class="bcb" wx:if="{{followerInfo.fromRemark}}">备注：{{followerInfo.fromRemark}}</v>
-                <v class="bcb v4" wx:else>设置备注</v>
-                <v bindtap="hN" class="bcc" data-key="showRemarkPopup"></v>
-            </v>
-            <v class="bcd bce" wx:if="{{beHelpSellSourceStr}}">
+                <view class="abm ado" style="background-image: url({{imgUtil.getCDNImgURL(followerInfo.vipTagImg)}});" wx:if="{{followerInfo.vipTagImg}}"></view>
+                <view class="abm bb5" wx:if="{{followerInfo.subscribed}}">订</view>
+                <view class="abm bb7" wx:if="{{followerInfo.isDedicated}}">专属</view>
+                <view class="abm bb6" wx:elif="{{followerInfo.isHelpSell&&!noShowHelpSellTag}}">帮</view>
+            </view>
+            <view class="bca">
+                <view class="bcb" wx:if="{{followerInfo.fromRemark}}">备注：{{followerInfo.fromRemark}}</view>
+                <view class="bcb v4" wx:else>设置备注</view>
+                <view bindtap="hN" class="bcc" data-key="showRemarkPopup"></view>
+            </view>
+            <view class="bcd bce" wx:if="{{beHelpSellSourceStr}}">
                 <text>来源：</text>
                 <block wx:if="{{recUserNo}}">
                     <text>由</text>
-                    <v catchtap="hR" class="bcf">{{beHelpSellSourceStr}}</v>
+                    <view catchtap="hR" class="bcf">{{beHelpSellSourceStr}}</view>
                     <text>推荐</text>
                 </block>
                 <text wx:else>{{beHelpSellSourceStr}}</text>
-            </v>
-            <v catchtap="{{showMoreApplyRemark?'handleShowAll':''}}" class="bcg" wx:if="{{applyRemark}}">
+            </view>
+            <view catchtap="{{showMoreApplyRemark?'handleShowAll':''}}" class="bcg" wx:if="{{applyRemark}}">
                 <text>帮卖备注：</text>
                 <text class="bch">{{applyRemark}}</text>
-                <v class="a4u" wx:if="{{showMoreApplyRemark}}"></v>
-            </v>
-        </v>
-    </v>
+                <view class="a4u" wx:if="{{showMoreApplyRemark}}"></view>
+            </view>
+        </view>
+    </view>
     <block wx:if="{{!isCaptainFollower&&!noShowOperate}}">
-        <v class="bci">
-            <v bindtap="hM" class="a4p lz" wx:if="{{showCouponBtn}}">发专属红包</v>
-            <v bindtap="hH" class="a4p {{!followerInfo.isAdmin?'lz':''}} {{isCaptain||isSelfAdmin?'':'b'}}" data-value="{{ADMIN_OPERATYION_ID}}"> {{followerInfo.isAdmin?'取消':'设为'}}管理员 </v>
-            <v bindtap="hH" class="a4p {{!followerInfo.isHelpSell?'lz':''}}" data-value="{{HELPSELL_OPERATYION_ID}}"> {{followerInfo.isHelpSell?'取消':'设为'}}帮卖团长 </v>
-            <v bindtap="hN" class="a4p bcj" data-key="showOperationPanel"></v>
-        </v>
-        <v bindtap="hP" class="m0 {{showCouponBtn?'bck':''}}" wx:if="{{!isAdminPermPage&&followerInfo.isAdmin}}">
+        <view class="bci">
+            <view bindtap="hM" class="a4p lz" wx:if="{{showCouponBtn}}">发专属红包</view>
+            <view bindtap="hH" class="a4p {{!followerInfo.isAdmin?'lz':''}} {{isCaptain||isSelfAdmin?'':'b'}}" data-value="{{ADMIN_OPERATYION_ID}}"> {{followerInfo.isAdmin?'取消':'设为'}}管理员 </view>
+            <view bindtap="hH" class="a4p {{!followerInfo.isHelpSell?'lz':''}}" data-value="{{HELPSELL_OPERATYION_ID}}"> {{followerInfo.isHelpSell?'取消':'设为'}}帮卖团长 </view>
+            <view bindtap="hN" class="a4p bcj" data-key="showOperationPanel"></view>
+        </view>
+        <view bindtap="hP" class="m0 {{showCouponBtn?'bck':''}}" wx:if="{{!isAdminPermPage&&followerInfo.isAdmin}}">
             <text class="lj">管理员权限</text>
-            <v class="lk"> 已有{{adminAuthCnt}}项 <v class="bcl" wx:if="{{!isAdminPermPage}}"></v>
-            </v>
-        </v>
+            <view class="lk"> 已有{{adminAuthCnt}}项 <view class="bcl" wx:if="{{!isAdminPermPage}}"></view>
+            </view>
+        </view>
     </block>
-</v>
+</view>

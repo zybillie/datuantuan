@@ -1,34 +1,34 @@
-<v bind:tap="goToLocalLivingActivity" class="item">
+<view bind:tap="goToLocalLivingActivity" class="item">
     <j>
         <a lazyLoad externalStyle="{{item.isSoldOut?'opacity: 0.6':''}}" src="{{item.imageList[0]}}" vClass="s7"></a>
-        <v class="gy9" wx:if="{{item.storeName}}">
+        <view class="gy9" wx:if="{{item.storeName}}">
             <a src="wx/7749" vClass="gp"></a>
-            <v class="axz">{{item.storeName}}</v>
-        </v>
-        <v class="e90" wx:if="{{item.isSoldOut}}">已售罄</v>
+            <view class="axz">{{item.storeName}}</view>
+        </view>
+        <view class="e90" wx:if="{{item.isSoldOut}}">已售罄</view>
     </j>
-    <v class="s-">
-        <v class="gy_">
-            <v class="t {{item.isSoldOut?'gy-':''}}"> {{item.goodsName}} </v>
-            <v class="coz" wx:if="{{item.serviceTagList.length}}">
+    <view class="s-">
+        <view class="gy_">
+            <view class="t {{item.isSoldOut?'gy-':''}}"> {{item.goodsName}} </view>
+            <view class="coz" wx:if="{{item.serviceTagList.length}}">
                 <block wx:for="{{item.serviceTagList}}" wx:for-item="tagName">
-                    <v class="gza" wx:if="{{index>0}}"></v>
-                    <v class="abm">{{tagName}}</v>
+                    <view class="gza" wx:if="{{index>0}}"></view>
+                    <view class="abm">{{tagName}}</view>
                 </block>
-            </v>
-        </v>
-        <v class="gzb">
-            <v class="fxy {{item.isSoldOut?'gy-':''}}">
+            </view>
+        </view>
+        <view class="gzb">
+            <view class="fxy {{item.isSoldOut?'gy-':''}}">
                 <text>赚</text>
                 <text class="bfo">￥</text>
                 <text class="g5">{{item.fmtEarnPrice}}</text>
-            </v>
-            <v class="ddz">
-                <v class="bla {{item.isSoldOut?'gy-':''}}"> 售<text class="bfo">￥</text>{{item.fmtSalePrice}} </v>
-                <v class="gzc">
-                    <text class="bfo">￥</text>{{item.fmtMarketPrice}} </v>
-                <v class="an2 {{item.isSoldOut?'gy-':''}}" wx:if="{{item.fmtDiscount}}"> {{item.fmtDiscount}}折 </v>
-            </v>
-        </v>
-    </v>
-</v>
+            </view>
+            <view class="ddz">
+                <view class="bla {{item.isSoldOut?'gy-':''}}"> 售<text class="bfo">￥</text>{{item.fmtSalePrice}} </view>
+                <view class="gzc">
+                    <text class="bfo">￥</text>{{item.fmtMarketPrice}} </view>
+                <view class="an2 {{item.isSoldOut?'gy-':''}}" wx:if="{{item.fmtDiscount}}"> {{item.fmtDiscount}}折 </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,31 +1,31 @@
-<v class="dw" style="padding-top: {{kttHeader.statusBarHeight}}px; height: {{kttHeader.navBarHeight}}px;">
-    <v class="iad" style="width:{{kttHeader.menuLeft}}px;" wx:if="{{status==='ready'||status==='unauth'||status==='prepare'||status==='living'}}">
-        <v bindtap="wd" class="dml"></v>
-        <v class="iab" wx:if="{{status==='living'}}">
-            <v class="fo">
-                <v class="iag">
+<view class="dw" style="padding-top: {{kttHeader.statusBarHeight}}px; height: {{kttHeader.navBarHeight}}px;">
+    <view class="iad" style="width:{{kttHeader.menuLeft}}px;" wx:if="{{status==='ready'||status==='unauth'||status==='prepare'||status==='living'}}">
+        <view bindtap="wd" class="dml"></view>
+        <view class="iab" wx:if="{{status==='living'}}">
+            <view class="fo">
+                <view class="iag">
                     <g src="{{organizer.avatar}}"></g>
-                </v>
-                <v class="bhv">
-                    <v class="ho8">{{organizer.nickName}}</v>
-                    <v class="iah" wx:if="{{onlineCount&&onlineCount>0}}">在线{{onlineCount}}</v>
-                </v>
-            </v>
-            <v bindtap="wc" class="g0" wx:if="{{!isFromObs}}"></v>
-        </v>
-    </v>
-    <v class="iac" wx:elif="{{status==='end'}}">
-        <v bindtap="goHome" class="iae"></v>
-        <v class="iaf" wx:if="{{exitTime>1}}">回到首页</v>
-    </v>
-</v>
-<v class="b35" wx:if="{{status==='end'}}">
-    <v class="b36">
+                </view>
+                <view class="bhv">
+                    <view class="ho8">{{organizer.nickName}}</view>
+                    <view class="iah" wx:if="{{onlineCount&&onlineCount>0}}">在线{{onlineCount}}</view>
+                </view>
+            </view>
+            <view bindtap="wc" class="g0" wx:if="{{!isFromObs}}"></view>
+        </view>
+    </view>
+    <view class="iac" wx:elif="{{status==='end'}}">
+        <view bindtap="goHome" class="iae"></view>
+        <view class="iaf" wx:if="{{exitTime>1}}">回到首页</view>
+    </view>
+</view>
+<view class="b35" wx:if="{{status==='end'}}">
+    <view class="b36">
         <g src="{{organizer.avatar}}"></g>
-    </v>
-    <v class="b37">
-        <v class="b38">{{organizer.nickName}}</v>
-        <v class="b39">直播已结束</v>
-        <v bindtap="back" class="b3_"> 返回直播页面 {{exitTime>0?exitTime+'(秒)':''}} </v>
-    </v>
-</v>
+    </view>
+    <view class="b37">
+        <view class="b38">{{organizer.nickName}}</view>
+        <view class="b39">直播已结束</view>
+        <view bindtap="back" class="b3_"> 返回直播页面 {{exitTime>0?exitTime+'(秒)':''}} </view>
+    </view>
+</view>

@@ -1,12 +1,12 @@
 <c bind:close="close" closeType="inner">
-    <v class="dd">
-        <v class="t">
-            <a src="wx/dc4d" vClass="gp"></a>开播提醒 </v>
-        <v class="a46">您的直播「{{bizToastData.title}}」快到开播时间了，请提前做好开播准备</v>
-        <v class="a5g">
-            <v class="lj">距开播还有</v>
+    <view class="dd">
+        <view class="t">
+            <a src="wx/dc4d" vClass="gp"></a>开播提醒 </view>
+        <view class="a46">您的直播「{{bizToastData.title}}」快到开播时间了，请提前做好开播准备</view>
+        <view class="a5g">
+            <view class="lj">距开播还有</view>
             <ec endTime="{{bizToastData.liveShowStartTime}}"></ec>
-        </v>
-        <v bind:tap="tR" class="btn">去开播</v>
-    </v>
+        </view>
+        <view bind:tap="tR" class="btn">去开播</view>
+    </view>
 </c>

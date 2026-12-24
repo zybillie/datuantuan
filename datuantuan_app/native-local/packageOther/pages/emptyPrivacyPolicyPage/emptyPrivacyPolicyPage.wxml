@@ -1,13 +1,13 @@
 <r style="display: contents">
-    <v class="c6w">
+    <view class="c6w">
         <a bindtap="Qd" src="bn/663222" vClass="fo"></a>
-        <v class="flr">
-            <v class="fls"></v>
+        <view class="flr">
+            <view class="fls"></view>
             <a src="bn/db5193" vClass="dac"></a>
             <a bindtap="Qd" src="bn/0a5366" vClass="btn"></a>
-            <v class="flt"></v>
-        </v>
+            <view class="flt"></view>
+        </view>
         <a bindtap="Qd" src="bn/bf43cf" vClass="s-"></a>
         <t bgColor="#fff"></t>
-    </v>
+    </view>
 </r>

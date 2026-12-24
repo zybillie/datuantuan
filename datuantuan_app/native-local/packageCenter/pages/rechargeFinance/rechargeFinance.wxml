@@ -1,17 +1,17 @@
 <r style="display: contents">
     <el usePlace title="支付"></el>
-    <v class="c35">
-        <v class="dbd">{{chargeTips}}</v>
-        <v class="gk">
-            <v class="bfw">支付金额</v>
-            <v class="g5">
+    <view class="c35">
+        <view class="dbd">{{chargeTips}}</view>
+        <view class="gk">
+            <view class="bfw">支付金额</view>
+            <view class="g5">
                 <text class="gp">￥</text>
                 <input bindinput="changeAmount" class="ep {{amount?'clv':''}}" disabled="{{!!refundChargeInfo}}" placeholder="请输入" placeholderClass="aam" type="digit" value="{{amount}}"></input>
-            </v>
-            <v class="c8o">
+            </view>
+            <view class="c8o">
                 <text class="cw-">需要支付手续费{{chargeAmountYuan}}元</text>
-            </v>
-        </v>
-        <v bindtap="submitAmount" class="lf">{{chargeBtnText}}</v>
-    </v>
+            </view>
+        </view>
+        <view bindtap="submitAmount" class="lf">{{chargeBtnText}}</view>
+    </view>
 </r>

@@ -1,30 +1,30 @@
-<v class="{{useListStyle?'emy':'common-style'}}">
+<view class="{{useListStyle?'emy':'common-style'}}">
     <block wx:if="{{levelMap.total!==levelMap.quality||levelMap.total!==levelMap.speed||levelMap.total!==levelMap.afterSale}}">
-        <v class="emw">
-            <v class="emx">商品质量</v>
+        <view class="emw">
+            <view class="emx">商品质量</view>
             <ef bind:onValueChange="ahc" data-key="quality" onlyLook="{{onlyLook}}" value="{{levelMap.quality}}"></ef>
-        </v>
-        <v class="emw">
-            <v class="emx">发货速度</v>
+        </view>
+        <view class="emw">
+            <view class="emx">发货速度</view>
             <ef bind:onValueChange="ahc" data-key="speed" onlyLook="{{onlyLook}}" value="{{levelMap.speed}}"></ef>
-        </v>
-        <v class="emw">
-            <v class="emx">售后效率</v>
+        </view>
+        <view class="emw">
+            <view class="emx">售后效率</view>
             <ef bind:onValueChange="ahc" data-key="afterSale" onlyLook="{{onlyLook}}" value="{{levelMap.afterSale}}"></ef>
-        </v>
+        </view>
     </block>
-    <v class="a9f" wx:if="{{!onlyLook&&!useListStyle}}">
-        <v class="lj">猜你想说</v>
+    <view class="a9f" wx:if="{{!onlyLook&&!useListStyle}}">
+        <view class="lj">猜你想说</view>
         <scroll-view enableFlex scrollX class="a9g {{fromCard?'a30':''}}">
-            <v data-append bind:tap="ahe" class="a9i" data-log="{{trackingData.phraseEle}}" data-value="{{item}}" wx:for="{{COMMENT_PHRASES}}" wx:key="index">{{item}}</v>
-            <v class="a9h"></v>
+            <view data-append bind:tap="ahe" class="a9i" data-log="{{trackingData.phraseEle}}" data-value="{{item}}" wx:for="{{COMMENT_PHRASES}}" wx:key="index">{{item}}</view>
+            <view class="a9h"></view>
         </scroll-view>
-    </v>
-    <v class="ah4" wx:if="{{!onlyLook||inputText}}">
+    </view>
+    <view class="ah4" wx:if="{{!onlyLook||inputText}}">
         <textarea bindfocus="handleFocus" bindinput="ahe" bindtap="ahd" class="aq7" disabled="{{onlyLook}}" placeholder="交易过程中您遇到任何问题都可以写在这里" placeholderClass="b4a" value="{{inputText}}"></textarea>
-    </v>
-    <v class="amw" wx:if="{{!onlyLook||imageList.length}}">
+    </view>
+    <view class="amw" wx:if="{{!onlyLook||imageList.length}}">
         <ee addTitle="添加材料" bind:addImage="handleAddImage" bind:deleteGallery="handleDeleteImage" bind:onGalleryUrlChange="handleImageChange" canEdit="{{!onlyLook}}" closeClass="bq" countOneLine="{{3}}" galleryUrl="{{imageList||[]}}" grap="{{24}}" imgClass="doe" itemClass="dtf" itemHeight="{{useListStyle?118:176}}" itemWidth="{{useListStyle?118:176}}" length="{{MAX_IMG_NUM}}"></ee>
-        <v class="gt" wx:if="{{showAddDetailTip&&levelMap.total<=2&&levelMap.total>0}}">建议补充相关凭证，便于团长改善服务</v>
-    </v>
-</v>
+        <view class="gt" wx:if="{{showAddDetailTip&&levelMap.total<=2&&levelMap.total>0}}">建议补充相关凭证，便于团长改善服务</view>
+    </view>
+</view>

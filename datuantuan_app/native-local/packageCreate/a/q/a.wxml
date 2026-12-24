@@ -1,19 +1,19 @@
-<v class="dos">
-    <v catchtap="selectCategory" class="dot">
-        <v class="bfw">商品品类<text class="dok">*</text>
-        </v>
-        <v class="dou">{{showCategoryName||'请选择品类'}}</v>
-        <v class="d"></v>
-    </v>
-    <v class="dov" wx:if="{{qualificationMsg&&!canPassQualification}}">
+<view class="dos">
+    <view catchtap="selectCategory" class="dot">
+        <view class="bfw">商品品类<text class="dok">*</text>
+        </view>
+        <view class="dou">{{showCategoryName||'请选择品类'}}</view>
+        <view class="d"></view>
+    </view>
+    <view class="dov" wx:if="{{qualificationMsg&&!canPassQualification}}">
         <g externalClass="cqp" src="https://promotion.pddpic.com/promo/ktt/wx/324ddf.png.slim.png"></g>
-        <v class="dow">
-            <v>{{qualificationMsg}}</v>
-            <v class="cxj" wx:if="{{missingQualificationAuditing}}">资质审核中，通过后即可发布商品</v>
-            <v bindtap="handleCheck" class="dox" wx:else>
+        <view class="dow">
+            <view>{{qualificationMsg}}</view>
+            <view class="cxj" wx:if="{{missingQualificationAuditing}}">资质审核中，通过后即可发布商品</view>
+            <view bindtap="handleCheck" class="dox" wx:else>
                 <block wx:if="{{checkType===2}}">立即签署</block>
                 <block wx:else>立即上传</block>
-            </v>
-        </v>
-    </v>
-</v>
+            </view>
+        </view>
+    </view>
+</view>

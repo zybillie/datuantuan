@@ -1,148 +1,148 @@
 <template name="price-input">
     <input focus bindblur="modifyPrice" bindinput="changePrice" class="ans __{{inputclass}}" data-index="{{index}}" data-key="{{key}}" placeholder="请输入{{priceEditMap[key].lab}}" placeholderClass="c" type="digit" value="{{item[priceEditMap[key].itemKey]}}" wx:if="{{priceEditMap[key].editingIndex===index}}"></input>
-    <v bind:tap="priceTaped" class="ans dtc __{{inputclass}}" data-index="{{index}}" data-key="{{key}}" wx:elif="{{item[priceEditMap[key].itemKey]===undefine||item[priceEditMap[key].itemKey]===''}}">请输入{{priceEditMap[key].lab}}</v>
-    <v bind:tap="priceTaped" class="ans __{{inputclass}}" data-index="{{index}}" data-key="{{key}}" wx:else>{{item[priceEditMap[key].itemKey]}}</v>
+    <view bind:tap="priceTaped" class="ans dtc __{{inputclass}}" data-index="{{index}}" data-key="{{key}}" wx:elif="{{item[priceEditMap[key].itemKey]===undefine||item[priceEditMap[key].itemKey]===''}}">请输入{{priceEditMap[key].lab}}</view>
+    <view bind:tap="priceTaped" class="ans __{{inputclass}}" data-index="{{index}}" data-key="{{key}}" wx:else>{{item[priceEditMap[key].itemKey]}}</view>
     <text class="dtd" wx:if="{{editConfig['canEdit'+key]&&!priceEditMap[key].optional}}">(必填)</text>
-    <v class="an2" wx:if="{{key==='GroupPrice'&&item.discountGroupPrice!==null}}">优惠¥{{item.discountGroupPrice}}</v>
+    <view class="an2" wx:if="{{key==='GroupPrice'&&item.discountGroupPrice!==null}}">优惠¥{{item.discountGroupPrice}}</view>
 </template>
 <r style="display: contents">
     <el usePlace title="{{title}}"></el>
-    <v class="ds0">
-        <v class="ds1" wx:if="{{isSupplyChain}}">
-            <v class="ds2">
-                <v class="dl">团购价设置为进货价的</v>
-                <v class="ds3">
-                    <input bindblur="handlePremiunBlur" class="ds4" type="digit" value="{{supplyChainPremiun}}"></input> % </v>
-            </v>
-            <v class="m2">进货价=市场价x最小折扣力度</v>
-            <v class="ds5">如需自定义价格，可在下方团购价设置</v>
-        </v>
-        <v class="ds6" wx:if="{{editConfig.showBatSetPrice}}">
-            <v class="dl">所有规格统一价格</v>
-            <v class="biw">
+    <view class="ds0">
+        <view class="ds1" wx:if="{{isSupplyChain}}">
+            <view class="ds2">
+                <view class="dl">团购价设置为进货价的</view>
+                <view class="ds3">
+                    <input bindblur="handlePremiunBlur" class="ds4" type="digit" value="{{supplyChainPremiun}}"></input> % </view>
+            </view>
+            <view class="m2">进货价=市场价x最小折扣力度</view>
+            <view class="ds5">如需自定义价格，可在下方团购价设置</view>
+        </view>
+        <view class="ds6" wx:if="{{editConfig.showBatSetPrice}}">
+            <view class="dl">所有规格统一价格</view>
+            <view class="biw">
                 <text>{{isSamePrice?'已开启':'已关闭'}}</text>
                 <switch bindchange="setGoodsPrice" checked="{{isSamePrice}}" color="#07C160" data-key="Price" style="scale: 0.88"></switch>
-            </v>
-        </v>
-        <v class="ds6" wx:if="{{editConfig.showQuantity&&editConfig.canEditQuantity}}">
-            <v class="dl">所有规格统一库存</v>
-            <v class="biw">
+            </view>
+        </view>
+        <view class="ds6" wx:if="{{editConfig.showQuantity&&editConfig.canEditQuantity}}">
+            <view class="dl">所有规格统一库存</view>
+            <view class="biw">
                 <text>{{isSameQuantity?'已开启':'已关闭'}}</text>
                 <switch bindchange="toggleSetSameQuantity" checked="{{isSameQuantity}}" color="#07C160" style="scale: 0.88"></switch>
-            </v>
-        </v>
-        <v class="ds6" wx:if="{{editConfig.showCostPrice&&editConfig.canEditCostPrice}}">
-            <v class="dl">所有规格统一供货价</v>
-            <v class="biw">
+            </view>
+        </view>
+        <view class="ds6" wx:if="{{editConfig.showCostPrice&&editConfig.canEditCostPrice}}">
+            <view class="dl">所有规格统一供货价</view>
+            <view class="biw">
                 <text>{{isSameCostPrice?'已开启':'已关闭'}}</text>
                 <switch bindchange="setGoodsPrice" checked="{{isSameCostPrice}}" color="#07C160" data-key="CostPrice" style="scale: 0.88"></switch>
-            </v>
-        </v>
-        <v class="ds6" wx:if="{{editConfig.showLimitMinPrice}}">
-            <v class="dl">所有规格统一最低团购价</v>
-            <v class="biw">
+            </view>
+        </view>
+        <view class="ds6" wx:if="{{editConfig.showLimitMinPrice}}">
+            <view class="dl">所有规格统一最低团购价</view>
+            <view class="biw">
                 <text>{{isSameLimitMinPrice?'已开启':'已关闭'}}</text>
                 <switch bindchange="setGoodsPrice" checked="{{isSameLimitMinPrice}}" color="#07C160" data-key="LimitMinPrice" style="scale: 0.88"></switch>
-            </v>
-        </v>
-        <v class="ds6" wx:if="{{editConfig.showGroupPrice&&editConfig.canEditGroupPrice}}">
-            <v class="dl">所有规格统一拼团价格</v>
-            <v class="biw">
+            </view>
+        </view>
+        <view class="ds6" wx:if="{{editConfig.showGroupPrice&&editConfig.canEditGroupPrice}}">
+            <view class="dl">所有规格统一拼团价格</view>
+            <view class="biw">
                 <text>{{isSameGroupPrice?'已开启':'已关闭'}}</text>
                 <switch bindchange="setGoodsPrice" checked="{{isSameGroupPrice}}" color="#07C160" data-key="GroupPrice" style="scale: 0.88"></switch>
-            </v>
-        </v>
-        <v class="ds7 {{isSupplyChain?'dth':''}}">
-            <v class="ds8" wx:for="{{specList}}" wx:key="index">
-                <v class="yw">规格{{index+1}}/{{specList.length}}</v>
-                <v class="ds9 ds_" wx:for="{{item.specDetailList}}" wx:for-item="specInfo" wx:key="*this">
+            </view>
+        </view>
+        <view class="ds7 {{isSupplyChain?'dth':''}}">
+            <view class="ds8" wx:for="{{specList}}" wx:key="index">
+                <view class="yw">规格{{index+1}}/{{specList.length}}</view>
+                <view class="ds9 ds_" wx:for="{{item.specDetailList}}" wx:for-item="specInfo" wx:key="*this">
                     <text class="bfw ds-" wx:if="{{specInfo.parentName&&specInfo.parentName!=='默认规格'}}">{{specInfo.parentName}}</text>
-                    <v class="gn">{{specInfo.name}}</v>
-                </v>
+                    <view class="gn">{{specInfo.name}}</view>
+                </view>
                 <block wx:if="{{editConfig.showPrice}}">
-                    <v class="ds9" wx:if="{{isSupplyChain}}">
+                    <view class="ds9" wx:if="{{isSupplyChain}}">
                         <text class="bfw">团购价(¥)</text>
-                        <v class="item">
+                        <view class="item">
                             <template is="price-input" data="{{key:'Price',index:index,item:item,priceEditMap:priceEditMap,inputclass:'supply-price'}}"></template>
-                            <v class="a06">进货价：¥{{item.costPriceHighYuan}}</v>
-                        </v>
-                    </v>
-                    <v class="ds9" wx:else>
+                            <view class="a06">进货价：¥{{item.costPriceHighYuan}}</view>
+                        </view>
+                    </view>
+                    <view class="ds9" wx:else>
                         <text class="bfw">价格</text>
-                        <v class="item">
+                        <view class="item">
                             <template is="price-input" data="{{key:'Price',index:index,item:item,priceEditMap:priceEditMap,editConfig:editConfig}}"></template>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                 </block>
-                <v class="ds9" wx:if="{{editConfig.showCostPrice}}">
+                <view class="ds9" wx:if="{{editConfig.showCostPrice}}">
                     <text class="bfw">供货价</text>
-                    <v class="item">
+                    <view class="item">
                         <template is="price-input" data="{{key:'CostPrice',index:index,item:item,priceEditMap:priceEditMap,editConfig:editConfig}}"></template>
-                    </v>
-                </v>
-                <v class="ds9" wx:if="{{editConfig.showLimitMinPrice}}">
+                    </view>
+                </view>
+                <view class="ds9" wx:if="{{editConfig.showLimitMinPrice}}">
                     <text class="bfw">最低团购价</text>
-                    <v class="item">
+                    <view class="item">
                         <template is="price-input" data="{{key:'LimitMinPrice',index:index,item:item,priceEditMap:priceEditMap,editConfig:editConfig}}"></template>
-                    </v>
-                </v>
-                <v class="ds9" wx:if="{{editConfig.showGroupPrice}}">
+                    </view>
+                </view>
+                <view class="ds9" wx:if="{{editConfig.showGroupPrice}}">
                     <text class="bfw">拼团价格</text>
-                    <v class="item">
+                    <view class="item">
                         <template is="price-input" data="{{key:'GroupPrice',index:index,item:item,priceEditMap:priceEditMap,editConfig:editConfig}}"></template>
-                    </v>
-                </v>
-                <v class="ds9 dta" wx:if="{{editConfig.showQuantity}}">
+                    </view>
+                </view>
+                <view class="ds9 dta" wx:if="{{editConfig.showQuantity}}">
                     <text class="bfw">库存</text>
-                    <v class="dtb">
+                    <view class="dtb">
                         <input focus bindblur="onQuantityBlur" bindinput="changeQuanity" class="ans" data-index="{{index}}" data-quantity-value="{{item.totalQuantity}}" placeholder="不限" placeholderClass="c" type="number" value="{{item.quantityType===1?'':item.totalQuantity}}" wx:if="{{editingQuantityIndex===index}}"></input>
-                        <v bind:tap="quantityTaped" class="ans dtc" data-index="{{index}}" wx:elif="{{item.totalQuantity===null||item.totalQuantity>=UNLIMITED_GOODS_QUANTITY||item.quantityType===1}}"> 不限 </v>
-                        <v bind:tap="quantityTaped" class="ans" data-index="{{index}}" wx:else>{{item.totalQuantity}}</v>
-                        <v class="doq" wx:if="{{item.soldQuantity||item.reserveQuantity||item.goodsActivityType===1}}">(已团<text class="ll">{{item.soldQuantity||0}}件</text>，<text wx:if="{{item.reserveQuantity>0}}">支付中<text class="ll">{{item.reserveQuantity||0}}件</text>，</text>可售卖数量<text class="ll">
+                        <view bind:tap="quantityTaped" class="ans dtc" data-index="{{index}}" wx:elif="{{item.totalQuantity===null||item.totalQuantity>=UNLIMITED_GOODS_QUANTITY||item.quantityType===1}}"> 不限 </view>
+                        <view bind:tap="quantityTaped" class="ans" data-index="{{index}}" wx:else>{{item.totalQuantity}}</view>
+                        <view class="doq" wx:if="{{item.soldQuantity||item.reserveQuantity||item.goodsActivityType===1}}">(已团<text class="ll">{{item.soldQuantity||0}}件</text>，<text wx:if="{{item.reserveQuantity>0}}">支付中<text class="ll">{{item.reserveQuantity||0}}件</text>，</text>可售卖数量<text class="ll">
                                 <text wx:if="{{item.quantityType===1}}">不限</text>
                                 <text wx:else>{{item.totalQuantity-item.soldQuantity-item.reserveQuantity}}件</text>
-                            </text>) </v>
-                    </v>
-                </v>
-                <v class="ds9 dta" wx:if="{{editConfig.showLimitQuantity}}">
+                            </text>) </view>
+                    </view>
+                </view>
+                <view class="ds9 dta" wx:if="{{editConfig.showLimitQuantity}}">
                     <text class="bfw">本团可售</text>
-                    <v class="dtb">
+                    <view class="dtb">
                         <input focus bindblur="onLimitQuantityBlur" bindinput="changeLimitQuanity" class="ans" data-index="{{index}}" placeholder="不限" placeholderClass="c" value="{{item.skuLimitQuantity.quantityType===1?'':item.skuLimitQuantity.limitQuantity}}" wx:if="{{editingLimitQuantityIndex===index}}"></input>
-                        <v bind:tap="limitQuantityTaped" class="ans dtc" data-index="{{index}}" wx:elif="{{item.skuLimitQuantity.quantityType===1}}"> 不限 </v>
-                        <v bind:tap="limitQuantityTaped" class="ans" data-index="{{index}}" wx:else>{{item.skuLimitQuantity.limitQuantity}}</v>
-                        <v class="doq" wx:if="{{item.skuLimitQuantity.soldQuantity||item.skuLimitQuantity.reserveQuantity||item.goodsActivityType===1}}"> (已团<text class="ll">{{item.skuLimitQuantity.soldQuantity||0}}件</text>， <block wx:if="{{item.skuLimitQuantity.reserveQuantity>0}}">支付中<text class="ll">{{item.skuLimitQuantity.reserveQuantity||0}}件</text>， </block> 可售卖数量<text class="ll">
+                        <view bind:tap="limitQuantityTaped" class="ans dtc" data-index="{{index}}" wx:elif="{{item.skuLimitQuantity.quantityType===1}}"> 不限 </view>
+                        <view bind:tap="limitQuantityTaped" class="ans" data-index="{{index}}" wx:else>{{item.skuLimitQuantity.limitQuantity}}</view>
+                        <view class="doq" wx:if="{{item.skuLimitQuantity.soldQuantity||item.skuLimitQuantity.reserveQuantity||item.goodsActivityType===1}}"> (已团<text class="ll">{{item.skuLimitQuantity.soldQuantity||0}}件</text>， <block wx:if="{{item.skuLimitQuantity.reserveQuantity>0}}">支付中<text class="ll">{{item.skuLimitQuantity.reserveQuantity||0}}件</text>， </block> 可售卖数量<text class="ll">
                                 <block wx:if="{{item.skuLimitQuantity.quantityType===1}}">不限</block>
                                 <block wx:else>{{item.skuLimitQuantity.limitQuantity-item.skuLimitQuantity.soldQuantity-item.skuLimitQuantity.reserveQuantity}}件</block>
-                            </text>) </v>
-                    </v>
-                </v>
-                <v class="ds9 d9o" wx:if="{{item.externalSkuId}}">
+                            </text>) </view>
+                    </view>
+                </view>
+                <view class="ds9 d9o" wx:if="{{item.externalSkuId}}">
                     <text class="bfw">商品编码</text>
-                    <v class="item">
+                    <view class="item">
                         <text class="dsc">{{item.externalSkuId}}</text>
-                    </v>
-                </v>
-                <v class="ds9 dte" wx:if="{{editConfig.showImage&&(item.galleryItem.url||editConfig.canEditImage)}}">
+                    </view>
+                </view>
+                <view class="ds9 dte" wx:if="{{editConfig.showImage&&(item.galleryItem.url||editConfig.canEditImage)}}">
                     <text class="bfw">规格图片</text>
-                    <v class="dtf">
-                        <v class="aed" wx:if="{{item.galleryItem.url}}">
+                    <view class="dtf">
+                        <view class="aed" wx:if="{{item.galleryItem.url}}">
                             <a bindtap="previewGalleries" data-index="{{index}}" src="{{item.galleryItem.url}}" vClass="dtg"></a>
                             <block wx:if="{{editConfig.canEditImage}}">
-                                <v bindtap="deleteGallery" class="bq" data-index="{{index}}"></v>
-                                <v bindtap="changeImgData" class="aep" data-index="{{index}}" wx:if="{{item.galleryItem.showChangeHint}}">建议点击替换</v>
+                                <view bindtap="deleteGallery" class="bq" data-index="{{index}}"></view>
+                                <view bindtap="changeImgData" class="aep" data-index="{{index}}" wx:if="{{item.galleryItem.showChangeHint}}">建议点击替换</view>
                             </block>
-                        </v>
-                        <v bindtap="addImgData" class="aei" data-index="{{index}}" wx:else>
-                            <v class="u3"></v>
-                            <v>添加图片</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="ha">
-            <v bindtap="goBack" class="dtj czb">返回上一步</v>
-            <v bindtap="checkBeforeSubmit" class="dtj c32">完成</v>
-        </v>
-    </v>
+                        </view>
+                        <view bindtap="addImgData" class="aei" data-index="{{index}}" wx:else>
+                            <view class="u3"></view>
+                            <view>添加图片</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="ha">
+            <view bindtap="goBack" class="dtj czb">返回上一步</view>
+            <view bindtap="checkBeforeSubmit" class="dtj c32">完成</view>
+        </view>
+    </view>
 </r>

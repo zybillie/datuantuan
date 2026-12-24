@@ -1,9 +1,9 @@
 <cd bind:changeSubscribeGuide="changeSubscribeGuide" bind:subscribe="o2" bind:subscribeInfo="handleSubscribeInfo" id="subscribeGuideV2" imgSrc="{{unAuthGuideSrc}}" scene="{{scene}}" templateName="{{templateName}}" title="{{unAuthGuideTitle}}" trigger="{{triggerSubscribe}}" useExternal="0"></cd>
-<v catch:touchmove="emptyFunction" class="zy {{showSubscribeGuidePanel?'h4':''}}">
-    <v catch:tap="switchGuidePanel" class="h5">
-        <v catch:tap="emptyFunction">
+<view catch:touchmove="emptyFunction" class="zy {{showSubscribeGuidePanel?'h4':''}}">
+    <view catch:tap="switchGuidePanel" class="h5">
+        <view catch:tap="emptyFunction">
             <g lazyLoad externalClass="ih" mode="widthFix" src="{{guideSrc}}"></g>
             <button catch:tap="goToSetting" class="b-" style="width:512rpx;">去设置</button>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

@@ -1,12 +1,12 @@
 <c bind:close="close" closeType="inner">
-    <v class="a5p">
-        <v class="t">解冻规则</v>
-        <v class="dd">
-            <v class="ai2" wx:for="{{ORDER_FREEZE_TIP_MAP[freezeReason]}}" wx:key="index">
+    <view class="a5p">
+        <view class="t">解冻规则</view>
+        <view class="dd">
+            <view class="ai2" wx:for="{{ORDER_FREEZE_TIP_MAP[freezeReason]}}" wx:key="index">
                 <text class="h1">{{item.subTitle}}</text>
                 <text>{{item.text}}</text>
-            </v>
-        </v>
-        <v bindtap="close" class="lm">知道了</v>
-    </v>
+            </view>
+        </view>
+        <view bindtap="close" class="lm">知道了</view>
+    </view>
 </c>

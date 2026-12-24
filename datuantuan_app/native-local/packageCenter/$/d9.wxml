@@ -1,8 +1,8 @@
 <scroll-view scrollWithAnimation scrollX class="ary external-class" scrollLeft="{{scrollLeft}}">
-    <v class="arz scroll-content-class">
-        <v bindtap="handleChange" class="tab-item" data-idx="{{index}}" wx:for="{{tabs}}" wx:key="index">
+    <view class="arz scroll-content-class">
+        <view bindtap="handleChange" class="tab-item" data-idx="{{index}}" wx:for="{{tabs}}" wx:key="index">
             <slot name="{{index}}"></slot>
-        </v>
+        </view>
         <slot name="sort-after-content"></slot>
-    </v>
+    </view>
 </scroll-view>

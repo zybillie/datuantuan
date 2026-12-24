@@ -1,17 +1,17 @@
 <template name="goodsIdentifier">
-    <v bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-from="identifier" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}">
+    <view bindtap="onGoodsSpecLineClick" class="dot" data-edit-key="{{EDIT_CONFIG.canEditGoodsInfo}}" data-from="identifier" data-message="{{goodsMap[item].disableEditGoodsMsg}}" data-unique="{{item}}">
         <text class="bfw">商品编码</text>
         <block wx:if="{{goodsMap[item].needGoToMulSku}}">
-            <v class="c2x">
+            <view class="c2x">
                 <block wx:if="{{externalSkuIdUtil.getExternalIdNum( goodsMap[item] )}}"> 已设置{{externalSkuIdUtil.getExternalIdNum( goodsMap[item] )}}个 </block>
                 <text class="cyy dsg" wx:else>用于供应链订单统计和追踪</text>
-            </v>
-            <v class="d don"></v>
+            </view>
+            <view class="d don"></view>
         </block>
-        <v class="c2x" wx:else>
-            <v class="dr_" wx:if="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditGoodsInfo]}}">{{goodsMap[item].skuList[0].externalSkuId}}</v>
+        <view class="c2x" wx:else>
+            <view class="dr_" wx:if="{{goodsMap[item].disableEditGoodsMsg||!editControl[EDIT_CONFIG.canEditGoodsInfo]}}">{{goodsMap[item].skuList[0].externalSkuId}}</view>
             <input bindblur="handleStandardBlur" bindinput="L" class="dr_" data-maxlength="30" data-maxlength-message="商品编码最多30个字符" data-path="goodsMap.{{item}}.skuList[0].externalSkuId" placeholder="用于供应链订单统计和追踪" placeholderClass="c" style="font-size: 30rpx" value="{{goodsMap[item].skuList[0].externalSkuId}}" wx:else></input>
-        </v>
-    </v>
+        </view>
+    </view>
 </template>
 <wxs module="externalSkuIdUtil" src="../../../../e/c.wxs"/>

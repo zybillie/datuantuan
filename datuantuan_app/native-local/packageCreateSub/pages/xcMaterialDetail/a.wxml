@@ -1,22 +1,22 @@
-<v class="ef7" slot="main">
+<view class="ef7" slot="main">
     <j externalClass="ef8" src="{{avatar}}"></j>
-    <v class="ef9">
-        <v class="ef6">
-            <v class="t">{{nickName}}</v>
-            <v class="dh" wx:if="{{minPrice}}">
-                <v class="g5">￥{{priceInYuan}}</v>
-                <v class="abm" wx:if="{{priceDesc}}">{{priceDesc}}</v>
-            </v>
-            <v class="dl" wx:if="{{momentsContent}}">{{momentsContent}}</v>
-        </v>
+    <view class="ef9">
+        <view class="ef6">
+            <view class="t">{{nickName}}</view>
+            <view class="dh" wx:if="{{minPrice}}">
+                <view class="g5">￥{{priceInYuan}}</view>
+                <view class="abm" wx:if="{{priceDesc}}">{{priceDesc}}</view>
+            </view>
+            <view class="dl" wx:if="{{momentsContent}}">{{momentsContent}}</view>
+        </view>
         <e useNew log="{{trackingData.imgEle}}" wx:if="{{momentsImgaes.length}}">
-            <v class="e9">
-                <v bindtap="handlePreview" class="fj" data-index="{{index}}" wx:for="{{momentsImgaes}}" wx:key="index">
+            <view class="e9">
+                <view bindtap="handlePreview" class="fj" data-index="{{index}}" wx:for="{{momentsImgaes}}" wx:key="index">
                     <nc externalClass="d8-" src="{{item.type==='video'?item.poster:item.url}}" width="188"></nc>
                     <a src="wx/2845" vClass="ea" wx:if="{{item.type==='video'&&item.poster}}"></a>
-                </v>
-            </v>
+                </view>
+            </view>
         </e>
-        <v class="d1" wx:if="{{publishTime}}">{{publishTime}}</v>
-    </v>
-</v>
+        <view class="d1" wx:if="{{publishTime}}">{{publishTime}}</view>
+    </view>
+</view>

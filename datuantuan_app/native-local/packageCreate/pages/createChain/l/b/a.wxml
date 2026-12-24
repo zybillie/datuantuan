@@ -1,4 +1,4 @@
-<v class="dr9">
-    <v class="dr_" wx:if="{{disabled}}">{{marketPriceYuan}}</v>
+<view class="dr9">
+    <view class="dr_" wx:if="{{disabled}}">{{marketPriceYuan}}</view>
     <input bindblur="agU" bindinput="marketPriceInput" class="dr_" data-min="{{priceInterval[1]}}" data-min-message="划线价建议高于商品价格" data-target="marketPriceYuan" data-unique="{{unique}}" placeholder="划线价建议高于商品价格" placeholderClass="c" style="font-size: 30rpx" type="digit" value="{{marketPriceYuan}}" wx:else></input>
-</v>
+</view>

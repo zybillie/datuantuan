@@ -1,11 +1,11 @@
-<v class="p-">
+<view class="p-">
     <a src="{{imgUtil.getCDNImgURL('wx/c6db')}}" vClass="a0p"></a>
-    <v class="k3">
-        <v class="a0q">
-            <v>防止错过订单通知</v>
-            <v>请勾选“总是保持以上选择”</v>
-        </v>
-        <v bindtap="subscribe" class="a0r">我知道了</v>
+    <view class="k3">
+        <view class="a0q">
+            <view>防止错过订单通知</view>
+            <view>请勾选“总是保持以上选择”</view>
+        </view>
+        <view bindtap="subscribe" class="a0r">我知道了</view>
         <a src="{{imgUtil.getCDNImgURL('wx/853f')}}" vClass="a0s"></a>
-    </v>
-</v>
+    </view>
+</view>

@@ -1,12 +1,12 @@
 <i overDialog wxModal contentClass="lt" id="checkExportPwdModal" showClose="{{forceSetPassword&&isAdmin}}" wrapClass="h1o">
-    <v slot class="fk2">
-        <v class="idc" wx:if="{{forceSetPassword&&isAdmin}}">联系团长扫码设置</v>
-        <v wx:if="{{remindOrderExportPermission}}"> 为保护团员信息安全，订单报表导出权限近期将升级。如有导单需求，请尽快<text>联系团长开通导出权限</text>，升级后未获得权限的管理员将无法导出报表。 </v>
-        <v class="t" wx:else>{{title}}</v>
-        <v class="dd">{{content}}</v>
+    <view slot class="fk2">
+        <view class="idc" wx:if="{{forceSetPassword&&isAdmin}}">联系团长扫码设置</view>
+        <view wx:if="{{remindOrderExportPermission}}"> 为保护团员信息安全，订单报表导出权限近期将升级。如有导单需求，请尽快<text>联系团长开通导出权限</text>，升级后未获得权限的管理员将无法导出报表。 </view>
+        <view class="t" wx:else>{{title}}</view>
+        <view class="dd">{{content}}</view>
         <block wx:if="{{forceSetPassword&&isAdmin}}">
             <g externalClass="bal" src="{{settingCodeUrl}}"></g>
-            <v bind:tap="W4" class="x4">保存图片</v>
+            <view bind:tap="W4" class="x4">保存图片</view>
         </block>
-    </v>
+    </view>
 </i>

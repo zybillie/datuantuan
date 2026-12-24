@@ -1,62 +1,62 @@
 <p slow bind:close="close" show="{{show}}" title="选择商品品类">
-    <v class="v8" slot="body">
-        <v class="t7">
+    <view class="v8" slot="body">
+        <view class="t7">
             <eg doesLiveSearch bind:onSearch="handleSearch" placeholder="请输入关键词搜索" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
-        </v>
+        </view>
         <scroll-view scrollY class="a5l">
-            <v class="do0">
+            <view class="do0">
                 <block wx:if="{{searchValue}}">
                     <block wx:for="{{serachCateList}}" wx:for-item="mainName" wx:key="index">
-                        <v class="doy">{{mainName}}</v>
-                        <v bindtap="FE" class="doz" data-item="{{item}}" wx:for="{{serachCateMap[mainName]}}" wx:key="index">{{item.catNameStr}}</v>
+                        <view class="doy">{{mainName}}</view>
+                        <view bindtap="FE" class="doz" data-item="{{item}}" wx:for="{{serachCateMap[mainName]}}" wx:key="index">{{item.catNameStr}}</view>
                     </block>
                     <bw hintText="暂无搜索结果" type="search" wx:if="{{!serachCateList.length}}"></bw>
                 </block>
                 <block wx:else>
-                    <v class="do8" wx:if="{{commonCateList.length}}">
-                        <v class="do9">
-                            <v class="do_">最近使用分类</v>
-                            <v bindtap="FH" class="xt">清空</v>
-                        </v>
-                        <v class="do-">
-                            <v bind:tap="FG" class="dpa" data-index="{{index}}" wx:for="{{commonCateList}}" wx:key="index">
+                    <view class="do8" wx:if="{{commonCateList.length}}">
+                        <view class="do9">
+                            <view class="do_">最近使用分类</view>
+                            <view bindtap="FH" class="xt">清空</view>
+                        </view>
+                        <view class="do-">
+                            <view bind:tap="FG" class="dpa" data-index="{{index}}" wx:for="{{commonCateList}}" wx:key="index">
                                 <block wx:for="{{item.catNameList}}" wx:for-index="catIndex" wx:for-item="catName" wx:key="*this">
-                                    <v class="dpc" wx:if="{{catIndex!==0}}">></v>
-                                    <v class="dpb {{catIndex===item.catNameList.length-1?'dpd':''}}">{{catName}}</v>
+                                    <view class="dpc" wx:if="{{catIndex!==0}}">></view>
+                                    <view class="dpb {{catIndex===item.catNameList.length-1?'dpd':''}}">{{catName}}</view>
                                 </block>
-                            </v>
-                        </v>
-                    </v>
-                    <v class="bf4"></v>
-                    <v class="do1">
+                            </view>
+                        </view>
+                    </view>
+                    <view class="bf4"></view>
+                    <view class="do1">
                         <block wx:for="{{selectedList}}" wx:key="index">
-                            <v bindtap="FF" class="do3 {{item.leaf?'do4':''}}" data-index="{{index}}">{{item.catName}}</v>
-                            <v class="do2" wx:if="{{!item.leaf}}"></v>
+                            <view bindtap="FF" class="do3 {{item.leaf?'do4':''}}" data-index="{{index}}">{{item.catName}}</view>
+                            <view class="do2" wx:if="{{!item.leaf}}"></view>
                         </block>
-                        <v class="do3 do4" wx:if="{{!selectedList.length||!selectedList[selectedList.length-1].leaf}}"> 选择{{LAYER_TEXT_MAP[curLayer]}}级分类 </v>
-                    </v>
+                        <view class="do3 do4" wx:if="{{!selectedList.length||!selectedList[selectedList.length-1].leaf}}"> 选择{{LAYER_TEXT_MAP[curLayer]}}级分类 </view>
+                    </view>
                     <block wx:if="{{curLayer===1}}">
                         <block wx:for="{{mainCateList}}" wx:for-index="idx" wx:for-item="cateName">
-                            <v bindtap="FD" class="a-7 {{cateName===mainActiveCate?'do5':''}}" data-name="{{cateName}}">
-                                <v>{{cateName}}</v>
-                                <v class="hy {{cateName===mainActiveCate?'x0':''}}"></v>
-                            </v>
+                            <view bindtap="FD" class="a-7 {{cateName===mainActiveCate?'do5':''}}" data-name="{{cateName}}">
+                                <view>{{cateName}}</view>
+                                <view class="hy {{cateName===mainActiveCate?'x0':''}}"></view>
+                            </view>
                             <block wx:if="{{cateName===mainActiveCate}}">
-                                <v bindtap="selectCategory" class="a-7 do7" data-index="{{index}}" wx:for="{{layerCateList}}" wx:key="index">
-                                    <v>{{item.catName}}</v>
-                                </v>
+                                <view bindtap="selectCategory" class="a-7 do7" data-index="{{index}}" wx:for="{{layerCateList}}" wx:key="index">
+                                    <view>{{item.catName}}</view>
+                                </view>
                             </block>
                         </block>
                     </block>
                     <block wx:else>
-                        <v bindtap="selectCategory" class="a-7 {{item.catId===activeCatId?'do6':''}}" data-index="{{index}}" wx:for="{{layerCateList}}">
-                            <v>{{item.catName}}</v>
-                            <v class="vr" wx:if="{{item.catId===activeCatId&&item.leaf}}"></v>
-                        </v>
+                        <view bindtap="selectCategory" class="a-7 {{item.catId===activeCatId?'do6':''}}" data-index="{{index}}" wx:for="{{layerCateList}}">
+                            <view>{{item.catName}}</view>
+                            <view class="vr" wx:if="{{item.catId===activeCatId&&item.leaf}}"></view>
+                        </view>
                     </block>
                 </block>
-            </v>
+            </view>
         </scroll-view>
         <t></t>
-    </v>
+    </view>
 </p>

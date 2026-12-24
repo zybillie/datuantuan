@@ -1,27 +1,27 @@
 <p show slow bind:close="close" title="起购规则设置">
-    <v class="guc" slot="body">
-        <v class="h6">
-            <v bindtap="handleChangeTab" class="a1f {{tab==='price'?'lz':''}}" data-tab="price">起购金额</v>
-            <v bindtap="handleChangeTab" class="a1f {{tab==='piece'?'lz':''}}" data-tab="piece">起购数量</v>
-        </v>
-        <v class="h9" wx:if="{{tab==='piece'}}">
-            <v>起购数量 (件)</v>
+    <view class="guc" slot="body">
+        <view class="h6">
+            <view bindtap="handleChangeTab" class="a1f {{tab==='price'?'lz':''}}" data-tab="price">起购金额</view>
+            <view bindtap="handleChangeTab" class="a1f {{tab==='piece'?'lz':''}}" data-tab="piece">起购数量</view>
+        </view>
+        <view class="h9" wx:if="{{tab==='piece'}}">
+            <view>起购数量 (件)</view>
             <input bindblur="handleStandardBlur" bindinput="L" class="y4" cursorSpacing="50" data-max="99" data-path="minPiece" data-type="number" placeholder="请输入数量" placeholderStyle="color: #9c9c9c; font-weight: normal" type="number" value="{{minPiece||''}}"></input>
-        </v>
-        <v class="h9" wx:if="{{tab==='price'}}">
-            <v>起购金额 (元)</v>
+        </view>
+        <view class="h9" wx:if="{{tab==='price'}}">
+            <view>起购金额 (元)</view>
             <input bindblur="agZ" bindinput="agY" class="y4" cursorSpacing="50" placeholder="请输入金额" placeholderStyle="color: #9c9c9c; font-weight: normal" type="digit" value="{{minPriceYuan||''}}"></input>
-        </v>
-        <v bind:tap="agX" class="h9" data-index="{{index}}" wx:for="{{minPriceData}}" wx:key="index">
-            <v>
-                <v class="hoo">{{item.minPriceType}}</v>
-                <v class="hop" wx:if="{{item.minPriceHint}}">{{item.minPriceHint}}</v>
-            </v>
+        </view>
+        <view bind:tap="agX" class="h9" data-index="{{index}}" wx:for="{{minPriceData}}" wx:key="index">
+            <view>
+                <view class="hoo">{{item.minPriceType}}</view>
+                <view class="hop" wx:if="{{item.minPriceHint}}">{{item.minPriceHint}}</view>
+            </view>
             <m class="bvs" select="{{minPriceTypeIndex===index}}"></m>
-        </v>
-        <v class="btn">
-            <v bindtap="confirm" class="aa">保存</v>
-            <v class="doa" style="height: {{$appData.areaBottom||0}}rpx"></v>
-        </v>
-    </v>
+        </view>
+        <view class="btn">
+            <view bindtap="confirm" class="aa">保存</view>
+            <view class="doa" style="height: {{$appData.areaBottom||0}}rpx"></view>
+        </view>
+    </view>
 </p>

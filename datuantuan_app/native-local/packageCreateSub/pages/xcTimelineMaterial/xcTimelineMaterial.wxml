@@ -2,45 +2,45 @@
     <el customBackHandle usePlace bindback="handleBack" title="{{isLibraryStyle?'':'添加本团素材'}}">
         <ni style="width: 100%" wx:if="{{isLibraryStyle}}"></ni>
     </el>
-    <v class="bk6">
-        <v class="jr" wx:if="{{!isLibraryStyle}}">
-            <v bindtap="handleAddByActivity" class="btn" wx:if="{{!isCreateNew}}"> 从本团生成素材 </v>
-            <v bindtap="handleAddMaterial" class="btn {{isCreateNew?'dnq':''}}" data-log="6544636"> 从本地添加 </v>
-        </v>
+    <view class="bk6">
+        <view class="jr" wx:if="{{!isLibraryStyle}}">
+            <view bindtap="handleAddByActivity" class="btn" wx:if="{{!isCreateNew}}"> 从本团生成素材 </view>
+            <view bindtap="handleAddMaterial" class="btn {{isCreateNew?'dnq':''}}" data-log="6544636"> 从本地添加 </view>
+        </view>
         <nj customEmpty bind:onItemClick="handleItemClick" bind:onListChange="handleListChange" id="xcMaterialList" initialChooseList="{{timelineMaterialIdList}}" logs="{{logs}}" newMomentsId="{{newMomentsId}}" showPrice="{{false}}" xcNickname="{{xcNickname}}" wx:if="{{init}}">
-            <v class="ecr" slot="stick-top" wx:if="{{!isLibraryStyle}}">
-                <v class="t">从素材库添加</v>
-                <v bindtap="handleTipClick" class="lq">素材的作用</v>
-            </v>
-            <v slot="empty-list-desc">
-                <v class="bm2">暂无内容</v>
-                <v class="bm2">请「从本团生成素材」或「本地上传素材」</v>
-            </v>
+            <view class="ecr" slot="stick-top" wx:if="{{!isLibraryStyle}}">
+                <view class="t">从素材库添加</view>
+                <view bindtap="handleTipClick" class="lq">素材的作用</view>
+            </view>
+            <view slot="empty-list-desc">
+                <view class="bm2">暂无内容</view>
+                <view class="bm2">请「从本团生成素材」或「本地上传素材」</view>
+            </view>
         </nj>
-    </v>
-    <v class="ha">
-        <v class="arp">
-            <v bindtap="handleToggleFilterChoose" class="ehc" data-log="5511240" data-path="isFilterChoose">
+    </view>
+    <view class="ha">
+        <view class="arp">
+            <view bindtap="handleToggleFilterChoose" class="ehc" data-log="5511240" data-path="isFilterChoose">
                 <m select="{{isFilterChoose}}"></m>
-                <v class="dd">只看已选</v>
-            </v>
-            <v bindtap="handleConfirm" class="ars" data-log="5511249">确认(已选{{chooseListLength}})</v>
-        </v>
+                <view class="dd">只看已选</view>
+            </view>
+            <view bindtap="handleConfirm" class="ars" data-log="5511249">确认(已选{{chooseListLength}})</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
     <c bind:close="setDataBooleanChange" data-path="showTransferMomentsPopup" showClose="{{false}}" wx:if="{{showTransferMomentsPopup}}">
-        <v class="ehd">
+        <view class="ehd">
             <e useNew log="5581358">
-                <v class="t">本团购为帮卖团</v>
-                <v class="t">默认使用供货团长的素材</v>
-                <v class="m2">图文已自动转存到您的相册素材库</v>
-                <v bindtap="handleTransferConfirm" class="uo">知道了</v>
-                <v bindtap="setDataBooleanChange" class="d2n" data-path="ignoreTransferMoments">
+                <view class="t">本团购为帮卖团</view>
+                <view class="t">默认使用供货团长的素材</view>
+                <view class="m2">图文已自动转存到您的相册素材库</view>
+                <view bindtap="handleTransferConfirm" class="uo">知道了</view>
+                <view bindtap="setDataBooleanChange" class="d2n" data-path="ignoreTransferMoments">
                     <m height="28" select="{{ignoreTransferMoments}}" width="28"></m>
-                    <v class="d2o">以后不再提醒</v>
-                </v>
+                    <view class="d2o">以后不再提醒</view>
+                </view>
             </e>
-        </v>
+        </view>
     </c>
 </r>

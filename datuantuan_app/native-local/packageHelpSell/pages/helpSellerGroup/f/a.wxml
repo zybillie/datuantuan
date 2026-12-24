@@ -1,12 +1,12 @@
 <p slow bind:close="close" show="{{show}}" title="选择要添加的帮卖团长">
-    <v class="hs8" slot="body">
+    <view class="hs8" slot="body">
         <scroll-view scrollY class="arz">
             <ws bind:onChange="handleSelectChange" curSelectMap="{{curSelectMap}}" statusMap="{{statusMap}}"></ws>
         </scroll-view>
-        <v class="jr">
-            <v bindtap="submit" class="btn hk">确定<text wx:if="{{curSelectSize}}">({{curSelectSize}})</text>
-            </v>
-        </v>
+        <view class="jr">
+            <view bindtap="submit" class="btn hk">确定<text wx:if="{{curSelectSize}}">({{curSelectSize}})</text>
+            </view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </p>

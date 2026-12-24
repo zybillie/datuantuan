@@ -1,14 +1,14 @@
 <c useDefaultBg bind:close="handleClose" closeType="{{richTextData.showClose?'act':''}}">
-    <v bindtap="vU" class="gm">
-        <v class="t" wx:if="{{richTextData.title}}">
+    <view bindtap="vU" class="gm">
+        <view class="t" wx:if="{{richTextData.title}}">
             <g lazyLoad externalClass="bx3" src="{{richTextData.title.icon}}" wx:if="{{richTextData.title.icon}}"></g>
             <text class="bx4">{{richTextData.title.text}}</text>
-        </v>
-        <v class="bx5" wx:for="{{richTextData.paragraphs}}" wx:key="index">
+        </view>
+        <view class="bx5" wx:for="{{richTextData.paragraphs}}" wx:key="index">
             <text style="{{subItem.style||''}}" wx:for="{{item}}" wx:for-item="subItem" wx:key="index">{{subItem.text}}</text>
-        </v>
-        <v class="lm">
-            <v class="bxo">{{richTextData.buttonText||'查看详情'}} </v>
-        </v>
-    </v>
+        </view>
+        <view class="lm">
+            <view class="bxo">{{richTextData.buttonText||'查看详情'}} </view>
+        </view>
+    </view>
 </c>

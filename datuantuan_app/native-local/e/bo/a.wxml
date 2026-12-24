@@ -1,9 +1,9 @@
 <c bind:close="pK" exClsBgClass="{{isTransparentBg?'acg':''}}" showClose="{{false}}" styles="width: 100%; height: 100%;" wx:if="{{visible}}">
     <page-meta pageStyle="overflow: hidden"></page-meta>
-    <v bindtap="pK" class="acd">
+    <view bindtap="pK" class="acd">
         <view hidden="{{index!==step}}" style="position: absolute; left: 0; right: 0; {{stepUtil.getPosition(windowHeight,tabBarPage?0:$appData.areaBottom,item,marginGap)}}" wx:for="{{imgList}}" wx:key="url">
             <a externalStyle="width: {{item.fullScreen?'100vw':item.width?item.width+'rpx':'100%'}};{{item.fullScreen?'height: 100vh;':''}}margin-top: {{item.marginTop||0}}rpx;margin-bottom: {{item.marginBottom||0}}rpx; margin-left: {{item.left?item.left+'rpx':'auto'}}" mode="{{item.fullScreen?'contain':'widthFix'}}" src="{{useSmall&&item.smallUrl?item.smallUrl:item.url}}" vClass="ace"></a>
         </view>
-    </v>
+    </view>
     <cover-view catch:tap="pK" class="acf"></cover-view>
 </c>

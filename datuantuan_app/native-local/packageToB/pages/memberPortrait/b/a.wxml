@@ -1,15 +1,15 @@
-<v class="list-container">
-    <v class="h2u">
-        <v bindtap="handleStatusChange" class="g7o {{activeStatus===item.status?'lz':''}}" data-track="{{index+1}}" data-value="{{item.status}}" wx:for="{{COUPON_STATUS_TAGS}}" wx:key="index">{{item.statusDesc}}</v>
-    </v>
-    <v class="a7y" wx:if="{{list.length}}">
+<view class="list-container">
+    <view class="h2u">
+        <view bindtap="handleStatusChange" class="g7o {{activeStatus===item.status?'lz':''}}" data-track="{{index+1}}" data-value="{{item.status}}" wx:for="{{COUPON_STATUS_TAGS}}" wx:key="index">{{item.statusDesc}}</view>
+    </view>
+    <view class="a7y" wx:if="{{list.length}}">
         <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{250}}">
             <vg hideUseBtn item="{{item}}" wx:for="{{list}}" wx:key="index"></vg>
         </s>
-    </v>
-    <v class="tz" wx:elif="{{!loading}}">
-        <v class="tt">
+    </view>
+    <view class="tz" wx:elif="{{!loading}}">
+        <view class="tt">
             <bw bottomMarginRatio="0" hintText="暂无优惠" type="goods"></bw>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

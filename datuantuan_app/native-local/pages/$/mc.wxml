@@ -1,11 +1,11 @@
 <c showClose bind:close="close" canBgClose="{{false}}" closeType="inner">
-    <v class="ak3">
-        <v class="t">下单需知</v>
-        <v class="h1">快团团仅为一款小程序工具，不参与用户间的交易。我在此承诺，我与此团长间的采购行为系基于真实的贸易需求。</v>
-        <v bindtap="mp" class="brz">
+    <view class="ak3">
+        <view class="t">下单需知</view>
+        <view class="h1">快团团仅为一款小程序工具，不参与用户间的交易。我在此承诺，我与此团长间的采购行为系基于真实的贸易需求。</view>
+        <view bindtap="mp" class="brz">
             <m select="{{agree}}"></m>
-            <v class="dl">我已阅读并同意以上内容</v>
-        </v>
-        <v bindtap="confirm" class="lm {{!agree?'b':''}}">确认</v>
-    </v>
+            <view class="dl">我已阅读并同意以上内容</view>
+        </view>
+        <view bindtap="confirm" class="lm {{!agree?'b':''}}">确认</view>
+    </view>
 </c>

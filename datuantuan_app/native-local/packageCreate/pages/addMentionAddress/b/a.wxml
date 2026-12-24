@@ -1,5 +1,5 @@
 <i bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="确认">
-    <v class="yo">
-        <v class="t">还未创建分类，去创建</v>
-    </v>
+    <view class="yo">
+        <view class="t">还未创建分类，去创建</view>
+    </view>
 </i>

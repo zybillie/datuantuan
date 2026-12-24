@@ -1,46 +1,46 @@
-<v class="ach">
-    <v class="aci" style="top: {{stickyTop}}">
-        <v bindtap="switchTab" class="tab-item {{item.type===selectedTabType?'lz':''}}" data-type="{{item.type}}" wx:for="{{showTimeLine?TAB_CONFIG_V2:TAB_CONFIG}}" wx:key="type">
+<view class="ach">
+    <view class="aci" style="top: {{stickyTop}}">
+        <view bindtap="switchTab" class="tab-item {{item.type===selectedTabType?'lz':''}}" data-type="{{item.type}}" wx:for="{{showTimeLine?TAB_CONFIG_V2:TAB_CONFIG}}" wx:key="type">
             <text class="d4">{{item.value}}</text>
-        </v>
-    </v>
-    <v wx:if="{{selectedTabType===3}}">
+        </view>
+    </view>
+    <view wx:if="{{selectedTabType===3}}">
         <cm activeTab="0" followerUserNo="{{helpSellUserNo}}"></cm>
-    </v>
-    <v class="acj" wx:elif="{{activityList.length}}">
+    </view>
+    <view class="acj" wx:elif="{{activityList.length}}">
         <s bindloadMore="loadMoreList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="{{'transparent'}}">
-            <v bindtap="nvToChainDetail" class="ack" data-index="{{index}}" wx:for="{{activityList}}" wx:key="index">
-                <v class="_a">{{item.activityTitle}}</v>
-                <v class="qb" wx:if="{{item.goodsMaxPrice}}">
+            <view bindtap="nvToChainDetail" class="ack" data-index="{{index}}" wx:for="{{activityList}}" wx:key="index">
+                <view class="_a">{{item.activityTitle}}</view>
+                <view class="qb" wx:if="{{item.goodsMaxPrice}}">
                     <text class="acl">¥</text>
                     <text class="dj">{{item.priceRangeYuan}}</text>
-                </v>
-                <v class="acm">
-                    <v class="acn" wx:for="{{item.goodsPicList}}" wx:for-index="idx" wx:for-item="el" wx:key="idx">
+                </view>
+                <view class="acm">
+                    <view class="acn" wx:for="{{item.goodsPicList}}" wx:for-index="idx" wx:for-item="el" wx:key="idx">
                         <j externalClass="aco" mode="aspectFill" src="{{el.picUrl}}" wx:if="{{el.type===0}}"></j>
-                    </v>
-                </v>
-                <v class="acp">
-                    <v class="acq">
-                        <v class="dj">{{item.helpSellOrderAmountYuan}}</v>
-                        <v class="lj">帮卖金额(元)</v>
-                    </v>
-                    <v class="acq">
-                        <v class="dj">{{item.helpSellOrderCnt}}</v>
-                        <v class="lj">帮卖订单数(单)</v>
-                    </v>
-                    <v class="acq">
-                        <v class="dj">{{item.commissionInYuan}}</v>
-                        <v class="lj">已获佣金(元)</v>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+                <view class="acp">
+                    <view class="acq">
+                        <view class="dj">{{item.helpSellOrderAmountYuan}}</view>
+                        <view class="lj">帮卖金额(元)</view>
+                    </view>
+                    <view class="acq">
+                        <view class="dj">{{item.helpSellOrderCnt}}</view>
+                        <view class="lj">帮卖订单数(单)</view>
+                    </view>
+                    <view class="acq">
+                        <view class="dj">{{item.commissionInYuan}}</view>
+                        <view class="lj">已获佣金(元)</view>
+                    </view>
+                </view>
+            </view>
         </s>
-    </v>
-    <v class="acr empty-wrap-external" wx:elif="{{ready}}">
-        <v class="k1 tt">
+    </view>
+    <view class="acr empty-wrap-external" wx:elif="{{ready}}">
+        <view class="k1 tt">
             <bw bottomMarginRatio="0" hintText="" type="default"></bw>
-        </v>
-        <v class="acs">暂无数据</v>
-    </v>
-</v>
+        </view>
+        <view class="acs">暂无数据</view>
+    </view>
+</view>

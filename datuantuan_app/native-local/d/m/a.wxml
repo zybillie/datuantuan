@@ -1,53 +1,53 @@
 <import src="../i/a.wxml"></import>
 <e useNew log="{{trackingData.feedCard||''}}" observerClass="r5">
-    <v class="r6">
-        <v class="r7">
-            <v class="r8 {{isActive?'lz':''}}" wx:if="{{isFeedsEditing}}"></v>
+    <view class="r6">
+        <view class="r7">
+            <view class="r8 {{isActive?'lz':''}}" wx:if="{{isFeedsEditing}}"></view>
             <template is="title-label" data="{{item:item,line:2,fontSize:32,lineHeight:44,showTimeSpan:true}}"></template>
-        </v>
-    </v>
-    <v class="q1" wx:if="{{item.starTagServicePromiseVolist.length}}">
-        <v class="q2">
-            <v class="q3"></v>
-            <v class="d4">服务承诺</v>
-        </v>
-        <v class="q4">
+        </view>
+    </view>
+    <view class="q1" wx:if="{{item.starTagServicePromiseVolist.length}}">
+        <view class="q2">
+            <view class="q3"></view>
+            <view class="d4">服务承诺</view>
+        </view>
+        <view class="q4">
             <text wx:for="{{item.starTagServicePromiseVolist}}" wx:for-item="guarant" wx:key="*this"> · {{guarant.guaranteeName}}</text>
-        </v>
-    </v>
-    <v class="r9">
+        </view>
+    </view>
+    <view class="r9">
         <template is="prom-tags" data="{{item:item}}"></template>
-    </v>
-    <v class="h9" wx:if="{{!item.isShow||!item.isShare||item.goodsInfo.fmtPrice!=='0'}}">
-        <v class="r_">
-            <v class="r- {{item.isOver||item.isDelete?'sa':''}}" wx:if="{{item.goodsInfo.fmtPrice!=='0'}}">
-                <text>¥</text>{{item.goodsInfo.fmtPrice}} </v>
+    </view>
+    <view class="h9" wx:if="{{!item.isShow||!item.isShare||item.goodsInfo.fmtPrice!=='0'}}">
+        <view class="r_">
+            <view class="r- {{item.isOver||item.isDelete?'sa':''}}" wx:if="{{item.goodsInfo.fmtPrice!=='0'}}">
+                <text>¥</text>{{item.goodsInfo.fmtPrice}} </view>
             <template is="price-tags" data="{{item:item}}"></template>
-        </v>
-    </v>
+        </view>
+    </view>
     <e useNew bind:onImpr="nc" observerClass="sc" wx:if="{{item.supplyUserNo&&viewSupplyInfo&&item.helpSellActRelationType!==HELP_SELL_RELATION_TYPE.NEW_GUIDE_GROUP}}">
-        <v catchtap="na" class="sd">
-            <v class="se">供货团长：</v>
+        <view catchtap="na" class="sd">
+            <view class="se">供货团长：</view>
             <bv disable avatarUrl="{{item.supplyAvatar}}" externalClass="sf" userNo="{{item.supplyUserNo}}"></bv>
-            <v class="sg">{{item.supplyNickname}}<text wx:if="{{item.remark}}">({{item.remark}})</text>
-            </v>
-            <v class="sh"></v>
-        </v>
+            <view class="sg">{{item.supplyNickname}}<text wx:if="{{item.remark}}">({{item.remark}})</text>
+            </view>
+            <view class="sh"></view>
+        </view>
     </e>
-    <v class="si" wx:if="{{item.goodsInfo.displayImageList&&item.goodsInfo.displayImageList.length>0}}">
-        <v class="sj">
-            <v class="e9" wx:for="{{item.goodsInfo.displayImageList}}" wx:for-item="imgItem" wx:key="*this">
-                <v class="sk">
+    <view class="si" wx:if="{{item.goodsInfo.displayImageList&&item.goodsInfo.displayImageList.length>0}}">
+        <view class="sj">
+            <view class="e9" wx:for="{{item.goodsInfo.displayImageList}}" wx:for-item="imgItem" wx:key="*this">
+                <view class="sk">
                     <j>
                         <a lazyLoad mode="aspectFill" resizeWidth="318" src="{{imgItem.picUrl}}" vClass="e_"></a>
                     </j>
-                </v>
+                </view>
                 <a src="{{playIcon}}" vClass="ea" wx:if="{{imgItem.type===feedsImgDisplayType.VIDEO_COVER_NO_ICON&&imgItem.picUrl}}"></a>
-            </v>
-        </v>
-    </v>
-    <v class="sl">
-        <v class="ei">
+            </view>
+        </view>
+    </view>
+    <view class="sl">
+        <view class="ei">
             <text class="e2" wx:if="{{item.isPreview}}">未发布</text>
             <text class="e3" wx:elif="{{item.isOver}}">已结束</text>
             <text class="e3" wx:elif="{{item.isDelete}}">已删除</text>
@@ -57,20 +57,20 @@
                 <text wx:elif="{{item.drawStatus===1}}">已开奖</text>
             </block>
             <text wx:else>正在{{activityTypeText}}中</text>
-        </v>
-        <v catchtap="m8" class="sm" wx:if="{{item.isDelete&&showRestore}}">恢复团购</v>
-        <v class="right" wx:elif="{{!isFeedsEditing&&showEditControl}}">
+        </view>
+        <view catchtap="m8" class="sm" wx:if="{{item.isDelete&&showRestore}}">恢复团购</view>
+        <view class="right" wx:elif="{{!isFeedsEditing&&showEditControl}}">
             <e useNew log="{{trackingData.moreBtn}}" needObserve="{{!!trackingData.moreBtn}}" observerClass="rj">
-                <v catch:tap="moreOperate" class="f1" wx:if="{{showMoreOperate}}"></v>
+                <view catch:tap="moreOperate" class="f1" wx:if="{{showMoreOperate}}"></view>
             </e>
             <e useNew catch:tap="nb" class="st" log="{{trackingData.commentBtn}}" needObserve="{{!!trackingData.commentBtn}}" observerClass="btn so" wx:if="{{item.parentSupplyActivityNo}}">
-                <v class="sp" wx:if="{{!item.commented}}"></v> {{item.commented?'查看评价':'去评价'}} </e>
-            <v catchtap="onShare" class="ss" wx:if="{{showShare}}">
+                <view class="sp" wx:if="{{!item.commented}}"></view> {{item.commented?'查看评价':'去评价'}} </e>
+            <view catchtap="onShare" class="ss" wx:if="{{showShare}}">
                 <e useNew class="st" extParams="{{extParams}}" log="{{trackingData.shareBtn}}" needObserve="{{!!trackingData.shareBtn}}" observerClass="btn b-">
-                    <v class="sq" wx:if="{{item.showGuideShareTips}}"></v>
-                    <v class="e1"></v> 分享 </e>
-            </v>
-        </v>
-    </v>
+                    <view class="sq" wx:if="{{item.showGuideShareTips}}"></view>
+                    <view class="e1"></view> 分享 </e>
+            </view>
+        </view>
+    </view>
     <template is="feedsCardDataRecord" data="{{viewGroupbalance:viewGroupbalance,SUB_ACTIVITY_TYPE:SUB_ACTIVITY_TYPE,activityTypeText:activityTypeText,item:item}}"></template>
 </e>

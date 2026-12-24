@@ -1,14 +1,14 @@
 <r style="display: contents">
     <el usePlace title="帮卖小团会员设置"></el>
-    <v class="die">
-        <v class="des"> 帮卖小团是否享受会员折扣 <switch bindchange="toggleSetting" checked="{{enable}}" color="#07C160" data-item-name="enable"></switch>
-        </v>
-        <v class="des"> 帮卖小团是否积累成长值 <switch bindchange="toggleSetting" checked="{{scoreEnable}}" color="#07C160" data-item-name="scoreEnable"></switch>
-        </v>
-    </v>
-    <v class="m2">
-        <v class="t">温馨提示：</v>
-        <v class="h9">1. 打开全局设置，您帮卖的所有团购可以享受会员折扣，您可在团详情页针对单个团购设置是否享受会员折扣</v>
-        <v class="h9">2. 关闭全局设置，您帮卖的所有团购不可享受会员折扣，曾开启过折扣的小团也会同步关闭折扣设置</v>
-    </v>
+    <view class="die">
+        <view class="des"> 帮卖小团是否享受会员折扣 <switch bindchange="toggleSetting" checked="{{enable}}" color="#07C160" data-item-name="enable"></switch>
+        </view>
+        <view class="des"> 帮卖小团是否积累成长值 <switch bindchange="toggleSetting" checked="{{scoreEnable}}" color="#07C160" data-item-name="scoreEnable"></switch>
+        </view>
+    </view>
+    <view class="m2">
+        <view class="t">温馨提示：</view>
+        <view class="h9">1. 打开全局设置，您帮卖的所有团购可以享受会员折扣，您可在团详情页针对单个团购设置是否享受会员折扣</view>
+        <view class="h9">2. 关闭全局设置，您帮卖的所有团购不可享受会员折扣，曾开启过折扣的小团也会同步关闭折扣设置</view>
+    </view>
 </r>

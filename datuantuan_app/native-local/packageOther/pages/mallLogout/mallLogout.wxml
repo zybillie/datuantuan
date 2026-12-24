@@ -1,88 +1,88 @@
 <r style="display: contents">
     <el usePlace hideHome="{{curIndex===STEPNAME.refund||curIndex===STEPNAME.result}}" title="注销账号"></el>
     <block wx:if="{{!networkError&&!loading}}">
-        <v class="lq" wx:if="{{curIndex===STEPNAME.submit||curIndex===STEPNAME.audit}}"> 快团团账户一旦被注销将不可恢复，请您在操作之前自行备份快团团账户相关的所有信息和数据。 </v>
-        <v class="fmv">
-            <v class="h9"></v>
-            <v class="csa {{sIdx===curIndex?'fmx':''}}" wx:for="{{STEPS}}" wx:for-index="sIdx">
-                <v class="fmw" wx:if="{{sIdx>=curIndex}}">{{sIdx+1}}</v>
-                <v class="arb" wx:else></v>
-                <v class="d4">{{item}}</v>
-            </v>
-        </v>
+        <view class="lq" wx:if="{{curIndex===STEPNAME.submit||curIndex===STEPNAME.audit}}"> 快团团账户一旦被注销将不可恢复，请您在操作之前自行备份快团团账户相关的所有信息和数据。 </view>
+        <view class="fmv">
+            <view class="h9"></view>
+            <view class="csa {{sIdx===curIndex?'fmx':''}}" wx:for="{{STEPS}}" wx:for-index="sIdx">
+                <view class="fmw" wx:if="{{sIdx>=curIndex}}">{{sIdx+1}}</view>
+                <view class="arb" wx:else></view>
+                <view class="d4">{{item}}</view>
+            </view>
+        </view>
         <block wx:if="{{curIndex===STEPNAME.submit&&!hasConfirmReason}}">
-            <v class="ctz">当前申请注销的账号：{{nickname}}</v>
-            <v class="ap0">
-                <v class="t">请选择注销原因<text class="fmy">*</text>
-                </v>
-                <v class="fmz">
-                    <v bind:tap="handleReasonType" class="fm0 {{reasonType===item.type?'gu':''}}" data-type="{{item.type}}" wx:for="{{reasonOptions}}" wx:for-index="rIdx">{{item.desc}}</v>
-                </v>
+            <view class="ctz">当前申请注销的账号：{{nickname}}</view>
+            <view class="ap0">
+                <view class="t">请选择注销原因<text class="fmy">*</text>
+                </view>
+                <view class="fmz">
+                    <view bind:tap="handleReasonType" class="fm0 {{reasonType===item.type?'gu':''}}" data-type="{{item.type}}" wx:for="{{reasonOptions}}" wx:for-index="rIdx">{{item.desc}}</view>
+                </view>
                 <textarea disableDefaultPadding bind:input="handleReasonInput" class="aq7" maxlength="200" placeholder="请输入补充描述" placeholderStyle="color: #9c9c9c" value="{{reason}}"></textarea>
-            </v>
+            </view>
         </block>
-        <v class="fm1" wx:elif="{{curIndex===STEPNAME.submit&&hasConfirmReason||curIndex===STEPNAME.audit}}">
-            <v class="t">注销账号需满足以下条件，请仔细阅读</v>
-            <v class="rt" wx:for="{{CONDITIONS}}" wx:for-index="cIdx">
-                <v class="lj">{{item.label}}</v>
-                <v class="dd">
-                    <v wx:if="{{cIdx!==2&&cIdx!==3}}">{{item.content}}</v>
-                    <v class="fm2" wx:else>
-                        <v class="fm3" wx:for="{{item.content}}" wx:for-item="ulContent">{{ulContent}}</v>
-                    </v>
-                    <v class="gr" wx:if="{{curIndex===STEPNAME.audit}}">
-                        <v class="fm5 {{conditionRes[cIdx].tips?'fm6':''}}" wx:for="{{conditionRes[cIdx].tips||conditionRes[cIdx].errTips}}" wx:for-item="tip">
-                            <v class="e_"></v>
-                            <v>{{tip}}</v>
-                        </v>
-                        <v bindtap="handleToAfterSale" class="fm4" wx:if="{{cIdx===5&&conditionRes[cIdx].errTips}}">点击可查看待处理订单</v>
-                    </v>
-                </v>
-            </v>
-        </v>
+        <view class="fm1" wx:elif="{{curIndex===STEPNAME.submit&&hasConfirmReason||curIndex===STEPNAME.audit}}">
+            <view class="t">注销账号需满足以下条件，请仔细阅读</view>
+            <view class="rt" wx:for="{{CONDITIONS}}" wx:for-index="cIdx">
+                <view class="lj">{{item.label}}</view>
+                <view class="dd">
+                    <view wx:if="{{cIdx!==2&&cIdx!==3}}">{{item.content}}</view>
+                    <view class="fm2" wx:else>
+                        <view class="fm3" wx:for="{{item.content}}" wx:for-item="ulContent">{{ulContent}}</view>
+                    </view>
+                    <view class="gr" wx:if="{{curIndex===STEPNAME.audit}}">
+                        <view class="fm5 {{conditionRes[cIdx].tips?'fm6':''}}" wx:for="{{conditionRes[cIdx].tips||conditionRes[cIdx].errTips}}" wx:for-item="tip">
+                            <view class="e_"></view>
+                            <view>{{tip}}</view>
+                        </view>
+                        <view bindtap="handleToAfterSale" class="fm4" wx:if="{{cIdx===5&&conditionRes[cIdx].errTips}}">点击可查看待处理订单</view>
+                    </view>
+                </view>
+            </view>
+        </view>
         <block wx:elif="{{curIndex===STEPNAME.refund}}">
-            <v class="rz cm8" wx:if="{{!refundStatus}}">
-                <v class="gp"></v>
-                <v class="t">请确认退款信息</v>
-                <v class="dl">请尽快前往确认退款账户信息，务必仔细核对，避免账户信息错误导致退款失败</v>
-            </v>
-            <v class="rz fm7" wx:elif="{{refundStatus===REFUND_STATUS.ing}}">
-                <v class="gp"></v>
-                <v class="t">退款中</v>
-                <v class="dl">银行退款中，请耐心等待</v>
-                <v bind:tap="handleRefundDetail" class="btn">查看退款详情</v>
-            </v>
-            <v class="rz dal" wx:elif="{{refundStatus===REFUND_STATUS.success}}">
-                <v class="gp"></v>
-                <v class="t">退款成功，账户注销中</v>
-                <v class="dl">退款已打到您的银行账户中，请注意查收，有问题可以咨询客服</v>
-                <v bind:tap="handleRefundDetail" class="btn">查看退款详情</v>
-            </v>
-            <v class="rz fm8" wx:elif="{{refundStatus===REFUND_STATUS.fail}}">
-                <v class="gp"></v>
-                <v class="t">退款失败</v>
-                <v class="dl">退款信息有误，打款失败请重新确认退款信息</v>
-            </v>
+            <view class="rz cm8" wx:if="{{!refundStatus}}">
+                <view class="gp"></view>
+                <view class="t">请确认退款信息</view>
+                <view class="dl">请尽快前往确认退款账户信息，务必仔细核对，避免账户信息错误导致退款失败</view>
+            </view>
+            <view class="rz fm7" wx:elif="{{refundStatus===REFUND_STATUS.ing}}">
+                <view class="gp"></view>
+                <view class="t">退款中</view>
+                <view class="dl">银行退款中，请耐心等待</view>
+                <view bind:tap="handleRefundDetail" class="btn">查看退款详情</view>
+            </view>
+            <view class="rz dal" wx:elif="{{refundStatus===REFUND_STATUS.success}}">
+                <view class="gp"></view>
+                <view class="t">退款成功，账户注销中</view>
+                <view class="dl">退款已打到您的银行账户中，请注意查收，有问题可以咨询客服</view>
+                <view bind:tap="handleRefundDetail" class="btn">查看退款详情</view>
+            </view>
+            <view class="rz fm8" wx:elif="{{refundStatus===REFUND_STATUS.fail}}">
+                <view class="gp"></view>
+                <view class="t">退款失败</view>
+                <view class="dl">退款信息有误，打款失败请重新确认退款信息</view>
+            </view>
         </block>
-        <v class="rz arb" wx:elif="{{curIndex===STEPNAME.result}}">
-            <v class="gp"></v>
-            <v class="t">账户已注销</v>
-            <v class="dl">当前账户已注销，感谢您曾使用快团团！</v>
-        </v>
-        <v class="{{curIndex===STEPNAME.submit&&!hasConfirmReason||isSyncing?'s-':''}}">
-            <v class="gw" wx:if="{{curIndex===STEPNAME.submit&&!hasConfirmReason}}">
+        <view class="rz arb" wx:elif="{{curIndex===STEPNAME.result}}">
+            <view class="gp"></view>
+            <view class="t">账户已注销</view>
+            <view class="dl">当前账户已注销，感谢您曾使用快团团！</view>
+        </view>
+        <view class="{{curIndex===STEPNAME.submit&&!hasConfirmReason||isSyncing?'s-':''}}">
+            <view class="gw" wx:if="{{curIndex===STEPNAME.submit&&!hasConfirmReason}}">
                 <m bindtap="handleAgree" select="{{kttIsAgree}}"></m>
                 <text style="color: ##9C9C9C; margin-left: 8rpx">我已阅读并同意</text>
                 <text bindtap="readMallLogoutProtocol" style="color: #58595B">《快团团账户注销须知》</text>
-            </v>
-            <v class="ah1" wx:if="{{isSyncing}}">申请信息同步中， 请稍等</v>
+            </view>
+            <view class="ah1" wx:if="{{isSyncing}}">申请信息同步中， 请稍等</view>
             <hw bind:cancel="handleCancel" bind:confirm="handleConfirm" cancelText="{{cancelText}}" confirmClass="__{{isSyncing?'disable':''}}" okText="{{okText}}" type="{{okText&&cancelText?'cancel-confirm':okText?'confirm':'cancel'}}" wx:if="{{okText||cancelText}}"></hw>
-        </v>
+        </view>
     </block>
-    <v class="tt" wx:if="{{networkError}}">
-        <v class="gp"></v>
-        <v class="d4">正在处理中</v>
-        <v class="d4">请耐心等待3-6个工作日</v>
-    </v>
+    <view class="tt" wx:if="{{networkError}}">
+        <view class="gp"></view>
+        <view class="d4">正在处理中</view>
+        <view class="d4">请耐心等待3-6个工作日</view>
+    </view>
     <an id="_wxModal"></an>
 </r>

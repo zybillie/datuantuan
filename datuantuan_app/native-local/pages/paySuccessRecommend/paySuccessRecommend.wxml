@@ -1,38 +1,38 @@
 <r style="display: contents">
     <el></el>
-    <v class="gk">
+    <view class="gk">
         <cs refresh containerClass="bkc" externalClass="be0" publicNumber="{{ACTION_PROP.PAY_SUCCESS_RECOMMEND}}"></cs>
         <g lazyLoad externalClass="bj8" mode="aspectFill" src="{{imgUtil.getCDNImgURL('wx/c698')}}" style="margin-top: {{statusBarHeight-28}}px"></g>
-        <v class="t">恭喜跟团成功</v>
-        <v class="bj9" wx:if="{{subscribeInfo&&showSubscribeBtn}}">
+        <view class="t">恭喜跟团成功</view>
+        <view class="bj9" wx:if="{{subscribeInfo&&showSubscribeBtn}}">
             <g externalClass="h" mode="aspectFill" src="{{subscribeInfo.avatar}}"></g>
-            <v class="j">{{subscribeInfo.nickname}}</v>
+            <view class="j">{{subscribeInfo.nickname}}</view>
             <e useNew log="9926157">
-                <v bind:tap="handleSubscribe" class="bj_">订阅</v>
+                <view bind:tap="handleSubscribe" class="bj_">订阅</view>
             </e>
-        </v>
-        <v class="bj-" wx:else>
+        </view>
+        <view class="bj-" wx:else>
             <j externalClass="g3">
                 <g externalClass="g3" lazyLoad="{{false}}" mode="aspectFill" resizeWidth="{{88}}" src="{{userInfo.avatar}}"></g>
             </j>
-            <v class="j">{{userInfo.nickName}}</v>
-        </v>
-        <v class="h1">分享到群聊, 通知团长你已下单, 尽快发货</v>
-        <v class="b-">
+            <view class="j">{{userInfo.nickName}}</view>
+        </view>
+        <view class="h1">分享到群聊, 通知团长你已下单, 尽快发货</view>
+        <view class="b-">
             <button bindtap="shareToGroup" class="bgw" data-share-position="paysuccess" openType="share"> 分享到群聊 </button>
-        </v>
-        <v class="bka" wx:if="{{orderInfo}}">
+        </view>
+        <view class="bka" wx:if="{{orderInfo}}">
             <g externalClass="fj" lazyLoad="{{false}}" mode="aspectFill" resizeWidth="{{88}}" src="{{orderInfo.thumbUrl}}"></g>
-            <v class="tg">
-                <v class="d0"> {{orderInfo.goodsName}} </v>
-                <v class="a67">
+            <view class="tg">
+                <view class="d0"> {{orderInfo.goodsName}} </view>
+                <view class="a67">
                     <g externalClass="bkb" lazyLoad="{{false}}" mode="aspectFill" resizeWidth="{{44}}" src="https://promotion.pddpic.com/promo/ktt/wx/2d05.png.slim.png"></g>
-                    <v class="a68">{{orderInfo.address}}</v>
-                </v>
-            </v>
-            <v bind:tap="goToOrderDetail" class="aii"> 查看订单 </v>
-        </v>
-    </v>
+                    <view class="a68">{{orderInfo.address}}</view>
+                </view>
+            </view>
+            <view bind:tap="goToOrderDetail" class="aii"> 查看订单 </view>
+        </view>
+    </view>
     <f6 showEmptyList TRACKING_INFO="{{TRACKING_INFO}}" collectionActivityNo="{{collectionActivityNo}}" recSceneKey="{{REC_SCENE_KEY.paySuccess}}" wx:if="{{collectionActivityNo}}"></f6>
     <bp bind:onSubscribeChange="onSubscribeChange" id="follow" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" useExternal="0"></bp>
 </r>

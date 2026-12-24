@@ -1,15 +1,15 @@
-<v class="dd">
-    <v class="__image-bg"></v>
-    <v class="__cube-static"></v>
-    <v bind:touchend="onTouchEnd" bind:touchmove="onTouchMove" bind:touchstart="onTouchStart" class="idt" style="transform: rotateX({{cubeRotateDeg.x}}deg) rotateY({{cubeRotateDeg.y}}deg)">
-        <v class="idu __item-{{index}}" data-index="{{index}}" wx:for="{{cn3dImgUrls}}" wx:key="index">
+<view class="dd">
+    <view class="__image-bg"></view>
+    <view class="__cube-static"></view>
+    <view bind:touchend="onTouchEnd" bind:touchmove="onTouchMove" bind:touchstart="onTouchStart" class="idt" style="transform: rotateX({{cubeRotateDeg.x}}deg) rotateY({{cubeRotateDeg.y}}deg)">
+        <view class="idu __item-{{index}}" data-index="{{index}}" wx:for="{{cn3dImgUrls}}" wx:key="index">
             <image bind:load="{{index===4?'onImgLoaded':'none'}}" class="idw" src="{{item}}"></image>
-            <v class="__flag" wx:if="{{index===4}}"></v>
-            <v bind:tap="onTapSegment" class="idv" data-cube-index="{{index}}" data-segment-index="{{segmentIndex}}" wx:for="{{segmentCount}}" wx:for-index="segmentIndex" wx:key="segmentIndex"></v>
-            <v class="ly" style="left: {{dotInfo.left}}px; top: {{dotInfo.top}}px" wx:for="{{dotPos[index]}}" wx:for-index="dotIndex" wx:for-item="dotInfo" wx:key="dotIndex"> {{dotInfo.num}} </v>
-        </v>
-    </v>
-    <v catch:tap="onRefresh" class="gp et7"></v>
-</v>
-<v class="m2"> 请依次点击 <text class="d4" wx:for="{{cn3dTexts}}" wx:key="index">“{{item}}”</text>
-</v>
+            <view class="__flag" wx:if="{{index===4}}"></view>
+            <view bind:tap="onTapSegment" class="idv" data-cube-index="{{index}}" data-segment-index="{{segmentIndex}}" wx:for="{{segmentCount}}" wx:for-index="segmentIndex" wx:key="segmentIndex"></view>
+            <view class="ly" style="left: {{dotInfo.left}}px; top: {{dotInfo.top}}px" wx:for="{{dotPos[index]}}" wx:for-index="dotIndex" wx:for-item="dotInfo" wx:key="dotIndex"> {{dotInfo.num}} </view>
+        </view>
+    </view>
+    <view catch:tap="onRefresh" class="gp et7"></view>
+</view>
+<view class="m2"> 请依次点击 <text class="d4" wx:for="{{cn3dTexts}}" wx:key="index">“{{item}}”</text>
+</view>

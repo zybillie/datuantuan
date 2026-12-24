@@ -1,20 +1,20 @@
-<v class="ctl">
-    <v class="item">
-        <v class="dl">适用范围</v>
-        <v bindtap="handleChangeRange" class="ctm" data-option="all">
+<view class="ctl">
+    <view class="item">
+        <view class="dl">适用范围</view>
+        <view bindtap="handleChangeRange" class="ctm" data-option="all">
             <m select="{{couponRange===COUPON_RANGE.ALL}}"></m>
-            <v class="bw_">全部团购可用</v>
-        </v>
-        <v bindtap="handleChangeRange" class="ctn" data-option="part">
+            <view class="bw_">全部团购可用</view>
+        </view>
+        <view bindtap="handleChangeRange" class="ctn" data-option="part">
             <m select="{{couponRange===COUPON_RANGE.PART}}"></m>
-            <v class="bw_">指定团购可用</v>
-        </v>
-    </v>
-    <v class="item" wx:if="{{couponRange===COUPON_RANGE.PART}}">
-        <v class="dl">适用团购</v>
-        <v bindtap="handleSelectActivity" class="cto">
-            <v class="h7" wx:if="{{couponActivity}}">{{couponActivity.activityTitle}}</v>
+            <view class="bw_">指定团购可用</view>
+        </view>
+    </view>
+    <view class="item" wx:if="{{couponRange===COUPON_RANGE.PART}}">
+        <view class="dl">适用团购</view>
+        <view bindtap="handleSelectActivity" class="cto">
+            <view class="h7" wx:if="{{couponActivity}}">{{couponActivity.activityTitle}}</view>
             <block wx:else>请选择团购</block>
-        </v>
-    </v>
-</v>
+        </view>
+    </view>
+</view>

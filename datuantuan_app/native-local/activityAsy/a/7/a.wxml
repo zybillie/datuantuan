@@ -1,37 +1,37 @@
 <p bind:close="close" show="{{show}}">
-    <v class="bl0" slot="body">
-        <v class="m7">
-            <v class="h-">
-                <v class="fo">
+    <view class="bl0" slot="body">
+        <view class="m7">
+            <view class="h-">
+                <view class="fo">
                     <text class="t">{{couponType===PROMOTION_TYPE.NEW_COMMER?'本团首单优惠领取详情':'惊喜红包领取详情'}}</text>
-                </v>
-                <v catchtap="close" class="g0">
+                </view>
+                <view catchtap="close" class="g0">
                     <g src="{{imgUtil.getCDNImgURL('wx/b2e5')}}"></g>
-                </v>
-            </v>
-            <v class="bl1"> 共{{totalNum}}个，已领<text>{{sendNum}}</text>个 </v>
-        </v>
+                </view>
+            </view>
+            <view class="bl1"> 共{{totalNum}}个，已领<text>{{sendNum}}</text>个 </view>
+        </view>
         <scroll-view scrollY class="l6" wx:if="{{isReady}}">
             <s bind:loadMore="lF" hasMore="{{hasMore}}" noMoreBgColor="transparent" noMoreText="没有更多了" rootMargin="{{200}}" wx:if="{{receiveList.length}}">
-                <v class="bl2" wx:for="{{receiveList}}" wx:key="index">
-                    <v class="h">
+                <view class="bl2" wx:for="{{receiveList}}" wx:key="index">
+                    <view class="h">
                         <g src="{{item.avatar}}"></g>
-                        <v class="k3"></v>
-                    </v>
-                    <v class="bl3">
-                        <v class="gn">
-                            <v class="j2">{{item.nickName}}</v>
-                            <v class="d1">{{item.receiveTime}}</v>
-                        </v>
-                        <v class="g5">¥{{item.couponAmountDesc}}</v>
-                    </v>
-                </v>
+                        <view class="k3"></view>
+                    </view>
+                    <view class="bl3">
+                        <view class="gn">
+                            <view class="j2">{{item.nickName}}</view>
+                            <view class="d1">{{item.receiveTime}}</view>
+                        </view>
+                        <view class="g5">¥{{item.couponAmountDesc}}</view>
+                    </view>
+                </view>
             </s>
-            <v class="tt" wx:else>
+            <view class="tt" wx:else>
                 <g externalClass="bl4" src="{{imgUtil.getCDNImgURL('wx/b2f2')}}"></g>
-                <v class="acs">暂时无人领取</v>
-                <v bind:tap="lI" class="b-">邀请团员领取</v>
-            </v>
+                <view class="acs">暂时无人领取</view>
+                <view bind:tap="lI" class="b-">邀请团员领取</view>
+            </view>
         </scroll-view>
-    </v>
+    </view>
 </p>

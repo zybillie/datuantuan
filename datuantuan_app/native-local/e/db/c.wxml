@@ -1,25 +1,25 @@
 <c useDefaultBg bind:close="closeDialog" closeType="inner" exClsCloseIconStyle="g0" showClose="{{!isModal}}">
     <a mode="aspectFill" src="wx/beea" vClass="apx"></a>
-    <v class="t {{$appData.isAndroid?'apy':''}}">{{isSync?'':text||'登录后可体验更多功能'}}</v>
-    <v class="apw">
+    <view class="t {{$appData.isAndroid?'apy':''}}">{{isSync?'':text||'登录后可体验更多功能'}}</view>
+    <view class="apw">
         <button bind:chooseavatar="rv" bind:tap="rw" class="apz" openType="chooseAvatar">
             <a mode="aspectFill" src="{{avatarUrl||'https://promotion.pddpic.com/promo/ktt/wx/f538.png.slim.png'}}" vClass="h"></a>
             <a src="wx/5bc9" vClass="u3"></a>
         </button>
-        <v class="ap0">
-            <v class="lj">昵称</v>
+        <view class="ap0">
+            <view class="lj">昵称</view>
             <input bindfocus="rx" bindinput="ry" class="y4" cursorSpacing="160" placeholder="请输入昵称" placeholderClass="ap1" type="nickname" value="{{nickName}}"></input>
             <a mode="aspectFill" src="wx/1244" vClass="ap2" wx:if="{{!isEdit&&nickName}}"></a>
-        </v>
-        <v class="ap3">
-            <v class="d4">建议使用微信头像和昵称，便于订单发货和售后沟通</v>
-        </v>
+        </view>
+        <view class="ap3">
+            <view class="d4">建议使用微信头像和昵称，便于订单发货和售后沟通</view>
+        </view>
         <b9 bind:tap="confirm" exClsButtonClass="btn" text="{{isSync?'确定使用':'立即登录'}}"></b9>
-    </v>
+    </view>
 </c>
 <i overDialog wxModal bind:cancel="rz" bind:confirm="submit" cancelText="去修改" confirmText="{{isSync?'确认使用':'确认登录'}}" content="确认使用微信头像和昵称哦，避免影响发货和售后沟通～" show="{{showConfirm}}">
-    <v class="ap4">
+    <view class="ap4">
         <a src="{{avatarUrl}}" vClass="h"></a>
-        <v class="d4">{{nickName}}</v>
-    </v>
+        <view class="d4">{{nickName}}</view>
+    </view>
 </i>

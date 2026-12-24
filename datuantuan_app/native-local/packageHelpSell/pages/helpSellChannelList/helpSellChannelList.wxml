@@ -1,36 +1,36 @@
 <r style="display: contents">
     <el usePlace title="渠道列表"></el>
-    <v class="gr">分渠道分享主页可统计不同推广渠道的数据效果，你可在「团长管理-我的供货团长-推荐佣金」中<text bindtap="Iq" class="a42">查看分渠道推广数据</text>
-    </v>
-    <v class="eqi">
-        <v class="eqj" wx:for="{{channelList}}" wx:key="index">
-            <v class="eqk">
-                <v class="j2">{{item.channelName}}</v>
-                <v bindtap="handleShare" class="_g" data-index="{{index}}">分享主页</v>
-            </v>
-            <v class="eql" wx:if="{{channelList.length>1}}">
-                <v bindtap="handleDelete" class="c7w eqm" data-index="{{index}}">删除渠道</v>
-                <v bindtap="handleEdit" class="c7w" data-index="{{index}}">编辑渠道名称</v>
-            </v>
-        </v>
+    <view class="gr">分渠道分享主页可统计不同推广渠道的数据效果，你可在「团长管理-我的供货团长-推荐佣金」中<text bindtap="Iq" class="a42">查看分渠道推广数据</text>
+    </view>
+    <view class="eqi">
+        <view class="eqj" wx:for="{{channelList}}" wx:key="index">
+            <view class="eqk">
+                <view class="j2">{{item.channelName}}</view>
+                <view bindtap="handleShare" class="_g" data-index="{{index}}">分享主页</view>
+            </view>
+            <view class="eql" wx:if="{{channelList.length>1}}">
+                <view bindtap="handleDelete" class="c7w eqm" data-index="{{index}}">删除渠道</view>
+                <view bindtap="handleEdit" class="c7w" data-index="{{index}}">编辑渠道名称</view>
+            </view>
+        </view>
         <t></t>
-    </v>
-    <v class="jr">
-        <v bindtap="handleAdd" class="btn">新增渠道</v>
+    </view>
+    <view class="jr">
+        <view bindtap="handleAdd" class="btn">新增渠道</view>
         <t></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
     <eu newVersion wordPassword bind:close="u" shareParams="{{shareParams}}" show="{{$shareConfig.show}}"></eu>
     <c bind:close="Eq" closeType="inner" wx:if="{{showEditDialog}}">
-        <v class="eqn">
-            <v class="t">{{editIndex>0?'修改':'填写'}}渠道名称</v>
-            <v class="eqo">
+        <view class="eqn">
+            <view class="t">{{editIndex>0?'修改':'填写'}}渠道名称</view>
+            <view class="eqo">
                 <input bind:blur="L" bind:input="handleStandardBlur" class="eqp" cursorSpacing="100" data-maxlength="15" data-maxlength-message="最多可以输入15个字符" data-path="inputName" placeholder="请输入渠道名称" placeholderClass="c" type="text" value="{{inputName}}"></input>
-                <v class="h9">
-                    <text>{{inputName.length}}</text>/15</v>
-            </v>
-            <v bindtap="onConfirm" class="btn x4">确定</v>
-        </v>
+                <view class="h9">
+                    <text>{{inputName.length}}</text>/15</view>
+            </view>
+            <view bindtap="onConfirm" class="btn x4">确定</view>
+        </view>
     </c>
     <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>
 </r>

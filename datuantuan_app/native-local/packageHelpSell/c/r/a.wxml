@@ -1,4 +1,4 @@
-<v class="a1e" style="{{style}}">
-    <v bindtap="changeTab" class="a1f {{item.tabKey==selectTabKey?'a1g':''}}" data-index="{{index}}" data-tab="{{item.tabKey}}" style="{{item.style}}{{item.tabKey==selectTabKey?item.activeStyle:''}}" wx:for="{{tabBarList}}" wx:key="tabKey">
-        <a externalStyle="{{item.iconStyle}}" src="{{item.icon}}" webp="{{false}}" wx:if="{{item.icon}}"></a>{{item.value}} </v>
-</v>
+<view class="a1e" style="{{style}}">
+    <view bindtap="changeTab" class="a1f {{item.tabKey==selectTabKey?'a1g':''}}" data-index="{{index}}" data-tab="{{item.tabKey}}" style="{{item.style}}{{item.tabKey==selectTabKey?item.activeStyle:''}}" wx:for="{{tabBarList}}" wx:key="tabKey">
+        <a externalStyle="{{item.iconStyle}}" src="{{item.icon}}" webp="{{false}}" wx:if="{{item.icon}}"></a>{{item.value}} </view>
+</view>

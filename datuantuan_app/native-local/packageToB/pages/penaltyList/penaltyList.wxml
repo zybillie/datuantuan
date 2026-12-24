@@ -1,42 +1,42 @@
 <r style="display: contents">
     <el enableScrollTop usePlace title="已扣款订单"></el>
-    <v class="be5">
-        <v class="lq">
-            <v> 以下订单未按承诺时间发货，已按约定执行扣款 </v>
-            <v bind:tap="readKttStarPaneltyProtocol" class="gun" data-type="{{DATA_TYPE.PROTOCOL}}"> 查看协议 </v>
-        </v>
-        <v class="aj6">
-            <v class="ub" wx:if="{{deductionList.length>0}}">
+    <view class="be5">
+        <view class="lq">
+            <view> 以下订单未按承诺时间发货，已按约定执行扣款 </view>
+            <view bind:tap="readKttStarPaneltyProtocol" class="gun" data-type="{{DATA_TYPE.PROTOCOL}}"> 查看协议 </view>
+        </view>
+        <view class="aj6">
+            <view class="ub" wx:if="{{deductionList.length>0}}">
                 <s bind:loadMore="loadMoreDeductionList" hasMore="{{hasMore}}" loading="{{isFetching}}" noMoreText="{{orderList.length>0?'没有更多了':''}}" rootMargin="{{1000}}">
                     <block wx:for="{{deductionList}}" wx:for-index="idx">
                         <u5 bind:enter="enterDate" bind:leave="leaveDate" bindselectedDate="dateSelect" first="{{idx==0}}" record="{{item}}" topHeight="{{kttHeader.navBarHeightRpx}}" wx:if="{{item.showDateStr}}"></u5>
                         <u4 class="deduction-item-wrapper" item="{{item}}"></u4>
                     </block>
                 </s>
-            </v>
-            <v class="ub" wx:else>
+            </view>
+            <view class="ub" wx:else>
                 <u5 first bindselectedDate="dateSelect" record="{{todaySelect}}" topHeight="{{kttHeader.navBarHeightRpx}}"></u5>
-                <v class="tt">
+                <view class="tt">
                     <bw bottomMarginRatio="0" hintText="暂无扣款记录" type="order"></bw>
-                </v>
-            </v>
-        </v>
-        <v class="ftc">
+                </view>
+            </view>
+        </view>
+        <view class="ftc">
             <t></t>
-        </v>
-        <v class="fe">
-            <v bindtap="openExportDateSelector" class="f4n">导出已扣款订单</v>
+        </view>
+        <view class="fe">
+            <view bindtap="openExportDateSelector" class="f4n">导出已扣款订单</view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <c bind:close="handleHideDialog" closeType="inner" wx:if="{{dialogVisible}}">
-        <v class="cl8">
-            <v class="cj">{{curDialogData.title}}</v>
+        <view class="cl8">
+            <view class="cj">{{curDialogData.title}}</view>
             <scroll-view scrollY class="o">
                 <text>{{curDialogData.content}}</text>
             </scroll-view>
             <button bindtap="handleHideDialog" class="cl9">{{curDialogData.btnText}}</button>
-        </v>
+        </view>
     </c>
     <rd bind:confirm="handleExportDateSelect" bind:hide="closeExportDateSelector" confirmBtnText="导出到邮箱" dateItemActiveClass="guq" dateItemClass="gup" defaultDateOptions="{{dateOptions}}" show="{{showExportDateSelector}}" validRules="{{dateValidRules}}"></rd>
     <cy bind:close="closeExportDialog" bind:submit="submitEmail" exportType="PENALTY_ORDER" wx:if="{{showExportDialog}}"></cy>

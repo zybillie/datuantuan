@@ -1,97 +1,97 @@
 <r style="display: contents">
     <el usePlace title="主页设置"></el>
-    <v class="personal-page-setting">
-        <v class="personal-info">
-            <v class="c-q">
-                <v bind:tap="updateAvatar" class="vy amh">
-                    <v class="j2">头像</v>
-                    <v class="c31">
+    <view class="personal-page-setting">
+        <view class="personal-info">
+            <view class="c-q">
+                <view bind:tap="updateAvatar" class="vy amh">
+                    <view class="j2">头像</view>
+                    <view class="c31">
                         <j externalClass="h" src="{{customInfo.avatar}}"></j>
                         <a src="wx/0818.png" vClass="ev"></a>
-                    </v>
-                </v>
-                <v class="vy" wx:if="{{customInfo.uin}}">
-                    <v class="j2">团长ID</v>
-                    <v class="cx1 c-z">{{customInfo.uin}}</v>
-                    <v bind:tap="handleCopyUin" class="c-0">复制</v>
-                </v>
-                <v class="vy">
-                    <v class="j2">团长名称</v>
-                    <v class="cx1">
+                    </view>
+                </view>
+                <view class="vy" wx:if="{{customInfo.uin}}">
+                    <view class="j2">团长ID</view>
+                    <view class="cx1 c-z">{{customInfo.uin}}</view>
+                    <view bind:tap="handleCopyUin" class="c-0">复制</view>
+                </view>
+                <view class="vy">
+                    <view class="j2">团长名称</view>
+                    <view class="cx1">
                         <input bindinput="changeValue" data-type="nickName" maxlength="20" placeholder="请填写团长名称" placeholderClass="c-1" placeholderStyle="color: #9c9c9c" value="{{customInfo.nickName}}"></input>
-                    </v>
-                </v>
-                <v class="vy">
-                    <v class="j2">联系电话</v>
+                    </view>
+                </view>
+                <view class="vy">
+                    <view class="j2">联系电话</view>
                     <b8 bind:getPhoneNumber="getPhoneNumber" customStyle="{{customInfo.mobileDes||customInfo.mobile?'':'color: #9c9c9c'}}" externalClass="cx1 a4p" style="display: contents;" wx:if="{{isSelf}}"> {{customInfo.mobileDes||customInfo.mobile||'请输入联系电话'}} </b8>
                     <text bindtap="clickNoPermission" class="cx1 a4p" wx:else>{{customInfo.mobileDes||customInfo.mobile||'请输入联系电话'}}</text>
-                    <v bind:tap="goToPhoneNumberAuthentication" class="c-2" wx:if="{{!customInfo.mobileAuthStatus}}">
-                        <a src="wx/42f1" vClass="c-3"></a> 去实名报备 </v>
-                </v>
-                <v class="vy c-t">
-                    <v class="j2">联系时间</v>
+                    <view bind:tap="goToPhoneNumberAuthentication" class="c-2" wx:if="{{!customInfo.mobileAuthStatus}}">
+                        <a src="wx/42f1" vClass="c-3"></a> 去实名报备 </view>
+                </view>
+                <view class="vy c-t">
+                    <view class="j2">联系时间</view>
                     <picker bindchange="handleChangeContactTime" mode="multiSelector" range="{{CONTACT_TIME}}" value="{{contactTimePickerIndex}}">
-                        <v class="c-y">
-                            <v class="cx1 dd">{{contactTimeText}}</v>
+                        <view class="c-y">
+                            <view class="cx1 dd">{{contactTimeText}}</view>
                             <a src="wx/0818.png" vClass="ev"></a>
-                        </v>
+                        </view>
                     </picker>
-                </v>
-                <v class="vy c-t" wx:if="{{!inAddressEntryPopulation}}">
-                    <v class="j2">经营地址</v>
-                    <v bindtap="handleSelectAddressPanel" class="c-u">
-                        <v class="c-v c-x" wx:if="{{customInfo.position}}">{{userRegionInfo.provinceName}}{{userRegionInfo.cityName}}{{userRegionInfo.districtName}}{{customInfo.position}}</v>
-                        <v class="c-v c-w" wx:else>请填写经营地址</v>
-                        <v class="ev"></v>
-                    </v>
-                </v>
-                <v class="vy c-t">
-                    <v class="j2">主页背景</v>
-                    <v bindtap="openSetBg" class="c-u">
-                        <v class="c-v">更换</v>
-                        <v class="ev"></v>
-                    </v>
-                </v>
-                <v class="vy c-t">
-                    <v class="j2">添加标签</v>
-                    <v bindtap="forwardLabelSet" class="c-u">
-                        <v class="c-v">{{tagSelected?'去修改':'去添加'}}</v>
-                        <v class="ev"></v>
-                    </v>
-                </v>
-                <v class="vy c-t">
-                    <v class="j2">{{isBrand?'企业介绍':' 团长介绍'}}</v>
-                    <v class="c-s" wx:if="{{!hasSetIntro&&isBrand}}">推荐填写</v>
-                    <v bindtap="gotoSelfIntroduce" class="c-u">
-                        <v class="c-v">{{hasSetIntro?'去修改':'去添加'}}</v>
-                        <v class="ev"></v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v bind:tap="handleSubmit" class="bjr">
-            <v class="lf">保存修改</v>
-        </v>
-        <v class="c-4" wx:if="{{showVerCount>=5}}">{{currentVersion}}</v>
-        <v bindtap="showVer" class="c-5" wx:else></v>
-    </v>
+                </view>
+                <view class="vy c-t" wx:if="{{!inAddressEntryPopulation}}">
+                    <view class="j2">经营地址</view>
+                    <view bindtap="handleSelectAddressPanel" class="c-u">
+                        <view class="c-v c-x" wx:if="{{customInfo.position}}">{{userRegionInfo.provinceName}}{{userRegionInfo.cityName}}{{userRegionInfo.districtName}}{{customInfo.position}}</view>
+                        <view class="c-v c-w" wx:else>请填写经营地址</view>
+                        <view class="ev"></view>
+                    </view>
+                </view>
+                <view class="vy c-t">
+                    <view class="j2">主页背景</view>
+                    <view bindtap="openSetBg" class="c-u">
+                        <view class="c-v">更换</view>
+                        <view class="ev"></view>
+                    </view>
+                </view>
+                <view class="vy c-t">
+                    <view class="j2">添加标签</view>
+                    <view bindtap="forwardLabelSet" class="c-u">
+                        <view class="c-v">{{tagSelected?'去修改':'去添加'}}</view>
+                        <view class="ev"></view>
+                    </view>
+                </view>
+                <view class="vy c-t">
+                    <view class="j2">{{isBrand?'企业介绍':' 团长介绍'}}</view>
+                    <view class="c-s" wx:if="{{!hasSetIntro&&isBrand}}">推荐填写</view>
+                    <view bindtap="gotoSelfIntroduce" class="c-u">
+                        <view class="c-v">{{hasSetIntro?'去修改':'去添加'}}</view>
+                        <view class="ev"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view bind:tap="handleSubmit" class="bjr">
+            <view class="lf">保存修改</view>
+        </view>
+        <view class="c-4" wx:if="{{showVerCount>=5}}">{{currentVersion}}</view>
+        <view bindtap="showVer" class="c-5" wx:else></view>
+    </view>
     <i6 backgroundType="{{0}}" bind:close="closeSetBgDialog" bind:submit="chooseBackground" imgList="{{bgImgList}}" mallTheme="{{mallTheme}}" show="{{showSetBgDialog}}"></i6>
     <i bind:cancel="cancel" bind:confirm="submit" cancelText="取消" confirmText="确认修改" contentClass="c-6" wx:if="{{showModifyModal}}">
-        <v class="dl">您当前以管理员身份修改「{{customInfo.nickName}}」的主页，确认修改？</v>
+        <view class="dl">您当前以管理员身份修改「{{customInfo.nickName}}」的主页，确认修改？</view>
     </i>
     <an id="_wxModal"></an>
     <c showClose="{{false}}" wx:if="{{showAvatarSyncDialog}}">
-        <v class="c-7">
-            <v class="t">是否同步更新快团团App头像和昵称？</v>
-            <v bind:tap="toggleUpdateStatus" class="dx">
+        <view class="c-7">
+            <view class="t">是否同步更新快团团App头像和昵称？</view>
+            <view bind:tap="toggleUpdateStatus" class="dx">
                 <m class="r8" height="36" select="{{saveSyncAvatarSelect}}" width="36"></m>
                 <text class="gr">不再询问，后续使用这次选择</text>
-            </v>
-            <v class="am_">
-                <v bind:tap="handleUpdateAvatarConfig" class="btn _" data-status="">否</v>
-                <v bind:tap="handleUpdateAvatarConfig" class="btn hk" data-status="1">是</v>
-            </v>
-        </v>
+            </view>
+            <view class="am_">
+                <view bind:tap="handleUpdateAvatarConfig" class="btn _" data-status="">否</view>
+                <view bind:tap="handleUpdateAvatarConfig" class="btn hk" data-status="1">是</view>
+            </view>
+        </view>
     </c>
     <kq bind:close="handleSelectAddressPanel" bind:submit="handleUpdtaeAddress" customInfo="{{customInfo}}" setRegionWhite="{{$gray.setRegionWhite}}" userRegionInfo="{{userRegionInfo}}" wx:if="{{showSelectAddressPanel}}"></kq>
 </r>

@@ -1,14 +1,14 @@
-<v class="c0y ae2">
-    <v class="c0z" style="padding-top: {{headerTop}}rpx">
-        <v class="header-split" style="height: {{190-headerTop}}rpx"></v>
-        <v class="fo">
-            <v class="awl">
-                <v class="bb8">
+<view class="c0y ae2">
+    <view class="c0z" style="padding-top: {{headerTop}}rpx">
+        <view class="header-split" style="height: {{190-headerTop}}rpx"></view>
+        <view class="fo">
+            <view class="awl">
+                <view class="bb8">
                     <image class="bsk" src="{{userInfo.avatar||imgUtil.getCDNImgURL('wx/f49c')}}"></image>
-                </v>
-                <v class="ho8">{{userInfo.nickName}}</v>
-            </v>
-            <v bindtap="GL" class="ho9" wx:if="{{!hideCustomBtn}}"> {{autoBg?'已开启智能背景':'设置背景图'}} </v>
-        </v>
-    </v>
-</v>
+                </view>
+                <view class="ho8">{{userInfo.nickName}}</view>
+            </view>
+            <view bindtap="GL" class="ho9" wx:if="{{!hideCustomBtn}}"> {{autoBg?'已开启智能背景':'设置背景图'}} </view>
+        </view>
+    </view>
+</view>

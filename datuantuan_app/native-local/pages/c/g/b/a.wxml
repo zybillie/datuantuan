@@ -1,33 +1,33 @@
 <c useDefaultBg bind:close="close" exClsBgClass="h_8" showClose="{{false}}" styles="width: 580rpx;">
-    <v class="gm">
-        <v class="t">留言设置</v>
-        <v class="a6n">
-            <v class="a6o">
+    <view class="gm">
+        <view class="t">留言设置</view>
+        <view class="a6n">
+            <view class="a6o">
                 <text>留言功能</text>
                 <switch bind:change="onActiveChange" checked="{{active}}" class="right" color="#07C160" style="scale: 1.1"></switch>
-            </v>
-            <v class="a6o" wx:if="{{active}}">
+            </view>
+            <view class="a6o" wx:if="{{active}}">
                 <text>谁可以留言</text>
-                <v bind:tap="aes" class="right"> {{authOption[currentAuth]}} <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/0d48')}}"></g>
-                </v>
-            </v>
-            <v class="a6o">
+                <view bind:tap="aes" class="right"> {{authOption[currentAuth]}} <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/0d48')}}"></g>
+                </view>
+            </view>
+            <view class="a6o">
                 <text>留言排序</text>
-                <v bind:tap="aeq" class="right"> {{sortOption[currentSort]}} <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/0d48')}}"></g>
-                </v>
-            </v>
-            <v class="a6o h_7">
+                <view bind:tap="aeq" class="right"> {{sortOption[currentSort]}} <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/0d48')}}"></g>
+                </view>
+            </view>
+            <view class="a6o h_7">
                 <text>设置类型</text>
-                <v bind:tap="aeu" class="right"> {{typeOption[currentType]}} <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/0d48')}}"></g>
-                </v>
-            </v>
-            <v class="fmc">所有选择个性化的团留言都会保留单独的配置，不会被通用设置替换</v>
-        </v>
-        <v class="bq_">
-            <v bind:tap="close" class="btn">取消</v>
-            <v bind:tap="confirm" class="btn uo">确认设置</v>
-        </v>
-    </v>
+                <view bind:tap="aeu" class="right"> {{typeOption[currentType]}} <g externalClass="ev" src="{{imgUtil.getCDNImgURL('wx/0d48')}}"></g>
+                </view>
+            </view>
+            <view class="fmc">所有选择个性化的团留言都会保留单独的配置，不会被通用设置替换</view>
+        </view>
+        <view class="bq_">
+            <view bind:tap="close" class="btn">取消</view>
+            <view bind:tap="confirm" class="btn uo">确认设置</view>
+        </view>
+    </view>
 </c>
 <d2 bind:cancel="aer" bind:chooseChange="aew" options="{{sortText}}" show="{{showSortSelect}}"></d2>
 <d2 bind:cancel="aet" bind:chooseChange="aex" options="{{authText}}" show="{{showAuthSelect}}"></d2>

@@ -1,40 +1,40 @@
-<v class="ha5">
-    <v class="ha6">
-        <v class="ha7">{{supportExpress?'支持快递和小区配送':'支持配送的小区'}}</v>
-    </v>
-    <v class="b4h" style="{{isDisplayEntry?'':'padding-bottom:32rpx;'}}">
-        <v class="gyb" wx:if="{{!(showMore&&index>1)}}" wx:for="{{addresses}}" wx:for-item="sitItem" wx:key="siteNo">
-            <v class="ha-">
-                <v class="hba"></v>
-            </v>
-            <v class="dd">
-                <v class="a0y">
-                    <v class="j2" style="{{sitItem.siteName?'':'background:#ececec; width: 128rpx;'}}">{{sitItem.siteName}}</v>
-                    <v class="bo4" wx:if="{{sitItem.distanceStr}}">{{sitItem.distanceStr}}</v>
-                </v>
-            </v>
-            <v class="ha8" wx:if="{{sitItem.startDeliveryNumber}}">
-                <v class="c6l">
-                    <v class="ewv"></v>
-                    <v class="ha_" style="width: {{220*sitItem.currPurchaseNumber/sitItem.startDeliveryNumber||0}}rpx"></v>
-                </v>
-                <v class="ha9">{{sitItem.currPurchaseNumber>=sitItem.startDeliveryNumber?'已达到起送件数':'还差'+(sitItem.startDeliveryNumber-sitItem.currPurchaseNumber||0)+'件起送'}}</v>
-            </v>
-        </v>
-    </v>
-    <v bindtap="aep" class="hbb" wx:if="{{!(showMore&&collectionSiteList.length>2)&&isDisplayEntry}}">
+<view class="ha5">
+    <view class="ha6">
+        <view class="ha7">{{supportExpress?'支持快递和小区配送':'支持配送的小区'}}</view>
+    </view>
+    <view class="b4h" style="{{isDisplayEntry?'':'padding-bottom:32rpx;'}}">
+        <view class="gyb" wx:if="{{!(showMore&&index>1)}}" wx:for="{{addresses}}" wx:for-item="sitItem" wx:key="siteNo">
+            <view class="ha-">
+                <view class="hba"></view>
+            </view>
+            <view class="dd">
+                <view class="a0y">
+                    <view class="j2" style="{{sitItem.siteName?'':'background:#ececec; width: 128rpx;'}}">{{sitItem.siteName}}</view>
+                    <view class="bo4" wx:if="{{sitItem.distanceStr}}">{{sitItem.distanceStr}}</view>
+                </view>
+            </view>
+            <view class="ha8" wx:if="{{sitItem.startDeliveryNumber}}">
+                <view class="c6l">
+                    <view class="ewv"></view>
+                    <view class="ha_" style="width: {{220*sitItem.currPurchaseNumber/sitItem.startDeliveryNumber||0}}rpx"></view>
+                </view>
+                <view class="ha9">{{sitItem.currPurchaseNumber>=sitItem.startDeliveryNumber?'已达到起送件数':'还差'+(sitItem.startDeliveryNumber-sitItem.currPurchaseNumber||0)+'件起送'}}</view>
+            </view>
+        </view>
+    </view>
+    <view bindtap="aep" class="hbb" wx:if="{{!(showMore&&collectionSiteList.length>2)&&isDisplayEntry}}">
         <g externalClass="hbc" src="https://promotion.pddpic.com/promo/ktt/wx/97a8.png.slim.png"></g>
-        <v>没有我的小区？查看我小区的团购</v>
+        <view>没有我的小区？查看我小区的团购</view>
         <g externalClass="hbd" src="https://promotion.pddpic.com/promo/ktt/wx/284a.png.slim.png"></g>
-    </v>
+    </view>
     <block wx:if="{{collectionSiteList.length>2}}">
-        <v catchtap="showMore" class="dp-" wx:if="{{showMore}}">
+        <view catchtap="showMore" class="dp-" wx:if="{{showMore}}">
             <text>查看全部</text>
-            <v class="x1"></v>
-        </v>
-        <v catchtap="showMore" class="dp-" style="padding-top:{{!(showMore&&collectionSiteList.length>2)?'0rpx':'32rpx'}}" wx:else>
+            <view class="x1"></view>
+        </view>
+        <view catchtap="showMore" class="dp-" style="padding-top:{{!(showMore&&collectionSiteList.length>2)?'0rpx':'32rpx'}}" wx:else>
             <text>收起</text>
             <g externalClass="zt"></g>
-        </v>
+        </view>
     </block>
-</v>
+</view>

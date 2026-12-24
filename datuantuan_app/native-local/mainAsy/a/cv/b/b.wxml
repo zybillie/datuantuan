@@ -1,33 +1,33 @@
-<v class="tt" wx:if="{{loadError||loginFail}}">
+<view class="tt" wx:if="{{loadError||loginFail}}">
     <bw hintText="页面加载失败，请刷新" type="network">
-        <v bindtap="vQ" class="aqf">刷新</v>
+        <view bindtap="vQ" class="aqf">刷新</view>
     </bw>
-</v>
+</view>
 <block wx:elif="{{listData.length===0&&!isLoading&&!hasMore}}">
-    <v class="he9" wx:if="{{newcomerStraInfo.hasEntry&&newcomerStraInfo.isExpire&&newcomerStraInfo.isC}}">
+    <view class="he9" wx:if="{{newcomerStraInfo.hasEntry&&newcomerStraInfo.isExpire&&newcomerStraInfo.isC}}">
         <g bindtap="navToRecommendedLeader" data-log="9416932" externalClass="auk" src="https://promotion.pddpic.com/promo/ktt/wx/974a.png.slim.png"></g>
-        <v class="dd"> 您还没有关注的快团团社群 </v>
+        <view class="dd"> 您还没有关注的快团团社群 </view>
         <e useNew log="9416932">
             <g bindtap="navToRecommendedLeader" data-log="9416932" externalClass="he_" src="https://promotion.pddpic.com/promo/ktt/wx/a45b.png.slim.png"></g>
         </e>
-    </v>
-    <v class="he-" wx:elif="{{newcomerStraInfo.hasEntry&&!newcomerStraInfo.isExpire}}">
+    </view>
+    <view class="he-" wx:elif="{{newcomerStraInfo.hasEntry&&!newcomerStraInfo.isExpire}}">
         <g externalClass="hff" src="https://promotion.pddpic.com/promo/ktt/wx/fa97.png.slim.png"></g>
-        <v class="kd">
+        <view class="kd">
             <q afterStyle="hfe" afterText="后结束" dayStyle="hfd" endTime="{{newcomerStraInfo.endAt}}" splitStyle="hfc" startTime="{{newcomerStraInfo.beginAt}}" stressStyle="hfb" timeWrapStyle="hfa"></q>
-        </v>
-        <v class="hfg">
+        </view>
+        <view class="hfg">
             <e useNew log="9957359">
                 <g bindtap="goToNewcomerStrategy" externalClass="b_h" src="https://promotion.pddpic.com/promo/ktt/wx/264d.png.slim.png"></g>
             </e>
             <g bindtap="navToRecommendedLeader" data-log="9957360" externalClass="hfh" src="https://promotion.pddpic.com/promo/ktt/wx/6f44.png.slim.png"></g>
-        </v>
-    </v>
-    <v class="hfi" wx:elif="{{newcomerStraInfo.hasEntry&&newcomerStraInfo.isExpire}}">
+        </view>
+    </view>
+    <view class="hfi" wx:elif="{{newcomerStraInfo.hasEntry&&newcomerStraInfo.isExpire}}">
         <g externalClass="hfj" src="https://promotion.pddpic.com/promo/ktt/wx/a139.png.slim.png"></g>
-        <v bindtap="goToCreate" class="ac7">去开团</v>
-    </v>
-    <v class="tt" wx:else>
+        <view bindtap="goToCreate" class="ac7">去开团</view>
+    </view>
+    <view class="tt" wx:else>
         <bw content="当前暂无关注社群或可查看团购" title="欢迎来到快团团！" url="https://promotion.pddpic.com/promo/ktt/wx/954d.png.slim.png"></bw>
-    </v>
+    </view>
 </block>

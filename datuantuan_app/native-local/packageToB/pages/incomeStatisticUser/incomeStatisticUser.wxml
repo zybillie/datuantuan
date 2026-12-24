@@ -1,51 +1,51 @@
 <r style="display: contents">
     <el usePlace title="已下单用户"></el>
     <e bind:onImpr="orderUserAnalysisImprLogger" observerClass="ca2">
-        <v class="gl5">
-            <v bindtap="switchTopTab" class="gl6" data-type="{{USER_TYPE.NEW}}">
-                <v class="f37 {{selectedTab===USER_TYPE.NEW?'lz':''}}">新用户</v>
-            </v>
-            <v bindtap="switchTopTab" class="gl6" data-type="{{USER_TYPE.OLD}}">
-                <v class="f37 {{selectedTab===USER_TYPE.OLD?'lz':''}}">老用户</v>
-            </v>
-            <v bindtap="switchTopTab" class="gl6" data-type="{{USER_TYPE.RETURN}}">
-                <v class="f37 {{selectedTab===USER_TYPE.RETURN?'lz':''}}">回流用户</v>
-            </v>
-        </v>
+        <view class="gl5">
+            <view bindtap="switchTopTab" class="gl6" data-type="{{USER_TYPE.NEW}}">
+                <view class="f37 {{selectedTab===USER_TYPE.NEW?'lz':''}}">新用户</view>
+            </view>
+            <view bindtap="switchTopTab" class="gl6" data-type="{{USER_TYPE.OLD}}">
+                <view class="f37 {{selectedTab===USER_TYPE.OLD?'lz':''}}">老用户</view>
+            </view>
+            <view bindtap="switchTopTab" class="gl6" data-type="{{USER_TYPE.RETURN}}">
+                <view class="f37 {{selectedTab===USER_TYPE.RETURN?'lz':''}}">回流用户</view>
+            </view>
+        </view>
     </e>
-    <v class="gl7">
-        <v class="gl8">{{userDesc}}</v>
+    <view class="gl7">
+        <view class="gl8">{{userDesc}}</view>
         <s bind:loadMore="getUsers" hasMore="{{hasMore}}" loading="{{pending}}" noMoreBgColor="transparent" noMoreText="" rootMargin="{{200}}">
-            <v class="ack" wx:for="{{userList}}" wx:key="index">
+            <view class="ack" wx:for="{{userList}}" wx:key="index">
                 <bv avatarUrl="{{item.avatar}}" externalClass="gl9" userNo="{{item.userNo}}"></bv>
-                <v class="fgx">
-                    <v class="ahj">
-                        <v class="et">
+                <view class="fgx">
+                    <view class="ahj">
+                        <view class="et">
                             <text class="j2">{{item.nickname}}</text>
-                            <v class="am0" wx:if="{{item.remark}}">
+                            <view class="am0" wx:if="{{item.remark}}">
                                 <text>(</text>
                                 <text class="am1">{{item.remark}}</text>
                                 <text>)</text>
-                            </v>
-                        </v>
-                        <v class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></v>
+                            </view>
+                        </view>
+                        <view class="ado" style="background-image: url({{imgUtil.getCDNImgURL(item.vipTagImg)}});" wx:if="{{item.vipTagImg}}"></view>
                         <g catch:tap="goToChat" data-user-no="{{item.userNo}}" externalClass="adp" src="{{imgUtil.getCDNImgURL('wx/100e')}}"></g>
-                    </v>
-                    <v class="dl">
+                    </view>
+                    <view class="dl">
                         <text wx:if="{{item.visitCount}}">
                             <text>{{item.activityText}}</text>
                             <text class="cld">{{item.visitCount}}</text>
                             <text>次</text>
                         </text>
-                        <v class="fl" wx:if="{{item.visitCount}}"></v>
+                        <view class="fl" wx:if="{{item.visitCount}}"></view>
                         <text>{{item.formattedTime}}{{item.activityText}}</text>
-                    </v>
-                </v>
-            </v>
+                    </view>
+                </view>
+            </view>
         </s>
-    </v>
-    <v class="tt" wx:if="{{firstLoaded&&!userList.length}}">
+    </view>
+    <view class="tt" wx:if="{{firstLoaded&&!userList.length}}">
         <bw hintText="暂无数据" type="default"></bw>
-    </v>
+    </view>
     <t></t>
 </r>

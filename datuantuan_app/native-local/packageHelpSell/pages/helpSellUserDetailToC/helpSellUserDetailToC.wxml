@@ -1,105 +1,105 @@
 <r style="display: contents">
     <el usePlace title="团长介绍"></el>
-    <v class="be5">
-        <v class="dy">
+    <view class="be5">
+        <view class="dy">
             <a resizeWidth="{{120}}" src="{{avatar}}" vClass="doe" webp="{{false}}"></a>
-            <v class="user-detail">
-                <v class="amt">
+            <view class="user-detail">
+                <view class="amt">
                     <text class="g4">{{nickname}}</text>
                     <text class="am1" wx:if="{{remark}}">({{remark}})</text>
-                </v>
-                <v class="coz" wx:if="{{tagList.length}}">
+                </view>
+                <view class="coz" wx:if="{{tagList.length}}">
                     <iy tagList="{{tagList}}"></iy>
-                </v>
-            </v>
-        </v>
-        <v class="b9l" wx:if="{{mainCategory.length}}">主营：<v class="b9m" wx:for="{{mainCategory}}" wx:key="cateName">{{item.cateName}}</v>
-        </v>
-        <v class="b9n b9r" wx:if="{{supplyRepuShowType===1&&supplyRepuInfo.subType}}">
-            <v class="bww">
+                </view>
+            </view>
+        </view>
+        <view class="b9l" wx:if="{{mainCategory.length}}">主营：<view class="b9m" wx:for="{{mainCategory}}" wx:key="cateName">{{item.cateName}}</view>
+        </view>
+        <view class="b9n b9r" wx:if="{{supplyRepuShowType===1&&supplyRepuInfo.subType}}">
+            <view class="bww">
                 <a mode="heightFix" src="{{MARK_OTHER_INFO[supplyRepuInfo.subType].icon}}" vClass="a3s" webp="{{false}}"></a>
                 <swiper autoplay circular vertical class="a8z" duration="300" easingFunction="easeInOutCubic" interval="3000">
                     <swiper-item>
-                        <v class="b9t">已超越同期<text>{{MARK_OTHER_INFO[supplyRepuInfo.subType].rate}}</text>的团长</v>
+                        <view class="b9t">已超越同期<text>{{MARK_OTHER_INFO[supplyRepuInfo.subType].rate}}</text>的团长</view>
                     </swiper-item>
                     <swiper-item>
-                        <v class="b9t">
-                            <a src="wx/016a" vClass="q3" webp="{{false}}"></a>已开启订单保护期 </v>
+                        <view class="b9t">
+                            <a src="wx/016a" vClass="q3" webp="{{false}}"></a>已开启订单保护期 </view>
                     </swiper-item>
                 </swiper>
-            </v>
-            <v class="b9o">
-                <v class="a81">
-                    <v class="b9p">
-                        <v class="b9q">72小时发货率:</v>
-                        <v class="gq">
-                            <text>{{supplyRepuInfo.shpRto}}</text>%</v>
-                    </v>
-                    <v class="b9p">
-                        <v class="b9q">好评率:</v>
-                        <v class="gq">
-                            <text>{{supplyRepuInfo.posEvalRto}}</text>%</v>
-                    </v>
-                    <v class="b9p">
-                        <v class="b9q">售后率排名:</v>
-                        <v class="gq">前<text>{{supplyRepuInfo.weightedCrtAfsRto}}</text>%</v>
-                    </v>
-                </v>
-            </v>
-        </v>
-        <v class="aiy" wx:if="{{baseList.length||coreList.length||serviceList.length}}">
-            <v class="esu">优势数据</v>
-            <v class="p3">
+            </view>
+            <view class="b9o">
+                <view class="a81">
+                    <view class="b9p">
+                        <view class="b9q">72小时发货率:</view>
+                        <view class="gq">
+                            <text>{{supplyRepuInfo.shpRto}}</text>%</view>
+                    </view>
+                    <view class="b9p">
+                        <view class="b9q">好评率:</view>
+                        <view class="gq">
+                            <text>{{supplyRepuInfo.posEvalRto}}</text>%</view>
+                    </view>
+                    <view class="b9p">
+                        <view class="b9q">售后率排名:</view>
+                        <view class="gq">前<text>{{supplyRepuInfo.weightedCrtAfsRto}}</text>%</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="aiy" wx:if="{{baseList.length||coreList.length||serviceList.length}}">
+            <view class="esu">优势数据</view>
+            <view class="p3">
                 <block wx:if="{{baseList.length}}">
-                    <v class="t">基础数据</v>
-                    <v class="b9a">
-                        <v class="b9b" wx:for="{{baseList}}" wx:key="id">
-                            <v class="b9c">{{item.title}}</v>
-                            <v>
-                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
-                        </v>
-                    </v>
+                    <view class="t">基础数据</view>
+                    <view class="b9a">
+                        <view class="b9b" wx:for="{{baseList}}" wx:key="id">
+                            <view class="b9c">{{item.title}}</view>
+                            <view>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</view>
+                        </view>
+                    </view>
                 </block>
                 <block wx:if="{{coreList.length}}">
-                    <v class="t">核心数据</v>
-                    <v class="b9a">
-                        <v class="b9b" wx:for="{{coreList}}" wx:key="id">
-                            <v class="b9c">{{item.title}}</v>
-                            <v>
-                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
-                        </v>
-                    </v>
+                    <view class="t">核心数据</view>
+                    <view class="b9a">
+                        <view class="b9b" wx:for="{{coreList}}" wx:key="id">
+                            <view class="b9c">{{item.title}}</view>
+                            <view>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</view>
+                        </view>
+                    </view>
                 </block>
                 <block wx:if="{{serviceList.length}}">
-                    <v class="t">服务数据</v>
-                    <v class="b9a">
-                        <v class="b9b" wx:for="{{serviceList}}" wx:key="id">
-                            <v class="b9c">{{item.title}}</v>
-                            <v>
-                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</v>
-                        </v>
-                    </v>
+                    <view class="t">服务数据</view>
+                    <view class="b9a">
+                        <view class="b9b" wx:for="{{serviceList}}" wx:key="id">
+                            <view class="b9c">{{item.title}}</view>
+                            <view>
+                                <text class="ll">{{item.suffixNum}}</text>{{item.suffixUnit}}</view>
+                        </view>
+                    </view>
                 </block>
-            </v>
-        </v>
-        <v class="esv" wx:if="{{activityFeeds.length}}">
-            <v class="cjy">团长爆团推荐</v>
-            <v class="cj3" wx:for="{{activityFeeds}}">
+            </view>
+        </view>
+        <view class="esv" wx:if="{{activityFeeds.length}}">
+            <view class="cjy">团长爆团推荐</view>
+            <view class="cj3" wx:for="{{activityFeeds}}">
                 <j>
                     <a mode="aspectFill" resizeWidth="288" src="{{item.cover}}" vClass="o8" webp="{{false}}"></a>
                 </j>
-                <v class="esw">
-                    <v class="t">{{item.activityTitle}}</v>
-                    <v>
-                        <v class="d1">{{item.timeSpan}}</v>
-                        <v class="ep">
+                <view class="esw">
+                    <view class="t">{{item.activityTitle}}</view>
+                    <view>
+                        <view class="d1">{{item.timeSpan}}</view>
+                        <view class="ep">
                             <text class="ay4">¥</text>
                             <text class="abf">{{item.fmtPrice}}</text>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </r>

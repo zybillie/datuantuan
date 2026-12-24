@@ -1,45 +1,45 @@
 <r style="display: contents">
     <el usePlace title="记录详情"></el>
-    <v class="bs7">
-        <v class="t">{{type}}</v>
-        <v class="d1">{{timeStr}}</v>
-    </v>
-    <v class="dd">
-        <v class="aq6">
+    <view class="bs7">
+        <view class="t">{{type}}</view>
+        <view class="d1">{{timeStr}}</view>
+    </view>
+    <view class="dd">
+        <view class="aq6">
             <text class="fmf" wx:if="{{subType}}">{{subType}}</text>
             <text>{{describe}}</text>
-        </v>
-        <v class="si" wx:if="{{imageList.length}}">
-            <v class="uz" wx:for="{{imageList}}" wx:key="index">
+        </view>
+        <view class="si" wx:if="{{imageList.length}}">
+            <view class="uz" wx:for="{{imageList}}" wx:key="index">
                 <g bindtap="handlePreviewImg" data-idx="{{index}}" externalClass="e_" mode="aspectFill" src="{{item}}"></g>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
     <block wx:if="{{orderInfo.parentOrderSn}}">
-        <v class="bs7">
-            <v class="t">投诉订单</v>
-        </v>
+        <view class="bs7">
+            <view class="t">投诉订单</view>
+        </view>
         <qm externalClass="a6h" orderInfo="{{orderInfo}}"></qm>
     </block>
-    <v class="bs7">
-        <v class="t">联系方式</v>
-    </v>
-    <v class="fl2">
-        <v class="fl3">
-            <v class="fl4">联系人</v>
-            <v class="fl5"> {{contact||'暂无'}} </v>
-        </v>
-        <v class="fl3">
-            <v class="fl4">联系电话</v>
-            <v class="fl5"> {{mobile||'暂无'}} </v>
-        </v>
-    </v>
-    <v class="fmg">
+    <view class="bs7">
+        <view class="t">联系方式</view>
+    </view>
+    <view class="fl2">
+        <view class="fl3">
+            <view class="fl4">联系人</view>
+            <view class="fl5"> {{contact||'暂无'}} </view>
+        </view>
+        <view class="fl3">
+            <view class="fl4">联系电话</view>
+            <view class="fl5"> {{mobile||'暂无'}} </view>
+        </view>
+    </view>
+    <view class="fmg">
         <t></t>
-    </v>
-    <v class="fe">
-        <v bindtap="handleCancel" class="u6">取消投诉</v>
+    </view>
+    <view class="fe">
+        <view bindtap="handleCancel" class="u6">取消投诉</view>
         <t></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

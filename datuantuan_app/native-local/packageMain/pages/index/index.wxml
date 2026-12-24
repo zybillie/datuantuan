@@ -1,63 +1,63 @@
 <r style="display: contents">
     <pi bind:headerShowChange="handleHeaderShowChange" bind:pageClick="ay" headerShown="{{headerShown}}" headerStyle="{{headerStyle}}" hsTabsStickied="{{hsTabsStickied}}" id="searchHeader" isBannerInHeader="{{isBannerInHeader}}" navBarHeight="{{navBarHeight}}" showGrayModal="{{$gray.showGrayModal}}"></pi>
-    <v class="e5w e5x" style="{{activityBanners.length?'':'height: 628rpx;'}}" wx:if="{{!isBannerInHeader}}"></v>
-    <v bind:tap="ay" bind:touchend="$onPageViewTouchEnd" class="e5z {{isBannerInHeader?'lw':''}} {{$gray.showGrayModal?'b2j':''}}">
-        <v class="e51" style="top: {{navBarHeight}}px" wx:if="{{showCommonTips}}">
+    <view class="e5w e5x" style="{{activityBanners.length?'':'height: 628rpx;'}}" wx:if="{{!isBannerInHeader}}"></view>
+    <view bind:tap="ay" bind:touchend="$onPageViewTouchEnd" class="e5z {{isBannerInHeader?'lw':''}} {{$gray.showGrayModal?'b2j':''}}">
+        <view class="e51" style="top: {{navBarHeight}}px" wx:if="{{showCommonTips}}">
             <g externalClass="e52" src="{{imgUtil.getCDNImgURL('wx/0a76')}}"></g>
-        </v>
-        <v class="e53" style="top: {{!isBannerInHeader?0:navBarHeight}}px">
+        </view>
+        <view class="e53" style="top: {{!isBannerInHeader?0:navBarHeight}}px">
             <o5 message="{{pushMessage}}" show="{{showPushNoticePop}}"></o5>
-        </v>
+        </view>
         <o9 displayBanners="{{activityBanners}}" externalClass="{{isBannerInHeader?'e50':'dh0'}}" isInHeader="{{isBannerInHeader}}" wx:if="{{activityBanners&&activityBanners.length>0}}"></o9>
-        <v class="e5w lw {{isBannerInHeader?'e5y':''}}" style="{{isBannerInHeader?'top: '+360+(kttHeader.navBarHeightRpx>168?0:kttHeader.navBarHeightRpx-168)+'rpx':''}}"></v>
+        <view class="e5w lw {{isBannerInHeader?'e5y':''}}" style="{{isBannerInHeader?'top: '+360+(kttHeader.navBarHeightRpx>168?0:kttHeader.navBarHeightRpx-168)+'rpx':''}}"></view>
         <cs buttonClass="e55" containerClass="e2j" deleteClass="e56" externalClass="be0 {{isBannerInHeader?'lw':'dh0'}}" publicNumber="{{ACTION_PROP.INDEX}}" refresh="{{refreshGuide}}" textClass="e54" wx:if="{{prepareCompAfterFeeds&&!newcomerStraInfo.hasEntry}}"></cs>
-        <v>
+        <view>
             <pj bind:discoverTipsImpr="Md" bind:receiveCoupon="Mm" bind:secondTabImpr="L8" bind:secondTabSelect="L9" bind:sticky="Ma" bind:supplyFeedsTipsImpr="Me" bind:tabBarImpr="Mc" bind:tabSelect="handleTabSelect" bind:unSticky="Mb" cateInfoListMap="{{cateInfoListMap}}" freqShowStore="{{freqShowStore}}" id="tabBar" navBarHeight="{{navBarHeight}}" navBarHeightRpx="{{kttHeader.navBarHeightRpx}}" pageContentBgClass="{{pageContentBgClass}}" scrollLeft="{{scrollLeft}}" showTabList="{{showTabList}}" tab="{{tab}}"></pj>
-            <v id="page-content-list">
+            <view id="page-content-list">
                 <pe cateInfoListMap="{{cateInfoListMap}}" id="double11Entry" pageShow="{{pageShow}}" showTabList="{{showTabList}}" tab="{{tab}}"></pe>
                 <n3 wrapClass="bw6"></n3>
                 <pb starResourceList="{{starResourceList}}" wx:if="{{tab===HomeFeedsTabs.HELPSELL&&cateInfoListMap[tab].active===STAR_SUB_TAB}}"></pb>
                 <n8 bind:clickTopingItem="clickTopingItem" externalClass="bxg" oftenSoldSupplyOwnerUerNo="{{oftenSoldSupplyOwnerUerNo}}" pageElSn="9658953" pageSectionSn="9658952" tableName="{{cateInfoListMap[tab].active}}" wx:if="{{tab===HomeFeedsTabs.HELPSELL&&(cateInfoListMap[tab].active===0||cateInfoListMap[tab].active==5)}}"></n8>
                 <pd bind:clickOftenItem="clickOftenItem" externalClass="e6i" oftenBuyOwnerUserNo="{{oftenBuyOwnerUserNo}}" pageElSn="9746242" pageSectionSn="9746241" wx:if="{{tab===HomeFeedsTabs.ALL&&(cateInfoListMap[tab].active===10001||cateInfoListMap[tab].active===100)}}"></pd>
-                <v class="cb8 {{cateInfoListMap[tab].list&&cateInfoListMap[tab].list.length?'e59':''}}" wx:if="{{!loadError&&!loginFail&&(listData.length>0||hasMore||showSkeletonImg)}}">
+                <view class="cb8 {{cateInfoListMap[tab].list&&cateInfoListMap[tab].list.length?'e59':''}}" wx:if="{{!loadError&&!loginFail&&(listData.length>0||hasMore||showSkeletonImg)}}">
                     <jr checkElementHeight="100" elementName="indexFeeds" wx:if="{{listData.length>0||hasMore}}">
                         <s reload bind:loadMore="L0" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreBgColor="transparent" noMoreText="{{listData.length>1&&!loadMoreError?'没有更多了':''}}" rootMargin="{{2000}}">
                             <jv listData="{{listData}}" tab="{{tab}}" wx:if="{{tab===HomeFeedsTabs.DISCOVER}}"></jv>
                             <o8 hasMore="{{hasMore}}" listData="{{listData}}" loadMoreError="{{loadMoreError}}" tab="{{tab}}" wx:elif="{{tab===HomeFeedsTabs.SUPPLYGOODSFEEDS}}"></o8>
                             <lw batch="{{batch}}" bind:loadMore="L0" id="recycleId" wx:elif="{{useRecycleView}}">
-                                <v slot="itemSize">
+                                <view slot="itemSize">
                                     <lx itemSize index="{{item.index}}" wx:for="{{visibleListSize}}" wx:key="data">
                                         <h0 showActivityBuyBtn showHelpSellSelfGroup showSubscribe showVipTag hadPromiseTag cateId="{{cateInfoListMap[tab].active}}" data-item="{{item.data}}" data-list-name="listData" enableSimilarRec="{{tab===HomeFeedsTabs.HELPSELL}}" externalClass="__{{isBannerInHeader?'border-f5':'border-ed'}}" followTemplateData="{{followTemplateData}}" hasDiscoverTab="{{hasDiscoverTab}}" id="feeds-{{item.data.activityNo}}" index="{{item.index}}" indexFeedsSupportCardAb="{{indexFeedsSupportCardAb}}" isHelpSellTab="{{tab===HomeFeedsTabs.HELPSELL}}" item="{{item.data}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" lockSubStatus="{{lockSubStatus}}" lockSubStatusInited="{{lockSubStatusInited}}" lockSubStatusVal="{{lockSubStatusVal}}" rootTop="{{-kttHeader.navBarHeight-168}}" showFeedsOp="{{item.data.feedsType!==2}}" showMinPriceOnly="{{false}}" tab="{{tab}}" trackingInfo="{{trackingInfo}}"></h0>
                                     </lx>
-                                </v>
+                                </view>
                                 <lx index="{{item.index}}" wx:for="{{visibleList}}" wx:key="data">
                                     <h0 showActivityBuyBtn showHelpSellSelfGroup showSubscribe showVipTag hadPromiseTag data-enable-preload bind:handleBlackGroup="_overWriteHandleBlackGroup" bind:moreOperate="d5" bind:onChangeSubscribe="Mk" bind:onClick="handleItemClick" bind:onShare="handleShare" bind:updateFeedsItemEvent="_LZ" cateId="{{cateInfoListMap[tab].active}}" data-item="{{item.data}}" data-list-name="listData" enableSimilarRec="{{tab===HomeFeedsTabs.HELPSELL}}" externalClass="__{{isBannerInHeader?'border-f5':'border-ed'}}" followTemplateData="{{followTemplateData}}" hasDiscoverTab="{{hasDiscoverTab}}" id="feeds-{{item.data.activityNo}}" index="{{item.index}}" indexFeedsSupportCardAb="{{indexFeedsSupportCardAb}}" isHelpSellTab="{{tab===HomeFeedsTabs.HELPSELL}}" item="{{item.data}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" lockSubStatus="{{lockSubStatus}}" lockSubStatusInited="{{lockSubStatusInited}}" lockSubStatusVal="{{lockSubStatusVal}}" rootTop="{{-kttHeader.navBarHeight-168}}" showFeedsOp="{{item.data.feedsType!==2}}" showMinPriceOnly="{{false}}" tab="{{tab}}" trackingInfo="{{trackingInfo}}"></h0>
                                 </lx>
                             </lw>
-                            <v class="b6j" wx:else>
+                            <view class="b6j" wx:else>
                                 <h0 showActivityBuyBtn showHelpSellSelfGroup showSubscribe showVipTag hadPromiseTag data-enable-preload bind:handleBlackGroup="_overWriteHandleBlackGroup" bind:moreOperate="d5" bind:onChangeSubscribe="Mk" bind:onClick="handleItemClick" bind:onShare="handleShare" bind:updateFeedsItemEvent="ci" cateId="{{cateInfoListMap[tab].active}}" data-item="{{item}}" data-list-name="listData" enableSimilarRec="{{tab===HomeFeedsTabs.HELPSELL}}" externalClass="__{{isBannerInHeader?'border-f5':'border-ed'}}" followTemplateData="{{followTemplateData}}" hasDiscoverTab="{{hasDiscoverTab}}" id="feeds-{{item.activityNo}}" index="{{index}}" indexFeedsSupportCardAb="{{indexFeedsSupportCardAb}}" isHelpSellTab="{{tab===HomeFeedsTabs.HELPSELL}}" item="{{item}}" locationSubscribeMessage="{{$gray.locationSubscribeMessage}}" lockSubStatus="{{lockSubStatus}}" lockSubStatusInited="{{lockSubStatusInited}}" lockSubStatusVal="{{lockSubStatusVal}}" rootTop="{{-kttHeader.navBarHeight-168}}" showFeedsOp="{{item.feedsType!==2}}" showMinPriceOnly="{{false}}" tab="{{tab}}" trackingInfo="{{trackingInfo}}" wx:for="{{listData}}" wx:key="activityNo"></h0>
-                            </v>
+                            </view>
                         </s>
                     </jr>
-                    <v class="e5_" wx:if="{{showSkeletonImg}}">
+                    <view class="e5_" wx:if="{{showSkeletonImg}}">
                         <ph bind:hide="hideSkeletonImg" hide="{{listData.length>0||hasMore||!isLoading}}" isDiscoverTab="{{tab===HomeFeedsTabs.DISCOVER}}" navBarHeight="{{navBarHeight}}" needJumpActivity="{{needJumpActivity}}" show="{{showSkeletonImg}}"></ph>
-                    </v>
-                </v>
-            </v>
-        </v>
+                    </view>
+                </view>
+            </view>
+        </view>
         <pf bind:goToCreate="goToCreate" bind:goToNewcomerStrategy="goToNewcomerStrategy" bind:navToRecommendedLeader="navToRecommendedLeader" bind:reload="handleReloadList" hasMore="{{hasMore}}" isLoading="{{isLoading}}" listData="{{listData}}" loadError="{{loadError}}" loginFail="{{loginFail}}" newcomerStraInfo="{{newcomerStraInfo}}"></pf>
-    </v>
+    </view>
     <eu canShowShortLink directWxShareImage useWxShareImageMenu wordPassword bind:close="hideShare" externalLink="{{showExternalLink}}" preLoad="{{sharePreLoad}}" relateInfo="{{shareRelateInfo}}" shareInfo="{{shareInfo}}" shareTrackingInfo="{{sharePanelShareTrackingInfo}}" show="{{showShare}}"></eu>
     <e7 checkCaptainSubscribe pageSn="{{pageSn}}" wx:if="{{!needJumpActivity}}"></e7>
-    <v bind:tap="scrollToTop" class="c16 {{showScrollToTop?'h4':''}}"></v>
+    <view bind:tap="scrollToTop" class="c16 {{showScrollToTop?'h4':''}}"></view>
     <o_ bind:toShopCart="af" log="5412839" wx:if="{{prepareCompAfterFeeds}}"></o_>
     <include src="../../../e/db/a.wxml"></include>
     <an id="_wxModal"></an>
     <i customWXContentSlot overDialog wxModal id="blackGroupEarlyDialog">
-        <v class="e6h">
-            <v class="dd">点击确认后 ，TA的团将不在列表出现；如需在本页重新看到TA的团，可选择到个人中心-社群管理处操作"显示TA的团"即可</v>
+        <view class="e6h">
+            <view class="dd">点击确认后 ，TA的团将不在列表出现；如需在本页重新看到TA的团，可选择到个人中心-社群管理处操作"显示TA的团"即可</view>
             <g src="{{imgUtil.getCDNImgURL('wx/c14e')}}"></g>
-        </v>
+        </view>
     </i>
     <pa bind:hiddenNewSubscribeGuide="hiddenNewSubscribeGuide" limitsLineNumber="{{2}}" title="两步操作，团购活动不错过" wx:if="{{touchAllGuideDialog}}"></pa>
     <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>

@@ -1,7 +1,7 @@
-<v class="ib5">
+<view class="ib5">
     <image class="e_" id="imgId" src="{{arithImgUrl}}"></image>
-    <v catch:tap="onRefresh" class="gp et7"></v>
+    <view catch:tap="onRefresh" class="gp et7"></view>
     <input bindinput="handleArithInput" class="y4" cursorSpacing="100" id="inputId" placeholder="请输入上图中的计算结果" placeholderClass="idr" type="text" value="{{arithInputVal}}"></input>
-    <v class="h9"></v>
-    <v catchtap="handleArithClick" class="btn" style="background-color: {{arithInputVal?'#E02E24':'#F4ABA7'}}">确认</v>
-</v>
+    <view class="h9"></view>
+    <view catchtap="handleArithClick" class="btn" style="background-color: {{arithInputVal?'#E02E24':'#F4ABA7'}}">确认</view>
+</view>

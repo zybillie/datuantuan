@@ -1,72 +1,72 @@
 <block wx:if="{{!hiddenTopShare}}">
-    <v class="a18" style="{{styles}}" wx:if="{{!mallStyle}}">
-        <v bind:tap="tm" class="btn b5j" wx:if="{{!hidePositiveInfo&&showHelpSellBtn}}">
+    <view class="a18" style="{{styles}}" wx:if="{{!mallStyle}}">
+        <view bind:tap="tm" class="btn b5j" wx:if="{{!hidePositiveInfo&&showHelpSellBtn}}">
             <a src="{{imgUtil.getCDNImgURL('wx/0443')}}" vClass="a19"></a>
-            <v class="a14" wx:if="{{showIconText}}">
+            <view class="a14" wx:if="{{showIconText}}">
                 <e log="{{shareTrackingInfo.recommend}}">推荐赚</e>
-            </v>
-        </v>
-        <v bindtap="goToChat" class="btn a13" wx:if="{{!noChat}}">
+            </view>
+        </view>
+        <view bindtap="goToChat" class="btn a13" wx:if="{{!noChat}}">
             <block wx:if="{{chatRedPointValue}}">
                 <b4 dot externalClass="nl" wx:if="{{isUndisturbed}}"></b4>
                 <b4 content="{{chatRedPointValue>999?'999+':chatRedPointValue}}" externalClass="nl" wx:else></b4>
             </block>
             <a src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/904b.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/7148.png.slim.png'}}" vClass="a19"></a>
-            <v class="a14" wx:if="{{showIconText}}">客服</v>
-        </v>
-        <v bind:tap="to" class="btn a17" style="position: relative;" wx:if="{{showSubscribeInvite}}">
-            <v style="position: relative;height: 52rpx;">
+            <view class="a14" wx:if="{{showIconText}}">客服</view>
+        </view>
+        <view bind:tap="to" class="btn a17" style="position: relative;" wx:if="{{showSubscribeInvite}}">
+            <view style="position: relative;height: 52rpx;">
                 <e useNew log="{{shareTrackingInfo.subscribeInvite}}" style="width: 52rpx;height: 52rpx;">
                     <a src="{{$isAcgTheme?'https://promotion.pddpic.com/promo/ktt/wx/c285.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/c888.png.slim.png'}}" vClass="a19"></a>
                 </e>
                 <b4 dot="{{!showSubscribeTips}}" externalClass="nl"></b4>
-            </v>
-            <v class="a14" wx:if="{{showIconText}}">订阅邀请</v>
-            <v class="a2i" wx:if="{{!showSubscribeTips}}">邀请团员订阅，开团消息及时通知</v>
-        </v>
+            </view>
+            <view class="a14" wx:if="{{showIconText}}">订阅邀请</view>
+            <view class="a2i" wx:if="{{!showSubscribeTips}}">邀请团员订阅，开团消息及时通知</view>
+        </view>
         <block wx:if="{{canShare}}">
-            <v bindtap="createPoster" class="btn a15" wx:if="{{!noPoster}}">
+            <view bindtap="createPoster" class="btn a15" wx:if="{{!noPoster}}">
                 <block wx:if="{{showXCMaterialIcon}}">
                     <a src="{{imgUtil.getCDNImgURL('wx/15f5')}}" vClass="a19"></a>
-                    <v class="a14" wx:if="{{showIconText}}">素材</v>
+                    <view class="a14" wx:if="{{showIconText}}">素材</view>
                 </block>
                 <block wx:else>
                     <a src="{{imgUtil.getCDNImgURL('wx/2d69')}}" vClass="a19"></a>
-                    <v class="a14" wx:if="{{showIconText}}">朋友圈</v>
+                    <view class="a14" wx:if="{{showIconText}}">朋友圈</view>
                 </block>
-            </v>
-            <v bindtap="rP" class="btn _g" wx:if="{{customMessageShare}}">
+            </view>
+            <view bindtap="rP" class="btn _g" wx:if="{{customMessageShare}}">
                 <a src="{{imgUtil.getCDNImgURL('wx/3f65')}}" vClass="a19"></a>
-                <v class="a14" wx:if="{{showIconText}}">分享</v>
-            </v>
+                <view class="a14" wx:if="{{showIconText}}">分享</view>
+            </view>
             <button bindtap="handleShare" class="btn _g" data-info="{{shareInfo}}" data-share-position="topshare" data-type="{{type}}" openType="share" wx:else>
                 <a src="{{imgUtil.getCDNImgURL('wx/3f65')}}" vClass="a19"></a>
-                <v class="a14" wx:if="{{showIconText}}">分享</v>
+                <view class="a14" wx:if="{{showIconText}}">分享</view>
             </button>
         </block>
-    </v>
-    <v class="a1_" wx:else>
-        <v bindtap="goToChat" class="a1- a2e">
-            <v class="a2b">
+    </view>
+    <view class="a1_" wx:else>
+        <view bindtap="goToChat" class="a1- a2e">
+            <view class="a2b">
                 <a src="{{imgUtil.getCDNImgURL('wx/24fa')}}" vClass="a2a"></a>
-            </v>
-            <v class="a2c">客服</v>
-        </v>
-        <v bindtap="createPoster" class="a1- a2e">
+            </view>
+            <view class="a2c">客服</view>
+        </view>
+        <view bindtap="createPoster" class="a1- a2e">
             <a src="{{imgUtil.getCDNImgURL('wx/7bfa')}}" vClass="a2a"></a>
-            <v class="a2c">海报</v>
-        </v>
-        <v class="a1- a2f">
-            <v bindtap="rP" class="a2h _g" wx:if="{{customMessageShare}}">
+            <view class="a2c">海报</view>
+        </view>
+        <view class="a1- a2f">
+            <view bindtap="rP" class="a2h _g" wx:if="{{customMessageShare}}">
                 <a src="{{imgUtil.getCDNImgURL('wx/3fc4')}}" vClass="a2a inline"></a>
                 <text class="a2c">分享</text>
-            </v>
+            </view>
             <button bindtap="handleShare" class="a2h _g a2d" data-info="{{shareInfo}}" data-share-position="topshare" data-type="{{type}}" openType="share" wx:else>
                 <a src="{{imgUtil.getCDNImgURL('wx/3f65')}}" vClass="a2a inline"></a>
                 <text class="a2c a2g">分享</text>
             </button>
-        </v>
-    </v>
+        </view>
+    </view>
 </block>
 <h newVersion showClose showNumIndicator bind:goToXCMaterial="goToXCMaterial" bind:save="saveImage" curActBindMoments="{{curActBindMoments}}" defaultLocation="{{defaultLocation}}" momentsForWxVolist="{{showMmpMoments?momentsForWxVolist:[]}}" multiShareImages="{{multiShareImages}}" shareImage="{{shareImage}}" shareRouterPosition="topShare" show="{{showShareImage}}" showXCMaterialEntry="{{isB}}" type="{{shareImagePathType}}" useWxShareImageMenu="{{useWxShareImageMenu}}"></h>
 <d9 bind:close="to" shareCard="{{shareCard}}" show="{{showSubscribePanel}}"></d9>

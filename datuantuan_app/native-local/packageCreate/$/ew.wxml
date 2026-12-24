@@ -1,9 +1,9 @@
-<v class="e-">
-    <v class="a2t" style="height: {{addHeight}}rpx;width: {{addWidth}}rpx" wx:if="{{content==='uploading'}}">
-        <a src="{{imgUtil.getCDNImgURL('wx/ac4f')}}"></a> 加载中 </v>
+<view class="e-">
+    <view class="a2t" style="height: {{addHeight}}rpx;width: {{addWidth}}rpx" wx:if="{{content==='uploading'}}">
+        <a src="{{imgUtil.getCDNImgURL('wx/ac4f')}}"></a> 加载中 </view>
     <block wx:else>
         <block wx:if="{{videoUrl}}">
-            <v bindtap="showSelect" class="a2u" wx:if="{{!isPlaying&&cover}}">
+            <view bindtap="showSelect" class="a2u" wx:if="{{!isPlaying&&cover}}">
                 <a externalStyle="height: {{height}}rpx" mode="aspectFit" src="{{cover}}" vClass="a2v"></a>
                 <a src="{{imgUtil.getCDNImgURL('wx/4ba6')}}" vClass="a2p" wx:if="{{!noVideoPlay}}"></a>
                 <block wx:else>
@@ -11,21 +11,21 @@
                     <a mode="aspectFill" src="{{cover||defaultVideoCover}}" vClass="iy"></a>
                     <a src="{{imgUtil.getCDNImgURL('wx/794d')}}" vClass="iz"></a>
                 </block>
-            </v>
+            </view>
             <video autoplay showMuteBtn bindended="playEnded" controls="{{controls}}" direction="{{0}}" enableProgressGesture="{{enableProgressGesture}}" showPlayBtn="{{showPlayBtn}}" src="{{videoUrl}}" style="height: {{height}}rpx" wx:else></video>
         </block>
-        <v bindtap="addVideo" class="aei" style="height: {{addHeight}}rpx;width: {{addWidth}}rpx" wx:elif="{{canEdit}}">
-            <v class="aek">
-                <v class="ael {{addWidth<130?'aem':''}}"></v>
-                <v class="aen {{addWidth<130?'aeo':''}}">添加视频</v>
-            </v>
-        </v>
-        <v bindtap="tw" class="aei" style="height: {{addHeight}}rpx;width: {{addWidth}}rpx" wx:elif="{{!canEdit&&showAddBtn}}">
-            <v class="aek">
-                <v class="ael {{addWidth<130?'aem':''}}"></v>
-                <v class="aen {{addWidth<130?'aeo':''}}">添加视频</v>
-            </v>
-        </v>
-        <v bindtap="handleDelete" class="bq" wx:if="{{!customDelete&&canEdit&&videoUrl}}"></v>
+        <view bindtap="addVideo" class="aei" style="height: {{addHeight}}rpx;width: {{addWidth}}rpx" wx:elif="{{canEdit}}">
+            <view class="aek">
+                <view class="ael {{addWidth<130?'aem':''}}"></view>
+                <view class="aen {{addWidth<130?'aeo':''}}">添加视频</view>
+            </view>
+        </view>
+        <view bindtap="tw" class="aei" style="height: {{addHeight}}rpx;width: {{addWidth}}rpx" wx:elif="{{!canEdit&&showAddBtn}}">
+            <view class="aek">
+                <view class="ael {{addWidth<130?'aem':''}}"></view>
+                <view class="aen {{addWidth<130?'aeo':''}}">添加视频</view>
+            </view>
+        </view>
+        <view bindtap="handleDelete" class="bq" wx:if="{{!customDelete&&canEdit&&videoUrl}}"></view>
     </block>
-</v>
+</view>

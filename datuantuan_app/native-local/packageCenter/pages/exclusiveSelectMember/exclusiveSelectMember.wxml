@@ -1,63 +1,63 @@
 <r style="display: contents">
     <el usePlace title="团员专属红包"></el>
-    <v class="c3s">
-        <v class="byr" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+    <view class="c3s">
+        <view class="byr" style="top: {{kttHeader.navBarHeightRpx}}rpx">
             <eg bind:onSearch="handleSearch" exClsSearchClass="bys" placeholder="搜索微信昵称或备注" placeholderStyle="color: #9C9C9C" searchValue="{{searchKeyWord}}"></eg>
-        </v>
+        </view>
         <e bind:onImpr="selectedMemberImpr" wx:if="{{selectUserList.length}}">
-            <v class="b0c">
+            <view class="b0c">
                 <scroll-view scrollX scrollLeft="{{scrollLeft}}rpx" style="height: 76rpx; width: 536rpx; white-space: nowrap; padding-left: 32rpx">
-                    <v catchtap="deleteUser" class="c3v" data-index="{{index}}" wx:for="{{selectUserList}}" wx:key="index">
+                    <view catchtap="deleteUser" class="c3v" data-index="{{index}}" wx:for="{{selectUserList}}" wx:key="index">
                         <j externalClass="c3x" src="{{memberMap[item].avatar}}"></j>
-                    </v>
+                    </view>
                 </scroll-view>
-                <v class="c3w">已选择 <text>{{selectUserList.length}}</text> 人</v>
-            </v>
+                <view class="c3w">已选择 <text>{{selectUserList.length}}</text> 人</view>
+            </view>
         </e>
-        <v class="c3y">
-            <v class="tab-wrap">
-                <v catchtap="changeTab" class="tab-item" data-type="{{TABS_TYPE.spending}}">
+        <view class="c3y">
+            <view class="tab-wrap">
+                <view catchtap="changeTab" class="tab-item" data-type="{{TABS_TYPE.spending}}">
                     <text>消费金额</text>
-                    <v class="gp {{sortAsc?'c3z':'bsc'}}" wx:if="{{sortType===TABS_TYPE.spending}}"></v>
-                    <v class="gp" wx:else></v>
-                </v>
-                <v catchtap="changeTab" class="tab-item" data-type="{{TABS_TYPE.followUp}}">
+                    <view class="gp {{sortAsc?'c3z':'bsc'}}" wx:if="{{sortType===TABS_TYPE.spending}}"></view>
+                    <view class="gp" wx:else></view>
+                </view>
+                <view catchtap="changeTab" class="tab-item" data-type="{{TABS_TYPE.followUp}}">
                     <text>跟团次数</text>
-                    <v class="gp {{sortAsc?'c3z':'bsc'}}" wx:if="{{sortType===TABS_TYPE.followUp}}"></v>
-                    <v class="gp" wx:else></v>
-                </v>
-            </v>
-            <v class="eu2">
+                    <view class="gp {{sortAsc?'c3z':'bsc'}}" wx:if="{{sortType===TABS_TYPE.followUp}}"></view>
+                    <view class="gp" wx:else></view>
+                </view>
+            </view>
+            <view class="eu2">
                 <s bind:loadMore="getMemberList" exClsNoMoreClass="b52" hasMore="{{hasMore}}" loading="{{loading}}">
-                    <v catchtap="changeSelectStatus" class="c30" data-index="{{index}}" wx:for="{{memberList}}" wx:key="index">
-                        <v class="vr c3t" wx:if="{{addUserMap[item]}}"></v>
-                        <v class="vr {{selectUserMap[item]?'gv':'c3u'}}" wx:else></v>
-                        <v class="c31">
+                    <view catchtap="changeSelectStatus" class="c30" data-index="{{index}}" wx:for="{{memberList}}" wx:key="index">
+                        <view class="vr c3t" wx:if="{{addUserMap[item]}}"></view>
+                        <view class="vr {{selectUserMap[item]?'gv':'c3u'}}" wx:else></view>
+                        <view class="c31">
                             <j externalClass="c3x" src="{{memberMap[item].avatar}}"></j>
-                        </v>
-                        <v class="f6">
-                            <v class="j2">{{memberMap[item].nickname}}</v>
-                            <v class="c29">
-                                <v class="g5">消费{{memberMap[item].orderAmtYuan}}元</v>
-                                <v class="h9"></v>
-                                <v class="numbers">跟团次数{{memberMap[item].orderCnt}}次</v>
-                            </v>
-                        </v>
-                    </v>
+                        </view>
+                        <view class="f6">
+                            <view class="j2">{{memberMap[item].nickname}}</view>
+                            <view class="c29">
+                                <view class="g5">消费{{memberMap[item].orderAmtYuan}}元</view>
+                                <view class="h9"></view>
+                                <view class="numbers">跟团次数{{memberMap[item].orderCnt}}次</view>
+                            </view>
+                        </view>
+                    </view>
                 </s>
-            </v>
-        </v>
-        <v class="aya">
-            <v class="jr">
-                <v catchtap="handleSelectAll" class="c3w">
-                    <v class="vr {{allSelect?'gv':'c3u'}}"></v>
+            </view>
+        </view>
+        <view class="aya">
+            <view class="jr">
+                <view catchtap="handleSelectAll" class="c3w">
+                    <view class="vr {{allSelect?'gv':'c3u'}}"></view>
                     <text>全选</text>
-                </v>
-                <v catchtap="submit" class="c32">完成</v>
-            </v>
+                </view>
+                <view catchtap="submit" class="c32">完成</view>
+            </view>
             <t></t>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
     <j7 isExclusivePacket bind:cancel="cancelPacketModal" bind:submit="addUsers" everyNumber="{{userLimit}}" oneAmount="{{couponAmount}}" packetNum="{{selectUserList.length}}" totalAmount="{{payAmount}}" wx:if="{{showConfirmRedPacketModal}}"></j7>
 </r>

@@ -1,10 +1,10 @@
-<v bind:tap="closeDialog" catch:touchmove="touchHandler" class="ap5 {{show?'asq':''}}">
+<view bind:tap="closeDialog" catch:touchmove="touchHandler" class="ap5 {{show?'asq':''}}">
     <view catch:tap="qC" class="hxw" hidden="{{!loadFinish}}" style="width: {{width}}rpx;">
-        <v bind:tap="closeDialog" class="bq" wx:if="{{showClose}}"></v>
+        <view bind:tap="closeDialog" class="bq" wx:if="{{showClose}}"></view>
         <image bindload="ahm" class="hxx" mode="widthFix" src="{{codeItem.codeUrl}}" style="width: {{width}}rpx;"></image>
-        <v class="c2u" style="width: {{width}}rpx" wx:if="{{codeItem.codeUrl}}">
-            <v catch:tap="ahn" class="cxn" wx:if="{{!codeItem.isDefault}}">修改名称</v>
-            <v catch:tap="YR" class="x4">保存图片</v>
-        </v>
+        <view class="c2u" style="width: {{width}}rpx" wx:if="{{codeItem.codeUrl}}">
+            <view catch:tap="ahn" class="cxn" wx:if="{{!codeItem.isDefault}}">修改名称</view>
+            <view catch:tap="YR" class="x4">保存图片</view>
+        </view>
     </view>
-</v>
+</view>

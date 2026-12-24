@@ -3,133 +3,133 @@
         <eg noBtn bindonSearch="onMaterialSearch" exClsSearchAreaClass="gvs" exClsSearchClass="fxj" exClsSearchInputClass="gvt" placeholder="搜索团购名称" placeholderStyle="color: #9C9C9C" searchValue="{{materialSearchKey}}" wx:if="{{openCommentsMaterial&&showHeaderSearch}}"></eg>
     </el>
     <u_></u_>
-    <v class="gvl">
-        <v bindtap="goToSetting" class="a2y" data-type="{{SETTING_TYPE.AWARDS}}">
-            <v class="ewj">晒单奖励</v>
-            <v class="gvm" wx:if="{{!awardDesc}}">推荐</v>
-            <v class="a3d">
-                <v class="dl {{awardDesc?'gvn':''}}">{{awardDesc||'设置促进复购,吸引更多晒单'}}</v>
-                <v class="ev"></v>
-            </v>
-        </v>
-        <v bindtap="goToSetting" class="a2y" data-type="{{SETTING_TYPE.LIMIT}}">
-            <v class="ewj">晒单要求</v>
-            <v class="a3d">
-                <v class="dl {{shareOrderLimitDesc?'gvn':''}}">{{shareOrderLimitDesc||'暂未设置'}}</v>
-                <v class="ev"></v>
-            </v>
-        </v>
-        <v bindtap="goToWaitAuditShareOrderList" class="a2y">
-            <v class="ewj">晒单审核</v>
-            <v class="a3d">
+    <view class="gvl">
+        <view bindtap="goToSetting" class="a2y" data-type="{{SETTING_TYPE.AWARDS}}">
+            <view class="ewj">晒单奖励</view>
+            <view class="gvm" wx:if="{{!awardDesc}}">推荐</view>
+            <view class="a3d">
+                <view class="dl {{awardDesc?'gvn':''}}">{{awardDesc||'设置促进复购,吸引更多晒单'}}</view>
+                <view class="ev"></view>
+            </view>
+        </view>
+        <view bindtap="goToSetting" class="a2y" data-type="{{SETTING_TYPE.LIMIT}}">
+            <view class="ewj">晒单要求</view>
+            <view class="a3d">
+                <view class="dl {{shareOrderLimitDesc?'gvn':''}}">{{shareOrderLimitDesc||'暂未设置'}}</view>
+                <view class="ev"></view>
+            </view>
+        </view>
+        <view bindtap="goToWaitAuditShareOrderList" class="a2y">
+            <view class="ewj">晒单审核</view>
+            <view class="a3d">
                 <b4 pureText content="{{waitAuditCommentsNum}}" externalClass="bt" wx:if="{{waitAuditCommentsNum}}"></b4>
-                <v class="ev"></v>
-            </v>
-        </v>
-        <v class="gvo">
-            <v class="gvp">
-                <v class="b9f">自动邀请团员晒单 <g bindtap="showAuToShareIntro" externalClass="dac" src="https://promotion.pddpic.com/promo/ktt/wx/86f2.png.slim.png"></g>
-                </v>
-                <v class="gvq">已收货/已核销，通过团长客服消息自动发送邀请</v>
-            </v>
-            <v class="a3d">
+                <view class="ev"></view>
+            </view>
+        </view>
+        <view class="gvo">
+            <view class="gvp">
+                <view class="b9f">自动邀请团员晒单 <g bindtap="showAuToShareIntro" externalClass="dac" src="https://promotion.pddpic.com/promo/ktt/wx/86f2.png.slim.png"></g>
+                </view>
+                <view class="gvq">已收货/已核销，通过团长客服消息自动发送邀请</view>
+            </view>
+            <view class="a3d">
                 <switch bindchange="toggleAutomaticInviteSwitch" checked="{{autoInviteComments}}" color="#07C160" data-key="autoInviteComments"></switch>
-            </v>
-        </v>
-    </v>
-    <v class="gvu">
-        <v class="gvv">
-            <v class="gvw">
-                <v class="gvx">
-                    <v class="b9f">晒单素材库</v>
-                    <v class="gvq">与百万团长共享晒单好评素材，可提高销量</v>
-                </v>
-            </v>
-            <v class="gvw" wx:if="{{openCommentsMaterial}}">
-                <v class="gvx">
-                    <v class="b9f">允许供货团长复制晒单到我的团</v>
-                </v>
+            </view>
+        </view>
+    </view>
+    <view class="gvu">
+        <view class="gvv">
+            <view class="gvw">
+                <view class="gvx">
+                    <view class="b9f">晒单素材库</view>
+                    <view class="gvq">与百万团长共享晒单好评素材，可提高销量</view>
+                </view>
+            </view>
+            <view class="gvw" wx:if="{{openCommentsMaterial}}">
+                <view class="gvx">
+                    <view class="b9f">允许供货团长复制晒单到我的团</view>
+                </view>
                 <switch bindchange="toggleCommentsSwitch" checked="{{openCommentsSync}}" color="#07C160" data-key="openCommentsSync"></switch>
-                <v class="lq" wx:if="{{showMaterialTip}}">开启可增加晒单数，如不需要可自行关闭</v>
-            </v>
-            <v class="gvw" wx:if="{{showInGroupEntry}}">
-                <v class="gvx">
-                    <v class="b9f">团详是否展示其他团购晒单入口</v>
-                </v>
+                <view class="lq" wx:if="{{showMaterialTip}}">开启可增加晒单数，如不需要可自行关闭</view>
+            </view>
+            <view class="gvw" wx:if="{{showInGroupEntry}}">
+                <view class="gvx">
+                    <view class="b9f">团详是否展示其他团购晒单入口</view>
+                </view>
                 <switch bindchange="changeGroupEntry" checked="{{canInGroupUser}}" color="#07C160" data-key="canInGroupUser"></switch>
-            </v>
-        </v>
-        <v class="material-search-container">
+            </view>
+        </view>
+        <view class="material-search-container">
             <eg bindonSearch="onMaterialSearch" exClsSearchClass="gvr" placeholder="搜索团购名称" placeholderStyle="color: #9C9C9C" searchValue="{{materialSearchKey}}" wx:if="{{openCommentsMaterial}}"></eg>
-        </v>
+        </view>
         <s bindloadMore="loadMaterialActivityList" hasMore="{{materialHasMore&&!(displayMaterialActivityList.length>0&&displayMaterialActivityList.length!==materialActivityList.length&&!expanded)}}" loading="{{materialLoading}}" noMoreBgColor="transform" noMoreText="" rootMargin="{{100}}" wx:if="{{openCommentsMaterial&&materialActivityList.length}}">
-            <v class="gvy">
-                <v bindtap="forwardActivity" class="gvz" data-activity-no="{{item}}" wx:for="{{expanded||displayMaterialActivityList.length===0?materialActivityList:displayMaterialActivityList}}" wx:key="index">
-                    <v class="cln">{{materialActivityMap[item].activityTitle}}</v>
-                    <v class="g5">
-                        <text class="eo">¥</text>{{materialActivityMap[item].priceRangeYuan}}</v>
-                    <v class="si" wx:if="{{materialActivityMap[item].goodsPicList.length}}">
+            <view class="gvy">
+                <view bindtap="forwardActivity" class="gvz" data-activity-no="{{item}}" wx:for="{{expanded||displayMaterialActivityList.length===0?materialActivityList:displayMaterialActivityList}}" wx:key="index">
+                    <view class="cln">{{materialActivityMap[item].activityTitle}}</view>
+                    <view class="g5">
+                        <text class="eo">¥</text>{{materialActivityMap[item].priceRangeYuan}}</view>
+                    <view class="si" wx:if="{{materialActivityMap[item].goodsPicList.length}}">
                         <j externalClass="uz" src="{{item}}" wx:for="{{materialActivityMap[item].goodsPicList}}" wx:key="index"></j>
-                    </v>
-                    <v class="gv0">
-                        <v class="gv1">共{{materialActivityMap[item].waitCopyMaterialNum+materialActivityMap[item].hasCopyMaterialNum>999?'999+':materialActivityMap[item].waitCopyMaterialNum+materialActivityMap[item].hasCopyMaterialNum}}条素材，还有{{materialActivityMap[item].waitCopyMaterialNum>999?'999+':materialActivityMap[item].waitCopyMaterialNum}}条可复制</v>
-                        <v catchtap="goToActivityPostList" class="ga" data-activity-no="{{materialActivityMap[item].activityNo}}" data-el-sn="{{tracking.MATERIAL_COPY_BTN}}" wx:if="{{materialActivityMap[item].waitCopyMaterialNum>0}}">
+                    </view>
+                    <view class="gv0">
+                        <view class="gv1">共{{materialActivityMap[item].waitCopyMaterialNum+materialActivityMap[item].hasCopyMaterialNum>999?'999+':materialActivityMap[item].waitCopyMaterialNum+materialActivityMap[item].hasCopyMaterialNum}}条素材，还有{{materialActivityMap[item].waitCopyMaterialNum>999?'999+':materialActivityMap[item].waitCopyMaterialNum}}条可复制</view>
+                        <view catchtap="goToActivityPostList" class="ga" data-activity-no="{{materialActivityMap[item].activityNo}}" data-el-sn="{{tracking.MATERIAL_COPY_BTN}}" wx:if="{{materialActivityMap[item].waitCopyMaterialNum>0}}">
                             <e log="{{tracking.MATERIAL_COPY_BTN}}">去复制</e>
-                        </v>
-                        <v catchtap="goToActivityPostList" class="gv2" data-activity-no="{{materialActivityMap[item].activityNo}}" wx:else>去查看</v>
-                    </v>
-                </v>
-            </v>
-            <v bindtap="handleExpand" class="gv3" wx:if="{{displayMaterialActivityList.length>0&&displayMaterialActivityList.length!==materialActivityList.length&&!expanded}}"> 查看更多 <v class="hy"></v>
-            </v>
-            <v class="gv4" wx:else></v>
+                        </view>
+                        <view catchtap="goToActivityPostList" class="gv2" data-activity-no="{{materialActivityMap[item].activityNo}}" wx:else>去查看</view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="handleExpand" class="gv3" wx:if="{{displayMaterialActivityList.length>0&&displayMaterialActivityList.length!==materialActivityList.length&&!expanded}}"> 查看更多 <view class="hy"></view>
+            </view>
+            <view class="gv4" wx:else></view>
         </s>
-    </v>
-    <v class="tt gv5" wx:if="{{openCommentsMaterial&&!materialActivityList.length&&!materialHasMore}}">
+    </view>
+    <view class="tt gv5" wx:if="{{openCommentsMaterial&&!materialActivityList.length&&!materialHasMore}}">
         <bw hintText="{{materialSearchKey?'暂无搜索结果':'暂无可复制的帮卖团购'}}" type="search"></bw>
-    </v>
+    </view>
     <t deltaHeight="{{164}}"></t>
-    <v class="cy5">
-        <v class="cy6">
-            <v bindtap="forwardPostList" class="gv6">
-                <v class="gv7"></v>
-                <v class="dl">全部晒单</v>
-            </v>
-            <v bindtap="handleShowInvitePanel" class="lm">邀请团员晒单</v>
-        </v>
+    <view class="cy5">
+        <view class="cy6">
+            <view bindtap="forwardPostList" class="gv6">
+                <view class="gv7"></view>
+                <view class="dl">全部晒单</view>
+            </view>
+            <view bindtap="handleShowInvitePanel" class="lm">邀请团员晒单</view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <p slow bindclose="hideInvitePanel" bodyClass="gv8" show="{{invitePanelVisible}}" title="邀请团员晒单以下团购" titleClass="gv9">
-        <v class="gv_" slot="sup-title">团长设置的晒单奖励有效期内订单可参与晒单</v>
-        <v class="gv-" slot="body">
+        <view class="gv_" slot="sup-title">团长设置的晒单奖励有效期内订单可参与晒单</view>
+        <view class="gv-" slot="body">
             <eg bindonSearch="handleSearchActivity" exClsSearchAreaClass="epl" exClsSearchClass="bys" placeholder="搜索团购标题" placeholderStyle="color: #9C9C9C" searchValue="{{searchActivityKeyword}}"></eg>
             <scroll-view scrollY class="gwa">
                 <s bindloadMore="loadInviteActivityList" hasMore="{{hasMoreActivity}}" loading="{{isLoadingActivity}}" noMoreBgColor="#fff" noMoreText="没有更多了" rootMargin="{{100}}" wx:if="{{activityList.length}}">
-                    <v class="gwb">
-                        <v class="gwc">所有团购均可晒单</v>
+                    <view class="gwb">
+                        <view class="gwc">所有团购均可晒单</view>
                         <switch bindchange="handleSwitchLimitActivity" checked="{{isActivityNoLimited}}" color="#07C160"></switch>
-                    </v>
-                    <v bindtap="handleSelectActivity" class="gwe" data-activity-no="{{item.activityNo}}" wx:for="{{activityList}}" wx:key="index">
-                        <v class="gwf">
-                            <v class="gwg {{item.selected?'lz':''}} {{isActivityNoLimited?'b':''}}"></v>
-                        </v>
-                        <v class="gwh">
+                    </view>
+                    <view bindtap="handleSelectActivity" class="gwe" data-activity-no="{{item.activityNo}}" wx:for="{{activityList}}" wx:key="index">
+                        <view class="gwf">
+                            <view class="gwg {{item.selected?'lz':''}} {{isActivityNoLimited?'b':''}}"></view>
+                        </view>
+                        <view class="gwh">
                             <j externalClass="gwi">
                                 <g externalClass="gwi" src="{{item.displayPic}}"></g>
                             </j>
-                            <v class="gwk">
-                                <v class="gwd" wx:if="{{item.isTestActivity}}">测评</v> {{item.title}} </v>
-                        </v>
-                    </v>
+                            <view class="gwk">
+                                <view class="gwd" wx:if="{{item.isTestActivity}}">测评</view> {{item.title}} </view>
+                        </view>
+                    </view>
                 </s>
                 <bw hintText="暂无团购" type="goods" wx:if="{{firstLoadedActivity&&!activityList.length}}"></bw>
             </scroll-view>
-            <v class="gwl">
+            <view class="gwl">
                 <button bindtap="handleInviteShare" class="gwm" data-share-type="{{SHARE_TYPE.INVITE}}">邀请团员晒单<block wx:if="{{!isActivityNoLimited}}">({{selectedActivityCache.length}}/{{MAX_ACTIVITY_SIZE}})</block>
                 </button>
                 <t></t>
-            </v>
-        </v>
+            </view>
+        </view>
     </p>
     <eu noTimeline bindclose="hideSharePanel" preLoad="{{false}}" show="{{sharePanelVisible}}"></eu>
     <c closeType="inner" showClose="{{false}}" wx:if="{{showAutoIntro}}">

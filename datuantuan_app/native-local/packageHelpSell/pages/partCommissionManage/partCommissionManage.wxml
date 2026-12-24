@@ -4,195 +4,195 @@
 <r style="display: contents">
     <el usePlace title="供货团长详情"></el>
     <cs refresh guideContainerStyle="border-radius: 0;" publicNumber="{{ACTION_PROP.PART_COMMISSION_MANAGER}}" userNo="{{userNo}}"></cs>
-    <v class="ezv">
-        <v class="bun">
-            <v class="dy">
+    <view class="ezv">
+        <view class="bun">
+            <view class="dy">
                 <j externalClass="bb8" src="{{supplyUserInfo.avatar}}"></j>
-                <v class="right">
-                    <v class="bb-">
+                <view class="right">
+                    <view class="bb-">
                         <text class="j">{{supplyUserInfo.remark||supplyUserInfo.nickname}}</text>
-                        <v class="abm bb7" wx:if="{{isDedicated}}">专属</v>
-                        <v bindtap="Kf" class="ezw" wx:if="{{supplyUserInfo.remark}}"></v>
-                    </v>
-                    <v class="bca" wx:if="{{supplyUserInfo.beHelpSellSourceStr}}">来源：{{supplyUserInfo.beHelpSellSourceStr}}</v>
-                    <v class="amy">
-                        <v class="ezy" wx:if="{{supplyUserInfo.remark}}">昵称：{{supplyUserInfo.nickname}}</v>
+                        <view class="abm bb7" wx:if="{{isDedicated}}">专属</view>
+                        <view bindtap="Kf" class="ezw" wx:if="{{supplyUserInfo.remark}}"></view>
+                    </view>
+                    <view class="bca" wx:if="{{supplyUserInfo.beHelpSellSourceStr}}">来源：{{supplyUserInfo.beHelpSellSourceStr}}</view>
+                    <view class="amy">
+                        <view class="ezy" wx:if="{{supplyUserInfo.remark}}">昵称：{{supplyUserInfo.nickname}}</view>
                         <block wx:else>
-                            <v class="ezx">设置备注</v>
-                            <v bindtap="Kf" class="ezw"></v>
+                            <view class="ezx">设置备注</view>
+                            <view bindtap="Kf" class="ezw"></view>
                         </block>
-                    </v>
-                </v>
-                <v class="dlh">
-                    <v bindtap="bU" class="dli" data-log="{{trackingData.callPhone}}" data-scene-type="{{sceneTypeMp.helpSell}}" data-user-no="{{userNo}}"></v>
-                    <v catch:tap="goToChat" class="e5" data-log="6236815" data-user-no="{{userNo}}"></v>
-                    <v catchtap="Ki" class="nr">常用功能</v>
-                </v>
-                <v class="d2v" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.normalFuncTips]}}"></v>
-            </v>
-            <v class="b9l" wx:if="{{mainCategory.length}}">主营：<v class="b9m" wx:for="{{mainCategory}}" wx:key="cateName">{{item.cateName}}</v>
-            </v>
-            <v class="a29" wx:if="{{showMarkExt}}">
-                <v bindtap="cL" class="a81" data-user-no="{{userNo}}">
-                    <v class="eoz">
+                    </view>
+                </view>
+                <view class="dlh">
+                    <view bindtap="bU" class="dli" data-log="{{trackingData.callPhone}}" data-scene-type="{{sceneTypeMp.helpSell}}" data-user-no="{{userNo}}"></view>
+                    <view catch:tap="goToChat" class="e5" data-log="6236815" data-user-no="{{userNo}}"></view>
+                    <view catchtap="Ki" class="nr">常用功能</view>
+                </view>
+                <view class="d2v" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.normalFuncTips]}}"></view>
+            </view>
+            <view class="b9l" wx:if="{{mainCategory.length}}">主营：<view class="b9m" wx:for="{{mainCategory}}" wx:key="cateName">{{item.cateName}}</view>
+            </view>
+            <view class="a29" wx:if="{{showMarkExt}}">
+                <view bindtap="cL" class="a81" data-user-no="{{userNo}}">
+                    <view class="eoz">
                         <a mode="heightFix" src="{{showMarkInfo.icon}}" vClass="a2_" webp="{{false}}"></a>
                         <swiper autoplay circular vertical class="a8z" duration="300" easingFunction="easeInOutCubic" interval="3000">
                             <swiper-item>
-                                <v class="eo0">已超越同期<text>{{showMarkInfo.rate}}</text>的团长</v>
+                                <view class="eo0">已超越同期<text>{{showMarkInfo.rate}}</text>的团长</view>
                             </swiper-item>
                             <swiper-item>
-                                <v class="eo0">
-                                    <a src="wx/016a" vClass="q3" webp="{{false}}"></a>已开启订单保护期 </v>
+                                <view class="eo0">
+                                    <a src="wx/016a" vClass="q3" webp="{{false}}"></a>已开启订单保护期 </view>
                             </swiper-item>
                         </swiper>
-                    </v>
-                    <v class="eo1">
-                        <v class="b9p">
-                            <v class="b9q">72小时发货率:</v>
-                            <v class="gq">
-                                <text>{{shpRto}}</text>%</v>
-                        </v>
-                        <v class="b9p">
-                            <v class="b9q">好评率:</v>
-                            <v class="gq">
-                                <text>{{posEvalRto}}</text>%</v>
-                        </v>
-                        <v class="b9p">
-                            <v class="b9q">售后率排名:</v>
-                            <v class="gq">前<text>{{weightedCrtAfsRto}}</text>%</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v bindtap="Kj" class="t">供货团长数据 <v class="cqr"></v>
-            </v>
-            <v class="dt">
-                <v class="bz6">
-                    <v class="g5">{{aftrgrpRto30d}}<text>%</text>
-                    </v>
-                    <v class="kn">帮卖复团率</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{rfndRto60d}}<text>%</text>
-                    </v>
-                    <v class="kn">订单退款率</v>
-                </v>
-                <v class="bz6" wx:if="{{ngtiveScrRto||ngtiveScrRto===0}}">
-                    <v class="g5">{{ngtiveScrRto}}<text>%</text>
-                    </v>
-                    <v class="kn">帮卖差评率</v>
-                </v>
-                <v class="bz6" wx:if="{{SHP_VL[shpLvl]}}">
-                    <v class="g5">{{SHP_VL[shpLvl].value}}<text>{{SHP_VL[shpLvl].desc}}</text>
-                    </v>
-                    <v class="kn">平均发货时长</v>
-                </v>
-                <v class="bz6" wx:if="{{SHP_VL[afsLvl]}}">
-                    <v class="g5">{{SHP_VL[afsLvl].value}}<text>{{SHP_VL[afsLvl].desc}}</text>
-                    </v>
-                    <v class="kn">售后处理时长</v>
-                </v>
-            </v>
-            <v class="t ezz">我的帮卖数据</v>
-            <v class="dt">
-                <v class="bz6">
-                    <v class="g5">
-                        <text>¥</text>{{helpSellCommIn}}</v>
-                    <v class="kn">帮卖佣金</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">
-                        <text>¥</text>{{helpSellOrderAmt}}</v>
-                    <v class="kn">帮卖金额</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{helpSellOrderCnt}}</v>
-                    <v class="kn">帮卖订单数</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">
-                        <text>¥</text>{{recHelpSellCommIn}}</v>
-                    <v class="kn">推荐佣金</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{recCommissionRate}}<text>%</text>
-                    </v>
-                    <v class="kn">推荐佣金比例</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{recForOwnerCnt}}</v>
-                    <v class="kn">推荐团长数</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">
-                        <text>¥</text>{{extSupplyCommIn}}</v>
-                    <v class="kn">专属佣金</v>
-                </v>
-                <v class="bz6">
-                    <v class="g5">{{extSupplyRate}}<text>%</text>
-                    </v>
-                    <v class="kn">专属佣金比例</v>
-                </v>
-            </v>
-            <v class="dct">
-                <v bindtap="handleLookDetail" class="a30">
-                    <v class="bkl">龙虎榜</v>
-                    <v class="nd" wx:if="{{helpSellRewardInfo.show}}">{{helpSellRewardInfo.curGmvYuan}}/{{helpSellRewardInfo.ladderAmountYuan}}<v class="ez2"></v>
-                    </v>
-                    <v class="nd evr" wx:else>团长未开启</v>
-                    <v class="ez3"></v>
-                </v>
-                <v bindtap="helpSellEvalutaion" class="a30">
-                    <v class="bkl">帮卖评价</v>
-                    <v class="nd evr">
-                        <v class="ez0 ez1" wx:if="{{helpNotReadNum}}">+{{helpNotReadNum}}条新回复</v>
-                        <v class="ez0" wx:elif="{{bubbleList.length}}">
+                    </view>
+                    <view class="eo1">
+                        <view class="b9p">
+                            <view class="b9q">72小时发货率:</view>
+                            <view class="gq">
+                                <text>{{shpRto}}</text>%</view>
+                        </view>
+                        <view class="b9p">
+                            <view class="b9q">好评率:</view>
+                            <view class="gq">
+                                <text>{{posEvalRto}}</text>%</view>
+                        </view>
+                        <view class="b9p">
+                            <view class="b9q">售后率排名:</view>
+                            <view class="gq">前<text>{{weightedCrtAfsRto}}</text>%</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="Kj" class="t">供货团长数据 <view class="cqr"></view>
+            </view>
+            <view class="dt">
+                <view class="bz6">
+                    <view class="g5">{{aftrgrpRto30d}}<text>%</text>
+                    </view>
+                    <view class="kn">帮卖复团率</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{rfndRto60d}}<text>%</text>
+                    </view>
+                    <view class="kn">订单退款率</view>
+                </view>
+                <view class="bz6" wx:if="{{ngtiveScrRto||ngtiveScrRto===0}}">
+                    <view class="g5">{{ngtiveScrRto}}<text>%</text>
+                    </view>
+                    <view class="kn">帮卖差评率</view>
+                </view>
+                <view class="bz6" wx:if="{{SHP_VL[shpLvl]}}">
+                    <view class="g5">{{SHP_VL[shpLvl].value}}<text>{{SHP_VL[shpLvl].desc}}</text>
+                    </view>
+                    <view class="kn">平均发货时长</view>
+                </view>
+                <view class="bz6" wx:if="{{SHP_VL[afsLvl]}}">
+                    <view class="g5">{{SHP_VL[afsLvl].value}}<text>{{SHP_VL[afsLvl].desc}}</text>
+                    </view>
+                    <view class="kn">售后处理时长</view>
+                </view>
+            </view>
+            <view class="t ezz">我的帮卖数据</view>
+            <view class="dt">
+                <view class="bz6">
+                    <view class="g5">
+                        <text>¥</text>{{helpSellCommIn}}</view>
+                    <view class="kn">帮卖佣金</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">
+                        <text>¥</text>{{helpSellOrderAmt}}</view>
+                    <view class="kn">帮卖金额</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{helpSellOrderCnt}}</view>
+                    <view class="kn">帮卖订单数</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">
+                        <text>¥</text>{{recHelpSellCommIn}}</view>
+                    <view class="kn">推荐佣金</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{recCommissionRate}}<text>%</text>
+                    </view>
+                    <view class="kn">推荐佣金比例</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{recForOwnerCnt}}</view>
+                    <view class="kn">推荐团长数</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">
+                        <text>¥</text>{{extSupplyCommIn}}</view>
+                    <view class="kn">专属佣金</view>
+                </view>
+                <view class="bz6">
+                    <view class="g5">{{extSupplyRate}}<text>%</text>
+                    </view>
+                    <view class="kn">专属佣金比例</view>
+                </view>
+            </view>
+            <view class="dct">
+                <view bindtap="handleLookDetail" class="a30">
+                    <view class="bkl">龙虎榜</view>
+                    <view class="nd" wx:if="{{helpSellRewardInfo.show}}">{{helpSellRewardInfo.curGmvYuan}}/{{helpSellRewardInfo.ladderAmountYuan}}<view class="ez2"></view>
+                    </view>
+                    <view class="nd evr" wx:else>团长未开启</view>
+                    <view class="ez3"></view>
+                </view>
+                <view bindtap="helpSellEvalutaion" class="a30">
+                    <view class="bkl">帮卖评价</view>
+                    <view class="nd evr">
+                        <view class="ez0 ez1" wx:if="{{helpNotReadNum}}">+{{helpNotReadNum}}条新回复</view>
+                        <view class="ez0" wx:elif="{{bubbleList.length}}">
                             <text wx:if="{{bubbleList[bubbleIndex].showCount}}">{{bubbleList[bubbleIndex].count}}人</text>
                             <text wx:else>团长们</text>
                             <text>评价他“{{bubbleList[bubbleIndex].name}}”</text>
-                        </v>
-                        <v class="ez0" wx:else>去评价供货团长</v>
-                        <v class="ez2"></v>
-                    </v>
-                    <v class="ez3 elf"></v>
-                </v>
-            </v>
-        </v>
-        <v class="byr">
-            <v bind:tap="b8" class="ar4" data-log="7200738" data-user-no="{{userNo}}" data-value="{{searchValue}}">
-                <v class="epk"></v>
+                        </view>
+                        <view class="ez0" wx:else>去评价供货团长</view>
+                        <view class="ez2"></view>
+                    </view>
+                    <view class="ez3 elf"></view>
+                </view>
+            </view>
+        </view>
+        <view class="byr">
+            <view bind:tap="b8" class="ar4" data-log="7200738" data-user-no="{{userNo}}" data-value="{{searchValue}}">
+                <view class="epk"></view>
                 <block wx:if="{{searchValue}}">
-                    <v class="lk">{{searchValue}}</v>
-                    <v catch:tap="b8" class="ar_" data-log="7200738"></v>
+                    <view class="lk">{{searchValue}}</view>
+                    <view catch:tap="b8" class="ar_" data-log="7200738"></view>
                 </block>
                 <text class="v4" wx:else>搜索团购名称/关键词</text>
-            </v>
-        </v>
-        <v class="ez4" id="top-observer"></v>
-    </v>
-    <v class="eu8 {{searchStickied?'ez5':''}}" style="top: {{$appData.headerInfo.navBarHeight}}px">
-        <v class="tab-container">
-            <v bindtap="switchTab" class="tab-item" data-log="5132345" data-tab="{{TABS.canTab}}">
+            </view>
+        </view>
+        <view class="ez4" id="top-observer"></view>
+    </view>
+    <view class="eu8 {{searchStickied?'ez5':''}}" style="top: {{$appData.headerInfo.navBarHeight}}px">
+        <view class="tab-container">
+            <view bindtap="switchTab" class="tab-item" data-log="5132345" data-tab="{{TABS.canTab}}">
                 <text class="{{currentTab===TABS.canTab?'ez9':''}}">可帮卖的团购</text>
-            </v>
-            <v bindtap="switchTab" class="tab-item" data-log="3137846" data-tab="{{TABS.alreadyTab}}">
+            </view>
+            <view bindtap="switchTab" class="tab-item" data-log="3137846" data-tab="{{TABS.alreadyTab}}">
                 <text class="{{currentTab===TABS.alreadyTab?'ez9':''}}">已帮卖的团购</text>
-            </v>
-        </v>
+            </view>
+        </view>
         <scroll-view enableFlex scrollX class="ez6" wx:if="{{currentTab===TABS.canTab&&showTabList.length>1}}">
-            <v bindtap="Kh" class="ez7 {{helpSellFeedsSort===item.tabCode?'lz':''}}" data-id="{{item.tabCode}}" style="{{helpSellFeedsSort===item.tabCode?item.activeTabStyle:item.tabStyle}}" wx:for="{{showTabList}}">
+            <view bindtap="Kh" class="ez7 {{helpSellFeedsSort===item.tabCode?'lz':''}}" data-id="{{item.tabCode}}" style="{{helpSellFeedsSort===item.tabCode?item.activeTabStyle:item.tabStyle}}" wx:for="{{showTabList}}">
                 <a externalStyle="{{item.iconStyle}}" src="{{item.icon}}" vClass="ez8" webp="{{false}}" wx:if="{{item.icon}}"></a>
                 <text>{{item.tabLabel}}</text>
-            </v>
+            </view>
         </scroll-view>
-    </v>
-    <v class="tt" wx:if="{{emptyVisible}}">
+    </view>
+    <view class="tt" wx:if="{{emptyVisible}}">
         <bw hintText="您暂时还没有{{currentTab===TABS.canTab?'可':'已'}}帮卖的团" type="search"></bw>
-    </v>
-    <v style="{{emptyVisible?'':'min-height: 100vh;'}}" wx:if="{{queryParams.supplyOwnerUserNo}}">
+    </view>
+    <view style="{{emptyVisible?'':'min-height: 100vh;'}}" wx:if="{{queryParams.supplyOwnerUserNo}}">
         <template is="helpSellFeeds" data="{{currentTab:currentTab,queryParams:queryParams,trackingData:trackingData,tab:'can',canCreateModifyGroup:canCreateModifyGroup,recUniversalSrc:queryParams.keyword?recUniversalSrcObj.search:showTabList.length?recUniversalSrcObj[helpSellFeedsSort]:recUniversalSrcObj.default}}" wx:if="{{currentTab===TABS.canTab}}"></template>
         <template is="helpSellFeeds" data="{{currentTab:currentTab,queryParams:queryParams,trackingData:trackingData,tab:'already'}}" wx:else></template>
-    </v>
+    </view>
     <t></t>
     <eu bind:close="hideShare" shareInfo="{{commisionShareInfo}}" shareParams="{{shareParams}}" shareTrackingInfo="{{sharePanelShareTrackingInfo}}" show="{{showShare}}"></eu>
     <en bind:close="Ck" bind:openRecommendHelpSellSharePanel="JD" owner="{{supplyUserInfo}}" recommendCommissionRate="{{recCommissionRate}}" show="{{recommendHelpSellDialogVisible}}" wx:if="{{recommendHelpSellDialogVisible}}"></en>
@@ -201,33 +201,33 @@
     <eb bind:close="cL" publicPraiseInfo="{{publicPraiseInfo}}" showPublicPraisePopup="{{freqShowStore[FREQUENCY_SHOW_KEY.showPublicPraisePopup]}}" wx:if="{{showPublicPraise}}"></eb>
     <oq bind:close="Kf" bind:update="Kg" supplyInfo="{{supplyUserInfo}}" wx:if="{{showRemarkModal}}"></oq>
     <p bind:close="Ki" show="{{showNormalModal}}" title="常用功能">
-        <v class="ez_" slot="body">
+        <view class="ez_" slot="body">
             <e useNew log="{{trackingData.recoCommBtn}}" wx:if="{{canRec}}">
-                <v bindtap="openRecommendHelpSellSharePanel" class="b4r">
-                    <a src="wx/93e8" vClass="dlp" webp="{{false}}"></a>推荐赚佣金 </v>
+                <view bindtap="openRecommendHelpSellSharePanel" class="b4r">
+                    <a src="wx/93e8" vClass="dlp" webp="{{false}}"></a>推荐赚佣金 </view>
             </e>
-            <v bindtap="Ke" class="b4r" wx:if="{{showXcMaterialEntry}}">
-                <a src="wx/d248" vClass="dlp" webp="{{false}}"></a>相册素材号 </v>
-            <v bindtap="Kc" class="b4r">
-                <a src="wx/abbb" vClass="dlp" webp="{{false}}"></a>{{supplyUserInfo.banActivity?'显示':'不看'}}TA的团 </v>
-            <v bindtap="{{isDedicated?'Kb':'Ka'}}" class="b4r">
-                <a src="wx/9adb" vClass="dlp" webp="{{false}}"></a>解除{{isDedicated?'专属':'帮卖'}} </v>
-            <v bindtap="Cw" class="b4r">
-                <a src="wx/f8ea" vClass="dlp" webp="{{false}}"></a>帮卖介绍 </v>
-        </v>
+            <view bindtap="Ke" class="b4r" wx:if="{{showXcMaterialEntry}}">
+                <a src="wx/d248" vClass="dlp" webp="{{false}}"></a>相册素材号 </view>
+            <view bindtap="Kc" class="b4r">
+                <a src="wx/abbb" vClass="dlp" webp="{{false}}"></a>{{supplyUserInfo.banActivity?'显示':'不看'}}TA的团 </view>
+            <view bindtap="{{isDedicated?'Kb':'Ka'}}" class="b4r">
+                <a src="wx/9adb" vClass="dlp" webp="{{false}}"></a>解除{{isDedicated?'专属':'帮卖'}} </view>
+            <view bindtap="Cw" class="b4r">
+                <a src="wx/f8ea" vClass="dlp" webp="{{false}}"></a>帮卖介绍 </view>
+        </view>
     </p>
     <i customWXContentSlot overDialog wxModal id="supplyDataIntr">
-        <v class="d24">
-            <v class="ez-">
-                <text>复团率：</text>上个30天为他帮卖的团长，有多少比例的团长在近30天内继续帮卖</v>
-            <v class="ez-">
-                <text>订单退款率：</text>最近60天内全额退款订单数/最近60天内总订单数</v>
-            <v class="ez-" wx:if="{{ngtiveScrRto||ngtiveScrRto===0}}">
-                <text>团长差评率：</text>最近60天的1星差评数/最近60天的总评价数（评价数需≥25条解锁）</v>
-            <v class="ez-" wx:if="{{SHP_VL[shpLvl]}}">
-                <text>平均发货时长：</text>60天内已发货订单的平均发货时长（多多商品库订单不计入内）</v>
-            <v class="ez-" wx:if="{{SHP_VL[afsLvl]}}">
-                <text>售后处理时长：</text>60天内团员发起售后订单，供货团长平均处理时长（帮卖团长处理时长不计入内）</v>
-        </v>
+        <view class="d24">
+            <view class="ez-">
+                <text>复团率：</text>上个30天为他帮卖的团长，有多少比例的团长在近30天内继续帮卖</view>
+            <view class="ez-">
+                <text>订单退款率：</text>最近60天内全额退款订单数/最近60天内总订单数</view>
+            <view class="ez-" wx:if="{{ngtiveScrRto||ngtiveScrRto===0}}">
+                <text>团长差评率：</text>最近60天的1星差评数/最近60天的总评价数（评价数需≥25条解锁）</view>
+            <view class="ez-" wx:if="{{SHP_VL[shpLvl]}}">
+                <text>平均发货时长：</text>60天内已发货订单的平均发货时长（多多商品库订单不计入内）</view>
+            <view class="ez-" wx:if="{{SHP_VL[afsLvl]}}">
+                <text>售后处理时长：</text>60天内团员发起售后订单，供货团长平均处理时长（帮卖团长处理时长不计入内）</view>
+        </view>
     </i>
 </r>

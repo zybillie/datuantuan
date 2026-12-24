@@ -1,9 +1,9 @@
 <c bind:close="handleClose">
-    <v bind:tap="agf" class="byd">
-        <v class="bye">供货商系统结算赢奖金</v>
-        <v class="byf"> 预计<text style="color: #E90404">可领取奖励</text>
-        </v>
-        <v class="byg"> ¥<text class="byh">{{awardAmount}}</text>
-        </v>
-    </v>
+    <view bind:tap="agf" class="byd">
+        <view class="bye">供货商系统结算赢奖金</view>
+        <view class="byf"> 预计<text style="color: #E90404">可领取奖励</text>
+        </view>
+        <view class="byg"> ¥<text class="byh">{{awardAmount}}</text>
+        </view>
+    </view>
 </c>

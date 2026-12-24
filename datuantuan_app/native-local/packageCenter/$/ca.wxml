@@ -1,10 +1,10 @@
-<v class="ul">
-    <v class="um"></v>
+<view class="ul">
+    <view class="um"></view>
     <a src="wx/783e" vClass="un"></a>
-    <v class="t">授权手机号查看</v>
-    <v class="dl">为了给您提供更优质的服务，请授权后查看</v>
+    <view class="t">授权手机号查看</view>
+    <view class="dl">为了给您提供更优质的服务，请授权后查看</view>
     <b8 bind:getPhoneNumber="getPhoneNumber" externalClass="uo" style="display: contents;">
         <b9 text="授权手机号"></b9>
     </b8>
-    <v class="up"></v>
-</v>
+    <view class="up"></view>
+</view>

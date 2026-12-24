@@ -1,85 +1,85 @@
 <r style="display: contents">
     <el usePlace title="该团服务评价"></el>
-    <v class="aiy ex- comment-detail">
-        <v class="e11">
+    <view class="aiy ex- comment-detail">
+        <view class="e11">
             <j externalClass="h" src="{{supplyAvatar}}"></j>
-            <v class="right">
-                <v class="g4">{{supplyUserName}}</v>
-                <v class="gr">已有{{scoreNum}}人评价过该团长</v>
-            </v>
-        </v>
-        <v class="e12">
-            <v class="ek7">
-                <v class="e17">服务评价</v>
+            <view class="right">
+                <view class="g4">{{supplyUserName}}</view>
+                <view class="gr">已有{{scoreNum}}人评价过该团长</view>
+            </view>
+        </view>
+        <view class="e12">
+            <view class="ek7">
+                <view class="e17">服务评价</view>
                 <ef onlyLook value="{{levelMap.total}}"></ef>
-            </v>
+            </view>
             <block wx:if="{{inputText||imageList.length||!onlyTotalScore}}">
                 <block wx:if="{{showMoreContent}}">
                     <block wx:if="{{!onlyTotalScore}}">
-                        <v class="ek7">
-                            <v class="e17">商品质量</v>
+                        <view class="ek7">
+                            <view class="e17">商品质量</view>
                             <ef onlyLook value="{{levelMap.quality}}"></ef>
-                        </v>
-                        <v class="ek7">
-                            <v class="e17">发货速度</v>
+                        </view>
+                        <view class="ek7">
+                            <view class="e17">发货速度</view>
                             <ef onlyLook value="{{levelMap.speed}}"></ef>
-                        </v>
-                        <v class="ek7">
-                            <v class="e17">售后效率</v>
+                        </view>
+                        <view class="ek7">
+                            <view class="e17">售后效率</view>
                             <ef onlyLook value="{{levelMap.afterSale}}"></ef>
-                        </v>
+                        </view>
                     </block>
-                    <v class="fh" wx:if="{{inputText}}">{{inputText}}</v>
-                    <v class="e13" wx:if="{{imageList.length}}">
+                    <view class="fh" wx:if="{{inputText}}">{{inputText}}</view>
+                    <view class="e13" wx:if="{{imageList.length}}">
                         <ee canEdit="{{false}}" countOneLine="{{3}}" galleryUrl="{{imageList}}" grap="{{20}}" imgClass="comment-img" itemClass="comment-img" itemHeight="{{216}}" itemWidth="{{216}}" length="{{3}}"></ee>
-                    </v>
-                    <v class="e14">
-                        <v class="dx">
+                    </view>
+                    <view class="e14">
+                        <view class="dx">
                             <m disabled select="{{isAnonymous}}"></m>
-                            <v class="lj">匿名评价<text class="lq">团长仅看到你评价的内容</text>
-                            </v>
-                        </v>
-                    </v>
+                            <view class="lj">匿名评价<text class="lq">团长仅看到你评价的内容</text>
+                            </view>
+                        </view>
+                    </view>
                 </block>
-                <v bind:tap="toggleBlockShow" class="e15">
-                    <block wx:if="{{showMoreContent}}">收起 <v class="e16 aw7"></v>
+                <view bind:tap="toggleBlockShow" class="e15">
+                    <block wx:if="{{showMoreContent}}">收起 <view class="e16 aw7"></view>
                     </block>
-                    <block wx:else>查看详情 <v class="e16 aw6"></v>
+                    <block wx:else>查看详情 <view class="e16 aw6"></view>
                     </block>
-                </v>
+                </view>
             </block>
-        </v>
-    </v>
+        </view>
+    </view>
     <s bindloadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreBgColor="transparent" rootMargin="{{300}}" wx:if="{{listData.length||loadMoreError}}">
-        <v class="e18">
-            <v class="ekm"></v>
+        <view class="e18">
+            <view class="ekm"></view>
             <text>这些团也在等待评价哦</text>
-            <v class="ekm"></v>
-        </v>
-        <v class="aiy {{index===0?'ex-':''}} dfi" wx:for="{{listData}}" wx:key="activityNo">
-            <v class="e11">
+            <view class="ekm"></view>
+        </view>
+        <view class="aiy {{index===0?'ex-':''}} dfi" wx:for="{{listData}}" wx:key="activityNo">
+            <view class="e11">
                 <j externalClass="h" src="{{item.avatar}}"></j>
-                <v class="right">
-                    <v class="g4">{{item.nickName}}</v>
-                </v>
-            </v>
-            <v class="e19">
-                <v bindtap="gotoActivity" class="dzy" data-supply-activity-no="{{item.supplyActivityNo}}">
+                <view class="right">
+                    <view class="g4">{{item.nickName}}</view>
+                </view>
+            </view>
+            <view class="e19">
+                <view bindtap="gotoActivity" class="dzy" data-supply-activity-no="{{item.supplyActivityNo}}">
                     <j externalClass="aco" src="{{item.goodsPic}}"></j>
-                    <v class="right">
-                        <v class="ek">{{item.activityTitle}}</v>
-                        <v class="em"> 跟团{{item.participateCount}}人 <v class="_w"></v> 帮卖金额¥{{item.actualIncome}} </v>
-                        <v class="g5">¥{{item.goodsPriceRangeStr}}</v>
-                    </v>
-                </v>
-                <v bind:tap="showQuickCommentPanel" class="ekw" data-index="{{index}}">
+                    <view class="right">
+                        <view class="ek">{{item.activityTitle}}</view>
+                        <view class="em"> 跟团{{item.participateCount}}人 <view class="_w"></view> 帮卖金额¥{{item.actualIncome}} </view>
+                        <view class="g5">¥{{item.goodsPriceRangeStr}}</view>
+                    </view>
+                </view>
+                <view bind:tap="showQuickCommentPanel" class="ekw" data-index="{{index}}">
                     <ef onlyLook value="{{item.totalScore}}"></ef>
-                </v>
-            </v>
-        </v>
+                </view>
+            </view>
+        </view>
     </s>
-    <v class="tt" wx:elif="{{!hasMore}}">
+    <view class="tt" wx:elif="{{!hasMore}}">
         <bw hintText="暂无更多可评价的团"></bw>
-    </v>
+    </view>
     <os bind:close="hideQuickCommentPanel" bind:commentSucceed="handleQuickCommentSucceed" params="{{activeCommentConfig}}" show="{{showCommentPanel}}"></os>
 </r>

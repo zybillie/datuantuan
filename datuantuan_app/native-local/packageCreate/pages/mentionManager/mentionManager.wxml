@@ -1,107 +1,107 @@
 <template name="pageHeader">
-    <v class="d-r" wx:if="{{showGuide}}">
-        <v class="dh6">
-            <v class="t">什么是自提点管理员</v>
-            <v class="dl">团长可雇佣其他人管理自提点，并根据工作量向自提点管理员支付奖励（自提团开团时设置）</v>
-        </v>
-    </v>
+    <view class="d-r" wx:if="{{showGuide}}">
+        <view class="dh6">
+            <view class="t">什么是自提点管理员</view>
+            <view class="dl">团长可雇佣其他人管理自提点，并根据工作量向自提点管理员支付奖励（自提团开团时设置）</view>
+        </view>
+    </view>
     <block wx:if="{{address||addressText}}">
-        <v class="d-s">
+        <view class="d-s">
             <a src="wx/b468.png" vClass="aoi"></a>
-            <v class="d-a">
-                <v class="j2">{{address}}</v>
-                <v class="h9" wx:if="{{address&&addressText}}"></v>
-                <v class="d-b">{{addressText}}</v>
-            </v>
-        </v>
-        <v class="d-t"></v>
+            <view class="d-a">
+                <view class="j2">{{address}}</view>
+                <view class="h9" wx:if="{{address&&addressText}}"></view>
+                <view class="d-b">{{addressText}}</view>
+            </view>
+        </view>
+        <view class="d-t"></view>
     </block>
 </template>
 <r style="display: contents">
     <el usePlace title="设置自提点管理员"></el>
-    <v class="tt" style="top: {{kttHeader.navBarHeightRpx}}rpx" wx:if="{{!hasMore&&!followerList.length}}">
-        <v class="d-w">
+    <view class="tt" style="top: {{kttHeader.navBarHeightRpx}}rpx" wx:if="{{!hasMore&&!followerList.length}}">
+        <view class="d-w">
             <template is="pageHeader" data="{{showGuide:showGuide,address:address,addressText:addressText}}"></template>
-        </v>
+        </view>
         <a src="wx/5c4c.png" vClass="bl4"></a>
-        <v class="dl">您还没有设置本自提点管理员</v>
+        <view class="dl">您还没有设置本自提点管理员</view>
         <button class="c73" openType="share">发送微信邀请</button>
-    </v>
-    <v class="h2z" wx:else>
+    </view>
+    <view class="h2z" wx:else>
         <template is="pageHeader" data="{{showGuide:showGuide,address:address,addressText:addressText}}"></template>
-        <v class="t7">
+        <view class="t7">
             <eg bind:onSearch="handleSearch" exClsSearchClass="aea" placeholder="搜索微信昵称/备注" placeholderStyle="color: #9C9C9C"></eg>
-        </v>
+        </view>
         <s bind:loadMore="getNextPageFollowerList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="#f5f5f5" noMoreText="{{'没有更多了'}}" rootMargin="{{200}}">
-            <v class="bsf">
+            <view class="bsf">
                 <block wx:for="{{followerList}}" wx:key="index">
-                    <v class="h9" wx:if="{{index!==0}}"></v>
-                    <v class="d-u {{index===0&&'a6a'}}">
+                    <view class="h9" wx:if="{{index!==0}}"></view>
+                    <view class="d-u {{index===0&&'a6a'}}">
                         <mt bind:setManager="handleSetManager" curUserNo="{{userInfo.userNo}}" index="{{index}}" item="{{item}}"></mt>
-                    </v>
+                    </view>
                 </block>
-            </v>
+            </view>
         </s>
         <block wx:if="{{ticket&&!currentManager.userNo}}">
-            <v class="bis">
+            <view class="bis">
                 <t></t>
-            </v>
-            <v class="ha">
+            </view>
+            <view class="ha">
                 <button class="c73" openType="share">发送微信邀请给本自提点管理员</button>
                 <t></t>
-            </v>
+            </view>
         </block>
-    </v>
+    </view>
     <c useDefaultBg showClose="{{false}}" wx:if="{{showConfirmDialog}}">
-        <v class="div">
+        <view class="div">
             <block wx:if="{{type===OPTIONS.delete}}">
-                <v class="br">
-                    <v class="d-j">
+                <view class="br">
+                    <view class="d-j">
                         <a mode="widthFix" resizeWidth="{{96}}" src="{{currentManager.avatar}}" vClass="d-k" webp="{{false}}"></a>
-                        <v class="g4">{{currentManager.nickname}}</v>
-                    </v>
-                </v>
-                <v class="cj">确认要移除自提点管理员吗？</v>
-                <v class="d-l">当前自提点管理员的记录将清空</v>
-                <v class="blg">
-                    <v bindtap="handleCloseDialog" class="a76" data-type="{{OPTIONS.exchange}}">取消</v>
-                    <v bindtap="handleConfirm" class="uo">确认设置</v>
-                </v>
+                        <view class="g4">{{currentManager.nickname}}</view>
+                    </view>
+                </view>
+                <view class="cj">确认要移除自提点管理员吗？</view>
+                <view class="d-l">当前自提点管理员的记录将清空</view>
+                <view class="blg">
+                    <view bindtap="handleCloseDialog" class="a76" data-type="{{OPTIONS.exchange}}">取消</view>
+                    <view bindtap="handleConfirm" class="uo">确认设置</view>
+                </view>
             </block>
             <block wx:elif="{{type===OPTIONS.exchange}}">
-                <v class="br">
-                    <v class="d-j">
+                <view class="br">
+                    <view class="d-j">
                         <a mode="widthFix" resizeWidth="{{96}}" src="{{currentManager.avatar}}" vClass="d-k" webp="{{false}}"></a>
-                        <v class="g4">{{currentManager.nickname}}</v>
-                    </v>
+                        <view class="g4">{{currentManager.nickname}}</view>
+                    </view>
                     <a mode="widthFix" src="wx/ff34.png" vClass="d-v"></a>
-                    <v class="d-j">
+                    <view class="d-j">
                         <a mode="widthFix" resizeWidth="{{96}}" src="{{nextManager.avatar}}" vClass="d-k" webp="{{false}}"></a>
-                        <v class="g4">{{nextManager.nickname}}</v>
-                    </v>
-                </v>
-                <v class="cj">确认要更换自提点管理员吗？</v>
-                <v class="d-l"> 新自提点管理员可查看对应自提点的全部订单；若该自提点已设置佣金，则之前自提点佣金仍给原自提点管理员 </v>
-                <v class="blg">
-                    <v bindtap="handleCloseDialog" class="a76">取消</v>
-                    <v bindtap="handleConfirm" class="uo">确认更换</v>
-                </v>
+                        <view class="g4">{{nextManager.nickname}}</view>
+                    </view>
+                </view>
+                <view class="cj">确认要更换自提点管理员吗？</view>
+                <view class="d-l"> 新自提点管理员可查看对应自提点的全部订单；若该自提点已设置佣金，则之前自提点佣金仍给原自提点管理员 </view>
+                <view class="blg">
+                    <view bindtap="handleCloseDialog" class="a76">取消</view>
+                    <view bindtap="handleConfirm" class="uo">确认更换</view>
+                </view>
             </block>
             <block wx:else>
-                <v class="br">
-                    <v class="d-j">
+                <view class="br">
+                    <view class="d-j">
                         <a mode="widthFix" resizeWidth="{{96}}" src="{{nextManager.avatar}}" vClass="d-k" webp="{{false}}"></a>
-                        <v class="g4">{{nextManager.nickname}}</v>
-                    </v>
-                </v>
-                <v class="cj">设置TA为自提点管理员吗？</v>
-                <v class="d-l">{{address}}</v>
-                <v class="blg">
-                    <v bindtap="handleCloseDialog" class="a76">取消</v>
-                    <v bindtap="handleConfirm" class="uo">确认设置</v>
-                </v>
+                        <view class="g4">{{nextManager.nickname}}</view>
+                    </view>
+                </view>
+                <view class="cj">设置TA为自提点管理员吗？</view>
+                <view class="d-l">{{address}}</view>
+                <view class="blg">
+                    <view bindtap="handleCloseDialog" class="a76">取消</view>
+                    <view bindtap="handleConfirm" class="uo">确认设置</view>
+                </view>
             </block>
-        </v>
+        </view>
     </c>
     <ln bind:close="closeNoSignedDialog" bind:deleteManager="handleDeleteManagerAndInvite" isExchange="{{type===OPTIONS.exchange}}" nextManager="{{nextManager}}" wx:if="{{showNoSignedDialog}}"></ln>
     <z bind:close="hideInviteDialog" nextManager="{{nextManager}}" wx:if="{{showInviteDialog}}"></z>

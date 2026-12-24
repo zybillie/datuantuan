@@ -1,59 +1,59 @@
-<v>
-    <v class="abd">
-        <v class="abe {{subOrder.cancelStatus===suborderCancelStatus.CANCELLED?'ant':''}}" wx:for="{{item.subOrderList}}" wx:for-item="subOrder" wx:key="index">
-            <v class="d0"> {{subOrder.goodsName}} <text wx:if="{{subOrder.goodsSpecification}}">({{subOrder.goodsSpecification}})</text>
+<view>
+    <view class="abd">
+        <view class="abe {{subOrder.cancelStatus===suborderCancelStatus.CANCELLED?'ant':''}}" wx:for="{{item.subOrderList}}" wx:for-item="subOrder" wx:key="index">
+            <view class="d0"> {{subOrder.goodsName}} <text wx:if="{{subOrder.goodsSpecification}}">({{subOrder.goodsSpecification}})</text>
                 <text class="bn5">+{{subOrder.goodsNumber}}件</text>
                 <text class="gg4" wx:if="{{item.aggregateStatus!==ORDER_STATUS.CANCEL&&subOrder.alreadyCancelNumber}}">已取消<text wx:if="{{subOrder.cancelStatus===suborderCancelStatus.PRESERVED}}">{{subOrder.alreadyCancelNumber}}件</text>
                 </text>
-            </v>
-            <v class="gg5"> ￥{{subOrder.goodsAmountYuan}} </v>
-        </v>
-    </v>
-    <v class="fl"></v>
-    <v class="adb">
-        <v class="bn5">商品金额</v>
-        <v class="bn5">￥{{item.goodsAmount}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantFullReductionDiscountYuan>0}}">
-        <v class="bn5 an1">满减优惠</v>
-        <v class="bn5 an1">-￥{{item.merchantFullReductionDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantMultiDiscountYuan>0}}">
-        <v class="bn5 an1">多件多折</v>
-        <v class="bn5 an1">-￥{{item.merchantMultiDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantMemberDiscountYuan>0}}">
-        <v class="bn5 an1">会员折扣</v>
-        <v class="bn5 an1">-￥{{item.merchantMemberDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantFirstOrderDiscountYuan>0}}">
-        <v class="bn5 an1">新人立减</v>
-        <v class="bn5 an1">-￥{{item.merchantFirstOrderDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantAssistOrderDiscount>0}}">
-        <v class="bn5 an1">助力优惠</v>
-        <v class="bn5 an1">-￥{{item.merchantAssistOrderDiscountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantNoThresholdCoupon>0}}">
-        <v class="bn5 an1">无门槛券</v>
-        <v class="bn5 an1">-￥{{item.merchantNoThresholdCouponYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.merchantFullReductionCoupon>0}}">
-        <v class="bn5 an1">满减券</v>
-        <v class="bn5 an1">-￥{{item.merchantFullReductionCouponYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.shippingAmountYuan>0}}">
-        <v class="bn5">运费</v>
-        <v class="bn5">￥{{item.shippingAmountYuan}}</v>
-    </v>
-    <v class="adb" wx:if="{{item.serviceAmountStr>0}}">
-        <v class="bn5">运费</v>
-        <v class="bn5">￥{{item.serviceAmountStr}}</v>
-    </v>
-    <v class="abg">
-        <v class="alo">{{item.payTimeStr}}</v>
-        <v class="abh">已团{{item.totalGoodsQuantity}}件</v>
-        <v class="h2l">共计￥{{item.orderAmount}}</v>
-        <v class="h37" wx:if="{{item.platformDiscountYuan>0}}">含平台补贴{{item.platformDiscountYuan}}元</v>
-    </v>
-</v>
+            </view>
+            <view class="gg5"> ￥{{subOrder.goodsAmountYuan}} </view>
+        </view>
+    </view>
+    <view class="fl"></view>
+    <view class="adb">
+        <view class="bn5">商品金额</view>
+        <view class="bn5">￥{{item.goodsAmount}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantFullReductionDiscountYuan>0}}">
+        <view class="bn5 an1">满减优惠</view>
+        <view class="bn5 an1">-￥{{item.merchantFullReductionDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantMultiDiscountYuan>0}}">
+        <view class="bn5 an1">多件多折</view>
+        <view class="bn5 an1">-￥{{item.merchantMultiDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantMemberDiscountYuan>0}}">
+        <view class="bn5 an1">会员折扣</view>
+        <view class="bn5 an1">-￥{{item.merchantMemberDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantFirstOrderDiscountYuan>0}}">
+        <view class="bn5 an1">新人立减</view>
+        <view class="bn5 an1">-￥{{item.merchantFirstOrderDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantAssistOrderDiscount>0}}">
+        <view class="bn5 an1">助力优惠</view>
+        <view class="bn5 an1">-￥{{item.merchantAssistOrderDiscountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantNoThresholdCoupon>0}}">
+        <view class="bn5 an1">无门槛券</view>
+        <view class="bn5 an1">-￥{{item.merchantNoThresholdCouponYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.merchantFullReductionCoupon>0}}">
+        <view class="bn5 an1">满减券</view>
+        <view class="bn5 an1">-￥{{item.merchantFullReductionCouponYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.shippingAmountYuan>0}}">
+        <view class="bn5">运费</view>
+        <view class="bn5">￥{{item.shippingAmountYuan}}</view>
+    </view>
+    <view class="adb" wx:if="{{item.serviceAmountStr>0}}">
+        <view class="bn5">运费</view>
+        <view class="bn5">￥{{item.serviceAmountStr}}</view>
+    </view>
+    <view class="abg">
+        <view class="alo">{{item.payTimeStr}}</view>
+        <view class="abh">已团{{item.totalGoodsQuantity}}件</view>
+        <view class="h2l">共计￥{{item.orderAmount}}</view>
+        <view class="h37" wx:if="{{item.platformDiscountYuan>0}}">含平台补贴{{item.platformDiscountYuan}}元</view>
+    </view>
+</view>

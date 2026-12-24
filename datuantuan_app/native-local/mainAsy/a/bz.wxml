@@ -1,16 +1,16 @@
 <p slow bind:close="handleClose" show="{{show}}" title="转移会话">
-    <v class="a9j" slot="body">
+    <view class="a9j" slot="body">
         <scroll-view scrollY class="ale">
-            <v bind:tap="t7" class="item" data-idx="{{index}}" data-item="{{item}}" wx:for="{{csUserNoList}}" wx:key="id">
-                <v class="dy">
+            <view bind:tap="t7" class="item" data-idx="{{index}}" data-item="{{item}}" wx:for="{{csUserNoList}}" wx:key="id">
+                <view class="dy">
                     <a src="{{item.avatar}}" vClass="a9k"></a>
-                    <v class="a9l">{{item.nickname}}</v>
-                </v>
-                <v class="gu" wx:if="{{selectIdx===index}}"></v>
-            </v>
+                    <view class="a9l">{{item.nickname}}</view>
+                </view>
+                <view class="gu" wx:if="{{selectIdx===index}}"></view>
+            </view>
         </scroll-view>
-        <v class="jr">
-            <v bindtap="confirm" class="btn" style="{{selectIdx===-1?'opacity:0.5':''}}">确认</v>
-        </v>
-    </v>
+        <view class="jr">
+            <view bindtap="confirm" class="btn" style="{{selectIdx===-1?'opacity:0.5':''}}">确认</view>
+        </view>
+    </view>
 </p>

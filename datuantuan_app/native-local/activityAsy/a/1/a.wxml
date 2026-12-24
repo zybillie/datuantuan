@@ -1,22 +1,22 @@
 <c useDefaultBg bind:close="close">
-    <v class="blj">
+    <view class="blj">
         <block wx:if="{{isAcceptedRecoHelpSell===RECOMMEND_HELP_SELL.CAN_SELL||isAcceptedRecoHelpSell===RECOMMEND_HELP_SELL.FIRST_ACCEPT}}">
-            <v class="t blk">
+            <view class="t blk">
                 <block wx:if="{{isAcceptedRecoHelpSell===RECOMMEND_HELP_SELL.CAN_SELL}}">你已经成为{{organizer.userName}}的帮卖团长，立即帮卖赚佣金吧</block>
                 <block wx:elif="{{isAcceptedRecoHelpSell===RECOMMEND_HELP_SELL.FIRST_ACCEPT}}">已申请成为{{organizer.userName}}的帮卖团长，等待通过</block>
-            </v>
-            <v bind:tap="close" class="fp">我知道了</v>
+            </view>
+            <view bind:tap="close" class="fp">我知道了</view>
         </block>
         <block wx:elif="{{hasFollow&&subscribeStatus}}">
             <a src="{{organizer.avatar}}" vClass="tj"></a>
             <text class="gn">你已经成为{{organizer.userName}}的帮卖团长</text>
             <text class="dl">现在就卖货赚佣金吧</text>
-            <v bind:tap="close" class="fp">好的</v>
+            <view bind:tap="close" class="fp">好的</view>
         </block>
         <block wx:else>
-            <v class="t">恭喜成为帮卖团长</v>
-            <v class="dd">你已经成为{{organizer.userName}}的帮卖团长，订阅{{organizer.userName}}，获取最新团购消息</v>
-            <v bind:tap="subscribe" class="fp">一键订阅</v>
+            <view class="t">恭喜成为帮卖团长</view>
+            <view class="dd">你已经成为{{organizer.userName}}的帮卖团长，订阅{{organizer.userName}}，获取最新团购消息</view>
+            <view bind:tap="subscribe" class="fp">一键订阅</view>
         </block>
-    </v>
+    </view>
 </c>

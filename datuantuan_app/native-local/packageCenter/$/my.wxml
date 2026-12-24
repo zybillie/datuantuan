@@ -1,10 +1,10 @@
 <a catch:tap="handleTap" externalStyle="{{adjustWidthRpx?'width:'+adjustWidthRpx+'rpx;':''}}" mode="{{adjustWidthRpx?'aspectFill':'heightFix'}}" src="{{item.src}}" vClass="bwm external-class" wx:if="{{item.asImage}}"></a>
 <a externalStyle="width: 146.54rpx" src="{{item.iconV2}}" vClass="bwm external-class" wx:elif="{{item.specialTagStyle===2}}"></a>
-<v catch:tap="handleTap" class="a02 external-class {{item.iconV2?'bwo':''}}" style="{{item.colorV2?'color: '+item.colorV2+';':''}}" wx:elif="{{item.titleV2}}">
-    <v class="bwp" style="border-color: {{item.colorV2}};" wx:if="{{item.colorV2}}"></v>
-    <a src="{{item.iconV2}}" vClass="bwq" wx:if="{{item.iconV2}}"></a> {{item.titleV2}} <v class="d" style="{{item.arrowStyle}}" wx:if="{{item.bindClick}}"></v>
-</v>
+<view catch:tap="handleTap" class="a02 external-class {{item.iconV2?'bwo':''}}" style="{{item.colorV2?'color: '+item.colorV2+';':''}}" wx:elif="{{item.titleV2}}">
+    <view class="bwp" style="border-color: {{item.colorV2}};" wx:if="{{item.colorV2}}"></view>
+    <a src="{{item.iconV2}}" vClass="bwq" wx:if="{{item.iconV2}}"></a> {{item.titleV2}} <view class="d" style="{{item.arrowStyle}}" wx:if="{{item.bindClick}}"></view>
+</view>
 <a externalStyle="{{item.style}}" mode="heightFix" src="{{item.imgUrl}}" vClass="a02 bwn external-class" wx:elif="{{item.imgUrl}}"></a>
-<v catch:tap="handleTap" class="a02 a1n external-class {{item.bgImg?'bwr':''}}" data-idx="{{index}}" style="background-color: {{item.backgroundColor?item.backgroundColor:'rgba(7,193,96,0.1)'}}; color: {{item.titleColor?item.titleColor:'#07C160'}}; {{item.bgImg?'background-image: url('+item.bgImg+');':''}}" wx:else>
+<view catch:tap="handleTap" class="a02 a1n external-class {{item.bgImg?'bwr':''}}" data-idx="{{index}}" style="background-color: {{item.backgroundColor?item.backgroundColor:'rgba(7,193,96,0.1)'}}; color: {{item.titleColor?item.titleColor:'#07C160'}}; {{item.bgImg?'background-image: url('+item.bgImg+');':''}}" wx:else>
     <a mode="heightFix" src="{{item.icon}}" vClass="bws" wx:if="{{item.icon}}"></a> {{item.title}}
-</v>
+</view>

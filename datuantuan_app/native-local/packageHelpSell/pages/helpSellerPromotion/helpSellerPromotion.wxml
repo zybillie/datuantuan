@@ -1,92 +1,92 @@
 <r style="display: contents">
     <el noHideTitleWithTop showHeader="{{false}}" title="推荐赚佣金"></el>
-    <v class="ew9" style="padding-top: {{kttHeader.navBarHeightRpx}}rpx">
-        <v bindtap="goDetail" class="exp">
-            <v class="exq">
-                <v class="dl">累计获得佣金(元)</v>
-                <v class="bbm">{{recHelpSellCommIn}}</v>
-            </v>
-            <v class="exr">
-                <v class="dl">累计推荐人次</v>
-                <v class="bbm">{{recHelpSellTotCnt}}</v>
-            </v>
-        </v>
-        <v class="ew_"></v>
-        <v class="a4i">
+    <view class="ew9" style="padding-top: {{kttHeader.navBarHeightRpx}}rpx">
+        <view bindtap="goDetail" class="exp">
+            <view class="exq">
+                <view class="dl">累计获得佣金(元)</view>
+                <view class="bbm">{{recHelpSellCommIn}}</view>
+            </view>
+            <view class="exr">
+                <view class="dl">累计推荐人次</view>
+                <view class="bbm">{{recHelpSellTotCnt}}</view>
+            </view>
+        </view>
+        <view class="ew_"></view>
+        <view class="a4i">
             <e useNew log="8220004" wx:if="{{$gray.helpSellCircleCrowd&&showCircleEntry}}">
-                <v class="ew-">
+                <view class="ew-">
                     <a bindtap="JV" mode="widthFix" src="{{hasHelpSellCircle?'wx/e218':'wx/7c20'}}" vClass="epc" webp="{{false}}"></a>
-                </v>
+                </view>
             </e>
-            <v bindtap="JE" class="ewp" wx:if="{{showMakeMoneyBar}}">
+            <view bindtap="JE" class="ewp" wx:if="{{showMakeMoneyBar}}">
                 <a mode="widthFix" src="wx/8044" vClass="ewq"></a>
-            </v>
+            </view>
             <block wx:if="{{$gray.batchHelpSellPromotion}}">
                 <e longObserver bind:onEnter="JX" bind:onLeave="JY" log="8220003" rootTop="{{-kttHeader.navBarHeightRpx}}"></e>
-                <v class="exb {{tabSticky?'exe':''}}" style="top: {{kttHeader.navBarHeightRpx}}rpx;">
-                    <v bindtap="JK" class="exf g-tab-all {{currentGTab===NAV_G_TAB.ALL?'lz':''}}">可推荐供货团长</v>
-                    <v bindtap="JN" class="exd"></v>
-                    <v bindtap="JL" class="exf g-tab-group {{currentGTab===NAV_G_TAB.GROUP?'lz':''}}">可推荐组</v>
-                </v>
+                <view class="exb {{tabSticky?'exe':''}}" style="top: {{kttHeader.navBarHeightRpx}}rpx;">
+                    <view bindtap="JK" class="exf g-tab-all {{currentGTab===NAV_G_TAB.ALL?'lz':''}}">可推荐供货团长</view>
+                    <view bindtap="JN" class="exd"></view>
+                    <view bindtap="JL" class="exf g-tab-group {{currentGTab===NAV_G_TAB.GROUP?'lz':''}}">可推荐组</view>
+                </view>
             </block>
-            <v class="exb exc" wx:else>
-                <v class="exf exg">可推荐供货团长</v>
-                <v bindtap="JN" class="exd"></v>
-            </v>
+            <view class="exb exc" wx:else>
+                <view class="exf exg">可推荐供货团长</view>
+                <view bindtap="JN" class="exd"></view>
+            </view>
             <include src="c.wxml"></include>
-            <v class="hsp-mine-list" wx:if="{{currentGTab===NAV_G_TAB.ALL}}">
-                <v bindtap="JW" class="af-">
+            <view class="hsp-mine-list" wx:if="{{currentGTab===NAV_G_TAB.ALL}}">
+                <view bindtap="JW" class="af-">
                     <a src="wx/3889" vClass="b0t" webp="{{false}}"></a>
-                    <v class="c8z">团长设置</v>
-                    <v>添加星标团长/隐藏团长</v>
+                    <view class="c8z">团长设置</view>
+                    <view>添加星标团长/隐藏团长</view>
                     <a src="wx/9eed" vClass="exj" webp="{{false}}"></a>
-                </v>
-                <v class="ad1">
-                    <v catchtap="changeTab" class="tab-item" data-key="{{item.key}}" wx:for="{{tabList}}" wx:key="index">
+                </view>
+                <view class="ad1">
+                    <view catchtap="changeTab" class="tab-item" data-key="{{item.key}}" wx:for="{{tabList}}" wx:key="index">
                         <a src="{{sortField===item.key?item.activeIcon:item.icon}}" vClass="a0n" webp="{{false}}"></a>
-                        <v class="j2 {{sortField===item.key?'ad4':''}}">{{item.name}}</v>
-                    </v>
-                </v>
+                        <view class="j2 {{sortField===item.key?'ad4':''}}">{{item.name}}</view>
+                    </view>
+                </view>
                 <include src="b.wxml" wx:if="{{supplyRecoList.length>0||mineHasMore}}"></include>
-            </v>
-            <v class="exk" wx:elif="{{currentGTab===NAV_G_TAB.GROUP}}">
+            </view>
+            <view class="exk" wx:elif="{{currentGTab===NAV_G_TAB.GROUP}}">
                 <include src="a.wxml"></include>
-            </v>
+            </view>
             <block wx:if="{{$gray.batchHelpSellPromotion&&supplyRecoList.length>0&&currentGTab===NAV_G_TAB.GROUP}}">
                 <t deltaHeight="138"></t>
-                <v class="et2">
-                    <v class="eo8">
+                <view class="et2">
+                    <view class="eo8">
                         <e useNew log="8220007">
-                            <v bindtap="handleToRecycle" class="eo9">
+                            <view bindtap="handleToRecycle" class="eo9">
                                 <a src="wx/59b5" vClass="eo_" webp="{{false}}"></a>
-                                <v>回收站</v>
-                            </v>
+                                <view>回收站</view>
+                            </view>
                         </e>
-                        <v bindtap="JR" class="btn">
+                        <view bindtap="JR" class="btn">
                             <e useNew log="8220006">新建推荐组</e>
-                        </v>
-                    </v>
+                        </view>
+                    </view>
                     <t></t>
-                </v>
+                </view>
             </block>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{currentGTab===NAV_G_TAB.ALL&&!supplyRecoList.length&&!mineHasMore&&!mineLoading}}">
+        </view>
+    </view>
+    <view class="tt" wx:if="{{currentGTab===NAV_G_TAB.ALL&&!supplyRecoList.length&&!mineHasMore&&!mineLoading}}">
         <bw hintText="暂无数据"></bw>
-    </v>
+    </view>
     <en bind:close="Ck" bind:openRecommendHelpSellSharePanel="JD" owner="{{supplyUserInfo}}" recommendCommissionRate="{{recCommissionRate}}" show="{{recommendHelpSellDialogVisible}}" wx:if="{{recommendHelpSellDialogVisible}}"></en>
     <e7 pageSn="{{pageSn}}"></e7>
     <eu newVersion bind:close="hideShare" shareParams="{{shareParams}}" show="{{showSharePanel}}" type="{{shareType}}"></eu>
     <c bind:close="JO" closeType="inner" wx:if="{{showRulePanel}}">
-        <v class="drn">
-            <v class="dro">推荐说明</v>
-            <v class="ck9">
-                <text>推荐规则说明：</text>推荐人可以通过分享推荐链接或海报的形式将供货团长推荐给更多新团长，新团长和供货团长搭建帮卖关系并开团卖货，推荐人可获取供货团长发放的一定比例的推荐佣金作为奖励。推荐人数达到一定程度，可以解锁推荐组和推荐主页分享模块。</v>
-            <v class="ck9">
-                <text>推荐佣金发放说明：</text>推荐佣金=新团长帮卖金额*推荐佣金比例。推荐人推荐新团长给供货团长并成功搭建关系开团卖货后，在推荐生效之时起365天（保护期）内，推荐人可获得新团长帮卖订单对应的推荐佣金。保护期内的推荐佣金比例以推荐生效之时的比例为准，不受佣金比例调整影响，不受供货帮卖关系调整影响，保护期外则以实时三方关系的推荐佣金比例进行发放。若相应帮卖订单发生退款，需退还已发放的推荐佣金。</v>
-            <v class="ck9">
-                <text>推荐列表说明：</text>根据你的推荐关系或帮卖关系，智能展示相关度较高且支持发放推荐佣金的团长，你可以选择推荐哦</v>
-        </v>
+        <view class="drn">
+            <view class="dro">推荐说明</view>
+            <view class="ck9">
+                <text>推荐规则说明：</text>推荐人可以通过分享推荐链接或海报的形式将供货团长推荐给更多新团长，新团长和供货团长搭建帮卖关系并开团卖货，推荐人可获取供货团长发放的一定比例的推荐佣金作为奖励。推荐人数达到一定程度，可以解锁推荐组和推荐主页分享模块。</view>
+            <view class="ck9">
+                <text>推荐佣金发放说明：</text>推荐佣金=新团长帮卖金额*推荐佣金比例。推荐人推荐新团长给供货团长并成功搭建关系开团卖货后，在推荐生效之时起365天（保护期）内，推荐人可获得新团长帮卖订单对应的推荐佣金。保护期内的推荐佣金比例以推荐生效之时的比例为准，不受佣金比例调整影响，不受供货帮卖关系调整影响，保护期外则以实时三方关系的推荐佣金比例进行发放。若相应帮卖订单发生退款，需退还已发放的推荐佣金。</view>
+            <view class="ck9">
+                <text>推荐列表说明：</text>根据你的推荐关系或帮卖关系，智能展示相关度较高且支持发放推荐佣金的团长，你可以选择推荐哦</view>
+        </view>
     </c>
     <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" showClose="{{false}}" wx:if="{{showAuthSignProtocol}}"></a1>
 </r>

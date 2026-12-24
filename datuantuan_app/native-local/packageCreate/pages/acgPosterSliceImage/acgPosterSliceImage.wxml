@@ -1,36 +1,36 @@
 <r style="display: contents">
     <el usePlace title="海报自动切图"></el>
-    <v class="b69">
-        <v class="asp">
+    <view class="b69">
+        <view class="asp">
             <g externalClass="ih" mode="aspectFill" resizeWidth="224" src="{{posterUrl}}"></g>
-        </v>
-        <v class="cb8">
-            <v class="tab-wrap">
-                <v bindtap="handleChange" class="tab-item {{segmentType===SEGM_TYPE.square?'b8a':''}}" data-type="{{SEGM_TYPE.square}}">
-                    <v class="dpz"></v>标准 </v>
-                <v bindtap="handleChange" class="tab-item {{segmentType===SEGM_TYPE.circle?'b8a':''}}" data-type="{{SEGM_TYPE.circle}}">
-                    <v class="dij"></v>圆形 </v>
-            </v>
-            <v class="si">
-                <v bindtap="handleSelect" class="e9 {{item.isSelected?'cn5':''}}" data-index="{{index}}" wx:for="{{segmentUrlList}}" wx:key="index">
+        </view>
+        <view class="cb8">
+            <view class="tab-wrap">
+                <view bindtap="handleChange" class="tab-item {{segmentType===SEGM_TYPE.square?'b8a':''}}" data-type="{{SEGM_TYPE.square}}">
+                    <view class="dpz"></view>标准 </view>
+                <view bindtap="handleChange" class="tab-item {{segmentType===SEGM_TYPE.circle?'b8a':''}}" data-type="{{SEGM_TYPE.circle}}">
+                    <view class="dij"></view>圆形 </view>
+            </view>
+            <view class="si">
+                <view bindtap="handleSelect" class="e9 {{item.isSelected?'cn5':''}}" data-index="{{index}}" wx:for="{{segmentUrlList}}" wx:key="index">
                     <g externalClass="uz" mode="aspectFill" resizeWidth="224" src="{{item.url}}"></g>
-                    <v catch:tap="handlePreview" class="bh1" data-index="{{index}}"></v>
-                    <v class="bix">
+                    <view catch:tap="handlePreview" class="bh1" data-index="{{index}}"></view>
+                    <view class="bix">
                         <m select="{{item.isSelected}}"></m>
-                    </v>
-                </v>
-            </v>
-        </v>
+                    </view>
+                </view>
+            </view>
+        </view>
         <t deltaHeight="{{138}}"></t>
-        <v class="aya">
-            <v class="jr">
-                <v bindtap="handleAllSelect" class="b0c">
+        <view class="aya">
+            <view class="jr">
+                <view bindtap="handleAllSelect" class="b0c">
                     <m select="{{isAllSelect}}"></m>
                     <text>全选</text>
-                </v>
-                <v bindtap="handleConfirm" class="aa">选好了(已选{{selectNum}})</v>
-            </v>
+                </view>
+                <view bindtap="handleConfirm" class="aa">选好了(已选{{selectNum}})</view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

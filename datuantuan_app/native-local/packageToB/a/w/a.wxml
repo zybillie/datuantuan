@@ -1,67 +1,67 @@
 <template name="protocol">
-    <v catchtap="toggleProtocol" class="gg9">
+    <view catchtap="toggleProtocol" class="gg9">
         <m select="{{protocolSelected}}"></m>
-        <v class="gg_"> 我已阅读并同意 <text catchtap="read" class="cnt">《短信服务协议》</text>
-        </v>
-    </v>
+        <view class="gg_"> 我已阅读并同意 <text catchtap="read" class="cnt">《短信服务协议》</text>
+        </view>
+    </view>
 </template>
 <template name="formArea">
-    <v class="dt3">
-        <v class="bq3 ghc" wx:if="{{showExceptCnt}}">
-            <v class="lj">预计发送：</v>
-            <v class="ghb">
-                <v>
-                    <text class="gg-">{{smsBalanceInfo.expectSmsCnt}}</text>条</v>
-            </v>
-        </v>
-        <v class="bq3 ghd">
-            <v class="lj">账户余额：</v>
-            <v class="ghb">
-                <v class="ghe">
-                    <text class="gg-">{{smsBalanceInfo.balanceSmsCnt}}</text>条</v>
-                <v catchtap="openBalanceExplainModal" class="d3_"></v>
-                <v catchtap="frowardSmsLog" class="ghf">短信明细</v>
-            </v>
-        </v>
-        <v class="bq3 ghg">
-            <v class="lj">购买条数：</v>
-            <v class="ghb">
+    <view class="dt3">
+        <view class="bq3 ghc" wx:if="{{showExceptCnt}}">
+            <view class="lj">预计发送：</view>
+            <view class="ghb">
+                <view>
+                    <text class="gg-">{{smsBalanceInfo.expectSmsCnt}}</text>条</view>
+            </view>
+        </view>
+        <view class="bq3 ghd">
+            <view class="lj">账户余额：</view>
+            <view class="ghb">
+                <view class="ghe">
+                    <text class="gg-">{{smsBalanceInfo.balanceSmsCnt}}</text>条</view>
+                <view catchtap="openBalanceExplainModal" class="d3_"></view>
+                <view catchtap="frowardSmsLog" class="ghf">短信明细</view>
+            </view>
+        </view>
+        <view class="bq3 ghg">
+            <view class="lj">购买条数：</view>
+            <view class="ghb">
                 <input bindblur="handleBuyNumBlur" bindinput="Ul" class="ghh {{buyNumErrTip?'ghi':''}}" placeholder="至少购买{{smsBalanceInfo.rechargeSmsCnt}}条" placeholderStyle="color: #9c9c9c;font-weight: normal;" type="number" value="{{buyNum}}"></input>
-                <v class="ghj" wx:if="{{buyNumErrTip}}">{{buyNumErrTip}}</v>
-            </v>
-        </v>
-        <v class="bq3 ghk">
-            <v class="lj">共计费用：</v>
-            <v class="ghb">
-                <v class="ghl">¥<text class="gg-">{{totalCostYuan}}</text>
-                </v>
-                <v class="ep">（{{smsBalanceInfo.fmtSmsUnitPrize}}元/条）</v>
-            </v>
-        </v>
-    </v>
-    <v class="dg_">*短信购买成功后，只能用于短信消费，概不退还，请谨慎操作；发送失败的短信条数可在下次发送短信时使用；拥有“短信通知”权限的管理员可以使用团长短信账户发送短信</v>
+                <view class="ghj" wx:if="{{buyNumErrTip}}">{{buyNumErrTip}}</view>
+            </view>
+        </view>
+        <view class="bq3 ghk">
+            <view class="lj">共计费用：</view>
+            <view class="ghb">
+                <view class="ghl">¥<text class="gg-">{{totalCostYuan}}</text>
+                </view>
+                <view class="ep">（{{smsBalanceInfo.fmtSmsUnitPrize}}元/条）</view>
+            </view>
+        </view>
+    </view>
+    <view class="dg_">*短信购买成功后，只能用于短信消费，概不退还，请谨慎操作；发送失败的短信条数可在下次发送短信时使用；拥有“短信通知”权限的管理员可以使用团长短信账户发送短信</view>
 </template>
 <block wx:if="{{isSmsRechargePage}}">
-    <v class="cb8">
+    <view class="cb8">
         <template is="formArea" data="{{showExceptCnt:true,smsBalanceInfo:smsBalanceInfo,buyNum:buyNum,buyNumErrTip:buyNumErrTip,totalCostYuan:totalCostYuan}}"></template>
-    </v>
-    <v class="zu">
+    </view>
+    <view class="zu">
         <t></t>
-    </v>
-    <v class="fe">
+    </view>
+    <view class="fe">
         <template is="protocol" data="{{protocolSelected:protocolSelected}}"></template>
-        <v class="pg">
-            <v bindtap="handleConfirm" class="ban {{buyNumErr||!protocolSelected?'b':''}}">
+        <view class="pg">
+            <view bindtap="handleConfirm" class="ban {{buyNumErr||!protocolSelected?'b':''}}">
                 <e useNew log="{{tracking&&tracking.confirmBtn}}"> 确认并支付 </e>
-            </v>
-        </v>
+            </view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </block>
-<v class="ak3" wx:else>
-    <v class="cj">{{isDirectRecharge?'短信充值':'短信确认'}}</v>
-    <v class="gha" wx:if="{{isDirectRecharge&&!smsNoticeNeedFee&&smsNoticeNeedFeeStartTimeStr}}">可提前充值短信余额，{{smsNoticeNeedFeeStartTimeStr}}后短信渠道发送的订单通知将消耗此账户余额</v>
+<view class="ak3" wx:else>
+    <view class="cj">{{isDirectRecharge?'短信充值':'短信确认'}}</view>
+    <view class="gha" wx:if="{{isDirectRecharge&&!smsNoticeNeedFee&&smsNoticeNeedFeeStartTimeStr}}">可提前充值短信余额，{{smsNoticeNeedFeeStartTimeStr}}后短信渠道发送的订单通知将消耗此账户余额</view>
     <template is="formArea" data="{{showExceptCnt:!isDirectRecharge,smsBalanceInfo:smsBalanceInfo,buyNum:buyNum,buyNumErrTip:buyNumErrTip,totalCostYuan:totalCostYuan}}"></template>
     <template is="protocol" data="{{protocolSelected:protocolSelected}}"></template>
-    <v bindtap="handleConfirm" class="ban {{buyNumErr||!protocolSelected?'b':''}}">确认并支付</v>
-</v>
+    <view bindtap="handleConfirm" class="ban {{buyNumErr||!protocolSelected?'b':''}}">确认并支付</view>
+</view>

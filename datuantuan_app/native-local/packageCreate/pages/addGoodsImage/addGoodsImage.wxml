@@ -1,32 +1,32 @@
 <r style="display: contents">
     <el usePlace title="添加素材库"></el>
-    <v class="dsx">
+    <view class="dsx">
         <s bind:loadMore="loadMoreGoodsImage" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{showGoodsList.length||hasMore}}">
-            <v class="ao5" wx:for="{{showGoodsList}}" wx:key="index">
-                <v class="j2">{{item.goodsName}}</v>
-                <v class="e9">
-                    <v bindtap="handleClickItem" class="uz" data-url="{{imgUrl}}" wx:for="{{item.goodsDetailImageUrls}}" wx:for-item="imgUrl" wx:key="*this">
+            <view class="ao5" wx:for="{{showGoodsList}}" wx:key="index">
+                <view class="j2">{{item.goodsName}}</view>
+                <view class="e9">
+                    <view bindtap="handleClickItem" class="uz" data-url="{{imgUrl}}" wx:for="{{item.goodsDetailImageUrls}}" wx:for-item="imgUrl" wx:key="*this">
                         <j>
                             <g lazyLoad class="sk" externalClass="sk" mode="aspectFill" resizeWidth="165" src="{{imgUrl}}"></g>
                         </j>
-                        <v class="gu">
+                        <view class="gu">
                             <m select="{{selectMap[imgUrl]}}"></m>
-                        </v>
-                        <v class="dsy" wx:if="{{disableSelectMap[imgUrl]}}">已添加</v>
-                    </v>
-                </v>
-            </v>
+                        </view>
+                        <view class="dsy" wx:if="{{disableSelectMap[imgUrl]}}">已添加</view>
+                    </view>
+                </view>
+            </view>
         </s>
-        <v class="s-">
-            <v class="jr">
-                <v bindtap="handleSelectAll" class="b-c">
+        <view class="s-">
+            <view class="jr">
+                <view bindtap="handleSelectAll" class="b-c">
                     <m select="{{isAllSelected}}"></m>
-                    <v class="dsz">全选</v>
-                </v>
-                <v bindtap="handleSubmit" class="akt">立即添加</v>
-            </v>
+                    <view class="dsz">全选</view>
+                </view>
+                <view bindtap="handleSubmit" class="akt">立即添加</view>
+            </view>
             <t></t>
-        </v>
+        </view>
         <t></t>
-    </v>
+    </view>
 </r>

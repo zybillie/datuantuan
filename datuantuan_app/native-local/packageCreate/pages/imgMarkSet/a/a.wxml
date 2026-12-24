@@ -1,29 +1,29 @@
 <c bindclose="handleClose" showClose="{{false}}">
-    <v class="gk">
-        <v class="t">自定义</v>
-        <v class="hpf">
-            <v class="d8v">
+    <view class="gk">
+        <view class="t">自定义</view>
+        <view class="hpf">
+            <view class="d8v">
                 <j>
                     <a mode="aspectFill" src="{{goodsImg}}" vClass="fj"></a>
                 </j>
                 <ch defaultMarkInfo="{{markMap[tempMarkInfo.markId]}}" defaultThemeInfo="{{themeMap[tempMarkInfo.themeId]}}" imgWidthRpx="{{184}}" markInfo="{{tempMarkInfo}}" wx:if="{{tempMarkInfo.markId}}"></ch>
-            </v>
-        </v>
-        <v class="hpg">选择标签颜色</v>
-        <v class="hph">
-            <v bindtap="ag2" class="hpi {{tempMarkInfo.themeId===item?'h7':''}}" data-theme-id="{{item}}" style="background-color: {{themeMap[item].bgColor}}; color: {{themeMap[item].fontColor}}" wx:for="{{themeIds}}" wx:key="index">
-                <v class="hpj">{{themeMap[item].desc}}</v>
-            </v>
-        </v>
-        <v class="hpk">
-            <v class="ckq">
+            </view>
+        </view>
+        <view class="hpg">选择标签颜色</view>
+        <view class="hph">
+            <view bindtap="ag2" class="hpi {{tempMarkInfo.themeId===item?'h7':''}}" data-theme-id="{{item}}" style="background-color: {{themeMap[item].bgColor}}; color: {{themeMap[item].fontColor}}" wx:for="{{themeIds}}" wx:key="index">
+                <view class="hpj">{{themeMap[item].desc}}</view>
+            </view>
+        </view>
+        <view class="hpk">
+            <view class="ckq">
                 <input bindinput="ag3" bindtap="handleInputClick" class="mz" cursorSpacing="{{84}}" placeholder="请输入自定义文案" placeholderClass="c" type="text" value="{{tempMarkInfo.markText}}"></input>
-            </v>
-            <v bindtap="ag4" class="bq" wx:if="{{customTextLen}}"></v>
-            <v class="hpl">
-                <text>{{customTextLen}}</text>/{{MAX_TEXT_LEN}}</v>
-        </v>
-        <v bindtap="handleConfirm" class="lm">确认</v>
-        <v bindtap="handleClose" class="fp"></v>
-    </v>
+            </view>
+            <view bindtap="ag4" class="bq" wx:if="{{customTextLen}}"></view>
+            <view class="hpl">
+                <text>{{customTextLen}}</text>/{{MAX_TEXT_LEN}}</view>
+        </view>
+        <view bindtap="handleConfirm" class="lm">确认</view>
+        <view bindtap="handleClose" class="fp"></view>
+    </view>
 </c>

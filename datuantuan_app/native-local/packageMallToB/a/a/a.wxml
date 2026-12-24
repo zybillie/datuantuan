@@ -1,9 +1,9 @@
 <i bind:cancel="close" bind:confirm="addCategory" cancelClass="u6" cancelText="取消" confirmText="确认" modalOptsClass="ajk" wrapClass="fd8">
-    <v class="eet">{{categoryId?'修改分类':'添加新分类'}}</v>
-    <v class="fd9">
+    <view class="eet">{{categoryId?'修改分类':'添加新分类'}}</view>
+    <view class="fd9">
         <input bindinput="changeCategory" class="j2" focus="{{focus}}" maxlength="30" placeholder="请输入分类名称" placeholderClass="c" value="{{categoryName}}"></input>
-        <v catch:tap="handleInputClear" class="bq" wx:if="{{categoryName}}"></v>
-        <v class="dl">{{categoryName.length}}<text class="gn">/10</text>
-        </v>
-    </v>
+        <view catch:tap="handleInputClear" class="bq" wx:if="{{categoryName}}"></view>
+        <view class="dl">{{categoryName.length}}<text class="gn">/10</text>
+        </view>
+    </view>
 </i>

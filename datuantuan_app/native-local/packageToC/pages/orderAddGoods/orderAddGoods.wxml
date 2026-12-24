@@ -2,8 +2,8 @@
     <el title="追加商品"></el>
     <is inPage show bind:onSubmit="handleSubmit" collectionActivityNo="{{activityNo}}" fromType="orderAddGoods" topHeightRpx="{{kttHeader.navBarHeightRpx}}" uniqueKey="{{activityNo}}"></is>
     <i bind:confirm="closeFailedSubOrderModal" confirmText="我知道了" customButtonStyle="color:#7B4EFF" showClose="{{false}}" title="追加成功" wx:if="{{showFailedSubOrderModal}}">
-        <v class="apb">商品剩余库存不足</v>
-        <v class="ik">实际下单件数<text class="il">以订单展示为准</text>
-        </v>
+        <view class="apb">商品剩余库存不足</view>
+        <view class="ik">实际下单件数<text class="il">以订单展示为准</text>
+        </view>
     </i>
 </r>

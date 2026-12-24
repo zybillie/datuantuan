@@ -1,7 +1,7 @@
-<v class="u7 external-class">
+<view class="u7 external-class">
     <slot></slot>
-    <v class="u8" style="{{extraBias?'transform: translateX('+-extraBias+'px);':''}}">
-        <v class="badge ka {{pureText?'u_':'u9'}} {{isText?'d4':''}}" wx:if="{{content}}"> {{content}} </v>
-        <v class="badge ly {{pureText?'u_':'u9'}}" wx:elif="{{dot}}"></v>
-    </v>
-</v>
+    <view class="u8" style="{{extraBias?'transform: translateX('+-extraBias+'px);':''}}">
+        <view class="badge ka {{pureText?'u_':'u9'}} {{isText?'d4':''}}" wx:if="{{content}}"> {{content}} </view>
+        <view class="badge ly {{pureText?'u_':'u9'}}" wx:elif="{{dot}}"></view>
+    </view>
+</view>

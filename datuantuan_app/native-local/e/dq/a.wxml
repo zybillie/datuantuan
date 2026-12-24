@@ -1,16 +1,16 @@
-<v class="aea bys external-class __{{customClass}} {{smallSize?'asc':''}} {{btnSlot?'asd':''}}">
-    <v bindtap="handleTap" class="ar1 {{inputValue||focus||showCancel?'lz':'ar9'}} {{showBorder?'ar8':''}}" style="{{backStyle}}">
-        <v class="gp"></v>
-        <v catchtap="doNothing" class="ar6" wx:if="{{inputValue||focus||showCancel}}">
+<view class="aea bys external-class __{{customClass}} {{smallSize?'asc':''}} {{btnSlot?'asd':''}}">
+    <view bindtap="handleTap" class="ar1 {{inputValue||focus||showCancel?'lz':'ar9'}} {{showBorder?'ar8':''}}" style="{{backStyle}}">
+        <view class="gp"></view>
+        <view catchtap="doNothing" class="ar6" wx:if="{{inputValue||focus||showCancel}}">
             <input bindblur="handleBlur" bindconfirm="handleSearch" bindfocus="handleFocus" bindinput="handleInput" class="ar4" confirmType="search" cursorSpacing="40" focus="{{focus}}" placeholder="{{placeholder}}" placeholderStyle="{{placeholderStyle}}" type="search" value="{{inputValue}}"></input>
-        </v>
-        <v class="v4" style="{{placeholderStyle}}" wx:else>{{placeholder}}</v>
-        <v catchtap="handleClear" class="ar_" wx:if="{{inputValue}}"></v>
-        <v catchtap="handleSearch" class="ar7" wx:if="{{inputValue||focus}}">搜索</v>
-        <v wx:elif="{{btnSlot}}">
+        </view>
+        <view class="v4" style="{{placeholderStyle}}" wx:else>{{placeholder}}</view>
+        <view catchtap="handleClear" class="ar_" wx:if="{{inputValue}}"></view>
+        <view catchtap="handleSearch" class="ar7" wx:if="{{inputValue||focus}}">搜索</view>
+        <view wx:elif="{{btnSlot}}">
             <slot></slot>
-        </v>
-        <v catchtap="cancelUseSearch" class="ar7 u6" wx:elif="{{showCancel}}">取消</v>
-    </v>
-    <v catch:tap="doNothing" class="ar-" wx:if="{{focus}}"></v>
-</v>
+        </view>
+        <view catchtap="cancelUseSearch" class="ar7 u6" wx:elif="{{showCancel}}">取消</view>
+    </view>
+    <view catch:tap="doNothing" class="ar-" wx:if="{{focus}}"></view>
+</view>

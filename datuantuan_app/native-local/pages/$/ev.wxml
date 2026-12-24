@@ -1,4 +1,4 @@
-<v class="e9 {{!!groupHeadBackgroundNewVersion?'s3':''}}">
+<view class="e9 {{!!groupHeadBackgroundNewVersion?'s3':''}}">
     <g externalClass="{{isBrand?'a2j':'a2k'}} {{isOfficialAccount?'a2o':''}}" mode="aspectFill" src="{{thumbBgUrl}}" wx:if="{{thumbBgUrl}}"></g>
     <d_ followGroupOrderChainList="{{followGroupOrderChainList}}"></d_>
     <g bindtap="tp" data-path="topBg" data-value="{{activityTopBgUrl}}" externalClass="{{isBrand?'a2j':'a2k'}} {{isOfficialAccount?'a2o':''}}" mode="aspectFill" src="{{activityTopBgUrl}}" wx:if="{{isBrand||isOfficialAccount||groupHeadBackgroundList.length==1}}"></g>
@@ -10,12 +10,12 @@
                 </e>
             </swiper-item>
         </swiper>
-        <v class="a2q" wx:if="{{!groupHeadBackgroundNewVersion}}">
-            <v class="a2r {{current==index?'a2s':''}}" wx:for="{{groupHeadBackgroundList}}"></v>
-        </v>
-        <v class="a2m" wx:if="{{groupHeadBackgroundNewVersion&&groupHeadBackgroundList.length>1}}">
+        <view class="a2q" wx:if="{{!groupHeadBackgroundNewVersion}}">
+            <view class="a2r {{current==index?'a2s':''}}" wx:for="{{groupHeadBackgroundList}}"></view>
+        </view>
+        <view class="a2m" wx:if="{{groupHeadBackgroundNewVersion&&groupHeadBackgroundList.length>1}}">
             <text>{{current+1+'/'+groupHeadBackgroundList.length}} </text>
-        </v>
+        </view>
     </block>
-</v>
+</view>
 <d3 activityPrice="{{activityPrice}}" bind:close="mz" bind:goToGoods="selectGoods" bind:submit="submit" currentImg="{{currentImg}}" goodsImgList="{{goodsImgList}}" goodsList="{{goodsList}}" selectedSkuId="{{current}}" title="{{title}}" wx:if="{{showPreview}}"></d3>

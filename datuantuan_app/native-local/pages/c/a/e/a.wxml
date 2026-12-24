@@ -1,9 +1,9 @@
 <scroll-view scrollWithAnimation scrollY class="column-classification-search-container" scrollTop="{{scrollTop}}" style="max-height:{{goodsScrollCtnHeight}}rpx">
-    <v id="goods-detail-column-tabs">
-        <v bindtap="nn" class="tab-container {{selectTabKey===item?'bs2':''}}" data-index="{{index}}" data-value="{{item}}" wx:for="{{tabs}}" wx:key="*this">
-            <v class="tab-item">
-                <block wx:if="{{isDebug}}">{{index}}-</block>{{tabsMap[item].formatColumnName}} </v>
-        </v>
-        <v class="h92"></v>
-    </v>
+    <view id="goods-detail-column-tabs">
+        <view bindtap="nn" class="tab-container {{selectTabKey===item?'bs2':''}}" data-index="{{index}}" data-value="{{item}}" wx:for="{{tabs}}" wx:key="*this">
+            <view class="tab-item">
+                <block wx:if="{{isDebug}}">{{index}}-</block>{{tabsMap[item].formatColumnName}} </view>
+        </view>
+        <view class="h92"></view>
+    </view>
 </scroll-view>

@@ -1,18 +1,18 @@
 <r style="display: contents">
     <el usePlace title="帮卖记录"></el>
-    <v class="help-activity-page">
-        <v bindtap="navCommentSupply" class="eld" wx:if="{{!emptyVisible}}">
-            <v class="elf"></v>
-            <v class="er1">
-                <v class="t">邀请您对供货团长评价</v>
-                <v class="dl">帮卖过程中的问题都可以反馈哦</v>
-            </v>
-            <v class="ele">立即评价</v>
-        </v>
+    <view class="help-activity-page">
+        <view bindtap="navCommentSupply" class="eld" wx:if="{{!emptyVisible}}">
+            <view class="elf"></view>
+            <view class="er1">
+                <view class="t">邀请您对供货团长评价</view>
+                <view class="dl">帮卖过程中的问题都可以反馈哦</view>
+            </view>
+            <view class="ele">立即评价</view>
+        </view>
         <hy bind:firstPageLoaded="firstPageLoaded" bind:handleShare="handleShare" bind:toggleEmpty="toggleEmpty" currentTab="{{currentTab}}" queryParams="{{queryParams}}"></hy>
-    </v>
-    <v class="tt" wx:if="{{emptyVisible}}">
+    </view>
+    <view class="tt" wx:if="{{emptyVisible}}">
         <bw hintText="您暂时还没有已帮卖的团" type="search"></bw>
-    </v>
+    </view>
     <eu bind:close="hideShare" shareInfo="{{shareInfo}}" shareTrackingInfo="{{shareTrackingInfo}}" show="{{showShare}}"></eu>
 </r>

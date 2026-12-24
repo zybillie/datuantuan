@@ -1,27 +1,27 @@
 <c bind:close="closeDialog" showClose="{{false}}">
-    <v class="bk">
-        <v bindtap="closeDialog" class="bq"></v>
-        <v class="br">
-            <v class="bs">恭喜获得</v>
-        </v>
-        <v class="o">
-            <v class="b2">
-                <v class="b3">
-                    <v style="font-size: {{tools.getSubFontSize(mallCouponVO.couponAmountDesc||globalDiscountInfo.couponAmountDesc)}}rpx;">¥</v>
-                    <v class="b4" style="font-size: {{tools.getAmountFontSize(mallCouponVO.couponAmountDesc||globalDiscountInfo.couponAmountDesc)}}rpx;">{{mallCouponVO.couponAmountDesc||globalDiscountInfo.couponAmountDesc}}</v>
-                </v>
-            </v>
-            <v class="detail-panel">
-                <v class="avf">新人专享优惠</v>
-                <v class="b6">{{mallCouponEventInfo.usableRange?'本团购内可用':'该团长所有团可用'}}</v>
-                <v class="b8">
-                    <v class="me"></v>
-                    <v>{{mallCouponVO.duration||globalDiscountInfo.duration}}</v>
-                    <v class="a8u"></v>
-                </v>
-            </v>
-        </v>
+    <view class="bk">
+        <view bindtap="closeDialog" class="bq"></view>
+        <view class="br">
+            <view class="bs">恭喜获得</view>
+        </view>
+        <view class="o">
+            <view class="b2">
+                <view class="b3">
+                    <view style="font-size: {{tools.getSubFontSize(mallCouponVO.couponAmountDesc||globalDiscountInfo.couponAmountDesc)}}rpx;">¥</view>
+                    <view class="b4" style="font-size: {{tools.getAmountFontSize(mallCouponVO.couponAmountDesc||globalDiscountInfo.couponAmountDesc)}}rpx;">{{mallCouponVO.couponAmountDesc||globalDiscountInfo.couponAmountDesc}}</view>
+                </view>
+            </view>
+            <view class="detail-panel">
+                <view class="avf">新人专享优惠</view>
+                <view class="b6">{{mallCouponEventInfo.usableRange?'本团购内可用':'该团长所有团可用'}}</view>
+                <view class="b8">
+                    <view class="me"></view>
+                    <view>{{mallCouponVO.duration||globalDiscountInfo.duration}}</view>
+                    <view class="a8u"></view>
+                </view>
+            </view>
+        </view>
         <button bindtap="handleReceiveGlobalDiscountCoupon" class="ca" wx:if="{{globalDiscountInfo.couponAmountDesc}}"> 领取 </button>
         <button bindtap="lk" class="ca" wx:else>领取</button>
-    </v>
+    </view>
 </c>

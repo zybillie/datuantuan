@@ -1,23 +1,23 @@
-<v bindtap="close" class="ax4" wx:if="{{showPreview}}">
-    <v class="sku-header" style="top: {{kttHeader.statusBarHeight}}px; height: {{kttHeader.navBarHeight-kttHeader.statusBarHeight}}px"> {{curIdx+1}}/{{total}} </v>
+<view bindtap="close" class="ax4" wx:if="{{showPreview}}">
+    <view class="sku-header" style="top: {{kttHeader.statusBarHeight}}px; height: {{kttHeader.navBarHeight-kttHeader.statusBarHeight}}px"> {{curIdx+1}}/{{total}} </view>
     <swiper bindchange="handleChange" class="ax5" current="{{curIdx}}">
         <swiper-item wx:if="{{showGoodsImg}}">
             <g showMenuByLongpress externalClass="ax6" mode="aspectFill" src="{{goodsImg}}" webp="{{false}}"></g>
-            <v class="ax-">左右滑动查看角色</v>
+            <view class="ax-">左右滑动查看角色</view>
         </swiper-item>
         <swiper-item wx:for="{{goodsInfo.skuIdList}}" wx:for-item="skuId" wx:key="index">
             <g showMenuByLongpress externalClass="ax6" mode="aspectFill" src="{{skuMap[skuId].thumbUrl||goodsImg}}" webp="{{false}}"></g>
-            <v class="ax7">
-                <v class="ax8">
-                    <v class="ax9"></v>
-                    <v class="ax_">{{skuMap[skuId].skuName}}</v>
-                </v>
-            </v>
-            <v class="ep">
-                <text>¥</text>{{skuMap[skuId].priceInYuan}}</v>
+            <view class="ax7">
+                <view class="ax8">
+                    <view class="ax9"></view>
+                    <view class="ax_">{{skuMap[skuId].skuName}}</view>
+                </view>
+            </view>
+            <view class="ep">
+                <text>¥</text>{{skuMap[skuId].priceInYuan}}</view>
         </swiper-item>
     </swiper>
-    <v class="aya">
+    <view class="aya">
         <slot name="bottom"></slot>
-    </v>
-</v>
+    </view>
+</view>

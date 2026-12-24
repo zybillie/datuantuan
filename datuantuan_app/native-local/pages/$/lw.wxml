@@ -1,5 +1,5 @@
 <i overDialog bind:cancel="cancel" bind:confirm="confirm" cancelText="取消" confirmText="去换个地址">
-    <v class="bmk">
+    <view class="bmk">
         <text>该商品无法配送到默认地址，是否换个地址</text>
-    </v>
+    </view>
 </i>

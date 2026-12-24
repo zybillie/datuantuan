@@ -1,9 +1,9 @@
-<v class="ids">
-    <v class="dd">
-        <v class="t">即将完成验证，是否确认退出？</v>
-        <v class="s-">
-            <v catch:tap="onConfirm" class="a4p aa">确定</v>
-            <v catch:tap="onCancel" class="a4p _">取消</v>
-        </v>
-    </v>
-</v>
+<view class="ids">
+    <view class="dd">
+        <view class="t">即将完成验证，是否确认退出？</view>
+        <view class="s-">
+            <view catch:tap="onConfirm" class="a4p aa">确定</view>
+            <view catch:tap="onCancel" class="a4p _">取消</view>
+        </view>
+    </view>
+</view>

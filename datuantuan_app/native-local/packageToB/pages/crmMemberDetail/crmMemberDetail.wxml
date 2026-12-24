@@ -1,22 +1,22 @@
 <r style="display: contents">
     <el usePlace title="团员详情"></el>
-    <v class="fo">
-        <v class="gkg">
-            <v class="t">{{userGroupName}}</v>
-            <v class="vz">(共{{total}}人)</v>
-        </v>
-        <v class="dl">{{userGroupDesc}}</v>
-    </v>
-    <v class="acj" wx:if="{{userInfoList.length}}">
+    <view class="fo">
+        <view class="gkg">
+            <view class="t">{{userGroupName}}</view>
+            <view class="vz">(共{{total}}人)</view>
+        </view>
+        <view class="dl">{{userGroupDesc}}</view>
+    </view>
+    <view class="acj" wx:if="{{userInfoList.length}}">
         <s bindloadMore="loadUserGroup" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="transparent" noMoreText="没有更多了~" rootMargin="{{100}}">
-            <v>
+            <view>
                 <tw bind:gotoChat="goToChat" bind:itemClick="goToMemberPortrait" data-user-no="{{item.userNo}}" item="{{item}}" wx:for="{{userInfoList}}" wx:key="index"></tw>
-            </v>
+            </view>
         </s>
-    </v>
+    </view>
     <t deltaHeight="{{140}}"></t>
-    <v class="cy5">
+    <view class="cy5">
         <button bindtap="navToCreateProject" class="lm">创建运营计划</button>
         <t></t>
-    </v>
+    </view>
 </r>

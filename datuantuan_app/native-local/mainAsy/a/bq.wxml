@@ -1,11 +1,11 @@
 <c bind:close="cancel" closeType="inner">
-    <v class="a72">
-        <v class="a73"></v>
-        <v class="dd">您有明星团订单<text class="a74">即将逾期发货</text>
-        </v>
-        <v class="dd">请尽快处理<text class="a75">(如已处理请忽略)</text>
-        </v>
-        <v bindtap="confirm" class="btn">去处理</v>
-        <v bindtap="cancel" class="a76">稍后处理</v>
-    </v>
+    <view class="a72">
+        <view class="a73"></view>
+        <view class="dd">您有明星团订单<text class="a74">即将逾期发货</text>
+        </view>
+        <view class="dd">请尽快处理<text class="a75">(如已处理请忽略)</text>
+        </view>
+        <view bindtap="confirm" class="btn">去处理</view>
+        <view bindtap="cancel" class="a76">稍后处理</view>
+    </view>
 </c>

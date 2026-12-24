@@ -3,18 +3,18 @@
 <import src="../8/f.wxml"></import>
 <import src="../8/g.wxml"></import>
 <import src="../8/i.wxml"></import>
-<v class="b4s">
-    <v class="baf">抽奖商品</v>
-    <v class="bkj">团员免费参加抽奖，中奖后可获得商品购买资格；如您希望赠送，可将价格设置为0.01元</v>
-</v>
-<v class="ctr">
+<view class="b4s">
+    <view class="baf">抽奖商品</view>
+    <view class="bkj">团员免费参加抽奖，中奖后可获得商品购买资格；如您希望赠送，可将价格设置为0.01元</view>
+</view>
+<view class="ctr">
     <s bind:loadMore="loadMoreCacheList" hasMore="{{tabsMap[tab].hasMore}}" noMoreText="" rootMargin="{{1800}}" wx:for="{{tabs}}" wx:for-index="inGoodsIndex" wx:for-item="tab" wx:key="*this">
-        <v wx:if="{{!tabsMap[tab].hasMore||tabsMap[tab].loadIndex>inViewIndex}}" wx:for="{{tabsMap[tab].list}}" wx:for-index="inViewIndex" wx:key="unique">
+        <view wx:if="{{!tabsMap[tab].hasMore||tabsMap[tab].loadIndex>inViewIndex}}" wx:for="{{tabsMap[tab].list}}" wx:for-index="inViewIndex" wx:key="unique">
             <template is="goodsName" data="{{name:'名称',placeholder:'请输入商品名称',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap}}"></template>
             <template is="goodsDesc" data="{{name:'商品描述',item:item,EDIT_CONFIG:EDIT_CONFIG,goodsMap:goodsMap}}"></template>
             <template is="goodsSku" data="{{name:'规格',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap,isSupplyChain:isSupplyChain}}"></template>
             <template is="goodsPrice" data="{{name:'价格',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap,isSupplyChain:isSupplyChain,maxSupplyChainPremiun:maxSupplyChainPremiun,activityType:activityType,ACTIVITY_TYPE:ACTIVITY_TYPE,commissionConfigType:commissionConfigType,COMMISSION_CONFIG_TYPE:COMMISSION_CONFIG_TYPE,SUPPLY_CHAIN_PREMIUN:SUPPLY_CHAIN_PREMIUN,MAX_GOODS_PRICE:MAX_GOODS_PRICE,chainTitle:chainTitle}}"></template>
             <template is="quantity" data="{{name:'库存',item:item,EDIT_CONFIG:EDIT_CONFIG,editControl:editControl,goodsMap:goodsMap,GOODS_MATERIAL_TYPE:GOODS_MATERIAL_TYPE}}"></template>
-        </v>
+        </view>
     </s>
-</v>
+</view>

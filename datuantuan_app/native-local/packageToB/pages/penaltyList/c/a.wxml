@@ -1,19 +1,19 @@
-<v class="h7s item-wrap-class {{item.showDateStr?'':'h73'}}">
-    <v class="h7t">
-        <v class="h7u"> 承诺发货时间：{{item.promiseShippingTimeStr}} </v>
-        <v class="h7u"> 实际发货时间：{{item.shippingTimeStr}} </v>
-    </v>
-    <v class="h7v">
-        <v class="h7w"> 扣款时间：{{item.deductionTimeStr}} </v>
-        <v class="h7x">
-            <v class="h7y">
-                <v class="h7z"> 跟团号：{{item.orderInfo.participateNo}} </v>
-                <v bindtap="goToOrderDetailB" class="h70">
-                    <v class="d4"> 查看订单详情 </v>
-                </v>
-            </v>
-            <v class="h71"> {{item.orderInfo.activityTitle}} </v>
-        </v>
-    </v>
-    <v class="h72"> 扣款¥{{item.penaltyAmount/100}} </v>
-</v>
+<view class="h7s item-wrap-class {{item.showDateStr?'':'h73'}}">
+    <view class="h7t">
+        <view class="h7u"> 承诺发货时间：{{item.promiseShippingTimeStr}} </view>
+        <view class="h7u"> 实际发货时间：{{item.shippingTimeStr}} </view>
+    </view>
+    <view class="h7v">
+        <view class="h7w"> 扣款时间：{{item.deductionTimeStr}} </view>
+        <view class="h7x">
+            <view class="h7y">
+                <view class="h7z"> 跟团号：{{item.orderInfo.participateNo}} </view>
+                <view bindtap="goToOrderDetailB" class="h70">
+                    <view class="d4"> 查看订单详情 </view>
+                </view>
+            </view>
+            <view class="h71"> {{item.orderInfo.activityTitle}} </view>
+        </view>
+    </view>
+    <view class="h72"> 扣款¥{{item.penaltyAmount/100}} </view>
+</view>

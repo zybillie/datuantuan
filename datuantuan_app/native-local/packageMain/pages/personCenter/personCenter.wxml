@@ -3,29 +3,29 @@
     <el enableScrollTop hideHome needResetOnShow setHeaderPointerEventNone isFixedTop="{{false}}" showHeader="{{false}}" title="{{searchStickied?'':'个人中心'}}" usePlace="{{false}}">
         <pp smallSize bind:changeType="ML" bind:onSearch="handleSearch" externalClass="e6k" searchType="{{searchType}}" searchValue="{{searchValue}}" wx:if="{{searchStickied}}"></pp>
     </el>
-    <v class="e6l"></v>
-    <v class="asn" style="top: {{kttHeader.navBarHeightRpx}}rpx">
+    <view class="e6l"></view>
+    <view class="asn" style="top: {{kttHeader.navBarHeightRpx}}rpx">
         <o5 message="{{pushMessage}}" show="{{showPushNoticePop}}"></o5>
-    </v>
+    </view>
     <e bind:onImpr="M0" observerClass="ca2">
-        <v class="e6j" style="padding-top: {{kttHeader.navBarHeightRpx-30}}rpx;">
-            <v class="e6v">
-                <v class="m3">
-                    <v class="gh">
+        <view class="e6j" style="padding-top: {{kttHeader.navBarHeightRpx-30}}rpx;">
+            <view class="e6v">
+                <view class="m3">
+                    <view class="gh">
                         <j bindtap="MV" externalClass="h {{userStatisticData.avatarFrame?'c01':''}}" src="{{userStatisticData.avatar}}"></j>
                         <g externalClass="qo" src="{{userStatisticData.avatarFrame}}" wx:if="{{userStatisticData.avatarFrame}}"></g>
-                    </v>
-                    <v class="gn">
-                        <v class="dy">
-                            <v class="amt">
+                    </view>
+                    <view class="gn">
+                        <view class="dy">
+                            <view class="amt">
                                 <text class="b__" style="max-width: {{isMySelf?282:250}}rpx;">{{userStatisticData.nickName}}</text>
-                            </v>
-                            <v bindtap="MH" class="e6w" wx:if="{{proxyList.length>0}}">{{isMySelf?'创建者':'管理员'}}</v>
+                            </view>
+                            <view bindtap="MH" class="e6w" wx:if="{{proxyList.length>0}}">{{isMySelf?'创建者':'管理员'}}</view>
                             <button bindtap="syncUserInfo" class="e6x" formType="submit" lang="zh_CN" wx:if="{{isMySelf}}">
-                                <v class="e6y"></v>
+                                <view class="e6y"></view>
                             </button>
-                        </v>
-                        <v class="s-" wx:if="{{showKouBei||userStatisticData.curLevel||userStatisticData.uin||userStatisticData.isEnterpriseTagUser}}">
+                        </view>
+                        <view class="s-" wx:if="{{showKouBei||userStatisticData.curLevel||userStatisticData.uin||userStatisticData.isEnterpriseTagUser}}">
                             <g externalClass="adj" src="https://promotion.pddpic.com/promo/ktt/wx/297a.png.slim.png" wx:if="{{userStatisticData.isEnterpriseTagUser}}"></g>
                             <block wx:if="{{showKouBei}}">
                                 <e useNew extParams="{{trackingExtParams.kouBeiUnLock}}" log="6832838" observerClass="e61" wx:if="{{kouBeiLevel>0}}">
@@ -36,365 +36,365 @@
                                 </e>
                             </block>
                             <a bind:tap="goToCargoGrade" mode="heightFix" src="{{LEVEL_TO_ARROW[userStatisticData.curLevel.level]}}" vClass="cw7" wx:if="{{userStatisticData.curLevel}}"></a>
-                        </v>
-                    </v>
-                </v>
-                <v bind:tap="MN" class="e63">
+                        </view>
+                    </view>
+                </view>
+                <view bind:tap="MN" class="e63">
                     <text class="d4">主页</text>
-                    <v class="gp"></v>
-                </v>
-            </v>
-            <v class="e6m">
+                    <view class="gp"></view>
+                </view>
+            </view>
+            <view class="e6m">
                 <b8 bind:btnTap="{{needAuthPhoneBeforeFinance?'':'jumpToWithdraw'}}" bind:getPhoneNumber="Nd" externalClass="e6n" openType="{{needAuthPhoneBeforeFinance?'getPhoneNumber':''}}" style="display: contents;">
-                    <v class="e6o e6p"></v>
-                    <v class="bvn e6u">
+                    <view class="e6o e6p"></view>
+                    <view class="bvn e6u">
                         <block wx:if="{{userStatisticData.availableBalance>=0}}">
                             <text class="azy">¥</text>
                             <text class="ka">{{userStatisticData.availableBalance}}</text>
                         </block>
                         <text class="ka" wx:else>*</text>
-                    </v>
+                    </view>
                 </b8>
-                <v bindtap="myGroupMember" class="e6n">
-                    <v class="e6o e6q"></v>
-                    <v class="bvn">团员</v>
-                </v>
-                <v bindtap="g8" class="e6n" data-menu-id="{{ENTRANCE_ID.HELP_SELL_MANAGE}}" data-user-no="{{userStatisticData.userNo}}" wx:if="{{hasHelpSellManager}}">
-                    <v class="e6o e6r"></v>
-                    <v class="bvn">团长</v>
-                </v>
-                <v bindtap="handleToMall" class="e6n">
+                <view bindtap="myGroupMember" class="e6n">
+                    <view class="e6o e6q"></view>
+                    <view class="bvn">团员</view>
+                </view>
+                <view bindtap="g8" class="e6n" data-menu-id="{{ENTRANCE_ID.HELP_SELL_MANAGE}}" data-user-no="{{userStatisticData.userNo}}" wx:if="{{hasHelpSellManager}}">
+                    <view class="e6o e6r"></view>
+                    <view class="bvn">团长</view>
+                </view>
+                <view bindtap="handleToMall" class="e6n">
                     <e bind:onImpr="MZ">
-                        <v class="e6o a2a">
+                        <view class="e6o a2a">
                             <block wx:if="{{redPointMap[BADGE_ID.PERSONAL_MALL_ENTRY]}}">
                                 <b4 content="{{redPointMap[BADGE_ID.PERSONAL_MALL_ENTRY].value}}" externalClass="e6t" wx:if="{{redPointMap[BADGE_ID.PERSONAL_MALL_ENTRY].type===BADGE_TYPE.RED_TOAST}}"></b4>
                                 <b4 dot externalClass="e6t" wx:else></b4>
                             </block>
-                        </v>
-                        <v class="bvn">店铺</v>
+                        </view>
+                        <view class="bvn">店铺</view>
                     </e>
-                </v>
-                <v bindtap="MU" class="e6n">
-                    <v class="e6o e6s"></v>
-                    <v class="bvn">社群</v>
-                </v>
-            </v>
+                </view>
+                <view bindtap="MU" class="e6n">
+                    <view class="e6o e6s"></view>
+                    <view class="bvn">社群</view>
+                </view>
+            </view>
             <swiper autoplay circular vertical bindchange="bE" class="nw" duration="1000" easingFunction="linear" interval="{{tipsSwiperInterval}}" wx:if="{{tipsVos.length}}">
                 <swiper-item catch:touchmove="bG" wx:for="{{tipsVos}}" wx:key="index">
-                    <v bindtap="bH" class="gr" data-item="{{item}}">
-                        <v class="b7m"></v>
-                        <v class="vn">
+                    <view bindtap="bH" class="gr" data-item="{{item}}">
+                        <view class="b7m"></view>
+                        <view class="vn">
                             <h5 content="{{item.content}}" fontSize="{{tipsSwiperMarqueeFontSize}}" isActive="{{tipsSwiperCurrent===index}}" maxWidth="{{tipsSwiperMarqueeMaxWidth}}"></h5>
-                        </v>
-                        <v class="e64" wx:if="{{item.url}}"></v>
-                    </v>
+                        </view>
+                        <view class="e64" wx:if="{{item.url}}"></view>
+                    </view>
                 </swiper-item>
             </swiper>
-        </v>
+        </view>
     </e>
     <e bind:onImpr="hh" wx:if="{{hasDataCenterEntry}}">
-        <v bindtap="M1" class="e67">
-            <v class="b4s">
-                <v class="bks">
-                    <v wx:if="{{isAcgCapt}}">
+        <view bindtap="M1" class="e67">
+            <view class="b4s">
+                <view class="bks">
+                    <view wx:if="{{isAcgCapt}}">
                         <block wx:if="{{showAcgDataEntry}}">拼谷数据</block>
                         <block wx:else>常规数据</block>
-                    </v>
-                    <v wx:else>数据中心</v>
-                    <v catchtap="he" class="e7c">
-                        <v class="e7d">{{rankTime}}更新</v>
-                        <v class="e7e"></v>
-                    </v>
-                </v>
-                <v class="bkw">
-                    <v catchtap="hl" class="e6-" wx:if="{{isAcgCapt}}">
+                    </view>
+                    <view wx:else>数据中心</view>
+                    <view catchtap="he" class="e7c">
+                        <view class="e7d">{{rankTime}}更新</view>
+                        <view class="e7e"></view>
+                    </view>
+                </view>
+                <view class="bkw">
+                    <view catchtap="hl" class="e6-" wx:if="{{isAcgCapt}}">
                         <g src="https://promotion.pddpic.com/promo/ktt/wx/f749.png.slim.png"></g>
                         <text>{{showAcgDataEntry?'切换常规数据':'切换拼谷数据'}}</text>
-                    </v>
+                    </view>
                     <block wx:else>
                         <block wx:if="{{redPointMap[BADGE_ID.DATA_CENTER_NEW].value}}">
-                            <v class="epa">{{redPointMap[BADGE_ID.DATA_CENTER_NEW].redPointText}}</v>
+                            <view class="epa">{{redPointMap[BADGE_ID.DATA_CENTER_NEW].redPointText}}</view>
                             <b4 dot pureText externalClass="e7a"></b4>
                         </block>
-                        <v class="epa" wx:else>查看更多</v>
+                        <view class="epa" wx:else>查看更多</view>
                     </block>
-                    <v class="d7"></v>
-                </v>
-            </v>
+                    <view class="d7"></view>
+                </view>
+            </view>
             <block wx:if="{{!showAcgDataEntry}}">
                 <e bind:onImpr="hi" wx:if="{{captainRankVisible&&viewCaptainRank}}">
-                    <v class="e7t" wx:if="{{isLast2HoursOfThisMonth}}">
-                        <v class="e7u">
-                            <v class="exv">
-                                <v>{{rankResultNo||'--'}}</v>
-                                <v class="e7i" wx:if="{{rankResultStr}}">{{rankResultStr}}</v>
-                            </v>
-                            <v class="e7o">本月{{locationPrefix}}排名</v>
-                        </v>
-                        <v class="e7v">
-                            <v class="e7w">为倡导公平公正的氛围,</v>
-                            <v class="e7x">月末最后2小时不更新实时排名</v>
-                        </v>
-                    </v>
-                    <v class="e7f" wx:else>
-                        <v class="e7g">
-                            <v class="e7h">
-                                <v class="exv">
-                                    <v>{{rankResultNo||'--'}}</v>
-                                    <v class="e7i" wx:if="{{rankResultStr}}">{{rankResultStr}}</v>
-                                </v>
-                                <v class="cz_">
+                    <view class="e7t" wx:if="{{isLast2HoursOfThisMonth}}">
+                        <view class="e7u">
+                            <view class="exv">
+                                <view>{{rankResultNo||'--'}}</view>
+                                <view class="e7i" wx:if="{{rankResultStr}}">{{rankResultStr}}</view>
+                            </view>
+                            <view class="e7o">本月{{locationPrefix}}排名</view>
+                        </view>
+                        <view class="e7v">
+                            <view class="e7w">为倡导公平公正的氛围,</view>
+                            <view class="e7x">月末最后2小时不更新实时排名</view>
+                        </view>
+                    </view>
+                    <view class="e7f" wx:else>
+                        <view class="e7g">
+                            <view class="e7h">
+                                <view class="exv">
+                                    <view>{{rankResultNo||'--'}}</view>
+                                    <view class="e7i" wx:if="{{rankResultStr}}">{{rankResultStr}}</view>
+                                </view>
+                                <view class="cz_">
                                     <text class="e7j">较上月</text>
                                     <text wx:if="{{trendType===RANK_TREND.FAIR}}">持平</text>
                                     <text wx:elif="{{!trendType}}">--</text>
                                     <block wx:else>
-                                        <v class="e7k {{trendType===RANK_TREND.UP?'e7m':'e7n'}}">{{differenceCompareToLastMonthNo||'--'}}</v>
-                                        <v class="e7l {{trendType===RANK_TREND.UP?'e7m':'e7n'}}" wx:if="{{differenceCompareToLastMonthStr}}">{{differenceCompareToLastMonthStr}}</v>
-                                        <v class="__icon__arrow-{{trendType===RANK_TREND.UP?'up':'down'}}"></v>
+                                        <view class="e7k {{trendType===RANK_TREND.UP?'e7m':'e7n'}}">{{differenceCompareToLastMonthNo||'--'}}</view>
+                                        <view class="e7l {{trendType===RANK_TREND.UP?'e7m':'e7n'}}" wx:if="{{differenceCompareToLastMonthStr}}">{{differenceCompareToLastMonthStr}}</view>
+                                        <view class="__icon__arrow-{{trendType===RANK_TREND.UP?'up':'down'}}"></view>
                                     </block>
-                                </v>
-                            </v>
-                            <v class="e7o">本月{{locationPrefix}}排名 <v catchtap="hj" class="e7p"></v>
-                            </v>
-                        </v>
-                        <v class="e7q">
-                            <v class="e7r">
+                                </view>
+                            </view>
+                            <view class="e7o">本月{{locationPrefix}}排名 <view catchtap="hj" class="e7p"></view>
+                            </view>
+                        </view>
+                        <view class="e7q">
+                            <view class="e7r">
                                 <text>距前一名还差</text>
                                 <text class="e7s">{{prevGmvDiff?'¥'+prevGmvDiff:'--'}}</text>
-                            </v>
-                            <v class="e7r" wx:if="{{gmvNumber>0&&nextGmvDiff}}">
+                            </view>
+                            <view class="e7r" wx:if="{{gmvNumber>0&&nextGmvDiff}}">
                                 <text>距后一名高出</text>
                                 <text class="e7s">{{nextGmvDiff?'¥'+nextGmvDiff:'--'}}</text>
-                            </v>
-                        </v>
-                    </v>
+                            </view>
+                        </view>
+                    </view>
                 </e>
-                <v class="e7y" wx:elif="{{!hasCaptainRankInit||!hasViewCaptainRankInit}}">
-                    <v class="e7z" wx:for="{{4}}" wx:key="index"></v>
-                </v>
+                <view class="e7y" wx:elif="{{!hasCaptainRankInit||!hasViewCaptainRankInit}}">
+                    <view class="e7z" wx:for="{{4}}" wx:key="index"></view>
+                </view>
             </block>
-            <v class="e70">
-                <v class="e71">
-                    <v class="e72">
+            <view class="e70">
+                <view class="e71">
+                    <view class="e72">
                         <text class="e73">¥</text>
                         <text wx:if="{{showAcgDataEntry}}">{{acgRealTimeData.amountYuan}}</text>
                         <text wx:else>{{realTimeData.amountYuan}}</text>
-                    </v>
-                    <v class="e74">今日订单金额</v>
-                </v>
-                <v class="e71">
-                    <v class="e72">
+                    </view>
+                    <view class="e74">今日订单金额</view>
+                </view>
+                <view class="e71">
+                    <view class="e72">
                         <text wx:if="{{showAcgDataEntry}}">{{acgRealTimeData.orderCnt}}</text>
                         <text wx:else>{{realTimeData.orderCnt}}</text>
-                    </v>
-                    <v class="e74">今日订单数</v>
-                </v>
-                <v class="e71">
-                    <v class="e72">
+                    </view>
+                    <view class="e74">今日订单数</view>
+                </view>
+                <view class="e71">
+                    <view class="e72">
                         <text wx:if="{{showAcgDataEntry}}">{{acgRealTimeData.orderUserCnt}}</text>
                         <text wx:else>{{realTimeData.orderUserCnt}}</text>
-                    </v>
-                    <v class="e74">今日下单人数</v>
-                </v>
-            </v>
-        </v>
+                    </view>
+                    <view class="e74">今日下单人数</view>
+                </view>
+            </view>
+        </view>
     </e>
     <o9 displayBanners="{{topBanners}}" externalClass="e9j" wx:if="{{topBanners&&topBanners.length>0}}"></o9>
-    <v bindtap="M4" class="e68" wx:if="{{hasHelpSellActEnter}}">
+    <view bindtap="M4" class="e68" wx:if="{{hasHelpSellActEnter}}">
         <e bind:onImpr="M6"></e>
-        <v class="b4s">
-            <v class="bks">可帮卖的团 <text>(仅团长可见)</text>
-            </v>
-            <v class="bkw">
+        <view class="b4s">
+            <view class="bks">可帮卖的团 <text>(仅团长可见)</text>
+            </view>
+            <view class="bkw">
                 <g externalClass="evb" externalStyle="width: 160rpx;height: 36rpx" src="https://promotion.pddpic.com/promo/ktt/wx/8838.png.slim.png" wx:if="{{starLeaderActivityInfo.hasEntry}}"></g>
                 <block wx:else>
                     <swiper circular vertical autoplay="{{!pageHide}}" bindchange="swiperChange" class="p4" indicatorDots="{{false}}" interval="{{2000}}">
                         <swiper-item wx:for="{{helpSellSwiperList}}" wx:key="index">
-                            <v class="l0">{{item}}</v>
+                            <view class="l0">{{item}}</view>
                         </swiper-item>
                     </swiper>
-                    <v class="d7"></v>
+                    <view class="d7"></view>
                 </block>
-            </v>
-        </v>
-        <v>
+            </view>
+        </view>
+        <view>
             <scroll-view enableFlex scrollX style="width: 702rpx; white-space: nowrap; padding: 0 24rpx" wx:if="{{canHelpSellList.length}}">
-                <v class="e8h">
-                    <v catchtap="M4" class="e8i" data-activityNo="{{item.activityNo}}" id="{{activityNo}}" wx:for="{{canHelpSellList}}" wx:key="index">
+                <view class="e8h">
+                    <view catchtap="M4" class="e8i" data-activityNo="{{item.activityNo}}" id="{{activityNo}}" wx:for="{{canHelpSellList}}" wx:key="index">
                         <j externalClass="e8j">
                             <g class="e8j" externalClass="e8j" mode="aspectFill" resizeWidth="104" src="{{item.feedGoodsInfo.goodsCover}}"></g>
                         </j>
                         <template is="label-base" data="{{label:item.showLabelVo.bottomBannerLabelList[0],__preClass:'__other-bouns'}}" wx:if="{{item.showLabelVo.bottomBannerLabelList&&item.showLabelVo.bottomBannerLabelList[0]}}"></template>
                         <template is="label-base" data="{{label:item.showLabelVo.underBannerLabelList[0],__preClass:'__money-tip'}}" wx:if="{{item.showLabelVo.underBannerLabelList&&item.showLabelVo.underBannerLabelList[0]}}"></template>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </scroll-view>
-        </v>
-    </v>
-    <v bindtap="Ni" class="e68 e7b" wx:if="{{hasTodayStarActEnter}}">
+        </view>
+    </view>
+    <view bindtap="Ni" class="e68 e7b" wx:if="{{hasTodayStarActEnter}}">
         <scroll-view enableFlex scrollX style="width: 702rpx; white-space: nowrap; padding: 0 24rpx" wx:if="{{starLeaderActivityInfo.starActivityList.length}}">
-            <v class="e8h">
-                <v catchtap="Ni" class="e8i" wx:for="{{starLeaderActivityInfo.starActivityList}}" wx:key="index">
+            <view class="e8h">
+                <view catchtap="Ni" class="e8i" wx:for="{{starLeaderActivityInfo.starActivityList}}" wx:key="index">
                     <j externalClass="e8j">
                         <g class="e8j" externalClass="e8j" mode="aspectFill" resizeWidth="104" src="{{item.goodsPicUrl}}"></g>
                     </j>
                     <template is="label-base" data="{{label:item.showLabelVo.bottomBannerLabelList[0],__preClass:'__other-bouns'}}" wx:if="{{item.showLabelVo.bottomBannerLabelList&&item.showLabelVo.bottomBannerLabelList[0]}}"></template>
                     <template is="label-base" data="{{label:item.showLabelVo.underBannerLabelList[0],__preClass:'__money-tip'}}" wx:if="{{item.showLabelVo.underBannerLabelList&&item.showLabelVo.underBannerLabelList[0]}}"></template>
-                </v>
-            </v>
+                </view>
+            </view>
         </scroll-view>
-    </v>
-    <v bindtap="M5" class="e69" wx:if="{{hasOfficeGoodsLibrary}}">
-        <v class="b4s">
-            <v class="bks">多多商品库 </v>
-            <v class="bkw">
-                <v class="epa">去开团</v>
-                <v class="d7"></v>
-            </v>
-        </v>
+    </view>
+    <view bindtap="M5" class="e69" wx:if="{{hasOfficeGoodsLibrary}}">
+        <view class="b4s">
+            <view class="bks">多多商品库 </view>
+            <view class="bkw">
+                <view class="epa">去开团</view>
+                <view class="d7"></view>
+            </view>
+        </view>
         <scroll-view enableFlex scrollX style="width: 702rpx; white-space: nowrap; padding: 0 24rpx" wx:if="{{officeGoodsList.length}}">
-            <v class="e75">
-                <v class="e76" wx:for="{{officeGoodsList}}" wx:key="index">
+            <view class="e75">
+                <view class="e76" wx:for="{{officeGoodsList}}" wx:key="index">
                     <j externalClass="e77">
                         <g externalClass="e77" mode="aspectFill" resizeWidth="118" src="{{item.goodsPic||DEFAULT_GOODS_IMG}}"></g>
                     </j>
-                    <v class="bgq"> {{item.helpSellNum}}人帮卖 </v>
-                </v>
-            </v>
+                    <view class="bgq"> {{item.helpSellNum}}人帮卖 </view>
+                </view>
+            </view>
         </scroll-view>
-    </v>
+    </view>
     <po bind:itemClick="g8" bind:switchMenuMode="M9" isProxy="{{isProxy}}" menuList="{{menuList}}" redPointMap="{{redPointMap}}" userStatisticData="{{userStatisticData}}" welfareMenuList="{{welfareMenuList}}"></po>
     <pm bind:M8="M8" id="limitedRight" wx:if="{{userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}"></pm>
-    <v bindtap="MK" class="e83" wx:if="{{viewKttRedpacket&&userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}">
-        <v class="bzu">红包中心<v class="bzl" wx:if="{{expiringBudgetAmount}}">¥{{expiringBudgetAmountYuan}}即将到期</v>
-        </v>
+    <view bindtap="MK" class="e83" wx:if="{{viewKttRedpacket&&userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}">
+        <view class="bzu">红包中心<view class="bzl" wx:if="{{expiringBudgetAmount}}">¥{{expiringBudgetAmountYuan}}即将到期</view>
+        </view>
         <block wx:if="{{$gray.dcRedPacket}}">
-            <v class="e84"></v>
-            <v class="e85">年中大促优惠券</v>
+            <view class="e84"></view>
+            <view class="e85">年中大促优惠券</view>
         </block>
         <block wx:else>
-            <v class="e84"></v>
-            <v class="e86">发红包</v>
+            <view class="e84"></view>
+            <view class="e86">发红包</view>
         </block>
-        <v class="e82"></v>
-    </v>
+        <view class="e82"></view>
+    </view>
     <o9 displayBanners="{{bottomBanners}}" wx:if="{{bottomBanners&&bottomBanners.length>0}}"></o9>
-    <v class="be0">
+    <view class="be0">
         <cs publicNumber="{{ACTION_PROP.PERSON_CENTER}}"></cs>
-    </v>
+    </view>
     <block wx:if="{{hotFeedsListData.length&&!isProxy&&userStatisticData.centerMenuMod===CENTER_MENU_MOD_TYPE.CUSTOMER&&!userInfo.hasOrder&&!userInfo.isStrictCaptain}}">
         <e useNew log="9483694">
-            <v class="e46"></v>
+            <view class="e46"></view>
         </e>
-        <v class="e47" id="activity-container">
+        <view class="e47" id="activity-container">
             <s bind:loadMore="bs" hasMore="{{hotFeedsHasMore}}" loading="{{hotFeedsLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
                 <h0 enableFeedsHpV1G2 showHelpSellSelfGroup bind:onClick="navToGroupByEvent" bind:onShare="bt" bind:updateFeedsItemEvent="ci" data-list-name="hotFeedsListData" externalClass="{{index===0?'e48':''}}" index="{{index}}" item="{{item}}" trackingInfo="{{hotTrackingInfo}}" wx:for="{{hotFeedsListData}}" wx:key="activityNo"></h0>
             </s>
-        </v>
+        </view>
     </block>
-    <v bind:touchend="$onPageViewTouchEnd" wx:elif="{{userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}">
-        <v class="e8m">
-            <v class="e8n"></v>
-            <v class="search-view-container {{searchType===SEARCH_TYPE.goodsId?'e8o':''}}">
+    <view bind:touchend="$onPageViewTouchEnd" wx:elif="{{userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}">
+        <view class="e8m">
+            <view class="e8n"></view>
+            <view class="search-view-container {{searchType===SEARCH_TYPE.goodsId?'e8o':''}}">
                 <pp bind:changeType="ML" bind:onSearch="handleSearch" searchType="{{searchType}}" searchValue="{{searchValue}}"></pp>
-                <v class="e8p">
-                    <v bindtap="ha" class="e8q"></v>
-                    <v class="b9g" wx:if="{{redPointMap[BADGE_ID.SEARCH_BAR_MENU_ICON]&&redPointMap[BADGE_ID.SEARCH_BAR_MENU_ICON].type===BADGE_TYPE.BLACK_TOAST}}"> {{redPointMap[BADGE_ID.SEARCH_BAR_MENU_ICON].value}} </v>
-                </v>
-            </v>
-        </v>
-        <v class="activity-container" id="activity-container">
-            <v class="sticky-act-tab {{searchStickied?'e88':''}}" style="top: {{kttHeader.navBarHeightRpx-2}}rpx;" wx:if="{{activityTabList.length&&searchType===SEARCH_TYPE.group}}">
+                <view class="e8p">
+                    <view bindtap="ha" class="e8q"></view>
+                    <view class="b9g" wx:if="{{redPointMap[BADGE_ID.SEARCH_BAR_MENU_ICON]&&redPointMap[BADGE_ID.SEARCH_BAR_MENU_ICON].type===BADGE_TYPE.BLACK_TOAST}}"> {{redPointMap[BADGE_ID.SEARCH_BAR_MENU_ICON].value}} </view>
+                </view>
+            </view>
+        </view>
+        <view class="activity-container" id="activity-container">
+            <view class="sticky-act-tab {{searchStickied?'e88':''}}" style="top: {{kttHeader.navBarHeightRpx-2}}rpx;" wx:if="{{activityTabList.length&&searchType===SEARCH_TYPE.group}}">
                 <pl activeOpenedActivityTabType="{{openedActivityType}}" bind:onTabSelect="onTabSelect" bind:updateOpenedActivityTabsConfigs="updateOpenedActivityTabsConfigs" groupFeedsFixedFilterVisible="{{groupFeedsFixedFilterVisible}}" id="actTab" openedActivityTabsConfigs="{{openedActivityTabsConfigs}}" showCategory="{{showCategory}}" tabs="{{activityTabList}}"></pl>
-                <v bind:tap="b3" class="e89">
-                    <v class="byv">{{categoryName}}</v>
-                    <v class="byw"></v>
-                </v>
-            </v>
-            <v bindtap="Nf" class="e9a" wx:if="{{markGroupNum}}">
-                <v class="e9b">我标记的团购<text>({{markGroupNum}})</text>
-                </v>
+                <view bind:tap="b3" class="e89">
+                    <view class="byv">{{categoryName}}</view>
+                    <view class="byw"></view>
+                </view>
+            </view>
+            <view bindtap="Nf" class="e9a" wx:if="{{markGroupNum}}">
+                <view class="e9b">我标记的团购<text>({{markGroupNum}})</text>
+                </view>
                 <j externalClass="e9c" src="{{item}}" wx:for="{{markGroupImageList}}" wx:key="index"></j>
-                <v class="d7 e9d"></v>
-            </v>
-            <v class="e9e">
-                <v class="bah" wx:if="{{releaseList.length}}">
+                <view class="d7 e9d"></view>
+            </view>
+            <view class="e9e">
+                <view class="bah" wx:if="{{releaseList.length}}">
                     <s reload bind:loadMore="loadRelease" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreText="没有更多了" rootMargin="{{200}}">
-                        <v bindtap="handleClick" class="ack {{item.sort?'p0':''}}" data-id="{{item.goodsInfo.goodsId}}" data-is-corona-group="{{item.isCoronaGroup}}" data-no="{{item.collectionActivityNo}}" data-participate-count="{{item.participateCount}}" id="{{index===commentableIndex?'comment-item':''}}" wx:for="{{releaseList}}" wx:key="collectionActivityNo">
+                        <view bindtap="handleClick" class="ack {{item.sort?'p0':''}}" data-id="{{item.goodsInfo.goodsId}}" data-is-corona-group="{{item.isCoronaGroup}}" data-no="{{item.collectionActivityNo}}" data-participate-count="{{item.participateCount}}" id="{{index===commentableIndex?'comment-item':''}}" wx:for="{{releaseList}}" wx:key="collectionActivityNo">
                             <hz activityNo="{{item.collectionActivityNo}}" bind:quickComment="showQuickCommentPanel" bindhandleShare="handleShare" bindmoreOperate="d5" bindonMoveFeedsItem="Ay" data-index="{{index}}" data-item="{{item}}" index="{{index}}" item="{{item}}" trackingData="{{feedTrackingData}}" viewGroupbalance="{{viewGroupbalance}}" viewSupplyInfo="{{viewSupplyInfo}}"></hz>
-                        </v>
+                        </view>
                     </s>
-                </v>
-                <v class="tt" wx:elif="{{isFinishLoading}}">
+                </view>
+                <view class="tt" wx:elif="{{isFinishLoading}}">
                     <bw hintText="{{searchValue?'暂无搜索结果':'暂时还没有发布的团购'}}" type="{{searchValue?'search':'goods'}}" url="{{isAcgCapt?'https://promotion.pddpic.com/promo/ktt/wx/bd44.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/5a3a.png.slim.png'}}"></bw>
-                </v>
-                <v bind:animationend="hideSkeletonImg" class="acw {{releaseList.length||isFinishLoading?'t6':''}}" wx:if="{{showSkeletonImg&&!isFinishLoading}}">
-                    <v class="acy"></v>
-                    <v class="acy"></v>
-                </v>
-            </v>
-        </v>
-    </v>
+                </view>
+                <view bind:animationend="hideSkeletonImg" class="acw {{releaseList.length||isFinishLoading?'t6':''}}" wx:if="{{showSkeletonImg&&!isFinishLoading}}">
+                    <view class="acy"></view>
+                    <view class="acy"></view>
+                </view>
+            </view>
+        </view>
+    </view>
     <g bindtap="Nl" externalClass="e9i" src="https://promotion.pddpic.com/promo/ktt/wx/a48a.png.slim.png" wx:if="{{showQuestionnaireIcon}}"></g>
-    <v class="cy5">
-        <v class="bh2 {{showRiskCaptainTip&&!showHSProtocolTip?'e81':''}}" wx:if="{{showHSProtocolTip||showRiskCaptainTip||showCaptainApplyMaterial||showRealNameTip||showRefuseLicenseTips||showUploadLicenseTips||banActivityTips}}">
-            <v class="d5t" wx:if="{{banActivityTips}}">
-                <v class="c76">
-                    <v class="e8y"></v>
-                    <v class="e8z">
+    <view class="cy5">
+        <view class="bh2 {{showRiskCaptainTip&&!showHSProtocolTip?'e81':''}}" wx:if="{{showHSProtocolTip||showRiskCaptainTip||showCaptainApplyMaterial||showRealNameTip||showRefuseLicenseTips||showUploadLicenseTips||banActivityTips}}">
+            <view class="d5t" wx:if="{{banActivityTips}}">
+                <view class="c76">
+                    <view class="e8y"></view>
+                    <view class="e8z">
                         <h5 isActive content="{{banActivityTips}}" fontSize="26" maxWidth="556"></h5>
-                    </v>
-                </v>
-                <v bindtap="handleToViolationList" class="btn e80">查看</v>
-            </v>
-            <v class="d5t" wx:elif="{{showRefuseLicenseTips}}">
-                <v class="c76"> 您的经营许可资质被驳回，请修改后提交 </v>
-                <v bindtap="Np" class="btn e80">去查看</v>
-            </v>
-            <v class="d5t" wx:elif="{{showUploadLicenseTips}}">
-                <v class="c76"> 上传商品售卖资质证件通知，请及时操作 </v>
-                <v bindtap="Nq" class="btn e80">去查看</v>
-            </v>
-            <v class="d5t" wx:elif="{{showHSProtocolTip}}">
-                <v class="c76 e8x"> 请尽快签署<v bindtap="rB" class="ve">快团团帮卖服务协议</v>，否则可能影响正常帮卖及开团。 </v>
-                <v bindtap="Dc" class="btn">立即签署</v>
-            </v>
-            <v class="d5t" wx:elif="{{showRealNameTip}}">
-                <v class="c76"> 团长需完成实名认证后开团，请及时操作。 </v>
-                <v bindtap="No" class="btn e80">去认证</v>
-            </v>
-            <v class="d5t" wx:elif="{{showCaptainApplyMaterial}}">
-                <v class="c76">
-                    <v class="e8y"></v> 您的提现审核需补充材料，请您尽快填写 </v>
-                <v bindtap="Nj" class="btn e80">
+                    </view>
+                </view>
+                <view bindtap="handleToViolationList" class="btn e80">查看</view>
+            </view>
+            <view class="d5t" wx:elif="{{showRefuseLicenseTips}}">
+                <view class="c76"> 您的经营许可资质被驳回，请修改后提交 </view>
+                <view bindtap="Np" class="btn e80">去查看</view>
+            </view>
+            <view class="d5t" wx:elif="{{showUploadLicenseTips}}">
+                <view class="c76"> 上传商品售卖资质证件通知，请及时操作 </view>
+                <view bindtap="Nq" class="btn e80">去查看</view>
+            </view>
+            <view class="d5t" wx:elif="{{showHSProtocolTip}}">
+                <view class="c76 e8x"> 请尽快签署<view bindtap="rB" class="ve">快团团帮卖服务协议</view>，否则可能影响正常帮卖及开团。 </view>
+                <view bindtap="Dc" class="btn">立即签署</view>
+            </view>
+            <view class="d5t" wx:elif="{{showRealNameTip}}">
+                <view class="c76"> 团长需完成实名认证后开团，请及时操作。 </view>
+                <view bindtap="No" class="btn e80">去认证</view>
+            </view>
+            <view class="d5t" wx:elif="{{showCaptainApplyMaterial}}">
+                <view class="c76">
+                    <view class="e8y"></view> 您的提现审核需补充材料，请您尽快填写 </view>
+                <view bindtap="Nj" class="btn e80">
                     <e useNew log="8711859">立即填写</e>
-                </v>
-            </v>
-            <v class="d5t" wx:elif="{{showRiskCaptainTip}}">
-                <v class="c76">
-                    <v class="e8y"></v> 您的店铺存在风险，请提交相关材料进行审核 </v>
-                <v bindtap="riskCaptainReview" class="btn e80">查看</v>
-            </v>
-        </v>
-    </v>
+                </view>
+            </view>
+            <view class="d5t" wx:elif="{{showRiskCaptainTip}}">
+                <view class="c76">
+                    <view class="e8y"></view> 您的店铺存在风险，请提交相关材料进行审核 </view>
+                <view bindtap="riskCaptainReview" class="btn e80">查看</view>
+            </view>
+        </view>
+    </view>
     <pk bind:close="vq" bind:set="handleSet" proxyList="{{proxyList}}" showProxyListPanel="{{showProxyListPanel}}" wx:if="{{wxIfProxySwitchPanel}}"></pk>
     <eu wordPassword canShowShortLink useWxShareImageMenu directWxShareImage externalLink newVersion supportPreview showMmpMoments acgPosterShare="{{subActivityType===9}}" bind:close="hideShare" bind:onCustomMessageShare="d1" customMessageShare="{{needShowGroupGuide}}" relateInfo="{{shareRelateInfo}}" shareParams="{{shareParams}}" shareTrackingInfo="{{shareTrackingInfo}}" sharedUserNo="{{userInfo.userNo}}" show="{{showShare}}" type="{{selectedItem.activityNo}}"></eu>
     <eu canShowShortLink externalLink newVersion bind:close="bu" shareParams="{{hotShareParams}}" sharePosition="sharepanelc" show="{{hotShowShare}}" type="{{hotShareParams.shareScene}}"></eu>
     <fe bind:cancel="closeChooseMask" bind:chooseChange="onChooseChange" disabledMap="{{groupOptDisabledMap}}" options="{{operateList}}" show="{{chooseMaskVisible}}" showBottomArea="{{false}}"></fe>
     <e7 pageSn="{{pageSn}}"></e7>
     <cs publicNumber="{{ACTION_PROP.PERSON_CENTER_DIALOG}}"></cs>
-    <v bind:tap="scrollToTop" class="c16 {{showScrollToTop?'h4':''}}"></v>
+    <view bind:tap="scrollToTop" class="c16 {{showScrollToTop?'h4':''}}"></view>
     <cs notClose bind:closeDialog="closeSubscribeDialog" publicNumber="{{operateActivityPublicNumber}}" refresh="{{showSubscribeDialog}}" userNo="{{userStatisticData.userNo}}" wx:if="{{showSubscribeDialog}}"></cs>
     <include src="../../../c/bd/a.wxml"></include>
     <gw activityCategory="{{activityCategory}}" activityCategoryStatList="{{activityCategoryStatList}}" bind:close="b3" bind:handleSelectCate="handleSelectCate" showGroupCatePanel="{{showGroupCatePanel}}"></gw>
     <i customWXContentSlot overDialog bindconfirm="hk" confirmText="知道了" contentClass="lt" title="排名规则" wx:if="{{dataRankRulesVisible}}">
-        <v class="e8v">
-            <v>
-                <v class="e8w">1、每月2号之前公布上月排名，系统会<text class="a4t">排除刷单等违规行为</text>带来的销售额，因此可能与每日预测排名存在差别</v>
-                <v class="e8w">2、为促进公平竞争，上月排名公布后，快团团仍然会进行刷单等违规行为检测；并根据严重程度，对有刷单行为的团长进行警告、取消当月排名、甚至永久取消排名资格等措施</v>
-                <v class="e8w">3、若省市排名/排名比较展示“--”，原因可能是您当前销售额为0/上月销售额为0/您上月并未参与排名</v>
-            </v>
-        </v>
+        <view class="e8v">
+            <view>
+                <view class="e8w">1、每月2号之前公布上月排名，系统会<text class="a4t">排除刷单等违规行为</text>带来的销售额，因此可能与每日预测排名存在差别</view>
+                <view class="e8w">2、为促进公平竞争，上月排名公布后，快团团仍然会进行刷单等违规行为检测；并根据严重程度，对有刷单行为的团长进行警告、取消当月排名、甚至永久取消排名资格等措施</view>
+                <view class="e8w">3、若省市排名/排名比较展示“--”，原因可能是您当前销售额为0/上月销售额为0/您上月并未参与排名</view>
+            </view>
+        </view>
     </i>
     <pn id="_kttLoading"></pn>
     <an id="_wxModal"></an>
@@ -406,12 +406,12 @@
     <ju activityInfo="{{operateActivityInfo}}" bind:afterChangeCategory="afterChangeCategory" bind:close="hideChangeCategoryPanel" show="{{changeGroupCateVisible}}"></ju>
     <fj bind:close="ch" bind:showSubscribeGuide="showSubscribeGuide" wx:if="{{showSupplyGroupSubscribeDialog}}"></fj>
     <d8 bind:updateLockSubStatus="updateLockSubStatus" checkTemplate="{{newGoodsIds}}" guideSrc="{{imgUtil.getCDNImgURL('wx/b51b')}}" id="subscribeGuide" triggerSubscribe="{{triggerSubscribe}}"></d8>
-    <v class="d63 {{hideSide?'t6':''}}" wx:if="{{advisorQrcodeUrl}}">
-        <v class="e9h">
+    <view class="d63 {{hideSide?'t6':''}}" wx:if="{{advisorQrcodeUrl}}">
+        <view class="e9h">
             <g externalClass="cn2 e3p" src="https://promotion.pddpic.com/promo/ktt/wx/e64b.png.slim.png" wx:if="{{hideSide}}"></g>
             <g bindtap="Nk" externalClass="cn2" src="https://promotion.pddpic.com/promo/ktt/wx/e64b.png.slim.png" wx:else></g>
-        </v>
-    </v>
+        </view>
+    </view>
     <c showClose bind:close="Nk" closeType="act" wx:if="{{showAdvisorQrcodeModal}}">
         <g showMenuByLongpress externalClass="e9g" src="{{advisorQrcodeUrl}}"></g>
     </c>

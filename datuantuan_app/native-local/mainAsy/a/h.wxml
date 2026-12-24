@@ -1,8 +1,8 @@
 <c bind:close="handleClose" showClose="{{false}}">
-    <v class="a4c {{!rewardAuth?'a4d':''}}">
-        <v class="a4e">
-            <text class="ka">{{currBonus}}</text>元 </v>
-        <v bind:tap="handleClose" class="g0"></v>
-        <v bind:tap="tM" class="btn"></v>
-    </v>
+    <view class="a4c {{!rewardAuth?'a4d':''}}">
+        <view class="a4e">
+            <text class="ka">{{currBonus}}</text>元 </view>
+        <view bind:tap="handleClose" class="g0"></view>
+        <view bind:tap="tM" class="btn"></view>
+    </view>
 </c>

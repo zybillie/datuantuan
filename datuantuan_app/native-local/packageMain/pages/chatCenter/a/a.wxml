@@ -1,24 +1,24 @@
-<v class="tc">
-    <v bind:tap="nh" class="item" data-item="{{options[0]}}" wx:if="{{msgboxChatInfo.hasLeaderConversation}}">
-        <v class="t {{currentRoleType=='isB'?'h7':''}}">
-            <v class="htf">
+<view class="tc">
+    <view bind:tap="nh" class="item" data-item="{{options[0]}}" wx:if="{{msgboxChatInfo.hasLeaderConversation}}">
+        <view class="t {{currentRoleType=='isB'?'h7':''}}">
+            <view class="htf">
                 <b4 pureText content="{{msgboxChatInfo.csUnreadCount>999?'999+':msgboxChatInfo.csUnreadCount}}"> 我是团长 </b4>
-            </v>
-        </v>
-    </v>
-    <v bind:tap="nh" class="item" data-item="{{options[1]}}" wx:if="{{msgboxChatInfo.hasMemberConversation}}">
-        <v class="t {{currentRoleType=='isC'?'h7':''}}">
-            <v class="htf">
+            </view>
+        </view>
+    </view>
+    <view bind:tap="nh" class="item" data-item="{{options[1]}}" wx:if="{{msgboxChatInfo.hasMemberConversation}}">
+        <view class="t {{currentRoleType=='isC'?'h7':''}}">
+            <view class="htf">
                 <b4 pureText content="{{msgboxChatInfo.visitorUnreadCount>999?'999+':msgboxChatInfo.visitorUnreadCount}}"> 我是团员 </b4>
-            </v>
-        </v>
-    </v>
-    <v bind:tap="nh" class="item" data-item="{{options[2]}}" wx:if="{{msgboxChatInfo.hasLeaderConversation||msgboxChatInfo.hasMemberConversation}}">
-        <v class="t {{currentRoleType=='isS'?'h7':''}}">
-            <v class="htf">
+            </view>
+        </view>
+    </view>
+    <view bind:tap="nh" class="item" data-item="{{options[2]}}" wx:if="{{msgboxChatInfo.hasLeaderConversation||msgboxChatInfo.hasMemberConversation}}">
+        <view class="t {{currentRoleType=='isS'?'h7':''}}">
+            <view class="htf">
                 <b4 pureText content="{{msgboxChatInfo.innerNoticeUnreadCount>999?'999+':msgboxChatInfo.innerNoticeUnreadCount}}"> {{options[2].text}} </b4>
-            </v>
-        </v>
-        <v class="hte" style="{{tabCount==2?'right:26%':'right: 13%'}}" wx:if="{{tabCount>1&&showSystemTip&&hasHotCake}}"> 每日爆款榜单 </v>
-    </v>
-</v>
+            </view>
+        </view>
+        <view class="hte" style="{{tabCount==2?'right:26%':'right: 13%'}}" wx:if="{{tabCount>1&&showSystemTip&&hasHotCake}}"> 每日爆款榜单 </view>
+    </view>
+</view>

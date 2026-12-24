@@ -1,24 +1,24 @@
-<v class="ctl">
-    <v class="dy4">
-        <v class="t">{{itemData.activityTitle}}</v>
-        <v class="ad3">{{itemData.fmtExpiredAt}}</v>
-    </v>
-    <v class="main-content">
+<view class="ctl">
+    <view class="dy4">
+        <view class="t">{{itemData.activityTitle}}</view>
+        <view class="ad3">{{itemData.fmtExpiredAt}}</view>
+    </view>
+    <view class="main-content">
         <a src="{{itemData.firstGoodsImg}}" vClass="e_"></a>
-        <v class="aw2">
-            <v class="apx">
-                <v class="d4">投诉内容：{{itemData.content||''}}</v>
-                <v class="d4">投诉订单：{{itemData.orderSn||''}}</v>
-            </v>
-            <v class="s-">
-                <v class="countdown-container">
+        <view class="aw2">
+            <view class="apx">
+                <view class="d4">投诉内容：{{itemData.content||''}}</view>
+                <view class="d4">投诉订单：{{itemData.orderSn||''}}</view>
+            </view>
+            <view class="s-">
+                <view class="countdown-container">
                     <block wx:if="{{status==='pending'}}">
-                        <v class="hxp" wx:if="{{day>0}}"> 距处理截止<text class="dj">{{day}}</text>天 </v>
-                        <v class="hxp" wx:else> 距处理截止<text class="dj">{{hour==='00'?'0':hour}}</text>时<text class="dj">{{min==='00'?'0':min}}</text>分<text class="dj">{{sec==='00'?'0':sec}}</text>秒 </v>
+                        <view class="hxp" wx:if="{{day>0}}"> 距处理截止<text class="dj">{{day}}</text>天 </view>
+                        <view class="hxp" wx:else> 距处理截止<text class="dj">{{hour==='00'?'0':hour}}</text>时<text class="dj">{{min==='00'?'0':min}}</text>分<text class="dj">{{sec==='00'?'0':sec}}</text>秒 </view>
                     </block>
-                </v>
-                <v class="btn">{{status==='pending'?'去处理':'去查看'}}</v>
-            </v>
-        </v>
-    </v>
-</v>
+                </view>
+                <view class="btn">{{status==='pending'?'去处理':'去查看'}}</view>
+            </view>
+        </view>
+    </view>
+</view>

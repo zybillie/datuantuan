@@ -1,16 +1,16 @@
 <c bind:close="onClose" showClose="{{false}}">
-    <v class="a-8">
-        <v bindtap="onClose" class="bq"></v>
-        <v class="a-9">分享群聊时，<text class="a-_">打开群待办</text>
-        </v>
-        <v class="a--">
-            <v>只有群主和管理员才有此功能</v>
-            <v bindtap="vg" class="baa">
-                <v class="bab">了解更多</v>
-                <v class="bac"></v>
-            </v>
-        </v>
-        <v class="bad"></v>
+    <view class="a-8">
+        <view bindtap="onClose" class="bq"></view>
+        <view class="a-9">分享群聊时，<text class="a-_">打开群待办</text>
+        </view>
+        <view class="a--">
+            <view>只有群主和管理员才有此功能</view>
+            <view bindtap="vg" class="baa">
+                <view class="bab">了解更多</view>
+                <view class="bac"></view>
+            </view>
+        </view>
+        <view class="bad"></view>
         <button catchtap="onConfirm" class="a4p" data-info="{{groupGuideShareInfo}}" data-type="{{type}}" openType="share"> 知道了 </button>
-    </v>
+    </view>
 </c>

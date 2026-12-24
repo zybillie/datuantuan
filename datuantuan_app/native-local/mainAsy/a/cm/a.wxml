@@ -1,10 +1,10 @@
-<v bindtap="vu" class="m2" wx:if="{{showHintStep===1}}">
+<view bindtap="vu" class="m2" wx:if="{{showHintStep===1}}">
     <a externalStyle="top: {{position.top+5}}px; right:{{position.right}}px;" src="wx/724c" vClass="d"></a>
     <a externalStyle="top: {{position.top+10}}px;" src="wx/2c4b" vClass="bw4"></a>
-</v>
-<v bindtap="vv" class="bw0" wx:if="{{showHintStep===2}}">
-    <v class="gk">
+</view>
+<view bindtap="vv" class="bw0" wx:if="{{showHintStep===2}}">
+    <view class="gk">
         <a externalStyle="top: {{position.top+5}}px; right:{{position.right}}px;" src="wx/d444" vClass="d"></a>
         <a externalStyle="top: {{position.top+15}}px;" src="wx/0020" vClass="bw5"></a>
-    </v>
-</v>
+    </view>
+</view>

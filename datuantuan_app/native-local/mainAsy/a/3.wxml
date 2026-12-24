@@ -1,11 +1,11 @@
 <c bind:close="close">
-    <v class="a5p">
-        <v class="a5q">
-            <v class="a5r" wx:for="{{brandList}}" wx:key="index">
+    <view class="a5p">
+        <view class="a5q">
+            <view class="a5r" wx:for="{{brandList}}" wx:key="index">
                 <a src="{{item.brandPicture}}" vClass="a5s"></a>
-                <v class="a5t" wx:if="{{item.hotSell}}"></v>
-            </v>
-        </v>
-        <v bindtap="tT" class="a5u">去看看</v>
-    </v>
+                <view class="a5t" wx:if="{{item.hotSell}}"></view>
+            </view>
+        </view>
+        <view bindtap="tT" class="a5u">去看看</view>
+    </view>
 </c>

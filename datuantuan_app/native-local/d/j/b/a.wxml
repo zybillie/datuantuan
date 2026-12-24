@@ -1,5 +1,5 @@
 <swiper autoplay circular vertical class="nw" duration="300" easingFunction="easeInOutCubic" interval="3000" wx:if="{{item.showCommentsDataStrList&&item.showCommentsDataStrList.length}}">
     <swiper-item wx:for="{{item.showCommentsDataStrList}}" wx:key="*this">
-        <v class="nx">“<text>{{item}}</text>”</v>
+        <view class="nx">“<text>{{item}}</text>”</view>
     </swiper-item>
 </swiper>

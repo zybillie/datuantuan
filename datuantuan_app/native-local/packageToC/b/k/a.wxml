@@ -1,18 +1,18 @@
 <c bind:close="close" closeType="inner">
-    <v class="a6f">
+    <view class="a6f">
         <a src="wx/8bbc" vClass="auk"></a>
-        <v class="t">订阅成功</v>
-        <v class="ba-">为了避免错过消息提醒，点击继续订阅获取后续消息通知</v>
-        <v class="dd">
-            <v class="bba">
+        <view class="t">订阅成功</view>
+        <view class="ba-">为了避免错过消息提醒，点击继续订阅获取后续消息通知</view>
+        <view class="dd">
+            <view class="bba">
                 <progress active borderRadius="4" color="#07C160" percent="{{100*subscribeTimes/20}}" strokeWidth="8"></progress>
-            </v>
-            <v class="bbb">
-                <v class="bbc">通知次数</v>
-                <v class="bbd">{{subscribeTimes}}</v>
-                <v class="bbc">/20</v>
-            </v>
-        </v>
-        <v bindtap="repeatSubscribe" class="btn"> 继续订阅 </v>
-    </v>
+            </view>
+            <view class="bbb">
+                <view class="bbc">通知次数</view>
+                <view class="bbd">{{subscribeTimes}}</view>
+                <view class="bbc">/20</view>
+            </view>
+        </view>
+        <view bindtap="repeatSubscribe" class="btn"> 继续订阅 </view>
+    </view>
 </c>

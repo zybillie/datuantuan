@@ -1,25 +1,25 @@
 <r style="display: contents">
     <el usePlace title="搜索"></el>
-    <v class="f8l">
-        <v class="ar4">
+    <view class="f8l">
+        <view class="ar4">
             <eg focus onBlurSearch bind:onSearch="handleSearch" exClsSearchAreaClass="epl" exClsSearchClass="bys" placeholder="搜索微信昵称/备注" placeholderStyle="color: #9C9C9C" searchValue="{{realSearchText}}"></eg>
-        </v>
-    </v>
-    <v class="b6p">
-        <v class="gn8 __{{newbieMaskTargetClass}}" wx:if="{{followerList.length}}">
+        </view>
+    </view>
+    <view class="b6p">
+        <view class="gn8 __{{newbieMaskTargetClass}}" wx:if="{{followerList.length}}">
             <s bind:loadMore="loadMore" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" noMoreText="{{followerList.length>0?'没有更多了':''}}" rootMargin="{{200}}">
-                <v class="bsf">
-                    <v class="follower-item-container" wx:for="{{followerList}}" wx:key="userNo">
-                        <v class="h9" wx:if="{{index!==0}}"></v>
+                <view class="bsf">
+                    <view class="follower-item-container" wx:for="{{followerList}}" wx:key="userNo">
+                        <view class="h9" wx:if="{{index!==0}}"></view>
                         <mt bind:handleItemClick="goToMemberPortrait" curUserNo="{{curUserNo}}" data-log="3433078" index="{{index}}" item="{{item}}" sortType="{{sortType}}"></mt>
-                    </v>
-                </v>
+                    </view>
+                </view>
             </s>
             <t deltaHeight="{{138}}"></t>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{!followerList.length&&!hasMore&&!loading}}">
+        </view>
+    </view>
+    <view class="tt" wx:if="{{!followerList.length&&!hasMore&&!loading}}">
         <bw hintText="暂无数据"></bw>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

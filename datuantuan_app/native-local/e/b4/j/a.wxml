@@ -1,4 +1,4 @@
-<v class="bu1" wx:if="{{width>maxWidth}}">
+<view class="bu1" wx:if="{{width>maxWidth}}">
     <text class="bu0" style="font-size: {{fontSize}}rpx; animation: {{duration}}s linear {{delay}}s infinite marquee; {{isActive?'':'animation:none;'}}" wx:for="{{2}}" wx:key="index">{{content}}</text>
-</v>
+</view>
 <text style="font-size: {{fontSize}}rpx;" wx:else>{{content}}</text>

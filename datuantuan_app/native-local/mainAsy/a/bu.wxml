@@ -1,5 +1,5 @@
 <d2 bind:cancel="cancel" bind:chooseChange="chooseChange" disabledMap="{{disabledMap}}" haveBefore="{{haveBefore}}" options="{{options}}" show="{{show}}">
-    <v slot="before">
+    <view slot="before">
         <slot name="before"></slot>
-    </v>
+    </view>
 </d2>

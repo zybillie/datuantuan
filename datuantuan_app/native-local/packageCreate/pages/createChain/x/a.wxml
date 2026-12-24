@@ -1,8 +1,8 @@
 <i overDialog overHeader bindcancel="cancel" bindconfirm="confirm" cancelText="取消" confirmText="{{confirmText}}">
-    <v class="ap4">
+    <view class="ap4">
         <text class="t">{{title}}</text>
         <scroll-view scrollY class="dd">
             <text>{{content}}</text>
         </scroll-view>
-    </v>
+    </view>
 </i>

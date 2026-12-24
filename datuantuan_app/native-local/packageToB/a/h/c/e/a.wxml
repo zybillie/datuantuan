@@ -1,10 +1,10 @@
-<v class="amg">
-    <v class="gf1">
+<view class="amg">
+    <view class="gf1">
         <g externalClass="amh" src="{{item.avatar}}" wx:for="{{groupData.joinGroupUsers}}" wx:key="avatar"></g>
-        <v class="icp" wx:if="{{groupData.remainGroupNum>0}}">
-            <v class="c1o"></v>
-        </v>
-    </v>
-    <v class="icq"> {{utils.getGroupStatusText(groupData,GROUP_BUY_ORDER_STATUS)}} </v>
-    <v class="icr" wx:if="{{groupData.groupStatus===GROUP_BUY_ORDER_STATUS.EXPIRED&&!item.refundingAmount&&!item.refundAmount&&groupData.refundFailMsg}}"> {{groupData.refundFailMsg}} </v>
-</v>
+        <view class="icp" wx:if="{{groupData.remainGroupNum>0}}">
+            <view class="c1o"></view>
+        </view>
+    </view>
+    <view class="icq"> {{utils.getGroupStatusText(groupData,GROUP_BUY_ORDER_STATUS)}} </view>
+    <view class="icr" wx:if="{{groupData.groupStatus===GROUP_BUY_ORDER_STATUS.EXPIRED&&!item.refundingAmount&&!item.refundAmount&&groupData.refundFailMsg}}"> {{groupData.refundFailMsg}} </view>
+</view>

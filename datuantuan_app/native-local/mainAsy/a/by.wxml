@@ -1,26 +1,26 @@
 <p slow bind:close="hide" bodyClass="a9a" show="{{showPanel}}" title="服务评价" wx:if="{{show}}">
-    <v class="a9b" slot="sup-title">
+    <view class="a9b" slot="sup-title">
         <ef bind:onValueChange="af6" data-key="total" starClass="a9c a9d" textClass="a9e a9d" value="{{commentData.score}}"></ef>
-    </v>
-    <v slot="body">
-        <v class="a9f">
-            <v class="lj">猜你想说</v>
+    </view>
+    <view slot="body">
+        <view class="a9f">
+            <view class="lj">猜你想说</view>
             <scroll-view enableFlex scrollX class="a9g">
-                <v bind:tap="Qz" class="a9i" data-from="option" data-value="{{item}}" wx:for="{{COMMENT_PHRASES}}" wx:key="index">{{item}}</v>
-                <v class="a9h"></v>
+                <view bind:tap="Qz" class="a9i" data-from="option" data-value="{{item}}" wx:for="{{COMMENT_PHRASES}}" wx:key="index">{{item}}</view>
+                <view class="a9h"></view>
             </scroll-view>
-        </v>
+        </view>
         <textarea disableDefaultPadding bind:blur="blur" bind:focus="focus" bind:input="Qz" class="aq7" focus="{{focusOn}}" placeholder="交易过程中您遇到任何问题都可以写在这里" placeholderStyle="color: #9c9c9c" value="{{commentData.commentText}}"></textarea>
-        <v class="amw">
+        <view class="amw">
             <ee canEdit bind:addImage="aga" bind:deleteGallery="af_" bind:onGalleryUrlChange="af9" closeClass="bq" countOneLine="{{3}}" galleryUrl="{{commentData.commentImages}}" grap="{{30}}" imgClass="e_" itemClass="uz" itemHeight="{{176}}" itemWidth="{{176}}" length="{{COMMENT_MAX_PIC_NUM}}"></ee>
-            <v class="gt" wx:if="{{showAddDetailTip&&commentData.score<=2&&commentData.score>0}}">建议补充相关凭证，便于团长改善服务</v>
-        </v>
-        <v bind:tap="agb" class="lf">提交评价</v>
-        <v bind:tap="af8" class="dx">
+            <view class="gt" wx:if="{{showAddDetailTip&&commentData.score<=2&&commentData.score>0}}">建议补充相关凭证，便于团长改善服务</view>
+        </view>
+        <view bind:tap="agb" class="lf">提交评价</view>
+        <view bind:tap="af8" class="dx">
             <m select="{{commentData.isAnonymous}}"></m>
-            <v class="lj">匿名评价<text class="lq">（匿名后你的头像及昵称将被隐藏）</text>
-            </v>
-        </v>
+            <view class="lj">匿名评价<text class="lq">（匿名后你的头像及昵称将被隐藏）</text>
+            </view>
+        </view>
         <t wx:if="{{showBottomArea}}"></t>
-    </v>
+    </view>
 </p>

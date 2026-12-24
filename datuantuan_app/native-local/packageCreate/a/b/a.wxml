@@ -1,14 +1,14 @@
 <c showClose="{{false}}" wx:if="{{showDialog}}">
-    <v class="dnb">
-        <v class="dnc">{{editLabel}}{{specLabel}}</v>
-        <v class="ak3">
-            <v class="lj">规格名称</v>
+    <view class="dnb">
+        <view class="dnc">{{editLabel}}{{specLabel}}</view>
+        <view class="ak3">
+            <view class="lj">规格名称</view>
             <input focus bindblur="handleStandardBlur" bindinput="L" class="y4" cursorSpacing="{{104}}" data-maxlength="{{30}}" data-path="inputValue" placeholder="请输入{{specLabel}}名称" placeholderClass="aam" value="{{inputValue}}"></input>
-        </v>
-        <v class="dnd" wx:if="{{showEditWarning}}">修改后，当前规格详细信息需重新填写</v>
-        <v class="dne">
-            <v bind:tap="handleClose" class="btn u6">取消</v>
-            <v bind:tap="handleConfirm" class="btn lm">保存</v>
-        </v>
-    </v>
+        </view>
+        <view class="dnd" wx:if="{{showEditWarning}}">修改后，当前规格详细信息需重新填写</view>
+        <view class="dne">
+            <view bind:tap="handleClose" class="btn u6">取消</view>
+            <view bind:tap="handleConfirm" class="btn lm">保存</view>
+        </view>
+    </view>
 </c>

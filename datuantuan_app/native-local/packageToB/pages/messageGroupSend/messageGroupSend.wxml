@@ -1,47 +1,47 @@
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="handleInterceptBack" title="客服通知"></el>
-    <v class="b0m">
-        <v class="gr">每天可以给团长各发1次群发消息</v>
-        <v bindtap="navToMsgGroupSendLanding" class="gnd">点击了解帮卖群发规则</v>
-    </v>
-    <v class="gne">
-        <v bind:tap="handleSelectCheckbox" class="gnf {{!item.value||!item.remain?'b':''}}" data-item="{{item}}" wx:for="{{informObjectArray}}" wx:key="index">
-            <v class="q_">
-                <v class="t">
+    <view class="b0m">
+        <view class="gr">每天可以给团长各发1次群发消息</view>
+        <view bindtap="navToMsgGroupSendLanding" class="gnd">点击了解帮卖群发规则</view>
+    </view>
+    <view class="gne">
+        <view bind:tap="handleSelectCheckbox" class="gnf {{!item.value||!item.remain?'b':''}}" data-item="{{item}}" wx:for="{{informObjectArray}}" wx:key="index">
+            <view class="q_">
+                <view class="t">
                     <m disabled="{{!item.value||!item.remain}}" select="{{item.checked}}"></m>
-                    <v class="gng">{{item.label}}({{item.value}})</v>
-                </v>
-                <v>今日剩余<text class="ll">{{item.remain}}</text>次通知次数</v>
-            </v>
-            <v bind:tap="goToSelectHelpSellReceiver" class="dxh" data-idx="{{index}}" data-scene="{{item.scene}}" wx:if="{{item.checked}}">
-                <v>{{item.helpSellUserNoList.length?'已选'+item.helpSellUserNoList.length+'人':'请去选择'+item.label}}</v>
-                <v class="d"></v>
-            </v>
-        </v>
-    </v>
-    <v class="gnh">
-        <v class="gni">
+                    <view class="gng">{{item.label}}({{item.value}})</view>
+                </view>
+                <view>今日剩余<text class="ll">{{item.remain}}</text>次通知次数</view>
+            </view>
+            <view bind:tap="goToSelectHelpSellReceiver" class="dxh" data-idx="{{index}}" data-scene="{{item.scene}}" wx:if="{{item.checked}}">
+                <view>{{item.helpSellUserNoList.length?'已选'+item.helpSellUserNoList.length+'人':'请去选择'+item.label}}</view>
+                <view class="d"></view>
+            </view>
+        </view>
+    </view>
+    <view class="gnh">
+        <view class="gni">
             <textarea bindinput="handleInputMessage" class="gnj" maxlength="{{messageMaxLength+10}}" placeholder="消息通知将通过快团团公众号发送，用户可在聊天系统消息内接收信息" placeholderClass="b4a" value="{{messageContent}}"></textarea>
-            <v class="gnk">{{messageContent.length||0}}/{{messageMaxLength}}</v>
-        </v>
-        <v class="gnl">
+            <view class="gnk">{{messageContent.length||0}}/{{messageMaxLength}}</view>
+        </view>
+        <view class="gnl">
             <ee canEdit bind:addImage="addImage" bind:changeImage="changeImage" bind:deleteGallery="deleteGallery" bind:onGalleryUrlChange="handleGalleryUrlChange" galleryUrl="{{galleryUrl}}" grap="{{24}}" itemBorderRadius="{{10}}" itemHeight="{{212}}" itemWidth="{{212}}" length="{{galleryUrlMaxLength}}"></ee>
-        </v>
-        <v class="gnm">
-            <v class="gnn"></v>
-            <v class="gno">{{title}}</v>
-        </v>
-    </v>
-    <v class="gnp">
+        </view>
+        <view class="gnm">
+            <view class="gnn"></view>
+            <view class="gno">{{title}}</view>
+        </view>
+    </view>
+    <view class="gnp">
         <button bind:tap="handleConfirm" class="gnq">确定</button>
         <t></t>
-    </v>
+    </view>
     <i overDialog wxModal bind:close="close" bind:confirm="{{messageDialog.confirm}}" id="messageDialog">
-        <v class="eza" style="{{messageDialog.style||''}}">
+        <view class="eza" style="{{messageDialog.style||''}}">
             <block wx:for="{{messageDialog.contentList}}">
                 <text class="ll" wx:if="{{item.point}}">{{item.text}}</text>
                 <block wx:else>{{item.text}}</block>
             </block>
-        </v>
+        </view>
     </i>
 </r>

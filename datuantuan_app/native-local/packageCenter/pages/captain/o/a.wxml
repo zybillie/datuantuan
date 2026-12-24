@@ -1,17 +1,17 @@
 <c bind:close="close" closeType="act">
-    <v class="hlg">
-        <v class="ess">
-            <v class="left">
-                <v class="j2">店铺优惠券</v>
-                <v class="d1">领取后{{couponInfo.duration}}天内有效</v>
-            </v>
-            <v class="right">
-                <v class="g5">
-                    <text>¥</text>{{couponInfo.couponAmountYuan}}</v>
-                <v class="dde">{{couponInfo.eventType===35?'无门槛':'满'+couponInfo.couponThresholdYuan}}</v>
-            </v>
-        </v>
-        <v class="dl">该优惠可在该团长的团购中使用</v>
+    <view class="hlg">
+        <view class="ess">
+            <view class="left">
+                <view class="j2">店铺优惠券</view>
+                <view class="d1">领取后{{couponInfo.duration}}天内有效</view>
+            </view>
+            <view class="right">
+                <view class="g5">
+                    <text>¥</text>{{couponInfo.couponAmountYuan}}</view>
+                <view class="dde">{{couponInfo.eventType===35?'无门槛':'满'+couponInfo.couponThresholdYuan}}</view>
+            </view>
+        </view>
+        <view class="dl">该优惠可在该团长的团购中使用</view>
         <a bindtap="close" src="wx/d837" vClass="btn"></a>
-    </v>
+    </view>
 </c>

@@ -1,23 +1,23 @@
 <r style="display: contents">
     <el title="店铺装修"></el>
-    <v class="gk" style="margin-top: {{kttHeader.navBarHeight}}px">
-        <v class="aiy {{index===1?'fgf':''}}" wx:for="{{TEMPLATES}}">
-            <v bindtap="Pm" class="fs {{item.key===styleTemplateType?'lz':''}}" data-key="{{item.key}}">
+    <view class="gk" style="margin-top: {{kttHeader.navBarHeight}}px">
+        <view class="aiy {{index===1?'fgf':''}}" wx:for="{{TEMPLATES}}">
+            <view bindtap="Pm" class="fs {{item.key===styleTemplateType?'lz':''}}" data-key="{{item.key}}">
                 <a mode="widthFix" src="{{item.image}}" vClass="e_"></a>
-            </v>
-            <v bindtap="handleSelect" class="ah-" data-key="{{item.key}}">
-                <v class="deu">
+            </view>
+            <view bindtap="handleSelect" class="ah-" data-key="{{item.key}}">
+                <view class="deu">
                     <m select="{{item.key===styleTemplateType}}"></m>
-                    <v class="d4">{{item.title}}</v>
-                </v>
-            </v>
-        </v>
+                    <view class="d4">{{item.title}}</view>
+                </view>
+            </view>
+        </view>
         <t></t>
-    </v>
-    <v class="fbs">
-        <v bindtap="handleConfirm" class="vt">
-            <v class="btn {{styleTemplateType===defaultTemplateType?'b':''}}">{{styleTemplateType===defaultTemplateType?'使用中':'立即使用'}}</v>
-        </v>
+    </view>
+    <view class="fbs">
+        <view bindtap="handleConfirm" class="vt">
+            <view class="btn {{styleTemplateType===defaultTemplateType?'b':''}}">{{styleTemplateType===defaultTemplateType?'使用中':'立即使用'}}</view>
+        </view>
         <t></t>
-    </v>
+    </view>
 </r>

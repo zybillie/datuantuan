@@ -1,99 +1,99 @@
 <r style="display: contents">
     <el usePlace title="团购优惠券"></el>
-    <v class="c1_ {{couponList.length?'':'c6w'}}">
-        <v class="b51" style="top: {{navBarHeight}}px">
-            <v class="tab-wrap">
-                <v bindtap="handleChangeTab" class="tab-item" data-type="{{item.type}}" wx:for="{{TAB_LIST}}" wx:key="index">
-                    <v class="a1f {{tabType===item.type?'a0l':''}}">{{item.name}}</v>
-                </v>
-            </v>
-            <v class="c6x" wx:if="{{$gray.doubleEleActivitiesRedPacket}}">12.3-12.16期间发放优惠券，享12.12氛围，冲刺大促销售额</v>
-        </v>
+    <view class="c1_ {{couponList.length?'':'c6w'}}">
+        <view class="b51" style="top: {{navBarHeight}}px">
+            <view class="tab-wrap">
+                <view bindtap="handleChangeTab" class="tab-item" data-type="{{item.type}}" wx:for="{{TAB_LIST}}" wx:key="index">
+                    <view class="a1f {{tabType===item.type?'a0l':''}}">{{item.name}}</view>
+                </view>
+            </view>
+            <view class="c6x" wx:if="{{$gray.doubleEleActivitiesRedPacket}}">12.3-12.16期间发放优惠券，享12.12氛围，冲刺大促销售额</view>
+        </view>
         <s bind:loadMore="queryCouponList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{couponList.length||loadMoreError}}">
-            <v class="akd" wx:for="{{couponList}}" wx:key="index">
-                <v class="c60 {{item.status===STATUS_TYPE.using?'':'c61'}}">
-                    <v class="dh">
-                        <v class="g5 {{item.couponAmountYuan.length>4?'c62':''}}">
-                            <text>¥</text>{{item.couponAmountYuan}}</v>
-                        <v class="j0" wx:if="{{item.eventType===INPUT_COUPON_TYPE.normal}}">无门槛</v>
-                        <v class="j0" wx:else>满{{item.couponThresholdYuan}}可用</v>
-                    </v>
-                    <v class="avk">
-                        <v bindtap="handleViewActivity" class="akj c2_" data-activity-no="{{item.activityNo}}" wx:if="{{item.activityNo}}">指定团购可用</v>
-                        <v class="akj" wx:else>全部团购可用</v>
-                        <v class="d1">领取后{{item.couponPeriod}}天内有效</v>
-                        <v class="ags">已领取/剩余：{{item.sendNum}}/{{item.remainNum}}</v>
-                    </v>
-                </v>
-                <v class="c64">
-                    <v class="c1n">{{item.createdTime}}创建</v>
+            <view class="akd" wx:for="{{couponList}}" wx:key="index">
+                <view class="c60 {{item.status===STATUS_TYPE.using?'':'c61'}}">
+                    <view class="dh">
+                        <view class="g5 {{item.couponAmountYuan.length>4?'c62':''}}">
+                            <text>¥</text>{{item.couponAmountYuan}}</view>
+                        <view class="j0" wx:if="{{item.eventType===INPUT_COUPON_TYPE.normal}}">无门槛</view>
+                        <view class="j0" wx:else>满{{item.couponThresholdYuan}}可用</view>
+                    </view>
+                    <view class="avk">
+                        <view bindtap="handleViewActivity" class="akj c2_" data-activity-no="{{item.activityNo}}" wx:if="{{item.activityNo}}">指定团购可用</view>
+                        <view class="akj" wx:else>全部团购可用</view>
+                        <view class="d1">领取后{{item.couponPeriod}}天内有效</view>
+                        <view class="ags">已领取/剩余：{{item.sendNum}}/{{item.remainNum}}</view>
+                    </view>
+                </view>
+                <view class="c64">
+                    <view class="c1n">{{item.createdTime}}创建</view>
                     <block wx:if="{{item.status===STATUS_TYPE.using}}">
-                        <v bindtap="handlePause" class="c65 c66" data-event-no="{{item.eventNo}}">停用</v>
-                        <v bindtap="handleLookDetail" class="c65 c66" data-event-no="{{item.eventNo}}">详情</v>
-                        <v bindtap="handleShare" class="c65" data-activity-no="{{item.activityNo}}" data-event-no="{{item.eventNo}}" data-period="{{item.couponPeriod}}">立即分享</v>
+                        <view bindtap="handlePause" class="c65 c66" data-event-no="{{item.eventNo}}">停用</view>
+                        <view bindtap="handleLookDetail" class="c65 c66" data-event-no="{{item.eventNo}}">详情</view>
+                        <view bindtap="handleShare" class="c65" data-activity-no="{{item.activityNo}}" data-event-no="{{item.eventNo}}" data-period="{{item.couponPeriod}}">立即分享</view>
                     </block>
-                    <v bindtap="handleLookDetail" class="c65" data-event-no="{{item.eventNo}}" wx:else>详情</v>
-                </v>
-                <v class="c63" wx:if="{{item.status===STATUS_TYPE.using&&index===0&&freqShowStore[FREQUENCY_SHOW_KEY.shareInputCouponTips]}}"></v>
-                <v class="c6y" wx:if="{{item.status===STATUS_TYPE.paused}}"></v>
-                <v class="c6y c6z" wx:if="{{item.status===STATUS_TYPE.received}}"></v>
-            </v>
+                    <view bindtap="handleLookDetail" class="c65" data-event-no="{{item.eventNo}}" wx:else>详情</view>
+                </view>
+                <view class="c63" wx:if="{{item.status===STATUS_TYPE.using&&index===0&&freqShowStore[FREQUENCY_SHOW_KEY.shareInputCouponTips]}}"></view>
+                <view class="c6y" wx:if="{{item.status===STATUS_TYPE.paused}}"></view>
+                <view class="c6y c6z" wx:if="{{item.status===STATUS_TYPE.received}}"></view>
+            </view>
         </s>
-        <v class="s-">
-            <v class="jr">
-                <v bindtap="handleToGuide" class="cni">
-                    <v class="cqr"></v>
-                    <v class="c67">更多玩法</v>
-                </v>
-                <v bindtap="handleCreate" class="by1">创建优惠券</v>
-                <v class="c68" wx:if="{{$gray.doubleEleActivitiesRedPacket}}"></v>
-            </v>
+        <view class="s-">
+            <view class="jr">
+                <view bindtap="handleToGuide" class="cni">
+                    <view class="cqr"></view>
+                    <view class="c67">更多玩法</view>
+                </view>
+                <view bindtap="handleCreate" class="by1">创建优惠券</view>
+                <view class="c68" wx:if="{{$gray.doubleEleActivitiesRedPacket}}"></view>
+            </view>
             <t></t>
-        </v>
+        </view>
         <t></t>
-    </v>
-    <v class="tt" wx:if="{{!isLoading&&!couponList.length}}">
+    </view>
+    <view class="tt" wx:if="{{!isLoading&&!couponList.length}}">
         <bw hintText="暂无优惠券" type="order"></bw>
-    </v>
+    </view>
     <j6 activityInfo="{{activityInfo}}" bind:close="setDataBooleanChange" data-path="showActivityDetail" show="{{showActivityDetail}}"></j6>
     <p slow bind:close="cancelModal" show="{{showDetail}}" title="领用详情" titleClass="bk_">
-        <v class="clp" slot="sup-title" wx:if="{{totalNum}}">共{{totalNum}}个，已领<text>{{sendNum}}</text>个</v>
-        <v class="c3a" slot="body">
+        <view class="clp" slot="sup-title" wx:if="{{totalNum}}">共{{totalNum}}个，已领<text>{{sendNum}}</text>个</view>
+        <view class="c3a" slot="body">
             <scroll-view scrollY style="height: 704rpx; padding-left: 32rpx">
                 <s bind:loadMore="queryUserList" hasMore="{{userHasMore}}" loadMoreError="{{userLoadMoreError}}" loading="{{isUserLoading}}" noMoreText="" wx:if="{{userList.length||userLoadMoreError}}">
-                    <v class="l7" wx:for="{{userList}}" wx:key="index">
+                    <view class="l7" wx:for="{{userList}}" wx:key="index">
                         <j externalClass="h" src="{{item.avatar}}"></j>
-                        <v class="ahj">
-                            <v class="j2">{{item.userName}}</v>
-                            <v class="a6l">{{item.createdTime}}</v>
-                        </v>
-                        <v class="c69">{{item.expireTime}}到期</v>
-                    </v>
+                        <view class="ahj">
+                            <view class="j2">{{item.userName}}</view>
+                            <view class="a6l">{{item.createdTime}}</view>
+                        </view>
+                        <view class="c69">{{item.expireTime}}到期</view>
+                    </view>
                 </s>
                 <bw hintText="暂无领取记录" type="order" wx:elif="{{!isUserLoading&&!userList.length}}"></bw>
             </scroll-view>
             <t></t>
-        </v>
+        </view>
     </p>
     <c bind:close="closeInputModal" closeType="inner" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.showInputCouponModal]&&isFirstCreate}}">
-        <v class="c6-">
-            <v class="b0p">
-                <v>开启快团团输入法</v>
-                <v>在微信中一键发券</v>
-            </v>
+        <view class="c6-">
+            <view class="b0p">
+                <view>开启快团团输入法</view>
+                <view>在微信中一键发券</view>
+            </view>
             <a src="wx/620b.png" vClass="c7a"></a>
-            <v bindtap="handleInputModal" class="by1 c6_">立即开启</v>
-        </v>
+            <view bindtap="handleInputModal" class="by1 c6_">立即开启</view>
+        </view>
     </c>
     <c bind:close="closeCompanyModal" closeType="inner" wx:if="{{!showInputCouponModal&&freqShowStore[FREQUENCY_SHOW_KEY.showCompanyCouponModal]}}">
-        <v class="c6-">
-            <v class="b0p">
-                <v>企业微信聊天中</v>
-                <v>可以发送优惠券了</v>
-            </v>
+        <view class="c6-">
+            <view class="b0p">
+                <view>企业微信聊天中</view>
+                <view>可以发送优惠券了</view>
+            </view>
             <a src="wx/620b.png" vClass="c7a"></a>
-            <v bindtap="handleCompanyModal" class="by1 c6_">查看使用方法</v>
-        </v>
+            <view bindtap="handleCompanyModal" class="by1 c6_">查看使用方法</view>
+        </view>
     </c>
     <an id="_wxModal"></an>
     <eu canShowShortLink bind:close="u" preLoad="{{false}}" shareParams="{{$shareInfoPosterMap[SERVER_SHARE_SCENE.INPUT_COUPON]}}" show="{{$shareConfig.show}}"></eu>

@@ -1,33 +1,33 @@
 <r style="display: contents">
     <el usePlace title="不配送地区"></el>
-    <v class="dfx">
-        <v class="ck-">
-            <v class="dfy">
-                <v class="dfz">
-                    <v class="df0">{{provinceName}}</v>
-                    <v class="df1">({{selectedCityCount}}/{{cityIdList.length}})</v>
-                </v>
-                <v class="dfp">
-                    <v class="df2" wx:for="{{cityIdList}}" wx:key="index">
-                        <v bindtap="handleTapCity" class="r8" data-city-id="{{item}}">
+    <view class="dfx">
+        <view class="ck-">
+            <view class="dfy">
+                <view class="dfz">
+                    <view class="df0">{{provinceName}}</view>
+                    <view class="df1">({{selectedCityCount}}/{{cityIdList.length}})</view>
+                </view>
+                <view class="dfp">
+                    <view class="df2" wx:for="{{cityIdList}}" wx:key="index">
+                        <view bindtap="handleTapCity" class="r8" data-city-id="{{item}}">
                             <m select="{{cityMap[item].checkStatus===CheckStatus.SELECTED}}"></m>
-                        </v>
-                        <v bindtap="handleTapCityDetail" class="df3" data-city-id="{{item}}"> {{cityMap[item].region_name}}({{cityMap[item].selectedDistinctCount||0}}/{{cityMap[item].children.length}}) <v class="d"></v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
+                        </view>
+                        <view bindtap="handleTapCityDetail" class="df3" data-city-id="{{item}}"> {{cityMap[item].region_name}}({{cityMap[item].selectedDistinctCount||0}}/{{cityMap[item].children.length}}) <view class="d"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
         <t></t>
-        <v class="dfs bcp">
-            <v class="bk6">
-                <v bindtap="handleTapAll" class="b-c">
-                    <v class="r8">
+        <view class="dfs bcp">
+            <view class="bk6">
+                <view bindtap="handleTapAll" class="b-c">
+                    <view class="r8">
                         <m select="{{isSelectAll}}"></m>
-                    </v> 全选 </v>
-                <v bindtap="handleSubmit" class="btn">确定</v>
-            </v>
+                    </view> 全选 </view>
+                <view bindtap="handleSubmit" class="btn">确定</view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </r>

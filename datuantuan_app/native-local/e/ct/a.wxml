@@ -1,21 +1,21 @@
 <c bind:close="close" closeType="act" wx:if="{{showQrCode}}">
-    <v class="ak0" wx:if="{{showTipDialog}}">
-        <v class="t">
+    <view class="ak0" wx:if="{{showTipDialog}}">
+        <view class="t">
             <a src="wx/0e48"></a>自提/同城订单<text>收货率较低</text>
-        </v>
-        <v class="ak1">为不影响使用,团员提货时请扫码核销</v>
+        </view>
+        <view class="ak1">为不影响使用,团员提货时请扫码核销</view>
         <a mode="widthFix" src="{{qrCodeData.url}}" vClass="ak2"></a>
-        <v bind:tap="saveQrCode" class="btn akz">保存图片, 团员提货时扫码核销</v>
-    </v>
-    <v class="ak3" wx:else>
-        <v class="t">团员核销有利于提升收货率</v>
+        <view bind:tap="saveQrCode" class="btn akz">保存图片, 团员提货时扫码核销</view>
+    </view>
+    <view class="ak3" wx:else>
+        <view class="t">团员核销有利于提升收货率</view>
         <a mode="widthFix" src="{{qrCodeData.url}}" vClass="e_"></a>
-        <v bind:tap="saveQrCode" class="btn">保存图片, 团员提货时扫码核销</v>
-        <v class="wz"> 选择自提点核销码<v bind:tap="showEmailDialog" class="ak4">
-                <v class="yw">导出</v>
-                <v class="d"></v>
-            </v>
-        </v>
-    </v>
+        <view bind:tap="saveQrCode" class="btn">保存图片, 团员提货时扫码核销</view>
+        <view class="wz"> 选择自提点核销码<view bind:tap="showEmailDialog" class="ak4">
+                <view class="yw">导出</view>
+                <view class="d"></view>
+            </view>
+        </view>
+    </view>
 </c>
 <cy bind:close="close" bind:submit="submitEmail" exportType="SITE_QR_CODE" wx:if="{{isShowEmailDialog}}"></cy>

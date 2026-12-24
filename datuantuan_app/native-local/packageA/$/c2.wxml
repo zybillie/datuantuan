@@ -1,31 +1,31 @@
-<v class="abc" wx:if="{{goodsStatusTipList.length||goodsList.length}}">
-    <v class="abk" wx:if="{{goodsStatusTipList.length}}">
-        <v bind:tap="pI" class="goods-info-item" data-idx="{{index}}" wx:for="{{goodsStatusTipList}}" wx:key="goodsId">
-            <v class="s7">
+<view class="abc" wx:if="{{goodsStatusTipList.length||goodsList.length}}">
+    <view class="abk" wx:if="{{goodsStatusTipList.length}}">
+        <view bind:tap="pI" class="goods-info-item" data-idx="{{index}}" wx:for="{{goodsStatusTipList}}" wx:key="goodsId">
+            <view class="s7">
                 <a mode="aspectFill" src="{{item.picUrl}}" vClass="abl"></a>
-                <v class="abm">
+                <view class="abm">
                     <a src="{{item.hintInfo.url}}" vClass="abn"></a>
                     <text class="lj">{{item.hintInfo.label}}</text>
-                </v>
-            </v>
-            <v class="_a">{{item.goodsName}}</v>
-            <v class="abo">
-                <text class="azy">¥</text>{{item.fmtPrice}} </v>
-        </v>
-    </v>
-    <v bind:tap="showGoodsList" class="abd" wx:else>
-        <v class="abe" wx:for="{{goodsList}}" wx:key="index">
+                </view>
+            </view>
+            <view class="_a">{{item.goodsName}}</view>
+            <view class="abo">
+                <text class="azy">¥</text>{{item.fmtPrice}} </view>
+        </view>
+    </view>
+    <view bind:tap="showGoodsList" class="abd" wx:else>
+        <view class="abe" wx:for="{{goodsList}}" wx:key="index">
             <a src="{{item.imgUrl}}"></a>
-            <v class="ep">
-                <v class="abf"> ￥{{item.fmtPrice}} </v>
-            </v>
-        </v>
-        <v class="abe" wx:if="{{goodsCount}}">
-            <v class="abg">
-                <v class="abh">{{goodsCount}}</v>
-                <v class="abi">全部商品</v>
-            </v>
-        </v>
-    </v>
-    <v class="abj"></v>
-</v>
+            <view class="ep">
+                <view class="abf"> ￥{{item.fmtPrice}} </view>
+            </view>
+        </view>
+        <view class="abe" wx:if="{{goodsCount}}">
+            <view class="abg">
+                <view class="abh">{{goodsCount}}</view>
+                <view class="abi">全部商品</view>
+            </view>
+        </view>
+    </view>
+    <view class="abj"></view>
+</view>

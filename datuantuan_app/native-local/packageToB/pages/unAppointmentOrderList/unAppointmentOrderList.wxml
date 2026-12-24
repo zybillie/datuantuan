@@ -1,23 +1,23 @@
 <r style="display: contents">
     <el usePlace title="明星团发货即将超时"></el>
-    <v class="be5" wx:if="{{orderList.length>0||starOrdertotal}}">
-        <v class="bj3">
-            <v class="t">
+    <view class="be5" wx:if="{{orderList.length>0||starOrdertotal}}">
+        <view class="bj3">
+            <view class="t">
                 <g src="https://promotion.pddpic.com/promo/ktt/wx/dc4c.png.slim.png"></g>订单数：<text>{{starOrdertotal}}</text>
-            </v>
-            <v class="lq">即将超过72小时发货，请尽快处理，<text>避免逾期扣款</text>
-            </v>
-        </v>
-        <v class="aj6">
-            <v class="ub">
+            </view>
+            <view class="lq">即将超过72小时发货，请尽快处理，<text>避免逾期扣款</text>
+            </view>
+        </view>
+        <view class="aj6">
+            <view class="ub">
                 <s bind:loadMore="loadMoreOrderList" hasMore="{{hasMore}}" loading="{{isFetching}}" noMoreText="{{orderList.length>0?'没有更多了':''}}" rootMargin="{{1000}}">
                     <b2 bind:updateListItem="updateListItem" bind:updateListItemWithData="updateListItemWithData" index="{{index}}" item="{{item}}" itemWrapClass="item-wrap" wx:for="{{orderList}}" wx:key="parentOrderSn"></b2>
                 </s>
-            </v>
-        </v>
-    </v>
-    <v class="tt" wx:elif="{{!hasMore&&!isFetching}}">
+            </view>
+        </view>
+    </view>
+    <view class="tt" wx:elif="{{!hasMore&&!isFetching}}">
         <bw hintText="当前暂无发货即将超时订单"></bw>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

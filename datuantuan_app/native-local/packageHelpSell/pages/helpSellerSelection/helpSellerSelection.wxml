@@ -1,89 +1,89 @@
 <r style="display: contents">
     <el usePlace title="帮卖团长筛选"></el>
-    <v class="be5">
-        <v class="aiy ex1">
-            <v class="b4s">
-                <v class="t">筛选设置</v>
-            </v>
-            <v class="ctr">
-                <v class="rt" wx:if="{{timeRangeText}}">
-                    <v class="left">筛选时间范围</v>
-                    <v class="right">{{timeRangeText}}</v>
-                </v>
-                <v class="rt" wx:if="{{ruleTextList.length}}">
-                    <v class="left">筛选条件</v>
-                    <v class="right">
+    <view class="be5">
+        <view class="aiy ex1">
+            <view class="b4s">
+                <view class="t">筛选设置</view>
+            </view>
+            <view class="ctr">
+                <view class="rt" wx:if="{{timeRangeText}}">
+                    <view class="left">筛选时间范围</view>
+                    <view class="right">{{timeRangeText}}</view>
+                </view>
+                <view class="rt" wx:if="{{ruleTextList.length}}">
+                    <view class="left">筛选条件</view>
+                    <view class="right">
                         <block wx:for="{{ruleTextList}}">
                             <text>{{item}}</text>
-                            <v></v>
+                            <view></view>
                         </block>
-                    </v>
-                </v>
-                <v class="rt">
-                    <v class="left">筛选条件规则</v>
-                    <v class="right">{{conditionText}}</v>
-                </v>
-            </v>
-        </v>
-        <v class="aiy table-card">
-            <v class="b4s">
-                <v class="t">筛选团长</v>
-            </v>
-            <v class="list-card" wx:if="{{hasMore||filterHelpSellerList.length}}">
+                    </view>
+                </view>
+                <view class="rt">
+                    <view class="left">筛选条件规则</view>
+                    <view class="right">{{conditionText}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="aiy table-card">
+            <view class="b4s">
+                <view class="t">筛选团长</view>
+            </view>
+            <view class="list-card" wx:if="{{hasMore||filterHelpSellerList.length}}">
                 <s bindloadMore="loadFilterHelpSellerList" hasMore="{{hasMore}}" loading="{{loading}}" noMoreText="" rootMargin="{{300}}">
-                    <v class="c_8">
-                        <v class="ex2">
-                            <v class="mn">
-                                <v class="euu ex4"></v>
-                                <v class="euu">团长信息</v>
-                            </v>
-                            <v class="dju">
-                                <v bind:tap="handleSelect" class="mk" data-index="{{index}}" wx:for="{{filterHelpSellerList}}" wx:key="userNo">
-                                    <v class="mm ex9">
+                    <view class="c_8">
+                        <view class="ex2">
+                            <view class="mn">
+                                <view class="euu ex4"></view>
+                                <view class="euu">团长信息</view>
+                            </view>
+                            <view class="dju">
+                                <view bind:tap="handleSelect" class="mk" data-index="{{index}}" wx:for="{{filterHelpSellerList}}" wx:key="userNo">
+                                    <view class="mm ex9">
                                         <m select="{{item.selected}}"></m>
-                                    </v>
-                                    <v class="mm ex_">
-                                        <v class="h">
+                                    </view>
+                                    <view class="mm ex_">
+                                        <view class="h">
                                             <a src="{{item.avatar}}" vClass="g3" webp="{{false}}"></a>
-                                        </v>
-                                        <v class="j">{{item.nickname}}</v>
-                                    </v>
-                                </v>
-                            </v>
-                        </v>
+                                        </view>
+                                        <view class="j">{{item.nickname}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
                         <scroll-view enableFlex scrollX bindscroll="handleScroll" class="dl_ {{showLeftShadow?'ex3':''}}">
-                            <v class="mn">
-                                <v class="euu ex5">帮卖金额</v>
-                                <v class="euu ex5">推荐团长</v>
-                                <v class="euu">成为帮卖团长天数</v>
-                            </v>
-                            <v class="dju">
-                                <v bind:tap="handleSelect" class="mk" data-index="{{index}}" wx:for="{{filterHelpSellerList}}" wx:key="userNo">
-                                    <v class="mm ex6 ex7">¥{{item.fmtHelpOrderAmt}}</v>
-                                    <v class="mm ex6">{{item.recUserCnt}}</v>
-                                    <v class="mm ex8">{{item.helpSellDay||0}}</v>
-                                </v>
-                            </v>
+                            <view class="mn">
+                                <view class="euu ex5">帮卖金额</view>
+                                <view class="euu ex5">推荐团长</view>
+                                <view class="euu">成为帮卖团长天数</view>
+                            </view>
+                            <view class="dju">
+                                <view bind:tap="handleSelect" class="mk" data-index="{{index}}" wx:for="{{filterHelpSellerList}}" wx:key="userNo">
+                                    <view class="mm ex6 ex7">¥{{item.fmtHelpOrderAmt}}</view>
+                                    <view class="mm ex6">{{item.recUserCnt}}</view>
+                                    <view class="mm ex8">{{item.helpSellDay||0}}</view>
+                                </view>
+                            </view>
                         </scroll-view>
-                    </v>
+                    </view>
                 </s>
-            </v>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{!hasMore&&!filterHelpSellerList.length}}">
+            </view>
+        </view>
+    </view>
+    <view class="tt" wx:if="{{!hasMore&&!filterHelpSellerList.length}}">
         <bw hintText="暂无数据"></bw>
-    </v>
+    </view>
     <t deltaHeight="162"></t>
-    <v class="dt1">
-        <v class="ha">
-            <v bindtap="handleSelectAll" class="ax2">
+    <view class="dt1">
+        <view class="ha">
+            <view bindtap="handleSelectAll" class="ax2">
                 <m select="{{selectAll}}"></m>
                 <text>全选</text>
-            </v>
-            <v bindtap="handleUnbindHelpSell" class="lm"> 确定解除帮卖关系<block wx:if="{{selectedList.length}}">({{selectedList.length}})</block>
-            </v>
-        </v>
+            </view>
+            <view bindtap="handleUnbindHelpSell" class="lm"> 确定解除帮卖关系<block wx:if="{{selectedList.length}}">({{selectedList.length}})</block>
+            </view>
+        </view>
         <t></t>
-    </v>
+    </view>
     <an id="_wxModal"></an>
 </r>

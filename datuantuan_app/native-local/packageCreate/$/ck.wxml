@@ -1,15 +1,15 @@
 <i bind:cancel="cancel" bind:confirm="submit" cancelText="再想想" confirmText="确认" contentClass="vu">
-    <v class="vv">
-        <v class="vw">确认发送红包？</v>
-        <v class="vx" wx:if="{{isExclusivePacket}}">红包将自动发送到团员的优惠账户</v>
-        <v class="vx" wx:elif="{{showRange&&rangeText}}">{{rangeText}}，金额由{{isFromMall?'团长':'官方'}}承担</v>
-        <v class="vx" wx:else>红包合计{{totalAmount}}元，金额由{{isFromMall?'团长':'官方'}}承担</v>
-        <v class="dh">
-            <v class="vy" wx:if="{{!isRandomRed}}">
+    <view class="vv">
+        <view class="vw">确认发送红包？</view>
+        <view class="vx" wx:if="{{isExclusivePacket}}">红包将自动发送到团员的优惠账户</view>
+        <view class="vx" wx:elif="{{showRange&&rangeText}}">{{rangeText}}，金额由{{isFromMall?'团长':'官方'}}承担</view>
+        <view class="vx" wx:else>红包合计{{totalAmount}}元，金额由{{isFromMall?'团长':'官方'}}承担</view>
+        <view class="dh">
+            <view class="vy" wx:if="{{!isRandomRed}}">
                 <text class="dl">单个金额</text>
                 <text class="ka">{{oneAmount}}</text>
-            </v>
-            <v class="vy">
+            </view>
+            <view class="vy">
                 <block wx:if="{{isExclusivePacket}}">
                     <text class="dl">接收团员</text>
                     <text class="ka">{{packetNum}}人</text>
@@ -18,22 +18,22 @@
                     <text class="dl">红包个数</text>
                     <text class="ka">{{packetNum}}个</text>
                 </block>
-            </v>
-            <v class="vy" wx:if="{{isExclusivePacket&&everyNumber}}">
+            </view>
+            <view class="vy" wx:if="{{isExclusivePacket&&everyNumber}}">
                 <text class="dl">红包个数</text>
                 <text class="ka">每人{{everyNumber}}个</text>
-            </v>
-            <v class="vy" wx:if="{{couponRange}}">
+            </view>
+            <view class="vy" wx:if="{{couponRange}}">
                 <text class="dl">适用范围</text>
                 <text class="ka">
                     <block wx:if="{{couponRange===COUPON_RANGE.ALL}}">全部团购可用</block>
                     <block wx:else>指定团购可用</block>
                 </text>
-            </v>
-            <v class="vy">
+            </view>
+            <view class="vy">
                 <text class="dl">{{isRandomRed?'红包总额':'合计'}}</text>
                 <text class="ka vz">¥{{totalAmount}}</text>
-            </v>
-        </v>
-    </v>
+            </view>
+        </view>
+    </view>
 </i>

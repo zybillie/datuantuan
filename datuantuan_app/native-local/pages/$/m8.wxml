@@ -1,12 +1,12 @@
 <p slow bindclose="close" show="{{show}}" title="备注">
-    <v class="dns" slot="body">
-        <v class="aq6">
+    <view class="dns" slot="body">
+        <view class="aq6">
             <f3 customInput disableDefaultPadding bindblur="handleInput" bindinput="handleInput" cursorSpacing="200" extTyping="{{show}}" inputType="textarea" inputValue="{{remark}}" inputareaClass="aq7" placeholder="请输入你需要备注的内容" placeholderStyle="color:#9c9c9c" switchType="external" wx:if="{{panelHasShow}}"></f3>
-            <v class="bs-">{{remark.length}}/{{MAX_REMARK_LEN}}</v>
-        </v>
-        <v class="fe">
-            <v bindtap="confirm" class="lm">确定</v>
+            <view class="bs-">{{remark.length}}/{{MAX_REMARK_LEN}}</view>
+        </view>
+        <view class="fe">
+            <view bindtap="confirm" class="lm">确定</view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
 </p>

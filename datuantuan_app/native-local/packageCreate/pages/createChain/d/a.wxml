@@ -1,5 +1,5 @@
 <scroll-view scrollWithAnimation scrollX class="bs0" scrollLeft="{{scrollLeft}}">
-    <v bindtap="nn" class="tab-container" data-idx="{{index}}" data-value="{{item}}" wx:for="{{tabs}}" wx:key="*this">
-        <v class="tab-item {{selectTabKey===item?'bs2':''}}"> {{tabsInfo[item]}}({{tabsMap[item].list.length}}) </v>
-    </v>
+    <view bindtap="nn" class="tab-container" data-idx="{{index}}" data-value="{{item}}" wx:for="{{tabs}}" wx:key="*this">
+        <view class="tab-item {{selectTabKey===item?'bs2':''}}"> {{tabsInfo[item]}}({{tabsMap[item].list.length}}) </view>
+    </view>
 </scroll-view>

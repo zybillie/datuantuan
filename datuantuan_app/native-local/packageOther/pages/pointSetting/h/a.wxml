@@ -1,75 +1,75 @@
-<v class="hxg">
-    <v class="hxh">
-        <v class="blx">团员积分获得方式</v>
-        <v class="blz">
-            <v class="hxj">
-                <v class="ao5">
-                    <v class="ic">每消费1元</v>
-                    <v class="ciz"> 奖励 <v class="feh">
+<view class="hxg">
+    <view class="hxh">
+        <view class="blx">团员积分获得方式</view>
+        <view class="blz">
+            <view class="hxj">
+                <view class="ao5">
+                    <view class="ic">每消费1元</view>
+                    <view class="ciz"> 奖励 <view class="feh">
                             <input bindblur="ruleChange" class="hw9" data-target-key="pointPerYuan" placeholder="请输入" placeholderClass="aam" type="number" value="{{pointPerYuan}}"></input>
-                            <v class="v6">积分</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="hxj">
-                <v class="ao5">
-                    <v class="ic">首次订阅</v>
-                    <v class="ciz"> 奖励 <v class="feh">
+                            <view class="v6">积分</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="hxj">
+                <view class="ao5">
+                    <view class="ic">首次订阅</view>
+                    <view class="ciz"> 奖励 <view class="feh">
                             <input bindblur="ruleChange" class="hw9" data-target-key="subscribePoint" placeholder="请输入" placeholderClass="aam" type="number" value="{{subscribePoint}}"></input>
-                            <v class="v6">积分</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="hxj">
-                <v class="ao5">
-                    <v class="ic">跟团后分享至群聊</v>
-                    <v class="ciz"> 奖励 <v class="feh">
+                            <view class="v6">积分</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="hxj">
+                <view class="ao5">
+                    <view class="ic">跟团后分享至群聊</view>
+                    <view class="ciz"> 奖励 <view class="feh">
                             <input bindblur="ruleChange" class="hw9" data-target-key="shareAfterOrderPoint" placeholder="请输入" placeholderClass="aam" type="number" value="{{shareAfterOrderPoint}}"></input>
-                            <v class="v6">积分</v>
-                        </v>
-                    </v>
-                </v>
-                <v class="hxk">
+                            <view class="v6">积分</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="hxk">
                     <wu bind:download="showMaterial" data-target-key="shareAfterOrderPoint" targetKey="shareAfterOrderPoint"></wu>
-                </v>
-            </v>
-            <v class="hxj" wx:if="{{canSetCommentsPoint}}">
-                <v class="ao5">
-                    <v class="ic">收货后晒单</v>
-                    <v class="ciz"> 奖励 <v class="feh">
+                </view>
+            </view>
+            <view class="hxj" wx:if="{{canSetCommentsPoint}}">
+                <view class="ao5">
+                    <view class="ic">收货后晒单</view>
+                    <view class="ciz"> 奖励 <view class="feh">
                             <input bindblur="ruleChange" class="hw9" data-target-key="commentsPoint" placeholder="请输入" placeholderClass="aam" type="number" value="{{commentsPoint}}"></input>
-                            <v class="v6">积分</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-            <v class="hxj">
-                <v class="ao5">
-                    <v class="ic">每日打卡团长主页</v>
-                    <v class="ciz"> 奖励 <v class="feh">
+                            <view class="v6">积分</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="hxj">
+                <view class="ao5">
+                    <view class="ic">每日打卡团长主页</view>
+                    <view class="ciz"> 奖励 <view class="feh">
                             <input bindblur="ruleChange" class="hw9" data-target-key="signInPoint" placeholder="请输入" placeholderClass="aam" type="number" value="{{signInPoint}}"></input>
-                            <v class="v6">积分</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-    <v class="hxi">
-        <v class="blx">团员积分使用限制</v>
-        <v class="blz">
-            <v class="hxj">
-                <v class="ao5">
-                    <v class="ic">每位团员每天最多</v>
-                    <v class="ciz"> 兑换 <v class="feh">
+                            <view class="v6">积分</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="hxi">
+        <view class="blx">团员积分使用限制</view>
+        <view class="blz">
+            <view class="hxj">
+                <view class="ao5">
+                    <view class="ic">每位团员每天最多</view>
+                    <view class="ciz"> 兑换 <view class="feh">
                             <input bindblur="ruleChange" class="hw9" data-target-key="prizeLimitPerDay" placeholder="请输入" placeholderClass="aam" type="number" value="{{prizeLimitPerDay}}"></input>
-                            <v class="v6">次奖品</v>
-                        </v>
-                    </v>
-                </v>
-            </v>
-        </v>
-    </v>
-</v>
+                            <view class="v6">次奖品</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

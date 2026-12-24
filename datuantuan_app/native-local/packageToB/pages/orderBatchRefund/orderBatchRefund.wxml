@@ -1,40 +1,40 @@
 <r style="display: contents">
     <el usePlace title="批量退款"></el>
-    <v class="gsf">
-        <v class="fwn">
-            <v bind:tap="openSiteSelector" class="tab-item">
-                <v class="btd">{{selectSite.displayName}}</v>
-                <v class="duq"></v>
-            </v>
-            <v bind:tap="openGoodsPanel" class="tab-item">
-                <v class="btd">{{selectGoods.displayName}}</v>
-                <v class="duq"></v>
-            </v>
-        </v>
-        <v class="list-container">
+    <view class="gsf">
+        <view class="fwn">
+            <view bind:tap="openSiteSelector" class="tab-item">
+                <view class="btd">{{selectSite.displayName}}</view>
+                <view class="duq"></view>
+            </view>
+            <view bind:tap="openGoodsPanel" class="tab-item">
+                <view class="btd">{{selectGoods.displayName}}</view>
+                <view class="duq"></view>
+            </view>
+        </view>
+        <view class="list-container">
             <s bind:loadMore="loadMoreData" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{1000}}" wx:if="{{listData.length}}">
-                <v class="ack" wx:for="{{listData}}" wx:key="parentOrderSn">
+                <view class="ack" wx:for="{{listData}}" wx:key="parentOrderSn">
                     <r8 bind:click="handleClickCard" item="{{item}}" select="{{selectMap[item.parentOrderSn]}}"></r8>
-                </v>
+                </view>
             </s>
-        </v>
-        <v class="fe">
-            <v class="bsd">
-                <v catch:tap="handleSelectAll" class="es0">
+        </view>
+        <view class="fe">
+            <view class="bsd">
+                <view catch:tap="handleSelectAll" class="es0">
                     <m select="{{selectAll}}"></m>
-                    <v class="c2o">{{selectNum>0?'已选'+selectNum+'条':'全选'}}</v>
-                </v>
-                <v bind:tap="handleConfirm" class="lm">批量退款</v>
-            </v>
+                    <view class="c2o">{{selectNum>0?'已选'+selectNum+'条':'全选'}}</view>
+                </view>
+                <view bind:tap="handleConfirm" class="lm">批量退款</view>
+            </view>
             <t></t>
-        </v>
-    </v>
+        </view>
+    </view>
     <t deltaHeight="160"></t>
     <i wxModal cancelText="取消" confirmText="确定退款" id="confirmModal">
-        <v class="c52">
-            <v class="gsh">共选择<text class="lz">{{orderCount}}</text>单，共计<text class="lz">{{totalRefundAmountStr}}</text>元</v>
-            <v class="gsh">是否确认批量退款？</v>
-        </v>
+        <view class="c52">
+            <view class="gsh">共选择<text class="lz">{{orderCount}}</text>单，共计<text class="lz">{{totalRefundAmountStr}}</text>元</view>
+            <view class="gsh">是否确认批量退款？</view>
+        </view>
     </i>
     <uo isCommunity activityNo="{{activityNo}}" bind:change="onAddressSiteChange" bind:close="closeSiteSelector" expressList="{{expressList}}" selectExpress="{{selectSite}}" show="{{siteSelectorVisible}}" title="选择小区退款"></uo>
     <gy activityNo="{{activityNo}}" bind:change="handleGoodsChange" bind:close="closeGoodsPanel" selectGoods="{{selectGoods}}" show="{{goodsPanelVisible}}" wx:if="{{activityNo}}"></gy>

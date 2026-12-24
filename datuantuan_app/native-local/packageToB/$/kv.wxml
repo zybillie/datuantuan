@@ -1,28 +1,28 @@
 <k6 bind:close="hN" bind:confirm="setRemark" class="bcq" data-key="showRemarkPopup" followerInfo="{{followerInfo}}" initValue="{{followerInfo.fromRemark}}" wx:if="{{showRemarkPopup}}"></k6>
 <p bind:close="cancel" maskBgColor="rgba(0,0,0,0.8)" show="{{showOperationPanel}}">
-    <v class="bcm" slot="body">
-        <v catchtap="hH" class="item {{item.disabled?'b':''}}" data-index="{{index}}" data-value="{{item.value}}" wx:for="{{operations}}" wx:key="*this">
-            <v>{{item.label}}</v>
-        </v>
-        <v class="bcn"></v>
-        <v bindtap="hN" class="item" data-key="showOperationPanel">取消</v>
+    <view class="bcm" slot="body">
+        <view catchtap="hH" class="item {{item.disabled?'b':''}}" data-index="{{index}}" data-value="{{item.value}}" wx:for="{{operations}}" wx:key="*this">
+            <view>{{item.label}}</view>
+        </view>
+        <view class="bcn"></view>
+        <view bindtap="hN" class="item" data-key="showOperationPanel">取消</view>
         <t></t>
-    </v>
+    </view>
 </p>
 <c bind:close="hN" data-key="showConfirmDialog" showClose="{{false}}" wx:if="{{showConfirmDialog}}">
-    <v class="bco">
-        <v class="fo">
-            <v class="t">{{confirmTextData.title}}</v>
-        </v>
-        <v class="aw2">
-            <v class="dd">{{confirmTextData.contentText}}</v>
-        </v>
-        <v class="ha">
-            <v bindtap="hN" class="a4p zx" data-key="showConfirmDialog">{{confirmTextData.cancelText}}</v>
-            <v bindtap="hL" class="a4p bcp">{{confirmTextData.submitText}}</v>
-        </v>
-    </v>
+    <view class="bco">
+        <view class="fo">
+            <view class="t">{{confirmTextData.title}}</view>
+        </view>
+        <view class="aw2">
+            <view class="dd">{{confirmTextData.contentText}}</view>
+        </view>
+        <view class="ha">
+            <view bindtap="hN" class="a4p zx" data-key="showConfirmDialog">{{confirmTextData.cancelText}}</view>
+            <view bindtap="hL" class="a4p bcp">{{confirmTextData.submitText}}</view>
+        </view>
+    </view>
 </c>
 <p show bind:close="handleShowAll" title="帮卖备注" wx:if="{{showApplyRemarkPanel}}">
-    <v class="bcv" slot="body">{{applyRemark}}</v>
+    <view class="bcv" slot="body">{{applyRemark}}</view>
 </p>

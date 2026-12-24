@@ -1,76 +1,76 @@
 <r style="display: contents">
     <el hideHome usePlace hideBack="{{false}}">
-        <v class="fn2">
-            <v class="l4">{{convInfo.nickname}}</v>
+        <view class="fn2">
+            <view class="l4">{{convInfo.nickname}}</view>
             <a bind:tap="goToSettings" src="{{iconPath.getIconPath(convInfo.noDisturb)}}" vClass="fn3"></a>
-        </v>
+        </view>
     </el>
-    <v class="header-warning" wx:if="{{ACCOUNT_ID_TO_WARNING[accountId]}}">{{ACCOUNT_ID_TO_WARNING[accountId]}}</v>
-    <v class="fn4" wx:if="{{asLeaf}}">
-        <v bindtap="handleChatItemClick" class="ewy" data-account-id="{{item.accountId}}" data-idx="{{index}}" data-path="{{item.noticeAccount.jumpPath}}" wx:for="{{noticeList}}">
-            <v class="e9">
+    <view class="header-warning" wx:if="{{ACCOUNT_ID_TO_WARNING[accountId]}}">{{ACCOUNT_ID_TO_WARNING[accountId]}}</view>
+    <view class="fn4" wx:if="{{asLeaf}}">
+        <view bindtap="handleChatItemClick" class="ewy" data-account-id="{{item.accountId}}" data-idx="{{index}}" data-path="{{item.noticeAccount.jumpPath}}" wx:for="{{noticeList}}">
+            <view class="e9">
                 <j externalClass="h">
                     <a lazyLoad externalStyle="width:100%;height:100%;" src="{{item.convInfo.avatar}}"></a>
                 </j>
-                <v class="fn5" wx:if="{{item.noDisturb&&item.unreadCount>0}}"></v>
-                <v class="nl" wx:elif="{{item.unreadCount>0}}"> {{item.unreadCount>99?'99+':item.unreadCount||1}} </v>
-            </v>
-            <v class="fn6 e4r">
-                <v class="ew2">
-                    <v class="fn7">
+                <view class="fn5" wx:if="{{item.noDisturb&&item.unreadCount>0}}"></view>
+                <view class="nl" wx:elif="{{item.unreadCount>0}}"> {{item.unreadCount>99?'99+':item.unreadCount||1}} </view>
+            </view>
+            <view class="fn6 e4r">
+                <view class="ew2">
+                    <view class="fn7">
                         <text class="g4">{{item.convInfo.name}}</text>
-                    </v>
-                    <v class="cl_">{{item.message.content}}</v>
-                </v>
-                <v class="k4">
+                    </view>
+                    <view class="cl_">{{item.message.content}}</view>
+                </view>
+                <view class="k4">
                     <text class="d1" wx:if="{{item.message.time}}">{{item.message.time}}</text>
                     <a src="wx/770c.png" vClass="fn8" wx:if="{{item.noDisturb}}"></a>
-                </v>
-            </v>
-        </v>
-    </v>
+                </view>
+            </view>
+        </view>
+    </view>
     <s topLoadMore bind:loadMore="getNoticeInfo" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreBgColor="transparent" noMoreText="" rootMargin="{{0}}" wx:else>
-        <v class="fn9" id="base-page-chat-system">
-            <v class="{{item.innerNoticeTag.tagIconUrl?'bvb':'fom'}}" wx:for="{{noticeList}}" wx:key="index">
+        <view class="fn9" id="base-page-chat-system">
+            <view class="{{item.innerNoticeTag.tagIconUrl?'bvb':'fom'}}" wx:for="{{noticeList}}" wx:key="index">
                 <e useNew bind:onImpr="onItemImpr" data-item="{{item}}">
-                    <v bind:tap="handleChatItemClick" class="foh" data-idx="{{index}}" data-path="{{item.path}}" wx:if="{{item.styleName==='card5'||item.styleName==='card5_share'}}">
-                        <v class="foi">
+                    <view bind:tap="handleChatItemClick" class="foh" data-idx="{{index}}" data-path="{{item.path}}" wx:if="{{item.styleName==='card5'||item.styleName==='card5_share'}}">
+                        <view class="foi">
                             <a src="{{convInfo.avatar}}" vClass="e5"></a>
-                            <v class="foa">{{convInfo.nickname}}</v>
-                            <v class="fob">{{item.time}}</v>
-                        </v>
-                        <v class="foc">
-                            <v class="ni">
+                            <view class="foa">{{convInfo.nickname}}</view>
+                            <view class="fob">{{item.time}}</view>
+                        </view>
+                        <view class="foc">
+                            <view class="ni">
                                 <j>
                                     <a lazyLoad mode="aspectFill" resizeMaxWidth="570" src="{{item.imageUrl}}" vClass="fod"></a>
                                 </j>
-                            </v>
-                            <v class="foj">{{item.title}}</v>
-                            <v class="fok">{{item.text}}</v>
-                        </v>
-                    </v>
-                    <v bind:tap="handleChatItemClick" class="fn_" data-idx="{{index}}" data-path="{{item.path}}" wx:else>
-                        <v class="fn-">
-                            <v class="foa">{{item.title}}</v>
-                            <v class="fob">{{item.time}}</v>
-                        </v>
-                        <v class="foc">
-                            <v class="ni">
+                            </view>
+                            <view class="foj">{{item.title}}</view>
+                            <view class="fok">{{item.text}}</view>
+                        </view>
+                    </view>
+                    <view bind:tap="handleChatItemClick" class="fn_" data-idx="{{index}}" data-path="{{item.path}}" wx:else>
+                        <view class="fn-">
+                            <view class="foa">{{item.title}}</view>
+                            <view class="fob">{{item.time}}</view>
+                        </view>
+                        <view class="foc">
+                            <view class="ni">
                                 <j>
                                     <a lazyLoad mode="aspectFill" resizeWidth="570" src="{{item.imageUrl}}" vClass="fod"></a>
                                 </j>
-                            </v>
-                            <v class="foe {{!item.buttonText?'a6c':''}}">
-                                <v class="fof">{{item.text}}</v>
-                                <v class="fog" style="{{BUTTON_COLOR_STYLE[item.innerNoticeTag.buttonColorType]}}" wx:if="{{item.buttonText}}"> {{item.buttonText}} </v>
-                            </v>
-                        </v>
-                    </v>
+                            </view>
+                            <view class="foe {{!item.buttonText?'a6c':''}}">
+                                <view class="fof">{{item.text}}</view>
+                                <view class="fog" style="{{BUTTON_COLOR_STYLE[item.innerNoticeTag.buttonColorType]}}" wx:if="{{item.buttonText}}"> {{item.buttonText}} </view>
+                            </view>
+                        </view>
+                    </view>
                 </e>
-                <v class="fon" style="background-image: url({{item.innerNoticeTag.tagIconUrl}})"></v>
-            </v>
-        </v>
-        <v class="fol"></v>
+                <view class="fon" style="background-image: url({{item.innerNoticeTag.tagIconUrl}})"></view>
+            </view>
+        </view>
+        <view class="fol"></view>
     </s>
     <qy activityNo="{{activityNo}}" bind:close="toggleChangeDetail" modifyRecordObject="{{curentSelectObj}}" show="{{showChangeDetail}}"></qy>
     <a1 bind:close="Z" bind:success="_" checkItems="{{needCheckItems}}" wx:if="{{showAuthSignProtocol}}"></a1>

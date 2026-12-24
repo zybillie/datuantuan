@@ -2,15 +2,15 @@
     <bn noNeedProxy bigClass="{{bigClass}}" bind:checkboxChange="checkboxChange" checkItems="{{checkItems}}" checked="{{kttIsAgree}}"></bn>
 </i>
 <c bind:close="close" closeType="act" wx:elif="{{showAuthPhoneInfo.showAuthPhoneType==='admin'}}">
-    <v class="m0">
-        <v class="dd">
-            <v>请联系你的团长</v>
-            <v>扫二维码进行手机号授权</v>
-            <v class="m3"> 未授权账号： <a mode="aspectFill" resizeWidth="96" src="{{showAuthPhoneInfo.userInfo.avatar}}" vClass="m4"></a>
-                <v class="j">{{showAuthPhoneInfo.userInfo.nickName}}</v>
-            </v>
+    <view class="m0">
+        <view class="dd">
+            <view>请联系你的团长</view>
+            <view>扫二维码进行手机号授权</view>
+            <view class="m3"> 未授权账号： <a mode="aspectFill" resizeWidth="96" src="{{showAuthPhoneInfo.userInfo.avatar}}" vClass="m4"></a>
+                <view class="j">{{showAuthPhoneInfo.userInfo.nickName}}</view>
+            </view>
             <a src="{{showAuthPhoneInfo.showAuthPhoneQrUrl}}" vClass="m1"></a>
-            <v class="m2">授权后可以获取快团团更加丰富完整的开团及帮卖服务</v>
-        </v>
-    </v>
+            <view class="m2">授权后可以获取快团团更加丰富完整的开团及帮卖服务</view>
+        </view>
+    </view>
 </c>

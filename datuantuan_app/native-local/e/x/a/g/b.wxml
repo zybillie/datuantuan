@@ -1,19 +1,19 @@
-<v class="f5n">
-    <v class="fkp">
-        <v bind:tap="os" class="cly" wx:if="{{moreOperationList.length>0}}"> 更多操作 </v>
-        <v catch:tap="handleBtnClick" class="cly __{{btn.class}}" data-btn="{{btn}}" wx:for="{{btnList}}" wx:for-item="btn" wx:key="key">
-            <v class="d-5" style="background-image: url({{btn.icon}});" wx:if="{{btn.icon}}"></v>
+<view class="f5n">
+    <view class="fkp">
+        <view bind:tap="os" class="cly" wx:if="{{moreOperationList.length>0}}"> 更多操作 </view>
+        <view catch:tap="handleBtnClick" class="cly __{{btn.class}}" data-btn="{{btn}}" wx:for="{{btnList}}" wx:for-item="btn" wx:key="key">
+            <view class="d-5" style="background-image: url({{btn.icon}});" wx:if="{{btn.icon}}"></view>
             <text>{{btn.title}}</text>
-            <v class="hea" wx:if="{{operationControl.refundDescInteractive&&orderDescText&&!showAfterSalesDetailBtn&&(btn.key===BTN_TYPE.REFUND_DETAIL||btn.key===BTN_TYPE.PROCESS_REFUND)}}"></v>
-        </v>
-    </v>
-    <v bind:tap="oq" class="hd- {{operationControl.handleAfterSales?'lz':''}}" wx:if="{{orderDescText&&!showAfterSalesDetailBtn}}">
-        <v class="a27">{{orderDescText}}</v>
-        <v class="a3d">
-            <v class="grv" wx:if="{{operationControl.handleAfterSales&&promiseAfterSaleText}}"> {{promiseAfterSaleText}} </v>
-            <v class="am8" wx:if="{{operationControl.refundDescInteractive}}"></v>
-        </v>
-    </v>
-</v>
+            <view class="hea" wx:if="{{operationControl.refundDescInteractive&&orderDescText&&!showAfterSalesDetailBtn&&(btn.key===BTN_TYPE.REFUND_DETAIL||btn.key===BTN_TYPE.PROCESS_REFUND)}}"></view>
+        </view>
+    </view>
+    <view bind:tap="oq" class="hd- {{operationControl.handleAfterSales?'lz':''}}" wx:if="{{orderDescText&&!showAfterSalesDetailBtn}}">
+        <view class="a27">{{orderDescText}}</view>
+        <view class="a3d">
+            <view class="grv" wx:if="{{operationControl.handleAfterSales&&promiseAfterSaleText}}"> {{promiseAfterSaleText}} </view>
+            <view class="am8" wx:if="{{operationControl.refundDescInteractive}}"></view>
+        </view>
+    </view>
+</view>
 <wi bind:cancel="ot" bind:choose="ou" item="{{item}}" operationList="{{moreOperationList}}" wx:if="{{moreOperationPanelVisible}}"></wi>
 <wh bind:close="ox" item="{{item}}" wx:if="{{copyOrderPanelVisible}}"></wh>

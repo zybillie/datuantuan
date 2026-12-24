@@ -1,60 +1,60 @@
 <r style="display: contents">
     <el customBackHandle usePlace bind:back="handleBack" title="{{isClosed?'已关闭':'待支付'}}"></el>
-    <v class="g8c" wx:if="{{fetchSuccess}}">
-        <v class="cg8">
-            <v class="awl">
-                <v class="am6"> {{isClosed?'已关闭':'待支付'}} </v>
-                <v class="g8d" wx:if="{{!isClosed}}"> 请在 <v class="time-counter">
+    <view class="g8c" wx:if="{{fetchSuccess}}">
+        <view class="cg8">
+            <view class="awl">
+                <view class="am6"> {{isClosed?'已关闭':'待支付'}} </view>
+                <view class="g8d" wx:if="{{!isClosed}}"> 请在 <view class="time-counter">
                         <cx bind:end="autoCloseOrder" endTime="{{orderInfo.payTimeout}}" externalClass="kd"></cx>
-                    </v> 内完成支付 </v>
-            </v>
-            <v class="awm">
-                <v class="cob {{isClosed?'':'g8e'}} "></v>
-            </v>
-        </v>
-        <v class="bf4"></v>
+                    </view> 内完成支付 </view>
+            </view>
+            <view class="awm">
+                <view class="cob {{isClosed?'':'g8e'}} "></view>
+            </view>
+        </view>
+        <view class="bf4"></view>
         <r6 canRemark="{{false}}" messageInfo="{{messageInfo}}" orderInfo="{{orderInfo}}"></r6>
-        <v class="bf4"></v>
+        <view class="bf4"></view>
         <r7 orderInfo="{{orderInfo}}" showCall="{{false}}"></r7>
-        <v class="bf4"></v>
+        <view class="bf4"></view>
         <block wx:if="{{orderInfo.applicationInfoList&&orderInfo.applicationInfoList.length>0}}">
-            <v class="btk">
+            <view class="btk">
                 <gt applicationInfoList="{{orderInfo.applicationInfoList}}"></gt>
-            </v>
-            <v class="bf4"></v>
+            </view>
+            <view class="bf4"></view>
         </block>
         <vp localServiceInfo="{{orderInfo.localServiceInfo}}" splitLineColor="#f5f5f5" splitLinePosition="bottom" wx:if="{{orderInfo.displayType===DISPLAY_TYPE.localLifeServer&&orderInfo.localServiceInfo}}"></vp>
         <vn bind:sync="syncUserInfo" orderInfo="{{orderInfo}}"></vn>
-        <v class="bf4"></v>
+        <view class="bf4"></view>
         <block wx:if="{{customPaymentList&&customPaymentList.length>0}}">
             <f2 bind:change="bN" paymentList="{{customPaymentList}}" trackingInfo="{{tracking}}"></f2>
-            <v class="bf4"></v>
+            <view class="bf4"></view>
         </block>
-        <v catch:tap="handleCloseOrder" class="fp">
+        <view catch:tap="handleCloseOrder" class="fp">
             <e bind:onImpr="closeOrderBtnImpr" observerClass="ca2"></e>
-            <v class="close-text">关闭订单</v>
-        </v>
-        <v class="bf4"></v>
-        <v class="fe">
-            <v class="d_w {{isClosed?'a3h':''}}">
-                <v catch:tap="handleSubmit" class="eyx">
-                    <v class="al2">￥{{orderInfo.orderAmountStr}}</v>
-                    <v class="g8f">立即支付</v>
-                </v>
-            </v>
+            <view class="close-text">关闭订单</view>
+        </view>
+        <view class="bf4"></view>
+        <view class="fe">
+            <view class="d_w {{isClosed?'a3h':''}}">
+                <view catch:tap="handleSubmit" class="eyx">
+                    <view class="al2">￥{{orderInfo.orderAmountStr}}</view>
+                    <view class="g8f">立即支付</view>
+                </view>
+            </view>
             <t></t>
-        </v>
-        <v class="a4-"></v>
-    </v>
+        </view>
+        <view class="a4-"></view>
+    </view>
     <t></t>
     <an id="_wxModal"></an>
     <c1 bind:close="aV" bind:confirm="handleSelectReason" show="{{orderCloseReasonPanelVisible}}"></c1>
     <c bind:close="hideBackDialog" closeType="inner" showClose="{{false}}" wx:if="{{backDialogVisible}}">
-        <v class="g8g">
-            <v class="t">本订单尚未支付，是否要保留订单?</v>
-            <v class="lq">您可稍后返回快团团完成支付</v>
-            <v catch:tap="holdOrderAndBack" class="btn g8h">保留订单并退出</v>
-            <v catch:tap="closeOrderAndBack" class="btn fp">关闭订单</v>
-        </v>
+        <view class="g8g">
+            <view class="t">本订单尚未支付，是否要保留订单?</view>
+            <view class="lq">您可稍后返回快团团完成支付</view>
+            <view catch:tap="holdOrderAndBack" class="btn g8h">保留订单并退出</view>
+            <view catch:tap="closeOrderAndBack" class="btn fp">关闭订单</view>
+        </view>
     </c>
 </r>

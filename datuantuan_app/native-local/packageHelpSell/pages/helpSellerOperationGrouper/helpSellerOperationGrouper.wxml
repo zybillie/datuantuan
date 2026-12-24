@@ -1,35 +1,35 @@
 <r style="display: contents">
     <el usePlace title="{{crowdName}}"></el>
-    <v class="b69">
-        <v class="apx">
-            <v class="t">
-                <text>{{crowdName}}</text>(共{{crowdCnt}}人)</v>
-            <v class="dl">{{crowdDesc}}</v>
-        </v>
+    <view class="b69">
+        <view class="apx">
+            <view class="t">
+                <text>{{crowdName}}</text>(共{{crowdCnt}}人)</view>
+            <view class="dl">{{crowdDesc}}</view>
+        </view>
         <s bind:loadMore="loadMoreList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{listData.length||hasMore}}">
-            <v catchtap="navToDetail" class="ctl" data-user-no="{{item.userNo}}" wx:for="{{listData}}" wx:key="index">
+            <view catchtap="navToDetail" class="ctl" data-user-no="{{item.userNo}}" wx:for="{{listData}}" wx:key="index">
                 <j externalClass="h" src="{{item.avatar}}"></j>
-                <v class="gn">
-                    <v class="ahj">
-                        <v class="j2">{{item.nickname}}</v>
-                        <v class="abm" wx:if="{{item.isSubscribed}}">订</v>
-                    </v>
-                    <v class="bbm">
-                        <v>帮卖订单数 {{item.helpSellOrderCnt}}</v>
-                        <v>成员 {{item.memberCnt}}</v>
-                        <v>佣金 ¥{{item.commissionIn}}</v>
-                    </v>
-                    <v class="bbm">
-                        <v>帮卖金额 ¥{{item.helpSellOrderAmt}}</v>
-                        <v>帮卖退款金额 ¥{{item.helpSellRefundAmt}}</v>
-                    </v>
-                </v>
+                <view class="gn">
+                    <view class="ahj">
+                        <view class="j2">{{item.nickname}}</view>
+                        <view class="abm" wx:if="{{item.isSubscribed}}">订</view>
+                    </view>
+                    <view class="bbm">
+                        <view>帮卖订单数 {{item.helpSellOrderCnt}}</view>
+                        <view>成员 {{item.memberCnt}}</view>
+                        <view>佣金 ¥{{item.commissionIn}}</view>
+                    </view>
+                    <view class="bbm">
+                        <view>帮卖金额 ¥{{item.helpSellOrderAmt}}</view>
+                        <view>帮卖退款金额 ¥{{item.helpSellRefundAmt}}</view>
+                    </view>
+                </view>
                 <a catchtap="goToChat" data-user-no="{{item.userNo}}" src="wx/8a51" vClass="a13" webp="{{false}}"></a>
-            </v>
+            </view>
         </s>
-    </v>
-    <v class="tt" wx:if="{{!listData.length&&!hasMore&&!isLoading}}">
+    </view>
+    <view class="tt" wx:if="{{!listData.length&&!hasMore&&!isLoading}}">
         <bw hintText="暂无数据"></bw>
-    </v>
+    </view>
     <hw bind:confirm="handleToCreate" okText="创建运营计划"></hw>
 </r>

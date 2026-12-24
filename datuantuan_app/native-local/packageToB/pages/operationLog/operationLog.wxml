@@ -1,26 +1,26 @@
 <r style="display: contents">
     <el usePlace title="操作日志"></el>
-    <v class="grf" wx:if="{{list.length||loading}}">
-        <v class="fqe">
-            <v class="gl6">
-                <v class="grg">{{activityName}}</v>
-            </v>
-        </v>
-        <v class="gdj">
+    <view class="grf" wx:if="{{list.length||loading}}">
+        <view class="fqe">
+            <view class="gl6">
+                <view class="grg">{{activityName}}</view>
+            </view>
+        </view>
+        <view class="gdj">
             <s bind:loadMore="getList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{loading}}" noMoreText="" rootMargin="{{200}}" wx:if="{{list.length}}">
-                <v class="f1j" style="height: {{index===list.length-1?32:54}}rpx;" wx:for="{{list}}" wx:key="updateDate">
-                    <v class="hs">
-                        <v class="gri"></v>
-                        <v class="grj"></v>
-                    </v>
-                    <v class="grk">
-                        <v class="grl grm">{{item.name}}</v>
-                        <v class="grl grn">{{item.displayType||item.operateType}}</v>
-                        <v class="grl gro">{{item.displayTime}}</v>
-                    </v>
-                </v>
+                <view class="f1j" style="height: {{index===list.length-1?32:54}}rpx;" wx:for="{{list}}" wx:key="updateDate">
+                    <view class="hs">
+                        <view class="gri"></view>
+                        <view class="grj"></view>
+                    </view>
+                    <view class="grk">
+                        <view class="grl grm">{{item.name}}</view>
+                        <view class="grl grn">{{item.displayType||item.operateType}}</view>
+                        <view class="grl gro">{{item.displayTime}}</view>
+                    </view>
+                </view>
             </s>
-        </v>
-    </v>
-    <v class="grp" wx:elif="{{!loading}}">暂无操作记录</v>
+        </view>
+    </view>
+    <view class="grp" wx:elif="{{!loading}}">暂无操作记录</view>
 </r>

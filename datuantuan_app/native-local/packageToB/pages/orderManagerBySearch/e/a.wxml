@@ -1,7 +1,7 @@
 <swiper autoplay circular vertical class="t_" duration="{{500}}" interval="{{5000}}">
     <swiper-item catch:touchmove="bG">
-        <v class="h62"> 建议引导团员扫码核销或确认收货 <v catchtap="X7" class="btn">查看指南</v>
-        </v>
+        <view class="h62"> 建议引导团员扫码核销或确认收货 <view catchtap="X7" class="btn">查看指南</view>
+        </view>
     </swiper-item>
     <swiper-item catch:touchmove="bG">
         <xa text="了解商品核销情况"></xa>

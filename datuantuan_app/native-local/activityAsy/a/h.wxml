@@ -3,13 +3,13 @@
         <a mode="aspectFill" src="{{liveInfo.liveCover}}" vClass="ap" wx:if="{{showCover}}"></a>
         <f bind:onPlay="kL" bind:onPlayend="close" bind:onvideoDecodeFail="kN" class="at" playUrlList="{{liveInfo.playUrlList}}" wx:if="{{liveInfo.playUrlList.length}}"></f>
         <block wx:if="{{!hideStatus}}">
-            <v catchtap="close" class="ar">
-                <v class="as"></v>
-            </v>
-            <v class="au">
+            <view catchtap="close" class="ar">
+                <view class="as"></view>
+            </view>
+            <view class="au">
                 <a mode="widthFix" src="wx/3707.gif" vClass="av"></a>
-                <v class="aw">直播中</v>
-            </v>
+                <view class="aw">直播中</view>
+            </view>
         </block>
     </movable-view>
 </movable-area>

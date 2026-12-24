@@ -1,110 +1,110 @@
 <template name="MaterialContent">
-    <v class="d59">
-        <v class="dr5" wx:for="{{shippingCostModuleTextList}}" wx:for-item="_item" wx:key="key">
-            <v class="d5_">{{_item.rule}}</v>
-            <v class="d6e">{{_item.areaText}}</v>
-        </v>
-        <v class="dr5" wx:if="{{noShippingAreaText}}">
-            <v class="d5_">不配送区域</v>
-            <v class="d6e">{{noShippingAreaText}}</v>
-        </v>
-        <v class="dr5" wx:if="{{freeShippingAreaText}}">
-            <v class="d5_">包邮区域</v>
-            <v class="d6e">{{freeShippingAreaText}}</v>
-        </v>
-    </v>
+    <view class="d59">
+        <view class="dr5" wx:for="{{shippingCostModuleTextList}}" wx:for-item="_item" wx:key="key">
+            <view class="d5_">{{_item.rule}}</view>
+            <view class="d6e">{{_item.areaText}}</view>
+        </view>
+        <view class="dr5" wx:if="{{noShippingAreaText}}">
+            <view class="d5_">不配送区域</view>
+            <view class="d6e">{{noShippingAreaText}}</view>
+        </view>
+        <view class="dr5" wx:if="{{freeShippingAreaText}}">
+            <view class="d5_">包邮区域</view>
+            <view class="d6e">{{freeShippingAreaText}}</view>
+        </view>
+    </view>
 </template>
 <r style="display: contents">
     <el usePlace title="{{isMallTemplate&&!isFromGoods?'店铺运费模版':curUseTemplated?'当前使用运费模版':'运费模版'}}"></el>
     <block wx:if="{{curUseTemplated&&!isMallTemplate}}">
-        <v class="b6p" wx:if="{{currentTemplateInfo.templateName}}">
-            <v class="d57">
-                <v class="d58">
-                    <v class="a9s">
-                        <v class="d6a">
+        <view class="b6p" wx:if="{{currentTemplateInfo.templateName}}">
+            <view class="d57">
+                <view class="d58">
+                    <view class="a9s">
+                        <view class="d6a">
                             <text>{{currentTemplateInfo.templateName}}</text>
-                            <v class="d6c" wx:if="{{currentTemplateInfo.isDefault}}">默认</v>
-                        </v>
-                    </v>
+                            <view class="d6c" wx:if="{{currentTemplateInfo.isDefault}}">默认</view>
+                        </view>
+                    </view>
                     <template is="MaterialContent" data="{{...currentTemplateInfo}}"></template>
-                </v>
-            </v>
+                </view>
+            </view>
             <t deltaHeight="162"></t>
-        </v>
-        <v class="dt1">
-            <v class="dt2">
-                <v bindtap="handleDeliverTemplateUnbind" class="a4p zx">取消绑定</v>
-                <v bindtap="switchToList" class="a4p bcp">更换模板</v>
-            </v>
+        </view>
+        <view class="dt1">
+            <view class="dt2">
+                <view bindtap="handleDeliverTemplateUnbind" class="a4p zx">取消绑定</view>
+                <view bindtap="switchToList" class="a4p bcp">更换模板</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </block>
     <block wx:else>
-        <v class="byr" wx:if="{{!isFromAcg}}">
-            <v class="sticky-area" style="top: {{kttHeader.navBarHeightRpx}}rpx;">
+        <view class="byr" wx:if="{{!isFromAcg}}">
+            <view class="sticky-area" style="top: {{kttHeader.navBarHeightRpx}}rpx;">
                 <eg bind:onSearch="handleSearch" exClsSearchClass="d6f" placeholder="搜索运费模版" placeholderStyle="color: #9C9C9C" searchValue="{{searchKey}}"></eg>
-            </v>
-            <v bindtap="handleSelect" class="a9s" data-id="{{DEFAULT_TEMPLATE_INFO.templateId}}" data-index="{{-1}}" wx:if="{{isMallTemplate}}">
+            </view>
+            <view bindtap="handleSelect" class="a9s" data-id="{{DEFAULT_TEMPLATE_INFO.templateId}}" data-index="{{-1}}" wx:if="{{isMallTemplate}}">
                 <m select="{{activeMaterialId===DEFAULT_TEMPLATE_INFO.templateId}}"></m>
-                <v class="bww">
-                    <v class="d6a">
-                        <v class="d6b" wx:if="{{!curUseTemplated}}">当前使用</v>
+                <view class="bww">
+                    <view class="d6a">
+                        <view class="d6b" wx:if="{{!curUseTemplated}}">当前使用</view>
                         <text wx:if="{{defaultIsFree&&isFromGoods}}">(默认)</text>
                         <text>全国包邮</text>
-                    </v>
-                    <v class="d6d">已关联<text>{{freeShippingGoodsCount||0}}</text>件商品</v>
-                </v>
-            </v>
-        </v>
-        <v class="deliver-container" wx:if="{{hasMore||materialList.length}}">
+                    </view>
+                    <view class="d6d">已关联<text>{{freeShippingGoodsCount||0}}</text>件商品</view>
+                </view>
+            </view>
+        </view>
+        <view class="deliver-container" wx:if="{{hasMore||materialList.length}}">
             <s bind:loadMore="fetchMaterialList" hasMore="{{hasMore}}" loading="{{isLoading}}" noMoreText="" rootMargin="{{300}}">
-                <v class="d58" wx:for="{{materialList}}" wx:key="index">
-                    <v bindtap="handleSelect" class="a9s" data-id="{{item.materialId}}" data-index="{{index}}">
+                <view class="d58" wx:for="{{materialList}}" wx:key="index">
+                    <view bindtap="handleSelect" class="a9s" data-id="{{item.materialId}}" data-index="{{index}}">
                         <m select="{{activeMaterialId===item.materialId}}"></m>
-                        <v class="bww">
-                            <v class="d6a">
-                                <v class="d6b" wx:if="{{curUseTemplated===item.costTemplateId&&isMallTemplate}}">当前使用</v>
+                        <view class="bww">
+                            <view class="d6a">
+                                <view class="d6b" wx:if="{{curUseTemplated===item.costTemplateId&&isMallTemplate}}">当前使用</view>
                                 <text wx:if="{{item.isDefault&&isFromGoods}}">(默认)</text>
                                 <text>{{item.materialName}}</text>
-                            </v>
-                            <v class="d6d" wx:if="{{isMallTemplate}}">已关联<text>{{item.goodsCount||0}}</text>件商品</v>
-                        </v>
-                    </v>
+                            </view>
+                            <view class="d6d" wx:if="{{isMallTemplate}}">已关联<text>{{item.goodsCount||0}}</text>件商品</view>
+                        </view>
+                    </view>
                     <template is="MaterialContent" data="{{...item}}"></template>
-                    <v class="d59">
-                        <v class="o5 d56">
-                            <v class="o5 ">
+                    <view class="d59">
+                        <view class="o5 d56">
+                            <view class="o5 ">
                                 <block wx:if="{{!isMallTemplate}}">
-                                    <v class="ark d55">设为默认</v>
+                                    <view class="ark d55">设为默认</view>
                                     <switch disabled bindtap="handleSwitchDefault" checked="{{item.isDefault}}" color="#07C160" data-index="{{index}}" style="scale: 0.625;transform-origin: left;"></switch>
                                 </block>
-                            </v>
-                            <v catchtap="gotoEditDeliverTemplate" class="bim" data-index="{{index}}" wx:if="{{!$isGroupAdmin}}">编辑</v>
-                        </v>
-                    </v>
-                </v>
+                            </view>
+                            <view catchtap="gotoEditDeliverTemplate" class="bim" data-index="{{index}}" wx:if="{{!$isGroupAdmin}}">编辑</view>
+                        </view>
+                    </view>
+                </view>
             </s>
-        </v>
-        <v class="tt" wx:elif="{{!isLoading}}">
+        </view>
+        <view class="tt" wx:elif="{{!isLoading}}">
             <bw hintText="{{searchKey?'暂无搜索结果':'暂无运费模版'}}" type="{{searchKey?'search':'default'}}"></bw>
-        </v>
+        </view>
         <t deltaHeight="{{isMallTemplate&&!isFromGoods||isFromAcg?232:162}}"></t>
-        <v class="dt1">
-            <v class="hi" wx:if="{{isMallTemplate&&!isFromGoods}}">新建商品默认该运费模版，历史商品在商品内设置或批量设置</v>
-            <v class="hi" wx:elif="{{isFromAcg&&materialList.length}}">注意：选择的运费模板将直接覆盖已填写的运费规则</v>
-            <v class="dt2" wx:if="{{!$isGroupAdmin||materialList.length||!isFromAcg}}">
-                <v bindtap="gotoCreateDeliverTemplate" class="a4p zx" wx:if="{{!$isGroupAdmin}}">
-                    <v class="d5-"></v>添加新模版 </v>
-                <v bindtap="handleSubmitTap" class="a4p bcp" wx:if="{{materialList.length||!isFromAcg}}">确定</v>
-            </v>
+        <view class="dt1">
+            <view class="hi" wx:if="{{isMallTemplate&&!isFromGoods}}">新建商品默认该运费模版，历史商品在商品内设置或批量设置</view>
+            <view class="hi" wx:elif="{{isFromAcg&&materialList.length}}">注意：选择的运费模板将直接覆盖已填写的运费规则</view>
+            <view class="dt2" wx:if="{{!$isGroupAdmin||materialList.length||!isFromAcg}}">
+                <view bindtap="gotoCreateDeliverTemplate" class="a4p zx" wx:if="{{!$isGroupAdmin}}">
+                    <view class="d5-"></view>添加新模版 </view>
+                <view bindtap="handleSubmitTap" class="a4p bcp" wx:if="{{materialList.length||!isFromAcg}}">确定</view>
+            </view>
             <t></t>
-        </v>
+        </view>
     </block>
     <c bind:close="handleChangeModel" closeType="inner" wx:if="{{showApplyModal}}">
-        <v class="h5">
-            <v class="dd">是否将模板应用于店铺的全部商品？</v>
-            <v bindtap="handleApplyNew" class="btn">不应用，仅对新建商品生效</v>
-            <v bindtap="handleApplyAll" class="btn">应用于全部商品</v>
-        </v>
+        <view class="h5">
+            <view class="dd">是否将模板应用于店铺的全部商品？</view>
+            <view bindtap="handleApplyNew" class="btn">不应用，仅对新建商品生效</view>
+            <view bindtap="handleApplyAll" class="btn">应用于全部商品</view>
+        </view>
     </c>
 </r>

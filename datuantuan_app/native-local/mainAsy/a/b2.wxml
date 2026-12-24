@@ -1,35 +1,35 @@
 <template name="mention-order-confirm-tips">
     <swiper-item catch:touchmove="empty">
-        <v class="t-">
-            <v class="dd ua">订单收货率较低, 团员提货时请扫码核销</v>
-            <v catch:tap="nE" class="kg">核销码</v>
-        </v>
+        <view class="t-">
+            <view class="dd ua">订单收货率较低, 团员提货时请扫码核销</view>
+            <view catch:tap="nE" class="kg">核销码</view>
+        </view>
     </swiper-item>
 </template>
 <template name="acg-uppay">
     <swiper-item catch:touchmove="empty">
-        <v class="t-">
-            <v class="dd ua">使用【合并订单】，请前往【团购详情-订单管理】</v>
-        </v>
+        <view class="t-">
+            <view class="dd ua">使用【合并订单】，请前往【团购详情-订单管理】</view>
+        </view>
     </swiper-item>
 </template>
 <template name="ship-tips">
     <swiper-item catch:touchmove="empty">
-        <v class="t-">
-            <v class="dd">添加物流信息，订单发货状态一目了然</v>
-            <v catch:tap="nx" class="btn">如何发货</v>
-        </v>
+        <view class="t-">
+            <view class="dd">添加物流信息，订单发货状态一目了然</view>
+            <view catch:tap="nx" class="btn">如何发货</view>
+        </view>
     </swiper-item>
 </template>
-<v class="a9y" id="header-block-acg" style="{{headerBlockFixed?'position:fixed;top:'+kttHeader.navBarHeight+topTipsHeight+'px;':''}}">
-    <v class="t7">
+<view class="a9y" id="header-block-acg" style="{{headerBlockFixed?'position:fixed;top:'+kttHeader.navBarHeight+topTipsHeight+'px;':''}}">
+    <view class="t7">
         <by bind:onSearch="handleSearch" inputClass="search-input" searchClass="t8" searchValue="{{searchValue}}">
             <div bindtap="nG" class="t9">
                 <b4 pureText dot="{{afterSalesTotalCount>0}}"> 售后 </b4>
-                <v class="ev"></v>
+                <view class="ev"></view>
             </div>
         </by>
-    </v>
+    </view>
     <block wx:if="{{firstLoaded}}">
         <bz bind:onTabChange="handleTabChange" currentTab="{{currentTab}}" orderTabNumMap="{{orderTabNumMap}}"></bz>
         <b1 bind:handleRemarkFilterChange="handleRemarkFilterChange" bind:showActivityPanel="showActivityPanel" bind:showTimePanel="showTimePanel" changeActivityPanelVisible="{{changeActivityPanelVisible}}" changeTimePanelVisible="{{changeTimePanelVisible}}" endDateStr="{{endDateStr}}" selectActivity="{{selectActivity}}" selectedRemarkFilter="{{selectedRemarkFilter}}" startDateStr="{{startDateStr}}" timeLabel="{{timeLabel}}"></b1>
@@ -37,27 +37,27 @@
             <template is="{{item.name}}" data="{{trackingData:trackingData,showClose:item.showClose}}" wx:for="{{util.tipList(currentTab,showPushReceiveTip,showOrderConfirmTip,ORDER_TAB_MAP,noTips,closedTips,hasFulfillNannerTip)}}"></template>
         </swiper>
     </block>
-</v>
-<v class="a9z" style="height: {{headerBlockHeight}}px" wx:if="{{headerBlockFixed}}">
-    <v class="t5 {{pullDownLoadingVisible?'':'t6'}}" wx:if="{{!changeTimePanelVisible}}">
-        <v class="ly"></v>
-        <v class="ly"></v>
-        <v class="ly"></v>
-    </v>
-</v>
+</view>
+<view class="a9z" style="height: {{headerBlockHeight}}px" wx:if="{{headerBlockFixed}}">
+    <view class="t5 {{pullDownLoadingVisible?'':'t6'}}" wx:if="{{!changeTimePanelVisible}}">
+        <view class="ly"></view>
+        <view class="ly"></view>
+        <view class="ly"></view>
+    </view>
+</view>
 <e bind:onImpr="nC" data-time-key="firstLoadedImprTime" wx:if="{{firstLoaded}}"></e>
-<v class="a90" wx:if="{{currentTab.id===ORDER_TAB_MAP.ACG_UNPAY||currentTab.id===ORDER_TAB_MAP.ALL}}">
-    <v class="a91">付款凭证批量对账</v>
-    <v bindtap="handleToCheckOrderPay" class="a92">查看</v>
-</v>
-<v class="ub" wx:if="{{firstLoaded&&orderIdList.length}}">
+<view class="a90" wx:if="{{currentTab.id===ORDER_TAB_MAP.ACG_UNPAY||currentTab.id===ORDER_TAB_MAP.ALL}}">
+    <view class="a91">付款凭证批量对账</view>
+    <view bindtap="handleToCheckOrderPay" class="a92">查看</view>
+</view>
+<view class="ub" wx:if="{{firstLoaded&&orderIdList.length}}">
     <s bind:loadMore="loadMoreOrderList" hasMore="{{hasMore}}" loadMoreError="{{loadMoreError}}" loading="{{isFetching}}" noMoreText="{{orderIdList.length>0?'没有更多了':''}}" rootMargin="{{1000}}">
         <b2 bind:updateListItem="updateListItem" bind:updateListItemWithData="updateListItemWithData" ignoreEmoji="{{$gray.orderListIgnoreEmoji}}" index="{{index}}" item="{{orderMap[item]}}" itemWrapClass="item-wrap" trackingInfo="{{trackingData}}" wx:for="{{orderIdList}}" wx:key="*this"></b2>
     </s>
-</v>
-<v class="tt" style="height: calc(100vh - {{kttHeader.navBarHeight+topTipsHeight}}px - {{headerBlockHeight}}px)" wx:if="{{firstLoaded&&!hasMore&&!orderIdList.length}}">
+</view>
+<view class="tt" style="height: calc(100vh - {{kttHeader.navBarHeight+topTipsHeight}}px - {{headerBlockHeight}}px)" wx:if="{{firstLoaded&&!hasMore&&!orderIdList.length}}">
     <bw hintText="暂无相关订单~" type="order"></bw>
-</v>
+</view>
 <b3 bind:changeTime="handleChangeTime" bind:close="e8" id="change-time-panel" show="{{changeTimePanelVisible}}"></b3>
 <bx onlyQueryAcgAct bind:changeActivity="handleChangeActivity" bind:close="closeActivityPanel" id="activitySelectPanel" selectActivity="{{selectActivity}}" show="{{changeActivityPanelVisible}}" showLocalLifeServerOption="{{false}}" trackingData="{{trackingData.selectActivityPanel||null}}" wx:if="{{selectActivityInited}}"></bx>
 <b0 visible bind:end="ny" imgList="{{shipGuideImgList}}" wx:if="{{shipGuideVisible}}"></b0>

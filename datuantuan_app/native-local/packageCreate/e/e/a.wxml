@@ -1,9 +1,9 @@
 <s bind:loadMore="loadMoreGoods" exClsNoMoreClass="dpj" hasMore="{{hasMore}}" noMoreBgColor="#f0f0f0" noMoreText="没有更多了" rootMargin="{{400}}">
-    <v wx:for="{{allList}}" wx:for-index="idx" wx:for-item="pageList">
-        <v bindtap="onGoodsSelected" class="a61" data-idx="{{idx}}" data-jdx="{{jdx}}" wx:for="{{pageList}}" wx:for-index="jdx" wx:for-item="goodsInfo">
+    <view wx:for="{{allList}}" wx:for-index="idx" wx:for-item="pageList">
+        <view bindtap="onGoodsSelected" class="a61" data-idx="{{idx}}" data-jdx="{{jdx}}" wx:for="{{pageList}}" wx:for-index="jdx" wx:for-item="goodsInfo">
             <m class="left" disabled="{{!canRemove&&selectedList[idx*pageSize+jdx]}}" select="{{addedList[idx*pageSize+jdx]}}"></m>
             <dp class="right" goodsInfo="{{goodsInfo}}"></dp>
             <text class="dpi" wx:if="{{!canRemove&&selectedList[idx*pageSize+jdx]}}">已添加</text>
-        </v>
-    </v>
+        </view>
+    </view>
 </s>

@@ -1,44 +1,44 @@
-<v class="fhn">
-    <v class="t detail-info-header">
-        <v class="left"> {{title}} </v>
-    </v>
-    <v class="ah-">
-        <v class="beq" wx:if="{{orderInfo.displayType!==DISPLAY_TYPE.wheel&&orderInfo.displayType!==DISPLAY_TYPE.localLifeServer&&orderInfo.participateNo>0}}">
-            <v class="left">跟团号：</v>
-            <v class="right">{{orderInfo.participateNo}}</v>
-        </v>
-        <v class="beq">
-            <v class="left">下单人：</v>
-            <v class="right">
+<view class="fhn">
+    <view class="t detail-info-header">
+        <view class="left"> {{title}} </view>
+    </view>
+    <view class="ah-">
+        <view class="beq" wx:if="{{orderInfo.displayType!==DISPLAY_TYPE.wheel&&orderInfo.displayType!==DISPLAY_TYPE.localLifeServer&&orderInfo.participateNo>0}}">
+            <view class="left">跟团号：</view>
+            <view class="right">{{orderInfo.participateNo}}</view>
+        </view>
+        <view class="beq">
+            <view class="left">下单人：</view>
+            <view class="right">
                 <g externalClass="f3x" src="{{orderInfo.avatar}}"></g>
-                <v class="f3y">{{orderInfo.nickName}}</v>
+                <view class="f3y">{{orderInfo.nickName}}</view>
                 <g externalClass="ado" src="{{vipTagUrl}}" wx:if="{{vipTagUrl}}"></g>
                 <button bindtap="syncUserInfo" class="e6x" lang="zh_CN" wx:if="{{showSyncBtn}}">
-                    <v class="e6y"></v>
+                    <view class="e6y"></view>
                     <text>刷新昵称头像</text>
                 </button>
-            </v>
-        </v>
-        <v class="beq" style="height: auto">
-            <v class="left">订单编号：</v>
-            <v class="right"> {{orderInfo.parentOrderSn}} <v bind:tap="copyOrderSn" class="f3z" data-order-sn="{{orderInfo.parentOrderSn}}" wx:if="{{orderInfo.parentOrderSn}}"> 复制 </v>
-            </v>
-        </v>
-        <v class="beq">
-            <v class="left">
+            </view>
+        </view>
+        <view class="beq" style="height: auto">
+            <view class="left">订单编号：</view>
+            <view class="right"> {{orderInfo.parentOrderSn}} <view bind:tap="copyOrderSn" class="f3z" data-order-sn="{{orderInfo.parentOrderSn}}" wx:if="{{orderInfo.parentOrderSn}}"> 复制 </view>
+            </view>
+        </view>
+        <view class="beq">
+            <view class="left">
                 <block wx:if="{{orderInfo.subActivityType===9}}">下单时间：</block>
                 <block wx:else>支付时间：</block>
-            </v>
-            <v class="right">{{orderInfo.confirmAtStr}}</v>
-        </v>
-        <v class="beq" wx:if="{{orderInfo.receiptTimeStr}}">
-            <v class="left">确认收货：</v>
-            <v class="right">{{orderInfo.receiptTimeStr}}</v>
-        </v>
-        <v class="beq" wx:if="{{fmtAcgMergedNoListStr}}">
-            <v class="left">合并订单：</v>
-            <v class="right">原跟团号{{fmtAcgMergedNoListStr}}</v>
-        </v>
-    </v>
-</v>
+            </view>
+            <view class="right">{{orderInfo.confirmAtStr}}</view>
+        </view>
+        <view class="beq" wx:if="{{orderInfo.receiptTimeStr}}">
+            <view class="left">确认收货：</view>
+            <view class="right">{{orderInfo.receiptTimeStr}}</view>
+        </view>
+        <view class="beq" wx:if="{{fmtAcgMergedNoListStr}}">
+            <view class="left">合并订单：</view>
+            <view class="right">原跟团号{{fmtAcgMergedNoListStr}}</view>
+        </view>
+    </view>
+</view>
 <include src="../../../../e/db/a.wxml"></include>

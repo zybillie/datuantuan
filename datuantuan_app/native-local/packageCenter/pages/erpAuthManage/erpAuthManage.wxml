@@ -1,29 +1,29 @@
 <r style="display: contents">
     <el usePlace title="ERP授权列表"></el>
-    <v class="c22">
-        <v>1. ERP会获取您所有订单和客户信息，为了您的数据安全，请只选择一家ERP进行授权</v>
-        <v>2. ERP主要用于管理您自营商品的库存、发货等，若您的供货商以发货等名义让您授权，请坚决拒绝，可邀请供货商使用“供货商”功能<text bindtap="goToGuide" class="supplier-intro-entry">点击查看供货商功能</text>
-        </v>
-    </v>
-    <v class="c24">
-        <v class="j2">名称</v>
-        <v class="d1">授权时间</v>
-        <v class="m">操作</v>
-    </v>
+    <view class="c22">
+        <view>1. ERP会获取您所有订单和客户信息，为了您的数据安全，请只选择一家ERP进行授权</view>
+        <view>2. ERP主要用于管理您自营商品的库存、发货等，若您的供货商以发货等名义让您授权，请坚决拒绝，可邀请供货商使用“供货商”功能<text bindtap="goToGuide" class="supplier-intro-entry">点击查看供货商功能</text>
+        </view>
+    </view>
+    <view class="c24">
+        <view class="j2">名称</view>
+        <view class="d1">授权时间</view>
+        <view class="m">操作</view>
+    </view>
     <block wx:if="{{erpAuthList.length>0}}">
-        <v class="c23">
-            <v class="c25" wx:for="{{erpAuthList}}" wx:key="index">
-                <v class="j2">{{item.appName}}</v>
-                <v class="d1">{{item.authorizedAt}}</v>
-                <v bindtap="handleCancelAuth" class="m" data-idx="{{index}}" data-item="{{item}}">取消授权</v>
-            </v>
-        </v>
+        <view class="c23">
+            <view class="c25" wx:for="{{erpAuthList}}" wx:key="index">
+                <view class="j2">{{item.appName}}</view>
+                <view class="d1">{{item.authorizedAt}}</view>
+                <view bindtap="handleCancelAuth" class="m" data-idx="{{index}}" data-item="{{item}}">取消授权</view>
+            </view>
+        </view>
         <t></t>
     </block>
-    <v class="tt" wx:else>
+    <view class="tt" wx:else>
         <bw hintText="暂无授权ERP" type="default"></bw>
-    </v>
+    </view>
     <i wxModal contentClass="c26" id="_authCancel">
-        <v class="c27"> 确定取消<text space="nbsp"> {{curItem.appName}} </text>的授权？ </v>
+        <view class="c27"> 确定取消<text space="nbsp"> {{curItem.appName}} </text>的授权？ </view>
     </i>
 </r>

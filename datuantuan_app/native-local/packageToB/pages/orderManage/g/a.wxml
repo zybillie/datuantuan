@@ -1,62 +1,62 @@
 <template name="goods-item">
-    <v class="abe {{onlyOne?'hr1':''}}">
-        <v class="h54">
-            <v class="h55" wx:if="{{selected}}"></v>
-            <v class="h56" wx:else></v>
-        </v>
-        <v class="h53">
-            <v class="d0">{{item.showName}}</v>
-        </v>
-        <v class="adg">
+    <view class="abe {{onlyOne?'hr1':''}}">
+        <view class="h54">
+            <view class="h55" wx:if="{{selected}}"></view>
+            <view class="h56" wx:else></view>
+        </view>
+        <view class="h53">
+            <view class="d0">{{item.showName}}</view>
+        </view>
+        <view class="adg">
             <text>共{{item.goodsNumber}}件，</text>
             <text wx:if="{{item.goodsNumberToVerify}}">待核销{{item.goodsNumberToVerify}}件</text>
             <text wx:else>已全部核销</text>
-        </v>
-    </v>
+        </view>
+    </view>
 </template>
-<v class="h5t aa" wx:if="{{totalGoods>0||hasTriggerSearch}}">
-    <v class="a9p" wx:if="{{totalGoods<=0&&!hasTriggerSearch}}"> 共0件商品 </v>
+<view class="h5t aa" wx:if="{{totalGoods>0||hasTriggerSearch}}">
+    <view class="a9p" wx:if="{{totalGoods<=0&&!hasTriggerSearch}}"> 共0件商品 </view>
     <block wx:else>
-        <v class="h5x">
+        <view class="h5x">
             <block wx:if="{{!searchInputVisible||selectNumbers}}">
-                <v class="l4">
-                    <v class="t">共{{totalGoods}}件商品</v>
-                    <v bind:tap="jj" class="gr"> {{allVerifyText}} <v class="hec">
-                            <v class="hed zt {{sortStrategy===SORT_STRATEGY.ORDER&&'lz'}}"></v>
-                            <v class="hed x1 {{sortStrategy===SORT_STRATEGY.REVERSE_ORDER&&'lz'}}"></v>
-                        </v>
-                    </v>
-                </v>
-                <v class="h5y" wx:if="{{selectNumbers}}">
-                    <v class="f_v">已选{{selectNumbers}}件商品</v>
-                    <v bindtap="handleReset" class="ed8">重置</v>
-                </v>
-                <v bind:tap="jk" class="h5z" wx:else>
-                    <v class="h50"></v>
-                </v>
+                <view class="l4">
+                    <view class="t">共{{totalGoods}}件商品</view>
+                    <view bind:tap="jj" class="gr"> {{allVerifyText}} <view class="hec">
+                            <view class="hed zt {{sortStrategy===SORT_STRATEGY.ORDER&&'lz'}}"></view>
+                            <view class="hed x1 {{sortStrategy===SORT_STRATEGY.REVERSE_ORDER&&'lz'}}"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="h5y" wx:if="{{selectNumbers}}">
+                    <view class="f_v">已选{{selectNumbers}}件商品</view>
+                    <view bindtap="handleReset" class="ed8">重置</view>
+                </view>
+                <view bind:tap="jk" class="h5z" wx:else>
+                    <view class="h50"></view>
+                </view>
             </block>
             <block wx:else>
-                <v class="byr">
-                    <v class="epk"></v>
+                <view class="byr">
+                    <view class="epk"></view>
                     <input bind:tap="jm" bindblur="jn" bindfocus="handleSearchFocus" bindinput="handleSearchInput" class="ar4 {{searchInputFocus&&'h51'}}" focus="{{searchInputFocus}}" placeholder="{{searchInput?'':'搜索商品名(需区分大小写)'}}" placeholderClass="h52" value="{{searchInput}}"></input>
-                    <v bind:tap="jo" class="bq" wx:if="{{searchInput.length>0}}"></v>
-                </v>
-                <v bind:tap="jl" class="u6" wx:if="{{!(searchInput.length>0)}}">取消</v>
-                <v class="ar7" wx:else>搜索</v>
+                    <view bind:tap="jo" class="bq" wx:if="{{searchInput.length>0}}"></view>
+                </view>
+                <view bind:tap="jl" class="u6" wx:if="{{!(searchInput.length>0)}}">取消</view>
+                <view class="ar7" wx:else>搜索</view>
             </block>
-        </v>
+        </view>
         <scroll-view class="h5u {{expended?'gth':''}} {{needExpend?'h5v':''}}" scrollY="{{!expended&&needExpend}}">
-            <v class="abd" wx:if="{{originGoodsList.length>0}}">
+            <view class="abd" wx:if="{{originGoodsList.length>0}}">
                 <s bind:loadMore="loadMore" hasMore="{{hasMore}}" noMoreText="">
-                    <v bindtap="handleSelect" class="goods-item-wrapper" data-item="{{item}}" wx:for="{{originGoodsList}}" wx:key="index">
+                    <view bindtap="handleSelect" class="goods-item-wrapper" data-item="{{item}}" wx:for="{{originGoodsList}}" wx:key="index">
                         <template is="goods-item" data="{{item:item,selected:selectGoodsMap[item.skuId],onlyOne:originGoodsList.length===1}}"></template>
-                    </v>
+                    </view>
                 </s>
-            </v>
-            <v class="gn_" wx:elif="{{searchInput}}"> 没有匹配到搜索结果 </v>
+            </view>
+            <view class="gn_" wx:elif="{{searchInput}}"> 没有匹配到搜索结果 </view>
         </scroll-view>
-        <v bindtap="handleExpend" class="h5w" wx:if="{{needExpend}}"> {{expended?'收起':'查看更多'}} <v class="aq2 d {{expended?'zt':'x1'}}"></v>
-        </v>
+        <view bindtap="handleExpend" class="h5w" wx:if="{{needExpend}}"> {{expended?'收起':'查看更多'}} <view class="aq2 d {{expended?'zt':'x1'}}"></view>
+        </view>
     </block>
-</v>
-<v capture-catch:touchstart="jp" class="h57" wx:if="{{searchInputFocus}}"></v>
+</view>
+<view capture-catch:touchstart="jp" class="h57" wx:if="{{searchInputFocus}}"></view>

@@ -1,9 +1,9 @@
 <r style="display: contents">
     <el usePlace title="添加企业微信"></el>
-    <v class="promo-link-work-wechat">
-        <v class="bn2" wx:if="{{weComImgUrl}}">
+    <view class="promo-link-work-wechat">
+        <view class="bn2" wx:if="{{weComImgUrl}}">
             <a showMenuByLongpress src="{{weComImgUrl}}" vClass="dbb"></a>
-            <v bindtap="goCap" class="dbc"></v>
-        </v>
-    </v>
+            <view bindtap="goCap" class="dbc"></view>
+        </view>
+    </view>
 </r>

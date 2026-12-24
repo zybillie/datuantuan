@@ -1,6 +1,6 @@
-<v class="a1q">
-    <v class="desc-all {{showAll?'':'a1r'}}" style="-webkit-line-clamp: {{line}};">{{content}}</v>
-    <v class="desc-hidden">{{content}}</v>
-</v>
-<v catchtap="setDataBooleanChange" class="expend-class aoo" data-path="showAll" wx:if="{{showFolderControl&&showAllBtn&&(!showAll||showFolder)}}">{{showAll?'收起':'展开'}} <v class="d {{showAll?'zt':''}}" wx:if="{{showArrow}}"></v>
-</v>
+<view class="a1q">
+    <view class="desc-all {{showAll?'':'a1r'}}" style="-webkit-line-clamp: {{line}};">{{content}}</view>
+    <view class="desc-hidden">{{content}}</view>
+</view>
+<view catchtap="setDataBooleanChange" class="expend-class aoo" data-path="showAll" wx:if="{{showFolderControl&&showAllBtn&&(!showAll||showFolder)}}">{{showAll?'收起':'展开'}} <view class="d {{showAll?'zt':''}}" wx:if="{{showArrow}}"></view>
+</view>

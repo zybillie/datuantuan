@@ -1,18 +1,18 @@
 <r style="display: contents">
     <el usePlace title="选择{{isCommunityActivity?'服务小区':'自提点'}}"></el>
-    <v class="a68">
-        <v class="aea">
+    <view class="a68">
+        <view class="aea">
             <eg bind:onSearch="handleSearch" placeholder="搜索{{isCommunityActivity?'服务小区':'自提点'}}名称" placeholderStyle="color: #9C9C9C"></eg>
-        </v>
-        <v bindtap="wD" class="g5j" style="top: {{navBarHeight}}px" wx:if="{{!hasLocation}}"> 距离推荐需要您授权位置信息 <v class="g5k"> 去授权 </v>
-        </v>
-        <v class="a_3" wx:if="{{addresses.length}}">
+        </view>
+        <view bindtap="wD" class="g5j" style="top: {{navBarHeight}}px" wx:if="{{!hasLocation}}"> 距离推荐需要您授权位置信息 <view class="g5k"> 去授权 </view>
+        </view>
+        <view class="a_3" wx:if="{{addresses.length}}">
             <vj bind:onLoadData="ZZ" bind:onSelectChange="changeSelect" canEdit="{{false}}" hasMore="{{hasMore}}" hideAddressDetail="{{isCommunityActivity}}" list="{{addresses}}" selectAddress="{{selectAddress}}" topList="{{searchKey?[]:topList}}"></vj>
-        </v>
-    </v>
-    <v class="tt" wx:if="{{!loading&&!addresses.length}}">
+        </view>
+    </view>
+    <view class="tt" wx:if="{{!loading&&!addresses.length}}">
         <bw hintText="暂无搜索结果" type="search"></bw>
-    </v>
+    </view>
     <t></t>
     <an id="_wxModal"></an>
 </r>

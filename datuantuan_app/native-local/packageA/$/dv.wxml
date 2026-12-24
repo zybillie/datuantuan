@@ -1,30 +1,30 @@
-<v class="fo {{hideBottomBorder?'noBorder':''}}">
-    <v class="ao8" wx:if="{{barrageListData.length>0}}">
+<view class="fo {{hideBottomBorder?'noBorder':''}}">
+    <view class="ao8" wx:if="{{barrageListData.length>0}}">
         <swiper autoplay circular vertical class="ao9" indicatorDots="{{false}}" interval="{{3000}}">
             <swiper-item catch:touchmove="empty" wx:for="{{barrageListData}}" wx:key="index">
-                <v class="ao_ yw" wx:if="{{item.type==='promise'}}">
+                <view class="ao_ yw" wx:if="{{item.type==='promise'}}">
                     <a src="wx/3e49"></a>
                     <text class="apb">团长承诺：</text>
                     <text class="ik">{{item.content}}内发货</text>
-                </v>
-                <v class="ao- a04" wx:if="{{item.type==='buy'||item.type==='text'}}">
-                    <v class="apc" wx:for="{{item.avatarList}}" wx:for-item="avatar" wx:key="index">
+                </view>
+                <view class="ao- a04" wx:if="{{item.type==='buy'||item.type==='text'}}">
+                    <view class="apc" wx:for="{{item.avatarList}}" wx:for-item="avatar" wx:key="index">
                         <a src="{{avatar}}"></a>
-                    </v>
-                    <v wx:if="{{item.type==='buy'}}">
-                        <text class="apd a04">{{item.content}}</text>人跟团</v>
+                    </view>
+                    <view wx:if="{{item.type==='buy'}}">
+                        <text class="apd a04">{{item.content}}</text>人跟团</view>
                     <text class="d4 a04" wx:if="{{item.type==='text'}}">{{item.content}}</text>
-                </v>
-                <v class="apa" wx:if="{{item.type==='other'}}">
+                </view>
+                <view class="apa" wx:if="{{item.type==='other'}}">
                     <text class="il">{{item.content}}</text>
-                </v>
+                </view>
             </swiper-item>
         </swiper>
-    </v>
-    <v class="ao8" wx:else>
+    </view>
+    <view class="ao8" wx:else>
         <slot></slot>
-    </v>
-    <v bindtap="rs" class="bq">
+    </view>
+    <view bindtap="rs" class="bq">
         <a src="wx/33ea"></a>
-    </v>
-</v>
+    </view>
+</view>
