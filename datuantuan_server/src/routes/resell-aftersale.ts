@@ -58,6 +58,7 @@ export function executeRefund(
     clawbacks.push({ rec, amt });
   }
 
+  let refundFeeBack = 0;
   db.transaction(() => {
     for (const { rec, amt } of clawbacks) {
       const newReversed = num(rec.reversed_amount_fen) + amt;
@@ -85,9 +86,23 @@ export function executeRefund(
     }
     const owner = num(order.supply_captain_id) || num(order.captain_id);
     appendLedger(db, owner, 'refund_deduct', String(order.order_sn), -amount, refundMode === 'cancel_and_refund' ? '取消商品并退款' : '仅退款');
-    // 退款无手续费：已扣通道手续费按比例实时返还
-    const feeBack = Math.round(num(order.channel_fee_fen) * ratio);
+    // 退款无手续费：已扣通道手续费按「本次退款金额 / 实付金额」比例实时返还
+    // fee_refund_fen = round(channel_fee_fen × refund_amount_fen / paid_amount_fen)，累计返还不超过原手续费
+    const orderFee = num(order.channel_fee_fen);
+    let feeBack = 0;
+    if (orderFee > 0 && paid > 0) {
+      const refundedFee = Number(
+        db.get<{ s: number }>("SELECT COALESCE(SUM(amount_fen),0) AS s FROM wallet_ledgers WHERE biz_type = 'fee_refund' AND biz_id = ?", [
+          String(order.order_sn),
+        ])?.s ?? 0,
+      );
+      const fullyRefunded = already + amount >= paid;
+      // 全额退完时返还剩余全部手续费，避免多次部分退款的四舍五入误差
+      feeBack = fullyRefunded ? orderFee - refundedFee : Math.round((orderFee * amount) / paid);
+      feeBack = Math.max(0, Math.min(feeBack, orderFee - refundedFee));
+    }
     if (feeBack > 0) appendLedger(db, owner, 'fee_refund', String(order.order_sn), feeBack, '退款手续费实时返还');
+    refundFeeBack = feeBack;
     if (afterSaleId) {
       db.run(
         "UPDATE after_sales SET status = 4, refund_mode = ?, commission_clawback_status = ?, stock_restored = ?, updated_at = datetime('now') WHERE id = ?",
@@ -102,6 +117,8 @@ export function executeRefund(
       order: out,
       refund_mode: refundMode,
       refund_amount_fen: amount,
+      channel_fee_fen: num(out.channel_fee_fen),
+      fee_refund_fen: refundFeeBack,
       stock_restored: refundMode === 'cancel_and_refund',
       need_ship: refundMode === 'refund_only' && num(out.status) === 20,
       commission_clawback: clawbacks.map((c) => ({ record_id: c.rec.id, beneficiary_user_id: c.rec.beneficiary_user_id, amount_fen: c.amt })),

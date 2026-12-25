@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { captainGuard, checkEmpowerment, getSetting, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middleware/platform-rbac.js';
 import { fail } from '../utils/response.js';
-import { appendLedger, baseModeSetting, computeCommission, nowStr, walletBalance, type CommissionInput } from '../services/commission.js';
+import { appendLedger, baseModeSetting, channelFee, computeCommission, nowStr, walletBalance, type CommissionInput } from '../services/commission.js';
 import { activeLeaderboardConflict, computeLeaderboardRanking, saveTiers, validateTiers } from '../services/leaderboard.js';
 import { pageOf, withData } from './platform.js';
 
@@ -395,10 +395,14 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     const referrer = rel && num(rel.referrer_captain_id) > 0 ? num(rel.referrer_captain_id) : 0;
     const payout = str(cfg?.payout_mode) || 'realtime';
     const sn = 'RS' + Date.now() + Math.floor(Math.random() * 1000);
+    // 支付通道手续费：按平台 channel_fee_rate_bp（默认 60bp = 0.6%）× 实付金额，精确到分；
+    // 余额支付不经过微信通道，按平台 balance_pay_subsidy 规则不收通道手续费（fee = 0）
+    const payChannel = str(b.pay_channel) || 'wechat';
+    const channelFeeFen = payChannel === 'balance' ? 0 : channelFee(db, calc.paid_amount_fen);
     const orderId = db.transaction(() => {
       const r = db.run(
-        "INSERT INTO orders (order_sn, activity_id, captain_id, buyer_id, buyer_nickname, total_amount_fen, paid_amount_fen, status, paid_at, supply_captain_id, resell_captain_id, referrer_captain_id, resell_mode, coupon_amount_fen, full_reduction_fen, member_discount_bp, cost_amount_fen, pay_channel) " +
-          "VALUES (?, ?, ?, ?, (SELECT nickname FROM users WHERE id = ?), ?, ?, 20, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO orders (order_sn, activity_id, captain_id, buyer_id, buyer_nickname, total_amount_fen, paid_amount_fen, status, paid_at, supply_captain_id, resell_captain_id, referrer_captain_id, resell_mode, coupon_amount_fen, full_reduction_fen, member_discount_bp, cost_amount_fen, pay_channel, channel_fee_fen) " +
+          "VALUES (?, ?, ?, ?, (SELECT nickname FROM users WHERE id = ?), ?, ?, 20, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [
           sn,
           activityId,
@@ -415,7 +419,8 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
           num(b.full_reduction_fen),
           input.member_discount_bp ?? 10000,
           num(input.cost_amount_fen),
-          str(b.pay_channel) || 'wechat',
+          payChannel,
+          channelFeeFen,
         ],
       );
       const oid = r.lastInsertRowid;
@@ -460,7 +465,13 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
       }
       return oid;
     });
-    return withData({ order: db.get<Row>('SELECT * FROM orders WHERE id = ?', [orderId]), commission: calc, commission_records: db.all<Row>('SELECT * FROM resell_commission_records WHERE order_id = ?', [orderId]) });
+    const createdOrder = db.get<Row>('SELECT * FROM orders WHERE id = ?', [orderId]);
+    return withData({
+      order: createdOrder,
+      channel_fee_fen: num(createdOrder?.channel_fee_fen),
+      commission: calc,
+      commission_records: db.all<Row>('SELECT * FROM resell_commission_records WHERE order_id = ?', [orderId]),
+    });
   });
 
   app.get<{ Querystring: Q }>('/api/resell/my/commissions', { preHandler: captainGuard(db, { perm: 'resell_data' }) }, async (request) => {
