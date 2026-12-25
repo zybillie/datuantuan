@@ -25,14 +25,14 @@
                     </view>
                 </view>
                 <g externalClass="g1w" mode="widthFix" src="https://promotion.pddpic.com/promo/ktt/wx/1f4906.png.slim.png"></g>
-                <view class="g1v">注：以上资质信息由团长自行发布公示，团长承诺信息真实有效。如需进一步核实，请联系团长客服；如发现信息与实际不符，也可向快团团客服反馈</view>
+                <view class="g1v">注：以上资质信息由团长自行发布公示，团长承诺信息真实有效。如需进一步核实，请联系团长客服；如发现信息与实际不符，也可向大团团客服反馈</view>
             </block>
             <block wx:else>
                 <view class="ait">{{nickName}}</view>
                 <view class="a3w">团长证照信息</view>
                 <e useNew log="10332748" observerClass="ffc">根据相关法律法规要求对团长营业执照信息公示如下：</e>
                 <g noProcessUrl bindtap="Zd" externalClass="g1w" mode="widthFix" src="{{businessLicenceImgUrl}}"></g>
-                <view class="g1v">注：以上营业执照信息来源于卖家自行申报及工商系统数据，具体以市场监管部门登记为准。经营者需确保信息真实有效，快团团也将定期核查。如与实际不符，为避免违规请联系当地市场监管部门或快团团客服更新。</view>
+                <view class="g1v">注：以上营业执照信息来源于卖家自行申报及工商系统数据，具体以市场监管部门登记为准。经营者需确保信息真实有效，大团团也将定期核查。如与实际不符，为避免违规请联系当地市场监管部门或大团团客服更新。</view>
             </block>
         </block>
         <block wx:else>

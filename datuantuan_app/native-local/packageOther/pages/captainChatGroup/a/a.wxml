@@ -3,7 +3,7 @@
     <view bind:tap="PE" class="k4" wx:if="{{messageItem.type===MESSAGE_TYPE.CARD}}">
         <view class="fgv"></view>
         <view class="b50">
-            <a src="wx/334f.png" vClass="hux"></a> 快团团 </view>
+            <a src="wx/334f.png" vClass="hux"></a> 大团团 </view>
         <view class="t">{{messageItem.title}}</view>
         <a src="{{messageItem.imgSrc||defaultImgSrc}}" vClass="hu0"></a>
         <view class="huy">

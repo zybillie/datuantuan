@@ -49,8 +49,8 @@
                 <text class="gvd">{{followerInfo.nickName}}</text>
                 <text>开通资金权限</text>
             </view>
-            <view class="epv">开通后，管理员有权帮你余额支付多多商品库订单，需管理员输入支付密码</view>
-            <view class="gve">请谨慎开通权限并保管好支付密码，如出现资金问题，快团团不承担相关责任</view>
+            <view class="epv">开通后，管理员有权帮你余额支付大团团商品库订单，需管理员输入支付密码</view>
+            <view class="gve">请谨慎开通权限并保管好支付密码，如出现资金问题，大团团不承担相关责任</view>
         </view>
     </i>
 </r>

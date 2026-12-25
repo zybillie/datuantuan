@@ -23,7 +23,7 @@
                 <text class="xz {{step>=2?'lz':''}}">微信处理中</text>
                 <text class="d1" wx:if="{{time}}">{{time}}</text>
             </view>
-            <view class="d4" wx:if="{{step>=2}}"> 快团团已将退款资金交给微信支付处理，通常情况下，退款会原路退还至团员支付账户，微信零钱会在20分钟内到账，银行卡会在1-3个工作日内到账。 </view>
+            <view class="d4" wx:if="{{step>=2}}"> 大团团已将退款资金交给微信支付处理，通常情况下，退款会原路退还至团员支付账户，微信零钱会在20分钟内到账，银行卡会在1-3个工作日内到账。 </view>
         </view>
     </view>
 </template>
@@ -38,7 +38,7 @@
                 <text class="xz lz">团长同意退款</text>
                 <text class="d1" wx:if="{{time}}">{{time}}</text>
             </view>
-            <view class="d4"> 快团团将会提交微信处理 </view>
+            <view class="d4"> 大团团将会提交微信处理 </view>
         </view>
     </view>
 </template>

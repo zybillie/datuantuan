@@ -1,7 +1,7 @@
 <c showClose bind:close="close" canBgClose="{{false}}" closeType="inner">
     <view class="ak3">
         <view class="t">下单需知</view>
-        <view class="h1">快团团仅为一款小程序工具，不参与用户间的交易。我在此承诺，我与此团长间的采购行为系基于真实的贸易需求。</view>
+        <view class="h1">大团团仅为一款小程序工具，不参与用户间的交易。我在此承诺，我与此团长间的采购行为系基于真实的贸易需求。</view>
         <view bindtap="mp" class="brz">
             <m select="{{agree}}"></m>
             <view class="dl">我已阅读并同意以上内容</view>

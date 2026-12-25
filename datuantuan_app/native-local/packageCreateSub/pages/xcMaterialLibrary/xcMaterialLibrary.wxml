@@ -8,7 +8,7 @@
                 <bw>
                     <view class="bm2">暂无内容</view>
                     <view class="bm2">相册内容来自<block wx:if="{{xcNickname}}">【<text class="egi">{{xcNickname}}</text>】的</block>
-                        <block wx:else>你的</block>快团团App</view>
+                        <block wx:else>你的</block>大团团电脑端</view>
                     <view bindtap="handleToXc" class="edn" data-log="5486384">立即添加</view>
                 </bw>
             </view>
@@ -18,7 +18,7 @@
             <view class="cr-">
                 <view class="dh3">
                     <a src="wx/adf0" vClass="hu"></a>
-                    <view class="egc">相册素材库（快团团App）能快捷辅助我在快团团做什么？</view>
+                    <view class="egc">相册素材库（大团团电脑端）能快捷辅助我在大团团做什么？</view>
                 </view>
                 <view class="ht">
                     <view class="egd">一键开团：可使用相册素材库一键开团<view bindtap="handleView" class="ege"></view>
@@ -29,13 +29,13 @@
             <view class="cr-">
                 <view class="dh3">
                     <a src="wx/5a4b" vClass="hu"></a>
-                    <view class="egc">除此之外，快团团App还能为我做什么？</view>
+                    <view class="egc">除此之外，大团团电脑端还能为我做什么？</view>
                 </view>
                 <view class="ht">
                     <view class="egd">团队开团素材共享</view>
                     <view class="egd">开团素材快捷发布</view>
                     <view class="egd">高效自动化发圈/好友</view>
-                    <view class="egd">快捷获取外网素材：微x相册，淘宝，京东，拼多多等电商平台，直接抓取可用等</view>
+                    <view class="egd">快捷获取外网素材：微x相册，淘宝，京东，大团团等电商平台，直接抓取可用等</view>
                 </view>
             </view>
         </view>

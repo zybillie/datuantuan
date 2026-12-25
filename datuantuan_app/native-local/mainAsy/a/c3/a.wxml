@@ -8,7 +8,7 @@
             <view class="byl">根据《中华人民共和国反电信网络诈骗法》相关规定，通讯运营商要求在使用手机号加密通信时，必须先向运营商进行<text style="color: #FF6722">实名报备，否则无法拨通</text>。</view>
         </view>
         <view class="bym">
-            <view class="byn"> 快团团提供号码保护，团员或团长通过快团团电话联系您均为加密通信，为保证电话畅通，需要您提交手机号实名信息： </view>
+            <view class="byn"> 大团团提供号码保护，团员或团长通过大团团电话联系您均为加密通信，为保证电话畅通，需要您提交手机号实名信息： </view>
             <view class="byo">
                 <view class="byp" wx:if="{{mobileDes}}">
                     <a src="wx/3d40"></a>

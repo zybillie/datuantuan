@@ -24,7 +24,7 @@
     <view class="e5o {{!hadAcgTag?'e5p':''}}" wx:if="{{showAllType||!hadAcgTag}}">
         <o7 bind:createAcgGoods="LD" hasAcgPermission="{{hasAcgPermission}}" hasCommunityPublicPlus="{{hasCommunityPublicPlus}}" hotSuggestGuideEntry="{{hotSuggestGuideEntry}}" mallCheckType="{{mallCheckType}}" openTypeList="{{openTypeList}}" withThreeSubTypes="{{withThreeSubTypes}}"></o7>
     </view>
-    <view bindtap="handleViewBanRule" class="e5t">《快团团禁发商品及信息管理规范》</view>
+    <view bindtap="handleViewBanRule" class="e5t">《大团团禁发商品及信息管理规范》</view>
     <view class="cy5" wx:if="{{showAuthTips}}">
         <view>完成实名认证，解锁全部功能</view>
         <view bindtap="LF" class="cru">去认证</view>

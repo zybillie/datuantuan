@@ -244,9 +244,9 @@
             </view>
         </scroll-view>
     </view>
-    <view bindtap="M5" class="e69" wx:if="{{hasOfficeGoodsLibrary}}">
+    <view bindtap="M5" class="e69" wx:if="{{false}}">
         <view class="b4s">
-            <view class="bks">多多商品库 </view>
+            <view class="bks">大团团商品库 </view>
             <view class="bkw">
                 <view class="epa">去开团</view>
                 <view class="d7"></view>
@@ -265,7 +265,7 @@
     </view>
     <po bind:itemClick="g8" bind:switchMenuMode="M9" isProxy="{{isProxy}}" menuList="{{menuList}}" redPointMap="{{redPointMap}}" userStatisticData="{{userStatisticData}}" welfareMenuList="{{welfareMenuList}}"></po>
     <pm bind:M8="M8" id="limitedRight" wx:if="{{userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}"></pm>
-    <view bindtap="MK" class="e83" wx:if="{{viewKttRedpacket&&userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}">
+    <view bindtap="MK" class="e83" wx:if="{{false}}">
         <view class="bzu">红包中心<view class="bzl" wx:if="{{expiringBudgetAmount}}">¥{{expiringBudgetAmountYuan}}即将到期</view>
         </view>
         <block wx:if="{{$gray.dcRedPacket}}">
@@ -356,7 +356,7 @@
                 <view bindtap="Nq" class="btn e80">去查看</view>
             </view>
             <view class="d5t" wx:elif="{{showHSProtocolTip}}">
-                <view class="c76 e8x"> 请尽快签署<view bindtap="rB" class="ve">快团团帮卖服务协议</view>，否则可能影响正常帮卖及开团。 </view>
+                <view class="c76 e8x"> 请尽快签署<view bindtap="rB" class="ve">大团团帮卖服务协议</view>，否则可能影响正常帮卖及开团。 </view>
                 <view bindtap="Dc" class="btn">立即签署</view>
             </view>
             <view class="d5t" wx:elif="{{showRealNameTip}}">
@@ -391,7 +391,7 @@
         <view class="e8v">
             <view>
                 <view class="e8w">1、每月2号之前公布上月排名，系统会<text class="a4t">排除刷单等违规行为</text>带来的销售额，因此可能与每日预测排名存在差别</view>
-                <view class="e8w">2、为促进公平竞争，上月排名公布后，快团团仍然会进行刷单等违规行为检测；并根据严重程度，对有刷单行为的团长进行警告、取消当月排名、甚至永久取消排名资格等措施</view>
+                <view class="e8w">2、为促进公平竞争，上月排名公布后，大团团仍然会进行刷单等违规行为检测；并根据严重程度，对有刷单行为的团长进行警告、取消当月排名、甚至永久取消排名资格等措施</view>
                 <view class="e8w">3、若省市排名/排名比较展示“--”，原因可能是您当前销售额为0/上月销售额为0/您上月并未参与排名</view>
             </view>
         </view>

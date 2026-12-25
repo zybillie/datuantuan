@@ -6,7 +6,7 @@
 <block wx:elif="{{listData.length===0&&!isLoading&&!hasMore}}">
     <view class="he9" wx:if="{{newcomerStraInfo.hasEntry&&newcomerStraInfo.isExpire&&newcomerStraInfo.isC}}">
         <g bindtap="navToRecommendedLeader" data-log="9416932" externalClass="auk" src="https://promotion.pddpic.com/promo/ktt/wx/974a.png.slim.png"></g>
-        <view class="dd"> 您还没有关注的快团团社群 </view>
+        <view class="dd"> 您还没有关注的大团团社群 </view>
         <e useNew log="9416932">
             <g bindtap="navToRecommendedLeader" data-log="9416932" externalClass="he_" src="https://promotion.pddpic.com/promo/ktt/wx/a45b.png.slim.png"></g>
         </e>
@@ -28,6 +28,6 @@
         <view bindtap="goToCreate" class="ac7">去开团</view>
     </view>
     <view class="tt" wx:else>
-        <bw content="当前暂无关注社群或可查看团购" title="欢迎来到快团团！" url="https://promotion.pddpic.com/promo/ktt/wx/954d.png.slim.png"></bw>
+        <bw content="当前暂无关注社群或可查看团购" title="欢迎来到大团团！" url="https://promotion.pddpic.com/promo/ktt/wx/954d.png.slim.png"></bw>
     </view>
 </block>

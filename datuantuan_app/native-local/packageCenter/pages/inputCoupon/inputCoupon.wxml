@@ -78,7 +78,7 @@
     <c bind:close="closeInputModal" closeType="inner" wx:if="{{freqShowStore[FREQUENCY_SHOW_KEY.showInputCouponModal]&&isFirstCreate}}">
         <view class="c6-">
             <view class="b0p">
-                <view>开启快团团输入法</view>
+                <view>开启大团团输入法</view>
                 <view>在微信中一键发券</view>
             </view>
             <a src="wx/620b.png" vClass="c7a"></a>

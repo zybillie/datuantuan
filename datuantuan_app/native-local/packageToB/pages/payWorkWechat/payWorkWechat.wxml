@@ -30,7 +30,7 @@
             <view class="gt4 gt8">
                 <g externalClass="un" src="{{imgUtil.getCDNImgURL('wx/6db2')}}"></g>
                 <view class="dd">
-                    <view class="t">快团团社群助手许可账号(1年)</view>
+                    <view class="t">大团团社群助手许可账号(1年)</view>
                     <view class="ha">
                         <view class="left">
                             <view class="azy">¥</view>
@@ -85,7 +85,7 @@
                 <view class="gt4">
                     <g externalClass="un" src="{{imgUtil.getCDNImgURL('wx/6db2')}}"></g>
                     <view class="dd">
-                        <view class="t">快团团社群助手许可账号(1年)</view>
+                        <view class="t">大团团社群助手许可账号(1年)</view>
                         <view class="gt5">
                             <view class="gt6">
                                 <g src="{{imgUtil.getCDNImgURL('wx/6742')}}"></g>
@@ -233,8 +233,8 @@
                 <text wx:else>{{sum}}</text>
             </view>
             <view class="gr">
-                <text wx:if="{{estimateOrderStatus===ESTIMATE_ORDER_STATUS.DONE}}">账号开通成功，若您已购买多个账号，可前去「快团团社群助手主页」绑定其他员工。</text>
-                <text wx:else>您申请的许可账号正在开通中，预计3个工作日内生效，届时会通过企微「快团团社群助手」消息通知您绑定员工账号。</text>
+                <text wx:if="{{estimateOrderStatus===ESTIMATE_ORDER_STATUS.DONE}}">账号开通成功，若您已购买多个账号，可前去「大团团社群助手主页」绑定其他员工。</text>
+                <text wx:else>您申请的许可账号正在开通中，预计3个工作日内生效，届时会通过企微「大团团社群助手」消息通知您绑定员工账号。</text>
             </view>
             <view bind:tap="closeSuccessDialog" class="ha">我知道了</view>
         </view>

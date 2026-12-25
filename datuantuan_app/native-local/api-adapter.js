@@ -1,8 +1,8 @@
 /**
  * 大团团小程序真实后端请求适配层（feat/mp-real-api-integration）
  * - 核心链路优先对接真实后端（默认 https://pf.ntmanong.cn/api/*，可通过 storage '__dttApiBase' 覆盖）
- * - 自动完成 wx.login -> /api/auth/wx-login（devtools 或 code 不可用时自动回退 /api/auth/dev-login 获取 JWT）
- * - 其余长尾接口及网络异常自动回退 mock-data.js 兜底，不改动任何业务页面布局
+ * - 自动完成 wx.login -> /api/auth/wx-login 获取 JWT；登录失败不再回退任何开发登录，如实提示登录/网络异常
+ * - 真实业务接口失败时如实返回错误；未接后端的边缘辅助接口返回干净结构化空态，不回放任何抓包假数据
  */
 var DEFAULT_API_BASE = 'https://pf.ntmanong.cn';
 var DEFAULT_TIMEOUT = 5000;
@@ -104,8 +104,8 @@ function createApiAdapter(deps) {
       return __resellBridge;
     }
   var nativeRequest = deps.nativeRequest;
-  var mockData = deps.mockData || {};
-  var mockReplay = deps.mockReplay;
+  // 页面结构模板（仅保留字段骨架，不含任何抓包业务数据）
+  var RESPONSE_TEMPLATES = {"/api/ktt_gateway/user/info/personal_center": {"nick_name": "", "avatar": "", "user_no": "", "follower_count": 0, "available_balance": 0, "withdrawable_amt": 0, "limited_balance": 0, "activity_count": 0, "bg_url": "", "avatar_source": 1, "shop_status": {"shop_open_status": 2, "shop_id": 527716308779009, "activity_no": "", "shop_logo": "", "shop_introduction": "我的好货", "shop_name": ""}, "show_category": true, "only_default_category": true, "activity_category_stat_list": [], "center_menu_mod": 1, "user_role_type": 1, "show_pact_alarm_tips": false, "prize_deco": {}, "date_center_entry": 1, "advisor_toast_vo": {"display": false}, "is_enterprise_tag_user": false}, "/api/ktt_group/group_query/weak_auth/query_group_info_for_customer": {"serverTimestamp": 1798028395368, "serverTime": 1798028395368, "originUserNo": "", "collectionActivityNo": "", "organizer": {"userName": "", "avatar": "", "userNo": "", "subscribed": false, "isAdmin": 0, "sideBarType": 1, "labelList": [], "waterMarkSetting": {"waterMarkText": "", "waterMarkEnable": false, "waterMarkType": 0}, "mallEntranceSetting": {"mallEntranceLayout": 0, "mallEntranceEnable": false, "mallActivityNo": "", "goodsNumReachThreshold": true}, "isGroupAdmin": false, "remark": "", "showHelpSellSection": false, "showSupplyIntro": false, "supplyIntroStatus": 0, "groupVideoDownloadMod": 0, "prizeNos": [], "isShowFansStat": true, "showCaptainIntroSection": false, "showCaptainIntro": false, "captainIntroStatus": 2, "isOfficialShowUser": false, "mallDelIntercept": false, "isEnterpriseTagUser": false}, "startTime": 1797996574000, "endTime": 1798601374000, "status": 1, "activityCategory": 0, "activityCategoryName": "未分类", "imageTextVos": [], "title": "", "createTime": 1797996659000, "isShare": 1, "isCopy": 0, "minPrice": 0, "minPriceType": 2, "needsCheckMinPrice": true, "isShow": true, "hasPermitLicence": false, "hasFoodGoodsRequiringQualification": false, "hasPublicationGoodsRequiringQualification": false, "hasPesticideGoodsRequiringQualification": false, "followShowType": 0, "followTips": "", "activityType": 0, "subActivityType": 0, "displayType": 0, "curUserActualIncome": "0", "curUserUv": 0, "ownerFansNum": "0", "ownerHisOrderNum": "0", "expressList": [{"expressType": 10, "expressStatus": 1, "isDefault": false, "costTemplateId": "0", "isCustomEmpty": 0, "customList": [{"id": 1425474206, "uniqueId": 1425474206, "name": "联系人", "type": 3, "isHidden": false}, {"id": 1425474207, "uniqueId": 1425474207, "name": "联系电话", "type": 2, "isHidden": false}, {"id": 1425474208, "uniqueId": 1425474208, "name": "收货地址", "type": 1, "isHidden": false}], "expressName": "快递", "costTemplateDesc": "", "costTemplateDetail": "", "shippingCostType": 0}], "canLeapToOrder": true, "canHalfScreenToOrder": false, "canFastOrder": true, "signUpCustomInfoVos": [], "isBookmarked": false, "bgUrl": "", "groupHeadBgUrl": "", "groupHeadBackgroundList": [], "goodsMaxPrice": 0, "goodsMinPrice": 0, "groupHeadBackgroundListV2": [], "groupHeadBackgroundNewVersion": false, "isSubscribed": false, "saleShowType": 0, "showGoodsStockType": 1, "mallCouponEventInfo": {"hasEvent": false, "usableRange": 0}, "canComment": 1, "showCommentOrder": 1, "canCommentRole": 1, "currUserCanComment": true, "isDelayCommission": false, "allowPartGoodsHelpSell": false, "isShowHelpSellRank": false, "supplyTypeList": [], "canMultiLevelHelpSell": false, "canMultiCopyHs": false, "multiCopyHs": 0, "hasGoods": false, "totalGoodsCnt": 0, "vipEntryInfo": {"hasVipRule": false}, "pointMallEntryInfo": {"pointMallStatus": 3}, "aggregateInfoList": [{"type": 1, "aggregateResult": {"mallCouponEventInfo": {"hasEvent": false, "usableRange": 0}, "hasValidCoupon": false, "canReceiveCoupon": false, "popUps": false, "globalDiscountPopUp": false}}, {"type": 2, "aggregateResult": {"canReceiveCoupon": false, "popUps": false, "hasValidCoupon": false}}, {"type": 4, "aggregateResult": {}}, {"type": 3}, {"type": 5}], "goodsInfoWithSkuVoList": [], "participateCount": 0, "pageViewCount": 0, "todaySoldCnt": 0, "past7DaySoldCnt": 0, "hasOrderFromOwner": false, "multiOrderUserNum": 0, "hotSaleOrderTip": "", "isSupplierGroup": false, "isOctSupplyChainAct": false, "canOneCreateHelpSell": false, "activityTagVO": {"isStar": false}, "relatedMmpMoments": false, "servicePromiseInfo": {"effectPromiseInfo": {}}, "isNewbieOfficialHelpSell": false, "isCoronaGroup": false, "isInDoubleEleven": false, "hasDoubleElevenActivity": false, "isPreSell": false, "canCancelAcgOrder": false, "forbidDiscount": false, "voucherTimeConfig": {"validityType": 2}, "areaFoodRisk": false, "promiseLabelList": [], "promotionLabelList": [], "commentsLabelList": []}, "/api/ktt_gateway/withdraw/can_withdraw": {"can_wx_withdraw": true, "can_bank_withdraw": true, "need_user_name": true, "operator_name": "", "wx_withdraw_daily_limit": 100000, "face_validation_gmv_limit": 1000000, "wx_single_withdraw_limit": 500000, "bind_bank": false, "mall_liveness_status": 1, "wx_withdraw_limit_without_bind_bank": 100000, "wx_withdraw_limit_with_bind_bank": 100000, "guide_to_card_withdraw_amount": 30000, "during_guide_to_card_withdraw_time": true, "withdraw_guide5_text": "每天6:30-23:55，5万以下银行卡提现秒到账（银行系统升级、提现需安全验证等特殊情况除外），其他时间段或超出5万的资金提现T+1到账。", "withdraw_guide_bank_bubble_text": "6:30~23:55，极速到账更安全", "withdraw_guide_top_yellow_text": "资金到账时间预计有1分钟延迟，请耐心等待。", "guide_to_card_withdraw_hour_left_limit": 7, "guide_to_card_withdraw_hour_right_limit": 23, "withdraw_guide724_msg": ""}, "/api/collection_activity/activity/withdraw/query_balance_ontheway": {"balance_ontheway": 0, "has_ontheway": false}, "/api/ktt/papeete/activity/query/commodity_warehouse_data": {"order_amount": 200, "order_refund_amount": 0}, "/api/ktt/papeete/activity/statistics": {"baseVo": {"totalIncome": "0", "orderAmount": 0, "orderRefundAmount": 0, "orderCnt": 0, "orderUserCnt": 0}, "supplyVo": {"totalServiceFee": "0", "selfSellAmount": "0", "helpSellAmount": "0", "totalRefund": "0", "commissionStatisticVolist": []}}};
   var pendingLoginCallbacks = [];
   var loginInFlight = false;
 
@@ -145,12 +145,14 @@ function createApiAdapter(deps) {
       if (user) {
         wx.setStorageSync(USER_STORAGE_KEY, user);
         var ui = wx.getStorageSync('userinfo') || {};
-        ui.uid = ui.uid || user.id || 2757115208;
-        ui.uin = String(ui.uin || user.id || '2757115208');
-        ui.user_id = ui.user_id || user.id || 2757115208;
-        if (user.nickname) ui.nickname = user.nickname;
-        if (user.avatarUrl) ui.avatar = user.avatarUrl;
-        ui.access_token = token || ui.access_token || 'local-mock';
+        ui.uid = user.id || ui.uid || 0;
+        ui.uin = String(user.id || ui.uin || '');
+        ui.user_id = user.id || ui.user_id || 0;
+        var uname = user.nickname || user.nick_name || user.nickName || "";
+        if (uname) { ui.nickname = uname; ui.nickName = uname; }
+        if (user.id) ui.userNo = "dtt-user-" + user.id;
+        var avUrl = resolveAvatarUrl(user.avatarUrl || user.avatar_url || user.avatar); if (avUrl) ui.avatar = avUrl;
+        ui.access_token = token || ui.access_token || '';
         ui.expire_stoarge = Date.now() + 86400000;
         wx.setStorageSync('userinfo', ui);
       }
@@ -188,15 +190,16 @@ function createApiAdapter(deps) {
     }
   }
 
-  function devLoginFallback() {
-    rawRequest('POST', '/api/auth/dev-login', { phone: '13800138000', role: 'captain' }, '', function (err, res) {
-      if (!err && res && res.statusCode === 200 && res.data && res.data.success && res.data.result && res.data.result.token) {
-        setSession(res.data.result.token, res.data.result.user);
-        finishLoginQueue(res.data.result.token);
-      } else {
-        finishLoginQueue('');
+  var lastLoginFailToastAt = 0;
+  function notifyLoginFailure(reason) {
+    var now = Date.now();
+    if (now - lastLoginFailToastAt < 8000) return;
+    lastLoginFailToastAt = now;
+    try {
+      if (typeof wx !== 'undefined' && wx.showToast) {
+        wx.showToast({ title: reason === 'network' ? '网络异常，登录失败，请稍后重试' : '登录失败，请检查网络后重新进入', icon: 'none', duration: 2600 });
       }
-    });
+    } catch (e) {}
   }
 
   function ensureAuthToken(forceRefresh, cb) {
@@ -208,27 +211,32 @@ function createApiAdapter(deps) {
     if (loginInFlight) return;
     loginInFlight = true;
 
+    function loginFailed(reason) {
+      notifyLoginFailure(reason);
+      finishLoginQueue('');
+    }
+
     try {
       wx.login({
         timeout: 3000,
         success: function (loginRes) {
           var code = loginRes && loginRes.code ? String(loginRes.code) : '';
-          if (!code) { devLoginFallback(); return; }
+          if (!code) { loginFailed('no_code'); return; }
           rawRequest('POST', '/api/auth/wx-login', { code: code }, '', function (err, res) {
             if (!err && res && res.statusCode === 200 && res.data && res.data.success && res.data.result && res.data.result.token) {
               setSession(res.data.result.token, res.data.result.user);
               finishLoginQueue(res.data.result.token);
             } else {
-              devLoginFallback();
+              loginFailed(err ? 'network' : 'rejected');
             }
           });
         },
         fail: function () {
-          devLoginFallback();
+          loginFailed('network');
         }
       });
     } catch (e) {
-      devLoginFallback();
+      loginFailed('network');
     }
   }
 
@@ -259,58 +267,68 @@ function createApiAdapter(deps) {
     if (opts.complete) opts.complete(res);
   }
 
+  // 真实业务接口失败：如实返回错误（HTTP 200 + success:false，页面按失败结束 loading），绝不回放假数据
+  function deliverRealError(u, opts, reason) {
+    recordTrace('__apiErrors', u + ':' + (reason || ''));
+    var noToken = false;
+    try { noToken = !getToken(); } catch (e) {}
+    var msg = noToken ? '登录失败或登录已过期，请检查网络后重新进入' : '网络异常或服务暂不可用，请稍后重试';
+    var payload = kttFail(msg, noToken ? 40101 : 50000);
+    payload.result = { list: [], has_next: false, hasNext: false, has_more: false, hasMore: false, total: 0 };
+    setTimeout(function () {
+      deliver(opts, payload, 200);
+      if (opts.fail && reason === 'network_fail') { /* 已通过 success 回包，避免重复回调 */ }
+    }, 0);
+  }
+
+  // 未接后端的边缘辅助接口：返回干净结构化空态
+  function deliverEmptyState(u, opts) {
+    recordTrace('__apiEmptyStates', u);
+    var result = emptyResultFor(u);
+    setTimeout(function () { deliver(opts, kttOk(result), 200); }, 0);
+  }
+
   function fallbackToMock(u, opts, reason) {
-    if (reason) recordTrace('__apiFallbacks', u);
-    var hit = Object.prototype.hasOwnProperty.call(mockData, u);
-    recordTrace(hit ? '__mockHits' : '__mockMiss', u);
-    var base = hit ? JSON.parse(JSON.stringify(mockData[u])) : kttOk({});
-    var payload = mockReplay(u, opts, base);
-    setTimeout(function () { deliver(opts, payload, 200); }, 15);
+    if (reason === 'unmapped') {
+      if (handleEdgeEndpoint(u, opts)) return;
+      deliverEmptyState(u, opts);
+      return;
+    }
+    deliverRealError(u, opts, reason);
   }
 
   function cloneMockResult(u) {
-    if (Object.prototype.hasOwnProperty.call(mockData, u) && mockData[u] && mockData[u].result) {
-      return JSON.parse(JSON.stringify(mockData[u].result));
+    if (Object.prototype.hasOwnProperty.call(RESPONSE_TEMPLATES, u)) {
+      return JSON.parse(JSON.stringify(RESPONSE_TEMPLATES[u]));
     }
     return {};
   }
 
-  // ---- 数据模型映射：真实后端行 -> 快团团小程序页面结构 ----
+  // ---- 数据模型映射：真实后端行 -> 小程序页面结构 ----
 
-  function resolveImageUrl(url) {
-    if (!url || typeof url !== 'string') return '';
+  var DEFAULT_AVATAR_URL = '/image/self_selected.png';
+  var DEFAULT_COVER_URL = '/image/dtt-poster.png';
+
+  function resolveImageUrl(url, fallback) {
+    var fb = fallback || '';
+    if (!url || typeof url !== 'string') return fb;
     var u = url.trim();
-    if (!u) return '';
-    if (/^(https?:)?\/\//i.test(u) || u.indexOf('data:') === 0) return u;
+    if (!u) return fb;
+    if (u.indexOf('/image/') === 0 || u.indexOf('data:') === 0) return u;
+    if (/(pddpic\.com|duo\.com|example\.com|127\.0\.0\.1|localhost)/i.test(u)) return fb;
+    if (/^(https?:)?\/\//i.test(u)) return u;
     var base = getApiBase();
     return u.charAt(0) === '/' ? (base + u) : (base + '/' + u);
   }
 
-  function findFallbackGoodsCover(g) {
-    var mockPage = mockData && mockData['/api/ktt_group/goods_library/material/query_page'];
-    var mList = (mockPage && mockPage.result && Array.isArray(mockPage.result.list)) ? mockPage.result.list : [];
-    if (!mList.length) return '';
-    var title = String((g && (g.title || g.goods_name)) || '');
-    var kwMap = [
-      { kw: '草莓', match: '草莓' },
-      { kw: '橙', match: '橙' },
-      { kw: '米', match: '米' },
-      { kw: '蛋', match: '蛋' },
-      { kw: '纸', match: '纸' }
-    ];
-    for (var i = 0; i < kwMap.length; i++) {
-      if (title.indexOf(kwMap[i].kw) >= 0) {
-        for (var j = 0; j < mList.length; j++) {
-          var item = mList[j];
-          var cover = item && (item.goods_cover || (Array.isArray(item.image_urls) && item.image_urls[0]) || '');
-          if (cover && String(item.goods_name || '').indexOf(kwMap[i].match) >= 0) return cover;
-        }
-      }
-    }
-    var idx = Math.abs(Number((g && (g.id || g.goods_id)) || 0)) % mList.length;
-    var pick = mList[idx] || mList[0];
-    return (pick && (pick.goods_cover || (Array.isArray(pick.image_urls) && pick.image_urls[0]))) || '';
+  function resolveAvatarUrl(url) {
+    return resolveImageUrl(url, DEFAULT_AVATAR_URL);
   }
+
+  function findFallbackGoodsCover(g) {
+    return '';
+  }
+
 
   function mapGoodsRow(g) {
     var imgs = safeParseJsonArray(g.images_json).map(resolveImageUrl).filter(Boolean);
@@ -371,37 +389,49 @@ function createApiAdapter(deps) {
   }
 
   function mapActivityRow(a) {
-    var actNo = 'dtt-act-' + a.id;
+    var actNo = 'dtt_act_' + a.id;
     var gmvYuan = (Number(a.gmv_fen || 0) / 100).toFixed(2);
+    var cover = resolveImageUrl(a.cover_url, DEFAULT_COVER_URL);
+    var ownerName = a.captain_shop_name || a.captain_nickname || '大团团团长';
+    var ownerAvatar = resolveAvatarUrl(a.captain_avatar_url || a.avatar_url || a.avatar || a.logo || a.head_img);
     return {
+      feeds_type: 1,
+      feed_sn: 'dtt_feed_' + a.id,
       activity_id: Number(a.id),
       activity_no: actNo,
       collection_activity_no: actNo,
+      activity_status: Number(a.status) === 2 ? 20 : 1,
       title: a.title || '',
       description: a.description || '',
       status: Number(a.status || 1),
-      display_image_list: a.cover_url ? [{ type: 0, pic_url: a.cover_url }] : [],
-      preload_bg_url: a.cover_url || '',
-      goods_max_price: 0,
-      goods_min_price: 0,
-      created_at: toTimestampMs(a.created_at),
+      display_image_list: [{ type: 0, pic_url: cover }],
+      preload_bg_url: cover,
+      goods_max_price: Number(a.max_price_fen || a.min_price_fen || 0),
+      goods_min_price: Number(a.min_price_fen || 0),
+      created_at: toTimestampMs(a.created_at || a.start_time),
       is_show: Number(a.status || 1) !== 3,
       is_supply_chain_activity: false,
       is_supplier_group: false,
       sub_activity_type: 0,
       is_corona_group: false,
-      owner_user_no: 'oA3wSrjvRYtlcUyfGvMb6Q==',
+      owner_avatar: ownerAvatar,
+      owner_nick_name: ownerName,
+      owner_user_no: 'dtt-captain-' + (a.captain_id || 1),
       activity_type: 0,
+      display_type: 0,
+      ban_status: 0,
       sort: 0,
       is_share: 1,
       participate_count: Number(a.order_count || 0),
+      visit_count: Math.max(Number(a.order_count || 0) * 5, 1),
       page_view_count: Number(a.order_count || 0) + 1,
       cancel_count: 0,
       actual_income: gmvYuan,
       total_refund_amount: 0,
       red_packet_group: false,
       inform_type: 1,
-      supply_type_list: []
+      supply_type_list: [],
+      server_time: Date.now()
     };
   }
 
@@ -441,8 +471,10 @@ function createApiAdapter(deps) {
     return {
       userNo: 'dtt-user-' + m.id,
       userId: Number(m.id),
-      avatar: m.avatar_url || 'https://avatar3.pddpic.com/a/Q0NETHI1dlljVDdKWFJkdkhGbGJmVzBGVkhWdXZOZFlXQT09djA0-1712379860?imageMogr2/thumbnail/100x',
+      avatar: resolveAvatarUrl(m.avatar_url),
       nickname: m.nickname || '微信团员',
+      nickName: m.nickname || '微信团员',
+      vipLevel: Number(m.vip_level || 0),
       remark: m.real_name || null,
       visitCnt: Number(m.order_count || 0) + 1,
       orderCnt: Number(m.order_count || 0),
@@ -486,14 +518,22 @@ function createApiAdapter(deps) {
     function finish() {
       done++;
       if (done < 3) return;
-      if (failed || (!financeData && !statsData)) {
+      if (!userData) {
+        try {
+          var cachedU = wx.getStorageSync(USER_STORAGE_KEY);
+          if (cachedU && typeof cachedU === "object") userData = cachedU;
+        } catch (e) {}
+      }
+      if (failed && !userData && !statsData && !financeData) {
         fallbackToMock(u, opts, 'personal_center_err');
         return;
       }
       var res = cloneMockResult(u);
       if (userData) {
-        if (userData.nickname) res.nick_name = userData.nickname;
-        if (userData.avatarUrl) res.avatar = userData.avatarUrl;
+        var uNick = userData.nickname || userData.nick_name || userData.nickName || "";
+        if (uNick) res.nick_name = uNick;
+        if (userData.id) res.user_no = "dtt-user-" + userData.id;
+        res.avatar = resolveAvatarUrl(userData.avatarUrl || userData.avatar_url || userData.avatar || res.avatar);
         if (userData.shopName && res.shop_status) res.shop_status.shop_name = userData.shopName;
         var capStatus = String(userData.effective_status || userData.business_status || '');
         if (capStatus) {
@@ -535,6 +575,13 @@ function createApiAdapter(deps) {
           res.center_menu_mod = Number(mode);
         }
       } catch (e) {}
+      if (!res.nick_name) {
+        try {
+          var stUi = wx.getStorageSync("userinfo") || {};
+          res.nick_name = stUi.nickName || stUi.nickname || "微信团员";
+        } catch (e) { res.nick_name = "微信团员"; }
+      }
+      res.avatar = resolveAvatarUrl(res.avatar);
       recordTrace('__apiHits', u);
       deliver(opts, kttOk(res), 200);
     }
@@ -551,6 +598,34 @@ function createApiAdapter(deps) {
     authRequest('GET', '/api/auth/me', undefined, function (err, r) {
       if (!err && r && r.statusCode === 200 && r.data && r.data.success) userData = r.data.result;
       finish();
+    });
+  }
+
+  function handleQuerySelfBase(u, opts) {
+    function buildSelfBase(udata) {
+      var cached = null;
+      try { cached = wx.getStorageSync(USER_STORAGE_KEY) || wx.getStorageSync("userinfo") || null; } catch (e) {}
+      var src = (udata && typeof udata === "object") ? udata : (cached && typeof cached === "object" ? cached : {});
+      var uid = Number(src.id || src.uid || src.user_id || 0);
+      var nick = src.nickname || src.nick_name || src.nickName || "微信团员";
+      var av = resolveAvatarUrl(src.avatarUrl || src.avatar_url || src.avatar || "");
+      return {
+        user_no: uid ? ("dtt-user-" + uid) : (src.userNo || src.user_no || "dtt-user-0"),
+        uid: uid,
+        uin: uid ? String(uid) : "",
+        nick_name: nick,
+        nickname: nick,
+        avatar: av,
+        phone: src.phone || "",
+        role: src.role || "buyer",
+        user_role_type: src.role === "captain" ? 1 : 0,
+        marks: []
+      };
+    }
+    authRequest('GET', '/api/auth/me', undefined, function (err, r) {
+      var udata = (!err && r && r.statusCode === 200 && r.data && r.data.success) ? r.data.result : null;
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(buildSelfBase(udata)), 200);
     });
   }
 
@@ -809,8 +884,11 @@ function createApiAdapter(deps) {
   }
 
   function parseCaptainIdFromUserNo(userNo) {
-    if (!userNo) return 0;
-    var m = String(userNo).match(/(\d+)$/);
+    if (userNo === undefined || userNo === null || userNo === '') return 0;
+    var str = String(userNo).trim();
+    try { str = decodeURIComponent(str); } catch (e) {}
+    if (/^\d+$/.test(str)) return Number(str);
+    var m = str.match(/(\d+)$/);
     return m ? Number(m[1]) : 0;
   }
 
@@ -818,7 +896,7 @@ function createApiAdapter(deps) {
     if (!actNo) return 0;
     var s = String(actNo);
     if (/^\d+$/.test(s)) return Number(s);
-    var m = s.match(/dtt_act_(\d+)/);
+    var m = s.match(/dtt[_-]act[_-](\d+)/);
     return m ? Number(m[1]) : 0;
   }
 
@@ -842,10 +920,16 @@ function createApiAdapter(deps) {
         if (gp > maxP) maxP = gp;
       }
     }
+    if (imgs.length === 0) {
+      imgs.push({ type: 0, pic_url: DEFAULT_COVER_URL });
+    }
     var ownerName = a.captain_shop_name || a.captain_nickname || '大团团团长';
     var ownerUserNo = 'dtt-captain-' + (a.captain_id || 1);
+    var ownerAvatar = resolveAvatarUrl(a.captain_avatar_url || a.avatar_url || a.avatar || a.logo || a.head_img);
     var createdMs = toTimestampMs(a.created_at || a.start_time) || Date.now();
     return {
+      feeds_type: 1,
+      feed_sn: 'dtt_feed_' + a.id,
       activity_no: 'dtt_act_' + a.id,
       activity_id: Number(a.id),
       activity_status: Number(a.status) === 2 ? 20 : 1,
@@ -854,13 +938,13 @@ function createApiAdapter(deps) {
       visit_count: Math.max(Number(a.order_count || 0) * 5, 1),
       title: a.title || '',
       description: a.description || '',
-      owner_avatar: a.captain_avatar_url || '',
+      owner_avatar: ownerAvatar,
       owner_nick_name: ownerName,
       owner_user_no: ownerUserNo,
       goods_max_price: maxP,
       goods_min_price: minP,
       display_image_list: imgs,
-      preload_bg_url: (imgs[0] && imgs[0].pic_url) || '',
+      preload_bg_url: (imgs[0] && imgs[0].pic_url) || DEFAULT_COVER_URL,
       participant_list: [],
       activity_type: 0,
       display_type: 0,
@@ -880,12 +964,13 @@ function createApiAdapter(deps) {
         recordTrace('__apiHits', u);
         deliver(opts, kttOk({
           list: listRows.map(function (c) {
+            var cid = Number(c.captainId || c.captain_id || c.id || 0);
             return {
-              user_no: c.userNo || ('dtt-captain-' + c.captainId),
-              nick_name: c.shopName || c.nickname || '大团团团长',
-              avatar: c.avatarUrl || '',
-              has_order: Number(c.activityCount || 0) > 0,
-              captain_id: Number(c.captainId || 0)
+              user_no: c.userNo || c.user_no || (cid ? ('dtt-captain-' + cid) : ''),
+              nick_name: c.shopName || c.shop_name || c.nickname || '大团团团长',
+              avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
+              has_order: Number(c.activityCount || c.activity_count || 0) > 0,
+              captain_id: cid
             };
           })
         }), 200);
@@ -903,41 +988,164 @@ function createApiAdapter(deps) {
         }
       } else {
         deliver(opts, kttOk(rows.map(function (c) {
+          var cid = Number(c.captainId || c.captain_id || c.id || 0);
           return {
-            user_no: c.userNo || ('dtt-captain-' + c.captainId),
-            avatar: c.avatarUrl || '',
-            nick_name: c.shopName || c.nickname || '大团团团长',
-            follower_count: Number(c.followerCount || c.visitCount || 1),
+            user_no: c.userNo || c.user_no || (cid ? ('dtt-captain-' + cid) : ''),
+            avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
+            nick_name: c.shopName || c.shop_name || c.nickname || '大团团团长',
+            follower_count: Number(c.followerCount || c.follower_count || c.visitCount || 1),
             subscribed: Boolean(c.isFollowing !== false),
             is_top: false,
             is_live_show_now: false,
             is_enterprise_tag_user: false,
             ban_activity: false,
-            captain_id: Number(c.captainId || 0)
+            captain_id: cid
           };
         })), 200);
       }
     });
   }
 
+  function extractParamFromPathParamOrUrl(b, opts, keys) {
+    try {
+      var urls = [];
+      if (opts && opts.url) urls.push(String(opts.url));
+      if (b && b.pathParam) {
+        var pp = typeof b.pathParam === 'string' ? JSON.parse(b.pathParam) : b.pathParam;
+        if (pp && pp.pageUrl) urls.push(String(pp.pageUrl));
+      }
+      for (var i = 0; i < urls.length; i++) {
+        var qs = urls[i].split('?')[1] || '';
+        if (!qs) continue;
+        for (var k = 0; k < keys.length; k++) {
+          var re = new RegExp('(?:^|&)' + keys[k] + '=([^&]+)');
+          var m = qs.match(re);
+          if (m && m[1]) {
+            try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+          }
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function handleCaptainHomePage(u, opts) {
+    var b = safeParseBody(opts.data);
+    var rawNo = b.user_no || b.userNo || b.owner_user_no || b.ownerUserNo || b.target_user_no || b.targetUserNo || b.captain_id || b.captainId ||
+      extractParamFromPathParamOrUrl(b, opts, ['user_no', 'userNo', 'owner_user_no', 'ownerUserNo', 'captain_id', 'captainId']) || '';
+    var captainId = Number(b.captain_id || b.captainId || 0) || parseCaptainIdFromUserNo(rawNo);
+    if (!captainId) {
+      deliverRealError(u, opts, 'captain_home_missing_id');
+      return;
+    }
+    var tok = getToken();
+    rawRequest('GET', '/api/captains/' + captainId, undefined, tok, function (err, r) {
+      if (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) {
+        sendCaptain(r.data.result);
+        return;
+      }
+      if (tok) {
+        rawRequest('GET', '/api/captains/' + captainId, undefined, '', function (err2, r2) {
+          if (!err2 && r2 && r2.statusCode === 200 && r2.data && r2.data.success && r2.data.result) {
+            sendCaptain(r2.data.result);
+            return;
+          }
+          deliverRealError(u, opts, 'captain_home_err');
+        });
+        return;
+      }
+      deliverRealError(u, opts, 'captain_home_err');
+    });
+    function sendCaptain(cap) {
+      var cid = Number(cap.captainId || cap.captain_id || cap.id || captainId);
+      var acts = Array.isArray(cap.activities) ? cap.activities : [];
+      var totalOrders = 0;
+      for (var i = 0; i < acts.length; i++) {
+        totalOrders += Number(acts[i].orderCount || acts[i].order_count || 0);
+      }
+      var pts = Array.isArray(cap.pickupPoints) ? cap.pickupPoints : [];
+      var intro = cap.introduction || (pts[0] ? ('自提点：' + (pts[0].name || '') + ' ' + (pts[0].address || '')).trim() : '欢迎来到大团团团长主页，精选好物产地直发');
+      var res = {
+        user_no: 'dtt-captain-' + cid,
+        captain_id: cid,
+        nick_name: cap.shopName || cap.shop_name || cap.nickname || '大团团团长',
+        shop_name: cap.shopName || cap.shop_name || cap.nickname || '大团团团长',
+        avatar: resolveAvatarUrl(cap.avatarUrl || cap.avatar_url || cap.avatar),
+        mobile: cap.phone || '',
+        introduction: intro,
+        follower_count: Number(cap.followerCount || cap.follower_count || 0),
+        order_count: totalOrders,
+        user_visible_activity_count: Number(cap.activityCount || cap.activity_count || acts.length || 0),
+        subscribed: Boolean(cap.isFollowing || cap.is_following),
+        is_admin: 0,
+        is_help_sell: false,
+        can_rec: false,
+        show_apply_help_sell: false,
+        had_helped: false,
+        is_real_name_capt: true,
+        is_official_show_user: false,
+        is_enterprise_tag_user: false,
+        is_acg_capt: false,
+        is_theme_decoration: false,
+        bg_url: '',
+        follower_avatar_list: [],
+        tag_list: [],
+        label_list: [],
+        tips_to_cuser: [],
+        activity_category_stat_list: [],
+        show_category: false,
+        only_default_category: true,
+        show_topic_act_tab: false,
+        show_local_life: false,
+        stat_option: [],
+        repu_stat_option: [],
+        vip_info: {},
+        point_mall_info: {},
+        shop_info: {},
+        global_first_discount_info: {},
+        mark_ext_info: []
+      };
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(res), 200);
+    }
+  }
+
   function handleHomeFeeds(u, opts) {
     var b = safeParseBody(opts.data);
     var page = Number(b.page_no || b.page_number || b.pageNumber || b.page || 1);
     var pageSize = Number(b.page_size || b.pageSize || 20);
-    var tab = (String(b.tab || '').toLowerCase() === 'latest' || Number(b.feed_type || b.tab_type || 0) === 1) ? 'latest' : 'all';
+    var tab = (String(b.tab || '').toLowerCase() === 'latest' || Number(b.tab) === 4 || Number(b.feed_type || b.tab_type || 0) === 1) ? 'latest' : 'all';
     var captainId = Number(b.captain_id || b.captainId || 0);
-    if (!captainId && (b.user_no || b.owner_user_no || b.target_user_no)) {
-      captainId = parseCaptainIdFromUserNo(b.user_no || b.owner_user_no || b.target_user_no);
+    var rawCapNo = b.user_no || b.userNo || b.owner_user_no || b.ownerUserNo ||
+      b.target_user_no || b.targetUserNo ||
+      b.often_buy_owner_user_no || b.oftenBuyOwnerUserNo ||
+      b.often_sold_supply_owner_uer_no || b.oftenSoldSupplyOwnerUerNo ||
+      b.capt_user_no || b.captUserNo || '';
+    if (!captainId && rawCapNo) {
+      captainId = parseCaptainIdFromUserNo(rawCapNo);
     }
     var qs = '?tab=' + tab + '&page=' + page + '&pageSize=' + pageSize;
     if (captainId > 0) qs += '&captainId=' + captainId;
 
-    authRequest('GET', '/api/feeds/home' + qs, undefined, function (err, r) {
+    var feedsTok = getToken();
+    rawRequest('GET', '/api/feeds/home' + qs, undefined, feedsTok, function (err, r) {
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        if (feedsTok) {
+          rawRequest('GET', '/api/feeds/home' + qs, undefined, '', function (e2, r2) {
+            if (!e2 && r2 && r2.statusCode === 200 && r2.data && r2.data.success && r2.data.result) {
+              deliverFeeds(r2.data.result);
+              return;
+            }
+            handleActivitiesList(u, opts);
+          });
+          return;
+        }
         handleActivitiesList(u, opts);
         return;
       }
-      var res = r.data.result;
+      deliverFeeds(r.data.result);
+    });
+    function deliverFeeds(res) {
       var rows = Array.isArray(res.list) ? res.list : [];
       var total = Number(res.total || rows.length);
       var mapped = rows.map(mapFeedRow);
@@ -949,23 +1157,69 @@ function createApiAdapter(deps) {
         list_id: 'dtt_feed_' + tab,
         request_id: 'dtt_feed_req_' + Date.now()
       }), 200);
+    }
+  }
+
+  function fetchPublicActivityById(actId, cb) {
+    var tok = getToken();
+    rawRequest('GET', '/api/activities/' + actId, undefined, tok, function (err, r) {
+      if (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) {
+        cb(null, r.data.result);
+        return;
+      }
+      if (tok) {
+        rawRequest('GET', '/api/activities/' + actId, undefined, '', function (err2, r2) {
+          if (!err2 && r2 && r2.statusCode === 200 && r2.data && r2.data.success && r2.data.result) {
+            cb(null, r2.data.result);
+            return;
+          }
+          cb(err2 || new Error('act_detail_err'));
+        });
+        return;
+      }
+      cb(err || new Error('act_detail_err'));
+    });
+  }
+
+  function mapActivityGoodsForCustomer(a) {
+    var actCover = resolveImageUrl(a.cover_url);
+    var list = Array.isArray(a.goods) ? a.goods : [];
+    return list.map(function (g) {
+      var gc = resolveImageUrl(g.cover_url) || actCover || DEFAULT_COVER_URL;
+      var price = Number(g.price_fen || 0);
+      var stock = Number(g.stock !== undefined ? g.stock : 99);
+      return {
+        goodsId: Number(g.goods_id || g.id),
+        goodsName: g.title || '',
+        goodsDesc: g.description || '',
+        price: price,
+        quantity: stock,
+        remainQuantity: stock,
+        soldQuantity: Number(g.sold_count || 0),
+        picUrlList: gc ? [gc] : [],
+        goodsCover: gc,
+        soldQuantityTip: String(Number(g.sold_count || 0)),
+        goodsStatus: 1,
+        skuList: [],
+        goodsShowLabelList: []
+      };
     });
   }
 
   function handleActivityDetailForCustomer(u, opts) {
     var b = safeParseBody(opts.data);
-    var actNo = b.collection_activity_no || b.activity_no || b.activityNo || '';
+    var actNo = b.collectionActivityNo || b.collection_activity_no || b.activity_no || b.activityNo ||
+      extractParamFromPathParamOrUrl(b, opts, ['collection_activity_no', 'collectionActivityNo', 'activity_no', 'activityNo']) || '';
     var actId = parseActivityIdFromNo(actNo);
     if (!actId) {
-      fallbackToMock(u, opts, '');
+      fallbackToMock(u, opts, 'act_detail_no_id');
       return;
     }
-    rawRequest('GET', '/api/activities/' + actId, undefined, getToken(), function (err, r) {
-      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+    fetchPublicActivityById(actId, function (err, a) {
+      if (err || !a) {
         fallbackToMock(u, opts, 'act_detail_err');
         return;
       }
-      var a = r.data.result;
       var base = cloneMockResult(u);
       var now = Date.now();
       base.serverTimestamp = now;
@@ -979,9 +1233,18 @@ function createApiAdapter(deps) {
       if (base.organizer && typeof base.organizer === 'object') {
         base.organizer.userName = a.captain_shop_name || a.captain_nickname || '大团团团长';
         base.organizer.userNo = 'dtt-captain-' + (a.captain_id || 1);
-        if (a.captain_avatar_url) base.organizer.avatar = a.captain_avatar_url;
+        base.organizer.avatar = resolveAvatarUrl(a.captain_avatar_url || a.avatar_url || a.avatar);
       }
-      if (Array.isArray(a.goods) && a.goods.length > 0) {
+      if (Array.isArray(a.goods)) {
+        var actCover = resolveImageUrl(a.cover_url);
+        base.goodsInfoWithSkuVoList = mapActivityGoodsForCustomer(a);
+        base.totalGoodsCnt = a.goods.length;
+        base.hasGoods = a.goods.length > 0;
+        if (actCover) {
+          base.groupHeadBgUrl = actCover;
+          base.groupHeadBackgroundList = [{ type: 1, imageUrl: actCover, linkToGoods: false }];
+          base.groupHeadBackgroundListV2 = [{ type: 1, imageUrl: actCover, linkToGoods: false }];
+        }
         base.goodsList = a.goods.map(function (g) {
           return {
             goodsId: Number(g.goods_id || g.id),
@@ -989,12 +1252,36 @@ function createApiAdapter(deps) {
             price: Number(g.price_fen || 0),
             stock: Number(g.stock || 0),
             soldQuantity: Number(g.sold_count || 0),
-            thumbUrl: g.cover_url || ''
+            thumbUrl: resolveImageUrl(g.cover_url) || actCover || ''
           };
         });
       }
       recordTrace('__apiHits', u);
       deliver(opts, kttOk(base), 200);
+    });
+  }
+
+  function handleActivityGoodsForCustomer(u, opts) {
+    var b = safeParseBody(opts.data);
+    var actNo = b.collectionActivityNo || b.collection_activity_no || b.activity_no || b.activityNo ||
+      extractParamFromPathParamOrUrl(b, opts, ['collection_activity_no', 'collectionActivityNo', 'activity_no', 'activityNo']) || '';
+    var actId = parseActivityIdFromNo(actNo);
+    if (!actId) {
+      deliver(opts, kttOk({ goodsInfoWithSkuVoList: [], list: [] }), 200);
+      return;
+    }
+    fetchPublicActivityById(actId, function (err, a) {
+      if (err || !a) {
+        deliver(opts, kttOk({ goodsInfoWithSkuVoList: [], list: [] }), 200);
+        return;
+      }
+      var goodsVos = mapActivityGoodsForCustomer(a);
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        goodsInfoWithSkuVoList: goodsVos,
+        totalGoodsCnt: goodsVos.length,
+        hasGoods: goodsVos.length > 0
+      }), 200);
     });
   }
 
@@ -1027,31 +1314,200 @@ function createApiAdapter(deps) {
     });
   }
 
+  var goodsCoverCache = {};
+  function fetchGoodsCover(goodsId, cb) {
+    if (!goodsId) { cb(''); return; }
+    if (Object.prototype.hasOwnProperty.call(goodsCoverCache, goodsId)) { cb(goodsCoverCache[goodsId]); return; }
+    rawRequest('GET', '/api/goods/' + goodsId, undefined, getToken(), function (err, r) {
+      var g = (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) ? r.data.result : null;
+      var cover = g ? resolveImageUrl(g.cover_url || '') : '';
+      if (!cover && g && g.images_json) {
+        var imgs = safeParseJsonArray(g.images_json);
+        if (imgs.length) cover = resolveImageUrl(imgs[0]);
+      }
+      goodsCoverCache[goodsId] = cover;
+      cb(cover);
+    });
+  }
+
+  function fetchOrderDetailRow(row, cb) {
+    authRequest('GET', '/api/orders/' + row.id, undefined, function (err, r) {
+      var d = (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) ? r.data.result : null;
+      cb(d ? Object.assign({}, row, d) : row);
+    });
+  }
+
+  var LIST_AGGREGATE_STATUS = { 10: 0, 20: 1, 30: 2, 40: 7, 50: 5, 60: -1 };
+
+  // 真实订单 -> 订单管理卡片结构（跟团号 / 商品 / 数量 / 实收）
+  function mapOrderListCard(o) {
+    var st = Number(o.status || 20);
+    var items = Array.isArray(o.items) ? o.items : [];
+    var sn = o.order_sn || String(o.id);
+    var totalQty = 0;
+    var subs = items.map(function (it) {
+      var qty = Number(it.quantity || 1);
+      totalQty += qty;
+      var amount = Number(it.subtotal_fen !== undefined ? it.subtotal_fen : (Number(it.price_fen || 0) * qty));
+      var thumb = it.__cover || '';
+      return {
+        sub_order_sn: sn + '-' + it.id,
+        sku_id: Number(it.sku_id || 0),
+        goods_id: Number(it.goods_id || 0),
+        goods_name: it.goods_title || '',
+        goods_specification: it.sku_name || '',
+        goods_number: qty,
+        valid_goods_number: qty,
+        goods_amount: amount,
+        order_amount: amount,
+        real_goods_amount: amount,
+        thumb_url: thumb,
+        cancel_status: st === 50 || st === 60 ? 1 : 0,
+        already_cancel_number: 0,
+        supply_purchase_status: -1
+      };
+    });
+    if (!subs.length) {
+      subs.push({
+        sub_order_sn: sn,
+        goods_id: 0,
+        goods_name: o.activity_title || '大团团团购订单',
+        goods_specification: '',
+        goods_number: 1,
+        valid_goods_number: 1,
+        goods_amount: Number(o.total_amount_fen || 0),
+        order_amount: Number(o.total_amount_fen || 0),
+        thumb_url: '',
+        cancel_status: 0
+      });
+      totalQty = 1;
+    }
+    var paid = Number(o.paid_amount_fen || 0);
+    var refund = Number(o.refund_amount_fen || 0);
+    var created = toTimestampMs(o.created_at);
+    return {
+      order_id: Number(o.id),
+      order_sn: sn,
+      parent_order_sn: sn,
+      participate_no: Number(o.id),
+      activity_no: o.activity_id ? ('dtt_act_' + o.activity_id) : '',
+      collection_activity_no: o.activity_id ? ('dtt_act_' + o.activity_id) : '',
+      activity_title: o.activity_title || '大团团团购活动',
+      express_type: 10,
+      express_name: o.express_company || '快递',
+      express_no: o.express_no || '',
+      nick_name: o.buyer_nickname || o.receiver_name || '团员',
+      avatar: resolveAvatarUrl(o.captain_avatar_url || o.owner_avatar || o.buyer_avatar || o.avatar_url || o.avatar || ''),
+      owner_avatar: resolveAvatarUrl(o.captain_avatar_url || o.owner_avatar || o.avatar_url || o.avatar || ''),
+      user_no: o.buyer_id ? ('dtt-user-' + o.buyer_id) : '',
+      buyer_remark: '',
+      receiver_name: o.receiver_name || '',
+      receiver_mobile: o.receiver_phone || '',
+      receiver_address_detail: o.receiver_address || '',
+      order_amount: Number(o.total_amount_fen || 0),
+      goods_amount: Number(o.total_amount_fen || 0),
+      pay_amount: paid,
+      refund_amount: refund,
+      order_status: st,
+      aggregate_status: LIST_AGGREGATE_STATUS[st] !== undefined ? LIST_AGGREGATE_STATUS[st] : 1,
+      pay_status: (st === 10 || st === 50) ? 0 : 2,
+      shipping_status: st === 30 ? 1 : (st === 40 ? 2 : 0),
+      created_at: created,
+      updated_at: toTimestampMs(o.updated_at || o.created_at),
+      pay_time: o.paid_at ? toTimestampMs(o.paid_at) : (st >= 20 && st !== 50 ? created : 0),
+      total_goods_quantity: totalQty,
+      valid_goods_quantity: totalQty,
+      display_type: 0,
+      sub_activity_type: 0,
+      business_note: o.remark || '',
+      order_logistics: o.express_no ? [{ express_name: o.express_company || '', express_no: o.express_no }] : [],
+      sub_order_list: subs,
+      is_help_sell_owner: false,
+      requester_identity: 1
+    };
+  }
+
+  function orderStatusFilterFromBody(b) {
+    var agg = b.shipping_aggregate_status !== undefined ? b.shipping_aggregate_status : b.shippingAggregateStatus;
+    if (agg !== undefined && agg !== null && agg !== '') {
+      var n = Number(agg);
+      if (n === 20 || n === 60) return 30;
+      if (n === 70 || n === 71 || n === 5) return 40;
+    }
+    if (b.status) return Number(b.status);
+    return 0;
+  }
+
   function handleOrdersList(u, opts) {
     var b = safeParseBody(opts.data);
-    var page = Number(b.page_no || b.page || 1);
-    var pageSize = Number(b.page_size || b.pageSize || 20);
+    var page = Number(b.page_number || b.pageNumber || b.page_no || b.page || 1);
+    if (!(page >= 1)) page = 1;
+    var pageSize = Number(b.page_size || b.pageSize || 10);
+    if (!(pageSize >= 1)) pageSize = 10;
+    if (pageSize > 50) pageSize = 50;
     var qs = '?page=' + page + '&pageSize=' + pageSize;
     if (u === '/api/ktt_order/business/search/search_order_for_verification') {
       qs += '&status=20';
-    } else if (b.status) {
-      qs += '&status=' + Number(b.status);
+    } else {
+      var st = orderStatusFilterFromBody(b);
+      if (st) qs += '&status=' + st;
     }
-    if (b.keyword) qs += '&keyword=' + encodeURIComponent(String(b.keyword));
+    var kw = b.key_word || b.keyWord || b.keyword;
+    if (kw) qs += '&keyword=' + encodeURIComponent(String(kw));
+    var actNo = b.activity_no || b.collection_activity_no || b.collectionActivityNo || b.activityNo;
+    if (actNo) {
+      var m = String(actNo).match(/(\d+)$/);
+      if (m && /dtt/.test(String(actNo))) qs += '&activityId=' + Number(m[1]);
+    }
+
+    function finishEmpty(reason) {
+      recordTrace('__apiErrors', u + ':' + reason);
+      var payload = kttFail(getToken() ? '订单加载失败，请下拉刷新重试' : '登录失败或登录已过期，请检查网络后重新进入', 50000);
+      payload.result = { total: 0, has_next: false, hasNext: false, list: [] };
+      deliver(opts, payload, 200);
+    }
 
     authRequest('GET', '/api/orders' + qs, undefined, function (err, r) {
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
-        fallbackToMock(u, opts, 'orders_list_err');
+        finishEmpty('orders_list_err');
         return;
       }
-      var rows = r.data.result.list || [];
-      var total = Number(r.data.result.total || rows.length);
-      recordTrace('__apiHits', u);
-      deliver(opts, kttOk({
-        total: total,
-        has_next: page * pageSize < total,
-        list: rows.map(mapOrderRow)
-      }), 200);
+      var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
+      var total = Number(r.data.result.total !== undefined ? r.data.result.total : rows.length);
+      var detailed = new Array(rows.length);
+      var pending = rows.length;
+      function doneAll() {
+        var cards = detailed.map(mapOrderListCard);
+        var hasNext = page * pageSize < total && rows.length > 0;
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({
+          total: total,
+          has_next: hasNext,
+          hasNext: hasNext,
+          has_more: hasNext,
+          list: cards
+        }), 200);
+      }
+      if (!pending) { doneAll(); return; }
+      rows.forEach(function (row, idx) {
+        fetchOrderDetailRow(row, function (full) {
+          var items = Array.isArray(full.items) ? full.items : [];
+          var left = items.length;
+          function finishRow() {
+            detailed[idx] = full;
+            pending--;
+            if (pending === 0) doneAll();
+          }
+          if (!left) { finishRow(); return; }
+          items.forEach(function (it) {
+            fetchGoodsCover(Number(it.goods_id || 0), function (cover) {
+              it.__cover = cover;
+              left--;
+              if (left === 0) finishRow();
+            });
+          });
+        });
+      });
     });
   }
 
@@ -1100,6 +1556,11 @@ function createApiAdapter(deps) {
     var page = Number(b.page_no || b.page || 1);
     var pageSize = Number(b.page_size || b.pageSize || 20);
     authRequest('GET', '/api/members?page=' + page + '&pageSize=' + pageSize, undefined, function (err, r) {
+      if (r && (r.statusCode === 403 || r.statusCode === 401)) {
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({ list: [], total: 0, hasMore: false }), 200);
+        return;
+      }
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
         fallbackToMock(u, opts, 'members_list_err');
         return;
@@ -1115,11 +1576,31 @@ function createApiAdapter(deps) {
     });
   }
 
+  function handleFollowerTotal(u, opts) {
+    authRequest('GET', '/api/members?page=1&pageSize=1', undefined, function (err, r) {
+      recordTrace('__apiHits', u);
+      var total = (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result)
+        ? Number(r.data.result.total || 0) : 0;
+      deliver(opts, kttOk({
+        total: total,
+        admin_cnt: 0,
+        help_sell_cnt: 0,
+        blacklist_cnt: 0,
+        subscribe_cnt: total
+      }), 200);
+    });
+  }
+
   function handleAfterSalesList(u, opts) {
     var b = safeParseBody(opts.data);
     var page = Number(b.page_no || b.page || 1);
     var pageSize = Number(b.page_size || b.pageSize || 20);
     authRequest('GET', '/api/after-sales?page=' + page + '&pageSize=' + pageSize, undefined, function (err, r) {
+      if (r && (r.statusCode === 403 || r.statusCode === 401)) {
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({ total: 0, has_next: false, list: [] }), 200);
+        return;
+      }
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
         fallbackToMock(u, opts, 'after_sales_err');
         return;
@@ -1137,6 +1618,12 @@ function createApiAdapter(deps) {
 
   function handleWithdrawInfo(u, opts) {
     authRequest('GET', '/api/finance/summary', undefined, function (err, r) {
+      if (r && (r.statusCode === 403 || r.statusCode === 401)) {
+        var emptyW = cloneMockResult(u);
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk(emptyW), 200);
+        return;
+      }
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
         fallbackToMock(u, opts, 'withdraw_info_err');
         return;
@@ -1502,7 +1989,7 @@ function createApiAdapter(deps) {
   function handleActivityEditPageForBusiness(u, opts) {
     var b = safeParseBody(opts.data);
     var actId = pickActivityId(b, opts);
-    if (!actId) { fallbackToMock(u, opts, ''); return; }
+    if (!actId) { fallbackToMock(u, opts, 'act_edit_no_id'); return; }
     fetchActivityDetail(actId, function (err, a) {
       if (err) {
         if (err.net) { fallbackToMock(u, opts, 'act_edit_net'); return; }
@@ -1556,7 +2043,7 @@ function createApiAdapter(deps) {
         organizer: {
           userName: a.captain_shop_name || a.captain_nickname || '大团团团长',
           userNo: 'dtt-captain-' + (a.captain_id || 1),
-          avatar: a.captain_avatar_url || ''
+          avatar: resolveAvatarUrl(a.captain_avatar_url || a.avatar_url || a.avatar)
         }
       }), 200);
     });
@@ -1705,25 +2192,30 @@ function createApiAdapter(deps) {
     resolveOrderId(b, opts, function (orderId) {
       if (!orderId) orderId = pendingPayOrderId;
       if (!orderId) { deliver(opts, kttFail('订单不存在', 40404), 200); return; }
-      transitionOrder(orderId, 'pay', ORDER_STATUS_PAID, function (err, r) {
+      // 真实支付：向自有后端创建支付单，返回微信支付参数；不再标记订单已支付，也不再伪造支付成功
+      authRequest('POST', '/api/payments/orders', { order_id: Number(orderId) }, function (err, r) {
         if (err || !r) { deliver(opts, kttFail('支付请求失败，请稍后重试', 50000), 200); return; }
-        if (!isOk2xx(r) || !r.data.success) { deliverBizError(u, opts, r, 'order_pay'); return; }
-        var o = r.data.result || {};
-        rememberOrder(o);
+        var body = r.data && typeof r.data === 'object' ? r.data : {};
+        var res = body.result !== undefined ? body.result : body.data;
+        if (!isOk2xx(r) || body.success === false || !res) { deliverBizError(u, opts, r, 'order_pay'); return; }
+        var pp = res.pay_params || res.payParams || {};
+        var sign = String(pp.paySign || pp.pay_sign || '');
+        if (!sign || sign === 'MOCK_SIGN') {
+          recordTrace('__apiBizErrors', u + ':pay_not_ready');
+          showBizToast('微信支付暂未开通，请稍后再试');
+          deliver(opts, kttFail('微信支付暂未开通，请稍后再试', 40963), 200);
+          return;
+        }
         recordTrace('__apiHits', u);
-        // 模拟支付：返回 wx.requestPayment 参数，并打上 __dttSimulatedPay 标记，由 app.js 直接回调支付成功
         deliver(opts, {
           success: true,
           error_code: 1000000,
-          timeStamp: String(Math.floor(Date.now() / 1000)),
-          nonceStr: 'dtt' + Date.now(),
-          package: 'prepay_id=dtt_simulated_' + orderId,
-          signType: 'MD5',
-          paySign: 'DTT_SIMULATED_PAY',
-          __dttSimulatedPay: true,
-          orderId: Number(orderId),
-          orderSn: o.order_sn || pendingPayOrderSn || String(orderId),
-          orderStatus: Number(o.status || ORDER_STATUS_PAID)
+          timeStamp: String(pp.timeStamp || pp.time_stamp || ''),
+          nonceStr: String(pp.nonceStr || pp.nonce_str || ''),
+          package: String(pp.package || ''),
+          signType: String(pp.signType || pp.sign_type || 'RSA'),
+          paySign: sign,
+          orderId: Number(orderId)
         }, 200);
       });
     });
@@ -1781,7 +2273,7 @@ function createApiAdapter(deps) {
       activityShareable: true,
       ownerNickName: (activity && (activity.captain_shop_name || activity.captain_nickname)) || '大团团团长',
       ownerUserNo: 'dtt-captain-' + ((activity && activity.captain_id) || o.captain_id || 1),
-      ownerAvatar: (activity && activity.captain_avatar_url) || '',
+      ownerAvatar: resolveAvatarUrl(activity && (activity.captain_avatar_url || activity.avatar_url || activity.avatar)),
       orderStatus: st,
       aggregateStatus: cs.aggregate,
       payStatus: cs.pay,
@@ -1868,7 +2360,7 @@ function createApiAdapter(deps) {
     var captainId = pickCaptainId(b);
     var unfollow = forceUnfollow || Number(b.type) === 2 || b.follow === false || b.is_follow === false;
     if (!captainId) {
-      // 快团团原始加密 user_no 无法映射到大团团团长：保持原 mock 行为
+      // 大团团原始加密 user_no 无法映射到大团团团长：保持原 mock 行为
       fallbackToMock(u, opts, 'follow_no_captain');
       return;
     }
@@ -2005,9 +2497,6 @@ function createApiAdapter(deps) {
     return fakeUploadTask();
   }
 
-  function isSimulatedPayParams(opts) {
-    return !!(opts && (opts.__dttSimulatedPay || opts.paySign === 'DTT_SIMULATED_PAY'));
-  }
 
   function handleDirectPassthrough(u, opts, forcedMethod) {
     var method = forcedMethod || opts.method || 'POST';
@@ -2026,6 +2515,307 @@ function createApiAdapter(deps) {
   }
 
   // 主入口：拦截 wx.request
+  // ---- 边缘接口：菜单白名单 / 官方通知空态 / 二维码海报 ----
+  var QRCore = null;
+  try { QRCore = require('./qr-core.js'); } catch (e) { QRCore = null; }
+
+  function emptyResultFor(u) {
+    var listLike = /(list|feeds|search|query_page|conv|dialogue|history|record)/.test(u);
+    return {
+      list: [],
+      data: [],
+      menu_list: [],
+      welfare_menu_list: [],
+      notice_list: [],
+      total: 0,
+      has_more: false,
+      hasMore: false,
+      has_next: false,
+      hasNext: false,
+      server_time: Date.now(),
+      server_time_ms: Date.now()
+    };
+  }
+
+  function menuItem(id, title, jump, displayType, icon) {
+    var it = { menu_id: id, title: title, show_as_top_banner: false, display_type: displayType };
+    if (jump) it.jump_url = jump;
+    if (icon) it.icon = icon;
+    return it;
+  }
+
+  // 个人中心菜单：只保留已接入自有后端的真功能入口
+  function buildMenuInfo() {
+    var captain = [
+      menuItem(1, '商品库', '/packageCreate/pages/goodsLibrary/goodsLibrary?from_person=true', 1),
+      menuItem(3, '订单管理', '/packageToB/pages/allOrderManage/index', 1),
+      menuItem(4, '商品核销', '/packageToB/pages/orderManagerBySearch/orderManagerBySearch', 1),
+      menuItem(58, '二维码海报', '/packageCenter/pages/settingPage/index?is_from_code_poster=1', 1),
+      menuItem(7, '团长管理', '/packageHelpSell/pages/helpSellerManage/helpSellerManage', 1),
+      menuItem(13, '设置', '/packageCenter/pages/settingPage/index', 1)
+    ];
+    var dc = menuItem(54, '数据中心', '', 1);
+    dc.show_as_top_banner = true;
+    captain.splice(3, 0, dc);
+    var customer = [
+      menuItem(13, '设置', '/packageCenter/pages/settingPage/index', 0)
+    ];
+    return { captain: captain, customer: customer };
+  }
+
+  function handleMenuInfo(u, opts) {
+    var b = safeParseBody(opts.data);
+    var dt = Number(b.display_type !== undefined ? b.display_type : (b.displayType !== undefined ? b.displayType : 1));
+    var menus = buildMenuInfo();
+    var mode = '';
+    try { mode = wx.getStorageSync(MODE_STORAGE_KEY); } catch (e) {}
+    var list = dt === 2 ? menus.customer : menus.captain;
+    if (dt === 2 && mode !== '' && mode !== undefined && mode !== null && Number(mode) === 1) list = menus.captain;
+    recordTrace('__apiHits', u);
+    deliver(opts, kttOk({ menu_list: list, welfare_menu_list: [] }), 200);
+  }
+
+  function handleCenterMenuModModify(u, opts) {
+    var b = safeParseBody(opts.data);
+    var mv = b.center_menu_mod !== undefined ? b.center_menu_mod : b.centerMenuMod;
+    if (mv !== undefined && mv !== null && mv !== '') {
+      try { wx.setStorageSync(MODE_STORAGE_KEY, Number(mv)); } catch (e) {}
+    }
+    deliver(opts, kttOk(true), 200);
+  }
+
+  function emptyNoticeResult() {
+    return {
+      list: [],
+      notice_list: [],
+      conv_list: [],
+      total: 0,
+      total_count: 0,
+      unread_count: 0,
+      has_more: false,
+      hasMore: false,
+      server_time: Date.now(),
+      server_time_ms: Date.now(),
+      account_info: { account_type: 0, type: 99, account_id: 'dtt_inform', is_top: false, nickname: '官方通知', avatar: '' }
+    };
+  }
+
+  // ---- 二维码海报：本地绘制「大团团」品牌海报 + 真实二维码 ----
+  function qrMatrix(text) {
+    if (!QRCore || typeof QRCore.create !== 'function') return null;
+    try {
+      var qr = QRCore.create(String(text || ''), { errorCorrectionLevel: 'M' });
+      return qr && qr.modules ? qr.modules : null;
+    } catch (e) { return null; }
+  }
+
+  function drawQr(ctx, text, x, y, size) {
+    var m = qrMatrix(text);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(x, y, size, size);
+    if (!m) {
+      ctx.fillStyle = '#333333';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('二维码生成失败', x + 20, y + size / 2);
+      return;
+    }
+    var n = m.size;
+    var quiet = 2;
+    var cell = size / (n + quiet * 2);
+    ctx.fillStyle = '#111111';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (m.get(r, c)) ctx.fillRect(x + (c + quiet) * cell, y + (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+  }
+
+  function clipText(ctx, text, maxWidth) {
+    text = String(text || '');
+    if (!ctx.measureText) return text;
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    while (text.length > 1 && ctx.measureText(text + '…').width > maxWidth) text = text.slice(0, -1);
+    return text + '…';
+  }
+
+  function posterLink(scene, actId) {
+    var base = 'https://pf.ntmanong.cn';
+    if (actId) return base + '/?activity_id=' + actId;
+    return base + '/?scene=' + (scene || 0);
+  }
+
+  function renderPoster(info, cb) {
+    if (typeof wx === 'undefined' || typeof wx.createOffscreenCanvas !== 'function') { cb(''); return; }
+    var W = 600, H = 900;
+    var canvas;
+    try { canvas = wx.createOffscreenCanvas({ type: '2d', width: W, height: H }); } catch (e) { canvas = null; }
+    if (!canvas || typeof canvas.getContext !== 'function') { cb(''); return; }
+    var ctx = canvas.getContext('2d');
+    function paint(coverImg) {
+      ctx.fillStyle = '#F4FBF6';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#07C160';
+      ctx.fillRect(0, 0, W, 150);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 56px sans-serif';
+      ctx.fillText('大团团', 40, 95);
+      ctx.font = '24px sans-serif';
+      ctx.fillText(info.subtitle || '社区团购 · 新鲜直达', 230, 95);
+      var top = 180;
+      if (coverImg) {
+        try { ctx.drawImage(coverImg, 40, top, W - 80, 300); top += 320; } catch (e) { coverImg = null; }
+      }
+      ctx.fillStyle = '#222222';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(clipText(ctx, info.title || '大团团', W - 80), 40, top + 40);
+      if (info.desc) {
+        ctx.fillStyle = '#666666';
+        ctx.font = '24px sans-serif';
+        ctx.fillText(clipText(ctx, info.desc, W - 80), 40, top + 82);
+      }
+      var qrSize = 260;
+      var qrY = H - qrSize - 70;
+      drawQr(ctx, info.link, (W - qrSize) / 2, qrY, qrSize);
+      ctx.fillStyle = '#555555';
+      ctx.font = '22px sans-serif';
+      ctx.fillText('微信扫码或长按识别 · pf.ntmanong.cn', 120, H - 30);
+      exportCanvas(canvas, cb);
+    }
+    if (info.cover && typeof canvas.createImage === 'function') {
+      try {
+        var img = canvas.createImage();
+        var settled = false;
+        var doneCover = function (v) { if (settled) return; settled = true; paint(v); };
+        setTimeout(function () { doneCover(null); }, 2500);
+        img.onload = function () { doneCover(img); };
+        img.onerror = function () { doneCover(null); };
+        img.src = info.cover;
+        return;
+      } catch (e) {}
+    }
+    paint(null);
+  }
+
+  function exportCanvas(canvas, cb) {
+    try {
+      if (typeof canvas.toDataURL === 'function') {
+        var d = canvas.toDataURL('image/png');
+        if (d && d.indexOf('data:image') === 0 && wx.getFileSystemManager && wx.env && wx.env.USER_DATA_PATH) {
+          var fp = wx.env.USER_DATA_PATH + '/dtt_poster_' + Date.now() + '.png';
+          wx.getFileSystemManager().writeFile({
+            filePath: fp,
+            data: d.replace(/^data:image\/\w+;base64,/, ''),
+            encoding: 'base64',
+            success: function () { cb(fp); },
+            fail: function () { cb(d); }
+          });
+          return;
+        }
+      }
+    } catch (e) {}
+    try {
+      wx.canvasToTempFilePath({
+        canvas: canvas,
+        success: function (res) { cb(res.tempFilePath || ''); },
+        fail: function () { cb(''); }
+      });
+    } catch (e) { cb(''); }
+  }
+
+  function pickPosterActivityId(b) {
+    var pools = [b, b.params, b.transparent_params, b.transparentParams];
+    for (var i = 0; i < pools.length; i++) {
+      var p = pools[i];
+      if (!p || typeof p !== 'object') continue;
+      var v = p.collection_activity_no || p.collectionActivityNo || p.activity_no || p.activityNo || p.activity_id || p.activityId;
+      if (v) {
+        var s = String(v);
+        var m = s.match(/dtt[-_]act[-_](\d+)/);
+        if (m) return Number(m[1]);
+        if (/^\d+$/.test(s)) return Number(s);
+      }
+    }
+    return 0;
+  }
+
+  function handleShareImage(u, opts) {
+    var b = safeParseBody(opts.data);
+    var scene = Number(b.share_scene || b.shareScene || 0);
+    var actId = pickPosterActivityId(b);
+    function finish(info) {
+      renderPoster(info, function (path) {
+        if (!path) path = '/image/dtt-poster.png';
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({
+          server_time: Date.now(),
+          share_text: info.title || '大团团',
+          image_url: path || '',
+          image_urls: path ? [path] : [],
+          share_images: path ? [{ name: 'datuantuan_poster', url: path }] : [],
+          link: info.link
+        }), 200);
+      });
+    }
+    if (actId) {
+      rawRequest('GET', '/api/activities/' + actId, undefined, getToken(), function (err, r) {
+        var a = (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) ? r.data.result : null;
+        finish({
+          title: a ? (a.title || '大团团团购活动') : '大团团团购活动',
+          desc: a ? String(a.description || '') : '',
+          cover: a ? resolveImageUrl(a.cover_url) : '',
+          link: posterLink(scene, actId),
+          subtitle: '团购活动'
+        });
+      });
+      return;
+    }
+    authRequest('GET', '/api/auth/me', undefined, function (err, r) {
+      var me = (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) ? r.data.result : null;
+      var name = me ? (me.shopName || me.nickname || '') : '';
+      authRequest('GET', '/api/activities?page=1&pageSize=1', undefined, function (err2, r2) {
+        var rows = (!err2 && r2 && r2.statusCode === 200 && r2.data && r2.data.result && Array.isArray(r2.data.result.list)) ? r2.data.result.list : [];
+        var a = rows[0] || null;
+        finish({
+          title: name || (a && a.title) || '大团团',
+          desc: a ? ('最新团购：' + (a.title || '')) : '',
+          cover: a ? resolveImageUrl(a.cover_url) : '',
+          link: a ? posterLink(scene, a.id) : posterLink(scene, 0),
+          subtitle: '团长主页'
+        });
+      });
+    });
+  }
+
+  function handleEdgeEndpoint(u, opts) {
+    if (u === '/api/ktt_gateway/personal_center/menu/query_menu_info/v2') { handleMenuInfo(u, opts); return true; }
+    if (u === '/api/ktt_gateway/user/setting/common/modify') { handleCenterMenuModModify(u, opts); return true; }
+    if (u === '/api/ktt_gateway/personal_center/menu/query_red_point_info/v2') {
+      deliver(opts, kttOk({ result: [] }), 200); return true;
+    }
+    if (/\/message\/(notice|inner_notice)\//.test(u) || /\/message\/query\/unread\/notice/.test(u)) {
+      deliver(opts, kttOk(emptyNoticeResult()), 200); return true;
+    }
+    if (u === '/api/ktt_gateway/kttshare/get/share/image' || u === '/api/ktt_gateway/kttshare/get/share/image/batch') {
+      handleShareImage(u, opts); return true;
+    }
+    if (u === '/api/ktt_gateway/user/info/personal_home_page_atmosphere') {
+      deliver(opts, kttOk({ subscribe_record_list: [], follow_record_list: [] }), 200);
+      return true;
+    }
+    if (u === '/api/ktt_gateway/business/follow/subscriber_cont') {
+      deliver(opts, kttOk({ subscriber_count: 0, count: 0 }), 200);
+      return true;
+    }
+    if (u === '/api/ktt_rec/rec_feeds/query_homepage_show_tab_list') {
+      deliver(opts, kttOk({ show_tab_list: [
+        { tab_code: 1, tab_label: '全部', default_switch_to: true, sub_tab_list: [{ sub_tab_code: 100, sub_tab_label: '综合', default_switch_to: true }] },
+        { tab_code: 4, tab_label: '最新', default_switch_to: false }
+      ] }), 200);
+      return true;
+    }
+    return false;
+  }
+
   function handleRequest(opts) {
     opts = opts || {};
     var fullUrl = String(opts.url || '');
@@ -2033,11 +2823,11 @@ function createApiAdapter(deps) {
     var u = pathWithQuery.split('?')[0];
 
     if (!isRealApiEnabled()) {
-      fallbackToMock(u, opts, '');
+      fallbackToMock(u, opts, 'real_api_disabled');
       return { abort: function () {}, onHeadersReceived: function () {}, offHeadersReceived: function () {} };
     }
 
-    // 1) 快团团同路径直通（7 个真实商品品类/供应商品类接口）
+    // 1) 大团团同路径直通（7 个真实商品品类/供应商品类接口）
     if (Object.prototype.hasOwnProperty.call(DIRECT_PASSTHROUGH_PATHS, u)) {
       handleDirectPassthrough(u, opts, DIRECT_PASSTHROUGH_PATHS[u]);
       return { abort: function () {}, onHeadersReceived: function () {}, offHeadersReceived: function () {} };
@@ -2045,7 +2835,7 @@ function createApiAdapter(deps) {
 
     // 2) 大团团原生 /api/* 直通
     if (isDirectNativePath(u)) {
-      var needJwt = u.indexOf('/api/health') !== 0 && u.indexOf('/api/auth/wx-login') !== 0 && u.indexOf('/api/auth/dev-login') !== 0;
+      var needJwt = u.indexOf('/api/health') !== 0 && u.indexOf('/api/auth/wx-login') !== 0 && false;
       if (needJwt) {
         authRequest(opts.method || 'GET', pathWithQuery, opts.data, function (err, r) {
           if (err || !r) { fallbackToMock(u, opts, 'native_api_err'); return; }
@@ -2066,7 +2856,9 @@ function createApiAdapter(deps) {
     }
 
     // 3) 核心业务链路映射 -> 真实后端 /api/*
-    if (u === '/api/ktt_gateway/user/info/personal_center') {
+    if (u === '/api/ktt_gateway/user/query_self_base') {
+      handleQuerySelfBase(u, opts);
+    } else if (u === '/api/ktt_gateway/user/info/personal_center') {
       handlePersonalCenter(u, opts);
     } else if (u === '/api/ktt_group/goods_library/category/query') {
       handleGoodsLibraryCategoryQuery(u, opts);
@@ -2093,13 +2885,18 @@ function createApiAdapter(deps) {
       u === '/api/ktt_gateway/business/follow/list_following'
     ) {
       handleOftenBuyOrFollowing(u, opts);
+    } else if (u === '/api/ktt_gateway/user/info/personal_home_page') {
+      handleCaptainHomePage(u, opts);
     } else if (
       u === '/api/ktt_gateway/activity/feeds/home_page/v4' ||
-      u === '/api/ktt_gateway/activity/feeds/personal_home_page/v3'
+      u === '/api/ktt_gateway/activity/feeds/personal_home_page/v3' ||
+      u === '/api/ktt_gateway/activity/feeds/personal_home_page/can_help_v3'
     ) {
       handleHomeFeeds(u, opts);
     } else if (u === '/api/ktt_group/group_query/weak_auth/query_group_info_for_customer') {
       handleActivityDetailForCustomer(u, opts);
+    } else if (u === '/api/ktt_group/group_query/weak_auth/query_group_goods_for_customer') {
+      handleActivityGoodsForCustomer(u, opts);
     } else if (
       u === '/api/ktt_group/activity_feeds/query_for_personal_center_old' ||
       u === '/api/ktt_group/activity_query/list_activity'
@@ -2119,6 +2916,14 @@ function createApiAdapter(deps) {
       handleOrderVerifyOrShip(u, opts);
     } else if (u === '/api/collection_activity/user/query_follower_list') {
       handleMembersList(u, opts);
+    } else if (u === '/api/ktt/statistics/activity/follow/follower/total') {
+      handleFollowerTotal(u, opts);
+    } else if (u === '/api/ktt_gateway/business/follow/query_admin_follower_list') {
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({ list: [], total: 0, hasMore: false }), 200);
+    } else if (u === '/api/ktt_gateway/crm/query/user/group/digest') {
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({ userGroupDigestList: [] }), 200);
     } else if (
       u === '/api/ktt_order/business/after_sales/list' ||
       u === '/api/ktt_order/business/after_sales/list_in_activity'
@@ -2197,14 +3002,14 @@ function createApiAdapter(deps) {
     })()) {
       // 已由 resell-adapter 处理
     } else {
-      // 5) 其余长尾接口自动回退 mock-data.js 兜底
-      fallbackToMock(u, opts, '');
+      // 5) 其余长尾接口返回结构化空态或专门的边缘处理
+      fallbackToMock(u, opts, 'unmapped');
     }
 
     return { abort: function () {}, onHeadersReceived: function () {}, offHeadersReceived: function () {} };
   }
 
-  // 启动预热：非阻塞建立真实后端登录态（wx.login -> /api/auth/wx-login，失败回退 dev-login）
+  // 启动预热：非阻塞建立真实后端登录态（wx.login -> /api/auth/wx-login，失败时提示登录异常）
   if (isRealApiEnabled()) {
     setTimeout(function () {
       ensureAuthToken(false, function () {});
@@ -2216,8 +3021,7 @@ function createApiAdapter(deps) {
     ensureAuthToken: ensureAuthToken,
     getApiBase: getApiBase,
     isRealApiEnabled: isRealApiEnabled,
-    handleUploadFile: handleUploadFile,
-    isSimulatedPayParams: isSimulatedPayParams
+    handleUploadFile: handleUploadFile
   };
 }
 

@@ -48,7 +48,7 @@
         </view>
         <view bindtap="IA" class="bj3">
             <a src="wx/388e" vClass="aio" webp="{{false}}"></a>
-            <view class="b2s">助你快速玩转快团团！超多运营秘籍在这里</view>
+            <view class="b2s">助你快速玩转大团团！超多运营秘籍在这里</view>
             <view class="a42">查看</view>
         </view>
         <view class="eq7 eq8">

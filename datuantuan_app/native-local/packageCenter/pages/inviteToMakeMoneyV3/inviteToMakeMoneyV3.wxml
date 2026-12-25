@@ -15,7 +15,7 @@
     <view class="be5" wx:if="{{pageInited}}">
         <view class="cbt">
             <a bindtap="goRule" src="wx/5a09" vClass="b_4"></a>
-            <view class="c7f">快团团已发出奖金¥{{totalReward}}</view>
+            <view class="c7f">大团团已发出奖金¥{{totalReward}}</view>
             <b bindbubbleChange="handleBubbleChange" bubbleClass="f" bubbleList="{{bubbleList}}" turnIntervalTime="{{100000}}" wx:if="{{bubbleList.length>0}}">
                 <view class="g {{isSkuEternity?'n':''}}">
                     <a src="{{curBubble.avatar}}" vClass="h" wx:if="{{!!curBubble.avatar}}"></a>
@@ -193,7 +193,7 @@
             <view class="c8b">
                 <text class="c8c">1.以下6种类型更容易发展为有潜力的新团长哦</text>
                 <view>
-                    <text class="c8c">2.发送邀请链接的同时，也可以分享给TA行业案例，以方便其更好更快得了解快团团优势 </text>
+                    <text class="c8c">2.发送邀请链接的同时，也可以分享给TA行业案例，以方便其更好更快得了解大团团优势 </text>
                     <text bindtap="clickMore" class="c8d">查看行业案例</text>
                     <a src="wx/6d26" vClass="c8e"></a>
                 </view>

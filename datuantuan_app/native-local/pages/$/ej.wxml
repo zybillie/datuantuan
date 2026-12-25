@@ -95,7 +95,7 @@
                     <view class="nj" wx:if="{{goodsInfo.goodsDesc}}">
                         <view class="azl">
                             <view class="r7">商品描述</view>
-                            <view bind:tap="showCertificationDialog" class="als" wx:if="{{showImgMark&&goodsInfo.imageMark&&goodsInfo.imageMark.markId===STAR_GOODS_MARK_ID}}"> 快团团认证商品 <a src="{{imgUtil.getCDNImgURL('wx/25cf')}}" vClass="azm"></a>
+                            <view bind:tap="showCertificationDialog" class="als" wx:if="{{showImgMark&&goodsInfo.imageMark&&goodsInfo.imageMark.markId===STAR_GOODS_MARK_ID}}"> 大团团认证商品 <a src="{{imgUtil.getCDNImgURL('wx/25cf')}}" vClass="azm"></a>
                             </view>
                         </view>
                         <view bindlongtap="mq" class="azn">

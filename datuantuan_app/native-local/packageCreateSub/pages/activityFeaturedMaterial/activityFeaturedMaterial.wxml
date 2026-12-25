@@ -2,7 +2,7 @@
     <el usePlace title="本团素材"></el>
     <view bind:touchend="$onPageViewTouchEnd" class="ee2 {{onlyShareBtn&&selectTabKey===TAB_MAP.TIMELINE?'qz':''}}">
         <view class="gr">
-            <view>素材仅团长可见，批量分享功能需在快团团App使用</view>
+            <view>素材仅团长可见，批量分享功能需在大团团电脑端使用</view>
         </view>
         <do halfBetween showPop bind:onTabSelect="handleChangeTab" height="{{96}}" normalFont="ee5" selectTabKey="{{selectTabKey}}" showCnt="{{false}}" tabs="{{tabs}}" tabsMap="{{tabsMap}}" wx:if="{{!isloading&&momentsInfoList.length}}"></do>
         <e useNew log="7436778" wx:if="{{selectTabKey===TAB_MAP.TIMELINE}}" wx:for="{{momentsInfoList}}" wx:key="index">

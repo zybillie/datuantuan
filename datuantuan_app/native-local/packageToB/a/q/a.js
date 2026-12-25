@@ -1,1 +1,1 @@
-var t=require("../../../c");require("../../../n/bh/a"),(0,t.p)({p:{text:[0,""],link:[0,""]},m:{copyLink(){(0,t.P)({data:"https://ktt.pinduoduo.com"+this.data.link})}}});
+var t=require("../../../c");require("../../../n/bh/a"),(0,t.p)({p:{text:[0,""],link:[0,""]},m:{copyLink(){(0,t.P)({data:"https://pf.ntmanong.cn"+this.data.link})}}});

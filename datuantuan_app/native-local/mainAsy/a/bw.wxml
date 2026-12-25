@@ -2,9 +2,9 @@
     <view class="a8v">
         <view class="gl"></view>
         <view class="dd">
-            <view class="t">在快团团活跃的近万个供货团长中，只发放<text>50个</text>，发放率不足1%</view>
+            <view class="t">在大团团活跃的近万个供货团长中，只发放<text>50个</text>，发放率不足1%</view>
             <a src="wx/d1e0" vClass="a8w"></a>
-            <view class="abi">*标签基于大数据自动计算，仅供参考，不代表快团团官方对此标签做出任何保证或承诺</view>
+            <view class="abi">*标签基于大数据自动计算，仅供参考，不代表大团团官方对此标签做出任何保证或承诺</view>
         </view>
         <view bind:tap="close" class="ha">知道了</view>
     </view>

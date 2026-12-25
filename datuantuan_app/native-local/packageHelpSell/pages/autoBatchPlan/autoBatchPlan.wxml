@@ -84,7 +84,7 @@
                 <view class="ao5">2. 当帮卖团数达到每日最高帮卖团数上限后，将停止自动帮卖</view>
                 <view class="ao5">3. 自动帮卖的为明星团-昨日上新团</view>
                 <view class="ao5">4. 允许随时停止和开启批量自动帮卖</view>
-                <view class="ao5">5. 你开启本功能后，批量自动帮卖将视为你本人的行为，与帮卖团相关的售后等纠纷由你自行处理并承担相应的责任，与快团团无关</view>
+                <view class="ao5">5. 你开启本功能后，批量自动帮卖将视为你本人的行为，与帮卖团相关的售后等纠纷由你自行处理并承担相应的责任，与大团团无关</view>
             </view>
             <view bindtap="setDataBooleanChange" class="by-" data-path="isAccept">
                 <m select="{{isAccept}}"></m>

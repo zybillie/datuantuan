@@ -55,7 +55,7 @@
                     <view class="evb evj"></view>
                     <view>分组管理</view>
                 </view>
-                <view bindtap="Jx" class="a2y">
+                <view bindtap="Jx" class="a2y" wx:if="{{false}}">
                     <view class="evb evk"></view>
                     <view>创建评测团</view>
                 </view>

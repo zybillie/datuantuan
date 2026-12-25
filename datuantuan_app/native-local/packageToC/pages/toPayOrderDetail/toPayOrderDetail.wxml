@@ -52,7 +52,7 @@
     <c bind:close="hideBackDialog" closeType="inner" showClose="{{false}}" wx:if="{{backDialogVisible}}">
         <view class="g8g">
             <view class="t">本订单尚未支付，是否要保留订单?</view>
-            <view class="lq">您可稍后返回快团团完成支付</view>
+            <view class="lq">您可稍后返回大团团完成支付</view>
             <view catch:tap="holdOrderAndBack" class="btn g8h">保留订单并退出</view>
             <view catch:tap="closeOrderAndBack" class="btn fp">关闭订单</view>
         </view>
