@@ -473,6 +473,8 @@ function createApiAdapter(deps) {
       userId: Number(m.id),
       avatar: resolveAvatarUrl(m.avatar_url),
       nickname: m.nickname || '微信团员',
+      nickName: m.nickname || '微信团员',
+      vipLevel: Number(m.vip_level || 0),
       remark: m.real_name || null,
       visitCnt: Number(m.order_count || 0) + 1,
       orderCnt: Number(m.order_count || 0),
@@ -1474,6 +1476,11 @@ function createApiAdapter(deps) {
     var page = Number(b.page_no || b.page || 1);
     var pageSize = Number(b.page_size || b.pageSize || 20);
     authRequest('GET', '/api/members?page=' + page + '&pageSize=' + pageSize, undefined, function (err, r) {
+      if (r && (r.statusCode === 403 || r.statusCode === 401)) {
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({ list: [], total: 0, hasMore: false }), 200);
+        return;
+      }
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
         fallbackToMock(u, opts, 'members_list_err');
         return;
@@ -1485,6 +1492,21 @@ function createApiAdapter(deps) {
         list: rows.map(mapMemberRow),
         total: total,
         hasMore: page * pageSize < total
+      }), 200);
+    });
+  }
+
+  function handleFollowerTotal(u, opts) {
+    authRequest('GET', '/api/members?page=1&pageSize=1', undefined, function (err, r) {
+      recordTrace('__apiHits', u);
+      var total = (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result)
+        ? Number(r.data.result.total || 0) : 0;
+      deliver(opts, kttOk({
+        total: total,
+        admin_cnt: 0,
+        help_sell_cnt: 0,
+        blacklist_cnt: 0,
+        subscribe_cnt: total
       }), 200);
     });
   }
@@ -2801,6 +2823,14 @@ function createApiAdapter(deps) {
       handleOrderVerifyOrShip(u, opts);
     } else if (u === '/api/collection_activity/user/query_follower_list') {
       handleMembersList(u, opts);
+    } else if (u === '/api/ktt/statistics/activity/follow/follower/total') {
+      handleFollowerTotal(u, opts);
+    } else if (u === '/api/ktt_gateway/business/follow/query_admin_follower_list') {
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({ list: [], total: 0, hasMore: false }), 200);
+    } else if (u === '/api/ktt_gateway/crm/query/user/group/digest') {
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({ userGroupDigestList: [] }), 200);
     } else if (
       u === '/api/ktt_order/business/after_sales/list' ||
       u === '/api/ktt_order/business/after_sales/list_in_activity'
