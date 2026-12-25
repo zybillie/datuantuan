@@ -1,4 +1,5 @@
-import { reverseFrozenForOrder } from '../services/wallet-freeze.js';
+import { unfreezeDue } from '../services/wallet-freeze.js';
+import { executeRefund } from './resell-aftersale.js';
 import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
@@ -608,6 +609,10 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
       if (Number(existing.status) === 1) {
         return reply.code(409).send(fail(40953, '该核销码已完成核销'));
       }
+      const relOrder = db.get<Record<string, unknown>>('SELECT id, status FROM orders WHERE id = ?', [Number(existing.order_id)]);
+      if (!relOrder || ![20, 30].includes(Number(relOrder.status))) {
+        return reply.code(409).send(fail(40954, '仅已支付或已发货订单可核销'));
+      }
       const user = db.get<{ nickname: string }>('SELECT nickname FROM users WHERE id = ?', [captainId]);
       const operatorName = user?.nickname || '团长';
       db.transaction(() => {
@@ -618,9 +623,10 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
           [operatorName, id, captainId],
         );
         db.run(
-          "UPDATE orders SET status = 40, updated_at = datetime('now') WHERE id = ? AND status IN (20, 30)",
+          "UPDATE orders SET status = 40, confirm_receipt_at = datetime('now'), updated_at = datetime('now') WHERE id = ? AND status IN (20, 30)",
           [Number(existing.order_id)],
         );
+        unfreezeDue(db, { orderId: Number(existing.order_id) });
       });
       const updated = db.get<Record<string, unknown>>(
         `SELECT v.*, o.status AS order_status, o.paid_amount_fen
@@ -813,36 +819,24 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
           continue;
         }
 
-        const newRefundTotal = Number(order.refund_amount_fen) + refundFen;
-        const nextStatus = newRefundTotal >= Number(order.paid_amount_fen) ? 60 : orderStatus;
-        db.run(
-          `UPDATE orders
-           SET refund_amount_fen = ?, status = ?, updated_at = datetime('now')
-           WHERE id = ?`,
-          [newRefundTotal, nextStatus, item.orderId],
-        );
-
+        const refRes = executeRefund(db, order, 'refund_only', refundFen, 0, { force: false });
+        if (!refRes.ok) {
+          failedCount += 1;
+          resultItems.push({
+            orderId: item.orderId,
+            orderSn,
+            amountFen: refundFen,
+            ok: false,
+            message: refRes.msg || '退款失败',
+          });
+          continue;
+        }
         const afterSaleSn = `ASB${Date.now()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
         db.run(
           `INSERT INTO after_sales (after_sale_sn, order_id, buyer_id, type, reason, amount_fen, status)
            VALUES (?, ?, ?, 1, ?, ?, 4)`,
           [afterSaleSn, item.orderId, Number(order.buyer_id), item.reason, refundFen],
         );
-
-        const walletOwnerId = Number(order.captain_id || captainId);
-        const frozenPart = reverseFrozenForOrder(db, Number(item.orderId), walletOwnerId, refundFen);
-        const deductFen = frozenPart.remaining;
-        if (deductFen > 0) {
-          const curBal = Number(
-            db.get<{ v: number }>('SELECT COALESCE(SUM(amount_fen), 0) AS v FROM wallet_ledgers WHERE user_id = ?', [walletOwnerId])?.v ?? 0,
-          );
-          const nextBal = curBal - deductFen;
-          db.run(
-            `INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark)
-             VALUES (?, 'refund_deduct', ?, ?, ?, ?)`,
-            [walletOwnerId, afterSaleSn, -deductFen, nextBal, `批量退款 ${orderSn}`],
-          );
-        }
 
         succeededCount += 1;
         totalRefundFen += refundFen;

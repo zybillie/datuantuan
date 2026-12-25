@@ -1,14 +1,63 @@
 import crypto from 'node:crypto';
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { requireAuth } from '../middleware/auth.js';
+import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { canManageOrder } from '../services/order-access.js';
 import { captainBusinessBlock } from '../services/captain-status.js';
 import { creditIncome } from '../services/wallet-freeze.js';
 import { paymentMode } from '../services/payments.js';
 import { nowStr } from '../services/commission.js';
+import { isPositiveQty, MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+
+function isPlatformOrAdmin(db: DatabaseClient, request: FastifyRequest): boolean {
+  return request.authUser?.role === 'admin' || Boolean(request.authUser && resolvePlatformActor(db, request.authUser));
+}
+
+function enrichOrdersWithItems(db: DatabaseClient, orders: Record<string, unknown>[]): Record<string, unknown>[] {
+  if (orders.length === 0) return orders;
+  const ids = orders.map((o) => Number(o.id)).filter((n) => n > 0);
+  const placeholders = ids.map(() => '?').join(',');
+  const allItems = db.all<Record<string, unknown>>(
+    `SELECT oi.*, g.cover_url AS goods_cover
+     FROM order_items oi
+     LEFT JOIN goods g ON g.id = oi.goods_id
+     WHERE oi.order_id IN (${placeholders})
+     ORDER BY oi.id ASC`,
+    ids,
+  );
+  const itemsByOrder = new Map<number, Record<string, unknown>[]>();
+  for (const it of allItems) {
+    const oid = Number(it.order_id);
+    const arr = itemsByOrder.get(oid) || [];
+    arr.push(it);
+    itemsByOrder.set(oid, arr);
+  }
+  const actIds = [...new Set(orders.map((o) => Number(o.activity_id || 0)).filter((n) => n > 0))];
+  const actTitleMap = new Map<number, string>();
+  if (actIds.length > 0) {
+    const aRows = db.all<{ id: number; title: string }>(
+      `SELECT id, title FROM activities WHERE id IN (${actIds.map(() => '?').join(',')})`,
+      actIds,
+    );
+    for (const a of aRows) actTitleMap.set(Number(a.id), String(a.title || ''));
+  }
+  return orders.map((o) => {
+    const items = itemsByOrder.get(Number(o.id)) || [];
+    const first = items[0] || {};
+    const totalQty = items.reduce((sum, it) => sum + Number(it.quantity || 0), 0);
+    return {
+      ...o,
+      items,
+      goods_title: String(first.goods_title || ''),
+      goods_cover: String(first.goods_cover || ''),
+      total_quantity: totalQty,
+      activity_title: actTitleMap.get(Number(o.activity_id || 0)) || '',
+    };
+  });
+}
 
 export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): void {
   app.get<{ Querystring: Record<string, unknown> }>(
@@ -18,6 +67,26 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
       const params: SqlValue[] = [];
+      const uid = request.authUser!.userId;
+
+      if (!isPlatformOrAdmin(db, request)) {
+        const managedRows = db.all<{ captain_id: number }>(
+          "SELECT captain_id FROM captain_admins WHERE admin_user_id = ? AND status = 'active' AND perm_order_manage = 1",
+          [uid],
+        );
+        const captainIds = new Set<number>(managedRows.map((r) => Number(r.captain_id)));
+        if (request.authUser!.role === 'captain') captainIds.add(uid);
+        if (captainIds.size > 0) {
+          const cids = [...captainIds];
+          const ph = cids.map(() => '?').join(',');
+          where.push(`(buyer_id = ? OR captain_id IN (${ph}) OR supply_captain_id IN (${ph}) OR resell_captain_id IN (${ph}))`);
+          params.push(uid, ...cids, ...cids, ...cids);
+        } else {
+          where.push('buyer_id = ?');
+          params.push(uid);
+        }
+      }
+
       if (request.query.status) {
         where.push('status = ?');
         params.push(Number(request.query.status));
@@ -35,10 +104,11 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
       const total = Number(
         db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM orders WHERE ${whereSql}`, params)?.c ?? 0,
       );
-      const list = db.all(
+      const rawList = db.all<Record<string, unknown>>(
         `SELECT * FROM orders WHERE ${whereSql} ORDER BY id DESC LIMIT ? OFFSET ?`,
         [...params, pageSize, offset],
       );
+      const list = enrichOrdersWithItems(db, rawList);
       return ok({ page, pageSize, total, list });
     },
   );
@@ -52,7 +122,18 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
       if (!order) {
         return reply.code(404).send(fail(40404, '订单不存在'));
       }
-      const items = db.all('SELECT * FROM order_items WHERE order_id = ? ORDER BY id ASC', [id]);
+      const uid = request.authUser!.userId;
+      if (!isPlatformOrAdmin(db, request) && Number(order.buyer_id) !== uid && !canManageOrder(db, request, order)) {
+        return reply.code(403).send(fail(40303, '无权查看该订单'));
+      }
+      const items = db.all(
+        `SELECT oi.*, g.cover_url AS goods_cover
+         FROM order_items oi
+         LEFT JOIN goods g ON g.id = oi.goods_id
+         WHERE oi.order_id = ?
+         ORDER BY oi.id ASC`,
+        [id],
+      );
       return ok({ ...order, items });
     },
   );
@@ -71,11 +152,37 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
     if (!Array.isArray(b.items) || b.items.length === 0) {
       return reply.code(400).send(fail(40005, '下单商品明细不能为空'));
     }
+    for (const item of b.items) {
+      if (!isPositiveQty(Number(item.quantity))) {
+        return reply.code(400).send(fail(40005, '下单商品数量须为正整数'));
+      }
+    }
 
     const buyer = db.get<Record<string, unknown>>('SELECT * FROM users WHERE id = ?', [
       request.authUser!.userId,
     ]);
-    const blocked = captainBusinessBlock(db, 1);
+
+    let resolvedCaptainId = 0;
+    if (b.activityId) {
+      const act = db.get<Record<string, unknown>>('SELECT id, captain_id FROM activities WHERE id = ?', [
+        Number(b.activityId),
+      ]);
+      if (!act) {
+        return reply.code(404).send(fail(40403, '团购活动不存在'));
+      }
+      resolvedCaptainId = Number(act.captain_id || 0);
+    }
+    if (!resolvedCaptainId) {
+      const firstGoods = db.get<Record<string, unknown>>('SELECT captain_id FROM goods WHERE id = ?', [
+        Number(b.items[0].goodsId),
+      ]);
+      resolvedCaptainId = Number(firstGoods?.captain_id || 0);
+    }
+    if (!resolvedCaptainId) {
+      return reply.code(404).send(fail(40402, '商品不存在'));
+    }
+
+    const blocked = captainBusinessBlock(db, resolvedCaptainId);
     if (blocked) return reply.code(403).send(fail(blocked.code, blocked.msg));
     const livePay = paymentMode(db) === 'live';
 
@@ -93,7 +200,7 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
         }> = [];
 
         for (const item of b.items!) {
-          const qty = Math.max(1, Math.floor(Number(item.quantity || 1)));
+          const qty = Number(item.quantity);
           const goods = db.get<Record<string, unknown>>(
             'SELECT * FROM goods WHERE id = ? AND status = 1',
             [Number(item.goodsId)],
@@ -101,31 +208,68 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
           if (!goods) {
             throw new Error(`GOODS_NOT_FOUND:${item.goodsId}`);
           }
+          let priceFen = Number(goods.price_fen);
+          let skuId: number | null = null;
+          let skuName = '';
+          if (item.skuId !== undefined && item.skuId !== null && Number(item.skuId) > 0) {
+            const sku = db.get<Record<string, unknown>>(
+              'SELECT * FROM goods_skus WHERE id = ? AND goods_id = ?',
+              [Number(item.skuId), Number(goods.id)],
+            );
+            if (!sku) {
+              throw new Error(`SKU_NOT_FOUND:${item.skuId}`);
+            }
+            if (Number(sku.stock) < qty) {
+              throw new Error(`OUT_OF_STOCK:${goods.title}`);
+            }
+            const skuUpd = db.run(
+              'UPDATE goods_skus SET stock = stock - ? WHERE id = ? AND stock >= ?',
+              [qty, Number(sku.id), qty],
+            );
+            if (!skuUpd.changes) {
+              throw new Error(`OUT_OF_STOCK:${goods.title}`);
+            }
+            priceFen = Number(sku.price_fen);
+            skuId = Number(sku.id);
+            skuName = String(sku.sku_name || '');
+          }
           if (Number(goods.stock) < qty) {
             throw new Error(`OUT_OF_STOCK:${goods.title}`);
           }
-          const priceFen = Number(goods.price_fen);
+          const goodsUpd = db.run(
+            "UPDATE goods SET stock = stock - ?, sales_count = sales_count + ?, updated_at = datetime('now') WHERE id = ? AND stock >= ?",
+            [qty, qty, Number(goods.id), qty],
+          );
+          if (!goodsUpd.changes) {
+            throw new Error(`OUT_OF_STOCK:${goods.title}`);
+          }
+          if (b.activityId) {
+            db.run(
+              'UPDATE activity_goods SET stock = MAX(0, stock - ?), sold_count = sold_count + ? WHERE activity_id = ? AND goods_id = ?',
+              [qty, qty, Number(b.activityId), Number(goods.id)],
+            );
+          }
+
           const subtotalFen = priceFen * qty;
           totalAmountFen += subtotalFen;
 
-          db.run(
-            "UPDATE goods SET stock = stock - ?, sales_count = sales_count + ?, updated_at = datetime('now') WHERE id = ?",
-            [qty, qty, Number(goods.id)],
-          );
-
           resolvedItems.push({
             goodsId: Number(goods.id),
-            skuId: item.skuId ?? null,
+            skuId,
             title: String(goods.title),
-            skuName: '',
+            skuName,
             priceFen,
             quantity: qty,
             subtotalFen,
           });
         }
 
+        if (totalAmountFen <= 0 || totalAmountFen > MAX_ORDER_AMOUNT_FEN) {
+          throw new Error('AMOUNT_EXCEEDED');
+        }
+
         const orderSn = `DTT${Date.now()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-        const captainId = 1;
+        const captainId = resolvedCaptainId;
         const res = db.run(
           `INSERT INTO orders
             (order_sn, activity_id, captain_id, buyer_id, buyer_nickname, buyer_phone, receiver_name, receiver_phone, receiver_address, total_amount_fen, paid_amount_fen, status, remark, paid_at)
@@ -141,7 +285,7 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
             String(b.receiverPhone || buyer?.phone || ''),
             String(b.receiverAddress || ''),
             totalAmountFen,
-            totalAmountFen,
+            livePay ? 0 : totalAmountFen,
             livePay ? 10 : 20,
             String(b.remark || ''),
             livePay ? '' : nowStr(),
@@ -156,7 +300,7 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
           );
         }
 
-        if (b.activityId) {
+        if (b.activityId && !livePay) {
           db.run(
             "UPDATE activities SET order_count = order_count + 1, gmv_fen = gmv_fen + ?, updated_at = datetime('now') WHERE id = ?",
             [totalAmountFen, Number(b.activityId)],
@@ -191,8 +335,14 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
       if (msg.startsWith('GOODS_NOT_FOUND:')) {
         return reply.code(404).send(fail(40402, '商品不存在或已下架'));
       }
+      if (msg.startsWith('SKU_NOT_FOUND:')) {
+        return reply.code(404).send(fail(40402, '商品规格不存在'));
+      }
       if (msg.startsWith('OUT_OF_STOCK:')) {
-        return reply.code(409).send(fail(40901, `商品库存不足：${msg.slice(13)}`));
+        return reply.code(409).send(fail(40901, `库存不足：${msg.slice('OUT_OF_STOCK:'.length)}`));
+      }
+      if (msg === 'AMOUNT_EXCEEDED') {
+        return reply.code(400).send(fail(40005, '订单金额非法或超过单笔上限'));
       }
       throw err;
     }

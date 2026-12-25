@@ -1,9 +1,14 @@
 import crypto from 'node:crypto';
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { requireSupplier } from '../middleware/auth.js';
+import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+
+function isAdminUser(db: DatabaseClient, request: FastifyRequest): boolean {
+  return request.authUser?.role === 'admin' || Boolean(request.authUser && resolvePlatformActor(db, request.authUser));
+}
 
 function formatSupplierGoods(row: Record<string, unknown> | undefined) {
   if (!row) return null;
@@ -25,6 +30,10 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
       const params: SqlValue[] = [];
+      if (!isAdminUser(db, request)) {
+        where.push('supplier_id = ?');
+        params.push(request.authUser!.userId);
+      }
 
       if (request.query.categoryId) {
         where.push('category_id = ?');
@@ -61,6 +70,9 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       const row = db.get<Record<string, unknown>>('SELECT * FROM supplier_goods WHERE id = ?', [id]);
       if (!row) {
         return reply.code(404).send(fail(40420, '供应商商品不存在'));
+      }
+      if (!isAdminUser(db, request) && Number(row.supplier_id) !== request.authUser!.userId) {
+        return reply.code(403).send(fail(40303, '无权查看该供应商商品'));
       }
       return ok(formatSupplierGoods(row));
     },
@@ -143,8 +155,15 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
     if (!existing) {
       return reply.code(404).send(fail(40420, '供应商商品不存在'));
     }
+    const admin = isAdminUser(db, request);
+    if (!admin && Number(existing.supplier_id) !== request.authUser!.userId) {
+      return reply.code(403).send(fail(40303, '无权修改该供应商商品'));
+    }
 
     const b = request.body || {};
+    if (b.auditStatus !== undefined && !admin && Number(b.auditStatus) !== Number(existing.audit_status)) {
+      return reply.code(403).send(fail(40302, '仅平台管理员可审核供应商商品'));
+    }
     if (b.auditStatus !== undefined && ![1, 2, 3].includes(Number(b.auditStatus))) {
       return reply.code(400).send(fail(40023, '审核状态仅支持 1(待审核) / 2(通过) / 3(驳回)'));
     }
@@ -200,8 +219,13 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
     { preHandler: requireSupplier },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
+      const admin = isAdminUser(db, request);
       const where: string[] = ['1=1'];
       const params: SqlValue[] = [];
+      if (!admin) {
+        where.push('supplier_id = ?');
+        params.push(request.authUser!.userId);
+      }
 
       if (request.query.status) {
         where.push('status = ?');
@@ -223,17 +247,31 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
         `SELECT * FROM supplier_settlements WHERE ${whereSql} ORDER BY id DESC LIMIT ? OFFSET ?`,
         [...params, pageSize, offset],
       );
-      const agg = db.get<{
-        total_amount_fen: number;
-        pending_amount_fen: number;
-        settled_amount_fen: number;
-      }>(
-        `SELECT
-           COALESCE(SUM(amount_fen), 0) AS total_amount_fen,
-           COALESCE(SUM(CASE WHEN status = 1 THEN amount_fen ELSE 0 END), 0) AS pending_amount_fen,
-           COALESCE(SUM(CASE WHEN status = 2 THEN amount_fen ELSE 0 END), 0) AS settled_amount_fen
-         FROM supplier_settlements`,
-      );
+      const agg = admin
+        ? db.get<{
+            total_amount_fen: number;
+            pending_amount_fen: number;
+            settled_amount_fen: number;
+          }>(
+            `SELECT
+               COALESCE(SUM(amount_fen), 0) AS total_amount_fen,
+               COALESCE(SUM(CASE WHEN status = 1 THEN amount_fen ELSE 0 END), 0) AS pending_amount_fen,
+               COALESCE(SUM(CASE WHEN status = 2 THEN amount_fen ELSE 0 END), 0) AS settled_amount_fen
+             FROM supplier_settlements`,
+          )
+        : db.get<{
+            total_amount_fen: number;
+            pending_amount_fen: number;
+            settled_amount_fen: number;
+          }>(
+            `SELECT
+               COALESCE(SUM(amount_fen), 0) AS total_amount_fen,
+               COALESCE(SUM(CASE WHEN status = 1 THEN amount_fen ELSE 0 END), 0) AS pending_amount_fen,
+               COALESCE(SUM(CASE WHEN status = 2 THEN amount_fen ELSE 0 END), 0) AS settled_amount_fen
+             FROM supplier_settlements
+             WHERE supplier_id = ?`,
+            [request.authUser!.userId],
+          );
       return ok({
         page,
         pageSize,
@@ -298,6 +336,9 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
     '/api/supplier/settlements/:id/settle',
     { preHandler: requireSupplier },
     async (request, reply) => {
+      if (!isAdminUser(db, request)) {
+        return reply.code(403).send(fail(40302, '仅平台管理员可确认供应商结算完成'));
+      }
       const id = Number(request.params.id);
       const existing = db.get<Record<string, unknown>>(
         'SELECT * FROM supplier_settlements WHERE id = ?',
@@ -700,6 +741,13 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
       const params: SqlValue[] = [];
+      if (!isAdminUser(db, request)) {
+        const uid = request.authUser!.userId;
+        where.push(
+          '(o.captain_id = ? OR EXISTS (SELECT 1 FROM order_items oi JOIN goods g ON g.id = oi.goods_id WHERE oi.order_id = o.id AND g.captain_id = ?))',
+        );
+        params.push(uid, uid);
+      }
 
       if (request.query.status !== undefined && request.query.status !== '') {
         where.push('o.status = ?');

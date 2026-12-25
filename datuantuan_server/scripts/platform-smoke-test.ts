@@ -398,7 +398,7 @@ async function run() {
       assert.equal(fr.status, 200, JSON.stringify(fr.body));
       assert.equal(fr.result.order.paid_amount_fen, 8000);
       assert.equal(fr.result.channel_fee_fen, 48);
-      const frGet = await call('GET', '/api/orders/' + fr.result.order.id, reseller);
+      const frGet = await call('GET', '/api/orders/' + fr.result.order.id, owner);
       assert.equal(frGet.status, 200);
       assert.equal(frGet.result.channel_fee_fen, 48);
 
@@ -409,7 +409,7 @@ async function run() {
       assert.equal(nm.status, 200, JSON.stringify(nm.body));
       assert.equal(nm.result.order.paid_amount_fen, 10000);
       assert.equal(nm.result.channel_fee_fen, 60);
-      const nmGet = await call('GET', '/api/orders/' + nm.result.order.id, reseller);
+      const nmGet = await call('GET', '/api/orders/' + nm.result.order.id, owner);
       assert.equal(nmGet.result.channel_fee_fen, 60);
 
       // 余额支付：不经过微信通道，不收通道手续费

@@ -68,8 +68,18 @@ export function settlePaidOrder(db: DatabaseClient, orderId: number): void {
   const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [orderId]);
   if (!order) return;
   if (Number(order.status) !== 10) return;
-  const upd = db.run("UPDATE orders SET status = 20, paid_at = ?, updated_at = datetime('now') WHERE id = ? AND status = 10", [nowStr(), orderId]);
+  const upd = db.run(
+    "UPDATE orders SET status = 20, paid_amount_fen = CASE WHEN paid_amount_fen <= 0 THEN total_amount_fen ELSE paid_amount_fen END, paid_at = ?, updated_at = datetime('now') WHERE id = ? AND status = 10",
+    [nowStr(), orderId],
+  );
   if (!upd.changes) return;
+  const settledAmt = Number(order.paid_amount_fen || order.total_amount_fen || 0);
+  if (Number(order.activity_id || 0) > 0) {
+    db.run(
+      "UPDATE activities SET order_count = order_count + 1, gmv_fen = gmv_fen + ?, updated_at = datetime('now') WHERE id = ?",
+      [settledAmt, Number(order.activity_id)],
+    );
+  }
   const sn = String(order.order_sn);
   const pay = db.get<Row>('SELECT settlement_json FROM payment_orders WHERE order_id = ? ORDER BY id DESC LIMIT 1', [orderId]);
   let plan: Row = {};

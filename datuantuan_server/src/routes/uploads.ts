@@ -180,7 +180,7 @@ export function registerUploadRoutes(app: FastifyInstance, uploadsDir: string): 
     if (declaredMime && !ALLOWED_MIME_TO_EXT[declaredMime]) {
       return reply.code(400).send(fail(40023, '仅支持 JPG/PNG/WEBP/GIF 图片格式'));
     }
-    const finalMime = detectedMime || (ALLOWED_MIME_TO_EXT[declaredMime] ? declaredMime : '');
+    const finalMime = detectedMime || '';
     if (!finalMime || !ALLOWED_MIME_TO_EXT[finalMime]) {
       return reply.code(400).send(fail(40023, '文件不是有效的 JPG/PNG/WEBP/GIF 图片'));
     }

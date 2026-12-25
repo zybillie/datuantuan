@@ -5,6 +5,7 @@ import { DEFAULT_UNCATEGORIZED_ID } from '../db/seed.js';
 import { requireAuth, type AuthUser } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+import { isNonNegativeAmountFen, isPositiveAmountFen, MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 
 function checkGoodsManagePermission(
   db: DatabaseClient,
@@ -163,8 +164,30 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
     if (!title) {
       return reply.code(400).send(fail(40002, '商品名称不能为空'));
     }
-    const priceFen = Math.max(0, Number(b.priceFen ?? 0));
-    const stock = Math.max(0, Number(b.stock ?? 0));
+    const rawPrice = Number(b.priceFen);
+    if (!isPositiveAmountFen(rawPrice)) {
+      return reply.code(400).send(fail(40003, `商品价格须为正整数且不超过 ${MAX_ORDER_AMOUNT_FEN} 分`));
+    }
+    const priceFen = rawPrice;
+    if (b.originalPriceFen !== undefined && b.originalPriceFen !== null && !isNonNegativeAmountFen(Number(b.originalPriceFen))) {
+      return reply.code(400).send(fail(40003, `原价须为不超过 ${MAX_ORDER_AMOUNT_FEN} 分的非负整数`));
+    }
+    const rawStock = b.stock !== undefined ? Number(b.stock) : 0;
+    if (!Number.isSafeInteger(rawStock) || rawStock < 0) {
+      return reply.code(400).send(fail(40004, '商品库存须为非负整数'));
+    }
+    const stock = rawStock;
+    if (Array.isArray(b.skus)) {
+      for (const sku of b.skus) {
+        if (!isPositiveAmountFen(Number(sku.priceFen))) {
+          return reply.code(400).send(fail(40003, 'SKU 价格须为正整数且不超过 100 万元（单位：分）'));
+        }
+        const skuStock = Number(sku.stock ?? 0);
+        if (!Number.isSafeInteger(skuStock) || skuStock < 0) {
+          return reply.code(400).send(fail(40004, 'SKU 库存须为非负整数'));
+        }
+      }
+    }
     const libCatId = resolveLibraryCategoryId(
       db,
       b.libraryCategoryId ?? b.library_category_id ?? b.category_id,
@@ -230,6 +253,12 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       return reply.code(403).send(fail(denied.code, denied.msg));
     }
     const b = request.body || {};
+    if (b.priceFen !== undefined && !isPositiveAmountFen(Number(b.priceFen))) {
+      return reply.code(400).send(fail(40003, `商品价格须为正整数且不超过 ${MAX_ORDER_AMOUNT_FEN} 分`));
+    }
+    if (b.stock !== undefined && (!Number.isSafeInteger(Number(b.stock)) || Number(b.stock) < 0)) {
+      return reply.code(400).send(fail(40004, '商品库存须为非负整数'));
+    }
     const incomingLibCat = b.libraryCategoryId ?? b.library_category_id ?? b.category_id;
     const nextLibCat =
       incomingLibCat !== undefined
