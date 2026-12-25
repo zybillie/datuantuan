@@ -3,6 +3,11 @@ import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { requireAuth } from '../middleware/auth.js';
+import { canManageOrder } from '../services/order-access.js';
+import { captainBusinessBlock } from '../services/captain-status.js';
+import { creditIncome } from '../services/wallet-freeze.js';
+import { paymentMode } from '../services/payments.js';
+import { nowStr } from '../services/commission.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): void {
@@ -70,6 +75,9 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
     const buyer = db.get<Record<string, unknown>>('SELECT * FROM users WHERE id = ?', [
       request.authUser!.userId,
     ]);
+    const blocked = captainBusinessBlock(db, 1);
+    if (blocked) return reply.code(403).send(fail(blocked.code, blocked.msg));
+    const livePay = paymentMode(db) === 'live';
 
     try {
       const orderId = db.transaction(() => {
@@ -121,7 +129,7 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
         const res = db.run(
           `INSERT INTO orders
             (order_sn, activity_id, captain_id, buyer_id, buyer_nickname, buyer_phone, receiver_name, receiver_phone, receiver_address, total_amount_fen, paid_amount_fen, status, remark, paid_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 20, ?, datetime('now'))`,
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             orderSn,
             b.activityId ?? null,
@@ -134,7 +142,9 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
             String(b.receiverAddress || ''),
             totalAmountFen,
             totalAmountFen,
+            livePay ? 10 : 20,
             String(b.remark || ''),
+            livePay ? '' : nowStr(),
           ],
         );
 
@@ -153,17 +163,22 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
           );
         }
 
-        // Credit captain wallet ledger
-        const prevBal = Number(
-          db.get<{ bal: number }>('SELECT COALESCE(SUM(amount_fen), 0) AS bal FROM wallet_ledgers WHERE user_id = ?', [
-            captainId,
-          ])?.bal ?? 0,
-        );
-        db.run(
-          `INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark)
-           VALUES (?, 'order_income', ?, ?, ?, '团购订单入账')`,
-          [captainId, orderSn, totalAmountFen, prevBal + totalAmountFen],
-        );
+        if (livePay) {
+          db.run(
+            "INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, settlement_json) VALUES (?, ?, ?, ?, 'created', 'live', ?)",
+            ['PT' + orderSn, res.lastInsertRowid, orderSn, totalAmountFen, JSON.stringify({ kind: 'legacy', captain_id: captainId, amount_fen: totalAmountFen })],
+          );
+        } else {
+          creditIncome(db, {
+            userId: captainId,
+            orderId: res.lastInsertRowid,
+            orderSn,
+            incomeKind: 'self_order_income',
+            amountFen: totalAmountFen,
+            bizType: 'order_income',
+            remark: '团购订单入账',
+          });
+        }
 
         return res.lastInsertRowid;
       });
@@ -195,6 +210,9 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
     const existing = db.get<Record<string, unknown>>('SELECT * FROM orders WHERE id = ?', [id]);
     if (!existing) {
       return reply.code(404).send(fail(40404, '订单不存在'));
+    }
+    if (!canManageOrder(db, request, existing)) {
+      return reply.code(403).send(fail(40303, '无权操作该订单'));
     }
     const shippedAt = status === 30 ? new Date().toISOString() : String(existing.shipped_at || '');
     db.run(

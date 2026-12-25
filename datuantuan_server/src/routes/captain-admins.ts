@@ -4,6 +4,7 @@ import { captainGuard, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middlewar
 import { fail } from '../utils/response.js';
 import { MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { appendLedger, getSettingIntSafe, nowStr, walletBalance } from '../services/commission-extra.js';
+import { applyWithdraw, assertNoProxyCaptain, parseWithdrawAmount, WithdrawError } from '../services/withdraw.js';
 import { withData } from './platform.js';
 
 type Row = Record<string, unknown>;
@@ -145,14 +146,22 @@ export function registerCaptainAdminRoutes(app: FastifyInstance, db: DatabaseCli
   });
   app.post<{ Body: Q }>('/api/captain/wallet/withdraw', { preHandler: captainGuard(db, { hardIsolation: 'asset_detail' }) }, async (request, reply) => {
     const id = ctxOf(request).captainId;
-    const rawAmount = (request.body || {}).amount_fen;
-    if (typeof rawAmount !== 'number' || !Number.isSafeInteger(rawAmount) || rawAmount <= 0 || rawAmount > MAX_ORDER_AMOUNT_FEN) return reply.code(400).send(fail(40007, '提现金额必须为正整数且不超过 ' + MAX_ORDER_AMOUNT_FEN + ' 分（单位：分）'));
-    const amount = rawAmount;
-    if (walletBalance(db, id) < amount) return reply.code(409).send(fail(40901, '可用余额不足'));
-    const sn = 'WD' + Date.now();
-    db.run("INSERT INTO withdraw_records (withdraw_sn, user_id, amount_fen, account_name) VALUES (?, ?, ?, ?)", [sn, id, amount, str((request.body || {}).account_name)]);
-    appendLedger(db, id, 'withdraw', sn, -amount, '团长本人发起提现');
-    return withData(db.get<Row>('SELECT * FROM withdraw_records WHERE withdraw_sn = ?', [sn]));
+    try {
+      assertNoProxyCaptain(request, request.authUser!.userId);
+      const b = request.body || {};
+      const amount = parseWithdrawAmount(b.amount_fen ?? b.amountFen);
+      const record = applyWithdraw(db, id, amount, {
+        channel: str(b.channel) || undefined,
+        accountName: str(b.account_name || b.accountName),
+        remark: '团长本人发起提现',
+        insufficientHttp: 409,
+        insufficientCode: 40901,
+      });
+      return withData({ ...record.withdraw, available_balance_fen: record.availableBalanceFen });
+    } catch (err) {
+      if (err instanceof WithdrawError) return reply.code(err.http).send(fail(err.code, err.message));
+      throw err;
+    }
   });
   app.post<{ Body: Q }>('/api/captain/community/join', { preHandler: captainGuard(db, { hardIsolation: 'join_community' }) }, async (request) => {
     const b = request.body || {};

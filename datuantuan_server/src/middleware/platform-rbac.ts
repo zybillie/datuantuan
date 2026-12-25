@@ -4,6 +4,7 @@ import { extractToken, requireAuth, type AuthUser } from './auth.js';
 import { fail } from '../utils/response.js';
 import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
+import { isAuthTokenRevoked } from '../services/auth-revocation.js';
 import {
   decodeJwt,
   extractPlatformToken,
@@ -82,20 +83,7 @@ export function hasPermission(actor: PlatformActor, perm: string): boolean {
 export function resolvePlatformActor(db: DatabaseClient, user: AuthUser): PlatformActor | null {
   const actor = loadPlatformActor(db, user.userId);
   if (actor) return actor;
-  const u = db.get<{ role: string; nickname: string }>('SELECT role, nickname FROM users WHERE id = ?', [user.userId]);
-  if (u && String(u.role) === 'admin') {
-    const registered = db.get('SELECT id FROM platform_admin_users WHERE user_id = ?', [user.userId]);
-    if (!registered) {
-      return {
-        adminId: 0,
-        userId: user.userId,
-        username: u.nickname || 'admin_' + user.userId,
-        roleCode: 'super_admin',
-        roleName: '超级管理员',
-        permissions: ['*'],
-      };
-    }
-  }
+  // 已取消 users.role='admin' 且未登记 platform_admin_users 的自动超管兜底
   return null;
 }
 
@@ -112,6 +100,10 @@ export type PlatformAuthResult =
 export function authenticatePlatform(db: DatabaseClient, request: FastifyRequest): PlatformAuthResult {
   const token = extractPlatformToken(request);
   if (!token) return { ok: false, status: 401, code: 40101, message: '未登录或缺少访问令牌' };
+  if (!isPlatformToken(token)) {
+    // 平台接口只接受 plt_ 平台会话 token，拒绝旧版非 plt_ JWT（防止 dev-login 等签发的 JWT 直接进入平台后台）
+    return { ok: false, status: 401, code: 40102, message: '平台接口仅接受平台登录令牌，请重新登录' };
+  }
   if (isPlatformToken(token)) {
     const { state, session } = platformSessionState(db, token);
     if (state !== 'active' || !session) {
@@ -132,6 +124,24 @@ export function authenticatePlatform(db: DatabaseClient, request: FastifyRequest
   const decoded = decodeJwt(token);
   if (!decoded) return { ok: false, status: 401, code: 40102, message: '访问令牌无效或已过期' };
   return { ok: true, token, viaPlatformToken: false, user: decoded };
+}
+
+/** 平台公共接口：仅校验有效 plt_ 平台会话且账号为启用的平台管理员，不绑定任何业务菜单权限 */
+export function requirePlatformLogin(db: DatabaseClient) {
+  return async function platformLoginGuard(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const auth = authenticatePlatform(db, request);
+    if (!auth.ok) {
+      reply.code(auth.status).send(fail(auth.code, auth.message));
+      return;
+    }
+    request.authUser = auth.user;
+    const actor = resolvePlatformActor(db, request.authUser);
+    if (!actor) {
+      reply.code(403).send(fail(40301, '无平台管理员权限'));
+      return;
+    }
+    request.platformActor = actor;
+  };
 }
 
 /** 第一层：平台角色与权限码校验 */
@@ -351,7 +361,8 @@ export function tryDecode(request: FastifyRequest): AuthUser | null {
   const token = extractToken(request);
   if (!token) return null;
   try {
-    return jwt.verify(token, config.jwtSecret) as AuthUser;
+    if (isAuthTokenRevoked(token)) return null;
+    return jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] }) as AuthUser;
   } catch {
     return null;
   }

@@ -1,7 +1,8 @@
 import { buildApp } from './app.js';
-import { config } from './config.js';
+import { assertSecureStartup, config } from './config.js';
 
 async function main() {
+  assertSecureStartup();
   const { app, db } = await buildApp();
   const shutdown = async () => {
     await app.close();

@@ -3,6 +3,7 @@ import type { DatabaseClient } from '../db/database.js';
 import { captainGuard } from '../middleware/platform-rbac.js';
 import { fail } from '../utils/response.js';
 import { appendLedger, nowStr, walletBalance } from '../services/commission.js';
+import { deductAvailableOrDebt, reverseFrozenForOrder } from '../services/wallet-freeze.js';
 import { computeLeaderboardRanking, saveTiers, validateTiers, activeLeaderboardConflict } from '../services/leaderboard.js';
 import { withData } from './platform.js';
 import { isPositiveAmountFen } from '../utils/money-limits.js';
@@ -64,7 +65,10 @@ export function executeRefund(
   refundMode: 'cancel_and_refund' | 'refund_only',
   amountFen: number,
   afterSaleId = 0,
+  opts: { force?: boolean } = {},
 ): { ok: boolean; code?: number; http?: number; msg?: string; data?: Row } {
+  const force = opts.force === true;
+  const debtCreated: Array<{ user_id: number; debt_fen: number }> = [];
   const orderId = num(order.id);
   const paid = num(order.paid_amount_fen);
   const already = num(order.refund_amount_fen);
@@ -85,7 +89,7 @@ export function executeRefund(
     const remaining = num(rec.amount_fen) - num(rec.reversed_amount_fen);
     const amt = Math.min(remaining, Math.round(remaining * ratio));
     if (amt <= 0) continue;
-    if (rec.status === 'settled') {
+    if ((rec.status === 'settled' || rec.status === 'settleable') && !force) {
       const bal = walletBalance(db, num(rec.beneficiary_user_id));
       const pendingSame = clawbacks.filter((c) => num(c.rec.beneficiary_user_id) === num(rec.beneficiary_user_id)).reduce((s, c) => s + c.amt, 0);
       if (bal - pendingSame < amt) {
@@ -107,8 +111,12 @@ export function executeRefund(
         nowStr(),
         num(rec.id),
       ]);
-      if (rec.status === 'settled') {
-        appendLedger(db, num(rec.beneficiary_user_id), 'commission_clawback', String(order.order_sn), -amt, '退款佣金回退');
+      const benef = num(rec.beneficiary_user_id);
+      const credited = rec.status === 'settled' || rec.status === 'settleable';
+      const fr = credited ? { frozenReversed: 0, remaining: amt } : reverseFrozenForOrder(db, orderId, benef, amt, num(rec.id));
+      if (fr.remaining > 0 && credited) {
+        const d = deductAvailableOrDebt(db, benef, fr.remaining, 'commission_clawback', String(order.order_sn), '退款佣金回退', force);
+        if (d.debt > 0) debtCreated.push({ user_id: benef, debt_fen: d.debt });
       }
     }
     if (refundMode === 'cancel_and_refund') {
@@ -123,7 +131,12 @@ export function executeRefund(
       );
     }
     const owner = num(order.supply_captain_id) || num(order.captain_id);
-    appendLedger(db, owner, 'refund_deduct', String(order.order_sn), -amount, refundMode === 'cancel_and_refund' ? '取消商品并退款' : '仅退款');
+    const ownerFrozen = reverseFrozenForOrder(db, orderId, owner, amount);
+    const ownerRemark = refundMode === 'cancel_and_refund' ? '取消商品并退款' : '仅退款';
+    if (ownerFrozen.remaining > 0) {
+      const d = deductAvailableOrDebt(db, owner, ownerFrozen.remaining, 'refund_deduct', String(order.order_sn), ownerRemark, force);
+      if (d.debt > 0) debtCreated.push({ user_id: owner, debt_fen: d.debt });
+    }
     // 退款无手续费：已扣通道手续费按「本次退款金额 / 实付金额」比例实时返还
     // fee_refund_fen = round(channel_fee_fen × refund_amount_fen / paid_amount_fen)，累计返还不超过原手续费
     const orderFee = num(order.channel_fee_fen);
@@ -160,6 +173,7 @@ export function executeRefund(
       stock_restored: refundMode === 'cancel_and_refund',
       need_ship: refundMode === 'refund_only' && num(out.status) === 20,
       commission_clawback: clawbacks.map((c) => ({ record_id: c.rec.id, beneficiary_user_id: c.rec.beneficiary_user_id, amount_fen: c.amt })),
+      debt_created: debtCreated,
     },
   };
 }
@@ -180,7 +194,7 @@ export function registerResellAftersaleRoutes(app: FastifyInstance, db: Database
     if (explicit.present && !isPositiveInt(explicit.value)) {
       return reply.code(400).send(fail(40001, '退款金额须为正整数（单位：分）'));
     }
-    const r = executeRefund(db, order, mode, explicit.present ? Number(explicit.value) : 0);
+    const r = executeRefund(db, order, mode, explicit.present ? Number(explicit.value) : 0, 0, { force: ctx.isPlatform });
     if (!r.ok) return reply.code(r.http || 400).send(fail(r.code || 40000, r.msg || '退款失败'));
     return withData(r.data);
   });

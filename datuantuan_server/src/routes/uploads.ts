@@ -124,7 +124,7 @@ export function registerUploadRoutes(app: FastifyInstance, uploadsDir: string): 
     done(null, body);
   });
 
-  app.post('/api/upload/image', { preHandler: requireAuth }, async (request, reply) => {
+  app.post('/api/upload/image', { preHandler: requireAuth, bodyLimit: 8 * 1024 * 1024 }, async (request, reply) => {
     const contentType = String(request.headers['content-type'] || '').toLowerCase();
     let fileBuffer: Buffer | null = null;
     let declaredMime = '';

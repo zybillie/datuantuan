@@ -2,6 +2,9 @@ import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { captainGuard, checkEmpowerment, getSetting, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middleware/platform-rbac.js';
 import { fail } from '../utils/response.js';
+import { creditIncome, freezeEnabled, releaseManualCommission, unfreezeDue } from '../services/wallet-freeze.js';
+import { captainBusinessBlock } from '../services/captain-status.js';
+import { paymentMode } from '../services/payments.js';
 import { appendLedger, baseModeSetting, channelFee, computeCommission, nowStr, walletBalance, type CommissionInput } from '../services/commission.js';
 import { activeLeaderboardConflict, computeLeaderboardRanking, saveTiers, validateTiers } from '../services/leaderboard.js';
 import { pageOf, withData } from './platform.js';
@@ -299,11 +302,15 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     const parentId = num(request.params.id);
     const reseller = ctxOf(request).captainId;
     const b = request.body || {};
+    const blockedCopy = captainBusinessBlock(db, reseller);
+    if (blockedCopy) return reply.code(403).send(fail(blockedCopy.code, blockedCopy.msg));
     const parent = db.get<Row>('SELECT * FROM activities WHERE id = ?', [parentId]);
     if (!parent) return reply.code(404).send(fail(40404, '供货团购不存在'));
     if (parent.activity_type === 'evaluation') return reply.code(403).send(fail(40330, '测评团不出现在可帮卖列表'));
     if (Number(parent.parent_activity_id) > 0) return reply.code(400).send(fail(40004, '不允许二次帮卖'));
     const supplyId = num(parent.supply_captain_id) || num(parent.captain_id);
+    const blockedSupplyCopy = captainBusinessBlock(db, supplyId);
+    if (blockedSupplyCopy) return reply.code(403).send(fail(blockedSupplyCopy.code, blockedSupplyCopy.msg));
     const cfg = db.get<Row>('SELECT * FROM activity_resell_configs WHERE activity_id = ?', [parentId]);
     const mode = str(b.resell_mode) || str(cfg?.resell_mode) || 'copy';
     const rel = db.get<Row>('SELECT * FROM resell_relations WHERE supply_captain_id = ? AND resell_captain_id = ?', [supplyId, reseller]);
@@ -459,6 +466,12 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     const goods = db.get<Row>('SELECT * FROM goods WHERE id = ?', [num(ag?.goods_id)]);
     if (goods && num(goods.stock) < qty) return reply.code(409).send(fail(40911, '库存不足'));
     const referrer = rel && num(rel.referrer_captain_id) > 0 ? num(rel.referrer_captain_id) : 0;
+    const blockedSupply = captainBusinessBlock(db, num(act.supply_captain_id) || num(act.captain_id));
+    const blockedResell = resellerId ? captainBusinessBlock(db, resellerId) : null;
+    const blockedOwner = captainBusinessBlock(db, num(act.captain_id));
+    const blocked = blockedSupply || blockedResell || blockedOwner;
+    if (blocked) return reply.code(403).send(fail(blocked.code, blocked.msg));
+    const livePay = paymentMode(db) === 'live';
     const payout = str(cfg?.payout_mode) || 'realtime';
     const sn = 'RS' + Date.now() + Math.floor(Math.random() * 1000);
     // 支付通道手续费：按平台 channel_fee_rate_bp（默认 60bp = 0.6%）× 实付金额，精确到分；
@@ -468,7 +481,7 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     const orderId = db.transaction(() => {
       const r = db.run(
         "INSERT INTO orders (order_sn, activity_id, captain_id, buyer_id, buyer_nickname, total_amount_fen, paid_amount_fen, status, paid_at, supply_captain_id, resell_captain_id, referrer_captain_id, resell_mode, coupon_amount_fen, full_reduction_fen, member_discount_bp, cost_amount_fen, pay_channel, channel_fee_fen) " +
-          "VALUES (?, ?, ?, ?, (SELECT nickname FROM users WHERE id = ?), ?, ?, 20, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          "VALUES (?, ?, ?, ?, (SELECT nickname FROM users WHERE id = ?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [
           sn,
           activityId,
@@ -477,6 +490,8 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
           buyerId,
           orderAmountFen,
           calc.paid_amount_fen,
+          livePay ? 10 : 20,
+          livePay ? '' : nowStr(),
           supplyId,
           resellerId,
           referrer,
@@ -503,7 +518,8 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
       }
       if (resellerId) {
         const kind = input.commission_type === 'free_pricing' && mode === 'copy' ? 'free_pricing_diff' : 'base_fixed';
-        const status = payout === 'manual' ? 'pending_manual' : 'settled';
+        const frozen = freezeEnabled(db);
+        const status = payout === 'manual' ? 'pending_manual' : frozen ? 'frozen' : 'settled';
         const baseNet = Math.max(0, calc.base_commission_fen - calc.resell_full_reduction_share_fen);
         db.run(
           'INSERT INTO resell_commission_records (order_id, activity_id, supply_captain_id, beneficiary_user_id, commission_kind, gross_amount_fen, full_reduction_share_fen, amount_fen, payout_mode, status, settled_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
@@ -515,19 +531,56 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
             [oid, activityId, supplyId, resellerId, 'exclusive_bonus', calc.exclusive_commission_fen, calc.exclusive_commission_fen, payout, status, status === 'settled' ? nowStr() : ''],
           );
         }
-        if (status === 'settled') {
-          appendLedger(db, resellerId, 'commission_income', sn, baseNet + calc.exclusive_commission_fen, '帮卖佣金实时发放');
+        if (!livePay && status !== 'pending_manual') {
+          const recs = db.all<Row>('SELECT id, commission_kind, amount_fen FROM resell_commission_records WHERE order_id = ? AND beneficiary_user_id = ?', [oid, resellerId]);
+          for (const rc of recs) {
+            creditIncome(db, {
+              userId: resellerId,
+              orderId: oid,
+              orderSn: sn,
+              incomeKind: String(rc.commission_kind) === 'exclusive_bonus' ? 'exclusive_bonus' : 'resell_commission',
+              commissionRecordId: num(rc.id),
+              amountFen: num(rc.amount_fen),
+              bizType: 'commission_income',
+              remark: '帮卖佣金实时发放',
+            });
+          }
+        } else if (!livePay && status === 'pending_manual') {
+          const recs = db.all<Row>('SELECT id, commission_kind, amount_fen FROM resell_commission_records WHERE order_id = ? AND beneficiary_user_id = ?', [oid, resellerId]);
+          for (const rc of recs) {
+            creditIncome(db, {
+              userId: resellerId,
+              orderId: oid,
+              orderSn: sn,
+              incomeKind: String(rc.commission_kind) === 'exclusive_bonus' ? 'exclusive_bonus' : 'resell_commission',
+              commissionRecordId: num(rc.id),
+              amountFen: num(rc.amount_fen),
+              bizType: 'commission_income',
+              remark: '帮卖佣金手动发放',
+              manualPending: true,
+            });
+          }
         }
         if (referrer && calc.referral_commission_fen > 0) {
           db.run(
             "INSERT INTO resell_commission_records (order_id, activity_id, supply_captain_id, beneficiary_user_id, commission_kind, gross_amount_fen, amount_fen, payout_mode, status, settled_at) VALUES (?, ?, ?, ?, 'referral_bonus', ?, ?, 'realtime', 'settled', ?)",
             [oid, activityId, supplyId, referrer, calc.referral_commission_fen, calc.referral_commission_fen, nowStr()],
           );
-          appendLedger(db, referrer, 'referral_bonus', sn, calc.referral_commission_fen, '推荐团长奖励');
+          if (!livePay) {
+            const rr = db.get<Row>("SELECT id FROM resell_commission_records WHERE order_id = ? AND commission_kind = 'referral_bonus'", [oid]);
+            if (frozen) db.run("UPDATE resell_commission_records SET status = 'frozen', settled_at = '' WHERE id = ?", [num(rr?.id)]);
+            creditIncome(db, { userId: referrer, orderId: oid, orderSn: sn, incomeKind: 'referral_bonus', commissionRecordId: num(rr?.id), amountFen: calc.referral_commission_fen, bizType: 'referral_bonus', remark: '推荐团长奖励' });
+          }
         }
-        appendLedger(db, supplyId, 'resell_income', sn, calc.supply_income_fen, '帮卖订单供货收入');
+        if (!livePay) creditIncome(db, { userId: supplyId, orderId: oid, orderSn: sn, incomeKind: 'supply_income', amountFen: calc.supply_income_fen, bizType: 'resell_income', remark: '帮卖订单供货收入' });
       } else {
-        appendLedger(db, num(act.captain_id), 'order_income', sn, calc.paid_amount_fen, '自卖订单收入');
+        if (!livePay) creditIncome(db, { userId: num(act.captain_id), orderId: oid, orderSn: sn, incomeKind: 'self_order_income', amountFen: calc.paid_amount_fen, bizType: 'order_income', remark: '自卖订单收入' });
+      }
+      if (livePay) {
+        db.run(
+          "INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, settlement_json) VALUES (?, ?, ?, ?, 'created', 'live', ?)",
+          ['PT' + sn, oid, sn, calc.paid_amount_fen, JSON.stringify({ kind: 'resell', supply_income_fen: calc.supply_income_fen, supply_id: supplyId, self_income_fen: calc.paid_amount_fen, captain_id: num(act.captain_id), reseller: !!resellerId })],
+        );
       }
       return oid;
     });
@@ -542,12 +595,13 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
 
   app.get<{ Querystring: Q }>('/api/resell/my/commissions', { preHandler: captainGuard(db, { perm: 'resell_data' }) }, async (request) => {
     const id = ctxOf(request).captainId;
+    unfreezeDue(db, { userId: id });
     const q = request.query || {};
     const base =
       'SELECT c.*, o.order_sn FROM resell_commission_records c LEFT JOIN orders o ON o.id = c.order_id WHERE c.beneficiary_user_id = ?';
     const res = pageOf(db, base, [id], q, 'ORDER BY c.id DESC');
     const sum = db.get<Row>(
-      "SELECT COALESCE(SUM(CASE WHEN status = 'settled' THEN amount_fen - reversed_amount_fen ELSE 0 END),0) AS settled, COALESCE(SUM(CASE WHEN status IN ('frozen','pending_manual') THEN amount_fen ELSE 0 END),0) AS pending, COALESCE(SUM(reversed_amount_fen),0) AS reversed FROM resell_commission_records WHERE beneficiary_user_id = ?",
+      "SELECT COALESCE(SUM(CASE WHEN status = 'settled' THEN amount_fen - reversed_amount_fen ELSE 0 END),0) AS settled, COALESCE(SUM(CASE WHEN status IN ('frozen','pending_manual') THEN amount_fen ELSE 0 END),0) AS pending, COALESCE(SUM(CASE WHEN status = 'frozen' THEN amount_fen - reversed_amount_fen ELSE 0 END),0) AS frozen, COALESCE(SUM(CASE WHEN status = 'settleable' THEN amount_fen - reversed_amount_fen ELSE 0 END),0) AS settleable, COALESCE(SUM(reversed_amount_fen),0) AS reversed FROM resell_commission_records WHERE beneficiary_user_id = ?",
       [id],
     );
     return withData({ ...res, summary: sum, wallet_balance_fen: walletBalance(db, id) });
@@ -563,8 +617,12 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
       for (const id of ids) {
         const rec = db.get<Row>("SELECT * FROM resell_commission_records WHERE id = ? AND supply_captain_id = ? AND status = 'pending_manual'", [id, sc]);
         if (!rec) continue;
-        db.run("UPDATE resell_commission_records SET status = 'settled', settled_at = ? WHERE id = ?", [nowStr(), id]);
-        appendLedger(db, num(rec.beneficiary_user_id), 'commission_income', String(rec.order_id), num(rec.amount_fen), '帮卖佣金手动发放');
+        if (releaseManualCommission(db, id)) {
+          db.run("UPDATE resell_commission_records SET status = CASE WHEN status = 'pending_manual' THEN 'frozen' ELSE status END WHERE id = ?", [id]);
+        } else {
+          db.run("UPDATE resell_commission_records SET status = 'settled', settled_at = ? WHERE id = ?", [nowStr(), id]);
+          appendLedger(db, num(rec.beneficiary_user_id), 'commission_income', String(rec.order_id), num(rec.amount_fen), '帮卖佣金手动发放');
+        }
         paid.push(id);
       }
     });

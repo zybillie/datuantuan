@@ -3,6 +3,7 @@ import type { FastifyRequest } from 'fastify';
 import jwt from 'jsonwebtoken';
 import type { DatabaseClient } from '../db/database.js';
 import { config } from '../config.js';
+import { sha256 } from './auth-revocation.js';
 
 export const PLATFORM_TOKEN_PREFIX = 'plt_';
 
@@ -53,15 +54,6 @@ export function extractPlatformToken(request: FastifyRequest): string {
   return '';
 }
 
-function defaultTtlSeconds(): number {
-  const raw = String(config.jwtExpiresIn || '7d');
-  const m = /^(\d+)([smhd])?$/.exec(raw);
-  if (!m) return 7 * 86400;
-  const n = Number(m[1]);
-  const unit = m[2] || 's';
-  return n * ({ s: 1, m: 60, h: 3600, d: 86400 }[unit] || 1);
-}
-
 /** 签发独立平台端 token 并持久化 */
 export function issuePlatformToken(
   db: DatabaseClient,
@@ -70,23 +62,30 @@ export function issuePlatformToken(
   loginMode: 'password' | 'quick',
 ): string {
   const token = PLATFORM_TOKEN_PREFIX + crypto.randomBytes(32).toString('hex');
-  const expiresAt = new Date(Date.now() + defaultTtlSeconds() * 1000).toISOString();
+  const expiresAt = new Date(Date.now() + config.platformSessionTtlSeconds * 1000).toISOString();
+  const stored = sha256(token);
   db.run(
     'INSERT INTO platform_admin_sessions (token, admin_id, user_id, login_mode, revoked, expires_at) VALUES (?, ?, ?, ?, 0, ?)',
-    [token, adminId, userId, loginMode, expiresAt],
+    [stored, adminId, userId, loginMode, expiresAt],
   );
-  cacheOf(db).set(token, { token, adminId, userId, loginMode, revoked: false, expiresAt });
+  cacheOf(db).set(stored, { token, adminId, userId, loginMode, revoked: false, expiresAt });
   return token;
 }
 
 export function getPlatformSession(db: DatabaseClient, token: string): PlatformSession | null {
   const cache = cacheOf(db);
-  const hit = cache.get(token);
+  const key = sha256(token);
+  const hit = cache.get(key);
   if (hit) return hit;
-  const row = db.get<Record<string, unknown>>('SELECT * FROM platform_admin_sessions WHERE token = ?', [token]);
+  let row = db.get<Record<string, unknown>>('SELECT * FROM platform_admin_sessions WHERE token = ?', [key]);
+  if (!row) {
+    // 兼容升级前明文存储的会话：命中后改写为 sha256 摘要
+    row = db.get<Record<string, unknown>>('SELECT * FROM platform_admin_sessions WHERE token = ?', [token]);
+    if (row) db.run('UPDATE platform_admin_sessions SET token = ? WHERE token = ?', [key, token]);
+  }
   if (!row) return null;
   const s = rowToSession(row);
-  cache.set(token, s);
+  cache.set(key, s);
   return s;
 }
 
@@ -106,18 +105,21 @@ export function platformSessionState(db: DatabaseClient, token: string): { state
 /** 注销 token：plt_ 会话标记 revoked；旧版 JWT 记录为已注销（login_mode=legacy），保证退出后 401 */
 export function revokePlatformToken(db: DatabaseClient, token: string, userId = 0): void {
   if (!token) return;
-  const existing = db.get<Record<string, unknown>>('SELECT token FROM platform_admin_sessions WHERE token = ?', [token]);
+  const key = sha256(token);
+  const existing =
+    db.get<Record<string, unknown>>('SELECT token FROM platform_admin_sessions WHERE token = ?', [key]) ||
+    db.get<Record<string, unknown>>('SELECT token FROM platform_admin_sessions WHERE token = ?', [token]);
   if (existing) {
-    db.run("UPDATE platform_admin_sessions SET revoked = 1, revoked_at = datetime('now') WHERE token = ?", [token]);
+    db.run("UPDATE platform_admin_sessions SET token = ?, revoked = 1, revoked_at = datetime('now') WHERE token = ?", [key, String(existing.token)]);
   } else {
     db.run(
       "INSERT INTO platform_admin_sessions (token, admin_id, user_id, login_mode, revoked, revoked_at) VALUES (?, 0, ?, 'legacy', 1, datetime('now'))",
-      [token, userId],
+      [key, userId],
     );
   }
-  cacheOf(db).delete(token);
+  cacheOf(db).delete(key);
   const s = getPlatformSession(db, token);
-  if (s) cacheOf(db).set(token, { ...s, revoked: true });
+  if (s) cacheOf(db).set(key, { ...s, revoked: true });
 }
 
 /** 旧版 JWT（或任意非 plt_ token）是否已被平台端退出登录注销 */
@@ -128,7 +130,7 @@ export function isLegacyTokenRevoked(db: DatabaseClient, token: string): boolean
 
 export function decodeJwt(token: string): { userId: number; role: string; openid: string } | null {
   try {
-    return jwt.verify(token, config.jwtSecret) as { userId: number; role: string; openid: string };
+    return jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] }) as { userId: number; role: string; openid: string };
   } catch {
     return null;
   }

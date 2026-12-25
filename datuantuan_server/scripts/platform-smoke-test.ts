@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { buildApp } from '../src/app.js';
 import { computeCommission, calcPaidAmount } from '../src/services/commission.js';
+import crypto from 'node:crypto';
 
 type Json = Record<string, any>;
 
@@ -39,8 +40,8 @@ async function run() {
   try {
     // ---------- 种子数据 ----------
     const count = (t: string) => Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM ' + t)?.c ?? 0);
-    assert.equal(count('platform_admin_users'), 5);
-    assert.equal(count('platform_roles'), 5);
+    assert.equal(count('platform_admin_users'), 6);
+    assert.equal(count('platform_roles'), 6);
     assert.ok(count('captain_profiles') >= 9);
     assert.ok(count('resell_relations') >= 8);
     assert.ok(count('resell_leaderboards') >= 4);
@@ -61,15 +62,15 @@ async function run() {
     // ---------- 平台登录与第一层 RBAC ----------
     const anon = await call('GET', '/api/platform/dashboard/summary');
     assert.equal(anon.status, 401);
-    const login = await call('POST', '/api/platform/auth/login', undefined, { username: 'platform_admin' });
+    const login = await call('POST', '/api/platform/auth/login', undefined, { username: 'platform_admin', password: 'admin123' });
     assert.equal(login.status, 200);
     const admin = String(login.result.token);
     assert.equal(login.result.admin.role_code, 'super_admin');
     const captainTok = await devLogin(9101);
     const notAdmin = await call('GET', '/api/platform/dashboard/summary', captainTok);
-    assert.equal(notAdmin.status, 403);
-    assert.equal(notAdmin.body.error_code, 40301);
-    const financeLogin = await call('POST', '/api/platform/auth/login', undefined, { username: 'platform_finance' });
+    assert.equal(notAdmin.status, 401);
+    assert.equal(notAdmin.body.error_code, 40102);
+    const financeLogin = await call('POST', '/api/platform/auth/login', undefined, { username: 'platform_finance', password: 'admin123' });
     const finance = String(financeLogin.result.token);
     const financeDenied = await call('POST', '/api/platform/goods', finance, { title: 'x' });
     assert.equal(financeDenied.status, 403);
@@ -78,7 +79,7 @@ async function run() {
     assert.equal(financeOk.status, 200);
     // 兼容现有登录态：平台管理员也可通过 /api/auth/dev-login 获取 token
     const adminViaDev = await devLogin(9002);
-    assert.equal((await call('GET', '/api/platform/auth/me', adminViaDev)).status, 200);
+    assert.equal((await call('GET', '/api/platform/auth/me', adminViaDev)).status, 401);
     step('第一层平台 RBAC：登录、非管理员 40301、角色权限码 40302、兼容既有登录态');
 
     // ---------- 工作台 / 列表 ----------
@@ -508,7 +509,7 @@ async function run() {
         ['platform_cs', '13700009005', 'cs'],
       ];
       const hashes = db.all<{ username: string; password_hash: string }>('SELECT username, password_hash FROM platform_admin_users');
-      assert.equal(hashes.length, 5);
+      assert.equal(hashes.length, 6);
       for (const h of hashes) assert.ok(h.password_hash.startsWith('scrypt$'), 'seed password hash ' + h.username);
       const adminsList = await call('GET', '/api/platform/admins', admin);
       assert.equal(adminsList.status, 200);
@@ -560,9 +561,9 @@ async function run() {
       db.run("UPDATE platform_admin_users SET status = 1 WHERE username = 'platform_cs'");
 
       const quick = await call('POST', '/api/platform/auth/login', undefined, { username: 'platform_admin', quick_login: true });
-      assert.equal(quick.status, 200);
-      assert.ok(String(quick.result.token).startsWith('plt_'));
-      step('禁用账号 403；开发态一键登录兼容');
+      assert.equal(quick.status, 401);
+      assert.equal(quick.body.error_code, 40101);
+      step('禁用账号 403；平台免密 quick 登录默认关闭 40101');
 
       const lg = await call('POST', '/api/platform/auth/login', undefined, { phone: '13700009002', password: 'admin123' });
       const tok = String(lg.result.token);
@@ -577,7 +578,7 @@ async function run() {
       step('GET /api/platform/auth/me 返回当前 actor/admin/role/permissions；无 token / 无效 token 401');
 
       // 持久化：会话写入 SQLite
-      const sess = db.get<{ c: number }>('SELECT COUNT(*) AS c FROM platform_admin_sessions WHERE token = ? AND revoked = 0', [tok]);
+      const sess = db.get<{ c: number }>('SELECT COUNT(*) AS c FROM platform_admin_sessions WHERE token = ? AND revoked = 0', [crypto.createHash('sha256').update(tok).digest('hex')]);
       assert.equal(Number(sess?.c), 1);
 
       const out = await call('POST', '/api/platform/auth/logout', tok);
@@ -590,18 +591,17 @@ async function run() {
 
       // 旧版 JWT 退出后同样失效
       const legacy = await devLogin(9001);
-      assert.equal((await call('GET', '/api/platform/dashboard/summary', legacy)).status, 200);
-      assert.equal((await call('POST', '/api/platform/auth/logout', legacy)).status, 200);
+      assert.equal((await call('GET', '/api/platform/dashboard/summary', legacy)).status, 401);
+      assert.equal((await call('POST', '/api/platform/auth/logout', legacy)).status, 401);
       assert.equal((await call('GET', '/api/platform/auth/me', legacy)).status, 401);
-      step('旧版平台管理员 JWT 退出登录后失效（兼容原有 token 解析）');
+      step('平台接口拒绝旧版非 plt_ JWT（含平台管理员 dev-login JWT）');
 
       const capTok = await devLogin(9101);
       const capDash = await call('GET', '/api/platform/dashboard', capTok);
-      assert.equal(capDash.status, 403);
-      assert.equal(capDash.body.error_msg, '无平台管理员权限');
-      assert.equal((await call('GET', '/api/platform/auth/me', capTok)).status, 403);
+      assert.equal(capDash.status, 401);
+      assert.equal((await call('GET', '/api/platform/auth/me', capTok)).status, 401);
       // 团长 token 放在 X-Platform-Token 也不得放行
-      assert.equal((await call('GET', '/api/platform/dashboard/summary', undefined, undefined, { 'x-platform-token': capTok })).status, 403);
+      assert.equal((await call('GET', '/api/platform/dashboard/summary', undefined, undefined, { 'x-platform-token': capTok })).status, 401);
       step('团长 token 访问 /api/platform/* 返回 403 无平台管理员权限');
 
       // 重启持久化：关闭并重新打开同一 SQLite，plt_ 会话仍有效

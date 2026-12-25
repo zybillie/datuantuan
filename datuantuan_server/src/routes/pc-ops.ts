@@ -1,3 +1,4 @@
+import { canManageOrder } from '../services/order-access.js';
 import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
@@ -73,6 +74,15 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
             orderId: item.orderId,
             orderSn: item.orderSn,
             reason: '订单不存在',
+          });
+          continue;
+        }
+
+        if (!canManageOrder(db, request, order)) {
+          failed.push({
+            orderId: Number(order.id),
+            orderSn: String(order.order_sn),
+            reason: '无权操作该订单',
           });
           continue;
         }
@@ -468,6 +478,10 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
     }
     if (Number(afterSale.status) !== 1) {
       return reply.code(409).send(fail(40912, '该售后单已审核，不可重复处理'));
+    }
+    const reviewOrder = db.get<Record<string, unknown>>('SELECT * FROM orders WHERE id = ?', [Number(afterSale.order_id)]);
+    if (!reviewOrder || !canManageOrder(db, request, reviewOrder)) {
+      return reply.code(403).send(fail(40303, '无权审核该售后单'));
     }
 
     try {

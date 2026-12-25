@@ -1,3 +1,4 @@
+import { reverseFrozenForOrder } from '../services/wallet-freeze.js';
 import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
@@ -829,17 +830,19 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
         );
 
         const walletOwnerId = Number(order.captain_id || captainId);
-        const lastLedger = db.get<{ balance_after_fen: number }>(
-          'SELECT balance_after_fen FROM wallet_ledgers WHERE user_id = ? ORDER BY id DESC LIMIT 1',
-          [walletOwnerId],
-        );
-        const curBal = Number(lastLedger?.balance_after_fen ?? 0);
-        const nextBal = curBal - refundFen;
-        db.run(
-          `INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark)
-           VALUES (?, 'refund_deduct', ?, ?, ?, ?)`,
-          [walletOwnerId, afterSaleSn, -refundFen, nextBal, `批量退款 ${orderSn}`],
-        );
+        const frozenPart = reverseFrozenForOrder(db, Number(item.orderId), walletOwnerId, refundFen);
+        const deductFen = frozenPart.remaining;
+        if (deductFen > 0) {
+          const curBal = Number(
+            db.get<{ v: number }>('SELECT COALESCE(SUM(amount_fen), 0) AS v FROM wallet_ledgers WHERE user_id = ?', [walletOwnerId])?.v ?? 0,
+          );
+          const nextBal = curBal - deductFen;
+          db.run(
+            `INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark)
+             VALUES (?, 'refund_deduct', ?, ?, ?, ?)`,
+            [walletOwnerId, afterSaleSn, -deductFen, nextBal, `批量退款 ${orderSn}`],
+          );
+        }
 
         succeededCount += 1;
         totalRefundFen += refundFen;
