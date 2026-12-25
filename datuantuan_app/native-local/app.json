@@ -277,7 +277,11 @@
         "pages/nativeContact/index",
         "pages/membershipManage/index",
         "pages/pointsMall/index",
-        "pages/trafficTool/index"
+        "pages/trafficTool/index",
+        "pages/favoritesHistory/index",
+        "pages/promoLinks/index",
+        "pages/channelCodes/index",
+        "pages/voucherVerify/index"
       ]
     },
     {

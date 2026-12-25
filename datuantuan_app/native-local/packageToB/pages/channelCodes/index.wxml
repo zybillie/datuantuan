@@ -1,0 +1,27 @@
+<view style="padding: 24rpx;">
+  <view bindtap="openCreate" style="color: #07C160; margin-bottom: 16rpx;">创建渠道订阅码</view>
+  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+  <view wx:if="{{formOpen}}" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <input value="{{formName}}" data-key="formName" bindinput="onForm" placeholder="渠道名称" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <input value="{{formTag}}" data-key="formTag" bindinput="onForm" placeholder="渠道标签（可选）" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <input value="{{formRemark}}" data-key="formRemark" bindinput="onForm" placeholder="备注（可选）" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view style="display: flex;">
+      <view bindtap="createCode" style="color: #07C160; margin-right: 24rpx;">创建</view>
+      <view bindtap="closeForm" style="color: #666;">取消</view>
+    </view>
+  </view>
+  <view wx:if="{{loading && !list.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+  <view wx:elif="{{error && !list.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+  <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">暂无渠道订阅码，可点击上方创建</view>
+  <view wx:for="{{list}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <view>{{item.name}} · {{item.code}}</view>
+    <view style="color: #666; font-size: 24rpx;">扫码 {{item.scan_count || 0}} · 订阅 {{item.subscribe_count || 0}} {{item.channel_tag}}</view>
+    <view style="color: #888; font-size: 24rpx;">{{item.share_url}}</view>
+    <view style="color: #888; font-size: 24rpx;">{{item.mini_path}}</view>
+    <view style="margin-top: 8rpx;">
+      <text bindtap="copyField" data-text="{{item.share_url}}" style="color: #07C160; margin-right: 20rpx;">复制链接</text>
+      <text bindtap="copyField" data-text="{{item.mini_path}}" style="color: #07C160; margin-right: 20rpx;">复制路径</text>
+      <text bindtap="removeItem" data-id="{{item.id}}" style="color: #d33;">删除</text>
+    </view>
+  </view>
+</view>
