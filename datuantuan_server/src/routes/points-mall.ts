@@ -135,12 +135,28 @@ export function registerPointsMallRoutes(app: FastifyInstance, db: DatabaseClien
           params.push(Number(request.query.status));
         }
       } else {
-        const cid = resolveBuyerCaptainId(db, uid, qCaptain);
-        if (cid <= 0) {
-          return ok({ page, pageSize, total: 0, list: [] });
+        const explicitCaptain = Number(qCaptain);
+        if (Number.isInteger(explicitCaptain) && explicitCaptain > 0) {
+          where.push('captain_id = ? AND status = 1');
+          params.push(explicitCaptain);
+        } else {
+          const cid = resolveBuyerCaptainId(db, uid);
+          const cidHasGoods =
+            cid > 0 &&
+            Number(
+              db.get<{ c: number }>(
+                'SELECT COUNT(*) AS c FROM points_goods WHERE captain_id = ? AND status = 1',
+                [cid],
+              )?.c ?? 0,
+            ) > 0;
+          if (cidHasGoods) {
+            where.push('captain_id = ? AND status = 1');
+            params.push(cid);
+          } else {
+            // 未传 captainId 且关联团长暂无上架积分商品时，回落到平台/全站上架积分商品
+            where.push('status = 1');
+          }
         }
-        where.push('captain_id = ? AND status = 1');
-        params.push(cid);
       }
 
       if (request.query.keyword) {
