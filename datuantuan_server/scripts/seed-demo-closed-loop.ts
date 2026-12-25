@@ -632,6 +632,12 @@ async function main(): Promise<void> {
         `INSERT OR IGNORE INTO member_accounts (captain_id, user_id, level_name, growth_value, points_balance, total_points_earned)
          VALUES (1, 2, '金卡团员', 8600, 1280, 1580), (1, 9401, '黑钻团员', 22000, 3200, 3600)`,
       );
+      if (db.get<{ id: number }>('SELECT id FROM users WHERE id = 4')) {
+        db.run(
+          `INSERT OR IGNORE INTO member_accounts (captain_id, user_id, level_name, growth_value, points_balance, total_points_earned)
+           VALUES (1, 4, '金卡团员', 6200, 1200, 1500)`,
+        );
+      }
     }
 
     if (hasTable('points_goods')) {

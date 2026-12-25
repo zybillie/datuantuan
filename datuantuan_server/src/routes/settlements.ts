@@ -6,6 +6,7 @@ import { fail } from '../utils/response.js';
 import { ok } from '../utils/response.js';
 import { withData } from './platform.js';
 import { unfreezeDue } from '../services/wallet-freeze.js';
+import { awardOrderMembershipRewards } from '../services/membership.js';
 import { executeRefund } from './resell-aftersale.js';
 import { isPositiveAmountFen } from '../utils/money-limits.js';
 import { nowStr } from '../services/commission.js';
@@ -28,7 +29,9 @@ export function registerSettlementRoutes(app: FastifyInstance, db: DatabaseClien
         Number(order.id),
       ]);
     }
-    return unfreezeDue(db, { orderId: Number(order.id) });
+    const unfreeze = unfreezeDue(db, { orderId: Number(order.id) });
+    const membership_reward = awardOrderMembershipRewards(db, Number(order.id));
+    return { ...unfreeze, membership_reward };
   };
 
   app.post<{ Params: { id: string } }>('/api/orders/:id/confirm-receipt', { preHandler: requireAuth }, async (request, reply) => {
