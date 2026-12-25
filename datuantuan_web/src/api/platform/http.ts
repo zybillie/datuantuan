@@ -19,6 +19,7 @@ export interface PageResult<T> {
     pageSize: number
     total: number
     list: T[]
+    mode?: string
 }
 
 export interface PlatformApiError extends Error {
@@ -45,7 +46,8 @@ export function pickPage<T>(value: unknown, mapper: (row: Record<string, unknown
     const page = Number(rec.page || rec.page_no || 1) || 1
     const pageSize = Number(rec.pageSize || rec.page_size || list.length || 20) || 20
     const total = Number(rec.total ?? rec.count ?? list.length) || 0
-    return { page, pageSize, total, list }
+    const mode = String(rec.mode || rec.pay_mode || rec.payment_mode || '').trim()
+    return mode ? { page, pageSize, total, list, mode } : { page, pageSize, total, list }
 }
 
 export function str(value: unknown, fallback = ''): string {

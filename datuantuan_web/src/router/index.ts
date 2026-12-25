@@ -212,6 +212,7 @@ router.beforeEach((to, _from, next) => {
     }
 
     const isPlatformRoute = to.path === '/platform' || to.path.startsWith('/platform/')
+    // 平台路由只走平台登录态，禁止触发团长端 /api/auth/dev-login
     if (isPlatformRoute && to.path !== '/platform/login') {
         if (!getPlatformToken()) {
             next({

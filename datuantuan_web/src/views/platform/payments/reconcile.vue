@@ -32,7 +32,7 @@
                     </el-table-column>
                     <el-table-column prop="status" label="状态" width="110" />
                     <el-table-column prop="paidAt" label="支付时间" width="170" />
-                    <el-table-column v-if="configLoaded && payMode === 'mock' && canWrite" label="操作" width="140">
+                    <el-table-column v-if="payMode === 'mock' && canWrite" label="操作" width="140">
                         <template #default="{ row }">
                             <el-button link type="primary" @click="mockNotify(row)">模拟回调入账</el-button>
                         </template>
@@ -176,9 +176,9 @@ import type { PaymentOrderRow, PaymentRefundRow, ReconcileBatch, ReconcileDiff }
 
 const tab = ref('orders')
 const banner = ref('')
-const payMode = ref('mock')
-const configLoaded = ref(false)
+const payMode = ref('')
 const canWrite = computed(() => canPlatform(getPlatformActor(), 'finance:write'))
+const canReadPayConfig = computed(() => canPlatform(getPlatformActor(), 'settings:read'))
 
 const orders = ref<PaymentOrderRow[]>([])
 const orderLoading = ref(false)
@@ -226,14 +226,18 @@ function parseImportRows(text: string): unknown[] {
     })
 }
 
+function applyPayMode(mode?: string) {
+    const next = String(mode || '').trim()
+    if (next) payMode.value = next
+}
+
 async function loadMode() {
+    if (!canReadPayConfig.value) return
     try {
         const config = await fetchPaymentConfig()
-        payMode.value = config.mode || 'mock'
-        configLoaded.value = true
+        applyPayMode(config.mode)
     } catch {
-        payMode.value = ''
-        configLoaded.value = false
+        // 无 settings:read 或配置接口未接通时，改由支付单/对账批次响应推断 mode
     }
 }
 
@@ -243,6 +247,7 @@ async function loadOrders() {
     try {
         const result = await fetchPaymentOrders({ page: 1, pageSize: 50 })
         orders.value = result.list
+        applyPayMode(result.mode)
     } catch (err) {
         orders.value = []
         orderError.value = errorMessage(err, '支付单接口未连通')
@@ -271,6 +276,7 @@ async function loadBatches() {
     try {
         const result = await fetchReconcileBatches({ page: 1, pageSize: 50 })
         batches.value = result.list
+        applyPayMode(result.mode)
     } catch (err) {
         batches.value = []
         batchError.value = errorMessage(err, '对账批次接口未连通')

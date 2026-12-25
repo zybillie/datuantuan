@@ -15,6 +15,7 @@ export interface BackendEnvelope<T = unknown> {
 
 const TOKEN_KEY = 'dtt_token'
 const USER_KEY = 'dtt_user'
+const DEV_LOGIN_BLOCKED_KEY = 'dtt_dev_login_blocked'
 
 export const USE_MOCK = import.meta.env.VITE_DTT_USE_MOCK === 'true'
 
@@ -64,7 +65,13 @@ export function clearAuthStorage(): void {
   setStoredUser(null)
 }
 
+export function isPlatformAppPath(pathname = typeof location === 'undefined' ? '' : location.pathname): boolean {
+  return pathname === '/platform' || pathname.startsWith('/platform/')
+}
+
 function allowSilentDevLogin(): boolean {
+  if (isPlatformAppPath()) return false
+  if (isDevLoginBlocked()) return false
   const flag = String(import.meta.env.VITE_ALLOW_DEV_LOGIN || '').trim().toLowerCase()
   if (flag === 'false' || flag === '0') return false
   if (flag === 'true' || flag === '1') return true
@@ -74,6 +81,30 @@ function allowSilentDevLogin(): boolean {
     if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local')) return true
   }
   return true
+}
+
+function isDevLoginBlocked(): boolean {
+  try {
+    return sessionStorage.getItem(DEV_LOGIN_BLOCKED_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markDevLoginBlocked(): void {
+  try {
+    sessionStorage.setItem(DEV_LOGIN_BLOCKED_KEY, '1')
+  } catch {
+    // ignore quota / private mode
+  }
+}
+
+function clearDevLoginBlocked(): void {
+  try {
+    sessionStorage.removeItem(DEV_LOGIN_BLOCKED_KEY)
+  } catch {
+    // ignore
+  }
 }
 
 const service = axios.create({
@@ -137,6 +168,9 @@ export async function rawApiRequest<T = any>(config: AxiosRequestConfig): Promis
 }
 
 async function postDevLogin(phone = '13800138000', role = 'captain'): Promise<{ token: string; user: Record<string, unknown> }> {
+  if (isPlatformAppPath()) {
+    throw new Error('平台路由禁止调用团长开发登录')
+  }
   const response = await axios.post(
     `${resolveApiOrigin()}/api/auth/dev-login`,
     { phone, role },
@@ -146,16 +180,21 @@ async function postDevLogin(phone = '13800138000', role = 'captain'): Promise<{ 
   if (!result?.token) throw new Error('开发登录未返回 token')
   setStoredToken(result.token)
   setStoredUser(result.user || null)
+  clearDevLoginBlocked()
   return result
 }
 
 export async function silentDevLogin(phone = '13800138000', role = 'captain'): Promise<string> {
-  if (!allowSilentDevLogin()) {
-    throw new Error('当前环境未开启开发登录')
+  if (isPlatformAppPath() || !allowSilentDevLogin()) {
+    return getStoredToken()
   }
   if (!loginPromise) {
     loginPromise = postDevLogin(phone, role)
       .then((r) => r.token)
+      .catch(() => {
+        markDevLoginBlocked()
+        return getStoredToken()
+      })
       .finally(() => {
         loginPromise = null
       })
@@ -164,14 +203,23 @@ export async function silentDevLogin(phone = '13800138000', role = 'captain'): P
 }
 
 export async function manualDevLogin(phone = '13800138000', role = 'captain') {
+  if (isPlatformAppPath()) {
+    throw new Error('平台路由禁止调用团长开发登录')
+  }
   return postDevLogin(phone, role)
 }
 
 export async function ensureAuth(): Promise<string> {
+  if (isPlatformAppPath()) return ''
   const existing = getStoredToken()
   if (existing) return existing
   if (!allowSilentDevLogin()) return ''
-  return silentDevLogin()
+  try {
+    return await silentDevLogin()
+  } catch {
+    markDevLoginBlocked()
+    return ''
+  }
 }
 
 export async function fetchCurrentUser() {
@@ -192,11 +240,11 @@ function isUnauthorized(error: any): boolean {
 export async function apiRequest<T = any>(config: AxiosRequestConfig, retried = false): Promise<T> {
   const url = String(config.url || '')
   const isAuthEndpoint = url.includes('/api/auth/dev-login') || url.includes('/api/auth/wx-login')
-  if (!isAuthEndpoint) {
+  if (!isAuthEndpoint && !isPlatformAppPath()) {
     try {
       await ensureAuth()
     } catch {
-      // 公开接口仍可继续；鉴权接口会在 401 时再尝试
+      // 开发登录失败时静默继续，避免路由切换反复打 403/429
     }
   }
 
@@ -208,10 +256,10 @@ export async function apiRequest<T = any>(config: AxiosRequestConfig, retried = 
     }
     return await rawApiRequest<T>(nextConfig)
   } catch (error: any) {
-    if (!retried && !isAuthEndpoint && isUnauthorized(error) && allowSilentDevLogin()) {
+    if (!retried && !isAuthEndpoint && !isPlatformAppPath() && isUnauthorized(error) && allowSilentDevLogin()) {
       clearAuthStorage()
-      await silentDevLogin()
-      return apiRequest<T>(config, true)
+      const token = await silentDevLogin()
+      if (token) return apiRequest<T>(config, true)
     }
     const backendMsg = error?.response?.data?.error_msg
     const errorCode = Number(error?.response?.data?.error_code || error?.error_code || 0)
