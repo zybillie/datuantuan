@@ -95,6 +95,7 @@ export interface PlatformDelivery {
     riskFlag: string
     activityType: string
     deliveryDays: number
+    orderId: string
 }
 
 export interface PlatformCaptain {
@@ -104,6 +105,7 @@ export interface PlatformCaptain {
     phone: string
     groupName: string
     businessStatus: string
+    effectiveStatus: string
     auditStatus: string
     enablePcAdmin: boolean
     enableSelfGoods: boolean
@@ -136,6 +138,8 @@ export interface ResellRelation {
     orderCount: number
     walletBalanceFen: number
     auditStatus: string
+    effectiveStatus: string
+    businessStatus: string
 }
 
 export interface CaptainAdminRow {
@@ -312,4 +316,104 @@ export interface PlatformAdminUser {
     nickname: string
     roleName: string
     status: string
+}
+
+export interface FinanceDebtRow {
+    userId: string
+    nickname: string
+    debtFen: number
+    frozenBalanceFen: number
+    availableBalanceFen: number
+    withdrawBlocked: boolean
+}
+
+export interface UnfreezeDueResult {
+    unlockedCount: number
+    unlockedAmountFen: number
+    debtOffsetFen: number
+}
+
+export interface ForceRefundDebt {
+    userId: string
+    debtFen: number
+}
+
+export interface ForceRefundResult {
+    refundAmountFen: number
+    debtCreated: ForceRefundDebt[]
+}
+
+export interface PlatformWithdraw {
+    id: string
+    userId: string
+    nickname: string
+    amountFen: number
+    statusCode: string
+    reviewedBy: string
+    reviewerName: string
+    reviewedAt: string
+    payoutBy: string
+    payoutName: string
+    payoutAt: string
+    payoutRef: string
+    failReason: string
+    closeReason: string
+    createdAt: string
+}
+
+export interface PaymentConfig {
+    mchId: string
+    appid: string
+    serialNo: string
+    platformSerialNo: string
+    notifyUrl: string
+    refundNotifyUrl: string
+    mode: string
+    enabled: boolean
+    apiV3KeyConfigured: boolean
+    privateKeyConfigured: boolean
+    platformCertConfigured: boolean
+}
+
+export interface PaymentOrderRow {
+    id: string
+    orderId: string
+    orderSn: string
+    outTradeNo: string
+    transactionId: string
+    amountFen: number
+    status: string
+    paidAt: string
+    createdAt: string
+}
+
+export interface PaymentRefundRow {
+    id: string
+    orderId: string
+    orderSn: string
+    refundSn: string
+    amountFen: number
+    status: string
+    createdAt: string
+}
+
+export interface ReconcileBatch {
+    id: string
+    billDate: string
+    billType: string
+    status: string
+    totalCount: number
+    diffCount: number
+    createdAt: string
+}
+
+export interface ReconcileDiff {
+    id: string
+    batchId: string
+    diffType: string
+    orderSn: string
+    localAmountFen: number
+    remoteAmountFen: number
+    status: string
+    remark: string
 }

@@ -7,7 +7,7 @@ import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import pinia from './stores'
 import '@/styles/dtt.scss'
 import '@/styles/platform.scss'
-import { ensureAuth } from '@/api/dtt/request'
+import { ensureAuth, isPlatformAppPath } from '@/api/dtt/request'
 
 const app = createApp(App)
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
@@ -16,6 +16,11 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 app.use(pinia)
 app.use(router)
 app.use(ElementPlus)
-ensureAuth().finally(() => {
+
+const boot = isPlatformAppPath()
+    ? Promise.resolve('')
+    : ensureAuth().catch(() => '')
+
+boot.finally(() => {
     app.mount('#app')
 })

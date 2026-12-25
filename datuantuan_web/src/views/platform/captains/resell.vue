@@ -58,10 +58,27 @@
                             <span :class="{ 'platform-money': row.walletBalanceFen <= 0 }">{{ yuanText(row.walletBalanceFen) }}</span>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="auditStatus" label="状态" width="100" />
-                    <el-table-column label="操作" width="220" fixed="right">
+                    <el-table-column prop="auditStatus" label="关系状态" width="100" />
+                    <el-table-column label="营业状态" width="120">
+                        <template #default="{ row }">
+                            <el-tag size="small" :type="captainStatusType(row.effectiveStatus)">{{ captainStatusText(row.effectiveStatus) }}</el-tag>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="340" fixed="right">
                         <template #default="{ row }">
                             <el-button link type="primary" @click="openCommission(row)">设置专属佣金</el-button>
+                            <el-select
+                                v-if="canWrite"
+                                :model-value="statusDraft(row)"
+                                size="small"
+                                style="width: 118px; margin: 0 6px"
+                                @change="(value: string) => changeStatus(row, value)"
+                            >
+                                <el-option label="待审核" value="pending_audit" />
+                                <el-option label="正常营业" value="active" />
+                                <el-option label="休市" value="closed_temp" />
+                                <el-option label="风控冻结" value="risk_frozen" />
+                            </el-select>
                             <el-button link type="success" @click="audit(row, 'approved')">通过</el-button>
                             <el-button link type="danger" @click="audit(row, 'rejected')">拒绝</el-button>
                             <el-button link @click="audit(row, 'blocked')">屏蔽</el-button>
@@ -82,7 +99,7 @@
                     <el-input v-model="groupName" />
                 </el-form-item>
             </el-form>
-            <p class="platform-muted">专属佣金与活动基础帮卖佣金叠加，下单时同时快照。</p>
+            <p class="platform-muted">专属佣金与活动基础帮卖佣金叠加，下单时同时快照。休市（closed_temp）会拦截新开团与新订单，已支付订单仍可继续履约与售后。</p>
             <template #footer>
                 <el-button @click="commissionVisible = false">取消</el-button>
                 <el-button type="primary" @click="saveCommission">保存</el-button>
@@ -92,11 +109,14 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
-import { auditResellRelation, fetchResellRelations, updateResellRelation, yuanText } from '@/api/platform'
+import { getPlatformActor } from '@/api/platform/auth'
+import { canPlatform } from '@/config/platformMenu'
+import { captainStatusText, captainStatusType } from '@/api/platform/labels'
+import { auditResellRelation, empowerPlatformCaptain, fetchResellRelations, updateResellRelation, yuanText } from '@/api/platform'
 import type { ResellRelation } from '@/api/platform/types'
 
 const loading = ref(false)
@@ -109,6 +129,7 @@ const commissionVisible = ref(false)
 const current = ref<ResellRelation | null>(null)
 const commissionRate = ref('')
 const groupName = ref('')
+const canWrite = computed(() => canPlatform(getPlatformActor(), 'resell:write', 'captains:write'))
 
 async function load() {
     loading.value = true
@@ -165,6 +186,26 @@ async function saveCommission() {
         await load()
     } catch (err) {
         ElMessage.error(errorMessage(err, '保存失败'))
+    }
+}
+
+function statusDraft(row: ResellRelation) {
+    const status = row.effectiveStatus || row.businessStatus
+    if (status === 'paused') return 'closed_temp'
+    return status || 'active'
+}
+
+async function changeStatus(row: ResellRelation, businessStatus: string) {
+    if (!row.resellCaptainId) {
+        ElMessage.warning('缺少帮卖团长 ID，无法更新营业状态')
+        return
+    }
+    try {
+        await empowerPlatformCaptain(row.resellCaptainId, { business_status: businessStatus })
+        ElMessage.success(businessStatus === 'closed_temp' ? '已设为休市：拦截新开团与新订单，已支付订单仍可履约售后' : '团长营业状态已更新')
+        await load()
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '营业状态更新失败'))
     }
 }
 

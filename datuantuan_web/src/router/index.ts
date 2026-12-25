@@ -7,7 +7,8 @@ import PlaceholderPage from '@/views/dtt/SpecDrivenPage.vue'
 import { ALL_DTT_ROUTES } from '@/config/menu'
 import { supplierTrackBRoutes } from './supplierTrackB'
 import { platformRoutes } from './platform'
-import { getPlatformToken, setPlatformAuthFailureHandler } from '@/api/platform/auth'
+import { getPlatformActor, getPlatformToken, setPlatformAuthFailureHandler } from '@/api/platform/auth'
+import { firstAllowedPlatformPath, hasPlatformPermission } from '@/config/platformMenu'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
@@ -211,6 +212,7 @@ router.beforeEach((to, _from, next) => {
     }
 
     const isPlatformRoute = to.path === '/platform' || to.path.startsWith('/platform/')
+    // 平台路由只走平台登录态，禁止触发团长端 /api/auth/dev-login
     if (isPlatformRoute && to.path !== '/platform/login') {
         if (!getPlatformToken()) {
             next({
@@ -222,8 +224,20 @@ router.beforeEach((to, _from, next) => {
     }
     if (to.path === '/platform/login' && getPlatformToken()) {
         const redirect = String(to.query.redirect || '')
-        next(redirect.startsWith('/platform') && !redirect.startsWith('/platform/login') ? redirect : '/platform/dashboard')
+        const fallback = firstAllowedPlatformPath(getPlatformActor())
+        next(redirect.startsWith('/platform') && !redirect.startsWith('/platform/login') ? redirect : fallback)
         return
+    }
+    if (isPlatformRoute && to.path !== '/platform/login') {
+        const permission = String(to.meta?.permission || '')
+        const actor = getPlatformActor()
+        if (permission && actor && !hasPlatformPermission(actor, permission)) {
+            const fallback = firstAllowedPlatformPath(actor)
+            if (fallback && fallback !== to.path) {
+                next(fallback)
+                return
+            }
+        }
     }
     next()
 })

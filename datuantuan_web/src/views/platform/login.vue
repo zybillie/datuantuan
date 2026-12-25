@@ -16,13 +16,14 @@
             </el-form>
             <p v-if="error" class="login-error">{{ error }}</p>
             <div class="demo-box">
-                <div class="demo-title">5 角色演示账号快捷切换</div>
+                <div class="demo-title">6 角色演示账号快捷登录（始终提交密码）</div>
                 <button
                     v-for="item in PLATFORM_DEMO_ACCOUNTS"
                     :key="item.username"
                     type="button"
                     class="demo-item"
-                    @click="fillDemo(item)"
+                    :disabled="loading"
+                    @click="loginDemo(item)"
                 >
                     <strong>{{ item.roleName }}</strong>
                     <span>{{ item.username }} / {{ item.phone }}</span>
@@ -36,7 +37,8 @@
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { errorMessage, loginPlatformAdmin } from '@/api/platform/http'
-import { PLATFORM_DEMO_ACCOUNTS, PLATFORM_DEMO_PASSWORD, type PlatformDemoAccount } from '@/api/platform/auth'
+import { PLATFORM_DEMO_ACCOUNTS, PLATFORM_DEMO_PASSWORD, getPlatformActor, type PlatformDemoAccount } from '@/api/platform/auth'
+import { firstAllowedPlatformPath } from '@/config/platformMenu'
 
 const router = useRouter()
 const route = useRoute()
@@ -47,20 +49,30 @@ const error = ref('')
 
 function fillDemo(item: PlatformDemoAccount) {
     account.value = item.username
-    password.value = item.password
+    password.value = item.password || PLATFORM_DEMO_PASSWORD
+}
+
+async function loginDemo(item: PlatformDemoAccount) {
+    fillDemo(item)
+    await handleLogin()
 }
 
 function resolveRedirect(): string {
     const redirect = String(route.query.redirect || '')
     if (redirect.startsWith('/platform') && !redirect.startsWith('/platform/login')) return redirect
-    return '/platform/dashboard'
+    return firstAllowedPlatformPath(getPlatformActor())
 }
 
 async function handleLogin() {
+    const secret = String(password.value || '').trim()
+    if (!secret) {
+        error.value = '请输入密码。平台已关闭免密快捷登录。'
+        return
+    }
     loading.value = true
     error.value = ''
     try {
-        await loginPlatformAdmin(account.value.trim() || 'platform_admin', password.value || PLATFORM_DEMO_PASSWORD)
+        await loginPlatformAdmin(account.value.trim() || 'platform_admin', secret)
         await router.replace(resolveRedirect())
     } catch (err) {
         error.value = errorMessage(err, '平台登录失败，请检查账号或接口后重试')

@@ -18,6 +18,11 @@ import type {
     FinanceSummary,
     LeaderboardEntry,
     LeaderboardPeriod,
+    FinanceDebtRow,
+    ForceRefundResult,
+    PaymentConfig,
+    PaymentOrderRow,
+    PaymentRefundRow,
     PlatformActivity,
     PlatformAdminUser,
     PlatformCaptain,
@@ -29,12 +34,17 @@ import type {
     PlatformSettings,
     PlatformSupplier,
     PlatformVerification,
+    PlatformWithdraw,
+    ReconcileBatch,
+    ReconcileDiff,
     ReputationRow,
     ResellRelation,
     RiskEvent,
     SensitiveExport,
     SupplierSettlement,
+    UnfreezeDueResult,
 } from './types'
+import { normalizeWithdrawStatus } from './labels'
 
 export type { PageResult }
 
@@ -150,6 +160,7 @@ function mapDelivery(row: Record<string, unknown>): PlatformDelivery {
         riskFlag: bool(row.ship_overdue_72h) ? '超72h未发货' : bool(row.presale_watch) ? '预售履约观察' : str(row.risk_flag ?? row.riskFlag),
         activityType: str(row.activity_type ?? row.activityType),
         deliveryDays: num(row.delivery_days ?? row.deliveryDays),
+        orderId: str(row.order_id ?? row.orderId ?? row.id),
     }
 }
 
@@ -161,6 +172,7 @@ function mapCaptain(row: Record<string, unknown>): PlatformCaptain {
         phone: str(row.phone),
         groupName: str(row.group_name ?? row.groupName, '未分组'),
         businessStatus: str(row.business_status ?? row.businessStatus, 'active'),
+        effectiveStatus: str(row.effective_status ?? row.effectiveStatus ?? row.business_status ?? row.businessStatus, 'active'),
         auditStatus: str(row.audit_status ?? row.auditStatus, 'approved'),
         enablePcAdmin: bool(row.enable_pc_admin ?? row.enablePcAdmin),
         enableSelfGoods: bool(row.enable_self_goods ?? row.enableSelfGoods),
@@ -197,6 +209,8 @@ function mapRelation(row: Record<string, unknown>): ResellRelation {
         orderCount: num(row.resell_order_count ?? row.order_count ?? row.orderCount),
         walletBalanceFen: num(row.wallet_balance_fen ?? row.walletBalanceFen),
         auditStatus: str(row.audit_status ?? row.auditStatus),
+        effectiveStatus: str(row.effective_status ?? row.effectiveStatus ?? row.business_status ?? row.businessStatus, 'active'),
+        businessStatus: str(row.business_status ?? row.businessStatus, 'active'),
     }
 }
 
@@ -783,5 +797,242 @@ export async function fetchPlatformAdminUsers(): Promise<PlatformAdminUser[]> {
 export async function fetchSupplySettings(supplyCaptainId: string) {
     return platformRequest({
         url: `/api/platform/captains/${supplyCaptainId}/settings`,
+    })
+}
+
+function mapDebt(row: Record<string, unknown>): FinanceDebtRow {
+    return {
+        userId: str(row.user_id ?? row.userId ?? row.captain_id ?? row.id),
+        nickname: str(row.nickname ?? row.captain_name ?? row.captainName ?? row.user_name),
+        debtFen: num(row.debt_fen ?? row.debtFen),
+        frozenBalanceFen: num(row.frozen_balance_fen ?? row.frozenBalanceFen),
+        availableBalanceFen: num(row.available_balance_fen ?? row.availableBalanceFen),
+        withdrawBlocked: bool(row.withdraw_blocked ?? row.withdrawBlocked),
+    }
+}
+
+function mapWithdraw(row: Record<string, unknown>): PlatformWithdraw {
+    return {
+        id: str(row.id),
+        userId: str(row.user_id ?? row.userId),
+        nickname: str(row.nickname ?? row.captain_name ?? row.user_name),
+        amountFen: num(row.amount_fen ?? row.amountFen),
+        statusCode: normalizeWithdrawStatus(row.status_code ?? row.statusCode ?? row.status),
+        reviewedBy: str(row.reviewed_by ?? row.reviewedBy),
+        reviewerName: str(row.reviewer_name ?? row.reviewed_by_name ?? row.reviewerName ?? row.reviewed_by),
+        reviewedAt: str(row.reviewed_at ?? row.reviewedAt),
+        payoutBy: str(row.payout_by ?? row.payoutBy),
+        payoutName: str(row.payout_name ?? row.payout_by_name ?? row.payoutName ?? row.payout_by),
+        payoutAt: str(row.payout_at ?? row.payoutAt),
+        payoutRef: str(row.payout_ref ?? row.payoutRef),
+        failReason: str(row.fail_reason ?? row.failReason),
+        closeReason: str(row.close_reason ?? row.closeReason),
+        createdAt: str(row.created_at ?? row.createdAt),
+    }
+}
+
+function mapPaymentConfig(row: Record<string, unknown>): PaymentConfig {
+    return {
+        mchId: str(row.mch_id ?? row.mchId),
+        appid: str(row.appid ?? row.app_id),
+        serialNo: str(row.serial_no ?? row.serialNo),
+        platformSerialNo: str(row.platform_serial_no ?? row.platformSerialNo),
+        notifyUrl: str(row.notify_url ?? row.notifyUrl),
+        refundNotifyUrl: str(row.refund_notify_url ?? row.refundNotifyUrl),
+        mode: str(row.mode, 'mock'),
+        enabled: bool(row.enabled),
+        apiV3KeyConfigured: bool(row.api_v3_key_configured ?? row.apiV3KeyConfigured),
+        privateKeyConfigured: bool(row.private_key_configured ?? row.privateKeyConfigured),
+        platformCertConfigured: bool(row.platform_cert_configured ?? row.platformCertConfigured),
+    }
+}
+
+function mapPaymentOrder(row: Record<string, unknown>): PaymentOrderRow {
+    return {
+        id: str(row.id),
+        orderId: str(row.order_id ?? row.orderId),
+        orderSn: str(row.order_sn ?? row.orderSn),
+        outTradeNo: str(row.out_trade_no ?? row.outTradeNo),
+        transactionId: str(row.transaction_id ?? row.transactionId),
+        amountFen: num(row.amount_fen ?? row.paid_amount_fen ?? row.amountFen),
+        status: str(row.status_code ?? row.status),
+        paidAt: str(row.paid_at ?? row.paidAt),
+        createdAt: str(row.created_at ?? row.createdAt),
+    }
+}
+
+function mapPaymentRefund(row: Record<string, unknown>): PaymentRefundRow {
+    return {
+        id: str(row.id),
+        orderId: str(row.order_id ?? row.orderId),
+        orderSn: str(row.order_sn ?? row.orderSn),
+        refundSn: str(row.refund_sn ?? row.out_refund_no ?? row.refundSn ?? row.id),
+        amountFen: num(row.refund_amount_fen ?? row.amount_fen ?? row.amountFen),
+        status: str(row.status_code ?? row.status),
+        createdAt: str(row.created_at ?? row.createdAt),
+    }
+}
+
+function mapReconcileBatch(row: Record<string, unknown>): ReconcileBatch {
+    return {
+        id: str(row.id),
+        billDate: str(row.bill_date ?? row.billDate),
+        billType: str(row.bill_type ?? row.billType),
+        status: str(row.status),
+        totalCount: num(row.total_count ?? row.totalCount ?? row.row_count),
+        diffCount: num(row.diff_count ?? row.diffCount),
+        createdAt: str(row.created_at ?? row.createdAt),
+    }
+}
+
+function mapReconcileDiff(row: Record<string, unknown>): ReconcileDiff {
+    return {
+        id: str(row.id),
+        batchId: str(row.batch_id ?? row.batchId),
+        diffType: str(row.diff_type ?? row.diffType),
+        orderSn: str(row.order_sn ?? row.orderSn ?? row.out_trade_no),
+        localAmountFen: num(row.local_amount_fen ?? row.localAmountFen),
+        remoteAmountFen: num(row.remote_amount_fen ?? row.channel_amount_fen ?? row.remoteAmountFen),
+        status: str(row.status ?? row.handle_status),
+        remark: str(row.remark ?? row.handle_remark),
+    }
+}
+
+export async function fetchFinanceDebts(params: Record<string, unknown> = {}): Promise<PageResult<FinanceDebtRow>> {
+    const result = await platformRequest({ url: '/api/platform/finance/debts', params: cleanParams(params) })
+    return pickPage(result, mapDebt)
+}
+
+export async function unfreezeDueSettlements(): Promise<UnfreezeDueResult> {
+    const result = asRecord(await platformRequest({ url: '/api/platform/settlements/unfreeze-due', method: 'POST', data: {} }))
+    return {
+        unlockedCount: num(result.unlocked_count ?? result.unlockedCount),
+        unlockedAmountFen: num(result.unlocked_amount_fen ?? result.unlockedAmountFen),
+        debtOffsetFen: num(result.debt_offset_fen ?? result.debtOffsetFen),
+    }
+}
+
+export async function forceRefundPlatformOrder(
+    orderId: string,
+    payload: { refund_amount_fen?: number; refund_mode?: string; reason: string },
+): Promise<ForceRefundResult> {
+    const result = asRecord(await platformRequest({
+        url: `/api/platform/orders/${orderId}/force-refund`,
+        method: 'POST',
+        data: payload,
+    }))
+    const debts = asList(result.debt_created ?? result.debtCreated).map((item) => {
+        const row = asRecord(item)
+        return { userId: str(row.user_id ?? row.userId), debtFen: num(row.debt_fen ?? row.debtFen) }
+    })
+    return {
+        refundAmountFen: num(result.refund_amount_fen ?? result.refundAmountFen),
+        debtCreated: debts,
+    }
+}
+
+export async function confirmPlatformReceipt(orderId: string) {
+    return platformRequest({ url: `/api/platform/orders/${orderId}/confirm-receipt`, method: 'POST', data: {} })
+}
+
+export async function fetchPlatformWithdraws(params: Record<string, unknown> = {}): Promise<PageResult<PlatformWithdraw>> {
+    const result = await platformRequest({ url: '/api/platform/withdraws', params: cleanParams(params) })
+    return pickPage(result, mapWithdraw)
+}
+
+export async function reviewPlatformWithdraw(id: string, action: 'approve' | 'reject', remark = '') {
+    return platformRequest({
+        url: `/api/platform/withdraws/${id}/review`,
+        method: 'POST',
+        data: { action, remark },
+    })
+}
+
+export async function closePlatformWithdraw(id: string, closeReason: string) {
+    return platformRequest({
+        url: `/api/platform/withdraws/${id}/close`,
+        method: 'POST',
+        data: { close_reason: closeReason },
+    })
+}
+
+export async function confirmPlatformWithdrawPayout(id: string, payoutRef: string) {
+    return platformRequest({
+        url: `/api/platform/withdraws/${id}/payout-confirm`,
+        method: 'POST',
+        data: { payout_ref: payoutRef },
+    })
+}
+
+export async function failPlatformWithdrawPayout(id: string, failReason: string) {
+    return platformRequest({
+        url: `/api/platform/withdraws/${id}/payout-fail`,
+        method: 'POST',
+        data: { fail_reason: failReason },
+    })
+}
+
+export async function fetchPaymentConfig(): Promise<PaymentConfig> {
+    const result = await platformRequest({ url: '/api/platform/payments/config' })
+    return mapPaymentConfig(asRecord(result))
+}
+
+export async function savePaymentConfig(payload: PaymentConfig) {
+    return platformRequest({
+        url: '/api/platform/payments/config',
+        method: 'PUT',
+        data: {
+            mch_id: payload.mchId,
+            appid: payload.appid,
+            serial_no: payload.serialNo,
+            platform_serial_no: payload.platformSerialNo,
+            notify_url: payload.notifyUrl,
+            refund_notify_url: payload.refundNotifyUrl,
+            mode: payload.mode,
+            enabled: payload.enabled,
+        },
+    })
+}
+
+export async function fetchPaymentOrders(params: Record<string, unknown> = {}): Promise<PageResult<PaymentOrderRow>> {
+    const result = await platformRequest({ url: '/api/platform/payments/orders', params: cleanParams(params) })
+    return pickPage(result, mapPaymentOrder)
+}
+
+export async function mockPaymentNotify(payload: Record<string, unknown>) {
+    return platformRequest({ url: '/api/platform/payments/mock/notify', method: 'POST', data: payload })
+}
+
+export async function fetchPaymentRefunds(params: Record<string, unknown> = {}): Promise<PageResult<PaymentRefundRow>> {
+    const result = await platformRequest({ url: '/api/platform/payments/refunds', params: cleanParams(params) })
+    return pickPage(result, mapPaymentRefund)
+}
+
+export async function fetchReconcileBatches(params: Record<string, unknown> = {}): Promise<PageResult<ReconcileBatch>> {
+    const result = await platformRequest({ url: '/api/platform/payments/reconcile/batches', params: cleanParams(params) })
+    return pickPage(result, mapReconcileBatch)
+}
+
+export async function importReconcileBill(payload: Record<string, unknown>) {
+    return platformRequest({ url: '/api/platform/payments/reconcile/import', method: 'POST', data: payload })
+}
+
+export async function syncWechatReconcileBill(payload: Record<string, unknown> = {}) {
+    return platformRequest({ url: '/api/platform/payments/reconcile/sync', method: 'POST', data: payload })
+}
+
+export async function fetchReconcileDiffs(batchId: string, params: Record<string, unknown> = {}): Promise<PageResult<ReconcileDiff>> {
+    const result = await platformRequest({
+        url: `/api/platform/payments/reconcile/batches/${batchId}/diffs`,
+        params: cleanParams(params),
+    })
+    return pickPage(result, mapReconcileDiff)
+}
+
+export async function handleReconcileItem(id: string, payload: Record<string, unknown> = {}) {
+    return platformRequest({
+        url: `/api/platform/payments/reconcile/items/${id}/handle`,
+        method: 'POST',
+        data: payload,
     })
 }
