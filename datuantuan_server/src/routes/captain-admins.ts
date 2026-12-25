@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { captainGuard, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middleware/platform-rbac.js';
 import { fail } from '../utils/response.js';
+import { MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { appendLedger, getSettingIntSafe, nowStr, walletBalance } from '../services/commission-extra.js';
 import { withData } from './platform.js';
 
@@ -144,8 +145,9 @@ export function registerCaptainAdminRoutes(app: FastifyInstance, db: DatabaseCli
   });
   app.post<{ Body: Q }>('/api/captain/wallet/withdraw', { preHandler: captainGuard(db, { hardIsolation: 'asset_detail' }) }, async (request, reply) => {
     const id = ctxOf(request).captainId;
-    const amount = num((request.body || {}).amount_fen);
-    if (amount <= 0) return reply.code(400).send(fail(40001, '提现金额须大于 0'));
+    const rawAmount = (request.body || {}).amount_fen;
+    if (typeof rawAmount !== 'number' || !Number.isSafeInteger(rawAmount) || rawAmount <= 0 || rawAmount > MAX_ORDER_AMOUNT_FEN) return reply.code(400).send(fail(40007, '提现金额必须为正整数且不超过 ' + MAX_ORDER_AMOUNT_FEN + ' 分（单位：分）'));
+    const amount = rawAmount;
     if (walletBalance(db, id) < amount) return reply.code(409).send(fail(40901, '可用余额不足'));
     const sn = 'WD' + Date.now();
     db.run("INSERT INTO withdraw_records (withdraw_sn, user_id, amount_fen, account_name) VALUES (?, ?, ?, ?)", [sn, id, amount, str((request.body || {}).account_name)]);

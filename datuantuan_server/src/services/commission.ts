@@ -92,7 +92,7 @@ export function computeCommission(input: CommissionInput, defaultBaseMode = 'pai
   const resellShare = Math.round((fullReduction * effectiveRateBp) / 10000);
   const supplyShare = fullReduction - resellShare;
   const resellIncome = Math.max(0, gross - resellShare);
-  const supplyIncome = orderAmount - cost - gross - supplyShare;
+  const supplyIncome = Math.max(0, orderAmount - cost - gross - supplyShare);
   const referral = input.has_referrer ? Math.round((orderAmount * Math.max(0, input.referral_rate_bp || 0)) / 10000) : 0;
 
   return {

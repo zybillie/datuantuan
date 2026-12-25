@@ -2,8 +2,9 @@ import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { auditPlatform, requirePlatformPermission, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middleware/platform-rbac.js';
 import { fail } from '../utils/response.js';
-import { activeLeaderboardConflict, computeLeaderboardRanking, saveTiers, validateTiers } from '../services/leaderboard.js';
+import { activeLeaderboardConflict, computeLeaderboardRanking, resolveLeaderboardWindow, saveTiers, validateTiers } from '../services/leaderboard.js';
 import { pageOf, withData } from './platform.js';
+import { checkAllFenFields, checkFenFields, checkRateBpFields } from '../utils/money-limits.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -185,6 +186,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
   app.put<{ Params: { id: string }; Body: Q }>('/api/platform/captains/:id/settings', guard('captains:write'), async (request, reply) => {
     const id = num(request.params.id);
     const b = request.body || {};
+    const badRate = checkRateBpFields(b) || checkAllFenFields(b);
+    if (badRate) return reply.code(400).send(fail(40001, badRate));
     db.run('INSERT OR IGNORE INTO supply_captain_settings (supply_captain_id) VALUES (?)', [id]);
     const cur = db.get<Row>('SELECT * FROM supply_captain_settings WHERE supply_captain_id = ?', [id])!;
     const pick = (k: string) => (b[k] !== undefined ? b[k] : cur[k]);
@@ -263,6 +266,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
 
   app.post<{ Body: Q }>('/api/platform/resell/exclusive-commission/batch', guard('resell:write'), async (request, reply) => {
     const b = request.body || {};
+    const badEx = checkRateBpFields(b) || checkFenFields(b, ['exclusive_commission_fen']);
+    if (badEx) return reply.code(400).send(fail(40001, badEx));
     const ids = Array.isArray(b.relation_ids) ? (b.relation_ids as unknown[]).map((x) => num(x)) : [];
     const groupId = num(b.group_id);
     if (!ids.length && !groupId) return reply.code(400).send(fail(40001, '需指定 relation_ids 或 group_id'));
@@ -438,6 +443,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     const tv = validateTiers(b.tiers);
     if (!tv.ok) return reply.code(400).send(fail(40002, tv.msg));
     const status = str(b.status) || 'draft';
+    const win = resolveLeaderboardWindow(b);
+    if (!win.ok) return reply.code(400).send(fail(40001, win.msg));
     if (status === 'active' && activeLeaderboardConflict(db, sc))
       return reply.code(409).send(fail(40901, '同一供货团长同一时间只能生效一期龙虎榜'));
     const r = db.run(
@@ -445,8 +452,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
       [
         sc,
         str(b.title),
-        str(b.start_time),
-        str(b.end_time),
+        win.start,
+        win.end,
         str(b.stat_scope) || 'all',
         JSON.stringify(Array.isArray(b.activity_ids) ? b.activity_ids : []),
         str(b.metric) || 'net_amount',
@@ -466,6 +473,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     const lb = db.get<Row>('SELECT * FROM resell_leaderboards WHERE id = ?', [id]);
     if (!lb) return reply.code(404).send(fail(40404, '龙虎榜不存在'));
     const b = request.body || {};
+    const win = resolveLeaderboardWindow(b, { start_time: lb.start_time, end_time: lb.end_time });
+    if (!win.ok) return reply.code(400).send(fail(40001, win.msg));
     if (b.tiers !== undefined) {
       const tv = validateTiers(b.tiers);
       if (!tv.ok) return reply.code(400).send(fail(40002, tv.msg));
@@ -478,8 +487,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
       "UPDATE resell_leaderboards SET title = ?, start_time = ?, end_time = ?, stat_scope = ?, metric = ?, reward_wechat_id = ?, payout_type = ?, status = ?, display_slots_json = ?, activity_ids_json = ?, updated_at = datetime('now') WHERE id = ?",
       [
         pick('title'),
-        pick('start_time'),
-        pick('end_time'),
+        win.start,
+        win.end,
         pick('stat_scope'),
         pick('metric'),
         pick('reward_wechat_id'),

@@ -5,6 +5,7 @@ import { fail } from '../utils/response.js';
 import { appendLedger, baseModeSetting, channelFee, computeCommission, nowStr, walletBalance, type CommissionInput } from '../services/commission.js';
 import { activeLeaderboardConflict, computeLeaderboardRanking, saveTiers, validateTiers } from '../services/leaderboard.js';
 import { pageOf, withData } from './platform.js';
+import { MAX_ORDER_AMOUNT_FEN, checkAllFenFields, checkFenFields, checkRateBpFields, isNonNegativeAmountFen, isPositiveAmountFen, isPositiveQty } from '../utils/money-limits.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -15,6 +16,45 @@ function str(v: unknown): string {
 function num(v: unknown, d = 0): number {
   const n = Number(v);
   return Number.isFinite(n) ? n : d;
+}
+
+
+function isPositiveInt(v: unknown): boolean {
+  return isPositiveAmountFen(v);
+}
+
+/** 下单 / 试算可选金额与自定义比例入参 */
+const ORDER_OPTIONAL_FEN = ['unit_price_fen', 'cost_amount_fen', 'commission_fixed_fen', 'resell_price_fen', 'supply_cost_fen', 'coupon_amount_fen'];
+function validateOrderExtras(b: Q): string | null {
+  const rateErr = checkRateBpFields(b);
+  if (rateErr) return rateErr;
+  if (b.member_discount_bp !== undefined && b.member_discount_bp !== null) {
+    const v = b.member_discount_bp;
+    if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 0 || v > 10000) return 'member_discount_bp 须为 0 到 10000 之间的整数（万分比）';
+  }
+  return checkFenFields(b, ORDER_OPTIONAL_FEN);
+}
+
+/** 下单 / 试算金额入参：金额与数量须为正整数，满减须为 [0, 订单金额] 内整数 */
+function validateOrderMoney(b: Q, orderAmount: unknown, opts: { requireAmount: boolean }): { code: number; msg: string } | null {
+  if (opts.requireAmount || b.order_amount_fen !== undefined) {
+    if (!isPositiveInt(orderAmount)) return { code: 40001, msg: '订单金额 order_amount_fen 须为正整数（单位：分）' };
+  } else if (!isPositiveInt(orderAmount)) {
+    return { code: 40001, msg: '订单金额须为正整数（单位：分）' };
+  }
+  if (Number(orderAmount) > MAX_ORDER_AMOUNT_FEN) {
+    return { code: 40001, msg: '订单金额不得超过 ' + MAX_ORDER_AMOUNT_FEN + ' 分' };
+  }
+  if (b.qty !== undefined && !isPositiveQty(b.qty)) {
+    return { code: 40001, msg: '购买数量 qty 须为正整数且不超过 100000' };
+  }
+  if (b.full_reduction_fen !== undefined && b.full_reduction_fen !== null) {
+    const fr = b.full_reduction_fen;
+    if (!isNonNegativeAmountFen(fr) || fr > Number(orderAmount)) {
+      return { code: 40001, msg: '满减金额 full_reduction_fen 须为不小于 0 且不超过订单金额的整数' };
+    }
+  }
+  return null;
 }
 
 export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): void {
@@ -45,9 +85,11 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     return withData(db.get<Row>('SELECT * FROM supply_captain_settings WHERE supply_captain_id = ?', [id]) || { supply_captain_id: id });
   });
 
-  app.put<{ Body: Q }>('/api/resell/supply/settings', { preHandler: captainGuard(db, { empower: 'is_supply_captain', perm: 'group_manage' }) }, async (request, reply) => {
+  app.put<{ Body: Q }>('/api/resell/supply/settings', { preHandler: captainGuard(db, { empower: 'is_supply_captain', ownerOnly: true }) }, async (request, reply) => {
     const id = ctxOf(request).captainId;
     const b = request.body || {};
+    const badRate = checkRateBpFields(b) || checkAllFenFields(b);
+    if (badRate) return reply.code(400).send(fail(40001, badRate));
     db.run('INSERT OR IGNORE INTO supply_captain_settings (supply_captain_id) VALUES (?)', [id]);
     const cur = db.get<Row>('SELECT * FROM supply_captain_settings WHERE supply_captain_id = ?', [id])!;
     const pick = (k: string) => (b[k] !== undefined ? b[k] : cur[k]);
@@ -164,6 +206,8 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
 
   app.post<{ Body: Q }>('/api/resell/supply/exclusive-commission/batch', { preHandler: captainGuard(db, { perm: 'group_manage' }) }, async (request, reply) => {
     const b = request.body || {};
+    const badEx = checkRateBpFields(b) || checkFenFields(b, ['exclusive_commission_fen']);
+    if (badEx) return reply.code(400).send(fail(40001, badEx));
     const sc = ctxOf(request).captainId;
     const ids = Array.isArray(b.relation_ids) ? (b.relation_ids as unknown[]).map((x) => num(x)) : [];
     let changes = 0;
@@ -194,6 +238,8 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
   app.put<{ Params: { id: string }; Body: Q }>('/api/resell/activities/:id/config', { preHandler: captainGuard(db, { perm: 'activity_manage', empower: 'is_supply_captain' }) }, async (request, reply) => {
     const id = num(request.params.id);
     const b = request.body || {};
+    const badCfg = checkRateBpFields(b) || checkFenFields(b, ['commission_fixed_fen', 'supply_cost_fen', 'min_price_fen']);
+    if (badCfg) return reply.code(400).send(fail(40001, badCfg));
     const act = db.get<Row>('SELECT * FROM activities WHERE id = ?', [id]);
     if (!act) return reply.code(404).send(fail(40404, '团购不存在'));
     db.run('INSERT OR IGNORE INTO activity_resell_configs (activity_id) VALUES (?)', [id]);
@@ -205,6 +251,13 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     if (mode === 'share' && ctype === 'free_pricing') return reply.code(400).send(fail(40002, '分享帮卖仅支持固定佣金，不可设置自由定价'));
     const tiers = b.full_reduction_tiers ?? null;
     if (Array.isArray(tiers) && tiers.length > 5) return reply.code(400).send(fail(40003, '团满减最多 5 档'));
+    if (Array.isArray(tiers)) {
+      for (const t of tiers as unknown[]) {
+        if (!t || typeof t !== 'object') return reply.code(400).send(fail(40001, '团满减档位格式非法'));
+        const tierErr = checkFenFields(t as Q, ['threshold_fen', 'reduce_fen']);
+        if (tierErr) return reply.code(400).send(fail(40001, '团满减' + tierErr));
+      }
+    }
     db.run(
       "UPDATE activity_resell_configs SET resell_mode = ?, commission_type = ?, commission_rate_bp = ?, commission_fixed_fen = ?, supply_cost_fen = ?, min_price_fen = ?, payout_mode = ?, allow_all_captains = ?, allowed_group_ids_json = ?, allow_partial_goods = ?, show_leaderboard = ?, full_reduction_tiers_json = ?, updated_at = datetime('now') WHERE activity_id = ?",
       [
@@ -274,6 +327,10 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     if (selected.length && cfg && Number(cfg.allow_partial_goods) === 0) return reply.code(400).send(fail(40006, '供货团长未开启任选商品开团'));
     const goods = selected.length ? parentGoods.filter((g) => selected.includes(num(g.goods_id))) : parentGoods;
     const prices = (b.prices && typeof b.prices === 'object' ? b.prices : {}) as Record<string, unknown>;
+    for (const p of Object.values(prices)) {
+      if (p === undefined || p === null) continue;
+      if (!isNonNegativeAmountFen(p)) return reply.code(400).send(fail(40001, '帮卖售价须为不超过 ' + MAX_ORDER_AMOUNT_FEN + ' 的非负整数（单位：分）'));
+    }
     const freePricing = str(cfg?.commission_type) === 'free_pricing' && mode === 'copy';
     for (const g of goods) {
       const p = prices[String(g.goods_id)];
@@ -362,13 +419,17 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
   app.post<{ Body: Q }>('/api/resell/commission/quote', { preHandler: captainGuard(db) }, async (request, reply) => {
     const b = request.body || {};
     const resellerId = num(b.resell_captain_id) || ctxOf(request).captainId;
+    const bad = validateOrderMoney(b, b.order_amount_fen, { requireAmount: true });
+    if (bad) return reply.code(400).send(fail(bad.code, bad.msg));
+    const badExtra = validateOrderExtras(b);
+    if (badExtra) return reply.code(400).send(fail(40001, badExtra));
     const { input } = buildInput(b, num(b.activity_id), resellerId);
     if (input.commission_type === 'free_pricing' && input.resell_mode !== 'share' && input.min_price_fen && input.resell_price_fen! < input.min_price_fen)
       return reply.code(400).send(fail(40007, '帮卖售价不得低于最低控价'));
     return withData({ ...computeCommission(input, baseModeSetting(db)), input });
   });
 
-  app.post<{ Body: Q }>('/api/resell/orders', { preHandler: captainGuard(db) }, async (request, reply) => {
+  app.post<{ Body: Q }>('/api/resell/orders', { preHandler: captainGuard(db, { perm: 'order_manage' }) }, async (request, reply) => {
     const b = request.body || {};
     const activityId = num(b.activity_id);
     const act = db.get<Row>('SELECT * FROM activities WHERE id = ?', [activityId]);
@@ -377,14 +438,19 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     const mode = str(act.resell_mode) || 'none';
     const resellerId = mode === 'copy' || mode === 'share' ? num(b.resell_captain_id) || num(act.captain_id) : 0;
     const buyerId = num(b.buyer_id) || ctxOf(request).actorUserId;
-    const qty = Math.max(1, num(b.qty, 1));
+    const qty = b.qty === undefined ? 1 : num(b.qty, 1);
     const goodsId = num(b.goods_id);
     const ag = goodsId
       ? db.get<Row>('SELECT * FROM activity_goods WHERE activity_id = ? AND goods_id = ?', [activityId, goodsId])
       : db.get<Row>('SELECT * FROM activity_goods WHERE activity_id = ? ORDER BY id LIMIT 1', [activityId]);
     const unit = b.unit_price_fen !== undefined ? num(b.unit_price_fen) : num(ag?.price_fen);
-    const orderAmount = b.order_amount_fen !== undefined ? num(b.order_amount_fen) : unit * qty;
-    const { input, supplyId, cfg, rel } = buildInput({ ...b, order_amount_fen: orderAmount, qty, goods_id: goodsId || num(ag?.goods_id) }, activityId, resellerId);
+    const orderAmount = b.order_amount_fen !== undefined ? b.order_amount_fen : unit * qty;
+    const badMoney = validateOrderMoney(b, orderAmount, { requireAmount: false });
+    if (badMoney) return reply.code(400).send(fail(badMoney.code, badMoney.msg));
+    const badExtra = validateOrderExtras(b);
+    if (badExtra) return reply.code(400).send(fail(40001, badExtra));
+    const orderAmountFen = Number(orderAmount);
+    const { input, supplyId, cfg, rel } = buildInput({ ...b, order_amount_fen: orderAmountFen, qty, goods_id: goodsId || num(ag?.goods_id) }, activityId, resellerId);
     if (input.commission_type === 'free_pricing' && mode === 'copy') {
       const minPrice = num(cfg?.min_price_fen);
       if (minPrice && unit < minPrice) return reply.code(400).send(fail(40007, '帮卖售价不得低于最低控价'));
@@ -409,7 +475,7 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
           num(act.captain_id),
           buyerId,
           buyerId,
-          orderAmount,
+          orderAmountFen,
           calc.paid_amount_fen,
           supplyId,
           resellerId,
@@ -431,7 +497,7 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
           String(goods?.title || ''),
           unit,
           qty,
-          orderAmount,
+          orderAmountFen,
         ]);
         db.run('UPDATE goods SET stock = stock - ?, sales_count = sales_count + ? WHERE id = ?', [qty, qty, num(ag.goods_id)]);
       }

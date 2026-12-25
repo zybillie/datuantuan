@@ -5,6 +5,7 @@ import { fail } from '../utils/response.js';
 import { appendLedger, nowStr, walletBalance } from '../services/commission.js';
 import { computeLeaderboardRanking, saveTiers, validateTiers, activeLeaderboardConflict } from '../services/leaderboard.js';
 import { withData } from './platform.js';
+import { isPositiveAmountFen } from '../utils/money-limits.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -15,6 +16,43 @@ function str(v: unknown): string {
 function num(v: unknown, d = 0): number {
   const n = Number(v);
   return Number.isFinite(n) ? n : d;
+}
+
+
+function isPositiveInt(v: unknown): boolean {
+  return isPositiveAmountFen(v);
+}
+
+/** 显式传入的退款金额：refund_amount_fen 优先，其次 amount_fen；null 视为未传 */
+function explicitRefundAmount(b: Q): { present: boolean; value: unknown } {
+  if (b.refund_amount_fen !== undefined && b.refund_amount_fen !== null) return { present: true, value: b.refund_amount_fen };
+  if (b.amount_fen !== undefined && b.amount_fen !== null) return { present: true, value: b.amount_fen };
+  return { present: false, value: 0 };
+}
+
+function parseTimeMs(v: unknown): number | null {
+  const s = str(v);
+  if (!s) return null;
+  const iso = s.includes('T') ? s : s.replace(' ', 'T');
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function pickTime(b: Q, keys: string[], fallback: unknown): { provided: boolean; raw: unknown } {
+  for (const k of keys) {
+    if (b[k] !== undefined && b[k] !== null) return { provided: true, raw: b[k] };
+  }
+  return { provided: false, raw: fallback };
+}
+
+/** 若提供了开始/结束时间，则必须可解析且 end > start；两端都未提供时保持兼容 */
+function validateLeaderboardWindow(startRaw: unknown, endRaw: unknown, startProvided: boolean, endProvided: boolean): string | null {
+  if (!startProvided && !endProvided) return null;
+  const start = parseTimeMs(startRaw);
+  const end = parseTimeMs(endRaw);
+  if (start === null || end === null) return '龙虎榜开始/结束时间须为合法时间';
+  if (!(end > start)) return '龙虎榜结束时间必须晚于开始时间';
+  return null;
 }
 
 export const INSUFFICIENT_MSG = '帮卖团长余额不足，无法扣回佣金';
@@ -138,16 +176,24 @@ export function registerResellAftersaleRoutes(app: FastifyInstance, db: Database
     if (!ctx.isPlatform && !related.includes(ctx.captainId)) return reply.code(403).send(fail(40303, '无权操作该订单'));
     const b = request.body || {};
     const mode = str(b.refund_mode) === 'cancel_and_refund' ? 'cancel_and_refund' : 'refund_only';
-    const r = executeRefund(db, order, mode, num(b.amount_fen));
+    const explicit = explicitRefundAmount(b);
+    if (explicit.present && !isPositiveInt(explicit.value)) {
+      return reply.code(400).send(fail(40001, '退款金额须为正整数（单位：分）'));
+    }
+    const r = executeRefund(db, order, mode, explicit.present ? Number(explicit.value) : 0);
     if (!r.ok) return reply.code(r.http || 400).send(fail(r.code || 40000, r.msg || '退款失败'));
     return withData(r.data);
   });
 
   // 售后申请
-  app.post<{ Body: Q }>('/api/resell/after-sales', { preHandler: captainGuard(db) }, async (request, reply) => {
+  app.post<{ Body: Q }>('/api/resell/after-sales', { preHandler: captainGuard(db, { perm: 'order_manage' }) }, async (request, reply) => {
     const b = request.body || {};
     const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [num(b.order_id)]);
     if (!order) return reply.code(404).send(fail(40404, '订单不存在'));
+    const explicitAs = explicitRefundAmount(b);
+    if (explicitAs.present && !isPositiveInt(explicitAs.value)) {
+      return reply.code(400).send(fail(40001, '退款金额须为正整数（单位：分）'));
+    }
     const applicant = str(b.applicant_type) === 'captain' ? 'captain' : 'buyer';
     if (applicant === 'buyer' && num(order.buyer_refund_apply_count) >= 1)
       return reply.code(409).send(fail(40905, '团员每单仅可主动申请 1 次退款'));
@@ -161,7 +207,7 @@ export function registerResellAftersaleRoutes(app: FastifyInstance, db: Database
         num(order.buyer_id),
         str(b.refund_mode) === 'cancel_and_refund' ? 2 : 1,
         str(b.reason),
-        num(b.amount_fen) || num(order.paid_amount_fen) - num(order.refund_amount_fen),
+        explicitAs.present ? Number(explicitAs.value) : num(order.paid_amount_fen) - num(order.refund_amount_fen),
         str(b.refund_mode) === 'cancel_and_refund' ? 'cancel_and_refund' : 'refund_only',
         applicant,
         mode === 'copy' ? 'pending' : 'na',
@@ -234,10 +280,14 @@ export function registerResellAftersaleRoutes(app: FastifyInstance, db: Database
     const tv = validateTiers(b.tiers);
     if (!tv.ok) return reply.code(400).send(fail(40002, tv.msg));
     const status = str(b.status) || 'active';
+    const startPick = pickTime(b, ['start_at', 'start_time'], '');
+    const endPick = pickTime(b, ['end_at', 'end_time'], '');
+    const winErr = validateLeaderboardWindow(startPick.raw, endPick.raw, startPick.provided, endPick.provided);
+    if (winErr) return reply.code(400).send(fail(40001, winErr));
     if (status === 'active' && activeLeaderboardConflict(db, sc)) return reply.code(409).send(fail(40901, '同一供货团长同一时间只能生效一期龙虎榜'));
     const r = db.run(
       "INSERT INTO resell_leaderboards (supply_captain_id, title, start_time, end_time, reward_wechat_id, payout_type, status) VALUES (?, ?, ?, ?, ?, 'offline_wechat', ?)",
-      [sc, str(b.title), str(b.start_time), str(b.end_time), str(b.reward_wechat_id), status],
+      [sc, str(b.title), str(startPick.raw), str(endPick.raw), str(b.reward_wechat_id), status],
     );
     saveTiers(db, r.lastInsertRowid, tv.list);
     return withData(computeLeaderboardRanking(db, r.lastInsertRowid));
@@ -248,6 +298,12 @@ export function registerResellAftersaleRoutes(app: FastifyInstance, db: Database
     const lb = db.get<Row>('SELECT * FROM resell_leaderboards WHERE id = ? AND supply_captain_id = ?', [id, ctxOf(request).captainId]);
     if (!lb) return reply.code(404).send(fail(40404, '龙虎榜不存在'));
     const b = request.body || {};
+    const startPick = pickTime(b, ['start_at', 'start_time'], lb.start_time);
+    const endPick = pickTime(b, ['end_at', 'end_time'], lb.end_time);
+    if (startPick.provided || endPick.provided) {
+      const winErr = validateLeaderboardWindow(startPick.raw, endPick.raw, true, true);
+      if (winErr) return reply.code(400).send(fail(40001, winErr));
+    }
     if (b.tiers !== undefined) {
       const tv = validateTiers(b.tiers);
       if (!tv.ok) return reply.code(400).send(fail(40002, tv.msg));
@@ -256,8 +312,15 @@ export function registerResellAftersaleRoutes(app: FastifyInstance, db: Database
     if (str(b.status) === 'active' && activeLeaderboardConflict(db, num(lb.supply_captain_id), id))
       return reply.code(409).send(fail(40901, '同一供货团长同一时间只能生效一期龙虎榜'));
     db.run(
-      "UPDATE resell_leaderboards SET title = ?, reward_wechat_id = ?, status = ?, updated_at = datetime('now') WHERE id = ?",
-      [b.title !== undefined ? str(b.title) : String(lb.title), b.reward_wechat_id !== undefined ? str(b.reward_wechat_id) : String(lb.reward_wechat_id), b.status !== undefined ? str(b.status) : String(lb.status), id],
+      "UPDATE resell_leaderboards SET title = ?, reward_wechat_id = ?, status = ?, start_time = ?, end_time = ?, updated_at = datetime('now') WHERE id = ?",
+      [
+        b.title !== undefined ? str(b.title) : String(lb.title),
+        b.reward_wechat_id !== undefined ? str(b.reward_wechat_id) : String(lb.reward_wechat_id),
+        b.status !== undefined ? str(b.status) : String(lb.status),
+        str(startPick.raw),
+        str(endPick.raw),
+        id,
+      ],
     );
     return withData(computeLeaderboardRanking(db, id));
   });
@@ -270,7 +333,7 @@ export function registerResellAftersaleRoutes(app: FastifyInstance, db: Database
     return withData({ profile, snapshots });
   });
 
-  app.post<{ Params: { id: string }; Body: Q }>('/api/resell/activities/:id/rate-supplier', { preHandler: captainGuard(db, { empower: 'is_resell_captain' }) }, async (request, reply) => {
+  app.post<{ Params: { id: string }; Body: Q }>('/api/resell/activities/:id/rate-supplier', { preHandler: captainGuard(db, { empower: 'is_resell_captain', perm: 'resell_data' }) }, async (request, reply) => {
     const actId = num(request.params.id);
     const reseller = ctxOf(request).captainId;
     const act = db.get<Row>('SELECT * FROM activities WHERE id = ?', [actId]);

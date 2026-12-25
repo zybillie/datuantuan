@@ -98,6 +98,19 @@ export function validateTiers(tiers: unknown): { ok: boolean; msg: string; list:
   if (!Array.isArray(tiers)) return { ok: false, msg: '阶梯奖励须为数组', list: [] };
   if (tiers.length < 1) return { ok: false, msg: '至少配置 1 级阶梯奖励', list: [] };
   if (tiers.length > 10) return { ok: false, msg: '单期最多配置 10 级阶梯奖励', list: [] };
+  for (const t of tiers as unknown[]) {
+    if (!t || typeof t !== 'object') return { ok: false, msg: '阶梯奖励格式非法', list: [] };
+    const row = t as Row;
+    for (const k of ['threshold_amount_fen', 'reward_amount_fen']) {
+      const v = row[k];
+      if (v === undefined || v === null) continue;
+      if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 0 || v > 100_000_000)
+        return { ok: false, msg: k + ' 须为不超过 100000000 的非负整数（单位：分）', list: [] };
+    }
+    const c = row.threshold_order_count;
+    if (c !== undefined && c !== null && (typeof c !== 'number' || !Number.isSafeInteger(c) || c < 0 || c > 100_000))
+      return { ok: false, msg: 'threshold_order_count 须为不超过 100000 的非负整数', list: [] };
+  }
   return { ok: true, msg: '', list: tiers as Row[] };
 }
 
@@ -124,4 +137,38 @@ export function activeLeaderboardConflict(db: DatabaseClient, supplyCaptainId: n
     excludeId,
   ]);
   return !!row;
+}
+
+function parseTimeMs(v: unknown): number | null {
+  const s = v === undefined || v === null ? '' : String(v).trim();
+  if (!s) return null;
+  const iso = s.includes('T') ? s : s.replace(' ', 'T');
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function pickTime(b: Record<string, unknown>, keys: string[], fallback: unknown): { provided: boolean; raw: unknown } {
+  for (const k of keys) {
+    if (b[k] !== undefined && b[k] !== null) return { provided: true, raw: b[k] };
+  }
+  return { provided: false, raw: fallback };
+}
+
+/** 创建/更新龙虎榜时间窗：提供了时间则必须合法且 end > start；均未提供时兼容旧调用 */
+export function resolveLeaderboardWindow(
+  b: Record<string, unknown>,
+  current?: { start_time?: unknown; end_time?: unknown },
+): { ok: boolean; msg: string; start: string; end: string } {
+  const startPick = pickTime(b, ['start_at', 'start_time'], current?.start_time ?? '');
+  const endPick = pickTime(b, ['end_at', 'end_time'], current?.end_time ?? '');
+  const start = startPick.raw === undefined || startPick.raw === null ? '' : String(startPick.raw).trim();
+  const end = endPick.raw === undefined || endPick.raw === null ? '' : String(endPick.raw).trim();
+  const touched = startPick.provided || endPick.provided;
+  if (!touched && !current) return { ok: true, msg: '', start, end };
+  if (!touched && current) return { ok: true, msg: '', start, end };
+  const startMs = parseTimeMs(start);
+  const endMs = parseTimeMs(end);
+  if (startMs === null || endMs === null) return { ok: false, msg: '龙虎榜开始/结束时间须为合法时间', start, end };
+  if (!(endMs > startMs)) return { ok: false, msg: '龙虎榜结束时间必须晚于开始时间', start, end };
+  return { ok: true, msg: '', start, end };
 }
