@@ -333,6 +333,54 @@ async function run() {
     }
     step('普通团员不可越权改订单状态、批量发货或审核售后');
 
+    // 跨团长 / 普通团员越权修改他人团购活动与状态（IDOR 防护）
+    const capA = await devLogin(9101);
+    const capB = await devLogin(9201);
+    const ownerAct = await call('POST', '/api/activities', capA, {
+      title: 'IDOR测试团购',
+      description: '原描述',
+      goods: [{ goodsId: 8001, priceFen: 2990, stock: 50 }],
+    });
+    assert.equal(ownerAct.status, 201, JSON.stringify(ownerAct.body));
+    const ownerActId = Number(ownerAct.result.id);
+    const otherCapEdit = await call('PUT', '/api/activities/' + ownerActId, capB, {
+      title: '被跨团长篡改',
+      goods: [{ goodsId: 8001, priceFen: 1, stock: 999 }],
+    });
+    assert.equal(otherCapEdit.status, 403, JSON.stringify(otherCapEdit.body));
+    assert.equal(otherCapEdit.body.error_code, 40303);
+    const memberEdit = await call('PUT', '/api/activities/' + ownerActId, member, { title: '被买家篡改' });
+    assert.equal(memberEdit.status, 403, JSON.stringify(memberEdit.body));
+    assert.equal(memberEdit.body.error_code, 40303);
+    const otherCapStatus = await call('PUT', '/api/activities/' + ownerActId + '/status', capB, { status: 3 });
+    assert.equal(otherCapStatus.status, 403, JSON.stringify(otherCapStatus.body));
+    assert.equal(otherCapStatus.body.error_code, 40303);
+    const memberStatus = await call('PUT', '/api/activities/' + ownerActId + '/status', member, { status: 3 });
+    assert.equal(memberStatus.status, 403, JSON.stringify(memberStatus.body));
+    assert.equal(memberStatus.body.error_code, 40303);
+    // 确认库内未被篡改，且本人可正常修改与改状态
+    const actStill = db.get<{ title: string; status: number }>('SELECT title, status FROM activities WHERE id = ?', [ownerActId]);
+    assert.equal(actStill?.title, 'IDOR测试团购');
+    assert.equal(Number(actStill?.status), 1);
+    const ownerEditOk = await call('PUT', '/api/activities/' + ownerActId, capA, { title: '本人修改成功' });
+    assert.equal(ownerEditOk.status, 200, JSON.stringify(ownerEditOk.body));
+    const ownerStatusOk = await call('PUT', '/api/activities/' + ownerActId + '/status', capA, { status: 2 });
+    assert.equal(ownerStatusOk.status, 200, JSON.stringify(ownerStatusOk.body));
+    // 协管员未开 activity_manage 时返回 403/40321，开启后允许修改
+    const capAdminTok = await devLogin(9301);
+    db.run(
+      "INSERT OR REPLACE INTO captain_admins (captain_id, admin_user_id, status, invite_type, perm_activity_manage) VALUES (?, ?, 'active', 'test', 0)",
+      [9101, 9301],
+    );
+    const adminNoPerm = await call('PUT', '/api/activities/' + ownerActId, capAdminTok, { title: '无权限协管' });
+    assert.equal(adminNoPerm.status, 403, JSON.stringify(adminNoPerm.body));
+    assert.equal(adminNoPerm.body.error_code, 40321);
+    db.run("UPDATE captain_admins SET perm_activity_manage = 1 WHERE captain_id = ? AND admin_user_id = ?", [9101, 9301]);
+    const adminWithPerm = await call('PUT', '/api/activities/' + ownerActId, capAdminTok, { title: '有权限协管修改' });
+    assert.equal(adminWithPerm.status, 200, JSON.stringify(adminWithPerm.body));
+    db.run("DELETE FROM captain_admins WHERE captain_id = ? AND admin_user_id = ?", [9101, 9301]);
+    step('团购活动修改与改状态归属/协管权限校验（防跨团长 IDOR）');
+
     const logoutTok = await devLogin(9202);
     assert.equal((await call('GET', '/api/auth/me', logoutTok)).status, 200);
     assert.equal((await call('POST', '/api/auth/logout', logoutTok)).status, 200);

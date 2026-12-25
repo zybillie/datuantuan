@@ -1,9 +1,35 @@
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, type AuthUser } from '../middleware/auth.js';
+import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { captainBusinessBlock } from '../services/captain-status.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+
+function checkActivityManagePermission(
+  db: DatabaseClient,
+  authUser: AuthUser,
+  captainId: number,
+): { code: number; msg: string } | null {
+  const actorUserId = Number(authUser.userId);
+  if (actorUserId === captainId) {
+    return null;
+  }
+  if (resolvePlatformActor(db, authUser)) {
+    return null;
+  }
+  const ca = db.get<Record<string, unknown>>(
+    "SELECT id, perm_activity_manage FROM captain_admins WHERE captain_id = ? AND admin_user_id = ? AND status = 'active'",
+    [captainId, actorUserId],
+  );
+  if (!ca) {
+    return { code: 40303, msg: '无权修改他人团购活动' };
+  }
+  if (Number(ca.perm_activity_manage) !== 1) {
+    return { code: 40321, msg: '团长管理员未开启权限：activity_manage' };
+  }
+  return null;
+}
 
 export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient): void {
   app.get<{ Querystring: Record<string, unknown> }>('/api/activities', async (request) => {
@@ -116,6 +142,10 @@ export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient)
     if (!existing) {
       return reply.code(404).send(fail(40403, '团购活动不存在'));
     }
+    const denied = checkActivityManagePermission(db, request.authUser!, Number(existing.captain_id));
+    if (denied) {
+      return reply.code(403).send(fail(denied.code, denied.msg));
+    }
     const b = request.body || {};
     const fields: string[] = [];
     const params: SqlValue[] = [];
@@ -195,13 +225,18 @@ export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient)
       if (![1, 2, 3].includes(status)) {
         return reply.code(400).send(fail(40004, '活动状态非法（仅支持 1/2/3）'));
       }
-      const res = db.run("UPDATE activities SET status = ?, updated_at = datetime('now') WHERE id = ?", [
+      const existing = db.get<Record<string, unknown>>('SELECT * FROM activities WHERE id = ?', [id]);
+      if (!existing) {
+        return reply.code(404).send(fail(40403, '团购活动不存在'));
+      }
+      const denied = checkActivityManagePermission(db, request.authUser!, Number(existing.captain_id));
+      if (denied) {
+        return reply.code(403).send(fail(denied.code, denied.msg));
+      }
+      db.run("UPDATE activities SET status = ?, updated_at = datetime('now') WHERE id = ?", [
         status,
         id,
       ]);
-      if (res.changes === 0) {
-        return reply.code(404).send(fail(40403, '团购活动不存在'));
-      }
       return ok(db.get('SELECT * FROM activities WHERE id = ?', [id]));
     },
   );
