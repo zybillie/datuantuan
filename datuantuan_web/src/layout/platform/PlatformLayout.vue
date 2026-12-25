@@ -10,13 +10,14 @@
             </div>
             <el-scrollbar class="platform-menu-scroll">
                 <el-menu
+                    :key="menuRenderKey"
                     :default-active="activePath"
                     :collapse="collapsed"
                     router
                     unique-opened
                     class="platform-menu"
                 >
-                    <el-sub-menu v-for="group in PLATFORM_MENUS" :key="group.key" :index="group.key">
+                    <el-sub-menu v-for="group in visibleMenus" :key="group.key" :index="group.key">
                         <template #title>
                             <el-icon><component :is="group.icon" /></el-icon>
                             <span>{{ group.title }}</span>
@@ -73,7 +74,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { PLATFORM_MENUS } from '@/config/platformMenu'
+import { filterPlatformMenus } from '@/config/platformMenu'
 import { setThemeColor } from '@/utils/common'
 import { getPlatformActor, type PlatformActor } from '@/api/platform/auth'
 import { fetchPlatformMe, logoutPlatformAdmin } from '@/api/platform/http'
@@ -87,6 +88,12 @@ const actor = ref<PlatformActor | null>(getPlatformActor())
 const actorName = computed(() => actor.value?.nickname || actor.value?.username || '平台管理员')
 const actorRole = computed(() => actor.value?.roleName || actor.value?.roleCode || '未识别角色')
 const avatarText = computed(() => actorName.value.slice(0, 1) || '平')
+const visibleMenus = computed(() => filterPlatformMenus(actor.value))
+const menuRenderKey = computed(() => {
+    const current = actor.value
+    if (!current) return 'anonymous'
+    return `${current.username}|${current.roleCode}|${(current.permissions || []).join(',')}`
+})
 
 const activePath = computed(() => String(route.meta?.activeMenu || route.path))
 const pageTitle = computed(() => String(route.meta?.title || '经营概览'))
