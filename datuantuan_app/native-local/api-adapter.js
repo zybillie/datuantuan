@@ -149,7 +149,7 @@ function createApiAdapter(deps) {
         ui.uin = String(user.id || ui.uin || '');
         ui.user_id = user.id || ui.user_id || 0;
         if (user.nickname) ui.nickname = user.nickname;
-        if (user.avatarUrl) ui.avatar = user.avatarUrl;
+        var avUrl = resolveAvatarUrl(user.avatarUrl || user.avatar_url || user.avatar); if (avUrl) ui.avatar = avUrl;
         ui.access_token = token || ui.access_token || '';
         ui.expire_stoarge = Date.now() + 86400000;
         wx.setStorageSync('userinfo', ui);
@@ -521,7 +521,7 @@ function createApiAdapter(deps) {
       var res = cloneMockResult(u);
       if (userData) {
         if (userData.nickname) res.nick_name = userData.nickname;
-        if (userData.avatarUrl) res.avatar = userData.avatarUrl;
+        res.avatar = resolveAvatarUrl(userData.avatarUrl || userData.avatar_url || userData.avatar || res.avatar);
         if (userData.shopName && res.shop_status) res.shop_status.shop_name = userData.shopName;
         var capStatus = String(userData.effective_status || userData.business_status || '');
         if (capStatus) {
@@ -563,6 +563,7 @@ function createApiAdapter(deps) {
           res.center_menu_mod = Number(mode);
         }
       } catch (e) {}
+      res.avatar = resolveAvatarUrl(res.avatar);
       recordTrace('__apiHits', u);
       deliver(opts, kttOk(res), 200);
     }
@@ -2422,8 +2423,11 @@ function createApiAdapter(deps) {
     if (info.cover && typeof canvas.createImage === 'function') {
       try {
         var img = canvas.createImage();
-        img.onload = function () { paint(img); };
-        img.onerror = function () { paint(null); };
+        var settled = false;
+        var doneCover = function (v) { if (settled) return; settled = true; paint(v); };
+        setTimeout(function () { doneCover(null); }, 2500);
+        img.onload = function () { doneCover(img); };
+        img.onerror = function () { doneCover(null); };
         img.src = info.cover;
         return;
       } catch (e) {}

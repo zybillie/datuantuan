@@ -1,10 +1,14 @@
 <view bindtap="vu" class="m2" wx:if="{{showHintStep===1}}">
-    <a externalStyle="top: {{position.top+5}}px; right:{{position.right}}px;" src="wx/724c" vClass="d"></a>
-    <a externalStyle="top: {{position.top+10}}px;" src="wx/2c4b" vClass="bw4"></a>
+    <view style="position:fixed;top:{{position.top+10}}px;left:24rpx;right:24rpx;z-index:999;display:flex;align-items:center;justify-content:space-between;background:rgba(28,28,30,0.92);color:#FFFFFF;font-size:26rpx;padding:18rpx 24rpx;border-radius:14rpx;box-shadow:0 6rpx 20rpx rgba(0,0,0,0.18);">
+        <text catchtap="vv" style="margin-right:16rpx;color:#CCCCCC;font-size:30rpx;line-height:1;">×</text>
+        <text style="flex:1;">添加我的小程序，使用大团团更便利</text>
+        <text style="background:#07C160;color:#FFFFFF;padding:8rpx 22rpx;border-radius:8rpx;font-size:24rpx;margin-left:16rpx;">添加</text>
+    </view>
 </view>
 <view bindtap="vv" class="bw0" wx:if="{{showHintStep===2}}">
-    <view class="gk">
-        <a externalStyle="top: {{position.top+5}}px; right:{{position.right}}px;" src="wx/d444" vClass="d"></a>
-        <a externalStyle="top: {{position.top+15}}px;" src="wx/0020" vClass="bw5"></a>
+    <view style="position:fixed;top:{{position.top+16}}px;right:24rpx;z-index:999;background:rgba(28,28,30,0.92);color:#FFFFFF;font-size:26rpx;padding:24rpx 28rpx;border-radius:14rpx;line-height:1.6;">
+        <view>1. 点击右上角「···」</view>
+        <view>2. 选择「添加到我的小程序」</view>
+        <view style="margin-top:12rpx;color:#07C160;text-align:right;">我知道了</view>
     </view>
 </view>
