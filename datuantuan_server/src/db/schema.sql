@@ -810,3 +810,117 @@ CREATE TABLE IF NOT EXISTS points_orders (
 );
 CREATE INDEX IF NOT EXISTS idx_points_orders_captain ON points_orders (captain_id, status, id DESC);
 CREATE INDEX IF NOT EXISTS idx_points_orders_user ON points_orders (user_id, captain_id, id DESC);
+
+-- ===== Wave 2 补充：收藏与浏览 / 推广链接 / 渠道订阅码 / 卡券核销 =====
+
+-- 用户收藏（按 user_id 隔离，支持活动/商品）
+CREATE TABLE IF NOT EXISTS user_favorites (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  target_type TEXT NOT NULL, -- activity | goods
+  target_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL DEFAULT 0,
+  title TEXT NOT NULL DEFAULT '',
+  cover_url TEXT NOT NULL DEFAULT '',
+  price_fen INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (user_id, target_type, target_id)
+);
+CREATE INDEX IF NOT EXISTS idx_user_favorites_user ON user_favorites (user_id, created_at DESC, id DESC);
+
+-- 用户浏览记录（按 user_id + target 去重更新 viewed_at）
+CREATE TABLE IF NOT EXISTS user_browse_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  target_type TEXT NOT NULL, -- activity | goods
+  target_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL DEFAULT 0,
+  title TEXT NOT NULL DEFAULT '',
+  cover_url TEXT NOT NULL DEFAULT '',
+  price_fen INTEGER NOT NULL DEFAULT 0,
+  view_count INTEGER NOT NULL DEFAULT 1,
+  viewed_at TEXT NOT NULL DEFAULT (datetime('now')),
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (user_id, target_type, target_id)
+);
+CREATE INDEX IF NOT EXISTS idx_user_browse_history_user ON user_browse_history (user_id, viewed_at DESC, id DESC);
+
+-- 推广链接（按 captain_id 严格隔离）
+CREATE TABLE IF NOT EXISTS promo_links (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  code TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL DEFAULT '',
+  target_type TEXT NOT NULL, -- activity | goods | home | resell_invite
+  target_id INTEGER NOT NULL DEFAULT 0,
+  mini_path TEXT NOT NULL DEFAULT '',
+  share_url TEXT NOT NULL DEFAULT '',
+  click_count INTEGER NOT NULL DEFAULT 0,
+  status INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_promo_links_captain ON promo_links (captain_id, id DESC);
+
+-- 渠道订阅码（按 captain_id 严格隔离）
+CREATE TABLE IF NOT EXISTS channel_subscribe_codes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  code TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL DEFAULT '',
+  channel_tag TEXT NOT NULL DEFAULT '',
+  mini_path TEXT NOT NULL DEFAULT '',
+  share_url TEXT NOT NULL DEFAULT '',
+  scan_count INTEGER NOT NULL DEFAULT 0,
+  subscribe_count INTEGER NOT NULL DEFAULT 0,
+  status INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_channel_subscribe_codes_captain ON channel_subscribe_codes (captain_id, id DESC);
+
+-- 渠道订阅归因去重记录（同一用户扫同一渠道码只计一次 subscribe_count）
+CREATE TABLE IF NOT EXISTS channel_subscribe_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  channel_code_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (channel_code_id, user_id)
+);
+
+-- 卡券核销码（按 captain_id 严格隔离）
+CREATE TABLE IF NOT EXISTS voucher_codes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL DEFAULT 0,
+  code TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL DEFAULT '',
+  voucher_type TEXT NOT NULL DEFAULT 'exchange', -- exchange 兑换券 | discount 满减券 | service 服务券
+  face_value_fen INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'unused', -- unused | verified | expired | cancelled
+  expires_at TEXT NOT NULL DEFAULT '',
+  verified_at TEXT NOT NULL DEFAULT '',
+  verified_by INTEGER NOT NULL DEFAULT 0,
+  verified_by_name TEXT NOT NULL DEFAULT '',
+  remark TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_voucher_codes_captain ON voucher_codes (captain_id, status, id DESC);
+CREATE INDEX IF NOT EXISTS idx_voucher_codes_user ON voucher_codes (user_id, id DESC);
+
+-- 卡券核销流水
+CREATE TABLE IF NOT EXISTS voucher_verify_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  voucher_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL DEFAULT 0,
+  code TEXT NOT NULL,
+  title TEXT NOT NULL DEFAULT '',
+  operator_id INTEGER NOT NULL,
+  operator_name TEXT NOT NULL DEFAULT '',
+  remark TEXT NOT NULL DEFAULT '',
+  verified_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_voucher_verify_logs_captain ON voucher_verify_logs (captain_id, id DESC);

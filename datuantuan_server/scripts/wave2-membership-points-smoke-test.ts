@@ -398,6 +398,173 @@ async function main() {
     assert.equal(verify3.json().result.status, 'verified');
 
     okStep('积分订单发货、核销码校验、取消原子退积分与库存、防重退与跨团长 IDOR 防护全部通过');
+
+    // 7. 收藏与浏览（严格按 user_id 隔离、足迹去重更新、单删与清空）
+    const fav1 = await app.inject({
+      method: 'POST',
+      url: '/api/favorites',
+      headers: hBuyer1,
+      payload: { targetType: 'goods', targetId: goodsId },
+    });
+    assert.equal(fav1.statusCode, 200);
+    const fav1Id = fav1.json().result.id;
+    assert.equal(fav1.json().result.title, '大团团礼盒');
+
+    const fav1Dup = await app.inject({
+      method: 'POST',
+      url: '/api/favorites',
+      headers: hBuyer1,
+      payload: { targetType: 'goods', targetId: goodsId },
+    });
+    assert.equal(fav1Dup.statusCode, 200);
+    assert.equal(fav1Dup.json().result.id, fav1Id);
+
+    assert.equal((await app.inject({ method: 'GET', url: '/api/favorites', headers: hBuyer2 })).json().result.total, 0);
+    assert.equal((await app.inject({ method: 'DELETE', url: `/api/favorites/${fav1Id}`, headers: hBuyer2 })).statusCode, 403);
+    assert.equal((await app.inject({ method: 'DELETE', url: `/api/favorites/${fav1Id}`, headers: hBuyer1 })).statusCode, 200);
+
+    const bh1 = await app.inject({
+      method: 'POST',
+      url: '/api/browse-history',
+      headers: hBuyer1,
+      payload: { targetType: 'activity', targetId: actId },
+    });
+    assert.equal(bh1.statusCode, 200);
+    const bh1Id = bh1.json().result.id;
+    const bh1Again = await app.inject({
+      method: 'POST',
+      url: '/api/browse-history',
+      headers: hBuyer1,
+      payload: { targetType: 'activity', targetId: actId },
+    });
+    assert.equal(bh1Again.statusCode, 200);
+    assert.equal(bh1Again.json().result.id, bh1Id);
+    assert.equal(bh1Again.json().result.view_count, 2);
+
+    const bh2 = await app.inject({
+      method: 'POST',
+      url: '/api/browse-history',
+      headers: hBuyer1,
+      payload: { targetType: 'goods', targetId: goodsId },
+    });
+    assert.equal(bh2.statusCode, 200);
+    assert.equal((await app.inject({ method: 'GET', url: '/api/browse-history', headers: hBuyer1 })).json().result.total, 2);
+    assert.equal((await app.inject({ method: 'DELETE', url: `/api/browse-history?id=${bh1Id}`, headers: hBuyer2 })).statusCode, 403);
+    assert.equal((await app.inject({ method: 'DELETE', url: `/api/browse-history?id=${bh1Id}`, headers: hBuyer1 })).statusCode, 200);
+    assert.equal((await app.inject({ method: 'DELETE', url: '/api/browse-history', headers: hBuyer1 })).statusCode, 200);
+    assert.equal((await app.inject({ method: 'GET', url: '/api/browse-history', headers: hBuyer1 })).json().result.total, 0);
+    okStep('收藏与浏览记录 CRUD、去重计数、单删/清空与跨用户 IDOR 防护通过');
+
+    // 8. 推广链接（按 captain_id 严格隔离、自有域名链接、resolve 累加点击数）
+    const plRes = await app.inject({
+      method: 'POST',
+      url: '/api/promo-links',
+      headers: hCapA,
+      payload: { targetType: 'activity', targetId: actId },
+    });
+    assert.equal(plRes.statusCode, 200);
+    const pl = plRes.json().result;
+    assert.ok(pl.share_url.startsWith('https://pf.ntmanong.cn/p/'));
+    assert.ok(pl.mini_path.includes(`id=${actId}`));
+
+    const resolved1 = await app.inject({ method: 'GET', url: `/api/promo-links/resolve/${pl.code}` });
+    assert.equal(resolved1.statusCode, 200);
+    assert.equal(resolved1.json().result.click_count, 1);
+
+    assert.equal((await app.inject({ method: 'GET', url: '/api/promo-links', headers: hCapB })).json().result.total, 0);
+    assert.equal((await app.inject({ method: 'DELETE', url: `/api/promo-links/${pl.id}`, headers: hCapB })).statusCode, 403);
+    assert.equal((await app.inject({ method: 'DELETE', url: `/api/promo-links/${pl.id}`, headers: hCapA })).statusCode, 200);
+    okStep('推广链接生成、自有域名解析点击计数与跨团长 IDOR 防护通过');
+
+    // 9. 渠道订阅码（按 captain_id 严格隔离、扫码归因与自动关注团长）
+    const ccRes = await app.inject({
+      method: 'POST',
+      url: '/api/channel-codes',
+      headers: hCapA,
+      payload: { name: '线下海报A', channelTag: 'poster_a' },
+    });
+    assert.equal(ccRes.statusCode, 200);
+    const cc = ccRes.json().result;
+    assert.ok(cc.share_url.startsWith('https://pf.ntmanong.cn/c/'));
+
+    const sub1 = await app.inject({
+      method: 'POST',
+      url: `/api/channel-codes/${cc.code}/subscribe`,
+      headers: hBuyer2,
+    });
+    assert.equal(sub1.statusCode, 200);
+    assert.equal(sub1.json().result.followed, true);
+    assert.equal(sub1.json().result.newly_subscribed, true);
+    assert.equal(sub1.json().result.channel.scan_count, 1);
+    assert.equal(sub1.json().result.channel.subscribe_count, 1);
+
+    const sub2 = await app.inject({
+      method: 'POST',
+      url: `/api/channel-codes/${cc.code}/subscribe`,
+      headers: hBuyer2,
+    });
+    assert.equal(sub2.statusCode, 200);
+    assert.equal(sub2.json().result.channel.scan_count, 2);
+    assert.equal(sub2.json().result.channel.subscribe_count, 1);
+
+    const followHit = db.get<{ id: number }>('SELECT id FROM captain_follows WHERE follower_id = 802 AND captain_id = 701');
+    assert.ok(followHit?.id);
+
+    assert.equal((await app.inject({ method: 'GET', url: '/api/channel-codes', headers: hCapB })).json().result.total, 0);
+    assert.equal((await app.inject({ method: 'DELETE', url: `/api/channel-codes/${cc.id}`, headers: hCapB })).statusCode, 403);
+    assert.equal((await app.inject({ method: 'DELETE', url: `/api/channel-codes/${cc.id}`, headers: hCapA })).statusCode, 200);
+    okStep('渠道订阅码创建、扫码归因幂等计数、自动关注团长与跨团长 IDOR 防护通过');
+
+    // 10. 卡券核销（按 captain_id 严格隔离、防跨团长核销 403、防重复核销 409、防过期核销 409、核销日志）
+    const v1Res = await app.inject({
+      method: 'POST',
+      url: '/api/vouchers',
+      headers: hCapA,
+      payload: { title: '满50减10体验券', voucherType: 'discount', faceValueFen: 1000, userId: 801, expiresAt: '2099-12-31 23:59:59' },
+    });
+    assert.equal(v1Res.statusCode, 200);
+    const v1 = v1Res.json().result;
+    assert.ok(v1.code.startsWith('VCH'));
+
+    const vExpRes = await app.inject({
+      method: 'POST',
+      url: '/api/vouchers',
+      headers: hCapA,
+      payload: { title: '已过期测试券', expiresAt: '2020-01-01 00:00:00' },
+    });
+    assert.equal(vExpRes.statusCode, 200);
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/api/vouchers/verify', headers: hCapA, payload: { code: vExpRes.json().result.code } })).statusCode,
+      409,
+    );
+
+    assert.equal((await app.inject({ method: 'GET', url: '/api/vouchers', headers: hBuyer1 })).json().result.total, 1);
+    assert.equal((await app.inject({ method: 'GET', url: '/api/vouchers', headers: hBuyer2 })).json().result.total, 0);
+
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/api/vouchers/verify', headers: hCapB, payload: { code: v1.code } })).statusCode,
+      403,
+    );
+
+    const vfy1 = await app.inject({
+      method: 'POST',
+      url: '/api/vouchers/verify',
+      headers: hCapA,
+      payload: { code: v1.code, remark: '到店扫码核销' },
+    });
+    assert.equal(vfy1.statusCode, 200);
+    assert.equal(vfy1.json().result.voucher.status, 'verified');
+    assert.equal(vfy1.json().result.voucher.verified_by, 701);
+
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/api/vouchers/verify', headers: hCapA, payload: { code: v1.code } })).statusCode,
+      409,
+    );
+
+    assert.equal((await app.inject({ method: 'GET', url: '/api/vouchers/logs', headers: hCapA })).json().result.total, 1);
+    assert.equal((await app.inject({ method: 'GET', url: '/api/vouchers/logs', headers: hCapB })).json().result.total, 0);
+    okStep('卡券发放、有效期校验、原子核销防重 409、核销日志与跨团长 IDOR 防护通过');
+
     console.log(`\nWave 2 membership & points mall smoke test PASSED (${stepNo}/${stepNo} checks).`);
   } finally {
     await app.close();
