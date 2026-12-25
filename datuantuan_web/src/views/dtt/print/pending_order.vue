@@ -57,14 +57,14 @@
                     </div>
                     <div class="warn-line">
                         <el-icon color="#e6a23c"><WarningFilled /></el-icon>
-                        <span>您还未开启/下载拼多多打印组件，请打开后重试</span>
-                        <button type="button" class="warn-link" @click="ElMessage.info('请先安装并运行拼多多打印组件，然后按F5刷新页面')">
+                        <span>您还未开启/下载大团团打印组件，请打开后重试</span>
+                        <button type="button" class="warn-link" @click="ElMessage.info('请先安装并运行大团团打印组件，然后按F5刷新页面')">
                             还没下载？点击去下载
                         </button>
                     </div>
                     <div class="warn-line">
                         <el-icon color="#e6a23c"><WarningFilled /></el-icon>
-                        <span>无法识别到拼多多打印组件</span>
+                        <span>无法识别到大团团打印组件</span>
                         <button type="button" class="warn-link" @click="tutorialVisible = true">如何解决？查看教程</button>
                     </div>
                 </div>
@@ -290,7 +290,7 @@
 
         <el-dialog v-model="tutorialVisible" title="打印组件排查指引" width="460px">
             <p style="line-height: 1.8; color: #606266">
-                您还未安装或运行拼多多打印组件，请先安装或者运行，然后按F5刷新页面。
+                您还未安装或运行大团团打印组件，请先安装或者运行，然后按F5刷新页面。
             </p>
             <template #footer>
                 <el-button type="primary" @click="tutorialVisible = false">知道了</el-button>
@@ -300,11 +300,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
-import { defaultPrintOrders, type PrintOrderItem } from '@/api/dtt/logisticsSupply'
+import { type PrintOrderItem } from '@/api/dtt/logisticsSupply'
+import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
 
 const router = useRouter()
 const topTab = ref<'print' | 'template' | 'account'>('print')
@@ -319,7 +320,44 @@ const selectedTemplate = ref('')
 const page = ref(1)
 
 const provinces = ['北京市', '上海市', '江苏省', '浙江省', '广东省', '山东省', '四川省']
-const rows = ref<PrintOrderItem[]>(defaultPrintOrders.map(item => ({ ...item })))
+const rows = ref<PrintOrderItem[]>([])
+
+function mapOrderToPrintRow(order: OrderRecord): PrintOrderItem {
+    const shipped = order.orderStatus === '已发货' || order.orderStatus === '已完成'
+    return {
+        id: order.id,
+        orderNo: order.orderNo,
+        activityTitle: order.activityTitle,
+        groupInfo: `${order.followNo} ${order.nickname}`.trim(),
+        receiverName: order.receiverName,
+        receiverPhone: order.receiverPhone,
+        province: '',
+        address: order.address,
+        nickname: order.nickname,
+        goodsName: order.goodsName,
+        skuName: order.skuName,
+        quantity: order.quantity,
+        amount: order.amount,
+        orderTime: order.orderTime,
+        printStatus: '未打印',
+        shipStatus: shipped ? '已发货' : '未发货',
+        orderType: order.orderType === '帮卖团购' ? '帮卖订单' : '普通订单',
+        orderStatus: order.orderStatus === '已取消' ? '已取消' : '未取消',
+        aftersaleStatus: order.aftersaleStatus === '已退款' ? '已退款' : order.aftersaleStatus === '待退款' ? '售后中' : '未售后',
+        expressNo: order.expressNo || '',
+        remark: order.remark || '',
+        mergeable: false,
+    }
+}
+
+async function loadPendingOrders() {
+    try {
+        const res = await fetchOrders()
+        rows.value = (res.data || []).map(mapOrderToPrintRow)
+    } catch {
+        rows.value = []
+    }
+}
 const selectedRows = ref<PrintOrderItem[]>([])
 
 const templateList = ref([
@@ -383,12 +421,16 @@ function handleReset() {
 }
 
 function handlePrintSingle(_row: PrintOrderItem) {
-    ElMessage.warning('您还未安装或运行拼多多打印组件，请先安装或者运行，然后按F5刷新页面')
+    ElMessage.warning('您还未安装或运行大团团打印组件，请先安装或者运行，然后按F5刷新页面')
 }
 
 function handleBatchPrint() {
-    ElMessage.warning('您还未安装或运行拼多多打印组件，请先安装或者运行，然后按F5刷新页面')
+    ElMessage.warning('您还未安装或运行大团团打印组件，请先安装或者运行，然后按F5刷新页面')
 }
+
+onMounted(() => {
+    void loadPendingOrders()
+})
 </script>
 
 <style scoped>

@@ -66,7 +66,7 @@
             </div>
 
             <div class="go-toolbar">
-                <el-button disabled>批量发货</el-button>
+                <el-button :disabled="!pendingSelectedIds.length" @click="openBatchShip">批量发货</el-button>
                 <el-button @click="exportVisible = true">批量导出订单</el-button>
                 <el-button @click="printVisible = true">批量打印</el-button>
             </div>
@@ -86,7 +86,18 @@
                     <template #default="{ row }">￥{{ row.tradeAmount.toFixed(2) }}</template>
                 </el-table-column>
                 <el-table-column prop="status" label="团单状态" min-width="100" />
-                <el-table-column label="操作" min-width="96" />
+                <el-table-column label="操作" min-width="96">
+                    <template #default="{ row }">
+                        <el-button
+                            v-if="row.status === '待发货'"
+                            link
+                            type="primary"
+                            @click="openShipRows([row])"
+                        >
+                            发货
+                        </el-button>
+                    </template>
+                </el-table-column>
                 <template #empty>
                     <div class="go-empty">暂无数据</div>
                 </template>
@@ -157,7 +168,8 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
-import { fetchGroupOrders, exportCsv, type GroupOrderRecord } from '@/api/dtt/orders'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { fetchGroupOrders, exportCsv, shipOrdersRemote, type GroupOrderRecord } from '@/api/dtt/orders'
 
 const loading = ref(false)
 const list = ref<GroupOrderRecord[]>([])
@@ -172,6 +184,9 @@ const applied = reactive({ activityTitle: '', helpOwner: '', siteName: '' })
 const activityOptions = computed(() => [...new Set(list.value.map(i => i.activityTitle).filter(Boolean))])
 const helpOwnerOptions = computed(() => [...new Set(list.value.map(i => i.helpOwner).filter(Boolean))])
 const siteOptions = computed(() => [...new Set(list.value.map(i => i.siteName).filter(Boolean))])
+const pendingSelectedIds = computed(() =>
+    selectedRows.value.flatMap(row => row.pendingOrderIds || []).filter(Boolean)
+)
 
 const filteredList = computed(() => {
     return list.value.filter(item => {
@@ -191,12 +206,50 @@ const pagedList = computed(() => {
 async function loadData() {
     loading.value = true
     try {
-        // 原站实拍（含 live 采集）为「暂无数据 / 共有 0 条」：本地 mock 演示团单不作为原站数据展示
-        await fetchGroupOrders()
+        const res = await fetchGroupOrders()
+        list.value = res.data || []
+    } catch (err) {
         list.value = []
+        ElMessage.error(err instanceof Error ? err.message : '团单列表加载失败')
     } finally {
         loading.value = false
     }
+}
+
+async function openShipRows(rows: GroupOrderRecord[]) {
+    const ids = rows.flatMap(row => row.pendingOrderIds || []).filter(Boolean)
+    if (!ids.length) {
+        ElMessage.warning('所选团单没有待发货订单')
+        return
+    }
+    try {
+        const company = await ElMessageBox.prompt('请输入快递公司', '团单发货', {
+            confirmButtonText: '下一步',
+            cancelButtonText: '取消',
+            inputValue: '顺丰速运',
+            inputPattern: /\S+/,
+            inputErrorMessage: '快递公司不能为空',
+        })
+        const express = await ElMessageBox.prompt('请输入运单号前缀或运单号', '团单发货', {
+            confirmButtonText: '确认发货',
+            cancelButtonText: '取消',
+            inputValue: `DTT${Date.now().toString().slice(-8)}`,
+            inputPattern: /\S+/,
+            inputErrorMessage: '运单号不能为空',
+        })
+        const result = await shipOrdersRemote(ids, String(company.value || '').trim(), String(express.value || '').trim())
+        const okCount = Number((result as { succeededCount?: number }).succeededCount ?? ids.length)
+        const failCount = Number((result as { failedCount?: number }).failedCount ?? 0)
+        ElMessage.success(`发货完成：成功 ${okCount} 笔，失败 ${failCount} 笔`)
+        await loadData()
+    } catch (err) {
+        if (err === 'cancel' || err === 'close') return
+        ElMessage.error(err instanceof Error ? err.message : '发货失败')
+    }
+}
+
+function openBatchShip() {
+    void openShipRows(selectedRows.value)
 }
 
 function applyQuery() {

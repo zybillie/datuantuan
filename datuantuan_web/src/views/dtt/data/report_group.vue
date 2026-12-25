@@ -93,6 +93,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
 
 interface ReportRow {
   activityName: string
@@ -206,7 +207,7 @@ function nextPage() {
 function exportReport() {
   const dimText = applied.dimension === 'leader' ? '按团长汇总' : '按物流类型汇总'
   const dateText = applied.timeType === 'day' ? applied.dateValue : applied.monthValue
-  const now = new Date().toISOString().slice(0, 16).replace('T', ' ')
+  const now = formatChinaDateTimeMinute()
   generatedReports.value.unshift({
     createdAt: now,
     name: `团经营数据报表_${applied.activityName}_${dimText}_${dateText}.csv`,

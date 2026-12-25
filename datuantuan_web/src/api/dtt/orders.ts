@@ -1,13 +1,16 @@
-import { dttRequest, USE_MOCK } from './request'
+import { apiRequest, USE_MOCK } from './request'
+import { escapeCsvCell } from '@/utils/dttFormat'
 import { loadMockData, saveMockData } from './mockStore'
 import {
   batchShipOrdersApi,
   createAfterSaleApi,
   fetchAfterSalesPage,
   fetchOrdersPage,
+  fetchPickupPointsPage,
   reviewAfterSaleApi,
   updateOrderStatusApi,
 } from './realApi'
+import { fenToYuan } from './money'
 
 export type OrderChannel = 'group' | 'mall' | 'integral' | 'local_life'
 
@@ -90,6 +93,8 @@ export interface GroupOrderRecord {
     status: '待发货' | '已发货'
     createTime: string
     expressInfo?: string
+    orderIds?: string[]
+    pendingOrderIds?: string[]
 }
 
 export interface VerificationLog {
@@ -580,11 +585,7 @@ const DEFAULT_ROUTES: DistributionRouteRecord[] = [
 ]
 
 export function exportCsv(filename: string, headers: string[], rows: (string | number)[][]) {
-    const escapeCell = (val: string | number) => {
-        const str = String(val ?? '')
-        return '"' + str.replace(/"/g, '""') + '"'
-    }
-    const csv = '\uFEFF' + [headers.map(escapeCell).join(','), ...rows.map(r => r.map(escapeCell).join(','))].join('\n')
+    const csv = '\uFEFF' + [headers.map(escapeCsvCell).join(','), ...rows.map(r => r.map(escapeCsvCell).join(','))].join('\n')
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -603,17 +604,19 @@ export async function fetchOrders(channel?: OrderChannel) {
         return { code: 0, msg: 'ok', data: mock() }
     }
     if (channel && channel !== 'group') {
-        return dttRequest<OrderRecord[]>(
-            { url: '/ktt_order/business/pc/search_order_in_activity', method: 'POST', data: { channel } },
-            mock
-        )
+        try {
+            const page = await fetchOrdersPage({ page: 1, pageSize: 100, channel })
+            const list = channel ? page.list.filter((item) => item.channel === channel) : page.list
+            return { code: 0, msg: 'ok', data: list }
+        } catch {
+            return { code: 0, msg: 'ok', data: [] }
+        }
     }
     try {
         const page = await fetchOrdersPage({ page: 1, pageSize: 100 })
-        saveMockData('orders_list', page.list)
         return { code: 0, msg: 'ok', data: page.list }
     } catch {
-        return { code: 0, msg: 'ok', data: mock() }
+        return { code: 0, msg: 'ok', data: [] }
     }
 }
 
@@ -677,11 +680,105 @@ export async function saveBatchRefundTasks(_list: BatchRefundTask[]) {
     // 批量退款任务由 POST /api/orders/batch-refund-tasks 落库，前端不再写本地 mock
 }
 
+function pickApiList(result: unknown): Record<string, any>[] {
+    if (Array.isArray(result)) return result as Record<string, any>[]
+    if (result && typeof result === 'object' && Array.isArray((result as { list?: unknown }).list)) {
+        return (result as { list: Record<string, any>[] }).list
+    }
+    return []
+}
+
+async function fetchAllPagedRows(url: string, extra: Record<string, unknown> = {}) {
+    const rows: Record<string, any>[] = []
+    let page = 1
+    while (page <= 50) {
+        const result = await apiRequest<Record<string, any>>({
+            url,
+            method: 'GET',
+            params: { page, pageSize: 100, ...extra },
+        })
+        const list = pickApiList(result)
+        rows.push(...list)
+        const total = Number(result?.total ?? rows.length)
+        if (!list.length || rows.length >= total || list.length < 100) break
+        page += 1
+    }
+    return rows
+}
+
+function isPendingShipStatus(status: number) {
+    return status === 10 || status === 20
+}
+
+function isCancelledStatus(status: number) {
+    return status === 50 || status === 60
+}
+
 export async function fetchGroupOrders() {
-    return dttRequest<GroupOrderRecord[]>(
-        { url: '/ktt_order/business/pc/batch_delivery/list', method: 'POST' },
-        () => loadMockData<GroupOrderRecord[]>('orders_group_orders', DEFAULT_GROUP_ORDERS)
-    )
+    if (USE_MOCK) {
+        return { code: 0, msg: 'ok', data: loadMockData<GroupOrderRecord[]>('orders_group_orders', DEFAULT_GROUP_ORDERS) }
+    }
+    const [orders, activities, pickupPage] = await Promise.all([
+        fetchAllPagedRows('/api/orders'),
+        fetchAllPagedRows('/api/activities'),
+        fetchPickupPointsPage({ page: 1, pageSize: 100 }).catch(() => ({ list: [] as Record<string, any>[] })),
+    ])
+    const activityTitleById = new Map<string, string>()
+    for (const activity of activities) {
+        activityTitleById.set(String(activity.id), String(activity.title || `团购活动 #${activity.id}`))
+    }
+    const siteNameById = new Map<string, string>()
+    for (const site of pickupPage.list || []) {
+        siteNameById.set(String(site.id), String(site.name || ''))
+    }
+
+    const grouped = new Map<string, GroupOrderRecord>()
+    for (const row of orders) {
+        const status = Number(row.status)
+        if (isCancelledStatus(status)) continue
+        const activityId = String(row.activity_id || row.activityId || '0')
+        const resellId = Number(row.resell_captain_id || row.resellCaptainId || 0)
+        const pickupId = String(row.pickup_point_id || row.pickupPointId || '')
+        const siteName =
+            String(row.pickup_point_name || row.pickupPointName || '').trim() ||
+            siteNameById.get(pickupId) ||
+            String(row.receiver_address || row.receiverAddress || '').trim() ||
+            '未指定提货点'
+        const helpOwner = resellId > 0 ? `帮卖团长 #${resellId}` : '本团'
+        const key = `${activityId}|${resellId}|${siteName}`
+        const orderId = String(row.id)
+        const amount = fenToYuan(row.paid_amount_fen ?? row.paidAmountFen ?? row.total_amount_fen ?? row.totalAmountFen)
+        const createdAt = String(row.created_at || row.createdAt || row.paid_at || '')
+        const existing = grouped.get(key)
+        if (!existing) {
+            grouped.set(key, {
+                id: key,
+                groupOrderNo: `TD${activityId}-${resellId || '0'}-${pickupId || 'NA'}`,
+                helpOwner,
+                activityTitle: activityTitleById.get(activityId) || (activityId !== '0' ? `团购活动 #${activityId}` : '团购订单'),
+                siteName,
+                orderCount: 1,
+                tradeAmount: amount,
+                status: isPendingShipStatus(status) ? '待发货' : '已发货',
+                createTime: createdAt,
+                expressInfo: [row.express_company, row.express_no].filter(Boolean).join(' ') || undefined,
+                orderIds: [orderId],
+                pendingOrderIds: isPendingShipStatus(status) ? [orderId] : [],
+            })
+            continue
+        }
+        existing.orderCount += 1
+        existing.tradeAmount = Number((existing.tradeAmount + amount).toFixed(2))
+        existing.orderIds = [...(existing.orderIds || []), orderId]
+        if (isPendingShipStatus(status)) {
+            existing.status = '待发货'
+            existing.pendingOrderIds = [...(existing.pendingOrderIds || []), orderId]
+        }
+        if (createdAt && (!existing.createTime || createdAt < existing.createTime)) {
+            existing.createTime = createdAt
+        }
+    }
+    return { code: 0, msg: 'ok', data: Array.from(grouped.values()) }
 }
 
 export async function saveGroupOrders(list: GroupOrderRecord[]) {
@@ -732,10 +829,20 @@ export async function savePickupSites(list: PickupSiteRecord[]) {
 }
 
 export async function fetchSiteCategories() {
-    return dttRequest<string[]>(
-        { url: '/ktt_gateway/activity/site/category/query', method: 'POST' },
-        () => loadMockData<string[]>('pickup_site_categories', DEFAULT_SITE_CATEGORIES)
-    )
+    if (USE_MOCK) {
+        return { code: 0, msg: 'ok', data: loadMockData<string[]>('pickup_site_categories', DEFAULT_SITE_CATEGORIES) }
+    }
+    try {
+        const sites = await fetchPickupSites()
+        const cats = new Set<string>(['未分类'])
+        for (const site of sites.data || []) {
+            const name = String(site.category || '').trim()
+            if (name) cats.add(name)
+        }
+        return { code: 0, msg: 'ok', data: Array.from(cats) }
+    } catch {
+        return { code: 0, msg: 'ok', data: ['未分类'] }
+    }
 }
 
 export async function saveSiteCategories(list: string[]) {

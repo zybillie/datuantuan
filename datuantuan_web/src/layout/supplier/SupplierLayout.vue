@@ -6,7 +6,7 @@
           <span class="sup-logo-heart">❤</span>
         </div>
         <div v-if="!collapsed" class="sup-brand-text">
-          <div class="sup-brand-main">快团团</div>
+          <div class="sup-brand-main">大团团</div>
           <div class="sup-brand-sub">供货商版本</div>
         </div>
       </div>
@@ -68,31 +68,6 @@
             <el-icon><QuestionFilled /></el-icon>
             <span>帮助中心</span>
           </a>
-          <a
-            :href="csHref"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="sup-top-entry"
-          >
-            <el-icon><Headset /></el-icon>
-            <span>官方客服</span>
-          </a>
-          <div class="sup-msg-wrap">
-            <a
-              :href="chatHref"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="sup-top-entry"
-              @click="showMsgTip = false"
-            >
-              <el-icon><ChatDotRound /></el-icon>
-              <span>消息</span>
-            </a>
-            <div v-if="showMsgTip" class="sup-msg-tip">
-              <span>打开消息页面，才可保证消息正常分流</span>
-              <button type="button" class="sup-msg-tip-close" @click.stop="showMsgTip = false">×</button>
-            </div>
-          </div>
 
           <el-dropdown trigger="click" @command="handleAccountCmd">
             <div class="sup-user-trigger">
@@ -155,16 +130,13 @@ const menus = SUPPLIER_SIDEBAR_MENUS
 const account = SUPPLIER_ACCOUNT
 
 const collapsed = ref(false)
-const showMsgTip = ref(true)
 const noticeVisible = ref(false)
 
 const helpHref = computed(() => router.resolve('/supplier/help_center/investmentPromotion').href)
-const csHref = computed(() => router.resolve('/supplier/customer_service').href)
-const chatHref = computed(() => router.resolve('/supplier/chat').href)
 
 const headerTitle = computed(() => {
   const matched = menus.find((m) => m.activePatterns.some((pat) => new RegExp(pat).test(route.path)))
-  return (route.meta?.headerTitle as string) || matched?.title || (route.meta?.title as string) || '快团团供货商平台'
+  return (route.meta?.headerTitle as string) || matched?.title || (route.meta?.title as string) || '大团团供货商平台'
 })
 
 const breadcrumbs = computed<BreadcrumbItem[]>(() => {
@@ -172,12 +144,6 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => {
     return [
       { title: '商品库', path: '/supplier/brand_goods/list?status=10' },
       { title: '编辑草稿' },
-    ]
-  }
-  if (route.path === '/supplier/send_samples_sticker' && route.query.mode === 'make') {
-    return [
-      { title: '寄样贴纸', path: '/supplier/send_samples_sticker' },
-      { title: '制作寄样贴纸' },
     ]
   }
   return (route.meta?.breadcrumb as BreadcrumbItem[]) || []

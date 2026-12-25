@@ -1,6 +1,6 @@
 <template>
   <div class="sup-ph-card">
-    <div class="sup-ph-badge">快团团供货商平台</div>
+    <div class="sup-ph-badge">大团团供货商平台</div>
     <h2 class="sup-ph-title">{{ moduleTitle }}</h2>
     <p class="sup-ph-desc">
       当前页面路由 <code>{{ route.fullPath }}</code> 属于供应商后台业务模块（待 B 线合入后自动承接），已保持在供货商后台框架内。

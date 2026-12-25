@@ -74,7 +74,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { filterPlatformMenus, hasPlatformPermission } from '@/config/platformMenu'
+import { filterPlatformMenus } from '@/config/platformMenu'
 import { setThemeColor } from '@/utils/common'
 import { getPlatformActor, type PlatformActor } from '@/api/platform/auth'
 import { fetchPlatformMe, logoutPlatformAdmin } from '@/api/platform/http'
@@ -117,15 +117,19 @@ function onThemeChange(color: string | null) {
 }
 
 async function refreshActor() {
-    const cached = getPlatformActor()
-    if (cached && !hasPlatformPermission(cached, 'dashboard:read')) {
-        actor.value = cached
-        return
-    }
     try {
         actor.value = await fetchPlatformMe()
+        if (!actor.value?.roleCode) {
+            await router.replace('/platform/login')
+        }
     } catch {
         actor.value = getPlatformActor()
+        if (!actor.value) {
+            await router.replace({
+                path: '/platform/login',
+                query: { redirect: route.fullPath || '/platform/dashboard' },
+            })
+        }
     }
 }
 

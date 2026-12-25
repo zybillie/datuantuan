@@ -99,10 +99,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { WarningFilled } from '@element-plus/icons-vue'
-import { defaultSupplyOrders, type SupplyPurchaseOrder } from '@/api/dtt/logisticsSupply'
+import { type SupplyPurchaseOrder } from '@/api/dtt/logisticsSupply'
+import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
+import { createBatchRefundTaskApi } from '@/api/dtt/remainingOps'
 
 const aftersaleOptions = [
     '全选',
@@ -118,7 +120,36 @@ const aftersaleOptions = [
     '(系统)关闭'
 ]
 
-const rows = ref<SupplyPurchaseOrder[]>(defaultSupplyOrders.map(item => ({ ...item })))
+const rows = ref<SupplyPurchaseOrder[]>([])
+
+function mapOrderToSupplyRow(order: OrderRecord): SupplyPurchaseOrder {
+    return {
+        id: order.id,
+        purchaseNo: order.orderNo,
+        activityTitle: order.activityTitle,
+        goodsName: order.goodsName,
+        supplierName: order.supplyOwner,
+        followNo: order.followNo,
+        nickname: order.nickname,
+        receiverName: order.receiverName,
+        receiverPhone: order.receiverPhone,
+        address: order.address,
+        quantity: order.quantity,
+        purchaseAmount: order.amount,
+        orderStatus: order.orderStatus === '已发货' || order.orderStatus === '已完成' ? '已发货' : '待发货',
+        aftersaleStatus: order.aftersaleStatus === '无售后' ? '未发起售后' : order.aftersaleStatus,
+        orderTime: order.orderTime,
+    }
+}
+
+async function loadRefundOrders() {
+    try {
+        const res = await fetchOrders()
+        rows.value = (res.data || []).map(mapOrderToSupplyRow)
+    } catch {
+        rows.value = []
+    }
+}
 const selectedRows = ref<SupplyPurchaseOrder[]>([])
 const page = ref(1)
 const pageSize = ref(50)
@@ -170,14 +201,29 @@ async function confirmBatchRefund() {
             '高危操作确认',
             { type: 'warning', confirmButtonText: '确认退款', cancelButtonText: '取消' }
         )
-        selectedRows.value.forEach(r => {
-            r.aftersaleStatus = '(系统)退款成功'
+        const items = selectedRows.value
+            .map((row) => ({ orderId: Number(row.id), reason: '批量退款' }))
+            .filter((item) => Number.isFinite(item.orderId) && item.orderId > 0)
+        if (!items.length) {
+            ElMessage.warning('所选订单缺少有效订单 ID，无法提交退款')
+            return
+        }
+        await createBatchRefundTaskApi({
+            orderIds: items.map((item) => item.orderId),
+            items,
+            reason: '批量退款',
         })
-        ElMessage.success(`已完成 ${selectedRows.value.length} 笔进货订单批量退款`)
-    } catch {
-        // canceled
+        ElMessage.success(`已提交 ${items.length} 笔订单批量退款`)
+        await loadRefundOrders()
+    } catch (err) {
+        if (err === 'cancel' || err === 'close') return
+        ElMessage.error(err instanceof Error ? err.message : '批量退款提交失败')
     }
 }
+
+onMounted(() => {
+    void loadRefundOrders()
+})
 </script>
 
 <style scoped>

@@ -70,17 +70,41 @@ export function isPlatformAppPath(pathname = typeof location === 'undefined' ? '
 }
 
 function allowSilentDevLogin(): boolean {
+  if (!import.meta.env.DEV) return false
   if (isPlatformAppPath()) return false
   if (isDevLoginBlocked()) return false
   const flag = String(import.meta.env.VITE_ALLOW_DEV_LOGIN || '').trim().toLowerCase()
   if (flag === 'false' || flag === '0') return false
   if (flag === 'true' || flag === '1') return true
-  if (import.meta.env.DEV) return true
-  if (typeof location !== 'undefined') {
-    const host = location.hostname
-    if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local')) return true
-  }
   return true
+}
+
+type DttAuthFailureHandler = (redirectPath: string) => void
+
+let dttAuthFailureHandler: DttAuthFailureHandler | null = null
+
+export function setDttAuthFailureHandler(handler: DttAuthFailureHandler | null) {
+  dttAuthFailureHandler = handler
+}
+
+export function currentDttPath(): string {
+  if (typeof location === 'undefined') return '/groups'
+  return `${location.pathname}${location.search}` || '/groups'
+}
+
+export function redirectToDttLogin(redirectPath = currentDttPath()) {
+  clearAuthStorage()
+  const safeRedirect =
+    redirectPath.startsWith('/') && !redirectPath.startsWith('/login') && !redirectPath.startsWith('/platform')
+      ? redirectPath
+      : '/groups'
+  if (dttAuthFailureHandler) {
+    dttAuthFailureHandler(safeRedirect)
+    return
+  }
+  if (typeof location !== 'undefined' && location.pathname !== '/login') {
+    location.assign(`/login?redirect=${encodeURIComponent(safeRedirect)}`)
+  }
 }
 
 function isDevLoginBlocked(): boolean {
@@ -227,6 +251,44 @@ export async function fetchCurrentUser() {
   return apiRequest<Record<string, unknown>>({ url: '/api/auth/me', method: 'GET' })
 }
 
+export async function loginWithWxCode(code: string) {
+  const wxCode = String(code || '').trim()
+  if (!wxCode) throw new Error('请输入微信登录 code')
+  const response = await axios.post(
+    `${resolveApiOrigin()}/api/auth/wx-login`,
+    { code: wxCode },
+    { timeout: 15000, headers: { 'Content-Type': 'application/json' } },
+  )
+  const result = unwrapEnvelope<{ token: string; user: Record<string, unknown> }>(response.data)
+  if (!result?.token) throw new Error('微信登录未返回 token')
+  setStoredToken(result.token)
+  setStoredUser(result.user || null)
+  clearDevLoginBlocked()
+  return result
+}
+
+export async function loginWithAccessToken(token: string) {
+  const accessToken = String(token || '').trim()
+  if (!accessToken) throw new Error('请输入 Access Token')
+  setStoredToken(accessToken)
+  try {
+    const response = await axios.get(`${resolveApiOrigin()}/api/auth/me`, {
+      timeout: 15000,
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'ktt-token': accessToken,
+      },
+    })
+    const user = unwrapEnvelope<Record<string, unknown>>(response.data)
+    setStoredUser(user || null)
+    clearDevLoginBlocked()
+    return { token: accessToken, user }
+  } catch (error) {
+    clearAuthStorage()
+    throw error
+  }
+}
+
 function isUnauthorized(error: any): boolean {
   const status = error?.response?.status
   const code = Number(error?.response?.data?.error_code || 0)
@@ -256,10 +318,12 @@ export async function apiRequest<T = any>(config: AxiosRequestConfig, retried = 
     }
     return await rawApiRequest<T>(nextConfig)
   } catch (error: any) {
-    if (!retried && !isAuthEndpoint && !isPlatformAppPath() && isUnauthorized(error) && allowSilentDevLogin()) {
-      clearAuthStorage()
-      const token = await silentDevLogin()
-      if (token) return apiRequest<T>(config, true)
+    if (!retried && !isAuthEndpoint && !isPlatformAppPath() && isUnauthorized(error)) {
+      redirectToDttLogin()
+      const wrapped = new Error('登录已失效，请重新登录') as Error & { error_code?: number; status?: number }
+      wrapped.error_code = Number(error?.response?.data?.error_code || 40101)
+      wrapped.status = 401
+      throw wrapped
     }
     const backendMsg = error?.response?.data?.error_msg
     const errorCode = Number(error?.response?.data?.error_code || error?.error_code || 0)

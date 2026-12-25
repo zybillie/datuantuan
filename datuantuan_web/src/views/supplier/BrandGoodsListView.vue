@@ -3,7 +3,7 @@
     <div class="sup-gl-banner">
       <el-icon color="#3a7afe"><InfoFilled /></el-icon>
       <span>
-        商品成功发布后（即进入在售中状态）可入驻供货商平台获得免费曝光！<span class="sup-red">快团团渠道所有订单必须严格保证【无痕发货】</span>
+        商品成功发布后（即进入在售中状态）可入驻供货商平台获得免费曝光！<span class="sup-red">大团团渠道所有订单必须严格保证【无痕发货】</span>
       </span>
     </div>
 

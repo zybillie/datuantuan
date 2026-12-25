@@ -37,5 +37,8 @@ export default defineConfig({
             assets: fileURLToPath(new URL('./src/assets', import.meta.url)),
             'vue-i18n': 'vue-i18n/dist/vue-i18n.cjs.js'
         }
+    },
+    build: {
+        sourcemap: false
     }
 })

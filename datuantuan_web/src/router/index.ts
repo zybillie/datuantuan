@@ -9,6 +9,7 @@ import { supplierTrackBRoutes } from './supplierTrackB'
 import { platformRoutes } from './platform'
 import { getPlatformActor, getPlatformToken, setPlatformAuthFailureHandler } from '@/api/platform/auth'
 import { firstAllowedPlatformPath, hasPlatformPermission } from '@/config/platformMenu'
+import { getStoredToken, setDttAuthFailureHandler } from '@/api/dtt/request'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
@@ -30,9 +31,6 @@ const childrenRoutes: RouteRecordRaw[] = ALL_DTT_ROUTES.filter(item => !STANDALO
             title: ROUTE_TITLE_OVERRIDES[item.path] || item.title,
             headerTitle: item.headerTitle,
             activeMenu: item.activeMenu || item.path,
-            ...(item.path === '/orders/local_life/order_list'
-                ? { breadcrumbs: [{ label: '订单管理' }, { label: '本地生活订单' }] }
-                : {}),
             slug: item.slug,
             viewKey: item.viewKey
         }
@@ -123,29 +121,6 @@ const subpageRoutes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/data/crm/detail',
-        name: 'data_crm_detail',
-        component: () => import('@/views/dtt/data/crm_detail.vue'),
-        meta: {
-            title: '查看用户',
-            breadcrumbs: [{ label: '团员运营', to: '/data/crm' }, { label: '查看用户' }],
-            activeMenu: '/data/crm',
-            slug: 'data_crm_detail',
-            viewKey: 'data/crm_detail'
-        }
-    },
-    {
-        path: '/local_life/edit',
-        name: 'local_life_edit',
-        component: () => import('@/views/dtt/local_life/edit.vue'),
-        meta: {
-            title: '本地生活 > 添加商品',
-            activeMenu: '/orders/local_life/order_list',
-            slug: 'local_life_edit',
-            viewKey: 'local_life/edit'
-        }
-    },
-    {
         path: '/orders/order_detail',
         name: 'orders-order-detail',
         component: () => import('@/views/dtt/orders/order_detail.vue'),
@@ -160,6 +135,12 @@ const subpageRoutes: RouteRecordRaw[] = [
 ]
 
 const routes: RouteRecordRaw[] = [
+    {
+        path: '/login',
+        name: 'dtt_login',
+        component: () => import('@/views/dtt/login.vue'),
+        meta: { public: true, title: '登录' }
+    },
     {
         path: '/print/pendingOrder',
         name: 'print_pendingOrder',
@@ -197,6 +178,15 @@ setPlatformAuthFailureHandler((redirectPath) => {
     void router.replace({
         path: '/platform/login',
         query: { redirect: redirectPath || current.fullPath || '/platform/dashboard' },
+    })
+})
+
+setDttAuthFailureHandler((redirectPath) => {
+    const current = router.currentRoute.value
+    if (current.path === '/login') return
+    void router.replace({
+        path: '/login',
+        query: { redirect: redirectPath || current.fullPath || '/groups' },
     })
 })
 
@@ -238,6 +228,20 @@ router.beforeEach((to, _from, next) => {
                 return
             }
         }
+    }
+
+    const isPublicRoute = Boolean(to.meta?.public) || to.path === '/login'
+    if (!isPlatformRoute && !isPublicRoute && !getStoredToken()) {
+        next({
+            path: '/login',
+            query: { redirect: to.fullPath || '/groups' },
+        })
+        return
+    }
+    if (to.path === '/login' && getStoredToken()) {
+        const redirect = String(to.query.redirect || '')
+        next(redirect.startsWith('/') && !redirect.startsWith('/login') && !redirect.startsWith('/platform') ? redirect : '/groups')
+        return
     }
     next()
 })

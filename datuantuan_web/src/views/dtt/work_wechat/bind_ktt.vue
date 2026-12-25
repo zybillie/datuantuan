@@ -11,7 +11,7 @@
 
         <el-card shadow="never">
             <div class="ww-toolbar">
-                <el-button type="primary" color="#07c160" @click="dialogVisible = true">绑定快团团团长</el-button>
+                <el-button type="primary" color="#07c160" @click="dialogVisible = true">绑定大团团团长</el-button>
             </div>
 
             <el-table :data="rows" border stripe style="margin-top: 16px">
@@ -33,10 +33,10 @@
             </el-table>
         </el-card>
 
-        <el-dialog v-model="dialogVisible" title="绑定快团团团长账号" width="460px">
+        <el-dialog v-model="dialogVisible" title="绑定大团团团长账号" width="460px">
             <el-form :model="form" label-width="95px">
                 <el-form-item label="团长昵称" required>
-                    <el-input v-model="form.leaderName" placeholder="请输入快团团团长昵称" />
+                    <el-input v-model="form.leaderName" placeholder="请输入大团团团长昵称" />
                 </el-form-item>
                 <el-form-item label="团长 ID" required>
                     <el-input v-model="form.leaderId" placeholder="如 KTT-809321" />
