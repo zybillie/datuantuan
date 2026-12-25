@@ -1006,9 +1006,33 @@ function createApiAdapter(deps) {
     });
   }
 
+  function extractParamFromPathParamOrUrl(b, opts, keys) {
+    try {
+      var urls = [];
+      if (opts && opts.url) urls.push(String(opts.url));
+      if (b && b.pathParam) {
+        var pp = typeof b.pathParam === 'string' ? JSON.parse(b.pathParam) : b.pathParam;
+        if (pp && pp.pageUrl) urls.push(String(pp.pageUrl));
+      }
+      for (var i = 0; i < urls.length; i++) {
+        var qs = urls[i].split('?')[1] || '';
+        if (!qs) continue;
+        for (var k = 0; k < keys.length; k++) {
+          var re = new RegExp('(?:^|&)' + keys[k] + '=([^&]+)');
+          var m = qs.match(re);
+          if (m && m[1]) {
+            try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+          }
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function handleCaptainHomePage(u, opts) {
     var b = safeParseBody(opts.data);
-    var rawNo = b.user_no || b.userNo || b.owner_user_no || b.ownerUserNo || b.target_user_no || b.targetUserNo || b.captain_id || b.captainId || '';
+    var rawNo = b.user_no || b.userNo || b.owner_user_no || b.ownerUserNo || b.target_user_no || b.targetUserNo || b.captain_id || b.captainId ||
+      extractParamFromPathParamOrUrl(b, opts, ['user_no', 'userNo', 'owner_user_no', 'ownerUserNo', 'captain_id', 'captainId']) || '';
     var captainId = Number(b.captain_id || b.captainId || 0) || parseCaptainIdFromUserNo(rawNo);
     if (!captainId) {
       deliverRealError(u, opts, 'captain_home_missing_id');
@@ -1136,20 +1160,66 @@ function createApiAdapter(deps) {
     }
   }
 
+  function fetchPublicActivityById(actId, cb) {
+    var tok = getToken();
+    rawRequest('GET', '/api/activities/' + actId, undefined, tok, function (err, r) {
+      if (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) {
+        cb(null, r.data.result);
+        return;
+      }
+      if (tok) {
+        rawRequest('GET', '/api/activities/' + actId, undefined, '', function (err2, r2) {
+          if (!err2 && r2 && r2.statusCode === 200 && r2.data && r2.data.success && r2.data.result) {
+            cb(null, r2.data.result);
+            return;
+          }
+          cb(err2 || new Error('act_detail_err'));
+        });
+        return;
+      }
+      cb(err || new Error('act_detail_err'));
+    });
+  }
+
+  function mapActivityGoodsForCustomer(a) {
+    var actCover = resolveImageUrl(a.cover_url);
+    var list = Array.isArray(a.goods) ? a.goods : [];
+    return list.map(function (g) {
+      var gc = resolveImageUrl(g.cover_url) || actCover || DEFAULT_COVER_URL;
+      var price = Number(g.price_fen || 0);
+      var stock = Number(g.stock !== undefined ? g.stock : 99);
+      return {
+        goodsId: Number(g.goods_id || g.id),
+        goodsName: g.title || '',
+        goodsDesc: g.description || '',
+        price: price,
+        quantity: stock,
+        remainQuantity: stock,
+        soldQuantity: Number(g.sold_count || 0),
+        picUrlList: gc ? [gc] : [],
+        goodsCover: gc,
+        soldQuantityTip: String(Number(g.sold_count || 0)),
+        goodsStatus: 1,
+        skuList: [],
+        goodsShowLabelList: []
+      };
+    });
+  }
+
   function handleActivityDetailForCustomer(u, opts) {
     var b = safeParseBody(opts.data);
-    var actNo = b.collection_activity_no || b.activity_no || b.activityNo || '';
+    var actNo = b.collectionActivityNo || b.collection_activity_no || b.activity_no || b.activityNo ||
+      extractParamFromPathParamOrUrl(b, opts, ['collection_activity_no', 'collectionActivityNo', 'activity_no', 'activityNo']) || '';
     var actId = parseActivityIdFromNo(actNo);
     if (!actId) {
       fallbackToMock(u, opts, 'act_detail_no_id');
       return;
     }
-    rawRequest('GET', '/api/activities/' + actId, undefined, getToken(), function (err, r) {
-      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+    fetchPublicActivityById(actId, function (err, a) {
+      if (err || !a) {
         fallbackToMock(u, opts, 'act_detail_err');
         return;
       }
-      var a = r.data.result;
       var base = cloneMockResult(u);
       var now = Date.now();
       base.serverTimestamp = now;
@@ -1167,21 +1237,7 @@ function createApiAdapter(deps) {
       }
       if (Array.isArray(a.goods)) {
         var actCover = resolveImageUrl(a.cover_url);
-        base.goodsInfoWithSkuVoList = a.goods.map(function (g) {
-          var gc = resolveImageUrl(g.cover_url) || actCover || '';
-          var price = Number(g.price_fen || 0);
-          return {
-            goodsId: Number(g.goods_id || g.id),
-            goodsName: g.title || '',
-            price: price,
-            picUrlList: gc ? [gc] : [],
-            goodsCover: gc,
-            soldQuantityTip: String(Number(g.sold_count || 0)),
-            goodsStatus: 1,
-            skuList: [],
-            goodsShowLabelList: []
-          };
-        });
+        base.goodsInfoWithSkuVoList = mapActivityGoodsForCustomer(a);
         base.totalGoodsCnt = a.goods.length;
         base.hasGoods = a.goods.length > 0;
         if (actCover) {
@@ -1196,12 +1252,36 @@ function createApiAdapter(deps) {
             price: Number(g.price_fen || 0),
             stock: Number(g.stock || 0),
             soldQuantity: Number(g.sold_count || 0),
-            thumbUrl: g.cover_url || ''
+            thumbUrl: resolveImageUrl(g.cover_url) || actCover || ''
           };
         });
       }
       recordTrace('__apiHits', u);
       deliver(opts, kttOk(base), 200);
+    });
+  }
+
+  function handleActivityGoodsForCustomer(u, opts) {
+    var b = safeParseBody(opts.data);
+    var actNo = b.collectionActivityNo || b.collection_activity_no || b.activity_no || b.activityNo ||
+      extractParamFromPathParamOrUrl(b, opts, ['collection_activity_no', 'collectionActivityNo', 'activity_no', 'activityNo']) || '';
+    var actId = parseActivityIdFromNo(actNo);
+    if (!actId) {
+      deliver(opts, kttOk({ goodsInfoWithSkuVoList: [], list: [] }), 200);
+      return;
+    }
+    fetchPublicActivityById(actId, function (err, a) {
+      if (err || !a) {
+        deliver(opts, kttOk({ goodsInfoWithSkuVoList: [], list: [] }), 200);
+        return;
+      }
+      var goodsVos = mapActivityGoodsForCustomer(a);
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        goodsInfoWithSkuVoList: goodsVos,
+        totalGoodsCnt: goodsVos.length,
+        hasGoods: goodsVos.length > 0
+      }), 200);
     });
   }
 
@@ -1374,7 +1454,7 @@ function createApiAdapter(deps) {
     }
     var kw = b.key_word || b.keyWord || b.keyword;
     if (kw) qs += '&keyword=' + encodeURIComponent(String(kw));
-    var actNo = b.activity_no || b.collection_activity_no || b.activityNo;
+    var actNo = b.activity_no || b.collection_activity_no || b.collectionActivityNo || b.activityNo;
     if (actNo) {
       var m = String(actNo).match(/(\d+)$/);
       if (m && /dtt/.test(String(actNo))) qs += '&activityId=' + Number(m[1]);
@@ -2815,6 +2895,8 @@ function createApiAdapter(deps) {
       handleHomeFeeds(u, opts);
     } else if (u === '/api/ktt_group/group_query/weak_auth/query_group_info_for_customer') {
       handleActivityDetailForCustomer(u, opts);
+    } else if (u === '/api/ktt_group/group_query/weak_auth/query_group_goods_for_customer') {
+      handleActivityGoodsForCustomer(u, opts);
     } else if (
       u === '/api/ktt_group/activity_feeds/query_for_personal_center_old' ||
       u === '/api/ktt_group/activity_query/list_activity'
