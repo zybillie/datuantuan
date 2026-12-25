@@ -53,6 +53,7 @@ export interface PlatformGoods {
     purchaseRuleType: string
     purchaseRuleQty: number
     categoryName: string
+    captainId: string
 }
 
 export interface PlatformCategory {

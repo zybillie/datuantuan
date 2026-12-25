@@ -164,6 +164,7 @@ export async function platformRequest<T = unknown>(config: {
     if (token && !isLoginEndpoint(url)) {
         requestConfig.headers = {
             Authorization: `Bearer ${token}`,
+            'X-Platform-Token': token,
             'ktt-token': token,
         }
     }
@@ -275,10 +276,18 @@ export async function logoutPlatformAdmin(): Promise<void> {
 }
 
 export function cleanParams(params: Record<string, unknown>): Record<string, unknown> {
+    const aliases: Record<string, string> = {
+        pageSize: 'page_size',
+        activityType: 'activity_type',
+        resellMode: 'resell_mode',
+        auditStatus: 'audit_status',
+        captainId: 'captain_id',
+        supplyCaptainId: 'supply_captain_id',
+    }
     const next: Record<string, unknown> = {}
     Object.entries(params).forEach(([key, value]) => {
         if (value === undefined || value === null || value === '') return
-        next[key] = value
+        next[aliases[key] || key] = value
     })
     return next
 }

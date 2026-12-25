@@ -9,9 +9,9 @@
         <div class="platform-card">
             <el-tabs v-model="status" @tab-change="load">
                 <el-tab-pane label="全部" name="" />
-                <el-tab-pane label="待对账" name="pending_confirm" />
-                <el-tab-pane label="待结算" name="pending_pay" />
-                <el-tab-pane label="已结算" name="paid" />
+                <el-tab-pane label="待结算" name="pending" />
+                <el-tab-pane label="已结算" name="settled" />
+                <el-tab-pane label="已冻结" name="frozen" />
             </el-tabs>
         </div>
         <div class="platform-card">
@@ -31,8 +31,8 @@
                     <el-table-column prop="status" label="状态" width="120" />
                     <el-table-column label="操作" width="180">
                         <template #default="{ row }">
-                            <el-button v-if="row.status === 'pending_confirm' || row.status === '1'" link type="primary" @click="transit(row.id, 'pending_pay')">确认对账</el-button>
-                            <el-button v-if="row.status === 'pending_pay' || row.status === '2'" link type="success" @click="transit(row.id, 'paid')">标记已结算</el-button>
+                            <el-button v-if="row.status === 'pending'" link type="warning" @click="transit(row.id, 'freeze')">冻结</el-button>
+                            <el-button v-if="row.status === 'frozen'" link type="primary" @click="transit(row.id, 'unfreeze')">解冻</el-button>
                         </template>
                     </el-table-column>
                 </el-table>

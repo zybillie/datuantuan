@@ -175,9 +175,9 @@ async function save() {
             payout_type: form.payoutType,
             status: 'active',
             tiers: form.tiers.map((item, idx) => ({
-                rank: idx + 1,
-                threshold_fen: yuanToFen(item.thresholdYuan),
-                reward_text: item.rewardText,
+                tier_no: idx + 1,
+                threshold_amount_fen: yuanToFen(item.thresholdYuan),
+                reward_desc: item.rewardText,
             })),
         }, form.id || undefined)
         ElMessage.success('期次已保存')

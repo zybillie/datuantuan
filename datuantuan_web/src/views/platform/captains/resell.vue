@@ -170,11 +170,7 @@ async function saveCommission() {
 
 async function audit(row: ResellRelation, action: string) {
     try {
-        if (action === 'blocked') {
-            await updateResellRelation(row.id, { audit_status: 'blocked' })
-        } else {
-            await auditResellRelation(row.resellCaptainId || row.id, action)
-        }
+        await auditResellRelation(row.id, action)
         ElMessage.success('操作已提交')
         await load()
     } catch (err) {

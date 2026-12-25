@@ -73,7 +73,7 @@ import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { HARD_ISOLATION_ITEMS } from '@/config/platformMenu'
 import { errorMessage } from '@/api/platform/http'
-import { fetchCaptainAdmins, updateCaptainAdminPerms } from '@/api/platform'
+import { fetchCaptainAdminAuditLogs, fetchCaptainAdmins, updateCaptainAdminPerms } from '@/api/platform'
 import type { CaptainAdminRow } from '@/api/platform/types'
 
 const loading = ref(false)
@@ -97,6 +97,7 @@ async function load() {
     try {
         const result = await fetchCaptainAdmins({ keyword: keyword.value, page: 1, pageSize: 50 })
         list.value = result.list
+        await fetchCaptainAdminAuditLogs({ page: 1, pageSize: 20 })
     } catch (err) {
         list.value = []
         error.value = errorMessage(err, '团长管理员接口未连通')

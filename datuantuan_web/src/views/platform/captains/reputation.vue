@@ -51,7 +51,7 @@ import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
-import { fetchReputation, governReputation } from '@/api/platform'
+import { fetchReputation, fetchReputationScores, governReputation } from '@/api/platform'
 import type { ReputationRow } from '@/api/platform/types'
 
 const loading = ref(false)
@@ -66,6 +66,7 @@ async function load() {
     try {
         const result = await fetchReputation({ keyword: keyword.value, reputation_level: level.value, page: 1, pageSize: 50 })
         list.value = result.list
+        await fetchReputationScores({ page: 1, pageSize: 20 })
     } catch (err) {
         list.value = []
         error.value = errorMessage(err, '帮卖口碑接口未连通')

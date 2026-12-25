@@ -1,5 +1,6 @@
 import { fenToYuan } from '@/api/dtt/money'
 import {
+    asList,
     asRecord,
     bool,
     cleanParams,
@@ -38,19 +39,22 @@ import type {
 export type { PageResult }
 
 function mapDashboard(row: Record<string, unknown>): DashboardSummary {
+    const gmv = asRecord(row.gmv)
+    const captains = asRecord(row.captains)
+    const todo = asRecord(row.todo)
     return {
-        gmvFen: num(row.gmv_fen ?? row.gmvFen),
-        selfGmvFen: num(row.self_gmv_fen ?? row.selfGmvFen),
-        resellGmvFen: num(row.resell_gmv_fen ?? row.resellGmvFen),
-        activityCount: num(row.activity_count ?? row.activityCount),
-        supplyCaptainCount: num(row.supply_captain_count ?? row.supplyCaptainCount),
-        resellCaptainCount: num(row.resell_captain_count ?? row.resellCaptainCount),
-        pendingGoodsCount: num(row.pending_goods_count ?? row.pendingGoodsCount),
-        pendingCaptainCount: num(row.pending_captain_count ?? row.pendingCaptainCount),
-        pendingRiskCount: num(row.pending_risk_count ?? row.pendingRiskCount),
-        pendingSettlementCount: num(row.pending_settlement_count ?? row.pendingSettlementCount),
-        lowStockCount: num(row.low_stock_count ?? row.lowStockCount),
-        pendingAftersaleCount: num(row.pending_aftersale_count ?? row.pendingAftersaleCount),
+        gmvFen: num(gmv.gross_gmv_fen ?? row.gmv_fen ?? row.gmvFen),
+        selfGmvFen: num(gmv.self_gross_gmv_fen ?? row.self_gmv_fen ?? row.selfGmvFen),
+        resellGmvFen: num(gmv.resell_gross_gmv_fen ?? row.resell_gmv_fen ?? row.resellGmvFen),
+        activityCount: num(gmv.order_count ?? row.activity_count ?? row.activityCount),
+        supplyCaptainCount: num(captains.supply_captain_count ?? row.supply_captain_count ?? row.supplyCaptainCount),
+        resellCaptainCount: num(captains.resell_captain_count ?? row.resell_captain_count ?? row.resellCaptainCount),
+        pendingGoodsCount: num(todo.pending_goods_audit ?? row.pending_goods_count ?? row.pendingGoodsCount),
+        pendingCaptainCount: num(todo.pending_captain_audit ?? row.pending_captain_count ?? row.pendingCaptainCount),
+        pendingRiskCount: num(todo.pending_compliance ?? row.pending_risk_count ?? row.pendingRiskCount),
+        pendingSettlementCount: num(todo.pending_settlements ?? row.pending_settlement_count ?? row.pendingSettlementCount),
+        lowStockCount: num(todo.low_stock_goods ?? row.low_stock_count ?? row.lowStockCount),
+        pendingAftersaleCount: num(todo.pending_after_sales ?? row.pending_aftersale_count ?? row.pendingAftersaleCount),
     }
 }
 
@@ -60,15 +64,15 @@ function mapActivity(row: Record<string, unknown>): PlatformActivity {
         title: str(row.title),
         coverUrl: str(row.cover_url ?? row.coverUrl),
         captainId: str(row.captain_id ?? row.captainId),
-        captainName: str(row.captain_name ?? row.captainName ?? row.shop_name),
+        captainName: str(row.captain_nickname ?? row.captain_name ?? row.captainName ?? row.shop_name),
         activityType: str(row.activity_type ?? row.activityType, 'normal'),
         resellMode: str(row.resell_mode ?? row.resellMode, 'none'),
         status: str(row.status_text ?? row.status),
         pinned: bool(row.pinned ?? row.is_pinned),
-        hidden: bool(row.hidden ?? row.is_hidden),
-        evaluation: str(row.activity_type ?? row.activityType) === 'evaluation' || bool(row.evaluation),
-        orderCount: num(row.order_count ?? row.orderCount),
-        gmvFen: num(row.gmv_fen ?? row.gmvFen),
+        hidden: bool(row.hidden ?? row.is_hidden ?? row.hidden_from_resell_market),
+        evaluation: str(row.activity_type ?? row.activityType) === 'evaluation' || bool(row.evaluation ?? row.is_evaluation),
+        orderCount: num(row.real_order_count ?? row.order_count ?? row.orderCount),
+        gmvFen: num(row.gross_gmv_fen ?? row.gmv_fen ?? row.gmvFen),
         refundFen: num(row.refund_fen ?? row.refundFen),
         startTime: str(row.start_time ?? row.startTime),
         endTime: str(row.end_time ?? row.endTime),
@@ -84,7 +88,7 @@ function mapGoods(row: Record<string, unknown>): PlatformGoods {
         title: str(row.title),
         coverUrl: str(row.cover_url ?? row.coverUrl),
         sourceType: str(row.source_type ?? row.sourceType, 'captain_self'),
-        ownerName: str(row.owner_name ?? row.ownerName ?? row.captain_name ?? row.supplier_name),
+        ownerName: str(row.owner_name ?? row.ownerName ?? row.owner_nickname ?? row.captain_name ?? row.supplier_nickname ?? row.supplier_name),
         costPriceFen: costRaw === null || costRaw === undefined || costRaw === '' ? null : num(costRaw),
         minPriceFen: num(row.min_price_fen ?? row.minPriceFen),
         priceFen: num(row.price_fen ?? row.priceFen),
@@ -98,6 +102,7 @@ function mapGoods(row: Record<string, unknown>): PlatformGoods {
         purchaseRuleType: str(row.purchase_rule_type ?? row.purchaseRuleType, 'unlimited'),
         purchaseRuleQty: num(row.purchase_rule_qty ?? row.purchaseRuleQty),
         categoryName: str(row.category_name ?? row.categoryName ?? row.platform_category_path),
+        captainId: str(row.captain_id ?? row.captainId),
     }
 }
 
@@ -115,17 +120,17 @@ function mapCategory(row: Record<string, unknown>): PlatformCategory {
 function mapVerification(row: Record<string, unknown>): PlatformVerification {
     return {
         id: str(row.id),
-        verificationSn: str(row.verification_sn ?? row.verificationSn ?? row.id),
+        verificationSn: str(row.verify_code ?? row.verification_sn ?? row.verificationSn ?? row.id),
         orderSn: str(row.order_sn ?? row.orderSn),
-        goodsTitle: str(row.goods_title ?? row.goodsTitle),
+        goodsTitle: str(row.goods_title ?? row.goodsTitle ?? row.goods_name),
         memberName: str(row.member_name ?? row.memberName ?? row.buyer_nickname),
-        captainName: str(row.captain_name ?? row.captainName),
-        pickupPoint: str(row.pickup_point ?? row.pickupPoint),
-        requiredQty: num(row.required_qty ?? row.requiredQty ?? row.quantity, 1),
-        verifiedQty: num(row.verified_qty ?? row.verifiedQty),
-        verifierName: str(row.verifier_name ?? row.verifierName),
+        captainName: str(row.captain_nickname ?? row.captain_name ?? row.captainName),
+        pickupPoint: str(row.pickup_point_name ?? row.pickup_point ?? row.pickupPoint),
+        requiredQty: num(row.required_times ?? row.required_qty ?? row.requiredQty ?? row.quantity, 1),
+        verifiedQty: num(row.verified_times ?? row.verified_qty ?? row.verifiedQty),
+        verifierName: str(row.operator_name ?? row.verifier_name ?? row.verifierName),
         verifiedAt: str(row.verified_at ?? row.verifiedAt),
-        status: str(row.status_text ?? row.status),
+        status: str(row.verify_status ?? row.status_text ?? row.status),
         reverseStatus: num(row.reverse_status ?? row.reverseStatus),
     }
 }
@@ -135,14 +140,14 @@ function mapDelivery(row: Record<string, unknown>): PlatformDelivery {
         id: str(row.id),
         orderSn: str(row.order_sn ?? row.orderSn),
         activityTitle: str(row.activity_title ?? row.activityTitle),
-        captainName: str(row.captain_name ?? row.captainName),
+        captainName: str(row.captain_nickname ?? row.captain_name ?? row.captainName),
         expressNo: str(row.express_no ?? row.expressNo),
         shipStatus: str(row.ship_status ?? row.shipStatus ?? row.status),
         shippedAt: str(row.shipped_at ?? row.shippedAt),
         confirmReceiptAt: str(row.confirm_receipt_at ?? row.confirmReceiptAt),
         verifiedRate: num(row.verified_rate ?? row.verifiedRate),
         confirmRate: num(row.confirm_rate ?? row.confirmRate),
-        riskFlag: str(row.risk_flag ?? row.riskFlag),
+        riskFlag: bool(row.ship_overdue_72h) ? '超72h未发货' : bool(row.presale_watch) ? '预售履约观察' : str(row.risk_flag ?? row.riskFlag),
         activityType: str(row.activity_type ?? row.activityType),
         deliveryDays: num(row.delivery_days ?? row.deliveryDays),
     }
@@ -150,7 +155,7 @@ function mapDelivery(row: Record<string, unknown>): PlatformDelivery {
 
 function mapCaptain(row: Record<string, unknown>): PlatformCaptain {
     return {
-        id: str(row.id ?? row.user_id),
+        id: str(row.user_id ?? row.id),
         nickname: str(row.nickname ?? row.captain_name),
         avatarUrl: str(row.avatar_url ?? row.avatarUrl),
         phone: str(row.phone),
@@ -164,32 +169,32 @@ function mapCaptain(row: Record<string, unknown>): PlatformCaptain {
         isResellCaptain: bool(row.is_resell_captain ?? row.isResellCaptain),
         enablePresale: bool(row.enable_presale ?? row.enablePresale),
         enableShopResell: bool(row.enable_shop_resell ?? row.shop_resell_enabled ?? row.enableShopResell),
+        lastOpenedAt: str(row.opened_at ?? row.last_opened_at ?? row.lastOpenedAt ?? row.updated_at),
         resellCaptainCount: num(row.resell_captain_count ?? row.resellCaptainCount),
         grossResellGmvFen: num(row.gross_resell_gmv_fen ?? row.grossResellGmvFen ?? row.resell_gmv_fen),
         netResellGmvFen: num(row.net_resell_gmv_fen ?? row.netResellGmvFen),
         ship72hRate: num(row.ship_72h_rate ?? row.ship72hRate),
         aftersaleRate: num(row.aftersale_rate ?? row.aftersaleRate),
         reputationLevel: str(row.reputation_level ?? row.reputationLevel, 'none'),
-        lastOpenedAt: str(row.last_opened_at ?? row.lastOpenedAt ?? row.updated_at),
     }
 }
 
 function mapRelation(row: Record<string, unknown>): ResellRelation {
     const gross = num(row.gross_resell_gmv_fen ?? row.grossResellGmvFen)
-    const refund = num(row.refund_amount_fen ?? row.refundFen)
+    const refund = num(row.resell_refund_fen ?? row.refund_amount_fen ?? row.refundFen)
     return {
         id: str(row.id),
         resellCaptainId: str(row.resell_captain_id ?? row.resellCaptainId),
-        resellCaptainName: str(row.resell_captain_name ?? row.resellCaptainName),
+        resellCaptainName: str(row.resell_captain_nickname ?? row.resell_captain_name ?? row.resellCaptainName),
         supplyCaptainId: str(row.supply_captain_id ?? row.supplyCaptainId),
-        supplyCaptainName: str(row.supply_captain_name ?? row.supplyCaptainName),
+        supplyCaptainName: str(row.supply_captain_nickname ?? row.supply_captain_name ?? row.supplyCaptainName),
         groupName: str(row.group_name ?? row.groupName, '未分组'),
-        segment: str(row.segment ?? row.tier_label),
+        segment: str(row.ops_segment ?? row.segment ?? row.tier_label),
         exclusiveCommissionRateBp: num(row.exclusive_commission_rate_bp ?? row.exclusiveCommissionRateBp),
         grossResellGmvFen: gross,
-        refundFen: refund,
+        refundFen: num(row.resell_refund_fen ?? row.refund_amount_fen ?? row.refundFen, refund),
         netResellGmvFen: num(row.net_resell_gmv_fen ?? row.netResellGmvFen, gross - refund),
-        orderCount: num(row.order_count ?? row.orderCount),
+        orderCount: num(row.resell_order_count ?? row.order_count ?? row.orderCount),
         walletBalanceFen: num(row.wallet_balance_fen ?? row.walletBalanceFen),
         auditStatus: str(row.audit_status ?? row.auditStatus),
     }
@@ -199,9 +204,9 @@ function mapAdmin(row: Record<string, unknown>): CaptainAdminRow {
     return {
         id: str(row.id),
         captainId: str(row.captain_id ?? row.captainId),
-        captainName: str(row.captain_name ?? row.captainName),
+        captainName: str(row.captain_nickname ?? row.captain_name ?? row.captainName),
         adminUserId: str(row.admin_user_id ?? row.adminUserId),
-        adminName: str(row.admin_name ?? row.adminName ?? row.nickname),
+        adminName: str(row.admin_nickname ?? row.admin_name ?? row.adminName ?? row.nickname),
         adminPhone: str(row.admin_phone ?? row.phone),
         inviteType: str(row.invite_type ?? row.inviteType, 'member'),
         status: str(row.status),
@@ -223,8 +228,8 @@ function mapLeaderboard(row: Record<string, unknown>): LeaderboardPeriod {
             const t = asRecord(item)
             return {
                 rank: num(t.rank ?? t.level, idx + 1),
-                thresholdFen: num(t.threshold_fen ?? t.thresholdFen),
-                rewardText: str(t.reward_text ?? t.rewardText ?? t.reward),
+                thresholdFen: num(t.threshold_amount_fen ?? t.threshold_fen ?? t.thresholdFen),
+                rewardText: str(t.reward_desc ?? t.reward_text ?? t.rewardText ?? t.reward),
             }
         })
     } else if (typeof tiersRaw === 'string' && tiersRaw.trim()) {
@@ -234,9 +239,9 @@ function mapLeaderboard(row: Record<string, unknown>): LeaderboardPeriod {
                 tiers = parsed.map((item, idx) => {
                     const t = asRecord(item)
                     return {
-                        rank: num(t.rank ?? t.level, idx + 1),
-                        thresholdFen: num(t.threshold_fen ?? t.thresholdFen),
-                        rewardText: str(t.reward_text ?? t.rewardText ?? t.reward),
+                        rank: num(t.tier_no ?? t.rank ?? t.level, idx + 1),
+                        thresholdFen: num(t.threshold_amount_fen ?? t.threshold_fen ?? t.thresholdFen),
+                        rewardText: str(t.reward_desc ?? t.reward_text ?? t.rewardText ?? t.reward),
                     }
                 })
             }
@@ -248,7 +253,7 @@ function mapLeaderboard(row: Record<string, unknown>): LeaderboardPeriod {
         id: str(row.id),
         title: str(row.title),
         supplyCaptainId: str(row.supply_captain_id ?? row.supplyCaptainId),
-        supplyCaptainName: str(row.supply_captain_name ?? row.supplyCaptainName),
+        supplyCaptainName: str(row.supply_captain_nickname ?? row.supply_captain_name ?? row.supplyCaptainName),
         startTime: str(row.start_time ?? row.startTime),
         endTime: str(row.end_time ?? row.endTime),
         rewardWechatId: str(row.reward_wechat_id ?? row.rewardWechatId),
@@ -263,22 +268,22 @@ function mapLeaderboard(row: Record<string, unknown>): LeaderboardPeriod {
 function mapLeaderboardEntry(row: Record<string, unknown>): LeaderboardEntry {
     return {
         rankNo: num(row.rank_no ?? row.rankNo),
-        captainName: str(row.captain_name ?? row.captainName ?? row.resell_captain_name),
+        captainName: str(row.nickname ?? row.captain_name ?? row.captainName ?? row.resell_captain_name),
         netResellGmvFen: num(row.net_resell_gmv_fen ?? row.netResellGmvFen),
         orderCount: num(row.order_count ?? row.orderCount),
         matchedTier: str(row.matched_tier ?? row.matchedTier),
-        redeemStatus: str(row.redeem_status ?? row.redeemStatus),
+        redeemStatus: str(row.reward_status ?? row.redeem_status ?? row.redeemStatus),
     }
 }
 
 function mapReputation(row: Record<string, unknown>): ReputationRow {
     return {
-        captainId: str(row.captain_id ?? row.captainId ?? row.id),
-        captainName: str(row.captain_name ?? row.captainName ?? row.nickname),
+        captainId: str(row.supply_captain_id ?? row.captain_id ?? row.captainId ?? row.id),
+        captainName: str(row.nickname ?? row.captain_name ?? row.captainName),
         reputationLevel: str(row.reputation_level ?? row.reputationLevel, 'none'),
-        score: num(row.score),
+        score: num(row.avg_score ?? row.score),
         goodCount: num(row.good_count ?? row.goodCount),
-        badCount: num(row.bad_count ?? row.badCount),
+        badCount: num(row.bad_comment_rate ?? row.bad_count ?? row.badCount),
         commentCount: num(row.comment_count ?? row.commentCount),
         ship72hRate: num(row.ship_72h_rate ?? row.ship72hRate),
         aftersaleRate: num(row.aftersale_rate ?? row.aftersaleRate),
@@ -303,15 +308,15 @@ function mapMember(row: Record<string, unknown>): PlatformMember {
         nickname: str(row.nickname),
         phone: str(row.phone),
         tags,
-        captainId: str(row.captain_id ?? row.captainId),
-        captainName: str(row.captain_name ?? row.captainName),
-        spendFen: num(row.spend_fen ?? row.spendFen),
+        captainId: str(row.bound_captain_id ?? row.captain_id ?? row.captainId),
+        captainName: str(row.bound_captain_nickname ?? row.captain_name ?? row.captainName),
+        spendFen: num(row.consume_fen ?? row.spend_fen ?? row.spendFen),
         refundFen: num(row.refund_fen ?? row.refundFen),
         orderCount: num(row.order_count ?? row.orderCount),
         isAdmin: bool(row.is_admin ?? row.isAdmin),
         isResellCaptain: bool(row.is_resell_captain ?? row.isResellCaptain),
         blocked: bool(row.blocked ?? row.is_blocked),
-        lastOrderAt: str(row.last_order_at ?? row.lastOrderAt),
+        lastOrderAt: str(row.last_order_at ?? row.lastOrderAt ?? row.created_at),
     }
 }
 
@@ -321,7 +326,7 @@ function mapSupplier(row: Record<string, unknown>): PlatformSupplier {
         name: str(row.name ?? row.shop_name ?? row.nickname),
         boundCaptainCount: num(row.bound_captain_count ?? row.boundCaptainCount),
         settlementMode: str(row.settlement_mode ?? row.settlementMode),
-        autoPush: bool(row.auto_push ?? row.autoPush),
+        autoPush: bool(row.auto_push_enabled ?? row.auto_push ?? row.autoPush),
         status: str(row.status),
     }
 }
@@ -331,13 +336,13 @@ function mapSettlement(row: Record<string, unknown>): SupplierSettlement {
         id: str(row.id),
         settlementSn: str(row.settlement_sn ?? row.settlementSn),
         supplierName: str(row.supplier_name ?? row.supplierName),
-        captainName: str(row.captain_name ?? row.captainName),
-        purchaseCount: num(row.purchase_count ?? row.order_count ?? row.purchaseCount),
+        captainName: str(row.captain_nickname ?? row.captain_name ?? row.captainName),
+        purchaseCount: num(row.purchase_order_count ?? row.purchase_count ?? row.order_count ?? row.purchaseCount),
         amountFen: num(row.amount_fen ?? row.amountFen),
-        feeFen: num(row.fee_fen ?? row.feeFen),
-        subsidyFen: num(row.subsidy_fen ?? row.subsidyFen),
+        feeFen: num(row.fee_fen ?? row.channel_fee_fen ?? row.feeFen),
+        subsidyFen: num(row.platform_subsidy_fen ?? row.subsidy_fen ?? row.subsidyFen),
         payChannel: str(row.pay_channel ?? row.payChannel),
-        status: str(row.status),
+        status: str(row.settle_status ?? row.status),
     }
 }
 
@@ -346,7 +351,7 @@ function mapLedger(row: Record<string, unknown>): FinanceLedger {
         id: str(row.id),
         bizType: str(row.biz_type ?? row.bizType),
         bizId: str(row.biz_id ?? row.bizId),
-        userName: str(row.user_name ?? row.userName ?? row.nickname),
+        userName: str(row.nickname ?? row.user_name ?? row.userName),
         amountFen: num(row.amount_fen ?? row.amountFen),
         remark: str(row.remark),
         createdAt: str(row.created_at ?? row.createdAt),
@@ -358,7 +363,7 @@ function mapCommission(row: Record<string, unknown>): CommissionRecord {
         id: str(row.id),
         orderId: str(row.order_id ?? row.orderId),
         commissionKind: str(row.commission_kind ?? row.commissionKind),
-        beneficiaryName: str(row.beneficiary_name ?? row.beneficiaryName),
+        beneficiaryName: str(row.beneficiary_nickname ?? row.beneficiary_name ?? row.beneficiaryName),
         amountFen: num(row.amount_fen ?? row.amountFen),
         payoutMode: str(row.payout_mode ?? row.payoutMode),
         status: str(row.status),
@@ -369,18 +374,18 @@ function mapCommission(row: Record<string, unknown>): CommissionRecord {
 }
 
 function mapFinanceSummary(row: Record<string, unknown>): FinanceSummary {
-    const orderAmountFen = num(row.order_amount_fen ?? row.orderAmountFen)
+    const orderAmountFen = num(row.gross_gmv_fen ?? row.order_amount_fen ?? row.orderAmountFen)
     const refundAmountFen = num(row.refund_amount_fen ?? row.refundAmountFen)
     return {
         orderAmountFen,
         refundAmountFen,
-        effectiveAmountFen: num(row.effective_amount_fen ?? row.effectiveAmountFen, orderAmountFen - refundAmountFen),
+        effectiveAmountFen: num(row.effective_reconciliation_fen ?? row.effective_amount_fen ?? row.effectiveAmountFen, orderAmountFen - refundAmountFen),
         selfAmountFen: num(row.self_amount_fen ?? row.selfAmountFen),
         resellAmountFen: num(row.resell_amount_fen ?? row.resellAmountFen),
         resellCommissionFen: num(row.resell_commission_fen ?? row.resellCommissionFen),
         referralCommissionFen: num(row.referral_commission_fen ?? row.referralCommissionFen),
         exclusiveCommissionFen: num(row.exclusive_commission_fen ?? row.exclusiveCommissionFen),
-        feeFen: num(row.fee_fen ?? row.feeFen),
+        feeFen: num(row.net_channel_fee_fen ?? row.channel_fee_fen ?? row.fee_fen ?? row.feeFen),
         bookedIncomeFen: num(row.booked_income_fen ?? row.bookedIncomeFen),
     }
 }
@@ -388,37 +393,41 @@ function mapFinanceSummary(row: Record<string, unknown>): FinanceSummary {
 function mapRisk(row: Record<string, unknown>): RiskEvent {
     return {
         id: str(row.id),
-        type: str(row.type),
+        type: str(row.category ?? row.risk_type ?? row.type),
         title: str(row.title),
-        captainName: str(row.captain_name ?? row.captainName),
+        captainName: str(row.captain_nickname ?? row.captain_name ?? row.captainName),
         severity: str(row.severity, 'medium'),
         status: str(row.status),
         createdAt: str(row.created_at ?? row.createdAt),
-        remark: str(row.remark ?? row.reason),
+        remark: str(row.detail ?? row.handle_remark ?? row.remark ?? row.reason),
     }
 }
 
 function mapExport(row: Record<string, unknown>): SensitiveExport {
     return {
         id: str(row.id),
-        reportName: str(row.report_name ?? row.reportName),
-        operatorName: str(row.operator_name ?? row.operatorName),
-        encrypted: bool(row.encrypted),
+        reportName: str(row.title ?? row.report_name ?? row.reportName),
+        operatorName: str(row.captain_nickname ?? row.operator_name ?? row.operatorName),
+        encrypted: bool(row.encrypted ?? true),
         status: str(row.status),
         createdAt: str(row.created_at ?? row.createdAt),
     }
 }
 
 function mapSettings(row: Record<string, unknown>): PlatformSettings {
+    const values = asRecord(row.values)
+    const src = Object.keys(values).length ? values : row
+    const commission = str(src.commission_base_mode ?? src.commission_base ?? src.commissionBase, 'paid')
+    const entryMode = str(src.empower_disabled_entry_mode ?? src.captain_disable_entry_mode ?? src.captainDisableEntryMode, 'keep_and_prompt')
     return {
-        goodsSourceMode: str(row.goods_source_mode ?? row.goodsSourceMode, 'single_table_dual_track'),
-        leaderboardPayoutType: str(row.leaderboard_payout_type ?? row.leaderboardPayoutType, 'offline_wechat'),
-        commissionBase: str(row.commission_base ?? row.commissionBase, 'paid_goods_amount'),
-        autoConfirmDays: num(row.auto_confirm_days ?? row.autoConfirmDays, 7),
-        platformCommissionRateBp: num(row.platform_commission_rate_bp ?? row.platformCommissionRateBp, 0),
-        channelFeeRateBp: num(row.channel_fee_rate_bp ?? row.channelFeeRateBp, 60),
-        balancePaySubsidyRateBp: num(row.balance_pay_subsidy_rate_bp ?? row.balancePaySubsidyRateBp, 60),
-        captainDisableEntryMode: str(row.captain_disable_entry_mode ?? row.captainDisableEntryMode, 'keep_with_hint'),
+        goodsSourceMode: str(src.goods_source_model ?? src.goods_source_mode ?? src.goodsSourceMode, 'single_table_dual_track'),
+        leaderboardPayoutType: str(src.leaderboard_payout_type ?? src.leaderboardPayoutType, 'offline_wechat'),
+        commissionBase: commission === 'original' || commission === 'original_goods_amount' ? 'original_goods_amount' : 'paid_goods_amount',
+        autoConfirmDays: num(src.auto_confirm_receipt_days ?? src.auto_confirm_days ?? src.autoConfirmDays, 7),
+        platformCommissionRateBp: num(src.platform_commission_rate_bp ?? src.platformCommissionRateBp, 0),
+        channelFeeRateBp: num(src.channel_fee_rate_bp ?? src.channelFeeRateBp, 60),
+        balancePaySubsidyRateBp: num(src.balance_pay_subsidy_rate_bp ?? src.balancePaySubsidyRateBp, 60),
+        captainDisableEntryMode: entryMode === 'hide' ? 'hide' : 'keep_with_hint',
     }
 }
 
@@ -464,7 +473,9 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
 }
 
 export async function fetchPlatformActivities(params: Record<string, unknown>): Promise<PageResult<PlatformActivity>> {
-    const result = await platformRequest({ url: '/api/platform/activities', params: cleanParams(params) })
+    const query = { ...params }
+    if (query.resellMode) query.resell_attr = query.resellMode
+    const result = await platformRequest({ url: '/api/platform/activities', params: cleanParams(query) })
     return pickPage(result, mapActivity)
 }
 
@@ -474,7 +485,8 @@ export async function fetchPlatformActivityDetail(id: string): Promise<PlatformA
 }
 
 export async function governPlatformActivity(id: string, action: 'pin' | 'offline' | 'hide' | 'unhide') {
-    return platformRequest({ url: `/api/platform/activities/${id}/${action}`, method: 'POST', data: {} })
+    const mapped = action === 'hide' ? 'mark_evaluation' : action === 'unhide' ? 'unmark_evaluation' : action
+    return platformRequest({ url: `/api/platform/activities/${id}/govern`, method: 'POST', data: { action: mapped } })
 }
 
 export async function fetchPlatformGoods(params: Record<string, unknown>): Promise<PageResult<PlatformGoods>> {
@@ -491,7 +503,11 @@ export async function auditPlatformGoods(id: string, action: 'approve' | 'reject
 }
 
 export async function updatePlatformGoods(id: string, payload: Record<string, unknown>) {
-    return platformRequest({ url: `/api/platform/goods/${id}`, method: 'PATCH', data: payload })
+    return platformRequest({ url: `/api/platform/goods/${id}/pricing`, method: 'PATCH', data: payload })
+}
+
+export async function shelfPlatformGoods(id: string, onSale: boolean) {
+    return platformRequest({ url: `/api/platform/goods/${id}/shelf`, method: 'POST', data: { status: onSale ? 1 : 2 } })
 }
 
 export async function batchPlatformGoods(payload: Record<string, unknown>) {
@@ -509,12 +525,16 @@ export async function savePlatformCategory(payload: Record<string, unknown>, id?
 }
 
 export async function fetchPlatformVerifications(params: Record<string, unknown>): Promise<PageResult<PlatformVerification>> {
-    const result = await platformRequest({ url: '/api/platform/verifications', params: cleanParams(params) })
+    const query = { ...params }
+    if (query.tab === 'pending') query.status = 'pending'
+    else if (query.tab === 'partial') query.status = 'partial'
+    else if (query.tab === 'done') query.status = 'verified'
+    const result = await platformRequest({ url: '/api/platform/verifications', params: cleanParams(query) })
     return pickPage(result, mapVerification)
 }
 
 export async function verifyPlatformRecord(id: string, quantity = 1) {
-    return platformRequest({ url: `/api/platform/verifications/${id}/verify`, method: 'POST', data: { quantity } })
+    return platformRequest({ url: `/api/platform/verifications/${id}/verify`, method: 'POST', data: { times: quantity } })
 }
 
 export async function reversePlatformVerification(id: string) {
@@ -522,12 +542,21 @@ export async function reversePlatformVerification(id: string) {
 }
 
 export async function fetchPlatformDelivery(params: Record<string, unknown>): Promise<PageResult<PlatformDelivery>> {
-    const result = await platformRequest({ url: '/api/platform/fulfillment/delivery', params: cleanParams(params) })
+    const query = { ...params }
+    if (query.risk_flag === 'presale_overdue') {
+        query.presale = '1'
+        query.overdue = '1'
+    } else if (query.risk_flag === 'high_verify_low_confirm') {
+        query.overdue = '1'
+    }
+    const result = await platformRequest({ url: '/api/platform/fulfillment/shipments', params: cleanParams(query) })
     return pickPage(result, mapDelivery)
 }
 
 export async function fetchPlatformCaptains(params: Record<string, unknown>): Promise<PageResult<PlatformCaptain>> {
-    const result = await platformRequest({ url: '/api/platform/captains', params: cleanParams(params) })
+    const view = str(params.view)
+    const url = view === 'supply' ? '/api/platform/captains/supply' : view === 'resell' ? '/api/platform/captains/resell' : '/api/platform/captains'
+    const result = await platformRequest({ url, params: cleanParams(params) })
     return pickPage(result, mapCaptain)
 }
 
@@ -545,25 +574,53 @@ export async function auditPlatformCaptain(id: string, action: string) {
 }
 
 export async function fetchResellRelations(params: Record<string, unknown>): Promise<PageResult<ResellRelation>> {
-    const result = await platformRequest({ url: '/api/platform/resell/relations', params: cleanParams(params) })
+    const query = { ...params }
+    if (query.segment && !query.ops_segment) query.ops_segment = query.segment
+    const result = await platformRequest({ url: '/api/platform/resell/relations', params: cleanParams(query) })
     return pickPage(result, mapRelation)
 }
 
 export async function auditResellRelation(id: string, action: string) {
-    return platformRequest({ url: `/api/resell/supply/captains/${id}/audit`, method: 'POST', data: { action } })
+    const mapped = action === 'approved' || action === 'approve'
+        ? 'approve'
+        : action === 'rejected' || action === 'reject'
+            ? 'reject'
+            : action === 'blocked' || action === 'block'
+                ? 'block'
+                : action
+    return platformRequest({ url: `/api/platform/resell/relations/${id}/audit`, method: 'POST', data: { action: mapped } })
 }
 
 export async function updateResellRelation(id: string, payload: Record<string, unknown>) {
-    return platformRequest({ url: `/api/platform/resell/relations/${id}`, method: 'PATCH', data: payload })
+    if (payload.exclusive_commission_rate_bp !== undefined) {
+        return platformRequest({
+            url: '/api/platform/resell/exclusive-commission/batch',
+            method: 'POST',
+            data: {
+                relation_ids: [Number(id)],
+                exclusive_commission_rate_bp: payload.exclusive_commission_rate_bp,
+                exclusive_commission_fen: payload.exclusive_commission_fen ?? 0,
+            },
+        })
+    }
+    if (payload.group_id !== undefined) {
+        return platformRequest({ url: `/api/platform/resell/relations/${id}/group`, method: 'PATCH', data: { group_id: payload.group_id } })
+    }
+    return auditResellRelation(id, str(payload.audit_status || 'block'))
 }
 
 export async function fetchCaptainAdmins(params: Record<string, unknown>): Promise<PageResult<CaptainAdminRow>> {
-    const result = await platformRequest({ url: '/api/captain/admins', params: cleanParams(params) })
+    const result = await platformRequest({ url: '/api/platform/captain-admins', params: cleanParams(params) })
     return pickPage(result, mapAdmin)
 }
 
+export async function fetchCaptainAdminAuditLogs(params: Record<string, unknown> = {}) {
+    const result = await platformRequest({ url: '/api/platform/captain-admins/audit-logs', params: cleanParams(params) })
+    return pickPage(result, (row) => row)
+}
+
 export async function updateCaptainAdminPerms(id: string, payload: Record<string, unknown>) {
-    return platformRequest({ url: `/api/captain/admins/${id}`, method: 'PATCH', data: payload })
+    return platformRequest({ url: `/api/platform/captain-admins/${id}/permissions`, method: 'PATCH', data: payload })
 }
 
 export async function fetchLeaderboards(params: Record<string, unknown>): Promise<PageResult<LeaderboardPeriod>> {
@@ -572,26 +629,36 @@ export async function fetchLeaderboards(params: Record<string, unknown>): Promis
 }
 
 export async function saveLeaderboard(payload: Record<string, unknown>, id?: string) {
-    if (id) return platformRequest({ url: `/api/resell/leaderboards/${id}`, method: 'PUT', data: payload })
-    return platformRequest({ url: '/api/resell/leaderboards', method: 'POST', data: payload })
+    if (id) return platformRequest({ url: `/api/platform/resell/leaderboards/${id}`, method: 'PUT', data: payload })
+    return platformRequest({ url: '/api/platform/resell/leaderboards', method: 'POST', data: payload })
 }
 
 export async function fetchLeaderboardEntries(id: string): Promise<LeaderboardEntry[]> {
-    const result = await platformRequest({ url: `/api/platform/resell/leaderboards/${id}/entries` })
-    return pickPage(result, mapLeaderboardEntry).list
+    const result = await platformRequest<Record<string, unknown>>({ url: `/api/platform/resell/leaderboards/${id}/ranking` })
+    const ranking = Array.isArray(result?.ranking) ? result.ranking : asList(result)
+    return ranking.map((item) => mapLeaderboardEntry(asRecord(item)))
 }
 
 export async function endLeaderboard(id: string) {
-    return platformRequest({ url: `/api/resell/leaderboards/${id}`, method: 'PUT', data: { status: 'ended' } })
+    return platformRequest({ url: `/api/platform/resell/leaderboards/${id}/end`, method: 'POST', data: {} })
 }
 
 export async function fetchReputation(params: Record<string, unknown>): Promise<PageResult<ReputationRow>> {
-    const result = await platformRequest({ url: '/api/platform/captains/reputation', params: cleanParams(params) })
+    const result = await platformRequest({ url: '/api/platform/resell/reputation', params: cleanParams(params) })
     return pickPage(result, mapReputation)
 }
 
+export async function fetchReputationScores(params: Record<string, unknown> = {}) {
+    const result = await platformRequest({ url: '/api/platform/resell/scores', params: cleanParams(params) })
+    return pickPage(result, (row) => row)
+}
+
 export async function governReputation(captainId: string, action: string) {
-    return platformRequest({ url: `/api/platform/captains/${captainId}/reputation`, method: 'POST', data: { action } })
+    return platformRequest({
+        url: `/api/platform/captains/${captainId}/empower`,
+        method: 'PATCH',
+        data: { business_status: action === 'freeze' ? 'risk_frozen' : 'active' },
+    })
 }
 
 export async function fetchPlatformMembers(params: Record<string, unknown>): Promise<PageResult<PlatformMember>> {
@@ -599,8 +666,26 @@ export async function fetchPlatformMembers(params: Record<string, unknown>): Pro
     return pickPage(result, mapMember)
 }
 
-export async function operatePlatformMember(id: string, action: 'set-admin' | 'set-resell-captain' | 'block' | 'unblock') {
-    return platformRequest({ url: `/api/platform/members/${id}/${action}`, method: 'POST', data: {} })
+export async function operatePlatformMember(
+    id: string,
+    action: 'set-admin' | 'set-resell-captain' | 'block' | 'unblock',
+    captainId = '',
+) {
+    if (action === 'block' || action === 'unblock') {
+        return platformRequest({
+            url: `/api/platform/members/${id}/block`,
+            method: 'POST',
+            data: { captain_id: captainId ? Number(captainId) : 0, action, blocked: action === 'block' },
+        })
+    }
+    return platformRequest({
+        url: `/api/platform/members/${id}/${action}`,
+        method: 'POST',
+        data: {
+            captain_id: captainId ? Number(captainId) : undefined,
+            supply_captain_id: captainId ? Number(captainId) : undefined,
+        },
+    })
 }
 
 export async function fetchPlatformSuppliers(params: Record<string, unknown>): Promise<PageResult<PlatformSupplier>> {
@@ -609,20 +694,20 @@ export async function fetchPlatformSuppliers(params: Record<string, unknown>): P
 }
 
 export async function fetchSupplierSettlements(params: Record<string, unknown>): Promise<PageResult<SupplierSettlement>> {
-    const result = await platformRequest({ url: '/api/platform/suppliers/settlements', params: cleanParams(params) })
+    const result = await platformRequest({ url: '/api/platform/supplier-settlements', params: cleanParams(params) })
     return pickPage(result, mapSettlement)
 }
 
-export async function transitionSupplierSettlement(id: string, status: string) {
+export async function transitionSupplierSettlement(id: string, action: string) {
     return platformRequest({
-        url: `/api/platform/suppliers/settlements/${id}/transition`,
+        url: `/api/platform/supplier-settlements/${id}/status`,
         method: 'POST',
-        data: { status },
+        data: { action },
     })
 }
 
 export async function fetchFinanceSummary(): Promise<FinanceSummary> {
-    const result = await platformRequest({ url: '/api/platform/finance/summary' })
+    const result = await platformRequest({ url: '/api/platform/finance/reconciliation' })
     return mapFinanceSummary(asRecord(result))
 }
 
@@ -636,21 +721,25 @@ export async function fetchCommissionRecords(params: Record<string, unknown>): P
     return pickPage(result, mapCommission)
 }
 
-export async function clawbackCommission(id: string) {
-    return platformRequest({ url: `/api/platform/resell/commissions/${id}/clawback`, method: 'POST', data: {} })
+export async function clawbackCommission(_id: string) {
+    throw new Error('平台端 v1 佣金回退走售后退款链路，当前无独立扣回接口')
 }
 
 export async function fetchRiskEvents(params: Record<string, unknown>): Promise<PageResult<RiskEvent>> {
-    const result = await platformRequest({ url: '/api/platform/risk/events', params: cleanParams(params) })
+    const result = await platformRequest({ url: '/api/platform/compliance', params: cleanParams(params) })
     return pickPage(result, mapRisk)
 }
 
 export async function updateRiskEvent(id: string, status: string) {
-    return platformRequest({ url: `/api/platform/risk/events/${id}`, method: 'PATCH', data: { status } })
+    const action = status === 'resolved' ? 'resolve' : status === 'processing' ? 'process' : status
+    return platformRequest({ url: `/api/platform/compliance/${id}/handle`, method: 'POST', data: { action } })
 }
 
 export async function fetchSensitiveExports(params: Record<string, unknown>): Promise<PageResult<SensitiveExport>> {
-    const result = await platformRequest({ url: '/api/platform/risk/exports', params: cleanParams(params) })
+    const result = await platformRequest({
+        url: '/api/platform/compliance',
+        params: cleanParams({ ...params, category: 'sensitive_export' }),
+    })
     return pickPage(result, mapExport)
 }
 
@@ -664,14 +753,14 @@ export async function savePlatformSettings(payload: PlatformSettings) {
         url: '/api/platform/settings',
         method: 'PUT',
         data: {
-            goods_source_mode: payload.goodsSourceMode,
-            leaderboard_payout_type: payload.leaderboardPayoutType,
-            commission_base: payload.commissionBase,
-            auto_confirm_days: payload.autoConfirmDays,
+            goods_source_model: payload.goodsSourceMode,
+            leaderboard_payout_type: payload.leaderboardPayoutType === 'wallet' ? 'platform_balance' : payload.leaderboardPayoutType,
+            commission_base_mode: payload.commissionBase === 'original_goods_amount' ? 'original' : 'paid',
+            auto_confirm_receipt_days: payload.autoConfirmDays,
             platform_commission_rate_bp: payload.platformCommissionRateBp,
             channel_fee_rate_bp: payload.channelFeeRateBp,
             balance_pay_subsidy_rate_bp: payload.balancePaySubsidyRateBp,
-            captain_disable_entry_mode: payload.captainDisableEntryMode,
+            empower_disabled_entry_mode: payload.captainDisableEntryMode === 'hide' ? 'hide' : 'keep_and_prompt',
         },
     })
 }
@@ -693,7 +782,6 @@ export async function fetchPlatformAdminUsers(): Promise<PlatformAdminUser[]> {
 
 export async function fetchSupplySettings(supplyCaptainId: string) {
     return platformRequest({
-        url: '/api/resell/supply/settings',
-        params: { supply_captain_id: supplyCaptainId },
+        url: `/api/platform/captains/${supplyCaptainId}/settings`,
     })
 }

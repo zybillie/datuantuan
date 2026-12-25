@@ -53,9 +53,9 @@
                     </el-table-column>
                     <el-table-column label="操作" width="260" fixed="right">
                         <template #default="{ row }">
-                            <el-button link type="primary" @click="operate(row.id, 'set-admin')">设为管理员</el-button>
-                            <el-button link type="primary" @click="operate(row.id, 'set-resell-captain')">设为帮卖团长</el-button>
-                            <el-button link type="danger" @click="operate(row.id, row.blocked ? 'unblock' : 'block')">
+                            <el-button link type="primary" @click="operate(row, 'set-admin')">设为管理员</el-button>
+                            <el-button link type="primary" @click="operate(row, 'set-resell-captain')">设为帮卖团长</el-button>
+                            <el-button link type="danger" @click="operate(row, row.blocked ? 'unblock' : 'block')">
                                 {{ row.blocked ? '取消屏蔽' : '屏蔽' }}
                             </el-button>
                         </template>
@@ -119,9 +119,13 @@ function reset() {
     search()
 }
 
-async function operate(id: string, action: 'set-admin' | 'set-resell-captain' | 'block' | 'unblock') {
+async function operate(row: PlatformMember, action: 'set-admin' | 'set-resell-captain' | 'block' | 'unblock') {
     try {
-        await operatePlatformMember(id, action)
+        if ((action === 'set-admin' || action === 'set-resell-captain') && !row.captainId) {
+            ElMessage.warning('该团员尚未绑定团长，无法执行该操作')
+            return
+        }
+        await operatePlatformMember(row.id, action, row.captainId)
         ElMessage.success('操作已提交')
         await load()
     } catch (err) {

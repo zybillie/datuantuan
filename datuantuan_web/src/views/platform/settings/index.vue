@@ -42,7 +42,7 @@
                     <el-form-item label="龙虎榜兑奖方式">
                         <el-select v-model="form.leaderboardPayoutType" style="width: 100%">
                             <el-option label="展示供货团长微信号线下兑奖" value="offline_wechat" />
-                            <el-option label="平台余额自动发奖（预留）" value="wallet" />
+                            <el-option label="平台余额自动发奖（预留）" value="platform_balance" />
                         </el-select>
                     </el-form-item>
                     <el-form-item label="非满减营销佣金基数">

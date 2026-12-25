@@ -114,6 +114,7 @@ import { yuanToFen } from '@/api/dtt/money'
 import {
     auditPlatformGoods,
     fetchPlatformGoods,
+    shelfPlatformGoods,
     updatePlatformGoods,
     yuanText,
 } from '@/api/platform'
@@ -153,6 +154,7 @@ async function load() {
         const result = await fetchPlatformGoods({
             page: page.value,
             pageSize: 20,
+            tab: tab.value === 'all' ? '' : tab.value,
             source_type: tab.value === 'all' || tab.value === 'pending' ? '' : tab.value,
             audit_status: tab.value === 'pending' ? 'pending' : filters.auditStatus,
             keyword: filters.keyword,
@@ -215,6 +217,7 @@ async function submitPrice() {
         await updatePlatformGoods(current.value.id, {
             min_price_fen: yuanToFen(priceForm.minPriceYuan),
             cost_visible: priceForm.costVisible ? 1 : 0,
+            captain_id: current.value.captainId ? Number(current.value.captainId) : undefined,
         })
         ElMessage.success('控价已保存')
         priceVisible.value = false
@@ -226,7 +229,7 @@ async function submitPrice() {
 
 async function toggleShelf(row: PlatformGoods) {
     try {
-        await updatePlatformGoods(row.id, { shelf_action: row.shelfStatus === '1' || row.shelfStatus === 'on' ? 'off' : 'on' })
+        await shelfPlatformGoods(row.id, !(row.shelfStatus === '1' || row.shelfStatus === 'on' || row.shelfStatus === '销售中'))
         ElMessage.success('上下架已提交')
         await load()
     } catch (err) {

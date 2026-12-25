@@ -197,7 +197,7 @@ async function saveEmpower() {
             is_supply_captain: empower.isSupplyCaptain ? 1 : 0,
             is_resell_captain: empower.isResellCaptain ? 1 : 0,
             enable_presale: empower.enablePresale ? 1 : 0,
-            shop_resell_enabled: empower.enableShopResell ? 1 : 0,
+            enable_shop_resell: empower.enableShopResell ? 1 : 0,
         })
         ElMessage.success('赋能开关已下发')
         drawerVisible.value = false
