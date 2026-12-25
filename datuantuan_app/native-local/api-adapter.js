@@ -148,7 +148,9 @@ function createApiAdapter(deps) {
         ui.uid = user.id || ui.uid || 0;
         ui.uin = String(user.id || ui.uin || '');
         ui.user_id = user.id || ui.user_id || 0;
-        if (user.nickname) ui.nickname = user.nickname;
+        var uname = user.nickname || user.nick_name || user.nickName || "";
+        if (uname) { ui.nickname = uname; ui.nickName = uname; }
+        if (user.id) ui.userNo = "dtt-user-" + user.id;
         var avUrl = resolveAvatarUrl(user.avatarUrl || user.avatar_url || user.avatar); if (avUrl) ui.avatar = avUrl;
         ui.access_token = token || ui.access_token || '';
         ui.expire_stoarge = Date.now() + 86400000;
@@ -514,13 +516,21 @@ function createApiAdapter(deps) {
     function finish() {
       done++;
       if (done < 3) return;
-      if (failed || (!financeData && !statsData)) {
+      if (!userData) {
+        try {
+          var cachedU = wx.getStorageSync(USER_STORAGE_KEY);
+          if (cachedU && typeof cachedU === "object") userData = cachedU;
+        } catch (e) {}
+      }
+      if (failed && !userData && !statsData && !financeData) {
         fallbackToMock(u, opts, 'personal_center_err');
         return;
       }
       var res = cloneMockResult(u);
       if (userData) {
-        if (userData.nickname) res.nick_name = userData.nickname;
+        var uNick = userData.nickname || userData.nick_name || userData.nickName || "";
+        if (uNick) res.nick_name = uNick;
+        if (userData.id) res.user_no = "dtt-user-" + userData.id;
         res.avatar = resolveAvatarUrl(userData.avatarUrl || userData.avatar_url || userData.avatar || res.avatar);
         if (userData.shopName && res.shop_status) res.shop_status.shop_name = userData.shopName;
         var capStatus = String(userData.effective_status || userData.business_status || '');
@@ -563,6 +573,12 @@ function createApiAdapter(deps) {
           res.center_menu_mod = Number(mode);
         }
       } catch (e) {}
+      if (!res.nick_name) {
+        try {
+          var stUi = wx.getStorageSync("userinfo") || {};
+          res.nick_name = stUi.nickName || stUi.nickname || "微信团员";
+        } catch (e) { res.nick_name = "微信团员"; }
+      }
       res.avatar = resolveAvatarUrl(res.avatar);
       recordTrace('__apiHits', u);
       deliver(opts, kttOk(res), 200);
@@ -580,6 +596,34 @@ function createApiAdapter(deps) {
     authRequest('GET', '/api/auth/me', undefined, function (err, r) {
       if (!err && r && r.statusCode === 200 && r.data && r.data.success) userData = r.data.result;
       finish();
+    });
+  }
+
+  function handleQuerySelfBase(u, opts) {
+    function buildSelfBase(udata) {
+      var cached = null;
+      try { cached = wx.getStorageSync(USER_STORAGE_KEY) || wx.getStorageSync("userinfo") || null; } catch (e) {}
+      var src = (udata && typeof udata === "object") ? udata : (cached && typeof cached === "object" ? cached : {});
+      var uid = Number(src.id || src.uid || src.user_id || 0);
+      var nick = src.nickname || src.nick_name || src.nickName || "微信团员";
+      var av = resolveAvatarUrl(src.avatarUrl || src.avatar_url || src.avatar || "");
+      return {
+        user_no: uid ? ("dtt-user-" + uid) : (src.userNo || src.user_no || "dtt-user-0"),
+        uid: uid,
+        uin: uid ? String(uid) : "",
+        nick_name: nick,
+        nickname: nick,
+        avatar: av,
+        phone: src.phone || "",
+        role: src.role || "buyer",
+        user_role_type: src.role === "captain" ? 1 : 0,
+        marks: []
+      };
+    }
+    authRequest('GET', '/api/auth/me', undefined, function (err, r) {
+      var udata = (!err && r && r.statusCode === 200 && r.data && r.data.success) ? r.data.result : null;
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(buildSelfBase(udata)), 200);
     });
   }
 
@@ -2698,7 +2742,9 @@ function createApiAdapter(deps) {
     }
 
     // 3) 核心业务链路映射 -> 真实后端 /api/*
-    if (u === '/api/ktt_gateway/user/info/personal_center') {
+    if (u === '/api/ktt_gateway/user/query_self_base') {
+      handleQuerySelfBase(u, opts);
+    } else if (u === '/api/ktt_gateway/user/info/personal_center') {
       handlePersonalCenter(u, opts);
     } else if (u === '/api/ktt_group/goods_library/category/query') {
       handleGoodsLibraryCategoryQuery(u, opts);
