@@ -52,6 +52,13 @@
   Object.defineProperty(wx,fnName,{configurable:true,writable:true,value:function(opts){
    opts=opts||{};
    var url=String(opts.url||"");
+   if(/(^|\/)packageCenter\/pages\/inviteToMakeMoneyV3\/inviteToMakeMoneyV3(\?|$)/.test(url)||/(^|\/)packageActivity\/pages\/newInviteToMakeMoneyFromC\/newInviteToMakeMoneyFromC(\?|$)/.test(url)){
+    var inviteQuery=url.indexOf('?')>=0?url.slice(url.indexOf('?')):'';
+    return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/inviteEarn/index"+inviteQuery}));
+   }
+   if(/(^|\/)packageCenter\/pages\/(redPacket\/redPacket|newRedPacket\/newRedPacket)(\?|$)/.test(url)){
+    return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/redPacketCenter/index"}));
+   }
    if(/(^|\/)packageCenter\/pages\/viewHistory\/viewHistory(\?|$)/.test(url)){
     return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/favoritesHistory/index"}));
    }
@@ -156,6 +163,33 @@
      __report__.call(this, query||{});
      if(typeof __onLoad__==="function") return __onLoad__.apply(this, arguments);
     };
+    var __share__=def.onShareAppMessage;
+    if(typeof __share__==="function"){
+     def.onShareAppMessage=function(){
+      try{
+       var route=String(this.route||this.__route__||"");
+       var q=this.__dttBrowseQuery||this.$query||{};
+       function numId(v){
+        var t=String(v||"");
+        if(/^\d+$/.test(t)) return Number(t);
+        var m=t.match(/dtt_act_(\d+)/);
+        return m?Number(m[1]):0;
+       }
+       var isActivity=/(^|\/)pages\/activity\/activity$/.test(route)||/(^|\/)packageDemo\/pages\/activity\/activity$/.test(route);
+       if(isActivity){
+        var aid=numId(q.id)||numId(q.activityId)||numId(q.activity_id)||numId(q.collectionActivityNo)||numId(q.collection_activity_no)||numId(q.activity_no)||numId(q.activityNo);
+        var gid=numId(q.goodsId)||numId(q.goods_id);
+        var payload={eventType:"share",channel:"activity_share"};
+        if(aid) payload.activityId=aid;
+        if(gid) payload.goodsId=gid;
+        if(aid||gid){
+         try{ wx.request({url:"/api/traffic/events",method:"POST",data:payload,success:function(){},fail:function(){}}); }catch(e){}
+        }
+       }
+      }catch(e){}
+      return __share__.apply(this, arguments);
+     };
+    }
     return __OrigPage__(def);
    };
   }

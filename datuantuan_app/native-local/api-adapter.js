@@ -34,6 +34,9 @@ var DIRECT_NATIVE_PREFIXES = [
   '/api/promo-links',
   '/api/channel-codes',
   '/api/vouchers',
+  '/api/traffic',
+  '/api/invite',
+  '/api/red-packets',
   '/api/finance/',
   '/api/after-sales',
   '/api/stats/',
@@ -2600,7 +2603,7 @@ function createApiAdapter(deps) {
     var list = dt === 2 ? menus.customer : menus.captain;
     if (dt === 2 && mode !== '' && mode !== undefined && mode !== null && Number(mode) === 1) list = menus.captain;
     recordTrace('__apiHits', u);
-    var welfare = dt === 2 ? [] : [menuItem(10, '绑新赚钱', '/packageCenter/pages/inviteToMakeMoneyV3/inviteToMakeMoneyV3', 1)];
+    var welfare = dt === 2 ? [] : [menuItem(10, '绑新赚钱', '/packageToB/pages/inviteEarn/index', 1)];
     deliver(opts, kttOk({ menu_list: list, welfare_menu_list: welfare }), 200);
   }
 

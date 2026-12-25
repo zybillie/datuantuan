@@ -1,0 +1,72 @@
+<view style="padding: 24rpx;">
+  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+  <view wx:if="{{overview}}" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <view>可用红包 {{overview.unusedCount}} 个 · 可用金额 {{overview.unusedText}}</view>
+    <view style="color: #666; font-size: 24rpx;">即将过期 {{overview.expiringText}} · 已使用 {{overview.usedCount}}</view>
+    <view wx:if="{{isCaptain}}" style="color: #666; font-size: 24rpx;">进行中活动 {{overview.activeCampaigns}} · 发放 {{overview.totalIssuedCount}} · 剩余预算 {{overview.remainingText}} · 已领 {{overview.claimedCount}} · 已核销 {{overview.redeemedCount}}</view>
+  </view>
+  <view style="display: flex; margin-bottom: 16rpx;">
+    <view bindtap="switchTab" data-tab="mine" style="margin-right: 24rpx; color: {{tab==='mine'?'#07C160':'#666'}};">我的红包</view>
+    <view bindtap="switchTab" data-tab="square" style="margin-right: 24rpx; color: {{tab==='square'?'#07C160':'#666'}};">领红包广场</view>
+    <view wx:if="{{isCaptain}}" bindtap="switchTab" data-tab="captain" style="color: {{tab==='captain'?'#07C160':'#666'}};">团长发红包</view>
+  </view>
+  <view wx:if="{{loading && !overview && !mine.length && !square.length && !campaigns.length}}" style="text-align: center; color: #999; padding: 40rpx 0;">加载中...</view>
+  <view wx:if="{{error}}" style="text-align: center; color: #999; padding: 20rpx 0;">{{error}}</view>
+
+  <block wx:if="{{tab==='mine'}}">
+    <view style="display: flex; margin-bottom: 16rpx;">
+      <view bindtap="filterStatus" data-status="" style="margin-right: 16rpx; color: {{status===''?'#07C160':'#666'}};">全部</view>
+      <view bindtap="filterStatus" data-status="unused" style="margin-right: 16rpx; color: {{status==='unused'?'#07C160':'#666'}};">未使用</view>
+      <view bindtap="filterStatus" data-status="used" style="margin-right: 16rpx; color: {{status==='used'?'#07C160':'#666'}};">已使用</view>
+      <view bindtap="filterStatus" data-status="expired" style="color: {{status==='expired'?'#07C160':'#666'}};">已过期</view>
+    </view>
+    <input value="{{redeemOrderId}}" bindinput="onRedeemOrder" placeholder="抵扣测试：订单 ID" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <input value="{{redeemAmount}}" bindinput="onRedeemAmount" placeholder="抵扣测试：订单金额（元）" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view wx:if="{{empty && !loading && !error}}" style="text-align: center; color: #999; padding: 40rpx 0;">暂无红包</view>
+    <view wx:for="{{mine}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.title}} · {{item.amountText}} · {{item.statusText}}</view>
+      <view style="color: #666; font-size: 24rpx;">{{item.typeText}} · 满 {{item.minText}} 可用 · 有效期 {{item.expires_at || '不限'}}</view>
+      <view style="color: #888; font-size: 24rpx;">券码 {{item.code}}</view>
+      <view wx:if="{{item.status==='unused'}}" bindtap="redeemPacket" data-id="{{item.id}}" style="color: #07C160; margin-top: 8rpx;">下单抵扣测试</view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab==='square'}}">
+    <view wx:if="{{empty && !loading && !error}}" style="text-align: center; color: #999; padding: 40rpx 0;">暂无可领红包</view>
+    <view wx:for="{{square}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.title}} · {{item.amountText}}</view>
+      <view style="color: #666; font-size: 24rpx;">{{item.typeText}} · 满 {{item.minText}} · 剩余 {{item.remaining_quantity}} · 已领 {{item.my_claimed_count || 0}}</view>
+      <view bindtap="claimCampaign" data-id="{{item.id}}" style="color: #07C160; margin-top: 8rpx;">一键领取</view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab==='captain'}}">
+    <view bindtap="openCreate" style="color: #07C160; margin-bottom: 16rpx;">新建红包活动</view>
+    <view wx:if="{{formOpen}}" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <input value="{{formTitle}}" data-key="formTitle" bindinput="onForm" placeholder="红包名称" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+      <view style="display: flex; margin-bottom: 12rpx;">
+        <view bindtap="pickType" data-type="cash" style="margin-right: 16rpx; color: {{formType==='cash'?'#07C160':'#666'}};">现金</view>
+        <view bindtap="pickType" data-type="full_reduction" style="margin-right: 16rpx; color: {{formType==='full_reduction'?'#07C160':'#666'}};">满减</view>
+        <view bindtap="pickType" data-type="exclusive" style="color: {{formType==='exclusive'?'#07C160':'#666'}};">专属</view>
+      </view>
+      <input value="{{formAmount}}" data-key="formAmount" bindinput="onForm" placeholder="红包金额（元）" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+      <input value="{{formMin}}" data-key="formMin" bindinput="onForm" placeholder="满减门槛（元，可选）" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+      <input value="{{formQty}}" data-key="formQty" bindinput="onForm" placeholder="发放总数" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+      <input value="{{formLimit}}" data-key="formLimit" bindinput="onForm" placeholder="每人限领" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+      <view style="display: flex;">
+        <view bindtap="createCampaign" style="color: #07C160; margin-right: 24rpx;">创建</view>
+        <view bindtap="closeForm" style="color: #666;">取消</view>
+      </view>
+    </view>
+    <view wx:if="{{empty && !loading && !error}}" style="text-align: center; color: #999; padding: 40rpx 0;">暂无红包活动</view>
+    <view wx:for="{{campaigns}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.title}} · {{item.amountText}} · {{item.statusText}}</view>
+      <view style="color: #666; font-size: 24rpx;">{{item.typeText}} · 剩余 {{item.remaining_quantity}}/{{item.total_quantity}} · 满 {{item.minText}}</view>
+      <view style="margin-top: 8rpx;">
+        <text wx:if="{{item.status==='active'}}" bindtap="changeStatus" data-id="{{item.id}}" data-status="paused" style="color: #07C160; margin-right: 20rpx;">暂停</text>
+        <text wx:if="{{item.status==='paused'}}" bindtap="changeStatus" data-id="{{item.id}}" data-status="active" style="color: #07C160; margin-right: 20rpx;">恢复</text>
+        <text wx:if="{{item.status!=='ended'}}" bindtap="changeStatus" data-id="{{item.id}}" data-status="ended" style="color: #d33;">结束</text>
+      </view>
+    </view>
+  </block>
+</view>

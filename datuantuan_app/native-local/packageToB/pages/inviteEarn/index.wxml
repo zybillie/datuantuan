@@ -1,0 +1,47 @@
+<view style="padding: 24rpx;">
+  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+  <view wx:if="{{loading && !summary && !error}}" style="text-align: center; color: #999; padding: 40rpx 0;">加载中...</view>
+  <view wx:if="{{error && !summary}}" style="text-align: center; color: #999; padding: 40rpx 0;">{{error}}</view>
+  <view wx:if="{{summary}}" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <view>邀请码 {{summary.inviteCode}}</view>
+    <view style="color: #666; font-size: 24rpx;">拉新 {{summary.boundCount}} · 达标 {{summary.qualifiedCount}} · 已结算 {{summary.settledCount}}</view>
+    <view style="color: #666; font-size: 24rpx;">累计收益 {{summary.totalText}} · 已结算 {{summary.settledText}} · 待结算 {{summary.pendingText}}</view>
+    <view style="color: #888; font-size: 24rpx;">{{summary.ruleText}} 奖励 {{summary.ruleRewardText}}</view>
+    <view style="margin-top: 8rpx;">
+      <text bindtap="copyField" data-text="{{summary.inviteCode}}" style="color: #07C160; margin-right: 20rpx;">复制邀请码</text>
+      <text bindtap="copyField" data-text="{{summary.shareUrl}}" style="color: #07C160; margin-right: 20rpx;">复制链接</text>
+      <text bindtap="copyField" data-text="{{summary.miniPath}}" style="color: #07C160;">复制路径</text>
+    </view>
+  </view>
+  <view style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <input value="{{bindCode}}" bindinput="onBindCode" placeholder="输入邀请码绑定" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view bindtap="bindInvite" style="color: #07C160; margin-bottom: 12rpx;">绑定邀请码</view>
+    <input value="{{orderId}}" bindinput="onOrderId" placeholder="订单 ID，用于结算核验" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view bindtap="settleOrder" style="color: #07C160;">结算核验</view>
+  </view>
+  <view style="display: flex; margin-bottom: 16rpx;">
+    <view bindtap="switchTab" data-tab="records" style="margin-right: 24rpx; color: {{tab==='records'?'#07C160':'#666'}};">拉新记录</view>
+    <view bindtap="switchTab" data-tab="rewards" style="color: {{tab==='rewards'?'#07C160':'#666'}};">收益流水</view>
+  </view>
+  <view wx:if="{{tab==='records'}}" style="display: flex; margin-bottom: 16rpx;">
+    <view bindtap="filterStatus" data-status="" style="margin-right: 16rpx; color: {{status===''?'#07C160':'#666'}};">全部</view>
+    <view bindtap="filterStatus" data-status="bound" style="margin-right: 16rpx; color: {{status==='bound'?'#07C160':'#666'}};">已绑定</view>
+    <view bindtap="filterStatus" data-status="qualified" style="margin-right: 16rpx; color: {{status==='qualified'?'#07C160':'#666'}};">已达标</view>
+    <view bindtap="filterStatus" data-status="settled" style="color: {{status==='settled'?'#07C160':'#666'}};">已结算</view>
+  </view>
+  <view wx:if="{{error && summary}}" style="color: #999; margin-bottom: 12rpx;">{{error}}</view>
+  <block wx:if="{{tab==='records'}}">
+    <view wx:if="{{empty && !loading}}" style="text-align: center; color: #999; padding: 40rpx 0;">暂无拉新记录</view>
+    <view wx:for="{{records}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.nameText}} · {{item.statusText}}</view>
+      <view style="color: #666; font-size: 24rpx;">奖励 {{item.amountText}} · {{item.bound_at}}</view>
+    </view>
+  </block>
+  <block wx:if="{{tab==='rewards'}}">
+    <view wx:if="{{empty && !loading}}" style="text-align: center; color: #999; padding: 40rpx 0;">暂无收益流水</view>
+    <view wx:for="{{rewards}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.nameText}} · {{item.amountText}}</view>
+      <view style="color: #666; font-size: 24rpx;">{{item.remark}} · {{item.created_at}}</view>
+    </view>
+  </block>
+</view>

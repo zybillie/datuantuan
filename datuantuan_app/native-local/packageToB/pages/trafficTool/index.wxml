@@ -1,1 +1,62 @@
-<view style="padding: 160rpx 48rpx; text-align: center; color: #9C9C9C; font-size: 28rpx;">{{hint}}</view>
+<view style="padding: 24rpx;">
+  <view style="display: flex; margin-bottom: 16rpx;">
+    <view bindtap="pickDays" data-days="7" style="margin-right: 20rpx; color: {{days===7?'#07C160':'#666'}};">近7天</view>
+    <view bindtap="pickDays" data-days="14" style="margin-right: 20rpx; color: {{days===14?'#07C160':'#666'}};">近14天</view>
+    <view bindtap="pickDays" data-days="30" style="color: {{days===30?'#07C160':'#666'}};">近30天</view>
+  </view>
+  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+  <view wx:if="{{loading && !overview}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+  <view wx:elif="{{error && !overview}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+  <block wx:if="{{overview}}">
+    <view style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>浏览 {{overview.views}} · 分享 {{overview.shares}} · 点击 {{overview.clicks}}</view>
+      <view style="color: #666; font-size: 24rpx;">访客 {{overview.uniqueVisitors}} · 成交 {{overview.orderCount}} 单 · GMV {{overview.gmvText}} · 转化率 {{overview.conversionText}}</view>
+      <view style="color: #666; font-size: 24rpx;">推广链接 {{overview.promoCount}} 个 / 点击 {{overview.promoClicks}}</view>
+      <view style="color: #666; font-size: 24rpx;">渠道码 {{overview.channelCount}} 个 / 扫码 {{overview.channelScans}} / 订阅 {{overview.channelSubscribes}}</view>
+    </view>
+    <view style="margin-bottom: 8rpx;">热门活动</view>
+    <view wx:if="{{!overview.topActivities.length}}" style="color: #999; margin-bottom: 16rpx;">暂无热门活动</view>
+    <view wx:for="{{overview.topActivities}}" wx:key="activity_id" style="background: #fff; padding: 16rpx; margin-bottom: 12rpx; border-radius: 12rpx;">
+      <view>{{item.title || '未命名活动'}}</view>
+      <view style="color: #666; font-size: 24rpx;">浏览 {{item.views}} · 分享 {{item.shares}} · 点击 {{item.clicks}} · 成交 {{item.order_count}} · {{item.gmvText}}</view>
+    </view>
+    <view style="margin: 8rpx 0;">每日趋势</view>
+    <view wx:if="{{!overview.dailyTrend.length}}" style="color: #999; margin-bottom: 16rpx;">暂无趋势数据</view>
+    <view wx:for="{{overview.dailyTrend}}" wx:key="day" style="color: #666; font-size: 24rpx; margin-bottom: 6rpx;">{{item.day}} 浏览 {{item.views}} · 分享 {{item.shares}} · 点击 {{item.clicks}} · 成交 {{item.orders}}</view>
+  </block>
+  <view style="margin: 20rpx 0 8rpx;">快速上报</view>
+  <view style="display: flex; margin-bottom: 12rpx;">
+    <view bindtap="pickEvent" data-type="view" style="margin-right: 16rpx; color: {{eventType==='view'?'#07C160':'#666'}};">浏览</view>
+    <view bindtap="pickEvent" data-type="share" style="margin-right: 16rpx; color: {{eventType==='share'?'#07C160':'#666'}};">分享</view>
+    <view bindtap="pickEvent" data-type="click" style="margin-right: 16rpx; color: {{eventType==='click'?'#07C160':'#666'}};">点击</view>
+    <view bindtap="pickEvent" data-type="order" style="color: {{eventType==='order'?'#07C160':'#666'}};">成交</view>
+  </view>
+  <view bindtap="reportEvent" style="color: #07C160; margin-bottom: 20rpx;">上报事件</view>
+  <view style="display: flex; margin-bottom: 12rpx;">
+    <view style="margin-right: 20rpx;">引流任务</view>
+    <view bindtap="openCreate" style="color: #07C160;">新建任务</view>
+  </view>
+  <view wx:if="{{formOpen}}" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <input value="{{formTitle}}" data-key="formTitle" bindinput="onForm" placeholder="任务标题" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view style="display: flex; margin-bottom: 12rpx;">
+      <view bindtap="pickMetric" data-type="view" style="margin-right: 16rpx; color: {{formMetric==='view'?'#07C160':'#666'}};">浏览</view>
+      <view bindtap="pickMetric" data-type="share" style="margin-right: 16rpx; color: {{formMetric==='share'?'#07C160':'#666'}};">分享</view>
+      <view bindtap="pickMetric" data-type="click" style="margin-right: 16rpx; color: {{formMetric==='click'?'#07C160':'#666'}};">点击</view>
+      <view bindtap="pickMetric" data-type="order" style="color: {{formMetric==='order'?'#07C160':'#666'}};">成交</view>
+    </view>
+    <input value="{{formTarget}}" data-key="formTarget" bindinput="onForm" placeholder="目标次数" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <input value="{{formReward}}" data-key="formReward" bindinput="onForm" placeholder="奖励积分" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view style="display: flex;">
+      <view bindtap="createTask" style="color: #07C160; margin-right: 24rpx;">创建</view>
+      <view bindtap="closeForm" style="color: #666;">取消</view>
+    </view>
+  </view>
+  <view wx:if="{{error && overview}}" style="color: #999; margin-bottom: 12rpx;">{{error}}</view>
+  <view wx:if="{{tasksEmpty && !loading}}" style="text-align: center; color: #999; padding: 30rpx 0;">暂无引流任务</view>
+  <view wx:for="{{tasks}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <view>{{item.title}} · {{item.statusText}}</view>
+    <view style="color: #666; font-size: 24rpx;">{{item.metricText}} {{item.current_count}}/{{item.target_count}} · 奖励 {{item.reward_points}} 积分</view>
+    <view wx:if="{{item.description}}" style="color: #888; font-size: 24rpx;">{{item.description}}</view>
+    <view wx:if="{{item.canClaim && item.status!=='claimed'}}" bindtap="claimTask" data-id="{{item.id}}" style="color: #07C160; margin-top: 8rpx;">领取奖励</view>
+  </view>
+</view>

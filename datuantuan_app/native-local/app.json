@@ -281,7 +281,9 @@
         "pages/favoritesHistory/index",
         "pages/promoLinks/index",
         "pages/channelCodes/index",
-        "pages/voucherVerify/index"
+        "pages/voucherVerify/index",
+        "pages/inviteEarn/index",
+        "pages/redPacketCenter/index"
       ]
     },
     {
