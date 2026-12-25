@@ -1,0 +1,276 @@
+import type { FastifyInstance } from 'fastify';
+import type { DatabaseClient } from '../db/database.js';
+import { captainGuard } from '../middleware/platform-rbac.js';
+import { fail } from '../utils/response.js';
+import { appendLedger, nowStr, walletBalance } from '../services/commission.js';
+import { computeLeaderboardRanking, saveTiers, validateTiers, activeLeaderboardConflict } from '../services/leaderboard.js';
+import { withData } from './platform.js';
+
+type Row = Record<string, unknown>;
+type Q = Record<string, unknown>;
+
+function str(v: unknown): string {
+  return v === undefined || v === null ? '' : String(v).trim();
+}
+function num(v: unknown, d = 0): number {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : d;
+}
+
+export const INSUFFICIENT_MSG = '帮卖团长余额不足，无法扣回佣金';
+
+/** 执行退款：cancel_and_refund vs refund_only + 佣金回退 + 余额不足拦截 + 手续费冲正 */
+export function executeRefund(
+  db: DatabaseClient,
+  order: Row,
+  refundMode: 'cancel_and_refund' | 'refund_only',
+  amountFen: number,
+  afterSaleId = 0,
+): { ok: boolean; code?: number; http?: number; msg?: string; data?: Row } {
+  const orderId = num(order.id);
+  const paid = num(order.paid_amount_fen);
+  const already = num(order.refund_amount_fen);
+  const amount = amountFen > 0 ? amountFen : paid - already;
+  if (amount <= 0) return { ok: false, http: 400, code: 40001, msg: '退款金额须大于 0' };
+  if (already + amount > paid) return { ok: false, http: 400, code: 40002, msg: '退款金额超过实付金额' };
+  if (num(order.status) === 50) return { ok: false, http: 409, code: 40901, msg: '订单已取消' };
+
+  // 已核销订单退款必须先反向核销
+  const verified = db.all<Row>('SELECT * FROM order_verifications WHERE order_id = ? AND verified_times > 0 AND reverse_status = 0', [orderId]);
+  if (verified.length) return { ok: false, http: 409, code: 40902, msg: '订单已核销，退款前须先执行反向核销' };
+
+  const commissions = db.all<Row>("SELECT * FROM resell_commission_records WHERE order_id = ? AND status != 'reversed'", [orderId]);
+  const ratio = paid > 0 ? amount / paid : 1;
+  // 已发放佣金需从受益人余额扣回；余额不足则整体拦截，不扣成负值
+  const clawbacks: Array<{ rec: Row; amt: number }> = [];
+  for (const rec of commissions) {
+    const remaining = num(rec.amount_fen) - num(rec.reversed_amount_fen);
+    const amt = Math.min(remaining, Math.round(remaining * ratio));
+    if (amt <= 0) continue;
+    if (rec.status === 'settled') {
+      const bal = walletBalance(db, num(rec.beneficiary_user_id));
+      const pendingSame = clawbacks.filter((c) => num(c.rec.beneficiary_user_id) === num(rec.beneficiary_user_id)).reduce((s, c) => s + c.amt, 0);
+      if (bal - pendingSame < amt) {
+        if (afterSaleId) db.run("UPDATE after_sales SET commission_clawback_status = 'insufficient_balance' WHERE id = ?", [afterSaleId]);
+        return { ok: false, http: 409, code: 40903, msg: INSUFFICIENT_MSG };
+      }
+    }
+    clawbacks.push({ rec, amt });
+  }
+
+  db.transaction(() => {
+    for (const { rec, amt } of clawbacks) {
+      const newReversed = num(rec.reversed_amount_fen) + amt;
+      const full = newReversed >= num(rec.amount_fen);
+      db.run('UPDATE resell_commission_records SET reversed_amount_fen = ?, status = ?, reversed_at = ? WHERE id = ?', [
+        newReversed,
+        full ? 'reversed' : String(rec.status),
+        nowStr(),
+        num(rec.id),
+      ]);
+      if (rec.status === 'settled') {
+        appendLedger(db, num(rec.beneficiary_user_id), 'commission_clawback', String(order.order_sn), -amt, '退款佣金回退');
+      }
+    }
+    if (refundMode === 'cancel_and_refund') {
+      db.run("UPDATE orders SET status = 50, refund_amount_fen = refund_amount_fen + ?, updated_at = datetime('now') WHERE id = ?", [amount, orderId]);
+      const items = db.all<Row>('SELECT goods_id, quantity FROM order_items WHERE order_id = ?', [orderId]);
+      for (const it of items) db.run('UPDATE goods SET stock = stock + ? WHERE id = ?', [num(it.quantity), num(it.goods_id)]);
+    } else {
+      const fullyRefunded = already + amount >= paid;
+      db.run(
+        "UPDATE orders SET refund_amount_fen = refund_amount_fen + ?, status = CASE WHEN ? = 1 THEN 60 ELSE status END, updated_at = datetime('now') WHERE id = ?",
+        [amount, fullyRefunded ? 1 : 0, orderId],
+      );
+    }
+    const owner = num(order.supply_captain_id) || num(order.captain_id);
+    appendLedger(db, owner, 'refund_deduct', String(order.order_sn), -amount, refundMode === 'cancel_and_refund' ? '取消商品并退款' : '仅退款');
+    // 退款无手续费：已扣通道手续费按比例实时返还
+    const feeBack = Math.round(num(order.channel_fee_fen) * ratio);
+    if (feeBack > 0) appendLedger(db, owner, 'fee_refund', String(order.order_sn), feeBack, '退款手续费实时返还');
+    if (afterSaleId) {
+      db.run(
+        "UPDATE after_sales SET status = 4, refund_mode = ?, commission_clawback_status = ?, stock_restored = ?, updated_at = datetime('now') WHERE id = ?",
+        [refundMode, clawbacks.length ? 'deducted' : 'na', refundMode === 'cancel_and_refund' ? 1 : 0, afterSaleId],
+      );
+    }
+  });
+  const out = db.get<Row>('SELECT * FROM orders WHERE id = ?', [orderId])!;
+  return {
+    ok: true,
+    data: {
+      order: out,
+      refund_mode: refundMode,
+      refund_amount_fen: amount,
+      stock_restored: refundMode === 'cancel_and_refund',
+      need_ship: refundMode === 'refund_only' && num(out.status) === 20,
+      commission_clawback: clawbacks.map((c) => ({ record_id: c.rec.id, beneficiary_user_id: c.rec.beneficiary_user_id, amount_fen: c.amt })),
+    },
+  };
+}
+
+export function registerResellAftersaleRoutes(app: FastifyInstance, db: DatabaseClient): void {
+  const ctxOf = (request: { captainContext?: { captainId: number; actorUserId: number; isPlatform: boolean } }) => request.captainContext!;
+
+  // 团长主动退款
+  app.post<{ Params: { id: string }; Body: Q }>('/api/resell/orders/:id/refund', { preHandler: captainGuard(db, { perm: 'order_manage' }) }, async (request, reply) => {
+    const order = db.get<Row>('SELECT * FROM orders WHERE id = ? OR order_sn = ?', [num(request.params.id), request.params.id]);
+    if (!order) return reply.code(404).send(fail(40404, '订单不存在'));
+    const ctx = ctxOf(request);
+    const related = [num(order.captain_id), num(order.supply_captain_id), num(order.resell_captain_id)];
+    if (!ctx.isPlatform && !related.includes(ctx.captainId)) return reply.code(403).send(fail(40303, '无权操作该订单'));
+    const b = request.body || {};
+    const mode = str(b.refund_mode) === 'cancel_and_refund' ? 'cancel_and_refund' : 'refund_only';
+    const r = executeRefund(db, order, mode, num(b.amount_fen));
+    if (!r.ok) return reply.code(r.http || 400).send(fail(r.code || 40000, r.msg || '退款失败'));
+    return withData(r.data);
+  });
+
+  // 售后申请
+  app.post<{ Body: Q }>('/api/resell/after-sales', { preHandler: captainGuard(db) }, async (request, reply) => {
+    const b = request.body || {};
+    const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [num(b.order_id)]);
+    if (!order) return reply.code(404).send(fail(40404, '订单不存在'));
+    const applicant = str(b.applicant_type) === 'captain' ? 'captain' : 'buyer';
+    if (applicant === 'buyer' && num(order.buyer_refund_apply_count) >= 1)
+      return reply.code(409).send(fail(40905, '团员每单仅可主动申请 1 次退款'));
+    const mode = str(order.resell_mode);
+    const sn = 'AS' + Date.now() + Math.floor(Math.random() * 1000);
+    const r = db.run(
+      "INSERT INTO after_sales (after_sale_sn, order_id, buyer_id, type, reason, amount_fen, status, refund_mode, applicant_type, supply_audit_status, resell_audit_status) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, 'pending', ?)",
+      [
+        sn,
+        num(order.id),
+        num(order.buyer_id),
+        str(b.refund_mode) === 'cancel_and_refund' ? 2 : 1,
+        str(b.reason),
+        num(b.amount_fen) || num(order.paid_amount_fen) - num(order.refund_amount_fen),
+        str(b.refund_mode) === 'cancel_and_refund' ? 'cancel_and_refund' : 'refund_only',
+        applicant,
+        mode === 'copy' ? 'pending' : 'na',
+      ],
+    );
+    if (applicant === 'buyer') db.run('UPDATE orders SET buyer_refund_apply_count = buyer_refund_apply_count + 1 WHERE id = ?', [num(order.id)]);
+    return withData(db.get<Row>('SELECT * FROM after_sales WHERE id = ?', [r.lastInsertRowid]));
+  });
+
+  // 双签 / 单签退款审核
+  app.post<{ Params: { id: string }; Body: Q }>('/api/resell/after-sales/:id/audit', { preHandler: captainGuard(db, { perm: 'order_manage' }) }, async (request, reply) => {
+    const as = db.get<Row>('SELECT * FROM after_sales WHERE id = ?', [num(request.params.id)]);
+    if (!as) return reply.code(404).send(fail(40404, '售后单不存在'));
+    if (num(as.status) === 4) return reply.code(409).send(fail(40906, '售后单已完成'));
+    const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [num(as.order_id)])!;
+    const ctx = ctxOf(request);
+    const b = request.body || {};
+    const action = str(b.action) || 'approve';
+    const isSupply = ctx.isPlatform || ctx.captainId === num(order.supply_captain_id) || (num(order.supply_captain_id) === 0 && ctx.captainId === num(order.captain_id));
+    const isResell = ctx.captainId === num(order.resell_captain_id) && num(order.resell_captain_id) > 0;
+    if (!isSupply && !isResell) return reply.code(403).send(fail(40303, '无权审核该售后单'));
+    if (action === 'reject') {
+      if (isSupply) db.run("UPDATE after_sales SET supply_audit_status = 'rejected', status = 3 WHERE id = ?", [num(as.id)]);
+      else db.run("UPDATE after_sales SET resell_audit_status = 'rejected' WHERE id = ?", [num(as.id)]);
+      return withData(db.get<Row>('SELECT * FROM after_sales WHERE id = ?', [num(as.id)]));
+    }
+    if (isSupply) db.run("UPDATE after_sales SET supply_audit_status = 'approved' WHERE id = ?", [num(as.id)]);
+    else {
+      if (as.supply_audit_status !== 'approved') return reply.code(409).send(fail(40907, '须供货团长先同意才会进入下一步'));
+      db.run("UPDATE after_sales SET resell_audit_status = 'approved' WHERE id = ?", [num(as.id)]);
+    }
+    const cur = db.get<Row>('SELECT * FROM after_sales WHERE id = ?', [num(as.id)])!;
+    const mode = str(order.resell_mode);
+    let ready = false;
+    if (cur.supply_audit_status === 'approved') {
+      if (mode !== 'copy') ready = true;
+      else {
+        const settled = db.get<Row>("SELECT id FROM resell_commission_records WHERE order_id = ? AND status = 'settled'", [num(order.id)]);
+        // 复制帮卖：佣金已发放后供货团长可单方同意；未发放需双方同意
+        ready = !!settled || cur.resell_audit_status === 'approved';
+      }
+    }
+    if (!ready) return withData({ after_sale: cur, refunded: false, waiting_for: cur.supply_audit_status !== 'approved' ? 'supply_captain' : 'resell_captain' });
+    const refundMode = str(b.refund_mode) === 'cancel_and_refund' || cur.refund_mode === 'cancel_and_refund' ? 'cancel_and_refund' : 'refund_only';
+    const r = executeRefund(db, order, refundMode, num(cur.amount_fen), num(as.id));
+    if (!r.ok) return reply.code(r.http || 400).send(fail(r.code || 40000, r.msg || '退款失败'));
+    return withData({ after_sale: db.get<Row>('SELECT * FROM after_sales WHERE id = ?', [num(as.id)]), refunded: true, ...r.data });
+  });
+
+  // ======================= 龙虎榜（团长侧） =======================
+  app.get<{ Querystring: Q }>('/api/resell/leaderboards', { preHandler: captainGuard(db, { perm: 'activity_manage' }) }, async (request) => {
+    const id = ctxOf(request).captainId;
+    const list = db.all<Row>(
+      'SELECT l.*, (SELECT COUNT(*) FROM resell_leaderboard_tiers t WHERE t.leaderboard_id = l.id) AS tier_count FROM resell_leaderboards l WHERE l.supply_captain_id = ? OR l.supply_captain_id IN (SELECT supply_captain_id FROM resell_relations WHERE resell_captain_id = ? AND audit_status = \'approved\') ORDER BY l.id DESC',
+      [id, id],
+    );
+    return withData({ list: list.map((l) => ({ ...l, participant_count: computeLeaderboardRanking(db, num(l.id))?.participant_count ?? 0 })), total: list.length });
+  });
+
+  app.get<{ Params: { id: string } }>('/api/resell/leaderboards/:id/ranking', { preHandler: captainGuard(db) }, async (request, reply) => {
+    const rk = computeLeaderboardRanking(db, num(request.params.id));
+    if (!rk) return reply.code(404).send(fail(40404, '龙虎榜不存在'));
+    return withData(rk);
+  });
+
+  app.post<{ Body: Q }>('/api/resell/leaderboards', { preHandler: captainGuard(db, { perm: 'activity_manage', empower: 'is_supply_captain' }) }, async (request, reply) => {
+    const sc = ctxOf(request).captainId;
+    const b = request.body || {};
+    if (!str(b.title)) return reply.code(400).send(fail(40001, '期次名称必填'));
+    const tv = validateTiers(b.tiers);
+    if (!tv.ok) return reply.code(400).send(fail(40002, tv.msg));
+    const status = str(b.status) || 'active';
+    if (status === 'active' && activeLeaderboardConflict(db, sc)) return reply.code(409).send(fail(40901, '同一供货团长同一时间只能生效一期龙虎榜'));
+    const r = db.run(
+      "INSERT INTO resell_leaderboards (supply_captain_id, title, start_time, end_time, reward_wechat_id, payout_type, status) VALUES (?, ?, ?, ?, ?, 'offline_wechat', ?)",
+      [sc, str(b.title), str(b.start_time), str(b.end_time), str(b.reward_wechat_id), status],
+    );
+    saveTiers(db, r.lastInsertRowid, tv.list);
+    return withData(computeLeaderboardRanking(db, r.lastInsertRowid));
+  });
+
+  app.put<{ Params: { id: string }; Body: Q }>('/api/resell/leaderboards/:id', { preHandler: captainGuard(db, { perm: 'activity_manage', empower: 'is_supply_captain' }) }, async (request, reply) => {
+    const id = num(request.params.id);
+    const lb = db.get<Row>('SELECT * FROM resell_leaderboards WHERE id = ? AND supply_captain_id = ?', [id, ctxOf(request).captainId]);
+    if (!lb) return reply.code(404).send(fail(40404, '龙虎榜不存在'));
+    const b = request.body || {};
+    if (b.tiers !== undefined) {
+      const tv = validateTiers(b.tiers);
+      if (!tv.ok) return reply.code(400).send(fail(40002, tv.msg));
+      saveTiers(db, id, tv.list);
+    }
+    if (str(b.status) === 'active' && activeLeaderboardConflict(db, num(lb.supply_captain_id), id))
+      return reply.code(409).send(fail(40901, '同一供货团长同一时间只能生效一期龙虎榜'));
+    db.run(
+      "UPDATE resell_leaderboards SET title = ?, reward_wechat_id = ?, status = ?, updated_at = datetime('now') WHERE id = ?",
+      [b.title !== undefined ? str(b.title) : String(lb.title), b.reward_wechat_id !== undefined ? str(b.reward_wechat_id) : String(lb.reward_wechat_id), b.status !== undefined ? str(b.status) : String(lb.status), id],
+    );
+    return withData(computeLeaderboardRanking(db, id));
+  });
+
+  // ======================= 帮卖口碑 =======================
+  app.get<{ Querystring: Q }>('/api/resell/reputation', { preHandler: captainGuard(db, { perm: 'resell_data' }) }, async (request) => {
+    const id = ctxOf(request).captainId;
+    const profile = db.get<Row>('SELECT user_id, reputation_level FROM captain_profiles WHERE user_id = ?', [id]) || null;
+    const snapshots = db.all<Row>('SELECT * FROM captain_reputation_snapshots WHERE supply_captain_id = ? ORDER BY snapshot_date DESC', [id]);
+    return withData({ profile, snapshots });
+  });
+
+  app.post<{ Params: { id: string }; Body: Q }>('/api/resell/activities/:id/rate-supplier', { preHandler: captainGuard(db, { empower: 'is_resell_captain' }) }, async (request, reply) => {
+    const actId = num(request.params.id);
+    const reseller = ctxOf(request).captainId;
+    const act = db.get<Row>('SELECT * FROM activities WHERE id = ?', [actId]);
+    if (!act) return reply.code(404).send(fail(40404, '团购不存在'));
+    const supplyId = num(act.supply_captain_id);
+    const hasOrder = db.get<Row>('SELECT id FROM orders WHERE resell_captain_id = ? AND supply_captain_id = ? LIMIT 1', [reseller, supplyId]);
+    if (!hasOrder) return reply.code(403).send(fail(40334, '仅产生过帮卖订单的帮卖团长可评分'));
+    const score = num((request.body || {}).score, 5);
+    if (score < 1 || score > 5) return reply.code(400).send(fail(40001, '评分须为 1-5'));
+    const r = db.run('INSERT OR IGNORE INTO resell_captain_scores (activity_id, supply_captain_id, resell_captain_id, score, comment) VALUES (?, ?, ?, ?, ?)', [
+      actId,
+      supplyId,
+      reseller,
+      score,
+      str((request.body || {}).comment),
+    ]);
+    if (!r.changes) return reply.code(409).send(fail(40908, '该团已评分，仅可评 1 次'));
+    return withData(db.get<Row>('SELECT * FROM resell_captain_scores WHERE id = ?', [r.lastInsertRowid]));
+  });
+}

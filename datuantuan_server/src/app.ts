@@ -17,6 +17,13 @@ import { registerPcOpsRoutes } from './routes/pc-ops.js';
 import { registerPcRemainingRoutes } from './routes/pc-remaining.js';
 import { registerSupplierRoutes } from './routes/supplier.js';
 import { registerUploadRoutes } from './routes/uploads.js';
+import { registerCaptainAdminRoutes } from './routes/captain-admins.js';
+import { registerPlatformRoutes } from './routes/platform.js';
+import { registerPlatformCaptainRoutes } from './routes/platform-captains.js';
+import { registerPlatformFinanceRoutes } from './routes/platform-finance.js';
+import { registerPlatformOpsRoutes } from './routes/platform-ops.js';
+import { registerResellRoutes } from './routes/resell.js';
+import { registerResellAftersaleRoutes } from './routes/resell-aftersale.js';
 import { fail } from './utils/response.js';
 
 export interface AppContext {
@@ -73,6 +80,13 @@ export async function buildApp(options?: {
   registerPcOpsRoutes(app, db);
   registerPcRemainingRoutes(app, db);
   registerSupplierRoutes(app, db);
+  registerPlatformRoutes(app, db);
+  registerPlatformOpsRoutes(app, db);
+  registerPlatformCaptainRoutes(app, db);
+  registerPlatformFinanceRoutes(app, db);
+  registerResellRoutes(app, db);
+  registerResellAftersaleRoutes(app, db);
+  registerCaptainAdminRoutes(app, db);
 
   return { app, db };
 }
