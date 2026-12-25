@@ -1516,6 +1516,11 @@ function createApiAdapter(deps) {
     var page = Number(b.page_no || b.page || 1);
     var pageSize = Number(b.page_size || b.pageSize || 20);
     authRequest('GET', '/api/after-sales?page=' + page + '&pageSize=' + pageSize, undefined, function (err, r) {
+      if (r && (r.statusCode === 403 || r.statusCode === 401)) {
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({ total: 0, has_next: false, list: [] }), 200);
+        return;
+      }
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
         fallbackToMock(u, opts, 'after_sales_err');
         return;
@@ -1533,6 +1538,12 @@ function createApiAdapter(deps) {
 
   function handleWithdrawInfo(u, opts) {
     authRequest('GET', '/api/finance/summary', undefined, function (err, r) {
+      if (r && (r.statusCode === 403 || r.statusCode === 401)) {
+        var emptyW = cloneMockResult(u);
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk(emptyW), 200);
+        return;
+      }
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
         fallbackToMock(u, opts, 'withdraw_info_err');
         return;
