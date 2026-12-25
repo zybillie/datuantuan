@@ -265,7 +265,7 @@
     </view>
     <po bind:itemClick="g8" bind:switchMenuMode="M9" isProxy="{{isProxy}}" menuList="{{menuList}}" redPointMap="{{redPointMap}}" userStatisticData="{{userStatisticData}}" welfareMenuList="{{welfareMenuList}}"></po>
     <pm bind:M8="M8" id="limitedRight" wx:if="{{userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}"></pm>
-    <view bindtap="MK" class="e83" wx:if="{{false}}">
+    <view bindtap="MK" class="e83" wx:if="{{viewKttRedpacket&&userStatisticData.userRoleType!==USER_ROLE_TYPE.NONE}}">
         <view class="bzu">红包中心<view class="bzl" wx:if="{{expiringBudgetAmount}}">¥{{expiringBudgetAmountYuan}}即将到期</view>
         </view>
         <block wx:if="{{$gray.dcRedPacket}}">

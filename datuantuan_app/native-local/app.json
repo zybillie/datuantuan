@@ -271,7 +271,19 @@
         "pages/withDrawPermissionNotice/withDrawPermissionNotice",
         "pages/createStickerPoster/createStickerPoster",
         "pages/orderModifyAddress/orderModifyAddress",
-        "pages/makeGoodsMergeOrder/makeGoodsMergeOrder"
+        "pages/makeGoodsMergeOrder/makeGoodsMergeOrder",
+        "pages/parcelCenter/index",
+        "pages/violationInfo/index",
+        "pages/nativeContact/index",
+        "pages/membershipManage/index",
+        "pages/pointsMall/index",
+        "pages/trafficTool/index",
+        "pages/favoritesHistory/index",
+        "pages/promoLinks/index",
+        "pages/channelCodes/index",
+        "pages/voucherVerify/index",
+        "pages/inviteEarn/index",
+        "pages/redPacketCenter/index"
       ]
     },
     {

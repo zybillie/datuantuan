@@ -73,12 +73,12 @@
                 </view>
             </block>
             <view wx:if="{{currentRoleType==='isC'}}">
-                <view bind:tap="forwardOfficialCustomer" class="system-list-item" style="position: relative" wx:if="{{false}}">
+                <button open-type="contact" class="system-list-item" style="position: relative;margin:0;padding:0;background:transparent;border:none;border-radius:0;line-height:inherit;font-size:inherit;color:inherit;text-align:inherit;width:100%;">
                     <view class="e5c">
                         <g externalClass="e5d" src="https://promotion.pddpic.com/promo/ktt/wx/21cf.png.slim.png"></g>
                         <view class="j" style=" border-bottom: {{conversations.length?'2rpx solid rgba(0, 0, 0, 0.04)':'none'}}">官方客服</view>
                     </view>
-                </view>
+                </button>
             </view>
             <view class="e4s" wx:if="{{tools.calcListShowStatus(conversation,selectedChatStatus,isB)&&tools.showCurrentRoleConv(currentRoleType,conversation.convUserType||conversation.message.convUserType)}}" wx:for="{{conversations}}" wx:for-index="idx" wx:for-item="conversation" wx:key="ts">
                 <template is="mobilizable" data="{{slideButtons:slideButtons,conversation:conversation,conversations:conversations,idx:idx,currentRoleType:currentRoleType,searchValue:searchValue,isB:isB,noDisturbUserNoListB:noDisturbUserNoListB,noDisturbUserNoListC:noDisturbUserNoListC,dataConversationType:'conversations',manualTransferring:manualTransferring,transferChatSelected:transferChatSelected,selectedChatStatus:selectedChatStatus,userTagsMap:userTagsMap}}"></template>

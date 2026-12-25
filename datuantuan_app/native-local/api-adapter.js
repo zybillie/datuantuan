@@ -27,6 +27,16 @@ var DIRECT_NATIVE_PREFIXES = [
   '/api/activities',
   '/api/orders',
   '/api/members',
+  '/api/membership',
+  '/api/points-mall',
+  '/api/favorites',
+  '/api/browse-history',
+  '/api/promo-links',
+  '/api/channel-codes',
+  '/api/vouchers',
+  '/api/traffic',
+  '/api/invite',
+  '/api/red-packets',
   '/api/finance/',
   '/api/after-sales',
   '/api/stats/',
@@ -290,6 +300,7 @@ function createApiAdapter(deps) {
 
   function fallbackToMock(u, opts, reason) {
     if (reason === 'unmapped') {
+      if (handleCaptainTools(u, opts)) return;
       if (handleEdgeEndpoint(u, opts)) return;
       deliverEmptyState(u, opts);
       return;
@@ -2532,6 +2543,12 @@ function createApiAdapter(deps) {
       hasMore: false,
       has_next: false,
       hasNext: false,
+      scheme_list: [],
+      schemeList: [],
+      code_list: [],
+      codeList: [],
+      total_count: 0,
+      totalCount: 0,
       server_time: Date.now(),
       server_time_ms: Date.now()
     };
@@ -2549,15 +2566,29 @@ function createApiAdapter(deps) {
     var captain = [
       menuItem(1, '商品库', '/packageCreate/pages/goodsLibrary/goodsLibrary?from_person=true', 1),
       menuItem(3, '订单管理', '/packageToB/pages/allOrderManage/index', 1),
+      menuItem(61, '团员改地址', '/packageToB/pages/orderModifyAddress/orderModifyAddress', 1),
       menuItem(4, '商品核销', '/packageToB/pages/orderManagerBySearch/orderManagerBySearch', 1),
       menuItem(58, '二维码海报', '/packageCenter/pages/settingPage/index?is_from_code_poster=1', 1),
       menuItem(7, '团长管理', '/packageHelpSell/pages/helpSellerManage/helpSellerManage', 1),
+      menuItem(5, '会员管理', '/packageCenter/pages/memberDistributionList/memberDistributionList', 1),
+      menuItem(15, '积分商城', '/packageToB/pages/pointsMall/index', 1),
+      menuItem(8, '自提点管理', '/packageToB/pages/mentionAddressManage/index', 1),
+      menuItem(71, '包裹中心', '/packageToB/pages/parcelCenter/index', 1),
+      menuItem(70, '违规信息', '/packageToB/pages/violationInfo/index', 1),
+      menuItem(36, '推广链接', '/packageCenter/pages/promoLinkPreview/promoLinkPreview', 1),
+      menuItem(39, '渠道订阅码', '/packageOther/pages/channelSubscribe/channelSubscribe', 1),
+      menuItem(48, '卡券核销', '/packageScan/pages/localLifeScan/localLifeScan', 1),
+      menuItem(46, '流量神器', '/packageToB/pages/trafficTool/index', 1),
+      menuItem(12, '官方客服', '/packageToB/pages/nativeContact/index', 1),
       menuItem(13, '设置', '/packageCenter/pages/settingPage/index', 1)
     ];
     var dc = menuItem(54, '数据中心', '', 1);
     dc.show_as_top_banner = true;
     captain.splice(3, 0, dc);
     var customer = [
+      menuItem(5, '会员管理', '/packageToB/pages/membershipManage/index', 0),
+      menuItem(15, '积分商城', '/packageToB/pages/pointsMall/index', 0),
+      menuItem(28, '收藏与浏览', '/packageCenter/pages/viewHistory/viewHistory', 0),
       menuItem(13, '设置', '/packageCenter/pages/settingPage/index', 0)
     ];
     return { captain: captain, customer: customer };
@@ -2572,11 +2603,16 @@ function createApiAdapter(deps) {
     var list = dt === 2 ? menus.customer : menus.captain;
     if (dt === 2 && mode !== '' && mode !== undefined && mode !== null && Number(mode) === 1) list = menus.captain;
     recordTrace('__apiHits', u);
-    deliver(opts, kttOk({ menu_list: list, welfare_menu_list: [] }), 200);
+    var welfare = dt === 2 ? [] : [menuItem(10, '绑新赚钱', '/packageToB/pages/inviteEarn/index', 1)];
+    deliver(opts, kttOk({ menu_list: list, welfare_menu_list: welfare }), 200);
   }
 
   function handleCenterMenuModModify(u, opts) {
     var b = safeParseBody(opts.data);
+    if (b && (b.modify_shipping_address_rule !== undefined || b.modifyShippingAddressRule !== undefined) && b.center_menu_mod === undefined && b.centerMenuMod === undefined) {
+      failList(opts, '后端暂未提供团员改地址审核规则接口', 40400);
+      return;
+    }
     var mv = b.center_menu_mod !== undefined ? b.center_menu_mod : b.centerMenuMod;
     if (mv !== undefined && mv !== null && mv !== '') {
       try { wx.setStorageSync(MODE_STORAGE_KEY, Number(mv)); } catch (e) {}
@@ -2784,6 +2820,249 @@ function createApiAdapter(deps) {
         });
       });
     });
+  }
+
+
+  function bodyOfReq(opts) {
+    var b = safeParseBody(opts && opts.data);
+    return b && typeof b === 'object' ? b : {};
+  }
+
+  function pageOfReq(b, fallbackSize) {
+    var page = Number(b.page_no || b.pageNo || b.page_number || b.pageNumber || b.page || 1);
+    if (!(page >= 1)) page = 1;
+    var size = Number(b.page_size || b.pageSize || fallbackSize || 10);
+    if (!(size >= 1)) size = fallbackSize || 10;
+    return { page: page, size: size };
+  }
+
+  function failList(opts, msg, code) {
+    var payload = kttFail(msg || '加载失败，请稍后重试', code || 50000);
+    payload.result = { list: [], address_info_vos: [], addressInfoVos: [], records: [], total: 0, has_more: false, hasMore: false, has_next: false, hasNext: false };
+    deliver(opts, payload, 200);
+  }
+
+  function mapPickupSite(p) {
+    var id = String(p.id);
+    return {
+      site_no: id,
+      siteNo: id,
+      collection_site_no: id,
+      site_name: p.name || '',
+      siteName: p.name || '',
+      receive_name: p.contactName || '',
+      receiveName: p.contactName || '',
+      mobile: p.contactPhone || '',
+      province_name: p.province || '',
+      provinceName: p.province || '',
+      city_name: p.city || '',
+      cityName: p.city || '',
+      district_name: p.district || '',
+      districtName: p.district || '',
+      shipping_address: p.address || '',
+      shippingAddress: p.address || '',
+      business_hours: p.businessHours || '',
+      status: Number(p.status),
+      image_list: [],
+      imageList: [],
+      category_id: '',
+      category_name: '',
+      site_manager_user_no: '',
+      site_manager_nickname: '',
+      site_manager_avatar: ''
+    };
+  }
+
+  function pickupPayload(b) {
+    var vo = b.address_info_vo || b.addressInfoVo || b;
+    var out = {};
+    function put(key, names) {
+      for (var i = 0; i < names.length; i++) {
+        if (vo[names[i]] !== undefined && vo[names[i]] !== null) {
+          out[key] = String(vo[names[i]]).trim();
+          return;
+        }
+      }
+    }
+    put('name', ['site_name', 'siteName', 'name']);
+    put('contactName', ['receive_name', 'receiveName', 'contact_name', 'contactName']);
+    put('contactPhone', ['mobile', 'contact_phone', 'contactPhone']);
+    put('province', ['province_name', 'provinceName', 'province']);
+    put('city', ['city_name', 'cityName', 'city']);
+    put('district', ['district_name', 'districtName', 'district']);
+    put('address', ['shipping_address', 'shippingAddress', 'address']);
+    put('businessHours', ['business_hours', 'businessHours']);
+    return out;
+  }
+
+  function pickupIdFromBody(b) {
+    var raw = b.collection_site_no || b.collectionSiteNo || b.site_no || b.siteNo || b.id;
+    if (!raw && Array.isArray(b.collection_site_nos)) raw = b.collection_site_nos[0];
+    if (!raw && Array.isArray(b.collectionSiteNos)) raw = b.collectionSiteNos[0];
+    var m = String(raw || '').match(/(\d+)/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  function handlePickupList(u, opts) {
+    var b = bodyOfReq(opts);
+    var pg = pageOfReq(b, 10);
+    var deprecated = b.deprecated_site_status !== undefined ? b.deprecated_site_status : b.deprecatedSiteStatus;
+    var qs = '';
+    if (deprecated !== undefined && deprecated !== null && deprecated !== '') {
+      qs = '?status=' + (Number(deprecated) === 2 ? 0 : 1);
+    }
+    authRequest('GET', '/api/pickup-points' + qs, undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || r.data.success === false || !r.data.result) {
+        failList(opts, (r && r.data && r.data.error_msg) || '自提点加载失败，请稍后重试', (r && r.data && r.data.error_code) || 50000);
+        return;
+      }
+      var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
+      var kw = String(b.keyword || b.search_key || '').trim();
+      if (kw) rows = rows.filter(function (x) { return String(x.name || '').indexOf(kw) >= 0 || String(x.address || '').indexOf(kw) >= 0; });
+      var start = (pg.page - 1) * pg.size;
+      var slice = rows.slice(start, start + pg.size).map(mapPickupSite);
+      var hasMore = start + pg.size < rows.length;
+      deliver(opts, kttOk({
+        address_info_vos: slice,
+        addressInfoVos: slice,
+        list: slice,
+        total: rows.length,
+        has_more: hasMore,
+        hasMore: hasMore
+      }), 200);
+    });
+  }
+
+  function handlePickupDetail(u, opts) {
+    var b = bodyOfReq(opts);
+    var id = pickupIdFromBody(b);
+    authRequest('GET', '/api/pickup-points', undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || r.data.success === false || !r.data.result) {
+        failList(opts, (r && r.data && r.data.error_msg) || '自提点加载失败，请稍后重试');
+        return;
+      }
+      var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
+      var hit = rows.filter(function (x) { return Number(x.id) === id; }).map(mapPickupSite);
+      deliver(opts, kttOk({ address_info_vos: hit, addressInfoVos: hit, list: hit, total: hit.length }), 200);
+    });
+  }
+
+  function handlePickupCreate(u, opts) {
+    var payload = pickupPayload(bodyOfReq(opts));
+    authRequest('POST', '/api/pickup-points', payload, function (err, r) {
+      if (err || !r || (r.statusCode !== 200 && r.statusCode !== 201) || !r.data || r.data.success === false || !r.data.result) {
+        failList(opts, (r && r.data && r.data.error_msg) || '自提点创建失败', (r && r.data && r.data.error_code) || 50000);
+        return;
+      }
+      var site = mapPickupSite(r.data.result);
+      deliver(opts, kttOk({ site_create_success: true, siteCreateSuccess: true, site_no: site.site_no, siteNo: site.site_no, address_info_vo: site }), 200);
+    });
+  }
+
+  function handlePickupModify(u, opts) {
+    var b = bodyOfReq(opts);
+    var id = pickupIdFromBody(b);
+    if (!id) { failList(opts, '缺少自提点编号', 40000); return; }
+    var payload = pickupPayload(b);
+    if (!payload.businessHours) delete payload.businessHours;
+    authRequest('PUT', '/api/pickup-points/' + id, payload, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || r.data.success === false) {
+        failList(opts, (r && r.data && r.data.error_msg) || '自提点保存失败', (r && r.data && r.data.error_code) || 50000);
+        return;
+      }
+      deliver(opts, kttOk(mapPickupSite(r.data.result || { id: id })), 200);
+    });
+  }
+
+  function handlePickupDelete(u, opts) {
+    var id = pickupIdFromBody(bodyOfReq(opts));
+    if (!id) { failList(opts, '缺少自提点编号', 40000); return; }
+    authRequest('DELETE', '/api/pickup-points/' + id, undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || r.data.success === false) {
+        failList(opts, (r && r.data && r.data.error_msg) || '自提点删除失败', (r && r.data && r.data.error_code) || 50000);
+        return;
+      }
+      deliver(opts, kttOk(r.data.result || { id: id, deleted: true }), 200);
+    });
+  }
+
+  function handlePickupReuse(u, opts) {
+    var id = pickupIdFromBody(bodyOfReq(opts));
+    if (!id) { failList(opts, '缺少自提点编号', 40000); return; }
+    authRequest('PUT', '/api/pickup-points/' + id, { status: 1 }, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || r.data.success === false) {
+        failList(opts, (r && r.data && r.data.error_msg) || '自提点恢复失败', (r && r.data && r.data.error_code) || 50000);
+        return;
+      }
+      deliver(opts, kttOk(mapPickupSite(r.data.result || { id: id, status: 1 })), 200);
+    });
+  }
+
+  function mapAddressOrder(o) {
+    var sn = o.order_sn || String(o.id);
+    return {
+      order_id: Number(o.id),
+      order_sn: sn,
+      parent_order_sn: sn,
+      parentOrderSn: sn,
+      participate_no: Number(o.id),
+      nick_name: o.buyer_nickname || '',
+      receiver_name: o.receiver_name || '',
+      receiver_mobile: o.receiver_phone || '',
+      receiver_address_detail: o.receiver_address || '',
+      receive_address: o.receiver_address || '',
+      order_amount: Number(o.total_amount_fen || 0),
+      pay_amount: Number(o.paid_amount_fen || 0),
+      order_status: Number(o.status || 0),
+      express_name: o.express_company || '',
+      express_no: o.express_no || '',
+      sub_order_list: [],
+      custom_modify_address: null
+    };
+  }
+
+  function handleModifyAddressList(u, opts) {
+    var b = bodyOfReq(opts);
+    var pg = pageOfReq(b, 10);
+    var statusFilter = b.apply_modify_address_status !== undefined ? b.apply_modify_address_status : b.applyModifyAddressStatus;
+    if (statusFilter !== undefined && statusFilter !== null && statusFilter !== '' && Number(statusFilter) !== -1) {
+      deliver(opts, kttOk({ list: [], total: 0, has_next: false, hasNext: false, has_more: false }), 200);
+      return;
+    }
+    var qs = '?page=' + pg.page + '&pageSize=' + pg.size;
+    var kw = b.parent_order_sn || b.parentOrderSn || b.key_word || b.keyword;
+    if (kw) qs += '&keyword=' + encodeURIComponent(String(kw));
+    authRequest('GET', '/api/orders' + qs, undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || r.data.success === false || !r.data.result) {
+        failList(opts, (r && r.data && r.data.error_msg) || '订单地址加载失败，请稍后重试');
+        return;
+      }
+      var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
+      var total = Number(r.data.result.total !== undefined ? r.data.result.total : rows.length);
+      var list = rows.map(mapAddressOrder);
+      var hasNext = pg.page * pg.size < total && rows.length > 0;
+      deliver(opts, kttOk({ list: list, total: total, has_next: hasNext, hasNext: hasNext, has_more: hasNext }), 200);
+    });
+  }
+
+  function handleCaptainTools(u, opts) {
+    if (u === '/api/ktt_gateway/activity/site/page/user/get' || u === '/api/ktt_gateway/activity/site/page/get') { handlePickupList(u, opts); return true; }
+    if (u === '/api/ktt_gateway/activity/site/get' || u === '/api/ktt_gateway/activity/site/batch_query_simple_site_info') { handlePickupDetail(u, opts); return true; }
+    if (u === '/api/ktt_gateway/activity/site/create_v2') { handlePickupCreate(u, opts); return true; }
+    if (u === '/api/ktt_gateway/activity/site/modify') { handlePickupModify(u, opts); return true; }
+    if (u === '/api/ktt_gateway/activity/site/delete') { handlePickupDelete(u, opts); return true; }
+    if (u === '/api/ktt_gateway/user/site/reuse') { handlePickupReuse(u, opts); return true; }
+    if (u === '/api/ktt_gateway/activity/site/generate_site_no') { deliver(opts, kttOk(''), 200); return true; }
+    if (u === '/api/ktt_gateway/activity/site/category/query') { deliver(opts, kttOk({ self_site_category_list: [], selfSiteCategoryList: [] }), 200); return true; }
+    if (u === '/api/ktt_gateway/activity/site/query_site_info_of_manager') { deliver(opts, kttOk({ records: [], list: [], total: 0, has_more: false }), 200); return true; }
+    if (u === '/api/ktt_order/business/search/search_modify_address_order') { handleModifyAddressList(u, opts); return true; }
+    if (u === '/api/ktt_gateway/user/setting/modify_shipping_address_rule/query') {
+      deliver(opts, kttOk({}), 200); return true;
+    }
+    if (u === '/api/ktt_order/business/modify/approve_modify_address' || u === '/api/ktt_order/business/modify/reject_modify_address') {
+      failList(opts, '后端暂未提供团员改地址审核接口', 40400); return true;
+    }
+    return false;
   }
 
   function handleEdgeEndpoint(u, opts) {

@@ -1,0 +1,59 @@
+<view style="padding: 24rpx;">
+  <view style="display: flex; margin-bottom: 20rpx;">
+    <view bindtap="switchTab" data-tab="list" style="margin-right: 24rpx; color: {{tab==='list'?'#07C160':'#666'}};">卡券列表</view>
+    <view bindtap="switchTab" data-tab="logs" style="color: {{tab==='logs'?'#07C160':'#666'}};">核销记录</view>
+  </view>
+  <view wx:if="{{isCaptain}}" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <input value="{{code}}" bindinput="onCode" placeholder="输入卡券核销码" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view style="display: flex;">
+      <view bindtap="submitCode" style="color: #07C160; margin-right: 24rpx;">输码核销</view>
+      <view bindtap="scanCode" style="color: #07C160; margin-right: 24rpx;">扫码核销</view>
+      <view bindtap="openCreate" style="color: #07C160;">发放卡券</view>
+    </view>
+  </view>
+  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+  <view wx:if="{{formOpen}}" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <input value="{{formTitle}}" data-key="formTitle" bindinput="onForm" placeholder="卡券名称" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view style="display: flex; margin-bottom: 12rpx;">
+      <view bindtap="pickType" data-type="exchange" style="margin-right: 16rpx; color: {{formType==='exchange'?'#07C160':'#666'}};">兑换券</view>
+      <view bindtap="pickType" data-type="discount" style="margin-right: 16rpx; color: {{formType==='discount'?'#07C160':'#666'}};">折扣券</view>
+      <view bindtap="pickType" data-type="service" style="color: {{formType==='service'?'#07C160':'#666'}};">服务券</view>
+    </view>
+    <input value="{{formFace}}" data-key="formFace" bindinput="onForm" placeholder="面值（分，可选）" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <input value="{{formUserId}}" data-key="formUserId" bindinput="onForm" placeholder="领券用户 ID（可选）" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <input value="{{formExpires}}" data-key="formExpires" bindinput="onForm" placeholder="过期时间（可选）" style="background: #f6f6f6; padding: 12rpx; margin-bottom: 12rpx;" />
+    <view style="display: flex;">
+      <view bindtap="createVoucher" style="color: #07C160; margin-right: 24rpx;">生成</view>
+      <view bindtap="closeForm" style="color: #666;">取消</view>
+    </view>
+  </view>
+  <block wx:if="{{tab==='list'}}">
+    <view style="display: flex; margin-bottom: 16rpx;">
+      <input value="{{keyword}}" bindinput="onKeyword" placeholder="搜索卡券" style="flex: 1; background: #f6f6f6; padding: 12rpx;" />
+      <view bindtap="search" style="padding: 12rpx 20rpx; color: #07C160;">搜索</view>
+    </view>
+    <view style="display: flex; margin-bottom: 16rpx;">
+      <view bindtap="filterStatus" data-status="" style="margin-right: 16rpx; color: {{status===''?'#07C160':'#666'}};">全部</view>
+      <view bindtap="filterStatus" data-status="unused" style="margin-right: 16rpx; color: {{status==='unused'?'#07C160':'#666'}};">未使用</view>
+      <view bindtap="filterStatus" data-status="verified" style="margin-right: 16rpx; color: {{status==='verified'?'#07C160':'#666'}};">已核销</view>
+      <view bindtap="filterStatus" data-status="expired" style="margin-right: 16rpx; color: {{status==='expired'?'#07C160':'#666'}};">已过期</view>
+      <view bindtap="filterStatus" data-status="void" style="color: {{status==='void'?'#07C160':'#666'}};">已作废</view>
+    </view>
+    <view wx:if="{{loading && !list.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+    <view wx:elif="{{error && !list.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+    <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">暂无卡券</view>
+    <view wx:for="{{list}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.title}} · {{item.statusText}}</view>
+      <view style="color: #666; font-size: 24rpx;">核销码 {{item.code}} · 面值 ¥{{item.faceText}}</view>
+    </view>
+  </block>
+  <block wx:if="{{tab==='logs'}}">
+    <view wx:if="{{loading && !logs.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+    <view wx:elif="{{error && !logs.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+    <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">暂无核销记录</view>
+    <view wx:for="{{logs}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.title || item.code}}</view>
+      <view style="color: #666; font-size: 24rpx;">{{item.code}} · {{item.operator_name}} · {{item.verified_at}}</view>
+    </view>
+  </block>
+</view>

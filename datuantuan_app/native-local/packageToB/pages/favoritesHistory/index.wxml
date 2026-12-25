@@ -1,0 +1,22 @@
+<view style="padding: 24rpx;">
+  <view style="display: flex; margin-bottom: 20rpx;">
+    <view bindtap="switchTab" data-tab="favorites" style="margin-right: 24rpx; color: {{tab==='favorites'?'#07C160':'#666'}};">收藏</view>
+    <view bindtap="switchTab" data-tab="history" style="margin-right: 24rpx; color: {{tab==='history'?'#07C160':'#666'}};">浏览记录</view>
+    <view wx:if="{{tab==='history'}}" bindtap="clearHistory" style="color: #d33;">清空</view>
+  </view>
+  <view style="display: flex; margin-bottom: 16rpx;">
+    <view bindtap="filterType" data-type="" style="margin-right: 20rpx; color: {{targetType===''?'#07C160':'#666'}};">全部</view>
+    <view bindtap="filterType" data-type="activity" style="margin-right: 20rpx; color: {{targetType==='activity'?'#07C160':'#666'}};">活动</view>
+    <view bindtap="filterType" data-type="goods" style="color: {{targetType==='goods'?'#07C160':'#666'}};">商品</view>
+  </view>
+  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+  <view wx:if="{{loading && !list.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+  <view wx:elif="{{error && !list.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+  <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{tab==='history'?'暂无浏览记录':'暂无收藏'}}</view>
+  <view wx:for="{{list}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+    <view>{{item.title || '未命名'}} · {{item.typeText}}</view>
+    <view style="color: #666; font-size: 24rpx;">¥{{item.priceText}} · {{item.timeText}}</view>
+    <view wx:if="{{tab==='history'}}" style="color: #888; font-size: 24rpx;">浏览 {{item.view_count || 1}} 次</view>
+    <view bindtap="removeItem" data-id="{{item.id}}" style="color: #d33; margin-top: 8rpx;">{{tab==='history'?'删除':'取消收藏'}}</view>
+  </view>
+</view>

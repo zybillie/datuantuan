@@ -53,10 +53,10 @@
         </view>
         <view class="ha">
             <view class="fii">
-                <view wx:if="{{false}}" bind:tap="go2ServiceChat" class="fij {{showGuideStepDialog&&guideStep===2?'fik':''}}">
+                <button open-type="contact" class="fij {{showGuideStepDialog&&guideStep===2?'fik':''}}" style="margin:0;padding:0;background:transparent;border:none;border-radius:0;line-height:inherit;font-size:inherit;color:inherit;">: restore pickup, address, parcel, violation tools and native customer service)
                     <a src="wx/13c4" vClass="gp"></a>
                     <text class="lj">专属客服</text>
-                </view>
+                </button>
             </view>
             <view class="fil">
                 <view class="fim">全员禁言中</view>
