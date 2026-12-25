@@ -1,0 +1,70 @@
+<view style="padding: 24rpx;">
+  <view style="display: flex; margin-bottom: 20rpx;">
+    <view bindtap="switchTab" data-tab="goods" style="margin-right: 24rpx; color: {{tab==='goods'?'#07C160':'#666'}};">积分商品</view>
+    <view bindtap="switchTab" data-tab="orders" style="margin-right: 24rpx; color: {{tab==='orders'?'#07C160':'#666'}};">兑换订单</view>
+    <view bindtap="goMembership" style="color: #666;">我的积分</view>
+  </view>
+  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+  <view style="display: flex; margin-bottom: 16rpx;">
+    <input value="{{keyword}}" bindinput="onKeyword" placeholder="搜索" style="flex: 1; background: #f6f6f6; padding: 12rpx;" />
+    <view bindtap="search" style="padding: 12rpx 20rpx; color: #07C160;">搜索</view>
+  </view>
+
+  <block wx:if="{{tab==='goods'}}">
+    <view wx:if="{{isCaptain}}" bindtap="openCreate" style="color: #07C160; margin-bottom: 16rpx;">新增积分商品</view>
+    <view wx:if="{{loading && !goods.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+    <view wx:elif="{{error && !goods.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+    <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">暂无积分商品</view>
+    <view wx:for="{{goods}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.title}} · {{item.points_price}} 积分</view>
+      <view style="color: #666; font-size: 24rpx;">库存 {{item.stock}} · 已兑 {{item.redeemed_count}} · {{item.status===1?'上架':'下架'}} · {{item.fulfill_type==='verify'?'核销':'快递'}}</view>
+      <view wx:if="{{isCaptain}}" style="margin-top: 8rpx;">
+        <text bindtap="openEdit" data-index="{{index}}" style="color: #07C160; margin-right: 20rpx;">编辑</text>
+        <text bindtap="toggleStatus" data-index="{{index}}" style="color: #07C160; margin-right: 20rpx;">{{item.status===1?'下架':'上架'}}</text>
+        <text bindtap="deleteGoods" data-id="{{item.id}}" style="color: #d33;">删除</text>
+      </view>
+      <view wx:else bindtap="openRedeem" data-id="{{item.id}}" style="color: #07C160; margin-top: 8rpx;">兑换</view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab==='orders'}}">
+    <view wx:if="{{loading && !orders.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+    <view wx:elif="{{error && !orders.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+    <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">暂无兑换订单</view>
+    <view wx:for="{{orders}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.order_sn}} · {{item.statusText}}</view>
+      <view style="color: #666; font-size: 24rpx;">{{item.goods_title}} x{{item.quantity}} · {{item.total_points}} 积分</view>
+      <view wx:if="{{item.verify_code}}" style="color: #888; font-size: 24rpx;">核销码 {{item.verify_code}}</view>
+      <view style="margin-top: 8rpx;">
+        <text wx:if="{{isCaptain && item.status==='pending_ship' && item.fulfill_type!=='verify'}}" bindtap="shipOrder" data-id="{{item.id}}" style="color: #07C160; margin-right: 20rpx;">发货</text>
+        <text wx:if="{{isCaptain && (item.status==='pending_ship' || item.status==='shipped')}}" bindtap="verifyOrder" data-id="{{item.id}}" data-code="{{item.verify_code}}" style="color: #07C160; margin-right: 20rpx;">核销</text>
+        <text wx:if="{{item.status==='pending_ship'}}" bindtap="cancelOrder" data-id="{{item.id}}" style="color: #d33;">取消</text>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{formOpen}}" style="position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 24rpx;">
+    <input data-key="formTitle" value="{{formTitle}}" bindinput="onForm" placeholder="商品标题" />
+    <input data-key="formPoints" value="{{formPoints}}" bindinput="onForm" placeholder="积分价格" />
+    <input data-key="formStock" value="{{formStock}}" bindinput="onForm" placeholder="库存" />
+    <input data-key="formCover" value="{{formCover}}" bindinput="onForm" placeholder="封面地址" />
+    <input data-key="formDesc" value="{{formDesc}}" bindinput="onForm" placeholder="描述" />
+    <input data-key="formLimit" value="{{formLimit}}" bindinput="onForm" placeholder="单人限兑，0 不限" />
+    <input data-key="formFulfill" value="{{formFulfill}}" bindinput="onForm" placeholder="express 或 verify" />
+    <view style="display: flex;">
+      <view bindtap="closeForm" style="flex: 1; text-align: center; padding: 16rpx;">取消</view>
+      <view bindtap="saveGoods" style="flex: 1; text-align: center; padding: 16rpx; color: #07C160;">保存</view>
+    </view>
+  </view>
+
+  <view wx:if="{{redeemId}}" style="position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 24rpx;">
+    <input data-key="redeemQty" value="{{redeemQty}}" bindinput="onForm" placeholder="数量" />
+    <input data-key="receiverName" value="{{receiverName}}" bindinput="onForm" placeholder="收货人" />
+    <input data-key="receiverPhone" value="{{receiverPhone}}" bindinput="onForm" placeholder="手机号" />
+    <input data-key="receiverAddress" value="{{receiverAddress}}" bindinput="onForm" placeholder="收货地址" />
+    <view style="display: flex;">
+      <view bindtap="closeRedeem" style="flex: 1; text-align: center; padding: 16rpx;">取消</view>
+      <view bindtap="submitRedeem" style="flex: 1; text-align: center; padding: 16rpx; color: #07C160;">确认兑换</view>
+    </view>
+  </view>
+</view>

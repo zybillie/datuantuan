@@ -52,6 +52,9 @@
   Object.defineProperty(wx,fnName,{configurable:true,writable:true,value:function(opts){
    opts=opts||{};
    var url=String(opts.url||"");
+   if(/(^|\/)packageCenter\/pages\/memberDistributionList\/memberDistributionList(\?|$)/.test(url)){
+    return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/membershipManage/index"}));
+   }
    if(/(^|\/)packageCenter\/pages\/dataCenter\/dataCenter(\?|$)/.test(url)){
     var dcOpts=Object.assign({},opts,{url:"/packageToB/pages/newIncomeStatistic/index"});
     return __orig__.call(wx,dcOpts);
@@ -72,6 +75,15 @@
     }
     if(/kttchat_chat_detail_QA/.test(decoded)){
      return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/nativeContact/index"}));
+    }
+    if(/ktt_point_manage|ktt_point_mall/.test(decoded)){
+     return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/pointsMall/index"}));
+    }
+    if(/ktt_get_new_introduce/.test(decoded)){
+     return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/trafficTool/index"}));
+    }
+    if(/ktt_channel_subscribe_intro/.test(decoded)){
+     return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/trafficTool/index?from=channel"}));
     }
    }
    return __orig__.call(wx,opts);

@@ -27,6 +27,8 @@ var DIRECT_NATIVE_PREFIXES = [
   '/api/activities',
   '/api/orders',
   '/api/members',
+  '/api/membership',
+  '/api/points-mall',
   '/api/finance/',
   '/api/after-sales',
   '/api/stats/',
@@ -2533,6 +2535,12 @@ function createApiAdapter(deps) {
       hasMore: false,
       has_next: false,
       hasNext: false,
+      scheme_list: [],
+      schemeList: [],
+      code_list: [],
+      codeList: [],
+      total_count: 0,
+      totalCount: 0,
       server_time: Date.now(),
       server_time_ms: Date.now()
     };
@@ -2554,9 +2562,15 @@ function createApiAdapter(deps) {
       menuItem(4, '商品核销', '/packageToB/pages/orderManagerBySearch/orderManagerBySearch', 1),
       menuItem(58, '二维码海报', '/packageCenter/pages/settingPage/index?is_from_code_poster=1', 1),
       menuItem(7, '团长管理', '/packageHelpSell/pages/helpSellerManage/helpSellerManage', 1),
+      menuItem(5, '会员管理', '/packageCenter/pages/memberDistributionList/memberDistributionList', 1),
+      menuItem(15, '积分商城', '/packageToB/pages/pointsMall/index', 1),
       menuItem(8, '自提点管理', '/packageToB/pages/mentionAddressManage/index', 1),
       menuItem(71, '包裹中心', '/packageToB/pages/parcelCenter/index', 1),
       menuItem(70, '违规信息', '/packageToB/pages/violationInfo/index', 1),
+      menuItem(36, '推广链接', '/packageCenter/pages/promoLinkPreview/promoLinkPreview', 1),
+      menuItem(39, '渠道订阅码', '/packageOther/pages/channelSubscribe/channelSubscribe', 1),
+      menuItem(48, '卡券核销', '/packageScan/pages/localLifeScan/localLifeScan', 1),
+      menuItem(46, '流量神器', '/packageToB/pages/trafficTool/index', 1),
       menuItem(12, '官方客服', '/packageToB/pages/nativeContact/index', 1),
       menuItem(13, '设置', '/packageCenter/pages/settingPage/index', 1)
     ];
@@ -2564,6 +2578,9 @@ function createApiAdapter(deps) {
     dc.show_as_top_banner = true;
     captain.splice(3, 0, dc);
     var customer = [
+      menuItem(5, '会员管理', '/packageToB/pages/membershipManage/index', 0),
+      menuItem(15, '积分商城', '/packageToB/pages/pointsMall/index', 0),
+      menuItem(28, '收藏与浏览', '/packageCenter/pages/viewHistory/viewHistory', 0),
       menuItem(13, '设置', '/packageCenter/pages/settingPage/index', 0)
     ];
     return { captain: captain, customer: customer };
@@ -2578,7 +2595,8 @@ function createApiAdapter(deps) {
     var list = dt === 2 ? menus.customer : menus.captain;
     if (dt === 2 && mode !== '' && mode !== undefined && mode !== null && Number(mode) === 1) list = menus.captain;
     recordTrace('__apiHits', u);
-    deliver(opts, kttOk({ menu_list: list, welfare_menu_list: [] }), 200);
+    var welfare = dt === 2 ? [] : [menuItem(10, '绑新赚钱', '/packageCenter/pages/inviteToMakeMoneyV3/inviteToMakeMoneyV3', 1)];
+    deliver(opts, kttOk({ menu_list: list, welfare_menu_list: welfare }), 200);
   }
 
   function handleCenterMenuModModify(u, opts) {

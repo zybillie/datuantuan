@@ -274,7 +274,10 @@
         "pages/makeGoodsMergeOrder/makeGoodsMergeOrder",
         "pages/parcelCenter/index",
         "pages/violationInfo/index",
-        "pages/nativeContact/index"
+        "pages/nativeContact/index",
+        "pages/membershipManage/index",
+        "pages/pointsMall/index",
+        "pages/trafficTool/index"
       ]
     },
     {

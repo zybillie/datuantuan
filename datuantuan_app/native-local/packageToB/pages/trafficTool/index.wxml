@@ -1,0 +1,1 @@
+<view style="padding: 160rpx 48rpx; text-align: center; color: #9C9C9C; font-size: 28rpx;">{{hint}}</view>

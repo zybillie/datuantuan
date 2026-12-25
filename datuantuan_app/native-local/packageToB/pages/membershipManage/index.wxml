@@ -1,0 +1,84 @@
+<view style="padding: 24rpx;">
+  <view style="display: flex; margin-bottom: 20rpx;">
+    <view wx:if="{{isCaptain}}" bindtap="switchTab" data-tab="members" style="margin-right: 24rpx; color: {{tab==='members'?'#07C160':'#666'}};">会员</view>
+    <view wx:if="{{isCaptain}}" bindtap="switchTab" data-tab="levels" style="margin-right: 24rpx; color: {{tab==='levels'?'#07C160':'#666'}};">等级</view>
+    <view bindtap="switchTab" data-tab="me" style="color: {{tab==='me'?'#07C160':'#666'}};">我的等级积分</view>
+  </view>
+  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+
+  <block wx:if="{{tab==='members'}}">
+    <view style="display: flex; margin-bottom: 16rpx;">
+      <input value="{{keyword}}" bindinput="onKeyword" placeholder="搜索昵称/手机号/姓名" style="flex: 1; background: #f6f6f6; padding: 12rpx;" />
+      <view bindtap="search" style="padding: 12rpx 20rpx; color: #07C160;">搜索</view>
+    </view>
+    <scroll-view scroll-x style="white-space: nowrap; margin-bottom: 16rpx;">
+      <text bindtap="filterLevel" data-id="" style="margin-right: 16rpx; color: {{levelId===''?'#07C160':'#666'}};">全部等级</text>
+      <text wx:for="{{levels}}" wx:key="id" bindtap="filterLevel" data-id="{{item.id}}" style="margin-right: 16rpx; color: {{levelId==item.id?'#07C160':'#666'}};">{{item.name}}</text>
+    </scroll-view>
+    <view wx:if="{{loading && !members.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+    <view wx:elif="{{error && !members.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+    <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">暂无会员</view>
+    <view wx:for="{{members}}" wx:key="user_id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.nickname || item.real_name || ('用户' + item.user_id)}} · {{item.level_name}}</view>
+      <view style="color: #666; font-size: 24rpx; margin-top: 8rpx;">积分 {{item.points_balance}} · 成长值 {{item.growth_value}} · 订单 {{item.order_count}}</view>
+      <view bindtap="openAdjust" data-id="{{item.user_id}}" style="color: #07C160; margin-top: 8rpx;">调整积分</view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab==='levels'}}">
+    <view bindtap="openCreateLevel" style="color: #07C160; margin-bottom: 16rpx;">新增等级</view>
+    <view wx:if="{{loading && !levels.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+    <view wx:elif="{{error && !levels.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+    <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">暂无会员等级</view>
+    <view wx:for="{{levels}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
+      <view>{{item.name}}（序号 {{item.level_no}}）</view>
+      <view style="color: #666; font-size: 24rpx;">成长值门槛 {{item.min_growth}} · 积分倍率 {{item.points_rate}} · 折扣 {{item.discount_rate}}</view>
+      <view style="color: #888; font-size: 24rpx;">{{item.benefits_desc}}</view>
+      <view style="margin-top: 8rpx;">
+        <text bindtap="openEditLevel" data-index="{{index}}" style="color: #07C160; margin-right: 24rpx;">编辑</text>
+        <text bindtap="deleteLevel" data-id="{{item.id}}" style="color: #d33;">删除</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab==='me'}}">
+    <view wx:if="{{loading && !me}}" style="text-align: center; color: #999; padding: 60rpx 0;">加载中...</view>
+    <view wx:elif="{{error && !me}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
+    <block wx:elif="{{me}}">
+      <view style="background: #fff; padding: 20rpx; border-radius: 12rpx;">
+        <view>当前等级：{{me.current_level.name || me.account.level_name}}</view>
+        <view>积分余额：{{me.account.points_balance}}</view>
+        <view>成长值：{{me.account.growth_value}}</view>
+        <view wx:if="{{me.next_level}}">下一等级：{{me.next_level.name}}</view>
+      </view>
+      <view style="margin: 20rpx 0 8rpx;">积分流水</view>
+      <view wx:if="{{!ledgers.length}}" style="color: #999;">暂无流水</view>
+      <view wx:for="{{ledgers}}" wx:key="id" style="background: #fff; padding: 16rpx; margin-bottom: 12rpx;">
+        <view>{{item.change_points}} · 余额 {{item.balance_after}}</view>
+        <view style="color: #888; font-size: 24rpx;">{{item.remark}} {{item.created_at}}</view>
+      </view>
+    </block>
+  </block>
+
+  <view wx:if="{{formOpen}}" style="position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 24rpx;">
+    <input data-key="formName" value="{{formName}}" bindinput="onForm" placeholder="等级名称" />
+    <input data-key="formLevelNo" value="{{formLevelNo}}" bindinput="onForm" placeholder="等级序号" />
+    <input data-key="formMinGrowth" value="{{formMinGrowth}}" bindinput="onForm" placeholder="成长值门槛" />
+    <input data-key="formPointsRate" value="{{formPointsRate}}" bindinput="onForm" placeholder="积分倍率" />
+    <input data-key="formDiscountRate" value="{{formDiscountRate}}" bindinput="onForm" placeholder="折扣" />
+    <input data-key="formBenefits" value="{{formBenefits}}" bindinput="onForm" placeholder="权益说明" />
+    <view style="display: flex;">
+      <view bindtap="closeForm" style="flex: 1; text-align: center; padding: 16rpx;">取消</view>
+      <view bindtap="saveLevel" style="flex: 1; text-align: center; padding: 16rpx; color: #07C160;">保存</view>
+    </view>
+  </view>
+
+  <view wx:if="{{adjustUserId}}" style="position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 24rpx;">
+    <input data-key="adjustDelta" value="{{adjustDelta}}" bindinput="onForm" placeholder="积分变动，正数增加，负数扣减" />
+    <input data-key="adjustRemark" value="{{adjustRemark}}" bindinput="onForm" placeholder="备注" />
+    <view style="display: flex;">
+      <view bindtap="closeAdjust" style="flex: 1; text-align: center; padding: 16rpx;">取消</view>
+      <view bindtap="submitAdjust" style="flex: 1; text-align: center; padding: 16rpx; color: #07C160;">确认调整</view>
+    </view>
+  </view>
+</view>
