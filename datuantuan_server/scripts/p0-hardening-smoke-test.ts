@@ -381,6 +381,30 @@ async function run() {
     db.run("DELETE FROM captain_admins WHERE captain_id = ? AND admin_user_id = ?", [9101, 9301]);
     step('团购活动修改与改状态归属/协管权限校验（防跨团长 IDOR）');
 
+    // 商品修改与删除归属/协管权限校验（防跨团长 IDOR）
+    const ownerGoods = await call('POST', '/api/goods', capA, {
+      title: 'IDOR测试商品',
+      priceFen: 1990,
+      stock: 20,
+    });
+    assert.equal(ownerGoods.status, 201, JSON.stringify(ownerGoods.body));
+    const ownerGoodsId = Number(ownerGoods.result.id);
+    const otherGoodsEdit = await call('PUT', '/api/goods/' + ownerGoodsId, capB, { title: '被跨团长改价', priceFen: 1 });
+    assert.equal(otherGoodsEdit.status, 403, JSON.stringify(otherGoodsEdit.body));
+    assert.equal(otherGoodsEdit.body.error_code, 40303);
+    const memberGoodsDel = await call('DELETE', '/api/goods/' + ownerGoodsId, member);
+    assert.equal(memberGoodsDel.status, 403, JSON.stringify(memberGoodsDel.body));
+    assert.equal(memberGoodsDel.body.error_code, 40303);
+    const goodsStill = db.get<{ title: string; price_fen: number; status: number }>('SELECT title, price_fen, status FROM goods WHERE id = ?', [ownerGoodsId]);
+    assert.equal(goodsStill?.title, 'IDOR测试商品');
+    assert.equal(Number(goodsStill?.price_fen), 1990);
+    assert.equal(Number(goodsStill?.status), 1);
+    const ownerGoodsEditOk = await call('PUT', '/api/goods/' + ownerGoodsId, capA, { title: '本人修改商品', priceFen: 2090 });
+    assert.equal(ownerGoodsEditOk.status, 200, JSON.stringify(ownerGoodsEditOk.body));
+    const ownerGoodsDelOk = await call('DELETE', '/api/goods/' + ownerGoodsId, capA);
+    assert.equal(ownerGoodsDelOk.status, 200, JSON.stringify(ownerGoodsDelOk.body));
+    step('商品修改与删除归属/协管权限校验（防跨团长 IDOR）');
+
     const logoutTok = await devLogin(9202);
     assert.equal((await call('GET', '/api/auth/me', logoutTok)).status, 200);
     assert.equal((await call('POST', '/api/auth/logout', logoutTok)).status, 200);

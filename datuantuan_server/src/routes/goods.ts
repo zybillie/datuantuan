@@ -2,8 +2,34 @@ import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { DEFAULT_UNCATEGORIZED_ID } from '../db/seed.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, type AuthUser } from '../middleware/auth.js';
+import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+
+function checkGoodsManagePermission(
+  db: DatabaseClient,
+  authUser: AuthUser,
+  captainId: number,
+): { code: number; msg: string } | null {
+  const actorUserId = Number(authUser.userId);
+  if (actorUserId === captainId) {
+    return null;
+  }
+  if (resolvePlatformActor(db, authUser)) {
+    return null;
+  }
+  const ca = db.get<Record<string, unknown>>(
+    "SELECT id, perm_activity_manage FROM captain_admins WHERE captain_id = ? AND admin_user_id = ? AND status = 'active'",
+    [captainId, actorUserId],
+  );
+  if (!ca) {
+    return { code: 40303, msg: '无权修改或删除他人商品' };
+  }
+  if (Number(ca.perm_activity_manage) !== 1) {
+    return { code: 40321, msg: '团长管理员未开启权限：activity_manage' };
+  }
+  return null;
+}
 
 function resolveLibraryCategoryId(db: DatabaseClient, rawId: unknown): number {
   const num = Number(rawId);
@@ -199,6 +225,10 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
     if (!existing) {
       return reply.code(404).send(fail(40402, '商品不存在'));
     }
+    const denied = checkGoodsManagePermission(db, request.authUser!, Number(existing.captain_id));
+    if (denied) {
+      return reply.code(403).send(fail(denied.code, denied.msg));
+    }
     const b = request.body || {};
     const incomingLibCat = b.libraryCategoryId ?? b.library_category_id ?? b.category_id;
     const nextLibCat =
@@ -245,10 +275,15 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
 
   app.delete<{ Params: { id: string } }>('/api/goods/:id', { preHandler: requireAuth }, async (request, reply) => {
     const id = Number(request.params.id);
-    const res = db.run("UPDATE goods SET status = 3, updated_at = datetime('now') WHERE id = ? AND status != 3", [id]);
-    if (res.changes === 0) {
+    const existing = db.get<Record<string, unknown>>('SELECT * FROM goods WHERE id = ? AND status != 3', [id]);
+    if (!existing) {
       return reply.code(404).send(fail(40402, '商品不存在'));
     }
+    const denied = checkGoodsManagePermission(db, request.authUser!, Number(existing.captain_id));
+    if (denied) {
+      return reply.code(403).send(fail(denied.code, denied.msg));
+    }
+    db.run("UPDATE goods SET status = 3, updated_at = datetime('now') WHERE id = ? AND status != 3", [id]);
     return ok({ id, deleted: true });
   });
 }
