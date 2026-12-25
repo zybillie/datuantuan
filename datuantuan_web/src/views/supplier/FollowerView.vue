@@ -97,7 +97,7 @@
 
     <el-dialog v-model="inviteVisible" title="邀请团长采购" width="440px">
       <div class="sup-invite-body">
-        <p>分享您的供货商账号ID给团长，团长可在快团团内申请成为您的合作采购团长：</p>
+        <p>分享您的供货商账号ID给团长，团长可在大团团内申请成为您的合作采购团长：</p>
         <div class="sup-invite-box">
           <div>供货商名称：<strong>{{ account.nickName }}</strong></div>
           <div>供货商账号ID：<strong>{{ account.supplierAuthId }}</strong></div>

@@ -43,7 +43,8 @@
                             <el-button
                                 link
                                 type="primary"
-                                :disabled="Boolean(row.confirmReceiptAt)"
+                                :loading="confirmingId === String(row.orderId || row.id)"
+                                :disabled="Boolean(row.confirmReceiptAt) || confirmingId === String(row.orderId || row.id)"
                                 @click="confirmReceipt(row)"
                             >
                                 {{ row.confirmReceiptAt ? '已确认收货' : '平台代确认收货' }}
@@ -77,6 +78,7 @@ const page = ref(1)
 const keyword = ref('')
 const riskOnly = ref('')
 const canConfirm = computed(() => canPlatform(getPlatformActor(), 'fulfillment:write'))
+const confirmingId = ref('')
 
 async function load() {
     loading.value = true
@@ -110,6 +112,9 @@ async function confirmReceipt(row: PlatformDelivery) {
         ElMessage.warning('缺少订单 ID，无法代确认收货')
         return
     }
+    const lockId = String(orderId)
+    if (confirmingId.value) return
+    confirmingId.value = lockId
     try {
         await ElMessageBox.confirm(`确认为订单 ${row.orderSn || orderId} 代确认收货？`, '平台代确认收货', { type: 'warning' })
         await confirmPlatformReceipt(orderId)
@@ -118,6 +123,8 @@ async function confirmReceipt(row: PlatformDelivery) {
     } catch (err) {
         if (err === 'cancel' || err === 'close') return
         ElMessage.error(errorMessage(err, '代确认收货失败'))
+    } finally {
+        confirmingId.value = ''
     }
 }
 

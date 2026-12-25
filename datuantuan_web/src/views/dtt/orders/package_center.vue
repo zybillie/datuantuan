@@ -231,12 +231,53 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
-import { defaultPackages, exportCsvRows, type PackageRecord } from '@/api/dtt/logisticsSupply'
+import { exportCsvRows, type PackageRecord } from '@/api/dtt/logisticsSupply'
+import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
+import { chinaDateRangeDaysAgo, formatChinaDate, formatChinaDateTime } from '@/utils/dttFormat'
 
-const rows = ref<PackageRecord[]>(defaultPackages.map(item => ({ ...item })))
+const rows = ref<PackageRecord[]>([])
+const loading = ref(false)
+
+function mapOrderToPackage(order: OrderRecord): PackageRecord {
+    const shipped = order.orderStatus === '已发货' || order.orderStatus === '已完成' || Boolean(order.expressNo)
+    return {
+        id: order.id,
+        direction: order.aftersaleStatus === '已退款' ? '退货包裹' : '发货包裹',
+        activityType: '我发布的',
+        shipTime: order.orderTime,
+        orderNo: order.orderNo,
+        receiverName: order.receiverName,
+        receiverPhone: order.receiverPhone,
+        address: order.address,
+        goodsName: order.goodsName,
+        skuName: order.skuName,
+        quantity: order.quantity,
+        activityTitle: order.activityTitle,
+        expressCompany: order.expressCompany || '',
+        expressNo: order.expressNo || '',
+        packageStatus: shipped ? '运输中' : '待揽收',
+        abnormalType: '',
+        abnormalDuration: '--',
+        refundStatus: order.aftersaleStatus === '已退款' ? '已退款' : '未退款',
+        handleStatus: '未处理',
+        cancelStatus: order.orderStatus === '已取消' ? '已取消' : '未取消',
+    }
+}
+
+async function loadPackages() {
+    loading.value = true
+    try {
+        const res = await fetchOrders()
+        rows.value = (res.data || []).map(mapOrderToPackage)
+    } catch {
+        rows.value = []
+    } finally {
+        loading.value = false
+    }
+}
 const selectedRows = ref<PackageRecord[]>([])
 const activeDirection = ref<'发货包裹' | '退货包裹'>('发货包裹')
 const page = ref(1)
@@ -255,7 +296,7 @@ const query = reactive({
     refundStatus: '全部',
     handleStatus: '全部',
     cancelStatus: '全部',
-    shipTimeRange: ['2026-12-15 00:00:00', '2026-12-22 23:59:59'] as [string, string]
+    shipTimeRange: [`${chinaDateRangeDaysAgo(7)[0]} 00:00:00`, `${formatChinaDate()} 23:59:59`] as [string, string]
 })
 
 const filteredRows = computed(() =>
@@ -291,7 +332,7 @@ function handleReset() {
     query.refundStatus = '全部'
     query.handleStatus = '全部'
     query.cancelStatus = '全部'
-    query.shipTimeRange = ['2026-12-15 00:00:00', '2026-12-22 23:59:59']
+    query.shipTimeRange = [`${chinaDateRangeDaysAgo(7)[0]} 00:00:00`, `${formatChinaDate()} 23:59:59`]
     page.value = 1
 }
 
@@ -308,7 +349,7 @@ function handleBatchProcess() {
 }
 
 function confirmExport() {
-    const fileName = `${activeDirection.value}运单报表_${new Date().toISOString().slice(0, 10)}.csv`
+    const fileName = `${activeDirection.value}运单报表_${formatChinaDate()}.csv`
     exportCsvRows(
         fileName,
         ['发货时间', '订单号', '收件人', '物流单号', '包裹状态', '异常类型', '处理状态'],
@@ -316,12 +357,16 @@ function confirmExport() {
     )
     exportHistory.value.unshift({
         name: fileName,
-        time: new Date().toISOString().slice(0, 19).replace('T', ' '),
+        time: formatChinaDateTime(),
         count: filteredRows.value.length
     })
     exportDialogVisible.value = false
     ElMessage.success('已生成运单报表')
 }
+
+onMounted(() => {
+    void loadPackages()
+})
 </script>
 
 <style scoped>

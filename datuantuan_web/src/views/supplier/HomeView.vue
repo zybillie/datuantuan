@@ -4,7 +4,7 @@
     <section class="sup-card">
       <div class="sup-card-head">
         <span class="sup-card-title">订单情况</span>
-        <span class="sup-card-warn">注：快团团渠道所有订单必须严格保证【无痕发货】</span>
+        <span class="sup-card-warn">注：大团团渠道所有订单必须严格保证【无痕发货】</span>
       </div>
       <div class="sup-order-grid">
         <div class="sup-order-group">
@@ -80,11 +80,11 @@
           <el-icon :size="30" color="#fff"><Medal /></el-icon>
         </div>
         <h3 class="sup-promo-title">
-          为竭力保障快团团供货生态的安全稳定性,<br />
+          为竭力保障大团团供货生态的安全稳定性,<br />
           请尽快完成“品牌资质认证”
         </h3>
         <p class="sup-promo-desc">
-          对于完成认证的供货商，快团团将给予以下特权，包括但不限于：<br />
+          对于完成认证的供货商，大团团将给予以下特权，包括但不限于：<br />
           1. 获得品牌认证身份；2. 提现额度申请享受快速审核通道，助力经营。
         </p>
         <p class="sup-promo-note">

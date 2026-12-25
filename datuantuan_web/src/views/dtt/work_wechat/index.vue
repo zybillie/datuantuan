@@ -21,7 +21,7 @@
                 <el-card shadow="never">
                     <div class="kpi-label">企微沉淀客户数</div>
                     <div class="kpi-value">12,846</div>
-                    <div class="kpi-sub">已匹配快团团身份 9,412 人</div>
+                    <div class="kpi-sub">已匹配大团团身份 9,412 人</div>
                 </el-card>
             </el-col>
             <el-col :span="6">
@@ -61,11 +61,11 @@ import { workWechatState, deactivateWorkWechat } from './workWechatStore'
 const router = useRouter()
 
 const quickEntries = [
-    { title: '客户画像', path: '/work_wechat/portrait', desc: '匹配快团团消费与帮卖记录，精细打标' },
+    { title: '客户画像', path: '/work_wechat/portrait', desc: '匹配大团团消费与帮卖记录，精细打标' },
     { title: '话术库', path: '/work_wechat/quick_reply', desc: '沉淀开团/自提/售后话术，侧边栏一键发送' },
     { title: '员工活码', path: '/work_wechat/live_code', desc: '多员工自动分流加粉，配置欢迎语与标签' },
     { title: '企微账号管理', path: '/work_wechat/charge', desc: '分配员工使用席位，查看授权到期状态' },
-    { title: '绑定团长', path: '/work_wechat/bind_ktt', desc: '关联快团团主理人与帮卖团长账号' },
+    { title: '绑定团长', path: '/work_wechat/bind_ktt', desc: '关联大团团主理人与帮卖团长账号' },
     { title: '应用管理', path: '/work_wechat/application', desc: '管理侧边栏画像、话术及通知应用' },
     { title: '操作权限', path: '/work_wechat/auth_manage', desc: '按岗位角色配置企微模块访问权限' }
 ]

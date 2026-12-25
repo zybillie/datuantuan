@@ -62,7 +62,7 @@
 
       <main class="sup-chat-right">
         <div class="sup-chat-watermark">
-          <div class="sup-chat-wm-logo">❤ 快团团</div>
+          <div class="sup-chat-wm-logo">❤ 大团团</div>
           <div class="sup-chat-wm-sub">客服聊天平台</div>
         </div>
       </main>

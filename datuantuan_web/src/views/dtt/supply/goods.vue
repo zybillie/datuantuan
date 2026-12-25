@@ -98,13 +98,42 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { defaultSupplyGoods, type SupplyGoodsItem } from '@/api/dtt/logisticsSupply'
+import { type SupplyGoodsItem } from '@/api/dtt/logisticsSupply'
+import { fetchSupplierGoodsPage } from '@/api/dtt/realApi'
+import { fenToYuan } from '@/api/dtt/money'
 
 const router = useRouter()
-const rows = ref<SupplyGoodsItem[]>(defaultSupplyGoods.map(item => ({ ...item })))
+const rows = ref<SupplyGoodsItem[]>([])
+
+function mapSupplierGoods(row: Record<string, any>): SupplyGoodsItem {
+    const statusNum = Number(row.status ?? row.auditStatus ?? row.audit_status ?? 1)
+    return {
+        id: String(row.id),
+        skuCode: String(row.skuCode || row.sku_code || row.id),
+        name: String(row.title || row.name || ''),
+        category: String(row.categoryName || row.category_name || row.category || '未分类'),
+        supplierName: String(row.supplierName || row.supplier_name || row.shopName || ''),
+        supplyPrice: fenToYuan(row.supplyPriceFen ?? row.supply_price_fen ?? row.priceFen ?? row.price_fen),
+        suggestPrice: fenToYuan(row.retailPriceFen ?? row.retail_price_fen ?? row.originalPriceFen ?? row.supplyPriceFen ?? row.supply_price_fen),
+        commissionRate: Number(row.commissionRate ?? row.commission_rate ?? 0),
+        stock: Number(row.stock || 0),
+        sales: Number(row.sales || row.soldCount || row.sold_count || 0),
+        status: statusNum === 0 || statusNum === 2 ? '已下架' : '供货中',
+    }
+}
+
+async function loadSupplierGoods() {
+    try {
+        const page = await fetchSupplierGoodsPage({ page: 1, pageSize: 100 })
+        const list = Array.isArray(page?.list) ? page.list : Array.isArray(page) ? page : []
+        rows.value = list.map((item) => mapSupplierGoods(item as Record<string, any>))
+    } catch {
+        rows.value = []
+    }
+}
 const page = ref(1)
 const pageSize = ref(20)
 const purchaseVisible = ref(false)
@@ -149,6 +178,10 @@ function confirmPurchase() {
     purchaseVisible.value = false
     ElMessage.success(`已为「${activeGoods.value.name}」提交 ${purchaseQty.value} 件进货单，可在进货管理中查看`)
 }
+
+onMounted(() => {
+    void loadSupplierGoods()
+})
 </script>
 
 <style scoped>

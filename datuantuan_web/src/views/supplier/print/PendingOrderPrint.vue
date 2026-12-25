@@ -10,7 +10,7 @@
             <path d="M16 21.8s-4.4-2.9-4.4-6.3a2.5 2.5 0 0 1 4.4-1.6 2.5 2.5 0 0 1 4.4 1.6c0 3.4-4.4 6.3-4.4 6.3Z" fill="#ffd43b" />
           </svg>
         </span>
-        <span class="print-brand">快团团</span>
+        <span class="print-brand">大团团</span>
         <span class="print-subtitle">供货商打单平台</span>
       </div>
 
@@ -37,7 +37,7 @@
     </header>
 
     <div class="print-body">
-      <!-- 顶部 4 条黄色提示条（含外链「去设置」跳转 wb.pinduoduo.com） -->
+      <!-- 顶部 4 条黄色提示条 -->
       <div class="print-warn-card">
         <div v-if="activeTab !== 'accountSetting'" class="print-warn-row">
           <el-icon class="warn-dot"><WarningFilled /></el-icon>
@@ -58,12 +58,12 @@
         </div>
         <div class="print-warn-row">
           <el-icon class="warn-dot"><WarningFilled /></el-icon>
-          <span>您还未开启/下载拼多多打印组件，请打开后重试</span>
+          <span>您还未开启/下载大团团打印组件，请打开后重试</span>
           <a class="print-green-link" href="javascript:void(0)" @click="componentTipVisible = true">还没下载？点击去下载</a>
         </div>
         <div class="print-warn-row">
           <el-icon class="warn-dot"><WarningFilled /></el-icon>
-          <span>无法识别到拼多多打印组件</span>
+          <span>无法识别到大团团打印组件</span>
           <a class="print-green-link" href="javascript:void(0)" @click="componentTipVisible = true">如何解决? 查看教程</a>
         </div>
       </div>
@@ -274,9 +274,9 @@
       </div>
     </footer>
 
-    <el-dialog v-model="componentTipVisible" title="拼多多打印组件提示" width="460px">
+    <el-dialog v-model="componentTipVisible" title="大团团打印组件提示" width="460px">
       <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #333">
-        未检测到本地运行中的拼多多打印组件。请安装并启动拼多多打印组件后刷新本页面重试。
+        未检测到本地运行中的大团团打印组件。请安装并启动大团团打印组件后刷新本页面重试。
       </p>
       <template #footer>
         <el-button type="success" color="#00b84d" @click="componentTipVisible = false">知道了</el-button>
@@ -381,7 +381,7 @@ const handlePrint = () => {
     ElMessage.warning('请先选择需要打印的订单')
     return
   }
-  ElMessage.info('请先绑定电子面单账号并开启拼多多打印组件')
+  ElMessage.info('请先绑定电子面单账号并开启大团团打印组件')
 }
 
 const openExternalWb = () => {

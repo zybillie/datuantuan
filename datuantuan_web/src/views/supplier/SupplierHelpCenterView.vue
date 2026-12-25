@@ -4,7 +4,7 @@
       <div class="sup-hc-brand">
         <span class="sup-hc-logo">❤</span>
         <div class="sup-hc-brand-text">
-          <span class="sup-hc-brand-name">快团团</span>
+          <span class="sup-hc-brand-name">大团团</span>
           <span class="sup-hc-brand-sub">供货商版本</span>
         </div>
         <span class="sup-hc-sep">|</span>
@@ -45,7 +45,7 @@
         </ul>
         <div v-if="selectedQuestion" class="sup-hc-detail">
           <div class="sup-hc-detail-title">{{ selectedQuestion }}</div>
-          <div class="sup-hc-detail-meta">所属分类：{{ activeTab }} · 快团团供货商平台官方指引</div>
+          <div class="sup-hc-detail-meta">所属分类：{{ activeTab }} · 大团团供货商平台官方指引</div>
         </div>
       </main>
     </div>

@@ -1,4 +1,5 @@
 import { dttRequest, USE_MOCK } from './request'
+import { escapeCsvCell } from '@/utils/dttFormat'
 import { loadMockData, saveMockData } from './mockStore'
 import {
   batchShipOrdersApi,
@@ -580,11 +581,7 @@ const DEFAULT_ROUTES: DistributionRouteRecord[] = [
 ]
 
 export function exportCsv(filename: string, headers: string[], rows: (string | number)[][]) {
-    const escapeCell = (val: string | number) => {
-        const str = String(val ?? '')
-        return '"' + str.replace(/"/g, '""') + '"'
-    }
-    const csv = '\uFEFF' + [headers.map(escapeCell).join(','), ...rows.map(r => r.map(escapeCell).join(','))].join('\n')
+    const csv = '\uFEFF' + [headers.map(escapeCsvCell).join(','), ...rows.map(r => r.map(escapeCsvCell).join(','))].join('\n')
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -603,17 +600,19 @@ export async function fetchOrders(channel?: OrderChannel) {
         return { code: 0, msg: 'ok', data: mock() }
     }
     if (channel && channel !== 'group') {
-        return dttRequest<OrderRecord[]>(
-            { url: '/ktt_order/business/pc/search_order_in_activity', method: 'POST', data: { channel } },
-            mock
-        )
+        try {
+            const page = await fetchOrdersPage({ page: 1, pageSize: 100, channel })
+            const list = channel ? page.list.filter((item) => item.channel === channel) : page.list
+            return { code: 0, msg: 'ok', data: list }
+        } catch {
+            return { code: 0, msg: 'ok', data: [] }
+        }
     }
     try {
         const page = await fetchOrdersPage({ page: 1, pageSize: 100 })
-        saveMockData('orders_list', page.list)
         return { code: 0, msg: 'ok', data: page.list }
     } catch {
-        return { code: 0, msg: 'ok', data: mock() }
+        return { code: 0, msg: 'ok', data: [] }
     }
 }
 

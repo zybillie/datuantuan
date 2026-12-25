@@ -54,13 +54,46 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { defaultSupplyOrders, type SupplyPurchaseOrder } from '@/api/dtt/logisticsSupply'
+import { type SupplyPurchaseOrder } from '@/api/dtt/logisticsSupply'
+import { fetchSupplierPurchaseOrders, type SupplierPurchaseOrder } from '@/api/dtt/remainingOps'
+import { fenToYuan } from '@/api/dtt/money'
 
 const router = useRouter()
-const rows = ref<SupplyPurchaseOrder[]>(defaultSupplyOrders.map(item => ({ ...item })))
+const rows = ref<SupplyPurchaseOrder[]>([])
+
+function mapPurchaseOrder(row: SupplierPurchaseOrder): SupplyPurchaseOrder {
+    const first = row.items?.[0]
+    const shipped = Number(row.status) >= 30 && Number(row.status) !== 50
+    return {
+        id: String(row.id),
+        purchaseNo: row.purchaseOrderSn || row.orderSn,
+        activityTitle: row.captainName || '',
+        goodsName: first?.goodsTitle || '',
+        supplierName: row.captainName || '',
+        followNo: row.orderSn || '',
+        nickname: row.buyerNickname || '',
+        receiverName: row.receiverName || '',
+        receiverPhone: row.receiverPhone || '',
+        address: row.receiverAddress || '',
+        quantity: Number(first?.quantity || row.totalQuantity || 0),
+        purchaseAmount: fenToYuan(row.supplyAmountFen || row.retailAmountFen),
+        orderStatus: shipped ? '已发货' : '待发货',
+        aftersaleStatus: Number(row.refundAmountFen) > 0 || Number(row.status) === 60 ? '已退款' : '无售后',
+        orderTime: row.createdAt || '',
+    }
+}
+
+async function loadPurchaseOrders() {
+    try {
+        const page = await fetchSupplierPurchaseOrders({ page: 1, pageSize: 100 })
+        rows.value = (page.list || []).map(mapPurchaseOrder)
+    } catch {
+        rows.value = []
+    }
+}
 const page = ref(1)
 
 const query = reactive({
@@ -81,6 +114,10 @@ function handleReset() {
     query.orderStatus = ''
     page.value = 1
 }
+
+onMounted(() => {
+    void loadPurchaseOrders()
+})
 </script>
 
 <style scoped>

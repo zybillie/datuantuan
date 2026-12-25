@@ -283,7 +283,7 @@ export async function fetchPlatformMe(): Promise<PlatformActor> {
         phone: incoming.phone || prev?.phone || '',
         roleCode: incoming.roleCode || prev?.roleCode || '',
         roleName: incoming.roleName || prev?.roleName || '',
-        permissions: incoming.permissions.length ? incoming.permissions : (prev?.permissions || []),
+        permissions: incoming.permissions,
     }
     setPlatformActor(actor)
     return actor

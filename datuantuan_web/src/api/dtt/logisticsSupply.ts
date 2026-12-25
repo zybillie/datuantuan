@@ -1,3 +1,5 @@
+import { escapeCsvCell } from '@/utils/dttFormat'
+
 export interface PrintOrderItem {
     id: string
     orderNo: string
@@ -127,8 +129,7 @@ export interface LocalLifeStoreItem {
 }
 
 export function exportCsvRows(filename: string, headers: string[], rows: (string | number)[][]) {
-    const escape = (v: string | number) => `"${String(v ?? '').replace(/"/g, '""')}"`
-    const csv = '\uFEFF' + [headers.map(escape).join(','), ...rows.map(r => r.map(escape).join(','))].join('\n')
+    const csv = '\uFEFF' + [headers.map(escapeCsvCell).join(','), ...rows.map(r => r.map(escapeCsvCell).join(','))].join('\n')
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')

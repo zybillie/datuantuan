@@ -73,6 +73,7 @@
 import { reactive, ref } from 'vue'
 import { ElMessage, type UploadUserFile } from 'element-plus'
 import { Camera } from '@element-plus/icons-vue'
+import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
 
 const feedbackTypes = ['功能异常', '优化建议', '新功能建议', '投诉', '其他']
 const fileList = ref<UploadUserFile[]>([])
@@ -92,7 +93,7 @@ function submitFeedback() {
         return
     }
     records.value.unshift({
-        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        createdAt: formatChinaDateTimeMinute(),
         type: form.type,
         content: form.content.trim()
     })

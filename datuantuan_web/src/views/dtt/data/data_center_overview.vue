@@ -768,9 +768,9 @@
           <li>无需物流：适合虚拟类商品，需引导用户及时收货</li>
         </ul>
         <h4>引导团员确认收货</h4>
-        <p>方式1：打开快团团，在“我购买的订单”中，操作“确认收货”</p>
-        <p>方式2：团员有待收货订单时，打开快团团会有弹窗提示，在弹窗中勾选商品，选择“已收到货”并提交</p>
-        <p>方式3：团长操作商品核销后，会通过快团团公众号向团员发送“订单完成通知”，引导团员搜索关注“快团团服务”或“快团团+”公众号，收到消息后及时点击“确认收货”</p>
+        <p>方式1：打开大团团，在“我购买的订单”中，操作“确认收货”</p>
+        <p>方式2：团员有待收货订单时，打开大团团会有弹窗提示，在弹窗中勾选商品，选择“已收到货”并提交</p>
+        <p>方式3：团长操作商品核销后，会通过大团团公众号向团员发送“订单完成通知”，引导团员搜索关注“大团团服务”或“大团团+”公众号，收到消息后及时点击“确认收货”</p>
         <p>方式4：同城配送/顾客自提/无需物流类型的订单，团员取货时，通过扫团长的活动核销码核销订单，即完成确认收货</p>
       </div>
       <template #footer>
@@ -787,6 +787,7 @@ import { ElMessage } from 'element-plus'
 import { QuestionFilled } from '@element-plus/icons-vue'
 import { fetchStatsOverview } from '@/api/dtt/realApi'
 import { fenToYuanText } from '@/api/dtt/money'
+import { chinaDateRangeDaysAgo, formatChinaDate, formatChinaDateTime } from '@/utils/dttFormat'
 
 type ModuleKey = 'overview' | 'business' | 'customer' | 'goods' | 'fulfill' | 'marketing'
 
@@ -869,23 +870,13 @@ const portraitRangeText = computed(() => {
   return '2026-11-24 ~ 2026-12-23'
 })
 
-function pad2(n: number) {
-  return String(n).padStart(2, '0')
-}
-
-function formatDate(d: Date) {
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
-}
-
 function resolveOverviewRange(): { startDate?: string; endDate?: string } {
-  const today = new Date()
   if (overviewPeriod.value === '今日') {
-    const d = formatDate(today)
+    const d = formatChinaDate()
     return { startDate: d, endDate: d }
   }
   if (overviewPeriod.value === '昨日') {
-    const y = new Date(today.getTime() - 86400000)
-    const d = formatDate(y)
+    const [d] = chinaDateRangeDaysAgo(1)
     return { startDate: d, endDate: d }
   }
   if (overviewPeriod.value === '日') return { startDate: singleDay.value, endDate: singleDay.value }
@@ -894,8 +885,7 @@ function resolveOverviewRange(): { startDate?: string; endDate?: string } {
 }
 
 async function refreshData() {
-  const now = new Date()
-  updatedAt.value = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`
+  updatedAt.value = formatChinaDateTime()
   try {
     const stats = await fetchStatsOverview(resolveOverviewRange())
     const orders = stats.orders || {}

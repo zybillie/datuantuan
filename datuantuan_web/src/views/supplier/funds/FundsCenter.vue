@@ -7,9 +7,7 @@
           <span class="card-label">总金额<span class="unit">（元）</span></span>
           <a
             class="detail-link"
-            :href="EXTERNAL_CASHIER_BILLS_URL"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/supplier/funds"
           >
             明细
           </a>
@@ -222,7 +220,6 @@ import {
   queryWithdrawList,
   submitFinanceWithdraw
 } from '@/api/supplierTrackB'
-import { EXTERNAL_CASHIER_BILLS_URL } from '@/mock/supplierTrackB/apiFixtures'
 
 const TABS = ['收支明细', '提现记录']
 const FINANCE_TYPES = ['交易收入', '技术服务费', '退款', '退服务费', '其他']
