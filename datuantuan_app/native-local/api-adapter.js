@@ -1077,7 +1077,7 @@ function createApiAdapter(deps) {
         point_mall_info: {},
         shop_info: {},
         global_first_discount_info: {},
-        mark_ext_info: {}
+        mark_ext_info: []
       };
       recordTrace('__apiHits', u);
       deliver(opts, kttOk(res), 200);
@@ -1315,7 +1315,8 @@ function createApiAdapter(deps) {
       express_name: o.express_company || '快递',
       express_no: o.express_no || '',
       nick_name: o.buyer_nickname || o.receiver_name || '团员',
-      avatar: '',
+      avatar: resolveAvatarUrl(o.captain_avatar_url || o.owner_avatar || o.buyer_avatar || o.avatar_url || o.avatar || ''),
+      owner_avatar: resolveAvatarUrl(o.captain_avatar_url || o.owner_avatar || o.avatar_url || o.avatar || ''),
       user_no: o.buyer_id ? ('dtt-user-' + o.buyer_id) : '',
       buyer_remark: '',
       receiver_name: o.receiver_name || '',
