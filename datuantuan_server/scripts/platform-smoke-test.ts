@@ -379,6 +379,85 @@ async function run() {
     assert.ok(feeRefunds >= 1);
     step('cancel_and_refund（已取消+归还库存） vs refund_only（状态不变+不归还库存），退款手续费冲正 fee_refund');
 
+    // ---------- 帮卖订单通道手续费 channel_fee_fen 与退款 fee_refund 冲正 ----------
+    {
+      const recon = async () => {
+        const r = await call('GET', '/api/platform/finance/reconciliation', finance);
+        assert.equal(r.status, 200);
+        return r.result as Json;
+      };
+      const feeLedgers = (sn: string) =>
+        db.all<{ amount_fen: number }>("SELECT amount_fen FROM wallet_ledgers WHERE biz_type = 'fee_refund' AND biz_id = ? ORDER BY id", [sn]);
+      const before = await recon();
+
+      // 8000 分微信帮卖满减单：10000 − 2000 = 8000，手续费 round(8000 × 60 / 10000) = 48
+      const fr = await call('POST', '/api/resell/orders', reseller, {
+        activity_id: 8203, buyer_id: 9305, qty: 1, order_amount_fen: 10000, full_reduction_fen: 2000, pay_channel: 'wechat',
+      });
+      assert.equal(fr.status, 200, JSON.stringify(fr.body));
+      assert.equal(fr.result.order.paid_amount_fen, 8000);
+      assert.equal(fr.result.channel_fee_fen, 48);
+      const frGet = await call('GET', '/api/orders/' + fr.result.order.id, reseller);
+      assert.equal(frGet.status, 200);
+      assert.equal(frGet.result.channel_fee_fen, 48);
+
+      // 10000 分微信普通帮卖单：手续费 60
+      const nm = await call('POST', '/api/resell/orders', reseller, {
+        activity_id: 8203, buyer_id: 9305, qty: 1, order_amount_fen: 10000, pay_channel: 'wechat',
+      });
+      assert.equal(nm.status, 200, JSON.stringify(nm.body));
+      assert.equal(nm.result.order.paid_amount_fen, 10000);
+      assert.equal(nm.result.channel_fee_fen, 60);
+      const nmGet = await call('GET', '/api/orders/' + nm.result.order.id, reseller);
+      assert.equal(nmGet.result.channel_fee_fen, 60);
+
+      // 余额支付：不经过微信通道，不收通道手续费
+      const bal = await call('POST', '/api/resell/orders', reseller, {
+        activity_id: 8203, buyer_id: 9305, qty: 1, order_amount_fen: 10000, pay_channel: 'balance',
+      });
+      assert.equal(bal.status, 200, JSON.stringify(bal.body));
+      assert.equal(bal.result.order.pay_channel, 'balance');
+      assert.equal(bal.result.order.channel_fee_fen, 0);
+
+      const mid = await recon();
+      assert.equal(mid.channel_fee_fen, before.channel_fee_fen + 48 + 60);
+
+      // 部分退款（refund_only 4000 / 8000）：fee_refund = round(48 × 4000 / 8000) = 24
+      const p1 = await call('POST', '/api/resell/orders/' + fr.result.order.id + '/refund', owner, { refund_mode: 'refund_only', amount_fen: 4000 });
+      assert.equal(p1.status, 200, JSON.stringify(p1.body));
+      assert.equal(p1.result.fee_refund_fen, 24);
+      assert.deepEqual(feeLedgers(fr.result.order.order_sn).map((l) => l.amount_fen), [24]);
+      // 再退剩余 4000，退完全额后返还剩余手续费 24，累计 48
+      const p2 = await call('POST', '/api/resell/orders/' + fr.result.order.id + '/refund', owner, { refund_mode: 'refund_only', amount_fen: 4000 });
+      assert.equal(p2.status, 200, JSON.stringify(p2.body));
+      assert.equal(p2.result.fee_refund_fen, 24);
+      assert.deepEqual(feeLedgers(fr.result.order.order_sn).map((l) => l.amount_fen), [24, 24]);
+
+      // 全额退款（cancel_and_refund）：fee_refund = 60
+      const f1 = await call('POST', '/api/resell/orders/' + nm.result.order.id + '/refund', owner, { refund_mode: 'cancel_and_refund' });
+      assert.equal(f1.status, 200, JSON.stringify(f1.body));
+      assert.equal(f1.result.fee_refund_fen, 60);
+      assert.deepEqual(feeLedgers(nm.result.order.order_sn).map((l) => l.amount_fen), [60]);
+
+      const after = await recon();
+      // 对账口径 status IN (20,30,40,60)：refund_only 退完的 8000 分单 status=60 仍计入（手续费 48、返还 48）；
+      // cancel_and_refund 的 10000 分单 status=50 不计入，其 60 分 fee_refund 流水同步剔除，净手续费不被重复冲减
+      assert.equal(after.channel_fee_fen, before.channel_fee_fen + 48);
+      assert.equal(after.fee_refund_fen, before.fee_refund_fen + 24 + 24);
+      assert.equal(after.net_channel_fee_fen, after.channel_fee_fen - after.fee_refund_fen);
+      assert.equal(after.net_channel_fee_fen, before.net_channel_fee_fen);
+      assert.equal(after.refund_amount_fen, before.refund_amount_fen + 8000);
+      const cancelled = db.get<{ status: number; refund_amount_fen: number }>('SELECT status, refund_amount_fen FROM orders WHERE id = ?', [nm.result.order.id])!;
+      assert.equal(cancelled.status, 50);
+      assert.equal(cancelled.refund_amount_fen, 10000);
+      assert.equal(after.effective_reconciliation_fen, after.gross_gmv_fen - after.refund_amount_fen);
+      assert.equal(
+        after.booked_income_fen,
+        after.self_amount_fen + after.resell_amount_fen - after.resell_commission_fen - after.referral_commission_fen - after.refund_amount_fen - after.net_channel_fee_fen - after.exclusive_commission_fen,
+      );
+      step('帮卖下单按 0.6% 落库 channel_fee_fen（8000→48、10000→60、余额支付 0），全额/部分退款按比例生成 fee_refund 流水，财务对账闭环');
+    }
+
     // 已核销订单退款须先反向核销
     const o3 = await mkOrder();
     db.run(

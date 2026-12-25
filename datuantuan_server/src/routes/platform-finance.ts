@@ -240,8 +240,13 @@ export function registerPlatformFinanceRoutes(app: FastifyInstance, db: Database
     const resellCommission = comm(['base_fixed', 'free_pricing_diff']);
     const exclusive = comm(['exclusive_bonus']);
     const referral = comm(['referral_bonus']);
+    // 手续费返还只统计仍计入对账范围的订单（与上方订单聚合同一口径：status IN (20,30,40,60) 及团长/时间筛选）；
+    // cancel_and_refund 后订单 status = 50 已不计入 channel_fee_fen，其 fee_refund 也须同步剔除，否则净手续费被重复冲减
     const feeRefund = Number(
-      db.get<{ s: number }>("SELECT COALESCE(SUM(amount_fen),0) AS s FROM wallet_ledgers WHERE biz_type = 'fee_refund'")?.s ?? 0,
+      db.get<{ s: number }>(
+        "SELECT COALESCE(SUM(l.amount_fen),0) AS s FROM wallet_ledgers l JOIN orders o ON o.order_sn = l.biz_id WHERE l.biz_type = 'fee_refund' AND " + w,
+        p as never,
+      )?.s ?? 0,
     );
     const orderAmount = num(agg.order_amount);
     const refund = num(agg.refund_amount);
