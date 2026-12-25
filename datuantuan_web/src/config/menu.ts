@@ -44,6 +44,7 @@ export const DTT_SIDEBAR_MENUS: DttSidebarEntry[] = [
         children: [
             { title: '团购订单', path: '/orders/order_list', slug: 'orders_order_list', viewKey: 'orders/order_list' },
             { title: '店铺订单', path: '/orders/mall_order_list', slug: 'orders_mall_order_list', viewKey: 'orders/mall_order_list' },
+            { title: '积分商城订单', path: '/orders/integral_order_list', slug: 'orders_integral_order_list', viewKey: 'orders/integral_order_list' },
             { title: '团单管理', path: '/orders/group_order/list', slug: 'orders_group_order_list', viewKey: 'orders/group_order_list' }
         ]
     },
@@ -91,6 +92,16 @@ export const DTT_SIDEBAR_MENUS: DttSidebarEntry[] = [
         ]
     },
     { kind: 'item', title: '资金中心', path: '/data/funds_home', slug: 'data_funds_home', viewKey: 'data/funds_home', icon: 'Coin' },
+    {
+        kind: 'submenu',
+        key: 'marketing',
+        title: '营销工具',
+        icon: 'PriceTag',
+        children: [
+            { title: '会员管理', path: '/vip/detail', slug: 'vip_detail', viewKey: 'vip/detail' },
+            { title: '积分商城', path: '/score/detail', slug: 'score_loading', viewKey: 'score/detail', aliases: ['/score/loading'] }
+        ]
+    },
     {
         kind: 'submenu',
         key: 'data_center',
