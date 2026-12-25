@@ -60,53 +60,6 @@ function enrichOrdersWithItems(db: DatabaseClient, orders: Record<string, unknow
   });
 }
 
-function isPlatformOrAdmin(db: DatabaseClient, request: FastifyRequest): boolean {
-  return request.authUser?.role === 'admin' || Boolean(request.authUser && resolvePlatformActor(db, request.authUser));
-}
-
-function enrichOrdersWithItems(db: DatabaseClient, orders: Record<string, unknown>[]): Record<string, unknown>[] {
-  if (orders.length === 0) return orders;
-  const ids = orders.map((o) => Number(o.id)).filter((n) => n > 0);
-  const placeholders = ids.map(() => '?').join(',');
-  const allItems = db.all<Record<string, unknown>>(
-    `SELECT oi.*, g.cover_url AS goods_cover
-     FROM order_items oi
-     LEFT JOIN goods g ON g.id = oi.goods_id
-     WHERE oi.order_id IN (${placeholders})
-     ORDER BY oi.id ASC`,
-    ids,
-  );
-  const itemsByOrder = new Map<number, Record<string, unknown>[]>();
-  for (const it of allItems) {
-    const oid = Number(it.order_id);
-    const arr = itemsByOrder.get(oid) || [];
-    arr.push(it);
-    itemsByOrder.set(oid, arr);
-  }
-  const actIds = [...new Set(orders.map((o) => Number(o.activity_id || 0)).filter((n) => n > 0))];
-  const actTitleMap = new Map<number, string>();
-  if (actIds.length > 0) {
-    const aRows = db.all<{ id: number; title: string }>(
-      `SELECT id, title FROM activities WHERE id IN (${actIds.map(() => '?').join(',')})`,
-      actIds,
-    );
-    for (const a of aRows) actTitleMap.set(Number(a.id), String(a.title || ''));
-  }
-  return orders.map((o) => {
-    const items = itemsByOrder.get(Number(o.id)) || [];
-    const first = items[0] || {};
-    const totalQty = items.reduce((sum, it) => sum + Number(it.quantity || 0), 0);
-    return {
-      ...o,
-      items,
-      goods_title: String(first.goods_title || ''),
-      goods_cover: String(first.goods_cover || ''),
-      total_quantity: totalQty,
-      activity_title: actTitleMap.get(Number(o.activity_id || 0)) || '',
-    };
-  });
-}
-
 export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): void {
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/orders',
