@@ -924,3 +924,104 @@ CREATE TABLE IF NOT EXISTS voucher_verify_logs (
   verified_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_voucher_verify_logs_captain ON voucher_verify_logs (captain_id, id DESC);
+
+-- ==================== Wave 2 Part 3: 流量神器 + 绑新赚钱 + 红包中心 ====================
+
+CREATE TABLE IF NOT EXISTS traffic_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  activity_id INTEGER NOT NULL DEFAULT 0,
+  goods_id INTEGER NOT NULL DEFAULT 0,
+  visitor_id INTEGER NOT NULL DEFAULT 0,
+  event_type TEXT NOT NULL, -- 'view' | 'share' | 'click' | 'order'
+  channel TEXT NOT NULL DEFAULT 'direct',
+  order_id INTEGER NOT NULL DEFAULT 0,
+  amount_fen INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_traffic_events_captain_time ON traffic_events(captain_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_traffic_events_activity ON traffic_events(activity_id, event_type);
+
+CREATE TABLE IF NOT EXISTS traffic_tasks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  task_key TEXT NOT NULL,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  metric_type TEXT NOT NULL DEFAULT 'share', -- 'view' | 'share' | 'click' | 'order'
+  target_count INTEGER NOT NULL DEFAULT 1,
+  current_count INTEGER NOT NULL DEFAULT 0,
+  reward_points INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'active', -- 'active' | 'completed' | 'claimed'
+  claimed_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE(captain_id, task_key)
+);
+CREATE INDEX IF NOT EXISTS idx_traffic_tasks_captain ON traffic_tasks(captain_id, status);
+
+CREATE TABLE IF NOT EXISTS invite_relations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  inviter_id INTEGER NOT NULL,
+  invitee_id INTEGER NOT NULL UNIQUE,
+  invite_code TEXT NOT NULL DEFAULT '',
+  reward_rule_type TEXT NOT NULL DEFAULT 'first_order', -- 'first_order' | 'gmv_commission'
+  reward_fen INTEGER NOT NULL DEFAULT 500,
+  status TEXT NOT NULL DEFAULT 'bound', -- 'bound' | 'qualified' | 'settled'
+  first_order_id INTEGER NOT NULL DEFAULT 0,
+  bound_at TEXT NOT NULL DEFAULT (datetime('now')),
+  qualified_at TEXT NOT NULL DEFAULT '',
+  settled_at TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_invite_relations_inviter ON invite_relations(inviter_id, status, id DESC);
+
+CREATE TABLE IF NOT EXISTS invite_reward_ledgers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  inviter_id INTEGER NOT NULL,
+  relation_id INTEGER NOT NULL,
+  invitee_id INTEGER NOT NULL,
+  order_id INTEGER NOT NULL DEFAULT 0 UNIQUE,
+  amount_fen INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'settled', -- 'pending' | 'settled'
+  remark TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_invite_reward_ledgers_inviter ON invite_reward_ledgers(inviter_id, id DESC);
+
+CREATE TABLE IF NOT EXISTS red_packet_campaigns (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  packet_type TEXT NOT NULL DEFAULT 'cash', -- 'cash' | 'full_reduction' | 'exclusive'
+  amount_fen INTEGER NOT NULL,
+  min_order_fen INTEGER NOT NULL DEFAULT 0,
+  total_quantity INTEGER NOT NULL,
+  remaining_quantity INTEGER NOT NULL,
+  per_user_limit INTEGER NOT NULL DEFAULT 1,
+  starts_at TEXT NOT NULL DEFAULT (datetime('now')),
+  expires_at TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'active', -- 'active' | 'paused' | 'ended'
+  remark TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_red_packet_campaigns_captain ON red_packet_campaigns(captain_id, status, id DESC);
+
+CREATE TABLE IF NOT EXISTS user_red_packets (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  campaign_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  code TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  packet_type TEXT NOT NULL DEFAULT 'cash',
+  amount_fen INTEGER NOT NULL,
+  min_order_fen INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'unused', -- 'unused' | 'used' | 'expired'
+  order_id INTEGER NOT NULL DEFAULT 0,
+  claimed_at TEXT NOT NULL DEFAULT (datetime('now')),
+  used_at TEXT NOT NULL DEFAULT '',
+  expires_at TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_user_red_packets_user ON user_red_packets(user_id, status, id DESC);
+CREATE INDEX IF NOT EXISTS idx_user_red_packets_campaign_user ON user_red_packets(campaign_id, user_id);

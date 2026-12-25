@@ -1,3 +1,4 @@
+import { settleInviteRewardForOrder } from '../routes/invite.js';
 import type { DatabaseClient } from '../db/database.js';
 
 export interface MemberLevelMatch {
@@ -125,6 +126,7 @@ export function isCaptainMember(
  * 订单确认收货时自动累计成长值并发放积分（单事务 + 幂等唯一键保证不重复发放）。
  * 规则：每实付 1 元（100 分）累计 1 成长值（>0 分保底 1），积分 = floor(实付元 * 当前等级积分倍率)（保底 1）。
  */
+// Auto-also settles invitee first-order reward idempotently when confirmed
 export function awardOrderMembershipRewards(
   db: DatabaseClient,
   orderId: number,

@@ -565,6 +565,174 @@ async function main() {
     assert.equal((await app.inject({ method: 'GET', url: '/api/vouchers/logs', headers: hCapB })).json().result.total, 0);
     okStep('卡券发放、有效期校验、原子核销防重 409、核销日志与跨团长 IDOR 防护通过');
 
+    // 11. 流量神器（浏览/分享/点击统计、自动推进任务、防重复领取 409 与跨团长 IDOR 403）
+    const tasksA0 = await app.inject({ method: 'GET', url: '/api/traffic/tasks', headers: hCapA });
+    assert.equal(tasksA0.statusCode, 200);
+    assert.ok(tasksA0.json().result.total >= 3);
+    const shareTask = tasksA0.json().result.list.find((t: { task_key: string }) => t.task_key === 'share_activity_3');
+    assert.ok(shareTask);
+
+    // 未达成前不可领取 -> 409
+    assert.equal((await app.inject({ method: 'POST', url: `/api/traffic/tasks/${shareTask.id}/claim`, headers: hCapA })).statusCode, 409);
+
+    // 上报 3 次分享事件 + 1 次浏览事件
+    for (let i = 0; i < 3; i++) {
+      const ev = await app.inject({
+        method: 'POST',
+        url: '/api/traffic/events',
+        headers: hBuyer1,
+        payload: { captainId: 701, activityId: actId, eventType: 'share', channel: 'wechat_group' },
+      });
+      assert.equal(ev.statusCode, 200);
+    }
+    assert.equal(
+      (await app.inject({
+        method: 'POST',
+        url: '/api/traffic/events',
+        headers: hBuyer2,
+        payload: { activityId: actId, eventType: 'view', channel: 'poster' },
+      })).statusCode,
+      200,
+    );
+
+    const ovA = await app.inject({ method: 'GET', url: '/api/traffic/overview?days=7', headers: hCapA });
+    assert.equal(ovA.statusCode, 200);
+    assert.equal(ovA.json().result.shares, 3);
+    assert.equal(ovA.json().result.views, 1);
+
+    // 团长 B 看不到团长 A 的流量数据，且越权领团长 A 的任务 -> 403
+    const ovB = await app.inject({ method: 'GET', url: '/api/traffic/overview?days=7', headers: hCapB });
+    assert.equal(ovB.json().result.shares, 0);
+    assert.equal((await app.inject({ method: 'POST', url: `/api/traffic/tasks/${shareTask.id}/claim`, headers: hCapB })).statusCode, 403);
+
+    // 团长 A 正常领取 -> 200，重复领取 -> 409
+    const claim1 = await app.inject({ method: 'POST', url: `/api/traffic/tasks/${shareTask.id}/claim`, headers: hCapA });
+    assert.equal(claim1.statusCode, 200);
+    assert.equal(claim1.json().result.status, 'claimed');
+    assert.equal((await app.inject({ method: 'POST', url: `/api/traffic/tasks/${shareTask.id}/claim`, headers: hCapA })).statusCode, 409);
+    okStep('流量神器统计、事件自动推任务、领取防重 409 与跨团长 IDOR 防护通过');
+
+    // 12. 绑新赚钱（邀请码绑定、防自绑 400、防重绑 409、首单结算入账与幂等防重）
+    const invSum = await app.inject({ method: 'GET', url: '/api/invite/summary', headers: hCapA });
+    assert.equal(invSum.statusCode, 200);
+    const invCode = invSum.json().result.inviteCode;
+    assert.ok(invCode.startsWith('INV'));
+
+    // 自绑拦截 -> 400
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/api/invite/bind', headers: hCapA, payload: { inviteCode: invCode } })).statusCode,
+      400,
+    );
+
+    // 买家 2 绑定团长 A -> 200，重复绑定 -> 409
+    const bindOk = await app.inject({ method: 'POST', url: '/api/invite/bind', headers: hBuyer2, payload: { inviteCode: invCode } });
+    assert.equal(bindOk.statusCode, 200);
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/api/invite/bind', headers: hBuyer2, payload: { inviteCode: invCode } })).statusCode,
+      409,
+    );
+
+    // 写入一笔买家 2 的已完成订单，触发首单结算
+    const oInv = db.run(
+      `INSERT INTO orders (order_sn, activity_id, buyer_id, captain_id, total_amount_fen, status, paid_at)
+       VALUES ('ORD_INV_001', ?, 802, 701, 6800, 40, datetime('now'))`,
+      [actId],
+    );
+    const invOrderId = Number(oInv.lastInsertRowid);
+    // 团长 B 越权结算 -> 403
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/api/invite/settle-order', headers: hCapB, payload: { orderId: invOrderId } })).statusCode,
+      403,
+    );
+    // 团长 A 结算 -> settled=true, amountFen=500；重复结算幂等 settled=false
+    const st1 = await app.inject({ method: 'POST', url: '/api/invite/settle-order', headers: hCapA, payload: { orderId: invOrderId } });
+    assert.equal(st1.statusCode, 200);
+    assert.equal(st1.json().result.settled, true);
+    assert.equal(st1.json().result.amountFen, 500);
+    const st2 = await app.inject({ method: 'POST', url: '/api/invite/settle-order', headers: hCapA, payload: { orderId: invOrderId } });
+    assert.equal(st2.json().result.settled, false);
+
+    // 团长 A 查记录与收益有 1 条，团长 B 为 0 条
+    assert.equal((await app.inject({ method: 'GET', url: '/api/invite/records', headers: hCapA })).json().result.total, 1);
+    assert.equal((await app.inject({ method: 'GET', url: '/api/invite/rewards', headers: hCapA })).json().result.total, 1);
+    assert.equal((await app.inject({ method: 'GET', url: '/api/invite/records', headers: hCapB })).json().result.total, 0);
+    okStep('绑新赚钱邀请绑定、防自绑/防重绑、首单奖励幂等结算与记录隔离通过');
+
+    // 13. 红包中心（团长发包、买家原子领取防超领 409、防重复超限 409、满减门槛校验 400、原子核销防重 409 与跨用户 IDOR 403）
+    const rpCampRes = await app.inject({
+      method: 'POST',
+      url: '/api/red-packets/campaigns',
+      headers: hCapA,
+      payload: {
+        title: '满30减5专享红包',
+        packetType: 'full_reduction',
+        amountFen: 500,
+        minOrderFen: 3000,
+        totalQuantity: 1,
+        perUserLimit: 1,
+        expiresAt: '2099-12-31 23:59:59',
+      },
+    });
+    assert.equal(rpCampRes.statusCode, 200);
+    const rpCampId = rpCampRes.json().result.id;
+
+    // 团长 B 越权修改团长 A 红包活动 -> 403
+    assert.equal(
+      (await app.inject({ method: 'PATCH', url: `/api/red-packets/campaigns/${rpCampId}`, headers: hCapB, payload: { status: 'paused' } })).statusCode,
+      403,
+    );
+
+    // 买家 1 领取 -> 200，重复领取 -> 409（超限），买家 2 领取 -> 409（已领完）
+    const rpClaim1 = await app.inject({ method: 'POST', url: `/api/red-packets/campaigns/${rpCampId}/claim`, headers: hBuyer1 });
+    assert.equal(rpClaim1.statusCode, 200);
+    const rpId = rpClaim1.json().result.id;
+    assert.equal((await app.inject({ method: 'POST', url: `/api/red-packets/campaigns/${rpCampId}/claim`, headers: hBuyer1 })).statusCode, 409);
+    assert.equal((await app.inject({ method: 'POST', url: `/api/red-packets/campaigns/${rpCampId}/claim`, headers: hBuyer2 })).statusCode, 409);
+
+    // 买家 2 看不到且不能核销买家 1 红包 -> 403
+    assert.equal((await app.inject({ method: 'GET', url: '/api/red-packets/my', headers: hBuyer2 })).json().result.total, 0);
+    assert.equal(
+      (await app.inject({
+        method: 'POST',
+        url: '/api/red-packets/redeem',
+        headers: hBuyer2,
+        payload: { redPacketId: rpId, orderId: 9991, orderAmountFen: 5000 },
+      })).statusCode,
+      403,
+    );
+
+    // 未满门槛 -> 400
+    assert.equal(
+      (await app.inject({
+        method: 'POST',
+        url: '/api/red-packets/redeem',
+        headers: hBuyer1,
+        payload: { redPacketId: rpId, orderId: 9991, orderAmountFen: 2000 },
+      })).statusCode,
+      400,
+    );
+
+    // 正常核销 -> 200，重复核销 -> 409
+    const rpRedeem = await app.inject({
+      method: 'POST',
+      url: '/api/red-packets/redeem',
+      headers: hBuyer1,
+      payload: { redPacketId: rpId, orderId: 9991, orderAmountFen: 5000 },
+    });
+    assert.equal(rpRedeem.statusCode, 200);
+    assert.equal(rpRedeem.json().result.discountFen, 500);
+    assert.equal(
+      (await app.inject({
+        method: 'POST',
+        url: '/api/red-packets/redeem',
+        headers: hBuyer1,
+        payload: { redPacketId: rpId, orderId: 9992, orderAmountFen: 5000 },
+      })).statusCode,
+      409,
+    );
+    okStep('红包中心发包、原子领取防超领/防重领 409、门槛校验 400、核销防重 409 与 IDOR 防护通过');
+
+
     console.log(`\nWave 2 membership & points mall smoke test PASSED (${stepNo}/${stepNo} checks).`);
   } finally {
     await app.close();
