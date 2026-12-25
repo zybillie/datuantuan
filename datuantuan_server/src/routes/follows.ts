@@ -110,7 +110,68 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
         isFollowing: true,
       }));
 
-      return ok({ followerId, total: list.length, list });
+      let fallbackPublic = false;
+      if (list.length === 0) {
+        fallbackPublic = true;
+        const pubRows = db.all<{
+          id: number;
+          nickname: string;
+          shop_name: string;
+          avatar_url: string;
+          phone: string;
+          activity_count: number;
+          latest_activity_id: number | null;
+          latest_activity_title: string | null;
+          latest_activity_at: string | null;
+        }>(
+          `SELECT
+             u.id,
+             u.nickname,
+             u.shop_name,
+             u.avatar_url,
+             u.phone,
+             COALESCE(act.activity_count, 0) AS activity_count,
+             act.latest_activity_id,
+             act.latest_activity_title,
+             act.latest_activity_at
+           FROM users u
+           LEFT JOIN (
+             SELECT
+               a.captain_id,
+               COUNT(*) AS activity_count,
+               MAX(a.id) AS latest_activity_id,
+               (SELECT a2.title FROM activities a2 WHERE a2.captain_id = a.captain_id AND a2.status != 3 ORDER BY a2.id DESC LIMIT 1) AS latest_activity_title,
+               MAX(a.created_at) AS latest_activity_at
+             FROM activities a
+             WHERE a.status != 3
+             GROUP BY a.captain_id
+           ) act ON act.captain_id = u.id
+           WHERE u.role = 'captain' AND u.status = 1
+           ORDER BY COALESCE(act.activity_count, 0) DESC, u.id ASC
+           LIMIT ?`,
+          [limit],
+        );
+        for (const r of pubRows) {
+          list.push({
+            captainId: Number(r.id),
+            userNo: `dtt-captain-${r.id}`,
+            nickname: r.nickname || '大团团团长',
+            shopName: r.shop_name || r.nickname || '大团团精选店',
+            avatarUrl: r.avatar_url || '',
+            phone: r.phone || '',
+            visitCount: 0,
+            lastVisitAt: '',
+            followedAt: '',
+            activityCount: Number(r.activity_count || 0),
+            latestActivityId: r.latest_activity_id ? Number(r.latest_activity_id) : null,
+            latestActivityTitle: r.latest_activity_title || '',
+            latestActivityAt: r.latest_activity_at || '',
+            isFollowing: false,
+          });
+        }
+      }
+
+      return ok({ followerId, total: list.length, fallbackPublic, list });
     },
   );
 
@@ -235,10 +296,12 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
     const tab = String(request.query.tab || 'all').trim(); // all | latest
     const filterCaptainId = Number(request.query.captainId || 0);
 
-    const where: string[] = ['a.status != 3'];
+    const baseWhere = ['a.status != 3'];
+    const where: string[] = [...baseWhere];
     const params: SqlValue[] = [];
 
     let followedCaptainIds: number[] = [];
+    let fallbackPublic = false;
     if (filterCaptainId > 0) {
       where.push('a.captain_id = ?');
       params.push(filterCaptainId);
@@ -248,24 +311,28 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
         [authUser.userId],
       );
       followedCaptainIds = followRows.map((r) => Number(r.captain_id));
-      // If a captain views homepage, include their own published activities alongside followed captains
       if (authUser.role === 'captain' && !followedCaptainIds.includes(authUser.userId)) {
         followedCaptainIds.push(authUser.userId);
       }
-      if (followedCaptainIds.length === 0) {
-        return ok({
-          tab,
-          page,
-          pageSize,
-          total: 0,
-          hasMore: false,
-          followedCaptainCount: 0,
-          list: [],
-        });
+      if (followedCaptainIds.length > 0) {
+        const placeholders = followedCaptainIds.map(() => '?').join(', ');
+        const followedCount = Number(
+          db.get<{ c: number }>(
+            `SELECT COUNT(*) AS c FROM activities a WHERE ${baseWhere.join(' AND ')} AND a.captain_id IN (${placeholders})`,
+            followedCaptainIds,
+          )?.c ?? 0,
+        );
+        if (followedCount > 0) {
+          where.push(`a.captain_id IN (${placeholders})`);
+          params.push(...followedCaptainIds);
+        } else {
+          // 已关注团长暂无在售活动时，自动兜底展示平台进行中的公开团购
+          fallbackPublic = true;
+        }
+      } else {
+        // 新登录用户尚未关注团长时，默认兜底展示进行中的公开团购活动
+        fallbackPublic = true;
       }
-      const placeholders = followedCaptainIds.map(() => '?').join(', ');
-      where.push(`a.captain_id IN (${placeholders})`);
-      params.push(...followedCaptainIds);
     }
 
     const whereSql = where.join(' AND ');
@@ -320,6 +387,7 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
       total,
       hasMore: page * pageSize < total,
       followedCaptainCount: followedCaptainIds.length,
+      fallbackPublic,
       list,
     });
   });
