@@ -493,13 +493,15 @@ async function run() {
     assert.equal(unfollowRes.statusCode, 200);
     assert.equal(unfollowRes.json().result.isFollowing, false);
 
-    const emptyFeedRes = await app.inject({
+    const fallbackFeedRes = await app.inject({
       method: 'GET',
       url: '/api/feeds/home',
       headers: memberHeaders,
     });
-    assert.equal(emptyFeedRes.statusCode, 200);
-    assert.equal(emptyFeedRes.json().result.total, 0);
+    assert.equal(fallbackFeedRes.statusCode, 200);
+    assert.equal(fallbackFeedRes.json().result.followedCaptainCount, 0);
+    assert.equal(fallbackFeedRes.json().result.fallbackPublic, true);
+    assert.ok(fallbackFeedRes.json().result.total >= 1);
 
     const refollowRes = await app.inject({
       method: 'POST',
