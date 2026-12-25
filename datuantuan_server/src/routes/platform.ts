@@ -1,16 +1,25 @@
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
-import { signToken } from '../middleware/auth.js';
 import {
   auditPlatform,
   getSetting,
   requirePlatformPermission,
   resolvePlatformActor,
+  authenticatePlatform,
   tryDecode,
+  type PlatformActor,
   CAPTAIN_ADMIN_PERMS,
 } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 import { nowStr } from '../services/commission.js';
+import { verifyPlatformPassword } from '../services/platform-password.js';
+import {
+  extractPlatformToken,
+  isLegacyTokenRevoked,
+  isPlatformToken,
+  issuePlatformToken,
+  revokePlatformToken,
+} from '../services/platform-session.js';
 import { computeLeaderboardRanking } from '../services/leaderboard.js';
 
 type Row = Record<string, unknown>;
@@ -48,57 +57,138 @@ const EMPOWER_FIELDS = [
   'is_resell_captain',
 ];
 
+const ADMIN_SELECT =
+  'SELECT a.id AS admin_id, a.user_id, a.username, a.status, a.password_hash, a.role_id, u.phone, u.nickname, u.role, u.openid, r.status AS role_status ' +
+  'FROM platform_admin_users a JOIN users u ON u.id = a.user_id JOIN platform_roles r ON r.id = a.role_id';
+
+/** 认证失败响应：保持既有 { success, error_code, error_msg, result } 风格，同时附带 code / message 兼容字段 */
+function authFail(code: number, message: string) {
+  return { ...fail(code, message), code, message };
+}
+
+/** 平台管理员对外视图（actor / admin 同构） */
+function platformActorView(db: DatabaseClient, actor: PlatformActor, user: Row) {
+  return {
+    id: actor.adminId,
+    admin_id: actor.adminId,
+    adminId: actor.adminId,
+    user_id: actor.userId,
+    userId: actor.userId,
+    username: actor.username,
+    name: String(user.nickname || actor.username),
+    nickname: String(user.nickname || ''),
+    phone: String(user.phone || ''),
+    role_code: actor.roleCode,
+    roleCode: actor.roleCode,
+    role_name: actor.roleName,
+    roleName: actor.roleName,
+    permissions: actor.permissions,
+  };
+}
+
 export function registerPlatformRoutes(app: FastifyInstance, db: DatabaseClient): void {
   const guard = (perm: string) => ({ preHandler: requirePlatformPermission(db, perm) });
 
   // ======================= 认证 =======================
   app.post<{ Body: Q }>('/api/platform/auth/login', async (request, reply) => {
     const b = request.body || {};
-    let userId = 0;
-    const decoded = tryDecode(request);
-    if (decoded) {
-      userId = decoded.userId;
-    } else {
-      const username = str(b.username);
-      const uid = num(b.user_id ?? b.userId);
-      const phone = str(b.phone);
-      let row: Row | undefined;
-      if (username) {
-        row = db.get<Row>('SELECT user_id FROM platform_admin_users WHERE username = ?', [username]);
-      } else if (uid > 0) {
-        row = { user_id: uid };
-      } else if (phone) {
-        row = db.get<Row>('SELECT id AS user_id FROM users WHERE phone = ?', [phone]);
+    const password = b.password === undefined || b.password === null ? '' : String(b.password);
+    const passwordMode = password.length > 0;
+    const identifiers = [str(b.account), str(b.username), str(b.phone)].filter((v) => v.length > 0);
+    const uid = num(b.user_id ?? b.userId);
+
+    let adminRow: Row | undefined;
+    const byIdentifier = (v: string) =>
+      db.get<Row>(ADMIN_SELECT + ' WHERE a.username = ? OR u.phone = ? ORDER BY (a.username = ?) DESC LIMIT 1', [v, v, v]);
+    for (const v of identifiers) {
+      adminRow = byIdentifier(v);
+      if (adminRow) break;
+    }
+    if (!adminRow && uid > 0) {
+      adminRow =
+        db.get<Row>(ADMIN_SELECT + ' WHERE a.user_id = ?', [uid]) || db.get<Row>(ADMIN_SELECT + ' WHERE a.id = ?', [uid]);
+    }
+    let legacyUser: Row | undefined;
+    const presented = extractPlatformToken(request);
+    if (!adminRow && !passwordMode && identifiers.length === 0 && uid <= 0) {
+      // 兼容：携带既有平台管理员 JWT 登录态直接换取平台 token
+      const decoded = presented && !isPlatformToken(presented) ? tryDecode(request) : null;
+      if (decoded && !isLegacyTokenRevoked(db, presented)) {
+        adminRow = db.get<Row>(ADMIN_SELECT + ' WHERE a.user_id = ?', [decoded.userId]);
+        if (!adminRow) legacyUser = db.get<Row>('SELECT * FROM users WHERE id = ?', [decoded.userId]);
       }
-      if (!row) return reply.code(401).send(fail(40103, '平台管理员账号不存在'));
-      userId = Number(row.user_id);
+    }
+
+    if (passwordMode) {
+      const stored = adminRow ? String(adminRow.password_hash || '') : '';
+      if (!adminRow || !verifyPlatformPassword(password, stored)) {
+        return reply.code(401).send(authFail(40102, '账号或密码错误'));
+      }
+    } else if (!adminRow && !legacyUser) {
+      if (identifiers.length === 0 && uid <= 0 && !presented) {
+        return reply.code(401).send(authFail(40101, '请输入平台管理员账号和密码'));
+      }
+      return reply.code(401).send(authFail(40103, '平台管理员账号不存在'));
+    }
+
+    let userId = 0;
+    if (adminRow) {
+      userId = Number(adminRow.user_id);
+      if (Number(adminRow.status) !== 1 || Number(adminRow.role_status) !== 1) {
+        return reply.code(403).send(authFail(40301, '平台管理员账号已停用'));
+      }
+    } else {
+      userId = Number(legacyUser!.id);
     }
     const user = db.get<Row>('SELECT * FROM users WHERE id = ?', [userId]);
-    if (!user) return reply.code(401).send(fail(40103, '平台管理员账号不存在'));
+    if (!user) return reply.code(401).send(authFail(40103, '平台管理员账号不存在'));
     const actor = resolvePlatformActor(db, { userId, role: String(user.role), openid: String(user.openid || '') });
-    if (!actor) return reply.code(403).send(fail(40301, '非平台管理员或账号已停用'));
-    db.run("UPDATE platform_admin_users SET last_login_at = ? WHERE user_id = ?", [nowStr(), userId]);
-    const token = signToken({ userId, role: String(user.role || 'admin'), openid: String(user.openid || '') });
-    return withData({
+    if (!actor) return reply.code(403).send(authFail(40301, '非平台管理员或账号已停用'));
+    db.run('UPDATE platform_admin_users SET last_login_at = ? WHERE user_id = ?', [nowStr(), userId]);
+    const token = issuePlatformToken(db, actor.adminId, userId, passwordMode ? 'password' : 'quick');
+    const view = platformActorView(db, actor, user);
+    return {
+      ...withData({
+        token,
+        token_type: 'platform',
+        login_mode: passwordMode ? 'password' : 'quick',
+        actor: view,
+        admin: view,
+        role: { code: view.role_code, name: view.role_name },
+        permissions: view.permissions,
+      }),
       token,
-      admin: {
-        user_id: userId,
-        username: actor.username,
-        nickname: user.nickname,
-        role_code: actor.roleCode,
-        role_name: actor.roleName,
-        permissions: actor.permissions,
-      },
-    });
+      actor: view,
+      admin: view,
+    };
   });
 
   app.get('/api/platform/auth/me', guard('dashboard:read'), async (request) => {
     const a = request.platformActor!;
-    return withData({ ...a, menus: platformMenus(a.permissions) });
+    const user = db.get<Row>('SELECT * FROM users WHERE id = ?', [a.userId]) || {};
+    const view = platformActorView(db, a, user);
+    const payload = {
+      ...a,
+      ...view,
+      actor: view,
+      admin: view,
+      role: { code: view.role_code, name: view.role_name },
+      permissions: view.permissions,
+      menus: platformMenus(a.permissions),
+    };
+    return { ...withData(payload), actor: view, admin: view };
+  });
+
+  app.post('/api/platform/auth/logout', async (request, reply) => {
+    const auth = authenticatePlatform(db, request);
+    if (!auth.ok) return reply.code(auth.status).send(authFail(auth.code, auth.message));
+    revokePlatformToken(db, auth.token, auth.user.userId);
+    return withData({ logged_out: true });
   });
 
   // ======================= 工作台 =======================
-  app.get('/api/platform/dashboard/summary', guard('dashboard:read'), async () => {
+  for (const dashboardPath of ['/api/platform/dashboard/summary', '/api/platform/dashboard'])
+  app.get(dashboardPath, guard('dashboard:read'), async () => {
     const one = (sql: string, p: unknown[] = []) => db.get<Row>(sql, p as never) || {};
     const paidCond = 'status IN (20, 30, 40, 60)';
     const gmv = one(

@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { auditPlatform, requirePlatformPermission } from '../middleware/platform-rbac.js';
+import { hashPlatformPassword } from '../services/platform-password.js';
 import { fail } from '../utils/response.js';
 import { getSettingInt } from '../middleware/platform-rbac.js';
 import { pageOf, withData } from './platform.js';
@@ -23,6 +24,12 @@ export const SETTING_ENUMS: Record<string, string[]> = {
   goods_source_model: ['single_table_dual_track'],
   empower_disabled_entry_mode: ['keep_and_prompt', 'hide'],
 };
+
+/** 平台管理员对外返回时剔除密码哈希 */
+function stripPasswordHash(row: Row): Row {
+  const { password_hash: _ph, ...rest } = row;
+  return rest;
+}
 
 export function registerPlatformFinanceRoutes(app: FastifyInstance, db: DatabaseClient): void {
   const guard = (perm: string) => ({ preHandler: requirePlatformPermission(db, perm) });
@@ -475,7 +482,7 @@ export function registerPlatformFinanceRoutes(app: FastifyInstance, db: Database
     const list = db.all<Row>(
       'SELECT a.*, u.nickname, u.phone, r.code AS role_code, r.name AS role_name FROM platform_admin_users a LEFT JOIN users u ON u.id = a.user_id LEFT JOIN platform_roles r ON r.id = a.role_id ORDER BY a.id',
     );
-    return withData({ list, total: list.length });
+    return withData({ list: list.map(stripPasswordHash), total: list.length });
   });
 
   app.post<{ Body: Q }>('/api/platform/admins', guard('settings:write'), async (request, reply) => {
@@ -494,8 +501,11 @@ export function registerPlatformFinanceRoutes(app: FastifyInstance, db: Database
       ]).lastInsertRowid;
     }
     const r = db.run('INSERT INTO platform_admin_users (user_id, username, role_id) VALUES (?, ?, ?)', [userId, username, num(role.id)]);
+    if (str(b.password)) {
+      db.run('UPDATE platform_admin_users SET password_hash = ? WHERE id = ?', [hashPlatformPassword(str(b.password)), r.lastInsertRowid]);
+    }
     auditPlatform(db, request, 'admin_create', 'platform_admin', r.lastInsertRowid, { username });
-    return withData(db.get<Row>('SELECT * FROM platform_admin_users WHERE id = ?', [r.lastInsertRowid]));
+    return withData(stripPasswordHash(db.get<Row>('SELECT * FROM platform_admin_users WHERE id = ?', [r.lastInsertRowid]) || {}));
   });
 
   app.patch<{ Params: { id: string }; Body: Q }>('/api/platform/admins/:id', guard('settings:write'), async (request, reply) => {
@@ -511,8 +521,11 @@ export function registerPlatformFinanceRoutes(app: FastifyInstance, db: Database
       b.status !== undefined ? num(b.status) : num(cur.status),
       id,
     ]);
-    auditPlatform(db, request, 'admin_update', 'platform_admin', id, b);
-    return withData(db.get<Row>('SELECT * FROM platform_admin_users WHERE id = ?', [id]));
+    if (str(b.password)) {
+      db.run("UPDATE platform_admin_users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?", [hashPlatformPassword(str(b.password)), id]);
+    }
+    auditPlatform(db, request, 'admin_update', 'platform_admin', id, { ...b, password: b.password !== undefined ? '***' : undefined });
+    return withData(stripPasswordHash(db.get<Row>('SELECT * FROM platform_admin_users WHERE id = ?', [id]) || {}));
   });
 
   app.get<{ Querystring: Q }>('/api/platform/audit-logs', guard('settings:read'), async (request) => {

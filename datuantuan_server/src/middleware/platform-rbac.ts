@@ -4,6 +4,13 @@ import { extractToken, requireAuth, type AuthUser } from './auth.js';
 import { fail } from '../utils/response.js';
 import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
+import {
+  decodeJwt,
+  extractPlatformToken,
+  isLegacyTokenRevoked,
+  isPlatformToken,
+  platformSessionState,
+} from '../services/platform-session.js';
 
 export interface PlatformActor {
   adminId: number;
@@ -92,14 +99,53 @@ export function resolvePlatformActor(db: DatabaseClient, user: AuthUser): Platfo
   return null;
 }
 
+export type PlatformAuthResult =
+  | { ok: true; user: AuthUser; token: string; viaPlatformToken: boolean }
+  | { ok: false; status: 401; code: number; message: string };
+
+/**
+ * 平台端身份解析：
+ * - 优先 X-Platform-Token，其次 Authorization: Bearer；
+ * - plt_ 前缀独立平台 token：查 platform_admin_sessions（内存缓存 + SQLite），已注销/过期/不存在 → 401；
+ * - 旧版 JWT：保持原有解析兼容；若该 JWT 已通过平台退出登录注销 → 401。
+ */
+export function authenticatePlatform(db: DatabaseClient, request: FastifyRequest): PlatformAuthResult {
+  const token = extractPlatformToken(request);
+  if (!token) return { ok: false, status: 401, code: 40101, message: '未登录或缺少访问令牌' };
+  if (isPlatformToken(token)) {
+    const { state, session } = platformSessionState(db, token);
+    if (state !== 'active' || !session) {
+      const msg = state === 'revoked' ? '平台登录已退出，请重新登录' : '访问令牌无效或已过期';
+      return { ok: false, status: 401, code: 40102, message: msg };
+    }
+    const u = db.get<{ role: string; openid: string }>('SELECT role, openid FROM users WHERE id = ?', [session.userId]);
+    return {
+      ok: true,
+      token,
+      viaPlatformToken: true,
+      user: { userId: session.userId, role: String(u?.role || 'admin'), openid: String(u?.openid || '') },
+    };
+  }
+  if (isLegacyTokenRevoked(db, token)) {
+    return { ok: false, status: 401, code: 40102, message: '平台登录已退出，请重新登录' };
+  }
+  const decoded = decodeJwt(token);
+  if (!decoded) return { ok: false, status: 401, code: 40102, message: '访问令牌无效或已过期' };
+  return { ok: true, token, viaPlatformToken: false, user: decoded };
+}
+
 /** 第一层：平台角色与权限码校验 */
 export function requirePlatformPermission(db: DatabaseClient, perm: string) {
   return async function platformGuard(request: FastifyRequest, reply: FastifyReply): Promise<void> {
-    await requireAuth(request, reply);
-    if (reply.sent || !request.authUser) return;
+    const auth = authenticatePlatform(db, request);
+    if (!auth.ok) {
+      reply.code(auth.status).send(fail(auth.code, auth.message));
+      return;
+    }
+    request.authUser = auth.user;
     const actor = resolvePlatformActor(db, request.authUser);
     if (!actor) {
-      reply.code(403).send(fail(40301, '非平台管理员，无权访问平台总后台'));
+      reply.code(403).send(fail(40301, '无平台管理员权限'));
       return;
     }
     if (!hasPermission(actor, perm)) {

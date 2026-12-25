@@ -376,10 +376,24 @@ CREATE TABLE IF NOT EXISTS platform_admin_users (
   username TEXT NOT NULL UNIQUE,
   role_id INTEGER NOT NULL,
   status INTEGER NOT NULL DEFAULT 1, -- 1=active, 0=disabled
+  password_hash TEXT NOT NULL DEFAULT '', -- scrypt$<salt>$<hash>（平台端账密登录）
   last_login_at TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- 平台端独立登录会话（plt_ 前缀 token，持久化，支持退出注销）
+CREATE TABLE IF NOT EXISTS platform_admin_sessions (
+  token TEXT PRIMARY KEY,
+  admin_id INTEGER NOT NULL DEFAULT 0,
+  user_id INTEGER NOT NULL DEFAULT 0,
+  login_mode TEXT NOT NULL DEFAULT 'password', -- password | quick | legacy
+  revoked INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  expires_at TEXT NOT NULL DEFAULT '',
+  revoked_at TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_platform_admin_sessions_user ON platform_admin_sessions (user_id);
 
 -- 平台可配置系统参数（总工拍板 6 项默认值均落库于此）
 CREATE TABLE IF NOT EXISTS platform_settings (

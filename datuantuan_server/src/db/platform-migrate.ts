@@ -13,6 +13,17 @@ export function addColumnIfMissing(db: DatabaseClient, table: string, column: st
   }
 }
 
+const SESSIONS_DDL = `CREATE TABLE IF NOT EXISTS platform_admin_sessions (
+  token TEXT PRIMARY KEY,
+  admin_id INTEGER NOT NULL DEFAULT 0,
+  user_id INTEGER NOT NULL DEFAULT 0,
+  login_mode TEXT NOT NULL DEFAULT 'password',
+  revoked INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  expires_at TEXT NOT NULL DEFAULT '',
+  revoked_at TEXT NOT NULL DEFAULT ''
+)`;
+
 /** 平台端 v1：既有表增量列（PRD v1.0 §7 三/四/五、§8.3、§10.4） */
 export function migratePlatformSchema(db: DatabaseClient): void {
   // goods：单表双轨 + source_type
@@ -91,6 +102,13 @@ export function migratePlatformSchema(db: DatabaseClient): void {
   addColumnIfMissing(db, 'supplier_settlements', 'freeze_reason', "TEXT NOT NULL DEFAULT ''");
   addColumnIfMissing(db, 'supplier_settlements', 'paid_by_user_id', 'INTEGER NOT NULL DEFAULT 0');
   addColumnIfMissing(db, 'supplier_settlements', 'paid_at', "TEXT NOT NULL DEFAULT ''");
+
+  // platform_admin_users：平台端账密登录密码哈希（既有库无损补列）
+  addColumnIfMissing(db, 'platform_admin_users', 'password_hash', "TEXT NOT NULL DEFAULT ''");
+
+  // platform_admin_sessions：平台端独立 token 会话（重启不丢、支持退出注销）
+  db.run(SESSIONS_DDL);
+  db.run('CREATE INDEX IF NOT EXISTS idx_platform_admin_sessions_user ON platform_admin_sessions (user_id)');
 
   db.run(
     "UPDATE order_verifications SET verified_times = required_times WHERE status = 1 AND verified_times = 0",

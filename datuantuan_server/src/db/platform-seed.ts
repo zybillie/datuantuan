@@ -1,5 +1,6 @@
 import type { DatabaseClient } from './database.js';
 import { migratePlatformSchema } from './platform-migrate.js';
+import { hashPlatformPassword, platformDemoPassword } from '../services/platform-password.js';
 
 export const PLATFORM_SETTING_DEFAULTS: Array<{
   key: string;
@@ -167,6 +168,10 @@ export function seedPlatformData(db: DatabaseClient): void {
         JSON.stringify(r.permissions),
       ]);
     }
+
+    // 平台端账密登录：为 5 个种子管理员幂等补全演示密码哈希（仅补空 password_hash，不覆盖已修改的密码）
+    // 放在 platform_demo_seeded 标记判断之前，确保既有库（如 10.0.0.12）升级后也能直接用演示密码登录
+    ensurePlatformDemoPasswords(db);
 
     const marker = db.get<{ value: string }>("SELECT value FROM platform_settings WHERE key = 'platform_demo_seeded'");
     if (marker) return;
@@ -768,5 +773,36 @@ export function seedPlatformData(db: DatabaseClient): void {
     db.run(
       "INSERT OR IGNORE INTO platform_settings (key, value, value_type, description) VALUES ('platform_demo_seeded', '1', 'bool', '平台端 v1 演示数据已写入（内部标记）')",
     );
+
+    // 新建库：种子管理员插入后再补一次演示密码哈希
+    ensurePlatformDemoPasswords(db);
   });
+}
+
+export const PLATFORM_SEED_ADMIN_USERNAMES = [
+  'platform_admin',
+  'platform_ops',
+  'platform_auditor',
+  'platform_finance',
+  'platform_cs',
+];
+
+/** 幂等：为种子平台管理员中 password_hash 为空的行写入演示密码哈希，返回补全行数 */
+export function ensurePlatformDemoPasswords(db: DatabaseClient): number {
+  const cols = db.all<{ name: string }>('PRAGMA table_info(platform_admin_users)');
+  if (!cols.some((c) => c.name === 'password_hash')) return 0;
+  const placeholders = PLATFORM_SEED_ADMIN_USERNAMES.map(() => '?').join(', ');
+  const rows = db.all<{ id: number }>(
+    "SELECT id FROM platform_admin_users WHERE username IN (" + placeholders + ") AND (password_hash IS NULL OR password_hash = '')",
+    PLATFORM_SEED_ADMIN_USERNAMES,
+  );
+  if (!rows.length) return 0;
+  const demo = platformDemoPassword();
+  for (const r of rows) {
+    db.run("UPDATE platform_admin_users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?", [
+      hashPlatformPassword(demo),
+      r.id,
+    ]);
+  }
+  return rows.length;
 }
