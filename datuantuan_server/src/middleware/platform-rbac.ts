@@ -126,6 +126,24 @@ export function authenticatePlatform(db: DatabaseClient, request: FastifyRequest
   return { ok: true, token, viaPlatformToken: false, user: decoded };
 }
 
+/** 平台公共接口：仅校验有效 plt_ 平台会话且账号为启用的平台管理员，不绑定任何业务菜单权限 */
+export function requirePlatformLogin(db: DatabaseClient) {
+  return async function platformLoginGuard(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const auth = authenticatePlatform(db, request);
+    if (!auth.ok) {
+      reply.code(auth.status).send(fail(auth.code, auth.message));
+      return;
+    }
+    request.authUser = auth.user;
+    const actor = resolvePlatformActor(db, request.authUser);
+    if (!actor) {
+      reply.code(403).send(fail(40301, '无平台管理员权限'));
+      return;
+    }
+    request.platformActor = actor;
+  };
+}
+
 /** 第一层：平台角色与权限码校验 */
 export function requirePlatformPermission(db: DatabaseClient, perm: string) {
   return async function platformGuard(request: FastifyRequest, reply: FastifyReply): Promise<void> {

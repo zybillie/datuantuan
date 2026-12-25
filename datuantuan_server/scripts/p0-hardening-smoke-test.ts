@@ -61,6 +61,35 @@ async function run() {
     assert.deepEqual(JSON.parse(cashierActor.permissions_json), ['finance:read', 'finance:payout']);
     step('出纳种子账号 platform_cashier 角色 cashier，仅 finance:read + finance:payout');
 
+    // ---------- 平台公共接口只校验登录态 ----------
+    const cashierMe = await call('GET', '/api/platform/auth/me', cashier);
+    assert.equal(cashierMe.status, 200, JSON.stringify(cashierMe.body));
+    assert.equal(cashierMe.body.error_code, 0, JSON.stringify(cashierMe.body));
+    const cashierMeRole = String(cashierMe.result?.role_code ?? cashierMe.result?.role?.code ?? cashierMe.body.actor?.role_code ?? '');
+    assert.equal(cashierMeRole, 'cashier', JSON.stringify(cashierMe.body));
+    const cashierMePerms: string[] = cashierMe.result?.permissions ?? cashierMe.body.actor?.permissions ?? [];
+    assert.ok(cashierMePerms.includes('finance:read'), JSON.stringify(cashierMePerms));
+    assert.ok(cashierMePerms.includes('finance:payout'), JSON.stringify(cashierMePerms));
+    assert.ok(!cashierMePerms.includes('dashboard:read'), JSON.stringify(cashierMePerms));
+    for (const username of ['platform_admin', 'platform_ops', 'platform_auditor', 'platform_finance', 'platform_cs']) {
+      const tok = await platLogin(username);
+      const me = await call('GET', '/api/platform/auth/me', tok);
+      assert.equal(me.status, 200, username + ' auth/me ' + JSON.stringify(me.body));
+      assert.equal(me.body.error_code, 0, username + ' auth/me ' + JSON.stringify(me.body));
+    }
+    const anonMe = await call('GET', '/api/platform/auth/me');
+    assert.equal(anonMe.status, 401, JSON.stringify(anonMe.body));
+    step('6 个平台角色（含出纳 cashier）GET /api/platform/auth/me 均 200，未登录 401');
+
+    for (const dash of ['/api/platform/dashboard/overview', '/api/platform/dashboard/summary', '/api/platform/dashboard']) {
+      const denied = await call('GET', dash, cashier);
+      assert.equal(denied.status, 403, dash + ' ' + JSON.stringify(denied.body));
+      assert.equal(denied.body.error_code, 40302, dash + ' ' + JSON.stringify(denied.body));
+    }
+    const adminOverview = await call('GET', '/api/platform/dashboard/overview', admin);
+    assert.equal(adminOverview.status, 200, JSON.stringify(adminOverview.body));
+    step('出纳访问工作台 dashboard/overview 仍被拦截 403/40302，权限隔离不放松');
+
     // ---------- 冻结账期 ----------
     const before = bal(9101);
     const created = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9304, qty: 1 });
@@ -355,6 +384,13 @@ async function run() {
     });
     assert.equal(child.status, 2, child.stdout + child.stderr);
     step('数据库锁：同进程可重复打开，其他进程被拒绝');
+
+    const cashierLogout = await call('POST', '/api/platform/auth/logout', cashier);
+    assert.equal(cashierLogout.status, 200, JSON.stringify(cashierLogout.body));
+    assert.equal(cashierLogout.body.error_code, 0, JSON.stringify(cashierLogout.body));
+    const cashierMeAfterLogout = await call('GET', '/api/platform/auth/me', cashier);
+    assert.equal(cashierMeAfterLogout.status, 401, JSON.stringify(cashierMeAfterLogout.body));
+    step('出纳 POST /api/platform/auth/logout 返回 200，注销后 auth/me 401');
 
     console.log('P0 HARDENING SMOKE PASSED (' + passed + ' groups)');
   } finally {

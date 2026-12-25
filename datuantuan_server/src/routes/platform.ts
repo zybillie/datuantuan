@@ -4,6 +4,7 @@ import {
   auditPlatform,
   getSetting,
   requirePlatformPermission,
+  requirePlatformLogin,
   resolvePlatformActor,
   authenticatePlatform,
   tryDecode,
@@ -172,7 +173,7 @@ export function registerPlatformRoutes(app: FastifyInstance, db: DatabaseClient)
     };
   });
 
-  app.get('/api/platform/auth/me', guard('dashboard:read'), async (request) => {
+  app.get('/api/platform/auth/me', { preHandler: requirePlatformLogin(db) }, async (request) => {
     const a = request.platformActor!;
     const user = db.get<Row>('SELECT * FROM users WHERE id = ?', [a.userId]) || {};
     const view = platformActorView(db, a, user);
@@ -196,7 +197,7 @@ export function registerPlatformRoutes(app: FastifyInstance, db: DatabaseClient)
   });
 
   // ======================= 工作台 =======================
-  for (const dashboardPath of ['/api/platform/dashboard/summary', '/api/platform/dashboard'])
+  for (const dashboardPath of ['/api/platform/dashboard/summary', '/api/platform/dashboard', '/api/platform/dashboard/overview'])
   app.get(dashboardPath, guard('dashboard:read'), async () => {
     const one = (sql: string, p: unknown[] = []) => db.get<Row>(sql, p as never) || {};
     const paidCond = 'status IN (20, 30, 40, 60)';
