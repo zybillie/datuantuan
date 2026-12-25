@@ -1,0 +1,95 @@
+/* 平台总后台主题：全部走 CSS 变量，避免改写团长端 :root 主色 */
+.platform-layout,
+.platform-login {
+    --platform-primary: var(--el-color-primary, #3b6cff);
+    --platform-primary-soft: var(--el-color-primary-light-9, #eef3ff);
+    --platform-sidebar-width: 228px;
+    --platform-header-height: 56px;
+    --platform-bg: var(--dtt-bg, #f5f6f8);
+    --platform-card: #ffffff;
+    --platform-text: #1f2329;
+    --platform-muted: #86909c;
+    --platform-border: #eceef2;
+    --platform-danger: #f53f3f;
+    --platform-success: #00b42a;
+    --platform-warning: #ff7d00;
+}
+
+.platform-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.platform-card {
+    background: var(--platform-card);
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.platform-page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.platform-page-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    color: var(--platform-text);
+}
+
+.platform-page-desc {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--platform-muted);
+    line-height: 1.6;
+}
+
+.platform-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+}
+
+.platform-filter-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #4e5969;
+}
+
+.platform-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.platform-pagination {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.platform-muted {
+    color: var(--platform-muted);
+    font-size: 12px;
+}
+
+.platform-money {
+    color: #f53f3f;
+    font-weight: 600;
+}
+
+.platform-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}

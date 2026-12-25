@@ -6,6 +6,7 @@ import { supplierTrackARoutes } from './supplierTrackA'
 import PlaceholderPage from '@/views/dtt/SpecDrivenPage.vue'
 import { ALL_DTT_ROUTES } from '@/config/menu'
 import { supplierTrackBRoutes } from './supplierTrackB'
+import { platformRoutes } from './platform'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
@@ -176,6 +177,7 @@ const routes: RouteRecordRaw[] = [
     },
     ...supplierTrackBRoutes,
     ...supplierTrackARoutes,
+    ...platformRoutes,
     {
         path: '/:pathMatch(.*)*',
         redirect: '/groups'
@@ -190,7 +192,9 @@ const router = createRouter({
 router.beforeEach((to, _from, next) => {
     NProgress.configure({ showSpinner: false })
     NProgress.start()
-    if (to.meta?.title) {
+    if (to.meta?.platform) {
+        document.title = to.meta?.title ? `${to.meta.title} - 大团团平台端` : '大团团平台端'
+    } else if (to.meta?.title) {
         document.title = `${to.meta.title} - 大团团`
     } else {
         document.title = '大团团 - 社群团购运营管理后台'

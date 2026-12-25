@@ -108,6 +108,7 @@
                 <el-dropdown-item command="identity" divided>账号管理</el-dropdown-item>
                 <el-dropdown-item command="homepage">预览供货商主页</el-dropdown-item>
                 <el-dropdown-item command="grouper" divided>切换到团长后台</el-dropdown-item>
+                <el-dropdown-item command="platform">进入平台总后台</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -201,6 +202,7 @@ function handleAccountCmd(cmd: string) {
   if (cmd === 'identity') router.push('/supplier/identity/base')
   else if (cmd === 'homepage') router.push('/supplier/identity/homepage')
   else if (cmd === 'grouper') router.push('/groups')
+  else if (cmd === 'platform') router.push('/platform/dashboard')
 }
 </script>
 

@@ -88,6 +88,9 @@
                         <el-icon :size="15"><Document /></el-icon>
                         <span>规则中心</span>
                     </button>
+                    <button type="button" class="header-link-btn" @click="router.push('/platform/dashboard')">
+                        <span>进入平台总后台</span>
+                    </button>
 
                     <el-dropdown trigger="click" @command="handleAccountCommand">
                         <button type="button" class="dtt-user-trigger">
@@ -100,6 +103,7 @@
                                 <el-dropdown-item divided command="/setting/home">主页设置</el-dropdown-item>
                                 <el-dropdown-item command="/identity/license_detail">账户管理</el-dropdown-item>
                                 <el-dropdown-item command="/data/feedback_create">功能反馈</el-dropdown-item>
+                                <el-dropdown-item command="/platform/dashboard">进入平台总后台</el-dropdown-item>
                                 <el-dropdown-item divided command="logout">退出登录</el-dropdown-item>
                             </el-dropdown-menu>
                         </template>
