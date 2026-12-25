@@ -7,6 +7,7 @@ import PlaceholderPage from '@/views/dtt/SpecDrivenPage.vue'
 import { ALL_DTT_ROUTES } from '@/config/menu'
 import { supplierTrackBRoutes } from './supplierTrackB'
 import { platformRoutes } from './platform'
+import { getPlatformToken, setPlatformAuthFailureHandler } from '@/api/platform/auth'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
@@ -189,6 +190,15 @@ const router = createRouter({
     routes
 })
 
+setPlatformAuthFailureHandler((redirectPath) => {
+    const current = router.currentRoute.value
+    if (current.path === '/platform/login') return
+    void router.replace({
+        path: '/platform/login',
+        query: { redirect: redirectPath || current.fullPath || '/platform/dashboard' },
+    })
+})
+
 router.beforeEach((to, _from, next) => {
     NProgress.configure({ showSpinner: false })
     NProgress.start()
@@ -198,6 +208,22 @@ router.beforeEach((to, _from, next) => {
         document.title = `${to.meta.title} - 大团团`
     } else {
         document.title = '大团团 - 社群团购运营管理后台'
+    }
+
+    const isPlatformRoute = to.path === '/platform' || to.path.startsWith('/platform/')
+    if (isPlatformRoute && to.path !== '/platform/login') {
+        if (!getPlatformToken()) {
+            next({
+                path: '/platform/login',
+                query: { redirect: to.fullPath || '/platform/dashboard' },
+            })
+            return
+        }
+    }
+    if (to.path === '/platform/login' && getPlatformToken()) {
+        const redirect = String(to.query.redirect || '')
+        next(redirect.startsWith('/platform') && !redirect.startsWith('/platform/login') ? redirect : '/platform/dashboard')
+        return
     }
     next()
 })

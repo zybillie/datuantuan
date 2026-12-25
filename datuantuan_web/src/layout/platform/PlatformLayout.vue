@@ -40,7 +40,14 @@
                 <div class="platform-header-right">
                     <el-color-picker v-model="themeColor" size="small" @change="onThemeChange" />
                     <el-button @click="router.push('/groups')">切换团长后台</el-button>
-                    <el-avatar :size="28" class="platform-avatar">平</el-avatar>
+                    <div class="platform-user">
+                        <el-avatar :size="28" class="platform-avatar">{{ avatarText }}</el-avatar>
+                        <div class="platform-user-meta">
+                            <div class="platform-user-name">{{ actorName }}</div>
+                            <el-tag size="small" type="info">{{ actorRole }}</el-tag>
+                        </div>
+                    </div>
+                    <el-button type="danger" plain @click="handleLogout">退出登录</el-button>
                 </div>
             </header>
             <div class="platform-tabs">
@@ -65,14 +72,21 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { PLATFORM_MENUS } from '@/config/platformMenu'
 import { setThemeColor } from '@/utils/common'
+import { getPlatformActor, type PlatformActor } from '@/api/platform/auth'
+import { fetchPlatformMe, logoutPlatformAdmin } from '@/api/platform/http'
 
 const route = useRoute()
 const router = useRouter()
 const collapsed = ref(false)
 const themeColor = ref('#3b6cff')
 const tabs = ref<Array<{ path: string; title: string }>>([])
+const actor = ref<PlatformActor | null>(getPlatformActor())
+const actorName = computed(() => actor.value?.nickname || actor.value?.username || '平台管理员')
+const actorRole = computed(() => actor.value?.roleName || actor.value?.roleCode || '未识别角色')
+const avatarText = computed(() => actorName.value.slice(0, 1) || '平')
 
 const activePath = computed(() => String(route.meta?.activeMenu || route.path))
 const pageTitle = computed(() => String(route.meta?.title || '经营概览'))
@@ -95,8 +109,23 @@ function onThemeChange(color: string | null) {
     setThemeColor(color, 'light')
 }
 
+async function refreshActor() {
+    try {
+        actor.value = await fetchPlatformMe()
+    } catch {
+        actor.value = getPlatformActor()
+    }
+}
+
+async function handleLogout() {
+    await logoutPlatformAdmin()
+    ElMessage.success('已退出平台总后台')
+    await router.replace('/platform/login')
+}
+
 onMounted(() => {
     setThemeColor(themeColor.value, 'light')
+    void refreshActor()
 })
 
 onUnmounted(() => {
@@ -201,6 +230,24 @@ onUnmounted(() => {
 
 .platform-avatar {
     background: var(--el-color-primary);
+}
+
+.platform-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.platform-user-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.platform-user-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 .platform-tabs {
