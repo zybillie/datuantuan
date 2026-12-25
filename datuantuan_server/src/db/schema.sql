@@ -354,3 +354,345 @@ CREATE TABLE IF NOT EXISTS supplier_aftersale_settings (
   remark TEXT NOT NULL DEFAULT '',
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+-- =====================================================================
+-- 平台端 v1（平台总后台 + 帮卖/供货体系）增量表 —— PRD v1.0 §7 / §10 / §11
+-- 既有表的增量列由 src/db/platform-migrate.ts 以 PRAGMA table_info 安全补列
+-- =====================================================================
+
+-- 第一层：平台侧 RBAC
+CREATE TABLE IF NOT EXISTS platform_roles (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL UNIQUE, -- super_admin | ops | finance | auditor | cs
+  name TEXT NOT NULL,
+  permissions_json TEXT NOT NULL DEFAULT '[]',
+  status INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS platform_admin_users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL UNIQUE,
+  username TEXT NOT NULL UNIQUE,
+  role_id INTEGER NOT NULL,
+  status INTEGER NOT NULL DEFAULT 1, -- 1=active, 0=disabled
+  password_hash TEXT NOT NULL DEFAULT '', -- scrypt$<salt>$<hash>（平台端账密登录）
+  last_login_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- 平台端独立登录会话（plt_ 前缀 token，持久化，支持退出注销）
+CREATE TABLE IF NOT EXISTS platform_admin_sessions (
+  token TEXT PRIMARY KEY,
+  admin_id INTEGER NOT NULL DEFAULT 0,
+  user_id INTEGER NOT NULL DEFAULT 0,
+  login_mode TEXT NOT NULL DEFAULT 'password', -- password | quick | legacy
+  revoked INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  expires_at TEXT NOT NULL DEFAULT '',
+  revoked_at TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_platform_admin_sessions_user ON platform_admin_sessions (user_id);
+
+-- 平台可配置系统参数（总工拍板 6 项默认值均落库于此）
+CREATE TABLE IF NOT EXISTS platform_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  value_type TEXT NOT NULL DEFAULT 'string', -- string | int | number | bool | json
+  description TEXT NOT NULL DEFAULT '',
+  updated_by INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS platform_audit_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  admin_user_id INTEGER NOT NULL DEFAULT 0,
+  action TEXT NOT NULL,
+  target_type TEXT NOT NULL DEFAULT '',
+  target_id TEXT NOT NULL DEFAULT '',
+  detail_json TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_platform_audit_logs_admin ON platform_audit_logs (admin_user_id, id DESC);
+
+-- 第二层：团长扩展档案与平台赋能开关
+CREATE TABLE IF NOT EXISTS captain_profiles (
+  user_id INTEGER PRIMARY KEY,
+  is_supply_captain INTEGER NOT NULL DEFAULT 0,
+  is_resell_captain INTEGER NOT NULL DEFAULT 0,
+  group_id INTEGER NOT NULL DEFAULT 0,
+  business_status TEXT NOT NULL DEFAULT 'active', -- active | paused | risk_frozen
+  audit_status TEXT NOT NULL DEFAULT 'approved', -- pending | approved | disabled
+  tier_level INTEGER NOT NULL DEFAULT 1,
+  enable_pc_admin INTEGER NOT NULL DEFAULT 1,
+  enable_self_goods INTEGER NOT NULL DEFAULT 1,
+  enable_cost_price_visible INTEGER NOT NULL DEFAULT 0,
+  enable_presale INTEGER NOT NULL DEFAULT 1,
+  enable_shop_resell INTEGER NOT NULL DEFAULT 0,
+  reputation_level TEXT NOT NULL DEFAULT 'none', -- none | silver | gold | platinum | black_gold
+  fulfillment_score REAL NOT NULL DEFAULT 100,
+  ship_72h_rate REAL NOT NULL DEFAULT 100,
+  aftersale_rate REAL NOT NULL DEFAULT 0,
+  self_gmv_fen INTEGER NOT NULL DEFAULT 0,
+  resell_gmv_fen INTEGER NOT NULL DEFAULT 0,
+  wechat_id TEXT NOT NULL DEFAULT '',
+  ops_segment TEXT NOT NULL DEFAULT '',
+  opened_at TEXT NOT NULL DEFAULT (datetime('now')),
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- 第三层：团长管理员（6 项布尔开关）
+CREATE TABLE IF NOT EXISTS captain_admins (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  admin_user_id INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active', -- invited | active | revoked
+  invite_type TEXT NOT NULL DEFAULT 'member_select', -- member_select | wechat_card
+  invite_code TEXT NOT NULL DEFAULT '',
+  perm_home_manage INTEGER NOT NULL DEFAULT 0,
+  perm_biz_data INTEGER NOT NULL DEFAULT 0,
+  perm_order_manage INTEGER NOT NULL DEFAULT 0,
+  perm_activity_manage INTEGER NOT NULL DEFAULT 0,
+  perm_resell_data INTEGER NOT NULL DEFAULT 0,
+  perm_group_manage INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (captain_id, admin_user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_captain_admins_admin ON captain_admins (admin_user_id, status);
+
+CREATE TABLE IF NOT EXISTS captain_admin_audit_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  captain_admin_id INTEGER NOT NULL DEFAULT 0,
+  actor_user_id INTEGER NOT NULL DEFAULT 0,
+  action TEXT NOT NULL, -- invite | update_perms | revoke | denied_hard_isolation | denied_switch
+  detail_json TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_captain_admin_audit ON captain_admin_audit_logs (captain_id, id DESC);
+
+-- 帮卖分组与关系
+CREATE TABLE IF NOT EXISTS resell_groups (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  supply_captain_id INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (supply_captain_id, name)
+);
+
+CREATE TABLE IF NOT EXISTS resell_relations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  supply_captain_id INTEGER NOT NULL,
+  resell_captain_id INTEGER NOT NULL,
+  group_id INTEGER NOT NULL DEFAULT 0,
+  referrer_captain_id INTEGER NOT NULL DEFAULT 0,
+  audit_status TEXT NOT NULL DEFAULT 'pending', -- pending | approved | rejected | blocked
+  exclusive_commission_rate_bp INTEGER NOT NULL DEFAULT 0,
+  exclusive_commission_fen INTEGER NOT NULL DEFAULT 0,
+  ops_segment TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (supply_captain_id, resell_captain_id)
+);
+CREATE INDEX IF NOT EXISTS idx_resell_relations_resell ON resell_relations (resell_captain_id, audit_status);
+
+CREATE TABLE IF NOT EXISTS supply_captain_settings (
+  supply_captain_id INTEGER PRIMARY KEY,
+  require_audit INTEGER NOT NULL DEFAULT 0,
+  auto_audit_rule_json TEXT NOT NULL DEFAULT '{}',
+  default_resell_mode TEXT NOT NULL DEFAULT 'copy',
+  default_commission_type TEXT NOT NULL DEFAULT 'fixed',
+  default_payout_mode TEXT NOT NULL DEFAULT 'realtime',
+  referral_enabled INTEGER NOT NULL DEFAULT 0,
+  referral_rate_bp INTEGER NOT NULL DEFAULT 0,
+  shop_resell_enabled INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS activity_resell_configs (
+  activity_id INTEGER PRIMARY KEY,
+  resell_mode TEXT NOT NULL DEFAULT 'copy', -- copy | share
+  commission_type TEXT NOT NULL DEFAULT 'fixed', -- fixed | free_pricing (share 禁止 free_pricing)
+  commission_rate_bp INTEGER NOT NULL DEFAULT 0,
+  commission_fixed_fen INTEGER NOT NULL DEFAULT 0,
+  supply_cost_fen INTEGER NOT NULL DEFAULT 0,
+  min_price_fen INTEGER NOT NULL DEFAULT 0,
+  payout_mode TEXT NOT NULL DEFAULT 'realtime', -- realtime | manual
+  allow_all_captains INTEGER NOT NULL DEFAULT 1,
+  allowed_group_ids_json TEXT NOT NULL DEFAULT '[]',
+  allow_partial_goods INTEGER NOT NULL DEFAULT 0,
+  show_leaderboard INTEGER NOT NULL DEFAULT 0,
+  allow_secondary_resell INTEGER NOT NULL DEFAULT 0,
+  full_reduction_tiers_json TEXT NOT NULL DEFAULT '[]', -- 团满减最多 5 档 [{threshold_fen, reduce_fen}]
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- 复制帮卖：复制团内商品的帮卖售价（自由定价）
+CREATE TABLE IF NOT EXISTS resell_activity_goods (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  activity_id INTEGER NOT NULL,
+  goods_id INTEGER NOT NULL,
+  resell_price_fen INTEGER NOT NULL DEFAULT 0,
+  supply_cost_fen INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (activity_id, goods_id)
+);
+
+-- 分润账本
+CREATE TABLE IF NOT EXISTS resell_commission_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id INTEGER NOT NULL,
+  activity_id INTEGER NOT NULL DEFAULT 0,
+  supply_captain_id INTEGER NOT NULL DEFAULT 0,
+  beneficiary_user_id INTEGER NOT NULL,
+  commission_kind TEXT NOT NULL, -- base_fixed | free_pricing_diff | exclusive_bonus | referral_bonus
+  gross_amount_fen INTEGER NOT NULL DEFAULT 0,
+  full_reduction_share_fen INTEGER NOT NULL DEFAULT 0,
+  amount_fen INTEGER NOT NULL DEFAULT 0,
+  reversed_amount_fen INTEGER NOT NULL DEFAULT 0,
+  payout_mode TEXT NOT NULL DEFAULT 'realtime',
+  status TEXT NOT NULL DEFAULT 'frozen', -- frozen | pending_manual | settled | reversed
+  settled_at TEXT NOT NULL DEFAULT '',
+  reversed_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_resell_commission_order ON resell_commission_records (order_id);
+CREATE INDEX IF NOT EXISTS idx_resell_commission_benef ON resell_commission_records (beneficiary_user_id, status);
+
+-- 帮卖龙虎榜
+CREATE TABLE IF NOT EXISTS resell_leaderboards (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  supply_captain_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  start_time TEXT NOT NULL DEFAULT '',
+  end_time TEXT NOT NULL DEFAULT '',
+  stat_scope TEXT NOT NULL DEFAULT 'all', -- all | activities
+  activity_ids_json TEXT NOT NULL DEFAULT '[]',
+  metric TEXT NOT NULL DEFAULT 'net_amount', -- net_amount | order_count
+  reward_wechat_id TEXT NOT NULL DEFAULT '',
+  payout_type TEXT NOT NULL DEFAULT 'offline_wechat', -- 预留：offline_wechat | platform_balance
+  display_slots_json TEXT NOT NULL DEFAULT '{"popup":0,"market":0,"supply_home":1,"activity_detail":1,"ranking":1}',
+  status TEXT NOT NULL DEFAULT 'draft', -- draft | active | ended | void
+  drawn_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_resell_leaderboards_supply ON resell_leaderboards (supply_captain_id, status);
+
+CREATE TABLE IF NOT EXISTS resell_leaderboard_tiers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  leaderboard_id INTEGER NOT NULL,
+  tier_no INTEGER NOT NULL, -- 1..10
+  threshold_amount_fen INTEGER NOT NULL DEFAULT 0,
+  threshold_order_count INTEGER NOT NULL DEFAULT 0,
+  reward_desc TEXT NOT NULL DEFAULT '',
+  reward_amount_fen INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (leaderboard_id, tier_no)
+);
+
+CREATE TABLE IF NOT EXISTS resell_leaderboard_entries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  leaderboard_id INTEGER NOT NULL,
+  resell_captain_id INTEGER NOT NULL,
+  gross_resell_gmv_fen INTEGER NOT NULL DEFAULT 0,
+  refund_amount_fen INTEGER NOT NULL DEFAULT 0,
+  net_resell_gmv_fen INTEGER NOT NULL DEFAULT 0,
+  order_count INTEGER NOT NULL DEFAULT 0,
+  rank_no INTEGER NOT NULL DEFAULT 0,
+  matched_tier INTEGER NOT NULL DEFAULT 0,
+  reward_status TEXT NOT NULL DEFAULT 'pending', -- pending | claimed | unclaimed
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (leaderboard_id, resell_captain_id)
+);
+
+-- 阶梯价
+CREATE TABLE IF NOT EXISTS goods_tier_prices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  activity_id INTEGER NOT NULL DEFAULT 0,
+  goods_id INTEGER NOT NULL,
+  min_total_qty INTEGER NOT NULL DEFAULT 2,
+  tier_price_fen INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_goods_tier_prices_goods ON goods_tier_prices (goods_id, activity_id);
+
+-- 帮卖口碑与评分（v1 预留数据，v2 自动评级）
+CREATE TABLE IF NOT EXISTS captain_reputation_snapshots (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  supply_captain_id INTEGER NOT NULL,
+  snapshot_date TEXT NOT NULL,
+  reputation_level TEXT NOT NULL DEFAULT 'none',
+  resell_total_fen INTEGER NOT NULL DEFAULT 0,
+  resell_captain_count INTEGER NOT NULL DEFAULT 0,
+  ship_72h_rate REAL NOT NULL DEFAULT 0,
+  aftersale_rate REAL NOT NULL DEFAULT 0,
+  comment_count INTEGER NOT NULL DEFAULT 0,
+  bad_comment_rate REAL NOT NULL DEFAULT 0,
+  order_protection_enabled INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (supply_captain_id, snapshot_date)
+);
+
+CREATE TABLE IF NOT EXISTS resell_captain_scores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  activity_id INTEGER NOT NULL DEFAULT 0,
+  supply_captain_id INTEGER NOT NULL,
+  resell_captain_id INTEGER NOT NULL,
+  score INTEGER NOT NULL DEFAULT 5,
+  comment TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (activity_id, resell_captain_id)
+);
+
+-- 供货商 ↔ 团长绑定（独立于帮卖体系）
+CREATE TABLE IF NOT EXISTS supplier_captain_bindings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  supplier_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL,
+  settlement_mode TEXT NOT NULL DEFAULT 'pay_before_ship', -- pay_before_ship | ship_before_pay
+  auto_push_enabled INTEGER NOT NULL DEFAULT 1,
+  status TEXT NOT NULL DEFAULT 'active',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (supplier_id, captain_id)
+);
+
+-- 预售履约保证金账本
+CREATE TABLE IF NOT EXISTS captain_deposit_accounts (
+  captain_id INTEGER PRIMARY KEY,
+  required_deposit_fen INTEGER NOT NULL DEFAULT 0,
+  paid_deposit_fen INTEGER NOT NULL DEFAULT 0,
+  frozen_deposit_fen INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- 团员屏蔽
+CREATE TABLE IF NOT EXISTS member_blocks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  member_id INTEGER NOT NULL,
+  reason TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (captain_id, member_id)
+);
+
+-- 合规风控记录
+CREATE TABLE IF NOT EXISTS compliance_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  record_sn TEXT NOT NULL UNIQUE,
+  category TEXT NOT NULL, -- fulfillment_risk | prohibited_goods | ip_complaint | sensitive_export | package_abnormal | recycle_cascade
+  risk_type TEXT NOT NULL DEFAULT '',
+  target_type TEXT NOT NULL DEFAULT '', -- captain | goods | activity | order | supplier
+  target_id INTEGER NOT NULL DEFAULT 0,
+  captain_id INTEGER NOT NULL DEFAULT 0,
+  title TEXT NOT NULL DEFAULT '',
+  detail TEXT NOT NULL DEFAULT '',
+  severity TEXT NOT NULL DEFAULT 'low', -- low | medium | high
+  penalty TEXT NOT NULL DEFAULT '', -- none | limit_open_group | limit_aftersale | freeze_withdraw
+  status TEXT NOT NULL DEFAULT 'pending', -- pending | processing | resolved | dismissed
+  handled_by INTEGER NOT NULL DEFAULT 0,
+  handle_remark TEXT NOT NULL DEFAULT '',
+  handled_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_compliance_records_status ON compliance_records (status, category);

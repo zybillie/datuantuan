@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import type { DatabaseClient } from './database.js';
+import { seedPlatformData } from './platform-seed.js';
 
 export const DEFAULT_UNCATEGORIZED_ID = 22775221;
 const DEFAULT_FRESH_FRUIT_ID = 28407218;
@@ -401,4 +402,6 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
       );
     }
   });
+  // 平台端 v1：增量迁移 + 演示数据（幂等）
+  seedPlatformData(db);
 }

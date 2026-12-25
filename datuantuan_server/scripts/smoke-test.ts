@@ -4,6 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { buildApp } from '../src/app.js';
 
+// 既有回归冒烟基于原始种子基线运行；平台端 v1 演示数据由 scripts/platform-smoke-test.ts 单独覆盖
+process.env.PLATFORM_DEMO_SEED = 'false';
+
 async function run() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dtt-smoke-'));
   const dbPath = path.join(tmpDir, 'test.sqlite');
