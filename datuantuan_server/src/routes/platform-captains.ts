@@ -4,6 +4,7 @@ import { auditPlatform, requirePlatformPermission, CAPTAIN_ADMIN_PERMS, HARD_ISO
 import { fail } from '../utils/response.js';
 import { activeLeaderboardConflict, computeLeaderboardRanking, resolveLeaderboardWindow, saveTiers, validateTiers } from '../services/leaderboard.js';
 import { pageOf, withData } from './platform.js';
+import { checkAllFenFields, checkFenFields, checkRateBpFields } from '../utils/money-limits.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -185,6 +186,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
   app.put<{ Params: { id: string }; Body: Q }>('/api/platform/captains/:id/settings', guard('captains:write'), async (request, reply) => {
     const id = num(request.params.id);
     const b = request.body || {};
+    const badRate = checkRateBpFields(b) || checkAllFenFields(b);
+    if (badRate) return reply.code(400).send(fail(40001, badRate));
     db.run('INSERT OR IGNORE INTO supply_captain_settings (supply_captain_id) VALUES (?)', [id]);
     const cur = db.get<Row>('SELECT * FROM supply_captain_settings WHERE supply_captain_id = ?', [id])!;
     const pick = (k: string) => (b[k] !== undefined ? b[k] : cur[k]);
@@ -263,6 +266,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
 
   app.post<{ Body: Q }>('/api/platform/resell/exclusive-commission/batch', guard('resell:write'), async (request, reply) => {
     const b = request.body || {};
+    const badEx = checkRateBpFields(b) || checkFenFields(b, ['exclusive_commission_fen']);
+    if (badEx) return reply.code(400).send(fail(40001, badEx));
     const ids = Array.isArray(b.relation_ids) ? (b.relation_ids as unknown[]).map((x) => num(x)) : [];
     const groupId = num(b.group_id);
     if (!ids.length && !groupId) return reply.code(400).send(fail(40001, '需指定 relation_ids 或 group_id'));

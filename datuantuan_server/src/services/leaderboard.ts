@@ -98,6 +98,19 @@ export function validateTiers(tiers: unknown): { ok: boolean; msg: string; list:
   if (!Array.isArray(tiers)) return { ok: false, msg: '阶梯奖励须为数组', list: [] };
   if (tiers.length < 1) return { ok: false, msg: '至少配置 1 级阶梯奖励', list: [] };
   if (tiers.length > 10) return { ok: false, msg: '单期最多配置 10 级阶梯奖励', list: [] };
+  for (const t of tiers as unknown[]) {
+    if (!t || typeof t !== 'object') return { ok: false, msg: '阶梯奖励格式非法', list: [] };
+    const row = t as Row;
+    for (const k of ['threshold_amount_fen', 'reward_amount_fen']) {
+      const v = row[k];
+      if (v === undefined || v === null) continue;
+      if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 0 || v > 100_000_000)
+        return { ok: false, msg: k + ' 须为不超过 100000000 的非负整数（单位：分）', list: [] };
+    }
+    const c = row.threshold_order_count;
+    if (c !== undefined && c !== null && (typeof c !== 'number' || !Number.isSafeInteger(c) || c < 0 || c > 100_000))
+      return { ok: false, msg: 'threshold_order_count 须为不超过 100000 的非负整数', list: [] };
+  }
   return { ok: true, msg: '', list: tiers as Row[] };
 }
 

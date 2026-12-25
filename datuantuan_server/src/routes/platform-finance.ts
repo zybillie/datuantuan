@@ -5,6 +5,7 @@ import { hashPlatformPassword } from '../services/platform-password.js';
 import { fail } from '../utils/response.js';
 import { getSettingInt } from '../middleware/platform-rbac.js';
 import { pageOf, withData } from './platform.js';
+import { isValidRateBp } from '../utils/money-limits.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -429,6 +430,16 @@ export function registerPlatformFinanceRoutes(app: FastifyInstance, db: Database
     const b = request.body || {};
     const updates = (b.settings && typeof b.settings === 'object' ? b.settings : b) as Q;
     const changed: string[] = [];
+    // 先整体校验 *_rate_bp / *_fen，避免批量更新时前序键已落库后才发现非法值
+    for (const [k, v] of Object.entries(updates)) {
+      const cur = db.get<Row>('SELECT * FROM platform_settings WHERE key = ?', [k]);
+      if (!cur || k === 'platform_demo_seeded') continue;
+      const val = String(v);
+      if (k.endsWith('_rate_bp') && !isValidRateBp(typeof v === 'string' && /^\d+$/.test(v.trim()) ? Number(v) : v))
+        return reply.code(400).send(fail(40001, k + ' 须为 0 到 10000 之间的整数（万分比）'));
+      if (String(cur.value_type) === 'int' && k.endsWith('_fen') && !(Number.isSafeInteger(Number(val)) && Number(val) >= 0 && Number(val) <= 100_000_000))
+        return reply.code(400).send(fail(40001, k + ' 须为不超过 100000000 的非负整数（单位：分）'));
+    }
     for (const [k, v] of Object.entries(updates)) {
       const cur = db.get<Row>('SELECT * FROM platform_settings WHERE key = ?', [k]);
       if (!cur || k === 'platform_demo_seeded') continue;
@@ -437,6 +448,10 @@ export function registerPlatformFinanceRoutes(app: FastifyInstance, db: Database
         return reply.code(400).send(fail(40002, k + ' 取值须为 ' + SETTING_ENUMS[k].join(' / ')));
       if (String(cur.value_type) === 'int' && (!Number.isFinite(Number(val)) || Number(val) < 0))
         return reply.code(400).send(fail(40003, k + ' 须为非负数字'));
+      if (k.endsWith('_rate_bp') && !isValidRateBp(typeof v === 'string' && /^\d+$/.test(v.trim()) ? Number(v) : v))
+        return reply.code(400).send(fail(40001, k + ' 须为 0 到 10000 之间的整数（万分比）'));
+      if (String(cur.value_type) === 'int' && k.endsWith('_fen') && !(Number.isSafeInteger(Number(val)) && Number(val) >= 0 && Number(val) <= 100_000_000))
+        return reply.code(400).send(fail(40001, k + ' 须为不超过 100000000 的非负整数（单位：分）'));
       db.run("UPDATE platform_settings SET value = ?, updated_by = ?, updated_at = datetime('now') WHERE key = ?", [
         val,
         request.platformActor?.userId ?? 0,

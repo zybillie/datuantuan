@@ -728,6 +728,124 @@ async function run() {
       });
       assert.equal(lbEq.status, 400);
       step('P2 龙虎榜创建与更新拒绝倒置或相等的时间区间');
+
+      // ---------- 第二轮：超大整数金额 / 数量上限 与 *_rate_bp 范围 ----------
+      const walletSum = () => Number(db.get<{ b: number }>('SELECT COALESCE(SUM(amount_fen),0) AS b FROM wallet_ledgers')?.b ?? 0);
+      const bal9101 = () => Number(db.get<{ b: number }>('SELECT COALESCE(SUM(amount_fen),0) AS b FROM wallet_ledgers WHERE user_id = 9101')?.b ?? 0);
+      const ordersBeforeBig = orderCount();
+      const walletBeforeBig = walletSum();
+      const b9101Before = bal9101();
+      for (const payload of [
+        { activity_id: 8203, order_amount_fen: 1e18, qty: 1 },
+        { activity_id: 8203, order_amount_fen: Number.MAX_SAFE_INTEGER + 1, qty: 1 },
+        { activity_id: 8203, order_amount_fen: 100_000_001, qty: 1 },
+        { activity_id: 8203, order_amount_fen: 1000, qty: 100_001 },
+        { activity_id: 8203, qty: 2, unit_price_fen: 60_000_000 },
+        { activity_id: 8203, qty: 1, unit_price_fen: 1e18 },
+      ]) {
+        const bad = await call('POST', '/api/resell/orders', reseller, payload);
+        assert.equal(bad.status, 400, 'orders reject big ' + JSON.stringify(payload) + ' got ' + bad.status + ' ' + JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      assert.equal(orderCount(), ordersBeforeBig, '超限下单不得落库');
+      assert.equal(walletSum(), walletBeforeBig, '超限下单钱包流水总额不变');
+      assert.equal(bal9101(), b9101Before, '超限下单 9101 余额不变');
+      const edgeOk = await call('POST', '/api/resell/commission/quote', owner, { activity_id: 8203, order_amount_fen: 100_000_000, qty: 100_000 });
+      assert.equal(edgeOk.status, 200, '上限边界值应放行 ' + JSON.stringify(edgeOk.body));
+      step('新 P1-1 帮卖下单拒绝 1e18 / MAX_SAFE_INTEGER+1 / 100000001 金额、100001 数量与单价×数量超限，订单与钱包余额不变');
+
+      for (const payload of [
+        { activity_id: 8203, order_amount_fen: 1e18 },
+        { activity_id: 8203, order_amount_fen: 100_000_001 },
+        { activity_id: 8203, order_amount_fen: 1000, qty: 100_001 },
+        { activity_id: 8203, order_amount_fen: 10000, commission_rate_bp: 15000 },
+        { activity_id: 8203, order_amount_fen: 10000, commission_rate_bp: -1 },
+      ]) {
+        const bad = await call('POST', '/api/resell/commission/quote', owner, payload);
+        assert.equal(bad.status, 400, 'quote reject ' + JSON.stringify(payload) + ' got ' + bad.status);
+        assert.equal(bad.body.error_code, 40001);
+      }
+      for (const amt of [1e18, 100_000_001, Number.MAX_SAFE_INTEGER + 1]) {
+        const bad = await call('POST', '/api/finance/withdraw', owner, { amount_fen: amt });
+        assert.equal(bad.status, 400, 'withdraw reject ' + amt + ' got ' + bad.status);
+        assert.equal(bad.body.error_code, 40007);
+        const bad2 = await call('POST', '/api/captain/wallet/withdraw', owner, { amount_fen: amt });
+        assert.equal(bad2.status, 400, 'captain withdraw reject ' + amt + ' got ' + bad2.status);
+        assert.equal(bad2.body.error_code, 40007);
+      }
+      const bigRefund = await call('POST', '/api/resell/orders/' + oid + '/refund', owner, { refund_mode: 'refund_only', refund_amount_fen: 1e18 });
+      assert.equal(bigRefund.status, 400);
+      assert.equal(bigRefund.body.error_code, 40001);
+      step('新 P1-1 佣金试算超限金额/数量/非法比例返回 400/40001；提现 1e18 / 100000001 返回 400/40007；退款 1e18 返回 400/40001');
+
+      const refBefore = db.get<{ referral_rate_bp: number }>('SELECT referral_rate_bp FROM supply_captain_settings WHERE supply_captain_id = 9101')!;
+      for (const v of [-500, 15000, 12.5, '100', null, 1e18]) {
+        const bad = await call('PUT', '/api/resell/supply/settings', owner, { referral_rate_bp: v });
+        assert.equal(bad.status, 400, 'settings reject ' + JSON.stringify(v) + ' got ' + bad.status + ' ' + JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      const refAfter = db.get<{ referral_rate_bp: number }>('SELECT referral_rate_bp FROM supply_captain_settings WHERE supply_captain_id = 9101')!;
+      assert.equal(refAfter.referral_rate_bp, refBefore.referral_rate_bp, '非法推荐比例不得修改配置');
+      const refOk = await call('PUT', '/api/resell/supply/settings', owner, { referral_rate_bp: refBefore.referral_rate_bp });
+      assert.equal(refOk.status, 200, JSON.stringify(refOk.body));
+      step('新 P1-2 供货设置 referral_rate_bp 为 -500/15000/12.5/"100"/null 返回 400/40001 且配置未被修改');
+
+      const cfgBefore = db.get<Json>('SELECT * FROM activity_resell_configs WHERE activity_id = 8201');
+      for (const payload of [
+        { commission_rate_bp: -500 },
+        { commission_rate_bp: 15000 },
+        { commission_rate_bp: 12.5 },
+        { commission_rate_bp: '100' },
+        { commission_fixed_fen: -1 },
+        { commission_fixed_fen: 1e18 },
+        { min_price_fen: 100_000_001 },
+        { full_reduction_tiers: [{ threshold_fen: 10000, reduce_fen: -100 }] },
+      ]) {
+        const bad = await call('PUT', '/api/resell/activities/8201/config', owner, payload);
+        assert.equal(bad.status, 400, 'config reject ' + JSON.stringify(payload) + ' got ' + bad.status + ' ' + JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      assert.deepEqual(db.get<Json>('SELECT * FROM activity_resell_configs WHERE activity_id = 8201'), cfgBefore, '非法活动帮卖配置不得落库');
+
+      const exBefore = db.all<Json>('SELECT id, exclusive_commission_rate_bp, exclusive_commission_fen FROM resell_relations WHERE supply_captain_id = 9101 ORDER BY id');
+      const relIds = exBefore.map((r) => r.id);
+      assert.ok(relIds.length > 0);
+      for (const payload of [
+        { exclusive_commission_rate_bp: -500 },
+        { exclusive_commission_rate_bp: 15000 },
+        { exclusive_commission_rate_bp: 1.5 },
+        { exclusive_commission_fen: -10 },
+        { exclusive_commission_fen: 1e18 },
+      ]) {
+        const bad = await call('POST', '/api/resell/supply/exclusive-commission/batch', owner, { relation_ids: relIds, exclusive_commission_rate_bp: 100, exclusive_commission_fen: 0, ...payload });
+        assert.equal(bad.status, 400, 'exclusive reject ' + JSON.stringify(payload) + ' got ' + bad.status + ' ' + JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      assert.deepEqual(db.all<Json>('SELECT id, exclusive_commission_rate_bp, exclusive_commission_fen FROM resell_relations WHERE supply_captain_id = 9101 ORDER BY id'), exBefore, '非法专属佣金不得落库');
+      step('新 P1-2 活动帮卖配置与专属佣金拒绝负比例 / >10000 / 小数比例及非法固定佣金分，配置未被修改');
+
+      const platAdmin = String((await call('POST', '/api/platform/auth/login', undefined, { username: 'platform_admin', password: 'admin123' })).result.token);
+      const feeBefore = db.get<{ value: string }>("SELECT value FROM platform_settings WHERE key = 'channel_fee_rate_bp'")!.value;
+      for (const v of [-500, 15000, 12.5, 'abc', 1e18]) {
+        const bad = await call('PUT', '/api/platform/settings', platAdmin, { channel_fee_rate_bp: v });
+        assert.equal(bad.status, 400, 'platform settings reject ' + JSON.stringify(v) + ' got ' + bad.status + ' ' + JSON.stringify(bad.body));
+      }
+      assert.equal(db.get<{ value: string }>("SELECT value FROM platform_settings WHERE key = 'channel_fee_rate_bp'")!.value, feeBefore);
+      const feeOk = await call('PUT', '/api/platform/settings', platAdmin, { channel_fee_rate_bp: 60 });
+      assert.equal(feeOk.status, 200, JSON.stringify(feeOk.body));
+      for (const payload of [{ referral_rate_bp: -500 }, { referral_rate_bp: 15000 }]) {
+        const bad = await call('PUT', '/api/platform/captains/9101/settings', platAdmin, payload);
+        assert.equal(bad.status, 400, JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      for (const payload of [{ exclusive_commission_rate_bp: -1 }, { exclusive_commission_rate_bp: 10001 }]) {
+        const bad = await call('POST', '/api/platform/resell/exclusive-commission/batch', platAdmin, { relation_ids: relIds, ...payload });
+        assert.equal(bad.status, 400, JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      assert.equal(db.get<{ referral_rate_bp: number }>('SELECT referral_rate_bp FROM supply_captain_settings WHERE supply_captain_id = 9101')!.referral_rate_bp, refBefore.referral_rate_bp);
+      assert.deepEqual(db.all<Json>('SELECT id, exclusive_commission_rate_bp, exclusive_commission_fen FROM resell_relations WHERE supply_captain_id = 9101 ORDER BY id'), exBefore);
+      step('新 P1-2 平台设置 channel_fee_rate_bp、平台侧团长供货设置与专属佣金拒绝越界比例，配置未被修改');
     }
 
     console.log('PLATFORM V1 SMOKE PASSED (' + passed + ' groups)');

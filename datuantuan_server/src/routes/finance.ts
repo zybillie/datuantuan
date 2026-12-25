@@ -4,6 +4,7 @@ import type { DatabaseClient } from '../db/database.js';
 import { requireAuth } from '../middleware/auth.js';
 
 import { fail, ok, parsePageParams } from '../utils/response.js';
+import { MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 
 export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient): void {
   app.get('/api/finance/summary', { preHandler: requireAuth }, async (request) => {
@@ -108,7 +109,7 @@ export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient):
         }
       }
       const rawAmount = request.body?.amountFen ?? request.body?.amount_fen;
-      if (typeof rawAmount !== 'number' || !Number.isInteger(rawAmount) || rawAmount <= 0) {
+      if (typeof rawAmount !== 'number' || !Number.isSafeInteger(rawAmount) || rawAmount <= 0 || rawAmount > MAX_ORDER_AMOUNT_FEN) {
         return reply.code(400).send(fail(40007, '提现金额必须为正整数（单位：分）'));
       }
       const amountFen = rawAmount;

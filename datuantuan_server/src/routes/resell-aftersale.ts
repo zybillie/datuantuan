@@ -5,6 +5,7 @@ import { fail } from '../utils/response.js';
 import { appendLedger, nowStr, walletBalance } from '../services/commission.js';
 import { computeLeaderboardRanking, saveTiers, validateTiers, activeLeaderboardConflict } from '../services/leaderboard.js';
 import { withData } from './platform.js';
+import { isPositiveAmountFen } from '../utils/money-limits.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -19,7 +20,7 @@ function num(v: unknown, d = 0): number {
 
 
 function isPositiveInt(v: unknown): boolean {
-  return typeof v === 'number' && Number.isInteger(v) && v > 0;
+  return isPositiveAmountFen(v);
 }
 
 /** 显式传入的退款金额：refund_amount_fen 优先，其次 amount_fen；null 视为未传 */
