@@ -696,3 +696,117 @@ CREATE TABLE IF NOT EXISTS compliance_records (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_compliance_records_status ON compliance_records (status, category);
+
+-- ===== Wave 2: 会员管理与积分商城 =====
+
+-- 会员等级配置（按团长隔离）
+CREATE TABLE IF NOT EXISTS member_levels (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  level_no INTEGER NOT NULL DEFAULT 1,
+  name TEXT NOT NULL,
+  min_growth INTEGER NOT NULL DEFAULT 0,
+  points_rate REAL NOT NULL DEFAULT 1.0,
+  discount_rate REAL NOT NULL DEFAULT 1.0,
+  benefits_desc TEXT NOT NULL DEFAULT '',
+  status INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (captain_id, level_no)
+);
+CREATE INDEX IF NOT EXISTS idx_member_levels_captain ON member_levels (captain_id, min_growth);
+
+-- 团长-团员会员账户（按 captain_id + user_id 隔离）
+CREATE TABLE IF NOT EXISTS member_accounts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  level_id INTEGER NOT NULL DEFAULT 0,
+  level_name TEXT NOT NULL DEFAULT '普通会员',
+  growth_value INTEGER NOT NULL DEFAULT 0,
+  points_balance INTEGER NOT NULL DEFAULT 0,
+  total_points_earned INTEGER NOT NULL DEFAULT 0,
+  total_points_spent INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (captain_id, user_id),
+  CHECK (growth_value >= 0),
+  CHECK (points_balance >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_member_accounts_captain ON member_accounts (captain_id, updated_at);
+CREATE INDEX IF NOT EXISTS idx_member_accounts_user ON member_accounts (user_id);
+
+-- 会员积分与成长值流水
+CREATE TABLE IF NOT EXISTS member_point_ledgers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  change_points INTEGER NOT NULL DEFAULT 0,
+  balance_after INTEGER NOT NULL DEFAULT 0,
+  change_growth INTEGER NOT NULL DEFAULT 0,
+  growth_after INTEGER NOT NULL DEFAULT 0,
+  biz_type TEXT NOT NULL, -- order_reward | captain_adjust | mall_redeem | mall_cancel_refund
+  biz_id TEXT NOT NULL DEFAULT '',
+  remark TEXT NOT NULL DEFAULT '',
+  operator_id INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_member_point_ledgers_account ON member_point_ledgers (captain_id, user_id, id DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_member_point_ledgers_order_once
+  ON member_point_ledgers (captain_id, user_id, biz_type, biz_id)
+  WHERE biz_type = 'order_reward' AND biz_id != '';
+
+-- 积分商城商品（按团长隔离）
+CREATE TABLE IF NOT EXISTS points_goods (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  cover_url TEXT NOT NULL DEFAULT '',
+  description TEXT NOT NULL DEFAULT '',
+  points_price INTEGER NOT NULL,
+  market_price_fen INTEGER NOT NULL DEFAULT 0,
+  stock INTEGER NOT NULL DEFAULT 0,
+  redeemed_count INTEGER NOT NULL DEFAULT 0,
+  limit_per_user INTEGER NOT NULL DEFAULT 0,
+  fulfill_type TEXT NOT NULL DEFAULT 'express', -- express | verify
+  status INTEGER NOT NULL DEFAULT 1, -- 1 上架 0 下架
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  CHECK (points_price > 0),
+  CHECK (stock >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_points_goods_captain ON points_goods (captain_id, status, sort_order DESC, id DESC);
+
+-- 积分商城兑换订单
+CREATE TABLE IF NOT EXISTS points_orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_sn TEXT NOT NULL UNIQUE,
+  captain_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  goods_id INTEGER NOT NULL,
+  goods_title TEXT NOT NULL DEFAULT '',
+  goods_cover TEXT NOT NULL DEFAULT '',
+  quantity INTEGER NOT NULL DEFAULT 1,
+  unit_points INTEGER NOT NULL DEFAULT 0,
+  total_points INTEGER NOT NULL DEFAULT 0,
+  fulfill_type TEXT NOT NULL DEFAULT 'express', -- express | verify
+  status TEXT NOT NULL DEFAULT 'pending_ship', -- pending_ship | shipped | verified | cancelled
+  receiver_name TEXT NOT NULL DEFAULT '',
+  receiver_phone TEXT NOT NULL DEFAULT '',
+  receiver_address TEXT NOT NULL DEFAULT '',
+  express_company TEXT NOT NULL DEFAULT '',
+  express_no TEXT NOT NULL DEFAULT '',
+  verify_code TEXT NOT NULL DEFAULT '',
+  remark TEXT NOT NULL DEFAULT '',
+  shipped_at TEXT NOT NULL DEFAULT '',
+  verified_at TEXT NOT NULL DEFAULT '',
+  cancelled_at TEXT NOT NULL DEFAULT '',
+  cancel_reason TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  CHECK (quantity > 0),
+  CHECK (total_points > 0)
+);
+CREATE INDEX IF NOT EXISTS idx_points_orders_captain ON points_orders (captain_id, status, id DESC);
+CREATE INDEX IF NOT EXISTS idx_points_orders_user ON points_orders (user_id, captain_id, id DESC);

@@ -1,6 +1,7 @@
 import type { DatabaseClient } from '../db/database.js';
 import { getSetting, getSettingInt } from '../middleware/platform-rbac.js';
 import { appendLedger, nowStr, walletBalance } from './commission.js';
+import { awardOrderMembershipRewards } from './membership.js';
 export { walletBalance };
 
 type Row = Record<string, unknown>;
@@ -81,6 +82,7 @@ function unlockReady(db: DatabaseClient, order: Row, now: number): boolean {
     if (shipped !== null && st >= 30 && now >= shipped + autoDays * 86400000) {
       const at = new Date(shipped + autoDays * 86400000).toISOString().slice(0, 19).replace('T', ' ');
       db.run("UPDATE orders SET confirm_receipt_at = ? WHERE id = ? AND confirm_receipt_at = ''", [at, num(order.id)]);
+      awardOrderMembershipRewards(db, num(order.id));
       receipt = shipped + autoDays * 86400000;
     }
   }

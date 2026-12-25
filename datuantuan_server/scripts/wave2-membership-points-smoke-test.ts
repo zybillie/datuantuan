@@ -1,0 +1,412 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { buildApp } from '../src/app.js';
+
+process.env.ALLOW_DEV_LOGIN = 'true';
+
+let stepNo = 0;
+function okStep(msg: string): void {
+  stepNo += 1;
+  console.log(`  ok ${stepNo} - ${msg}`);
+}
+
+async function main() {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dtt-wave2-mp-'));
+  const dbPath = path.join(tmpDir, 'test.sqlite');
+  const uploadsDir = path.join(tmpDir, 'uploads');
+  const { app, db } = await buildApp({ dbPath, uploadsDir, logger: false });
+
+  try {
+    db.run(`INSERT OR IGNORE INTO users (id, openid, role, nickname, phone) VALUES
+      (701, 'w2_cap_a', 'captain', '团长A', '13800000701'),
+      (702, 'w2_cap_b', 'captain', '团长B', '13800000702'),
+      (801, 'w2_buyer_1', 'member', '团员1', '13800000801'),
+      (802, 'w2_buyer_2', 'member', '团员2', '13800000802'),
+      (9002, 'w2_admin', 'admin', '平台超管', '13800009002')`);
+
+    const login = async (userId: number) => {
+      const r = await app.inject({ method: 'POST', url: '/api/auth/dev-login', payload: { userId } });
+      assert.equal(r.statusCode, 200);
+      return { authorization: `Bearer ${r.json().result.token}` };
+    };
+
+    const hCapA = await login(701);
+    const hCapB = await login(702);
+    const hBuyer1 = await login(801);
+    const hBuyer2 = await login(802);
+
+    // 1. 会员等级 CRUD + 跨团长 IDOR 防护
+    const lv1Res = await app.inject({
+      method: 'POST',
+      url: '/api/membership/levels',
+      headers: hCapA,
+      payload: { levelNo: 1, name: '普通会员', minGrowth: 0, pointsRate: 1.0, benefitsDesc: '基础积分' },
+    });
+    assert.equal(lv1Res.statusCode, 200);
+    const lv1Id = lv1Res.json().result.id;
+
+    const lv2Res = await app.inject({
+      method: 'POST',
+      url: '/api/membership/levels',
+      headers: hCapA,
+      payload: { levelNo: 2, name: '黄金会员', minGrowth: 50, pointsRate: 2.0, discountRate: 0.95, benefitsDesc: '双倍积分' },
+    });
+    assert.equal(lv2Res.statusCode, 200);
+    const lv2Id = lv2Res.json().result.id;
+
+    const lvTmpRes = await app.inject({
+      method: 'POST',
+      url: '/api/membership/levels',
+      headers: hCapA,
+      payload: { levelNo: 3, name: '临时等级', minGrowth: 500, pointsRate: 3.0 },
+    });
+    assert.equal(lvTmpRes.statusCode, 200);
+    const lvTmpId = lvTmpRes.json().result.id;
+
+    const lvPut = await app.inject({
+      method: 'PUT',
+      url: `/api/membership/levels/${lv2Id}`,
+      headers: hCapA,
+      payload: { name: '黄金VIP', minGrowth: 50, pointsRate: 2.0 },
+    });
+    assert.equal(lvPut.statusCode, 200);
+    assert.equal(lvPut.json().result.name, '黄金VIP');
+
+    // 团长 B 越权改/删团长 A 等级 -> 403，列表看不到团长 A 等级
+    assert.equal(
+      (await app.inject({ method: 'PUT', url: `/api/membership/levels/${lv1Id}`, headers: hCapB, payload: { name: '篡改' } })).statusCode,
+      403,
+    );
+    assert.equal(
+      (await app.inject({ method: 'DELETE', url: `/api/membership/levels/${lvTmpId}`, headers: hCapB })).statusCode,
+      403,
+    );
+    const capBLevels = await app.inject({ method: 'GET', url: '/api/membership/levels', headers: hCapB });
+    assert.equal(capBLevels.statusCode, 200);
+    assert.equal(capBLevels.json().result.list.length, 0);
+
+    // 团长 A 删除临时等级
+    assert.equal(
+      (await app.inject({ method: 'DELETE', url: `/api/membership/levels/${lvTmpId}`, headers: hCapA })).statusCode,
+      200,
+    );
+    okStep('会员等级 CRUD 与跨团长 IDOR 隔离通过');
+
+    // 2. 订单确认收货自动累计成长值并发放积分 + 幂等防重
+    const gRes = await app.inject({
+      method: 'POST',
+      url: '/api/goods',
+      headers: hCapA,
+      payload: { title: '大团团礼盒', priceFen: 6000, stock: 50 },
+    });
+    assert.equal(gRes.statusCode, 201);
+    const goodsId = gRes.json().result.id;
+
+    const actRes = await app.inject({
+      method: 'POST',
+      url: '/api/activities',
+      headers: hCapA,
+      payload: { title: '会员积分测试团', goods: [{ goodsId, priceFen: 6000, stock: 50 }] },
+    });
+    assert.equal(actRes.statusCode, 201);
+    const actId = actRes.json().result.id;
+
+    // 订单 1：60 元（6000 分），确认收货 -> 60 成长值 + 60 积分，自动升为 黄金VIP
+    const o1Res = await app.inject({
+      method: 'POST',
+      url: '/api/orders',
+      headers: hBuyer1,
+      payload: { activityId: actId, items: [{ goodsId, quantity: 1 }], buyerName: '团员1', buyerPhone: '13800000801' },
+    });
+    assert.equal(o1Res.statusCode, 201);
+    const o1Id = o1Res.json().result.id;
+    db.run("UPDATE orders SET status = 30, paid_amount_fen = 6000, paid_at = datetime('now'), shipped_at = datetime('now') WHERE id = ?", [o1Id]);
+
+    const c1 = await app.inject({ method: 'POST', url: `/api/orders/${o1Id}/confirm-receipt`, headers: hBuyer1 });
+    assert.equal(c1.statusCode, 200);
+    assert.equal(c1.json().result.membership_reward.awarded, true);
+    assert.equal(c1.json().result.membership_reward.pointsEarned, 60);
+    assert.equal(c1.json().result.membership_reward.growthEarned, 60);
+    assert.equal(c1.json().result.membership_reward.levelName, '黄金VIP');
+
+    // 重复确认收货 -> 幂等不重复发积分
+    const c1Dup = await app.inject({ method: 'POST', url: `/api/orders/${o1Id}/confirm-receipt`, headers: hBuyer1 });
+    assert.equal(c1Dup.statusCode, 200);
+    assert.equal(c1Dup.json().result.membership_reward.awarded, false);
+
+    // 订单 2：20 元（2000 分），此时已是 黄金VIP（2.0x）-> 20 成长值 + 40 积分，总计 80 成长值 / 100 积分
+    const g2Res = await app.inject({
+      method: 'POST',
+      url: '/api/goods',
+      headers: hCapA,
+      payload: { title: '大团团小食', priceFen: 2000, stock: 50 },
+    });
+    assert.equal(g2Res.statusCode, 201);
+    const g2Id = g2Res.json().result.id;
+    const act2Res = await app.inject({
+      method: 'POST',
+      url: '/api/activities',
+      headers: hCapA,
+      payload: { title: '双倍积分团', goods: [{ goodsId: g2Id, priceFen: 2000, stock: 50 }] },
+    });
+    assert.equal(act2Res.statusCode, 201);
+    const o2Res = await app.inject({
+      method: 'POST',
+      url: '/api/orders',
+      headers: hBuyer1,
+      payload: { activityId: act2Res.json().result.id, items: [{ goodsId: g2Id, quantity: 1 }], buyerName: '团员1', buyerPhone: '13800000801' },
+    });
+    assert.equal(o2Res.statusCode, 201);
+    const o2Id = o2Res.json().result.id;
+    db.run("UPDATE orders SET status = 30, paid_amount_fen = 2000, paid_at = datetime('now'), shipped_at = datetime('now') WHERE id = ?", [o2Id]);
+    const c2 = await app.inject({ method: 'POST', url: `/api/orders/${o2Id}/confirm-receipt`, headers: hBuyer1 });
+    assert.equal(c2.statusCode, 200);
+    assert.equal(c2.json().result.membership_reward.pointsEarned, 40);
+    assert.equal(c2.json().result.membership_reward.growthEarned, 20);
+
+    const meRes = await app.inject({ method: 'GET', url: '/api/membership/me?captainId=701', headers: hBuyer1 });
+    assert.equal(meRes.statusCode, 200);
+    assert.equal(meRes.json().result.account.points_balance, 100);
+    assert.equal(meRes.json().result.account.growth_value, 80);
+    assert.equal(meRes.json().result.account.level_name, '黄金VIP');
+    assert.equal(meRes.json().result.ledgers.total, 2);
+    okStep('订单确认收货自动累计成长值、按等级倍率发积分与幂等防重通过');
+
+    // 3. 团长调积分记流水 + 防负积分 + 跨团长 IDOR
+    const capAMembers = await app.inject({ method: 'GET', url: '/api/membership/members', headers: hCapA });
+    assert.equal(capAMembers.statusCode, 200);
+    assert.equal(capAMembers.json().result.list.some((m: any) => m.user_id === 801 && m.points_balance === 100), true);
+
+    const capBMembers = await app.inject({ method: 'GET', url: '/api/membership/members', headers: hCapB });
+    assert.equal(capBMembers.statusCode, 200);
+    assert.equal(capBMembers.json().result.list.length, 0);
+
+    // 团长 B 尝试给团长 A 的团员 801 调积分 -> 403
+    const crossAdj = await app.inject({
+      method: 'POST',
+      url: '/api/membership/members/801/points',
+      headers: hCapB,
+      payload: { delta: 50, remark: '越权加分' },
+    });
+    assert.equal(crossAdj.statusCode, 403);
+
+    // 团长 A +50 -> 150, -30 -> 120
+    const addPts = await app.inject({
+      method: 'POST',
+      url: '/api/membership/members/801/points',
+      headers: hCapA,
+      payload: { delta: 50, remark: '活动奖励' },
+    });
+    assert.equal(addPts.statusCode, 200);
+    assert.equal(addPts.json().result.account.points_balance, 150);
+
+    const subPts = await app.inject({
+      method: 'POST',
+      url: '/api/membership/members/801/points',
+      headers: hCapA,
+      payload: { delta: -30, remark: '手工核减' },
+    });
+    assert.equal(subPts.statusCode, 200);
+    assert.equal(subPts.json().result.account.points_balance, 120);
+
+    // 尝试扣成负数（-999）-> 409 且余额仍为 120
+    const negPts = await app.inject({
+      method: 'POST',
+      url: '/api/membership/members/801/points',
+      headers: hCapA,
+      payload: { delta: -999, remark: '测试超扣' },
+    });
+    assert.equal(negPts.statusCode, 409);
+    const meAfterNeg = await app.inject({ method: 'GET', url: '/api/membership/me?captainId=701', headers: hBuyer1 });
+    assert.equal(meAfterNeg.json().result.account.points_balance, 120);
+    okStep('团长调积分记流水、防负积分与跨团长 IDOR 防护通过');
+
+    // 4. 积分商城商品 CRUD + 跨团长隔离
+    const pg1Res = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/goods',
+      headers: hCapA,
+      payload: { title: '定制帆布袋', pointsPrice: 50, marketPriceFen: 3900, stock: 2, limitPerUser: 10, fulfillType: 'express' },
+    });
+    assert.equal(pg1Res.statusCode, 200);
+    const pg1Id = pg1Res.json().result.id;
+
+    const pg2Res = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/goods',
+      headers: hCapA,
+      payload: { title: '门店免费饮品券', pointsPrice: 40, stock: 1, fulfillType: 'verify' },
+    });
+    assert.equal(pg2Res.statusCode, 200);
+    const pg2Id = pg2Res.json().result.id;
+
+    // 团长 B 越权改/删团长 A 商品 -> 403
+    assert.equal(
+      (await app.inject({ method: 'PUT', url: `/api/points-mall/goods/${pg1Id}`, headers: hCapB, payload: { title: '篡改' } })).statusCode,
+      403,
+    );
+    assert.equal(
+      (await app.inject({ method: 'DELETE', url: `/api/points-mall/goods/${pg1Id}`, headers: hCapB })).statusCode,
+      403,
+    );
+    okStep('积分商城商品 CRUD 与跨团长隔离通过');
+
+    // 5. 积分兑换原子扣库存与积分：防超兑、防负积分
+    const po1Res = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/orders',
+      headers: hBuyer1,
+      payload: { goodsId: pg1Id, quantity: 1, receiverName: '团员1', receiverPhone: '13800000801', receiverAddress: '上海徐汇区' },
+    });
+    assert.equal(po1Res.statusCode, 200);
+    const po1Id = po1Res.json().result.order.id;
+    assert.equal(po1Res.json().result.points_balance_after, 70);
+
+    // 库存仅剩 1，尝试兑换 2 -> 409 防超兑，余额仍 70、库存仍 1
+    const overStock = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/orders',
+      headers: hBuyer1,
+      payload: { goodsId: pg1Id, quantity: 2 },
+    });
+    assert.equal(overStock.statusCode, 409);
+    assert.equal(db.get<{ stock: number }>('SELECT stock FROM points_goods WHERE id = ?', [pg1Id])?.stock, 1);
+
+    // 再兑 1 件商品1 -> 剩余积分 20，库存 0
+    const po2Res = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/orders',
+      headers: hBuyer1,
+      payload: { goodsId: pg1Id, quantity: 1 },
+    });
+    assert.equal(po2Res.statusCode, 200);
+    const po2Id = po2Res.json().result.order.id;
+    assert.equal(po2Res.json().result.points_balance_after, 20);
+    assert.equal(db.get<{ stock: number }>('SELECT stock FROM points_goods WHERE id = ?', [pg1Id])?.stock, 0);
+
+    // 积分仅剩 20，尝试兑换需 40 积分的商品2 -> 409 积分不足，且商品2库存原子回滚仍为 1
+    const lowPts = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/orders',
+      headers: hBuyer1,
+      payload: { goodsId: pg2Id, quantity: 1 },
+    });
+    assert.equal(lowPts.statusCode, 409);
+    assert.equal(db.get<{ stock: number }>('SELECT stock FROM points_goods WHERE id = ?', [pg2Id])?.stock, 1);
+    assert.equal(
+      db.get<{ points_balance: number }>('SELECT points_balance FROM member_accounts WHERE captain_id = 701 AND user_id = 801')?.points_balance,
+      20,
+    );
+    okStep('积分兑换原子事务：防超库存、防负积分与失败回滚通过');
+
+    // 6. 发货 / 核销 / 取消原子退回 + 跨角色/跨团长 IDOR 防护
+    // 团长 B 看不到团长 A 订单，且无法 ship/verify/cancel -> 403
+    const capBOrders = await app.inject({ method: 'GET', url: '/api/points-mall/orders', headers: hCapB });
+    assert.equal(capBOrders.statusCode, 200);
+    assert.equal(capBOrders.json().result.list.length, 0);
+
+    assert.equal(
+      (await app.inject({ method: 'PUT', url: `/api/points-mall/orders/${po1Id}/ship`, headers: hCapB, payload: { expressCompany: '顺丰', expressNo: 'SF1' } })).statusCode,
+      403,
+    );
+    assert.equal(
+      (await app.inject({ method: 'PUT', url: `/api/points-mall/orders/${po1Id}/verify`, headers: hCapB })).statusCode,
+      403,
+    );
+    assert.equal(
+      (await app.inject({ method: 'POST', url: `/api/points-mall/orders/${po1Id}/cancel`, headers: hCapB })).statusCode,
+      403,
+    );
+    // 买家 2 越权取消买家 1 订单 -> 403
+    assert.equal(
+      (await app.inject({ method: 'POST', url: `/api/points-mall/orders/${po2Id}/cancel`, headers: hBuyer2 })).statusCode,
+      403,
+    );
+
+    // 团长 A 发货 po1 -> shipped；买家尝试取消已发货订单 -> 409；团长 A 核销 po1 -> verified
+    const ship1 = await app.inject({
+      method: 'PUT',
+      url: `/api/points-mall/orders/${po1Id}/ship`,
+      headers: hCapA,
+      payload: { expressCompany: '顺丰速运', expressNo: 'SF123456789' },
+    });
+    assert.equal(ship1.statusCode, 200);
+    assert.equal(ship1.json().result.status, 'shipped');
+
+    assert.equal(
+      (await app.inject({ method: 'POST', url: `/api/points-mall/orders/${po1Id}/cancel`, headers: hBuyer1 })).statusCode,
+      409,
+    );
+
+    const verify1 = await app.inject({
+      method: 'PUT',
+      url: `/api/points-mall/orders/${po1Id}/verify`,
+      headers: hCapA,
+    });
+    assert.equal(verify1.statusCode, 200);
+    assert.equal(verify1.json().result.status, 'verified');
+
+    // 买家 1 取消待发货订单 po2 -> 积分 20 -> 70，库存 0 -> 1；重复取消 -> 409 不重复退回
+    const cancel2 = await app.inject({
+      method: 'POST',
+      url: `/api/points-mall/orders/${po2Id}/cancel`,
+      headers: hBuyer1,
+      payload: { reason: '暂时不需要了' },
+    });
+    assert.equal(cancel2.statusCode, 200);
+    assert.equal(cancel2.json().result.order.status, 'cancelled');
+    assert.equal(cancel2.json().result.refunded_points, 50);
+    assert.equal(cancel2.json().result.points_balance_after, 70);
+    assert.equal(db.get<{ stock: number }>('SELECT stock FROM points_goods WHERE id = ?', [pg1Id])?.stock, 1);
+
+    const cancel2Dup = await app.inject({
+      method: 'POST',
+      url: `/api/points-mall/orders/${po2Id}/cancel`,
+      headers: hBuyer1,
+    });
+    assert.equal(cancel2Dup.statusCode, 409);
+    assert.equal(
+      db.get<{ points_balance: number }>('SELECT points_balance FROM member_accounts WHERE captain_id = 701 AND user_id = 801')?.points_balance,
+      70,
+    );
+
+    // 用退回的 70 积分兑换核销类商品2（40 积分），测试错核销码 400 + 正确核销码 200
+    const po3Res = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/orders',
+      headers: hBuyer1,
+      payload: { goodsId: pg2Id, quantity: 1 },
+    });
+    assert.equal(po3Res.statusCode, 200);
+    const po3 = po3Res.json().result.order;
+    assert.ok(po3.verify_code && po3.verify_code.length === 8);
+    assert.equal(po3Res.json().result.points_balance_after, 30);
+
+    assert.equal(
+      (await app.inject({ method: 'PUT', url: `/api/points-mall/orders/${po3.id}/verify`, headers: hCapA, payload: { verifyCode: '00000000' } })).statusCode,
+      400,
+    );
+    const verify3 = await app.inject({
+      method: 'PUT',
+      url: `/api/points-mall/orders/${po3.id}/verify`,
+      headers: hCapA,
+      payload: { verifyCode: po3.verify_code },
+    });
+    assert.equal(verify3.statusCode, 200);
+    assert.equal(verify3.json().result.status, 'verified');
+
+    okStep('积分订单发货、核销码校验、取消原子退积分与库存、防重退与跨团长 IDOR 防护全部通过');
+    console.log(`\nWave 2 membership & points mall smoke test PASSED (${stepNo}/${stepNo} checks).`);
+  } finally {
+    await app.close();
+    db.close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

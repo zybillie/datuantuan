@@ -11,6 +11,7 @@ import { paymentMode } from '../services/payments.js';
 import { nowStr } from '../services/commission.js';
 import { isPositiveQty, MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+import { awardOrderMembershipRewards } from '../services/membership.js';
 
 function isPlatformOrAdmin(db: DatabaseClient, request: FastifyRequest): boolean {
   return request.authUser?.role === 'admin' || Boolean(request.authUser && resolvePlatformActor(db, request.authUser));
@@ -365,17 +366,31 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
       return reply.code(403).send(fail(40303, '无权操作该订单'));
     }
     const shippedAt = status === 30 ? new Date().toISOString() : String(existing.shipped_at || '');
+    const nowIso = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    const confirmReceiptAt =
+      status === 40 && !String(existing.confirm_receipt_at || '')
+        ? nowIso
+        : String(existing.confirm_receipt_at || '');
+    const completedAt =
+      status === 40 && !String(existing.completed_at || '')
+        ? nowIso
+        : String(existing.completed_at || '');
     db.run(
-      `UPDATE orders SET status = ?, express_company = ?, express_no = ?, shipped_at = ?, updated_at = datetime('now')
+      `UPDATE orders SET status = ?, express_company = ?, express_no = ?, shipped_at = ?, confirm_receipt_at = ?, completed_at = ?, updated_at = datetime('now')
        WHERE id = ?`,
       [
         status,
         request.body?.expressCompany ?? String(existing.express_company || ''),
         request.body?.expressNo ?? String(existing.express_no || ''),
         shippedAt,
+        confirmReceiptAt,
+        completedAt,
         id,
       ],
     );
+    if (status === 40) {
+      awardOrderMembershipRewards(db, id);
+    }
     return ok(db.get('SELECT * FROM orders WHERE id = ?', [id]));
   });
 }

@@ -1,4 +1,5 @@
 import { unfreezeDue } from '../services/wallet-freeze.js';
+import { awardOrderMembershipRewards } from '../services/membership.js';
 import { executeRefund } from './resell-aftersale.js';
 import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
@@ -627,6 +628,7 @@ export function registerPcRemainingRoutes(app: FastifyInstance, db: DatabaseClie
           [Number(existing.order_id)],
         );
         unfreezeDue(db, { orderId: Number(existing.order_id) });
+        awardOrderMembershipRewards(db, Number(existing.order_id));
       });
       const updated = db.get<Record<string, unknown>>(
         `SELECT v.*, o.status AS order_status, o.paid_amount_fen
