@@ -71,7 +71,7 @@
             <block wx:if="{{accountType===ACCOUNT_TYPE.ACCPUNT_1}}">
                 <view class="t">订单保护期冻结规则</view>
                 <view class="dl">
-                    <view class="ciu">为保障团员权益及交易安全，快团团将对您的订单设立订单保护期。订单保护期内该笔订单资金暂不可提现，但可用于团员订单售后及快团团余额支付。</view>
+                    <view class="ciu">为保障团员权益及交易安全，大团团将对您的订单设立订单保护期。订单保护期内该笔订单资金暂不可提现，但可用于团员订单售后及大团团余额支付。</view>
                     <view class="ciu">
                         <text class="a5d">【快递订单】满足以下任一条件解除限制：</text>1.订单发货满7天(部分发货订单以最迟发货时间计算) ；2.团员支付满15天；3.保护期内团员确认收货。</view>
                     <view class="ciu">
@@ -81,7 +81,7 @@
             <block wx:elif="{{accountType===ACCOUNT_TYPE.ACCPUNT_2}}">
                 <view class="t">资金保护期冻结规则</view>
                 <view class="dl">
-                    <view class="ciu">为了保障您及团员的交易资金安全，快团团将对您的订单设立资金保护期，保护期内您的资金不可提现，但可用于团员订单售后，团员订单满足条件后即可解除限制。</view>
+                    <view class="ciu">为了保障您及团员的交易资金安全，大团团将对您的订单设立资金保护期，保护期内您的资金不可提现，但可用于团员订单售后，团员订单满足条件后即可解除限制。</view>
                     <view class="ciu">
                         <text class="a5d">满足以下任一条件解除限制：</text>1.团员支付满180天；2.保护期内团员确认收货。</view>
                 </view>

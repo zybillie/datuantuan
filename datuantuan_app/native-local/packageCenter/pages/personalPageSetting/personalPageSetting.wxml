@@ -82,7 +82,7 @@
     <an id="_wxModal"></an>
     <c showClose="{{false}}" wx:if="{{showAvatarSyncDialog}}">
         <view class="c-7">
-            <view class="t">是否同步更新快团团App头像和昵称？</view>
+            <view class="t">是否同步更新大团团电脑端头像和昵称？</view>
             <view bind:tap="toggleUpdateStatus" class="dx">
                 <m class="r8" height="36" select="{{saveSyncAvatarSelect}}" width="36"></m>
                 <text class="gr">不再询问，后续使用这次选择</text>

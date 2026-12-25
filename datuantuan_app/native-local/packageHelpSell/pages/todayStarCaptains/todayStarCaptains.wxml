@@ -158,7 +158,7 @@
         <view class="erf">
             <view class="cvo">恭喜你永久开通 <a src="wx/a234" vClass="e3n" webp="{{false}}"></a>
             </view>
-            <view class="del">明星团由快团团官方严选，助力团长安心帮卖～</view>
+            <view class="del">明星团由大团团官方严选，助力团长安心帮卖～</view>
             <view bindtap="handleToHelpSell" class="ehl">去帮卖</view>
         </view>
     </c>

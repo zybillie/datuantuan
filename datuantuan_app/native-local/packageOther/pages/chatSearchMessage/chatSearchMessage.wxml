@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace title="{{title}}"></el>
     <view class="byr">
-        <eg bindonSearch="handleSearch" exClsSearchClass="bys" placeholder="搜索快团团昵称/微信昵称/聊天记录" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+        <eg bindonSearch="handleSearch" exClsSearchClass="bys" placeholder="搜索大团团昵称/微信昵称/聊天记录" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
     </view>
     <qi hasRightArrow bind:tap="tapChatItem" chatItem="{{chatItem}}" data-user-no="{{userNo}}"></qi>
     <view class="fkt">相关聊天记录</view>

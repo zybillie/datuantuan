@@ -1,4 +1,4 @@
 <view class="fo"> 相册素材库 <view bindtap="setDataBooleanChange" class="cvy" data-path="show">
-        <view class="lq" wx:if="{{show}}"> 素材内容来自快团团App </view>
+        <view class="lq" wx:if="{{show}}"> 素材内容来自大团团电脑端 </view>
     </view>
 </view>

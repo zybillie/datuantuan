@@ -8,7 +8,7 @@
 <template name="batch-refund">
     <swiper-item catch:touchmove="empty">
         <view class="t-">
-            <view class="dd">想要批量退款，请前往快团团电脑端操作</view>
+            <view class="dd">想要批量退款，请前往大团团电脑端操作</view>
             <view catch:tap="UG" class="btn">复制网址</view>
         </view>
     </swiper-item>
@@ -16,7 +16,7 @@
 <template name="receive-order">
     <swiper-item catch:touchmove="empty">
         <view class="t-">
-            <view class="dd">筛选签收订单，请前往快团团电脑端操作</view>
+            <view class="dd">筛选签收订单，请前往大团团电脑端操作</view>
             <view catch:tap="UH" class="btn">复制网址</view>
         </view>
     </swiper-item>

@@ -55,8 +55,8 @@
     </i>
     <i wxModal id="xc_wxModal">
         <e useNew log="6188532" observerClass="eg8">
-            <view>内容来自「{{nickName}}」快团团App，素材号仅提供快捷下载/转存功能。</view>
-            <view>更多素材同步、抓取、快捷批量分享等功能请使用【快团团App】。</view>
+            <view>内容来自「{{nickName}}」大团团电脑端，素材号仅提供快捷下载/转存功能。</view>
+            <view>更多素材同步、抓取、快捷批量分享等功能请使用【大团团电脑端】。</view>
         </e>
     </i>
 </r>

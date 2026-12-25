@@ -4,7 +4,7 @@
         <view class="h9 ews">
             <view class="r_">
                 <view class="ic">推送对象</view>
-                <view class="ee8">快团团将发送客服消息通知用户</view>
+                <view class="ee8">大团团将发送客服消息通知用户</view>
             </view>
             <view class="aqo">{{list.length}}人</view>
         </view>

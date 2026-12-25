@@ -225,7 +225,7 @@
             <view class="ez-" wx:if="{{ngtiveScrRto||ngtiveScrRto===0}}">
                 <text>团长差评率：</text>最近60天的1星差评数/最近60天的总评价数（评价数需≥25条解锁）</view>
             <view class="ez-" wx:if="{{SHP_VL[shpLvl]}}">
-                <text>平均发货时长：</text>60天内已发货订单的平均发货时长（多多商品库订单不计入内）</view>
+                <text>平均发货时长：</text>60天内已发货订单的平均发货时长（大团团商品库订单不计入内）</view>
             <view class="ez-" wx:if="{{SHP_VL[afsLvl]}}">
                 <text>售后处理时长：</text>60天内团员发起售后订单，供货团长平均处理时长（帮卖团长处理时长不计入内）</view>
         </view>

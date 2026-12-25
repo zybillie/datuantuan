@@ -1,1 +1,1 @@
-<live-player autoplay="{{autoplay}}" bindstatechange="kI" class="an" id="livePlayer" muted="{{muted}}" objectFit="{{objectFit}}" src="{{playUrl}}" style="opacity: {{isStartPlay?1:0}};"></live-player>
+<view class="an dtt-live-removed"></view>

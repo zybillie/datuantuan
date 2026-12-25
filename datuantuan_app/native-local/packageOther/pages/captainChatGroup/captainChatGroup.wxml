@@ -53,11 +53,11 @@
         </view>
         <view class="ha">
             <view class="fii">
-                <view bind:tap="go2LearningCenter" class="fij {{showGuideStepDialog&&guideStep===1?'fik':''}}">
+                <view wx:if="{{false}}" bind:tap="go2LearningCenter" class="fij {{showGuideStepDialog&&guideStep===1?'fik':''}}">
                     <a src="wx/438b" vClass="gp"></a>
                     <text class="lj">团团学堂</text>
                 </view>
-                <view bind:tap="go2ServiceChat" class="fij {{showGuideStepDialog&&guideStep===2?'fik':''}}">
+                <view wx:if="{{false}}" bind:tap="go2ServiceChat" class="fij {{showGuideStepDialog&&guideStep===2?'fik':''}}">
                     <a src="wx/13c4" vClass="gp"></a>
                     <text class="lj">专属客服</text>
                 </view>

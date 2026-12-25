@@ -6,15 +6,15 @@
                 <view class="dh3">管理员如何编辑团长相册素材库?</view>
                 <view class="cr-">
                     <a src="wx/adf0" vClass="hu"></a>
-                    <view>团长在【快团团App】将你设置为子账号</view>
+                    <view>团长在【大团团电脑端】将你设置为子账号</view>
                 </view>
                 <view class="cr-">
                     <a src="wx/5a4b" vClass="hu"></a>
-                    <view>用你的账号登录【快团团App】并切换为子账号模式</view>
+                    <view>用你的账号登录【大团团电脑端】并切换为子账号模式</view>
                 </view>
                 <view class="cr-">
                     <a src="wx/7b5a" vClass="hu"></a>
-                    <view>你就可以使用【快团团App】编辑团长的相册素材了</view>
+                    <view>你就可以使用【大团团电脑端】编辑团长的相册素材了</view>
                 </view>
             </view>
             <view bind:tap="setDataBooleanChange" class="a37" data-log="5597219" data-path="showAdminIntroPopup">知道了</view>

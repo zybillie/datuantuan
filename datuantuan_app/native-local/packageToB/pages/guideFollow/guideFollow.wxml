@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace title="引导团员关注"></el>
     <view class="glw">
-        <view class="glx">引导订阅用户关注“快团团+”公众号</view>
+        <view class="glx">引导订阅用户关注“大团团+”公众号</view>
         <view class="gly">关注后即可收到开团提醒</view>
         <view class="glz">
             <g externalClass="h" src="{{userInfo.avatar}}"></g>

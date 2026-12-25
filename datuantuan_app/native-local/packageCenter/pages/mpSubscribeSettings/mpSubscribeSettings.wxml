@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace title="订阅通知设置"></el>
     <view class="c96" wx:if="{{subscribeTipsBarVisible&&showSubscribeGuide}}">
-        <view class="c97">关注快团团公众号后可开启以下设置</view>
+        <view class="c97">关注大团团公众号后可开启以下设置</view>
         <view class="c98">
             <view bindtap="handleSubscribeBtn" class="c99">
                 <e bind:onImpr="handleSubscribeTipsBarBtnImpr" intersectionRatio="{{0.6}}" observerClass="ca2"></e> 关注 </view>
@@ -34,7 +34,7 @@
     </view>
     <c bindclose="handleCloseGuideDlg" wx:if="{{guideDialogVisible}}">
         <view class="c_e">
-            <view class="t">关注快团团公众号</view>
+            <view class="t">关注大团团公众号</view>
             <view class="d4">即可接受每日运营日报，新订单等通知</view>
             <view catchtap="handleForwardArticle" class="btn">立即关注</view>
         </view>

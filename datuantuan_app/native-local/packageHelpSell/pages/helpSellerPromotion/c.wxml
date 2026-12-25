@@ -1,4 +1,4 @@
 <view class="exh" wx:if="{{showWarning}}">
-    <text class="exi">请勿冒充官方进行推广（如：使用快团团作为名称、头像对外宣传），违者请及时修改，否则将被封禁账号</text>
+    <text class="exi">请勿冒充官方进行推广（如：使用大团团作为名称、头像对外宣传），违者请及时修改，否则将被封禁账号</text>
     <view bind:tap="JU" class="fp"></view>
 </view>

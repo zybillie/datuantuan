@@ -1,10 +1,10 @@
 /**
  * 大团团小程序 — 帮卖 / 团长管理员 数据适配（feat/mp-resell-and-captain-admins）
- * - 把逆向小程序既有的快团团帮卖/管理员接口路径映射到真实后端 /api/resell/* 与 /api/captain/admins/*
+ * - 把逆向小程序既有的大团团帮卖/管理员接口路径映射到真实后端 /api/resell/* 与 /api/captain/admins/*
  * - 仅做请求/响应数据转换，不改动任何页面 WXML/WXSS 布局与样式
  * - 错误码兜底：40310 赋能关闭（保留入口并提示「暂无权限，请联系平台开通」）、
  *   40320/40321 团长管理员硬隔离 / 权限开关未开启、40903 退款佣金扣回余额不足、40901 龙虎榜单期生效冲突
- * - 网络异常时回退 mock-data.js 兜底（与既有 api-adapter 行为一致）
+ * - 网络异常时如实返回错误，不回放任何抓包假数据
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -696,7 +696,31 @@
         deliverOk(u, opts, out);
       });
     }
-    H.supplyOwnerList = function (u, opts) { supplyOwnerListCommon(u, opts, 'supply_owner_info_volist', function (x) { return x.audit_status === 'approved'; }); };
+    // 「我的供货团长」：当前团长作为帮卖方所对接的供货团长，取 /api/resell/relations 的 as_resell
+    H.supplyOwnerList = function (u, opts) {
+      if (u !== '/api/ktt_gateway/rec_help_sell/page_query_supply_owner') {
+        supplyOwnerListCommon(u, opts, 'supply_owner_info_volist', function (x) { return x.audit_status === 'approved'; });
+        return;
+      }
+      var b = Object.assign({}, queryOf(opts), bodyOf(opts, safeParseBody));
+      call('GET', '/api/resell/relations', undefined, function (e, r) {
+        if (e) { netFallback(u, opts, 'supply_owner_net'); return; }
+        if (!isOk(r)) { deliverError(u, opts, r, 'supply_owner'); return; }
+        var rel = resultOf(r);
+        var src = Array.isArray(rel.as_resell) ? rel.as_resell : ((rel.as_resell && rel.as_resell.list) || []);
+        var kw = String(pick(b, 'keyword', 'keywords', 'nickname_keyword', 'search_key_word') || '').trim();
+        var rows = src.filter(function (x) { return !x.audit_status || x.audit_status === 'approved'; }).map(function (x) {
+          var row = relationRow(x);
+          row.user_no = captainNoOf(x.supply_captain_id);
+          row.user_id = num(x.supply_captain_id);
+          row.nick_name = x.supply_captain_nickname || '供货团长';
+          row.nickname = row.nick_name;
+          return row;
+        });
+        if (kw) rows = rows.filter(function (x) { return String(x.nick_name).indexOf(kw) >= 0; });
+        deliverOk(u, opts, { total: rows.length, has_more: false, list: rows, supply_owner_info_volist: rows });
+      });
+    };
     H.exclusiveList = function (u, opts) { supplyOwnerListCommon(u, opts, 'dedicated_help_sell_volist', function (x) { return x.audit_status === 'approved'; }); };
     H.referralList = function (u, opts) { supplyOwnerListCommon(u, opts, 'rec_help_sell_comm_volist', function (x) { return x.referrer_captain_id > 0; }); };
 
@@ -712,7 +736,14 @@
     H.cfgInfo = function (u, opts) {
       call('GET', '/api/resell/supply/settings', undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'cfg_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'cfg'); return; }
+        if (!isOk(r)) {
+          // 非供货团长或赋能未开启时不弹「暂无权限」，按默认配置返回，保证团长管理页可正常展示列表
+          if (r && (r.status === 403)) {
+            deliverOk(u, opts, { wait_audit_cnt: 0, audit_switch: 0, referral_enabled: 0, rec_commission_rate: 0 });
+            return;
+          }
+          deliverError(u, opts, r, 'cfg'); return;
+        }
         var s = resultOf(r);
         call('GET', '/api/resell/supply/captains?audit_status=pending&page=1&pageSize=1', undefined, function (e2, pr) {
           var wait = !e2 && pr && isOk(pr) ? num(resultOf(pr).total) : 0;
@@ -1181,8 +1212,24 @@
     H.marketTabs = function (u, opts) {
       call('GET', '/api/resell/market/activities', undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'market_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'market'); return; }
-        netFallback(u, opts, '');
+        if (!isOk(r)) {
+          if (r && r.status === 403) { deliverOk(u, opts, { list: [], feed_list: [], total: 0, has_more: false }); return; }
+          deliverError(u, opts, r, 'market'); return;
+        }
+        var mk = resultOf(r);
+        var mlist = (mk.list || []).map(function (a) {
+          return {
+            activity_no: 'dtt_act_' + num(a.id),
+            collection_activity_no: 'dtt_act_' + num(a.id),
+            title: a.title || '',
+            cover_url: a.cover_url || '',
+            supply_user_no: captainNoOf(a.supply_captain_id),
+            supply_nick_name: a.supply_captain_nickname || '',
+            commission_rate: num(a.commission_rate_bp) * 10,
+            status: num(a.status)
+          };
+        });
+        deliverOk(u, opts, { list: mlist, feed_list: mlist, total: mlist.length, has_more: false });
       });
     };
 

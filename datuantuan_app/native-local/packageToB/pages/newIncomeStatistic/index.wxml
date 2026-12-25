@@ -388,7 +388,7 @@
     </view>
     <block wx:if="{{isTotalTab}}">
         <view class="gom go9" wx:if="{{orderAmountYuan}}">
-            <view class="gon"> 多多商品库进货 <a bind:tap="setDataBooleanChange" data-path="showSupplyDes" src="https://promotion.pddpic.com/promo/ktt/wx/6c3a.png.slim.png" vClass="dux"></a>
+            <view class="gon"> 大团团商品库进货 <a bind:tap="setDataBooleanChange" data-path="showSupplyDes" src="https://promotion.pddpic.com/promo/ktt/wx/6c3a.png.slim.png" vClass="dux"></a>
             </view>
             <view class="go-">
                 <view class="goz go0">
@@ -674,11 +674,11 @@
     </c>
     <c bind:close="setDataBooleanChange" data-path="showSupplyDes" showClose="{{false}}" wx:if="{{showSupplyDes}}">
         <view class="grb">
-            <view class="t">多多商品库进货</view>
+            <view class="t">大团团商品库进货</view>
             <view class="h9">
-                <text class="ll">进货订单金额：</text>此团在多多商品库进货支付的总金额（包含退款金额） </view>
+                <text class="ll">进货订单金额：</text>此团在大团团商品库进货支付的总金额（包含退款金额） </view>
             <view class="h9">
-                <text class="ll">进货订单退款金额：</text>此团在多多商品库已支付订单的退款金额 </view>
+                <text class="ll">进货订单退款金额：</text>此团在大团团商品库已支付订单的退款金额 </view>
             <view bind:tap="setDataBooleanChange" class="lm" data-path="showSupplyDes">知道了</view>
         </view>
     </c>

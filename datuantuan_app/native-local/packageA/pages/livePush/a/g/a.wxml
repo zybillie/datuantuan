@@ -1,4 +1,4 @@
-<live-pusher autopush zoom beauty="{{pusherConfig.config.beauty}}" binderror="onError" bindnetstatus="wg" bindstatechange="wh" class="ias" devicePosition="{{pusherConfig.config.devicePosition}}" enableMic="{{pusherConfig.config.enableMic}}" filter="{{pusherConfig.config.filter}}" maxBitrate="2000" mirror="{{pusherConfig.config.mirror}}" mode="{{'FHD'}}" muted="{{!pusherConfig.config.enableMic}}" pictureInPictureMode="{{pictureInPictureMode}}" pushUrl="{{start.url}}" remoteMirror="{{pusherConfig.config.mirror}}" url="{{start.url}}" videoHeight="1280" videoWidth="720" whiteness="{{pusherConfig.config.whiteness}}"></live-pusher>
+<view class="ias dtt-live-removed"></view>
 <view class="iat" style="top: {{bottom}};" wx:if="{{realLiving}}">
     <view class="d1">{{time}}</view>
     <view class="_w"></view>

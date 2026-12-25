@@ -19,10 +19,10 @@
         <view bind:tap="Lf" class="byr" wx:if="{{currentRoleType==='isB'}}">
             <view class="e4u">
                 <view class="epk"></view>
-                <view class="v4">{{transferMode===TRANSFER_MODE.HANDLE?'':'搜索'}}快团团昵称/微信昵称/聊天记录</view>
+                <view class="v4">{{transferMode===TRANSFER_MODE.HANDLE?'':'搜索'}}大团团昵称/微信昵称/聊天记录</view>
             </view>
         </view>
-        <cq backStyle="background:rgba(0, 0, 0, 0.03)!important" bind:onSearch="handleSearch" externalClass="{{currentRoleType==='isB'?'search-wrap-optons':'byr'}} " placeholder="搜索快团团昵称/微信昵称" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}" wx:elif="{{currentRoleType==='isC'}}"></cq>
+        <cq backStyle="background:rgba(0, 0, 0, 0.03)!important" bind:onSearch="handleSearch" externalClass="{{currentRoleType==='isB'?'search-wrap-optons':'byr'}} " placeholder="搜索大团团昵称/微信昵称" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}" wx:elif="{{currentRoleType==='isC'}}"></cq>
         <view bind:tap="gZ" class="cy0" wx:if="{{currentRoleType==='isB'&&transferMode===TRANSFER_MODE.HANDLE}}">
             <g externalClass="e4v" src="{{imgUtil.getCDNImgURL('wx/d941')}}"></g>
             <view class="b9g" wx:if="{{freqShowStore.showChatTransferTips.show}}">批量转移会话</view>
@@ -73,7 +73,7 @@
                 </view>
             </block>
             <view wx:if="{{currentRoleType==='isC'}}">
-                <view bind:tap="forwardOfficialCustomer" class="system-list-item" style="position: relative">
+                <view bind:tap="forwardOfficialCustomer" class="system-list-item" style="position: relative" wx:if="{{false}}">
                     <view class="e5c">
                         <g externalClass="e5d" src="https://promotion.pddpic.com/promo/ktt/wx/21cf.png.slim.png"></g>
                         <view class="j" style=" border-bottom: {{conversations.length?'2rpx solid rgba(0, 0, 0, 0.04)':'none'}}">官方客服</view>

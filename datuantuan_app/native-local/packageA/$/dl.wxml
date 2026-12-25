@@ -46,7 +46,7 @@
     </block>
 </view>
 <scroll-view scrollWithAnimation scrollY bindscroll="TT" catchtouchmove="tu" class="ahz" scrollTop="{{scrollTop}}" style="transform: translateY({{focus&&keyboardHeight>0?'-'+keyboardHeight+'px) translateY(60rpx':'0'}})">
-    <view class="item ah0 ah1">公告：{{isB?'快团团倡导绿色直播环境，严禁出现任何违法违规、色情暴力、赌博欺诈、骚扰诋毁等不良行为，违禁者视严重程度处罚。传递正能量，从你我做起！':'欢迎来到直播间！快团团倡导绿色直播环境，请确认拍下的购买链接与实际商品一致，在右下角“购物袋”选购商品，谨防上当受骗。'}}</view>
+    <view class="item ah0 ah1">公告：{{isB?'大团团倡导绿色直播环境，严禁出现任何违法违规、色情暴力、赌博欺诈、骚扰诋毁等不良行为，违禁者视严重程度处罚。传递正能量，从你我做起！':'欢迎来到直播间！大团团倡导绿色直播环境，请确认拍下的购买链接与实际商品一致，在右下角“购物袋”选购商品，谨防上当受骗。'}}</view>
     <view class="item __{{item.type}}" wx:for="{{chatListTotal}}" wx:key="index">
         <text class="ah2" wx:if="{{item.type=='gift'}}">{{util.formatName(item.nickname)}} {{item.chat_message}}</text>
         <block wx:elif="{{item.type==='order'}}">

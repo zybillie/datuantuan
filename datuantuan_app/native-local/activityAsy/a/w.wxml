@@ -1,7 +1,7 @@
 <p bind:close="hide" show="{{show}}">
     <view class="hq" slot="body">
         <view class="cj">
-            <view class="t">快团团认证产品</view>
+            <view class="t">大团团认证产品</view>
             <view bind:tap="hide" class="bq"></view>
         </view>
         <view class="dd">

@@ -1,7 +1,7 @@
 <p show slow bind:close="close" title="设置可得额外流量曝光">
     <view class="dns" slot="body">
         <view class="dnt">
-            <view class="t">快团团首页领券中心增加入口曝光</view>
+            <view class="t">大团团首页领券中心增加入口曝光</view>
             <a src="wx/a444" vClass="dnu"></a>
             <view class="t">首页团卡片增加强引导标签</view>
             <a src="wx/699a" vClass="dnv"></a>

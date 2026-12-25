@@ -50,7 +50,7 @@
         <view class="g0y">
             <text class="t">专属红包使用规则</text>
             <view class="dd">
-                <view>1：红包仅限快团团小程序内<text>{{nickName}}</text>
+                <view>1：红包仅限大团团小程序内<text>{{nickName}}</text>
                     <text>{{!activityInfo?'的团购中使用':'的指定团购中使用'}}</text>；</view>
                 <view>2：每个专属红包都有有效期，请在有效期内及时使用， 过期作废；</view>
                 <view>3：您可以点击团购左下角“订单”-“跟团优惠”查看优惠券。</view>

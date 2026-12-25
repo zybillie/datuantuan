@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace hideHome="{{curIndex===STEPNAME.refund||curIndex===STEPNAME.result}}" title="注销账号"></el>
     <block wx:if="{{!networkError&&!loading}}">
-        <view class="lq" wx:if="{{curIndex===STEPNAME.submit||curIndex===STEPNAME.audit}}"> 快团团账户一旦被注销将不可恢复，请您在操作之前自行备份快团团账户相关的所有信息和数据。 </view>
+        <view class="lq" wx:if="{{curIndex===STEPNAME.submit||curIndex===STEPNAME.audit}}"> 大团团账户一旦被注销将不可恢复，请您在操作之前自行备份大团团账户相关的所有信息和数据。 </view>
         <view class="fmv">
             <view class="h9"></view>
             <view class="csa {{sIdx===curIndex?'fmx':''}}" wx:for="{{STEPS}}" wx:for-index="sIdx">
@@ -67,13 +67,13 @@
         <view class="rz arb" wx:elif="{{curIndex===STEPNAME.result}}">
             <view class="gp"></view>
             <view class="t">账户已注销</view>
-            <view class="dl">当前账户已注销，感谢您曾使用快团团！</view>
+            <view class="dl">当前账户已注销，感谢您曾使用大团团！</view>
         </view>
         <view class="{{curIndex===STEPNAME.submit&&!hasConfirmReason||isSyncing?'s-':''}}">
             <view class="gw" wx:if="{{curIndex===STEPNAME.submit&&!hasConfirmReason}}">
                 <m bindtap="handleAgree" select="{{kttIsAgree}}"></m>
                 <text style="color: ##9C9C9C; margin-left: 8rpx">我已阅读并同意</text>
-                <text bindtap="readMallLogoutProtocol" style="color: #58595B">《快团团账户注销须知》</text>
+                <text bindtap="readMallLogoutProtocol" style="color: #58595B">《大团团账户注销须知》</text>
             </view>
             <view class="ah1" wx:if="{{isSyncing}}">申请信息同步中， 请稍等</view>
             <hw bind:cancel="handleCancel" bind:confirm="handleConfirm" cancelText="{{cancelText}}" confirmClass="__{{isSyncing?'disable':''}}" okText="{{okText}}" type="{{okText&&cancelText?'cancel-confirm':okText?'confirm':'cancel'}}" wx:if="{{okText||cancelText}}"></hw>

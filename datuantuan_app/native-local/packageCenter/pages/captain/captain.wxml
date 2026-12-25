@@ -167,7 +167,7 @@
                     <view class="c1t">
                         <view class="a61" style="{{index!==3?'margin-right:16rpx;':''}}" wx:for="{{captainData.shopInfo.goodsInfoWithSkuList}}">
                             <j>
-                                <a mode="aspectFill" resizeWidth="152" src="{{item.goodsCover||'https://testimg.yangkeduo.com/monica/2021-02-03/ba44b891-b6b9-4344-ac4f-d0cdec1f7db3_suffix.jpeg?imageMogr2/strip%7CimageView2/1/w/318/q/80'}}" vClass="c1u"></a>
+                                <a mode="aspectFill" resizeWidth="152" src="{{item.goodsCover||'https://pf.ntmanong.cn/monica/2021-02-03/ba44b891-b6b9-4344-ac4f-d0cdec1f7db3_suffix.jpeg?imageMogr2/strip%7CimageView2/1/w/318/q/80'}}" vClass="c1u"></a>
                             </j>
                             <view class="j2"> {{item.goodsName}} </view>
                             <view class="abf">
