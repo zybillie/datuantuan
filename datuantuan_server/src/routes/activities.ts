@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { requireAuth } from '../middleware/auth.js';
+import { captainBusinessBlock } from '../services/captain-status.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient): void {
@@ -60,6 +61,8 @@ export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient)
     if (!title) {
       return reply.code(400).send(fail(40003, '团购活动标题不能为空'));
     }
+    const blocked = captainBusinessBlock(db, request.authUser!.userId);
+    if (blocked) return reply.code(403).send(fail(blocked.code, blocked.msg));
     const activityId = db.transaction(() => {
       const res = db.run(
         `INSERT INTO activities (captain_id, title, description, cover_url, status, end_time)

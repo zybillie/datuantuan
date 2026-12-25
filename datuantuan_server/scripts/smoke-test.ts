@@ -143,6 +143,14 @@ async function run() {
     assert.ok(membersRes.json().result.total >= 2);
 
     // 8. Finance summary + withdraw + balance deduction
+    // 冻结账期默认开启：支付后收入冻结，确认收货解冻后才进入可提现余额
+    {
+      const frozenSummary = await app.inject({ method: 'GET', url: '/api/finance/summary', headers: authHeaders });
+      assert.equal(frozenSummary.json().result.availableBalanceFen, 198);
+      assert.equal(frozenSummary.json().result.frozen_balance_fen, 7980);
+      const receipt = await app.inject({ method: 'POST', url: `/api/orders/${orderId1}/confirm-receipt`, headers: authHeaders });
+      assert.equal(receipt.statusCode, 200, JSON.stringify(receipt.json()));
+    }
     const finBefore = await app.inject({ method: 'GET', url: '/api/finance/summary', headers: authHeaders });
     assert.equal(finBefore.statusCode, 200);
     const balBefore = finBefore.json().result.availableBalanceFen;

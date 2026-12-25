@@ -2,6 +2,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 import { fail } from '../utils/response.js';
+import { isAuthTokenRevoked } from '../services/auth-revocation.js';
 
 export interface AuthUser {
   userId: number;
@@ -16,7 +17,7 @@ declare module 'fastify' {
 }
 
 export function signToken(payload: AuthUser): string {
-  return jwt.sign(payload, config.jwtSecret, { expiresIn: config.jwtExpiresIn as jwt.SignOptions['expiresIn'] });
+  return jwt.sign(payload, config.jwtSecret, { expiresIn: config.jwtExpiresIn as jwt.SignOptions['expiresIn'], algorithm: 'HS256' });
 }
 
 export function extractToken(request: FastifyRequest): string {
@@ -38,7 +39,11 @@ export async function requireAuth(request: FastifyRequest, reply: FastifyReply):
     return;
   }
   try {
-    const decoded = jwt.verify(token, config.jwtSecret) as AuthUser;
+    const decoded = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] }) as AuthUser;
+    if (isAuthTokenRevoked(token)) {
+      reply.code(401).send(fail(40102, '访问令牌已登出失效'));
+      return;
+    }
     request.authUser = decoded;
   } catch {
     reply.code(401).send(fail(40102, '访问令牌无效或已过期'));

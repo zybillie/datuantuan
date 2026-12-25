@@ -1,4 +1,10 @@
 import cors from '@fastify/cors';
+import { assertSecureStartup } from './config.js';
+import { bindAuthDb } from './services/auth-revocation.js';
+import { rateLimitHook } from './middleware/rate-limit.js';
+import { registerPaymentRoutes } from './routes/payments.js';
+import { registerSettlementRoutes } from './routes/settlements.js';
+import { unfreezeDue } from './services/wallet-freeze.js';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { config } from './config.js';
 import { DatabaseClient } from './db/database.js';
@@ -36,14 +42,51 @@ export async function buildApp(options?: {
   uploadsDir?: string;
   logger?: boolean;
 }): Promise<AppContext> {
+  assertSecureStartup();
   const db = await DatabaseClient.open(options?.dbPath || config.dbPath);
+  bindAuthDb(db);
   seedDatabase(db, config.categoriesJsonPath);
 
   const app = Fastify({
-    logger: options?.logger ?? true,
-    bodyLimit: 8 * 1024 * 1024, // allow 5MB raw multipart + base64 JSON payloads
+    logger:
+      options?.logger === false
+        ? false
+        : {
+            redact: {
+              paths: [
+                'req.headers.authorization',
+                'req.headers["x-platform-token"]',
+                'req.headers.accesstoken',
+                'req.headers["ktt-token"]',
+                '*.password',
+                '*.api_v3_key',
+                '*.private_key',
+                '*.token',
+              ],
+              censor: '[REDACTED]',
+            },
+          },
+    bodyLimit: 1024 * 1024,
   });
-  await app.register(cors, { origin: true, credentials: true });
+  const allowedOrigins = config.corsAllowedOrigins;
+  await app.register(cors, {
+    credentials: true,
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true);
+      cb(null, allowedOrigins.includes(origin));
+    },
+  });
+  app.addHook('onSend', async (request, reply, payload) => {
+    reply.header('X-Content-Type-Options', 'nosniff');
+    reply.header('X-Frame-Options', 'DENY');
+    reply.header('Referrer-Policy', 'no-referrer');
+    const proto = String(request.headers['x-forwarded-proto'] || '');
+    if (proto === 'https' || (request.raw.socket as { encrypted?: boolean }).encrypted) {
+      reply.header('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');
+    }
+    return payload;
+  });
+  app.addHook('preHandler', rateLimitHook);
 
   app.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body, done) => {
     const raw = typeof body === 'string' ? body.trim() : '';
@@ -52,6 +95,7 @@ export async function buildApp(options?: {
       return;
     }
     try {
+      ( _req as unknown as { rawBody?: string }).rawBody = typeof body === 'string' ? body : '';
       done(null, JSON.parse(raw));
     } catch (err) {
       const parseErr = err as Error & { statusCode?: number };
@@ -92,7 +136,21 @@ export async function buildApp(options?: {
   registerPlatformFinanceRoutes(app, db);
   registerResellRoutes(app, db);
   registerResellAftersaleRoutes(app, db);
+  registerPaymentRoutes(app, db);
+  registerSettlementRoutes(app, db);
   registerCaptainAdminRoutes(app, db);
+
+  const timer = setInterval(() => {
+    try {
+      unfreezeDue(db);
+    } catch (err) {
+      app.log.error(err);
+    }
+  }, 5 * 60 * 1000);
+  timer.unref();
+  app.addHook('onClose', async () => {
+    clearInterval(timer);
+  });
 
   return { app, db };
 }

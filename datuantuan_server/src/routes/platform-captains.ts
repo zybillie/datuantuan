@@ -1,3 +1,4 @@
+import { effectiveStatus } from '../services/captain-status.js';
 import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { auditPlatform, requirePlatformPermission, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middleware/platform-rbac.js';
@@ -98,6 +99,7 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     res.list = res.list.map((c) => ({
       ...c,
       empower_tags: EMPOWER_FIELDS.filter((f) => num(c[f]) === 1),
+      effective_status: effectiveStatus(c),
     }));
     return withData({ ...res, view });
   };
@@ -113,6 +115,7 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     return withData({
       ...c,
       empower_tags: EMPOWER_FIELDS.filter((f) => num(c[f]) === 1),
+      effective_status: effectiveStatus(c),
       supply_settings: db.get<Row>('SELECT * FROM supply_captain_settings WHERE supply_captain_id = ?', [id]) || null,
       resell_captains: db.all<Row>(
         'SELECT r.*, u.nickname, u.phone, g.name AS group_name FROM resell_relations r LEFT JOIN users u ON u.id = r.resell_captain_id LEFT JOIN resell_groups g ON g.id = r.group_id WHERE r.supply_captain_id = ? ORDER BY r.id',
@@ -145,7 +148,7 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
       }
     }
     if (b.business_status !== undefined) {
-      if (!['active', 'paused', 'risk_frozen'].includes(str(b.business_status))) return reply.code(400).send(fail(40001, 'business_status 不合法'));
+      if (!['pending_audit', 'active', 'closed_temp', 'paused', 'risk_frozen'].includes(str(b.business_status))) return reply.code(400).send(fail(40001, 'business_status 不合法'));
       sets.push('business_status = ?');
       p.push(str(b.business_status));
     }
@@ -164,7 +167,10 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     if (sets.length) db.run("UPDATE captain_profiles SET " + sets.join(', ') + ", updated_at = datetime('now') WHERE user_id = ?", [...p, id] as never);
     // 关闭店铺帮卖分销：下游帮卖店铺对应商品自动下架（记录审计）
     auditPlatform(db, request, 'captain_empower', 'captain', id, b);
-    return withData(db.get<Row>('SELECT * FROM captain_profiles WHERE user_id = ?', [id]));
+    {
+      const prof = db.get<Row>('SELECT * FROM captain_profiles WHERE user_id = ?', [id]);
+      return withData(prof ? { ...prof, effective_status: effectiveStatus(prof) } : prof);
+    }
   });
 
   app.post<{ Params: { id: string }; Body: Q }>('/api/platform/captains/:id/audit', guard('captains:write'), async (request, reply) => {
@@ -175,7 +181,10 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     if (!db.get('SELECT user_id FROM captain_profiles WHERE user_id = ?', [id])) return reply.code(404).send(fail(40404, '团长档案不存在'));
     db.run("UPDATE captain_profiles SET audit_status = ?, updated_at = datetime('now') WHERE user_id = ?", [map[action], id]);
     auditPlatform(db, request, 'captain_audit_' + action, 'captain', id, request.body);
-    return withData(db.get<Row>('SELECT * FROM captain_profiles WHERE user_id = ?', [id]));
+    {
+      const prof = db.get<Row>('SELECT * FROM captain_profiles WHERE user_id = ?', [id]);
+      return withData(prof ? { ...prof, effective_status: effectiveStatus(prof) } : prof);
+    }
   });
 
   app.get<{ Params: { id: string } }>('/api/platform/captains/:id/settings', guard('captains:read'), async (request) => {

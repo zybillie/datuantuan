@@ -1,5 +1,5 @@
 import type { DatabaseClient } from './database.js';
-import { migratePlatformSchema } from './platform-migrate.js';
+import { migrateLaunchHardening, migratePlatformSchema } from './platform-migrate.js';
 import { hashPlatformPassword, platformDemoPassword } from '../services/platform-password.js';
 
 export const PLATFORM_SETTING_DEFAULTS: Array<{
@@ -107,7 +107,12 @@ export const PLATFORM_ROLE_DEFAULTS = [
   {
     code: 'finance',
     name: '财务结算员',
-    permissions: ['dashboard:read', 'finance:read', 'finance:write', 'suppliers:read', 'suppliers:write', 'resell:read'],
+    permissions: ['dashboard:read', 'finance:read', 'finance:write', 'finance:review', 'finance:payout', 'suppliers:read', 'suppliers:write', 'resell:read'],
+  },
+  {
+    code: 'cashier',
+    name: '出纳',
+    permissions: ['finance:read', 'finance:payout'],
   },
   {
     code: 'cs',
@@ -154,6 +159,7 @@ function daysLater(n: number): string {
 /** 平台端 v1 幂等迁移 + 演示种子数据 */
 export function seedPlatformData(db: DatabaseClient): void {
   migratePlatformSchema(db);
+  migrateLaunchHardening(db);
   db.transaction(() => {
     for (const s of PLATFORM_SETTING_DEFAULTS) {
       db.run(
@@ -172,6 +178,7 @@ export function seedPlatformData(db: DatabaseClient): void {
     // 平台端账密登录：为 5 个种子管理员幂等补全演示密码哈希（仅补空 password_hash，不覆盖已修改的密码）
     // 放在 platform_demo_seeded 标记判断之前，确保既有库（如 10.0.0.12）升级后也能直接用演示密码登录
     ensurePlatformDemoPasswords(db);
+    ensureCashierAccount(db);
 
     const marker = db.get<{ value: string }>("SELECT value FROM platform_settings WHERE key = 'platform_demo_seeded'");
     if (marker) return;
@@ -785,7 +792,43 @@ export const PLATFORM_SEED_ADMIN_USERNAMES = [
   'platform_auditor',
   'platform_finance',
   'platform_cs',
+  'platform_cashier',
 ];
+
+/**
+ * 出纳种子账号 platform_cashier（角色 cashier，仅 finance:read + finance:payout）。
+ * 幂等：既有库升级时也会补齐；PLATFORM_DEMO_SEED=false 的原始基线不写入。
+ */
+export function ensureCashierAccount(db: DatabaseClient): void {
+  if (process.env.PLATFORM_DEMO_SEED === 'false') return;
+  db.run('INSERT OR IGNORE INTO platform_roles (code, name, permissions_json) VALUES (?, ?, ?)', [
+    'cashier',
+    '出纳',
+    JSON.stringify(['finance:read', 'finance:payout']),
+  ]);
+  // 既有 finance 角色补齐 finance:review / finance:payout（INSERT OR IGNORE 不会更新已存在角色）
+  const fin = db.get<{ id: number; permissions_json: string }>("SELECT id, permissions_json FROM platform_roles WHERE code = 'finance'");
+  if (fin) {
+    let perms: string[] = [];
+    try {
+      perms = JSON.parse(fin.permissions_json || '[]');
+    } catch {
+      perms = [];
+    }
+    let changed = false;
+    for (const p of ['finance:review', 'finance:payout']) {
+      if (!perms.includes(p)) {
+        perms.push(p);
+        changed = true;
+      }
+    }
+    if (changed) db.run('UPDATE platform_roles SET permissions_json = ? WHERE id = ?', [JSON.stringify(perms), fin.id]);
+  }
+  const uid = ensureUser(db, 9006, 'platform_admin_platform_cashier', 'admin', '平台出纳', '13700009006');
+  const role = db.get<{ id: number }>("SELECT id FROM platform_roles WHERE code = 'cashier'");
+  db.run('INSERT OR IGNORE INTO platform_admin_users (user_id, username, role_id) VALUES (?, ?, ?)', [uid, 'platform_cashier', role?.id ?? 1]);
+  ensurePlatformDemoPasswords(db);
+}
 
 /** 幂等：为种子平台管理员中 password_hash 为空的行写入演示密码哈希，返回补全行数 */
 export function ensurePlatformDemoPasswords(db: DatabaseClient): number {

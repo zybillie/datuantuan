@@ -8,7 +8,7 @@
     "start": "tsx src/index.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "smoke": "tsx scripts/smoke-test.ts && tsx scripts/platform-smoke-test.ts"
+    "smoke": "ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/platform-smoke-test.ts && tsx scripts/p0-hardening-smoke-test.ts"
   },
   "dependencies": {
     "@fastify/cors": "^9.0.1",

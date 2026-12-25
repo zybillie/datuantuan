@@ -12,6 +12,8 @@ import {
 } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 import { nowStr } from '../services/commission.js';
+import { config } from '../config.js';
+import { platformSessionState } from '../services/platform-session.js';
 import { verifyPlatformPassword } from '../services/platform-password.js';
 import {
   extractPlatformToken,
@@ -110,6 +112,13 @@ export function registerPlatformRoutes(app: FastifyInstance, db: DatabaseClient)
     }
     let legacyUser: Row | undefined;
     const presented = extractPlatformToken(request);
+    if (!passwordMode && !config.allowPlatformQuickLogin) {
+      // 免密 quick 登录默认关闭；仅允许已登录的有效 plt_ 平台会话换发
+      const exch = presented && isPlatformToken(presented) ? platformSessionState(db, presented) : null;
+      if (!exch || exch.state !== 'active') {
+        return reply.code(401).send(authFail(40101, '平台登录必须提供密码'));
+      }
+    }
     if (!adminRow && !passwordMode && identifiers.length === 0 && uid <= 0) {
       // 兼容：携带既有平台管理员 JWT 登录态直接换取平台 token
       const decoded = presented && !isPlatformToken(presented) ? tryDecode(request) : null;

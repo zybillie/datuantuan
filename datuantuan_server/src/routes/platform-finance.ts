@@ -2,6 +2,8 @@ import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { auditPlatform, requirePlatformPermission } from '../middleware/platform-rbac.js';
 import { hashPlatformPassword } from '../services/platform-password.js';
+import { statusCodeOf, transitionWithdraw, WithdrawError } from '../services/withdraw.js';
+import { platformActorFor } from '../services/platform-perm.js';
 import { fail } from '../utils/response.js';
 import { getSettingInt } from '../middleware/platform-rbac.js';
 import { pageOf, withData } from './platform.js';
@@ -333,23 +335,84 @@ export function registerPlatformFinanceRoutes(app: FastifyInstance, db: Database
     const q = request.query || {};
     const p: unknown[] = [];
     let where = '1=1';
+    const conds = ['1=1'];
     if (str(q.status)) {
-      where = 'w.status = ?';
+      conds.push('w.status = ?');
       p.push(num(q.status));
     }
+    if (str(q.status_code)) {
+      conds.push('w.status_code = ?');
+      p.push(str(q.status_code));
+    }
+    where = conds.join(' AND ');
     const base = 'SELECT w.*, u.nickname FROM withdraw_records w LEFT JOIN users u ON u.id = w.user_id WHERE ' + where;
-    return withData(pageOf(db, base, p, q, 'ORDER BY w.id DESC'));
+    const page = pageOf(db, base, p, q, 'ORDER BY w.id DESC');
+    return withData({ ...page, list: page.list.map((w) => withdrawView(w)) });
   });
+
+  const withdrawView = (w: Row | undefined) => {
+    if (!w) return w;
+    const name = (uid: unknown) => {
+      const id = num(uid);
+      if (!id) return '';
+      return String(db.get<Row>('SELECT nickname FROM users WHERE id = ?', [id])?.nickname || '');
+    };
+    return {
+      ...w,
+      status_code: statusCodeOf(w),
+      reviewed_by_name: name(w.reviewed_by),
+      payout_by_name: name(w.payout_by),
+      closed_by_name: name(w.closed_by),
+    };
+  };
+
+  const runTransition = (
+    reply: { code: (n: number) => { send: (b: unknown) => unknown } },
+    id: number,
+    action: 'approve' | 'reject' | 'payout_confirm' | 'payout_fail' | 'close',
+    actor: number,
+    extra: Record<string, string>,
+  ) => {
+    try {
+      const r = transitionWithdraw(db, id, action, actor, extra);
+      return withData({ ...withdrawView(r.record), idempotent: r.idempotent });
+    } catch (err) {
+      if (err instanceof WithdrawError) return reply.code(err.http).send(fail(err.code, err.message));
+      throw err;
+    }
+  };
 
   app.post<{ Params: { id: string }; Body: Q }>('/api/platform/withdraws/:id/audit', guard('finance:write'), async (request, reply) => {
     const id = num(request.params.id);
     const action = str((request.body || {}).action);
-    const w = db.get<Row>('SELECT * FROM withdraw_records WHERE id = ?', [id]);
-    if (!w) return reply.code(404).send(fail(40404, '提现记录不存在'));
     if (action !== 'approve' && action !== 'reject') return reply.code(400).send(fail(40001, 'action 须为 approve 或 reject'));
-    db.run("UPDATE withdraw_records SET status = ?, updated_at = datetime('now') WHERE id = ?", [action === 'approve' ? 2 : 3, id]);
+    if (!db.get('SELECT id FROM withdraw_records WHERE id = ?', [id])) return reply.code(404).send(fail(40404, '提现记录不存在'));
     auditPlatform(db, request, 'withdraw_' + action, 'withdraw', id);
-    return withData(db.get<Row>('SELECT * FROM withdraw_records WHERE id = ?', [id]));
+    return runTransition(reply, id, action === 'approve' ? 'approve' : 'reject', request.platformActor!.userId, { remark: str((request.body || {}).remark) });
+  });
+
+  app.post<{ Params: { id: string }; Body: Q }>('/api/platform/withdraws/:id/review', async (request, reply) => {
+    const actor = await platformActorFor(db, request, reply, ['finance:review', 'finance:write']);
+    if (!actor) return;
+    const action = str((request.body || {}).action);
+    if (action !== 'approve' && action !== 'reject') return reply.code(400).send(fail(40001, 'action 须为 approve 或 reject'));
+    auditPlatform(db, request, 'withdraw_review_' + action, 'withdraw', num(request.params.id));
+    return runTransition(reply, num(request.params.id), action, actor.userId, { remark: str((request.body || {}).remark) });
+  });
+
+  app.post<{ Params: { id: string }; Body: Q }>('/api/platform/withdraws/:id/payout-confirm', guard('finance:payout'), async (request, reply) => {
+    auditPlatform(db, request, 'withdraw_payout_confirm', 'withdraw', num(request.params.id));
+    return runTransition(reply, num(request.params.id), 'payout_confirm', request.platformActor!.userId, { payout_ref: str((request.body || {}).payout_ref) });
+  });
+
+  app.post<{ Params: { id: string }; Body: Q }>('/api/platform/withdraws/:id/payout-fail', guard('finance:payout'), async (request, reply) => {
+    auditPlatform(db, request, 'withdraw_payout_fail', 'withdraw', num(request.params.id));
+    return runTransition(reply, num(request.params.id), 'payout_fail', request.platformActor!.userId, { fail_reason: str((request.body || {}).fail_reason) });
+  });
+
+  app.post<{ Params: { id: string }; Body: Q }>('/api/platform/withdraws/:id/close', guard('finance:write'), async (request, reply) => {
+    auditPlatform(db, request, 'withdraw_close', 'withdraw', num(request.params.id));
+    return runTransition(reply, num(request.params.id), 'close', request.platformActor!.userId, { close_reason: str((request.body || {}).close_reason) });
   });
 
   app.get<{ Querystring: Q }>('/api/platform/orders', guard('finance:read'), async (request) => {

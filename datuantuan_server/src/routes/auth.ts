@@ -1,7 +1,10 @@
 import type { FastifyInstance } from 'fastify';
 import { config } from '../config.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireAuth, signToken } from '../middleware/auth.js';
+import { extractToken, requireAuth, signToken } from '../middleware/auth.js';
+import { revokeAuthToken } from '../services/auth-revocation.js';
+import { captainStatusView } from '../services/captain-status.js';
+import jwt from 'jsonwebtoken';
 import { fail, ok } from '../utils/response.js';
 
 interface WxSessionResp {
@@ -173,7 +176,16 @@ export function registerAuthRoutes(app: FastifyInstance, db: DatabaseClient): vo
     if (!user) {
       return reply.code(404).send(fail(40401, '用户不存在'));
     }
-    return ok(formatUser(user));
+    return ok({ ...formatUser(user), ...captainStatusView(db, Number(user.id)) });
+  });
+
+  app.post('/api/auth/logout', { preHandler: requireAuth }, async (request) => {
+    const token = extractToken(request);
+    let exp: number | undefined;
+    const decoded = jwt.decode(token) as { exp?: number } | null;
+    if (decoded && typeof decoded.exp === 'number') exp = decoded.exp;
+    revokeAuthToken(db, token, request.authUser!.userId, exp);
+    return ok({ logged_out: true });
   });
 
   app.put<{
