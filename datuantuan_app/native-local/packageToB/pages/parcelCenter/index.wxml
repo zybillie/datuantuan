@@ -1,0 +1,16 @@
+<view style="padding: 24rpx;">
+  <view wx:if="{{loading && !list.length}}" style="padding: 80rpx 0; text-align: center; color: #999;">加载中...</view>
+  <view wx:elif="{{error && !list.length}}" style="padding: 80rpx 0; text-align: center; color: #999;">{{error}}</view>
+  <view wx:elif="{{empty}}" style="padding: 80rpx 0; text-align: center; color: #999;">暂无包裹</view>
+  <view wx:for="{{list}}" wx:key="id" style="background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx;">
+    <view style="display: flex; justify-content: space-between; font-size: 28rpx; color: #222;">
+      <text>{{item.orderSn}}</text>
+      <text style="color: #07C160;">{{item.statusText}}</text>
+    </view>
+    <view style="margin-top: 12rpx; font-size: 26rpx; color: #555;">{{item.express}}</view>
+    <view style="margin-top: 8rpx; font-size: 26rpx; color: #555;">{{item.receiver}}</view>
+    <view style="margin-top: 8rpx; font-size: 26rpx; color: #888;">{{item.address}}</view>
+  </view>
+  <view wx:if="{{list.length && !hasMore && !loading}}" style="text-align: center; color: #999; padding: 20rpx;">没有更多了</view>
+  <view wx:if="{{error && list.length}}" style="text-align: center; color: #999; padding: 20rpx;">{{error}}</view>
+</view>

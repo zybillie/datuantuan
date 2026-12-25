@@ -50,8 +50,8 @@
             <block wx:if="{{detail.curAppealCount===2}}">
                 <view class="dd"> 本单已申诉失败2次，不再支持申诉。 </view>
                 <view bindtap="P_" class="btn">知道了</view>
-                <view bindtap="forwardOfficialCustomer" class="c6t">
-                    <a src="wx/e468"></a> 联系官方客服 </view>
+                <button open-type="contact" class="c6t" style="margin:0;padding:0;background:transparent;border:none;border-radius:0;line-height:inherit;font-size:inherit;color:inherit;">
+                    <a src="wx/e468"></a> 联系官方客服 </button>
             </block>
             <block wx:else>
                 <view class="dd"> {{detail.reply||'您提交的申诉经审核暂未通过。请认真遵守《大团团用户服务协议》等规定，共同创造良好的社群团购环境。'}} </view>

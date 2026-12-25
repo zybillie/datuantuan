@@ -94,7 +94,7 @@
             </view>
             <view class="fmd">
                 <view bindtap="forwardFeedBackList" class="a2y">反馈记录</view>
-                <view bindtap="forwardOfficialCustomer" class="a2y">官方客服</view>
+                <button open-type="contact" class="a2y" style="margin:0;padding:0;background:transparent;border:none;border-radius:0;line-height:inherit;font-size:inherit;color:inherit;">官方客服</button>
             </view>
             <t></t>
         </block>

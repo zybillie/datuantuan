@@ -271,7 +271,10 @@
         "pages/withDrawPermissionNotice/withDrawPermissionNotice",
         "pages/createStickerPoster/createStickerPoster",
         "pages/orderModifyAddress/orderModifyAddress",
-        "pages/makeGoodsMergeOrder/makeGoodsMergeOrder"
+        "pages/makeGoodsMergeOrder/makeGoodsMergeOrder",
+        "pages/parcelCenter/index",
+        "pages/violationInfo/index",
+        "pages/nativeContact/index"
       ]
     },
     {

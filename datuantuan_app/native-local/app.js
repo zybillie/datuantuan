@@ -64,6 +64,15 @@
      var nextOpts=Object.assign({},opts,{url:"/packageToB/pages/newIncomeStatistic/index"});
      return __orig__.call(wx,nextOpts);
     }
+    if(/ktt_violation_list/.test(decoded)){
+     return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/violationInfo/index"}));
+    }
+    if(/kttchat_package_center/.test(decoded)){
+     return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/parcelCenter/index"}));
+    }
+    if(/kttchat_chat_detail_QA/.test(decoded)){
+     return __orig__.call(wx,Object.assign({},opts,{url:"/packageToB/pages/nativeContact/index"}));
+    }
    }
    return __orig__.call(wx,opts);
   }});

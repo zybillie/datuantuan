@@ -15,7 +15,7 @@
             <view bindtap="clickBusinessLicenseBtn" class="btn">立即上传</view>
             <view class="bze">
                 <text class="d4">如有疑问，可联系</text>
-                <text bindtap="forwardOfficialCustomer" class="a13">官方客服</text>
+                <button open-type="contact" class="a13" style="display:inline;margin:0;padding:0;background:transparent;border:none;border-radius:0;line-height:inherit;font-size:inherit;color:inherit;">官方客服</button>
             </view>
         </view>
     </hw>
