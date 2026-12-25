@@ -151,7 +151,9 @@ async function main(): Promise<void> {
            updated_at = datetime('now')
        WHERE shop_name LIKE '%越权%' OR nickname LIKE '%越权%'`,
     );
-    db.run("UPDATE activities SET status = 3 WHERE title LIKE '%越权%' OR title LIKE '%Smoke%'");
+    db.run("UPDATE activities SET status = 3 WHERE id NOT IN (8801, 8802, 8803, 8804, 8805, 8806) AND (title LIKE '%越权%' OR title LIKE '%Smoke%' OR title LIKE '%QA%' OR title LIKE '%E2E%' OR title LIKE '%qa_%' OR title LIKE '%e2e_%')");
+    db.run("DELETE FROM order_items WHERE order_id IN (SELECT id FROM orders WHERE total_amount_fen <= 0 OR activity_id IN (SELECT id FROM activities WHERE status = 3))");
+    db.run("DELETE FROM orders WHERE total_amount_fen <= 0 OR activity_id IN (SELECT id FROM activities WHERE status = 3)");
     db.run("UPDATE goods SET status = 0 WHERE title LIKE '%越权%' OR title LIKE '%Smoke%'");
 
     // 2. 补齐并规范 5 位独立团长 + 4 位独立买家 + 1 位供应商账号（含可访问头像）
@@ -374,6 +376,57 @@ async function main(): Promise<void> {
             [orderId, o.buyerId],
           );
         }
+      }
+    }
+
+    // 7.5 给当前微信测试号（用户 4）挂 2 笔真实订单（待发货 + 已发货），方便老板本机与测试进订单页直接看到有数据态
+    const u4 = db.get<{ id: number; nickname: string; phone: string }>('SELECT id, nickname, phone FROM users WHERE id = 4');
+    const u4Name = u4?.nickname || '微信团员';
+    const u4Phone = u4?.phone || '13800138004';
+    const u4Seeds = [
+      {
+        sn: 'DTT_DEMO_U4_01',
+        activityId: 8801,
+        captainId: 1,
+        goodsId: 88011,
+        goodsTitle: '丹东红颜草莓 3斤家庭装',
+        skuName: '3斤礼盒装',
+        priceFen: 6990,
+        qty: 1,
+        status: 20,
+        expressCo: '',
+        expressNo: '',
+      },
+      {
+        sn: 'DTT_DEMO_U4_02',
+        activityId: 8802,
+        captainId: 9101,
+        goodsId: 88021,
+        goodsTitle: '智利进口 JJJ 车厘子 5斤原箱',
+        skuName: 'JJJ级 5斤原箱',
+        priceFen: 18800,
+        qty: 1,
+        status: 30,
+        expressCo: '顺丰速运',
+        expressNo: 'SF202612250042',
+      },
+    ];
+    for (const o of u4Seeds) {
+      const hit = db.get<{ id: number }>('SELECT id FROM orders WHERE order_sn = ?', [o.sn]);
+      if (!hit) {
+        const total = o.priceFen * o.qty;
+        const ins = db.run(
+          `INSERT INTO orders
+            (order_sn, activity_id, captain_id, buyer_id, buyer_nickname, buyer_phone, receiver_name, receiver_phone, receiver_address,
+             total_amount_fen, paid_amount_fen, status, express_company, express_no, paid_at)
+           VALUES (?, ?, ?, 4, ?, ?, ?, ?, '江苏省南通市崇川区中南世纪城 3 栋 1102', ?, ?, ?, ?, ?, datetime('now'))`,
+          [o.sn, o.activityId, o.captainId, u4Name, u4Phone, u4Name, u4Phone, total, total, o.status, o.expressCo, o.expressNo],
+        );
+        db.run(
+          `INSERT INTO order_items (order_id, goods_id, goods_title, sku_name, price_fen, quantity, subtotal_fen)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [Number(ins.lastInsertRowid), o.goodsId, o.goodsTitle, o.skuName, o.priceFen, o.qty, total],
+        );
       }
     }
 
