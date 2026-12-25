@@ -75,6 +75,8 @@ function toTimestampMs(isoOrNum) {
 }
 
 function isDirectNativePath(u) {
+  // 旧小程序供货评分：交给 resell-adapter 映射到 POST /api/resell/activities/:id/rate-supplier
+  if (u === '/api/supplier/score') return false;
   for (var i = 0; i < DIRECT_NATIVE_PREFIXES.length; i++) {
     var p = DIRECT_NATIVE_PREFIXES[i];
     if (u === p || u.indexOf(p) === 0) return true;
@@ -82,7 +84,24 @@ function isDirectNativePath(u) {
   return false;
 }
 
+  // 帮卖 / 团长管理员数据适配（feat/mp-resell-and-captain-admins）：旧小程序路径 -> /api/resell/* 与 /api/captain/admins/*
+  var __RESELL_MOD__ = null;
+  try { __RESELL_MOD__ = require('./resell-adapter.js'); } catch (e) { __RESELL_MOD__ = null; }
+
 function createApiAdapter(deps) {
+    var __resellBridge = null;
+    function getResellBridge() {
+      if (!__resellBridge && __RESELL_MOD__ && typeof __RESELL_MOD__.createResellBridge === 'function') {
+        __resellBridge = __RESELL_MOD__.createResellBridge({
+          authRequest: authRequest,
+          deliver: deliver,
+          fallbackToMock: fallbackToMock,
+          recordTrace: recordTrace,
+          safeParseBody: safeParseBody
+        });
+      }
+      return __resellBridge;
+    }
   var nativeRequest = deps.nativeRequest;
   var mockData = deps.mockData || {};
   var mockReplay = deps.mockReplay;
@@ -2057,8 +2076,14 @@ function createApiAdapter(deps) {
       handleUploadSignature(u, opts);
     } else if (u === '/api/ktt_gateway/avi/activity_image/transform') {
       handleImageTransform(u, opts);
+    } else if ((function () {
+      // 4) 帮卖 / 团长管理员：映射到真实后端 /api/resell/* 与 /api/captain/admins/*
+      var bridge = getResellBridge();
+      return !!(bridge && bridge.tryHandle(u, opts));
+    })()) {
+      // 已由 resell-adapter 处理
     } else {
-      // 4) 其余长尾接口自动回退 mock-data.js 兜底
+      // 5) 其余长尾接口自动回退 mock-data.js 兜底
       fallbackToMock(u, opts, '');
     }
 
