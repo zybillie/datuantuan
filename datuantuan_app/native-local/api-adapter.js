@@ -838,8 +838,11 @@ function createApiAdapter(deps) {
   }
 
   function parseCaptainIdFromUserNo(userNo) {
-    if (!userNo) return 0;
-    var m = String(userNo).match(/(\d+)$/);
+    if (userNo === undefined || userNo === null || userNo === '') return 0;
+    var str = String(userNo).trim();
+    try { str = decodeURIComponent(str); } catch (e) {}
+    if (/^\d+$/.test(str)) return Number(str);
+    var m = str.match(/(\d+)$/);
     return m ? Number(m[1]) : 0;
   }
 
@@ -915,12 +918,13 @@ function createApiAdapter(deps) {
         recordTrace('__apiHits', u);
         deliver(opts, kttOk({
           list: listRows.map(function (c) {
+            var cid = Number(c.captainId || c.captain_id || c.id || 0);
             return {
-              user_no: c.userNo || ('dtt-captain-' + c.captainId),
-              nick_name: c.shopName || c.nickname || '大团团团长',
+              user_no: c.userNo || c.user_no || (cid ? ('dtt-captain-' + cid) : ''),
+              nick_name: c.shopName || c.shop_name || c.nickname || '大团团团长',
               avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
-              has_order: Number(c.activityCount || 0) > 0,
-              captain_id: Number(c.captainId || 0)
+              has_order: Number(c.activityCount || c.activity_count || 0) > 0,
+              captain_id: cid
             };
           })
         }), 200);
@@ -938,21 +942,102 @@ function createApiAdapter(deps) {
         }
       } else {
         deliver(opts, kttOk(rows.map(function (c) {
+          var cid = Number(c.captainId || c.captain_id || c.id || 0);
           return {
-            user_no: c.userNo || ('dtt-captain-' + c.captainId),
+            user_no: c.userNo || c.user_no || (cid ? ('dtt-captain-' + cid) : ''),
             avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
-            nick_name: c.shopName || c.nickname || '大团团团长',
-            follower_count: Number(c.followerCount || c.visitCount || 1),
+            nick_name: c.shopName || c.shop_name || c.nickname || '大团团团长',
+            follower_count: Number(c.followerCount || c.follower_count || c.visitCount || 1),
             subscribed: Boolean(c.isFollowing !== false),
             is_top: false,
             is_live_show_now: false,
             is_enterprise_tag_user: false,
             ban_activity: false,
-            captain_id: Number(c.captainId || 0)
+            captain_id: cid
           };
         })), 200);
       }
     });
+  }
+
+  function handleCaptainHomePage(u, opts) {
+    var b = safeParseBody(opts.data);
+    var rawNo = b.user_no || b.userNo || b.owner_user_no || b.ownerUserNo || b.target_user_no || b.targetUserNo || b.captain_id || b.captainId || '';
+    var captainId = Number(b.captain_id || b.captainId || 0) || parseCaptainIdFromUserNo(rawNo);
+    if (!captainId) {
+      deliverRealError(u, opts, 'captain_home_missing_id');
+      return;
+    }
+    var tok = getToken();
+    rawRequest('GET', '/api/captains/' + captainId, undefined, tok, function (err, r) {
+      if (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) {
+        sendCaptain(r.data.result);
+        return;
+      }
+      if (tok) {
+        rawRequest('GET', '/api/captains/' + captainId, undefined, '', function (err2, r2) {
+          if (!err2 && r2 && r2.statusCode === 200 && r2.data && r2.data.success && r2.data.result) {
+            sendCaptain(r2.data.result);
+            return;
+          }
+          deliverRealError(u, opts, 'captain_home_err');
+        });
+        return;
+      }
+      deliverRealError(u, opts, 'captain_home_err');
+    });
+    function sendCaptain(cap) {
+      var cid = Number(cap.captainId || cap.captain_id || cap.id || captainId);
+      var acts = Array.isArray(cap.activities) ? cap.activities : [];
+      var totalOrders = 0;
+      for (var i = 0; i < acts.length; i++) {
+        totalOrders += Number(acts[i].orderCount || acts[i].order_count || 0);
+      }
+      var pts = Array.isArray(cap.pickupPoints) ? cap.pickupPoints : [];
+      var intro = cap.introduction || (pts[0] ? ('自提点：' + (pts[0].name || '') + ' ' + (pts[0].address || '')).trim() : '欢迎来到大团团团长主页，精选好物产地直发');
+      var res = {
+        user_no: 'dtt-captain-' + cid,
+        captain_id: cid,
+        nick_name: cap.shopName || cap.shop_name || cap.nickname || '大团团团长',
+        shop_name: cap.shopName || cap.shop_name || cap.nickname || '大团团团长',
+        avatar: resolveAvatarUrl(cap.avatarUrl || cap.avatar_url || cap.avatar),
+        mobile: cap.phone || '',
+        introduction: intro,
+        follower_count: Number(cap.followerCount || cap.follower_count || 0),
+        order_count: totalOrders,
+        user_visible_activity_count: Number(cap.activityCount || cap.activity_count || acts.length || 0),
+        subscribed: Boolean(cap.isFollowing || cap.is_following),
+        is_admin: 0,
+        is_help_sell: false,
+        can_rec: false,
+        show_apply_help_sell: false,
+        had_helped: false,
+        is_real_name_capt: true,
+        is_official_show_user: false,
+        is_enterprise_tag_user: false,
+        is_acg_capt: false,
+        is_theme_decoration: false,
+        bg_url: '',
+        follower_avatar_list: [],
+        tag_list: [],
+        label_list: [],
+        tips_to_cuser: [],
+        activity_category_stat_list: [],
+        show_category: false,
+        only_default_category: true,
+        show_topic_act_tab: false,
+        show_local_life: false,
+        stat_option: [],
+        repu_stat_option: [],
+        vip_info: {},
+        point_mall_info: {},
+        shop_info: {},
+        global_first_discount_info: {},
+        mark_ext_info: {}
+      };
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(res), 200);
+    }
   }
 
   function handleHomeFeeds(u, opts) {
@@ -961,18 +1046,36 @@ function createApiAdapter(deps) {
     var pageSize = Number(b.page_size || b.pageSize || 20);
     var tab = (String(b.tab || '').toLowerCase() === 'latest' || Number(b.tab) === 4 || Number(b.feed_type || b.tab_type || 0) === 1) ? 'latest' : 'all';
     var captainId = Number(b.captain_id || b.captainId || 0);
-    if (!captainId && (b.user_no || b.owner_user_no || b.target_user_no)) {
-      captainId = parseCaptainIdFromUserNo(b.user_no || b.owner_user_no || b.target_user_no);
+    var rawCapNo = b.user_no || b.userNo || b.owner_user_no || b.ownerUserNo ||
+      b.target_user_no || b.targetUserNo ||
+      b.often_buy_owner_user_no || b.oftenBuyOwnerUserNo ||
+      b.often_sold_supply_owner_uer_no || b.oftenSoldSupplyOwnerUerNo ||
+      b.capt_user_no || b.captUserNo || '';
+    if (!captainId && rawCapNo) {
+      captainId = parseCaptainIdFromUserNo(rawCapNo);
     }
     var qs = '?tab=' + tab + '&page=' + page + '&pageSize=' + pageSize;
     if (captainId > 0) qs += '&captainId=' + captainId;
 
-    authRequest('GET', '/api/feeds/home' + qs, undefined, function (err, r) {
+    var feedsTok = getToken();
+    rawRequest('GET', '/api/feeds/home' + qs, undefined, feedsTok, function (err, r) {
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        if (feedsTok) {
+          rawRequest('GET', '/api/feeds/home' + qs, undefined, '', function (e2, r2) {
+            if (!e2 && r2 && r2.statusCode === 200 && r2.data && r2.data.success && r2.data.result) {
+              deliverFeeds(r2.data.result);
+              return;
+            }
+            handleActivitiesList(u, opts);
+          });
+          return;
+        }
         handleActivitiesList(u, opts);
         return;
       }
-      var res = r.data.result;
+      deliverFeeds(r.data.result);
+    });
+    function deliverFeeds(res) {
       var rows = Array.isArray(res.list) ? res.list : [];
       var total = Number(res.total || rows.length);
       var mapped = rows.map(mapFeedRow);
@@ -984,7 +1087,7 @@ function createApiAdapter(deps) {
         list_id: 'dtt_feed_' + tab,
         request_id: 'dtt_feed_req_' + Date.now()
       }), 200);
-    });
+    }
   }
 
   function handleActivityDetailForCustomer(u, opts) {
@@ -2537,6 +2640,14 @@ function createApiAdapter(deps) {
     if (u === '/api/ktt_gateway/kttshare/get/share/image' || u === '/api/ktt_gateway/kttshare/get/share/image/batch') {
       handleShareImage(u, opts); return true;
     }
+    if (u === '/api/ktt_gateway/user/info/personal_home_page_atmosphere') {
+      deliver(opts, kttOk({ subscribe_record_list: [], follow_record_list: [] }), 200);
+      return true;
+    }
+    if (u === '/api/ktt_gateway/business/follow/subscriber_cont') {
+      deliver(opts, kttOk({ subscriber_count: 0, count: 0 }), 200);
+      return true;
+    }
     if (u === '/api/ktt_rec/rec_feeds/query_homepage_show_tab_list') {
       deliver(opts, kttOk({ show_tab_list: [
         { tab_code: 1, tab_label: '全部', default_switch_to: true, sub_tab_list: [{ sub_tab_code: 100, sub_tab_label: '综合', default_switch_to: true }] },
@@ -2614,9 +2725,12 @@ function createApiAdapter(deps) {
       u === '/api/ktt_gateway/business/follow/list_following'
     ) {
       handleOftenBuyOrFollowing(u, opts);
+    } else if (u === '/api/ktt_gateway/user/info/personal_home_page') {
+      handleCaptainHomePage(u, opts);
     } else if (
       u === '/api/ktt_gateway/activity/feeds/home_page/v4' ||
-      u === '/api/ktt_gateway/activity/feeds/personal_home_page/v3'
+      u === '/api/ktt_gateway/activity/feeds/personal_home_page/v3' ||
+      u === '/api/ktt_gateway/activity/feeds/personal_home_page/can_help_v3'
     ) {
       handleHomeFeeds(u, opts);
     } else if (u === '/api/ktt_group/group_query/weak_auth/query_group_info_for_customer') {
