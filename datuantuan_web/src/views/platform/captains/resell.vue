@@ -1,0 +1,184 @@
+<template>
+    <div class="platform-page">
+        <div class="platform-page-head">
+            <div>
+                <h1 class="platform-page-title">帮卖团长</h1>
+                <p class="platform-page-desc">查看所属供货团长、专属佣金、分组、帮卖额与退款口径。专属佣金与基础帮卖佣金叠加计算。</p>
+            </div>
+        </div>
+        <div class="platform-card">
+            <el-tabs model-value="resell">
+                <el-tab-pane label="全部团长" name="all" disabled />
+                <el-tab-pane label="帮卖团长" name="resell" />
+                <el-tab-pane label="供货团长" name="supply" disabled />
+            </el-tabs>
+            <div class="platform-filter-bar">
+                <el-input v-model="filters.keyword" placeholder="搜索团长名/昵称" clearable style="width: 200px" />
+                <el-input v-model="filters.supplyCaptainId" placeholder="所属供货团长 ID" clearable style="width: 180px" />
+                <el-select v-model="filters.auditStatus" placeholder="审核状态" clearable style="width: 140px">
+                    <el-option label="待审核" value="pending" />
+                    <el-option label="已通过" value="approved" />
+                    <el-option label="已拒绝" value="rejected" />
+                    <el-option label="已清退" value="blocked" />
+                </el-select>
+                <el-select v-model="filters.segment" placeholder="精细化分层" clearable style="width: 180px">
+                    <el-option label="核心前30%" value="core" />
+                    <el-option label="中层30-70%" value="middle" />
+                    <el-option label="尾部70-100%" value="tail" />
+                    <el-option label="高潜新秀" value="rising" />
+                    <el-option label="下降需关注" value="declining" />
+                    <el-option label="连续12周高粘性" value="loyal" />
+                </el-select>
+                <el-button type="primary" @click="search">查询</el-button>
+                <el-button @click="reset">重置</el-button>
+            </div>
+        </div>
+        <div class="platform-card">
+            <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无帮卖团长" @retry="load">
+                <el-table :data="list" border>
+                    <el-table-column prop="resellCaptainName" label="帮卖团长" min-width="140" />
+                    <el-table-column prop="supplyCaptainName" label="所属供货团长" width="140" />
+                    <el-table-column prop="groupName" label="所在分组" width="110" />
+                    <el-table-column prop="segment" label="分层标签" width="120" />
+                    <el-table-column label="专属佣金" width="110">
+                        <template #default="{ row }">{{ (row.exclusiveCommissionRateBp / 100).toFixed(2) }}%</template>
+                    </el-table-column>
+                    <el-table-column label="帮卖金额（含退款）" width="150">
+                        <template #default="{ row }">{{ yuanText(row.grossResellGmvFen) }}</template>
+                    </el-table-column>
+                    <el-table-column label="帮卖退款金额" width="130">
+                        <template #default="{ row }">{{ yuanText(row.refundFen) }}</template>
+                    </el-table-column>
+                    <el-table-column label="实际帮卖金额" width="130">
+                        <template #default="{ row }">{{ yuanText(row.netResellGmvFen) }}</template>
+                    </el-table-column>
+                    <el-table-column prop="orderCount" label="帮卖订单数" width="110" />
+                    <el-table-column label="可用余额" width="110">
+                        <template #default="{ row }">
+                            <span :class="{ 'platform-money': row.walletBalanceFen <= 0 }">{{ yuanText(row.walletBalanceFen) }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="auditStatus" label="状态" width="100" />
+                    <el-table-column label="操作" width="220" fixed="right">
+                        <template #default="{ row }">
+                            <el-button link type="primary" @click="openCommission(row)">设置专属佣金</el-button>
+                            <el-button link type="success" @click="audit(row, 'approved')">通过</el-button>
+                            <el-button link type="danger" @click="audit(row, 'rejected')">拒绝</el-button>
+                            <el-button link @click="audit(row, 'blocked')">屏蔽</el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+                <div class="platform-pagination">
+                    <el-pagination v-model:current-page="page" layout="total, prev, pager, next" :total="total" @current-change="load" />
+                </div>
+            </PlatformState>
+        </div>
+        <el-dialog v-model="commissionVisible" title="设置专属佣金" width="420px">
+            <el-form label-width="120px">
+                <el-form-item label="专属佣金（%）">
+                    <el-input v-model="commissionRate" />
+                </el-form-item>
+                <el-form-item label="调整分组">
+                    <el-input v-model="groupName" />
+                </el-form-item>
+            </el-form>
+            <p class="platform-muted">专属佣金与活动基础帮卖佣金叠加，下单时同时快照。</p>
+            <template #footer>
+                <el-button @click="commissionVisible = false">取消</el-button>
+                <el-button type="primary" @click="saveCommission">保存</el-button>
+            </template>
+        </el-dialog>
+    </div>
+</template>
+
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import PlatformState from '@/components/platform/PlatformState.vue'
+import { errorMessage } from '@/api/platform/http'
+import { auditResellRelation, fetchResellRelations, updateResellRelation, yuanText } from '@/api/platform'
+import type { ResellRelation } from '@/api/platform/types'
+
+const loading = ref(false)
+const error = ref('')
+const list = ref<ResellRelation[]>([])
+const total = ref(0)
+const page = ref(1)
+const filters = reactive({ keyword: '', supplyCaptainId: '', auditStatus: '', segment: '' })
+const commissionVisible = ref(false)
+const current = ref<ResellRelation | null>(null)
+const commissionRate = ref('')
+const groupName = ref('')
+
+async function load() {
+    loading.value = true
+    error.value = ''
+    try {
+        const result = await fetchResellRelations({
+            page: page.value,
+            pageSize: 20,
+            keyword: filters.keyword,
+            supply_captain_id: filters.supplyCaptainId,
+            audit_status: filters.auditStatus,
+            segment: filters.segment,
+        })
+        list.value = result.list
+        total.value = result.total
+    } catch (err) {
+        list.value = []
+        total.value = 0
+        error.value = errorMessage(err, '帮卖关系接口未连通')
+    } finally {
+        loading.value = false
+    }
+}
+
+function search() {
+    page.value = 1
+    void load()
+}
+
+function reset() {
+    filters.keyword = ''
+    filters.supplyCaptainId = ''
+    filters.auditStatus = ''
+    filters.segment = ''
+    search()
+}
+
+function openCommission(row: ResellRelation) {
+    current.value = row
+    commissionRate.value = (row.exclusiveCommissionRateBp / 100).toFixed(2)
+    groupName.value = row.groupName
+    commissionVisible.value = true
+}
+
+async function saveCommission() {
+    if (!current.value) return
+    try {
+        await updateResellRelation(current.value.id, {
+            exclusive_commission_rate_bp: Math.round(Number(commissionRate.value) * 100),
+            group_name: groupName.value,
+        })
+        ElMessage.success('专属佣金已保存')
+        commissionVisible.value = false
+        await load()
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '保存失败'))
+    }
+}
+
+async function audit(row: ResellRelation, action: string) {
+    try {
+        await auditResellRelation(row.id, action)
+        ElMessage.success('操作已提交')
+        await load()
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '审核失败'))
+    }
+}
+
+onMounted(() => {
+    void load()
+})
+</script>

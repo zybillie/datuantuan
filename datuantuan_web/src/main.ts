@@ -6,6 +6,7 @@ import 'element-plus/dist/index.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import pinia from './stores'
 import '@/styles/dtt.scss'
+import '@/styles/platform.scss'
 import { ensureAuth } from '@/api/dtt/request'
 
 const app = createApp(App)
