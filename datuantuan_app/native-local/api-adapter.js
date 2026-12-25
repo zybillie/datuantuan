@@ -33,7 +33,8 @@ var DIRECT_NATIVE_PREFIXES = [
   '/api/supplier/',
   '/api/goods-library/',
   '/api/follows/',
-  '/api/feeds/'
+  '/api/feeds/',
+  '/api/payments/'
 ];
 
 function safeParseBody(d) {
@@ -494,10 +495,31 @@ function createApiAdapter(deps) {
         if (userData.nickname) res.nick_name = userData.nickname;
         if (userData.avatarUrl) res.avatar = userData.avatarUrl;
         if (userData.shopName && res.shop_status) res.shop_status.shop_name = userData.shopName;
+        var capStatus = String(userData.effective_status || userData.business_status || '');
+        if (capStatus) {
+          res.business_status = String(userData.business_status || capStatus);
+          res.effective_status = capStatus;
+          res.is_closed_temp = (capStatus === 'closed_temp' || capStatus === 'paused');
+          res.is_pending_audit = (capStatus === 'pending_audit');
+          if (res.shop_status && typeof res.shop_status === 'object') {
+            res.shop_status.business_status = capStatus;
+            res.shop_status.closed_temp = res.is_closed_temp;
+          }
+        }
       }
       if (financeData) {
-        res.available_balance = Number(financeData.availableBalanceFen || 0);
-        res.withdrawable_amt = Number(financeData.availableBalanceFen || 0);
+        var availFen = Number(financeData.available_balance_fen !== undefined ? financeData.available_balance_fen : (financeData.availableBalanceFen || 0));
+        var frozenFen = Number(financeData.frozen_balance_fen !== undefined ? financeData.frozen_balance_fen : (financeData.frozenBalanceFen || 0));
+        var debtFen = Number(financeData.debt_fen !== undefined ? financeData.debt_fen : (financeData.debtFen || 0));
+        var withdrawBlocked = Boolean(financeData.withdraw_blocked !== undefined ? financeData.withdraw_blocked : (debtFen > 0));
+        var withdrawBlockedReason = String(financeData.withdraw_blocked_reason || (debtFen > 0 ? ('存在待追回欠款 ' + (debtFen / 100).toFixed(2) + ' 元，暂不可提现') : ''));
+        res.available_balance = availFen;
+        res.withdrawable_amt = availFen;
+        res.limited_balance = frozenFen;
+        res.frozen_balance_fen = frozenFen;
+        res.debt_fen = debtFen;
+        res.withdraw_blocked = withdrawBlocked;
+        res.withdraw_blocked_reason = withdrawBlockedReason;
       }
       if (statsData) {
         if (statsData.catalog && statsData.catalog.totalActivities !== undefined) {
@@ -1120,17 +1142,54 @@ function createApiAdapter(deps) {
         return;
       }
       var f = r.data.result;
+      var availFen = Number(f.available_balance_fen !== undefined ? f.available_balance_fen : (f.availableBalanceFen || 0));
+      var frozenFen = Number(f.frozen_balance_fen !== undefined ? f.frozen_balance_fen : (f.frozenBalanceFen || 0));
+      var debtFen = Number(f.debt_fen !== undefined ? f.debt_fen : (f.debtFen || 0));
+      var withdrawBlocked = Boolean(f.withdraw_blocked !== undefined ? f.withdraw_blocked : (debtFen > 0));
+      var withdrawBlockedReason = String(f.withdraw_blocked_reason || (debtFen > 0 ? ('存在待追回欠款 ' + (debtFen / 100).toFixed(2) + ' 元，暂不可提现') : ''));
       var res = cloneMockResult(u);
       if (u === '/api/ktt_gateway/withdraw/can_withdraw') {
         if (f.accountRealName) res.operator_name = f.accountRealName;
-        res.available_balance = Number(f.availableBalanceFen || 0);
-        res.withdrawable_amt = Number(f.availableBalanceFen || 0);
+        res.available_balance = availFen;
+        res.withdrawable_amt = availFen;
+        res.frozen_balance_fen = frozenFen;
+        res.debt_fen = debtFen;
+        res.withdraw_blocked = withdrawBlocked;
+        res.withdraw_blocked_reason = withdrawBlockedReason;
+        if (withdrawBlocked) {
+          res.can_wx_withdraw = false;
+          res.can_bank_withdraw = false;
+          res.disable_withdraw_reason = withdrawBlockedReason;
+          res.cannot_withdraw_reason = withdrawBlockedReason;
+        }
       } else {
-        res.balance_ontheway = 0;
-        res.has_ontheway = false;
+        res.balance_ontheway = frozenFen;
+        res.has_ontheway = frozenFen > 0;
+        res.frozen_balance_fen = frozenFen;
+        res.available_balance_fen = availFen;
+        res.debt_fen = debtFen;
+        res.withdraw_blocked = withdrawBlocked;
+        res.withdraw_blocked_reason = withdrawBlockedReason;
       }
       recordTrace('__apiHits', u);
       deliver(opts, kttOk(res), 200);
+    });
+  }
+
+  function handleWithdrawCancel(u, opts) {
+    var b = safeParseBody(opts.data);
+    var wid = Number(b.withdraw_id || b.withdrawId || b.id || 0);
+    if (!wid) {
+      var q = String(opts.url || '').split('?')[1] || '';
+      var m = q.match(/(?:withdraw_id|withdrawId|id)=(d+)/);
+      if (m) wid = Number(m[1]);
+    }
+    if (!wid) { deliver(opts, kttFail('缺少提现单号', 40001), 200); return; }
+    authRequest('POST', '/api/finance/withdraws/' + wid + '/cancel', {}, function (err, r) {
+      if (err || !r) { deliver(opts, kttFail('撤销提现失败，请稍后重试', 50000), 200); return; }
+      if (!isOk2xx(r) || !r.data.success) { deliverBizError(u, opts, r, 'withdraw_cancel'); return; }
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(r.data.result || { id: wid, status_code: 'cancelled' }), 200);
     });
   }
 
@@ -1187,10 +1246,40 @@ function createApiAdapter(deps) {
     };
   }
 
+  function showBizToast(msg) {
+    if (!msg) return;
+    try {
+      if (typeof wx !== 'undefined' && wx.showToast) {
+        wx.showToast({ title: String(msg).slice(0, 30), icon: 'none', duration: 2600 });
+      }
+    } catch (e) {}
+  }
+
+  function friendlyBizMessage(code, rawMsg) {
+    var c = Number(code || 0);
+    if (c === 40341) return rawMsg || '该团长已休市，暂不可开团或接受新订单';
+    if (c === 40342) return rawMsg || '团长资料待平台审核，暂不可开团或接单';
+    if (c === 40344) return rawMsg || '存在待追回欠款，暂不可提现';
+    if (c === 40962) return rawMsg || '提现单当前状态不允许该操作';
+    if (c === 40963) return rawMsg || '当前支付模式不支持该操作';
+    if (c === 40964) return rawMsg || '支付金额与订单金额不一致';
+    if (c === 42901) return rawMsg || '请求过于频繁，请稍后再试';
+    return rawMsg || '操作失败';
+  }
+
   function deliverBizError(u, opts, r, tag) {
     var d = (r && r.data) || {};
-    recordTrace('__apiBizErrors', u + ':' + tag + ':' + ((r && r.statusCode) || 0));
-    deliver(opts, kttFail(d.error_msg || d.message || '操作失败', d.error_code), 200);
+    var code = Number(d.error_code || (r && r.statusCode) || 4000000);
+    var msg = friendlyBizMessage(code, d.error_msg || d.message || '');
+    recordTrace('__apiBizErrors', u + ':' + tag + ':' + code);
+    if (
+      code === 40341 || code === 40342 || code === 40344 ||
+      code === 40962 || code === 40963 || code === 40964 ||
+      code === 42901 || code === 40303 || code === 40320 || code === 40321
+    ) {
+      showBizToast(msg);
+    }
+    deliver(opts, kttFail(msg, code), 200);
   }
 
   function parseDttActivityId(v) {
@@ -1579,9 +1668,26 @@ function createApiAdapter(deps) {
 
   // 订单状态流转：优先尝试任务约定的 POST /api/orders/:id/{pay|cancel|confirm}，
   // 线上后端尚未提供该路由（404）时回退到已上线的 PUT /api/orders/:id/status
+  function isRouteNotFound404(r) {
+    return !!(r && r.statusCode === 404 && r.data && r.data.message && /not found/i.test(String(r.data.message)));
+  }
+
   function transitionOrder(orderId, action, targetStatus, cb) {
-    authRequest('POST', '/api/orders/' + orderId + '/' + action, {}, function (err, r) {
-      if (!err && r && r.statusCode === 404 && r.data && r.data.message && /not found/i.test(String(r.data.message))) {
+    var primaryPath = action === 'confirm'
+      ? ('/api/orders/' + orderId + '/confirm-receipt')
+      : ('/api/orders/' + orderId + '/' + action);
+    authRequest('POST', primaryPath, {}, function (err, r) {
+      if (!err && isRouteNotFound404(r)) {
+        if (action === 'confirm') {
+          authRequest('POST', '/api/orders/' + orderId + '/confirm', {}, function (err2, r2) {
+            if (!err2 && isRouteNotFound404(r2)) {
+              authRequest('PUT', '/api/orders/' + orderId + '/status', { status: targetStatus }, cb);
+              return;
+            }
+            cb(err2, r2);
+          });
+          return;
+        }
         authRequest('PUT', '/api/orders/' + orderId + '/status', { status: targetStatus }, cb);
         return;
       }
@@ -1943,6 +2049,9 @@ function createApiAdapter(deps) {
       if (needJwt) {
         authRequest(opts.method || 'GET', pathWithQuery, opts.data, function (err, r) {
           if (err || !r) { fallbackToMock(u, opts, 'native_api_err'); return; }
+          if (u === '/api/auth/logout' && r.statusCode >= 200 && r.statusCode < 300) {
+            try { wx.removeStorageSync(JWT_STORAGE_KEY); wx.removeStorageSync(USER_STORAGE_KEY); } catch (e) {}
+          }
           recordTrace('__apiHits', u);
           deliver(opts, r.data, r.statusCode);
         });
@@ -2020,6 +2129,11 @@ function createApiAdapter(deps) {
       u === '/api/collection_activity/activity/withdraw/query_balance_ontheway'
     ) {
       handleWithdrawInfo(u, opts);
+    } else if (
+      u === '/api/ktt_gateway/withdraw/cancel' ||
+      u === '/api/collection_activity/activity/withdraw/cancel'
+    ) {
+      handleWithdrawCancel(u, opts);
     } else if (
       u === '/api/ktt/papeete/activity/query/commodity_warehouse_data' ||
       u === '/api/ktt/papeete/activity/statistics'
