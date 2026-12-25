@@ -79,7 +79,10 @@ export const PLATFORM_MENUS: PlatformMenuGroup[] = [
         key: 'finance',
         title: '资金与佣金',
         icon: 'Wallet',
-        children: [{ path: '/platform/finance', title: '财务对账与佣金', permission: 'finance:read' }],
+        children: [
+            { path: '/platform/finance', title: '财务对账与佣金', permission: 'finance:read' },
+            { path: '/platform/payments/reconcile', title: '支付与三方对账', permission: 'finance:read' },
+        ],
     },
     {
         key: 'risk',
@@ -91,7 +94,10 @@ export const PLATFORM_MENUS: PlatformMenuGroup[] = [
         key: 'settings',
         title: '平台设置',
         icon: 'Setting',
-        children: [{ path: '/platform/settings', title: '系统设置', permission: 'settings:read' }],
+        children: [
+            { path: '/platform/settings', title: '系统设置', permission: 'settings:read' },
+            { path: '/platform/payments/config', title: '支付配置', permission: 'settings:read' },
+        ],
     },
 ]
 
@@ -104,6 +110,23 @@ export function hasPlatformPermission(actor: PlatformMenuActor | null | undefine
     if (permissions.includes(perm)) return true
     const [mod] = perm.split(':')
     return Boolean(mod) && permissions.includes(`${mod}:*`)
+}
+
+export function canPlatform(actor: PlatformMenuActor | null | undefined, ...perms: string[]): boolean {
+    return perms.some((perm) => hasPlatformPermission(actor, perm))
+}
+
+export function findPlatformMenuPermission(path: string): string | undefined {
+    for (const group of PLATFORM_MENUS) {
+        const child = group.children.find((item) => item.path === path)
+        if (child) return child.permission
+    }
+    return undefined
+}
+
+export function firstAllowedPlatformPath(actor: PlatformMenuActor | null | undefined): string {
+    const menus = filterPlatformMenus(actor)
+    return menus[0]?.children[0]?.path || '/platform/dashboard'
 }
 
 export function filterPlatformMenus(

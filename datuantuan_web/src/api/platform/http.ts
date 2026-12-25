@@ -12,6 +12,7 @@ import {
     setPlatformToken,
     type PlatformActor,
 } from './auth'
+import { PLATFORM_ERROR_MESSAGES } from './labels'
 
 export interface PageResult<T> {
     page: number
@@ -61,18 +62,27 @@ export function bool(value: unknown): boolean {
     return value === true || value === 1 || value === '1' || value === 'true'
 }
 
+export function mappedPlatformError(errorCode: number, fallback = ''): string {
+    return PLATFORM_ERROR_MESSAGES[errorCode] || fallback
+}
+
 export function errorMessage(error: unknown, fallback = '接口请求失败'): string {
     const rec = asRecord(error)
     const nested = asRecord(rec.response)
     const data = asRecord(nested.data)
+    const errorCode = Number(data.error_code || rec.error_code || 0)
+    const mapped = mappedPlatformError(errorCode)
     const backendMsg = str(data.error_msg || rec.message)
-    if (backendMsg && backendMsg !== 'Network Error' && !/^Request failed with status code/.test(backendMsg)) {
+    if (backendMsg && backendMsg !== 'Network Error' && backendMsg !== '请求失败' && !/^Request failed with status code/.test(backendMsg)) {
         return backendMsg
     }
+    if (mapped) return mapped
     const status = Number(nested.status || rec.status || 0)
     if (status === 404) return `${fallback}（接口不存在或尚未接通）`
     if (status === 403) return `${fallback}（无权限）`
     if (status === 401) return `${fallback}（未登录）`
+    if (status === 409) return `${fallback}（状态冲突）`
+    if (status === 429) return `${fallback}（操作过于频繁）`
     if (error instanceof Error && error.message === 'Network Error') {
         return `${fallback}（网络未连通）`
     }
@@ -119,11 +129,20 @@ function isLoginEndpoint(url: string): boolean {
     return url.includes('/api/platform/auth/login')
 }
 
+function isNonAuthBusinessError(status: number, errorCode: number): boolean {
+    if (status === 403 || status === 409 || status === 429) return true
+    if (errorCode >= 40300 && errorCode < 40400) return true
+    if (errorCode >= 40900 && errorCode < 41000) return true
+    if (errorCode >= 42900 && errorCode < 43000) return true
+    return false
+}
+
 function shouldForcePlatformLogin(error: unknown, url: string): boolean {
     if (isLoginEndpoint(url)) return false
     const { status, errorCode, message } = readErrorMeta(error)
-    if (status === 401 || errorCode === 40101 || errorCode === 40102 || errorCode === 40103) return true
-    if (message.includes('未登录') || message.includes('登录态')) return true
+    if (isNonAuthBusinessError(status, errorCode)) return false
+    if (status === 401 || errorCode === 40101 || errorCode === 40102 || errorCode === 40103 || errorCode === 40105) return true
+    if (status !== 403 && (message.includes('未登录') || message.includes('登录态已失效'))) return true
     if (status === 403 || errorCode === 40301) {
         if (errorCode === 40302) return false
         if (message.includes('缺少权限')) return false
@@ -134,7 +153,8 @@ function shouldForcePlatformLogin(error: unknown, url: string): boolean {
 
 function wrapPlatformError(error: unknown): PlatformApiError {
     const { status, errorCode, message } = readErrorMeta(error)
-    const wrapped = new Error(message || errorMessage(error)) as PlatformApiError
+    const mapped = mappedPlatformError(errorCode)
+    const wrapped = new Error(message || mapped || errorMessage(error)) as PlatformApiError
     wrapped.error_code = errorCode || undefined
     wrapped.status = status || undefined
     return wrapped
@@ -187,9 +207,14 @@ export async function platformRequest<T = unknown>(config: {
 
 function buildLoginBody(account: string, password: string): Record<string, string> {
     const value = account.trim()
+    const secret = String(password || '').trim()
+    if (!secret) {
+        throw new Error('平台登录必须提交密码')
+    }
     const body: Record<string, string> = {
         account: value,
-        password,
+        username: value,
+        password: secret,
     }
     if (isPlatformPhone(value)) {
         body.phone = value
@@ -217,7 +242,11 @@ async function postPlatformLogin(body: Record<string, string>) {
 }
 
 export async function loginPlatformAdmin(account: string, password: string): Promise<PlatformActor> {
-    const primary = buildLoginBody(account, password)
+    const secret = String(password || '').trim()
+    if (!secret) {
+        throw new Error('平台登录必须提交密码')
+    }
+    const primary = buildLoginBody(account, secret)
     try {
         const parsed = await postPlatformLogin(primary)
         setPlatformToken(parsed.token)
@@ -230,7 +259,7 @@ export async function loginPlatformAdmin(account: string, password: string): Pro
             account: demo.phone,
             phone: demo.phone,
             username: demo.username,
-            password,
+            password: secret,
         })
         setPlatformToken(parsed.token)
         setPlatformActor(parsed.actor)

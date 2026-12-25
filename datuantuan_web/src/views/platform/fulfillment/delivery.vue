@@ -38,6 +38,18 @@
                     <el-table-column label="团类型" width="100">
                         <template #default="{ row }">{{ row.activityType === 'presale' ? `预售 ${row.deliveryDays} 天` : '普通团' }}</template>
                     </el-table-column>
+                    <el-table-column v-if="canConfirm" label="操作" width="150" fixed="right">
+                        <template #default="{ row }">
+                            <el-button
+                                link
+                                type="primary"
+                                :disabled="Boolean(row.confirmReceiptAt)"
+                                @click="confirmReceipt(row)"
+                            >
+                                {{ row.confirmReceiptAt ? '已确认收货' : '平台代确认收货' }}
+                            </el-button>
+                        </template>
+                    </el-table-column>
                 </el-table>
                 <div class="platform-pagination">
                     <el-pagination v-model:current-page="page" layout="total, prev, pager, next" :total="total" @current-change="load" />
@@ -48,10 +60,13 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
-import { fetchPlatformDelivery } from '@/api/platform'
+import { getPlatformActor } from '@/api/platform/auth'
+import { canPlatform } from '@/config/platformMenu'
+import { confirmPlatformReceipt, fetchPlatformDelivery } from '@/api/platform'
 import type { PlatformDelivery } from '@/api/platform/types'
 
 const loading = ref(false)
@@ -61,6 +76,7 @@ const total = ref(0)
 const page = ref(1)
 const keyword = ref('')
 const riskOnly = ref('')
+const canConfirm = computed(() => canPlatform(getPlatformActor(), 'fulfillment:write'))
 
 async function load() {
     loading.value = true
@@ -86,6 +102,23 @@ async function load() {
 function search() {
     page.value = 1
     void load()
+}
+
+async function confirmReceipt(row: PlatformDelivery) {
+    const orderId = row.orderId || row.id
+    if (!orderId) {
+        ElMessage.warning('缺少订单 ID，无法代确认收货')
+        return
+    }
+    try {
+        await ElMessageBox.confirm(`确认为订单 ${row.orderSn || orderId} 代确认收货？`, '平台代确认收货', { type: 'warning' })
+        await confirmPlatformReceipt(orderId)
+        ElMessage.success('已代确认收货')
+        await load()
+    } catch (err) {
+        if (err === 'cancel' || err === 'close') return
+        ElMessage.error(errorMessage(err, '代确认收货失败'))
+    }
 }
 
 onMounted(() => {

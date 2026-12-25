@@ -197,6 +197,7 @@ import { computed, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { DTT_SIDEBAR_MENUS } from '@/config/menu'
+import { logoutCaptainSession } from '@/api/dtt/request'
 
 const route = useRoute()
 const router = useRouter()
@@ -268,9 +269,10 @@ const headerBreadcrumbs = computed(() => {
     return Array.isArray(list) ? list : []
 })
 
-function handleAccountCommand(cmd: string) {
+async function handleAccountCommand(cmd: string) {
     if (cmd === 'logout') {
-        ElMessage.info('当前处于演示登录态')
+        await logoutCaptainSession()
+        ElMessage.success('已退出登录')
         return
     }
     router.push(cmd)

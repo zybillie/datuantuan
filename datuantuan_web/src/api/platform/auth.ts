@@ -26,6 +26,7 @@ export const PLATFORM_DEMO_ACCOUNTS: PlatformDemoAccount[] = [
     { roleName: '商品审核员', username: 'platform_auditor', phone: '13700009003', password: PLATFORM_DEMO_PASSWORD },
     { roleName: '财务结算员', username: 'platform_finance', phone: '13700009004', password: PLATFORM_DEMO_PASSWORD },
     { roleName: '客服/履约专员', username: 'platform_cs', phone: '13700009005', password: PLATFORM_DEMO_PASSWORD },
+    { roleName: '出纳员', username: 'platform_cashier', phone: '13700009006', password: PLATFORM_DEMO_PASSWORD },
 ]
 
 type AuthFailureHandler = (redirectPath: string) => void

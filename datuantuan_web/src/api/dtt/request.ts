@@ -102,11 +102,27 @@ service.interceptors.request.use((config) => {
   return config
 })
 
+const DTT_ERROR_MESSAGES: Record<number, string> = {
+  40105: '登录已失效或免密登录已关闭，请重新登录',
+  40341: '当前团长状态不允许该操作（休市、风控冻结或已停用）',
+  40342: '账户存在待追回欠款，提现已被拦截',
+  40343: '审打分离：不可由初审人本人确认打款',
+  40344: '当前账号无权执行该操作',
+  40962: '订单或资金状态已变更，请刷新后重试',
+  40963: '当前为模拟支付模式，无法同步微信账单',
+  40964: '对账数据冲突，请检查后重试',
+  42901: '操作过于频繁，请稍后再试',
+}
+
+function friendlyDttError(errorCode: number, fallback: string): string {
+  return DTT_ERROR_MESSAGES[errorCode] || fallback
+}
+
 function unwrapEnvelope<T>(payload: unknown): T {
   if (payload && typeof payload === 'object' && 'success' in (payload as BackendEnvelope)) {
     const env = payload as BackendEnvelope<T>
     if (!env.success) {
-      const err = new Error(env.error_msg || '请求失败') as Error & { error_code?: number }
+      const err = new Error(friendlyDttError(env.error_code, env.error_msg || '请求失败')) as Error & { error_code?: number }
       err.error_code = env.error_code
       throw err
     }
@@ -165,8 +181,12 @@ export async function fetchCurrentUser() {
 
 function isUnauthorized(error: any): boolean {
   const status = error?.response?.status
-  const code = error?.response?.data?.error_code
-  return status === 401 || code === 40101 || code === 40102
+  const code = Number(error?.response?.data?.error_code || 0)
+  if (status === 403 || status === 409 || status === 429) return false
+  if (code >= 40300 && code < 40400) return false
+  if (code >= 40900 && code < 41000) return false
+  if (code >= 42900 && code < 43000) return false
+  return status === 401 || code === 40101 || code === 40102 || code === 40105
 }
 
 export async function apiRequest<T = any>(config: AxiosRequestConfig, retried = false): Promise<T> {
@@ -194,13 +214,38 @@ export async function apiRequest<T = any>(config: AxiosRequestConfig, retried = 
       return apiRequest<T>(config, true)
     }
     const backendMsg = error?.response?.data?.error_msg
-    if (backendMsg) {
-      const wrapped = new Error(backendMsg) as Error & { error_code?: number; status?: number }
-      wrapped.error_code = error.response.data.error_code
-      wrapped.status = error.response.status
+    const errorCode = Number(error?.response?.data?.error_code || error?.error_code || 0)
+    if (backendMsg || errorCode) {
+      const wrapped = new Error(friendlyDttError(errorCode, backendMsg || '请求失败')) as Error & { error_code?: number; status?: number }
+      wrapped.error_code = errorCode || error.response?.data?.error_code
+      wrapped.status = error.response?.status
       throw wrapped
     }
     throw error
+  }
+}
+
+export async function logoutCaptainSession(): Promise<void> {
+  const token = getStoredToken()
+  try {
+    if (token) {
+      await axios.post(
+        `${resolveApiOrigin()}/api/auth/logout`,
+        {},
+        {
+          timeout: 8000,
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+            'ktt-token': token,
+          },
+        },
+      )
+    }
+  } catch {
+    // 团长端登出接口失败时仍清理本地登录态
+  } finally {
+    clearAuthStorage()
   }
 }
 

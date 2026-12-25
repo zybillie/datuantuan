@@ -48,9 +48,9 @@
                         </template>
                     </el-table-column>
                     <el-table-column prop="groupName" label="所属分组" width="110" />
-                    <el-table-column label="营业与风控态" width="120">
+                    <el-table-column label="营业与风控态" width="130">
                         <template #default="{ row }">
-                            <el-tag size="small" :type="row.businessStatus === 'active' ? 'success' : 'warning'">{{ row.businessStatus }}</el-tag>
+                            <el-tag size="small" :type="captainStatusType(row.effectiveStatus)">{{ captainStatusText(row.effectiveStatus) }}</el-tag>
                         </template>
                     </el-table-column>
                     <el-table-column label="PC / 自建赋能标" width="140">
@@ -75,9 +75,21 @@
                     </el-table-column>
                     <el-table-column prop="reputationLevel" label="履约评分" width="100" />
                     <el-table-column prop="lastOpenedAt" label="最近开团日" width="140" />
-                    <el-table-column label="操作" width="180" fixed="right">
+                    <el-table-column label="操作" width="280" fixed="right">
                         <template #default="{ row }">
                             <el-button link type="primary" @click="openDetail(row)">赋能配置</el-button>
+                            <el-select
+                                v-if="canWrite"
+                                :model-value="statusDraft(row)"
+                                size="small"
+                                style="width: 118px; margin: 0 6px"
+                                @change="(value: string) => changeStatus(row, value)"
+                            >
+                                <el-option label="待审核" value="pending_audit" />
+                                <el-option label="正常营业" value="active" />
+                                <el-option label="休市" value="closed_temp" />
+                                <el-option label="风控冻结" value="risk_frozen" />
+                            </el-select>
                             <el-button link @click="audit(row, 'approve')">审核</el-button>
                             <el-button link type="danger" @click="audit(row, 'disable')">停用</el-button>
                         </template>
@@ -92,6 +104,14 @@
         <el-drawer v-model="drawerVisible" title="供货团长设置" size="480px">
             <template v-if="current">
                 <el-form label-width="160px">
+                    <el-form-item label="营业状态">
+                        <el-select v-model="empower.businessStatus" style="width: 100%">
+                            <el-option label="待审核" value="pending_audit" />
+                            <el-option label="正常营业" value="active" />
+                            <el-option label="休市" value="closed_temp" />
+                            <el-option label="风控冻结" value="risk_frozen" />
+                        </el-select>
+                    </el-form-item>
                     <el-form-item label="PC 端使用权限"><el-switch v-model="empower.enablePcAdmin" /></el-form-item>
                     <el-form-item label="允许自建商品"><el-switch v-model="empower.enableSelfGoods" /></el-form-item>
                     <el-form-item label="成本价可见"><el-switch v-model="empower.enableCostPriceVisible" /></el-form-item>
@@ -101,6 +121,12 @@
                     <el-form-item label="店铺帮卖分销资格"><el-switch v-model="empower.enableShopResell" /></el-form-item>
                 </el-form>
                 <el-alert type="warning" :closable="false" title="关闭后小程序保留入口，并提示「暂无权限 / 请联系平台开通」。店铺帮卖关闭后下游对应商品自动下架。" />
+                <el-alert
+                    style="margin-top: 8px"
+                    type="info"
+                    :closable="false"
+                    title="休市（closed_temp）会拦截新开团与新订单，已支付订单仍可继续履约与售后。"
+                />
                 <div style="margin-top: 16px">
                     <el-button type="primary" @click="saveEmpower">保存赋能设置</el-button>
                     <el-button @click="router.push('/platform/captains/resell')">查看下级帮卖团长</el-button>
@@ -112,11 +138,14 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
+import { getPlatformActor } from '@/api/platform/auth'
+import { canPlatform } from '@/config/platformMenu'
+import { captainStatusText, captainStatusType } from '@/api/platform/labels'
 import { auditPlatformCaptain, empowerPlatformCaptain, fetchPlatformCaptains, yuanText } from '@/api/platform'
 import type { PlatformCaptain } from '@/api/platform/types'
 
@@ -129,7 +158,9 @@ const page = ref(1)
 const drawerVisible = ref(false)
 const current = ref<PlatformCaptain | null>(null)
 const filters = reactive({ range: '30d', keyword: '', auditStatus: '', reputation: '' })
+const canWrite = computed(() => canPlatform(getPlatformActor(), 'captains:write'))
 const empower = reactive({
+    businessStatus: 'active',
     enablePcAdmin: false,
     enableSelfGoods: false,
     enableCostPriceVisible: false,
@@ -175,8 +206,16 @@ function reset() {
     search()
 }
 
+function statusDraft(row: PlatformCaptain) {
+    const status = row.effectiveStatus || row.businessStatus
+    if (status === 'paused') return 'closed_temp'
+    if (status === 'disabled') return row.businessStatus || 'active'
+    return status || 'active'
+}
+
 function openDetail(row: PlatformCaptain) {
     current.value = row
+    empower.businessStatus = statusDraft(row)
     empower.enablePcAdmin = row.enablePcAdmin
     empower.enableSelfGoods = row.enableSelfGoods
     empower.enableCostPriceVisible = row.enableCostPriceVisible
@@ -191,6 +230,7 @@ async function saveEmpower() {
     if (!current.value) return
     try {
         await empowerPlatformCaptain(current.value.id, {
+            business_status: empower.businessStatus,
             enable_pc_admin: empower.enablePcAdmin ? 1 : 0,
             enable_self_goods: empower.enableSelfGoods ? 1 : 0,
             enable_cost_price_visible: empower.enableCostPriceVisible ? 1 : 0,
@@ -204,6 +244,16 @@ async function saveEmpower() {
         await load()
     } catch (err) {
         ElMessage.error(errorMessage(err, '赋能保存失败'))
+    }
+}
+
+async function changeStatus(row: PlatformCaptain, businessStatus: string) {
+    try {
+        await empowerPlatformCaptain(row.id, { business_status: businessStatus })
+        ElMessage.success(businessStatus === 'closed_temp' ? '已设为休市：拦截新开团与新订单，已支付订单仍可履约售后' : '团长营业状态已更新')
+        await load()
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '营业状态更新失败'))
     }
 }
 
