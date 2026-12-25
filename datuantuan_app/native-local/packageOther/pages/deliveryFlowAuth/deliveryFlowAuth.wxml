@@ -2,10 +2,10 @@
     <el hideHome usePlace title=""></el>
     <view class="ul" style=" height: calc(100vh - {{navBarHeight}}px);" wx:if="{{showAuthPhonePage}}">
         <view class="um"></view>
-        <view class="t">{{name}}邀请你授权快团团</view>
-        <view class="dl">完成快团团授权后才可获取完整服务，准确定位分享或购买信息</view>
+        <view class="t">{{name}}邀请你授权大团团</view>
+        <view class="dl">完成大团团授权后才可获取完整服务，准确定位分享或购买信息</view>
         <b8 bind:btnTap="{{hasAccount?'handleHasAccount':''}}" bind:getPhoneNumber="{{hasAccount?'':'phoneRiskAuthOverload'}}" disabled="{{loading}}" externalClass="uo {{loading?'flb':''}}" openType="{{hasAccount?'':'getPhoneNumber'}}" style="display: contents;">
-            <b9 text="{{loading?'加载中...':'授权快团团'}}"></b9>
+            <b9 text="{{loading?'加载中...':'授权大团团'}}"></b9>
         </b8>
         <view class="gw">授权后即表示您同意<text bind:tap="readProtocol" class="j2">《用户授权协议》</text>
         </view>

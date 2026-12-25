@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace title="{{title}}"></el>
     <view class="byr">
-        <eg focus bindonSearch="handleSearch" exClsSearchClass="bys" placeholder="{{isB?'搜索快团团昵称/微信昵称/聊天记录':'搜索快团团昵称/微信昵称'}}" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
+        <eg focus bindonSearch="handleSearch" exClsSearchClass="bys" placeholder="{{isB?'搜索大团团昵称/微信昵称/聊天记录':'搜索大团团昵称/微信昵称'}}" placeholderStyle="color: #9C9C9C" searchValue="{{searchValue}}"></eg>
     </view>
     <view class="fks" wx:if="{{isB&&conversations.length&&messageConversations.length}}">
         <view bind:tap="selectedPanel" class="b2c" data-type="{{SEARCH_TAB_TYPE.member}}">

@@ -44,7 +44,7 @@
         <view class="efv">
             <e useNew log="5896547">
                 <view class="t">素材添加成功</view>
-                <view class="a_-">添加成功后同步生成快团团App动态</view>
+                <view class="a_-">添加成功后同步生成大团团电脑端动态</view>
                 <view bindtap="handleCloseSuccessPopup" class="bm1 uo" data-log="5896550">继续生成素材</view>
                 <view bindtap="handleBack" class="bm1 a76" data-log="5896552">完成</view>
             </e>
@@ -54,7 +54,7 @@
         <view class="efw">
             <e useNew log="5896542">
                 <view class="t">生成素材</view>
-                <view class="a_-">添加后将生成团购素材和快团团App动态</view>
+                <view class="a_-">添加后将生成团购素材和大团团电脑端动态</view>
                 <view bindtap="handleAddByAlbum" class="efx" data-log="5896543" data-path="showXcGuidePopup">
                     <view class="left">
                         <view class="an_">1</view>
@@ -64,7 +64,7 @@
                 </view>
                 <view bindtap="handleToWeb" class="efx awo" data-log="5896545">
                     <view class="left">
-                        <view class="an_">2</view> 为何生成快团团App动态？ </view>
+                        <view class="an_">2</view> 为何生成大团团电脑端动态？ </view>
                     <view class="ev"></view>
                 </view>
             </e>

@@ -1,10 +1,10 @@
 /**
  * 大团团小程序 — 帮卖 / 团长管理员 数据适配（feat/mp-resell-and-captain-admins）
- * - 把逆向小程序既有的快团团帮卖/管理员接口路径映射到真实后端 /api/resell/* 与 /api/captain/admins/*
+ * - 把逆向小程序既有的大团团帮卖/管理员接口路径映射到真实后端 /api/resell/* 与 /api/captain/admins/*
  * - 仅做请求/响应数据转换，不改动任何页面 WXML/WXSS 布局与样式
  * - 错误码兜底：40310 赋能关闭（保留入口并提示「暂无权限，请联系平台开通」）、
  *   40320/40321 团长管理员硬隔离 / 权限开关未开启、40903 退款佣金扣回余额不足、40901 龙虎榜单期生效冲突
- * - 网络异常时回退 mock-data.js 兜底（与既有 api-adapter 行为一致）
+ * - 网络异常时如实返回错误，不回放任何抓包假数据
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -420,7 +420,7 @@
       var kw = String(pick(b, 'search_key_word', 'keyword', 'search_value') || '').trim();
       loadFollowerContext(function (e, ctx, bad) {
         if (e) { netFallback(u, opts, 'follower_list_net'); return; }
-        if (!ctx) { deliverError(u, opts, bad, 'follower_list'); return; }
+        if (!ctx) { if (bad && (bad.status === 403 || bad.status === 401)) { deliverOk(u, opts, { list: [], total: 0, has_more: false, nx_pull_id: 0, next_pull_id: 0 }); return; } deliverError(u, opts, bad, 'follower_list'); return; }
         var rows = buildFollowerRows(ctx.members, ctx.admins, ctx.relations);
         if (kw) rows = rows.filter(function (r) { return String(r.nickname).indexOf(kw) >= 0; });
         var start = (pp.page - 1) * pp.size;
@@ -441,7 +441,7 @@
     H.followerTotal = function (u, opts) {
       loadFollowerContext(function (e, ctx, bad) {
         if (e) { netFallback(u, opts, 'follower_total_net'); return; }
-        if (!ctx) { deliverError(u, opts, bad, 'follower_total'); return; }
+        if (!ctx) { if (bad && (bad.status === 403 || bad.status === 401)) { var emptyP = dualKeys({ supply_cnt: 0, help_sell_cnt: 0, blacklist_cnt: 0, total: 0, subscribe_cnt: 0, admin_cnt: 0, server_time: Math.floor(Date.now() / 1000) }); recordTrace('__apiHits', u); deliver(opts, Object.assign({ success: true, error_code: 1000000, errorCode: 1000000, result: emptyP }, emptyP), 200); return; } deliverError(u, opts, bad, 'follower_total'); return; }
         var adminCnt = ctx.admins.filter(function (a) { return a.status === 'active'; }).length;
         var hs = ctx.relations.filter(function (r) { return r.audit_status === 'approved'; }).length;
         var payload = dualKeys({ supply_cnt: 0, help_sell_cnt: hs, blacklist_cnt: 0, total: ctx.total, subscribe_cnt: 0, admin_cnt: adminCnt, server_time: Math.floor(Date.now() / 1000) });
@@ -595,7 +595,7 @@
     H.adminList = function (u, opts) {
       fetchAdmins(function (e, admins, bad) {
         if (e) { netFallback(u, opts, 'admin_list_net'); return; }
-        if (!admins) { deliverError(u, opts, bad, 'admin_list'); return; }
+        if (!admins) { if (bad && (bad.status === 403 || bad.status === 401)) { deliverOk(u, opts, { list: [], total: 0, has_more: false }); return; } deliverError(u, opts, bad, 'admin_list'); return; }
         var list = admins.filter(function (a) { return a.status !== 'revoked'; }).map(function (a) {
           return {
             admin_id: num(a.id),
@@ -684,7 +684,7 @@
       if (gid !== undefined && num(gid) > 0) qs += '&group_id=' + num(gid);
       call('GET', '/api/resell/supply/captains' + qs, undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'supply_owner_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'supply_owner'); return; }
+        if (!isOk(r)) { if (r && (r.status === 403 || r.status === 401)) { var emptyOut = { total: 0, has_more: false, list: [] }; emptyOut[key] = []; deliverOk(u, opts, emptyOut); return; } deliverError(u, opts, r, 'supply_owner'); return; }
         var res = resultOf(r);
         var rows = (res.list || []).map(relationRow);
         if (extraFilter) rows = rows.filter(extraFilter);
@@ -696,14 +696,38 @@
         deliverOk(u, opts, out);
       });
     }
-    H.supplyOwnerList = function (u, opts) { supplyOwnerListCommon(u, opts, 'supply_owner_info_volist', function (x) { return x.audit_status === 'approved'; }); };
+    // 「我的供货团长」：当前团长作为帮卖方所对接的供货团长，取 /api/resell/relations 的 as_resell
+    H.supplyOwnerList = function (u, opts) {
+      if (u !== '/api/ktt_gateway/rec_help_sell/page_query_supply_owner') {
+        supplyOwnerListCommon(u, opts, 'supply_owner_info_volist', function (x) { return x.audit_status === 'approved'; });
+        return;
+      }
+      var b = Object.assign({}, queryOf(opts), bodyOf(opts, safeParseBody));
+      call('GET', '/api/resell/relations', undefined, function (e, r) {
+        if (e) { netFallback(u, opts, 'supply_owner_net'); return; }
+        if (!isOk(r)) { if (r && (r.status === 403 || r.status === 401)) { deliverOk(u, opts, { total: 0, has_more: false, list: [], supply_owner_info_volist: [] }); return; } deliverError(u, opts, r, 'supply_owner'); return; }
+        var rel = resultOf(r);
+        var src = Array.isArray(rel.as_resell) ? rel.as_resell : ((rel.as_resell && rel.as_resell.list) || []);
+        var kw = String(pick(b, 'keyword', 'keywords', 'nickname_keyword', 'search_key_word') || '').trim();
+        var rows = src.filter(function (x) { return !x.audit_status || x.audit_status === 'approved'; }).map(function (x) {
+          var row = relationRow(x);
+          row.user_no = captainNoOf(x.supply_captain_id);
+          row.user_id = num(x.supply_captain_id);
+          row.nick_name = x.supply_captain_nickname || '供货团长';
+          row.nickname = row.nick_name;
+          return row;
+        });
+        if (kw) rows = rows.filter(function (x) { return String(x.nick_name).indexOf(kw) >= 0; });
+        deliverOk(u, opts, { total: rows.length, has_more: false, list: rows, supply_owner_info_volist: rows });
+      });
+    };
     H.exclusiveList = function (u, opts) { supplyOwnerListCommon(u, opts, 'dedicated_help_sell_volist', function (x) { return x.audit_status === 'approved'; }); };
     H.referralList = function (u, opts) { supplyOwnerListCommon(u, opts, 'rec_help_sell_comm_volist', function (x) { return x.referrer_captain_id > 0; }); };
 
     H.layerManage = function (u, opts) {
       fetchRelations(function (e, rels, bad) {
         if (e) { netFallback(u, opts, 'layer_net'); return; }
-        if (!rels) { deliverError(u, opts, bad, 'layer'); return; }
+        if (!rels) { if (bad && (bad.status === 403 || bad.status === 401)) { deliverOk(u, opts, { help_sell_layer_manage_stat_vo: { eff_help_sell_cnt: 0, wom_lvl: 0, has_data: false, ngtive_scr_rto: 0 } }); return; } deliverError(u, opts, bad, 'layer'); return; }
         var eff = rels.filter(function (r) { return r.audit_status === 'approved'; }).length;
         deliverOk(u, opts, { help_sell_layer_manage_stat_vo: { eff_help_sell_cnt: eff, wom_lvl: 0, has_data: eff > 0, ngtive_scr_rto: 0 } });
       });
@@ -712,7 +736,14 @@
     H.cfgInfo = function (u, opts) {
       call('GET', '/api/resell/supply/settings', undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'cfg_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'cfg'); return; }
+        if (!isOk(r)) {
+          // 非供货团长或赋能未开启时不弹「暂无权限」，按默认配置返回，保证团长管理页可正常展示列表
+          if (r && (r.status === 403)) {
+            deliverOk(u, opts, { wait_audit_cnt: 0, audit_switch: 0, referral_enabled: 0, rec_commission_rate: 0 });
+            return;
+          }
+          deliverError(u, opts, r, 'cfg'); return;
+        }
         var s = resultOf(r);
         call('GET', '/api/resell/supply/captains?audit_status=pending&page=1&pageSize=1', undefined, function (e2, pr) {
           var wait = !e2 && pr && isOk(pr) ? num(resultOf(pr).total) : 0;
@@ -741,7 +772,7 @@
       var pp = pageParams(b, {});
       call('GET', '/api/resell/supply/captains?audit_status=pending&page=' + pp.page + '&pageSize=' + pp.size, undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'audit_list_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'audit_list'); return; }
+        if (!isOk(r)) { if (r && (r.status === 403 || r.status === 401)) { deliverOk(u, opts, { recommend_help_sell_info_volist: [], list: [], total: 0 }); return; } deliverError(u, opts, r, 'audit_list'); return; }
         var res = resultOf(r);
         var kw = String(pick(b, 'keywords', 'keyword') || '').trim();
         var rows = (res.list || []).map(function (x) {
@@ -809,7 +840,7 @@
     H.groupOverview = function (u, opts) {
       call('GET', '/api/resell/supply/groups', undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'group_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'group'); return; }
+        if (!isOk(r)) { if (r && (r.status === 403 || r.status === 401)) { deliverOk(u, opts, { owner_group_volist: [], list: [], total: 0 }); return; } deliverError(u, opts, r, 'group'); return; }
         var res = resultOf(r);
         var rows = (res.list || []).map(function (g) {
           return { group_id: num(g.id), id: num(g.id), group_name: g.name || '', name: g.name || '', total: num(g.member_count), member_count: num(g.member_count) };
@@ -825,7 +856,7 @@
       var qs = '?page=' + pp.page + '&pageSize=' + pp.size + (gid > 0 ? '&group_id=' + gid : '');
       call('GET', '/api/resell/supply/captains' + qs, undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'group_follower_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'group_follower'); return; }
+        if (!isOk(r)) { if (r && (r.status === 403 || r.status === 401)) { deliverOk(u, opts, { list: [], total: 0, has_more: false }); return; } deliverError(u, opts, r, 'group_follower'); return; }
         var res = resultOf(r);
         var rows = (res.list || []).filter(function (x) {
           if (x.audit_status !== 'approved') return false;
@@ -1067,7 +1098,7 @@
     H.commStat = function (u, opts) {
       fetchCommissions({ page: 1, size: 100 }, function (e, res, bad) {
         if (e) { netFallback(u, opts, 'comm_stat_net'); return; }
-        if (!res) { deliverError(u, opts, bad, 'comm_stat'); return; }
+        if (!res) { if (bad && (bad.status === 403 || bad.status === 401)) { deliverOk(u, opts, { is_promoter: false, help_sell_comm_in: 0, ext_supply_comm_in: 0, rec_help_sell_comm_in: 0 }); return; } deliverError(u, opts, bad, 'comm_stat'); return; }
         var sum = res.summary || {};
         var total = num(sum.settled) + num(sum.settleable) + Math.max(num(sum.pending), num(sum.frozen));
         var referral = 0;
@@ -1088,7 +1119,7 @@
     H.referralOverview = function (u, opts) {
       call('GET', '/api/resell/supply/settings', undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'referral_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'referral'); return; }
+        if (!isOk(r)) { if (r && (r.status === 403 || r.status === 401)) { deliverOk(u, opts, { rec_commission_rate: 0, recommend_commission_order_amt: 0, list: [], total: 0 }); return; } deliverError(u, opts, r, 'referral'); return; }
         var s = resultOf(r);
         fetchRelations(function (e2, rels) {
           var cnt = (rels || []).filter(function (x) { return num(x.referrer_captain_id) > 0; }).length;
@@ -1100,7 +1131,7 @@
     H.supplySources = function (u, opts) {
       call('GET', '/api/resell/supply/sources', undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'sources_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'sources'); return; }
+        if (!isOk(r)) { if (r && (r.status === 403 || r.status === 401)) { deliverOk(u, opts, { list: [], total: 0, has_more: false }); return; } deliverError(u, opts, r, 'sources'); return; }
         var res = resultOf(r);
         var rows = (res.list || []).map(function (a) {
           return { activity_no: String(num(a.id)), activity_id: num(a.id), title: a.title || '', activity_title: a.title || '', pic_url: a.cover_url || '', resell_mode: a.config_resell_mode || a.resell_mode || '', commission_type: a.commission_type || '', commission_rate_bp: num(a.commission_rate_bp), min_price_fen: num(a.min_price_fen), status: num(a.status) };
@@ -1181,8 +1212,24 @@
     H.marketTabs = function (u, opts) {
       call('GET', '/api/resell/market/activities', undefined, function (e, r) {
         if (e) { netFallback(u, opts, 'market_net'); return; }
-        if (!isOk(r)) { deliverError(u, opts, r, 'market'); return; }
-        netFallback(u, opts, '');
+        if (!isOk(r)) {
+          if (r && r.status === 403) { deliverOk(u, opts, { list: [], feed_list: [], total: 0, has_more: false }); return; }
+          deliverError(u, opts, r, 'market'); return;
+        }
+        var mk = resultOf(r);
+        var mlist = (mk.list || []).map(function (a) {
+          return {
+            activity_no: 'dtt_act_' + num(a.id),
+            collection_activity_no: 'dtt_act_' + num(a.id),
+            title: a.title || '',
+            cover_url: a.cover_url || '',
+            supply_user_no: captainNoOf(a.supply_captain_id),
+            supply_nick_name: a.supply_captain_nickname || '',
+            commission_rate: num(a.commission_rate_bp) * 10,
+            status: num(a.status)
+          };
+        });
+        deliverOk(u, opts, { list: mlist, feed_list: mlist, total: mlist.length, has_more: false });
       });
     };
 

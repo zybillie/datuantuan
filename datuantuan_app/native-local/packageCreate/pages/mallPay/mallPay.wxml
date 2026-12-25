@@ -1,3 +1,3 @@
 <r style="display: contents">
-    <web-view bindmessage="handleMessage" src="{{src}}"></web-view>
+    <view class="dtt-empty" style="padding: 160rpx 48rpx; text-align: center; color: #9C9C9C; font-size: 28rpx;">该内容暂未开放</view>
 </r>

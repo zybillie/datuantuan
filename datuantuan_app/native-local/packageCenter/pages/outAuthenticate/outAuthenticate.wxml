@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace title="实名认证"></el>
     <view class="cxq" wx:if="{{showAuthPage}}">
-        <view class="cyd">快团团收到您的信息后会尽快联系您并完成实名流程</view>
+        <view class="cyd">大团团收到您的信息后会尽快联系您并完成实名流程</view>
         <view class="crv">
             <view class="crw a82">
                 <view class="cry">境外证件类型</view>

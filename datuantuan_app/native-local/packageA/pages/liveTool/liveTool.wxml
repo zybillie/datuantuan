@@ -1,7 +1,7 @@
 <r style="display: contents">
     <el usePlace title="直播工具"></el>
     <view class="b2a">
-        <view class="b2p"> 快团团电脑端支持专业设备直播，画面更高清 <view bind:tap="copyObsPushLink" class="b2q">复制网址</view>
+        <view class="b2p"> 大团团电脑端支持专业设备直播，画面更高清 <view bind:tap="copyObsPushLink" class="b2q">复制网址</view>
         </view>
         <view class="b2b">
             <view class="b2c">

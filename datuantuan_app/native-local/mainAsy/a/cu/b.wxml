@@ -12,7 +12,7 @@
                     <text class="bxk {{oftenBuyOwnerUserNo===item.userNo?'lz':''}}">{{item.nickName}}</text>
                 </view>
                 <view bind:tap="vL" class="bxh" wx:if="{{topingList.length>=5}}">
-                    <j externalClass="bxj" src="https://promotion.pddpic.com/promo/ktt/wx/1558.png.slim.png"></j>
+                    <j externalClass="bxj" src="/image/group_selected.png"></j>
                     <view class="bxz">
                         <text class="bx0">全部团长</text>
                         <a src="wx/08ab" vClass="d"></a>

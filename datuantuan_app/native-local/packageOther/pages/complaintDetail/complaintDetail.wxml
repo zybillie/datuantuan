@@ -54,7 +54,7 @@
                     <a src="wx/e468"></a> 联系官方客服 </view>
             </block>
             <block wx:else>
-                <view class="dd"> {{detail.reply||'您提交的申诉经审核暂未通过。请认真遵守《快团团用户服务协议》等规定，共同创造良好的社群团购环境。'}} </view>
+                <view class="dd"> {{detail.reply||'您提交的申诉经审核暂未通过。请认真遵守《大团团用户服务协议》等规定，共同创造良好的社群团购环境。'}} </view>
                 <view bindtap="P8" class="btn">再次申诉</view>
             </block>
         </view>

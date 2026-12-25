@@ -1,7 +1,7 @@
 <p overHeader slow bind:close="close" show="{{show}}" title="{{panelTitle}}">
     <view class="hzb" slot="body">
         <scroll-view scrollY class="h5j" wx:if="{{showExportPanel&&!showDatePanel}}">
-            <view class="gr"> 批量导出订单，前往快团团电脑端操作 <view bind:tap="Xr" class="bh3">复制网址</view>
+            <view class="gr"> 批量导出订单，前往大团团电脑端操作 <view bind:tap="Xr" class="bh3">复制网址</view>
             </view>
             <view class="fqf" wx:if="{{conditionList.length>0}}">
                 <view class="lj">筛选条件</view>

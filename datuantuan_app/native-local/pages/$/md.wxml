@@ -1,7 +1,7 @@
 <view class="br0" wx:if="{{goodsInfo.goodsDesc||goodsInfo.videoList.length||goodsInfo.picUrlList.length||goodsinfo.goodsPropertyList.length}}">
     <view class="azl">
         <view class="r7">商品详情</view>
-        <view bind:tap="showCertificationDialog" class="als" wx:if="{{goodsInfo.imageMark&&goodsInfo.imageMark.markId===STAR_GOODS_MARK_ID}}"> 快团团认证商品 <a src="wx/25cf" vClass="azm"></a>
+        <view bind:tap="showCertificationDialog" class="als" wx:if="{{goodsInfo.imageMark&&goodsInfo.imageMark.markId===STAR_GOODS_MARK_ID}}"> 大团团认证商品 <a src="wx/25cf" vClass="azm"></a>
         </view>
     </view>
     <view class="br1" wx:if="{{goodsInfo.goodsDesc}}">

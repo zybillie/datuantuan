@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 
-// 供应商后台（thh.pinduoduo.com）B 线路由：
+// 供应商后台 B 线路由：
 // - 6 个后台主页面统一挂载在 PR #11 已验收的 SupplierLayout.vue 壳子下（经 supplierTrackA.ts children 引入）
 // - #81 /supplier/print/supplier/pendingOrder 保留独立全屏打单平台路由
 // - #86 help_center/investmentPromotion、#87 customer_service、#88 chat 统一沿用 PR #11 已验收版本

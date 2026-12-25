@@ -11,7 +11,7 @@
 
         <el-card shadow="never">
             <div class="ww-toolbar">
-                <el-input v-model="keyword" placeholder="搜索微信昵称 / 快团团昵称 / 手机号" clearable style="width: 260px" />
+                <el-input v-model="keyword" placeholder="搜索微信昵称 / 大团团昵称 / 手机号" clearable style="width: 260px" />
                 <el-select v-model="selectedTag" placeholder="全部客户标签" clearable style="width: 180px">
                     <el-option label="全部客户标签" value="" />
                     <el-option label="高复购回头客" value="高复购回头客" />
@@ -24,7 +24,7 @@
 
             <el-table :data="filteredRows" border stripe style="margin-top: 16px">
                 <el-table-column prop="wxName" label="企微客户昵称" min-width="140" />
-                <el-table-column prop="kttName" label="匹配快团团身份" min-width="150" />
+                <el-table-column prop="kttName" label="匹配大团团身份" min-width="150" />
                 <el-table-column prop="totalSpend" label="累计消费(元)" width="120" />
                 <el-table-column prop="groupCount" label="跟团次数" width="100" />
                 <el-table-column prop="helpSellCount" label="帮卖次数" width="100" />
@@ -46,7 +46,7 @@
         <el-drawer v-model="detailVisible" title="客户画像详情" size="420px">
             <div v-if="currentRow" class="detail-box">
                 <p><strong>企微昵称：</strong>{{ currentRow.wxName }}</p>
-                <p><strong>快团团身份：</strong>{{ currentRow.kttName }}</p>
+                <p><strong>大团团身份：</strong>{{ currentRow.kttName }}</p>
                 <p><strong>跟进员工：</strong>{{ currentRow.owner }}</p>
                 <p><strong>累计消费：</strong>¥{{ currentRow.totalSpend }}</p>
                 <p><strong>跟团次数：</strong>{{ currentRow.groupCount }} 次</p>

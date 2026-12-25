@@ -3,7 +3,7 @@
     <view class="gk">
         <view class="dd">
             <view class="ky">1.</view>
-            <view class="by0">技术服务费全网最低，仅千分之六（特殊场景可能有调整，具体以执行费率为准），而且您还可享受快团团提供的技术服务费返还奖励，<view bindtap="agB" class="a42">点击查看</view>返还奖励详情</view>
+            <view class="by0">技术服务费全网最低，仅千分之六（特殊场景可能有调整，具体以执行费率为准），而且您还可享受大团团提供的技术服务费返还奖励，<view bindtap="agB" class="a42">点击查看</view>返还奖励详情</view>
         </view>
         <view class="dd">
             <view class="ky">2.</view>

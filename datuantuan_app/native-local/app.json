@@ -61,7 +61,7 @@
     "chooseLocation",
     "chooseAddress"
   ],
-  "__usePrivacyCheck__": false,
+  "__usePrivacyCheck__": true,
   "componentFramework": "exparser",
   "tabBar": {
     "color": "#58595B",
@@ -868,5 +868,6 @@
     "packageMain/pages/createGroup/createGroup",
     "packageMain/pages/complexOrderList/complexOrderList",
     "packageMain/pages/chatCenter/index"
-  ]
+  ],
+  "lazyCodeLoading": "requiredComponents"
 }

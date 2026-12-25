@@ -91,7 +91,7 @@
             <view class="buj g2c">
                 <view class="qr-left-part">
                     <view class="g1-">微信扫描二维码关注我，轻松看货传图</view>
-                    <view class="g1-">关注后可在“快团团”App中查看</view>
+                    <view class="g1-">关注后可在“大团团”App中查看</view>
                 </view>
                 <view class="g2a">
                     <a src="wx/8717" vClass="g2b"></a> 点击查看 </view>

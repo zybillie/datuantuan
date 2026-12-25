@@ -6,7 +6,7 @@
             <button bind:tap="onCopyUid" class="fh7">复制uid</button>
             <button bind:tap="handleScan" class="fh7">扫码</button>
             <button bind:tap="handleForward" class="fh7">跳转特定页面</button>
-            <button bind:tap="handleForwardEmbedded" class="fh7">打开快团团（体验版）半屏小程序</button>
+            <button bind:tap="handleForwardEmbedded" class="fh7">打开大团团（体验版）半屏小程序</button>
             <button bind:tap="goWebDefault" class="fh7">默认h5页</button>
             <button bind:tap="goWeb" class="fh7">自定义h5页</button>
             <button bind:tap="traversalPages" class="fh7">遍历页面</button>

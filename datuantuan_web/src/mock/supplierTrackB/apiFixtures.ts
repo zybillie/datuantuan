@@ -1,14 +1,11 @@
-// Desensitized real API response fixtures captured from thh.pinduoduo.com (supplier-spec/apis/)
+// Internal supplier fixtures. External marketplace URLs have been removed.
 // Zero credentials, tokens, cookies, or secrets.
 
-export const EXTERNAL_WB_LOGISTICS_URL =
-    'https://wb.pinduoduo.com/logistics/login?redirect_uri=https%3A%2F%2Fwb.pinduoduo.com%2Flogistics%2Fauth%3Fclient_id%3D7b30e1d7d43942c0814534e45eb3f8a8%26redirect_uri%3Dhttps%3A%2F%2Fktt.pinduoduo.com%2Fprint%2FpendingOrder'
+export const EXTERNAL_WB_LOGISTICS_URL = '/supplier/print/supplier/pendingOrder'
 
-export const EXTERNAL_CASHIER_BILLS_URL =
-    'https://cashier.pinduoduo.com/main/bills?tab=4001&__app_code=106'
+export const EXTERNAL_CASHIER_BILLS_URL = '/supplier/funds'
 
-export const EXTERNAL_OFFICIAL_CS_URL =
-    'https://mobile.yangkeduo.com/kttchat_chat_detail.html'
+export const EXTERNAL_OFFICIAL_CS_URL = ''
 
 export const SUPPLIER_USER_FIXTURE = {
     nick_name: '鲜果邻里严选',
@@ -164,7 +161,12 @@ export const FUNDS_WITHDRAW_LIST_FIXTURE = {
     }
 }
 
-export const DATA_CENTER_UPDATED_DATE = '2026-12-22'
+export const DATA_CENTER_UPDATED_DATE = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+}).format(new Date())
 
 export const DATA_CENTER_OVERVIEW_FIXTURE = {
     success: true,

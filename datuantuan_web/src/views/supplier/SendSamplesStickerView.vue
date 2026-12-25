@@ -188,7 +188,7 @@
                 <text x="270" y="140" text-anchor="middle" font-size="6.5" fill="#64748b">微信扫码看货开团</text>
                 <text x="322" y="140" text-anchor="middle" font-size="6.5" fill="#64748b">扫码添加供货商微信</text>
                 <rect x="256" y="160" width="80" height="22" rx="4" fill="#ecfdf5" />
-                <text x="296" y="174" text-anchor="middle" font-size="7" fill="#15803d">快团团供货商寄样专用</text>
+                <text x="296" y="174" text-anchor="middle" font-size="7" fill="#15803d">大团团供货商寄样专用</text>
               </g>
             </svg>
           </div>

@@ -1,7 +1,7 @@
 <el enableScrollTop hideBack hideHome needResetOnShow bind:showHeaderChange="Mp" bind:tap="Mq" hiddenBorder="{{hsTabsStickied||!isBannerInHeader}}" showHeader="{{false}}" usePlace="{{!isBannerInHeader}}" v2="{{!isBannerInHeader}}">
     <view class="bhv {{showGrayModal?'b2j':''}}">
         <view class="ibo ibq">
-            <g externalClass="un" src="{{isBannerInHeader&&!headerShown?'https://promotion.pddpic.com/promo/ktt/wx/a095.png.slim.png':'https://promotion.pddpic.com/promo/ktt/wx/615b.png.slim.png'}}"></g>
+            <view class="un" style="display:flex;align-items:center;font-weight:700;font-size:36rpx;letter-spacing:2rpx;color:{{isBannerInHeader&&!headerShown?'#FFFFFF':'#07C160'}};">大团团</view>
             <view catchtap="Mn" class="epk {{isBannerInHeader&&!headerShown?'lw':''}}" data-log="4683512" style="{{headerStyle.newSearchStyle}}">
                 <g externalClass="e2g" src="{{imgUtil.getCDNImgURL('wx/ab4a')}}"></g>
                 <block wx:if="{{ifShowText}}">

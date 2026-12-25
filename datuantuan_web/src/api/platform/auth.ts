@@ -13,21 +13,21 @@ export interface PlatformDemoAccount {
     roleName: string
     username: string
     phone: string
-    password: string
 }
 
 export const PLATFORM_TOKEN_KEY = 'dtt_platform_token'
 export const PLATFORM_ACTOR_KEY = 'dtt_platform_actor'
-export const PLATFORM_DEMO_PASSWORD = 'admin123'
 
-export const PLATFORM_DEMO_ACCOUNTS: PlatformDemoAccount[] = [
-    { roleName: '超级管理员', username: 'platform_admin', phone: '13700009001', password: PLATFORM_DEMO_PASSWORD },
-    { roleName: '平台运营', username: 'platform_ops', phone: '13700009002', password: PLATFORM_DEMO_PASSWORD },
-    { roleName: '商品审核员', username: 'platform_auditor', phone: '13700009003', password: PLATFORM_DEMO_PASSWORD },
-    { roleName: '财务结算员', username: 'platform_finance', phone: '13700009004', password: PLATFORM_DEMO_PASSWORD },
-    { roleName: '客服/履约专员', username: 'platform_cs', phone: '13700009005', password: PLATFORM_DEMO_PASSWORD },
-    { roleName: '出纳员', username: 'platform_cashier', phone: '13700009006', password: PLATFORM_DEMO_PASSWORD },
-]
+export const PLATFORM_DEMO_ACCOUNTS: PlatformDemoAccount[] = import.meta.env.DEV
+    ? [
+          { roleName: '超级管理员', username: 'platform_admin', phone: '13700009001' },
+          { roleName: '平台运营', username: 'platform_ops', phone: '13700009002' },
+          { roleName: '商品审核员', username: 'platform_auditor', phone: '13700009003' },
+          { roleName: '财务结算员', username: 'platform_finance', phone: '13700009004' },
+          { roleName: '客服/履约专员', username: 'platform_cs', phone: '13700009005' },
+          { roleName: '出纳员', username: 'platform_cashier', phone: '13700009006' },
+      ]
+    : []
 
 type AuthFailureHandler = (redirectPath: string) => void
 

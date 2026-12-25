@@ -21,7 +21,7 @@
     </view>
     <view class="gnh">
         <view class="gni">
-            <textarea bindinput="handleInputMessage" class="gnj" maxlength="{{messageMaxLength+10}}" placeholder="消息通知将通过快团团公众号发送，用户可在聊天系统消息内接收信息" placeholderClass="b4a" value="{{messageContent}}"></textarea>
+            <textarea bindinput="handleInputMessage" class="gnj" maxlength="{{messageMaxLength+10}}" placeholder="消息通知将通过大团团公众号发送，用户可在聊天系统消息内接收信息" placeholderClass="b4a" value="{{messageContent}}"></textarea>
             <view class="gnk">{{messageContent.length||0}}/{{messageMaxLength}}</view>
         </view>
         <view class="gnl">

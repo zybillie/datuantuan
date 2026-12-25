@@ -38,7 +38,6 @@ export interface ReturnAddressItem {
 export const SUPPLIER_SIDEBAR_MENUS: SupplierMenuItem[] = [
   { id: 1300, title: '首页', path: '/supplier/home', iconKey: 'HomeFilled', activePatterns: ['^/supplier/home'] },
   { id: 111, title: '商品库', path: '/supplier/brand_goods/list', iconKey: 'Goods', activePatterns: ['^/supplier/brand_goods'] },
-  { id: 112, title: '素材团', path: '/supplier/quick_activity/list', iconKey: 'Picture', activePatterns: ['^/supplier/quick_activity'] },
   { id: 113, title: '结算单', path: '/supplier/purchase_pay_list', iconKey: 'Tickets', activePatterns: ['^/supplier/purchase_pay_list'] },
   { id: 114, title: '采购订单', path: '/supplier/purchase_order_list', iconKey: 'Document', activePatterns: ['^/supplier/purchase_order_list'] },
   { id: 115, title: '打印电子面单', path: '/supplier/print/supplier/pendingOrder', iconKey: 'Printer', activePatterns: ['^/supplier/print'], openInNewTab: true },
@@ -47,7 +46,6 @@ export const SUPPLIER_SIDEBAR_MENUS: SupplierMenuItem[] = [
   { id: 118, title: '我的团长', path: '/supplier/follower', iconKey: 'User', activePatterns: ['^/supplier/follower'] },
   { id: 119, title: '资金中心', path: '/supplier/funds', iconKey: 'Coin', activePatterns: ['^/supplier/funds'] },
   { id: 120, title: '数据中心', path: '/supplier/data_center', iconKey: 'DataLine', activePatterns: ['^/supplier/data_center'] },
-  { id: 121, title: '寄样贴纸', path: '/supplier/send_samples_sticker', iconKey: 'Postcard', activePatterns: ['^/supplier/send_samples_sticker'] },
   { id: 122, title: '账号管理', path: '/supplier/identity/base', iconKey: 'Setting', activePatterns: ['^/supplier/identity'] },
   { id: 123, title: '售后设置', path: '/supplier/aftersale_setting', iconKey: 'Service', activePatterns: ['^/supplier/aftersale_setting'] },
 ]
@@ -112,7 +110,7 @@ export const HOME_FAQ_TABS: { name: string; items: string[] }[] = [
     "items": [
       "供货商和团长之间怎么对接？",
       "团长采购需要和供货商签订协议吗？",
-      "快团团的经营方式是怎样的？",
+      "大团团的经营方式是怎样的？",
       "开单前需要做哪些准备工作？",
       "对我有意向的团长从哪里来？",
       "当意向团长主动联系时，应该怎么做？",

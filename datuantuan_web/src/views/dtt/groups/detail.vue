@@ -157,6 +157,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { getGoodsList, getGroupList, loadGoodsList, loadGroupDetail, loadGroupList, updateGroupStatusRemote, type DttGroupActivity } from '@/api/dtt/coreData'
 import { getGoodsImage } from '@/utils/dttMedia'
+import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
 
 interface FollowRecord {
   id: string
@@ -312,7 +313,7 @@ function addComment() {
   commentsByGroup[activity.value.id].unshift({
     id: `c_${Date.now()}`,
     author: '团长',
-    time: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    time: formatChinaDateTimeMinute(),
     content: text
   })
   newComment.value = ''

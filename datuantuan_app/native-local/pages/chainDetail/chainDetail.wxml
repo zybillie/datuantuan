@@ -205,7 +205,7 @@
     <c showClose bind:close="nvBackOrReloadToIndex" wx:if="{{riskErrorMsg}}">
         <view class="bgs">
             <view class="bgt">温馨提示</view>
-            <view class="bgv">{{riskErrorMsg}}，具体请查看<text bindtap="handleViewBanRule" class="ll">《快团团禁发商品和信息管理规范》</text>
+            <view class="bgv">{{riskErrorMsg}}，具体请查看<text bindtap="handleViewBanRule" class="ll">《大团团禁发商品和信息管理规范》</text>
             </view>
             <view bindtap="forwardToArticle" class="bgw">被封禁的团如何处理退款>></view>
         </view>

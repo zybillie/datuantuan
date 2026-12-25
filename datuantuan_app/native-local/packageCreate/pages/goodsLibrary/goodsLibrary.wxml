@@ -22,7 +22,7 @@
         </view>
         <view class="fo" style="padding-top: {{navBarHeight}}px">
             <view class="d6_">
-                <view class="d6-">如需快速编辑商品，前往电脑端 ktt.pinduoduo.com</view>
+                <view class="d6-">如需快速编辑商品，前往电脑端 pf.ntmanong.cn</view>
                 <view bindtap="handleCopy" class="d7a">复制</view>
             </view>
             <view class="d7b">

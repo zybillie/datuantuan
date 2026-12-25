@@ -63,7 +63,7 @@
     <c bind:close="closeRemind" closeType="inner" wx:if="{{showRemindModal}}">
         <view class="dim">
             <view class="din"></view>
-            <view class="dio">快团团安全助手提醒您</view>
+            <view class="dio">大团团安全助手提醒您</view>
             <view class="dip">您的提现金额较大，建议使用银行卡提现，极速到账更安全</view>
             <view bindtap="handleWithdrawCard" class="aab">提现到银行卡(推荐)</view>
             <view bindtap="handleSubmit" class="diq">仍然提现到零钱</view>

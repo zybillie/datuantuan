@@ -43,7 +43,7 @@
         <slot name="empty-list-desc" wx:if="{{customEmpty}}"></slot>
         <block wx:else>
             <view class="bm2">您的素材库为空</view>
-            <view class="bm2">可前往“快团团App”发布动态，自动生成素材</view>
+            <view class="bm2">可前往“大团团电脑端”发布动态，自动生成素材</view>
         </block>
     </bw>
     <s bind:loadMore="loadMoreData" bind:onSearch="handleSearch" hasMore="{{hasMore}}" loading="{{loading}}" noMoreBgColor="#ffffff" noMoreText="" wx:else>

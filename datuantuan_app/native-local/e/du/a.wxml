@@ -7,7 +7,7 @@
                     <view class="h_" id="__img-list-wrap-{{index}}">
                         <view class="h-">
                             <a src="wx/7896" vClass="ia"></a>
-                            <view class="t">快团团</view>
+                            <view class="t">大团团</view>
                         </view>
                         <view class="ic">{{shareCard.title}}</view>
                         <a bind:onError="lr" src="{{item.url}}" vClass="id"></a>

@@ -4,7 +4,7 @@
         <a src="wx/9a5d" vClass="bq" wx:if="{{showClose}}"></a>
         <view class="asv" style="height: {{swiperHeight}}rpx;max-height: 386px;{{loadFinish?'':'display: none'}}">
             <scroll-view scrollY style="height: {{swiperHeight}}rpx;max-height: 386px">
-                <a showImgLoading bind:imgLoadFinish="sb" externalStyle="width: {{autoFixWidth}}rpx; height:100%; border-radius: 8rpx; max-width:516rpx;margin: 0 auto" mode="widthFix" src="{{shareImage.url}}"></a>
+                <a showImgLoading bind:imgLoadFinish="sb" bind:onError="sb" externalStyle="width: {{autoFixWidth}}rpx; height:100%; border-radius: 8rpx; max-width:516rpx;margin: 0 auto" mode="widthFix" src="{{shareImage.url}}"></a>
             </scroll-view>
             <view bind:tap="goToXCMaterial" class="asw" data-tracking-key="POSTER_GENERATE_XC_MATERIAL" wx:if="{{showXCMaterialEntry&&loadFinish}}">
                 <e log="6081827">
@@ -27,7 +27,7 @@
         <swiper bindanimationfinish="UX" current="{{currentIndex}}" duration="250" nextMargin="{{margin}}rpx" previousMargin="{{margin}}rpx" style="width: 100%; height: {{swiperHeight}}rpx;">
             <swiper-item class="asy" wx:for="{{momentsVolist}}" wx:key="index">
                 <view class="gk" style="transform: scale({{currentIndex===index?1:1-depth}})">
-                    <a showImgLoading bind:imgLoadFinish="sb" externalStyle="width: {{autoFixWidth}}rpx;height:100%; border-radius: 8rpx;" mode="heightFix" src="{{item.imgUrlList[0].url}}" wx:if="{{item.type===RESOURCE_TYPE.POSTER}}"></a>
+                    <a showImgLoading bind:imgLoadFinish="sb" bind:onError="sb" externalStyle="width: {{autoFixWidth}}rpx;height:100%; border-radius: 8rpx;" mode="heightFix" src="{{item.imgUrlList[0].url}}" wx:if="{{item.type===RESOURCE_TYPE.POSTER}}"></a>
                     <view class="h_" wx:else>
                         <view class="t" wx:if="{{item.desc}}">{{item.desc}}</view>
                         <scroll-view scrollY class="ux" style="height: {{swiperHeight-(item.descLines?item.descLines*40+90:60)}}rpx;" wx:if="{{item.imgUrlList.length>1}}">
@@ -65,7 +65,7 @@
         <a src="wx/9a5d" vClass="bq" wx:if="{{showClose}}"></a>
         <view class="asv" style="height: {{swiperHeight}}rpx;max-height: 500px">
             <scroll-view scrollY style="height: {{swiperHeight}}rpx; max-height: 500px">
-                <a showImgLoading bind:imgLoadFinish="sb" externalStyle="width: {{autoFixWidth}}rpx; border-radius: 8rpx;display:flex; justify-content: center;margin: 0 auto" mode="widthFix" src="{{shareImage.url}}"></a>
+                <a showImgLoading bind:imgLoadFinish="sb" bind:onError="sb" externalStyle="width: {{autoFixWidth}}rpx; border-radius: 8rpx;display:flex; justify-content: center;margin: 0 auto" mode="widthFix" src="{{shareImage.url}}"></a>
             </scroll-view>
             <view bind:tap="goToXCMaterial" class="asw" data-tracking-key="POSTER_GENERATE_XC_MATERIAL" wx:if="{{showXCMaterialEntry&&loadFinish}}">
                 <e log="6081827">
@@ -88,7 +88,7 @@
         <swiper bindanimationfinish="UX" current="{{currentIndex}}" duration="250" nextMargin="{{margin}}rpx" previousMargin="{{margin}}rpx" style="width: 100%; height: {{swiperHeight}}rpx;">
             <swiper-item class="asy" wx:for="{{momentsVolist}}" wx:key="index">
                 <view class="gk" style="transform: scale({{currentIndex===index?1:1-depth}})">
-                    <a showImgLoading bind:imgLoadFinish="sb" externalStyle="width: {{autoFixWidth}}rpx; border-radius: 8rpx;" mode="widthFix" src="{{item.imgUrlList[0].url}}" wx:if="{{item.type===RESOURCE_TYPE.POSTER}}"></a>
+                    <a showImgLoading bind:imgLoadFinish="sb" bind:onError="sb" externalStyle="width: {{autoFixWidth}}rpx; border-radius: 8rpx;" mode="widthFix" src="{{item.imgUrlList[0].url}}" wx:if="{{item.type===RESOURCE_TYPE.POSTER}}"></a>
                     <view class="h_" wx:else>
                         <view class="t" wx:if="{{item.desc}}">{{item.desc}}</view>
                         <scroll-view scrollY class="ux" style="height: {{swiperHeight-(item.descLines?item.descLines*40+90:60)}}rpx;" wx:if="{{item.imgUrlList.length>1}}">
