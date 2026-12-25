@@ -274,7 +274,12 @@
         var label = m && PERM_LABELS[m[1]] ? '「' + PERM_LABELS[m[1]] + '」' : '';
         return '团长管理员未开启' + label + '权限，请联系团长开通';
       }
+      if (code === 40341) return msg || '该团长已休市，暂不可开团或接受新订单';
+      if (code === 40342) return msg || '团长待平台审核，暂不可开团或接受新订单';
+      if (code === 40344) return msg || '存在待追回欠款，暂不可提现';
       if (code === 40903) return msg || INSUFFICIENT_BALANCE_MSG;
+      if (code === 40962) return msg || '提现单当前状态不允许该操作';
+      if (code === 42901) return msg || '请求过于频繁，请稍后再试';
       if (resp && resp.status === 401) return msg || '请先登录';
       return msg || '操作失败，请稍后重试';
     }
@@ -285,7 +290,11 @@
       var code = num(b.error_code) || (resp && resp.status) || 4000000;
       var msg = friendlyMessage(resp);
       recordTrace('__apiBizErrors', u + ':' + (tag || '') + ':' + code);
-      if (code === 40310 || code === 40320 || code === 40321 || code === 40903 || code === 40303) toast(msg);
+      if (
+        code === 40310 || code === 40320 || code === 40321 || code === 40303 ||
+        code === 40341 || code === 40342 || code === 40344 ||
+        code === 40903 || code === 40962 || code === 42901
+      ) toast(msg);
       var result = b.result && typeof b.result === 'object' ? dualKeys(b.result) : null;
       if (code === 40310 && !result) result = { allowed: false, entry_mode: 'keep_and_prompt', message: msg };
       deliver(opts, kttFail(msg, code, result), 200);
@@ -912,15 +921,21 @@
         if (!res) { deliverError(u, opts, bad, 'commission'); return; }
         var rows = activityFilter(res.list || [], b);
         var sum = res.summary || {};
-        var settled = num(sum.settled), pending = num(sum.pending);
+        var frozen = num(sum.frozen);
+        var settleable = num(sum.settleable);
+        var settled = num(sum.settled) + settleable;
+        var pending = Math.max(num(sum.pending), frozen);
         if (parseId(pick(b, 'activity_no', 'collection_activity_no'))) {
-          settled = 0; pending = 0;
+          settled = 0; pending = 0; frozen = 0; settleable = 0;
           rows.forEach(function (c) {
-            if (c.status === 'settled') settled += num(c.amount_fen) - num(c.reversed_amount_fen);
-            else if (c.status === 'frozen' || c.status === 'pending_manual') pending += num(c.amount_fen);
+            var net = num(c.amount_fen) - num(c.reversed_amount_fen);
+            if (c.status === 'settled') settled += net;
+            else if (c.status === 'settleable') { settleable += net; settled += net; }
+            else if (c.status === 'frozen') { frozen += num(c.amount_fen); pending += num(c.amount_fen); }
+            else if (c.status === 'pending_manual') pending += num(c.amount_fen);
           });
         }
-        var pendingCnt = rows.filter(function (c) { return c.status === 'pending_manual'; }).length;
+        var pendingCnt = rows.filter(function (c) { return c.status === 'pending_manual' || c.status === 'frozen'; }).length;
         var detail = [
           { commission_type: 1, pre_commission_amount: yuan(pending), actual_commission: yuan(settled) },
           { commission_type: 5, pre_commission_amount: '0.00', actual_commission: '0.00' }
@@ -928,6 +943,9 @@
         deliverOk(u, opts, {
           total_commission: { actual_commission: yuan(settled), pre_commission_cnt: pendingCnt, pre_commission_amount: yuan(pending), commission: yuan(settled + pending), pre_commission_uid_cnt: pendingCnt },
           commission_detail_list: detail,
+          frozen_fen: frozen,
+          settleable_fen: settleable,
+          settled_fen: num(sum.settled),
           summary: sum,
           wallet_balance_fen: num(res.wallet_balance_fen)
         });
@@ -961,7 +979,7 @@
       fetchCommissions(b, function (e, res, bad) {
         if (e) { netFallback(u, opts, 'commission_net'); return; }
         if (!res) { deliverError(u, opts, bad, 'commission'); return; }
-        var rows = activityFilter(res.list || [], b).filter(function (c) { return c.status === 'settled'; }).map(commissionRow);
+        var rows = activityFilter(res.list || [], b).filter(function (c) { return c.status === 'settled' || c.status === 'settleable'; }).map(commissionRow);
         var payload = kttOk(dualKeys({ commission_list: rows, list: rows, total: num(res.total, rows.length) }));
         payload.commissionList = dualKeys(rows);
         recordTrace('__apiHits', u);
@@ -1051,7 +1069,7 @@
         if (e) { netFallback(u, opts, 'comm_stat_net'); return; }
         if (!res) { deliverError(u, opts, bad, 'comm_stat'); return; }
         var sum = res.summary || {};
-        var total = num(sum.settled) + num(sum.pending);
+        var total = num(sum.settled) + num(sum.settleable) + Math.max(num(sum.pending), num(sum.frozen));
         var referral = 0;
         (res.list || []).forEach(function (c) { if (c.commission_kind === 'referral_bonus') referral += num(c.amount_fen); });
         call('GET', '/api/resell/supply/settings', undefined, function (e2, sr) {
