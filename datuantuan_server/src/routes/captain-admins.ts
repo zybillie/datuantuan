@@ -144,8 +144,9 @@ export function registerCaptainAdminRoutes(app: FastifyInstance, db: DatabaseCli
   });
   app.post<{ Body: Q }>('/api/captain/wallet/withdraw', { preHandler: captainGuard(db, { hardIsolation: 'asset_detail' }) }, async (request, reply) => {
     const id = ctxOf(request).captainId;
-    const amount = num((request.body || {}).amount_fen);
-    if (amount <= 0) return reply.code(400).send(fail(40001, '提现金额须大于 0'));
+    const rawAmount = (request.body || {}).amount_fen;
+    if (typeof rawAmount !== 'number' || !Number.isInteger(rawAmount) || rawAmount <= 0) return reply.code(400).send(fail(40007, '提现金额必须为正整数（单位：分）'));
+    const amount = rawAmount;
     if (walletBalance(db, id) < amount) return reply.code(409).send(fail(40901, '可用余额不足'));
     const sn = 'WD' + Date.now();
     db.run("INSERT INTO withdraw_records (withdraw_sn, user_id, amount_fen, account_name) VALUES (?, ?, ?, ?)", [sn, id, amount, str((request.body || {}).account_name)]);

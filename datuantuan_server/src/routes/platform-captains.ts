@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { auditPlatform, requirePlatformPermission, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middleware/platform-rbac.js';
 import { fail } from '../utils/response.js';
-import { activeLeaderboardConflict, computeLeaderboardRanking, saveTiers, validateTiers } from '../services/leaderboard.js';
+import { activeLeaderboardConflict, computeLeaderboardRanking, resolveLeaderboardWindow, saveTiers, validateTiers } from '../services/leaderboard.js';
 import { pageOf, withData } from './platform.js';
 
 type Row = Record<string, unknown>;
@@ -438,6 +438,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     const tv = validateTiers(b.tiers);
     if (!tv.ok) return reply.code(400).send(fail(40002, tv.msg));
     const status = str(b.status) || 'draft';
+    const win = resolveLeaderboardWindow(b);
+    if (!win.ok) return reply.code(400).send(fail(40001, win.msg));
     if (status === 'active' && activeLeaderboardConflict(db, sc))
       return reply.code(409).send(fail(40901, '同一供货团长同一时间只能生效一期龙虎榜'));
     const r = db.run(
@@ -445,8 +447,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
       [
         sc,
         str(b.title),
-        str(b.start_time),
-        str(b.end_time),
+        win.start,
+        win.end,
         str(b.stat_scope) || 'all',
         JSON.stringify(Array.isArray(b.activity_ids) ? b.activity_ids : []),
         str(b.metric) || 'net_amount',
@@ -466,6 +468,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     const lb = db.get<Row>('SELECT * FROM resell_leaderboards WHERE id = ?', [id]);
     if (!lb) return reply.code(404).send(fail(40404, '龙虎榜不存在'));
     const b = request.body || {};
+    const win = resolveLeaderboardWindow(b, { start_time: lb.start_time, end_time: lb.end_time });
+    if (!win.ok) return reply.code(400).send(fail(40001, win.msg));
     if (b.tiers !== undefined) {
       const tv = validateTiers(b.tiers);
       if (!tv.ok) return reply.code(400).send(fail(40002, tv.msg));
@@ -478,8 +482,8 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
       "UPDATE resell_leaderboards SET title = ?, start_time = ?, end_time = ?, stat_scope = ?, metric = ?, reward_wechat_id = ?, payout_type = ?, status = ?, display_slots_json = ?, activity_ids_json = ?, updated_at = datetime('now') WHERE id = ?",
       [
         pick('title'),
-        pick('start_time'),
-        pick('end_time'),
+        win.start,
+        win.end,
         pick('stat_scope'),
         pick('metric'),
         pick('reward_wechat_id'),

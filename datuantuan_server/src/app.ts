@@ -63,7 +63,13 @@ export async function buildApp(options?: {
   app.setErrorHandler((err, _request, reply) => {
     app.log.error(err);
     const status = err.statusCode && err.statusCode >= 400 ? err.statusCode : 500;
-    reply.code(status).send(fail(status * 100, err.message || '服务端内部错误'));
+    const rawMsg = err.message || '';
+    const leaksDb = /SQLITE_|SqliteError|constraint failed|no such table|no such column|database is locked/i.test(rawMsg);
+    let message = rawMsg || '服务端内部错误';
+    if (status >= 500 || leaksDb) {
+      message = status >= 500 ? '服务端内部错误' : '请求参数不合法';
+    }
+    reply.code(status).send(fail(status >= 500 ? 50000 : status * 100, message));
   });
 
   registerHealthRoutes(app, db);

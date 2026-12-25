@@ -125,3 +125,37 @@ export function activeLeaderboardConflict(db: DatabaseClient, supplyCaptainId: n
   ]);
   return !!row;
 }
+
+function parseTimeMs(v: unknown): number | null {
+  const s = v === undefined || v === null ? '' : String(v).trim();
+  if (!s) return null;
+  const iso = s.includes('T') ? s : s.replace(' ', 'T');
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function pickTime(b: Record<string, unknown>, keys: string[], fallback: unknown): { provided: boolean; raw: unknown } {
+  for (const k of keys) {
+    if (b[k] !== undefined && b[k] !== null) return { provided: true, raw: b[k] };
+  }
+  return { provided: false, raw: fallback };
+}
+
+/** 创建/更新龙虎榜时间窗：提供了时间则必须合法且 end > start；均未提供时兼容旧调用 */
+export function resolveLeaderboardWindow(
+  b: Record<string, unknown>,
+  current?: { start_time?: unknown; end_time?: unknown },
+): { ok: boolean; msg: string; start: string; end: string } {
+  const startPick = pickTime(b, ['start_at', 'start_time'], current?.start_time ?? '');
+  const endPick = pickTime(b, ['end_at', 'end_time'], current?.end_time ?? '');
+  const start = startPick.raw === undefined || startPick.raw === null ? '' : String(startPick.raw).trim();
+  const end = endPick.raw === undefined || endPick.raw === null ? '' : String(endPick.raw).trim();
+  const touched = startPick.provided || endPick.provided;
+  if (!touched && !current) return { ok: true, msg: '', start, end };
+  if (!touched && current) return { ok: true, msg: '', start, end };
+  const startMs = parseTimeMs(start);
+  const endMs = parseTimeMs(end);
+  if (startMs === null || endMs === null) return { ok: false, msg: '龙虎榜开始/结束时间须为合法时间', start, end };
+  if (!(endMs > startMs)) return { ok: false, msg: '龙虎榜结束时间必须晚于开始时间', start, end };
+  return { ok: true, msg: '', start, end };
+}

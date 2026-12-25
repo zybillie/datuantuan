@@ -617,6 +617,119 @@ async function run() {
       step('plt_ 会话与注销状态持久化在 SQLite，重启后仍生效');
     }
 
+
+    // ---------- 专项回归：安全与入参校验加固 ----------
+    {
+      const owner = await devLogin(9101);
+      const reseller = await devLogin(9201);
+      const adminAll = await devLogin(9301);
+      const asAdmin = { 'x-captain-id': '9101' };
+      const orderCount = () => Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM orders')?.c ?? 0);
+
+      const beforeBad = orderCount();
+      for (const payload of [
+        { activity_id: 8203, order_amount_fen: -100, qty: 1 },
+        { activity_id: 8203, order_amount_fen: 1000, qty: -1 },
+        { activity_id: 8203, order_amount_fen: 1000, qty: 1, full_reduction_fen: 2000 },
+        { activity_id: 8203, order_amount_fen: 0, qty: 1 },
+        { activity_id: 8203, order_amount_fen: 10.5, qty: 1 },
+        { activity_id: 8203, order_amount_fen: '1000', qty: 1 },
+      ]) {
+        const bad = await call('POST', '/api/resell/orders', reseller, payload);
+        assert.equal(bad.status, 400, 'orders reject ' + JSON.stringify(payload) + ' got ' + bad.status + ' ' + JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      assert.equal(orderCount(), beforeBad, '非法下单不得落库');
+      step('P0 帮卖下单拒绝负金额、负数量、超额满减、0、小数与字符串金额');
+
+      for (const payload of [
+        { activity_id: 8203, order_amount_fen: 1000, full_reduction_fen: 2000 },
+        { activity_id: 8203, order_amount_fen: -100 },
+        { activity_id: 8203, order_amount_fen: 1000, qty: -1 },
+      ]) {
+        const bad = await call('POST', '/api/resell/commission/quote', owner, payload);
+        assert.equal(bad.status, 400, 'quote reject ' + JSON.stringify(payload));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      const quoteOk = await call('POST', '/api/resell/commission/quote', owner, { activity_id: 8203, order_amount_fen: 1000, qty: 1, full_reduction_fen: 200 });
+      assert.equal(quoteOk.status, 200, JSON.stringify(quoteOk.body));
+      assert.ok(Number(quoteOk.result.supply_income_fen) >= 0, '合法试算 supply_income_fen 非负');
+      const clamped = computeCommission({ order_amount_fen: 1000, cost_amount_fen: 100, commission_rate_bp: 1000, full_reduction_fen: 2000 });
+      assert.ok(clamped.supply_income_fen >= 0, '分佣引擎 supply_income_fen 非负硬保护');
+      assert.ok(clamped.paid_amount_fen >= 0);
+      step('P0 佣金试算拒绝超额满减与负金额，合法结果 supply_income_fen >= 0');
+
+      const paid = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9305, qty: 1, order_amount_fen: 700 });
+      assert.equal(paid.status, 200, JSON.stringify(paid.body));
+      const oid = paid.result.order.id;
+      for (const amt of [-5, 0, 'abc', 1.5]) {
+        const bad = await call('POST', '/api/resell/orders/' + oid + '/refund', owner, { refund_mode: 'refund_only', refund_amount_fen: amt });
+        assert.equal(bad.status, 400, 'refund reject ' + JSON.stringify(amt) + ' got ' + bad.status + ' ' + JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40001);
+      }
+      const untouched = db.get<{ refund_amount_fen: number; status: number }>('SELECT refund_amount_fen, status FROM orders WHERE id = ?', [oid])!;
+      assert.equal(untouched.refund_amount_fen, 0);
+      assert.notEqual(untouched.status, 50);
+      assert.notEqual(untouched.status, 60);
+      const asBad = await call('POST', '/api/resell/after-sales', owner, { order_id: oid, refund_mode: 'refund_only', refund_amount_fen: -5 });
+      assert.equal(asBad.status, 400);
+      assert.equal(asBad.body.error_code, 40001);
+      step('P0 退款显式传入 refund_amount_fen 为 -5/0/"abc"/1.5 返回 400/40001 且订单未退款');
+
+      const settingsBefore = db.get<{ require_audit: number }>('SELECT require_audit FROM supply_captain_settings WHERE supply_captain_id = 9101');
+      const settingsDenied = await call('PUT', '/api/resell/supply/settings', adminAll, { require_audit: 0 }, asAdmin);
+      assert.equal(settingsDenied.status, 403, JSON.stringify(settingsDenied.body));
+      assert.equal(settingsDenied.body.error_code, 40320);
+      const settingsAfter = db.get<{ require_audit: number }>('SELECT require_audit FROM supply_captain_settings WHERE supply_captain_id = 9101');
+      assert.equal(settingsAfter?.require_audit, settingsBefore?.require_audit);
+      step('P0 团长管理员 9301 代理 captain_id=9101 修改供货设置返回 403/40320');
+
+      const wdProxy = await call('POST', '/api/finance/withdraw?captain_id=9101', adminAll, { amount_fen: 100 });
+      assert.equal(wdProxy.status, 403, JSON.stringify(wdProxy.body));
+      assert.equal(wdProxy.body.error_code, 40320);
+      const wdHeader = await call('POST', '/api/finance/withdraw', adminAll, { amount_fen: 100 }, asAdmin);
+      assert.equal(wdHeader.status, 403);
+      assert.equal(wdHeader.body.error_code, 40320);
+      step('P1 团长管理员代理提现先于余额检查返回 403/40320');
+
+      for (const amt of ['abc', -100, 1.5, 0]) {
+        const bad = await call('POST', '/api/finance/withdraw', owner, { amount_fen: amt });
+        assert.equal(bad.status, 400, 'withdraw reject ' + JSON.stringify(amt) + ' got ' + bad.status + ' ' + JSON.stringify(bad.body));
+        assert.equal(bad.body.error_code, 40007);
+        assert.ok(!/sqlite|constraint failed/i.test(JSON.stringify(bad.body)), '响应不得泄露 SQLite 异常');
+      }
+      step('P1 提现金额非正整数返回 400/40007，不返回 500 且不泄露 SQLite');
+
+      const lbBad = await call('POST', '/api/resell/leaderboards', owner, {
+        title: 'QA_倒置时间',
+        status: 'draft',
+        start_at: '2027-01-10 00:00:00',
+        end_at: '2026-12-26 00:00:00',
+        tiers: [{ threshold_amount_fen: 100 }],
+      });
+      assert.equal(lbBad.status, 400, JSON.stringify(lbBad.body));
+      const lbOk = await call('POST', '/api/resell/leaderboards', owner, {
+        title: 'QA_合法时间',
+        status: 'draft',
+        start_at: '2026-12-26 00:00:00',
+        end_at: '2027-01-10 00:00:00',
+        tiers: [{ threshold_amount_fen: 100 }],
+      });
+      assert.equal(lbOk.status, 200, JSON.stringify(lbOk.body));
+      const lbId = lbOk.result.leaderboard.id;
+      const lbUpd = await call('PUT', '/api/resell/leaderboards/' + lbId, owner, {
+        start_at: '2027-01-10 00:00:00',
+        end_at: '2026-12-26 00:00:00',
+      });
+      assert.equal(lbUpd.status, 400, JSON.stringify(lbUpd.body));
+      const lbEq = await call('PUT', '/api/resell/leaderboards/' + lbId, owner, {
+        start_at: '2027-01-10 00:00:00',
+        end_at: '2027-01-10 00:00:00',
+      });
+      assert.equal(lbEq.status, 400);
+      step('P2 龙虎榜创建与更新拒绝倒置或相等的时间区间');
+    }
+
     console.log('PLATFORM V1 SMOKE PASSED (' + passed + ' groups)');
   } finally {
     await app.close();

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { requireAuth } from '../middleware/auth.js';
+
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient): void {
@@ -95,10 +96,22 @@ export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient):
     { preHandler: requireAuth },
     async (request, reply) => {
       const userId = request.authUser!.userId;
-      const amountFen = Math.floor(Number(request.body?.amountFen ?? request.body?.amount_fen ?? 0));
-      if (amountFen <= 0) {
-        return reply.code(400).send(fail(40007, '提现金额必须大于 0 分'));
+      // 团长管理员代理 captain_id（query / body / x-captain-id）调用提现：先于金额与余额检查硬隔离
+      const q = (request.query || {}) as Record<string, unknown>;
+      const body = (request.body || {}) as Record<string, unknown>;
+      const headerCaptain = request.headers['x-captain-id'];
+      const proxyRaw = (typeof headerCaptain === 'string' ? headerCaptain.trim() : '') || String(q.captain_id ?? body.captain_id ?? '');
+      if (proxyRaw) {
+        const proxyId = Number(proxyRaw);
+        if (!Number.isFinite(proxyId) || proxyId !== Number(userId)) {
+          return reply.code(403).send(fail(40320, '该操作仅限团长本人执行，团长管理员无权操作'));
+        }
       }
+      const rawAmount = request.body?.amountFen ?? request.body?.amount_fen;
+      if (typeof rawAmount !== 'number' || !Number.isInteger(rawAmount) || rawAmount <= 0) {
+        return reply.code(400).send(fail(40007, '提现金额必须为正整数（单位：分）'));
+      }
+      const amountFen = rawAmount;
 
       try {
         const record = db.transaction(() => {
