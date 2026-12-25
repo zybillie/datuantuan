@@ -1,6 +1,7 @@
 import type { DatabaseClient } from '../db/database.js';
 import { getSetting, getSettingInt } from '../middleware/platform-rbac.js';
 import { appendLedger, nowStr, walletBalance } from './commission.js';
+export { walletBalance };
 
 type Row = Record<string, unknown>;
 
@@ -213,8 +214,7 @@ export function deductAvailableOrDebt(
     return { deducted: amountFen, debt: 0, insufficient: false };
   }
   if (!force) {
-    appendLedger(db, userId, bizType, bizId, -amountFen, remark);
-    return { deducted: amountFen, debt: 0, insufficient: false };
+    return { deducted: 0, debt: 0, insufficient: true };
   }
   const deducted = Math.max(0, bal);
   if (deducted > 0) appendLedger(db, userId, bizType, bizId, -deducted, remark);

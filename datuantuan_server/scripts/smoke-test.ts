@@ -275,10 +275,25 @@ async function run() {
     const supGoodsId = createSupGoodsRes.json().result.id;
     assert.equal(createSupGoodsRes.json().result.audit_status, 1);
 
-    const updateSupGoodsRes = await app.inject({
+    const selfAuditRes = await app.inject({
       method: 'PUT',
       url: `/api/supplier/goods/${supGoodsId}`,
       headers: authHeaders,
+      payload: { auditStatus: 2, stock: 120 },
+    });
+    assert.equal(selfAuditRes.statusCode, 403);
+    db.run("INSERT OR IGNORE INTO users (id, openid, role, nickname) VALUES (9001, 'admin_smoke', 'admin', '平台测试管理员')");
+    const adminLoginRes = await app.inject({
+      method: 'POST',
+      url: '/api/auth/dev-login',
+      payload: { userId: 9001 },
+    });
+    assert.equal(adminLoginRes.statusCode, 200);
+    const adminHeaders = { authorization: `Bearer ${adminLoginRes.json().result.token}` };
+    const updateSupGoodsRes = await app.inject({
+      method: 'PUT',
+      url: `/api/supplier/goods/${supGoodsId}`,
+      headers: adminHeaders,
       payload: { auditStatus: 2, stock: 120 },
     });
     assert.equal(updateSupGoodsRes.statusCode, 200);
@@ -306,10 +321,17 @@ async function run() {
     assert.equal(createSettleRes.json().result.amount_fen, 7480);
 
     // Verify empty body with Content-Type: application/json does not fail with FST_ERR_CTP_EMPTY_JSON_BODY
-    const settleDoneRes = await app.inject({
+    const selfSettleRes = await app.inject({
       method: 'PUT',
       url: `/api/supplier/settlements/${settleId}/settle`,
       headers: { ...authHeaders, 'content-type': 'application/json' },
+      payload: '',
+    });
+    assert.equal(selfSettleRes.statusCode, 403);
+    const settleDoneRes = await app.inject({
+      method: 'PUT',
+      url: `/api/supplier/settlements/${settleId}/settle`,
+      headers: { ...adminHeaders, 'content-type': 'application/json' },
       payload: '',
     });
     assert.equal(settleDoneRes.statusCode, 200);
@@ -471,13 +493,15 @@ async function run() {
     assert.equal(unfollowRes.statusCode, 200);
     assert.equal(unfollowRes.json().result.isFollowing, false);
 
-    const emptyFeedRes = await app.inject({
+    const fallbackFeedRes = await app.inject({
       method: 'GET',
       url: '/api/feeds/home',
       headers: memberHeaders,
     });
-    assert.equal(emptyFeedRes.statusCode, 200);
-    assert.equal(emptyFeedRes.json().result.total, 0);
+    assert.equal(fallbackFeedRes.statusCode, 200);
+    assert.equal(fallbackFeedRes.json().result.followedCaptainCount, 0);
+    assert.equal(fallbackFeedRes.json().result.fallbackPublic, true);
+    assert.ok(fallbackFeedRes.json().result.total >= 1);
 
     const refollowRes = await app.inject({
       method: 'POST',

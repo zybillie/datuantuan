@@ -100,6 +100,38 @@ export function executeRefund(
     clawbacks.push({ rec, amt });
   }
 
+  const owner = num(order.supply_captain_id) || num(order.captain_id);
+  const clawbackTotal = clawbacks.reduce((sum, c) => sum + c.amt, 0);
+  const ownerRefundAmount = Math.max(0, amount - clawbackTotal);
+
+  if (!force) {
+    // 非强制退款前先校验可用+冻结余额，严禁将钱包扣成负数
+    const ownerFrozenAvail = num(
+      db.get<{ s: number }>(
+        "SELECT COALESCE(SUM(amount_fen - reversed_amount_fen), 0) AS s FROM wallet_freeze_records WHERE order_id = ? AND beneficiary_user_id = ? AND status = 'frozen' AND commission_record_id = 0",
+        [orderId, owner],
+      )?.s,
+    );
+    const ownerNeedAvail = Math.max(0, ownerRefundAmount - ownerFrozenAvail);
+    if (ownerNeedAvail > 0 && walletBalance(db, owner) < ownerNeedAvail) {
+      return { ok: false, http: 409, code: 40915, msg: '团长钱包余额不足，无法完成退款扣减' };
+    }
+    const benefNeedMap = new Map<number, number>();
+    for (const { rec, amt } of clawbacks) {
+      const credited = rec.status === 'settled' || rec.status === 'settleable';
+      if (credited) {
+        const benef = num(rec.beneficiary_user_id);
+        benefNeedMap.set(benef, (benefNeedMap.get(benef) || 0) + amt);
+      }
+    }
+    for (const [benef, need] of benefNeedMap.entries()) {
+      const extraOwnerNeed = benef === owner ? ownerNeedAvail : 0;
+      if (walletBalance(db, benef) < need + extraOwnerNeed) {
+        return { ok: false, http: 409, code: 40915, msg: '受益团长钱包余额不足，无法完成佣金回退' };
+      }
+    }
+  }
+
   let refundFeeBack = 0;
   db.transaction(() => {
     for (const { rec, amt } of clawbacks) {
@@ -121,8 +153,13 @@ export function executeRefund(
     }
     if (refundMode === 'cancel_and_refund') {
       db.run("UPDATE orders SET status = 50, refund_amount_fen = refund_amount_fen + ?, updated_at = datetime('now') WHERE id = ?", [amount, orderId]);
-      const items = db.all<Row>('SELECT goods_id, quantity FROM order_items WHERE order_id = ?', [orderId]);
-      for (const it of items) db.run('UPDATE goods SET stock = stock + ? WHERE id = ?', [num(it.quantity), num(it.goods_id)]);
+      const items = db.all<Row>('SELECT goods_id, sku_id, quantity FROM order_items WHERE order_id = ?', [orderId]);
+      for (const it of items) {
+        db.run('UPDATE goods SET stock = stock + ? WHERE id = ?', [num(it.quantity), num(it.goods_id)]);
+        if (num(it.sku_id) > 0) {
+          db.run('UPDATE goods_skus SET stock = stock + ? WHERE id = ?', [num(it.quantity), num(it.sku_id)]);
+        }
+      }
     } else {
       const fullyRefunded = already + amount >= paid;
       db.run(
@@ -130,12 +167,19 @@ export function executeRefund(
         [amount, fullyRefunded ? 1 : 0, orderId],
       );
     }
-    const owner = num(order.supply_captain_id) || num(order.captain_id);
-    const ownerFrozen = reverseFrozenForOrder(db, orderId, owner, amount);
+    const ownerFrozen = reverseFrozenForOrder(db, orderId, owner, ownerRefundAmount);
     const ownerRemark = refundMode === 'cancel_and_refund' ? '取消商品并退款' : '仅退款';
     if (ownerFrozen.remaining > 0) {
       const d = deductAvailableOrDebt(db, owner, ownerFrozen.remaining, 'refund_deduct', String(order.order_sn), ownerRemark, force);
       if (d.debt > 0) debtCreated.push({ user_id: owner, debt_fen: d.debt });
+    }
+    const payOrder = db.get<Row>('SELECT id FROM payment_orders WHERE order_id = ? ORDER BY id DESC LIMIT 1', [orderId]);
+    if (payOrder) {
+      const outRefundNo = 'RF' + Date.now() + Math.floor(Math.random() * 10000);
+      db.run(
+        "INSERT INTO payment_refunds (out_refund_no, payment_order_id, order_id, amount_fen, status, reason) VALUES (?, ?, ?, ?, 'created', ?)",
+        [outRefundNo, num(payOrder.id), orderId, amount, ownerRemark],
+      );
     }
     // 退款无手续费：已扣通道手续费按「本次退款金额 / 实付金额」比例实时返还
     // fee_refund_fen = round(channel_fee_fen × refund_amount_fen / paid_amount_fen)，累计返还不超过原手续费
@@ -204,6 +248,11 @@ export function registerResellAftersaleRoutes(app: FastifyInstance, db: Database
     const b = request.body || {};
     const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [num(b.order_id)]);
     if (!order) return reply.code(404).send(fail(40404, '订单不存在'));
+    const ctx = ctxOf(request);
+    const related = [num(order.captain_id), num(order.supply_captain_id), num(order.resell_captain_id)];
+    if (!ctx.isPlatform && !related.includes(ctx.captainId) && num(order.buyer_id) !== ctx.actorUserId) {
+      return reply.code(403).send(fail(40303, '无权对该订单申请售后'));
+    }
     const explicitAs = explicitRefundAmount(b);
     if (explicitAs.present && !isPositiveInt(explicitAs.value)) {
       return reply.code(400).send(fail(40001, '退款金额须为正整数（单位：分）'));

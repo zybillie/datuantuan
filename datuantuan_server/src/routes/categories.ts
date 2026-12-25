@@ -1,7 +1,8 @@
 import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { DEFAULT_UNCATEGORIZED_ID } from '../db/seed.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireCaptain } from '../middleware/auth.js';
+import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { fail, ok } from '../utils/response.js';
 
 interface CatRow {
@@ -122,7 +123,7 @@ function createGoodsLibraryCategory(db: DatabaseClient, captainId: number, rawNa
   return { status: 200 as const, data: created };
 }
 
-function updateGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, rawName: unknown) {
+function updateGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, rawName: unknown, actorUserId: number, isAdmin: boolean) {
   const id = Number(rawId);
   const name = String(rawName ?? '').trim();
   if (!id || Number.isNaN(id)) {
@@ -134,8 +135,8 @@ function updateGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, rawName:
   if (name.length > 20) {
     return { error: fail(40012, '分类名称不能超过 20 个字'), status: 400 as const };
   }
-  const existing = db.get<{ id: number; is_sys_default: number }>(
-    'SELECT id, is_sys_default FROM goods_library_categories WHERE id = ?',
+  const existing = db.get<{ id: number; captain_id: number; is_sys_default: number }>(
+    'SELECT id, captain_id, is_sys_default FROM goods_library_categories WHERE id = ?',
     [id],
   );
   if (!existing) {
@@ -143,6 +144,9 @@ function updateGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, rawName:
   }
   if (existing.is_sys_default === 1 || existing.id === DEFAULT_UNCATEGORIZED_ID) {
     return { error: fail(40016, '系统默认分类不可修改'), status: 400 as const };
+  }
+  if (!isAdmin && Number(existing.captain_id) !== actorUserId) {
+    return { error: fail(40303, '无权修改其他团长的商品库分类'), status: 403 as const };
   }
   const dup = db.get<{ id: number }>(
     'SELECT id FROM goods_library_categories WHERE name = ? AND id != ?',
@@ -158,13 +162,13 @@ function updateGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, rawName:
   return { status: 200 as const, data: updated };
 }
 
-function deleteGoodsLibraryCategory(db: DatabaseClient, rawId: unknown) {
+function deleteGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, actorUserId: number, isAdmin: boolean) {
   const id = Number(rawId);
   if (!id || Number.isNaN(id)) {
     return { error: fail(40015, '分类 ID 非法'), status: 400 as const };
   }
-  const existing = db.get<{ id: number; is_sys_default: number }>(
-    'SELECT id, is_sys_default FROM goods_library_categories WHERE id = ?',
+  const existing = db.get<{ id: number; captain_id: number; is_sys_default: number }>(
+    'SELECT id, captain_id, is_sys_default FROM goods_library_categories WHERE id = ?',
     [id],
   );
   if (!existing) {
@@ -172,6 +176,9 @@ function deleteGoodsLibraryCategory(db: DatabaseClient, rawId: unknown) {
   }
   if (existing.is_sys_default === 1 || existing.id === DEFAULT_UNCATEGORIZED_ID) {
     return { error: fail(40017, '系统默认「未分类」不可删除'), status: 400 as const };
+  }
+  if (!isAdmin && Number(existing.captain_id) !== actorUserId) {
+    return { error: fail(40303, '无权删除其他团长的商品库分类'), status: 403 as const };
   }
 
   db.transaction(() => {
@@ -187,7 +194,7 @@ function deleteGoodsLibraryCategory(db: DatabaseClient, rawId: unknown) {
   return { status: 200 as const, data: { id, category_id: id, deleted: true } };
 }
 
-function sortGoodsLibraryCategories(db: DatabaseClient, rawIds: unknown) {
+function sortGoodsLibraryCategories(db: DatabaseClient, rawIds: unknown, actorUserId: number, isAdmin: boolean) {
   if (!Array.isArray(rawIds) || rawIds.length === 0) {
     return { error: fail(40018, '分类排序列表不能为空'), status: 400 as const };
   }
@@ -198,12 +205,26 @@ function sortGoodsLibraryCategories(db: DatabaseClient, rawIds: unknown) {
 
   db.transaction(() => {
     // Push existing non-default categories past the reordered prefix so partial or full lists sort deterministically
-    db.run('UPDATE goods_library_categories SET sort_order = sort_order + ? WHERE is_sys_default = 0', [
-      ids.length + 100,
-    ]);
-    ids.forEach((catId, index) => {
-      db.run('UPDATE goods_library_categories SET sort_order = ? WHERE id = ?', [index + 1, catId]);
-    });
+    if (isAdmin) {
+      db.run('UPDATE goods_library_categories SET sort_order = sort_order + ? WHERE is_sys_default = 0', [
+        ids.length + 100,
+      ]);
+      ids.forEach((catId, index) => {
+        db.run('UPDATE goods_library_categories SET sort_order = ? WHERE id = ?', [index + 1, catId]);
+      });
+    } else {
+      db.run('UPDATE goods_library_categories SET sort_order = sort_order + ? WHERE is_sys_default = 0 AND captain_id = ?', [
+        ids.length + 100,
+        actorUserId,
+      ]);
+      ids.forEach((catId, index) => {
+        db.run('UPDATE goods_library_categories SET sort_order = ? WHERE id = ? AND captain_id = ?', [
+          index + 1,
+          catId,
+          actorUserId,
+        ]);
+      });
+    }
   });
 
   return {
@@ -344,7 +365,7 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
 
   app.post<{ Body: { category_name?: string; categoryName?: string; name?: string } }>(
     '/api/ktt_group/goods_library/category/create',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
       const res = createGoodsLibraryCategory(
@@ -368,13 +389,15 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
     };
   }>(
     '/api/ktt_group/goods_library/category/update',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
       const res = updateGoodsLibraryCategory(
         db,
         b.category_id ?? b.categoryId ?? b.id,
         b.category_name ?? b.categoryName ?? b.name,
+        request.authUser!.userId,
+        request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)),
       );
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
@@ -383,10 +406,10 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
 
   app.post<{ Body: { category_id?: number; categoryId?: number; id?: number } }>(
     '/api/ktt_group/goods_library/category/delete',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
-      const res = deleteGoodsLibraryCategory(db, b.category_id ?? b.categoryId ?? b.id);
+      const res = deleteGoodsLibraryCategory(db, b.category_id ?? b.categoryId ?? b.id, request.authUser!.userId, request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)));
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
     },
@@ -396,10 +419,10 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
     Body: { category_id_list?: Array<number | string>; categoryIdList?: Array<number | string>; ids?: Array<number | string> };
   }>(
     '/api/ktt_group/goods_library/category/sort',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
-      const res = sortGoodsLibraryCategories(db, b.category_id_list ?? b.categoryIdList ?? b.ids);
+      const res = sortGoodsLibraryCategories(db, b.category_id_list ?? b.categoryIdList ?? b.ids, request.authUser!.userId, request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)));
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
     },
@@ -418,7 +441,7 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
 
   app.post<{ Body: { name?: string; categoryName?: string; category_name?: string } }>(
     '/api/goods-library/categories',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
       const res = createGoodsLibraryCategory(
@@ -435,10 +458,10 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
     Body: { ids?: Array<number | string>; categoryIdList?: Array<number | string>; category_id_list?: Array<number | string> };
   }>(
     '/api/goods-library/categories/sort',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
-      const res = sortGoodsLibraryCategories(db, b.ids ?? b.categoryIdList ?? b.category_id_list);
+      const res = sortGoodsLibraryCategories(db, b.ids ?? b.categoryIdList ?? b.category_id_list, request.authUser!.userId, request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)));
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
     },
@@ -449,13 +472,15 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
     Body: { name?: string; categoryName?: string; category_name?: string };
   }>(
     '/api/goods-library/categories/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
       const res = updateGoodsLibraryCategory(
         db,
         request.params.id,
         b.name ?? b.categoryName ?? b.category_name,
+        request.authUser!.userId,
+        request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)),
       );
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
@@ -464,9 +489,9 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
 
   app.delete<{ Params: { id: string } }>(
     '/api/goods-library/categories/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
-      const res = deleteGoodsLibraryCategory(db, request.params.id);
+      const res = deleteGoodsLibraryCategory(db, request.params.id, request.authUser!.userId, request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)));
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
     },

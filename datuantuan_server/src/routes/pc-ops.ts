@@ -3,7 +3,10 @@ import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, requireCaptain } from '../middleware/auth.js';
+import { resolvePlatformActor } from '../middleware/platform-rbac.js';
+import { executeRefund } from './resell-aftersale.js';
+import { walletBalance } from '../services/wallet-freeze.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 interface BatchShipItem {
@@ -124,14 +127,19 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
   // 2. PC 数据中心 / 收入统计真实聚合
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/stats/overview',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request) => {
       const userId = request.authUser!.userId;
+      const isAdmin = request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!));
       const startDate = request.query.startDate ? String(request.query.startDate).trim() : '';
       const endDate = request.query.endDate ? String(request.query.endDate).trim() : '';
 
       const orderWhere: string[] = ['1=1'];
       const orderParams: SqlValue[] = [];
+      if (!isAdmin) {
+        orderWhere.push('(captain_id = ? OR supply_captain_id = ? OR resell_captain_id = ?)');
+        orderParams.push(userId, userId, userId);
+      }
       if (startDate) {
         orderWhere.push('substr(created_at, 1, 10) >= ?');
         orderParams.push(startDate);
@@ -337,8 +345,19 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
     { preHandler: requireAuth },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
+      const uid = request.authUser!.userId;
+      const isAdmin = request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!));
       const where: string[] = ['1=1'];
       const params: SqlValue[] = [];
+      if (!isAdmin) {
+        if (request.authUser!.role === 'captain') {
+          where.push('(a.buyer_id = ? OR o.captain_id = ? OR o.supply_captain_id = ? OR o.resell_captain_id = ?)');
+          params.push(uid, uid, uid, uid);
+        } else {
+          where.push('a.buyer_id = ?');
+          params.push(uid);
+        }
+      }
 
       if (request.query.status) {
         where.push('a.status = ?');
@@ -394,6 +413,14 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
       if (!row) {
         return reply.code(404).send(fail(40410, '售后单不存在'));
       }
+      const uid = request.authUser!.userId;
+      const isAdmin = request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!));
+      if (!isAdmin && Number(row.buyer_id) !== uid) {
+        const relOrder = db.get<Record<string, unknown>>('SELECT * FROM orders WHERE id = ?', [Number(row.order_id)]);
+        if (!relOrder || !canManageOrder(db, request, relOrder)) {
+          return reply.code(403).send(fail(40303, '无权查看该售后单'));
+        }
+      }
       return ok(row);
     },
   );
@@ -421,8 +448,8 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
     if (!order) {
       return reply.code(404).send(fail(40404, '订单不存在'));
     }
-    if (request.authUser!.role === 'member' && Number(order.buyer_id) !== request.authUser!.userId) {
-      return reply.code(403).send(fail(40301, '只能对本人订单申请售后'));
+    if (Number(order.buyer_id) !== request.authUser!.userId && !canManageOrder(db, request, order)) {
+      return reply.code(403).send(fail(40301, '无权对该订单申请售后'));
     }
 
     const orderStatus = Number(order.status);
@@ -484,76 +511,25 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
       return reply.code(403).send(fail(40303, '无权审核该售后单'));
     }
 
-    try {
-      const outcome = db.transaction(() => {
-        if (action === 'reject') {
-          db.run("UPDATE after_sales SET status = 3, updated_at = datetime('now') WHERE id = ?", [id]);
-          return {
-            afterSale: db.get('SELECT * FROM after_sales WHERE id = ?', [id]),
-            walletBalanceAfterFen: null as number | null,
-          };
-        }
-
-        const orderId = Number(afterSale.order_id);
-        const amountFen = Number(afterSale.amount_fen);
-        const order = db.get<Record<string, unknown>>('SELECT * FROM orders WHERE id = ?', [orderId]);
-        if (!order) {
-          throw new Error('ORDER_NOT_FOUND');
-        }
-        const remainingFen = Number(order.paid_amount_fen) - Number(order.refund_amount_fen);
-        if (amountFen > remainingFen) {
-          throw new Error('EXCEED_REFUNDABLE');
-        }
-
-        const captainId = Number(order.captain_id || 1);
-        const prevBal = Number(
-          db.get<{ v: number }>(
-            'SELECT COALESCE(SUM(amount_fen), 0) AS v FROM wallet_ledgers WHERE user_id = ?',
-            [captainId],
-          )?.v ?? 0,
-        );
-        if (prevBal < amountFen) {
-          throw new Error('INSUFFICIENT_BALANCE');
-        }
-
-        const nextBal = prevBal - amountFen;
-        const remark = String(b.remark || '').trim() || `售后退款扣款(${afterSale.after_sale_sn})`;
-        db.run(
-          `INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark)
-           VALUES (?, 'refund_deduct', ?, ?, ?, ?)`,
-          [captainId, String(afterSale.after_sale_sn), -amountFen, nextBal, remark],
-        );
-
-        const nextRefundFen = Number(order.refund_amount_fen) + amountFen;
-        const nextOrderStatus =
-          nextRefundFen >= Number(order.paid_amount_fen) ? 60 : Number(order.status);
-        db.run(
-          "UPDATE orders SET refund_amount_fen = ?, status = ?, updated_at = datetime('now') WHERE id = ?",
-          [nextRefundFen, nextOrderStatus, orderId],
-        );
-
-        db.run("UPDATE after_sales SET status = 4, updated_at = datetime('now') WHERE id = ?", [id]);
-
-        return {
-          afterSale: db.get('SELECT * FROM after_sales WHERE id = ?', [id]),
-          order: db.get('SELECT * FROM orders WHERE id = ?', [orderId]),
-          walletBalanceAfterFen: nextBal,
-        };
+    if (action === 'reject') {
+      db.run("UPDATE after_sales SET status = 3, updated_at = datetime('now') WHERE id = ?", [id]);
+      return ok({
+        afterSale: db.get('SELECT * FROM after_sales WHERE id = ?', [id]),
+        walletBalanceAfterFen: null as number | null,
       });
-
-      return ok(outcome);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '';
-      if (msg === 'ORDER_NOT_FOUND') {
-        return reply.code(404).send(fail(40404, '关联订单不存在'));
-      }
-      if (msg === 'EXCEED_REFUNDABLE') {
-        return reply.code(409).send(fail(40913, '退款金额超出订单剩余可退金额'));
-      }
-      if (msg === 'INSUFFICIENT_BALANCE') {
-        return reply.code(409).send(fail(40902, '团长钱包余额不足，无法完成退款扣减'));
-      }
-      throw err;
     }
+
+    const amountFen = Number(afterSale.amount_fen);
+    const refRes = executeRefund(db, reviewOrder, 'refund_only', amountFen, id, { force: false });
+    if (!refRes.ok) {
+      return reply.code(refRes.http || 409).send(fail(refRes.code || 40915, refRes.msg || '售后退款失败'));
+    }
+    const captainId = Number(reviewOrder.supply_captain_id || reviewOrder.captain_id || 1);
+    return ok({
+      afterSale: db.get('SELECT * FROM after_sales WHERE id = ?', [id]),
+      order: db.get('SELECT * FROM orders WHERE id = ?', [Number(afterSale.order_id)]),
+      walletBalanceAfterFen: walletBalance(db, captainId),
+      ...refRes.data,
+    });
   });
 }
