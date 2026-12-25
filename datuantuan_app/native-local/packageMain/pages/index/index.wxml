@@ -2,8 +2,8 @@
     <pi bind:headerShowChange="handleHeaderShowChange" bind:pageClick="ay" headerShown="{{headerShown}}" headerStyle="{{headerStyle}}" hsTabsStickied="{{hsTabsStickied}}" id="searchHeader" isBannerInHeader="{{isBannerInHeader}}" navBarHeight="{{navBarHeight}}" showGrayModal="{{$gray.showGrayModal}}"></pi>
     <view class="e5w e5x" style="{{activityBanners.length?'':'height: 628rpx;'}}" wx:if="{{!isBannerInHeader}}"></view>
     <view bind:tap="ay" bind:touchend="$onPageViewTouchEnd" class="e5z {{isBannerInHeader?'lw':''}} {{$gray.showGrayModal?'b2j':''}}">
-        <view class="e51" style="top: {{navBarHeight}}px" wx:if="{{showCommonTips}}">
-            <g externalClass="e52" src="{{imgUtil.getCDNImgURL('wx/0a76')}}"></g>
+        <view style="position:fixed;right:24rpx;top:{{navBarHeight}}px;z-index:999;display:flex;align-items:center;background:rgba(0,0,0,0.82);color:#FFFFFF;font-size:24rpx;padding:14rpx 24rpx;border-radius:12rpx;line-height:1.4;white-space:nowrap;" wx:if="{{showCommonTips}}">
+            <text>添加我的小程序，使用大团团更便利</text>
         </view>
         <view class="e53" style="top: {{!isBannerInHeader?0:navBarHeight}}px">
             <o5 message="{{pushMessage}}" show="{{showPushNoticePop}}"></o5>

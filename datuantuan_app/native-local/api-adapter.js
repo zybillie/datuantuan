@@ -304,13 +304,23 @@ function createApiAdapter(deps) {
 
   // ---- 数据模型映射：真实后端行 -> 小程序页面结构 ----
 
-  function resolveImageUrl(url) {
-    if (!url || typeof url !== 'string') return '';
+  var DEFAULT_AVATAR_URL = '/image/self_selected.png';
+  var DEFAULT_COVER_URL = '/image/dtt-poster.png';
+
+  function resolveImageUrl(url, fallback) {
+    var fb = fallback || '';
+    if (!url || typeof url !== 'string') return fb;
     var u = url.trim();
-    if (!u) return '';
-    if (/^(https?:)?\/\//i.test(u) || u.indexOf('data:') === 0) return u;
+    if (!u) return fb;
+    if (u.indexOf('/image/') === 0 || u.indexOf('data:') === 0) return u;
+    if (/(pddpic\.com|duo\.com|example\.com|127\.0\.0\.1|localhost)/i.test(u)) return fb;
+    if (/^(https?:)?\/\//i.test(u)) return u;
     var base = getApiBase();
     return u.charAt(0) === '/' ? (base + u) : (base + '/' + u);
+  }
+
+  function resolveAvatarUrl(url) {
+    return resolveImageUrl(url, DEFAULT_AVATAR_URL);
   }
 
   function findFallbackGoodsCover(g) {
@@ -377,37 +387,49 @@ function createApiAdapter(deps) {
   }
 
   function mapActivityRow(a) {
-    var actNo = 'dtt-act-' + a.id;
+    var actNo = 'dtt_act_' + a.id;
     var gmvYuan = (Number(a.gmv_fen || 0) / 100).toFixed(2);
+    var cover = resolveImageUrl(a.cover_url, DEFAULT_COVER_URL);
+    var ownerName = a.captain_shop_name || a.captain_nickname || '大团团团长';
+    var ownerAvatar = resolveAvatarUrl(a.captain_avatar_url || a.avatar_url || a.avatar || a.logo || a.head_img);
     return {
+      feeds_type: 1,
+      feed_sn: 'dtt_feed_' + a.id,
       activity_id: Number(a.id),
       activity_no: actNo,
       collection_activity_no: actNo,
+      activity_status: Number(a.status) === 2 ? 20 : 1,
       title: a.title || '',
       description: a.description || '',
       status: Number(a.status || 1),
-      display_image_list: a.cover_url ? [{ type: 0, pic_url: a.cover_url }] : [],
-      preload_bg_url: a.cover_url || '',
-      goods_max_price: 0,
-      goods_min_price: 0,
-      created_at: toTimestampMs(a.created_at),
+      display_image_list: [{ type: 0, pic_url: cover }],
+      preload_bg_url: cover,
+      goods_max_price: Number(a.max_price_fen || a.min_price_fen || 0),
+      goods_min_price: Number(a.min_price_fen || 0),
+      created_at: toTimestampMs(a.created_at || a.start_time),
       is_show: Number(a.status || 1) !== 3,
       is_supply_chain_activity: false,
       is_supplier_group: false,
       sub_activity_type: 0,
       is_corona_group: false,
-      owner_user_no: 'oA3wSrjvRYtlcUyfGvMb6Q==',
+      owner_avatar: ownerAvatar,
+      owner_nick_name: ownerName,
+      owner_user_no: 'dtt-captain-' + (a.captain_id || 1),
       activity_type: 0,
+      display_type: 0,
+      ban_status: 0,
       sort: 0,
       is_share: 1,
       participate_count: Number(a.order_count || 0),
+      visit_count: Math.max(Number(a.order_count || 0) * 5, 1),
       page_view_count: Number(a.order_count || 0) + 1,
       cancel_count: 0,
       actual_income: gmvYuan,
       total_refund_amount: 0,
       red_packet_group: false,
       inform_type: 1,
-      supply_type_list: []
+      supply_type_list: [],
+      server_time: Date.now()
     };
   }
 
@@ -447,7 +469,7 @@ function createApiAdapter(deps) {
     return {
       userNo: 'dtt-user-' + m.id,
       userId: Number(m.id),
-      avatar: m.avatar_url || 'https://avatar3.pddpic.com/a/Q0NETHI1dlljVDdKWFJkdkhGbGJmVzBGVkhWdXZOZFlXQT09djA0-1712379860?imageMogr2/thumbnail/100x',
+      avatar: resolveAvatarUrl(m.avatar_url),
       nickname: m.nickname || '微信团员',
       remark: m.real_name || null,
       visitCnt: Number(m.order_count || 0) + 1,
@@ -824,7 +846,7 @@ function createApiAdapter(deps) {
     if (!actNo) return 0;
     var s = String(actNo);
     if (/^\d+$/.test(s)) return Number(s);
-    var m = s.match(/dtt_act_(\d+)/);
+    var m = s.match(/dtt[_-]act[_-](\d+)/);
     return m ? Number(m[1]) : 0;
   }
 
@@ -848,10 +870,16 @@ function createApiAdapter(deps) {
         if (gp > maxP) maxP = gp;
       }
     }
+    if (imgs.length === 0) {
+      imgs.push({ type: 0, pic_url: DEFAULT_COVER_URL });
+    }
     var ownerName = a.captain_shop_name || a.captain_nickname || '大团团团长';
     var ownerUserNo = 'dtt-captain-' + (a.captain_id || 1);
+    var ownerAvatar = resolveAvatarUrl(a.captain_avatar_url || a.avatar_url || a.avatar || a.logo || a.head_img);
     var createdMs = toTimestampMs(a.created_at || a.start_time) || Date.now();
     return {
+      feeds_type: 1,
+      feed_sn: 'dtt_feed_' + a.id,
       activity_no: 'dtt_act_' + a.id,
       activity_id: Number(a.id),
       activity_status: Number(a.status) === 2 ? 20 : 1,
@@ -860,13 +888,13 @@ function createApiAdapter(deps) {
       visit_count: Math.max(Number(a.order_count || 0) * 5, 1),
       title: a.title || '',
       description: a.description || '',
-      owner_avatar: a.captain_avatar_url || '',
+      owner_avatar: ownerAvatar,
       owner_nick_name: ownerName,
       owner_user_no: ownerUserNo,
       goods_max_price: maxP,
       goods_min_price: minP,
       display_image_list: imgs,
-      preload_bg_url: (imgs[0] && imgs[0].pic_url) || '',
+      preload_bg_url: (imgs[0] && imgs[0].pic_url) || DEFAULT_COVER_URL,
       participant_list: [],
       activity_type: 0,
       display_type: 0,
@@ -889,7 +917,7 @@ function createApiAdapter(deps) {
             return {
               user_no: c.userNo || ('dtt-captain-' + c.captainId),
               nick_name: c.shopName || c.nickname || '大团团团长',
-              avatar: c.avatarUrl || '',
+              avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
               has_order: Number(c.activityCount || 0) > 0,
               captain_id: Number(c.captainId || 0)
             };
@@ -911,7 +939,7 @@ function createApiAdapter(deps) {
         deliver(opts, kttOk(rows.map(function (c) {
           return {
             user_no: c.userNo || ('dtt-captain-' + c.captainId),
-            avatar: c.avatarUrl || '',
+            avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
             nick_name: c.shopName || c.nickname || '大团团团长',
             follower_count: Number(c.followerCount || c.visitCount || 1),
             subscribed: Boolean(c.isFollowing !== false),
@@ -930,7 +958,7 @@ function createApiAdapter(deps) {
     var b = safeParseBody(opts.data);
     var page = Number(b.page_no || b.page_number || b.pageNumber || b.page || 1);
     var pageSize = Number(b.page_size || b.pageSize || 20);
-    var tab = (String(b.tab || '').toLowerCase() === 'latest' || Number(b.feed_type || b.tab_type || 0) === 1) ? 'latest' : 'all';
+    var tab = (String(b.tab || '').toLowerCase() === 'latest' || Number(b.tab) === 4 || Number(b.feed_type || b.tab_type || 0) === 1) ? 'latest' : 'all';
     var captainId = Number(b.captain_id || b.captainId || 0);
     if (!captainId && (b.user_no || b.owner_user_no || b.target_user_no)) {
       captainId = parseCaptainIdFromUserNo(b.user_no || b.owner_user_no || b.target_user_no);
@@ -985,7 +1013,7 @@ function createApiAdapter(deps) {
       if (base.organizer && typeof base.organizer === 'object') {
         base.organizer.userName = a.captain_shop_name || a.captain_nickname || '大团团团长';
         base.organizer.userNo = 'dtt-captain-' + (a.captain_id || 1);
-        if (a.captain_avatar_url) base.organizer.avatar = a.captain_avatar_url;
+        base.organizer.avatar = resolveAvatarUrl(a.captain_avatar_url || a.avatar_url || a.avatar);
       }
       if (Array.isArray(a.goods)) {
         var actCover = resolveImageUrl(a.cover_url);
@@ -1753,7 +1781,7 @@ function createApiAdapter(deps) {
         organizer: {
           userName: a.captain_shop_name || a.captain_nickname || '大团团团长',
           userNo: 'dtt-captain-' + (a.captain_id || 1),
-          avatar: a.captain_avatar_url || ''
+          avatar: resolveAvatarUrl(a.captain_avatar_url || a.avatar_url || a.avatar)
         }
       }), 200);
     });
@@ -1983,7 +2011,7 @@ function createApiAdapter(deps) {
       activityShareable: true,
       ownerNickName: (activity && (activity.captain_shop_name || activity.captain_nickname)) || '大团团团长',
       ownerUserNo: 'dtt-captain-' + ((activity && activity.captain_id) || o.captain_id || 1),
-      ownerAvatar: (activity && activity.captain_avatar_url) || '',
+      ownerAvatar: resolveAvatarUrl(activity && (activity.captain_avatar_url || activity.avatar_url || activity.avatar)),
       orderStatus: st,
       aggregateStatus: cs.aggregate,
       payStatus: cs.pay,

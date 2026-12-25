@@ -53,10 +53,6 @@
         </view>
         <view class="ha">
             <view class="fii">
-                <view wx:if="{{false}}" bind:tap="go2LearningCenter" class="fij {{showGuideStepDialog&&guideStep===1?'fik':''}}">
-                    <a src="wx/438b" vClass="gp"></a>
-                    <text class="lj">团团学堂</text>
-                </view>
                 <view wx:if="{{false}}" bind:tap="go2ServiceChat" class="fij {{showGuideStepDialog&&guideStep===2?'fik':''}}">
                     <a src="wx/13c4" vClass="gp"></a>
                     <text class="lj">专属客服</text>
@@ -73,7 +69,7 @@
             <view class="gr">
                 <a src="wx/4a28" vClass="fiy"></a>
                 <view class="d9x">
-                    <view>开团、帮卖遇到问题？ 可前往团团学堂自助学习</view>
+                    <view>开团、帮卖遇到问题？ 可联系大团团客服获取帮助</view>
                     <view bind:tap="go2NextStep" class="fiz">我知道了</view>
                 </view>
             </view>
