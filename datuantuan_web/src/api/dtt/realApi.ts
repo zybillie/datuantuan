@@ -746,6 +746,7 @@ export async function createSupplierGoodsApi(payload: {
   retailPriceYuan?: number
   stock?: number
   properties?: unknown[]
+  returnAddressId?: number
 }) {
   return apiRequest<Record<string, any>>({
     url: '/api/supplier/goods',
@@ -758,6 +759,7 @@ export async function createSupplierGoodsApi(payload: {
       retailPriceFen: yuanToFen(payload.retailPriceYuan ?? payload.supplyPriceYuan),
       stock: Number(payload.stock || 0),
       properties: payload.properties || [],
+      returnAddressId: payload.returnAddressId || 0,
     },
   })
 }
@@ -773,6 +775,7 @@ export async function updateSupplierGoodsApi(
     stock?: number
     properties?: unknown[]
     auditStatus?: number
+    returnAddressId?: number
   },
 ) {
   return apiRequest<Record<string, any>>({
@@ -787,6 +790,7 @@ export async function updateSupplierGoodsApi(
       stock: payload.stock,
       properties: payload.properties,
       auditStatus: payload.auditStatus,
+      returnAddressId: payload.returnAddressId,
     },
   })
 }

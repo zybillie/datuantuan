@@ -13,6 +13,10 @@
       </div>
     </div>
 
+    <div v-if="unavailable" class="sup-gs-card">
+      <div class="sup-gs-unavailable">渠道商品暂不可用</div>
+    </div>
+
     <!-- 筛选区 -->
     <div class="sup-gs-card">
       <div class="sup-gs-filters">
@@ -20,7 +24,7 @@
           <label>团长</label>
           <el-select v-model="filters.leader" placeholder="全部" style="width: 170px">
             <el-option label="全部" value="all" />
-            <el-option label="没有更多了" value="__more__" disabled />
+            <el-option v-for="item in leaderOptions" :key="item" :label="item" :value="item" />
           </el-select>
         </div>
         <div class="sup-gs-fi">
@@ -35,7 +39,7 @@
           <label>商品库商品</label>
           <el-select v-model="filters.libraryGoods" placeholder="搜索商品库商品" style="width: 190px">
             <el-option label="全部" value="all" />
-            <el-option label="没有更多了" value="__more__" disabled />
+            <el-option v-for="item in libraryOptions" :key="item" :label="item" :value="item" />
           </el-select>
         </div>
         <div class="sup-gs-actions">
@@ -47,7 +51,13 @@
 
     <!-- 列表区 -->
     <div class="sup-gs-card">
-      <el-table :data="[]" border empty-text="暂无数据" style="width: 100%">
+      <el-table
+        v-loading="loading"
+        :data="rows"
+        border
+        :empty-text="unavailable ? '渠道商品暂不可用' : '暂无数据'"
+        style="width: 100%"
+      >
         <el-table-column prop="leader" label="开团团长" min-width="140" />
         <el-table-column prop="channelGoods" label="渠道商品" min-width="150" />
         <el-table-column prop="libraryGoods" label="商品库商品" min-width="150" />
@@ -58,9 +68,9 @@
       </el-table>
 
       <div class="sup-gs-pager">
-        <span>共有 0 条</span>
+        <span>共有 {{ unavailable ? '-' : total }} 条</span>
         <span>每页</span>
-        <el-select v-model="pageSize" size="small" style="width: 68px">
+        <el-select v-model="pageSize" size="small" style="width: 68px" @change="loadList">
           <el-option label="10" :value="10" />
           <el-option label="20" :value="20" />
         </el-select>
@@ -82,11 +92,19 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { apiRequest } from '@/api/dtt/request'
+import { fenToYuanText } from '@/api/dtt/money'
 
 const guideVisible = ref(false)
 const pageSize = ref(20)
+const loading = ref(false)
+const unavailable = ref(false)
+const rows = ref<any[]>([])
+const total = ref(0)
+const leaderOptions = ref<string[]>([])
+const libraryOptions = ref<string[]>([])
 
 const filters = reactive({
   leader: 'all',
@@ -95,8 +113,67 @@ const filters = reactive({
   libraryGoods: 'all',
 })
 
+function channelUnavailable(err: any): never {
+  const status = Number(err?.status || err?.response?.status || 0)
+  if (status === 404 || status === 501) {
+    throw new Error('渠道商品暂不可用')
+  }
+  throw new Error(err?.message || '渠道商品暂不可用')
+}
+
+function mapRow(row: Record<string, any>) {
+  return {
+    leader: String(row.leader || row.captainName || row.captain_name || row.captain_nickname || '--'),
+    channelGoods: String(row.channelGoods || row.channel_goods_name || row.goodsName || row.title || '--'),
+    libraryGoods: String(row.libraryGoods || row.library_goods_name || row.libraryTitle || '--'),
+    libraryStatus: String(row.libraryStatus || row.library_status || '--'),
+    channelSpec: String(row.channelSpec || row.channel_spec || row.spec || '--'),
+    channelPrice: row.channelPriceFen != null || row.channel_price_fen != null || row.supplyPriceFen != null
+      ? fenToYuanText(row.channelPriceFen ?? row.channel_price_fen ?? row.supplyPriceFen)
+      : String(row.channelPrice || row.channel_price || row.supplyPrice || '--'),
+    actions: '',
+  }
+}
+
+async function loadList() {
+  loading.value = true
+  unavailable.value = false
+  try {
+    const result = await apiRequest<Record<string, any>>({
+      url: '/api/supplier/channel-goods',
+      method: 'GET',
+      params: {
+        page: 1,
+        pageSize: pageSize.value,
+        leader: filters.leader === 'all' ? undefined : filters.leader,
+        channelName: filters.channelName.trim() || undefined,
+        channelCode: filters.channelCode.trim() || undefined,
+        libraryGoods: filters.libraryGoods === 'all' ? undefined : filters.libraryGoods,
+      },
+    })
+    const list = Array.isArray(result?.list) ? result.list : Array.isArray(result) ? result : []
+    rows.value = list.map((row: Record<string, any>) => mapRow(row))
+    total.value = Number(result?.total ?? rows.value.length)
+    leaderOptions.value = Array.from(new Set(rows.value.map((row) => row.leader).filter((name) => name && name !== '--')))
+    libraryOptions.value = Array.from(new Set(rows.value.map((row) => row.libraryGoods).filter((name) => name && name !== '--')))
+  } catch (err: any) {
+    rows.value = []
+    total.value = 0
+    leaderOptions.value = []
+    libraryOptions.value = []
+    unavailable.value = true
+    try {
+      channelUnavailable(err)
+    } catch (wrapped: any) {
+      ElMessage.error(wrapped?.message || '渠道商品暂不可用')
+    }
+  } finally {
+    loading.value = false
+  }
+}
+
 function handleSearch() {
-  ElMessage.info('已查询：当前渠道商品共有 0 条数据')
+  void loadList()
 }
 
 function handleReset() {
@@ -104,7 +181,12 @@ function handleReset() {
   filters.channelName = ''
   filters.channelCode = ''
   filters.libraryGoods = 'all'
+  void loadList()
 }
+
+onMounted(() => {
+  void loadList()
+})
 </script>
 
 <style scoped>
@@ -157,6 +239,11 @@ function handleReset() {
   background: #fff;
   border-radius: 4px;
   padding: 16px 20px;
+}
+
+.sup-gs-unavailable {
+  color: #e64a3b;
+  font-size: 13px;
 }
 
 .sup-gs-filters {

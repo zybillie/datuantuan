@@ -157,10 +157,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
+import { onMounted, ref } from 'vue'
+import { loadSupplierAccount, useSupplierAccount } from '@/api/supplier/session'
 
-const account = SUPPLIER_ACCOUNT
+const account = useSupplierAccount()
+
+onMounted(() => {
+  void loadSupplierAccount()
+})
 const certDialogVisible = ref(false)
 const certDialogTitle = ref('')
 const contactVisible = ref(false)

@@ -1,7 +1,14 @@
 <template>
   <div class="sup-home">
+    <section v-if="loadError" class="sup-card">
+      <div class="sup-card-head">
+        <span class="sup-card-title">加载失败</span>
+      </div>
+      <p class="sup-home-error">{{ loadError }}</p>
+    </section>
+
     <!-- 订单情况 -->
-    <section class="sup-card">
+    <section v-else class="sup-card">
       <div class="sup-card-head">
         <span class="sup-card-title">订单情况</span>
         <span class="sup-card-warn">注：大团团渠道所有订单必须严格保证【无痕发货】</span>
@@ -45,11 +52,11 @@
           <div class="sup-metric-row">
             <div class="sup-metric" @click="router.push({ path: '/supplier/purchase_pay_list', query: { tab: 'wait_confirm' } })">
               <div class="sup-metric-label">待确认</div>
-              <div class="sup-metric-val sup-val-dash sup-val-red">-</div>
+              <div class="sup-metric-val sup-val-dash sup-val-red">{{ settleWaitConfirm }}</div>
             </div>
             <div class="sup-metric" @click="router.push({ path: '/supplier/purchase_pay_list', query: { tab: 'wait_pay' } })">
               <div class="sup-metric-label">待支付</div>
-              <div class="sup-metric-val sup-val-dash">-</div>
+              <div class="sup-metric-val sup-val-dash">{{ settleWaitPay }}</div>
             </div>
           </div>
         </div>
@@ -57,7 +64,7 @@
     </section>
 
     <!-- 主要数据 -->
-    <section class="sup-card">
+    <section v-if="!loadError" class="sup-card">
       <div class="sup-card-head sup-head-between">
         <div>
           <span class="sup-card-title">主要数据</span>
@@ -142,23 +149,34 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { HOME_OVERVIEW_DATA, HOME_FAQ_TABS } from '@/api/supplier/trackAData'
+import { HOME_FAQ_TABS } from '@/api/supplier/trackAData'
+import { fetchSupplierPurchaseOrders } from '@/api/dtt/remainingOps'
+import { fetchSupplierSettlements } from '@/api/dtt/realApi'
+import { fenToYuanText } from '@/api/dtt/money'
 
 const router = useRouter()
 
-const parentOrder = HOME_OVERVIEW_DATA.parent_order_overview_data
+const loadError = ref('')
+const parentOrder = reactive({
+  wait_pay_num: '-' as string | number,
+  wait_ship_count: '-' as string | number,
+  wait_supplier_handle_close_num: '-' as string | number,
+  wait_supplier_handle_num: '-' as string | number,
+})
+const settleWaitConfirm = ref<string | number>('-')
+const settleWaitPay = ref<string | number>('-')
 const faqTabs = HOME_FAQ_TABS
 const activeFaqTab = ref(faqTabs[0]?.name || '招商/入驻')
 
-const majorMetrics = [
+const majorMetrics = ref([
   { label: '采购单数(已推单)', value: '-' },
   { label: '采购单数(已支付)', value: '-' },
   { label: '采购单金额(已支付)', value: '-' },
   { label: '采购单金额(已退款)', value: '-' },
   { label: '退款笔数', value: '-' },
-]
+])
 
 const currentFaqItems = computed(() => {
   const found = faqTabs.find((t) => t.name === activeFaqTab.value)
@@ -171,6 +189,54 @@ function helpUrl(question?: string) {
     query: question ? { tab: activeFaqTab.value, q: question } : { tab: activeFaqTab.value },
   }).href
 }
+
+async function loadHomeOverview() {
+  loadError.value = ''
+  try {
+    const [orders, settlements] = await Promise.all([
+      fetchSupplierPurchaseOrders({ page: 1, pageSize: 100 }),
+      fetchSupplierSettlements({ page: 1, pageSize: 100 }),
+    ])
+    const orderList = orders.list || []
+    parentOrder.wait_pay_num = orderList.filter((row) => Number(row.status) === 10).length
+    parentOrder.wait_ship_count = orderList.filter((row) => Number(row.status) === 20).length
+    parentOrder.wait_supplier_handle_num = '-'
+    parentOrder.wait_supplier_handle_close_num = '-'
+    const settleList = settlements.list || []
+    settleWaitConfirm.value = settleList.filter((row) => {
+      const settleStatus = String(row.settle_status || row.settleStatus || '').trim()
+      return !settleStatus && Number(row.status) !== 1 && Number(row.status) !== 2
+    }).length
+    settleWaitPay.value = settleList.filter((row) => {
+      const settleStatus = String(row.settle_status || row.settleStatus || '').trim()
+      if (settleStatus === 'frozen' || settleStatus === 'settled') return false
+      return settleStatus === 'pending' || Number(row.status) === 1
+    }).length
+    const paidOrders = orderList.filter((row) => Number(row.status) !== 10)
+    const refundFen = orderList.reduce((sum, row) => sum + Number(row.refundAmountFen || 0), 0)
+    const paidFen = paidOrders.reduce((sum, row) => sum + Number(row.supplyAmountFen || row.retailAmountFen || 0), 0)
+    majorMetrics.value = [
+      { label: '采购单数(已推单)', value: String(orderList.length) },
+      { label: '采购单数(已支付)', value: String(paidOrders.length) },
+      { label: '采购单金额(已支付)', value: fenToYuanText(paidFen) },
+      { label: '采购单金额(已退款)', value: fenToYuanText(refundFen) },
+      { label: '退款笔数', value: String(orderList.filter((row) => Number(row.refundAmountFen || 0) > 0 || Number(row.status) === 60).length) },
+    ]
+  } catch (err: any) {
+    loadError.value = err?.message || '加载首页数据失败'
+    parentOrder.wait_pay_num = '-'
+    parentOrder.wait_ship_count = '-'
+    parentOrder.wait_supplier_handle_num = '-'
+    parentOrder.wait_supplier_handle_close_num = '-'
+    settleWaitConfirm.value = '-'
+    settleWaitPay.value = '-'
+    majorMetrics.value = majorMetrics.value.map((item) => ({ ...item, value: '-' }))
+  }
+}
+
+onMounted(() => {
+  void loadHomeOverview()
+})
 </script>
 
 <style scoped>
@@ -180,6 +246,12 @@ function helpUrl(question?: string) {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.sup-home-error {
+  margin: 14px 0 0;
+  color: #e64a3b;
+  font-size: 13px;
 }
 
 .sup-card {

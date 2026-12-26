@@ -121,17 +121,19 @@
       </div>
     </div>
 
+    <div v-if="unavailable" class="sup-card data-unavailable">数据暂不可用</div>
+
     <!-- 列表卡片 -->
     <div class="sup-card">
       <!-- 销售数据 -->
       <template v-if="activeTab === 'sales'">
         <div class="table-meta-bar">
-          <span>已筛选{{ total }}条</span>
+          <span>已筛选{{ unavailable ? '-' : total }}条</span>
           <el-checkbox v-model="hideSummary" border size="small">不显示合计值</el-checkbox>
-          <span class="update-time">数据更新时间：{{ DATA_CENTER_UPDATED_DATE }}</span>
+          <span class="update-time">数据更新时间：{{ updatedAtText }}</span>
         </div>
 
-        <el-table v-loading="loading" :data="rows" border empty-text="暂无数据" header-cell-class-name="sup-th">
+        <el-table v-loading="loading" :data="rows" border :empty-text="unavailable ? '数据暂不可用' : '暂无数据'" header-cell-class-name="sup-th">
           <el-table-column prop="index" label="序号" width="68" />
           <el-table-column prop="leader" label="团长" min-width="130" />
           <el-table-column prop="pushedCount" sortable min-width="130">
@@ -175,11 +177,11 @@
       <!-- 商品数据 -->
       <template v-else-if="activeTab === 'goods'">
         <div class="table-meta-bar">
-          <span>已筛选{{ total }}条</span>
-          <span class="update-time">数据更新时间：{{ DATA_CENTER_UPDATED_DATE }}</span>
+          <span>已筛选{{ unavailable ? '-' : total }}条</span>
+          <span class="update-time">数据更新时间：{{ updatedAtText }}</span>
         </div>
 
-        <el-table v-loading="loading" :data="rows" border empty-text="暂无数据" header-cell-class-name="sup-th">
+        <el-table v-loading="loading" :data="rows" border :empty-text="unavailable ? '数据暂不可用' : '暂无数据'" header-cell-class-name="sup-th">
           <el-table-column prop="index" label="序号" width="80" />
           <el-table-column prop="goodsName" label="商品名称" min-width="220" />
           <el-table-column prop="leader" label="团长" min-width="150" />
@@ -198,14 +200,14 @@
       <!-- 未支付数据 -->
       <template v-else-if="activeTab === 'unpay'">
         <div class="table-meta-bar">
-          <span class="update-time">数据更新时间：{{ DATA_CENTER_UPDATED_DATE }}</span>
+          <span class="update-time">数据更新时间：{{ updatedAtText }}</span>
         </div>
         <div class="unpay-warn">
           <el-icon class="warn-icon"><WarningFilled /></el-icon>
           <span>为避免产生货款损失，建议您对已支付的采购订单进行发货。如您坚持对未支付的采购订单先行发货，请确保已与团长签订相关法律协议！</span>
         </div>
 
-        <el-table v-loading="loading" :data="rows" border empty-text="暂无数据" header-cell-class-name="sup-th">
+        <el-table v-loading="loading" :data="rows" border :empty-text="unavailable ? '数据暂不可用' : '暂无数据'" header-cell-class-name="sup-th">
           <el-table-column prop="index" label="序号" width="70" />
           <el-table-column prop="leader" label="团长" min-width="130" />
           <el-table-column prop="unpaidCount" label="未支付采购订单数" min-width="140" />
@@ -217,7 +219,7 @@
               <span>未支付且未设置供货价的采购订单数 </span>
               <a class="inline-link" href="javascript:void(0)" @click="ElMessage.info('请前往渠道商品页设置供货价')">去设置</a>
             </template>
-            <template #default="{ row }">{{ row.unpricedCount ?? 0 }}</template>
+            <template #default="{ row }">{{ unavailable ? '-' : (row.unpricedCount ?? '-') }}</template>
           </el-table-column>
         </el-table>
       </template>
@@ -226,13 +228,13 @@
       <template v-else>
         <div class="aftersale-meta-bar">
           <div class="refund-summary">
-            <span>退款总金额：￥{{ refundTotalYuan }}</span>
-            <span>退款总笔数：{{ total }}</span>
+            <span>退款总金额：￥{{ unavailable ? '-' : refundTotalYuan }}</span>
+            <span>退款总笔数：{{ unavailable ? '-' : total }}</span>
           </div>
-          <el-button type="primary" color="#2d68f2" @click="ElMessage.warning('暂无售后明细可导出')">导出售后明细</el-button>
+          <el-button type="primary" color="#2d68f2" @click="exportAftersales">导出售后明细</el-button>
         </div>
 
-        <el-table v-loading="loading" :data="rows" border empty-text="暂无数据" header-cell-class-name="sup-th">
+        <el-table v-loading="loading" :data="rows" border :empty-text="unavailable ? '数据暂不可用' : '暂无数据'" header-cell-class-name="sup-th">
           <el-table-column prop="refundTime" label="退款时间" min-width="160" />
           <el-table-column prop="orderSn" label="采购订单号" min-width="180" />
           <el-table-column prop="refundAmount" label="退款金额" width="140" />
@@ -242,7 +244,7 @@
       </template>
 
       <div class="sup-pagination">
-        <span>共有 {{ total }} 条</span>
+        <span>共有 {{ unavailable ? '-' : total }} 条</span>
         <span class="page-size-label">每页</span>
         <el-select v-model="pageSize" size="small" style="width: 66px" @change="loadActiveTab">
           <el-option :value="10" label="10" />
@@ -267,7 +269,6 @@ import {
   queryDataCenterOverview,
   queryDataCenterUnpay
 } from '@/api/supplierTrackB'
-import { DATA_CENTER_UPDATED_DATE } from '@/mock/supplierTrackB/apiFixtures'
 
 const TABS = [
   { key: 'sales', label: '销售数据', hash: '' },
@@ -288,8 +289,11 @@ const total = ref(0)
 const totalRefundAmount = ref(0)
 const pageSize = ref(10)
 const hideSummary = ref(true)
+const unavailable = ref(false)
+const updatedAt = ref('')
 
 const refundTotalYuan = computed(() => (totalRefundAmount.value / 100).toFixed(2))
+const updatedAtText = computed(() => (unavailable.value || !updatedAt.value ? '暂不可用' : updatedAt.value))
 
 const salesFilter = reactive({ leader: '全部', time: '昨日' })
 const goodsFilter = reactive({ leader: '全部', activity: '全部', goods: '全部' })
@@ -305,27 +309,60 @@ const aftersaleFilter = reactive({
 
 const loadActiveTab = async () => {
   loading.value = true
+  unavailable.value = false
   try {
+    let res: any
     if (activeTab.value === 'sales') {
-      const res = await queryDataCenterOverview({ ...salesFilter, pageSize: pageSize.value })
-      rows.value = res.result.records || []
-      total.value = res.result.total || 0
+      res = await queryDataCenterOverview({ ...salesFilter, pageSize: pageSize.value })
     } else if (activeTab.value === 'goods') {
-      const res = await queryDataCenterGoods({ ...goodsFilter, pageSize: pageSize.value })
-      rows.value = res.result.records || []
-      total.value = res.result.total || 0
+      res = await queryDataCenterGoods({ ...goodsFilter, pageSize: pageSize.value })
     } else if (activeTab.value === 'unpay') {
-      const res = await queryDataCenterUnpay({ ...unpayFilter, pageSize: pageSize.value })
-      rows.value = res.result.records || []
-      total.value = res.result.total || 0
+      res = await queryDataCenterUnpay({ ...unpayFilter, pageSize: pageSize.value })
     } else {
-      const res = await queryDataCenterAftersales({ ...aftersaleFilter, pageSize: pageSize.value })
-      rows.value = res.result.records || []
-      total.value = res.result.total || 0
+      res = await queryDataCenterAftersales({ ...aftersaleFilter, pageSize: pageSize.value })
       totalRefundAmount.value = res.result.total_refund_amount || 0
     }
+    rows.value = res.result.records || []
+    total.value = res.result.total || 0
+    updatedAt.value = String(res.result.updated_at || '')
+  } catch (err: any) {
+    rows.value = []
+    total.value = 0
+    totalRefundAmount.value = 0
+    updatedAt.value = ''
+    unavailable.value = true
+    ElMessage.error(err?.message || '数据暂不可用')
   } finally {
     loading.value = false
+  }
+}
+
+const exportAftersales = async () => {
+  try {
+    const res = await queryDataCenterAftersales({ ...aftersaleFilter, pageSize: 1000 })
+    const records = res.result.records || []
+    if (!records.length) {
+      ElMessage.warning('暂无售后明细可导出')
+      return
+    }
+    const header = ['退款时间', '采购订单号', '退款金额', '结算单号', '团长']
+    const lines = [
+      header.join(','),
+      ...records.map((row: any) =>
+        [row.refundTime, row.orderSn, row.refundAmount, row.settleSn, row.leader]
+          .map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`)
+          .join(',')
+      )
+    ]
+    const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `supplier-aftersales-${Date.now()}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
+  } catch (err: any) {
+    ElMessage.error(err?.message || '数据暂不可用')
   }
 }
 
@@ -387,6 +424,11 @@ onMounted(() => {
   background: #fff;
   border-radius: 4px;
   padding: 16px 20px;
+}
+
+.data-unavailable {
+  color: #e64a3b;
+  font-size: 13px;
 }
 
 .status-tabs {

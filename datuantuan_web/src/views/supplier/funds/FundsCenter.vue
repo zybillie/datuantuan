@@ -1,5 +1,7 @@
 <template>
   <div class="sup-page">
+    <div v-if="loadError" class="sup-card funds-error">加载失败：{{ loadError }}</div>
+
     <!-- 顶部资金概览双卡片 -->
     <div class="funds-top-grid">
       <div class="funds-summary-card">
@@ -232,17 +234,19 @@ const handleWithdrawChannel = (ch: 'wechat' | 'bank') => {
 }
 const loading = ref(false)
 const pageSize = ref(10)
+const loadError = ref('')
+const balanceReady = ref(false)
 
 const userBalance = reactive({
-  available: 198,
-  withdrawable: 198,
+  available: 0,
+  withdrawable: 0,
   limited: 0
 })
 
-const totalBalanceYuan = computed(() => (userBalance.available / 100).toFixed(2))
-const withdrawableYuan = computed(() => (userBalance.withdrawable / 100).toFixed(2))
+const totalBalanceYuan = computed(() => (balanceReady.value ? (userBalance.available / 100).toFixed(2) : '-'))
+const withdrawableYuan = computed(() => (balanceReady.value ? (userBalance.withdrawable / 100).toFixed(2) : '-'))
 const limitedBalanceYuan = computed(() =>
-  userBalance.limited === 0 ? '0' : (userBalance.limited / 100).toFixed(2)
+  balanceReady.value ? (userBalance.limited / 100).toFixed(2) : '-'
 )
 
 const overview = reactive({
@@ -268,6 +272,7 @@ const filters = reactive(createDefaultFilters())
 
 const loadData = async () => {
   loading.value = true
+  loadError.value = ''
   try {
     const [uRes, ovRes, flowRes, wRes] = await Promise.all([
       fetchSupplierUserInfo(),
@@ -278,13 +283,27 @@ const loadData = async () => {
     userBalance.available = Number(uRes.available_balance || 0)
     userBalance.withdrawable = Number(uRes.withdrawable_amt || 0)
     userBalance.limited = Number(uRes.limited_balance || 0)
+    balanceReady.value = true
     Object.assign(overview, ovRes.result)
     flowRows.value = flowRes.result.fund_flow_list || []
     flowTotal.value = flowRes.result.total || 0
     withdrawRows.value = wRes.result.wx_withdraw_vos || []
     withdrawTotal.value = wRes.result.total || 0
   } catch (err: any) {
-    ElMessage.error(err?.message || '加载资金数据失败')
+    balanceReady.value = false
+    userBalance.available = 0
+    userBalance.withdrawable = 0
+    userBalance.limited = 0
+    overview.total_income_amount = 0
+    overview.total_income_num = 0
+    overview.total_outcome_amount = 0
+    overview.total_outcome_num = 0
+    flowRows.value = []
+    flowTotal.value = 0
+    withdrawRows.value = []
+    withdrawTotal.value = 0
+    loadError.value = err?.message || '加载资金数据失败'
+    ElMessage.error(loadError.value)
   } finally {
     loading.value = false
   }
@@ -311,12 +330,34 @@ const handleReset = () => {
   loadData()
 }
 
-const handleExport = () => {
-  if (flowRows.value.length === 0) {
-    ElMessage.warning('无数据可导出')
-    return
+const handleExport = async () => {
+  try {
+    const flowRes = await queryFundsFlow({ ...filters, pageSize: 1000 })
+    const list = flowRes.result.fund_flow_list || []
+    if (list.length === 0) {
+      ElMessage.warning('无数据可导出')
+      return
+    }
+    const header = ['入账时间', '结算单号', '财务类型', '团长名称', '收支金额(元)', '备注']
+    const lines = [
+      header.join(','),
+      ...list.map((row: any) =>
+        [row.entryTime, row.settleSn, row.financeType, row.leaderName, row.amount, row.remark]
+          .map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`)
+          .join(',')
+      )
+    ]
+    const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `supplier-funds-${Date.now()}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
+    ElMessage.success('导出完成')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '导出失败')
   }
-  ElMessage.success('已发起导出')
 }
 
 onMounted(loadData)
@@ -327,6 +368,11 @@ onMounted(loadData)
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.funds-error {
+  color: #e64a3b;
+  font-size: 13px;
 }
 
 .funds-top-grid {

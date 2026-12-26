@@ -3,7 +3,7 @@
     <header class="sup-chat-header">
       <span class="sup-chat-title">聊天系统</span>
       <div class="sup-chat-user">
-        <el-avatar :size="26">{{ account.nickName.slice(0, 1) }}</el-avatar>
+        <el-avatar :size="26">{{ accountInitial }}</el-avatar>
         <el-icon :size="12" color="#999"><CaretBottom /></el-icon>
       </div>
     </header>
@@ -12,8 +12,8 @@
       <aside class="sup-chat-left">
         <div class="sup-chat-shop">
           <div class="sup-chat-shop-info">
-            <el-avatar :size="34">{{ account.nickName.slice(0, 1) }}</el-avatar>
-            <span class="sup-chat-shop-name">{{ account.nickName }}</span>
+            <el-avatar :size="34">{{ accountInitial }}</el-avatar>
+            <span class="sup-chat-shop-name">{{ account.nickName || '当前供货商' }}</span>
           </div>
           <div class="sup-chat-shop-tools">
             <div class="sup-chat-tool-item sup-chat-tool-setting">
@@ -71,10 +71,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
+import { computed, onMounted, ref } from 'vue'
+import { loadSupplierAccount, supplierAccountInitial, useSupplierAccount } from '@/api/supplier/session'
 
-const account = SUPPLIER_ACCOUNT
+const account = useSupplierAccount()
+const accountInitial = computed(() => supplierAccountInitial())
+
+onMounted(() => {
+  void loadSupplierAccount()
+})
 const keyword = ref('')
 const filter = ref<'all' | 'unread'>('all')
 </script>

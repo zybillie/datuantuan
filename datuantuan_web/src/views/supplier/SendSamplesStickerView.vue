@@ -283,14 +283,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { SAMPLE_STICKER_INFO, SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
+import { SAMPLE_STICKER_INFO } from '@/api/supplier/trackAData'
+import { loadSupplierAccount, useSupplierAccount } from '@/api/supplier/session'
 
 const route = useRoute()
 const router = useRouter()
-const account = SUPPLIER_ACCOUNT
+const account = useSupplierAccount()
+
+onMounted(() => {
+  void loadSupplierAccount()
+})
 
 const making = computed(() => route.query.mode === 'make')
 const qaPickerVisible = ref(false)

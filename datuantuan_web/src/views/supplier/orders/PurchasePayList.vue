@@ -73,7 +73,7 @@
         v-loading="loading"
         :data="rows"
         border
-        empty-text="暂无数据"
+        :empty-text="loadError ? '加载失败' : '暂无数据'"
         class="sup-table"
         header-cell-class-name="sup-th"
       >
@@ -85,11 +85,6 @@
         <el-table-column prop="createTime" label="创单时间" width="130" />
         <el-table-column prop="payTime" label="支付时间" width="130" />
         <el-table-column prop="status" label="状态" width="100" />
-        <el-table-column label="操作" width="90">
-          <template #default="{ row }">
-            <el-button v-if="row.rawStatus === 1" link type="primary" @click="settleRow(row)">结清</el-button>
-          </template>
-        </el-table-column>
       </el-table>
 
       <div class="sup-pagination">
@@ -113,16 +108,18 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { onMounted, reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { queryPurchasePayList } from '@/api/supplierTrackB'
-import { settleSupplierSettlementApi } from '@/api/dtt/realApi'
 
 const STATUS_TABS = ['全部', '待确认', '待支付', '已支付']
 const DATE_PRESET_OPTS = ['全部', '今天', '昨天', '近3天', '近7天', '自定义']
 
+const route = useRoute()
 const activeTab = ref('全部')
 const loading = ref(false)
+const loadError = ref('')
 const rows = ref<any[]>([])
 const total = ref(0)
 const pageSize = ref(20)
@@ -141,6 +138,7 @@ const filters = reactive(createDefaultFilters())
 
 const loadData = async () => {
   loading.value = true
+  loadError.value = ''
   try {
     const res = await queryPurchasePayList({
       status: activeTab.value,
@@ -149,6 +147,11 @@ const loadData = async () => {
     })
     rows.value = res.result.list || []
     total.value = res.result.total || 0
+  } catch (err: any) {
+    rows.value = []
+    total.value = 0
+    loadError.value = err?.message || '加载结算单失败'
+    ElMessage.error(loadError.value)
   } finally {
     loading.value = false
   }
@@ -173,20 +176,28 @@ const handleAction = (label: string) => {
     ElMessage.warning(`暂无数据，无法执行「${label}」`)
     return
   }
-  ElMessage.info(`已触发「${label}」`)
+  ElMessage.error(`「${label}」失败：当前没有可用的真实操作接口`)
 }
 
-const settleRow = async (row: any) => {
-  try {
-    await settleSupplierSettlementApi(row.id)
-    ElMessage.success('结算单已打款结清')
-    await loadData()
-  } catch (err: any) {
-    ElMessage.error(err?.message || '结清失败')
-  }
+function applyHomeTab(tab: unknown) {
+  const key = String(tab || '')
+  if (key === 'wait_confirm') activeTab.value = '待确认'
+  else if (key === 'wait_pay') activeTab.value = '待支付'
+  else if (!key) activeTab.value = activeTab.value || '全部'
 }
 
-onMounted(loadData)
+onMounted(() => {
+  applyHomeTab(route.query.tab)
+  loadData()
+})
+
+watch(
+  () => route.query.tab,
+  (tab) => {
+    applyHomeTab(tab)
+    loadData()
+  },
+)
 </script>
 
 <style scoped lang="scss">

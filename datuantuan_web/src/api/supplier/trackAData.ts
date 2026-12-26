@@ -51,15 +51,15 @@ export const SUPPLIER_SIDEBAR_MENUS: SupplierMenuItem[] = [
 ]
 
 export const SUPPLIER_ACCOUNT = {
-  nickName: "鲜果邻里严选",
-  kttNickName: "鲜果邻里严选",
-  supplierAuthId: "6049681019010",
-  certifiedType: 2,
-  certifiedStatus: 2,
-  idCardName: "尹*",
-  idCardNo: "32**************38",
-  phoneNumber: "18762753383",
-  wechatNumber: "18762753383",
+  nickName: '',
+  kttNickName: '',
+  supplierAuthId: '',
+  certifiedType: 0,
+  certifiedStatus: 0,
+  idCardName: '',
+  idCardNo: '',
+  phoneNumber: '',
+  wechatNumber: '',
   hasBrandQualification: false,
   hasBusinessLicense: false,
 }
@@ -260,33 +260,3 @@ export interface DraftGoodsItem {
   goods_type: 'public' | 'private' | ''
 }
 
-export const IMPORT_GOODS_LIST: ImportGoodsItem[] = [
-  {
-    goods_id: 1045667183823,
-    goods_name: '邻里代取快递服务',
-    goods_desc: '中南世纪城邻里代取快递服务，当日送达或自提点领取',
-    price: 100,
-    price_in_yuan: '1',
-    goods_cover: 'https://commimg.pddpic.com/activity-image/2026-12-23/485085a8-fc31-496f-8162-ada5f9d482b5.png.suffix.png',
-    quantity: 98,
-    spec_label: '默认规格',
-    external_sku_id: 'SVC-EXPRESS-001',
-  },
-]
-
-export const INITIAL_DRAFT_LIST: DraftGoodsItem[] = [
-  {
-    draft_id: '2612236308a7c5e1c4a86d98275208',
-    goods_name: '邻里代取快递服务',
-    goods_thumb_url: 'https://commimg.pddpic.com/activity-image/2026-12-23/485085a8-fc31-496f-8162-ada5f9d482b5.png.suffix.png',
-    goods_desc: '中南世纪城邻里代取快递服务，当日送达或自提点领取',
-    detail_gallery: ['https://commimg.pddpic.com/activity-image/2026-12-23/485085a8-fc31-496f-8162-ada5f9d482b5.png.suffix.png'],
-    external_sku_id: 'SVC-EXPRESS-001',
-    retail_price: '1',
-    total_quantity: 98,
-    sold_quantity: 0,
-    status_text: '编辑中',
-    spec_text: '默认规格',
-    goods_type: '',
-  },
-]

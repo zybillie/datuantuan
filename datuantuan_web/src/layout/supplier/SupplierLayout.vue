@@ -71,8 +71,8 @@
 
           <el-dropdown trigger="click" @command="handleAccountCmd">
             <div class="sup-user-trigger">
-              <el-avatar :size="26" class="sup-avatar">{{ account.nickName.slice(0, 1) }}</el-avatar>
-              <span class="sup-user-name">{{ account.nickName }}</span>
+              <el-avatar :size="26" class="sup-avatar">{{ accountInitial }}</el-avatar>
+              <span class="sup-user-name">{{ account.nickName || '当前供货商' }}</span>
               <el-icon class="sup-user-caret"><ArrowDown /></el-icon>
             </div>
             <template #dropdown>
@@ -84,6 +84,7 @@
                 <el-dropdown-item command="homepage">预览供货商主页</el-dropdown-item>
                 <el-dropdown-item command="grouper" divided>切换到团长后台</el-dropdown-item>
                 <el-dropdown-item command="platform">进入平台总后台</el-dropdown-item>
+                <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -110,13 +111,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { logoutCaptainSession } from '@/api/dtt/request'
 import {
   SUPPLIER_SIDEBAR_MENUS,
-  SUPPLIER_ACCOUNT,
   type SupplierMenuItem,
 } from '@/api/supplier/trackAData'
+import { loadSupplierAccount, supplierAccountInitial, useSupplierAccount } from '@/api/supplier/session'
 
 interface BreadcrumbItem {
   title: string
@@ -127,7 +130,12 @@ const route = useRoute()
 const router = useRouter()
 
 const menus = SUPPLIER_SIDEBAR_MENUS
-const account = SUPPLIER_ACCOUNT
+const account = useSupplierAccount()
+const accountInitial = computed(() => supplierAccountInitial())
+
+onMounted(() => {
+  void loadSupplierAccount()
+})
 
 const collapsed = ref(false)
 const noticeVisible = ref(false)
@@ -164,11 +172,16 @@ function handleMenuClick(item: SupplierMenuItem) {
   router.push(item.path)
 }
 
-function handleAccountCmd(cmd: string) {
+async function handleAccountCmd(cmd: string) {
   if (cmd === 'identity') router.push('/supplier/identity/base')
   else if (cmd === 'homepage') router.push('/supplier/identity/homepage')
   else if (cmd === 'grouper') router.push('/groups')
   else if (cmd === 'platform') router.push('/platform/dashboard')
+  else if (cmd === 'logout') {
+    await logoutCaptainSession()
+    ElMessage.success('已退出登录')
+    await router.replace('/login')
+  }
 }
 </script>
 
@@ -467,8 +480,9 @@ function handleAccountCmd(cmd: string) {
 .sup-float-notice {
   position: fixed;
   right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
+  bottom: 24px;
+  top: auto;
+  transform: none;
   width: 44px;
   height: 54px;
   border: 1px solid #e5e7eb;

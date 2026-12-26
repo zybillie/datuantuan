@@ -9,7 +9,8 @@ import { supplierTrackBRoutes } from './supplierTrackB'
 import { platformRoutes } from './platform'
 import { getPlatformActor, getPlatformToken, setPlatformAuthFailureHandler } from '@/api/platform/auth'
 import { firstAllowedPlatformPath, hasPlatformPermission } from '@/config/platformMenu'
-import { getStoredToken, setDttAuthFailureHandler } from '@/api/dtt/request'
+import { fetchCurrentUser, getStoredToken, getStoredUser, setDttAuthFailureHandler } from '@/api/dtt/request'
+import { defaultHomePathForStoredUser, isSupplierRole } from '@/api/supplier/session'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
@@ -155,7 +156,7 @@ const routes: RouteRecordRaw[] = [
     {
         path: '/',
         component: MainLayout,
-        redirect: '/groups',
+        redirect: () => defaultHomePathForStoredUser(),
         children: [...childrenRoutes, ...subpageRoutes]
     },
     ...supplierTrackBRoutes,
@@ -163,7 +164,7 @@ const routes: RouteRecordRaw[] = [
     ...platformRoutes,
     {
         path: '/:pathMatch(.*)*',
-        redirect: '/groups'
+        redirect: () => defaultHomePathForStoredUser()
     }
 ]
 
@@ -190,10 +191,13 @@ setDttAuthFailureHandler((redirectPath) => {
     })
 })
 
-router.beforeEach((to, _from, next) => {
+router.beforeEach(async (to, _from, next) => {
     NProgress.configure({ showSpinner: false })
     NProgress.start()
-    if (to.meta?.platform) {
+    const isSupplierRoute = to.path === '/supplier' || to.path.startsWith('/supplier/')
+    if (isSupplierRoute || to.meta?.platform === 'supplier') {
+        document.title = to.meta?.title ? `${to.meta.title} - 大团团供货商平台` : '大团团供货商平台'
+    } else if (to.meta?.platform) {
         document.title = to.meta?.title ? `${to.meta.title} - 大团团平台端` : '大团团平台端'
     } else if (to.meta?.title) {
         document.title = `${to.meta.title} - 大团团`
@@ -234,14 +238,43 @@ router.beforeEach((to, _from, next) => {
     if (!isPlatformRoute && !isPublicRoute && !getStoredToken()) {
         next({
             path: '/login',
-            query: { redirect: to.fullPath || '/groups' },
+            query: { redirect: to.fullPath || defaultHomePathForStoredUser() },
         })
         return
     }
     if (to.path === '/login' && getStoredToken()) {
         const redirect = String(to.query.redirect || '')
-        next(redirect.startsWith('/') && !redirect.startsWith('/login') && !redirect.startsWith('/platform') ? redirect : '/groups')
+        let home = defaultHomePathForStoredUser()
+        if (home !== '/supplier/home') {
+            try {
+                const me = await fetchCurrentUser()
+                if (isSupplierRole(me?.role)) home = '/supplier/home'
+            } catch {
+                // 保持已存角色对应首页
+            }
+        }
+        if (redirect.startsWith('/') && !redirect.startsWith('/login') && !redirect.startsWith('/platform')) {
+            next(home === '/supplier/home' && (redirect === '/groups' || redirect === '/') ? home : redirect)
+            return
+        }
+        next(home)
         return
+    }
+    if (isSupplierRoute && getStoredToken()) {
+        let role = String((getStoredUser<Record<string, unknown>>() || {}).role || '')
+        if (!role) {
+            try {
+                const me = await fetchCurrentUser()
+                role = String(me?.role || '')
+            } catch {
+                next({ path: '/login', query: { redirect: to.fullPath || '/supplier/home' } })
+                return
+            }
+        }
+        if (!isSupplierRole(role)) {
+            next(role === 'captain' ? '/groups' : '/login')
+            return
+        }
     }
     next()
 })
