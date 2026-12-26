@@ -11,8 +11,8 @@
                 <el-form label-width="180px" style="max-width: 760px">
                     <el-form-item label="运行模式">
                         <el-select v-model="form.mode" :disabled="!canWrite" style="width: 100%">
-                            <el-option label="模拟 mock" value="mock" />
-                            <el-option label="正式 live" value="live" />
+                            <el-option label="模拟支付" value="mock" />
+                            <el-option label="正式支付" value="live" />
                         </el-select>
                     </el-form-item>
                     <el-form-item label="启用收款">

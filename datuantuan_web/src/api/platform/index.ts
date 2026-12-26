@@ -349,6 +349,7 @@ function mapSettlement(row: Record<string, unknown>): SupplierSettlement {
     return {
         id: str(row.id),
         settlementSn: str(row.settlement_sn ?? row.settlementSn),
+        supplierId: str(row.supplier_id ?? row.supplierId),
         supplierName: str(row.supplier_name ?? row.supplierName),
         captainName: str(row.captain_nickname ?? row.captain_name ?? row.captainName),
         purchaseCount: num(row.purchase_order_count ?? row.purchase_count ?? row.order_count ?? row.purchaseCount),
@@ -357,6 +358,7 @@ function mapSettlement(row: Record<string, unknown>): SupplierSettlement {
         subsidyFen: num(row.platform_subsidy_fen ?? row.subsidy_fen ?? row.subsidyFen),
         payChannel: str(row.pay_channel ?? row.payChannel),
         status: str(row.settle_status ?? row.status),
+        freezeReason: str(row.freeze_reason ?? row.freezeReason),
     }
 }
 
@@ -893,7 +895,11 @@ function mapReconcileDiff(row: Record<string, unknown>): ReconcileDiff {
         orderSn: str(row.order_sn ?? row.orderSn ?? row.out_trade_no),
         localAmountFen: num(row.local_amount_fen ?? row.localAmountFen),
         remoteAmountFen: num(row.remote_amount_fen ?? row.channel_amount_fen ?? row.remoteAmountFen),
-        status: str(row.status ?? row.handle_status),
+        status: str(
+            row.status
+            ?? row.handle_status
+            ?? (row.handled === 1 || row.handled === true || row.handled === '1' ? 'handled' : row.handled === 0 || row.handled === false || row.handled === '0' ? 'pending' : ''),
+        ),
         remark: str(row.remark ?? row.handle_remark),
     }
 }

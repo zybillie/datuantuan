@@ -225,6 +225,7 @@ export interface PlatformSupplier {
 export interface SupplierSettlement {
     id: string
     settlementSn: string
+    supplierId: string
     supplierName: string
     captainName: string
     purchaseCount: number
@@ -233,6 +234,7 @@ export interface SupplierSettlement {
     subsidyFen: number
     payChannel: string
     status: string
+    freezeReason: string
 }
 
 export interface FinanceLedger {

@@ -25,7 +25,7 @@
         </div>
         <div class="platform-card">
             <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无团员数据" @retry="load">
-                <el-table :data="list" border>
+                <el-table :data="list" border class="platform-fit-table">
                     <el-table-column label="团员" min-width="200">
                         <template #default="{ row }">
                             <div>{{ row.nickname }}</div>
@@ -51,13 +51,15 @@
                     <el-table-column label="状态" width="90">
                         <template #default="{ row }">{{ row.blocked ? '已屏蔽' : '正常' }}</template>
                     </el-table-column>
-                    <el-table-column label="操作" width="260" fixed="right">
+                    <el-table-column label="操作" width="220">
                         <template #default="{ row }">
-                            <el-button link type="primary" @click="operate(row, 'set-admin')">设为管理员</el-button>
-                            <el-button link type="primary" @click="operate(row, 'set-resell-captain')">设为帮卖团长</el-button>
-                            <el-button link type="danger" @click="operate(row, row.blocked ? 'unblock' : 'block')">
-                                {{ row.blocked ? '取消屏蔽' : '屏蔽' }}
-                            </el-button>
+                            <div class="platform-ops">
+                                <el-button link type="primary" @click="operate(row, 'set-admin')">设为管理员</el-button>
+                                <el-button link type="primary" @click="operate(row, 'set-resell-captain')">设为帮卖团长</el-button>
+                                <el-button link type="danger" @click="operate(row, row.blocked ? 'unblock' : 'block')">
+                                    {{ row.blocked ? '取消屏蔽' : '屏蔽' }}
+                                </el-button>
+                            </div>
                         </template>
                     </el-table-column>
                 </el-table>

@@ -3,7 +3,7 @@
         <div class="platform-page-head">
             <div>
                 <h1 class="platform-page-title">商品核销</h1>
-                <p class="platform-page-desc">支持按商品或订单核销，批量核销与核销并打印；系统通过核销码校验 verified_qty 不超过 quantity，并解冻佣金。手机号中间 4 位打码展示。</p>
+                <p class="platform-page-desc">支持按商品或订单核销，批量核销与核销并打印；系统通过核销码校验已核销数量不超过应核销数量，并解冻佣金。手机号中间 4 位打码展示。</p>
             </div>
             <div>
                 <el-button @click="ElMessage.info('请先在列表中选择待核销记录后执行手动核销')">查看确认收货方式</el-button>
@@ -36,28 +36,38 @@
         </div>
         <div class="platform-card">
             <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无核销记录" @retry="load">
-                <el-table :data="list" border>
-                    <el-table-column prop="verificationSn" label="核销单号" width="140" />
-                    <el-table-column prop="orderSn" label="订单号" width="150" />
-                    <el-table-column prop="goodsTitle" label="商品信息" min-width="160" />
-                    <el-table-column prop="memberName" label="团员信息" width="120" />
-                    <el-table-column prop="captainName" label="归属团长" width="120" />
-                    <el-table-column prop="pickupPoint" label="自提点/门店" width="140" />
-                    <el-table-column label="应核销 / 已核销" width="130">
-                        <template #default="{ row }">{{ row.requiredQty }} / {{ row.verifiedQty }}</template>
-                    </el-table-column>
-                    <el-table-column prop="verifierName" label="核销人" width="100" />
-                    <el-table-column prop="verifiedAt" label="核销时间" width="160" />
-                    <el-table-column label="状态" width="110">
+                <el-table :data="list" border class="platform-fit-table">
+                    <el-table-column label="核销单 / 订单" min-width="138">
                         <template #default="{ row }">
-                            <el-tag v-if="row.reverseStatus === 1" type="danger" size="small">已反向锁定</el-tag>
-                            <span v-else>{{ row.status }}</span>
+                            <div>{{ row.verificationSn }}</div>
+                            <div class="platform-muted">{{ row.orderSn }}</div>
                         </template>
                     </el-table-column>
-                    <el-table-column label="操作" width="200" fixed="right">
+                    <el-table-column prop="goodsTitle" label="商品信息" min-width="120" />
+                    <el-table-column label="团员 / 团长" min-width="108">
                         <template #default="{ row }">
-                            <el-button link type="primary" :disabled="row.reverseStatus === 1" @click="manualVerify(row)">手动核销</el-button>
-                            <el-button link type="danger" :disabled="row.reverseStatus === 1" @click="reverse(row)">反向核销</el-button>
+                            <div>{{ row.memberName || '—' }}</div>
+                            <div class="platform-muted">{{ row.captainName || '—' }}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="pickupPoint" label="自提点/门店" min-width="108" />
+                    <el-table-column label="应核销 / 已核销" width="108">
+                        <template #default="{ row }">{{ row.requiredQty }} / {{ row.verifiedQty }}</template>
+                    </el-table-column>
+                    <el-table-column prop="verifierName" label="核销人" width="80" />
+                    <el-table-column prop="verifiedAt" label="核销时间" min-width="132" />
+                    <el-table-column label="状态" width="96">
+                        <template #default="{ row }">
+                            <el-tag v-if="row.reverseStatus === 1" type="danger" size="small">已反向锁定</el-tag>
+                            <span v-else>{{ verifyStatusText(row.status) }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="148">
+                        <template #default="{ row }">
+                            <div class="platform-ops">
+                                <el-button link type="primary" :disabled="row.reverseStatus === 1" @click="manualVerify(row)">手动核销</el-button>
+                                <el-button link type="danger" :disabled="row.reverseStatus === 1" @click="reverse(row)">反向核销</el-button>
+                            </div>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -74,6 +84,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
+import { verifyStatusText } from '@/api/platform/labels'
 import { fetchPlatformVerifications, reversePlatformVerification, verifyPlatformRecord } from '@/api/platform'
 import type { PlatformVerification } from '@/api/platform/types'
 

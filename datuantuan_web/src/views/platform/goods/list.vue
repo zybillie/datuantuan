@@ -27,8 +27,8 @@
         </div>
         <div class="platform-card">
             <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无商品数据" @retry="load">
-                <el-table :data="list" border>
-                    <el-table-column label="商品主图与名称" min-width="240">
+                <el-table :data="list" border class="platform-fit-table">
+                    <el-table-column label="商品主图与名称" min-width="168">
                         <template #default="{ row }">
                             <div class="goods-cell">
                                 <el-image v-if="row.coverUrl" :src="row.coverUrl" class="cover" fit="cover" />
@@ -39,21 +39,21 @@
                             </div>
                         </template>
                     </el-table-column>
-                    <el-table-column label="来源类型" width="120">
-                        <template #default="{ row }">{{ sourceText(row.sourceType) }}</template>
+                    <el-table-column label="来源 / 归属" min-width="108">
+                        <template #default="{ row }">
+                            <div>{{ sourceText(row.sourceType) }}</div>
+                            <div class="platform-muted">{{ row.ownerName }}</div>
+                        </template>
                     </el-table-column>
-                    <el-table-column prop="ownerName" label="归属主体" width="140" />
-                    <el-table-column label="供货成本价" width="110">
-                        <template #default="{ row }">{{ row.costVisible ? yuanText(row.costPriceFen) : '未放权' }}</template>
+                    <el-table-column label="价格" min-width="108">
+                        <template #default="{ row }">
+                            <div>售价 {{ yuanText(row.priceFen) }}</div>
+                            <div class="platform-muted">控价 {{ yuanText(row.minPriceFen) }}</div>
+                            <div class="platform-muted">成本 {{ row.costVisible ? yuanText(row.costPriceFen) : '未放权' }}</div>
+                        </template>
                     </el-table-column>
-                    <el-table-column label="最低控价" width="100">
-                        <template #default="{ row }">{{ yuanText(row.minPriceFen) }}</template>
-                    </el-table-column>
-                    <el-table-column label="销售价" width="100">
-                        <template #default="{ row }">{{ yuanText(row.priceFen) }}</template>
-                    </el-table-column>
-                    <el-table-column prop="stock" label="库存" width="80" />
-                    <el-table-column label="营销标记" min-width="160">
+                    <el-table-column prop="stock" label="库存" width="64" />
+                    <el-table-column label="营销标记" min-width="100">
                         <template #default="{ row }">
                             <div class="platform-chip-row">
                                 <el-tag v-if="row.isSeckill" size="small">单品秒杀</el-tag>
@@ -62,14 +62,20 @@
                             </div>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="auditStatus" label="审核状态" width="100" />
-                    <el-table-column prop="shelfStatus" label="上下架" width="90" />
-                    <el-table-column label="操作" width="220" fixed="right">
+                    <el-table-column label="审核状态" width="80">
+                        <template #default="{ row }">{{ goodsAuditStatusText(row.auditStatus) }}</template>
+                    </el-table-column>
+                    <el-table-column label="上下架" width="72">
+                        <template #default="{ row }">{{ goodsShelfStatusText(row.shelfStatus) }}</template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="168">
                         <template #default="{ row }">
-                            <el-button link type="primary" @click="openAudit(row, 'approve')">通过</el-button>
-                            <el-button link type="danger" @click="openAudit(row, 'reject')">驳回</el-button>
-                            <el-button link type="primary" @click="openPrice(row)">编辑控价</el-button>
-                            <el-button link @click="toggleShelf(row)">上下架</el-button>
+                            <div class="platform-ops">
+                                <el-button link type="primary" @click="openAudit(row, 'approve')">通过</el-button>
+                                <el-button link type="danger" @click="openAudit(row, 'reject')">驳回</el-button>
+                                <el-button link type="primary" @click="openPrice(row)">编辑控价</el-button>
+                                <el-button link @click="toggleShelf(row)">上下架</el-button>
+                            </div>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -110,6 +116,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
+import { goodsAuditStatusText, goodsShelfStatusText } from '@/api/platform/labels'
 import { yuanToFen } from '@/api/dtt/money'
 import {
     auditPlatformGoods,

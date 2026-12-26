@@ -23,10 +23,14 @@
                     <el-table-column label="自动推单" width="100">
                         <template #default="{ row }">{{ row.autoPush ? '开启' : '关闭' }}</template>
                     </el-table-column>
-                    <el-table-column prop="status" label="状态" width="100" />
-                    <el-table-column label="操作" width="140">
-                        <template #default>
-                            <el-button link type="primary" @click="$router.push('/platform/suppliers/settlements')">查看结算单</el-button>
+                    <el-table-column label="状态" width="100">
+                        <template #default="{ row }">{{ supplierStatusText(row.status) }}</template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="120">
+                        <template #default="{ row }">
+                            <div class="platform-ops">
+                                <el-button link type="primary" @click="openSettlements(row)">查看结算单</el-button>
+                            </div>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -37,11 +41,14 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
+import { supplierStatusText } from '@/api/platform/labels'
 import { fetchPlatformSuppliers } from '@/api/platform'
 import type { PlatformSupplier } from '@/api/platform/types'
 
+const router = useRouter()
 const loading = ref(false)
 const error = ref('')
 const list = ref<PlatformSupplier[]>([])
@@ -59,6 +66,13 @@ async function load() {
     } finally {
         loading.value = false
     }
+}
+
+function openSettlements(row: PlatformSupplier) {
+    void router.push({
+        path: '/platform/suppliers/settlements',
+        query: { supplier_id: row.id, supplier_name: row.name },
+    })
 }
 
 onMounted(() => {

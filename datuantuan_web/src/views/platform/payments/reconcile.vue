@@ -30,7 +30,9 @@
                     <el-table-column label="金额" width="110">
                         <template #default="{ row }">{{ yuanText(row.amountFen) }}</template>
                     </el-table-column>
-                    <el-table-column prop="status" label="状态" width="110" />
+                    <el-table-column label="状态" width="110">
+                        <template #default="{ row }">{{ paymentOrderStatusText(row.status) }}</template>
+                    </el-table-column>
                     <el-table-column prop="paidAt" label="支付时间" width="170" />
                     <el-table-column v-if="payMode === 'mock' && canWrite" label="操作" width="140">
                         <template #default="{ row }">
@@ -54,7 +56,9 @@
                     <el-table-column label="退款金额" width="120">
                         <template #default="{ row }">{{ yuanText(row.amountFen) }}</template>
                     </el-table-column>
-                    <el-table-column prop="status" label="状态" width="110" />
+                    <el-table-column label="状态" width="110">
+                        <template #default="{ row }">{{ paymentRefundStatusText(row.status) }}</template>
+                    </el-table-column>
                     <el-table-column prop="createdAt" label="时间" width="170" />
                 </el-table>
             </PlatformState>
@@ -80,8 +84,12 @@
                     <el-table :data="batches" border>
                         <el-table-column prop="id" label="批次" width="80" />
                         <el-table-column prop="billDate" label="账单日期" width="130" />
-                        <el-table-column prop="billType" label="类型" width="110" />
-                        <el-table-column prop="status" label="状态" width="110" />
+                        <el-table-column label="类型" width="110">
+                            <template #default="{ row }">{{ reconcileBillTypeText(row.billType) }}</template>
+                        </el-table-column>
+                        <el-table-column label="状态" width="110">
+                            <template #default="{ row }">{{ reconcileBatchStatusText(row.status) }}</template>
+                        </el-table-column>
                         <el-table-column prop="totalCount" label="笔数" width="80" />
                         <el-table-column prop="diffCount" label="差异" width="80" />
                         <el-table-column prop="createdAt" label="创建时间" width="170" />
@@ -133,7 +141,9 @@
             <PlatformState :loading="diffLoading" :error="diffError" :empty="!diffs.length" empty-text="暂无差异" @retry="loadDiffs">
                 <el-table :data="diffs" border>
                     <el-table-column prop="id" label="ID" width="70" />
-                    <el-table-column prop="diffType" label="差异类型" width="130" />
+                    <el-table-column label="差异类型" width="130">
+                        <template #default="{ row }">{{ reconcileDiffTypeText(row.diffType) }}</template>
+                    </el-table-column>
                     <el-table-column prop="orderSn" label="单号" min-width="140" />
                     <el-table-column label="本地金额" width="110">
                         <template #default="{ row }">{{ yuanText(row.localAmountFen) }}</template>
@@ -141,7 +151,9 @@
                     <el-table-column label="渠道金额" width="110">
                         <template #default="{ row }">{{ yuanText(row.remoteAmountFen) }}</template>
                     </el-table-column>
-                    <el-table-column prop="status" label="处理状态" width="100" />
+                    <el-table-column label="处理状态" width="100">
+                        <template #default="{ row }">{{ reconcileHandleStatusText(row.status) }}</template>
+                    </el-table-column>
                     <el-table-column v-if="canWrite" label="操作" width="110">
                         <template #default="{ row }">
                             <el-button link type="primary" @click="markHandled(row)">标记已处理</el-button>
@@ -160,6 +172,14 @@ import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
 import { getPlatformActor } from '@/api/platform/auth'
 import { canPlatform } from '@/config/platformMenu'
+import {
+    paymentOrderStatusText,
+    paymentRefundStatusText,
+    reconcileBatchStatusText,
+    reconcileBillTypeText,
+    reconcileDiffTypeText,
+    reconcileHandleStatusText,
+} from '@/api/platform/labels'
 import {
     fetchPaymentConfig,
     fetchPaymentOrders,

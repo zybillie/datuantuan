@@ -291,6 +291,7 @@ onUnmounted(() => {
 
 .platform-content {
     flex: 1;
+    min-width: 0;
     overflow: auto;
     padding: 16px 20px 24px;
 }
