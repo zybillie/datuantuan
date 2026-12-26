@@ -12,10 +12,11 @@ type Json = Record<string, any>;
 async function run() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dtt-address-audit-'));
   const dbPath = path.join(tmpDir, 'test.sqlite');
-  const { app, db } = await buildApp({ dbPath, uploadsDir: path.join(tmpDir, 'uploads'), logger: false });
+  const uploadsDir = path.join(tmpDir, 'uploads');
+  let ctx = await buildApp({ dbPath, uploadsDir, logger: false });
 
   const call = async (method: string, url: string, token?: string, payload?: unknown) => {
-    const res = await app.inject({
+    const res = await ctx.app.inject({
       method: method as never,
       url,
       headers: token ? { authorization: 'Bearer ' + token } : {},
@@ -34,6 +35,12 @@ async function run() {
     const r = await call('POST', '/api/auth/dev-login', undefined, { userId });
     assert.equal(r.status, 200, 'dev-login ' + userId + ' ' + JSON.stringify(r.body));
     return String(r.result.token);
+  };
+
+  const restart = async () => {
+    await ctx.app.close();
+    ctx.db.close();
+    ctx = await buildApp({ dbPath, uploadsDir, logger: false });
   };
 
   const placeOrder = async (token: string, activityId: number, goodsId: number, address: string) => {
@@ -117,9 +124,18 @@ async function run() {
 
     const unauthApprove = await call('POST', `/api/address-audit/requests/${approveReqId}/approve`);
     assert.equal(unauthApprove.status, 401, '未登录不能审核');
+    const unauthDetail = await call('GET', `/api/address-audit/requests/${approveReqId}`);
+    assert.equal(unauthDetail.status, 401, '未登录不能查看申请详情');
+
+    const memberApprove = await call('POST', `/api/address-audit/requests/${approveReqId}/approve`, member);
+    assert.equal(memberApprove.status, 403, '团员不能审核改地址申请');
+    const memberDetail = await call('GET', `/api/address-audit/requests/${approveReqId}`, member);
+    assert.equal(memberDetail.status, 403, '团员不能查看改地址申请详情');
 
     const capBApprove = await call('POST', `/api/address-audit/requests/${approveReqId}/approve`, capB);
     assert.equal(capBApprove.status, 403, '团长B不能审团长A的申请');
+    const capBDetail = await call('GET', `/api/address-audit/requests/${approveReqId}`, capB);
+    assert.equal(capBDetail.status, 403, '团长B不能查看团长A的申请详情');
     const stillOriginal = await call('GET', `/api/orders/${orderApproveId}`, capA);
     assert.equal(String(stillOriginal.result.receiver_address), originalApproveAddr);
 
@@ -188,7 +204,7 @@ async function run() {
 
     const capAOnB = await call('POST', `/api/address-audit/requests/${reqBId}/approve`, capA);
     assert.equal(capAOnB.status, 403, '团长A不能审团长B的申请');
-    const orderBAfter = db.get<{ receiver_address: string }>('SELECT receiver_address FROM orders WHERE id = ?', [
+    const orderBAfter = ctx.db.get<{ receiver_address: string }>('SELECT receiver_address FROM orders WHERE id = ?', [
       Number(orderB.id),
     ]);
     assert.equal(String(orderBAfter?.receiver_address), '杭州市西湖区原地址3号');
@@ -197,19 +213,99 @@ async function run() {
     const capAIds = ((capAListAfterB.result.list || []) as Json[]).map((r) => Number(r.id));
     assert.equal(capAIds.includes(reqBId), false, '团长A列表不得出现团长B的申请');
 
-    const forbid = await call('PUT', '/api/address-audit/rule', capA, { rule: 0 });
+    const reseller = await login(9201);
+    await call('PUT', '/api/address-audit/rule', reseller, { rule: 2 });
+    const resaleOrderResp = await call('POST', '/api/orders', member, {
+      activityId: 8203,
+      receiverName: '帮卖原收件人',
+      receiverPhone: '13900007777',
+      receiverAddress: '上海市浦东新区帮卖原地址',
+      items: [{ goodsId: 8111, quantity: 1 }],
+    });
+    assert.equal(resaleOrderResp.status, 201, JSON.stringify(resaleOrderResp.body));
+    assert.equal(Number(resaleOrderResp.result.captain_id), 9201);
+    assert.equal(Number(resaleOrderResp.result.supply_captain_id), 9101);
+    assert.equal(Number(resaleOrderResp.result.resell_captain_id), 9201);
+    const resaleOrderId = Number(resaleOrderResp.result.id);
+    const originalResaleAddr = String(resaleOrderResp.result.receiver_address);
+    const originalResaleName = String(resaleOrderResp.result.receiver_name);
+    const originalResalePhone = String(resaleOrderResp.result.receiver_phone);
+
+    const resaleSubmit = await call('POST', `/api/orders/${resaleOrderId}/address-change`, member, {
+      receiverName: '帮卖新收件人',
+      receiverPhone: '13900008888',
+      receiverAddress: '北京市海淀区帮卖新地址',
+    });
+    assert.equal(resaleSubmit.status, 201, JSON.stringify(resaleSubmit.body));
+    assert.equal(Number(resaleSubmit.result.request.captain_id), 9201);
+    const resaleReqId = Number(resaleSubmit.result.request.id);
+
+    const supplyList = await call('GET', '/api/address-audit/requests?status=all', capA);
+    assert.equal(supplyList.status, 200, JSON.stringify(supplyList.body));
+    const supplyIds = ((supplyList.result.list || []) as Json[]).map((r) => Number(r.id));
+    assert.equal(supplyIds.includes(resaleReqId), false, '供货团长列表不得出现帮卖团长的申请');
+
+    const resellerList = await call('GET', '/api/address-audit/requests?status=pending', reseller);
+    assert.equal(resellerList.status, 200, JSON.stringify(resellerList.body));
+    assert.ok(((resellerList.result.list || []) as Json[]).some((r) => Number(r.id) === resaleReqId), '帮卖团长应看到自己的申请');
+
+    const supplyDetail = await call('GET', `/api/address-audit/requests/${resaleReqId}`, capA);
+    assert.equal(supplyDetail.status, 403, '供货团长不能查看帮卖团长的申请详情');
+    const supplyApprove = await call('POST', `/api/address-audit/requests/${resaleReqId}/approve`, capA);
+    assert.equal(supplyApprove.status, 403, '供货团长不能通过帮卖团长的申请');
+    const supplyReject = await call('PUT', `/api/address-audit/requests/${resaleReqId}/reject`, capA, { reason: '供货团长越权驳回' });
+    assert.equal(supplyReject.status, 403, '供货团长不能驳回帮卖团长的申请');
+    const resaleAfterSupply = ctx.db.get<{
+      receiver_name: string;
+      receiver_phone: string;
+      receiver_address: string;
+    }>('SELECT receiver_name, receiver_phone, receiver_address FROM orders WHERE id = ?', [resaleOrderId]);
+    assert.equal(String(resaleAfterSupply?.receiver_address), originalResaleAddr);
+    assert.equal(String(resaleAfterSupply?.receiver_name), originalResaleName);
+    assert.equal(String(resaleAfterSupply?.receiver_phone), originalResalePhone);
+    const resaleReqAfterSupply = ctx.db.get<{ status: number }>(
+      'SELECT status FROM order_address_change_requests WHERE id = ?',
+      [resaleReqId],
+    );
+    assert.equal(Number(resaleReqAfterSupply?.status), 0, '供货团长越权后申请仍应待审核');
+
+    const resellerDetail = await call('GET', `/api/address-audit/requests/${resaleReqId}`, reseller);
+    assert.equal(resellerDetail.status, 200, JSON.stringify(resellerDetail.body));
+    const resellerApprove = await call('POST', `/api/address-audit/requests/${resaleReqId}/approve`, reseller);
+    assert.equal(resellerApprove.status, 200, JSON.stringify(resellerApprove.body));
+    assert.equal(String(resellerApprove.result.order.receiver_address), '北京市海淀区帮卖新地址');
+
+    await restart();
+    const capAAfterRestart = await login(9101);
+    const memberAfterRestart = await login(9304);
+    const approvedAfterRestart = await call('GET', `/api/orders/${orderApproveId}`, memberAfterRestart);
+    assert.equal(approvedAfterRestart.status, 200, JSON.stringify(approvedAfterRestart.body));
+    assert.equal(String(approvedAfterRestart.result.receiver_address), '北京市朝阳区新地址88号');
+    assert.equal(String(approvedAfterRestart.result.receiver_name), '新收件人甲');
+    const rejectedAfterRestart = await call('GET', `/api/orders/${orderRejectId}`, capAAfterRestart);
+    assert.equal(rejectedAfterRestart.status, 200, JSON.stringify(rejectedAfterRestart.body));
+    assert.equal(String(rejectedAfterRestart.result.receiver_address), originalRejectAddr);
+    assert.equal(String(rejectedAfterRestart.result.receiver_name), originalRejectName);
+    const approvedReqAfterRestart = await call('GET', `/api/address-audit/requests/${approveReqId}`, capAAfterRestart);
+    assert.equal(approvedReqAfterRestart.status, 200, JSON.stringify(approvedReqAfterRestart.body));
+    assert.equal(Number(approvedReqAfterRestart.result.status), 1);
+    const rejectedReqAfterRestart = await call('GET', `/api/address-audit/requests/${rejectReqId}`, capAAfterRestart);
+    assert.equal(rejectedReqAfterRestart.status, 200, JSON.stringify(rejectedReqAfterRestart.body));
+    assert.equal(Number(rejectedReqAfterRestart.result.status), 2);
+
+    const forbid = await call('PUT', '/api/address-audit/rule', capAAfterRestart, { rule: 0 });
     assert.equal(forbid.status, 200);
-    const blockedOrder = await placeOrder(member, actAId, goodsAId, '上海市静安区原地址4号');
-    const blocked = await call('POST', `/api/orders/${Number(blockedOrder.id)}/address-change`, member, {
+    const blockedOrder = await placeOrder(memberAfterRestart, actAId, goodsAId, '上海市静安区原地址4号');
+    const blocked = await call('POST', `/api/orders/${Number(blockedOrder.id)}/address-change`, memberAfterRestart, {
       receiverName: '不应成功',
       receiverPhone: '13900005555',
       receiverAddress: '不应写入的地址',
     });
     assert.equal(blocked.status, 409, '规则为不可修改时应拒绝提交');
 
-    await call('PUT', '/api/address-audit/rule', capA, { rule: 1 });
-    const autoOrder = await placeOrder(member, actAId, goodsAId, '上海市黄浦区原地址5号');
-    const autoSubmit = await call('POST', `/api/orders/${Number(autoOrder.id)}/address-change`, member, {
+    await call('PUT', '/api/address-audit/rule', capAAfterRestart, { rule: 1 });
+    const autoOrder = await placeOrder(memberAfterRestart, actAId, goodsAId, '上海市黄浦区原地址5号');
+    const autoSubmit = await call('POST', `/api/orders/${Number(autoOrder.id)}/address-change`, memberAfterRestart, {
       receiverName: '自动通过收件人',
       receiverPhone: '13900006666',
       receiverAddress: '上海市黄浦区自动通过地址',
@@ -217,12 +313,13 @@ async function run() {
     assert.equal(autoSubmit.status, 201, JSON.stringify(autoSubmit.body));
     assert.equal(autoSubmit.result.autoApproved, true);
     assert.equal(Number(autoSubmit.result.request.status), 1);
-    const autoOrderAfter = await call('GET', `/api/orders/${Number(autoOrder.id)}`, capA);
+    const autoOrderAfter = await call('GET', `/api/orders/${Number(autoOrder.id)}`, capAAfterRestart);
     assert.equal(String(autoOrderAfter.result.receiver_address), '上海市黄浦区自动通过地址');
 
     console.log('address-audit smoke tests passed');
   } finally {
-    await app.close();
+    await ctx.app.close();
+    ctx.db.close();
   }
 }
 

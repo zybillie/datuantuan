@@ -4,7 +4,6 @@ import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { requireAuth } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
-import { canManageOrder } from '../services/order-access.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 type Row = Record<string, unknown>;
@@ -200,6 +199,13 @@ function applyApprovedAddress(db: DatabaseClient, requestId: number, reviewerId:
   return db.get<Row>('SELECT * FROM order_address_change_requests WHERE id = ?', [requestId])!;
 }
 
+function canAuditAddressRequest(db: DatabaseClient, request: FastifyRequest, requestCaptainId: number): boolean {
+  if (isPlatformOrAdmin(db, request)) return true;
+  const uid = Number(request.authUser?.userId || 0);
+  if (uid > 0 && uid === requestCaptainId) return true;
+  return managedCaptainIds(db, request).includes(requestCaptainId);
+}
+
 function loadOwnedRequest(
   db: DatabaseClient,
   request: FastifyRequest,
@@ -209,7 +215,7 @@ function loadOwnedRequest(
   if (!row) return { error: { http: 404, code: 40440, msg: '改地址申请不存在' } };
   const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [Number(row.order_id)]);
   if (!order) return { error: { http: 404, code: 40404, msg: '订单不存在' } };
-  if (!isPlatformOrAdmin(db, request) && !canManageOrder(db, request, order)) {
+  if (!canAuditAddressRequest(db, request, Number(row.captain_id))) {
     return { error: { http: 403, code: 40303, msg: '无权审核该改地址申请' } };
   }
   return { row, order };
