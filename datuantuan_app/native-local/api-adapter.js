@@ -467,8 +467,8 @@ function createApiAdapter(deps) {
       sort: 0,
       is_share: 1,
       participate_count: Number(a.order_count || 0),
-      visit_count: Math.max(Number(a.order_count || 0) * 5, 1),
-      page_view_count: Number(a.order_count || 0) + 1,
+      visit_count: realVisitCount(a),
+      page_view_count: realVisitCount(a),
       cancel_count: 0,
       actual_income: gmvYuan,
       total_refund_amount: 0,
@@ -568,6 +568,10 @@ function createApiAdapter(deps) {
           if (cachedU && typeof cachedU === "object") userData = cachedU;
         } catch (e) {}
       }
+      if (!financeData) {
+        fallbackToMock(u, opts, 'personal_center_finance_err');
+        return;
+      }
       if (failed && !userData && !statsData && !financeData) {
         fallbackToMock(u, opts, 'personal_center_err');
         return;
@@ -598,9 +602,15 @@ function createApiAdapter(deps) {
         var withdrawBlocked = Boolean(financeData.withdraw_blocked !== undefined ? financeData.withdraw_blocked : (debtFen > 0));
         var withdrawBlockedReason = String(financeData.withdraw_blocked_reason || (debtFen > 0 ? ('存在待追回欠款 ' + (debtFen / 100).toFixed(2) + ' 元，暂不可提现') : ''));
         res.available_balance = availFen;
+        res.availableBalance = availFen;
         res.withdrawable_amt = availFen;
+        res.withdrawableAmt = availFen;
         res.limited_balance = frozenFen;
+        res.limitedBalance = frozenFen;
         res.frozen_balance_fen = frozenFen;
+        res.frozenAmtForBiz = frozenFen;
+        res.balance_ontheway = frozenFen;
+        res.balanceOntheway = frozenFen;
         res.debt_fen = debtFen;
         res.withdraw_blocked = withdrawBlocked;
         res.withdraw_blocked_reason = withdrawBlockedReason;
@@ -957,6 +967,18 @@ function createApiAdapter(deps) {
     return null;
   }
 
+  function realVisitCount(a) {
+    var n = readFenValue(a, ['visit_count', 'visitCount', 'page_view_count', 'pageViewCount', 'view_count', 'viewCount', 'uv']);
+    if (n === null || n < 0) return 0;
+    return n;
+  }
+
+  function failExplicit(u, opts, msg, code) {
+    recordTrace('__apiErrors', u + ':explicit_fail');
+    var payload = kttFail(msg || '该功能暂未接入后端，请稍后重试', code || 40400);
+    setTimeout(function () { deliver(opts, payload, 200); }, 0);
+  }
+
   function captainHomeDisplayName(cap) {
     return firstNonEmptyString(cap && cap.nickname, cap && cap.nick_name, cap && cap.nickName, cap && cap.shopName, cap && cap.shop_name);
   }
@@ -1018,7 +1040,8 @@ function createApiAdapter(deps) {
       activity_status: Number(a.status) === 2 ? 20 : 1,
       created_at: createdMs,
       participate_count: Number(a.order_count || 0),
-      visit_count: Math.max(Number(a.order_count || 0) * 5, 1),
+      visit_count: realVisitCount(a),
+      page_view_count: realVisitCount(a),
       title: a.title || '',
       description: a.description || '',
       owner_avatar: ownerAvatar,
@@ -1036,7 +1059,28 @@ function createApiAdapter(deps) {
     };
   }
 
+  function mapFollowCaptainPublic(c) {
+    var cid = Number(c.captainId || c.captain_id || c.id || 0);
+    return {
+      user_no: c.userNo || c.user_no || (cid ? ('dtt-captain-' + cid) : ''),
+      nick_name: c.shopName || c.shop_name || c.nickname || '大团团团长',
+      avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
+      has_order: Number(c.activityCount || c.activity_count || 0) > 0,
+      follower_count: Number(c.followerCount || c.follower_count || 0),
+      subscribed: Boolean(c.isFollowing),
+      is_top: false,
+      is_live_show_now: false,
+      is_enterprise_tag_user: false,
+      ban_activity: false,
+      captain_id: cid
+    };
+  }
+
   function handleOftenBuyOrFollowing(u, opts) {
+    if (!getToken()) {
+      deliverRealError(u, opts, 'follows_anonymous');
+      return;
+    }
     authRequest('GET', '/api/follows/captains', undefined, function (err, r) {
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
         fallbackToMock(u, opts, 'follows_captains_err');
@@ -1046,16 +1090,7 @@ function createApiAdapter(deps) {
       function sendOften(listRows) {
         recordTrace('__apiHits', u);
         deliver(opts, kttOk({
-          list: listRows.map(function (c) {
-            var cid = Number(c.captainId || c.captain_id || c.id || 0);
-            return {
-              user_no: c.userNo || c.user_no || (cid ? ('dtt-captain-' + cid) : ''),
-              nick_name: c.shopName || c.shop_name || c.nickname || '大团团团长',
-              avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
-              has_order: Number(c.activityCount || c.activity_count || 0) > 0,
-              captain_id: cid
-            };
-          })
+          list: listRows.map(mapFollowCaptainPublic)
         }), 200);
       }
       if (u === '/api/ktt_gateway/activity/query_often_buy_owner_list') {
@@ -1063,28 +1098,17 @@ function createApiAdapter(deps) {
           sendOften(rows);
         } else {
           authRequest('GET', '/api/follows/discover', undefined, function (dErr, dr) {
-            var dRows = (!dErr && dr && dr.statusCode === 200 && dr.data && dr.data.success && dr.data.result && Array.isArray(dr.data.result.list))
-              ? dr.data.result.list
-              : [];
+            if (dErr || !dr || dr.statusCode !== 200 || !dr.data || !dr.data.success || !dr.data.result) {
+              fallbackToMock(u, opts, 'follows_discover_err');
+              return;
+            }
+            var dRows = Array.isArray(dr.data.result.list) ? dr.data.result.list : [];
             sendOften(dRows);
           });
         }
       } else {
-        deliver(opts, kttOk(rows.map(function (c) {
-          var cid = Number(c.captainId || c.captain_id || c.id || 0);
-          return {
-            user_no: c.userNo || c.user_no || (cid ? ('dtt-captain-' + cid) : ''),
-            avatar: resolveAvatarUrl(c.avatarUrl || c.avatar_url || c.avatar || c.logo || c.head_img),
-            nick_name: c.shopName || c.shop_name || c.nickname || '大团团团长',
-            follower_count: Number(c.followerCount || c.follower_count || c.visitCount || 1),
-            subscribed: Boolean(c.isFollowing !== false),
-            is_top: false,
-            is_live_show_now: false,
-            is_enterprise_tag_user: false,
-            ban_activity: false,
-            captain_id: cid
-          };
-        })), 200);
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk(rows.map(mapFollowCaptainPublic)), 200);
       }
     });
   }
@@ -1238,7 +1262,7 @@ function createApiAdapter(deps) {
               failCaptainHomeFeeds('captain_home_feeds_err');
               return;
             }
-            handleActivitiesList(u, opts);
+            deliverRealError(u, opts, 'home_feeds_err');
           }, feedsTimeout);
           return;
         }
@@ -1246,7 +1270,7 @@ function createApiAdapter(deps) {
           failCaptainHomeFeeds('captain_home_feeds_err');
           return;
         }
-        handleActivitiesList(u, opts);
+        deliverRealError(u, opts, 'home_feeds_err');
         return;
       }
       deliverFeeds(r.data.result);
@@ -1568,8 +1592,17 @@ function createApiAdapter(deps) {
     var agg = b.shipping_aggregate_status !== undefined ? b.shipping_aggregate_status : b.shippingAggregateStatus;
     if (agg !== undefined && agg !== null && agg !== '') {
       var n = Number(agg);
-      if (n === 20 || n === 60) return 30;
-      if (n === 70 || n === 71 || n === 5) return 40;
+      if (n === 1 || n === 10 || n === 3 || n === 30 || n === 4 || n === 40 || n === 6 || n === 60 || n === 51) return 20;
+      if (n === 2 || n === 20) return 30;
+      if (n === 5 || n === 7 || n === 70 || n === 71) return 40;
+      if (n === 50) return 50;
+    }
+    var logistics = b.logistics_status !== undefined ? b.logistics_status : b.logisticsStatus;
+    if (Number(logistics) === 1) return 20;
+    var orderStatus = b.order_status !== undefined ? b.order_status : b.orderStatus;
+    if (orderStatus !== undefined && orderStatus !== null && orderStatus !== '') {
+      var os = Number(orderStatus);
+      if (os === 10 || os === 20 || os === 30 || os === 40 || os === 50 || os === 60) return os;
     }
     if (b.status) return Number(b.status);
     return 0;
@@ -1585,6 +1618,12 @@ function createApiAdapter(deps) {
     var qs = '?page=' + page + '&pageSize=' + pageSize;
     if (u === '/api/ktt_order/business/search/search_order_for_verification') {
       qs += '&status=20';
+    } else if (
+      u === '/api/ktt_order/customer/unpaid/order_list' ||
+      u === '/api/ktt_order/customer/unpaid/acg/order_list' ||
+      u === '/api/ktt_order/customer/unpaid/order_list_in_activity'
+    ) {
+      qs += '&status=10';
     } else {
       var st = orderStatusFilterFromBody(b);
       if (st) qs += '&status=' + st;
@@ -1662,7 +1701,7 @@ function createApiAdapter(deps) {
       recordTrace('__apiHits', u);
       deliver(opts, kttOk({
         has_wait_picking_up_order: waitShip > 0,
-        wait_pickup_order_cnt: 0,
+        wait_pickup_order_cnt: waitShip,
         wait_ship_order_cnt: waitShip,
         has_fulfill_banner: false
       }), 200);
@@ -1734,8 +1773,7 @@ function createApiAdapter(deps) {
     var pageSize = Number(b.page_size || b.pageSize || 20);
     authRequest('GET', '/api/after-sales?page=' + page + '&pageSize=' + pageSize, undefined, function (err, r) {
       if (r && (r.statusCode === 403 || r.statusCode === 401)) {
-        recordTrace('__apiHits', u);
-        deliver(opts, kttOk({ total: 0, has_next: false, list: [] }), 200);
+        deliverBizError(u, opts, r, 'after_sales_auth');
         return;
       }
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
@@ -1756,9 +1794,7 @@ function createApiAdapter(deps) {
   function handleWithdrawInfo(u, opts) {
     authRequest('GET', '/api/finance/summary', undefined, function (err, r) {
       if (r && (r.statusCode === 403 || r.statusCode === 401)) {
-        var emptyW = cloneMockResult(u);
-        recordTrace('__apiHits', u);
-        deliver(opts, kttOk(emptyW), 200);
+        deliverBizError(u, opts, r, 'withdraw_info_auth');
         return;
       }
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
@@ -1777,9 +1813,13 @@ function createApiAdapter(deps) {
         res.available_balance = availFen;
         res.withdrawable_amt = availFen;
         res.frozen_balance_fen = frozenFen;
+        res.limited_balance = frozenFen;
+        res.balance_ontheway = frozenFen;
         res.debt_fen = debtFen;
         res.withdraw_blocked = withdrawBlocked;
         res.withdraw_blocked_reason = withdrawBlockedReason;
+        res.can_wx_withdraw = !withdrawBlocked && availFen > 0;
+        res.can_bank_withdraw = !withdrawBlocked && availFen > 0;
         if (withdrawBlocked) {
           res.can_wx_withdraw = false;
           res.can_bank_withdraw = false;
@@ -1788,9 +1828,12 @@ function createApiAdapter(deps) {
         }
       } else {
         res.balance_ontheway = frozenFen;
+        res.balanceOntheway = frozenFen;
         res.has_ontheway = frozenFen > 0;
         res.frozen_balance_fen = frozenFen;
+        res.limited_balance = frozenFen;
         res.available_balance_fen = availFen;
+        res.available_balance = availFen;
         res.debt_fen = debtFen;
         res.withdraw_blocked = withdrawBlocked;
         res.withdraw_blocked_reason = withdrawBlockedReason;
@@ -2268,6 +2311,8 @@ function createApiAdapter(deps) {
     if (b.receiver_address || b.receiverAddress) payload.receiverAddress = String(b.receiver_address || b.receiverAddress);
     var memo = b.buyer_memo || b.buyerMemo || b.remark;
     if (memo) payload.remark = String(memo);
+    var addressId = Number(b.address_id || b.addressId || 0);
+    function postOrder() {
     authRequest('POST', '/api/orders', payload, function (err, r) {
       if (err || !r) { fallbackToMock(u, opts, 'order_create_net'); return; }
       if (!isOk2xx(r) || !r.data.success || !r.data.result) { deliverBizError(u, opts, r, 'order_create'); return; }
@@ -2296,6 +2341,30 @@ function createApiAdapter(deps) {
         pay_amount: Number(o.paid_amount_fen || o.total_amount_fen || 0)
       }), 200);
     });
+    }
+    if (addressId > 0 && !(payload.receiverName && payload.receiverPhone && payload.receiverAddress)) {
+      authRequest('GET', '/api/addresses', undefined, function (err, r) {
+        if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+          deliver(opts, kttFail((r && r.data && r.data.error_msg) || '收货地址加载失败，请稍后重试', (r && r.data && r.data.error_code) || 50000), 200);
+          return;
+        }
+        var rows = Array.isArray(r.data.result.list) ? r.data.result.list : (Array.isArray(r.data.result) ? r.data.result : []);
+        var found = null;
+        for (var i = 0; i < rows.length; i++) {
+          if (Number(rows[i].id) === addressId) { found = rows[i]; break; }
+        }
+        if (!found) {
+          deliver(opts, kttFail('收货地址不存在', 40430), 200);
+          return;
+        }
+        payload.receiverName = found.receiverName || found.receiver_name || '';
+        payload.receiverPhone = found.receiverPhone || found.receiver_phone || '';
+        payload.receiverAddress = [found.province, found.city, found.district, found.detailAddress || found.detail_address].filter(Boolean).join('');
+        postOrder();
+      });
+      return;
+    }
+    postOrder();
   }
 
   // 订单状态流转：优先尝试任务约定的 POST /api/orders/:id/{pay|cancel|confirm}，
@@ -2434,7 +2503,10 @@ function createApiAdapter(deps) {
       refundAmount: Number(o.refund_amount_fen || 0),
       receiverName: o.receiver_name || '',
       receiverPhone: o.receiver_phone || '',
+      receiverMobile: o.receiver_phone || '',
       receiverAddress: o.receiver_address || '',
+      receiverAddressDetail: o.receiver_address || '',
+      receiveAddress: o.receiver_address || '',
       buyerMemo: o.remark || '',
       expressCompany: o.express_company || '',
       expressNo: o.express_no || '',
@@ -2471,7 +2543,19 @@ function createApiAdapter(deps) {
           recordTrace('__apiHits', u);
           var detail = mapCustomerOrderDetail(o, activity);
           if (u === '/api/ktt_order/business/query/order_detail') {
-            deliver(opts, kttOk(Object.assign({}, mapOrderRow(o), { order: detail, sub_order_list: detail.subOrderList })), 200);
+            deliver(opts, kttOk(Object.assign({}, detail, {
+              parentOrderSn: detail.parentOrderSn,
+              orderSn: detail.orderSn,
+              aggregateStatus: detail.aggregateStatus,
+              orderStatus: detail.orderStatus,
+              receiverName: detail.receiverName,
+              receiverMobile: detail.receiverMobile,
+              receiverAddressDetail: detail.receiverAddressDetail,
+              receiveAddress: detail.receiveAddress,
+              subOrderList: detail.subOrderList,
+              order: detail,
+              sub_order_list: detail.subOrderList
+            })), 200);
           } else {
             deliver(opts, kttOk({ order: detail }), 200);
           }
@@ -3156,26 +3240,625 @@ function createApiAdapter(deps) {
   }
 
   function handleModifyAddressList(u, opts) {
+    failExplicit(u, opts, '团员改地址审核暂未接入后端', 40400);
+  }
+
+  function handleManagedPickupSites(u, opts) {
     var b = bodyOfReq(opts);
     var pg = pageOfReq(b, 10);
-    var statusFilter = b.apply_modify_address_status !== undefined ? b.apply_modify_address_status : b.applyModifyAddressStatus;
-    if (statusFilter !== undefined && statusFilter !== null && statusFilter !== '' && Number(statusFilter) !== -1) {
-      deliver(opts, kttOk({ list: [], total: 0, has_next: false, hasNext: false, has_more: false }), 200);
-      return;
-    }
-    var qs = '?page=' + pg.page + '&pageSize=' + pg.size;
-    var kw = b.parent_order_sn || b.parentOrderSn || b.key_word || b.keyword;
-    if (kw) qs += '&keyword=' + encodeURIComponent(String(kw));
-    authRequest('GET', '/api/orders' + qs, undefined, function (err, r) {
+    authRequest('GET', '/api/pickup-points', undefined, function (err, r) {
       if (err || !r || r.statusCode !== 200 || !r.data || r.data.success === false || !r.data.result) {
-        failList(opts, (r && r.data && r.data.error_msg) || '订单地址加载失败，请稍后重试');
+        failList(opts, (r && r.data && r.data.error_msg) || '自提点加载失败，请稍后重试', (r && r.data && r.data.error_code) || 50000);
         return;
       }
       var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
-      var total = Number(r.data.result.total !== undefined ? r.data.result.total : rows.length);
-      var list = rows.map(mapAddressOrder);
-      var hasNext = pg.page * pg.size < total && rows.length > 0;
-      deliver(opts, kttOk({ list: list, total: total, has_next: hasNext, hasNext: hasNext, has_more: hasNext }), 200);
+      var start = (pg.page - 1) * pg.size;
+      var slice = rows.slice(start, start + pg.size).map(function (p) {
+        var site = mapPickupSite(p);
+        site.activityAmount = 0;
+        return site;
+      });
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        records: slice,
+        list: slice,
+        total: rows.length,
+        has_more: start + pg.size < rows.length,
+        hasMore: start + pg.size < rows.length
+      }), 200);
+    });
+  }
+
+
+  var CHINA_REGION_PROVINCES = [{"id": 110000, "region_name": "北京市", "name": "北京市", "children": [{"id": 110100, "region_name": "北京市", "name": "北京市", "children": [{"id": 110101, "region_name": "东城区", "name": "东城区"}, {"id": 110102, "region_name": "西城区", "name": "西城区"}, {"id": 110103, "region_name": "朝阳区", "name": "朝阳区"}, {"id": 110104, "region_name": "海淀区", "name": "海淀区"}, {"id": 110105, "region_name": "丰台区", "name": "丰台区"}, {"id": 110106, "region_name": "石景山区", "name": "石景山区"}, {"id": 110107, "region_name": "通州区", "name": "通州区"}, {"id": 110108, "region_name": "昌平区", "name": "昌平区"}, {"id": 110109, "region_name": "大兴区", "name": "大兴区"}, {"id": 110110, "region_name": "顺义区", "name": "顺义区"}]}]}, {"id": 120000, "region_name": "天津市", "name": "天津市", "children": [{"id": 120100, "region_name": "天津市", "name": "天津市", "children": [{"id": 120101, "region_name": "和平区", "name": "和平区"}, {"id": 120102, "region_name": "河东区", "name": "河东区"}, {"id": 120103, "region_name": "河西区", "name": "河西区"}, {"id": 120104, "region_name": "南开区", "name": "南开区"}, {"id": 120105, "region_name": "河北区", "name": "河北区"}, {"id": 120106, "region_name": "红桥区", "name": "红桥区"}, {"id": 120107, "region_name": "滨海新区", "name": "滨海新区"}, {"id": 120108, "region_name": "西青区", "name": "西青区"}]}]}, {"id": 130000, "region_name": "河北省", "name": "河北省", "children": [{"id": 130100, "region_name": "石家庄市", "name": "石家庄市", "children": [{"id": 130101, "region_name": "长安区", "name": "长安区"}, {"id": 130102, "region_name": "桥西区", "name": "桥西区"}, {"id": 130103, "region_name": "新华区", "name": "新华区"}]}, {"id": 130200, "region_name": "唐山市", "name": "唐山市", "children": [{"id": 130201, "region_name": "路南区", "name": "路南区"}, {"id": 130202, "region_name": "路北区", "name": "路北区"}]}, {"id": 130300, "region_name": "保定市", "name": "保定市", "children": [{"id": 130301, "region_name": "竞秀区", "name": "竞秀区"}, {"id": 130302, "region_name": "莲池区", "name": "莲池区"}]}, {"id": 130400, "region_name": "廊坊市", "name": "廊坊市", "children": [{"id": 130401, "region_name": "广阳区", "name": "广阳区"}, {"id": 130402, "region_name": "安次区", "name": "安次区"}]}]}, {"id": 140000, "region_name": "山西省", "name": "山西省", "children": [{"id": 140100, "region_name": "太原市", "name": "太原市", "children": [{"id": 140101, "region_name": "小店区", "name": "小店区"}, {"id": 140102, "region_name": "迎泽区", "name": "迎泽区"}, {"id": 140103, "region_name": "杏花岭区", "name": "杏花岭区"}]}, {"id": 140200, "region_name": "大同市", "name": "大同市", "children": [{"id": 140201, "region_name": "平城区", "name": "平城区"}, {"id": 140202, "region_name": "云冈区", "name": "云冈区"}]}, {"id": 140300, "region_name": "运城市", "name": "运城市", "children": [{"id": 140301, "region_name": "盐湖区", "name": "盐湖区"}]}]}, {"id": 150000, "region_name": "内蒙古自治区", "name": "内蒙古自治区", "children": [{"id": 150100, "region_name": "呼和浩特市", "name": "呼和浩特市", "children": [{"id": 150101, "region_name": "新城区", "name": "新城区"}, {"id": 150102, "region_name": "回民区", "name": "回民区"}, {"id": 150103, "region_name": "玉泉区", "name": "玉泉区"}]}, {"id": 150200, "region_name": "包头市", "name": "包头市", "children": [{"id": 150201, "region_name": "昆都仑区", "name": "昆都仑区"}, {"id": 150202, "region_name": "青山区", "name": "青山区"}]}, {"id": 150300, "region_name": "鄂尔多斯市", "name": "鄂尔多斯市", "children": [{"id": 150301, "region_name": "东胜区", "name": "东胜区"}]}]}, {"id": 210000, "region_name": "辽宁省", "name": "辽宁省", "children": [{"id": 210100, "region_name": "沈阳市", "name": "沈阳市", "children": [{"id": 210101, "region_name": "和平区", "name": "和平区"}, {"id": 210102, "region_name": "沈河区", "name": "沈河区"}, {"id": 210103, "region_name": "皇姑区", "name": "皇姑区"}]}, {"id": 210200, "region_name": "大连市", "name": "大连市", "children": [{"id": 210201, "region_name": "中山区", "name": "中山区"}, {"id": 210202, "region_name": "西岗区", "name": "西岗区"}, {"id": 210203, "region_name": "沙河口区", "name": "沙河口区"}]}, {"id": 210300, "region_name": "鞍山市", "name": "鞍山市", "children": [{"id": 210301, "region_name": "铁东区", "name": "铁东区"}]}]}, {"id": 220000, "region_name": "吉林省", "name": "吉林省", "children": [{"id": 220100, "region_name": "长春市", "name": "长春市", "children": [{"id": 220101, "region_name": "南关区", "name": "南关区"}, {"id": 220102, "region_name": "朝阳区", "name": "朝阳区"}, {"id": 220103, "region_name": "宽城区", "name": "宽城区"}]}, {"id": 220200, "region_name": "吉林市", "name": "吉林市", "children": [{"id": 220201, "region_name": "船营区", "name": "船营区"}, {"id": 220202, "region_name": "昌邑区", "name": "昌邑区"}]}]}, {"id": 230000, "region_name": "黑龙江省", "name": "黑龙江省", "children": [{"id": 230100, "region_name": "哈尔滨市", "name": "哈尔滨市", "children": [{"id": 230101, "region_name": "道里区", "name": "道里区"}, {"id": 230102, "region_name": "南岗区", "name": "南岗区"}, {"id": 230103, "region_name": "道外区", "name": "道外区"}]}, {"id": 230200, "region_name": "齐齐哈尔市", "name": "齐齐哈尔市", "children": [{"id": 230201, "region_name": "龙沙区", "name": "龙沙区"}]}, {"id": 230300, "region_name": "大庆市", "name": "大庆市", "children": [{"id": 230301, "region_name": "萨尔图区", "name": "萨尔图区"}]}]}, {"id": 310000, "region_name": "上海市", "name": "上海市", "children": [{"id": 310100, "region_name": "上海市", "name": "上海市", "children": [{"id": 310101, "region_name": "黄浦区", "name": "黄浦区"}, {"id": 310102, "region_name": "徐汇区", "name": "徐汇区"}, {"id": 310103, "region_name": "长宁区", "name": "长宁区"}, {"id": 310104, "region_name": "静安区", "name": "静安区"}, {"id": 310105, "region_name": "普陀区", "name": "普陀区"}, {"id": 310106, "region_name": "虹口区", "name": "虹口区"}, {"id": 310107, "region_name": "杨浦区", "name": "杨浦区"}, {"id": 310108, "region_name": "浦东新区", "name": "浦东新区"}, {"id": 310109, "region_name": "闵行区", "name": "闵行区"}, {"id": 310110, "region_name": "宝山区", "name": "宝山区"}, {"id": 310111, "region_name": "嘉定区", "name": "嘉定区"}, {"id": 310112, "region_name": "松江区", "name": "松江区"}]}]}, {"id": 320000, "region_name": "江苏省", "name": "江苏省", "children": [{"id": 320100, "region_name": "南京市", "name": "南京市", "children": [{"id": 320101, "region_name": "玄武区", "name": "玄武区"}, {"id": 320102, "region_name": "秦淮区", "name": "秦淮区"}, {"id": 320103, "region_name": "建邺区", "name": "建邺区"}, {"id": 320104, "region_name": "鼓楼区", "name": "鼓楼区"}, {"id": 320105, "region_name": "栖霞区", "name": "栖霞区"}, {"id": 320106, "region_name": "雨花台区", "name": "雨花台区"}, {"id": 320107, "region_name": "江宁区", "name": "江宁区"}]}, {"id": 320200, "region_name": "苏州市", "name": "苏州市", "children": [{"id": 320201, "region_name": "姑苏区", "name": "姑苏区"}, {"id": 320202, "region_name": "虎丘区", "name": "虎丘区"}, {"id": 320203, "region_name": "吴中区", "name": "吴中区"}, {"id": 320204, "region_name": "相城区", "name": "相城区"}, {"id": 320205, "region_name": "工业园区", "name": "工业园区"}]}, {"id": 320300, "region_name": "无锡市", "name": "无锡市", "children": [{"id": 320301, "region_name": "梁溪区", "name": "梁溪区"}, {"id": 320302, "region_name": "滨湖区", "name": "滨湖区"}, {"id": 320303, "region_name": "新吴区", "name": "新吴区"}]}, {"id": 320400, "region_name": "常州市", "name": "常州市", "children": [{"id": 320401, "region_name": "天宁区", "name": "天宁区"}, {"id": 320402, "region_name": "钟楼区", "name": "钟楼区"}]}, {"id": 320500, "region_name": "南通市", "name": "南通市", "children": [{"id": 320501, "region_name": "崇川区", "name": "崇川区"}]}]}, {"id": 330000, "region_name": "浙江省", "name": "浙江省", "children": [{"id": 330100, "region_name": "杭州市", "name": "杭州市", "children": [{"id": 330101, "region_name": "上城区", "name": "上城区"}, {"id": 330102, "region_name": "拱墅区", "name": "拱墅区"}, {"id": 330103, "region_name": "西湖区", "name": "西湖区"}, {"id": 330104, "region_name": "滨江区", "name": "滨江区"}, {"id": 330105, "region_name": "萧山区", "name": "萧山区"}, {"id": 330106, "region_name": "余杭区", "name": "余杭区"}]}, {"id": 330200, "region_name": "宁波市", "name": "宁波市", "children": [{"id": 330201, "region_name": "海曙区", "name": "海曙区"}, {"id": 330202, "region_name": "江北区", "name": "江北区"}, {"id": 330203, "region_name": "鄞州区", "name": "鄞州区"}]}, {"id": 330300, "region_name": "温州市", "name": "温州市", "children": [{"id": 330301, "region_name": "鹿城区", "name": "鹿城区"}, {"id": 330302, "region_name": "龙湾区", "name": "龙湾区"}]}, {"id": 330400, "region_name": "嘉兴市", "name": "嘉兴市", "children": [{"id": 330401, "region_name": "南湖区", "name": "南湖区"}]}, {"id": 330500, "region_name": "金华市", "name": "金华市", "children": [{"id": 330501, "region_name": "婺城区", "name": "婺城区"}]}]}, {"id": 340000, "region_name": "安徽省", "name": "安徽省", "children": [{"id": 340100, "region_name": "合肥市", "name": "合肥市", "children": [{"id": 340101, "region_name": "瑶海区", "name": "瑶海区"}, {"id": 340102, "region_name": "庐阳区", "name": "庐阳区"}, {"id": 340103, "region_name": "蜀山区", "name": "蜀山区"}, {"id": 340104, "region_name": "包河区", "name": "包河区"}]}, {"id": 340200, "region_name": "芜湖市", "name": "芜湖市", "children": [{"id": 340201, "region_name": "镜湖区", "name": "镜湖区"}, {"id": 340202, "region_name": "弋江区", "name": "弋江区"}]}, {"id": 340300, "region_name": "蚌埠市", "name": "蚌埠市", "children": [{"id": 340301, "region_name": "蚌山区", "name": "蚌山区"}]}]}, {"id": 350000, "region_name": "福建省", "name": "福建省", "children": [{"id": 350100, "region_name": "福州市", "name": "福州市", "children": [{"id": 350101, "region_name": "鼓楼区", "name": "鼓楼区"}, {"id": 350102, "region_name": "台江区", "name": "台江区"}, {"id": 350103, "region_name": "仓山区", "name": "仓山区"}]}, {"id": 350200, "region_name": "厦门市", "name": "厦门市", "children": [{"id": 350201, "region_name": "思明区", "name": "思明区"}, {"id": 350202, "region_name": "湖里区", "name": "湖里区"}, {"id": 350203, "region_name": "集美区", "name": "集美区"}]}, {"id": 350300, "region_name": "泉州市", "name": "泉州市", "children": [{"id": 350301, "region_name": "鲤城区", "name": "鲤城区"}, {"id": 350302, "region_name": "丰泽区", "name": "丰泽区"}]}]}, {"id": 360000, "region_name": "江西省", "name": "江西省", "children": [{"id": 360100, "region_name": "南昌市", "name": "南昌市", "children": [{"id": 360101, "region_name": "东湖区", "name": "东湖区"}, {"id": 360102, "region_name": "西湖区", "name": "西湖区"}, {"id": 360103, "region_name": "青山湖区", "name": "青山湖区"}]}, {"id": 360200, "region_name": "赣州市", "name": "赣州市", "children": [{"id": 360201, "region_name": "章贡区", "name": "章贡区"}]}, {"id": 360300, "region_name": "九江市", "name": "九江市", "children": [{"id": 360301, "region_name": "浔阳区", "name": "浔阳区"}]}]}, {"id": 370000, "region_name": "山东省", "name": "山东省", "children": [{"id": 370100, "region_name": "济南市", "name": "济南市", "children": [{"id": 370101, "region_name": "历下区", "name": "历下区"}, {"id": 370102, "region_name": "市中区", "name": "市中区"}, {"id": 370103, "region_name": "槐荫区", "name": "槐荫区"}]}, {"id": 370200, "region_name": "青岛市", "name": "青岛市", "children": [{"id": 370201, "region_name": "市南区", "name": "市南区"}, {"id": 370202, "region_name": "市北区", "name": "市北区"}, {"id": 370203, "region_name": "崂山区", "name": "崂山区"}, {"id": 370204, "region_name": "李沧区", "name": "李沧区"}]}, {"id": 370300, "region_name": "烟台市", "name": "烟台市", "children": [{"id": 370301, "region_name": "芝罘区", "name": "芝罘区"}, {"id": 370302, "region_name": "莱山区", "name": "莱山区"}]}, {"id": 370400, "region_name": "潍坊市", "name": "潍坊市", "children": [{"id": 370401, "region_name": "奎文区", "name": "奎文区"}]}]}, {"id": 410000, "region_name": "河南省", "name": "河南省", "children": [{"id": 410100, "region_name": "郑州市", "name": "郑州市", "children": [{"id": 410101, "region_name": "中原区", "name": "中原区"}, {"id": 410102, "region_name": "二七区", "name": "二七区"}, {"id": 410103, "region_name": "金水区", "name": "金水区"}, {"id": 410104, "region_name": "管城回族区", "name": "管城回族区"}]}, {"id": 410200, "region_name": "洛阳市", "name": "洛阳市", "children": [{"id": 410201, "region_name": "西工区", "name": "西工区"}, {"id": 410202, "region_name": "涧西区", "name": "涧西区"}]}, {"id": 410300, "region_name": "开封市", "name": "开封市", "children": [{"id": 410301, "region_name": "鼓楼区", "name": "鼓楼区"}]}]}, {"id": 420000, "region_name": "湖北省", "name": "湖北省", "children": [{"id": 420100, "region_name": "武汉市", "name": "武汉市", "children": [{"id": 420101, "region_name": "江岸区", "name": "江岸区"}, {"id": 420102, "region_name": "江汉区", "name": "江汉区"}, {"id": 420103, "region_name": "硚口区", "name": "硚口区"}, {"id": 420104, "region_name": "汉阳区", "name": "汉阳区"}, {"id": 420105, "region_name": "武昌区", "name": "武昌区"}, {"id": 420106, "region_name": "洪山区", "name": "洪山区"}]}, {"id": 420200, "region_name": "宜昌市", "name": "宜昌市", "children": [{"id": 420201, "region_name": "西陵区", "name": "西陵区"}, {"id": 420202, "region_name": "伍家岗区", "name": "伍家岗区"}]}, {"id": 420300, "region_name": "襄阳市", "name": "襄阳市", "children": [{"id": 420301, "region_name": "襄城区", "name": "襄城区"}]}]}, {"id": 430000, "region_name": "湖南省", "name": "湖南省", "children": [{"id": 430100, "region_name": "长沙市", "name": "长沙市", "children": [{"id": 430101, "region_name": "芙蓉区", "name": "芙蓉区"}, {"id": 430102, "region_name": "天心区", "name": "天心区"}, {"id": 430103, "region_name": "岳麓区", "name": "岳麓区"}, {"id": 430104, "region_name": "开福区", "name": "开福区"}, {"id": 430105, "region_name": "雨花区", "name": "雨花区"}]}, {"id": 430200, "region_name": "株洲市", "name": "株洲市", "children": [{"id": 430201, "region_name": "天元区", "name": "天元区"}]}, {"id": 430300, "region_name": "湘潭市", "name": "湘潭市", "children": [{"id": 430301, "region_name": "雨湖区", "name": "雨湖区"}]}]}, {"id": 440000, "region_name": "广东省", "name": "广东省", "children": [{"id": 440100, "region_name": "广州市", "name": "广州市", "children": [{"id": 440101, "region_name": "越秀区", "name": "越秀区"}, {"id": 440102, "region_name": "荔湾区", "name": "荔湾区"}, {"id": 440103, "region_name": "海珠区", "name": "海珠区"}, {"id": 440104, "region_name": "天河区", "name": "天河区"}, {"id": 440105, "region_name": "白云区", "name": "白云区"}, {"id": 440106, "region_name": "黄埔区", "name": "黄埔区"}, {"id": 440107, "region_name": "番禺区", "name": "番禺区"}]}, {"id": 440200, "region_name": "深圳市", "name": "深圳市", "children": [{"id": 440201, "region_name": "罗湖区", "name": "罗湖区"}, {"id": 440202, "region_name": "福田区", "name": "福田区"}, {"id": 440203, "region_name": "南山区", "name": "南山区"}, {"id": 440204, "region_name": "宝安区", "name": "宝安区"}, {"id": 440205, "region_name": "龙岗区", "name": "龙岗区"}, {"id": 440206, "region_name": "龙华区", "name": "龙华区"}]}, {"id": 440300, "region_name": "东莞市", "name": "东莞市", "children": [{"id": 440301, "region_name": "东城街道", "name": "东城街道"}, {"id": 440302, "region_name": "南城街道", "name": "南城街道"}, {"id": 440303, "region_name": "莞城街道", "name": "莞城街道"}]}, {"id": 440400, "region_name": "佛山市", "name": "佛山市", "children": [{"id": 440401, "region_name": "禅城区", "name": "禅城区"}, {"id": 440402, "region_name": "南海区", "name": "南海区"}, {"id": 440403, "region_name": "顺德区", "name": "顺德区"}]}, {"id": 440500, "region_name": "珠海市", "name": "珠海市", "children": [{"id": 440501, "region_name": "香洲区", "name": "香洲区"}]}]}, {"id": 450000, "region_name": "广西壮族自治区", "name": "广西壮族自治区", "children": [{"id": 450100, "region_name": "南宁市", "name": "南宁市", "children": [{"id": 450101, "region_name": "兴宁区", "name": "兴宁区"}, {"id": 450102, "region_name": "青秀区", "name": "青秀区"}, {"id": 450103, "region_name": "江南区", "name": "江南区"}]}, {"id": 450200, "region_name": "桂林市", "name": "桂林市", "children": [{"id": 450201, "region_name": "秀峰区", "name": "秀峰区"}, {"id": 450202, "region_name": "象山区", "name": "象山区"}]}, {"id": 450300, "region_name": "柳州市", "name": "柳州市", "children": [{"id": 450301, "region_name": "城中区", "name": "城中区"}]}]}, {"id": 460000, "region_name": "海南省", "name": "海南省", "children": [{"id": 460100, "region_name": "海口市", "name": "海口市", "children": [{"id": 460101, "region_name": "秀英区", "name": "秀英区"}, {"id": 460102, "region_name": "龙华区", "name": "龙华区"}, {"id": 460103, "region_name": "琼山区", "name": "琼山区"}, {"id": 460104, "region_name": "美兰区", "name": "美兰区"}]}, {"id": 460200, "region_name": "三亚市", "name": "三亚市", "children": [{"id": 460201, "region_name": "吉阳区", "name": "吉阳区"}, {"id": 460202, "region_name": "天涯区", "name": "天涯区"}]}]}, {"id": 500000, "region_name": "重庆市", "name": "重庆市", "children": [{"id": 500100, "region_name": "重庆市", "name": "重庆市", "children": [{"id": 500101, "region_name": "渝中区", "name": "渝中区"}, {"id": 500102, "region_name": "江北区", "name": "江北区"}, {"id": 500103, "region_name": "南岸区", "name": "南岸区"}, {"id": 500104, "region_name": "沙坪坝区", "name": "沙坪坝区"}, {"id": 500105, "region_name": "九龙坡区", "name": "九龙坡区"}, {"id": 500106, "region_name": "渝北区", "name": "渝北区"}, {"id": 500107, "region_name": "巴南区", "name": "巴南区"}]}]}, {"id": 510000, "region_name": "四川省", "name": "四川省", "children": [{"id": 510100, "region_name": "成都市", "name": "成都市", "children": [{"id": 510101, "region_name": "锦江区", "name": "锦江区"}, {"id": 510102, "region_name": "青羊区", "name": "青羊区"}, {"id": 510103, "region_name": "金牛区", "name": "金牛区"}, {"id": 510104, "region_name": "武侯区", "name": "武侯区"}, {"id": 510105, "region_name": "成华区", "name": "成华区"}, {"id": 510106, "region_name": "高新区", "name": "高新区"}]}, {"id": 510200, "region_name": "绵阳市", "name": "绵阳市", "children": [{"id": 510201, "region_name": "涪城区", "name": "涪城区"}]}, {"id": 510300, "region_name": "德阳市", "name": "德阳市", "children": [{"id": 510301, "region_name": "旌阳区", "name": "旌阳区"}]}]}, {"id": 520000, "region_name": "贵州省", "name": "贵州省", "children": [{"id": 520100, "region_name": "贵阳市", "name": "贵阳市", "children": [{"id": 520101, "region_name": "南明区", "name": "南明区"}, {"id": 520102, "region_name": "云岩区", "name": "云岩区"}, {"id": 520103, "region_name": "观山湖区", "name": "观山湖区"}]}, {"id": 520200, "region_name": "遵义市", "name": "遵义市", "children": [{"id": 520201, "region_name": "红花岗区", "name": "红花岗区"}]}]}, {"id": 530000, "region_name": "云南省", "name": "云南省", "children": [{"id": 530100, "region_name": "昆明市", "name": "昆明市", "children": [{"id": 530101, "region_name": "五华区", "name": "五华区"}, {"id": 530102, "region_name": "盘龙区", "name": "盘龙区"}, {"id": 530103, "region_name": "官渡区", "name": "官渡区"}, {"id": 530104, "region_name": "西山区", "name": "西山区"}]}, {"id": 530200, "region_name": "大理白族自治州", "name": "大理白族自治州", "children": [{"id": 530201, "region_name": "大理市", "name": "大理市"}]}, {"id": 530300, "region_name": "丽江市", "name": "丽江市", "children": [{"id": 530301, "region_name": "古城区", "name": "古城区"}]}]}, {"id": 540000, "region_name": "西藏自治区", "name": "西藏自治区", "children": [{"id": 540100, "region_name": "拉萨市", "name": "拉萨市", "children": [{"id": 540101, "region_name": "城关区", "name": "城关区"}]}]}, {"id": 610000, "region_name": "陕西省", "name": "陕西省", "children": [{"id": 610100, "region_name": "西安市", "name": "西安市", "children": [{"id": 610101, "region_name": "新城区", "name": "新城区"}, {"id": 610102, "region_name": "碑林区", "name": "碑林区"}, {"id": 610103, "region_name": "莲湖区", "name": "莲湖区"}, {"id": 610104, "region_name": "雁塔区", "name": "雁塔区"}, {"id": 610105, "region_name": "未央区", "name": "未央区"}]}, {"id": 610200, "region_name": "咸阳市", "name": "咸阳市", "children": [{"id": 610201, "region_name": "秦都区", "name": "秦都区"}]}, {"id": 610300, "region_name": "宝鸡市", "name": "宝鸡市", "children": [{"id": 610301, "region_name": "渭滨区", "name": "渭滨区"}]}]}, {"id": 620000, "region_name": "甘肃省", "name": "甘肃省", "children": [{"id": 620100, "region_name": "兰州市", "name": "兰州市", "children": [{"id": 620101, "region_name": "城关区", "name": "城关区"}, {"id": 620102, "region_name": "七里河区", "name": "七里河区"}, {"id": 620103, "region_name": "安宁区", "name": "安宁区"}]}, {"id": 620200, "region_name": "天水市", "name": "天水市", "children": [{"id": 620201, "region_name": "秦州区", "name": "秦州区"}]}]}, {"id": 630000, "region_name": "青海省", "name": "青海省", "children": [{"id": 630100, "region_name": "西宁市", "name": "西宁市", "children": [{"id": 630101, "region_name": "城东区", "name": "城东区"}, {"id": 630102, "region_name": "城中区", "name": "城中区"}, {"id": 630103, "region_name": "城西区", "name": "城西区"}, {"id": 630104, "region_name": "城北区", "name": "城北区"}]}]}, {"id": 640000, "region_name": "宁夏回族自治区", "name": "宁夏回族自治区", "children": [{"id": 640100, "region_name": "银川市", "name": "银川市", "children": [{"id": 640101, "region_name": "兴庆区", "name": "兴庆区"}, {"id": 640102, "region_name": "金凤区", "name": "金凤区"}, {"id": 640103, "region_name": "西夏区", "name": "西夏区"}]}]}, {"id": 650000, "region_name": "新疆维吾尔自治区", "name": "新疆维吾尔自治区", "children": [{"id": 650100, "region_name": "乌鲁木齐市", "name": "乌鲁木齐市", "children": [{"id": 650101, "region_name": "天山区", "name": "天山区"}, {"id": 650102, "region_name": "沙依巴克区", "name": "沙依巴克区"}, {"id": 650103, "region_name": "新市区", "name": "新市区"}, {"id": 650104, "region_name": "水磨沟区", "name": "水磨沟区"}]}, {"id": 650200, "region_name": "喀什地区", "name": "喀什地区", "children": [{"id": 650201, "region_name": "喀什市", "name": "喀什市"}]}]}, {"id": 710000, "region_name": "台湾省", "name": "台湾省", "children": [{"id": 710100, "region_name": "台北市", "name": "台北市", "children": [{"id": 710101, "region_name": "中正区", "name": "中正区"}, {"id": 710102, "region_name": "大安区", "name": "大安区"}]}]}, {"id": 810000, "region_name": "香港特别行政区", "name": "香港特别行政区", "children": [{"id": 810100, "region_name": "香港", "name": "香港", "children": [{"id": 810101, "region_name": "中西区", "name": "中西区"}, {"id": 810102, "region_name": "湾仔区", "name": "湾仔区"}, {"id": 810103, "region_name": "东区", "name": "东区"}, {"id": 810104, "region_name": "九龙城区", "name": "九龙城区"}]}]}, {"id": 820000, "region_name": "澳门特别行政区", "name": "澳门特别行政区", "children": [{"id": 820100, "region_name": "澳门", "name": "澳门", "children": [{"id": 820101, "region_name": "花地玛堂区", "name": "花地玛堂区"}, {"id": 820102, "region_name": "花王堂区", "name": "花王堂区"}]}]}];
+
+  function nativeMiniPath(targetType, targetId, captainId, code) {
+    var promo = code ? ('&promo=' + encodeURIComponent(String(code))) : '';
+    if (targetType === 'activity' && Number(targetId) > 0) {
+      return 'pages/activity/activity?collection_activity_no=dtt_act_' + Number(targetId) + promo;
+    }
+    if (targetType === 'goods' && Number(targetId) > 0) {
+      return 'packageMall/pages/shopGoodsDetail/shopGoodsDetail?goods_id=' + Number(targetId) + promo;
+    }
+    if (targetType === 'resell_invite') {
+      return 'packageMain/pages/index/index?captainId=' + Number(captainId || 0) + promo;
+    }
+    return 'packageMain/pages/index/index?captainId=' + Number(captainId || 0) + promo;
+  }
+
+  function rewriteMiniPathRow(row) {
+    if (!row || typeof row !== 'object') return row;
+    var next = Object.assign({}, row);
+    var path = nativeMiniPath(next.target_type || next.targetType || 'home', next.target_id || next.targetId || 0, next.captain_id || next.captainId || 0, next.code || '');
+    next.mini_path = path;
+    next.miniPath = path;
+    return next;
+  }
+
+  function handleNativePromoOrChannel(u, opts) {
+    var method = requestMethodOf(opts);
+    rawRequest(method, (opts.url || u).replace(/^https?:\/\/[^\/]+/, ''), opts.data, getToken(), function (err, r) {
+      if (err || !r) { deliverRealError(u, opts, 'promo_native_err'); return; }
+      var data = r.data;
+      if (data && data.success && data.result) {
+        if (Array.isArray(data.result.list)) {
+          data = Object.assign({}, data, { result: Object.assign({}, data.result, { list: data.result.list.map(rewriteMiniPathRow) }) });
+        } else if (data.result && typeof data.result === 'object' && !Array.isArray(data.result)) {
+          data = Object.assign({}, data, { result: rewriteMiniPathRow(data.result) });
+        }
+      }
+      recordTrace('__apiHits', u);
+      deliver(opts, data, r.statusCode);
+    });
+  }
+
+  function handleRegionsJson(u, opts) {
+    recordTrace('__apiHits', u);
+    deliver(opts, {
+      regions: [{ id: 0, region_name: '中国', name: '中国', children: CHINA_REGION_PROVINCES }],
+      regions_update_time: Date.now()
+    }, 200);
+  }
+
+  function mapAddressRow(a) {
+    var id = Number(a.id || a.address_id || 0);
+    return {
+      address_id: id,
+      addressId: id,
+      name: a.receiverName || a.receiver_name || a.name || '',
+      mobile: a.receiverPhone || a.receiver_phone || a.mobile || '',
+      province: a.province || '',
+      city: a.city || '',
+      district: a.district || '',
+      address: a.detailAddress || a.detail_address || a.address || '',
+      province_id: Number(a.province_id || a.provinceId || 0),
+      city_id: Number(a.city_id || a.cityId || 0),
+      district_id: Number(a.district_id || a.districtId || 0),
+      is_default: a.isDefault || a.is_default ? 1 : 0,
+      is_default_address: Boolean(a.isDefault || a.is_default)
+    };
+  }
+
+  function addressIdFromPath(u) {
+    var m = String(u || '').match(/\/(\d+)\/?$/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  function findRegionIdsByName(province, city, district) {
+    var out = { province_id: 0, city_id: 0, district_id: 0 };
+    for (var i = 0; i < CHINA_REGION_PROVINCES.length; i++) {
+      var p = CHINA_REGION_PROVINCES[i];
+      if (p.region_name !== province && p.name !== province) continue;
+      out.province_id = p.id;
+      var cities = p.children || [];
+      for (var j = 0; j < cities.length; j++) {
+        var c = cities[j];
+        if (c.region_name !== city && c.name !== city) continue;
+        out.city_id = c.id;
+        var dists = c.children || [];
+        for (var k = 0; k < dists.length; k++) {
+          var d = dists[k];
+          if (d.region_name === district || d.name === district) { out.district_id = d.id; break; }
+        }
+        break;
+      }
+      break;
+    }
+    return out;
+  }
+
+  function attachRegionIds(row) {
+    var ids = findRegionIdsByName(row.province, row.city, row.district);
+    if (!row.province_id) row.province_id = ids.province_id;
+    if (!row.city_id) row.city_id = ids.city_id;
+    if (!row.district_id) row.district_id = ids.district_id;
+    row.provinceId = row.province_id;
+    row.cityId = row.city_id;
+    row.districtId = row.district_id;
+    return row;
+  }
+
+  function regionNameById(id) {
+    id = Number(id || 0);
+    if (!id) return '';
+    for (var i = 0; i < CHINA_REGION_PROVINCES.length; i++) {
+      var p = CHINA_REGION_PROVINCES[i];
+      if (Number(p.id) === id) return p.region_name;
+      var cities = p.children || [];
+      for (var j = 0; j < cities.length; j++) {
+        var c = cities[j];
+        if (Number(c.id) === id) return c.region_name;
+        var dists = c.children || [];
+        for (var k = 0; k < dists.length; k++) {
+          if (Number(dists[k].id) === id) return dists[k].region_name;
+        }
+      }
+    }
+    return '';
+  }
+
+  function handleAddressBook(u, opts) {
+    var b = bodyOfReq(opts);
+    var method = requestMethodOf(opts);
+    if (u === '/api/origenes/addresses') {
+      authRequest('GET', '/api/addresses', undefined, function (err, r) {
+        if (r && (r.statusCode === 401 || r.statusCode === 403)) {
+          deliverBizError(u, opts, r, 'address_list_auth');
+          return;
+        }
+        if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+          deliverRealError(u, opts, 'address_list_err');
+          return;
+        }
+        var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
+        recordTrace('__apiHits', u);
+        deliver(opts, rows.map(function (a) { return attachRegionIds(mapAddressRow(a)); }), 200);
+      });
+      return;
+    }
+    if (u.indexOf('/api/origenes/address_info/') === 0 || (u.indexOf('/api/origenes/address/') === 0 && method === 'GET' && u.indexOf('/delete/') < 0)) {
+      var gid = addressIdFromPath(u);
+      authRequest('GET', '/api/addresses', undefined, function (err, r) {
+        if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+          deliverRealError(u, opts, 'address_detail_err');
+          return;
+        }
+        var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
+        var found = null;
+        for (var i = 0; i < rows.length; i++) { if (Number(rows[i].id) === gid) { found = rows[i]; break; } }
+        if (!found) { deliver(opts, kttFail('收货地址不存在', 40430), 200); return; }
+        if (u.indexOf('/api/origenes/address_info/') === 0 && method !== 'GET') {
+          var payload = {
+            receiverName: b.name || b.receiver_name || b.receiverName,
+            receiverPhone: b.mobile || b.receiver_phone || b.receiverPhone,
+            province: regionNameById(b.province_id || b.provinceId) || b.province || found.province,
+            city: regionNameById(b.city_id || b.cityId) || b.city || found.city,
+            district: regionNameById(b.district_id || b.districtId) || b.district || found.district,
+            detailAddress: b.address || b.detail_address || b.detailAddress,
+            isDefault: Boolean(b.is_default || b.isDefault)
+          };
+          authRequest('PUT', '/api/addresses/' + gid, payload, function (e2, r2) {
+            if (e2 || !r2 || r2.statusCode >= 400 || !r2.data || r2.data.success === false) {
+              deliver(opts, kttFail((r2 && r2.data && r2.data.error_msg) || '地址保存失败', (r2 && r2.data && r2.data.error_code) || 50000), 200);
+              return;
+            }
+            recordTrace('__apiHits', u);
+            deliver(opts, kttOk(true), 200);
+          });
+          return;
+        }
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk(attachRegionIds(mapAddressRow(found))), 200);
+      });
+      return;
+    }
+    if (u === '/api/origenes/address' || u === '/api/origenes/address/weixin') {
+      var createPayload = {
+        receiverName: b.name || b.receiver_name || b.receiverName || b.userName,
+        receiverPhone: b.mobile || b.receiver_phone || b.receiverPhone || b.telNumber,
+        province: regionNameById(b.province_id || b.provinceId) || b.province || b.provinceName || '',
+        city: regionNameById(b.city_id || b.cityId) || b.city || b.cityName || '',
+        district: regionNameById(b.district_id || b.districtId) || b.district || b.countyName || '',
+        detailAddress: b.address || b.detail_address || b.detailAddress || b.detailInfo,
+        isDefault: Boolean(b.is_default || b.isDefault)
+      };
+      authRequest('POST', '/api/addresses', createPayload, function (err, r) {
+        if (err || !r || (r.statusCode !== 200 && r.statusCode !== 201) || !r.data || r.data.success === false || !r.data.result) {
+          deliver(opts, kttFail((r && r.data && r.data.error_msg) || '地址保存失败', (r && r.data && r.data.error_code) || 50000), 200);
+          return;
+        }
+        var mapped = attachRegionIds(mapAddressRow(r.data.result));
+        mapped.address_id = mapped.address_id;
+        recordTrace('__apiHits', u);
+        deliver(opts, mapped, 200);
+      });
+      return;
+    }
+    if (u.indexOf('/api/origenes/address/delete/') === 0) {
+      var did = addressIdFromPath(u);
+      authRequest('DELETE', '/api/addresses/' + did, undefined, function (err, r) {
+        if (err || !r || r.statusCode >= 400 || !r.data || r.data.success === false) {
+          deliver(opts, { error_code: (r && r.data && r.data.error_code) || 50000, error_msg: (r && r.data && r.data.error_msg) || '删除地址失败' }, 200);
+          return;
+        }
+        authRequest('GET', '/api/addresses', undefined, function (e2, r2) {
+          var rows = (!e2 && r2 && r2.data && r2.data.result && Array.isArray(r2.data.result.list)) ? r2.data.result.list : [];
+          var def = 0;
+          for (var i = 0; i < rows.length; i++) { if (rows[i].isDefault || rows[i].is_default) { def = Number(rows[i].id); break; } }
+          if (!def && rows[0]) def = Number(rows[0].id);
+          recordTrace('__apiHits', u);
+          deliver(opts, { default_id: def, success: true }, 200);
+        });
+      });
+      return;
+    }
+    failExplicit(u, opts, '收货地址接口暂未接入', 40400);
+  }
+
+  function handleRedPacketOverview(u, opts) {
+    authRequest('GET', '/api/red-packets/overview', undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        deliverRealError(u, opts, 'red_packet_overview_err');
+        return;
+      }
+      var ov = r.data.result;
+      var expiring = Number(ov.expiringAmountFen || ov.expiring_amount_fen || 0);
+      var remain = Number((ov.captainStats && (ov.captainStats.remainingBudgetFen || ov.captainStats.remaining_budget_fen)) || ov.unusedAmountFen || ov.unused_amount_fen || 0);
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        expiringBudgetAmount: expiring,
+        expiring_budget_amount: expiring,
+        remainBudgetAmount: remain,
+        remain_budget_amount: remain,
+        unusedAmountFen: Number(ov.unusedAmountFen || 0),
+        unusedCount: Number(ov.unusedCount || 0)
+      }), 200);
+    });
+  }
+
+  function handleCustomerOrderCount(u, opts) {
+    var b = bodyOfReq(opts);
+    if (u === '/api/ktt_order/customer/unpaid/statistics') {
+      authRequest('GET', '/api/orders?page=1&pageSize=1&status=10', undefined, function (err, r) {
+        if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+          deliverRealError(u, opts, 'unpaid_stats_err');
+          return;
+        }
+        var total = Number(r.data.result.total || 0);
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({ unPaidCount: total, unpaid_count: total, unpaidCount: total }), 200);
+      });
+      return;
+    }
+    var logistics = b.logistics_status !== undefined ? b.logistics_status : b.logisticsStatus;
+    var orderStatus = b.order_status !== undefined ? b.order_status : b.orderStatus;
+    if (Number(orderStatus) === 1) {
+      authRequest('GET', '/api/after-sales?page=1&pageSize=1', undefined, function (err, r) {
+        if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+          deliverRealError(u, opts, 'refund_count_err');
+          return;
+        }
+        var total = Number(r.data.result.total || 0);
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk({ orderNumber: total, order_number: total }), 200);
+      });
+      return;
+    }
+    var st = Number(logistics) === 1 ? 20 : orderStatusFilterFromBody(b);
+    var qs = '?page=1&pageSize=1' + (st ? ('&status=' + st) : '');
+    authRequest('GET', '/api/orders' + qs, undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        deliverRealError(u, opts, 'order_number_err');
+        return;
+      }
+      var total = Number(r.data.result.total || 0);
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({ orderNumber: total, order_number: total }), 200);
+    });
+  }
+
+  function handlePointsEntryInfo(u, opts) {
+    authRequest('GET', '/api/points-mall/goods?page=1&pageSize=1', undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success) {
+        deliverRealError(u, opts, 'points_entry_err');
+        return;
+      }
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        vipEntryInfo: { hasVipRule: false },
+        pointMallEntryInfo: { pointMallStatus: 1, point: 0, pointDesc: '0' },
+        point_mall_entry_info: { point_mall_status: 1 }
+      }), 200);
+    });
+  }
+
+  function handleFinanceLedgers(u, opts, kind) {
+    var b = bodyOfReq(opts);
+    var pg = pageOfReq(b, 20);
+    var path = kind === 'withdraws' ? '/api/finance/withdraws' : '/api/finance/ledgers';
+    authRequest('GET', path + '?page=' + pg.page + '&pageSize=' + pg.size, undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        deliverRealError(u, opts, 'finance_list_err');
+        return;
+      }
+      var rows = Array.isArray(r.data.result.list) ? r.data.result.list : [];
+      var total = Number(r.data.result.total || rows.length);
+      var list = rows.map(function (row) {
+        if (kind === 'withdraws') {
+          return {
+            withdraw_id: Number(row.id),
+            amount: Number(row.amount_fen || 0),
+            status: Number(row.status || 1),
+            created_at: toTimestampMs(row.created_at),
+            channel: row.channel || '',
+            withdraw_sn: row.withdraw_sn || ''
+          };
+        }
+        return {
+          id: Number(row.id),
+          amount: Number(row.amount_fen || 0),
+          biz_type: row.biz_type || '',
+          remark: row.remark || '',
+          balance_after: Number(row.balance_after_fen || 0),
+          created_at: toTimestampMs(row.created_at)
+        };
+      });
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({ list: list, total: total, has_more: pg.page * pg.size < total, hasMore: pg.page * pg.size < total }), 200);
+    });
+  }
+
+  function handleWithdrawSubmit(u, opts) {
+    var b = bodyOfReq(opts);
+    var amountFen = Number(b.amount_fen || b.amountFen || b.amount || 0);
+    if (!(amountFen > 0) && b.withdrawAmount) amountFen = Math.round(Number(b.withdrawAmount) * 100);
+    if (!(amountFen > 0)) { deliver(opts, kttFail('提现金额无效', 40001), 200); return; }
+    authRequest('POST', '/api/finance/withdraw', {
+      amountFen: amountFen,
+      channel: b.channel || 'wechat_change',
+      accountName: b.user_name || b.userName || b.account_name || b.accountName || ''
+    }, function (err, r) {
+      if (err || !r) { deliver(opts, kttFail('提现失败，请稍后重试', 50000), 200); return; }
+      if (!isOk2xx(r) || !r.data || r.data.success === false) { deliverBizError(u, opts, r, 'withdraw_submit'); return; }
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk(r.data.result || { success: true }), 200);
+    });
+  }
+
+  function handleMallAuditInfo(u, opts) {
+    authRequest('GET', '/api/auth/me', undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        deliverRealError(u, opts, 'mall_audit_err');
+        return;
+      }
+      var user = r.data.result;
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        mallId: String(user.id || ''),
+        mall_id: String(user.id || ''),
+        auditStatus: 4,
+        audit_status: 4
+      }), 200);
+    });
+  }
+
+  function handleRiskAccountQuery(u, opts) {
+    authRequest('GET', '/api/finance/summary', undefined, function (err, r) {
+      if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
+        deliverRealError(u, opts, 'risk_account_err');
+        return;
+      }
+      var f = r.data.result;
+      var frozen = Number(f.frozen_balance_fen !== undefined ? f.frozen_balance_fen : (f.frozenBalanceFen || 0));
+      recordTrace('__apiHits', u);
+      deliver(opts, kttOk({
+        mallAccountVOList: [],
+        limitedBalance: frozen,
+        limited_balance: frozen
+      }), 200);
+    });
+  }
+
+  function isUnmappedHomeDiscovery(u) {
+    return u === '/api/ktt_rec/rec_feeds/query_homepage_video_feeds_v2' ||
+      u === '/api/ktt_gateway/activity/feeds/comm_rec/entry/home_page' ||
+      u === '/api/ktt_rec/help_sell/rec_feeds/help_sell_feeds' ||
+      u === '/api/ktt_rec/help_sell/rec_feeds/list_supply_homepage_help_sell' ||
+      u === '/api/ktt_gateway/activity/banner/query' ||
+      u === '/api/ktt/papeete/data/banner/query_inactive_capt' ||
+      u === '/api/ktt_group/activity_feeds/query_live_show_help_sell_feeds' ||
+      u === '/api/ktt_rec/rec_feeds/query_more_can_help_sell_feeds';
+  }
+
+  function isMappedSupplyFeedUrl(u) {
+    return u === '/api/ktt_group/activity_feeds/query_supply_feed' ||
+      u === '/api/ktt_group/activity_feeds/query_own_supply_feeds' ||
+      u === '/api/ktt_rec/help_sell/rec_feeds/personal_homepage_help_sell_feeds';
+  }
+
+  function requestPayload(opts) {
+    var b = safeParseBody(opts && opts.data);
+    var url = String((opts && opts.url) || '');
+    var q = url.split('?')[1] || '';
+    if (!q) return b;
+    q.split('&').forEach(function (pair) {
+      if (!pair) return;
+      var kv = pair.split('=');
+      var k = '';
+      var v = '';
+      try { k = decodeURIComponent(kv[0] || ''); } catch (e) { k = kv[0] || ''; }
+      try { v = decodeURIComponent(String(kv[1] || '').replace(/\+/g, ' ')); } catch (e2) { v = kv[1] || ''; }
+      if (k && b[k] === undefined) b[k] = v;
+    });
+    return b;
+  }
+
+  function activityGoodsPrices(detail) {
+    var goods = Array.isArray(detail && detail.goods) ? detail.goods : [];
+    var minP = null;
+    var maxP = null;
+    for (var i = 0; i < goods.length; i++) {
+      var p = readFenValue(goods[i], ['price_fen', 'priceFen']);
+      if (p === null) continue;
+      if (minP === null || p < minP) minP = p;
+      if (maxP === null || p > maxP) maxP = p;
+    }
+    if (minP === null) minP = readFenValue(detail, ['min_price_fen', 'minPriceFen']);
+    if (maxP === null) maxP = readFenValue(detail, ['max_price_fen', 'maxPriceFen']);
+    if (maxP === null) maxP = minP;
+    return { minP: minP, maxP: maxP, goods: goods };
+  }
+
+  function enrichSupplyActivities(rows, cb) {
+    var out = [];
+    var i = 0;
+    function next() {
+      if (i >= rows.length) { cb(null, out); return; }
+      var row = rows[i++] || {};
+      var id = Number(row.id || row.activity_id || row.activityId || 0);
+      if (!(id > 0)) { cb({ errMsg: 'supply_feed_missing_id' }, null); return; }
+      authRequest('GET', '/api/activities/' + id, undefined, function (err, r) {
+        if (err || !r) { cb(err || { errMsg: 'supply_feed_detail_net' }, null); return; }
+        if (!r.data || r.statusCode >= 400 || r.data.success === false || !r.data.result) {
+          cb(null, null, r);
+          return;
+        }
+        var detail = r.data.result;
+        var prices = activityGoodsPrices(detail);
+        if (prices.minP === null || prices.maxP === null) {
+          cb({ errMsg: 'supply_feed_price_missing', priceMissing: true }, null);
+          return;
+        }
+        var merged = {};
+        Object.keys(row).forEach(function (k) { merged[k] = row[k]; });
+        Object.keys(detail).forEach(function (k) { merged[k] = detail[k]; });
+        merged.id = id;
+        merged.min_price_fen = prices.minP;
+        merged.max_price_fen = prices.maxP;
+        merged.goods = prices.goods;
+        if (!merged.cover_url && prices.goods[0]) merged.cover_url = prices.goods[0].cover_url || '';
+        if (!merged.captain_nickname && row.supply_captain_nickname) merged.captain_nickname = row.supply_captain_nickname;
+        if (!merged.captain_id && row.supply_captain_id) merged.captain_id = row.supply_captain_id;
+        out.push(merged);
+        next();
+      });
+    }
+    next();
+  }
+
+  function mapSupplyFeedRow(a) {
+    var mapped = mapFeedRow(a);
+    var pics = (mapped.display_image_list || []).map(function (img) {
+      return { type: Number(img && img.type || 0), pic_url: img && img.pic_url || '', picUrl: img && img.pic_url || '' };
+    });
+    var helpCount = Number(a.copied_count || a.already_help_sell_count || a.alreadyHelpSellCount || 0);
+    mapped.activity_title = mapped.title;
+    mapped.activityTitle = mapped.title;
+    mapped.activityNo = mapped.activity_no;
+    mapped.collectionActivityNo = mapped.activity_no;
+    mapped.goodsMinPrice = mapped.goods_min_price;
+    mapped.goodsMaxPrice = mapped.goods_max_price;
+    mapped.createdAt = mapped.created_at;
+    mapped.goods_pic_list = pics;
+    mapped.goodsPicList = pics;
+    mapped.help_sell_copy_activity = { already_help_sell_count: helpCount, alreadyHelpSellCount: helpCount };
+    mapped.helpSellCopyActivity = mapped.help_sell_copy_activity;
+    return mapped;
+  }
+
+  function handleSupplyFeeds(u, opts) {
+    var b = requestPayload(opts);
+    var page = Number(b.page_number || b.pageNumber || b.page_no || b.page || 1);
+    var pageSize = Number(b.page_size || b.pageSize || 20);
+    if (!(page > 0)) page = 1;
+    if (!(pageSize > 0)) pageSize = 20;
+    var keyword = String(b.keyword || '').trim();
+    var listPath = '';
+    var serverPaged = false;
+    if (u === '/api/ktt_group/activity_feeds/query_supply_feed') {
+      listPath = '/api/activities?page=' + page + '&pageSize=' + pageSize;
+      if (keyword) listPath += '&keyword=' + encodeURIComponent(keyword);
+      serverPaged = true;
+    } else if (u === '/api/ktt_group/activity_feeds/query_own_supply_feeds') {
+      listPath = '/api/resell/supply/sources';
+    } else {
+      listPath = '/api/resell/market/activities';
+    }
+
+    authRequest('GET', listPath, undefined, function (err, r) {
+      if (err || !r) { deliverRealError(u, opts, 'supply_feed_net'); return; }
+      if (!r.data || r.statusCode >= 400 || r.data.success === false) {
+        deliverBizError(u, opts, r, 'supply_feed');
+        return;
+      }
+      if (!isOk2xx(r) || !r.data.result) {
+        deliverRealError(u, opts, 'supply_feed_bad_payload');
+        return;
+      }
+      var rows = Array.isArray(r.data.result.list) ? r.data.result.list.slice() : [];
+      if (keyword && !serverPaged) {
+        rows = rows.filter(function (row) {
+          return String(row && row.title || '').indexOf(keyword) >= 0;
+        });
+      }
+      var total = serverPaged ? Number(r.data.result.total || rows.length) : rows.length;
+      if (!serverPaged) {
+        var start = (page - 1) * pageSize;
+        rows = rows.slice(start, start + pageSize);
+      }
+      enrichSupplyActivities(rows, function (e2, detailed, bad) {
+        if (e2 && e2.priceMissing) {
+          failExplicit(u, opts, '供货团购价格读取失败', 50000);
+          return;
+        }
+        if (bad) { deliverBizError(u, opts, bad, 'supply_feed_detail'); return; }
+        if (e2 || !detailed) { deliverRealError(u, opts, 'supply_feed_detail_err'); return; }
+        var mapped = detailed.map(mapSupplyFeedRow);
+        var hasMore = page * pageSize < total;
+        var result;
+        if (u === '/api/ktt_group/activity_feeds/query_supply_feed') {
+          result = {
+            activity_base_feed_list: mapped,
+            activityBaseFeedList: mapped,
+            list: mapped,
+            total: total,
+            has_more: hasMore,
+            hasMore: hasMore
+          };
+        } else if (u === '/api/ktt_group/activity_feeds/query_own_supply_feeds') {
+          result = {
+            activity_feeds: mapped,
+            activityFeeds: mapped,
+            list: mapped,
+            total: total,
+            has_more: hasMore,
+            hasMore: hasMore
+          };
+        } else {
+          var feedList = mapped.map(function (row) {
+            return {
+              feed_type_code: 1,
+              feedTypeCode: 1,
+              feed_sn: row.feed_sn,
+              feedSn: row.feed_sn,
+              activity_info: row,
+              activityInfo: row,
+              is_supply_support: true,
+              isSupplySupport: true
+            };
+          });
+          result = {
+            feed_list: feedList,
+            feedList: feedList,
+            list: mapped,
+            total: total,
+            has_more: hasMore,
+            hasMore: hasMore
+          };
+        }
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk(result), 200);
+      });
     });
   }
 
@@ -3186,15 +3869,18 @@ function createApiAdapter(deps) {
     if (u === '/api/ktt_gateway/activity/site/modify') { handlePickupModify(u, opts); return true; }
     if (u === '/api/ktt_gateway/activity/site/delete') { handlePickupDelete(u, opts); return true; }
     if (u === '/api/ktt_gateway/user/site/reuse') { handlePickupReuse(u, opts); return true; }
-    if (u === '/api/ktt_gateway/activity/site/generate_site_no') { deliver(opts, kttOk(''), 200); return true; }
-    if (u === '/api/ktt_gateway/activity/site/category/query') { deliver(opts, kttOk({ self_site_category_list: [], selfSiteCategoryList: [] }), 200); return true; }
-    if (u === '/api/ktt_gateway/activity/site/query_site_info_of_manager') { deliver(opts, kttOk({ records: [], list: [], total: 0, has_more: false }), 200); return true; }
+    if (u === '/api/ktt_gateway/activity/site/generate_site_no') { failExplicit(u, opts, '自提点编号生成暂未接入后端', 40400); return true; }
+    if (u === '/api/ktt_gateway/activity/site/category/query') { failExplicit(u, opts, '自提点分类暂未接入后端', 40400); return true; }
+    if (u === '/api/ktt_gateway/activity/site/query_site_info_of_manager') { handleManagedPickupSites(u, opts); return true; }
     if (u === '/api/ktt_order/business/search/search_modify_address_order') { handleModifyAddressList(u, opts); return true; }
     if (u === '/api/ktt_gateway/user/setting/modify_shipping_address_rule/query') {
-      deliver(opts, kttOk({}), 200); return true;
+      failExplicit(u, opts, '团员改地址规则暂未接入后端', 40400); return true;
     }
     if (u === '/api/ktt_order/business/modify/approve_modify_address' || u === '/api/ktt_order/business/modify/reject_modify_address') {
       failList(opts, '后端暂未提供团员改地址审核接口', 40400); return true;
+    }
+    if (u === '/api/ktt_gateway/user/setting/modify_shipping_address_rule/update' || u === '/api/ktt_order/customer/modify/apply_modify_address') {
+      failExplicit(u, opts, '团员改地址审核暂未接入后端', 40400); return true;
     }
     return false;
   }
@@ -3243,6 +3929,19 @@ function createApiAdapter(deps) {
     // 1) 大团团同路径直通（7 个真实商品品类/供应商品类接口）
     if (Object.prototype.hasOwnProperty.call(DIRECT_PASSTHROUGH_PATHS, u)) {
       handleDirectPassthrough(u, opts, DIRECT_PASSTHROUGH_PATHS[u]);
+      return { abort: function () {}, onHeadersReceived: function () {}, offHeadersReceived: function () {} };
+    }
+
+    if (u.indexOf('/regions_json') === 0) {
+      handleRegionsJson(u, opts);
+      return { abort: function () {}, onHeadersReceived: function () {}, offHeadersReceived: function () {} };
+    }
+    if (u.indexOf('/api/origenes/') === 0) {
+      handleAddressBook(u, opts);
+      return { abort: function () {}, onHeadersReceived: function () {}, offHeadersReceived: function () {} };
+    }
+    if (u === '/api/promo-links' || u.indexOf('/api/promo-links/') === 0 || u === '/api/channel-codes' || u.indexOf('/api/channel-codes/') === 0) {
+      handleNativePromoOrChannel(u, opts);
       return { abort: function () {}, onHeadersReceived: function () {}, offHeadersReceived: function () {} };
     }
 
@@ -3320,9 +4019,17 @@ function createApiAdapter(deps) {
       u === '/api/ktt_order/business/search/group_order_list' ||
       u === '/api/ktt_order/business/search/search_order_in_activity' ||
       u === '/api/ktt_order/business/search/search_order_for_verification' ||
-      u === '/api/ktt_order/customer/query/order_list'
+      u === '/api/ktt_order/customer/query/order_list' ||
+      u === '/api/ktt_order/customer/unpaid/order_list' ||
+      u === '/api/ktt_order/customer/unpaid/acg/order_list' ||
+      u === '/api/ktt_order/customer/unpaid/order_list_in_activity'
     ) {
       handleOrdersList(u, opts);
+    } else if (
+      u === '/api/ktt_order/customer/unpaid/statistics' ||
+      u === '/api/ktt_order/customer/query/order_number'
+    ) {
+      handleCustomerOrderCount(u, opts);
     } else if (u === '/api/ktt_order/business/statistics/query_order_statistics') {
       handleOrderStats(u, opts);
     } else if (u === '/api/ktt_order/business/verify' || u === '/api/ktt_order/business/ship') {
@@ -3352,6 +4059,48 @@ function createApiAdapter(deps) {
       u === '/api/collection_activity/activity/withdraw/cancel'
     ) {
       handleWithdrawCancel(u, opts);
+    } else if (
+      u === '/api/collection_activity/activity/withdraw/process_wx_withdraw' ||
+      u === '/api/ktt_gateway/withdraw/submit' ||
+      u === '/api/ktt_gateway/withdraw/apply'
+    ) {
+      handleWithdrawSubmit(u, opts);
+    } else if (u === '/api/ktt_gateway/api/user/mall/query_mall_audit_info') {
+      handleMallAuditInfo(u, opts);
+    } else if (u === '/api/ktt/safe/mall/risk/account/query') {
+      handleRiskAccountQuery(u, opts);
+    } else if (u === '/api/ktt_gateway/finance/get_finance_jump_url') {
+      failExplicit(u, opts, '资产明细页暂未接入后端账单跳转', 40400);
+    } else if (
+      u === '/api/ktt/finance/query_bill_list' ||
+      u === '/api/ktt_gateway/finance/query_bill_list'
+    ) {
+      handleFinanceLedgers(u, opts, 'ledgers');
+    } else if (
+      u === '/api/ktt/finance/query_withdraw_list' ||
+      u === '/api/ktt_gateway/withdraw/query_list'
+    ) {
+      handleFinanceLedgers(u, opts, 'withdraws');
+    } else if (
+      u === '/api/ktt_group/platform_subsidy/v2/red_packet_center/entry' ||
+      u === '/api/ktt_group/platform_subsidy/v2/budget_info/query'
+    ) {
+      handleRedPacketOverview(u, opts);
+    } else if (u === '/api/ktt_vip/common/query/weak_auth/query_entry_info') {
+      handlePointsEntryInfo(u, opts);
+    } else if (u.indexOf('/api/ktt_vip/point_mall/') === 0) {
+      failExplicit(u, opts, '旧积分商城接口暂未接入后端', 40400);
+    } else if (
+      u === '/api/ktt_gateway/return_goods_address/query' ||
+      u === '/api/ktt_gateway/return_goods_address/single/query' ||
+      u === '/api/ktt_order/business/after_sales/get_recent_return_goods_address' ||
+      u === '/api/ktt_order/customer/after_sales/return_goods_address'
+    ) {
+      failExplicit(u, opts, '退货地址暂未接入后端', 40400);
+    } else if (isMappedSupplyFeedUrl(u)) {
+      handleSupplyFeeds(u, opts);
+    } else if (isUnmappedHomeDiscovery(u)) {
+      failExplicit(u, opts, '该信息流暂未接入后端', 40400);
     } else if (
       u === '/api/ktt/papeete/activity/query/commodity_warehouse_data' ||
       u === '/api/ktt/papeete/activity/statistics'
