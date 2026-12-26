@@ -1133,14 +1133,21 @@ async function run() {
     assert.equal(supSetPut.json().result.autoApproveLimitFen, 10000);
     assert.equal(supSetPut.json().result.returnShippingPayer, 'supplier');
 
-    const supPoRes = await app.inject({
+    const captainPoRes = await app.inject({
       method: 'GET',
       url: '/api/supplier/purchase-orders',
       headers: authHeaders,
     });
-    assert.equal(supPoRes.statusCode, 200);
-    assert.ok(supPoRes.json().result.total >= 1);
-    assert.ok(Array.isArray(supPoRes.json().result.list[0].items));
+    assert.equal(captainPoRes.statusCode, 403);
+    assert.equal(captainPoRes.json().error_code, 40302);
+
+    const adminPoRes = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/purchase-orders',
+      headers: adminHeaders,
+    });
+    assert.equal(adminPoRes.statusCode, 403);
+    assert.equal(adminPoRes.json().error_code, 40302);
 
     // 27. Role guard: normal member (role="member") must receive 403 across all 19 PC captain & supplier endpoints
     const memberForbiddenChecks: Array<{ method: 'GET' | 'POST' | 'PUT' | 'DELETE'; url: string; payload?: Record<string, unknown> }> = [
@@ -1163,6 +1170,7 @@ async function run() {
       { method: 'GET', url: '/api/supplier/aftersale-settings' },
       { method: 'PUT', url: '/api/supplier/aftersale-settings', payload: { autoApproveLimitFen: 1 } },
       { method: 'GET', url: '/api/supplier/purchase-orders' },
+      { method: 'POST', url: '/api/supplier/purchase-orders/1/ship', payload: { expressCompany: '顺丰速运', expressNo: 'SF000' } },
     ];
     for (const chk of memberForbiddenChecks) {
       const r = await app.inject({
@@ -1175,8 +1183,193 @@ async function run() {
       assert.equal(r.json().error_code, 40302);
     }
 
+    // 28. Supplier purchase orders: isolation by goods.supplier_id + ship persistence
+    const supplierALogin = await app.inject({
+      method: 'POST',
+      url: '/api/auth/dev-login',
+      payload: { phone: '13700002001', role: 'supplier', nickname: '隔离供应商A' },
+    });
+    assert.equal(supplierALogin.statusCode, 200);
+    const supplierAHeaders = { authorization: `Bearer ${supplierALogin.json().result.token}` };
+    const supplierAId = Number(supplierALogin.json().result.user.id);
+
+    const supplierBLogin = await app.inject({
+      method: 'POST',
+      url: '/api/auth/dev-login',
+      payload: { phone: '13700002002', role: 'supplier', nickname: '隔离供应商B' },
+    });
+    assert.equal(supplierBLogin.statusCode, 200);
+    const supplierBHeaders = { authorization: `Bearer ${supplierBLogin.json().result.token}` };
+    const supplierBId = Number(supplierBLogin.json().result.user.id);
+    assert.notEqual(supplierAId, supplierBId);
+
+    async function createSupplierPendingOrder(opts: {
+      supplierId: number;
+      title: string;
+      retailFen: number;
+      supplyFen: number;
+      receiverName: string;
+      receiverPhone: string;
+      receiverAddress: string;
+    }) {
+      const goodsRes = await app.inject({
+        method: 'POST',
+        url: '/api/goods',
+        headers: authHeaders,
+        payload: {
+          title: opts.title,
+          platformCategoryId: 423,
+          platformCategoryPath: '男装 > 衬衫 > 衬衫',
+          priceFen: opts.retailFen,
+          stock: 20,
+        },
+      });
+      assert.equal(goodsRes.statusCode, 201);
+      const goodsId = Number(goodsRes.json().result.id);
+      db.run(
+        "UPDATE goods SET supplier_id = ?, source_type = 'supplier', cost_price_fen = ?, captain_id = 1 WHERE id = ?",
+        [opts.supplierId, opts.supplyFen, goodsId],
+      );
+      const actRes = await app.inject({
+        method: 'POST',
+        url: '/api/activities',
+        headers: authHeaders,
+        payload: {
+          title: `${opts.title}团`,
+          goods: [{ goodsId, priceFen: opts.retailFen, stock: 20 }],
+        },
+      });
+      assert.equal(actRes.statusCode, 201);
+      const orderRes = await app.inject({
+        method: 'POST',
+        url: '/api/orders',
+        headers: memberHeaders,
+        payload: {
+          activityId: actRes.json().result.id,
+          receiverName: opts.receiverName,
+          receiverPhone: opts.receiverPhone,
+          receiverAddress: opts.receiverAddress,
+          items: [{ goodsId, quantity: 2 }],
+        },
+      });
+      assert.equal(orderRes.statusCode, 201, JSON.stringify(orderRes.json()));
+      return { goodsId, orderId: Number(orderRes.json().result.id), paidFen: Number(orderRes.json().result.paid_amount_fen || orderRes.json().result.total_amount_fen) };
+    }
+
+    const poA = await createSupplierPendingOrder({
+      supplierId: supplierAId,
+      title: '供应商A隔离红富士',
+      retailFen: 10000,
+      supplyFen: 6200,
+      receiverName: '张三丰',
+      receiverPhone: '13900139001',
+      receiverAddress: '上海市浦东新区张江路88号',
+    });
+    const poB = await createSupplierPendingOrder({
+      supplierId: supplierBId,
+      title: '供应商B隔离花生油',
+      retailFen: 8000,
+      supplyFen: 5100,
+      receiverName: '李四娘',
+      receiverPhone: '13900139002',
+      receiverAddress: '杭州市西湖区文一路9号',
+    });
+
+    const listA = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/purchase-orders',
+      headers: supplierAHeaders,
+    });
+    assert.equal(listA.statusCode, 200);
+    const listARows = listA.json().result.list as Array<Record<string, unknown>>;
+    assert.equal(listARows.some((row) => Number(row.orderId) === poA.orderId), true);
+    assert.equal(listARows.some((row) => Number(row.orderId) === poB.orderId), false);
+    const rowA = listARows.find((row) => Number(row.orderId) === poA.orderId)!;
+    assert.equal(rowA.receiverName, '张三丰');
+    assert.equal(rowA.receiverPhone, '13900139001');
+    assert.equal(rowA.receiverAddress, '上海市浦东新区张江路88号');
+    assert.equal(Number(rowA.supplyAmountFen), 12400);
+    assert.notEqual(Number(rowA.supplyAmountFen), Math.round(Number(rowA.retailAmountFen) * 0.78));
+    assert.equal(Number(listA.json().result.summary.totalSupplyFen) >= 12400, true);
+
+    const listB = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/purchase-orders',
+      headers: supplierBHeaders,
+    });
+    assert.equal(listB.statusCode, 200);
+    const listBRows = listB.json().result.list as Array<Record<string, unknown>>;
+    assert.equal(listBRows.some((row) => Number(row.orderId) === poB.orderId), true);
+    assert.equal(listBRows.some((row) => Number(row.orderId) === poA.orderId), false);
+    const rowB = listBRows.find((row) => Number(row.orderId) === poB.orderId)!;
+    assert.equal(Number(rowB.supplyAmountFen), 10200);
+
+    const shipMissing = await app.inject({
+      method: 'POST',
+      url: `/api/supplier/purchase-orders/${poA.orderId}/ship`,
+      headers: supplierAHeaders,
+      payload: { expressCompany: '顺丰速运' },
+    });
+    assert.equal(shipMissing.statusCode, 400);
+
+    const shipCross = await app.inject({
+      method: 'POST',
+      url: `/api/supplier/purchase-orders/${poA.orderId}/ship`,
+      headers: supplierBHeaders,
+      payload: { expressCompany: '顺丰速运', expressNo: 'SFB0001' },
+    });
+    assert.equal(shipCross.statusCode, 403);
+
+    const shipA = await app.inject({
+      method: 'POST',
+      url: `/api/supplier/purchase-orders/${poA.orderId}/ship`,
+      headers: supplierAHeaders,
+      payload: { expressCompany: '顺丰速运', expressNo: 'SFA88880001' },
+    });
+    assert.equal(shipA.statusCode, 200, JSON.stringify(shipA.json()));
+    assert.equal(shipA.json().result.status, 30);
+    assert.equal(shipA.json().result.expressCompany, '顺丰速运');
+    assert.equal(shipA.json().result.expressNo, 'SFA88880001');
+
+    const shippedRow = db.get<{ status: number; express_company: string; express_no: string }>(
+      'SELECT status, express_company, express_no FROM orders WHERE id = ?',
+      [poA.orderId],
+    );
+    assert.equal(Number(shippedRow?.status), 30);
+    assert.equal(String(shippedRow?.express_company), '顺丰速运');
+    assert.equal(String(shippedRow?.express_no), 'SFA88880001');
+
+    const listAAfterShip = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/purchase-orders?status=30',
+      headers: supplierAHeaders,
+    });
+    assert.equal(listAAfterShip.statusCode, 200);
+    const shippedView = (listAAfterShip.json().result.list as Array<Record<string, unknown>>).find(
+      (row) => Number(row.orderId) === poA.orderId,
+    );
+    assert.ok(shippedView);
+    assert.equal(Number(shippedView?.status), 30);
+    assert.equal(shippedView?.expressCompany, '顺丰速运');
+    assert.equal(shippedView?.expressNo, 'SFA88880001');
+    assert.equal(shippedView?.receiverPhone, '139****9001');
+    assert.notEqual(shippedView?.receiverAddress, '上海市浦东新区张江路88号');
+
+    db.run('UPDATE orders SET refund_amount_fen = ? WHERE id = ?', [Math.round(poB.paidFen / 2), poB.orderId]);
+    const listBAfterRefund = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/purchase-orders',
+      headers: supplierBHeaders,
+    });
+    const refundedB = (listBAfterRefund.json().result.list as Array<Record<string, unknown>>).find(
+      (row) => Number(row.orderId) === poB.orderId,
+    );
+    assert.ok(refundedB);
+    assert.equal(Number(refundedB?.supplyAmountFen), 5100);
+    assert.equal(Number(refundedB?.refundAmountFen), Math.round(poB.paidFen / 2));
+
     console.log(
-      'ALL SMOKE TESTS PASSED (all 27 sections including role 403 guards and batch-refund order validation)',
+      'ALL SMOKE TESTS PASSED (all 28 sections including supplier purchase-order isolation and shipping)',
     );
   } finally {
     await app.close();
