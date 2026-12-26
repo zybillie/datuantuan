@@ -117,6 +117,42 @@ export function migratePlatformSchema(db: DatabaseClient): void {
   db.run("UPDATE supplier_settlements SET settle_status = 'settled' WHERE status = 2 AND settle_status = 'pending'");
 }
 
+/** 团员改地址审核：规则表与申请单（既有库幂等建表） */
+export function migrateAddressAuditSchema(db: DatabaseClient): void {
+  db.run(`CREATE TABLE IF NOT EXISTS captain_address_audit_rules (
+    captain_id INTEGER PRIMARY KEY,
+    rule INTEGER NOT NULL DEFAULT 2,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`);
+  db.run(`CREATE TABLE IF NOT EXISTS order_address_change_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    request_sn TEXT NOT NULL UNIQUE,
+    order_id INTEGER NOT NULL,
+    captain_id INTEGER NOT NULL,
+    buyer_id INTEGER NOT NULL,
+    status INTEGER NOT NULL DEFAULT 0,
+    before_receiver_name TEXT NOT NULL DEFAULT '',
+    before_receiver_phone TEXT NOT NULL DEFAULT '',
+    before_receiver_address TEXT NOT NULL DEFAULT '',
+    after_receiver_name TEXT NOT NULL DEFAULT '',
+    after_receiver_phone TEXT NOT NULL DEFAULT '',
+    after_receiver_address TEXT NOT NULL DEFAULT '',
+    after_province TEXT NOT NULL DEFAULT '',
+    after_city TEXT NOT NULL DEFAULT '',
+    after_district TEXT NOT NULL DEFAULT '',
+    after_detail TEXT NOT NULL DEFAULT '',
+    remark TEXT NOT NULL DEFAULT '',
+    reject_reason TEXT NOT NULL DEFAULT '',
+    reviewed_by INTEGER NOT NULL DEFAULT 0,
+    reviewed_at TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`);
+  db.run('CREATE INDEX IF NOT EXISTS idx_addr_change_captain_status ON order_address_change_requests (captain_id, status, id DESC)');
+  db.run('CREATE INDEX IF NOT EXISTS idx_addr_change_order ON order_address_change_requests (order_id, status)');
+  db.run('CREATE INDEX IF NOT EXISTS idx_addr_change_buyer ON order_address_change_requests (buyer_id, id DESC)');
+}
+
 /** 上线前 P0 资金与支付闭环 + 安全加固：增量迁移（只新增表/列，不改既有字段含义） */
 export function migrateLaunchHardening(db: DatabaseClient): void {
   db.run(`CREATE TABLE IF NOT EXISTS captain_wallet_accounts (
@@ -292,6 +328,8 @@ export function migrateLaunchHardening(db: DatabaseClient): void {
   db.run(
     "INSERT OR IGNORE INTO captain_wallet_accounts (user_id, frozen_balance_fen, debt_fen, updated_at) SELECT DISTINCT user_id, 0, 0, datetime('now') FROM wallet_ledgers",
   );
+
+  migrateAddressAuditSchema(db);
 
   for (const [k, v, t, d] of [
     ['commission_freeze_enabled', '1', 'bool', '佣金/收入冻结账期开关（仅影响新订单）'],

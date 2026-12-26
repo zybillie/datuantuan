@@ -1025,3 +1025,38 @@ CREATE TABLE IF NOT EXISTS user_red_packets (
 );
 CREATE INDEX IF NOT EXISTS idx_user_red_packets_user ON user_red_packets(user_id, status, id DESC);
 CREATE INDEX IF NOT EXISTS idx_user_red_packets_campaign_user ON user_red_packets(campaign_id, user_id);
+
+-- 团员改地址审核：团长规则 + 申请单
+CREATE TABLE IF NOT EXISTS captain_address_audit_rules (
+  captain_id INTEGER PRIMARY KEY,
+  rule INTEGER NOT NULL DEFAULT 2, -- 0=不可修改, 1=发货前自动通过, 2=人工审核
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS order_address_change_requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  request_sn TEXT NOT NULL UNIQUE,
+  order_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL,
+  buyer_id INTEGER NOT NULL,
+  status INTEGER NOT NULL DEFAULT 0, -- 0=待审核, 1=已通过, 2=已驳回
+  before_receiver_name TEXT NOT NULL DEFAULT '',
+  before_receiver_phone TEXT NOT NULL DEFAULT '',
+  before_receiver_address TEXT NOT NULL DEFAULT '',
+  after_receiver_name TEXT NOT NULL DEFAULT '',
+  after_receiver_phone TEXT NOT NULL DEFAULT '',
+  after_receiver_address TEXT NOT NULL DEFAULT '',
+  after_province TEXT NOT NULL DEFAULT '',
+  after_city TEXT NOT NULL DEFAULT '',
+  after_district TEXT NOT NULL DEFAULT '',
+  after_detail TEXT NOT NULL DEFAULT '',
+  remark TEXT NOT NULL DEFAULT '',
+  reject_reason TEXT NOT NULL DEFAULT '',
+  reviewed_by INTEGER NOT NULL DEFAULT 0,
+  reviewed_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_addr_change_captain_status ON order_address_change_requests (captain_id, status, id DESC);
+CREATE INDEX IF NOT EXISTS idx_addr_change_order ON order_address_change_requests (order_id, status);
+CREATE INDEX IF NOT EXISTS idx_addr_change_buyer ON order_address_change_requests (buyer_id, id DESC);
