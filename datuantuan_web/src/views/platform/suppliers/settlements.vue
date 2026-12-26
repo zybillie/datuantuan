@@ -17,22 +17,24 @@
         <div class="platform-card">
             <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无结算单" @retry="load">
                 <el-table :data="list" border>
-                    <el-table-column prop="settlementSn" label="结算单号" width="160" />
+                    <el-table-column prop="settlementSn" label="结算单号" width="140" />
                     <el-table-column prop="supplierName" label="供货商" width="140" />
-                    <el-table-column prop="captainName" label="团长" width="140" />
-                    <el-table-column prop="purchaseCount" label="采购单数" width="100" />
-                    <el-table-column label="结算金额" width="120">
+                    <el-table-column prop="captainName" label="团长" width="130" />
+                    <el-table-column prop="purchaseCount" label="采购单数" width="90" />
+                    <el-table-column label="结算金额" width="110">
                         <template #default="{ row }">{{ yuanText(row.amountFen) }}</template>
                     </el-table-column>
-                    <el-table-column label="手续费 / 补贴" width="140">
+                    <el-table-column label="手续费 / 补贴" width="130">
                         <template #default="{ row }">{{ yuanText(row.feeFen) }} / {{ yuanText(row.subsidyFen) }}</template>
                     </el-table-column>
-                    <el-table-column prop="payChannel" label="支付渠道" width="110" />
-                    <el-table-column prop="status" label="状态" width="120" />
-                    <el-table-column label="操作" width="180">
+                    <el-table-column prop="payChannel" label="支付渠道" width="100" />
+                    <el-table-column label="状态" width="90">
+                        <template #default="{ row }">{{ settlementStatusText(row.status) }}</template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="100">
                         <template #default="{ row }">
-                            <el-button v-if="row.status === 'pending'" link type="warning" @click="transit(row.id, 'freeze')">冻结</el-button>
-                            <el-button v-if="row.status === 'frozen'" link type="primary" @click="transit(row.id, 'unfreeze')">解冻</el-button>
+                            <el-button v-if="row.status === 'pending' || row.status === '待结算'" link type="warning" @click="transit(row.id, 'freeze')">冻结</el-button>
+                            <el-button v-if="row.status === 'frozen' || row.status === '已冻结'" link type="primary" @click="transit(row.id, 'unfreeze')">解冻</el-button>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -42,17 +44,25 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
+import { settlementStatusText } from '@/api/platform/labels'
 import { fetchSupplierSettlements, transitionSupplierSettlement, yuanText } from '@/api/platform'
 import type { SupplierSettlement } from '@/api/platform/types'
 
+const route = useRoute()
 const loading = ref(false)
 const error = ref('')
 const list = ref<SupplierSettlement[]>([])
 const status = ref('')
+
+function applyRouteQuery() {
+    const queryStatus = String(route.query.status || '')
+    status.value = queryStatus
+}
 
 async function load() {
     loading.value = true
@@ -78,7 +88,16 @@ async function transit(id: string, next: string) {
     }
 }
 
+watch(
+    () => route.query.status,
+    () => {
+        applyRouteQuery()
+        void load()
+    },
+)
+
 onMounted(() => {
+    applyRouteQuery()
     void load()
 })
 </script>

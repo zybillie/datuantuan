@@ -3,7 +3,13 @@
         <div class="platform-page-head">
             <div>
                 <h1 class="platform-page-title">帮卖团长</h1>
-                <p class="platform-page-desc">查看所属供货团长、专属佣金、分组、帮卖额与退款口径。专属佣金与基础帮卖佣金叠加计算。</p>
+                <p class="platform-page-desc">
+                    {{
+                        captainView
+                            ? '按经营概览口径展示已开通帮卖资格的团长人数，列表条数与概览卡片一致。'
+                            : '查看所属供货团长、专属佣金、分组、帮卖额与退款口径。专属佣金与基础帮卖佣金叠加计算。'
+                    }}
+                </p>
             </div>
         </div>
         <div class="platform-card">
@@ -14,14 +20,14 @@
             </el-tabs>
             <div class="platform-filter-bar">
                 <el-input v-model="filters.keyword" placeholder="搜索团长名/昵称" clearable style="width: 200px" />
-                <el-input v-model="filters.supplyCaptainId" placeholder="所属供货团长 ID" clearable style="width: 180px" />
+                <el-input v-if="!captainView" v-model="filters.supplyCaptainId" placeholder="所属供货团长 ID" clearable style="width: 180px" />
                 <el-select v-model="filters.auditStatus" placeholder="审核状态" clearable style="width: 140px">
                     <el-option label="待审核" value="pending" />
                     <el-option label="已通过" value="approved" />
                     <el-option label="已拒绝" value="rejected" />
                     <el-option label="已清退" value="blocked" />
                 </el-select>
-                <el-select v-model="filters.segment" placeholder="精细化分层" clearable style="width: 180px">
+                <el-select v-if="!captainView" v-model="filters.segment" placeholder="精细化分层" clearable style="width: 180px">
                     <el-option label="核心前30%" value="core" />
                     <el-option label="中层30-70%" value="middle" />
                     <el-option label="尾部70-100%" value="tail" />
@@ -34,8 +40,26 @@
             </div>
         </div>
         <div class="platform-card">
-            <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无帮卖团长" @retry="load">
-                <el-table :data="list" border>
+            <PlatformState :loading="loading" :error="error" :empty="captainView ? !captainList.length : !list.length" empty-text="暂无帮卖团长" @retry="load">
+                <el-table v-if="captainView" :data="captainList" border>
+                    <el-table-column prop="nickname" label="帮卖团长" min-width="160" />
+                    <el-table-column prop="phone" label="手机号" width="140" />
+                    <el-table-column label="审核状态" width="110">
+                        <template #default="{ row }">{{ resellAuditStatusText(row.auditStatus) }}</template>
+                    </el-table-column>
+                    <el-table-column label="营业状态" width="120">
+                        <template #default="{ row }">
+                            <el-tag size="small" :type="captainStatusType(row.effectiveStatus)">{{ captainStatusText(row.effectiveStatus) }}</el-tag>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="帮卖金额（含退款）" width="150">
+                        <template #default="{ row }">{{ yuanText(row.grossResellGmvFen) }}</template>
+                    </el-table-column>
+                    <el-table-column label="实际帮卖金额" width="130">
+                        <template #default="{ row }">{{ yuanText(row.netResellGmvFen) }}</template>
+                    </el-table-column>
+                </el-table>
+                <el-table v-else :data="list" border>
                     <el-table-column prop="resellCaptainName" label="帮卖团长" min-width="140" />
                     <el-table-column prop="supplyCaptainName" label="所属供货团长" width="140" />
                     <el-table-column prop="groupName" label="所在分组" width="110" />
@@ -58,7 +82,9 @@
                             <span :class="{ 'platform-money': row.walletBalanceFen <= 0 }">{{ yuanText(row.walletBalanceFen) }}</span>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="auditStatus" label="关系状态" width="100" />
+                    <el-table-column label="关系状态" width="100">
+                        <template #default="{ row }">{{ resellAuditStatusText(row.auditStatus) }}</template>
+                    </el-table-column>
                     <el-table-column label="营业状态" width="120">
                         <template #default="{ row }">
                             <el-tag size="small" :type="captainStatusType(row.effectiveStatus)">{{ captainStatusText(row.effectiveStatus) }}</el-tag>
@@ -109,19 +135,23 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
 import { getPlatformActor } from '@/api/platform/auth'
 import { canPlatform } from '@/config/platformMenu'
-import { captainStatusText, captainStatusType } from '@/api/platform/labels'
-import { auditResellRelation, empowerPlatformCaptain, fetchResellRelations, updateResellRelation, yuanText } from '@/api/platform'
-import type { ResellRelation } from '@/api/platform/types'
+import { captainStatusText, captainStatusType, resellAuditStatusText } from '@/api/platform/labels'
+import { auditResellRelation, empowerPlatformCaptain, fetchPlatformCaptains, fetchResellRelations, updateResellRelation, yuanText } from '@/api/platform'
+import type { PlatformCaptain, ResellRelation } from '@/api/platform/types'
 
+const route = useRoute()
+const captainView = computed(() => String(route.query.view || '') === 'captains')
 const loading = ref(false)
 const error = ref('')
 const list = ref<ResellRelation[]>([])
+const captainList = ref<PlatformCaptain[]>([])
 const total = ref(0)
 const page = ref(1)
 const filters = reactive({ keyword: '', supplyCaptainId: '', auditStatus: '', segment: '' })
@@ -135,16 +165,30 @@ async function load() {
     loading.value = true
     error.value = ''
     try {
-        const result = await fetchResellRelations({
-            page: page.value,
-            pageSize: 20,
-            keyword: filters.keyword,
-            supply_captain_id: filters.supplyCaptainId,
-            audit_status: filters.auditStatus,
-            segment: filters.segment,
-        })
-        list.value = result.list
-        total.value = result.total
+        if (captainView.value) {
+            const result = await fetchPlatformCaptains({
+                view: 'resell',
+                page: page.value,
+                pageSize: 20,
+                keyword: filters.keyword,
+                audit_status: filters.auditStatus,
+            })
+            captainList.value = result.list
+            list.value = []
+            total.value = result.total
+        } else {
+            const result = await fetchResellRelations({
+                page: page.value,
+                pageSize: 20,
+                keyword: filters.keyword,
+                supply_captain_id: filters.supplyCaptainId,
+                audit_status: filters.auditStatus,
+                segment: filters.segment,
+            })
+            list.value = result.list
+            captainList.value = []
+            total.value = result.total
+        }
     } catch (err) {
         list.value = []
         total.value = 0
@@ -218,6 +262,14 @@ async function audit(row: ResellRelation, action: string) {
         ElMessage.error(errorMessage(err, '审核失败'))
     }
 }
+
+watch(
+    () => route.query.view,
+    () => {
+        page.value = 1
+        void load()
+    },
+)
 
 onMounted(() => {
     void load()

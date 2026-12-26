@@ -54,9 +54,13 @@ function mapDashboard(row: Record<string, unknown>): DashboardSummary {
     const todo = asRecord(row.todo)
     return {
         gmvFen: num(gmv.gross_gmv_fen ?? row.gmv_fen ?? row.gmvFen),
+        netGmvFen: num(gmv.net_gmv_fen ?? row.net_gmv_fen ?? row.netGmvFen),
         selfGmvFen: num(gmv.self_gross_gmv_fen ?? row.self_gmv_fen ?? row.selfGmvFen),
+        selfNetGmvFen: num(gmv.self_net_gmv_fen ?? row.self_net_gmv_fen ?? row.selfNetGmvFen),
         resellGmvFen: num(gmv.resell_gross_gmv_fen ?? row.resell_gmv_fen ?? row.resellGmvFen),
-        activityCount: num(gmv.order_count ?? row.activity_count ?? row.activityCount),
+        resellNetGmvFen: num(gmv.resell_net_gmv_fen ?? row.resell_net_gmv_fen ?? row.resellNetGmvFen),
+        paidOrderCount: num(gmv.order_count ?? row.paid_order_count ?? row.paidOrderCount ?? row.order_count),
+        activityCount: num(row.activity_count ?? row.activityCount ?? gmv.activity_count),
         supplyCaptainCount: num(captains.supply_captain_count ?? row.supply_captain_count ?? row.supplyCaptainCount),
         resellCaptainCount: num(captains.resell_captain_count ?? row.resell_captain_count ?? row.resellCaptainCount),
         pendingGoodsCount: num(todo.pending_goods_audit ?? row.pending_goods_count ?? row.pendingGoodsCount),
@@ -483,7 +487,20 @@ export function yuanText(fen: number | null | undefined): string {
 
 export async function fetchDashboardSummary(): Promise<DashboardSummary> {
     const result = await platformRequest({ url: '/api/platform/dashboard/summary' })
-    return mapDashboard(asRecord(result))
+    const summary = mapDashboard(asRecord(result))
+    const rec = asRecord(result)
+    const gmv = asRecord(rec.gmv)
+    const hasActivityCount =
+        rec.activity_count !== undefined || rec.activityCount !== undefined || gmv.activity_count !== undefined
+    if (!hasActivityCount) {
+        try {
+            const activities = await fetchPlatformActivities({ page: 1, pageSize: 1, tab: 'all' })
+            summary.activityCount = activities.total
+        } catch {
+            summary.activityCount = 0
+        }
+    }
+    return summary
 }
 
 export async function fetchPlatformActivities(params: Record<string, unknown>): Promise<PageResult<PlatformActivity>> {

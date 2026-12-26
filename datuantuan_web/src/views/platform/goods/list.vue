@@ -25,10 +25,10 @@
                 <el-button @click="reset">重置</el-button>
             </div>
         </div>
-        <div class="platform-card">
+        <div class="platform-card goods-table-card">
             <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无商品数据" @retry="load">
-                <el-table :data="list" border>
-                    <el-table-column label="商品主图与名称" min-width="240">
+                <el-table :data="list" border class="goods-table">
+                    <el-table-column label="商品主图与名称" min-width="180">
                         <template #default="{ row }">
                             <div class="goods-cell">
                                 <el-image v-if="row.coverUrl" :src="row.coverUrl" class="cover" fit="cover" />
@@ -39,21 +39,27 @@
                             </div>
                         </template>
                     </el-table-column>
-                    <el-table-column label="来源类型" width="120">
+                    <el-table-column label="来源类型" width="96">
                         <template #default="{ row }">{{ sourceText(row.sourceType) }}</template>
                     </el-table-column>
-                    <el-table-column prop="ownerName" label="归属主体" width="140" />
-                    <el-table-column label="供货成本价" width="110">
+                    <el-table-column label="审核状态" width="88">
+                        <template #default="{ row }">{{ goodsAuditStatusText(row.auditStatus) }}</template>
+                    </el-table-column>
+                    <el-table-column label="上下架" width="76">
+                        <template #default="{ row }">{{ goodsShelfStatusText(row.shelfStatus) }}</template>
+                    </el-table-column>
+                    <el-table-column prop="ownerName" label="归属主体" width="120" />
+                    <el-table-column label="供货成本价" width="96">
                         <template #default="{ row }">{{ row.costVisible ? yuanText(row.costPriceFen) : '未放权' }}</template>
                     </el-table-column>
-                    <el-table-column label="最低控价" width="100">
+                    <el-table-column label="最低控价" width="88">
                         <template #default="{ row }">{{ yuanText(row.minPriceFen) }}</template>
                     </el-table-column>
-                    <el-table-column label="销售价" width="100">
+                    <el-table-column label="销售价" width="88">
                         <template #default="{ row }">{{ yuanText(row.priceFen) }}</template>
                     </el-table-column>
-                    <el-table-column prop="stock" label="库存" width="80" />
-                    <el-table-column label="营销标记" min-width="160">
+                    <el-table-column prop="stock" label="库存" width="64" />
+                    <el-table-column label="营销标记" min-width="100">
                         <template #default="{ row }">
                             <div class="platform-chip-row">
                                 <el-tag v-if="row.isSeckill" size="small">单品秒杀</el-tag>
@@ -62,14 +68,14 @@
                             </div>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="auditStatus" label="审核状态" width="100" />
-                    <el-table-column prop="shelfStatus" label="上下架" width="90" />
-                    <el-table-column label="操作" width="220" fixed="right">
+                    <el-table-column label="操作" width="132">
                         <template #default="{ row }">
-                            <el-button link type="primary" @click="openAudit(row, 'approve')">通过</el-button>
-                            <el-button link type="danger" @click="openAudit(row, 'reject')">驳回</el-button>
-                            <el-button link type="primary" @click="openPrice(row)">编辑控价</el-button>
-                            <el-button link @click="toggleShelf(row)">上下架</el-button>
+                            <div class="goods-actions">
+                                <el-button link type="primary" @click="openAudit(row, 'approve')">通过</el-button>
+                                <el-button link type="danger" @click="openAudit(row, 'reject')">驳回</el-button>
+                                <el-button link type="primary" @click="openPrice(row)">控价</el-button>
+                                <el-button link @click="toggleShelf(row)">上下架</el-button>
+                            </div>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -106,11 +112,13 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { onMounted, reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
 import { yuanToFen } from '@/api/dtt/money'
+import { goodsAuditStatusText, goodsShelfStatusText } from '@/api/platform/labels'
 import {
     auditPlatformGoods,
     fetchPlatformGoods,
@@ -120,6 +128,7 @@ import {
 } from '@/api/platform'
 import type { PlatformGoods } from '@/api/platform/types'
 
+const route = useRoute()
 const tab = ref('all')
 const loading = ref(false)
 const error = ref('')
@@ -127,6 +136,18 @@ const list = ref<PlatformGoods[]>([])
 const total = ref(0)
 const page = ref(1)
 const filters = reactive({ auditStatus: '', keyword: '' })
+
+function applyRouteQuery() {
+    const queryTab = String(route.query.tab || '')
+    const queryAudit = String(route.query.audit_status || route.query.auditStatus || '')
+    if (queryTab === 'pending' || queryAudit === 'pending') {
+        tab.value = 'pending'
+        filters.auditStatus = 'pending'
+        return
+    }
+    tab.value = queryTab || 'all'
+    filters.auditStatus = queryAudit
+}
 const auditVisible = ref(false)
 const auditAction = ref<'approve' | 'reject'>('approve')
 const auditRemark = ref('')
@@ -237,15 +258,35 @@ async function toggleShelf(row: PlatformGoods) {
     }
 }
 
+watch(
+    () => route.query,
+    () => {
+        applyRouteQuery()
+        search()
+    },
+)
+
 onMounted(() => {
+    applyRouteQuery()
     void load()
 })
 </script>
 
 <style scoped>
+.goods-table-card {
+    overflow-x: auto;
+}
+.goods-table {
+    width: 100%;
+}
 .goods-cell {
     display: flex;
     gap: 10px;
+}
+.goods-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 4px;
 }
 .cover {
     width: 48px;
