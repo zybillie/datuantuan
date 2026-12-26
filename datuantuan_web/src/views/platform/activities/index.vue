@@ -34,11 +34,11 @@
                 <el-button @click="reset">重置</el-button>
             </div>
         </div>
-        <div class="platform-card">
+        <div class="platform-card activity-table-card">
             <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无团购数据" @retry="load">
                 <el-table :data="list" border>
-                    <el-table-column prop="id" label="活动编号" width="110" />
-                    <el-table-column label="封面与标题" min-width="240">
+                    <el-table-column prop="id" label="活动编号" width="88" />
+                    <el-table-column label="封面与标题" min-width="180">
                         <template #default="{ row }">
                             <div class="title-cell">
                                 <el-image v-if="row.coverUrl" :src="row.coverUrl" class="cover" fit="cover" />
@@ -56,24 +56,26 @@
                             </div>
                         </template>
                     </el-table-column>
-                    <el-table-column label="活动类型" width="100">
+                    <el-table-column label="活动类型" width="88">
                         <template #default="{ row }">{{ typeText(row.activityType) }}</template>
                     </el-table-column>
-                    <el-table-column label="团购分类" width="100">
+                    <el-table-column label="团购分类" width="96">
                         <template #default="{ row }">{{ resellText(row.resellMode) }}</template>
                     </el-table-column>
-                    <el-table-column prop="captainName" label="所属团长" width="140" />
-                    <el-table-column label="商品数 / 剩余与锁定库存" width="150">
+                    <el-table-column prop="captainName" label="所属团长" width="120" />
+                    <el-table-column label="订单数" width="80">
                         <template #default="{ row }">{{ row.orderCount }} 单</template>
                     </el-table-column>
-                    <el-table-column label="跟团人数 / 成交额" width="140">
+                    <el-table-column label="跟团 / 成交额" width="110">
                         <template #default="{ row }">
                             <div>{{ row.orderCount }} 人</div>
                             <div class="platform-money">{{ yuanText(row.gmvFen) }}</div>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="status" label="状态" width="90" />
-                    <el-table-column label="操作" width="180" fixed="right">
+                    <el-table-column label="状态" width="80">
+                        <template #default="{ row }">{{ activityStatusText(row.status) }}</template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="148">
                         <template #default="{ row }">
                             <el-button link type="primary" @click="openDetail(row)">详情</el-button>
                             <el-button link type="primary" @click="govern(row.id, 'pin')">置顶</el-button>
@@ -122,6 +124,7 @@ import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
+import { activityStatusText } from '@/api/platform/labels'
 import {
     fetchPlatformActivities,
     fetchPlatformActivityDetail,
@@ -219,6 +222,9 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.activity-table-card {
+    overflow-x: auto;
+}
 .title-cell {
     display: flex;
     gap: 10px;

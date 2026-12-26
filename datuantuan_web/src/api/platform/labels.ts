@@ -62,6 +62,99 @@ export function withdrawStatusType(status: string): 'warning' | 'success' | 'inf
     return 'info'
 }
 
+export const ACTIVITY_STATUS_LABELS: Record<string, string> = {
+    ongoing: '进行中',
+    ended: '已截团',
+    offline: '已下架',
+    draft: '草稿',
+    '1': '进行中',
+    '2': '已截团',
+    '3': '草稿',
+    '4': '已下架',
+}
+
+export const GOODS_AUDIT_STATUS_LABELS: Record<string, string> = {
+    pending: '待审核',
+    approved: '已通过',
+    rejected: '已驳回',
+}
+
+export const GOODS_SHELF_STATUS_LABELS: Record<string, string> = {
+    '1': '销售中',
+    '2': '已下架',
+    on: '销售中',
+    off: '已下架',
+    销售中: '销售中',
+}
+
+export const SETTLEMENT_STATUS_LABELS: Record<string, string> = {
+    pending: '待结算',
+    settled: '已结算',
+    frozen: '已冻结',
+    reconciling: '待对账',
+}
+
+export const RISK_STATUS_LABELS: Record<string, string> = {
+    pending: '待处理',
+    processing: '处理中',
+    resolved: '已处理',
+    dismissed: '已忽略',
+}
+
+export const RISK_CATEGORY_LABELS: Record<string, string> = {
+    fulfillment_risk: '履约风险',
+    prohibited_goods: '违规商品',
+    sensitive_export: '敏感导出',
+    ip_complaint: '侵权投诉',
+    package_abnormal: '包裹异常',
+}
+
+export const RISK_SEVERITY_LABELS: Record<string, string> = {
+    low: '低',
+    medium: '中',
+    high: '高',
+    critical: '紧急',
+}
+
+export const RESELL_AUDIT_STATUS_LABELS: Record<string, string> = {
+    pending: '待审核',
+    approved: '已通过',
+    rejected: '已拒绝',
+    blocked: '已清退',
+}
+
+export function activityStatusText(status: string): string {
+    return ACTIVITY_STATUS_LABELS[status] || status || '—'
+}
+
+export function goodsAuditStatusText(status: string): string {
+    return GOODS_AUDIT_STATUS_LABELS[status] || status || '—'
+}
+
+export function goodsShelfStatusText(status: string): string {
+    return GOODS_SHELF_STATUS_LABELS[status] || status || '—'
+}
+
+export function settlementStatusText(status: string): string {
+    return SETTLEMENT_STATUS_LABELS[status] || status || '—'
+}
+
+export function riskStatusText(status: string): string {
+    return RISK_STATUS_LABELS[status] || status || '—'
+}
+
+export function riskCategoryText(category: string): string {
+    return RISK_CATEGORY_LABELS[category] || category || '—'
+}
+
+export function riskSeverityText(severity: string): string {
+    return RISK_SEVERITY_LABELS[severity] || severity || '—'
+}
+
+export function resellAuditStatusText(status: string): string {
+    return RESELL_AUDIT_STATUS_LABELS[status] || status || '—'
+}
+
 export function captainStatusText(status: string): string {
     return CAPTAIN_STATUS_LABELS[status] || status || '—'
 }

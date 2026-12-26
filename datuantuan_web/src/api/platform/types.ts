@@ -1,7 +1,11 @@
 export interface DashboardSummary {
     gmvFen: number
+    netGmvFen: number
     selfGmvFen: number
+    selfNetGmvFen: number
     resellGmvFen: number
+    resellNetGmvFen: number
+    paidOrderCount: number
     activityCount: number
     supplyCaptainCount: number
     resellCaptainCount: number
