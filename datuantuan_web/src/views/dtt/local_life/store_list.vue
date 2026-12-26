@@ -103,6 +103,7 @@ import { computed, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Location } from '@element-plus/icons-vue'
 import { defaultLocalLifeStores, type LocalLifeStoreItem } from '@/api/dtt/logisticsSupply'
+import { formatChinaMonth } from '@/utils/dttFormat'
 
 const locationPresets = [
     { label: '江苏省/南通市/崇川区 · 中南城旗舰店', branch: '中南城旗舰店', region: '江苏省/南通市/崇川区' },
@@ -110,7 +111,8 @@ const locationPresets = [
     { label: '浙江省/杭州市/西湖区 · 黄龙商圈店', branch: '黄龙商圈店', region: '浙江省/杭州市/西湖区' }
 ]
 
-const rows = ref<LocalLifeStoreItem[]>(defaultLocalLifeStores.map(item => ({ ...item })))
+const currentMonth = formatChinaMonth()
+const rows = ref<LocalLifeStoreItem[]>(defaultLocalLifeStores.map(item => ({ ...item, month: currentMonth })))
 const page = ref(1)
 const pageSize = ref(20)
 const dialogVisible = ref(false)
@@ -201,7 +203,7 @@ function saveStore() {
             region: form.region || '江苏省/南通市/崇川区',
             address: form.address.trim(),
             phone: form.phone.trim(),
-            month: '2026-12',
+            month: currentMonth,
             verifyOrderCount: 0,
             verifyAmount: 0
         })

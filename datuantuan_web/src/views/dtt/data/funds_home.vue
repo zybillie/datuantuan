@@ -251,6 +251,23 @@ import { Calendar, InfoFilled, WarningFilled } from '@element-plus/icons-vue'
 import { MINI_QR_SVG } from '@/api/dtt/coreData'
 import { applyFinanceWithdraw, fetchFinanceLedgers, fetchFinanceSummary, fetchFinanceWithdraws } from '@/api/dtt/realApi'
 import { fenToYuan, fenToYuanText } from '@/api/dtt/money'
+import { formatApiDateTime } from '@/api/dtt/membershipPoints'
+import { chinaTodayDateTimeRange } from '@/utils/dttFormat'
+
+function todayBillsDateRangeText() {
+  const [start, end] = chinaTodayDateTimeRange()
+  return `${start} ~ ${end}`
+}
+
+function billsDateRangeTextFromTimes(times: string[]) {
+  const dates = times
+    .map(time => formatApiDateTime(time))
+    .filter(time => time && time !== '--')
+    .map(time => time.slice(0, 10))
+    .sort()
+  if (!dates.length) return todayBillsDateRangeText()
+  return `${dates[0]} 00:00:00 ~ ${dates[dates.length - 1]} 23:59:59`
+}
 
 const subView = ref<'home' | 'bills' | 'invoice'>('home')
 const withdrawTab = ref<'wechat' | 'bank'>('wechat')
@@ -282,12 +299,14 @@ async function loadFinance() {
       : (summary.availableBalanceYuan || '0.00')
     const list = ledgers.list || []
     ledgerRows.value = list.map((row: any) => ({
-      entryTime: String(row.created_at || ''),
+      entryTime: formatApiDateTime(row.created_at),
       orderNo: String(row.biz_id || ''),
       bizType: BIZ_TYPE_TEXT[String(row.biz_type)] || String(row.biz_type || ''),
       amount: fenToYuanText(row.amount_fen),
       remark: String(row.remark || '')
     }))
+    ledgerDefaultDateRangeText.value = billsDateRangeTextFromTimes(list.map((row: any) => String(row.created_at || '')))
+    billsQuery.dateRangeText = ledgerDefaultDateRangeText.value
     const incomes = list.filter((r: any) => Number(r.amount_fen) > 0)
     const expenses = list.filter((r: any) => Number(r.amount_fen) < 0)
     incomeCount.value = incomes.length
@@ -328,13 +347,14 @@ const showAdvancedBills = ref(false)
 const invoiceTab = ref<'apply' | 'history'>('apply')
 
 const billsQuery = reactive({
-  dateRangeText: '2026-12-23 00:00:00 ~ 2026-12-23 23:59:59',
+  dateRangeText: todayBillsDateRangeText(),
   orderNo: '',
   bizType: '全部'
 })
+const ledgerDefaultDateRangeText = ref(todayBillsDateRangeText())
 
 function resetBillsQuery() {
-  billsQuery.dateRangeText = '2026-12-23 00:00:00 ~ 2026-12-23 23:59:59'
+  billsQuery.dateRangeText = ledgerDefaultDateRangeText.value
   billsQuery.orderNo = ''
   billsQuery.bizType = '全部'
 }

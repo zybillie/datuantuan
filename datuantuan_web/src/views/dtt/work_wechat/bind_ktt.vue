@@ -62,6 +62,11 @@ import { ElMessage } from 'element-plus'
 import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
+import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
+
+function daysAgoMinute(days: number) {
+    return formatChinaDateTimeMinute(new Date(Date.now() - days * 24 * 60 * 60 * 1000))
+}
 
 interface BindLeader {
     id: string
@@ -74,8 +79,8 @@ interface BindLeader {
 
 const KEY = 'dtt_work_wechat_bind_ktt_v1'
 const rows = ref<BindLeader[]>(loadMockData<BindLeader[]>(KEY, [
-    { id: 'b1', leaderName: '鲜果邻里严选总店', leaderId: 'KTT-100081', role: '供货团长', bindAt: '2026-12-10 14:20', status: '已绑定' },
-    { id: 'b2', leaderName: '城东宝妈优选团', leaderId: 'KTT-204512', role: '帮卖团长', bindAt: '2026-12-18 09:45', status: '已绑定' }
+    { id: 'b1', leaderName: '鲜果邻里严选总店', leaderId: 'KTT-100081', role: '供货团长', bindAt: daysAgoMinute(16), status: '已绑定' },
+    { id: 'b2', leaderName: '城东宝妈优选团', leaderId: 'KTT-204512', role: '帮卖团长', bindAt: daysAgoMinute(8), status: '已绑定' }
 ]))
 
 const dialogVisible = ref(false)
@@ -91,7 +96,7 @@ function submitBind() {
         leaderName: form.leaderName.trim(),
         leaderId: form.leaderId.trim(),
         role: form.role,
-        bindAt: '2026-12-23 11:00',
+        bindAt: formatChinaDateTimeMinute(),
         status: '已绑定'
     })
     saveMockData(KEY, rows.value)

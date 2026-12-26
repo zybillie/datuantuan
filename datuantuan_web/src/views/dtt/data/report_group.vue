@@ -93,7 +93,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
+import { formatChinaDate, formatChinaDateTimeMinute, formatChinaMonth } from '@/utils/dttFormat'
 
 interface ReportRow {
   activityName: string
@@ -117,8 +117,8 @@ const filters = reactive({
   activityName: '我的好货',
   dimension: 'leader' as 'leader' | 'logistics',
   timeType: 'day' as 'day' | 'month',
-  dateValue: '2026-12-23',
-  monthValue: '2026-12'
+  dateValue: formatChinaDate(),
+  monthValue: formatChinaMonth()
 })
 
 const applied = reactive({ ...filters })

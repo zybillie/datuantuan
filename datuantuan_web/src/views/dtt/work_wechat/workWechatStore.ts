@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
+import { formatChinaDate, formatChinaDateTimeMinute } from '@/utils/dttFormat'
 
 export interface WorkWechatActivationState {
     activated: boolean
@@ -24,7 +25,7 @@ const DEFAULT_STATE: WorkWechatActivationState = {
     activatedAt: '',
     seatsTotal: 20,
     seatsUsed: 6,
-    expireAt: '2027-12-31'
+    expireAt: formatChinaDate(new Date(Date.now() + 365 * 24 * 60 * 60 * 1000))
 }
 
 export const workWechatState = ref<WorkWechatActivationState>(
@@ -37,9 +38,6 @@ export function activateWorkWechat(payload: {
     adminPhone: string
     staffScale: string
 }) {
-    const now = new Date()
-    const pad = (n: number) => String(n).padStart(2, '0')
-    const ts = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`
     workWechatState.value = {
         ...workWechatState.value,
         activated: true,
@@ -47,7 +45,8 @@ export function activateWorkWechat(payload: {
         corpId: payload.corpId.trim(),
         adminPhone: payload.adminPhone.trim(),
         staffScale: payload.staffScale || '10-50人',
-        activatedAt: ts
+        activatedAt: formatChinaDateTimeMinute(),
+        expireAt: formatChinaDate(new Date(Date.now() + 365 * 24 * 60 * 60 * 1000))
     }
     saveMockData(STORAGE_KEY, workWechatState.value)
 }

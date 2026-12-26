@@ -13,10 +13,12 @@
                     <el-form-item label="团购名称" label-width="76px">
                         <el-select v-model="query.activityTitle" placeholder="请选择团购名称" clearable style="width: 280px">
                             <el-option
-                                label="（店铺）我的好货 跟团中 2026/12/22 18:32发布"
-                                value="（店铺）我的好货"
+                                v-for="title in activityTitleOptions"
+                                :key="title"
+                                :label="title"
+                                :value="title"
                             />
-                            <el-option label="没有更多了" value="__none__" disabled />
+                            <el-option v-if="activityTitleOptions.length === 0" label="没有更多了" value="__none__" disabled />
                         </el-select>
                     </el-form-item>
                     <el-form-item label="商品名称" label-width="110px">
@@ -162,6 +164,7 @@ const query = reactive({
 })
 
 const goodsOptions = computed(() => Array.from(new Set(rows.value.map(r => r.goodsName))))
+const activityTitleOptions = computed(() => Array.from(new Set(rows.value.map(r => r.activityTitle).filter(Boolean))))
 
 const filteredRows = computed(() =>
     rows.value.filter(r => {
