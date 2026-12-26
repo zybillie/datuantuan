@@ -1398,8 +1398,329 @@ async function run() {
     assert.equal(Number(refundedB?.supplyAmountFen), 5100);
     assert.equal(Number(refundedB?.refundAmountFen), Math.round(poB.paidFen / 2));
 
+    {
+      // 29. Supplier batch refund: isolate by current supplier goods, reject invalid orders, real refund + task
+      const supplierALogin = await app.inject({
+        method: 'POST',
+        url: '/api/auth/dev-login',
+        payload: { phone: '13700009491', role: 'supplier', nickname: '批量退款供货商A' },
+      });
+      assert.equal(supplierALogin.statusCode, 200);
+      const supplierAId = Number(supplierALogin.json().result.user.id);
+      const supplierAHeaders = { authorization: `Bearer ${supplierALogin.json().result.token}` };
+      const supplierBLogin = await app.inject({
+        method: 'POST',
+        url: '/api/auth/dev-login',
+        payload: { phone: '13700009492', role: 'supplier', nickname: '批量退款供货商B' },
+      });
+      assert.equal(supplierBLogin.statusCode, 200);
+      const supplierBId = Number(supplierBLogin.json().result.user.id);
+      const supplierBHeaders = { authorization: `Bearer ${supplierBLogin.json().result.token}` };
+
+      const insertSupplierGoods = (supplierId: number, title: string, priceFen: number) => {
+        const res = db.run(
+          `INSERT INTO goods (captain_id, title, price_fen, original_price_fen, stock, status, source_type, supplier_id)
+           VALUES (?, ?, ?, ?, 50, 1, 'supplier', ?)`,
+          [1, title, priceFen, priceFen, supplierId],
+        );
+        return Number(res.lastInsertRowid);
+      };
+      const goodsA1 = insertSupplierGoods(supplierAId, '供货商A苹果', 3100);
+      const goodsA2 = insertSupplierGoods(supplierAId, '供货商A橙子', 2800);
+      const goodsB1 = insertSupplierGoods(supplierBId, '供货商B花生油', 4500);
+
+      const actARes = await app.inject({
+        method: 'POST',
+        url: '/api/activities',
+        headers: authHeaders,
+        payload: {
+          title: '供货商批量退款测试团',
+          goods: [
+            { goodsId: goodsA1, priceFen: 3100, stock: 20 },
+            { goodsId: goodsA2, priceFen: 2800, stock: 20 },
+            { goodsId: goodsB1, priceFen: 4500, stock: 20 },
+          ],
+        },
+      });
+      assert.equal(actARes.statusCode, 201, JSON.stringify(actARes.json()));
+      const supplierActId = actARes.json().result.id;
+
+      const createSupplierOrder = async (goodsId: number, nickname: string) => {
+        const created = await app.inject({
+          method: 'POST',
+          url: '/api/orders',
+          headers: memberHeaders,
+          payload: {
+            activityId: supplierActId,
+            buyerNickname: nickname,
+            items: [{ goodsId, quantity: 1 }],
+          },
+        });
+        assert.equal(created.statusCode, 201, JSON.stringify(created.json()));
+        return created.json().result as { id: number; order_sn: string; paid_amount_fen: number };
+      };
+      const orderA1 = await createSupplierOrder(goodsA1, '供货商A买家1');
+      const orderA2 = await createSupplierOrder(goodsA2, '供货商A买家2');
+      const orderA3 = await createSupplierOrder(goodsA1, '供货商A买家3');
+      const orderA4 = await createSupplierOrder(goodsA2, '供货商A买家4');
+      const orderB1 = await createSupplierOrder(goodsB1, '供货商B买家1');
+      const captainOwnOrderId = brtOrderId;
+
+      const snapshotOrders = () =>
+        db.all<{ id: number; refund_amount_fen: number; status: number }>(
+          'SELECT id, refund_amount_fen, status FROM orders ORDER BY id',
+        );
+      const snapshotTasks = () => Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM batch_refund_tasks')?.c ?? 0);
+
+      const listA = await app.inject({
+        method: 'GET',
+        url: '/api/supplier/batch-refund-orders',
+        headers: supplierAHeaders,
+      });
+      assert.equal(listA.statusCode, 200, JSON.stringify(listA.json()));
+      const listAIds = (listA.json().result.list as Array<{ orderId: number }>).map((r) => r.orderId);
+      assert.ok(listAIds.includes(orderA1.id));
+      assert.ok(listAIds.includes(orderA2.id));
+      assert.ok(listAIds.includes(orderA3.id));
+      assert.ok(listAIds.includes(orderA4.id));
+      assert.equal(listAIds.includes(orderB1.id), false);
+      assert.equal(listAIds.includes(captainOwnOrderId), false);
+
+      const listB = await app.inject({
+        method: 'GET',
+        url: '/api/supplier/batch-refund',
+        headers: supplierBHeaders,
+      });
+      assert.equal(listB.statusCode, 200);
+      const listBIds = (listB.json().result.list as Array<{ orderId: number }>).map((r) => r.orderId);
+      assert.ok(listBIds.includes(orderB1.id));
+      assert.equal(listBIds.includes(orderA1.id), false);
+
+      const captainListDenied = await app.inject({
+        method: 'GET',
+        url: '/api/supplier/batch-refund-orders',
+        headers: authHeaders,
+      });
+      assert.equal(captainListDenied.statusCode, 403);
+
+      const beforeRejectOrders = snapshotOrders();
+      const beforeRejectTasks = snapshotTasks();
+      const rejectCases: Array<{ headers: Record<string, string>; url: string; payload: Record<string, unknown> }> = [
+        { headers: supplierAHeaders, url: '/api/supplier/batch-refund', payload: { confirmed: true, order_ids: [999999] } },
+        { headers: supplierAHeaders, url: '/api/supplier/batch-refund', payload: { confirmed: true, order_ids: [orderB1.id] } },
+        { headers: supplierAHeaders, url: '/api/supplier/batch-refund', payload: { confirmed: true, order_ids: [captainOwnOrderId] } },
+        {
+          headers: supplierAHeaders,
+          url: '/api/supplier/batch-refund',
+          payload: { confirmed: true, order_ids: [orderA1.id, 999999] },
+        },
+        { headers: authHeaders, url: '/api/captain/supplier/batch-refund', payload: { confirmed: true, order_ids: [999999] } },
+        { headers: authHeaders, url: '/api/captain/supplier/batch-refund', payload: { confirmed: true, order_ids: [orderA1.id] } },
+        { headers: supplierAHeaders, url: '/api/captain/supplier/batch-refund', payload: { confirmed: true, order_ids: [orderA1.id] } },
+      ];
+      for (const cse of rejectCases) {
+        const rejected = await app.inject({
+          method: 'POST',
+          url: cse.url,
+          headers: cse.headers,
+          payload: cse.payload,
+        });
+        assert.ok(rejected.statusCode >= 400, `${cse.url} should reject ${JSON.stringify(cse.payload)} got ${rejected.statusCode} ${JSON.stringify(rejected.json())}`);
+        assert.notEqual(rejected.json().result?.accepted, true);
+      }
+      assert.deepEqual(snapshotOrders(), beforeRejectOrders);
+      assert.equal(snapshotTasks(), beforeRejectTasks);
+
+      const beforePartialOrders = snapshotOrders();
+      const beforePartialTasks = snapshotTasks();
+      for (const badAmount of [0, -5, 1.5, '100', 999999]) {
+        const badPartial = await app.inject({
+          method: 'POST',
+          url: '/api/supplier/batch-refund',
+          headers: supplierAHeaders,
+          payload: { confirmed: true, items: [{ orderId: orderA2.id, amountFen: badAmount }] },
+        });
+        assert.ok(badPartial.statusCode >= 400, `invalid amountFen ${JSON.stringify(badAmount)} got ${badPartial.statusCode}`);
+        assert.notEqual(badPartial.json().result?.accepted, true);
+      }
+      assert.deepEqual(snapshotOrders(), beforePartialOrders);
+      assert.equal(snapshotTasks(), beforePartialTasks);
+
+      const unknownAmount = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, items: [{ orderId: orderA2.id, amount: 100 }] },
+      });
+      assert.ok(unknownAmount.statusCode >= 400, JSON.stringify(unknownAmount.json()));
+      const duplicateOrders = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: {
+          confirmed: true,
+          items: [
+            { orderId: orderA2.id, amountFen: 100 },
+            { orderId: orderA2.id, amountFen: 200 },
+          ],
+        },
+      });
+      assert.ok(duplicateOrders.statusCode >= 400, JSON.stringify(duplicateOrders.json()));
+      const mixedRefs = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: {
+          confirmed: true,
+          items: [{ orderId: orderA2.id, amountFen: 100 }],
+          order_ids: [orderA1.id],
+        },
+      });
+      assert.ok(mixedRefs.statusCode >= 400, JSON.stringify(mixedRefs.json()));
+      const missingAlias = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, order_ids: [orderA3.id, orderA4.id], orderIds: [orderA3.id] },
+      });
+      assert.ok(missingAlias.statusCode >= 400, JSON.stringify(missingAlias.json()));
+      const extraAlias = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, order_ids: [orderA3.id], orderIds: [orderA3.id, orderA4.id] },
+      });
+      assert.ok(extraAlias.statusCode >= 400, JSON.stringify(extraAlias.json()));
+      const sameAmountDup = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: {
+          confirmed: true,
+          items: [
+            { orderId: orderA3.id, amountFen: 100 },
+            { orderId: orderA3.id, amountFen: 100 },
+          ],
+        },
+      });
+      assert.ok(sameAmountDup.statusCode >= 400, JSON.stringify(sameAmountDup.json()));
+      assert.deepEqual(snapshotOrders(), beforePartialOrders);
+      assert.equal(snapshotTasks(), beforePartialTasks);
+
+      const reversedAlias = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, order_ids: [orderA3.id, orderA4.id], orderIds: [orderA4.id, orderA3.id] },
+      });
+      assert.equal(reversedAlias.statusCode, 200, JSON.stringify(reversedAlias.json()));
+      assert.equal(reversedAlias.json().result.order_ids.length, 2);
+      const refundedA3 = db.get<{ refund_amount_fen: number; paid_amount_fen: number; status: number }>(
+        'SELECT refund_amount_fen, paid_amount_fen, status FROM orders WHERE id = ?',
+        [orderA3.id],
+      )!;
+      const refundedA4 = db.get<{ refund_amount_fen: number; paid_amount_fen: number; status: number }>(
+        'SELECT refund_amount_fen, paid_amount_fen, status FROM orders WHERE id = ?',
+        [orderA4.id],
+      )!;
+      assert.equal(refundedA3.refund_amount_fen, refundedA3.paid_amount_fen);
+      assert.equal(refundedA4.refund_amount_fen, refundedA4.paid_amount_fen);
+      assert.equal(refundedA3.status, 60);
+      assert.equal(refundedA4.status, 60);
+
+      const partialRefund = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, items: [{ orderId: orderA2.id, amountFen: 100 }], reason: '部分退款' },
+      });
+      assert.equal(partialRefund.statusCode, 200, JSON.stringify(partialRefund.json()));
+      assert.equal(partialRefund.json().result.refunded, true);
+      assert.equal(partialRefund.json().result.total_refund_fen, 100);
+      const partialA2 = db.get<{ refund_amount_fen: number; status: number; paid_amount_fen: number }>(
+        'SELECT refund_amount_fen, status, paid_amount_fen FROM orders WHERE id = ?',
+        [orderA2.id],
+      )!;
+      assert.equal(partialA2.refund_amount_fen, 100);
+      assert.notEqual(partialA2.refund_amount_fen, partialA2.paid_amount_fen);
+      assert.notEqual(partialA2.status, 60);
+
+      const captainPathSupplier = await app.inject({
+        method: 'POST',
+        url: '/api/captain/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, order_ids: [orderA1.id] },
+      });
+      assert.equal(captainPathSupplier.statusCode, 403);
+
+      const successRefund = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, order_ids: [orderA1.id], orderIds: [orderA1.id], reason: '供货商缺货批量退款' },
+      });
+      assert.equal(successRefund.statusCode, 200, JSON.stringify(successRefund.json()));
+      assert.equal(successRefund.json().result.refunded, true);
+      assert.notEqual(successRefund.json().result.accepted, true);
+      assert.ok(successRefund.json().result.task?.id);
+      const refundedA1 = db.get<{ refund_amount_fen: number; status: number; paid_amount_fen: number }>(
+        'SELECT refund_amount_fen, status, paid_amount_fen FROM orders WHERE id = ?',
+        [orderA1.id],
+      )!;
+      assert.equal(refundedA1.refund_amount_fen, refundedA1.paid_amount_fen);
+      assert.equal(refundedA1.status, 60);
+      const untouchedA2 = db.get<{ refund_amount_fen: number }>('SELECT refund_amount_fen FROM orders WHERE id = ?', [orderA2.id])!;
+      assert.equal(untouchedA2.refund_amount_fen, 100);
+      const taskRow = db.get<{ supplier_id: number; succeeded_count: number }>(
+        'SELECT supplier_id, succeeded_count FROM batch_refund_tasks WHERE id = ?',
+        [successRefund.json().result.task.id],
+      )!;
+      assert.equal(Number(taskRow.supplier_id), supplierAId);
+      assert.equal(Number(taskRow.succeeded_count), 1);
+
+      const alreadyRefunded = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, order_ids: [orderA1.id] },
+      });
+      assert.equal(alreadyRefunded.statusCode, 400);
+      const afterSecond = db.get<{ refund_amount_fen: number }>('SELECT refund_amount_fen FROM orders WHERE id = ?', [orderA1.id])!;
+      assert.equal(afterSecond.refund_amount_fen, refundedA1.refund_amount_fen);
+
+      const remainA2 = db.get<{ paid_amount_fen: number; refund_amount_fen: number }>(
+        'SELECT paid_amount_fen, refund_amount_fen FROM orders WHERE id = ?',
+        [orderA2.id],
+      )!;
+      const remainingRefund = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: {
+          confirmed: true,
+          items: [{ orderId: orderA2.id, amountFen: remainA2.paid_amount_fen - remainA2.refund_amount_fen }],
+        },
+      });
+      assert.equal(remainingRefund.statusCode, 200, JSON.stringify(remainingRefund.json()));
+      const afterRemain = db.get<{ refund_amount_fen: number; status: number; paid_amount_fen: number }>(
+        'SELECT refund_amount_fen, status, paid_amount_fen FROM orders WHERE id = ?',
+        [orderA2.id],
+      )!;
+      assert.equal(afterRemain.refund_amount_fen, afterRemain.paid_amount_fen);
+      assert.equal(afterRemain.status, 60);
+
+      const memberDenied = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: memberHeaders,
+        payload: { confirmed: true, order_ids: [orderA1.id] },
+      });
+      assert.equal(memberDenied.statusCode, 403);
+
+    }
+
     console.log(
-      'ALL SMOKE TESTS PASSED (all 28 sections including supplier purchase-order isolation and shipping)',
+      'ALL SMOKE TESTS PASSED (all 29 sections including supplier purchase-order isolation, shipping, and supplier batch-refund isolation)',
     );
   } finally {
     await app.close();

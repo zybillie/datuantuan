@@ -6,6 +6,7 @@ import { MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { appendLedger, getSettingIntSafe, nowStr, walletBalance } from '../services/commission-extra.js';
 import { applyWithdraw, assertNoProxyCaptain, parseWithdrawAmount, WithdrawError } from '../services/withdraw.js';
 import { withData } from './platform.js';
+import { executeSupplierBatchRefund, toPublicSupplierBatchRefundError } from '../services/supplier-batch-refund.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -194,9 +195,20 @@ export function registerCaptainAdminRoutes(app: FastifyInstance, db: DatabaseCli
     return withData(db.get<Row>('SELECT * FROM supplier_settlements WHERE id = ?', [id]));
   });
   app.post<{ Body: Q }>('/api/captain/supplier/batch-refund', { preHandler: captainGuard(db, { hardIsolation: 'supplier_batch_refund' }) }, async (request, reply) => {
-    const b = request.body || {};
-    if (b.confirmed !== true && b.confirmed !== 1) return reply.code(400).send(fail(40002, '批量退款须供货商本人扫码二次确认'));
-    return withData({ accepted: true, irreversible: true, order_ids: Array.isArray(b.order_ids) ? b.order_ids : [] });
+    const role = String(request.authUser?.role || '').trim().toLowerCase();
+    if (role === 'supplier' || role === 'member') {
+      return reply.code(403).send(fail(40303, '供货商批量退款请使用供货商接口，当前账号无权调用团长入口'));
+    }
+    const supplierId = ctxOf(request).actorUserId;
+    const operator = db.get<{ nickname: string }>('SELECT nickname FROM users WHERE id = ?', [supplierId]);
+    try {
+      const result = executeSupplierBatchRefund(db, supplierId, request.body || {}, operator?.nickname || '供货商');
+      return withData(result);
+    } catch (err) {
+      const pub = toPublicSupplierBatchRefundError(err);
+      if (pub.http >= 500) request.log.error(err);
+      return reply.code(pub.http).send(fail(pub.code, pub.message));
+    }
   });
   app.post<{ Body: Q }>('/api/captain/coupons/targeted-sms', { preHandler: captainGuard(db, { hardIsolation: 'targeted_coupon_sms' }) }, async (request) => {
     return withData({ sent: true, by: ctxOf(request).actorUserId, payload: request.body || {} });

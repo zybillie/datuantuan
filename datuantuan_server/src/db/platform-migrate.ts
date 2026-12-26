@@ -30,6 +30,7 @@ export function migratePlatformSchema(db: DatabaseClient): void {
   // goods：单表双轨 + source_type
   addColumnIfMissing(db, 'goods', 'source_type', "TEXT NOT NULL DEFAULT 'captain_self'");
   addColumnIfMissing(db, 'goods', 'supplier_id', 'INTEGER NOT NULL DEFAULT 0');
+  addColumnIfMissing(db, 'batch_refund_tasks', 'supplier_id', 'INTEGER NOT NULL DEFAULT 0');
   addColumnIfMissing(db, 'goods', 'audit_status', "TEXT NOT NULL DEFAULT 'approved'");
   addColumnIfMissing(db, 'goods', 'audit_remark', "TEXT NOT NULL DEFAULT ''");
   addColumnIfMissing(db, 'goods', 'cost_price_fen', 'INTEGER NOT NULL DEFAULT 0');

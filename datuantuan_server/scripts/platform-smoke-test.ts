@@ -899,6 +899,164 @@ async function run() {
       step('新 P1-2 平台设置 channel_fee_rate_bp、平台侧团长供货设置与专属佣金拒绝越界比例，配置未被修改');
     }
 
+    // ---------- 供货商批量退款 ----------
+    const supplierA = await devLogin(9401);
+    const supplierB = await devLogin(9402);
+    const memberBuyer = await devLogin(9303);
+    const captainOwner = await devLogin(9101);
+    const captainAdminTok = await devLogin(9301);
+
+    const listA = await call('GET', '/api/supplier/batch-refund-orders', supplierA);
+    assert.equal(listA.status, 200, JSON.stringify(listA.body));
+    assert.ok(Array.isArray(listA.result.list));
+    for (const row of listA.result.list as Json[]) {
+      assert.equal(Number(row.supplierId), 9401);
+      assert.ok((row.items as Json[]).every((it) => Number(it.supplierId) === 9401));
+    }
+    const listB = await call('GET', '/api/supplier/batch-refund', supplierB);
+    assert.equal(listB.status, 200);
+    for (const row of listB.result.list as Json[]) {
+      assert.equal(Number(row.supplierId), 9402);
+    }
+    const captainListDenied = await call('GET', '/api/supplier/batch-refund-orders', captainOwner);
+    assert.equal(captainListDenied.status, 403);
+
+    const pickOrder = db.get<{ id: number; refund_amount_fen: number; status: number }>(
+      "SELECT id, refund_amount_fen, status FROM orders WHERE order_sn = 'PV1PICK0001'",
+    )!;
+    const oilOrder = db.get<{ id: number; refund_amount_fen: number; status: number }>(
+      "SELECT id, refund_amount_fen, status FROM orders WHERE order_sn = 'PV1OLD00001'",
+    )!;
+    const selfOrder = db.get<{ id: number; refund_amount_fen: number }>(
+      "SELECT id, refund_amount_fen FROM orders WHERE order_sn = 'PV1SELF0001'",
+    )!;
+    const beforeOrders = db.all<Json>('SELECT id, refund_amount_fen, status FROM orders ORDER BY id');
+    const beforeTasks = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM batch_refund_tasks')?.c ?? 0);
+
+    const rejectPayloads: Array<[string, string, unknown]> = [
+      [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [999999] }],
+      [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [oilOrder.id] }],
+      [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [selfOrder.id] }],
+      [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_sns: ['NO_SUCH_ORDER'] }],
+      [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [oilOrder.id], orderIds: [selfOrder.id] }],
+      [captainOwner, '/api/captain/supplier/batch-refund', { confirmed: true }],
+      [captainOwner, '/api/captain/supplier/batch-refund', { confirmed: true, order_ids: [999999] }],
+      [captainOwner, '/api/captain/supplier/batch-refund', { confirmed: true, order_ids: [pickOrder.id] }],
+      [supplierA, '/api/captain/supplier/batch-refund', { confirmed: true, order_ids: [999999] }],
+    ];
+    for (const [tok, url, payload] of rejectPayloads) {
+      const rejected = await call('POST', url, tok, payload);
+      assert.ok(rejected.status >= 400, url + ' should reject ' + JSON.stringify(payload) + ' got ' + rejected.status + ' ' + JSON.stringify(rejected.body));
+      assert.notEqual(rejected.result?.accepted, true);
+    }
+    const adminDenied = await call('POST', '/api/captain/supplier/batch-refund', captainAdminTok, { confirmed: true, order_ids: [999999] }, { 'x-captain-id': '9101' });
+    assert.equal(adminDenied.status, 403);
+    assert.equal(adminDenied.body.error_code, 40320);
+    assert.deepEqual(db.all<Json>('SELECT id, refund_amount_fen, status FROM orders ORDER BY id'), beforeOrders);
+    assert.equal(Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM batch_refund_tasks')?.c ?? 0), beforeTasks);
+
+    const fresh = await call('POST', '/api/orders', memberBuyer, {
+      activityId: 8206,
+      buyerNickname: '供货商退款买家',
+      items: [{ goodsId: 8121, quantity: 1 }],
+    });
+    assert.equal(fresh.status, 201, JSON.stringify(fresh.body));
+    const freshId = Number(fresh.result.id);
+    const paidFen = Number(fresh.result.paid_amount_fen);
+    const refundOk = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      order_ids: [freshId],
+      orderIds: [freshId],
+      reason: '供货商批量退款验收',
+    });
+    assert.equal(refundOk.status, 200, JSON.stringify(refundOk.body));
+    assert.equal(refundOk.result.refunded, true);
+    assert.notEqual(refundOk.result.accepted, true);
+    assert.ok(refundOk.result.task?.id);
+    const afterFresh = db.get<{ refund_amount_fen: number; status: number }>('SELECT refund_amount_fen, status FROM orders WHERE id = ?', [freshId])!;
+    assert.equal(Number(afterFresh.refund_amount_fen), paidFen);
+    assert.equal(Number(afterFresh.status), 60);
+    const task = db.get<{ supplier_id: number; succeeded_count: number }>(
+      'SELECT supplier_id, succeeded_count FROM batch_refund_tasks WHERE id = ?',
+      [refundOk.result.task.id],
+    )!;
+    assert.equal(Number(task.supplier_id), 9401);
+    assert.equal(Number(task.succeeded_count), 1);
+    const refundAgain = await call('POST', '/api/supplier/batch-refund', supplierA, { confirmed: true, order_ids: [freshId] });
+    assert.equal(refundAgain.status, 400);
+
+    const partialOrder = await call('POST', '/api/orders', memberBuyer, {
+      activityId: 8206,
+      buyerNickname: '供货商部分退款买家',
+      items: [{ goodsId: 8121, quantity: 1 }],
+    });
+    assert.equal(partialOrder.status, 201, JSON.stringify(partialOrder.body));
+    const partialId = Number(partialOrder.result.id);
+    const partialPaid = Number(partialOrder.result.paid_amount_fen);
+    const beforePartial = db.get<{ refund_amount_fen: number; status: number }>(
+      'SELECT refund_amount_fen, status FROM orders WHERE id = ?',
+      [partialId],
+    )!;
+    const badPartial = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amountFen: 0 }],
+    });
+    assert.ok(badPartial.status >= 400);
+    assert.deepEqual(
+      db.get<{ refund_amount_fen: number; status: number }>('SELECT refund_amount_fen, status FROM orders WHERE id = ?', [partialId]),
+      beforePartial,
+    );
+    const partialOk = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amountFen: 100 }],
+      reason: '供货商部分退款验收',
+    });
+    assert.equal(partialOk.status, 200, JSON.stringify(partialOk.body));
+    assert.equal(partialOk.result.total_refund_fen, 100);
+    const afterPartial = db.get<{ refund_amount_fen: number; status: number }>(
+      'SELECT refund_amount_fen, status FROM orders WHERE id = ?',
+      [partialId],
+    )!;
+    assert.equal(Number(afterPartial.refund_amount_fen), 100);
+    assert.notEqual(Number(afterPartial.refund_amount_fen), partialPaid);
+    assert.notEqual(Number(afterPartial.status), 60);
+
+    const unknownAmount = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amount: 100 }],
+    });
+    assert.ok(unknownAmount.status >= 400);
+    const duplicateOrders = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [
+        { orderId: partialId, amountFen: 100 },
+        { orderId: partialId, amountFen: 200 },
+      ],
+    });
+    assert.ok(duplicateOrders.status >= 400);
+    const mixedRefs = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amountFen: 50 }],
+      order_ids: [partialId],
+    });
+    assert.ok(mixedRefs.status >= 400);
+    assert.equal(
+      Number(db.get<{ refund_amount_fen: number }>('SELECT refund_amount_fen FROM orders WHERE id = ?', [partialId])?.refund_amount_fen),
+      100,
+    );
+    const remainOk = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amountFen: partialPaid - 100 }],
+    });
+    assert.equal(remainOk.status, 200, JSON.stringify(remainOk.body));
+    const afterRemain = db.get<{ refund_amount_fen: number; status: number }>(
+      'SELECT refund_amount_fen, status FROM orders WHERE id = ?',
+      [partialId],
+    )!;
+    assert.equal(Number(afterRemain.refund_amount_fen), partialPaid);
+    assert.equal(Number(afterRemain.status), 60);
+    step('供货商批量退款：列表隔离、非法订单拒绝且不改单、成功真实退款并写任务、部分退款按 amountFen 入账并可退余款');
+
     console.log('PLATFORM V1 SMOKE PASSED (' + passed + ' groups)');
   } finally {
     await app.close();
