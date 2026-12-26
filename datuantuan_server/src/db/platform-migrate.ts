@@ -149,6 +149,7 @@ export function migrateLaunchHardening(db: DatabaseClient): void {
   db.run('CREATE INDEX IF NOT EXISTS idx_wallet_freeze_order ON wallet_freeze_records (order_id)');
 
   addColumnIfMissing(db, 'orders', 'completed_at', "TEXT NOT NULL DEFAULT ''");
+  addColumnIfMissing(db, 'orders', 'private_remark', "TEXT NOT NULL DEFAULT ''");
 
   for (const [col, ddl] of [
     ['status_code', "TEXT NOT NULL DEFAULT ''"],

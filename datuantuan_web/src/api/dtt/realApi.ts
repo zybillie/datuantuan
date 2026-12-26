@@ -118,42 +118,84 @@ const AFTERSALE_ORDER_STATUS_TEXT: Record<number, string> = {
   60: '已退款',
 }
 
+function mapAftersaleStatus(row: Record<string, any>, status: number, refundFen: number): OrderRecord['aftersaleStatus'] {
+  const raw = String(row.aftersale_status || row.aftersaleStatus || '').trim()
+  if (raw === '待退款' || raw === '退款待处理') return '待退款'
+  if (raw === '待团长收货' || raw === '待团员处理' || raw === '已拒绝退款' || raw === '售后已撤销') return raw
+  if (raw === '已退款' || status === 60 || refundFen > 0) return '已退款'
+  return '无售后'
+}
+
+function mapShipUrgency(row: Record<string, any>, status: number): OrderRecord['shipUrgency'] {
+  const raw = String(row.ship_urgency || row.shipUrgency || '').trim()
+  if (raw === '超过72小时未发货' || raw === '即将逾期发货' || raw === '已逾期发货' || raw === '正常') {
+    return raw
+  }
+  if (status !== 10 && status !== 20) return '正常'
+  const start = Date.parse(String(row.paid_at || row.created_at || '').replace(' ', 'T'))
+  if (!Number.isFinite(start)) return '正常'
+  const hours = (Date.now() - start) / 36e5
+  if (hours >= 72) return '超过72小时未发货'
+  if (hours >= 60) return '即将逾期发货'
+  return '正常'
+}
+
 export function mapOrderRow(row: Record<string, any>, items: Record<string, any>[] = []): OrderRecord {
-  const first = items[0] || {}
+  const resolvedItems = items.length ? items : Array.isArray(row.items) ? row.items : []
+  const first = resolvedItems[0] || {}
   const status = Number(row.status)
   const refundFen = Number(row.refund_amount_fen || 0)
+  const resellId = Number(row.resell_captain_id || row.resellCaptainId || 0)
+  const activityType = String(row.activity_type || row.activityType || '')
+  const orderTypeRaw = String(row.order_type || row.orderType || '')
+  const orderType: OrderRecord['orderType'] =
+    orderTypeRaw === '帮卖团购' || orderTypeRaw === '秒杀团购' || orderTypeRaw === '积分兑换' || orderTypeRaw === '本地生活'
+      ? orderTypeRaw
+      : activityType === 'seckill'
+        ? '秒杀团购'
+        : resellId > 0
+          ? '帮卖团购'
+          : '普通团购'
+  const logisticsRaw = String(row.logistics_type || row.logisticsType || '')
+  const logisticsType: OrderRecord['logisticsType'] =
+    logisticsRaw === '快递物流' || logisticsRaw === '团长自提' || logisticsRaw === '同城配送' || logisticsRaw === '到店核销'
+      ? logisticsRaw
+      : String(row.express_no || '').trim()
+        ? '快递物流'
+        : '团长自提'
   return {
     id: String(row.id),
     orderNo: String(row.order_sn || row.id),
     channel: 'group',
-    activityTitle: row.activity_id ? `团购活动 #${row.activity_id}` : '团购订单',
-    shopName: '大团团精选店',
-    ownerName: '团长',
-    supplyOwner: '自营仓',
-    followNo: `#${row.buyer_id || row.id}`,
+    activityTitle: String(row.activity_title || row.activityTitle || (row.activity_id ? `团购活动 #${row.activity_id}` : '团购订单')),
+    shopName: String(row.shop_name || row.shopName || '大团团精选店'),
+    ownerName: String(row.captain_name || row.owner_name || row.ownerName || '团长'),
+    supplyOwner: String(row.supply_captain_name || row.supply_owner || row.supplyOwner || '自营仓'),
+    followNo: String(row.follow_no || row.followNo || `#${row.buyer_id || row.id}`),
     nickname: String(row.buyer_nickname || ''),
     receiverName: String(row.receiver_name || ''),
     receiverPhone: String(row.receiver_phone || ''),
-    virtualPhone: '',
-    virtualPhoneStatus: '未申请',
+    virtualPhone: String(row.virtual_phone || row.virtualPhone || ''),
+    virtualPhoneStatus: (row.virtual_phone_status || row.virtualPhoneStatus || '未申请') as OrderRecord['virtualPhoneStatus'],
     address: String(row.receiver_address || ''),
-    siteName: '',
-    goodsName: String(first.goods_title || first.title || '团购商品'),
-    skuName: String(first.sku_name || ''),
-    quantity: Number(first.quantity || 1),
-    verifiedQty: 0,
+    siteName: String(row.pickup_point_name || row.site_name || row.siteName || ''),
+    goodsName: String(row.goods_title || first.goods_title || first.title || '团购商品'),
+    skuName: String(first.sku_name || row.sku_name || ''),
+    quantity: Number(row.total_quantity || first.quantity || 1),
+    verifiedQty: Number(row.verified_qty || row.verifiedQty || 0),
     amount: fenToYuan(row.paid_amount_fen ?? row.total_amount_fen),
     refundAmount: fenToYuan(refundFen),
-    logisticsType: row.express_no ? '快递物流' : '团长自提',
+    logisticsType,
     expressCompany: String(row.express_company || ''),
     expressNo: String(row.express_no || ''),
     remark: String(row.remark || ''),
+    privateRemark: String(row.private_remark || row.privateRemark || ''),
     activityNo: row.activity_id ? String(row.activity_id) : '',
     orderTime: String(row.created_at || row.paid_at || ''),
     orderStatus: ORDER_STATUS_TEXT[status] || '待发货',
-    aftersaleStatus: status === 60 || refundFen > 0 ? '已退款' : '无售后',
-    shipUrgency: '正常',
-    orderType: '普通团购',
+    aftersaleStatus: mapAftersaleStatus(row, status, refundFen),
+    shipUrgency: mapShipUrgency(row, status),
+    orderType,
   }
 }
 
@@ -496,16 +538,85 @@ export async function fetchOrdersPage(params: Record<string, unknown> = {}) {
   })
   const mapped: OrderRecord[] = []
   for (const row of pickList(result)) {
-    let items: Record<string, any>[] = []
+    const items = Array.isArray(row.items) ? row.items : []
+    if (items.length) {
+      mapped.push(mapOrderRow(row, items))
+      continue
+    }
     try {
       const detail = await apiRequest<Record<string, any>>({ url: `/api/orders/${row.id}`, method: 'GET' })
-      items = detail.items || []
-      mapped.push(mapOrderRow({ ...row, ...detail }, items))
+      mapped.push(mapOrderRow({ ...row, ...detail }, detail.items || []))
     } catch {
       mapped.push(mapOrderRow(row, items))
     }
   }
   return { ...result, list: mapped }
+}
+
+export async function fetchAllGroupOrders(params: Record<string, unknown> = {}) {
+  const rows: OrderRecord[] = []
+  let page = 1
+  while (page <= 50) {
+    const result = await fetchOrdersPage({ ...params, page, pageSize: 100 })
+    rows.push(...result.list)
+    const total = Number(result.total ?? rows.length)
+    if (!result.list.length || rows.length >= total || result.list.length < 100) break
+    page += 1
+  }
+  return rows
+}
+
+export async function updateOrderRemarkApi(
+  id: string | number,
+  payload: { remark?: string; privateRemark?: string },
+) {
+  return apiRequest<Record<string, any>>({
+    url: `/api/orders/${id}/remark`,
+    method: 'PUT',
+    data: payload,
+  })
+}
+
+export async function updateOrderLogisticsApi(
+  id: string | number,
+  payload: { expressCompany: string; expressNo: string; markShipped?: boolean },
+) {
+  return apiRequest<Record<string, any>>({
+    url: `/api/orders/${id}/logistics`,
+    method: 'PUT',
+    data: payload,
+  })
+}
+
+export async function cancelOrderApi(id: string | number, reason?: string) {
+  return apiRequest<Record<string, any>>({
+    url: `/api/orders/${id}/cancel`,
+    method: 'POST',
+    data: { reason },
+  })
+}
+
+export async function verifyCaptainOrderApi(id: string | number, quantity: number) {
+  return apiRequest<Record<string, any>>({
+    url: `/api/orders/${id}/verify`,
+    method: 'POST',
+    data: { quantity },
+  })
+}
+
+export async function refundCaptainOrderApi(
+  id: string | number,
+  payload: { amountFen: number; reason?: string; mode?: 'only' | 'cancel_goods' },
+) {
+  return apiRequest<Record<string, any>>({
+    url: `/api/orders/${id}/refund`,
+    method: 'POST',
+    data: {
+      amountFen: payload.amountFen,
+      reason: payload.reason,
+      mode: payload.mode === 'cancel_goods' ? 'cancel_and_refund' : 'refund_only',
+    },
+  })
 }
 
 export async function fetchOrderDetail(id: string | number) {
