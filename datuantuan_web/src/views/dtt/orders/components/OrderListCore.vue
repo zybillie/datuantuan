@@ -1,5 +1,14 @@
 <template>
     <div class="dtt-page">
+        <el-alert
+            v-if="listError"
+            type="error"
+            :title="listError"
+            show-icon
+            :closable="false"
+            style="margin-bottom: 12px"
+        />
+
         <!-- 顶部公告提示（团购保留蓝条+黄条，店铺/积分仅保留黄色虚拟号通知） -->
         <div class="dtt-card order-notice-stack">
             <el-alert v-if="channel === 'group'" type="info" :closable="false" show-icon>
@@ -166,7 +175,7 @@
                 </template>
             </div>
 
-            <el-table v-loading="loading" :data="pagedList" border stripe empty-text="暂无数据" class="order-compact-table" style="width: 100%" @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)">
+            <el-table v-loading="loading" :data="pagedList" border stripe :empty-text="listError || '暂无数据'" class="order-compact-table" style="width: 100%" @selection-change="(rows: OrderRecord[]) => (selectedRows = rows)">
                 <el-table-column type="selection" width="36" />
                 <el-table-column :label="channel === 'mall' ? '店铺名称' : '活动标题'" min-width="105">
                     <template #default="{ row }">
@@ -423,12 +432,20 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
     fetchOrders,
+    fetchGroupCaptainOrders,
     updateOrdersStore,
     shipOrdersRemote,
+    shipGroupOrders,
+    remarkGroupOrders,
+    cancelGroupOrder,
+    refundGroupOrder,
+    verifyGroupOrder,
+    addGroupOrderLogistics,
     exportCsv,
     type OrderChannel,
     type OrderRecord
 } from '@/api/dtt/orders'
+import { USE_MOCK } from '@/api/dtt/request'
 
 const props = defineProps<{
     channel: Exclude<OrderChannel, 'local_life'>
@@ -437,7 +454,9 @@ const props = defineProps<{
 const route = useRoute()
 const router = useRouter()
 const loading = ref(false)
+const listError = ref('')
 const list = ref<OrderRecord[]>([])
+const isGroupChannel = computed(() => props.channel === 'group')
 const selectedRows = ref<OrderRecord[]>([])
 const page = ref(1)
 const pageSize = ref(20)
@@ -635,7 +654,11 @@ const filteredList = computed(() => {
         if (filters.aftersaleStatus && filters.aftersaleStatus !== '全部') {
             const asMap: Record<string, string[]> = {
                 '退款待处理': ['待退款', '退款待处理'],
-                '已退款': ['已退款']
+                '已退款': ['已退款'],
+                '已拒绝退款': ['已拒绝退款'],
+                '待团长收货': ['待团长收货'],
+                '待团员处理': ['待团员处理'],
+                '售后已撤销': ['售后已撤销']
             }
             const allowed = asMap[filters.aftersaleStatus] || [filters.aftersaleStatus]
             if (!allowed.includes(item.aftersaleStatus)) return false
@@ -643,6 +666,10 @@ const filteredList = computed(() => {
         if (filters.dateRange && filters.dateRange.length === 2) {
             const d = item.orderTime.slice(0, 10)
             if (d < filters.dateRange[0] || d > filters.dateRange[1]) return false
+        } else if (isGroupChannel.value && filters.datePreset && filters.datePreset !== '全部') {
+            const d = item.orderTime.slice(0, 10)
+            const start = presetStartDate(filters.datePreset)
+            if (start && d && d < start) return false
         }
         return true
     })
@@ -679,11 +706,45 @@ function statusTagType(status: string) {
     return ''
 }
 
+function padDate(n: number) {
+    return String(n).padStart(2, '0')
+}
+
+function formatDate(d: Date) {
+    return `${d.getFullYear()}-${padDate(d.getMonth() + 1)}-${padDate(d.getDate())}`
+}
+
+function presetStartDate(preset: string): string {
+    const now = new Date()
+    const start = new Date(now)
+    if (preset === '近7天内') start.setDate(now.getDate() - 6)
+    else if (preset === '近1个月内') start.setMonth(now.getMonth() - 1)
+    else if (preset === '近3个月内') start.setMonth(now.getMonth() - 3)
+    else return ''
+    return formatDate(start)
+}
+
+function errorMessage(err: unknown, fallback: string) {
+    return err instanceof Error && err.message ? err.message : fallback
+}
+
 async function loadData() {
     loading.value = true
+    if (isGroupChannel.value) listError.value = ''
     try {
-        const res = await fetchOrders(props.channel)
+        const res = isGroupChannel.value ? await fetchGroupCaptainOrders() : await fetchOrders(props.channel)
+        if (isGroupChannel.value && res.code !== 0) {
+            throw new Error(res.msg || '团购订单加载失败')
+        }
         list.value = res.data || []
+    } catch (err) {
+        if (isGroupChannel.value) {
+            list.value = []
+            listError.value = errorMessage(err, '团购订单加载失败')
+            ElMessage.error(listError.value)
+        } else {
+            list.value = []
+        }
     } finally {
         loading.value = false
     }
@@ -751,15 +812,31 @@ async function confirmShip() {
         return
     }
     try {
-        const result = await shipOrdersRemote(
-            shipDialog.targetIds,
-            shipDialog.expressCompany,
-            shipDialog.expressNo.trim()
-        )
-        shipDialog.visible = false
-        const okCount = Number((result as any).succeededCount ?? shipDialog.targetIds.length)
+        const result = isGroupChannel.value
+            ? await shipGroupOrders(shipDialog.targetIds, shipDialog.expressCompany, shipDialog.expressNo.trim())
+            : await shipOrdersRemote(shipDialog.targetIds, shipDialog.expressCompany, shipDialog.expressNo.trim())
+        const okCount = Number((result as any).succeededCount ?? 0)
         const failCount = Number((result as any).failedCount ?? 0)
-        ElMessage.success(`发货完成：成功 ${okCount} 笔，失败 ${failCount} 笔`)
+        if (isGroupChannel.value) {
+            if (okCount <= 0) {
+                const reason = Array.isArray((result as any).failed) && (result as any).failed[0]?.reason
+                    ? String((result as any).failed[0].reason)
+                    : '发货失败'
+                ElMessage.error(`发货失败：成功 0 笔，失败 ${failCount || shipDialog.targetIds.length} 笔。${reason}`)
+                await loadData()
+                return
+            }
+            shipDialog.visible = false
+            if (failCount > 0) {
+                ElMessage.warning(`部分发货成功：成功 ${okCount} 笔，失败 ${failCount} 笔`)
+            } else {
+                ElMessage.success(`发货完成：成功 ${okCount} 笔，失败 ${failCount} 笔`)
+            }
+            await loadData()
+            return
+        }
+        shipDialog.visible = false
+        ElMessage.success(`发货完成：成功 ${okCount || shipDialog.targetIds.length} 笔，失败 ${failCount} 笔`)
         await loadData()
     } catch (err: any) {
         ElMessage.error(err?.message || '发货失败')
@@ -783,14 +860,25 @@ function openBatchRemarkDialog() {
 }
 
 async function confirmRemark() {
-    await updateOrdersStore(all =>
-        all.map(item =>
-            remarkDialog.targetIds.includes(item.id) ? { ...item, remark: remarkDialog.text.trim() } : item
-        )
-    )
-    remarkDialog.visible = false
-    ElMessage.success('备注已保存')
-    await loadData()
+    try {
+        if (isGroupChannel.value && !USE_MOCK) {
+            await remarkGroupOrders(remarkDialog.targetIds, remarkDialog.text.trim(), remarkDialog.privateText.trim())
+        } else {
+            await updateOrdersStore(all =>
+                all.map(item =>
+                    remarkDialog.targetIds.includes(item.id)
+                        ? { ...item, remark: remarkDialog.text.trim(), privateRemark: remarkDialog.privateText.trim() }
+                        : item
+                )
+            )
+        }
+        remarkDialog.visible = false
+        ElMessage.success('备注已保存')
+        await loadData()
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '备注保存失败'))
+        if (isGroupChannel.value) await loadData()
+    }
 }
 
 async function handleApplyVirtualPhone() {
@@ -900,16 +988,24 @@ async function confirmAddLogistics() {
         return
     }
     const id = logisticsModal.order.id
-    await updateOrdersStore(all =>
-        all.map(o =>
-            o.id === id
-                ? { ...o, expressCompany: logisticsModal.expressCompany, expressNo: logisticsModal.expressNo.trim(), orderStatus: '已发货' }
-                : o
-        )
-    )
-    logisticsModal.visible = false
-    await loadData()
-    ElMessage.success('物流信息已添加')
+    try {
+        if (isGroupChannel.value && !USE_MOCK) {
+            await addGroupOrderLogistics(id, logisticsModal.expressCompany, logisticsModal.expressNo.trim())
+        } else {
+            await updateOrdersStore(all =>
+                all.map(o =>
+                    o.id === id
+                        ? { ...o, expressCompany: logisticsModal.expressCompany, expressNo: logisticsModal.expressNo.trim(), orderStatus: '已发货' }
+                        : o
+                )
+            )
+        }
+        logisticsModal.visible = false
+        await loadData()
+        ElMessage.success('物流信息已添加')
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '物流信息保存失败'))
+    }
 }
 
 function openVerifyModal(row: OrderRecord) {
@@ -922,16 +1018,24 @@ async function confirmVerify() {
     if (!verifyModal.order) return
     const id = verifyModal.order.id
     const addQty = verifyModal.qty
-    await updateOrdersStore(all =>
-        all.map(o => {
-            if (o.id !== id) return o
-            const nextV = Math.min(o.quantity, o.verifiedQty + addQty)
-            return { ...o, verifiedQty: nextV, orderStatus: nextV >= o.quantity ? '已提货' : '部分提货' }
-        })
-    )
-    verifyModal.visible = false
-    await loadData()
-    ElMessage.success('商品核销成功')
+    try {
+        if (isGroupChannel.value && !USE_MOCK) {
+            await verifyGroupOrder(id, addQty)
+        } else {
+            await updateOrdersStore(all =>
+                all.map(o => {
+                    if (o.id !== id) return o
+                    const nextV = Math.min(o.quantity, o.verifiedQty + addQty)
+                    return { ...o, verifiedQty: nextV, orderStatus: nextV >= o.quantity ? '已提货' : '部分提货' }
+                })
+            )
+        }
+        verifyModal.visible = false
+        await loadData()
+        ElMessage.success('商品核销成功')
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '核销失败'))
+    }
 }
 
 function openRefundModal(row: OrderRecord, mode: 'only' | 'cancel_goods') {
@@ -952,12 +1056,20 @@ async function confirmRefundModal() {
     }
     const id = refundModal.order.id
     const amt = refundModal.amount
-    await updateOrdersStore(all =>
-        all.map(o => (o.id === id ? { ...o, refundAmount: amt, aftersaleStatus: '已退款' } : o))
-    )
-    refundModal.visible = false
-    await loadData()
-    ElMessage.success(refundModal.mode === 'cancel_goods' ? '已提交取消商品并退款' : '已提交仅退款')
+    try {
+        if (isGroupChannel.value && !USE_MOCK) {
+            await refundGroupOrder(id, amt, refundModal.reason.trim() || '团长发起退款', refundModal.mode)
+        } else {
+            await updateOrdersStore(all =>
+                all.map(o => (o.id === id ? { ...o, refundAmount: amt, aftersaleStatus: '已退款' } : o))
+            )
+        }
+        refundModal.visible = false
+        await loadData()
+        ElMessage.success(refundModal.mode === 'cancel_goods' ? '已提交取消商品并退款' : '已提交仅退款')
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '退款失败'))
+    }
 }
 
 async function copyOrderText(row: OrderRecord) {
@@ -980,10 +1092,18 @@ function openCancelModal(row: OrderRecord) {
 async function confirmCancelOrder() {
     if (!cancelModal.order) return
     const id = cancelModal.order.id
-    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, orderStatus: '已取消' } : o)))
-    cancelModal.visible = false
-    await loadData()
-    ElMessage.success('订单已取消')
+    try {
+        if (isGroupChannel.value && !USE_MOCK) {
+            await cancelGroupOrder(id)
+        } else {
+            await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, orderStatus: '已取消' } : o)))
+        }
+        cancelModal.visible = false
+        await loadData()
+        ElMessage.success('订单已取消')
+    } catch (err) {
+        ElMessage.error(errorMessage(err, '取消订单失败'))
+    }
 }
 
 onMounted(loadData)

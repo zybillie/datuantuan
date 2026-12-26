@@ -3,14 +3,20 @@ import { escapeCsvCell } from '@/utils/dttFormat'
 import { loadMockData, saveMockData } from './mockStore'
 import {
   batchShipOrdersApi,
+  cancelOrderApi,
   createAfterSaleApi,
   fetchAfterSalesPage,
+  fetchAllGroupOrders,
   fetchOrdersPage,
   fetchPickupPointsPage,
+  refundCaptainOrderApi,
   reviewAfterSaleApi,
+  updateOrderLogisticsApi,
+  updateOrderRemarkApi,
   updateOrderStatusApi,
+  verifyCaptainOrderApi,
 } from './realApi'
-import { fenToYuan } from './money'
+import { fenToYuan, yuanToFen } from './money'
 
 export type OrderChannel = 'group' | 'mall' | 'integral' | 'local_life'
 
@@ -45,7 +51,7 @@ export interface OrderRecord {
     activityNo?: string
     orderTime: string
     orderStatus: '待发货' | '已发货' | '待提货' | '部分提货' | '已提货' | '已完成' | '已取消'
-    aftersaleStatus: '无售后' | '待退款' | '已退款'
+    aftersaleStatus: '无售后' | '待退款' | '已退款' | '已拒绝退款' | '待团长收货' | '待团员处理' | '售后已撤销'
     shipUrgency: '正常' | '超过72小时未发货' | '即将逾期发货' | '已逾期发货'
     orderType: '普通团购' | '帮卖团购' | '秒杀团购' | '积分兑换' | '本地生活'
 }
@@ -618,6 +624,91 @@ export async function fetchOrders(channel?: OrderChannel) {
     } catch {
         return { code: 0, msg: 'ok', data: [] }
     }
+}
+
+export async function fetchGroupCaptainOrders() {
+    if (USE_MOCK) {
+        const all = loadMockData<OrderRecord[]>('orders_list', DEFAULT_ORDERS)
+        return { code: 0, msg: 'ok', data: all.filter(o => o.channel === 'group') }
+    }
+    const list = await fetchAllGroupOrders()
+    return { code: 0, msg: 'ok', data: list }
+}
+
+export async function remarkGroupOrders(ids: string[], remark: string, privateRemark = '') {
+    if (USE_MOCK) {
+        return updateOrdersStore(all =>
+            all.map(item => (ids.includes(item.id) ? { ...item, remark, privateRemark } : item)),
+        )
+    }
+    const failed: string[] = []
+    for (const id of ids) {
+        try {
+            await updateOrderRemarkApi(id, { remark, privateRemark })
+        } catch (err: any) {
+            failed.push(err?.message || `订单 ${id} 备注失败`)
+        }
+    }
+    if (failed.length === ids.length) {
+        throw new Error(failed[0] || '备注保存失败')
+    }
+    if (failed.length) {
+        throw new Error(`备注部分失败：成功 ${ids.length - failed.length} 笔，失败 ${failed.length} 笔`)
+    }
+}
+
+export async function cancelGroupOrder(id: string) {
+    if (USE_MOCK) {
+        return updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, orderStatus: '已取消' } : o)))
+    }
+    await cancelOrderApi(id)
+}
+
+export async function refundGroupOrder(id: string, amountYuan: number, reason: string, mode: 'only' | 'cancel_goods') {
+    if (USE_MOCK) {
+        return updateOrdersStore(all =>
+            all.map(o => (o.id === id ? { ...o, refundAmount: amountYuan, aftersaleStatus: '已退款' } : o)),
+        )
+    }
+    await refundCaptainOrderApi(id, { amountFen: yuanToFen(amountYuan), reason, mode })
+}
+
+export async function verifyGroupOrder(id: string, quantity: number) {
+    if (USE_MOCK) {
+        return updateOrdersStore(all =>
+            all.map(o => {
+                if (o.id !== id) return o
+                const nextV = Math.min(o.quantity, o.verifiedQty + quantity)
+                return { ...o, verifiedQty: nextV, orderStatus: nextV >= o.quantity ? '已提货' : '部分提货' }
+            }),
+        )
+    }
+    await verifyCaptainOrderApi(id, quantity)
+}
+
+export async function addGroupOrderLogistics(id: string, expressCompany: string, expressNo: string) {
+    if (USE_MOCK) {
+        return updateOrdersStore(all =>
+            all.map(o =>
+                o.id === id
+                    ? { ...o, expressCompany, expressNo, orderStatus: o.orderStatus === '待发货' ? '已发货' : o.orderStatus }
+                    : o,
+            ),
+        )
+    }
+    await updateOrderLogisticsApi(id, { expressCompany, expressNo, markShipped: true })
+}
+
+export async function shipGroupOrders(ids: string[], expressCompany: string, expressNo: string) {
+    if (USE_MOCK) return { succeededCount: ids.length, failedCount: 0, failed: [] as Array<{ reason: string }> }
+    const result = await batchShipOrdersApi({
+        items: ids.map((id) => ({
+            orderId: Number(id),
+            expressCompany,
+            expressNo: ids.length === 1 ? expressNo : `${expressNo}-${id}`,
+        })),
+    })
+    return result
 }
 
 export async function updateOrdersStore(updater: (list: OrderRecord[]) => OrderRecord[]) {
