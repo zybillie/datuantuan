@@ -4,7 +4,7 @@
     <view bindtap="switchTab" data-tab="orders" style="margin-right: 24rpx; color: {{tab==='orders'?'#07C160':'#666'}};">兑换订单</view>
     <view bindtap="goMembership" style="color: #666;">我的积分</view>
   </view>
-  <view wx:if="{{notice}}" style="color: #07C160; margin-bottom: 12rpx;">{{notice}}</view>
+  <view wx:if="{{notice}}" style="color: {{noticeOk?'#07C160':'#d33'}}; margin-bottom: 12rpx;">{{notice}}</view>
   <view style="display: flex; margin-bottom: 16rpx;">
     <input value="{{keyword}}" bindinput="onKeyword" placeholder="搜索" style="flex: 1; background: #f6f6f6; padding: 12rpx;" />
     <view bindtap="search" style="padding: 12rpx 20rpx; color: #07C160;">搜索</view>
@@ -23,7 +23,7 @@
         <text bindtap="toggleStatus" data-index="{{index}}" style="color: #07C160; margin-right: 20rpx;">{{item.status===1?'下架':'上架'}}</text>
         <text bindtap="deleteGoods" data-id="{{item.id}}" style="color: #d33;">删除</text>
       </view>
-      <view wx:else bindtap="openRedeem" data-id="{{item.id}}" style="color: #07C160; margin-top: 8rpx;">兑换</view>
+      <view wx:else bindtap="openRedeem" data-id="{{item.id}}" data-fulfill="{{item.fulfill_type}}" style="color: #07C160; margin-top: 8rpx;">兑换</view>
     </view>
   </block>
 
@@ -32,12 +32,18 @@
     <view wx:elif="{{error && !orders.length}}" style="text-align: center; color: #999; padding: 60rpx 0;">{{error}}</view>
     <view wx:elif="{{empty}}" style="text-align: center; color: #999; padding: 60rpx 0;">暂无兑换订单</view>
     <view wx:for="{{orders}}" wx:key="id" style="background: #fff; padding: 20rpx; margin-bottom: 16rpx; border-radius: 12rpx;">
-      <view>{{item.order_sn}} · {{item.statusText}}</view>
+      <view>{{item.order_sn}} · {{item.statusText}} · {{item.fulfillText}}</view>
       <view style="color: #666; font-size: 24rpx;">{{item.goods_title}} x{{item.quantity}} · {{item.total_points}} 积分</view>
+      <view wx:if="{{item.buyer_nickname || item.buyer_phone}}" style="color: #666; font-size: 24rpx;">买家 {{item.buyer_nickname || '--'}} {{item.buyer_phone}}</view>
+      <view wx:if="{{item.fulfill_type!=='verify'}}" style="color: #666; font-size: 24rpx;">收货人 {{item.receiver_name || '--'}} {{item.receiver_phone}}</view>
+      <view wx:if="{{item.fulfill_type!=='verify'}}" style="color: #666; font-size: 24rpx;">地址 {{item.receiver_address || '--'}}</view>
       <view wx:if="{{item.verify_code}}" style="color: #888; font-size: 24rpx;">核销码 {{item.verify_code}}</view>
+      <view wx:if="{{item.express_company || item.express_no}}" style="color: #666; font-size: 24rpx;">快递 {{item.express_company}} {{item.express_no}}</view>
+      <view wx:if="{{item.remark}}" style="color: #888; font-size: 24rpx;">备注 {{item.remark}}</view>
+      <view wx:if="{{item.cancel_reason}}" style="color: #888; font-size: 24rpx;">取消原因 {{item.cancel_reason}}</view>
       <view style="margin-top: 8rpx;">
-        <text wx:if="{{isCaptain && item.status==='pending_ship' && item.fulfill_type!=='verify'}}" bindtap="shipOrder" data-id="{{item.id}}" style="color: #07C160; margin-right: 20rpx;">发货</text>
-        <text wx:if="{{isCaptain && (item.status==='pending_ship' || item.status==='shipped')}}" bindtap="verifyOrder" data-id="{{item.id}}" data-code="{{item.verify_code}}" style="color: #07C160; margin-right: 20rpx;">核销</text>
+        <text wx:if="{{isCaptain && item.status==='pending_ship' && item.fulfill_type!=='verify'}}" bindtap="openShip" data-id="{{item.id}}" style="color: #07C160; margin-right: 20rpx;">发货</text>
+        <text wx:if="{{isCaptain && item.fulfill_type==='verify' && (item.status==='pending_ship' || item.status==='shipped')}}" bindtap="openVerify" data-id="{{item.id}}" style="color: #07C160; margin-right: 20rpx;">核销</text>
         <text wx:if="{{item.status==='pending_ship'}}" bindtap="cancelOrder" data-id="{{item.id}}" style="color: #d33;">取消</text>
       </view>
     </view>
@@ -59,12 +65,29 @@
 
   <view wx:if="{{redeemId}}" style="position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 24rpx;">
     <input data-key="redeemQty" value="{{redeemQty}}" bindinput="onForm" placeholder="数量" />
-    <input data-key="receiverName" value="{{receiverName}}" bindinput="onForm" placeholder="收货人" />
-    <input data-key="receiverPhone" value="{{receiverPhone}}" bindinput="onForm" placeholder="手机号" />
-    <input data-key="receiverAddress" value="{{receiverAddress}}" bindinput="onForm" placeholder="收货地址" />
+    <input wx:if="{{redeemFulfill!=='verify'}}" data-key="receiverName" value="{{receiverName}}" bindinput="onForm" placeholder="收货人" />
+    <input wx:if="{{redeemFulfill!=='verify'}}" data-key="receiverPhone" value="{{receiverPhone}}" bindinput="onForm" placeholder="手机号" />
+    <input wx:if="{{redeemFulfill!=='verify'}}" data-key="receiverAddress" value="{{receiverAddress}}" bindinput="onForm" placeholder="收货地址" />
     <view style="display: flex;">
       <view bindtap="closeRedeem" style="flex: 1; text-align: center; padding: 16rpx;">取消</view>
       <view bindtap="submitRedeem" style="flex: 1; text-align: center; padding: 16rpx; color: #07C160;">确认兑换</view>
+    </view>
+  </view>
+
+  <view wx:if="{{shipId}}" style="position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 24rpx;">
+    <input data-key="shipCompany" value="{{shipCompany}}" bindinput="onForm" placeholder="快递公司" />
+    <input data-key="shipNo" value="{{shipNo}}" bindinput="onForm" placeholder="快递单号" />
+    <view style="display: flex;">
+      <view bindtap="closeShip" style="flex: 1; text-align: center; padding: 16rpx;">取消</view>
+      <view bindtap="shipOrder" style="flex: 1; text-align: center; padding: 16rpx; color: #07C160;">确认发货</view>
+    </view>
+  </view>
+
+  <view wx:if="{{verifyId}}" style="position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 24rpx;">
+    <input data-key="verifyCodeInput" value="{{verifyCodeInput}}" bindinput="onForm" placeholder="核销码" />
+    <view style="display: flex;">
+      <view bindtap="closeVerify" style="flex: 1; text-align: center; padding: 16rpx;">取消</view>
+      <view bindtap="verifyOrder" style="flex: 1; text-align: center; padding: 16rpx; color: #07C160;">确认核销</view>
     </view>
   </view>
 </view>
