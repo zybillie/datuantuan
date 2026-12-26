@@ -5,7 +5,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 import { extractToken, requireAuth, type AuthUser } from '../middleware/auth.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
-import { PUBLIC_ACTIVITY_SQL, publicActivitySql } from '../services/list-access.js';
+import { PUBLIC_ACTIVITY_SQL, publicActivitySql, publicFollowActivitySql } from '../services/list-access.js';
 
 function getOptionalAuthUser(request: FastifyRequest): AuthUser | null {
   const rawToken = extractToken(request);
@@ -82,10 +82,10 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
              a.captain_id,
              COUNT(*) AS activity_count,
              MAX(a.id) AS latest_activity_id,
-             (SELECT a2.title FROM activities a2 WHERE a2.captain_id = a.captain_id ORDER BY a2.id DESC LIMIT 1) AS latest_activity_title,
+             (SELECT a2.title FROM activities a2 WHERE a2.captain_id = a.captain_id AND ${publicFollowActivitySql('a2')} ORDER BY a2.id DESC LIMIT 1) AS latest_activity_title,
              MAX(a.created_at) AS latest_activity_at
            FROM activities a
-           WHERE a.status != 3
+           WHERE ${publicFollowActivitySql('a')}
            GROUP BY a.captain_id
          ) act ON act.captain_id = cf.captain_id
          WHERE cf.follower_id = ?
@@ -141,10 +141,10 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
                a.captain_id,
                COUNT(*) AS activity_count,
                MAX(a.id) AS latest_activity_id,
-               (SELECT a2.title FROM activities a2 WHERE a2.captain_id = a.captain_id AND a2.status != 3 ORDER BY a2.id DESC LIMIT 1) AS latest_activity_title,
+               (SELECT a2.title FROM activities a2 WHERE a2.captain_id = a.captain_id AND ${publicFollowActivitySql('a2')} ORDER BY a2.id DESC LIMIT 1) AS latest_activity_title,
                MAX(a.created_at) AS latest_activity_at
              FROM activities a
-             WHERE a.status != 3
+             WHERE ${publicFollowActivitySql('a')}
              GROUP BY a.captain_id
            ) act ON act.captain_id = u.id
            WHERE u.role = 'captain' AND u.status = 1

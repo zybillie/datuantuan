@@ -55,7 +55,7 @@ export function publicActivitySql(alias = ''): string {
   const p = alias ? `${alias}.` : '';
   return [
     `COALESCE(${p}is_deleted, 0) = 0`,
-    `${p}status != 3`,
+    `${p}status NOT IN (3, 4)`,
     `COALESCE(${p}audit_status, 'approved') = 'approved'`,
     `COALESCE(${p}activity_type, 'normal') != 'evaluation'`,
     `COALESCE(${p}privacy_display_mode, 0) = 0`,
@@ -64,6 +64,12 @@ export function publicActivitySql(alias = ''): string {
 }
 
 export const PUBLIC_ACTIVITY_SQL = publicActivitySql();
+
+/** Follow-card titles are public; also hide status=0 drafts that list/detail draft rules do not cover here. */
+export function publicFollowActivitySql(alias = ''): string {
+  const p = alias ? `${alias}.` : '';
+  return `${publicActivitySql(alias)} AND ${p}status != 0`;
+}
 
 export const PUBLIC_GOODS_SQL = [
   'status = 1',
@@ -177,6 +183,7 @@ export function isPublicActivityRow(row: Record<string, unknown>): boolean {
   return (
     Number(row.is_deleted || 0) === 0 &&
     Number(row.status) !== 3 &&
+    Number(row.status) !== 4 &&
     String(row.audit_status || 'approved') === 'approved' &&
     String(row.activity_type || 'normal') !== 'evaluation' &&
     Number(row.privacy_display_mode || 0) === 0 &&
