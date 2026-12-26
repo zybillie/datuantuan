@@ -91,10 +91,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { type ModifyAddressRecord } from '@/api/dtt/logisticsSupply'
-import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
+
+const API_NOT_READY = '改地址接口尚未接通，暂无法完成该操作'
 
 const ruleOptions = [
     '团员可修改地址但需要团长人工审核',
@@ -102,37 +103,9 @@ const ruleOptions = [
     '团员不可修改地址'
 ]
 
+// 当前 main 与开放 PR 均无改地址审核接口，不把普通订单列表冒充成改地址申请。
 const rows = ref<ModifyAddressRecord[]>([])
-
-function mapOrderToAddressRow(order: OrderRecord): ModifyAddressRecord {
-    const receiver = `${order.receiverName} ${order.receiverPhone} ${order.address}`.trim()
-    return {
-        id: order.id,
-        orderNo: order.orderNo,
-        activityTitle: order.activityTitle,
-        ownerName: order.ownerName,
-        followNo: order.followNo,
-        nickname: order.nickname,
-        goodsName: order.goodsName,
-        quantity: order.quantity,
-        orderTime: order.orderTime,
-        beforeInfo: receiver || '--',
-        afterInfo: '--',
-        remark: order.remark || '',
-        orderStatus: order.orderStatus,
-        auditStatus: '待审核',
-    }
-}
-
-async function loadAddressOrders() {
-    try {
-        const res = await fetchOrders()
-        rows.value = (res.data || []).map(mapOrderToAddressRow)
-    } catch {
-        rows.value = []
-    }
-}
-const currentRule = ref(ruleOptions[0])
+const currentRule = ref('--')
 const draftRule = ref(ruleOptions[0])
 const ruleDialogVisible = ref(false)
 const activeStatus = ref<'全部' | '待审核' | '已通过' | '已驳回'>('待审核')
@@ -158,15 +131,17 @@ const pagedRows = computed(() => {
     return filteredRows.value.slice(start, start + pageSize.value)
 })
 
+function notifyApiNotReady() {
+    ElMessage.warning(API_NOT_READY)
+}
+
 function openRuleDialog() {
-    draftRule.value = currentRule.value
+    draftRule.value = currentRule.value === '--' ? ruleOptions[0] : currentRule.value
     ruleDialogVisible.value = true
 }
 
 function saveRule() {
-    currentRule.value = draftRule.value
-    ruleDialogVisible.value = false
-    ElMessage.success('团员改地址审核规则已保存')
+    notifyApiNotReady()
 }
 
 function handleReset() {
@@ -174,14 +149,9 @@ function handleReset() {
     page.value = 1
 }
 
-function auditRow(row: ModifyAddressRecord, status: '已通过' | '已驳回') {
-    row.auditStatus = status
-    ElMessage.success(`订单 ${row.orderNo} 改地址申请${status}`)
+function auditRow(_row: ModifyAddressRecord, _status: '已通过' | '已驳回') {
+    notifyApiNotReady()
 }
-
-onMounted(() => {
-    void loadAddressOrders()
-})
 </script>
 
 <style scoped>
