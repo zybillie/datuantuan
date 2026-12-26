@@ -117,9 +117,10 @@ export function registerSettlementRoutes(app: FastifyInstance, db: DatabaseClien
 
   app.get<{ Querystring: Q }>('/api/platform/finance/debts', guard('finance:read'), async (request) => {
     const uid = num(request.query.user_id);
-    const list = uid
+    const rows = uid
       ? db.all<Row>('SELECT a.*, u.nickname FROM captain_wallet_accounts a LEFT JOIN users u ON u.id = a.user_id WHERE a.user_id = ? AND a.debt_fen > 0', [uid])
       : db.all<Row>('SELECT a.*, u.nickname FROM captain_wallet_accounts a LEFT JOIN users u ON u.id = a.user_id WHERE a.debt_fen > 0 ORDER BY a.debt_fen DESC');
+    const list = rows.map((row) => ({ ...row, withdraw_blocked: num(row.debt_fen) > 0 }));
     return withData({ list, total: list.length });
   });
 }

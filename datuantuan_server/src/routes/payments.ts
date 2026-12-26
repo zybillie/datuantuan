@@ -273,7 +273,17 @@ export function registerPaymentRoutes(app: FastifyInstance, db: DatabaseClient):
     return withData({ list, total: list.length });
   });
   app.get('/api/platform/payments/refunds', guard('finance:read'), async () => {
-    const list = db.all<Row>('SELECT * FROM payment_refunds ORDER BY id DESC LIMIT 200');
+    const list = db.all<Row>(
+      `SELECT r.*,
+              COALESCE(
+                (SELECT o.order_sn FROM orders o WHERE o.id = r.order_id),
+                (SELECT po.order_sn FROM payment_orders po WHERE r.payment_order_id > 0 AND po.id = r.payment_order_id),
+                (SELECT po.order_sn FROM payment_orders po WHERE r.out_trade_no != '' AND po.out_trade_no = r.out_trade_no),
+                ''
+              ) AS order_sn
+       FROM payment_refunds r
+       ORDER BY r.id DESC LIMIT 200`,
+    );
     return withData({ list, total: list.length });
   });
 
@@ -383,7 +393,12 @@ export function registerPaymentRoutes(app: FastifyInstance, db: DatabaseClient):
   });
 
   app.get<{ Params: { id: string }; Querystring: Q }>('/api/platform/payments/reconcile/batches/:id/diffs', guard('finance:read'), async (request) => {
-    const diffType = str(request.query.diff_type);
+    const diffTypeRaw = str(request.query.diff_type);
+    const diffTypeAlias: Record<string, string> = {
+      missing_remote: 'platform_only',
+      missing_local: 'channel_only',
+    };
+    const diffType = diffTypeAlias[diffTypeRaw] || diffTypeRaw;
     const params: Array<string | number> = [num(request.params.id)];
     let sql = 'SELECT * FROM payment_reconcile_items WHERE batch_id = ?';
     if (diffType) {
