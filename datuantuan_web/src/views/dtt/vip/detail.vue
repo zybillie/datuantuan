@@ -318,6 +318,15 @@ function isVipMember(member: MembershipMember, vipIds: Set<number>): boolean {
     return member.levelId > 0 && vipIds.has(member.levelId)
 }
 
+function membersOfDisplayedLevel(
+    list: MembershipMember[],
+    row: Pick<LevelRow, 'id' | 'isNonVip'>,
+    vipIds: Set<number>,
+): MembershipMember[] {
+    if (row.isNonVip) return list.filter((member) => !isVipMember(member, vipIds))
+    return list.filter((member) => member.levelId === row.id)
+}
+
 const vipLevelIds = computed(() => new Set(enabledLevels().map((lv) => lv.id)))
 
 const vipMemberTotal = computed(() => members.value.filter((m) => isVipMember(m, vipLevelIds.value)).length)
@@ -338,7 +347,7 @@ const levelRows = computed<LevelRow[]>(() => {
         level: lv.name || `等级${lv.levelNo || lv.id}`,
         growthRange: growthRangeOf(lv, sorted),
         benefit: benefitOf(lv),
-        count: members.value.filter((m) => m.levelId === lv.id).length,
+        count: membersOfDisplayedLevel(members.value, { id: lv.id, isNonVip: false }, vipLevelIds.value).length,
         minGrowth: lv.minGrowth,
         isNonVip: false,
     }))
@@ -348,7 +357,7 @@ const levelRows = computed<LevelRow[]>(() => {
         level: NON_VIP_LABEL,
         growthRange: '无',
         benefit: '不享折扣',
-        count: nonVipCount.value,
+        count: membersOfDisplayedLevel(members.value, { id: 0, isNonVip: true }, vipLevelIds.value).length,
         minGrowth: 0,
         isNonVip: true,
     })
@@ -364,7 +373,7 @@ const filteredAdjustMembers = computed(() => {
             const target = levelRows.value.find((lv) => lv.key === adjustFilterLevel.value)
             if (target?.isNonVip) {
                 if (isVipMember(row, vipLevelIds.value)) return false
-            } else if (target && row.levelId !== target.id) {
+            } else if (target && !membersOfDisplayedLevel([row], target, vipLevelIds.value).length) {
                 return false
             }
         }
@@ -540,12 +549,9 @@ async function openLevelDetail(row: LevelRow) {
     detailVisible.value = true
     detailLoading.value = true
     try {
-        if (row.isNonVip) {
-            const all = await fetchAllMembershipMembers()
-            selectedLevelMembers.value = all.filter((m) => !isVipMember(m, vipLevelIds.value))
-        } else {
-            selectedLevelMembers.value = await fetchAllMembershipMembers({ levelId: row.id })
-        }
+        const all = await fetchAllMembershipMembers()
+        members.value = all
+        selectedLevelMembers.value = membersOfDisplayedLevel(all, row, vipLevelIds.value)
     } catch (err) {
         selectedLevelMembers.value = []
         detailError.value = errorMessage(err, '会员详情加载失败')
