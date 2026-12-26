@@ -5,43 +5,38 @@
   "title": "积分商城订单",
   "route": "/orders/integral_order_list",
   "pageType": "list",
-  "tabs": [
+  "breadcrumb": "订单管理 > 积分商城订单",
+  "notice": {
+    "type": "warning",
+    "text": "用户真实手机号将改为“中间4位数字打码”的形式,同时新增“虚拟手机号”。",
+    "action": "前往查看"
+  },
+  "quickFilters": [
     "全部",
     "待发货",
     "超过72小时未发货",
     "即将逾期发货",
     "已逾期发货"
   ],
+  "tabs": [
+    "全部",
+    "待退款",
+    "已退款",
+    "已取消",
+    "备注"
+  ],
   "filters": [
     {
-      "key": "filter_0",
-      "label": "活动类型",
-      "type": "select",
-      "placeholder": "请输入搜索活动名称",
-      "readonly": true,
-      "required": false,
-      "options": []
-    },
-    {
-      "key": "filter_1",
-      "label": "供货团长",
-      "type": "select",
-      "placeholder": "请选择供货团长",
-      "readonly": false,
-      "required": false,
-      "options": []
-    },
-    {
-      "key": "filter_2",
+      "key": "activityTitle",
       "label": "活动名称",
-      "type": "input",
+      "type": "select",
       "placeholder": "请输入搜索活动名称",
       "readonly": false,
       "required": false,
       "options": []
     },
     {
-      "key": "filter_3",
+      "key": "orderType",
       "label": "订单类型",
       "type": "select",
       "placeholder": "请选择订单类型",
@@ -50,221 +45,202 @@
       "options": []
     },
     {
-      "key": "filter_4",
+      "key": "orderStatus",
       "label": "订单状态",
       "type": "select",
-      "placeholder": "请选择订单",
-      "readonly": true,
+      "placeholder": "全部",
+      "readonly": false,
       "required": false,
       "options": []
     },
     {
-      "key": "filter_5",
+      "key": "shipUrgency",
       "label": "发货时效",
       "type": "select",
-      "placeholder": "请选择",
-      "readonly": true,
+      "placeholder": "全部",
+      "readonly": false,
       "required": false,
       "options": []
     },
     {
-      "key": "filter_6",
+      "key": "logisticsType",
       "label": "物流类型",
       "type": "select",
-      "placeholder": "请选择物流类型",
-      "readonly": true,
+      "placeholder": "全部",
+      "readonly": false,
       "required": false,
       "options": []
     },
     {
-      "key": "filter_7",
+      "key": "followNoRange",
       "label": "自定义跟团号",
-      "type": "select",
-      "placeholder": "请选择商品",
+      "type": "range",
+      "placeholder": "开始跟团号 - 结束跟团号",
       "readonly": false,
       "required": false,
       "options": []
     },
     {
-      "key": "filter_8",
+      "key": "keyword",
       "label": "搜索",
-      "type": "select",
-      "placeholder": "请选择自提点(最多20个）",
+      "type": "input",
+      "placeholder": "跟团号/手机号/微信名/姓名/商品",
       "readonly": false,
       "required": false,
       "options": []
     },
     {
-      "key": "filter_9",
+      "key": "orderNo",
       "label": "订单编号",
-      "type": "select",
-      "placeholder": "请选择虚拟号状态",
-      "readonly": true,
+      "type": "input",
+      "placeholder": "请输入订单编号",
+      "readonly": false,
       "required": false,
       "options": []
     },
     {
-      "key": "filter_10",
+      "key": "goodsName",
       "label": "商品",
       "type": "select",
       "placeholder": "请选择商品",
-      "readonly": true,
+      "readonly": false,
       "required": false,
-      "options": []
+      "options": [],
+      "extraAction": "详情"
     },
     {
-      "key": "filter_11",
-      "label": "详情",
-      "type": "dateRange",
-      "placeholder": "开始时间 ~ 结束时间",
-      "readonly": true,
-      "required": false,
-      "options": []
-    },
-    {
-      "key": "filter_12",
+      "key": "siteNames",
       "label": "自提点",
       "type": "select",
-      "placeholder": "请选择",
-      "readonly": true,
+      "placeholder": "请选择自提点(最多20个)",
+      "readonly": false,
       "required": false,
       "options": []
     },
     {
-      "key": "filter_13",
+      "key": "virtualPhoneStatus",
       "label": "虚拟号状态",
       "type": "select",
-      "placeholder": "请选择虚拟号状态",
-      "readonly": true,
+      "placeholder": "全部",
+      "readonly": false,
       "required": false,
       "options": []
+    },
+    {
+      "key": "dateRange",
+      "label": "选择日期",
+      "type": "dateRange",
+      "placeholder": "近3个月内 + 日期范围",
+      "readonly": false,
+      "required": false,
+      "options": [
+        "近3个月内"
+      ]
     }
   ],
+  "queryButtons": [
+    "查询",
+    "重置"
+  ],
   "toolbarButtons": [
-    "前往查看",
     "批量导出订单",
     "批量申请虚拟号"
   ],
   "tableColumns": [
     {
-      "prop": "col_0",
+      "prop": "_selection",
+      "label": "勾选框",
+      "minWidth": 42
+    },
+    {
+      "prop": "activityTitle",
       "label": "活动标题",
       "minWidth": 120
     },
     {
-      "prop": "col_1",
+      "prop": "ownerName",
       "label": "所属团长",
-      "minWidth": 120
+      "minWidth": 80
     },
     {
-      "prop": "col_2",
+      "prop": "followNo",
       "label": "跟团号/昵称",
-      "minWidth": 150
-    },
-    {
-      "prop": "col_3",
-      "label": "收件人信息",
       "minWidth": 120
     },
     {
-      "prop": "col_4",
+      "prop": "receiver",
+      "label": "收件人信息",
+      "minWidth": 140
+    },
+    {
+      "prop": "goods",
       "label": "商品信息",
       "minWidth": 120
     },
     {
-      "prop": "col_5",
+      "prop": "amount",
       "label": "订单金额",
-      "minWidth": 120
+      "minWidth": 90
     },
     {
-      "prop": "col_6",
+      "prop": "logisticsType",
       "label": "物流类型",
-      "minWidth": 120
+      "minWidth": 90
     },
     {
-      "prop": "col_7",
+      "prop": "remark",
       "label": "备注",
-      "minWidth": 120
+      "minWidth": 80
     },
     {
-      "prop": "col_8",
+      "prop": "orderTime",
       "label": "下单时间",
-      "minWidth": 120
+      "minWidth": 100
     },
     {
-      "prop": "col_9",
+      "prop": "orderStatus",
       "label": "订单状态",
-      "minWidth": 120
+      "minWidth": 90
     },
     {
       "prop": "_actions",
       "label": "操作",
-      "fixed": "right",
-      "minWidth": 160
+      "minWidth": 140
     }
   ],
   "rowActions": [
-    "详情"
+    "详情",
+    "发货",
+    "取消"
   ],
+  "emptyText": "暂无数据",
+  "pagination": {
+    "totalText": "共有 0 条",
+    "pageSizeText": "每页 20 条",
+    "pageSize": 20
+  },
   "formFields": [],
   "apis": [
     {
-      "method": "POST",
-      "path": "/api/ktt_order/business/search/search_order_date_range",
-      "queryKeys": [],
-      "requestBodyKeys": [],
-      "status": 200,
-      "responseSchema": {
-        "success": "bool",
-        "error_code": "int",
-        "result": {
-          "date_range": "int"
-        }
-      }
-    },
-    {
-      "method": "POST",
-      "path": "/api/ktt_order/business/logistics/shipping_tutorial_tip",
-      "queryKeys": [],
-      "requestBodyKeys": [],
-      "status": 200,
-      "responseSchema": {
-        "success": "bool",
-        "error_code": "int",
-        "result": {
-          "has_tip": "bool"
-        }
-      }
-    },
-    {
-      "method": "POST",
-      "path": "/api/ktt_order/business/after_sales/tips",
-      "queryKeys": [],
-      "requestBodyKeys": [],
-      "status": 200,
-      "responseSchema": {
-        "success": "bool",
-        "error_code": "int",
-        "result": {
-          "display": "bool"
-        }
-      }
-    },
-    {
-      "method": "POST",
-      "path": "/api/ktt_group/activity_query/list_activity",
-      "queryKeys": [],
-      "requestBodyKeys": [
-        "with_ban_activity",
-        "display_type",
-        "page_number",
-        "page_size"
+      "method": "GET",
+      "path": "/api/points-mall/orders",
+      "queryKeys": [
+        "page",
+        "pageSize",
+        "status",
+        "keyword"
       ],
+      "requestBodyKeys": [],
       "status": 200,
       "responseSchema": {
         "success": "bool",
         "error_code": "int",
-        "result": []
+        "result": {
+          "page": "int",
+          "pageSize": "int",
+          "total": "int",
+          "list": []
+        }
       }
     }
   ],
@@ -272,6 +248,15 @@
   "screenshot": "screenshots/orders_integral_order_list.png",
   "meta": {
     "hasQueryReset": true,
+    "evidence": "orders_integral_order_list.png",
+    "evidenceNote": "验收依据是原图 orders_integral_order_list.png。旧 JSON 抓到的是团购订单页（面包屑为订单管理>团购订单，含蓝色包裹中心通知，以及活动类型、供货团长、售后状态）。",
+    "rowActionNote": "原图是空列表，不能证明原站没有行操作。当前页保留详情、发货、取消。有数据时的行样式复验标为无依据。",
+    "removedFromOldCapture": [
+      "活动类型",
+      "供货团长",
+      "售后状态",
+      "蓝色包裹中心通知"
+    ],
     "rawActionButtons": [
       "前往查看",
       "详情",
@@ -280,6 +265,6 @@
       "批量导出订单",
       "批量申请虚拟号"
     ],
-    "mainTextPreview": "订单管理>团购订单\n「包裹中心」功能升级！追踪发货物流，处理异常运单 更便捷！前往查看\n通知：用户真实手机号将改为“中间4位数字打码”的形式，同时新增“虚拟手机号”前往查看\n快速筛选\n全部\n待发货\n超过72小时未发货\n即将逾期发货\n已逾期发货\n活动类型\n供货团长\n活动名称\n订单类型\n订单状态\n发货时效\n物流类型\n自定义跟团号\n-\n搜索\n订单编号\n商品\n详情\n自提点\n虚拟号状态\n选择日期\n售后状态\n查询重置\n全部\n待退款\n已退款\n已取消\n备注\n批量导出订单\n批量申请虚拟号\n\t活动标题\t所属团长\t跟团号/昵称\t收件人信息\t商品信息\t订单金额\t物流类型\t备注\t下单时间\t订单状态\t操作\n暂无数据\n共有 0 条\n每页\n条"
+    "mainTextPreview": "订单管理>积分商城订单\n用户真实手机号将改为“中间4位数字打码”的形式,同时新增“虚拟手机号”。前往查看\n快速筛选\n全部\n待发货\n超过72小时未发货\n即将逾期发货\n已逾期发货\n活动名称\n订单类型\n订单状态\n发货时效\n物流类型\n自定义跟团号\n-\n搜索\n订单编号\n商品\n详情\n自提点\n虚拟号状态\n选择日期\n近3个月内\n查询重置\n全部\n待退款\n已退款\n已取消\n备注\n批量导出订单\n批量申请虚拟号\n勾选框\t活动标题\t所属团长\t跟团号/昵称\t收件人信息\t商品信息\t订单金额\t物流类型\t备注\t下单时间\t订单状态\t操作\n暂无数据\n共有 0 条\n每页 20 条"
   }
 }

@@ -476,6 +476,22 @@ export async function fetchPointsOrders(query: PointsOrderQuery = {}): Promise<P
   return mapPage(result, mapOrder, Number(params.page), Number(params.pageSize))
 }
 
+/** 拉取当前团长全部积分商城订单，供本页按原图筛选项做前端过滤。后端单页上限 100。 */
+export async function fetchAllPointsOrders(): Promise<PointsOrder[]> {
+  const pageSize = 100
+  const all: PointsOrder[] = []
+  let page = 1
+  let total = Infinity
+  while (all.length < total && page <= 50) {
+    const result = await fetchPointsOrders({ page, pageSize })
+    all.push(...result.list)
+    total = result.total
+    if (!result.list.length) break
+    page += 1
+  }
+  return all
+}
+
 export async function shipPointsOrder(id: number, payload: { expressCompany?: string; expressNo?: string }): Promise<PointsOrder> {
   const result = await apiRequest<Record<string, any>>({
     url: `/api/points-mall/orders/${id}/ship`,
