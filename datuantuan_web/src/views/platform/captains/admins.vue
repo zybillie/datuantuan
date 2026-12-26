@@ -20,35 +20,42 @@
         </div>
         <div class="platform-card">
             <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无团长管理员绑定" @retry="load">
-                <el-table :data="list" border>
-                    <el-table-column prop="captainName" label="所属团长" width="140" />
-                    <el-table-column label="管理员" min-width="160">
-                        <template #default="{ row }">
-                            <div>{{ row.adminName }}</div>
-                            <div class="platform-muted">{{ row.adminPhone }}</div>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="inviteType" label="邀请方式" width="120" />
-                    <el-table-column label="已开启权限" min-width="240">
-                        <template #default="{ row }">
-                            <div class="platform-chip-row">
-                                <el-tag v-if="row.permHomeManage" size="small">主页管理</el-tag>
-                                <el-tag v-if="row.permBizData" size="small">经营数据</el-tag>
-                                <el-tag v-if="row.permOrderManage" size="small">订单管理</el-tag>
-                                <el-tag v-if="row.permActivityManage" size="small">活动管理</el-tag>
-                                <el-tag v-if="row.permResellData" size="small">帮卖数据</el-tag>
-                                <el-tag v-if="row.permGroupManage" size="small">团购管理</el-tag>
-                            </div>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="status" label="状态" width="100" />
-                    <el-table-column prop="createdAt" label="绑定时间" width="160" />
-                    <el-table-column label="操作" width="120">
-                        <template #default="{ row }">
-                            <el-button link type="primary" @click="openPerm(row)">权限设置</el-button>
-                        </template>
-                    </el-table-column>
-                </el-table>
+                <div class="platform-table-scroll">
+                    <el-table :data="list" border>
+                        <el-table-column prop="captainName" label="所属团长" min-width="140" />
+                        <el-table-column label="管理员" min-width="160">
+                            <template #default="{ row }">
+                                <div>{{ row.adminName }}</div>
+                                <div class="platform-muted">{{ row.adminPhone }}</div>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="邀请方式" width="120">
+                            <template #default="{ row }">{{ captainAdminInviteText(row.inviteType) }}</template>
+                        </el-table-column>
+                        <el-table-column label="已开启权限" min-width="240">
+                            <template #default="{ row }">
+                                <div class="platform-chip-row">
+                                    <el-tag v-if="row.permHomeManage" size="small">主页管理</el-tag>
+                                    <el-tag v-if="row.permBizData" size="small">经营数据</el-tag>
+                                    <el-tag v-if="row.permOrderManage" size="small">订单管理</el-tag>
+                                    <el-tag v-if="row.permActivityManage" size="small">活动管理</el-tag>
+                                    <el-tag v-if="row.permResellData" size="small">帮卖数据</el-tag>
+                                    <el-tag v-if="row.permGroupManage" size="small">团购管理</el-tag>
+                                </div>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="状态" width="100">
+                            <template #default="{ row }">{{ captainAdminStatusText(row.status) }}</template>
+                        </el-table-column>
+                        <el-table-column prop="createdAt" label="绑定时间" min-width="160" />
+                        <el-table-column label="操作" width="120">
+                            <template #default="{ row }">
+                                <el-button v-if="canWrite" link type="primary" @click="openPerm(row)">权限设置</el-button>
+                                <span v-else class="platform-muted">只读</span>
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </div>
             </PlatformState>
         </div>
         <el-dialog v-model="visible" title="权限设置" width="480px">
@@ -68,11 +75,13 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
-import { HARD_ISOLATION_ITEMS } from '@/config/platformMenu'
+import { HARD_ISOLATION_ITEMS, canPlatform } from '@/config/platformMenu'
 import { errorMessage } from '@/api/platform/http'
+import { getPlatformActor } from '@/api/platform/auth'
+import { captainAdminInviteText, captainAdminStatusText } from '@/api/platform/labels'
 import { fetchCaptainAdminAuditLogs, fetchCaptainAdmins, updateCaptainAdminPerms } from '@/api/platform'
 import type { CaptainAdminRow } from '@/api/platform/types'
 
@@ -82,6 +91,7 @@ const list = ref<CaptainAdminRow[]>([])
 const keyword = ref('')
 const visible = ref(false)
 const current = ref<CaptainAdminRow | null>(null)
+const canWrite = computed(() => canPlatform(getPlatformActor(), 'captains:write'))
 const perm = reactive({
     permHomeManage: false,
     permBizData: false,

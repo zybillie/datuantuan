@@ -129,6 +129,7 @@ export interface ResellRelation {
     resellCaptainName: string
     supplyCaptainId: string
     supplyCaptainName: string
+    groupId: string
     groupName: string
     segment: string
     exclusiveCommissionRateBp: number

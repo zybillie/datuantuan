@@ -93,3 +93,26 @@
     flex-wrap: wrap;
     gap: 6px;
 }
+
+.platform-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.platform-table-scroll .el-table {
+    width: 100%;
+}
+
+.platform-ops {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+}
+
+.platform-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.4;
+}

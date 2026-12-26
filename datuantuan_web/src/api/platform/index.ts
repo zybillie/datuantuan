@@ -44,7 +44,7 @@ import type {
     SupplierSettlement,
     UnfreezeDueResult,
 } from './types'
-import { normalizeWithdrawStatus } from './labels'
+import { normalizeResellSegment, normalizeWithdrawStatus } from './labels'
 
 export type { PageResult }
 
@@ -200,6 +200,7 @@ function mapRelation(row: Record<string, unknown>): ResellRelation {
         resellCaptainName: str(row.resell_captain_nickname ?? row.resell_captain_name ?? row.resellCaptainName),
         supplyCaptainId: str(row.supply_captain_id ?? row.supplyCaptainId),
         supplyCaptainName: str(row.supply_captain_nickname ?? row.supply_captain_name ?? row.supplyCaptainName),
+        groupId: str(row.group_id ?? row.groupId, '0'),
         groupName: str(row.group_name ?? row.groupName, '未分组'),
         segment: str(row.ops_segment ?? row.segment ?? row.tier_label),
         exclusiveCommissionRateBp: num(row.exclusive_commission_rate_bp ?? row.exclusiveCommissionRateBp),
@@ -274,7 +275,7 @@ function mapLeaderboard(row: Record<string, unknown>): LeaderboardPeriod {
         payoutType: str(row.payout_type ?? row.payoutType, 'offline_wechat'),
         tierCount: num(row.tier_count ?? row.tierCount, tiers.length),
         participantCount: num(row.participant_count ?? row.participantCount),
-        status: str(row.status),
+        status: str(row.display_status ?? row.displayStatus ?? row.status),
         tiers,
     }
 }
@@ -297,11 +298,11 @@ function mapReputation(row: Record<string, unknown>): ReputationRow {
         reputationLevel: str(row.reputation_level ?? row.reputationLevel, 'none'),
         score: num(row.avg_score ?? row.score),
         goodCount: num(row.good_count ?? row.goodCount),
-        badCount: num(row.bad_comment_rate ?? row.bad_count ?? row.badCount),
-        commentCount: num(row.comment_count ?? row.commentCount),
+        badCount: num(row.bad_count ?? row.badCount),
+        commentCount: num(row.score_count ?? row.comment_count ?? row.commentCount),
         ship72hRate: num(row.ship_72h_rate ?? row.ship72hRate),
         aftersaleRate: num(row.aftersale_rate ?? row.aftersaleRate),
-        status: str(row.status, 'normal'),
+        status: str(row.effective_status ?? row.status ?? row.business_status, 'active'),
     }
 }
 
@@ -589,7 +590,11 @@ export async function auditPlatformCaptain(id: string, action: string) {
 
 export async function fetchResellRelations(params: Record<string, unknown>): Promise<PageResult<ResellRelation>> {
     const query = { ...params }
-    if (query.segment && !query.ops_segment) query.ops_segment = query.segment
+    const segment = normalizeResellSegment(str(query.segment || query.ops_segment))
+    if (segment) {
+        query.ops_segment = segment
+        query.segment = segment
+    }
     const result = await platformRequest({ url: '/api/platform/resell/relations', params: cleanParams(query) })
     return pickPage(result, mapRelation)
 }
@@ -605,9 +610,41 @@ export async function auditResellRelation(id: string, action: string) {
     return platformRequest({ url: `/api/platform/resell/relations/${id}/audit`, method: 'POST', data: { action: mapped } })
 }
 
+export async function fetchResellGroups(params: Record<string, unknown> = {}): Promise<Array<{ id: string; name: string; supplyCaptainId: string }>> {
+    const result = await platformRequest({ url: '/api/platform/resell/groups', params: cleanParams(params) })
+    return pickPage(result, (row) => ({
+        id: str(row.id),
+        name: str(row.name),
+        supplyCaptainId: str(row.supply_captain_id ?? row.supplyCaptainId),
+    })).list
+}
+
+async function resolveResellGroupId(supplyCaptainId: string, groupName: string, groupId?: unknown): Promise<number> {
+    if (groupId !== undefined && groupId !== null && String(groupId) !== '') return Number(groupId) || 0
+    const name = str(groupName)
+    if (!name || name === '未分组') return 0
+    if (!supplyCaptainId) throw new Error('缺少供货团长 ID，无法调整分组')
+    const groups = await fetchResellGroups({ supply_captain_id: supplyCaptainId })
+    const matched = groups.find((item) => item.name === name)
+    if (matched) return Number(matched.id) || 0
+    const created = asRecord(await platformRequest({
+        url: '/api/platform/resell/groups',
+        method: 'POST',
+        data: { supply_captain_id: Number(supplyCaptainId), name },
+    }))
+    const createdId = num(created.id)
+    if (!createdId) throw new Error('分组创建失败')
+    return createdId
+}
+
 export async function updateResellRelation(id: string, payload: Record<string, unknown>) {
-    if (payload.exclusive_commission_rate_bp !== undefined) {
-        return platformRequest({
+    const hasCommission = payload.exclusive_commission_rate_bp !== undefined
+    const hasGroup = payload.group_id !== undefined || payload.group_name !== undefined
+    if (!hasCommission && !hasGroup) {
+        return auditResellRelation(id, str(payload.audit_status || 'block'))
+    }
+    if (hasCommission) {
+        await platformRequest({
             url: '/api/platform/resell/exclusive-commission/batch',
             method: 'POST',
             data: {
@@ -617,10 +654,14 @@ export async function updateResellRelation(id: string, payload: Record<string, u
             },
         })
     }
-    if (payload.group_id !== undefined) {
-        return platformRequest({ url: `/api/platform/resell/relations/${id}/group`, method: 'PATCH', data: { group_id: payload.group_id } })
+    if (hasGroup) {
+        const groupId = await resolveResellGroupId(str(payload.supply_captain_id), str(payload.group_name), payload.group_id)
+        await platformRequest({
+            url: `/api/platform/resell/relations/${id}/group`,
+            method: 'PATCH',
+            data: { group_id: groupId },
+        })
     }
-    return auditResellRelation(id, str(payload.audit_status || 'block'))
 }
 
 export async function fetchCaptainAdmins(params: Record<string, unknown>): Promise<PageResult<CaptainAdminRow>> {

@@ -25,6 +25,95 @@ export const CAPTAIN_STATUS_LABELS: Record<string, string> = {
     paused: '休市',
 }
 
+export const REPUTATION_LEVEL_LABELS: Record<string, string> = {
+    none: '未评级',
+    silver: '白银',
+    gold: '黄金',
+    platinum: '铂金',
+    black_gold: '黑金',
+}
+
+export const RESELL_AUDIT_STATUS_LABELS: Record<string, string> = {
+    pending: '待审核',
+    approved: '已通过',
+    rejected: '已拒绝',
+    blocked: '已清退',
+}
+
+export const SUPPLY_AUDIT_STATUS_LABELS: Record<string, string> = {
+    pending: '待审',
+    approved: '已通过',
+    disabled: '已禁用',
+    rejected: '已拒绝',
+}
+
+export const RESELL_SEGMENT_LABELS: Record<string, string> = {
+    core: '核心前30%',
+    core_top30: '核心前30%',
+    middle: '中层30-70%',
+    middle_30_70: '中层30-70%',
+    tail: '尾部70-100%',
+    tail_70_100: '尾部70-100%',
+    rising: '高潜新秀',
+    rising_star: '高潜新秀',
+    declining: '下降需关注',
+    loyal: '连续12周高粘性',
+    core_partner: '核心合作',
+}
+
+export const RESELL_SEGMENT_FILTERS = [
+    { label: '核心前30%', value: 'core_top30' },
+    { label: '中层30-70%', value: 'middle_30_70' },
+    { label: '尾部70-100%', value: 'tail_70_100' },
+    { label: '高潜新秀', value: 'rising_star' },
+    { label: '下降需关注', value: 'declining' },
+    { label: '连续12周高粘性', value: 'loyal' },
+] as const
+
+export const CAPTAIN_ADMIN_STATUS_LABELS: Record<string, string> = {
+    invited: '待接受',
+    active: '已生效',
+    revoked: '已撤销',
+}
+
+export const CAPTAIN_ADMIN_INVITE_LABELS: Record<string, string> = {
+    member_select: '团员指定',
+    wechat_card: '微信名片',
+    member: '团员指定',
+}
+
+export const LEADERBOARD_STATUS_LABELS: Record<string, string> = {
+    draft: '草稿',
+    not_started: '未开始',
+    active: '进行中',
+    ended: '已结束',
+    void: '已作废',
+}
+
+export const LEADERBOARD_PAYOUT_LABELS: Record<string, string> = {
+    offline_wechat: '线下微信兑奖',
+    wallet: '平台余额发奖',
+    platform_balance: '平台余额发奖',
+}
+
+export const LEADERBOARD_REDEEM_LABELS: Record<string, string> = {
+    pending: '待兑奖',
+    claimed: '已兑奖',
+    unclaimed: '未兑奖',
+}
+
+export const REPUTATION_STATUS_LABELS: Record<string, string> = {
+    normal: '正常',
+    watch: '关注中',
+    frozen: '已冻结',
+    active: '正常营业',
+    pending_audit: '待审核',
+    closed_temp: '休市',
+    risk_frozen: '风控冻结',
+    disabled: '已停用',
+    paused: '休市',
+}
+
 export const PLATFORM_ERROR_MESSAGES: Record<number, string> = {
     40105: '平台已关闭免密快捷登录，请使用账号和密码登录',
     40341: '当前团长状态不允许该操作（休市、风控冻结或已停用）',
@@ -72,6 +161,65 @@ export function captainStatusType(status: string): 'warning' | 'success' | 'info
     if (status === 'closed_temp' || status === 'paused') return 'info'
     if (status === 'risk_frozen' || status === 'disabled') return 'danger'
     return 'info'
+}
+
+function labelOf(map: Record<string, string>, value: string, fallback = '—'): string {
+    const key = String(value || '').trim()
+    if (!key) return fallback
+    return map[key] || key
+}
+
+export function reputationLevelText(level: string): string {
+    return labelOf(REPUTATION_LEVEL_LABELS, level)
+}
+
+export function resellAuditStatusText(status: string): string {
+    return labelOf(RESELL_AUDIT_STATUS_LABELS, status)
+}
+
+export function resellSegmentText(segment: string): string {
+    return labelOf(RESELL_SEGMENT_LABELS, segment, '未分层')
+}
+
+export function captainAdminStatusText(status: string): string {
+    return labelOf(CAPTAIN_ADMIN_STATUS_LABELS, status)
+}
+
+export function captainAdminInviteText(inviteType: string): string {
+    return labelOf(CAPTAIN_ADMIN_INVITE_LABELS, inviteType)
+}
+
+export function leaderboardStatusText(status: string): string {
+    return labelOf(LEADERBOARD_STATUS_LABELS, status)
+}
+
+export function leaderboardPayoutText(payoutType: string): string {
+    return labelOf(LEADERBOARD_PAYOUT_LABELS, payoutType)
+}
+
+export function leaderboardRedeemText(status: string): string {
+    return labelOf(LEADERBOARD_REDEEM_LABELS, status)
+}
+
+export function reputationStatusText(status: string): string {
+    return labelOf(REPUTATION_STATUS_LABELS, status)
+}
+
+export function reputationStatusType(status: string): 'warning' | 'success' | 'info' | 'danger' | '' {
+    if (status === 'watch') return 'warning'
+    if (status === 'frozen' || status === 'risk_frozen' || status === 'disabled') return 'danger'
+    if (status === 'pending_audit') return 'warning'
+    if (status === 'closed_temp' || status === 'paused') return 'info'
+    return 'success'
+}
+
+export function normalizeResellSegment(segment: string): string {
+    const value = String(segment || '').trim()
+    if (value === 'core') return 'core_top30'
+    if (value === 'middle') return 'middle_30_70'
+    if (value === 'tail') return 'tail_70_100'
+    if (value === 'rising') return 'rising_star'
+    return value
 }
 
 export function normalizeWithdrawStatus(raw: unknown): string {
