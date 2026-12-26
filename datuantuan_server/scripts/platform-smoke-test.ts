@@ -147,6 +147,25 @@ async function run() {
     assert.equal((await call('POST', '/api/platform/activities/8209/govern', admin, { action: 'approve' })).result.audit_status, 'approved');
     step('团购治理：置顶 / 下架 / 恢复 / 审核');
 
+    // ---------- 团购 tab：置顶 / 回收站 ----------
+    db.run('UPDATE activities SET is_deleted = 1 WHERE id = 8202');
+    const actsAll = await call('GET', '/api/platform/activities?tab=all&page_size=50', admin);
+    const actsPinned = await call('GET', '/api/platform/activities?tab=pinned&page_size=50', admin);
+    const actsRecycle = await call('GET', '/api/platform/activities?tab=recycle&page_size=50', admin);
+    assert.equal(actsAll.status, 200, JSON.stringify(actsAll.body));
+    assert.equal(actsPinned.status, 200, JSON.stringify(actsPinned.body));
+    assert.equal(actsRecycle.status, 200, JSON.stringify(actsRecycle.body));
+    const allIds = (actsAll.result.list as Json[]).map((a) => Number(a.id));
+    const pinnedIds = (actsPinned.result.list as Json[]).map((a) => Number(a.id));
+    const recycleIds = (actsRecycle.result.list as Json[]).map((a) => Number(a.id));
+    assert.ok(allIds.includes(8201), '全部列表应包含已置顶团购 8201');
+    assert.ok(!allIds.includes(8202), '全部列表不应包含回收站团购 8202');
+    assert.deepEqual(pinnedIds, [8201], '置顶 tab 只返回 is_pinned=1 的团购，got ' + JSON.stringify(pinnedIds));
+    assert.ok((actsPinned.result.list as Json[]).every((a) => Number(a.is_pinned) === 1 && Number(a.is_deleted) === 0));
+    assert.deepEqual(recycleIds, [8202], '回收站 tab 只返回 is_deleted=1 的团购，got ' + JSON.stringify(recycleIds));
+    db.run('UPDATE activities SET is_deleted = 0 WHERE id = 8202');
+    step('团购列表 tab=pinned / tab=recycle 与全部列表结果不同');
+
     // ---------- 商品 ----------
     const created = await call('POST', '/api/platform/goods', admin, { title: '总部货盘·测试商品', price_fen: 5000, cost_price_fen: 3000, min_price_fen: 4500, stock: 10 });
     assert.equal(created.status, 200);
@@ -232,6 +251,52 @@ async function run() {
     const comp = await call('POST', '/api/platform/compliance/1/handle', admin, { action: 'resolve', penalty: 'limit_open_group', remark: '已督促发货' });
     assert.equal(comp.result.status, 'resolved');
     step('结算单冻结/解冻、财务对账公式、合规风控处置');
+
+    // ---------- 欠款拦截 / 退款单号 / 对账差异别名 ----------
+    db.run("INSERT OR IGNORE INTO captain_wallet_accounts (user_id, frozen_balance_fen, debt_fen, updated_at) VALUES (9101, 0, 0, datetime('now'))");
+    db.run("UPDATE captain_wallet_accounts SET debt_fen = 1800, updated_at = datetime('now') WHERE user_id = 9101");
+    const debts = await call('GET', '/api/platform/finance/debts', finance);
+    assert.equal(debts.status, 200, JSON.stringify(debts.body));
+    const debtRow = (debts.result.list as Json[]).find((row) => Number(row.user_id) === 9101);
+    assert.ok(debtRow, '欠款列表应包含 9101');
+    assert.equal(debtRow.withdraw_blocked, true, JSON.stringify(debtRow));
+    db.run("UPDATE captain_wallet_accounts SET debt_fen = 0, updated_at = datetime('now') WHERE user_id = 9101");
+    step('有欠款的团长 /api/platform/finance/debts 返回 withdraw_blocked=true');
+
+    const seedOrder = db.get<Json>('SELECT id, order_sn, paid_amount_fen FROM orders ORDER BY id LIMIT 1')!;
+    db.run(
+      "INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, paid_at) VALUES (?, ?, ?, ?, 'paid', 'mock', datetime('now'))",
+      ['PT' + seedOrder.order_sn, seedOrder.id, seedOrder.order_sn, seedOrder.paid_amount_fen],
+    );
+    const payOrderId = Number(db.get<{ id: number }>('SELECT id FROM payment_orders WHERE out_trade_no = ?', ['PT' + seedOrder.order_sn])?.id);
+    db.run(
+      "INSERT INTO payment_refunds (out_refund_no, payment_order_id, out_trade_no, order_id, refund_amount_fen, status, reason) VALUES (?, ?, ?, ?, ?, 'success', 'smoke')",
+      ['RF-SMOKE-1', payOrderId, 'PT' + seedOrder.order_sn, seedOrder.id, 100],
+    );
+    const refunds = await call('GET', '/api/platform/payments/refunds', finance);
+    assert.equal(refunds.status, 200, JSON.stringify(refunds.body));
+    const refundRow = (refunds.result.list as Json[]).find((row) => String(row.out_refund_no) === 'RF-SMOKE-1');
+    assert.ok(refundRow, JSON.stringify(refunds.result.list));
+    assert.equal(String(refundRow.order_sn), String(seedOrder.order_sn), JSON.stringify(refundRow));
+    step('退款单列表返回 order_sn');
+
+    const imp = await call('POST', '/api/platform/payments/reconcile/import', finance, {
+      bill_date: '',
+      bill_type: 'all',
+      rows: [{ out_trade_no: 'CHANNEL_ONLY_SMOKE', amount_fen: 100 }],
+    });
+    assert.equal(imp.status, 200, JSON.stringify(imp.body));
+    const batchId = String(imp.result.id);
+    const missingRemote = await call('GET', '/api/platform/payments/reconcile/batches/' + batchId + '/diffs?diff_type=missing_remote', finance);
+    const missingLocal = await call('GET', '/api/platform/payments/reconcile/batches/' + batchId + '/diffs?diff_type=missing_local', finance);
+    const platformOnly = await call('GET', '/api/platform/payments/reconcile/batches/' + batchId + '/diffs?diff_type=platform_only', finance);
+    assert.equal(missingRemote.status, 200, JSON.stringify(missingRemote.body));
+    assert.ok(missingRemote.result.total >= 1, 'missing_remote 应命中 platform_only，got ' + JSON.stringify(missingRemote.result));
+    assert.ok((missingRemote.result.list as Json[]).every((row) => row.diff_type === 'platform_only'));
+    assert.equal(missingRemote.result.total, platformOnly.result.total);
+    assert.ok(missingLocal.result.total >= 1, 'missing_local 应命中 channel_only，got ' + JSON.stringify(missingLocal.result));
+    assert.ok((missingLocal.result.list as Json[]).every((row) => row.diff_type === 'channel_only'));
+    step('对账差异 missing_remote 映射 platform_only，missing_local 映射 channel_only');
 
     // ---------- 设置 ----------
     const settings = await call('GET', '/api/platform/settings', admin);

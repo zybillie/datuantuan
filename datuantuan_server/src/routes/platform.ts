@@ -270,8 +270,10 @@ export function registerPlatformRoutes(app: FastifyInstance, db: DatabaseClient)
   // ======================= 团购管理 =======================
   app.get<{ Querystring: Q }>('/api/platform/activities', guard('activities:read'), async (request) => {
     const q = request.query || {};
-    const where = ['a.is_deleted = 0'];
+    const tab = str(q.tab);
+    const where = [tab === 'recycle' ? 'a.is_deleted = 1' : 'a.is_deleted = 0'];
     const p: unknown[] = [];
+    if (tab === 'pinned') where.push('a.is_pinned = 1');
     const kw = str(q.keyword);
     if (kw) {
       where.push('(a.title LIKE ? OR CAST(a.id AS TEXT) = ?)');
