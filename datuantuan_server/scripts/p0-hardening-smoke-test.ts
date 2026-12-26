@@ -145,6 +145,7 @@ async function run() {
     const o2 = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9304, qty: 1 });
     assert.equal(o2.status, 200, JSON.stringify(o2.body));
     const buyer2 = await devLogin(Number(o2.result.order.buyer_id));
+    db.run("UPDATE orders SET status = 30, shipped_at = datetime('now') WHERE id = ?", [Number(o2.result.order.id)]);
     const rc2 = await call('POST', '/api/platform/orders/' + o2.result.order.id + '/confirm-receipt', admin);
     assert.equal(rc2.status, 200, JSON.stringify(rc2.body));
     void buyer2;

@@ -18,6 +18,43 @@ const num = (v: unknown, d = 0) => {
   return Number.isFinite(n) ? n : d;
 };
 
+type ForceRefundMode = 'cancel_and_refund' | 'refund_only';
+type ForceRefundResolved =
+  | { ok: true; mode: ForceRefundMode; amountFen: number; requestedMode: string }
+  | { ok: false; http: number; code: number; msg: string };
+
+/** 平台强退：full=全额取消并退款，partial=部分仅退款；兼容既有 cancel_and_refund / refund_only */
+function resolveForceRefund(b: Q, order: Row): ForceRefundResolved {
+  const raw = String(b.refund_mode || '').trim();
+  const remaining = Math.max(0, num(order.paid_amount_fen) - num(order.refund_amount_fen));
+  const amountPresent = b.refund_amount_fen !== undefined && b.refund_amount_fen !== null;
+  const amountFen = amountPresent ? Number(b.refund_amount_fen) : 0;
+
+  if (raw === 'full') {
+    if (remaining <= 0) return { ok: false, http: 400, code: 40001, msg: '退款金额须大于 0' };
+    if (amountPresent && amountFen !== remaining) {
+      return { ok: false, http: 400, code: 40002, msg: '全额退款金额须等于可退余额' };
+    }
+    return { ok: true, mode: 'cancel_and_refund', amountFen: remaining, requestedMode: 'full' };
+  }
+  if (raw === 'partial') {
+    if (!amountPresent) return { ok: false, http: 400, code: 40001, msg: '部分退款须填写退款金额' };
+    if (amountFen >= remaining) {
+      return { ok: false, http: 400, code: 40002, msg: '部分退款金额须小于可退余额，全额请使用 full' };
+    }
+    return { ok: true, mode: 'refund_only', amountFen, requestedMode: 'partial' };
+  }
+  if (raw === 'cancel_and_refund' || raw === 'refund_only' || raw === '') {
+    return {
+      ok: true,
+      mode: raw === 'cancel_and_refund' ? 'cancel_and_refund' : 'refund_only',
+      amountFen,
+      requestedMode: raw || 'refund_only',
+    };
+  }
+  return { ok: false, http: 400, code: 40001, msg: 'refund_mode 须为 full / partial / cancel_and_refund / refund_only' };
+}
+
 export function registerSettlementRoutes(app: FastifyInstance, db: DatabaseClient): void {
   const guard = (perm: string) => ({ preHandler: requirePlatformPermission(db, perm) });
 
@@ -48,6 +85,11 @@ export function registerSettlementRoutes(app: FastifyInstance, db: DatabaseClien
   app.post<{ Params: { id: string } }>('/api/platform/orders/:id/confirm-receipt', guard('fulfillment:write'), async (request, reply) => {
     const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [num(request.params.id)]);
     if (!order) return reply.code(404).send(fail(40404, '订单不存在'));
+    // 平台代确认仅允许已发货(30)或已完成(40)；待发货(20)等状态一律拒绝
+    const status = Number(order.status);
+    if (status !== 30 && status !== 40) {
+      return reply.code(409).send(fail(40901, '仅已发货或已完成订单可代确认收货'));
+    }
     const r = confirm(order);
     return withData({ order: db.get('SELECT * FROM orders WHERE id = ?', [Number(order.id)]), ...r });
   });
@@ -61,10 +103,16 @@ export function registerSettlementRoutes(app: FastifyInstance, db: DatabaseClien
     if (b.refund_amount_fen !== undefined && b.refund_amount_fen !== null && !isPositiveAmountFen(b.refund_amount_fen)) {
       return reply.code(400).send(fail(40001, '退款金额须为正整数（单位：分）'));
     }
-    const mode = String(b.refund_mode || '') === 'cancel_and_refund' ? 'cancel_and_refund' : 'refund_only';
-    const r = executeRefund(db, order, mode, b.refund_amount_fen !== undefined && b.refund_amount_fen !== null ? Number(b.refund_amount_fen) : 0, 0, { force: true });
+    const resolved = resolveForceRefund(b, order);
+    if (!resolved.ok) return reply.code(resolved.http).send(fail(resolved.code, resolved.msg));
+    const r = executeRefund(db, order, resolved.mode, resolved.amountFen, 0, { force: true });
     if (!r.ok) return reply.code(r.http || 400).send(fail(r.code || 40000, r.msg || '退款失败'));
-    return withData({ ...(r.data || {}), refund_amount_fen: r.data?.refund_amount_fen, debt_created: r.data?.debt_created || [] });
+    return withData({
+      ...(r.data || {}),
+      refund_amount_fen: r.data?.refund_amount_fen,
+      debt_created: r.data?.debt_created || [],
+      requested_refund_mode: resolved.requestedMode,
+    });
   });
 
   app.get<{ Querystring: Q }>('/api/platform/finance/debts', guard('finance:read'), async (request) => {
