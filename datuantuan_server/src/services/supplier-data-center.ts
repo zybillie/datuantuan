@@ -57,9 +57,7 @@ interface AftersaleRow {
   captain_shop_name: string;
 }
 
-const PAID_STATUSES = new Set([20, 30, 40, 60]);
 const CANCELLED_STATUS = 50;
-const UNPAID_STATUS = 10;
 
 function asInt(value: unknown, fallback = 0): number {
   const n = Number(value);
@@ -76,12 +74,11 @@ function leaderName(row: { captain_shop_name?: string; captain_nickname?: string
 
 function isPaid(row: SupplierItemRow): boolean {
   if (row.status === CANCELLED_STATUS) return false;
-  return PAID_STATUSES.has(row.status) || Number(row.paid_amount_fen) > 0 || asText(row.paid_at) !== '';
+  return Number(row.paid_amount_fen) > 0 || asText(row.paid_at) !== '';
 }
 
 function isUnpaid(row: SupplierItemRow): boolean {
-  if (row.status === CANCELLED_STATUS || row.status === 60) return false;
-  if (row.status === UNPAID_STATUS) return true;
+  if (row.status === CANCELLED_STATUS) return false;
   return !isPaid(row);
 }
 

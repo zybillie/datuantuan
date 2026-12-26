@@ -19,11 +19,12 @@ async function run() {
     logger: false,
   });
 
-  const call = async (method: string, url: string, token?: string) => {
+  const call = async (method: string, url: string, token?: string, payload?: unknown) => {
     const res = await app.inject({
       method: method as never,
       url,
       headers: token ? { authorization: 'Bearer ' + token } : {},
+      payload: payload as never,
     });
     let body: Json = {};
     try {
@@ -245,6 +246,54 @@ async function run() {
     const leak = await call('GET', '/api/supplier/data-center/goods?goodsId=8121', tokenB);
     assert.equal(leak.result.total, 0);
     assert.deepEqual(leak.result.list, []);
+
+    const unpaidBeforeShip = await call('GET', '/api/supplier/stats', tokenA);
+    const salesBeforeShip = Number(unpaidBeforeShip.result.salesAmountFen);
+    const unpaidAmountBeforeShip = Number(unpaidBeforeShip.result.unpaidAmountFen);
+    const unpaidCountBeforeShip = Number(unpaidBeforeShip.result.unpaidCount);
+    assert.ok(unpaidAmountBeforeShip > 0, 'precondition: unpaid amount must be > 0');
+
+    db.run(
+      `INSERT INTO orders (id, order_sn, activity_id, captain_id, buyer_id, buyer_nickname, total_amount_fen, paid_amount_fen, refund_amount_fen, status, paid_at, created_at)
+       VALUES (7006, 'DCORDER7006', 8206, 1, 2, '林小满', 4590, 0, 0, 10, '', '2026-12-23 09:00:00')`,
+    );
+    db.run(
+      `INSERT INTO order_items (order_id, goods_id, goods_title, price_fen, quantity, subtotal_fen)
+       VALUES (7006, 8121, '甲苹果', 4590, 1, 4590)`,
+    );
+
+    const unpaidAfterCreate = await call('GET', '/api/supplier/stats', tokenA);
+    assert.equal(unpaidAfterCreate.result.unpaidCount, unpaidCountBeforeShip + 1);
+    assert.equal(unpaidAfterCreate.result.unpaidAmountFen, unpaidAmountBeforeShip + 4590);
+    assert.equal(unpaidAfterCreate.result.salesAmountFen, salesBeforeShip);
+
+    const shipUnpaid = await call('PUT', '/api/orders/7006/status', captainToken, {
+      status: 30,
+      expressCompany: 'SF',
+      expressNo: 'SF7006',
+    });
+    assert.equal(shipUnpaid.status, 200, JSON.stringify(shipUnpaid.body));
+    const shippedRow = db.get<{ status: number; paid_amount_fen: number; paid_at: string }>(
+      'SELECT status, paid_amount_fen, paid_at FROM orders WHERE id = 7006',
+    );
+    assert.equal(Number(shippedRow?.status), 30);
+    assert.equal(Number(shippedRow?.paid_amount_fen), 0);
+    assert.equal(String(shippedRow?.paid_at || ''), '');
+
+    const unpaidAfterShip = await call('GET', '/api/supplier/stats', tokenA);
+    assert.equal(unpaidAfterShip.result.unpaidCount, unpaidCountBeforeShip + 1);
+    assert.equal(unpaidAfterShip.result.unpaidAmountFen, unpaidAmountBeforeShip + 4590);
+    assert.notEqual(unpaidAfterShip.result.unpaidAmountFen, 0);
+    assert.equal(unpaidAfterShip.result.salesAmountFen, salesBeforeShip);
+    assert.equal(unpaidAfterShip.result.unpaidShippedCount, Number(unpaidBeforeShip.result.unpaidShippedCount) + 1);
+
+    const unpaidListAfterShip = await call('GET', '/api/supplier/data-center/unpaid', tokenA);
+    assert.equal(unpaidListAfterShip.result.list[0].unpaidCount, unpaidCountBeforeShip + 1);
+    assert.equal(unpaidListAfterShip.result.list[0].unpaidAmountFen, unpaidAmountBeforeShip + 4590);
+    assert.ok(Number(unpaidListAfterShip.result.list[0].unpaidShippedCount) >= 2);
+
+    const salesAfterShip = await call('GET', '/api/supplier/data-center/sales', tokenA);
+    assert.equal(salesAfterShip.result.summary.salesAmountFen, salesBeforeShip);
 
     console.log('SUPPLIER DATA CENTER SMOKE PASSED');
   } finally {
