@@ -347,6 +347,27 @@ async function run() {
     assert.equal(captainSettleCreateRes.statusCode, 403);
     assert.equal(captainSettleCreateRes.json().error_code, 40302);
 
+    const emptySettleRes = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/settlements',
+      headers: supplierHeaders,
+      payload: { periodStart: '2026-01-01', periodEnd: '2026-12-31' },
+    });
+    assert.equal(emptySettleRes.statusCode, 409);
+    db.run(
+      `INSERT INTO goods (captain_id, title, price_fen, stock, status, source_type, supplier_id, cost_price_fen)
+       VALUES (1, '冒烟供货苹果', 1200, 10, 1, 'supplier', 9401, 600)`,
+    );
+    const supplierGoodsId = Number(db.get<{ id: number }>('SELECT id FROM goods WHERE supplier_id = 9401 ORDER BY id DESC LIMIT 1')?.id);
+    db.run(
+      `INSERT INTO orders (order_sn, captain_id, buyer_id, buyer_nickname, total_amount_fen, paid_amount_fen, status, created_at, paid_at, cost_amount_fen)
+       VALUES ('SMOKE-SUP-1', 1, 2, '林小满', 1200, 1200, 40, '2026-06-01 10:00:00', '2026-06-01 10:00:00', 600)`,
+    );
+    const supplierOrderId = Number(db.get<{ id: number }>("SELECT id FROM orders WHERE order_sn = 'SMOKE-SUP-1'")?.id);
+    db.run(
+      'INSERT INTO order_items (order_id, goods_id, goods_title, price_fen, quantity, subtotal_fen) VALUES (?, ?, ?, 1200, 1, 1200)',
+      [supplierOrderId, supplierGoodsId, '冒烟供货苹果'],
+    );
     const createSettleRes = await app.inject({
       method: 'POST',
       url: '/api/supplier/settlements',
@@ -356,8 +377,21 @@ async function run() {
     assert.equal(createSettleRes.statusCode, 201);
     const settleId = createSettleRes.json().result.id;
     assert.equal(createSettleRes.json().result.order_count, 1);
-    assert.equal(createSettleRes.json().result.amount_fen, 7480);
+    assert.equal(createSettleRes.json().result.amount_fen, 600);
     assert.equal(createSettleRes.json().result.supplier_id, 9401);
+    const forgedSettleRes = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/settlements',
+      headers: supplierHeaders,
+      payload: { periodStart: '2026-01-01', periodEnd: '2026-12-31', orderCount: 9, amountFen: 1 },
+    });
+    assert.equal(forgedSettleRes.statusCode, 409);
+    const captainFundsRes = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/funds',
+      headers: authHeaders,
+    });
+    assert.equal(captainFundsRes.statusCode, 403);
 
     // Verify empty body with Content-Type: application/json does not fail with FST_ERR_CTP_EMPTY_JSON_BODY
     const selfSettleRes = await app.inject({
@@ -367,6 +401,9 @@ async function run() {
       payload: '',
     });
     assert.equal(selfSettleRes.statusCode, 403);
+    db.run(
+      "INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark) VALUES (1, 'adjust', 'SMOKE_SUP_SETTLE', 600, (SELECT COALESCE(SUM(amount_fen),0)+600 FROM wallet_ledgers WHERE user_id = 1), '供应商结算冒烟补足团长余额')",
+    );
     const settleDoneRes = await app.inject({
       method: 'PUT',
       url: `/api/supplier/settlements/${settleId}/settle`,
@@ -375,6 +412,7 @@ async function run() {
     });
     assert.equal(settleDoneRes.statusCode, 200);
     assert.equal(settleDoneRes.json().result.status, 2);
+    assert.equal(settleDoneRes.json().result.settle_status, 'settled');
 
     const listSettleRes = await app.inject({
       method: 'GET',
@@ -382,7 +420,7 @@ async function run() {
       headers: supplierHeaders,
     });
     assert.equal(listSettleRes.statusCode, 200);
-    assert.equal(listSettleRes.json().result.summary.settledAmountFen, 7480);
+    assert.equal(listSettleRes.json().result.summary.settledAmountFen, 600);
     assert.equal(
       (listSettleRes.json().result.list || []).every((row: { supplier_id: number }) => Number(row.supplier_id) === 9401),
       true,

@@ -77,7 +77,13 @@ async function run() {
       });
       assert.equal(create.status, 403, 'non-supplier settlement create must be 403');
       assert.equal(create.body.error_code, 40302);
+
+      const funds = await call('GET', '/api/supplier/funds', token);
+      assert.equal(funds.status, 403, 'non-supplier settlement funds must be 403');
+      assert.equal(funds.body.error_code, 40302);
     }
+    const unauthFunds = await call('GET', '/api/supplier/funds');
+    assert.equal(unauthFunds.status, 401);
 
     const listA = await call('GET', '/api/supplier/settlements', supplierA);
     assert.equal(listA.status, 200, JSON.stringify(listA.body));
@@ -117,6 +123,26 @@ async function run() {
       '供货商B不得看到供货商A的结算单',
     );
 
+    const emptyA = await call('POST', '/api/supplier/settlements', supplierA, {
+      periodStart: '2026-05-01',
+      periodEnd: '2026-05-31',
+      orderCount: 4,
+      amountFen: 4400,
+    });
+    assert.equal(emptyA.status, 409, JSON.stringify(emptyA.body));
+    db.run(
+      `INSERT INTO goods (id, captain_id, title, price_fen, stock, status, source_type, supplier_id, cost_price_fen)
+       VALUES (97001, 501, '角色冒烟供货商品', 900, 10, 1, 'supplier', 9401, 450)`,
+    );
+    db.run(
+      `INSERT INTO orders (order_sn, captain_id, buyer_id, total_amount_fen, paid_amount_fen, status, created_at, paid_at, cost_amount_fen)
+       VALUES ('ROLE-SUP-1', 501, 601, 900, 900, 40, '2026-05-10 10:00:00', '2026-05-10 10:00:00', 450)`,
+    );
+    const roleOrder = db.get<{ id: number }>("SELECT id FROM orders WHERE order_sn = 'ROLE-SUP-1'")!;
+    db.run(
+      'INSERT INTO order_items (order_id, goods_id, goods_title, price_fen, quantity, subtotal_fen) VALUES (?, 97001, ?, 900, 1, 900)',
+      [roleOrder.id, '角色冒烟供货商品'],
+    );
     const createdA = await call('POST', '/api/supplier/settlements', supplierA, {
       periodStart: '2026-05-01',
       periodEnd: '2026-05-31',
@@ -125,13 +151,23 @@ async function run() {
     });
     assert.equal(createdA.status, 201, JSON.stringify(createdA.body));
     assert.equal(Number(createdA.result.supplier_id), 9401);
-    assert.equal(Number(createdA.result.amount_fen), 4400);
+    assert.equal(Number(createdA.result.amount_fen), 450);
+    assert.equal(Number(createdA.result.order_count), 1);
+    const overlapA = await call('POST', '/api/supplier/settlements', supplierA, {
+      periodStart: '2026-05-15',
+      periodEnd: '2026-06-15',
+      amountFen: 1,
+    });
+    assert.equal(overlapA.status, 409, JSON.stringify(overlapA.body));
 
     const settleId = Number(createdA.result.id);
     const captainSettle = await call('PUT', '/api/supplier/settlements/' + settleId + '/settle', captain, {});
     assert.equal(captainSettle.status, 403);
     const supplierSettle = await call('PUT', '/api/supplier/settlements/' + settleId + '/settle', supplierA, {});
     assert.equal(supplierSettle.status, 403);
+    db.run(
+      "INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark) VALUES (501, 'adjust', 'ROLE_SETTLE', 450, 450, '角色冒烟结算余额')",
+    );
     const adminSettle = await call('PUT', '/api/supplier/settlements/' + settleId + '/settle', admin, {});
     assert.equal(adminSettle.status, 200, JSON.stringify(adminSettle.body));
     assert.equal(Number(adminSettle.result.status), 2);

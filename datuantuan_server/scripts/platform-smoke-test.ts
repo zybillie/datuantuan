@@ -367,10 +367,28 @@ async function run() {
     const owner = await devLogin(9101);
     assert.equal((await call('GET', '/api/captain/wallet/ledgers', owner)).status, 200);
     assert.equal((await call('GET', '/api/captain/orders/personal', owner)).status, 200);
+    const settle2 = db.get<{ amount_fen: number; captain_id: number; supplier_id: number }>(
+      'SELECT amount_fen, captain_id, supplier_id FROM supplier_settlements WHERE id = 2',
+    )!;
+    const capBalBeforePay = Number(db.get<{ b: number }>('SELECT COALESCE(SUM(amount_fen),0) AS b FROM wallet_ledgers WHERE user_id = ?', [settle2.captain_id])?.b ?? 0);
+    if (capBalBeforePay < Number(settle2.amount_fen)) {
+      const topUp = Number(settle2.amount_fen) - capBalBeforePay;
+      db.run(
+        "INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark) VALUES (?, 'adjust', 'SMOKE_SETTLE_TOPUP', ?, ?, '结算支付冒烟补足余额')",
+        [settle2.captain_id, topUp, capBalBeforePay + topUp],
+      );
+    }
     const pay = await call('POST', '/api/captain/supplier-settlements/2/pay', owner, { pay_channel: 'balance' });
     assert.equal(pay.status, 200);
     assert.equal(pay.result.settle_status, 'settled');
     assert.ok(pay.result.platform_subsidy_fen > 0, '余额支付正常结算单平台补贴 0.6%');
+    const capBalAfterPay = Number(db.get<{ b: number }>('SELECT COALESCE(SUM(amount_fen),0) AS b FROM wallet_ledgers WHERE user_id = ?', [settle2.captain_id])?.b ?? 0);
+    if (capBalAfterPay !== capBalBeforePay) {
+      db.run(
+        "INSERT INTO wallet_ledgers (user_id, biz_type, biz_id, amount_fen, balance_after_fen, remark) VALUES (?, 'adjust', 'SMOKE_SETTLE_RESTORE', ?, ?, '结算支付冒烟后恢复原余额')",
+        [settle2.captain_id, capBalBeforePay - capBalAfterPay, capBalBeforePay],
+      );
+    }
     // 管理员 CRUD
     const listAdmins = await call('GET', '/api/captain/admins', owner);
     assert.equal(listAdmins.status, 200);

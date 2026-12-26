@@ -7,6 +7,7 @@ import { fail, ok, parsePageParams } from '../utils/response.js';
 import { MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { applyWithdraw, assertNoProxyCaptain, parseWithdrawAmount, transitionWithdraw, WithdrawError } from '../services/withdraw.js';
 import { unfreezeDue, walletAccount } from '../services/wallet-freeze.js';
+import { supplierSettlementReceivables } from '../services/supplier-settlement.js';
 import { captainGuard } from '../middleware/platform-rbac.js';
 
 export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient): void {
@@ -48,7 +49,9 @@ export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient):
         )?.v ?? 0,
       ),
     );
-    const user = db.get<{ real_name: string }>('SELECT real_name FROM users WHERE id = ?', [userId]);
+    const user = db.get<{ real_name: string; role: string }>('SELECT real_name, role FROM users WHERE id = ?', [userId]);
+    const supplierFunds =
+      String(user?.role || '') === 'supplier' ? supplierSettlementReceivables(db, userId) : null;
 
     return ok({
       accountRealName: user?.real_name || '',
@@ -69,6 +72,15 @@ export function registerFinanceRoutes(app: FastifyInstance, db: DatabaseClient):
           withdraw_blocked_reason: acct.debt_fen > 0 ? '存在待追回欠款 ' + (acct.debt_fen / 100).toFixed(2) + ' 元，暂不可提现' : '',
         };
       })(),
+      ...(supplierFunds
+        ? {
+            settlementReceivableFen: supplierFunds.receivableAmountFen,
+            settlementPendingFen: supplierFunds.pendingAmountFen,
+            settlementSettledFen: supplierFunds.settledAmountFen,
+            settlementFrozenFen: supplierFunds.frozenAmountFen,
+            supplierId: supplierFunds.supplierId,
+          }
+        : {}),
     });
   });
 
