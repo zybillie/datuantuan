@@ -3670,6 +3670,198 @@ function createApiAdapter(deps) {
       u === '/api/ktt_rec/rec_feeds/query_more_can_help_sell_feeds';
   }
 
+  function isMappedSupplyFeedUrl(u) {
+    return u === '/api/ktt_group/activity_feeds/query_supply_feed' ||
+      u === '/api/ktt_group/activity_feeds/query_own_supply_feeds' ||
+      u === '/api/ktt_rec/help_sell/rec_feeds/personal_homepage_help_sell_feeds';
+  }
+
+  function requestPayload(opts) {
+    var b = safeParseBody(opts && opts.data);
+    var url = String((opts && opts.url) || '');
+    var q = url.split('?')[1] || '';
+    if (!q) return b;
+    q.split('&').forEach(function (pair) {
+      if (!pair) return;
+      var kv = pair.split('=');
+      var k = '';
+      var v = '';
+      try { k = decodeURIComponent(kv[0] || ''); } catch (e) { k = kv[0] || ''; }
+      try { v = decodeURIComponent(String(kv[1] || '').replace(/\+/g, ' ')); } catch (e2) { v = kv[1] || ''; }
+      if (k && b[k] === undefined) b[k] = v;
+    });
+    return b;
+  }
+
+  function activityGoodsPrices(detail) {
+    var goods = Array.isArray(detail && detail.goods) ? detail.goods : [];
+    var minP = null;
+    var maxP = null;
+    for (var i = 0; i < goods.length; i++) {
+      var p = readFenValue(goods[i], ['price_fen', 'priceFen']);
+      if (p === null) continue;
+      if (minP === null || p < minP) minP = p;
+      if (maxP === null || p > maxP) maxP = p;
+    }
+    if (minP === null) minP = readFenValue(detail, ['min_price_fen', 'minPriceFen']);
+    if (maxP === null) maxP = readFenValue(detail, ['max_price_fen', 'maxPriceFen']);
+    if (maxP === null) maxP = minP;
+    return { minP: minP, maxP: maxP, goods: goods };
+  }
+
+  function enrichSupplyActivities(rows, cb) {
+    var out = [];
+    var i = 0;
+    function next() {
+      if (i >= rows.length) { cb(null, out); return; }
+      var row = rows[i++] || {};
+      var id = Number(row.id || row.activity_id || row.activityId || 0);
+      if (!(id > 0)) { cb({ errMsg: 'supply_feed_missing_id' }, null); return; }
+      authRequest('GET', '/api/activities/' + id, undefined, function (err, r) {
+        if (err || !r) { cb(err || { errMsg: 'supply_feed_detail_net' }, null); return; }
+        if (!r.data || r.statusCode >= 400 || r.data.success === false || !r.data.result) {
+          cb(null, null, r);
+          return;
+        }
+        var detail = r.data.result;
+        var prices = activityGoodsPrices(detail);
+        if (prices.minP === null || prices.maxP === null) {
+          cb({ errMsg: 'supply_feed_price_missing', priceMissing: true }, null);
+          return;
+        }
+        var merged = {};
+        Object.keys(row).forEach(function (k) { merged[k] = row[k]; });
+        Object.keys(detail).forEach(function (k) { merged[k] = detail[k]; });
+        merged.id = id;
+        merged.min_price_fen = prices.minP;
+        merged.max_price_fen = prices.maxP;
+        merged.goods = prices.goods;
+        if (!merged.cover_url && prices.goods[0]) merged.cover_url = prices.goods[0].cover_url || '';
+        if (!merged.captain_nickname && row.supply_captain_nickname) merged.captain_nickname = row.supply_captain_nickname;
+        if (!merged.captain_id && row.supply_captain_id) merged.captain_id = row.supply_captain_id;
+        out.push(merged);
+        next();
+      });
+    }
+    next();
+  }
+
+  function mapSupplyFeedRow(a) {
+    var mapped = mapFeedRow(a);
+    var pics = (mapped.display_image_list || []).map(function (img) {
+      return { type: Number(img && img.type || 0), pic_url: img && img.pic_url || '', picUrl: img && img.pic_url || '' };
+    });
+    var helpCount = Number(a.copied_count || a.already_help_sell_count || a.alreadyHelpSellCount || 0);
+    mapped.activity_title = mapped.title;
+    mapped.activityTitle = mapped.title;
+    mapped.activityNo = mapped.activity_no;
+    mapped.collectionActivityNo = mapped.activity_no;
+    mapped.goodsMinPrice = mapped.goods_min_price;
+    mapped.goodsMaxPrice = mapped.goods_max_price;
+    mapped.createdAt = mapped.created_at;
+    mapped.goods_pic_list = pics;
+    mapped.goodsPicList = pics;
+    mapped.help_sell_copy_activity = { already_help_sell_count: helpCount, alreadyHelpSellCount: helpCount };
+    mapped.helpSellCopyActivity = mapped.help_sell_copy_activity;
+    return mapped;
+  }
+
+  function handleSupplyFeeds(u, opts) {
+    var b = requestPayload(opts);
+    var page = Number(b.page_number || b.pageNumber || b.page_no || b.page || 1);
+    var pageSize = Number(b.page_size || b.pageSize || 20);
+    if (!(page > 0)) page = 1;
+    if (!(pageSize > 0)) pageSize = 20;
+    var keyword = String(b.keyword || '').trim();
+    var listPath = '';
+    var serverPaged = false;
+    if (u === '/api/ktt_group/activity_feeds/query_supply_feed') {
+      listPath = '/api/activities?page=' + page + '&pageSize=' + pageSize;
+      if (keyword) listPath += '&keyword=' + encodeURIComponent(keyword);
+      serverPaged = true;
+    } else if (u === '/api/ktt_group/activity_feeds/query_own_supply_feeds') {
+      listPath = '/api/resell/supply/sources';
+    } else {
+      listPath = '/api/resell/market/activities';
+    }
+
+    authRequest('GET', listPath, undefined, function (err, r) {
+      if (err || !r) { deliverRealError(u, opts, 'supply_feed_net'); return; }
+      if (!r.data || r.statusCode >= 400 || r.data.success === false) {
+        deliverBizError(u, opts, r, 'supply_feed');
+        return;
+      }
+      if (!isOk2xx(r) || !r.data.result) {
+        deliverRealError(u, opts, 'supply_feed_bad_payload');
+        return;
+      }
+      var rows = Array.isArray(r.data.result.list) ? r.data.result.list.slice() : [];
+      if (keyword && !serverPaged) {
+        rows = rows.filter(function (row) {
+          return String(row && row.title || '').indexOf(keyword) >= 0;
+        });
+      }
+      var total = serverPaged ? Number(r.data.result.total || rows.length) : rows.length;
+      if (!serverPaged) {
+        var start = (page - 1) * pageSize;
+        rows = rows.slice(start, start + pageSize);
+      }
+      enrichSupplyActivities(rows, function (e2, detailed, bad) {
+        if (e2 && e2.priceMissing) {
+          failExplicit(u, opts, '供货团购价格读取失败', 50000);
+          return;
+        }
+        if (bad) { deliverBizError(u, opts, bad, 'supply_feed_detail'); return; }
+        if (e2 || !detailed) { deliverRealError(u, opts, 'supply_feed_detail_err'); return; }
+        var mapped = detailed.map(mapSupplyFeedRow);
+        var hasMore = page * pageSize < total;
+        var result;
+        if (u === '/api/ktt_group/activity_feeds/query_supply_feed') {
+          result = {
+            activity_base_feed_list: mapped,
+            activityBaseFeedList: mapped,
+            list: mapped,
+            total: total,
+            has_more: hasMore,
+            hasMore: hasMore
+          };
+        } else if (u === '/api/ktt_group/activity_feeds/query_own_supply_feeds') {
+          result = {
+            activity_feeds: mapped,
+            activityFeeds: mapped,
+            list: mapped,
+            total: total,
+            has_more: hasMore,
+            hasMore: hasMore
+          };
+        } else {
+          var feedList = mapped.map(function (row) {
+            return {
+              feed_type_code: 1,
+              feedTypeCode: 1,
+              feed_sn: row.feed_sn,
+              feedSn: row.feed_sn,
+              activity_info: row,
+              activityInfo: row,
+              is_supply_support: true,
+              isSupplySupport: true
+            };
+          });
+          result = {
+            feed_list: feedList,
+            feedList: feedList,
+            list: mapped,
+            total: total,
+            has_more: hasMore,
+            hasMore: hasMore
+          };
+        }
+        recordTrace('__apiHits', u);
+        deliver(opts, kttOk(result), 200);
+      });
+    });
+  }
+
   function handleCaptainTools(u, opts) {
     if (u === '/api/ktt_gateway/activity/site/page/user/get' || u === '/api/ktt_gateway/activity/site/page/get') { handlePickupList(u, opts); return true; }
     if (u === '/api/ktt_gateway/activity/site/get' || u === '/api/ktt_gateway/activity/site/batch_query_simple_site_info') { handlePickupDetail(u, opts); return true; }
@@ -3905,6 +4097,8 @@ function createApiAdapter(deps) {
       u === '/api/ktt_order/customer/after_sales/return_goods_address'
     ) {
       failExplicit(u, opts, '退货地址暂未接入后端', 40400);
+    } else if (isMappedSupplyFeedUrl(u)) {
+      handleSupplyFeeds(u, opts);
     } else if (isUnmappedHomeDiscovery(u)) {
       failExplicit(u, opts, '该信息流暂未接入后端', 40400);
     } else if (
