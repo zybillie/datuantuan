@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import type { DatabaseClient } from './database.js';
 import { seedPlatformData } from './platform-seed.js';
+import { DEFAULT_PICKUP_CATEGORY, ensurePickupCategorySchema } from '../services/pickup-categories.js';
 
 export const DEFAULT_UNCATEGORIZED_ID = 22775221;
 const DEFAULT_FRESH_FRUIT_ID = 28407218;
@@ -76,6 +77,7 @@ function ensureGoodsLibraryCategoriesSchema(db: DatabaseClient): void {
 
 export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): void {
   ensureGoodsLibraryCategoriesSchema(db);
+  ensurePickupCategorySchema(db);
 
   db.transaction(() => {
     let libSeedList: GoodsLibraryCategorySeed[] = FALLBACK_GOODS_LIBRARY_CATEGORIES;
@@ -306,10 +308,10 @@ export function seedDatabase(db: DatabaseClient, categoriesJsonPath: string): vo
     const pickupCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM pickup_points')?.c ?? 0);
     if (pickupCount === 0) {
       db.run(
-        `INSERT INTO pickup_points (captain_id, name, contact_name, contact_phone, province, city, district, address, business_hours, status)
+        `INSERT INTO pickup_points (captain_id, name, contact_name, contact_phone, province, city, district, address, business_hours, category, status)
          VALUES
-           (1, '阳光花园东门自提点', '尹祥', '13800138000', '上海市', '上海市', '浦东新区', '世纪大道88号阳光花园东门丰巢旁', '08:30-21:30', 1),
-           (1, '星光里社区生鲜驿站', '王店长', '13800138008', '上海市', '上海市', '浦东新区', '张杨路500号星光里1楼108室', '09:00-22:00', 1)`,
+           (1, '阳光花园东门自提点', '尹祥', '13800138000', '上海市', '上海市', '浦东新区', '世纪大道88号阳光花园东门丰巢旁', '08:30-21:30', '${DEFAULT_PICKUP_CATEGORY}', 1),
+           (1, '星光里社区生鲜驿站', '王店长', '13800138008', '上海市', '上海市', '浦东新区', '张杨路500号星光里1楼108室', '09:00-22:00', '${DEFAULT_PICKUP_CATEGORY}', 1)`,
       );
     }
     // 8. Seed 2 default violation records for captain A if empty

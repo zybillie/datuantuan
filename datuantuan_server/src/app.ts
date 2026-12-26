@@ -33,6 +33,7 @@ import { registerPcRemainingRoutes } from './routes/pc-remaining.js';
 import { registerSupplierRoutes } from './routes/supplier.js';
 import { registerUploadRoutes } from './routes/uploads.js';
 import { registerCaptainAdminRoutes } from './routes/captain-admins.js';
+import { registerPickupCategoryRoutes } from './routes/pickup-categories.js';
 import { registerPlatformRoutes } from './routes/platform.js';
 import { registerPlatformCaptainRoutes } from './routes/platform-captains.js';
 import { registerPlatformFinanceRoutes } from './routes/platform-finance.js';
@@ -130,6 +131,7 @@ export async function buildApp(options?: {
   registerAuthRoutes(app, db);
   registerUploadRoutes(app, options?.uploadsDir || config.uploadsDir);
   registerAddressRoutes(app, db);
+  registerPickupCategoryRoutes(app, db);
   registerCategoryRoutes(app, db);
   registerGoodsRoutes(app, db);
   registerActivityRoutes(app, db);
