@@ -12,20 +12,22 @@
       <el-form :model="shopForm" label-width="100px" class="subpage-form">
         <el-form-item label="店铺头像">
           <div class="avatar-upload-box">
-            <template v-if="hasShopAvatar">
-              <img :src="SHOP_AVATAR_SVG" alt="店铺头像" class="avatar-preview" />
+            <template v-if="shopForm.logoUrl">
+              <img :src="shopForm.logoUrl" alt="店铺头像" class="avatar-preview" />
               <button
                 type="button"
                 class="avatar-delete-btn"
                 title="删除头像"
                 aria-label="删除头像"
-                @click="hasShopAvatar = false"
+                @click="shopForm.logoUrl = ''"
               >
                 ×
               </button>
-            
-</template>
-            <div v-else class="upload-tile" style="width: 80px; height: 80px" @click="hasShopAvatar = true">+上传</div>
+            </template>
+            <label v-else class="upload-tile" style="width: 80px; height: 80px">
+              <input type="file" accept=".jpg,.jpeg,.png,.webp" hidden @change="onShopAvatarSelect" />
+              +上传
+            </label>
           </div>
         </el-form-item>
         <el-form-item label="店铺名称" required>
@@ -37,8 +39,8 @@
               <div class="bg-preview-band" />
             </div>
             <div class="bg-links">
-              <el-button link type="primary" @click="ElMessage.info('请选择本地背景图片')">本地上传</el-button>
-              <el-button link type="primary" @click="ElMessage.info('已展示默认背景图模板')">更多背景图</el-button>
+              <el-button link type="primary" @click="ElMessage.error('店铺背景上传失败')">本地上传</el-button>
+              <el-button link type="primary" @click="ElMessage.error('背景图加载失败')">更多背景图</el-button>
             </div>
           </div>
         </el-form-item>
@@ -132,7 +134,7 @@
           </div>
         </el-form-item>
         <el-form-item label="商品视频">
-          <div class="upload-tile upload-tile-video" @click="ElMessage.info('演示模式暂不上传视频')">添加视频</div>
+          <div class="upload-tile upload-tile-video" @click="ElMessage.error('商品视频上传失败')">添加视频</div>
         </el-form-item>
         <el-form-item label="商品分类" required>
           <el-select
@@ -142,7 +144,7 @@
             placeholder="请选择或输入分类名称"
             style="width: 320px"
           >
-            <el-option v-for="c in mallCategories" :key="c" :label="c" :value="c" />
+            <el-option v-for="c in mallCategories" :key="c.id" :label="c.name" :value="c.name" />
           </el-select>
         </el-form-item>
         <el-form-item label="商品标签">
@@ -184,10 +186,17 @@
 
   <!-- 主列表视图：/mall -->
   <div v-else class="mall-page">
+    <el-alert
+      v-if="pageError"
+      type="error"
+      :title="pageError"
+      show-icon
+      :closable="false"
+    />
     <!-- 顶部店铺信息卡 -->
     <div class="ktt-card shop-header-card">
       <div class="shop-left">
-        <img :src="SHOP_AVATAR_SVG" alt="我的好货" class="shop-avatar-img" />
+        <img :src="shopInfo.logoUrl || SHOP_AVATAR_SVG" :alt="shopInfo.shopName || '店铺头像'" class="shop-avatar-img" />
         <div class="shop-meta">
           <div class="shop-name">{{ shopInfo.shopName }}</div>
           <div class="shop-logistics">店铺物流：{{ shopInfo.logistics }}</div>
@@ -232,13 +241,13 @@
           </button>
           <button
             v-for="cat in mallCategories"
-            :key="cat"
+            :key="cat.id"
             type="button"
             class="cat-pill"
-            :class="{ active: activeCategory === cat }"
-            @click="activeCategory = cat"
+            :class="{ active: activeCategory === cat.name }"
+            @click="activeCategory = cat.name"
           >
-            {{ cat }}
+            {{ cat.name }}
           </button>
         </div>
         <button type="button" class="cat-manage-btn" @click="openCategoryManage">
@@ -279,7 +288,8 @@
         :data="pagedMallGoods"
         border
         class="ktt-table mall-compact-table"
-        @selection-change="(rows: DttGoodsItem[]) => (selectedRows = rows)"
+        empty-text="暂无店铺商品"
+        @selection-change="(rows: MallGoodsItem[]) => (selectedRows = rows)"
       >
         <el-table-column type="selection" width="38" align="center" />
         <el-table-column label="序号" width="48" align="center">
@@ -367,14 +377,14 @@
             全部
           </button>
           <button
-            v-for="cat in importModalCategories"
-            :key="cat"
+            v-for="cat in mallCategories"
+            :key="'import-' + cat.id"
             type="button"
             class="cat-pill"
-            :class="{ active: importCategory === cat }"
-            @click="importCategory = cat"
+            :class="{ active: importCategory === cat.name }"
+            @click="importCategory = cat.name"
           >
-            {{ cat }}
+            {{ cat.name }}
           </button>
         </div>
         <button type="button" class="cat-manage-btn" @click="openCategoryManage">
@@ -409,7 +419,7 @@
         :data="filteredImportGoods"
         border
         max-height="340"
-        @selection-change="(rows: DttGoodsItem[]) => (importSelected = rows)"
+        @selection-change="(rows: MallGoodsItem[]) => (importSelected = rows)"
       >
         <el-table-column type="selection" width="44" align="center" />
         <el-table-column label="商品信息" min-width="250">
@@ -417,7 +427,7 @@
             <div class="goods-info-cell">
               <div class="thumb-wrap">
                 <img :src="row.image || getGoodsThumb(row.goodsId, row.title)" :alt="row.title" class="goods-thumb" />
-                <span v-if="row.inMall" class="added-mask">已添加</span>
+                <span v-if="row.status === '销售中'" class="added-mask">已添加</span>
               </div>
               <div class="goods-info-text">
                 <div class="goods-title">{{ row.title }}</div>
@@ -461,14 +471,14 @@
         <span>商品分类可以进行拖动排序</span>
       </div>
       <div class="cat-manage-list">
-        <div v-for="(cat, idx) in editableMallCats" :key="idx" class="cat-manage-row">
+        <div v-for="(cat, idx) in editableMallCats" :key="cat.id" class="cat-manage-row">
           <template v-if="editingCatIndex === idx">
             <el-input v-model="editingCatValue" size="small" style="width: 220px" @keyup.enter="saveCatEdit(idx)" />
             <button type="button" class="link-btn" @click="saveCatEdit(idx)">保存</button>
           </template>
           <template v-else>
-            <span>{{ cat }}</span>
-            <button type="button" class="link-btn" @click="startCatEdit(idx, cat)">编辑</button>
+            <span>{{ cat.name }}</span>
+            <button type="button" class="link-btn" @click="startCatEdit(idx, cat.name)">编辑</button>
           </template>
         </div>
       </div>
@@ -503,7 +513,7 @@
       <el-form label-width="84px">
         <el-form-item label="目标分类">
           <el-select v-model="batchTargetCat" placeholder="请选择分类" style="width: 100%">
-            <el-option v-for="c in mallCategories" :key="c" :label="c" :value="c" />
+            <el-option v-for="c in mallCategories" :key="'batch-' + c.id" :label="c.name" :value="c.name" />
           </el-select>
         </el-form-item>
       </el-form>
@@ -522,32 +532,46 @@ import type { GoodsCategorySelection } from '@/data/goodsCategories'
 import { computed, inject, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Setting, WarningFilled } from '@element-plus/icons-vue'
-import {
-  getGoodsList,
-  getGoodsThumb,
-  getShopInfo,
-  loadGoodsDetail,
-  loadGoodsList,
-  loadShopInfo,
-  MINI_QR_SVG,
-  saveGoodsRemote,
-  saveShopInfoRemote,
-  setGoodsList,
-  setShopInfo,
-  SHOP_AVATAR_SVG,
-  type DttGoodsItem,
-  type DttShopInfo
-} from '@/api/dtt/coreData'
+import { getGoodsThumb, MINI_QR_SVG, SHOP_AVATAR_SVG } from '@/api/dtt/coreData'
 import { uploadImageFile } from '@/api/dtt/realApi'
+import {
+  deleteMallGoods,
+  loadMallCategories,
+  loadMallGoods,
+  loadMallGoodsDetail,
+  loadMallShop,
+  mallErrorMessage,
+  renameMallCategory,
+  saveMallGoods as saveMallGoodsApi,
+  saveMallShop,
+  updateMallGoodsCategory,
+  updateMallGoodsStatus,
+  type MallCategory,
+  type MallGoodsItem,
+  type MallShopInfo
+} from '@/api/dtt/mall'
 
 const setDttHeaderTitle = inject<((t: string | null) => void) | undefined>('setDttHeaderTitle', undefined)
 
+function emptyShopInfo(): MallShopInfo {
+  return {
+    shopName: '',
+    logistics: '快递',
+    notice: '',
+    shareDesc: '',
+    deliveryScope: '',
+    pickupName: '',
+    orderTip: '',
+    shopNo: '',
+    logoUrl: ''
+  }
+}
+
 const viewMode = ref<'list' | 'editShop' | 'addGoods'>('list')
-const shopInfo = ref<DttShopInfo>(getShopInfo())
-const allGoods = ref<DttGoodsItem[]>(getGoodsList())
-const mallCategories = ref<string[]>(['时令鲜果', '粮油日用'])
-const importModalCategories = ['肉禽蛋奶', '时令鲜果', '休闲零食', '粮油日用', '花', '未分类']
-const hasShopAvatar = ref(true)
+const pageError = ref('')
+const shopInfo = ref<MallShopInfo>(emptyShopInfo())
+const allGoods = ref<MallGoodsItem[]>([])
+const mallCategories = ref<MallCategory[]>([])
 
 const activeCategory = ref('全部')
 const statusFilter = ref('销售中')
@@ -556,7 +580,7 @@ const appliedStatus = ref('销售中')
 const appliedKeyword = ref('')
 const page = ref(1)
 const pageSize = ref(10)
-const selectedRows = ref<DttGoodsItem[]>([])
+const selectedRows = ref<MallGoodsItem[]>([])
 const tableRef = ref<any>(null)
 
 function backToList() {
@@ -568,17 +592,41 @@ onBeforeUnmount(() => {
   setDttHeaderTitle?.(null)
 })
 
-onMounted(async () => {
+function findCategoryByName(name: string): MallCategory | null {
+  return mallCategories.value.find(c => c.name === name) || null
+}
+
+async function reloadMallPage() {
+  const errors: string[] = []
   try {
-    shopInfo.value = await loadShopInfo()
+    shopInfo.value = await loadMallShop()
     Object.assign(shopForm, shopInfo.value)
-  } catch (err: any) {
-    ElMessage.error(err?.message || '加载店铺资料失败')
+  } catch (err) {
+    shopInfo.value = emptyShopInfo()
+    Object.assign(shopForm, shopInfo.value)
+    errors.push(mallErrorMessage(err, '加载店铺资料失败'))
   }
-  allGoods.value = await loadGoodsList()
+  try {
+    mallCategories.value = await loadMallCategories()
+  } catch (err) {
+    mallCategories.value = []
+    errors.push(mallErrorMessage(err, '加载店铺分类失败'))
+  }
+  try {
+    allGoods.value = await loadMallGoods(mallCategories.value)
+  } catch (err) {
+    allGoods.value = []
+    errors.push(mallErrorMessage(err, '加载店铺商品失败'))
+  }
+  pageError.value = errors.join('；')
+  if (pageError.value) ElMessage.error(pageError.value)
+}
+
+onMounted(() => {
+  reloadMallPage()
 })
 
-const mallGoods = computed(() => allGoods.value.filter(g => g.inMall))
+const mallGoods = computed(() => allGoods.value)
 
 const filteredMallGoods = computed(() => {
   return mallGoods.value.filter(g => {
@@ -607,59 +655,80 @@ function resetFilter() {
   applyFilter()
 }
 
-function persistGoods() {
-  setGoodsList(allGoods.value)
+async function copyId(id: string) {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('复制失败')
+    await navigator.clipboard.writeText(id)
+    ElMessage.success(`已复制商品ID：${id}`)
+  } catch (err) {
+    ElMessage.error(mallErrorMessage(err, '复制商品ID失败'))
+  }
 }
 
-function copyId(id: string) {
-  navigator.clipboard?.writeText(id).catch(() => {})
-  ElMessage.success(`已复制商品ID：${id}`)
+function toggleTop(_row: MallGoodsItem) {
+  ElMessage.error('置顶失败')
 }
 
-function toggleTop(row: DttGoodsItem) {
-  row.isTop = !row.isTop
-  persistGoods()
-  ElMessage.success(row.isTop ? '已置顶该商品' : '已取消置顶')
-}
-
-function toggleShelf(row: DttGoodsItem) {
-  row.status = row.status === '销售中' ? '已下架' : '销售中'
-  persistGoods()
-  ElMessage.success(row.status === '销售中' ? '商品已上架' : '商品已下架')
+async function toggleShelf(row: MallGoodsItem) {
+  const nextStatus = row.status === '销售中' ? '已下架' : '销售中'
+  try {
+    await updateMallGoodsStatus(row.id, nextStatus)
+    await reloadMallPage()
+    if (pageError.value) return
+    ElMessage.success(nextStatus === '销售中' ? '商品已上架' : '商品已下架')
+  } catch (err) {
+    ElMessage.error(mallErrorMessage(err, nextStatus === '销售中' ? '商品上架失败' : '商品下架失败'))
+  }
 }
 
 const batchCatDialogVisible = ref(false)
-const batchTargetCat = ref('时令鲜果')
+const batchTargetCat = ref('')
 
 function handleBatchCategory() {
   if (selectedRows.value.length === 0) {
     ElMessage.warning('请选择商品')
     return
   }
+  batchTargetCat.value = mallCategories.value[0]?.name || ''
   batchCatDialogVisible.value = true
 }
 
-function confirmBatchCategory() {
-  const ids = new Set(selectedRows.value.map(r => r.id))
-  allGoods.value.forEach(g => {
-    if (ids.has(g.id)) g.category = batchTargetCat.value
-  })
-  persistGoods()
-  batchCatDialogVisible.value = false
-  ElMessage.success('批量分类成功')
+async function confirmBatchCategory() {
+  const target = findCategoryByName(batchTargetCat.value)
+  if (!target) {
+    ElMessage.error('批量分类失败')
+    return
+  }
+  try {
+    for (const row of selectedRows.value) {
+      await updateMallGoodsCategory(row.id, target)
+    }
+    batchCatDialogVisible.value = false
+    await reloadMallPage()
+    if (pageError.value) return
+    ElMessage.success('批量分类成功')
+  } catch (err) {
+    await reloadMallPage()
+    ElMessage.error(mallErrorMessage(err, '批量分类失败'))
+  }
 }
 
-function handleBatchOffShelf() {
+async function handleBatchOffShelf() {
   if (selectedRows.value.length === 0) {
     ElMessage.warning('请选择商品')
     return
   }
-  const ids = new Set(selectedRows.value.map(r => r.id))
-  allGoods.value.forEach(g => {
-    if (ids.has(g.id)) g.status = '已下架'
-  })
-  persistGoods()
-  ElMessage.success('批量下架成功')
+  try {
+    for (const row of selectedRows.value) {
+      await updateMallGoodsStatus(row.id, '已下架')
+    }
+    await reloadMallPage()
+    if (pageError.value) return
+    ElMessage.success('批量下架成功')
+  } catch (err) {
+    await reloadMallPage()
+    ElMessage.error(mallErrorMessage(err, '批量下架失败'))
+  }
 }
 
 function handleBatchDelete() {
@@ -672,23 +741,24 @@ function handleBatchDelete() {
     cancelButtonText: '取消',
     type: 'warning'
   })
-    .then(() => {
-      const ids = new Set(selectedRows.value.map(r => r.id))
-      allGoods.value.forEach(g => {
-        if (ids.has(g.id)) g.inMall = false
-      })
-      persistGoods()
-      ElMessage.success('已从店铺删除')
+    .then(async () => {
+      try {
+        await deleteMallGoods(selectedRows.value.map(r => r.id))
+        await reloadMallPage()
+        if (pageError.value) return
+        ElMessage.success('已从店铺删除')
+      } catch (err) {
+        await reloadMallPage()
+        ElMessage.error(mallErrorMessage(err, '删除商品失败'))
+      }
     })
     .catch(() => {})
 }
 
-// 编辑店铺二级页
-const shopForm = reactive<DttShopInfo>({ ...shopInfo.value })
+const shopForm = reactive<MallShopInfo>(emptyShopInfo())
 
 function openShopEdit() {
   Object.assign(shopForm, shopInfo.value)
-  hasShopAvatar.value = true
   viewMode.value = 'editShop'
   setDttHeaderTitle?.(null)
 }
@@ -697,23 +767,33 @@ function toggleLogistics() {
   shopForm.logistics = shopForm.logistics === '快递' ? '快递 / 自提' : '快递'
 }
 
+async function onShopAvatarSelect(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+  try {
+    shopForm.logoUrl = await uploadImageFile(file)
+  } catch (err) {
+    ElMessage.error(mallErrorMessage(err, '店铺头像上传失败'))
+  }
+}
+
 async function saveShopInfo() {
   if (!shopForm.shopName.trim()) {
     ElMessage.warning('请输入店铺名称')
     return
   }
   try {
-    shopInfo.value = await saveShopInfoRemote({ ...shopForm })
-    setShopInfo(shopInfo.value)
+    shopInfo.value = await saveMallShop({ ...shopForm })
     Object.assign(shopForm, shopInfo.value)
     backToList()
     ElMessage.success('店铺信息已保存')
-  } catch (err: any) {
-    ElMessage.error(err?.message || '保存店铺信息失败')
+  } catch (err) {
+    ElMessage.error(mallErrorMessage(err, '保存店铺信息失败'))
   }
 }
 
-// 手动添加/编辑商品二级页
 const editingGoodsId = ref<string | null>(null)
 const categoryPickerVisible = ref(false)
 const goodsForm = reactive({
@@ -721,7 +801,7 @@ const goodsForm = reactive({
   goodsCategoryId: null as number | null,
   goodsCategoryPath: '',
   description: '',
-  category: '时令鲜果',
+  category: '',
   tagText: '',
   price: '',
   originalPrice: '',
@@ -731,33 +811,34 @@ const goodsForm = reactive({
   images: [] as string[]
 })
 
-async function openAddMallGoods(row?: DttGoodsItem) {
+async function openAddMallGoods(row?: MallGoodsItem) {
   if (row) {
     editingGoodsId.value = row.id
-    let detail = row
     try {
-      const remote = await loadGoodsDetail(row.id)
-      if (remote) detail = remote
-    } catch {
-      detail = row
+      const detail = await loadMallGoodsDetail(row.id, mallCategories.value)
+      goodsForm.title = detail.title
+      goodsForm.description = detail.description
+      goodsForm.category = detail.category
+      goodsForm.goodsCategoryPath = detail.category && detail.category !== '未分类' ? detail.category : ''
+      goodsForm.tagText = (detail.tags || []).join(' ')
+      goodsForm.price = String(detail.price)
+      goodsForm.originalPrice = String(detail.originalPrice)
+      goodsForm.stock = String(detail.stock)
+      goodsForm.goodsCode = detail.goodsCode || ''
+      goodsForm.shippingTemplate = detail.shippingTemplate || '全国包邮'
+      goodsForm.images = [...(detail.images || (detail.image ? [detail.image] : []))]
+      setDttHeaderTitle?.('编辑商品')
+    } catch (err) {
+      ElMessage.error(mallErrorMessage(err, '加载商品详情失败'))
+      return
     }
-    goodsForm.title = detail.title
-    goodsForm.description = detail.description
-    goodsForm.category = detail.category
-    goodsForm.goodsCategoryPath = detail.category && detail.category !== '未分类' ? detail.category : ''
-    goodsForm.tagText = (detail.tags || []).join(' ')
-    goodsForm.price = String(detail.price)
-    goodsForm.originalPrice = String(detail.originalPrice)
-    goodsForm.stock = String(detail.stock)
-    goodsForm.goodsCode = detail.goodsCode || ''
-    goodsForm.shippingTemplate = detail.shippingTemplate || '全国包邮'
-    goodsForm.images = [...(detail.images || (detail.image ? [detail.image] : []))]
-    setDttHeaderTitle?.('编辑商品')
   } else {
     editingGoodsId.value = null
     goodsForm.title = ''
     goodsForm.description = ''
-    goodsForm.category = '时令鲜果'
+    goodsForm.category = mallCategories.value[0]?.name || ''
+    goodsForm.goodsCategoryId = null
+    goodsForm.goodsCategoryPath = ''
     goodsForm.tagText = ''
     goodsForm.price = ''
     goodsForm.originalPrice = ''
@@ -790,15 +871,14 @@ async function onGoodsImageSelect(e: Event, replaceIndex?: number) {
       const url = await uploadImageFile(file)
       goodsForm.images.push(url)
     }
-  } catch (err: any) {
-    ElMessage.error(err?.message || '图片上传失败')
+  } catch (err) {
+    ElMessage.error(mallErrorMessage(err, '图片上传失败'))
   }
 }
 
 function onSelectGoodsCategory(sel: GoodsCategorySelection) {
   goodsForm.goodsCategoryId = sel.id
   goodsForm.goodsCategoryPath = sel.pathLabel
-  ElMessage.success(`已选择商品品类：${sel.pathLabel}`)
 }
 
 async function saveMallGoods() {
@@ -810,38 +890,48 @@ async function saveMallGoods() {
     ElMessage.warning('请上传商品图片')
     return
   }
-  const priceNum = Number(goodsForm.price) || 0
-  const originNum = Number(goodsForm.originalPrice) || priceNum
-  const stockNum = Number(goodsForm.stock) || 99
+  const priceNum = Number(goodsForm.price)
+  if (!Number.isFinite(priceNum) || priceNum <= 0) {
+    ElMessage.warning('请输入商品价格')
+    return
+  }
+  const originNum = Number(goodsForm.originalPrice)
+  const stockNum = goodsForm.stock.trim() === '' ? 0 : Number(goodsForm.stock)
+  if (!Number.isFinite(stockNum) || stockNum < 0) {
+    ElMessage.warning('请输入正确的商品库存')
+    return
+  }
+  const libraryCategory = findCategoryByName(goodsForm.category)
   try {
-    await saveGoodsRemote({
+    await saveMallGoodsApi({
       title: goodsForm.title.trim(),
       description: goodsForm.description.trim(),
-      category: goodsForm.goodsCategoryPath || goodsForm.category || '时令鲜果',
       price: priceNum,
-      originalPrice: originNum,
+      originalPrice: Number.isFinite(originNum) && originNum > 0 ? originNum : priceNum,
       stock: stockNum,
-      status: '销售中',
+      category: libraryCategory,
       platformCategoryId: goodsForm.goodsCategoryId,
+      platformCategoryPath: goodsForm.goodsCategoryPath || goodsForm.category,
       image: goodsForm.images[0],
-      images: [...goodsForm.images]
+      images: [...goodsForm.images],
+      status: '销售中'
     }, editingGoodsId.value)
-    allGoods.value = await loadGoodsList()
+    await reloadMallPage()
+    if (pageError.value) return
     backToList()
     ElMessage.success(editingGoodsId.value ? '商品已更新' : '商品已添加')
-  } catch (err: any) {
-    ElMessage.error(err?.message || '保存商品失败')
+  } catch (err) {
+    ElMessage.error(mallErrorMessage(err, '保存商品失败'))
   }
 }
 
-// 从商品库导入弹窗
 const importDialogVisible = ref(false)
 const importCategory = ref('全部')
 const importPriceRange = ref('全部')
 const importKeyword = ref('')
 const importAppliedKeyword = ref('')
 const importGoodsType = ref('全部商品')
-const importSelected = ref<DttGoodsItem[]>([])
+const importSelected = ref<MallGoodsItem[]>([])
 const importTableRef = ref<any>(null)
 const priceRangeOptions = ['全部', '0~5元', '5~20元', '20~100元', '100~500元', '大于500元', '自定义']
 
@@ -873,31 +963,32 @@ function clearImportSelection() {
   importTableRef.value?.clearSelection()
 }
 
-function confirmImport() {
+async function confirmImport() {
   if (importSelected.value.length === 0) {
     ElMessage.warning('请选择商品')
     return
   }
-  const ids = new Set(importSelected.value.map(r => r.id))
-  allGoods.value.forEach(g => {
-    if (ids.has(g.id)) {
-      g.inMall = true
-      g.status = '销售中'
+  try {
+    for (const row of importSelected.value) {
+      await updateMallGoodsStatus(row.id, '销售中')
     }
-  })
-  persistGoods()
-  importDialogVisible.value = false
-  ElMessage.success(`已导入 ${importSelected.value.length} 件商品到店铺`)
+    importDialogVisible.value = false
+    await reloadMallPage()
+    if (pageError.value) return
+    ElMessage.success(`已导入 ${importSelected.value.length} 件商品到店铺`)
+  } catch (err) {
+    await reloadMallPage()
+    ElMessage.error(mallErrorMessage(err, '导入商品失败'))
+  }
 }
 
-// 分类管理弹窗
 const categoryDialogVisible = ref(false)
-const editableMallCats = ref<string[]>([])
+const editableMallCats = ref<MallCategory[]>([])
 const editingCatIndex = ref<number | null>(null)
 const editingCatValue = ref('')
 
 function openCategoryManage() {
-  editableMallCats.value = [...mallCategories.value]
+  editableMallCats.value = mallCategories.value.map(c => ({ ...c }))
   editingCatIndex.value = null
   categoryDialogVisible.value = true
 }
@@ -909,23 +1000,41 @@ function startCatEdit(idx: number, val: string) {
 
 function saveCatEdit(idx: number) {
   if (editingCatValue.value.trim()) {
-    editableMallCats.value[idx] = editingCatValue.value.trim()
+    editableMallCats.value[idx] = {
+      ...editableMallCats.value[idx],
+      name: editingCatValue.value.trim()
+    }
   }
   editingCatIndex.value = null
 }
 
-function confirmCategoryManage() {
-  mallCategories.value = [...editableMallCats.value]
-  categoryDialogVisible.value = false
-  ElMessage.success('分类已保存')
+async function confirmCategoryManage() {
+  const changed = editableMallCats.value.filter(cat => {
+    const original = mallCategories.value.find(item => item.id === cat.id)
+    return Boolean(original && original.name !== cat.name)
+  })
+  try {
+    for (const cat of changed) {
+      await renameMallCategory(cat.id, cat.name)
+    }
+    await reloadMallPage()
+    if (pageError.value) {
+      ElMessage.error('分类保存失败')
+      return
+    }
+    categoryDialogVisible.value = false
+    if (changed.length) ElMessage.success('分类已保存')
+  } catch (err) {
+    await reloadMallPage()
+    ElMessage.error(mallErrorMessage(err, '分类保存失败'))
+  }
 }
 
-// 设置秒杀时间弹窗（单时间点）
 const seckillDialogVisible = ref(false)
-const seckillTarget = ref<DttGoodsItem | null>(null)
+const seckillTarget = ref<MallGoodsItem | null>(null)
 const seckillTime = ref('')
 
-function openSeckill(row: DttGoodsItem) {
+function openSeckill(row: MallGoodsItem) {
   seckillTarget.value = row
   seckillTime.value = row.seckillTime || ''
   seckillDialogVisible.value = true
@@ -936,12 +1045,7 @@ function saveSeckill() {
     ElMessage.warning('请选择时间')
     return
   }
-  if (seckillTarget.value) {
-    seckillTarget.value.seckillTime = seckillTime.value
-    persistGoods()
-  }
-  seckillDialogVisible.value = false
-  ElMessage.success('秒杀时间已设置')
+  ElMessage.error('秒杀时间设置失败')
 }
 </script>
 
@@ -951,6 +1055,10 @@ function saveSeckill() {
   flex-direction: column;
   gap: 14px;
   padding-right: 64px;
+}
+
+.mall-page :deep(.el-alert) {
+  margin-bottom: 0;
 }
 
 .ktt-card {
