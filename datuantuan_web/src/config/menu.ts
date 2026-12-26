@@ -36,6 +36,7 @@ export const DTT_SIDEBAR_MENUS: DttSidebarEntry[] = [
     { kind: 'item', title: '团购活动', path: '/groups', slug: 'groups', viewKey: 'groups/index', icon: 'CollectionTag' },
     { kind: 'item', title: '我的店铺', headerTitle: '店铺信息', path: '/mall', slug: 'mall', viewKey: 'mall/index', icon: 'Shop' },
     { kind: 'item', title: '商品库', path: '/goods_list', slug: 'goods_list', viewKey: 'goods/list', icon: 'Box' },
+    { kind: 'item', title: '选品', path: '/goods/catalog', slug: 'goods_catalog', viewKey: 'goods/catalog', icon: 'ShoppingCart' },
     {
         kind: 'submenu',
         key: 'orders',

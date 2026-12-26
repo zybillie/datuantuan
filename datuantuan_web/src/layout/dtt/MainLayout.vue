@@ -250,6 +250,7 @@ const pageTitle = computed(() => headerTitleOverride.value || String(route.meta?
 const DOCK_CLEARANCE_PATHS = new Set([
     '/supply_batch_refund',
     '/supply/goods',
+    '/goods/catalog',
     '/orders/grouper/data_center',
     '/orders/grouper/push_order_record',
     '/orders/package_center',
