@@ -172,8 +172,10 @@
                 </el-table-column>
                 <el-table-column label="商品信息" min-width="115">
                     <template #default="{ row }">
-                        <div>{{ row.goodsName }}</div>
-                        <div class="cell-sub">{{ row.skuName }} × {{ row.quantity }}</div>
+                        <div v-for="item in row.items" :key="item.id">
+                            <div>{{ item.goodsName }}</div>
+                            <div class="cell-sub">{{ item.skuName }} × {{ item.quantity }}</div>
+                        </div>
                     </template>
                 </el-table-column>
                 <el-table-column label="订单金额" width="84">
@@ -186,7 +188,7 @@
                         <div>{{ row.logisticsType }}</div>
                         <div v-if="row.expressNo" class="cell-sub">{{ row.expressCompany }} {{ row.expressNo }}</div>
                         <el-button
-                            v-if="row.orderStatus === '待发货'"
+                            v-if="row.canShip"
                             link
                             type="primary"
                             size="small"
@@ -218,7 +220,7 @@
                         <div class="op-grid-2col">
                             <el-button link type="primary" size="small" @click="goOrderDetail(row)">查看详情</el-button>
                             <el-button
-                                v-if="row.orderStatus === '待发货'"
+                                v-if="row.canShip"
                                 link
                                 type="primary"
                                 size="small"
@@ -228,7 +230,7 @@
                             </el-button>
                             <el-button link type="primary" size="small" @click="copyOrderText(row)">复制订单</el-button>
                             <el-button
-                                v-if="row.orderStatus === '待发货' || row.orderStatus === '已发货'"
+                                v-if="row.orderStatus === '待支付' || row.orderStatus === '待发货' || row.orderStatus === '已发货'"
                                 link
                                 type="danger"
                                 size="small"
@@ -304,7 +306,11 @@
                     </el-radio-group>
                 </el-form-item>
                 <el-form-item v-if="cancelModal.mode === 'single' && cancelModal.order" label="取消商品">
-                    <el-checkbox v-model="cancelModal.checked">{{ cancelModal.order.goodsName }} × {{ cancelModal.order.quantity }}</el-checkbox>
+                    <el-checkbox-group v-model="cancelModal.selectedItemIds">
+                        <el-checkbox v-for="item in cancelModal.order.items" :key="item.id" :value="item.id" :label="item.id">
+                            {{ item.goodsName }} × {{ item.quantity }}
+                        </el-checkbox>
+                    </el-checkbox-group>
                 </el-form-item>
             </el-form>
             <template #footer>
@@ -323,7 +329,14 @@ import { apiRequest, getStoredUser } from '@/api/dtt/request'
 import { fenToYuan } from '@/api/dtt/money'
 import { batchShipOrdersApi, updateOrderStatusApi } from '@/api/dtt/realApi'
 import { fetchShopProfile } from '@/api/dtt/remainingOps'
-import { chinaDateRangeDaysAgo, escapeCsvCell, formatChinaDate } from '@/utils/dttFormat'
+import { chinaDateRangeDaysAgo, escapeCsvCell, formatChinaDate, formatChinaDateTime } from '@/utils/dttFormat'
+
+interface MallOrderItem {
+    id: string
+    goodsName: string
+    skuName: string
+    quantity: number
+}
 
 interface MallOrderRow {
     id: string
@@ -340,6 +353,7 @@ interface MallOrderRow {
     goodsName: string
     skuName: string
     quantity: number
+    items: MallOrderItem[]
     amount: number
     refundAmount: number
     logisticsType: '快递物流' | '团长自提'
@@ -347,11 +361,14 @@ interface MallOrderRow {
     expressNo: string
     remark: string
     orderTime: string
-    orderStatus: '待发货' | '已发货' | '已完成' | '已取消'
+    orderDate: string
+    orderStatus: '待支付' | '待发货' | '已发货' | '已完成' | '已取消'
     aftersaleStatus: '无售后' | '待退款' | '已退款'
     shipUrgency: '正常' | '超过72小时未发货' | '即将逾期发货' | '已逾期发货'
     virtualPhoneStatus: '未申请'
     rawStatus: number
+    canShip: boolean
+    searchText: string
 }
 
 const router = useRouter()
@@ -368,7 +385,7 @@ const ownerName = ref('团长')
 const quickTabs = ['全部', '待发货', '超过72小时未发货', '即将逾期发货', '已逾期发货']
 const quickTab = ref('全部')
 const subTab = ref('全部')
-const orderStatusOptions = ['全部', '已支付，待发货', '已发货，待收货', '已收货']
+const orderStatusOptions = ['全部', '待支付', '已支付，待发货', '已发货，待收货', '已收货']
 const shipUrgencyOptions = ['全部', '超过72小时未发货', '已过承诺发货时间', '12小时内需要发货']
 const logisticsTypeOptions = ['全部', '快递发货', '顾客自提']
 const virtualPhoneStatusOptions = ['全部', '生效中', '已失效']
@@ -389,8 +406,8 @@ const filters = reactive({
     aftersaleStatus: '全部',
 })
 
-const activityOptions = computed(() => [...new Set(list.value.map((item) => item.activityTitle || item.shopName).filter(Boolean))])
-const goodsOptions = computed(() => [...new Set(list.value.map((item) => item.goodsName).filter(Boolean))])
+const activityOptions = computed(() => [...new Set(list.value.map((item) => item.shopName).filter(Boolean))])
+const goodsOptions = computed(() => [...new Set(list.value.flatMap((item) => item.items.map((goods) => goods.goodsName)).filter(Boolean))])
 const siteOptions = computed(() => [...new Set(list.value.map((item) => item.siteName).filter(Boolean))])
 
 function errorMessage(err: unknown, fallback: string): string {
@@ -406,40 +423,109 @@ function pickList(result: unknown): Record<string, any>[] {
 }
 
 function mapStatus(status: number): MallOrderRow['orderStatus'] {
+    if (status === 10) return '待支付'
     if (status === 30) return '已发货'
     if (status === 40) return '已完成'
     if (status === 50 || status === 60) return '已取消'
     return '待发货'
 }
 
-function hoursSince(orderTime: string): number {
-    const ts = Date.parse(String(orderTime || '').replace(' ', 'T'))
-    if (!Number.isFinite(ts)) return 0
-    return (Date.now() - ts) / 36e5
+function parseBackendTime(raw: unknown): Date | null {
+    const text = String(raw || '').trim()
+    if (!text) return null
+    let date: Date
+    if (/[zZ]|[+-]\d{2}:?\d{2}$/.test(text)) {
+        date = new Date(text)
+    } else {
+        const iso = text.includes('T') ? text : text.replace(' ', 'T')
+        date = new Date(`${iso}Z`)
+    }
+    return Number.isNaN(date.getTime()) ? null : date
 }
 
-function mapShipUrgency(status: MallOrderRow['orderStatus'], orderTime: string): MallOrderRow['shipUrgency'] {
+function formatOrderChinaTime(raw: unknown): string {
+    const date = parseBackendTime(raw)
+    return date ? formatChinaDateTime(date) : String(raw || '')
+}
+
+function hoursSince(raw: unknown): number {
+    const date = parseBackendTime(raw)
+    if (!date) return 0
+    return (Date.now() - date.getTime()) / 36e5
+}
+
+function mapShipUrgency(status: MallOrderRow['orderStatus'], rawTime: unknown): MallOrderRow['shipUrgency'] {
     if (status !== '待发货') return '正常'
-    const hours = hoursSince(orderTime)
+    const hours = hoursSince(rawTime)
     if (hours >= 72) return '超过72小时未发货'
     if (hours >= 60) return '即将逾期发货'
     return '正常'
 }
 
-function mapOrderRow(row: Record<string, any>): MallOrderRow {
+function mapItems(row: Record<string, any>): MallOrderItem[] {
     const items = Array.isArray(row.items) ? row.items : []
-    const first = items[0] || {}
+    if (!items.length) {
+        return [
+            {
+                id: `${row.id}-0`,
+                goodsName: String(row.goods_title || row.goodsTitle || '店铺商品'),
+                skuName: '',
+                quantity: Number(row.total_quantity ?? 1) || 1,
+            },
+        ]
+    }
+    return items.map((item: Record<string, any>, index: number) => ({
+        id: String(item.id || `${row.id}-${index}`),
+        goodsName: String(item.goods_title || item.goodsTitle || item.title || '店铺商品'),
+        skuName: String(item.sku_name || item.skuName || ''),
+        quantity: Number(item.quantity || 1) || 1,
+    }))
+}
+
+function mapLogisticsType(row: Record<string, any>): MallOrderRow['logisticsType'] {
+    if (row.express_no || row.expressNo) return '快递物流'
+    const pickupName = String(row.pickup_point_name || row.pickupPointName || '').trim()
+    const pickupId = Number(row.pickup_point_id || row.pickupPointId || 0)
+    const fulfill = String(row.fulfill_type || row.fulfillType || row.logistics_type || row.logisticsType || '').trim()
+    if (pickupName || pickupId > 0 || ['pickup', 'self', '自提', '顾客自提', '团长自提'].includes(fulfill)) {
+        return '团长自提'
+    }
+    return '快递物流'
+}
+
+function isStoreOrder(row: Record<string, any>): boolean {
+    return !(Number(row.activity_id ?? row.activityId ?? 0) > 0)
+}
+
+function mapOrderRow(row: Record<string, any>, aftersaleByOrderId: Map<string, MallOrderRow['aftersaleStatus']>): MallOrderRow {
+    const items = mapItems(row)
+    const first = items[0]
     const status = Number(row.status)
     const refundFen = Number(row.refund_amount_fen ?? row.refundAmountFen ?? 0)
     const orderStatus = mapStatus(status)
-    const orderTime = String(row.created_at || row.createdAt || row.paid_at || row.paidAt || '')
-    const activityTitle = String(row.activity_title || row.activityTitle || '').trim()
-    const quantity = Number(row.total_quantity ?? first.quantity ?? 1) || 1
+    const rawTime = row.created_at || row.createdAt || row.paid_at || row.paidAt || ''
+    const orderTime = formatOrderChinaTime(rawTime)
+    const quantity = items.reduce((sum, item) => sum + item.quantity, 0) || 1
+    const paidFen = Number(row.paid_amount_fen ?? row.paidAmountFen ?? 0)
+    const totalFen = Number(row.total_amount_fen ?? row.totalAmountFen ?? 0)
+    const amountFen = status === 10 ? totalFen || paidFen : paidFen || totalFen
+    const aftersaleStatus =
+        aftersaleByOrderId.get(String(row.id)) || (status === 60 || refundFen > 0 ? '已退款' : '无售后')
+    const searchText = [
+        row.order_sn || row.orderSn,
+        row.buyer_nickname || row.buyerNickname,
+        row.receiver_name || row.receiverName,
+        row.receiver_phone || row.receiverPhone,
+        row.remark,
+        ...items.map((item) => `${item.goodsName} ${item.skuName}`),
+    ]
+        .join(' ')
+        .toLowerCase()
     return {
         id: String(row.id),
         orderNo: String(row.order_sn || row.orderSn || row.id),
         shopName: shopName.value,
-        activityTitle: activityTitle || shopName.value,
+        activityTitle: shopName.value,
         ownerName: ownerName.value,
         followNo: `#${row.buyer_id || row.buyerId || row.id}`,
         nickname: String(row.buyer_nickname || row.buyerNickname || ''),
@@ -447,21 +533,25 @@ function mapOrderRow(row: Record<string, any>): MallOrderRow {
         receiverPhone: String(row.receiver_phone || row.receiverPhone || ''),
         address: String(row.receiver_address || row.receiverAddress || ''),
         siteName: String(row.pickup_point_name || row.pickupPointName || ''),
-        goodsName: String(row.goods_title || first.goods_title || first.goodsTitle || '店铺商品'),
-        skuName: String(first.sku_name || first.skuName || ''),
+        goodsName: first?.goodsName || '店铺商品',
+        skuName: first?.skuName || '',
         quantity,
-        amount: fenToYuan(row.paid_amount_fen ?? row.paidAmountFen ?? row.total_amount_fen ?? row.totalAmountFen),
+        items,
+        amount: fenToYuan(amountFen),
         refundAmount: fenToYuan(refundFen),
-        logisticsType: row.express_no || row.expressNo ? '快递物流' : '团长自提',
+        logisticsType: mapLogisticsType(row),
         expressCompany: String(row.express_company || row.expressCompany || ''),
         expressNo: String(row.express_no || row.expressNo || ''),
         remark: String(row.remark || ''),
         orderTime,
+        orderDate: orderTime.slice(0, 10),
         orderStatus,
-        aftersaleStatus: status === 60 || refundFen > 0 ? '已退款' : '无售后',
-        shipUrgency: mapShipUrgency(orderStatus, orderTime),
+        aftersaleStatus,
+        shipUrgency: mapShipUrgency(orderStatus, rawTime),
         virtualPhoneStatus: '未申请',
         rawStatus: status,
+        canShip: status === 20,
+        searchText,
     }
 }
 
@@ -487,6 +577,41 @@ async function fetchOrderDetail(id: string): Promise<Record<string, any>> {
     return apiRequest<Record<string, any>>({ url: `/api/orders/${id}`, method: 'GET' })
 }
 
+async function fetchAllAfterSales(): Promise<Record<string, any>[]> {
+    const rows: Record<string, any>[] = []
+    let current = 1
+    while (current <= 50) {
+        const result = await apiRequest<Record<string, any>>({
+            url: '/api/after-sales',
+            method: 'GET',
+            params: { page: current, pageSize: 100 },
+        })
+        const pageRows = pickList(result)
+        rows.push(...pageRows)
+        const total = Number(result?.total ?? rows.length)
+        if (!pageRows.length || rows.length >= total || pageRows.length < 100) break
+        current += 1
+    }
+    return rows
+}
+
+function mapAftersaleByOrder(rows: Record<string, any>[]): Map<string, MallOrderRow['aftersaleStatus']> {
+    const mapped = new Map<string, MallOrderRow['aftersaleStatus']>()
+    for (const row of rows) {
+        const orderId = String(row.order_id || row.orderId || '')
+        if (!orderId) continue
+        const status = Number(row.status)
+        if (status === 1 || status === 2) {
+            mapped.set(orderId, '待退款')
+            continue
+        }
+        if (status === 4 && mapped.get(orderId) !== '待退款') {
+            mapped.set(orderId, '已退款')
+        }
+    }
+    return mapped
+}
+
 function presetStartDate(): string | null {
     if (filters.dateRange.length === 2) return null
     if (filters.datePreset === '近7天内') return chinaDateRangeDaysAgo(6)[0]
@@ -509,11 +634,11 @@ const filteredList = computed(() => {
         if (subTab.value === '备注' && !item.remark) return false
 
         if (filters.activityTitle) {
-            const title = item.activityTitle || item.shopName
-            if (!title.includes(filters.activityTitle) && item.shopName !== filters.activityTitle) return false
+            if (!item.shopName.includes(filters.activityTitle) && item.shopName !== filters.activityTitle) return false
         }
         if (filters.orderStatus && filters.orderStatus !== '全部') {
             const statusMap: Record<string, string[]> = {
+                待支付: ['待支付'],
                 '已支付，待发货': ['待发货'],
                 '已发货，待收货': ['已发货'],
                 已收货: ['已完成'],
@@ -536,15 +661,13 @@ const filteredList = computed(() => {
         }
         if (filters.keyword.trim()) {
             const kw = filters.keyword.trim().toLowerCase()
-            const hay = [item.followNo, item.receiverPhone, item.nickname, item.receiverName, item.goodsName, item.orderNo, item.remark]
-                .join(' ')
-                .toLowerCase()
+            const hay = `${item.searchText} ${item.followNo}`.toLowerCase()
             if (!hay.includes(kw)) return false
         }
         if (filters.orderNo && !item.orderNo.includes(filters.orderNo.trim()) && !item.followNo.includes(filters.orderNo.trim())) {
             return false
         }
-        if (filters.goodsName && item.goodsName !== filters.goodsName) return false
+        if (filters.goodsName && !item.items.some((goods) => goods.goodsName === filters.goodsName)) return false
         if (filters.siteNames.length > 0 && !filters.siteNames.includes(item.siteName)) return false
         if (filters.virtualPhoneStatus === '生效中' || filters.virtualPhoneStatus === '已失效') return false
         if (filters.aftersaleStatus && filters.aftersaleStatus !== '全部') {
@@ -555,7 +678,7 @@ const filteredList = computed(() => {
             const allowed = asMap[filters.aftersaleStatus] || [filters.aftersaleStatus]
             if (!allowed.includes(item.aftersaleStatus)) return false
         }
-        const orderDate = item.orderTime.slice(0, 10)
+        const orderDate = item.orderDate
         if (filters.dateRange && filters.dateRange.length === 2) {
             if (orderDate < filters.dateRange[0] || orderDate > filters.dateRange[1]) return false
         } else if (presetStart && orderDate) {
@@ -583,11 +706,16 @@ const shipDialog = reactive({
     expressNo: '',
 })
 const logisticsModal = reactive({ visible: false, order: null as MallOrderRow | null, expressNo: '', expressCompany: '' })
-const cancelModal = reactive({ visible: false, order: null as MallOrderRow | null, mode: 'all' as 'all' | 'single', checked: true })
+const cancelModal = reactive({
+    visible: false,
+    order: null as MallOrderRow | null,
+    mode: 'all' as 'all' | 'single',
+    selectedItemIds: [] as string[],
+})
 const revealedRecv = reactive<Record<string, boolean>>({})
 
 function statusTagType(status: string) {
-    if (status === '待发货') return 'warning'
+    if (status === '待支付' || status === '待发货') return 'warning'
     if (status === '已完成' || status === '已发货') return 'success'
     if (status === '已取消') return 'info'
     return ''
@@ -610,8 +738,12 @@ async function loadOrders() {
         } catch {
             // 店铺名读取失败时沿用已有展示名，订单列表仍走真实 /api/orders
         }
-        const rows = await fetchAllCaptainOrders()
-        list.value = rows.map(mapOrderRow)
+        const [rows, afterSales] = await Promise.all([
+            fetchAllCaptainOrders(),
+            fetchAllAfterSales().catch(() => [] as Record<string, any>[]),
+        ])
+        const aftersaleByOrderId = mapAftersaleByOrder(afterSales)
+        list.value = rows.filter(isStoreOrder).map((row) => mapOrderRow(row, aftersaleByOrderId))
     } catch (err) {
         list.value = []
         pageError.value = errorMessage(err, '店铺订单加载失败')
@@ -646,6 +778,10 @@ function handleReset() {
 }
 
 function openSingleShip(row: MallOrderRow) {
+    if (!row.canShip) {
+        ElMessage.error('未支付订单不能发货')
+        return
+    }
     shipDialog.title = '订单发货'
     shipDialog.targetIds = [row.id]
     shipDialog.expressCompany = row.expressCompany || '顺丰速运'
@@ -658,6 +794,11 @@ function openBatchShipDialog(label: string) {
         ElMessage.warning('请先勾选需要发货的订单')
         return
     }
+    const unpaid = selectedRows.value.filter((row) => !row.canShip)
+    if (unpaid.length) {
+        ElMessage.error('所选订单包含未支付或不可发货订单，未提交发货')
+        return
+    }
     shipDialog.title = label
     shipDialog.targetIds = selectedRows.value.map((row) => row.id)
     shipDialog.expressCompany = '顺丰速运'
@@ -666,6 +807,10 @@ function openBatchShipDialog(label: string) {
 }
 
 async function persistShip(ids: string[], expressCompany: string, expressNo: string) {
+    const blocked = list.value.filter((row) => ids.includes(row.id) && !row.canShip)
+    if (blocked.length) {
+        throw new Error('未支付订单不能发货')
+    }
     if (ids.length === 1) {
         await updateOrderStatusApi(ids[0], { status: 30, expressCompany, expressNo })
     } else {
@@ -710,6 +855,10 @@ async function confirmShip() {
 }
 
 function openAddLogistics(row: MallOrderRow) {
+    if (!row.canShip) {
+        ElMessage.error('未支付订单不能发货')
+        return
+    }
     logisticsModal.order = row
     logisticsModal.expressNo = row.expressNo || ''
     logisticsModal.expressCompany = row.expressCompany || ''
@@ -734,17 +883,28 @@ async function confirmAddLogistics() {
     }
 }
 
-function openCancelModal(row: MallOrderRow) {
+async function openCancelModal(row: MallOrderRow) {
     cancelModal.order = row
     cancelModal.mode = 'all'
-    cancelModal.checked = true
+    cancelModal.selectedItemIds = []
     cancelModal.visible = true
+    try {
+        const detail = await fetchOrderDetail(row.id)
+        const items = mapItems({ ...detail, id: row.id })
+        cancelModal.order = { ...row, items, quantity: items.reduce((sum, item) => sum + item.quantity, 0) }
+    } catch {
+        // 列表行已带商品明细时继续使用当前数据
+    }
 }
 
 async function confirmCancelOrder() {
     if (!cancelModal.order) return
-    if (cancelModal.mode === 'single' && !cancelModal.checked) {
-        ElMessage.warning('请先勾选需要取消的商品')
+    if (cancelModal.mode === 'single') {
+        if (!cancelModal.selectedItemIds.length) {
+            ElMessage.warning('请先勾选需要取消的商品')
+            return
+        }
+        ElMessage.error('当前后端不支持按商品取消，订单未变更')
         return
     }
     const id = cancelModal.order.id
@@ -796,7 +956,7 @@ function handleExport() {
         order.ownerName,
         `${order.followNo}/${order.nickname}`,
         `${order.receiverName} ${order.receiverPhone}`,
-        `${order.goodsName} ${order.skuName}x${order.quantity}`,
+        order.items.map((item) => `${item.goodsName} ${item.skuName}x${item.quantity}`).join('；'),
         order.amount.toFixed(2),
         order.logisticsType,
         order.remark,
@@ -836,7 +996,8 @@ function goOrderDetail(row: MallOrderRow) {
 }
 
 async function copyOrderText(row: MallOrderRow) {
-    const text = `订单号：${row.orderNo} | 店铺：${row.shopName} | 商品：${row.goodsName} × ${row.quantity} | 收件人：${row.receiverName}`
+    const goodsText = row.items.map((item) => `${item.goodsName} × ${item.quantity}`).join('，')
+    const text = `订单号：${row.orderNo} | 店铺：${row.shopName} | 商品：${goodsText} | 收件人：${row.receiverName}`
     try {
         await navigator.clipboard.writeText(text)
         ElMessage.success('订单信息已复制')
