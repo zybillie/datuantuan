@@ -48,7 +48,7 @@ function remainingFen(order: Row): number {
 }
 
 function isAlreadyRefunded(order: Row): boolean {
-  return num(order.status) === 60 || num(order.refund_amount_fen) > 0 || remainingFen(order) <= 0;
+  return num(order.status) === 60 || remainingFen(order) <= 0;
 }
 
 function isRefundableStatus(order: Row): boolean {
@@ -74,6 +74,46 @@ type ParsedRefundItem = {
   amountPresent: boolean;
   amountRaw: unknown;
 };
+
+const RECOGNIZED_AMOUNT_KEYS = new Set(['amountFen', 'amount_fen', 'refund_amount_fen', 'refundAmountFen']);
+
+function looksLikeAmountKey(key: string): boolean {
+  return /amount/i.test(key) || /fen$/i.test(key);
+}
+
+function unrecognizedAmountKeys(obj: Q): string[] {
+  return Object.keys(obj).filter((key) => looksLikeAmountKey(key) && !RECOGNIZED_AMOUNT_KEYS.has(key));
+}
+
+function listOf(body: Q, key: string): unknown[] | null {
+  return Array.isArray(body[key]) ? (body[key] as unknown[]) : null;
+}
+
+function canonicalRefs(list: unknown[]): string[] {
+  return list.map((value) => String(value).trim()).sort();
+}
+
+function listsDisagree(a: unknown[], b: unknown[]): boolean {
+  const left = canonicalRefs(a);
+  const right = canonicalRefs(b);
+  if (left.length !== right.length) return true;
+  return left.some((value, index) => value !== right[index]);
+}
+
+function pickAliasList(body: Q, snake: string, camel: string): unknown[] {
+  const left = listOf(body, snake);
+  const right = listOf(body, camel);
+  if (left && right && listsDisagree(left, right)) {
+    throw new SupplierBatchRefundError(400, 40060, `${snake} 与 ${camel} 不一致`);
+  }
+  return left || right || [];
+}
+
+function hasOrderRefLists(body: Q): boolean {
+  return ['order_ids', 'orderIds', 'order_sns', 'orderSns'].some(
+    (key) => Array.isArray(body[key]) && (body[key] as unknown[]).length > 0,
+  );
+}
 
 function readExplicitAmount(obj: Q): { present: boolean; raw: unknown } {
   if (obj.amountFen !== undefined) return { present: true, raw: obj.amountFen };
@@ -102,16 +142,18 @@ export function parseSupplierBatchRefundItems(body: Q): ParsedRefundItem[] {
     return items;
   }
   const bodyAmount = readExplicitAmount(body);
-  const pushAll = (arr: unknown) => {
-    if (!Array.isArray(arr)) return;
+  const pushAll = (arr: unknown[]) => {
     for (const ref of arr) {
       items.push({ ref, amountPresent: bodyAmount.present, amountRaw: bodyAmount.raw });
     }
   };
-  pushAll(body.order_ids);
-  pushAll(body.orderIds);
-  pushAll(body.order_sns);
-  pushAll(body.orderSns);
+  const idList = pickAliasList(body, 'order_ids', 'orderIds');
+  const snList = pickAliasList(body, 'order_sns', 'orderSns');
+  if (idList.length > 0 && snList.length > 0) {
+    throw new SupplierBatchRefundError(400, 40060, 'order_ids 与 order_sns 不能同时提交');
+  }
+  pushAll(idList);
+  pushAll(snList);
   return items;
 }
 
@@ -189,7 +231,7 @@ export function listSupplierBatchRefundOrders(db: DatabaseClient, supplierId: nu
     params.push(kw, kw);
   }
   if (query.refundable === true || query.refundable === 1 || query.refundable === '1' || query.refundable === 'true') {
-    where.push('o.status IN (20, 30, 40) AND o.refund_amount_fen = 0 AND o.paid_amount_fen > 0');
+    where.push('o.status IN (20, 30, 40) AND o.paid_amount_fen > o.refund_amount_fen');
   }
   const extra = where.length ? ' AND ' + where.join(' AND ') : '';
   const total = num(db.get<{ c: number }>(`SELECT COUNT(*) AS c ${SUPPLIER_ORDER_FROM}${extra}`, params)?.c);
@@ -224,6 +266,19 @@ export function executeSupplierBatchRefund(
     throw new SupplierBatchRefundError(400, 40002, '批量退款须供货商本人扫码二次确认');
   }
 
+  if (Array.isArray(body.items) && body.items.length > 0 && hasOrderRefLists(body)) {
+    throw new SupplierBatchRefundError(400, 40058, 'items 与 order_ids 不能同时提交');
+  }
+  const unknownAmountKeys = unrecognizedAmountKeys(body);
+  if (Array.isArray(body.items)) {
+    for (const raw of body.items) {
+      unknownAmountKeys.push(...unrecognizedAmountKeys((raw || {}) as Q));
+    }
+  }
+  if (unknownAmountKeys.length > 0) {
+    throw new SupplierBatchRefundError(400, 40059, `无法识别的退款金额字段：${[...new Set(unknownAmountKeys)].join(', ')}`);
+  }
+
   const parsedItems = parseSupplierBatchRefundItems(body);
   if (parsedItems.length === 0) {
     throw new SupplierBatchRefundError(400, 40054, 'order_ids 不能为空');
@@ -234,6 +289,7 @@ export function executeSupplierBatchRefund(
   const refunded: string[] = [];
   const unrefundable: string[] = [];
   const invalidAmounts: string[] = [];
+  const duplicates: string[] = [];
   const orders: Array<Row & { refundFen: number }> = [];
   const seen = new Set<number>();
 
@@ -249,7 +305,10 @@ export function executeSupplierBatchRefund(
       continue;
     }
     const orderId = num(order.id);
-    if (seen.has(orderId)) continue;
+    if (seen.has(orderId)) {
+      duplicates.push(str(order.order_sn) || String(orderId));
+      continue;
+    }
     seen.add(orderId);
     if (!orderBelongsToSupplier(db, orderId, supplierId)) {
       foreign.push(str(order.order_sn) || String(orderId));
@@ -272,13 +331,14 @@ export function executeSupplierBatchRefund(
     orders.push({ ...order, refundFen });
   }
 
-  if (missing.length || foreign.length || refunded.length || unrefundable.length || invalidAmounts.length) {
+  if (missing.length || foreign.length || refunded.length || unrefundable.length || invalidAmounts.length || duplicates.length) {
     const parts: string[] = [];
     if (missing.length) parts.push(`不存在的订单：${missing.join(', ')}`);
     if (foreign.length) parts.push(`不属于当前供应商的订单：${foreign.join(', ')}`);
     if (refunded.length) parts.push(`已退款订单：${refunded.join(', ')}`);
     if (unrefundable.length) parts.push(`不可退订单：${unrefundable.join(', ')}`);
     if (invalidAmounts.length) parts.push(`退款金额非法：${invalidAmounts.join(', ')}`);
+    if (duplicates.length) parts.push(`重复订单：${duplicates.join(', ')}`);
     throw new SupplierBatchRefundError(400, 40056, parts.join('；'));
   }
 
@@ -310,8 +370,18 @@ export function executeSupplierBatchRefund(
         if (!refRes.ok) {
           throw new SupplierBatchRefundError(refRes.http || 409, refRes.code || 40962, refRes.msg || '真实退款失败');
         }
-        const after = db.get<Row>('SELECT refund_amount_fen, status FROM orders WHERE id = ?', [num(order.id)]);
-        if (!after || num(after.refund_amount_fen) !== num(order.refund_amount_fen) + refundFen) {
+        const after = db.get<Row>('SELECT refund_amount_fen, paid_amount_fen, status FROM orders WHERE id = ?', [num(order.id)]);
+        if (
+          !after ||
+          num(after.refund_amount_fen) !== num(order.refund_amount_fen) + refundFen ||
+          num(after.refund_amount_fen) > num(after.paid_amount_fen)
+        ) {
+          throw new SupplierBatchRefundError(500, 50061, '批量退款失败');
+        }
+        if (num(after.refund_amount_fen) >= num(after.paid_amount_fen) && num(after.status) !== 60) {
+          throw new SupplierBatchRefundError(500, 50061, '批量退款失败');
+        }
+        if (num(after.refund_amount_fen) < num(after.paid_amount_fen) && num(after.status) === 60) {
           throw new SupplierBatchRefundError(500, 50061, '批量退款失败');
         }
         const afterSaleSn = `ASS${Date.now()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
@@ -380,7 +450,11 @@ export function executeSupplierBatchRefund(
       return !next || num(row.refund_amount_fen) !== num(next.refund_amount_fen) || num(row.status) !== num(next.status);
     });
     if (mutated) {
+      console.error('[supplier-batch-refund] refund mutated orders after failure', err);
       throw new SupplierBatchRefundError(500, 50063, '批量退款失败');
+    }
+    if (!(err instanceof SupplierBatchRefundError) || err.http >= 500) {
+      console.error('[supplier-batch-refund] internal failure', err);
     }
     throw toPublicSupplierBatchRefundError(err);
   }

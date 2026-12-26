@@ -937,8 +937,8 @@ async function run() {
       [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [999999] }],
       [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [oilOrder.id] }],
       [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [selfOrder.id] }],
-      [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [pickOrder.id] }],
       [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_sns: ['NO_SUCH_ORDER'] }],
+      [supplierA, '/api/supplier/batch-refund', { confirmed: true, order_ids: [oilOrder.id], orderIds: [selfOrder.id] }],
       [captainOwner, '/api/captain/supplier/batch-refund', { confirmed: true }],
       [captainOwner, '/api/captain/supplier/batch-refund', { confirmed: true, order_ids: [999999] }],
       [captainOwner, '/api/captain/supplier/batch-refund', { confirmed: true, order_ids: [pickOrder.id] }],
@@ -966,6 +966,7 @@ async function run() {
     const refundOk = await call('POST', '/api/supplier/batch-refund', supplierA, {
       confirmed: true,
       order_ids: [freshId],
+      orderIds: [freshId],
       reason: '供货商批量退款验收',
     });
     assert.equal(refundOk.status, 200, JSON.stringify(refundOk.body));
@@ -1019,7 +1020,42 @@ async function run() {
     assert.equal(Number(afterPartial.refund_amount_fen), 100);
     assert.notEqual(Number(afterPartial.refund_amount_fen), partialPaid);
     assert.notEqual(Number(afterPartial.status), 60);
-    step('供货商批量退款：列表隔离、非法订单拒绝且不改单、成功真实退款并写任务、部分退款按 amountFen 入账');
+
+    const unknownAmount = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amount: 100 }],
+    });
+    assert.ok(unknownAmount.status >= 400);
+    const duplicateOrders = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [
+        { orderId: partialId, amountFen: 100 },
+        { orderId: partialId, amountFen: 200 },
+      ],
+    });
+    assert.ok(duplicateOrders.status >= 400);
+    const mixedRefs = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amountFen: 50 }],
+      order_ids: [partialId],
+    });
+    assert.ok(mixedRefs.status >= 400);
+    assert.equal(
+      Number(db.get<{ refund_amount_fen: number }>('SELECT refund_amount_fen FROM orders WHERE id = ?', [partialId])?.refund_amount_fen),
+      100,
+    );
+    const remainOk = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amountFen: partialPaid - 100 }],
+    });
+    assert.equal(remainOk.status, 200, JSON.stringify(remainOk.body));
+    const afterRemain = db.get<{ refund_amount_fen: number; status: number }>(
+      'SELECT refund_amount_fen, status FROM orders WHERE id = ?',
+      [partialId],
+    )!;
+    assert.equal(Number(afterRemain.refund_amount_fen), partialPaid);
+    assert.equal(Number(afterRemain.status), 60);
+    step('供货商批量退款：列表隔离、非法订单拒绝且不改单、成功真实退款并写任务、部分退款按 amountFen 入账并可退余款');
 
     console.log('PLATFORM V1 SMOKE PASSED (' + passed + ' groups)');
   } finally {

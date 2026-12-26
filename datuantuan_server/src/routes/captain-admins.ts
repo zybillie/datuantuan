@@ -206,6 +206,7 @@ export function registerCaptainAdminRoutes(app: FastifyInstance, db: DatabaseCli
       return withData(result);
     } catch (err) {
       const pub = toPublicSupplierBatchRefundError(err);
+      if (pub.http >= 500) request.log.error(err);
       return reply.code(pub.http).send(fail(pub.code, pub.message));
     }
   });

@@ -1050,6 +1050,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
         return ok(result);
       } catch (err) {
         const pub = toPublicSupplierBatchRefundError(err);
+        if (pub.http >= 500) request.log.error(err);
         return reply.code(pub.http).send(fail(pub.code, pub.message));
       }
     },
