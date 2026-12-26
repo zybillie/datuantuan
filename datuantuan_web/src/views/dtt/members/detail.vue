@@ -23,7 +23,7 @@
             </div>
             <div class="metric-item">
                 <div class="metric-label">浏览次数</div>
-                <div class="metric-val">1</div>
+                <div class="metric-val">{{ loadError ? '--' : '0' }}</div>
             </div>
             <div class="metric-item">
                 <div class="metric-label">带来人数</div>
@@ -35,30 +35,24 @@
             </div>
             <div class="metric-item">
                 <div class="metric-label">可用积分</div>
-                <div class="metric-val">1</div>
+                <div class="metric-val">{{ pointsText }}</div>
             </div>
         </div>
 
         <div class="dtt-card">
             <el-tabs v-model="activeTab">
                 <el-tab-pane label="动态" name="dynamic">
-                    <div class="timeline-date">2026-12-23</div>
-                    <div class="timeline-list">
-                        <div class="timeline-node">
+                    <el-alert v-if="loadError" :title="loadError" type="error" show-icon :closable="false" style="margin-bottom: 12px" />
+                    <div v-if="orderRecords.length" class="timeline-list">
+                        <div v-for="row in orderRecords" :key="String(row.followNo) + row.orderedAt" class="timeline-node">
                             <span class="dot" />
                             <div>
-                                <div class="node-title">跟团下单 取快递 方便</div>
-                                <div class="node-time">2026-12-23 11:32</div>
-                            </div>
-                        </div>
-                        <div class="timeline-node">
-                            <span class="dot" />
-                            <div>
-                                <div class="node-title">浏览了你的团购 取快递 方便</div>
-                                <div class="node-time">2026-12-23 11:32</div>
+                                <div class="node-title">跟团下单 {{ row.activityTitle }}</div>
+                                <div class="node-time">{{ row.orderedAt }}</div>
                             </div>
                         </div>
                     </div>
+                    <div v-else class="empty-block">暂无动态</div>
                     <div class="timeline-tip">仅保留最近三个月的动态</div>
                 </el-tab-pane>
 
@@ -121,16 +115,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { fetchMemberDetail } from '@/api/dtt/realApi'
 import { fenToYuanText } from '@/api/dtt/money'
 
 const route = useRoute()
 const memberName = ref(String(route.query.name || '团员'))
-const spendText = ref('0.00')
-const groupCountText = ref('0')
+const spendText = ref('--')
+const groupCountText = ref('--')
 const lastBuyText = ref('--')
+const pointsText = ref('--')
+const loadError = ref('')
 const activeTab = ref('dynamic')
 const couponStatus = ref('未使用')
 
@@ -138,7 +135,11 @@ const orderRecords = ref<any[]>([])
 
 onMounted(async () => {
     const id = String(route.query.id || '')
-    if (!id) return
+    if (!id) {
+        loadError.value = '缺少团员 ID，无法加载详情'
+        ElMessage.error(loadError.value)
+        return
+    }
     try {
         const detail = await fetchMemberDetail(id)
         memberName.value = String(detail.nickname || detail.real_name || memberName.value)
@@ -147,23 +148,33 @@ onMounted(async () => {
         spendText.value = fenToYuanText(spentFen)
         groupCountText.value = String(orders.length)
         lastBuyText.value = orders[0]?.created_at ? String(orders[0].created_at).slice(5, 10).replace('-', '/') : '--'
+        pointsText.value = detail.points != null || detail.points_balance != null
+            ? String(detail.points ?? detail.points_balance)
+            : '--'
         orderRecords.value = orders.map((o: any) => ({
-            activityTitle: `订单 ${o.order_sn}`,
-            owner: '团长',
+            activityTitle: String(o.activity_title || o.activityTitle || `订单 ${o.order_sn}`),
+            owner: String(o.owner_name || o.ownerName || ''),
             followNo: o.id,
             nickname: memberName.value,
             receiver: String(detail.real_name || memberName.value),
             phone: String(detail.phone || ''),
-            goods: '团购商品',
+            goods: String(o.goods_name || o.goodsName || ''),
             goodsCalc: `¥${fenToYuanText(o.total_amount_fen)}`,
             amount: `¥${fenToYuanText(o.total_amount_fen)}`,
-            logisticsType: '快递发货',
-            remark: '',
+            logisticsType: String(o.logistics_type || o.logisticsType || ''),
+            remark: String(o.remark || ''),
             orderedAt: o.created_at,
             status: Number(o.status) === 30 ? '已发货' : '已支付'
         }))
-    } catch {
-        // 保留页面原结构，失败时继续展示路由带入的昵称
+        loadError.value = ''
+    } catch (err: any) {
+        orderRecords.value = []
+        spendText.value = '--'
+        groupCountText.value = '--'
+        lastBuyText.value = '--'
+        pointsText.value = '--'
+        loadError.value = err?.message || '加载团员详情失败'
+        ElMessage.error(loadError.value)
     }
 })
 </script>

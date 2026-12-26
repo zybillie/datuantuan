@@ -50,9 +50,9 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { defaultLocalLifeStores, exportCsvRows, type LocalLifeStoreItem } from '@/api/dtt/logisticsSupply'
+import { exportCsvRows, type LocalLifeStoreItem } from '@/api/dtt/logisticsSupply'
 
-const rows = ref<LocalLifeStoreItem[]>(defaultLocalLifeStores.map(item => ({ ...item })))
+const rows = ref<LocalLifeStoreItem[]>([])
 const page = ref(1)
 const pageSize = ref(20)
 

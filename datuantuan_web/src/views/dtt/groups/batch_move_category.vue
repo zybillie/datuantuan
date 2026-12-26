@@ -133,7 +133,6 @@ import {
   getGroupList,
   loadGoodsList,
   loadGroupList,
-  setGroupList,
   type DttGroupActivity
 } from '@/api/dtt/coreData'
 import { getGroupCover } from '@/utils/dttMedia'
@@ -153,13 +152,19 @@ const baseCategories = [
   '服饰鞋包',
   '内衣配件'
 ]
-const statusOptions = ['全部', '跟团中', '预览中', '未开始', '已结束']
+const statusOptions = ['全部', '跟团中', '待审核', '隐藏', '草稿', '已结束']
 
 const allGoods = ref(getGoodsList())
 const groups = ref<DttGroupActivity[]>(getGroupList())
 onMounted(async () => {
-  allGoods.value = await loadGoodsList()
-  groups.value = await loadGroupList()
+  try {
+    allGoods.value = await loadGoodsList()
+    groups.value = await loadGroupList()
+  } catch (err: any) {
+    allGoods.value = []
+    groups.value = []
+    ElMessage.error(err?.message || '加载团购分类数据失败')
+  }
 })
 
 const categoryTabs = computed(() => [...baseCategories])
@@ -207,7 +212,7 @@ const isFirst20Selected = computed(() => {
 function formatCardPrice(item: DttGroupActivity) {
   const firstGoods = allGoods.value.find((g) => item.goodsIds.includes(g.goodsId))
   if (firstGoods) return String(firstGoods.price)
-  return item.gmv > 0 ? Number(item.gmv).toFixed(2) : '1'
+  return item.gmv > 0 ? Number(item.gmv).toFixed(2) : '--'
 }
 
 function selectCategory(cat: string) {
@@ -249,17 +254,8 @@ function toggleSelectFirst20(checked: boolean) {
 }
 
 function confirmMoveCategory() {
-  const count = selectedIds.value.length
-  if (count === 0) return
-  groups.value.forEach((g) => {
-    if (selectedIds.value.includes(g.id)) {
-      g.category = targetCategory.value
-    }
-  })
-  setGroupList(groups.value)
-  selectedIds.value = []
-  moveDialogVisible.value = false
-  ElMessage.success(`已将 ${count} 个团购移动至「${targetCategory.value}」`)
+  if (selectedIds.value.length === 0) return
+  ElMessage.error('团购分类保存接口尚未接通，未保存')
 }
 </script>
 

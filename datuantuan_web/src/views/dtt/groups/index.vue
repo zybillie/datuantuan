@@ -147,6 +147,7 @@
       </div>
     </div>
 
+    <el-alert v-if="loadError" type="error" :closable="false" show-icon :title="loadError" style="margin-bottom: 12px" />
     <!-- 卡片式列表（严格对齐原站 groups_live.png，无多余复选框；标题行最右端保留原站浅灰色 > 箭头） -->
     <div v-if="filteredGroups.length > 0" class="group-card-grid">
       <div v-for="item in filteredGroups" :key="item.id" class="group-card">
@@ -310,8 +311,7 @@
         </el-form-item>
         <el-form-item label="选择供货商">
           <el-select v-model="selectedSupplier" placeholder="请选择供货商" style="width: 100%">
-            <el-option label="默认自营供货" value="默认自营供货" />
-            <el-option label="鲜果邻里严选供应链" value="鲜果邻里严选供应链" />
+            <el-option label="暂无可选供货商" value="" disabled />
           </el-select>
         </el-form-item>
       </el-form>
@@ -377,10 +377,11 @@ const groupCategoryOptions = [
   '服饰鞋包',
   '内衣配件'
 ]
-const groupStatusOptions = ['全部', '跟团中', '预览中', '未开始', '已结束']
+const groupStatusOptions = ['全部', '跟团中', '待审核', '隐藏', '草稿', '已结束']
 
 const allGoods = ref(getGoodsList())
 const groups = ref<DttGroupActivity[]>(getGroupList())
+const loadError = ref('')
 const showRecycle = ref(false)
 const activeQrCardId = ref<string | null>(null)
 
@@ -397,8 +398,16 @@ function handleKeydown(e: KeyboardEvent) {
 }
 
 async function reloadGroups() {
-  allGoods.value = await loadGoodsList()
-  groups.value = await loadGroupList()
+  try {
+    allGoods.value = await loadGoodsList()
+    groups.value = await loadGroupList()
+    loadError.value = ''
+  } catch (err: any) {
+    allGoods.value = []
+    groups.value = []
+    loadError.value = err?.message || '加载团购活动失败'
+    ElMessage.error(loadError.value)
+  }
 }
 
 onMounted(() => {
@@ -437,14 +446,14 @@ function displayStatus(st: DttGroupActivity['status']) {
 
 function statusTagType(st: DttGroupActivity['status']) {
   if (st === '进行中') return 'success'
-  if (st === '已结束') return 'info'
+  if (st === '已结束' || st === '隐藏') return 'info'
   return 'warning'
 }
 
 function formatCardPrice(item: DttGroupActivity) {
   const firstGoods = allGoods.value.find((g) => item.goodsIds.includes(g.goodsId))
   if (firstGoods) return String(firstGoods.price)
-  return item.gmv > 0 ? Number(item.gmv).toFixed(2) : '1'
+  return item.gmv > 0 ? Number(item.gmv).toFixed(2) : '--'
 }
 
 function formatRelativeCreateTime(publishTime: string) {
@@ -466,8 +475,7 @@ function formatRelativeCreateTime(publishTime: string) {
 }
 
 function formatActualIncome(gmv: number) {
-  const net = Number(gmv || 0) * 0.994
-  return net.toFixed(2)
+  return Number(gmv || 0).toFixed(2)
 }
 
 function getGroupQr(item: DttGroupActivity) {
@@ -660,38 +668,25 @@ function handleManageCommand(cmd: string, item: DttGroupActivity) {
       ElMessage.success('已移入回收站')
     }).catch((err: any) => ElMessage.error(err?.message || '操作失败'))
   } else if (cmd === 'hide') {
-    hiddenIds.value.push(item.id)
-    ElMessage.success(`已隐藏团购「${item.title}」`)
+    ElMessage.error('隐藏团接口尚未接通，未隐藏')
   } else if (cmd === 'mark') {
     markText.value = markedMap[item.id] || ''
     markDialogVisible.value = true
   } else if (cmd === 'pin') {
-    if (pinnedIds.value.includes(item.id)) {
-      pinnedIds.value = pinnedIds.value.filter((x) => x !== item.id)
-      ElMessage.success('已取消置顶')
-    } else {
-      pinnedIds.value.push(item.id)
-      ElMessage.success('已置顶该团购')
-    }
+    ElMessage.error('团购置顶接口尚未接通，未保存')
   } else if (cmd === 'logs') {
-    activeLogs.value = [
-      { time: item.publishTime, operator: '团长', action: `创建并发布团购「${item.title}」` }
-    ]
+    activeLogs.value = []
     logsDialogVisible.value = true
+    ElMessage.error('团购操作日志接口尚未接通')
   }
 }
 
 function confirmBindSupplier() {
-  supplierDialogVisible.value = false
-  ElMessage.success(`已关联供货商：${selectedSupplier.value}`)
+  ElMessage.error('关联供货商接口尚未接通，未保存')
 }
 
 function confirmMark() {
-  if (activeItem.value) {
-    markedMap[activeItem.value.id] = markText.value.trim()
-  }
-  markDialogVisible.value = false
-  ElMessage.success('团购标记已更新')
+  ElMessage.error('团购标记保存接口尚未接通，未保存')
 }
 
 // 批量编辑 & 批量取消置顶
@@ -729,7 +724,7 @@ async function hardDeleteGroup(item: DttGroupActivity) {
   try {
     await updateGroupStatusRemote(item.id, '已结束')
     await reloadGroups()
-    ElMessage.success('已彻底删除')
+    ElMessage.success('已结束该团购')
   } catch (err: any) {
     ElMessage.error(err?.message || '删除失败')
   }

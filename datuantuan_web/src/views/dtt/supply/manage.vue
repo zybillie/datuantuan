@@ -90,8 +90,9 @@ async function loadPurchaseOrders() {
     try {
         const page = await fetchSupplierPurchaseOrders({ page: 1, pageSize: 100 })
         rows.value = (page.list || []).map(mapPurchaseOrder)
-    } catch {
+    } catch (err: any) {
         rows.value = []
+        ElMessage.error(err?.message || '加载进货订单失败')
     }
 }
 const page = ref(1)

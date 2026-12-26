@@ -60,7 +60,10 @@ export function mapGoodsRow(row: Record<string, any>): DttGoodsItem {
     price: fenToYuan(row.price_fen ?? row.priceFen),
     originalPrice: fenToYuan(row.original_price_fen ?? row.originalPriceFen ?? row.price_fen),
     spec: '',
-    category: String(row.platform_category_path || row.category || '未分类'),
+    category: String(row.library_category_name || row.libraryCategoryName || row.category || row.platform_category_path || '未分类'),
+    libraryCategoryId: row.library_category_id != null || row.libraryCategoryId != null
+      ? Number(row.library_category_id ?? row.libraryCategoryId)
+      : null,
     stock: Number(row.stock || 0),
     status: statusNum === 1 ? '销售中' : '已下架',
     inMall: statusNum === 1,
@@ -71,16 +74,22 @@ export function mapGoodsRow(row: Record<string, any>): DttGoodsItem {
   }
 }
 
-function mapActivityStatus(status: unknown): DttGroupActivity['status'] {
-  const n = Number(status)
+function mapActivityStatus(row: Record<string, any>): DttGroupActivity['status'] {
+  const audit = String(row.audit_status || row.auditStatus || '').trim()
+  if (audit === 'pending') return '待审核'
+  if (String(row.activity_type || row.activityType || '') === 'evaluation') return '隐藏'
+  const n = Number(row.status)
   if (n === 2) return '已结束'
-  if (n === 3) return '未开始'
+  if (n === 3) return '草稿'
+  if (n === 4) return '隐藏'
+  if (n === 0) return '草稿'
   return '进行中'
 }
 
 export function activityStatusToCode(status: DttGroupActivity['status'] | string): number {
   if (status === '已结束' || status === '回收站') return 2
-  if (status === '未开始') return 3
+  if (status === '未开始' || status === '草稿') return 3
+  if (status === '隐藏') return 4
   return 1
 }
 
@@ -90,7 +99,7 @@ export function mapActivityRow(row: Record<string, any>, goodsIds: string[] = []
     title: String(row.title || ''),
     type: '普通团购',
     category: String(row.description || '未分类'),
-    status: mapActivityStatus(row.status),
+    status: mapActivityStatus(row),
     publishTime: String(row.start_time || row.created_at || ''),
     endTime: String(row.end_time || ''),
     goodsIds,
@@ -127,9 +136,9 @@ export function mapOrderRow(row: Record<string, any>, items: Record<string, any>
     orderNo: String(row.order_sn || row.id),
     channel: 'group',
     activityTitle: row.activity_id ? `团购活动 #${row.activity_id}` : '团购订单',
-    shopName: '大团团精选店',
-    ownerName: '团长',
-    supplyOwner: '自营仓',
+    shopName: String(row.shop_name || row.shopName || ''),
+    ownerName: String(row.captain_nickname || row.captainNickname || row.owner_name || row.ownerName || ''),
+    supplyOwner: String(row.supply_owner || row.supplyOwner || row.supplier_name || row.supplierName || ''),
     followNo: `#${row.buyer_id || row.id}`,
     nickname: String(row.buyer_nickname || ''),
     receiverName: String(row.receiver_name || ''),
@@ -196,7 +205,7 @@ export async function fetchAuthMe(): Promise<AuthUserInfo> {
 export async function fetchShopInfoFromMe(): Promise<DttShopInfo> {
   const me = await fetchAuthMe()
   return {
-    shopName: String(me.shopName || me.nickname || '大团团精选店'),
+    shopName: String(me.shopName || me.nickname || ''),
     logistics: '快递',
     notice: String(me.shopName || me.nickname || ''),
     shareDesc: '',
@@ -319,6 +328,14 @@ export async function fetchLibraryCategories(): Promise<Array<{ id: number; name
   return (result.category_name_list || []).map((c) => ({ id: Number(c.category_id), name: String(c.category_name) }))
 }
 
+export async function updateLibraryCategoryApi(id: number, name: string) {
+  return apiRequest<Record<string, any>>({
+    url: '/api/ktt_group/goods_library/category/update',
+    method: 'POST',
+    data: { category_id: id, categoryId: id, category_name: name, categoryName: name, name },
+  })
+}
+
 export async function fetchCategoryTree(source: 'pc' | 'supplier' = 'pc') {
   return apiRequest<{ source: string; total: number; tree: any[] }>({
     url: '/api/categories/tree',
@@ -384,13 +401,8 @@ export async function fetchActivitiesPage(params: Record<string, unknown> = {}) 
   const list = pickList(result)
   const mapped: DttGroupActivity[] = []
   for (const row of list) {
-    let goodsIds: string[] = []
-    try {
-      const detail = await apiRequest<Record<string, any>>({ url: `/api/activities/${row.id}`, method: 'GET' })
-      goodsIds = (detail.goods || []).map((g: any) => String(g.goods_id || g.goodsId))
-    } catch {
-      goodsIds = []
-    }
+    const detail = await apiRequest<Record<string, any>>({ url: `/api/activities/${row.id}`, method: 'GET' })
+    const goodsIds = (detail.goods || []).map((g: any) => String(g.goods_id || g.goodsId))
     mapped.push(mapActivityRow(row, goodsIds))
   }
   return { ...result, list: mapped }
@@ -443,14 +455,9 @@ export async function fetchOrdersPage(params: Record<string, unknown> = {}) {
   })
   const mapped: OrderRecord[] = []
   for (const row of pickList(result)) {
-    let items: Record<string, any>[] = []
-    try {
-      const detail = await apiRequest<Record<string, any>>({ url: `/api/orders/${row.id}`, method: 'GET' })
-      items = detail.items || []
-      mapped.push(mapOrderRow({ ...row, ...detail }, items))
-    } catch {
-      mapped.push(mapOrderRow(row, items))
-    }
+    const detail = await apiRequest<Record<string, any>>({ url: `/api/orders/${row.id}`, method: 'GET' })
+    const items = detail.items || []
+    mapped.push(mapOrderRow({ ...row, ...detail }, items))
   }
   return { ...result, list: mapped }
 }
@@ -541,6 +548,14 @@ export async function fetchFinanceSummary() {
 export async function fetchFinanceLedgers(params: Record<string, unknown> = {}) {
   return apiRequest<PageResult<Record<string, any>>>({
     url: '/api/finance/ledgers',
+    method: 'GET',
+    params: { page: 1, pageSize: 100, ...params },
+  })
+}
+
+export async function fetchFinanceFreezeRecords(params: Record<string, unknown> = {}) {
+  return apiRequest<PageResult<Record<string, any>>>({
+    url: '/api/finance/freeze-records',
     method: 'GET',
     params: { page: 1, pageSize: 100, ...params },
   })

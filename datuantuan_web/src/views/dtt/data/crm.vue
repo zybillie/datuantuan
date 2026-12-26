@@ -107,7 +107,6 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 
 interface CrowdCard {
     key: string
@@ -146,11 +145,8 @@ const recommendedCrowds: CrowdCard[] = [
     { key: 'vip', sn: 8, name: '会员用户', tag: '促复购', desc: '历史下过单，且已成为会员的用户', count: 0 }
 ]
 
-const CUSTOM_KEY = 'crm_custom_crowds_v2'
-const PLANS_KEY = 'crm_plans_v2'
-
-const customCrowds = ref<CrowdCard[]>(loadMockData<CrowdCard[]>(CUSTOM_KEY, []))
-const plans = ref<CrmPlan[]>(loadMockData<CrmPlan[]>(PLANS_KEY, []))
+const customCrowds = ref<CrowdCard[]>([])
+const plans = ref<CrmPlan[]>([])
 
 function goCrowdUsers(item: CrowdCard) {
     router.push({
@@ -173,22 +169,16 @@ function openCreatePlan(item: CrowdCard) {
     // 人群总数 > 0 时的「创建运营计划」弹窗/流程无原站截图，不臆造内容（见 PR「未能验证的项」）
 }
 
-function togglePlanStatus(row: CrmPlan) {
-    row.status = row.status === '进行中' ? '已暂停' : '进行中'
-    saveMockData(PLANS_KEY, plans.value)
-    ElMessage.success(`计划已${row.status === '进行中' ? '启用' : '暂停'}`)
+function togglePlanStatus(_row: CrmPlan) {
+    ElMessage.error('运营计划保存接口尚未接通，未保存')
 }
 
-function deletePlan(id: number) {
-    plans.value = plans.value.filter(p => p.id !== id)
-    saveMockData(PLANS_KEY, plans.value)
-    ElMessage.success('计划已删除')
+function deletePlan(_id: number) {
+    ElMessage.error('运营计划删除接口尚未接通，未删除')
 }
 
-function deleteCustomCrowd(key: string) {
-    customCrowds.value = customCrowds.value.filter(c => c.key !== key)
-    saveMockData(CUSTOM_KEY, customCrowds.value)
-    ElMessage.success('人群已删除')
+function deleteCustomCrowd(_key: string) {
+    ElMessage.error('自定义人群删除接口尚未接通，未删除')
 }
 </script>
 

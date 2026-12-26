@@ -107,18 +107,14 @@ function maskName(name: string) {
 }
 
 function handleReprint() {
-    if (!selectedRows.value.length && rows.value.length) {
-        ElMessage.success('已重新提交当前页核销小票打印任务')
-        return
-    }
-    ElMessage.success(`已重新提交 ${selectedRows.value.length || 1} 条核销小票打印任务`)
+    ElMessage.error('核销小票打印接口尚未接通，未提交打印任务')
 }
 
 onMounted(async () => {
     try {
         const [verifyPage, ordersRes] = await Promise.all([
             fetchVerificationsPage({ page: 1, pageSize: 100, status: 1 }),
-            fetchOrders('group').catch(() => ({ data: [] as OrderRecord[] }))
+            fetchOrders('group')
         ])
         const orderMap = new Map<string, OrderRecord>()
         for (const o of ordersRes.data || []) {

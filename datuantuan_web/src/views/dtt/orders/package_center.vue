@@ -272,8 +272,9 @@ async function loadPackages() {
     try {
         const res = await fetchOrders()
         rows.value = (res.data || []).map(mapOrderToPackage)
-    } catch {
+    } catch (err: any) {
         rows.value = []
+        ElMessage.error(err?.message || '加载包裹列表失败')
     } finally {
         loading.value = false
     }
@@ -336,16 +337,12 @@ function handleReset() {
     page.value = 1
 }
 
-function markHandled(row: PackageRecord) {
-    row.handleStatus = '已处理'
-    ElMessage.success(`包裹 ${row.expressNo} 已标记为已处理`)
+function markHandled(_row: PackageRecord) {
+    ElMessage.error('包裹处理接口尚未接通，未保存')
 }
 
 function handleBatchProcess() {
-    selectedRows.value.forEach(r => {
-        r.handleStatus = '已处理'
-    })
-    ElMessage.success(`已批量处理 ${selectedRows.value.length} 条包裹记录`)
+    ElMessage.error('包裹批量处理接口尚未接通，未保存')
 }
 
 function confirmExport() {

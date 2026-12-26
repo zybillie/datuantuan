@@ -48,7 +48,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
 
@@ -61,20 +60,13 @@ interface WwAppItem {
     enabled: boolean
 }
 
-const KEY = 'dtt_work_wechat_application_v1'
-const apps = ref<WwAppItem[]>(loadMockData<WwAppItem[]>(KEY, [
-    { id: 'a1', name: '客户画像侧边栏', agentId: '1000012', desc: '在企业微信聊天侧边栏实时展示客户大团团历史跟团、消费与帮卖画像。', scope: '全员可见', enabled: true },
-    { id: 'a2', name: '话术库快捷面板', agentId: '1000015', desc: '支持在群聊与单聊中一键发送开团通知、自提提醒及售后安抚话术。', scope: '社群运营部、售后客服部', enabled: true },
-    { id: 'a3', name: '订单核销与售后助手', agentId: '1000019', desc: '聊天窗口直接检索客户大团团订单，快速核实物流与售后状态。', scope: '售后客服部', enabled: true },
-    { id: 'a4', name: '开团群发通知应用', agentId: '1000024', desc: '定时向企微员工推送开团群发任务，统计团员点击与下单转化。', scope: '社群运营部', enabled: false }
-]))
+const apps = ref<WwAppItem[]>([])
 
 const configVisible = ref(false)
 const editingApp = ref<WwAppItem | null>(null)
 
 function saveApps() {
-    saveMockData(KEY, apps.value)
-    ElMessage.success('应用状态已更新')
+    ElMessage.error('企微应用状态保存接口尚未接通，未保存')
 }
 
 function openConfig(app: WwAppItem) {
@@ -83,9 +75,7 @@ function openConfig(app: WwAppItem) {
 }
 
 function saveConfig() {
-    saveMockData(KEY, apps.value)
-    configVisible.value = false
-    ElMessage.success('应用配置已保存')
+    ElMessage.error('企微应用配置保存接口尚未接通，未保存')
 }
 </script>
 

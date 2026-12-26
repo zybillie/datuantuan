@@ -1,7 +1,8 @@
 <template>
     <div class="dtt-page">
         <div class="dtt-card">
-            <el-empty v-if="notFound" :description="`未找到订单（${requestedSn}），请核对订单编号`" />
+            <el-empty v-if="loadError" :description="loadError" />
+            <el-empty v-else-if="notFound" :description="requestedSn ? `未找到订单（${requestedSn}），请核对订单编号` : '暂无订单数据'" />
 
             <div v-else class="status-header">
                 <div class="status-left">
@@ -14,7 +15,7 @@
             </div>
         </div>
 
-        <template v-if="!notFound">
+        <template v-if="!notFound && !loadError">
             <div class="dtt-card">
                 <div class="section-header">
                     <span class="section-title">订单信息</span>
@@ -234,12 +235,13 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { fetchOrders, updateOrdersStore, applyAftersaleRemote, reviewAftersaleRemote, shipOrdersRemote, type OrderRecord } from '@/api/dtt/orders'
+import { fetchOrders, applyAftersaleRemote, reviewAftersaleRemote, shipOrdersRemote, type OrderRecord } from '@/api/dtt/orders'
 
 const route = useRoute()
 
 const allOrders = ref<OrderRecord[]>([])
-const notFound = ref(false)
+const notFound = ref(true)
+const loadError = ref('')
 const requestedSn = ref('')
 const showFullName = ref(false)
 const showFullAddress = ref(false)
@@ -252,38 +254,38 @@ const opLogs = reactive<Record<string, { operator: string; info: string; time: s
     address: []
 })
 
-const fallbackOrder: OrderRecord = {
-    id: 'ORD-LIVE-1',
-    orderNo: '261223-066542650982348',
+const emptyOrder: OrderRecord = {
+    id: '',
+    orderNo: '',
     channel: 'group',
-    activityTitle: '取快递 方便',
-    shopName: '我的好货',
-    ownerName: '鲜果邻里严选',
-    supplyOwner: '鲜果邻里严选',
-    followNo: '#1',
-    nickname: 'Biu biu',
-    receiverName: '尹小敏',
-    receiverPhone: '18012345055',
-    virtualPhone: '180****5055',
-    virtualPhoneStatus: '已申请',
-    address: '江苏省南通市崇川区工农路88号',
+    activityTitle: '',
+    shopName: '',
+    ownerName: '',
+    supplyOwner: '',
+    followNo: '',
+    nickname: '',
+    receiverName: '',
+    receiverPhone: '',
+    virtualPhone: '',
+    virtualPhoneStatus: '未申请',
+    address: '',
     siteName: '',
-    goodsName: '邻里代取快递服务',
-    skuName: '标准单次',
-    quantity: 1,
+    goodsName: '',
+    skuName: '',
+    quantity: 0,
     verifiedQty: 0,
-    amount: 3.0,
+    amount: 0,
     refundAmount: 0,
     logisticsType: '团长自提',
     remark: '',
-    orderTime: '2026-12-23 14:22:18',
+    orderTime: '',
     orderStatus: '待发货',
     aftersaleStatus: '无售后',
     shipUrgency: '正常',
     orderType: '普通团购'
 }
 
-const order = ref<OrderRecord>({ ...fallbackOrder })
+const order = ref<OrderRecord>({ ...emptyOrder })
 const activeLogs = computed(() => opLogs[logTab.value] || [])
 const refundableAmount = computed(() => Math.max(0, order.value.amount - (order.value.refundAmount || 0)))
 
@@ -361,7 +363,7 @@ async function submitRefund() {
 function openEditRecv() {
     recvDialog.name = order.value.receiverName
     recvDialog.phone = order.value.receiverPhone
-    recvDialog.region = '江苏省/南通市/崇川区'
+    recvDialog.region = ''
     recvDialog.address = order.value.address
     recvDialog.smartText = ''
     recvDialog.visible = true
@@ -384,20 +386,7 @@ function saveRecv() {
         ElMessage.warning('请完整填写必填收货信息')
         return
     }
-    order.value = {
-        ...order.value,
-        receiverName: recvDialog.name.trim(),
-        receiverPhone: recvDialog.phone.trim(),
-        address: recvDialog.address.trim()
-    }
-    opLogs.address.unshift({
-        operator: '团长',
-        info: `修改收货地址为：${order.value.receiverName} ${maskPhone(order.value.receiverPhone)} ${order.value.address}`,
-        time: nowTs()
-    })
-    updateOrdersStore(all => all.map(o => o.id === order.value.id ? { ...order.value } : o))
-    recvDialog.visible = false
-    ElMessage.success('收件信息已更新')
+    ElMessage.error('订单收件信息保存接口尚未接通，未保存')
 }
 
 function openRemarkDialog() {
@@ -407,15 +396,7 @@ function openRemarkDialog() {
 }
 
 function saveRemark() {
-    order.value = { ...order.value, remark: remarkDialog.sellerRemark.trim(), privateRemark: remarkDialog.privateRemark.trim() }
-    opLogs.remark.unshift({
-        operator: '团长',
-        info: `更新团长备注：${order.value.remark || '无'}`,
-        time: nowTs()
-    })
-    updateOrdersStore(all => all.map(o => o.id === order.value.id ? { ...order.value } : o))
-    remarkDialog.visible = false
-    ElMessage.success('备注已保存')
+    ElMessage.error('订单备注保存接口尚未接通，未保存')
 }
 
 function openLogisticsDialog() {
@@ -453,24 +434,35 @@ async function saveLogistics() {
 }
 
 onMounted(async () => {
-    const res = await fetchOrders()
-    const list = res.data || []
-    allOrders.value = list
-    const sn = String(route.query.parent_order_sn || route.query.order_no || '').trim()
-    requestedSn.value = sn
-    if (sn) {
-        const matched = list.find(o => o.orderNo === sn || o.id === sn)
-        if (matched) {
-            order.value = matched
+    try {
+        const res = await fetchOrders()
+        const list = res.data || []
+        allOrders.value = list
+        const sn = String(route.query.parent_order_sn || route.query.order_no || '').trim()
+        requestedSn.value = sn
+        loadError.value = ''
+        if (sn) {
+            const matched = list.find(o => o.orderNo === sn || o.id === sn)
+            if (matched) {
+                order.value = matched
+                notFound.value = false
+            } else {
+                order.value = { ...emptyOrder }
+                notFound.value = true
+            }
+        } else if (list.length) {
+            order.value = list[0]
             notFound.value = false
         } else {
+            order.value = { ...emptyOrder }
             notFound.value = true
         }
-    } else if (list.length) {
-        order.value = list[0]
-        notFound.value = false
-    } else {
+    } catch (err: any) {
+        allOrders.value = []
+        order.value = { ...emptyOrder }
         notFound.value = true
+        loadError.value = err?.message || '加载订单详情失败'
+        ElMessage.error(loadError.value)
     }
 })
 </script>

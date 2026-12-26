@@ -63,7 +63,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
 
@@ -75,12 +74,7 @@ interface ReplyItem {
     useCount: number
 }
 
-const KEY = 'dtt_work_wechat_quick_reply_v1'
-const list = ref<ReplyItem[]>(loadMockData<ReplyItem[]>(KEY, [
-    { id: 'r1', group: '开团通知', title: '晚间生鲜准点开团', content: '大家晚上好，今晚 19:30 丹东红颜草莓 3 斤装准时开团，产地直发坏果包赔，点小程序卡片即可参团~', useCount: 142 },
-    { id: 'r2', group: '自提指引', title: '小区自提点到货通知', content: '您订购的团购商品已到达东门自提点，请于今日 20:30 前凭核销码取货，生鲜请尽快冷藏保存。', useCount: 98 },
-    { id: 'r3', group: '售后安抚', title: '破损坏果极速理赔', content: '非常抱歉给您带来不便！请拍一张含快递面单与商品状态的合照发给我，核实后 10 分钟内为您原路退款或补发。', useCount: 64 }
-]))
+const list = ref<ReplyItem[]>([])
 
 const activeGroup = ref('全部')
 const dialogVisible = ref(false)
@@ -102,28 +96,15 @@ function saveReply() {
         ElMessage.warning('请完整填写标题和话术内容')
         return
     }
-    list.value.unshift({
-        id: `r_${Date.now()}`,
-        group: form.group,
-        title: form.title.trim(),
-        content: form.content.trim(),
-        useCount: 0
-    })
-    saveMockData(KEY, list.value)
-    dialogVisible.value = false
-    ElMessage.success('话术已保存')
+    ElMessage.error('企微话术保存接口尚未接通，未保存')
 }
 
 function copyText(row: ReplyItem) {
-    row.useCount += 1
-    saveMockData(KEY, list.value)
-    ElMessage.success(`已复制话术「${row.title}」`)
+    ElMessage.error(`企微话术复制接口尚未接通，未复制「${row.title}」`)
 }
 
-function removeRow(id: string) {
-    list.value = list.value.filter(i => i.id !== id)
-    saveMockData(KEY, list.value)
-    ElMessage.success('已删除话术')
+function removeRow(_id: string) {
+    ElMessage.error('企微话术删除接口尚未接通，未删除')
 }
 </script>
 

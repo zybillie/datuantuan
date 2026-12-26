@@ -1,5 +1,4 @@
 import { ref } from 'vue'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 
 export interface WorkWechatActivationState {
     activated: boolean
@@ -13,49 +12,29 @@ export interface WorkWechatActivationState {
     expireAt: string
 }
 
-const STORAGE_KEY = 'dtt_work_wechat_activation_v1'
-
 const DEFAULT_STATE: WorkWechatActivationState = {
     activated: false,
     corpName: '',
     corpId: '',
     adminPhone: '',
-    staffScale: '10-50人',
+    staffScale: '',
     activatedAt: '',
-    seatsTotal: 20,
-    seatsUsed: 6,
-    expireAt: '2027-12-31'
+    seatsTotal: 0,
+    seatsUsed: 0,
+    expireAt: ''
 }
 
-export const workWechatState = ref<WorkWechatActivationState>(
-    loadMockData<WorkWechatActivationState>(STORAGE_KEY, DEFAULT_STATE)
-)
+export const workWechatState = ref<WorkWechatActivationState>({ ...DEFAULT_STATE })
 
-export function activateWorkWechat(payload: {
+export function activateWorkWechat(_payload: {
     corpName: string
     corpId: string
     adminPhone: string
     staffScale: string
 }) {
-    const now = new Date()
-    const pad = (n: number) => String(n).padStart(2, '0')
-    const ts = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`
-    workWechatState.value = {
-        ...workWechatState.value,
-        activated: true,
-        corpName: payload.corpName.trim(),
-        corpId: payload.corpId.trim(),
-        adminPhone: payload.adminPhone.trim(),
-        staffScale: payload.staffScale || '10-50人',
-        activatedAt: ts
-    }
-    saveMockData(STORAGE_KEY, workWechatState.value)
+    // 开通结果必须来自真实接口，前端不再写入本地 mock
 }
 
 export function deactivateWorkWechat() {
-    workWechatState.value = {
-        ...workWechatState.value,
-        activated: false
-    }
-    saveMockData(STORAGE_KEY, workWechatState.value)
+    workWechatState.value = { ...DEFAULT_STATE }
 }

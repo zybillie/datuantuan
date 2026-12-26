@@ -26,7 +26,7 @@
                 </el-table-column>
                 <el-table-column label="操作" width="150" fixed="right">
                     <template #default="{ row }">
-                        <el-button link type="primary" @click="ElMessage.success(`已同步团长「${row.leaderName}」团员数据`)">同步数据</el-button>
+                        <el-button link type="primary" @click="ElMessage.error(`企微团长数据同步接口尚未接通，未同步「${row.leaderName}」`)">同步数据</el-button>
                         <el-button link type="danger" @click="unbind(row.id)">解绑</el-button>
                     </template>
                 </el-table-column>
@@ -59,7 +59,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
 
@@ -72,11 +71,7 @@ interface BindLeader {
     status: string
 }
 
-const KEY = 'dtt_work_wechat_bind_ktt_v1'
-const rows = ref<BindLeader[]>(loadMockData<BindLeader[]>(KEY, [
-    { id: 'b1', leaderName: '鲜果邻里严选总店', leaderId: 'KTT-100081', role: '供货团长', bindAt: '2026-12-10 14:20', status: '已绑定' },
-    { id: 'b2', leaderName: '城东宝妈优选团', leaderId: 'KTT-204512', role: '帮卖团长', bindAt: '2026-12-18 09:45', status: '已绑定' }
-]))
+const rows = ref<BindLeader[]>([])
 
 const dialogVisible = ref(false)
 const form = reactive({ leaderName: '', leaderId: '', role: '帮卖团长' })
@@ -86,25 +81,11 @@ function submitBind() {
         ElMessage.warning('请填写团长昵称与团长 ID')
         return
     }
-    rows.value.unshift({
-        id: `b_${Date.now()}`,
-        leaderName: form.leaderName.trim(),
-        leaderId: form.leaderId.trim(),
-        role: form.role,
-        bindAt: '2026-12-23 11:00',
-        status: '已绑定'
-    })
-    saveMockData(KEY, rows.value)
-    dialogVisible.value = false
-    form.leaderName = ''
-    form.leaderId = ''
-    ElMessage.success('团长账号绑定成功')
+    ElMessage.error('企微团长绑定接口尚未接通，未保存')
 }
 
-function unbind(id: string) {
-    rows.value = rows.value.filter(r => r.id !== id)
-    saveMockData(KEY, rows.value)
-    ElMessage.success('已解除团长绑定')
+function unbind(_id: string) {
+    ElMessage.error('企微团长解绑接口尚未接通，未保存')
 }
 </script>
 

@@ -54,7 +54,7 @@
                 <el-icon><Calendar /></el-icon>
               </template>
             </el-input>
-            <el-button type="primary" @click="ElMessage.success('已刷新对账明细')">查询</el-button>
+            <el-button type="primary" @click="queryBills">查询</el-button>
             <el-button @click="resetBillsQuery">重置</el-button>
             <button type="button" class="link-btn" @click="showAdvancedBills = !showAdvancedBills">
               {{ showAdvancedBills ? '收起高级选项 ▲' : '展开高级选项 ⌄' }}
@@ -92,7 +92,8 @@
           </div>
         </div>
 
-        <el-table :data="ledgerRows" border empty-text="暂无数据">
+        <el-alert v-if="financeError" type="error" :closable="false" show-icon :title="financeError" style="margin-bottom: 12px" />
+        <el-table :data="filteredLedgerRows" border :empty-text="financeError || '暂无数据'">
           <el-table-column prop="entryTime" label="入账时间" min-width="160" />
           <el-table-column prop="orderNo" label="商户订单号" min-width="180" />
           <el-table-column prop="bizType" label="账务类型" min-width="120" />
@@ -147,6 +148,7 @@
 
   <!-- 主页面：/data/funds_home（严格对齐 data_funds_home.png） -->
   <div v-else class="funds-page">
+    <el-alert v-if="financeError" type="error" :closable="false" show-icon :title="financeError" />
     <!-- 顶部黄色提示条 -->
     <div class="funds-alert">
       <el-icon><WarningFilled /></el-icon>
@@ -180,7 +182,7 @@
           <button type="button" class="link-btn" @click="limitDrawerVisible = true">资金明细</button>
         </div>
         <div class="amount-row">
-          <span class="big-num">0</span>
+          <span class="big-num">{{ frozenText }}</span>
         </div>
         <div class="hint-line">
           <el-icon><InfoFilled /></el-icon>
@@ -211,7 +213,7 @@
           </button>
         </div>
 
-        <el-table :data="withdrawRows" border empty-text="暂无数据">
+        <el-table :data="withdrawRows" border :empty-text="financeError || '暂无数据'">
           <el-table-column prop="withdrawTime" label="提现时间" min-width="200" />
           <el-table-column prop="amount" label="提现金额（元）" min-width="180" />
           <el-table-column prop="status" label="提现状态" min-width="160" />
@@ -239,34 +241,47 @@
 
     <!-- 资金明细右侧抽屉（严格对齐 data_funds_home__3_9db087.png：空白内容区，无多余插画和文案） -->
     <el-drawer v-model="limitDrawerVisible" title="资金明细" size="480px">
-      <div class="drawer-empty-bar" />
+      <el-alert v-if="freezeError" type="error" :closable="false" show-icon :title="freezeError" style="margin-bottom: 12px" />
+      <el-table :data="freezeRows" border :empty-text="freezeError || '暂无冻结记录'">
+        <el-table-column prop="orderSn" label="订单号" min-width="160" />
+        <el-table-column prop="amount" label="冻结金额（元）" min-width="120" />
+        <el-table-column prop="status" label="状态" min-width="100" />
+        <el-table-column prop="unlockDueAt" label="预计解冻" min-width="140" />
+      </el-table>
     </el-drawer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Calendar, InfoFilled, WarningFilled } from '@element-plus/icons-vue'
 import { MINI_QR_SVG } from '@/api/dtt/coreData'
-import { applyFinanceWithdraw, fetchFinanceLedgers, fetchFinanceSummary, fetchFinanceWithdraws } from '@/api/dtt/realApi'
-import { fenToYuan, fenToYuanText } from '@/api/dtt/money'
+import { applyFinanceWithdraw, fetchFinanceFreezeRecords, fetchFinanceLedgers, fetchFinanceSummary, fetchFinanceWithdraws } from '@/api/dtt/realApi'
+import { fenToYuanText } from '@/api/dtt/money'
 
 const subView = ref<'home' | 'bills' | 'invoice'>('home')
 const withdrawTab = ref<'wechat' | 'bank'>('wechat')
 const withdrawRows = ref<Array<{ withdrawTime: string; amount: string; status: string }>>([])
-const balanceText = ref('0')
-const ledgerRows = ref<Array<{ entryTime: string; orderNo: string; bizType: string; amount: string; remark: string }>>([])
-const incomeAmountText = ref('0.00')
-const incomeCount = ref(0)
-const expenseAmountText = ref('0.00')
-const expenseCount = ref(0)
+const balanceText = ref('--')
+const frozenText = ref('--')
+const financeError = ref('')
+const freezeError = ref('')
+const freezeRows = ref<Array<{ orderSn: string; amount: string; status: string; unlockDueAt: string }>>([])
+const ledgerRows = ref<Array<{ entryTime: string; orderNo: string; bizType: string; amount: string; amountFen: number; remark: string }>>([])
 
 const BIZ_TYPE_TEXT: Record<string, string> = {
   order_income: '订单入账',
   tech_service_fee: '技术服务费',
   refund_deduct: '退款扣回',
   withdraw: '提现'
+}
+
+const FREEZE_STATUS_TEXT: Record<string, string> = {
+  frozen: '冻结中',
+  settleable: '可结算',
+  settled: '已结算',
+  reversed: '已冲回'
 }
 
 async function loadFinance() {
@@ -276,32 +291,62 @@ async function loadFinance() {
       fetchFinanceLedgers({ page: 1, pageSize: 100 }),
       fetchFinanceWithdraws({ page: 1, pageSize: 100 })
     ])
-    const balanceFen = Number(summary.availableBalanceFen)
+    const balanceFen = Number(summary.availableBalanceFen ?? summary.available_balance_fen)
     balanceText.value = Number.isFinite(balanceFen)
       ? fenToYuanText(balanceFen)
       : (summary.availableBalanceYuan || '0.00')
+    const frozenFen = Number(summary.frozen_balance_fen ?? summary.frozenBalanceFen)
+    frozenText.value = Number.isFinite(frozenFen) ? fenToYuanText(frozenFen) : '--'
     const list = ledgers.list || []
     ledgerRows.value = list.map((row: any) => ({
       entryTime: String(row.created_at || ''),
       orderNo: String(row.biz_id || ''),
       bizType: BIZ_TYPE_TEXT[String(row.biz_type)] || String(row.biz_type || ''),
       amount: fenToYuanText(row.amount_fen),
+      amountFen: Number(row.amount_fen || 0),
       remark: String(row.remark || '')
     }))
-    const incomes = list.filter((r: any) => Number(r.amount_fen) > 0)
-    const expenses = list.filter((r: any) => Number(r.amount_fen) < 0)
-    incomeCount.value = incomes.length
-    expenseCount.value = expenses.length
-    incomeAmountText.value = fenToYuanText(incomes.reduce((s: number, r: any) => s + Number(r.amount_fen || 0), 0))
-    expenseAmountText.value = fenToYuanText(Math.abs(expenses.reduce((s: number, r: any) => s + Number(r.amount_fen || 0), 0)))
     withdrawRows.value = (withdraws.list || []).map((row: any) => ({
       withdrawTime: String(row.created_at || ''),
       amount: fenToYuanText(row.amount_fen),
       status: Number(row.status) === 2 ? '已到账' : Number(row.status) === 3 ? '已驳回' : '处理中'
     }))
+    financeError.value = ''
   } catch (err: any) {
-    ElMessage.error(err?.message || '加载资金数据失败')
+    balanceText.value = '--'
+    frozenText.value = '--'
+    ledgerRows.value = []
+    withdrawRows.value = []
+    financeError.value = err?.message || '加载资金数据失败'
+    ElMessage.error(financeError.value)
   }
+}
+
+const incomeCount = computed(() => filteredLedgerRows.value.filter((row) => row.amountFen > 0).length)
+const expenseCount = computed(() => filteredLedgerRows.value.filter((row) => row.amountFen < 0).length)
+const incomeAmountText = computed(() => financeError.value ? '--' : fenToYuanText(filteredLedgerRows.value.filter((row) => row.amountFen > 0).reduce((sum, row) => sum + row.amountFen, 0)))
+const expenseAmountText = computed(() => financeError.value ? '--' : fenToYuanText(Math.abs(filteredLedgerRows.value.filter((row) => row.amountFen < 0).reduce((sum, row) => sum + row.amountFen, 0))))
+
+async function loadFreezeRecords() {
+  try {
+    const page = await fetchFinanceFreezeRecords({ page: 1, pageSize: 100 })
+    freezeRows.value = (page.list || []).map((row: any) => ({
+      orderSn: String(row.order_sn || row.orderSn || ''),
+      amount: fenToYuanText(row.amount_fen ?? row.amountFen),
+      status: FREEZE_STATUS_TEXT[String(row.status || '')] || String(row.status || ''),
+      unlockDueAt: String(row.unlock_due_at || row.unlockDueAt || '--')
+    }))
+    freezeError.value = ''
+  } catch (err: any) {
+    freezeRows.value = []
+    freezeError.value = err?.message || '加载冻结记录失败'
+    ElMessage.error(freezeError.value)
+  }
+}
+
+async function queryBills() {
+  await loadFinance()
+  if (!financeError.value) ElMessage.success('已刷新对账明细')
 }
 
 async function submitWithdraw(amountYuan: number) {
@@ -328,16 +373,33 @@ const showAdvancedBills = ref(false)
 const invoiceTab = ref<'apply' | 'history'>('apply')
 
 const billsQuery = reactive({
-  dateRangeText: '2026-12-23 00:00:00 ~ 2026-12-23 23:59:59',
+  dateRangeText: '',
   orderNo: '',
   bizType: '全部'
 })
 
+const filteredLedgerRows = computed(() => {
+  return ledgerRows.value.filter((row) => {
+    if (billsQuery.orderNo && !row.orderNo.includes(billsQuery.orderNo.trim())) return false
+    if (billsQuery.bizType !== '全部' && row.bizType !== billsQuery.bizType) return false
+    const range = billsQuery.dateRangeText.split('~').map((part) => part.trim()).filter(Boolean)
+    if (range.length === 2 && row.entryTime) {
+      if (row.entryTime < range[0] || row.entryTime > range[1]) return false
+    }
+    return true
+  })
+})
+
 function resetBillsQuery() {
-  billsQuery.dateRangeText = '2026-12-23 00:00:00 ~ 2026-12-23 23:59:59'
+  billsQuery.dateRangeText = ''
   billsQuery.orderNo = ''
   billsQuery.bizType = '全部'
+  void loadFinance()
 }
+
+watch(limitDrawerVisible, (visible) => {
+  if (visible) void loadFreezeRecords()
+})
 </script>
 
 <style scoped lang="scss">

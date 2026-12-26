@@ -367,7 +367,8 @@ export async function logoutCaptainSession(): Promise<void> {
 }
 
 /**
- * 兼容旧调用：默认走真实 /api/*；仅当显式开启 mock 或真实请求失败且提供 mockFn 时回退。
+ * 兼容旧调用：默认走真实 /api/*；仅当显式开启 mock 时使用 mockFn。
+ * 真实请求失败时抛出错误，不再回退到 mock 数据。
  */
 export async function dttRequest<T>(
   config: AxiosRequestConfig,
@@ -377,18 +378,10 @@ export async function dttRequest<T>(
     const data = await mockFn()
     return { code: 0, msg: 'ok', data }
   }
-  try {
-    const url = String(config.url || '')
-    const normalized = url.startsWith('/api/') || url.startsWith('http') ? url : `/api${url.startsWith('/') ? url : `/${url}`}`
-    const data = await apiRequest<T>({ ...config, url: normalized })
-    return { code: 0, msg: 'ok', data }
-  } catch (error) {
-    if (mockFn) {
-      const data = await mockFn()
-      return { code: 0, msg: 'ok', data }
-    }
-    throw error
-  }
+  const url = String(config.url || '')
+  const normalized = url.startsWith('/api/') || url.startsWith('http') ? url : `/api${url.startsWith('/') ? url : `/${url}`}`
+  const data = await apiRequest<T>({ ...config, url: normalized })
+  return { code: 0, msg: 'ok', data }
 }
 
 export default service

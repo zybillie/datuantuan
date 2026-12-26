@@ -387,7 +387,7 @@ async function loadData() {
     try {
         const [verifyPage, orderRes] = await Promise.all([
             fetchVerificationsPage({ page: 1, pageSize: 100 }),
-            fetchOrders('group').catch(() => ({ data: [] as OrderRecord[] }))
+            fetchOrders('group')
         ])
         const orderMap = new Map((orderRes.data || []).map(item => [item.orderNo, item]))
         orders.value = (verifyPage.list || []).map(row => {
@@ -430,7 +430,11 @@ async function verifySingle(row: OrderRecord, withPrint: boolean) {
     }
     try {
         await doVerify([{ row, qty }], withPrint ? '核销并打印' : '后台核销')
-        ElMessage.success(withPrint ? `已核销 ${qty} 件并发送小票打印任务` : `已核销 ${qty} 件`)
+        if (withPrint) {
+            ElMessage.warning(`已核销 ${qty} 件，当前没有打印能力，未发送打印任务`)
+        } else {
+            ElMessage.success(`已核销 ${qty} 件`)
+        }
     } catch (err: any) {
         ElMessage.error(err?.message || '核销失败')
     }
@@ -449,7 +453,11 @@ async function handleBatchVerify(withPrint: boolean) {
     try {
         await doVerify(targets, withPrint ? '核销并打印' : '批量核销')
         selectedRows.value = []
-        ElMessage.success(withPrint ? `已批量核销 ${targets.length} 单并打印` : `已批量核销 ${targets.length} 单`)
+        if (withPrint) {
+            ElMessage.warning(`已批量核销 ${targets.length} 单，当前没有打印能力，未发送打印任务`)
+        } else {
+            ElMessage.success(`已批量核销 ${targets.length} 单`)
+        }
     } catch (err: any) {
         ElMessage.error(err?.message || '批量核销失败')
         await loadData()
@@ -545,10 +553,7 @@ function openVerRemark(row: OrderRecord) {
 
 async function submitVerRemark() {
     if (!verRemark.order) return
-    const id = verRemark.order.id
-    orders.value = orders.value.map(o => (o.id === id ? { ...o, remark: verRemark.text.trim() } : o))
-    verRemark.visible = false
-    ElMessage.success('备注已更新')
+    ElMessage.error('订单备注保存接口尚未接通，未保存')
 }
 
 onMounted(loadData)

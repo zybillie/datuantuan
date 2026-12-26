@@ -88,7 +88,7 @@ const overviewGranularity = ref('日')
 const overviewDate = ref('2026-12-21')
 const detailGranularity = ref('日')
 const detailDate = ref('2026-12-21')
-const staffOptions = ['全部', '鲜果邻里严选']
+const staffOptions = ['全部']
 const selectedStaff = ref('全部')
 
 const kpis = [

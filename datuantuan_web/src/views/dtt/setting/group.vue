@@ -14,7 +14,7 @@
             <div class="setting-row">
                 <span class="row-label">已有团购分类</span>
                 <div class="row-content">
-                    <div class="cat-text">{{ categories.map(c => c.name).join('、') }}</div>
+                    <div class="cat-text">{{ categoryLoadError || categories.map(c => c.name).join('、') || '暂无分类' }}</div>
                     <el-button link type="primary" style="padding: 0; margin-top: 6px" @click="catModalVisible = true">分类管理</el-button>
                 </div>
             </div>
@@ -104,7 +104,7 @@
         </div>
 
         <div class="bottom-right-bar">
-            <el-button type="primary" @click="ElMessage.success('团购设置已保存')">保存设置</el-button>
+            <el-button type="primary" @click="ElMessage.error('团购设置接口尚未接通，未保存')">保存设置</el-button>
             <el-button @click="ElMessage.info('已取消修改')">取消</el-button>
         </div>
 
@@ -136,8 +136,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { loadCategories } from '@/api/dtt/coreData'
 
 const showCategory = ref(true)
 const layoutStyle = ref<'top' | 'side'>('side')
@@ -147,25 +148,26 @@ const watermarkMode = ref<'none' | 'center' | 'full'>('none')
 const watermarkText = ref('')
 const skinPreviewVisible = ref(false)
 const previewSkin = ref<(typeof skins)[number] | null>(null)
+const categoryLoadError = ref('')
 
 function openSkinPreview(sk: (typeof skins)[number]) {
     previewSkin.value = sk
     skinPreviewVisible.value = true
 }
 
-const categories = ref([
-    { name: '未分类', count: 1 },
-    { name: '家居生活', count: 0 },
-    { name: '数码电器', count: 0 },
-    { name: '美妆个护', count: 0 },
-    { name: '母婴用品', count: 0 },
-    { name: '食品保健', count: 0 },
-    { name: '运动户外', count: 0 },
-    { name: '水果生鲜', count: 0 },
-    { name: '虚拟商品', count: 0 },
-    { name: '服饰鞋包', count: 0 },
-    { name: '内衣配件', count: 0 }
-])
+const categories = ref<Array<{ name: string; count: number }>>([])
+
+onMounted(async () => {
+    try {
+        const names = await loadCategories()
+        categories.value = names.map((name) => ({ name, count: 0 }))
+        categoryLoadError.value = ''
+    } catch (err: any) {
+        categories.value = []
+        categoryLoadError.value = err?.message || '加载团购分类失败'
+        ElMessage.error(categoryLoadError.value)
+    }
+})
 
 const skins = [
     { key: 'default', name: '默认皮肤', bg: 'var(--el-color-primary)' },
@@ -175,27 +177,22 @@ const skins = [
 
 function addCategory() {
     ElMessageBox.prompt('请输入分类名称', '添加分类', { confirmButtonText: '确定', cancelButtonText: '取消' })
-        .then(({ value }) => {
-            if (!value.trim()) return
-            categories.value.push({ name: value.trim(), count: 0 })
-            ElMessage.success('已添加分类')
+        .then(() => {
+            ElMessage.error('团购分类保存接口尚未接通，未保存')
         })
         .catch(() => {})
 }
 
-function renameCategory(row: { name: string; count: number }) {
-    ElMessageBox.prompt('请输入新分类名称', '修改分类', { inputValue: row.name, confirmButtonText: '确定', cancelButtonText: '取消' })
-        .then(({ value }) => {
-            if (!value.trim()) return
-            row.name = value.trim()
-            ElMessage.success('分类已修改')
+function renameCategory(_row: { name: string; count: number }) {
+    ElMessageBox.prompt('请输入新分类名称', '修改分类', { inputValue: _row.name, confirmButtonText: '确定', cancelButtonText: '取消' })
+        .then(() => {
+            ElMessage.error('团购分类保存接口尚未接通，未保存')
         })
         .catch(() => {})
 }
 
-function deleteCategory(name: string) {
-    categories.value = categories.value.filter(c => c.name !== name)
-    ElMessage.success('分类已删除')
+function deleteCategory(_name: string) {
+    ElMessage.error('团购分类保存接口尚未接通，未保存')
 }
 </script>
 

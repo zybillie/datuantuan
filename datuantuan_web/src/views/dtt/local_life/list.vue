@@ -93,13 +93,13 @@
 import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { defaultLocalLifeGoods, type LocalLifeGoodsItem } from '@/api/dtt/logisticsSupply'
+import { type LocalLifeGoodsItem } from '@/api/dtt/logisticsSupply'
 
 const router = useRouter()
 const categories = ['餐饮美食', '游玩住宿', '休闲娱乐', '丽人美发', '生活服务']
 const statusTabs = ['全部', '在售中', '审核中', '已驳回', '已下架'] as const
 
-const rows = ref<LocalLifeGoodsItem[]>(defaultLocalLifeGoods.map(item => ({ ...item })))
+const rows = ref<LocalLifeGoodsItem[]>([])
 const activeStatus = ref<string>('全部')
 const page = ref(1)
 const pageSize = ref(20)
@@ -135,9 +135,8 @@ function handleReset() {
     page.value = 1
 }
 
-function toggleStatus(row: LocalLifeGoodsItem) {
-    row.status = row.status === '在售中' ? '已下架' : '在售中'
-    ElMessage.success(`商品已${row.status === '在售中' ? '上架' : '下架'}`)
+function toggleStatus(_row: LocalLifeGoodsItem) {
+    ElMessage.error('本地生活商品上下架接口尚未接通，未保存')
 }
 </script>
 

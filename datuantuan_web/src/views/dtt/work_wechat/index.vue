@@ -20,22 +20,22 @@
             <el-col :span="6">
                 <el-card shadow="never">
                     <div class="kpi-label">企微沉淀客户数</div>
-                    <div class="kpi-value">12,846</div>
-                    <div class="kpi-sub">已匹配大团团身份 9,412 人</div>
+                    <div class="kpi-value">--</div>
+                    <div class="kpi-sub">企微客户统计接口尚未接通</div>
                 </el-card>
             </el-col>
             <el-col :span="6">
                 <el-card shadow="never">
                     <div class="kpi-label">绑定团长账号</div>
-                    <div class="kpi-value">4</div>
-                    <div class="kpi-sub">主理人 1 人 · 帮卖团长 3 人</div>
+                    <div class="kpi-value">--</div>
+                    <div class="kpi-sub">绑定团长统计接口尚未接通</div>
                 </el-card>
             </el-col>
             <el-col :span="6">
                 <el-card shadow="never">
                     <div class="kpi-label">今日话术发送次数</div>
-                    <div class="kpi-value">386</div>
-                    <div class="kpi-sub">开团通知占比 64%</div>
+                    <div class="kpi-value">--</div>
+                    <div class="kpi-sub">话术发送统计接口尚未接通</div>
                 </el-card>
             </el-col>
         </el-row>
