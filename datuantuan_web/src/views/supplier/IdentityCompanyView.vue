@@ -18,11 +18,11 @@
     <div class="sup-info-list">
       <div class="sup-info-row">
         <span class="sup-info-label">账号所有人姓名</span>
-        <span class="sup-info-val">{{ account.idCardName }}</span>
+        <span class="sup-info-val">{{ account.idCardName || '--' }}</span>
       </div>
       <div class="sup-info-row">
         <span class="sup-info-label">账号所有人证件号</span>
-        <span class="sup-info-val">{{ account.idCardNo }}</span>
+        <span class="sup-info-val">{{ account.idCardNo || '--' }}</span>
       </div>
     </div>
 
@@ -100,12 +100,16 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import IdentityTabsBar from './IdentityTabsBar.vue'
-import { SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
+import { loadSupplierAccount, useSupplierAccount } from '@/api/supplier/session'
 
-const account = SUPPLIER_ACCOUNT
+const account = useSupplierAccount()
+
+onMounted(() => {
+  void loadSupplierAccount()
+})
 const personalModifyVisible = ref(false)
 const auditVisible = ref(false)
 const certVisible = ref(false)

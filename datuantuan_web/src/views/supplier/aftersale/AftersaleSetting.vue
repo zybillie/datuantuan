@@ -112,7 +112,7 @@
             <label>商品ID</label>
             <el-input v-model="drawerFilter.goodsId" placeholder="请输入商品ID" style="width: 140px" clearable />
           </div>
-          <el-button type="primary" color="#2d68f2" @click="ElMessage.success('已查询')">查询</el-button>
+          <el-button type="primary" color="#2d68f2" @click="queryDrawerGoods">查询</el-button>
           <el-button @click="resetDrawerFilter">重置</el-button>
         </div>
 
@@ -123,7 +123,7 @@
             type="button"
             class="d-tab"
             :class="{ active: drawerTab === tab }"
-            @click="drawerTab = tab"
+            @click="changeDrawerTab(tab)"
           >
             {{ tab }}
           </button>
@@ -134,16 +134,20 @@
           <el-button type="primary" color="#2d68f2" @click="openAddGoodsModal(currentAddress)">添加商品</el-button>
         </div>
 
-        <el-table :data="[]" border empty-text="暂无数据" header-cell-class-name="sup-th">
+        <el-table :data="drawerGoods" border :empty-text="goodsLoadError ? '加载失败' : '暂无数据'" header-cell-class-name="sup-th">
           <el-table-column type="selection" width="42" />
-          <el-table-column label="商品信息" min-width="200" />
-          <el-table-column label="商品状态" width="100" />
-          <el-table-column label="所属品牌" width="120" />
+          <el-table-column label="商品信息" min-width="200">
+            <template #default="{ row }">{{ row.title }}（ID {{ row.id }}）</template>
+          </el-table-column>
+          <el-table-column prop="statusText" label="商品状态" width="100" />
+          <el-table-column label="所属品牌" width="120">
+            <template #default>-</template>
+          </el-table-column>
           <el-table-column label="操作" width="90" />
         </el-table>
 
         <div class="sup-pagination">
-          <span>共有 0 条</span>
+          <span>共有 {{ drawerGoods.length }} 条</span>
           <span class="page-size-label">每页</span>
           <el-select v-model="drawerPageSize" size="small" style="width: 66px">
             <el-option :value="10" label="10" />
@@ -186,21 +190,32 @@
             <el-option v-for="a in allAddresses" :key="a.id" :label="a.fullAddress" :value="a.id" />
           </el-select>
         </div>
-        <el-button type="primary" color="#2d68f2" @click="ElMessage.success('已查询')">查询</el-button>
+        <el-button type="primary" color="#2d68f2" @click="queryAddGoods">查询</el-button>
         <el-button @click="resetAddGoodsFilter">重置</el-button>
       </div>
 
-      <el-table :data="[]" border empty-text="暂无数据" header-cell-class-name="sup-th">
-        <el-table-column label="商品信息" min-width="200" />
-        <el-table-column label="商品状态" width="110" />
-        <el-table-column label="所属品牌" width="120" />
-        <el-table-column label="已绑定的退货地址" min-width="180" />
+      <el-table
+        :data="addGoodsRows"
+        border
+        :empty-text="goodsLoadError ? '加载失败' : '暂无数据'"
+        header-cell-class-name="sup-th"
+        @selection-change="onAddGoodsSelectionChange"
+      >
+        <el-table-column type="selection" width="42" />
+        <el-table-column label="商品信息" min-width="200">
+          <template #default="{ row }">{{ row.title }}（ID {{ row.id }}）</template>
+        </el-table-column>
+        <el-table-column prop="statusText" label="商品状态" width="110" />
+        <el-table-column label="所属品牌" width="120">
+          <template #default>-</template>
+        </el-table-column>
+        <el-table-column prop="boundAddressText" label="已绑定的退货地址" min-width="180" />
       </el-table>
 
-      <div class="sup-pagination">共有 0 条</div>
+      <div class="sup-pagination">共有 {{ addGoodsRows.length }} 条</div>
 
       <template #footer>
-        <el-button type="primary" color="#2d68f2" @click="addGoodsVisible = false">确定</el-button>
+        <el-button type="primary" color="#2d68f2" @click="confirmAddGoods">确定</el-button>
         <el-button @click="addGoodsVisible = false">取消</el-button>
       </template>
     </el-dialog>
@@ -221,6 +236,7 @@ import {
   updateSupplierAftersaleSettingsApi,
   type SupplierAftersaleSettings
 } from '@/api/dtt/remainingOps'
+import { fetchSupplierGoodsPage, updateSupplierGoodsApi } from '@/api/dtt/realApi'
 import type { SupplierReturnAddress } from '@/mock/supplierTrackB/apiFixtures'
 
 const GOODS_TABS = ['全部', '在售中', '已下架', '已驳回']
@@ -304,6 +320,8 @@ const REGION_OPTIONS = [
 
 const allAddresses = ref<SupplierReturnAddress[]>([])
 const aftersaleSettings = ref<SupplierAftersaleSettings | null>(null)
+const goodsList = ref<Array<{ id: number; title: string; statusText: string; returnAddressId: number; boundAddressText: string }>>([])
+const goodsLoadError = ref('')
 const defaultAddresses = computed(() => allAddresses.value.filter(a => a.isDefault))
 const otherAddresses = computed(() => allAddresses.value.filter(a => !a.isDefault))
 
@@ -342,6 +360,78 @@ const addGoodsFilter = reactive({
   goodsName: '',
   address: ''
 })
+const appliedDrawerFilter = reactive({ brand: '', goodsName: '', goodsId: '' })
+const appliedAddGoodsFilter = reactive({
+  status: '全部',
+  brand: '全部',
+  goodsId: '',
+  goodsName: '',
+  address: ''
+})
+const selectedAddGoods = ref<Array<{ id: number }>>([])
+
+const goodsStatusText = (auditStatus: unknown) => {
+  const n = Number(auditStatus)
+  if (n === 2) return '在售中'
+  if (n === 3) return '已驳回'
+  return '待审核'
+}
+
+const addressTextById = (id: number) => {
+  const found = allAddresses.value.find((item) => Number(item.id) === Number(id))
+  return found?.fullAddress || (id ? `地址 ${id}` : '未绑定')
+}
+
+const refreshBoundCounts = () => {
+  allAddresses.value = allAddresses.value.map((addr) => ({
+    ...addr,
+    boundGoodsCount: goodsList.value.filter((g) => Number(g.returnAddressId) === Number(addr.id)).length
+  }))
+}
+
+const loadGoods = async () => {
+  goodsLoadError.value = ''
+  try {
+    const page = await fetchSupplierGoodsPage({ page: 1, pageSize: 100 })
+    goodsList.value = (page.list || []).map((row: any) => ({
+      id: Number(row.id),
+      title: String(row.title || ''),
+      statusText: goodsStatusText(row.audit_status),
+      returnAddressId: Number(row.return_address_id || 0),
+      boundAddressText: addressTextById(Number(row.return_address_id || 0))
+    }))
+    refreshBoundCounts()
+  } catch (err: any) {
+    goodsList.value = []
+    goodsLoadError.value = err?.message || '加载供应商商品失败'
+    ElMessage.error(goodsLoadError.value)
+  }
+}
+
+const matchGoods = (
+  row: { id: number; title: string; statusText: string; returnAddressId: number },
+  filter: { goodsId: string; goodsName: string; status?: string; address?: string },
+  tab?: string
+) => {
+  if (filter.goodsId && String(row.id) !== String(filter.goodsId).trim()) return false
+  if (filter.goodsName && !row.title.includes(filter.goodsName.trim())) return false
+  if (filter.status && filter.status !== '全部' && row.statusText !== filter.status) return false
+  if (tab && tab !== '全部' && row.statusText !== tab) return false
+  if (filter.address && Number(row.returnAddressId) !== Number(filter.address)) return false
+  return true
+}
+
+const drawerGoods = computed(() => {
+  if (!currentAddress.value) return []
+  return goodsList.value.filter((row) =>
+    Number(row.returnAddressId) === Number(currentAddress.value?.id) &&
+    matchGoods(row, appliedDrawerFilter, drawerTab.value)
+  )
+})
+
+const addGoodsRows = computed(() =>
+  goodsList.value.filter((row) => matchGoods(row, appliedAddGoodsFilter))
+)
 
 const loadAddresses = async () => {
   try {
@@ -351,6 +441,7 @@ const loadAddresses = async () => {
     ])
     allAddresses.value = addresses
     aftersaleSettings.value = settings
+    await loadGoods()
   } catch (err: any) {
     allAddresses.value = []
     ElMessage.error(err?.message || '加载退货地址失败')
@@ -400,11 +491,17 @@ const handleSaveAddress = async () => {
       region: [...addrForm.region],
       detailAddress: addrForm.detailAddress.trim()
     })
-    await persistAftersaleSettings()
-    addrModalVisible.value = false
-    ElMessage.success(editingId.value ? '地址已更新' : '地址已添加')
+    refreshBoundCounts()
   } catch (err: any) {
     ElMessage.error(err?.message || '保存退货地址失败')
+    return
+  }
+  addrModalVisible.value = false
+  ElMessage.success(editingId.value ? '地址已更新' : '地址已添加')
+  try {
+    await persistAftersaleSettings()
+  } catch (err: any) {
+    ElMessage.error(err?.message || '售后规则保存失败')
   }
 }
 
@@ -450,6 +547,9 @@ const resetDrawerFilter = () => {
   drawerFilter.brand = ''
   drawerFilter.goodsName = ''
   drawerFilter.goodsId = ''
+  appliedDrawerFilter.brand = ''
+  appliedDrawerFilter.goodsName = ''
+  appliedDrawerFilter.goodsId = ''
 }
 
 const resetAddGoodsFilter = () => {
@@ -458,6 +558,46 @@ const resetAddGoodsFilter = () => {
   addGoodsFilter.goodsId = ''
   addGoodsFilter.goodsName = ''
   addGoodsFilter.address = ''
+  Object.assign(appliedAddGoodsFilter, addGoodsFilter)
+}
+
+const queryDrawerGoods = async () => {
+  Object.assign(appliedDrawerFilter, drawerFilter)
+  await loadGoods()
+}
+
+const queryAddGoods = async () => {
+  Object.assign(appliedAddGoodsFilter, addGoodsFilter)
+  await loadGoods()
+}
+
+const changeDrawerTab = (tab: string) => {
+  drawerTab.value = tab
+}
+
+const onAddGoodsSelectionChange = (rows: Array<{ id: number }>) => {
+  selectedAddGoods.value = rows
+}
+
+const confirmAddGoods = async () => {
+  if (!currentAddress.value) {
+    ElMessage.error('未选择退货地址')
+    return
+  }
+  if (selectedAddGoods.value.length === 0) {
+    ElMessage.warning('请先选择商品')
+    return
+  }
+  try {
+    for (const row of selectedAddGoods.value) {
+      await updateSupplierGoodsApi(row.id, { returnAddressId: Number(currentAddress.value.id) })
+    }
+    await loadGoods()
+    addGoodsVisible.value = false
+    ElMessage.success('商品已绑定退货地址')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '绑定退货地址失败')
+  }
 }
 
 onMounted(loadAddresses)

@@ -161,17 +161,19 @@
           <el-button v-if="settleTab === 'pending'" @click="handleBatchAction('批量关闭订单')">批量关闭订单</el-button>
           <el-button @click="handleBatchAction('批量修改备注')">批量修改备注</el-button>
           <el-button @click="handleBatchAction('批量导出订单')">批量导出订单</el-button>
-          <el-button type="primary" color="#2d68f2" @click="handleBatchAction('批量发货')">批量发货</el-button>
+          <el-button type="primary" color="#2d68f2" @click="handleBatchShip">批量发货</el-button>
         </div>
       </div>
 
       <el-table
+        ref="tableRef"
         v-loading="loading"
         :data="rows"
         border
-        empty-text="暂无数据"
+        :empty-text="loadError ? '加载失败' : '暂无数据'"
         class="sup-table"
         header-cell-class-name="sup-th"
+        @selection-change="onSelectionChange"
       >
         <el-table-column type="selection" width="38" />
         <el-table-column prop="leaderOrderInfo" label="团长信息/活动/订单号" min-width="155" />
@@ -239,11 +241,27 @@
         </div>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="shipDialogVisible" title="批量发货" width="460px">
+      <el-form label-width="88px">
+        <el-form-item label="快递公司">
+          <el-input v-model="shipForm.expressCompany" placeholder="请输入快递公司" />
+        </el-form-item>
+        <el-form-item label="运单号">
+          <el-input v-model="shipForm.expressNo" placeholder="请输入运单号" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="shipDialogVisible = false">取消</el-button>
+        <el-button type="primary" color="#2d68f2" :loading="shipping" @click="confirmBatchShip">确认发货</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { nextTick, onMounted, reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { WarningFilled, QuestionFilled } from '@element-plus/icons-vue'
 import { queryPurchaseOrderList } from '@/api/supplierTrackB'
@@ -265,13 +283,23 @@ const SETTLE_METHOD_OPTS = ['全部', '先支付后发货', '先发货后支付'
 const TIME_TYPE_OPTS = ['推单时间', '创单时间', '支付时间']
 const TIME_PRESET_OPTS = ['全部', '今天', '昨天', '近3天', '近7天', '自定义']
 
+const route = useRoute()
 const settleTab = ref('all')
 const quickFilter = ref('全部')
 const loading = ref(false)
+const loadError = ref('')
 const rows = ref<any[]>([])
+const selectedRows = ref<any[]>([])
+const tableRef = ref<{ clearSelection: () => void; toggleRowSelection: (row: any, selected?: boolean) => void } | null>(null)
 const total = ref(0)
 const pageSize = ref(20)
 const phoneNoticeVisible = ref(false)
+const shipDialogVisible = ref(false)
+const shipping = ref(false)
+const shipForm = reactive({
+  expressCompany: '',
+  expressNo: '',
+})
 
 const createDefaultFilters = () => ({
   orderSn: '',
@@ -297,6 +325,7 @@ const filters = reactive(createDefaultFilters())
 
 const loadData = async () => {
   loading.value = true
+  loadError.value = ''
   try {
     const res = await queryPurchaseOrderList({
       settleTab: settleTab.value,
@@ -309,7 +338,8 @@ const loadData = async () => {
   } catch (err: any) {
     rows.value = []
     total.value = 0
-    ElMessage.error(err?.message || '加载采购订单失败')
+    loadError.value = err?.message || '加载采购订单失败'
+    ElMessage.error(loadError.value)
   } finally {
     loading.value = false
   }
@@ -339,15 +369,104 @@ const openPrintPage = () => {
   window.open('/supplier/print/supplier/pendingOrder', '_blank', 'noopener,noreferrer')
 }
 
+const onSelectionChange = (selection: any[]) => {
+  selectedRows.value = selection
+}
+
 const handleBatchAction = (name: string) => {
   if (rows.value.length === 0) {
     ElMessage.warning(`暂无可操作订单，无法执行「${name}」`)
     return
   }
-  ElMessage.info(`已触发「${name}」`)
+  ElMessage.error(`「${name}」失败：当前没有可用的真实操作接口`)
 }
 
-onMounted(loadData)
+const handleBatchShip = () => {
+  if (selectedRows.value.length === 0) {
+    ElMessage.warning('请先选择需要发货的订单')
+    return
+  }
+  shipForm.expressCompany = ''
+  shipForm.expressNo = ''
+  shipDialogVisible.value = true
+}
+
+async function restoreSelection(orderIds: Array<string | number>) {
+  const keep = new Set(orderIds.map((id) => String(id)))
+  await nextTick()
+  tableRef.value?.clearSelection()
+  for (const row of rows.value) {
+    if (keep.has(String(row.id))) tableRef.value?.toggleRowSelection(row, true)
+  }
+}
+
+const confirmBatchShip = async () => {
+  const expressCompany = shipForm.expressCompany.trim()
+  const expressNo = shipForm.expressNo.trim()
+  if (!expressCompany || !expressNo) {
+    ElMessage.error('快递公司和运单号不能为空')
+    return
+  }
+  shipping.value = true
+  const { shipSupplierPurchaseOrder } = await import('@/api/dtt/remainingOps')
+  const failures: string[] = []
+  const failedIds: Array<string | number> = []
+  const shippedIds: string[] = []
+  try {
+    for (const row of selectedRows.value) {
+      const orderId = row.id
+      const label = String(row.purchaseOrderSn || orderId)
+      try {
+        const result = await shipSupplierPurchaseOrder(orderId, { expressCompany, expressNo })
+        if (Number(result?.status) !== 30) {
+          failures.push(`${label} 未确认发货`)
+          failedIds.push(orderId)
+          continue
+        }
+        shippedIds.push(label)
+      } catch (err: any) {
+        failures.push(`${label}：${err?.message || '发货失败'}`)
+        failedIds.push(orderId)
+      }
+    }
+    await loadData()
+    if (failedIds.length) {
+      await restoreSelection(failedIds)
+      const shippedText = shippedIds.length ? `已发货 ${shippedIds.length} 单（${shippedIds.join('、')}）。` : ''
+      ElMessage.error(`${shippedText}发货失败 ${failures.length} 单。${failures.join('；')}`)
+    } else if (shippedIds.length > 0) {
+      ElMessage.success(`已发货 ${shippedIds.length} 单`)
+      shipDialogVisible.value = false
+    } else {
+      ElMessage.error('发货失败')
+    }
+  } finally {
+    shipping.value = false
+  }
+}
+
+function applyHomeTab(tab: unknown) {
+  const key = String(tab || '')
+  quickFilter.value = '全部'
+  filters.payStatus = '全部'
+  if (key === 'wait_pay') filters.payStatus = '未支付'
+  else if (key === 'wait_ship') quickFilter.value = '待发货'
+  else if (key === 'aftersale') quickFilter.value = '待供货商处理售后'
+  else if (key === 'wait_close') quickFilter.value = '待供货商关单'
+}
+
+onMounted(() => {
+  applyHomeTab(route.query.tab)
+  loadData()
+})
+
+watch(
+  () => route.query.tab,
+  (tab) => {
+    applyHomeTab(tab)
+    loadData()
+  },
+)
 </script>
 
 <style scoped lang="scss">

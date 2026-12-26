@@ -362,13 +362,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
   GOODS_CATEGORY_LIST,
   PREDEFINED_SPEC_LIST,
-  INITIAL_DRAFT_LIST,
   type GoodsCategorySpec,
   type ReturnAddressItem,
 } from '@/api/supplier/trackAData'
@@ -451,32 +450,6 @@ const form = reactive({
 
 const errors = reactive<Record<string, string>>({})
 
-function applyDraftIfPresent(draftId: unknown) {
-  if (!draftId) return
-  const draft = INITIAL_DRAFT_LIST.find((d) => d.draft_id === String(draftId))
-  if (!draft) return
-  form.goodsName = draft.goods_name
-  form.goodsDesc = draft.goods_desc
-  form.images = [...draft.detail_gallery]
-  currentCategoryId.value = null
-  form.goodsType = draft.goods_type || ''
-  form.stock = String(draft.total_quantity)
-  form.retailPrice = draft.retail_price
-  form.goodsCode = draft.external_sku_id
-  errors.category = '商品分类 不能为空'
-  errors.properties = '商品属性 不能为空'
-  if (!form.goodsType) {
-    errors.goodsType = '商品类型 不能为空'
-  }
-}
-
-applyDraftIfPresent(route.query.draft_id)
-watch(
-  () => route.query.draft_id,
-  (val) => {
-    applyDraftIfPresent(val)
-  },
-)
 
 const newAddr = reactive({ name: '', mobile: '', address: '' })
 
@@ -601,6 +574,7 @@ async function validateAndSubmit(mode: 'publish' | 'draft') {
       retailPriceYuan: Number(form.retailPrice || form.purchasePrice || 0),
       stock: Number(form.stock || 0),
       properties: Object.entries(form.properties).map(([key, value]) => ({ key, value })),
+      returnAddressId: form.returnAddressId ? Number(form.returnAddressId) : 0,
     }
     if (!payload.categoryId) {
       ElMessage.error('请选择供应商品类')
@@ -645,6 +619,7 @@ onMounted(async () => {
       form.purchasePrice = fenToYuanText(detail.supply_price_fen)
       form.retailPrice = fenToYuanText(detail.retail_price_fen)
       currentCategoryId.value = Number(detail.category_id || currentCategoryId.value)
+      if (detail.return_address_id) form.returnAddressId = String(detail.return_address_id)
     }
   } catch (err: any) {
     ElMessage.error(err?.message || '加载供应商商品失败')

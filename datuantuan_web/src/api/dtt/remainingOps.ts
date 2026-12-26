@@ -547,6 +547,20 @@ export async function updateSupplierAftersaleSettingsApi(payload: Partial<Suppli
   })
 }
 
+export async function shipSupplierPurchaseOrder(
+  id: string | number,
+  payload: { expressCompany: string; expressNo: string },
+) {
+  return apiRequest<Record<string, unknown>>({
+    url: `/api/supplier/purchase-orders/${id}/ship`,
+    method: 'POST',
+    data: {
+      expressCompany: payload.expressCompany,
+      expressNo: payload.expressNo,
+    },
+  })
+}
+
 export async function fetchSupplierPurchaseOrders(params: Record<string, unknown> = {}) {
   const result = await apiRequest<
     PageResult<SupplierPurchaseOrder> & {

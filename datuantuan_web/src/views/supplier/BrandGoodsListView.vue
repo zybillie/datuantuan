@@ -7,6 +7,10 @@
       </span>
     </div>
 
+    <div v-if="loadError" class="sup-gl-card">
+      <div class="sup-gl-error">加载失败：{{ loadError }}</div>
+    </div>
+
     <div class="sup-gl-card">
       <div class="sup-gl-tabs">
         <button
@@ -129,7 +133,7 @@
       <el-table
         :data="activeStatus === '10' ? filteredDrafts : liveGoods"
         border
-        empty-text="暂无数据"
+        :empty-text="loadError ? '加载失败' : '暂无数据'"
         style="width: 100%"
         header-cell-class-name="sup-gl-th"
       >
@@ -184,7 +188,7 @@
               <a
                 href="javascript:;"
                 class="sup-link"
-                @click.prevent="deleteDraft(row.draft_id)"
+                @click.prevent="deleteGoods(row)"
               >删除</a>
             </div>
           </template>
@@ -240,7 +244,7 @@
       <el-table
         :data="filteredImportGoods"
         border
-        empty-text="暂无数据"
+        :empty-text="importLoadError ? '暂不可用' : '暂无数据'"
         style="width: 100%"
         @selection-change="onImportSelectionChange"
       >
@@ -279,8 +283,6 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   BRAND_GOODS_COUNTS,
   GOODS_CATEGORY_LIST,
-  IMPORT_GOODS_LIST,
-  INITIAL_DRAFT_LIST,
   type DraftGoodsItem,
   type GoodsCategorySpec,
   type ImportGoodsItem,
@@ -294,6 +296,7 @@ const router = useRouter()
 const counts = reactive({ ...BRAND_GOODS_COUNTS })
 const categories = ref<GoodsCategorySpec[]>(GOODS_CATEGORY_LIST)
 const liveGoods = ref<any[]>([])
+const loadError = ref('')
 
 const statusTabs = computed(() => [
   { key: 'all', label: '全部(' + counts.count + ')' },
@@ -335,7 +338,9 @@ const filters = reactive({
   nonSystemOffOnly: false,
 })
 
-const draftList = ref<DraftGoodsItem[]>([...INITIAL_DRAFT_LIST])
+const draftList = ref<DraftGoodsItem[]>([])
+const importGoods = ref<ImportGoodsItem[]>([])
+const importLoadError = ref('')
 const appliedDraftKeyword = ref('')
 
 const filteredDrafts = computed(() => {
@@ -357,8 +362,8 @@ const selectedImportRows = ref<ImportGoodsItem[]>([])
 
 const filteredImportGoods = computed(() => {
   const kw = importAppliedSearch.value.trim()
-  if (!kw) return IMPORT_GOODS_LIST
-  return IMPORT_GOODS_LIST.filter((g) => g.goods_name.includes(kw))
+  if (!kw) return importGoods.value
+  return importGoods.value.filter((g) => g.goods_name.includes(kw))
 })
 
 function onImportSelectionChange(rows: ImportGoodsItem[]) {
@@ -374,7 +379,7 @@ function confirmImportGoods() {
     const exists = draftList.value.some((d) => d.goods_name === item.goods_name)
     if (!exists) {
       draftList.value.unshift({
-        draft_id: '2612236308a7c5e1c4a86d98275208',
+          draft_id: `draft-${Date.now()}-${item.goods_id}`,
         goods_name: item.goods_name,
         goods_thumb_url: item.goods_cover,
         goods_desc: item.goods_desc,
@@ -405,6 +410,7 @@ onMounted(() => {
 })
 
 async function loadSupplierGoods() {
+  loadError.value = ''
   try {
     const catRes = await fetchSupplierCategories()
     if (Array.isArray(catRes.category_list) && catRes.category_list.length) {
@@ -418,7 +424,15 @@ async function loadSupplierGoods() {
       categoryId: filters.categoryId || undefined,
       auditStatus,
     })
-    liveGoods.value = (page.list || []).map((row: any) => ({
+    let list = page.list || []
+    if (activeStatus.value === '2') {
+      list = list.filter((row: any) => {
+        const shelf = row.shelf_status ?? row.sale_status ?? row.off_sale ?? row.status
+        if (shelf === undefined || shelf === null || shelf === '') return false
+        return Number(shelf) === 0 || shelf === 'off' || shelf === 'off_sale' || shelf === '已下架'
+      })
+    }
+    liveGoods.value = list.map((row: any) => ({
       draft_id: String(row.id),
       goods_name: row.title,
       goods_thumb_url: row.cover_url,
@@ -434,11 +448,25 @@ async function loadSupplierGoods() {
       goods_type: 'public',
       raw: row,
     }))
-    counts.count = Number(page.total || liveGoods.value.length)
-    counts.on_sale_count = liveGoods.value.filter((g) => g.raw.audit_status === 2).length
-    counts.rejected_count = liveGoods.value.filter((g) => g.raw.audit_status === 3).length
+    counts.count = activeStatus.value === 'all' ? Number(page.total || liveGoods.value.length) : counts.count
+    if (activeStatus.value === 'all') counts.count = Number(page.total || liveGoods.value.length)
+    counts.on_sale_count = (page.list || []).filter((g: any) => Number(g.audit_status) === 2).length
+    counts.rejected_count = (page.list || []).filter((g: any) => Number(g.audit_status) === 3).length
+    counts.off_sale_count = (page.list || []).filter((row: any) => {
+      const shelf = row.shelf_status ?? row.sale_status ?? row.off_sale ?? row.status
+      return Number(shelf) === 0 || shelf === 'off' || shelf === 'off_sale' || shelf === '已下架'
+    }).length
+    if (activeStatus.value !== 'all') {
+      counts.count = Number(page.total || (page.list || []).length)
+    }
   } catch (err: any) {
-    ElMessage.error(err?.message || '加载供应商商品失败')
+    liveGoods.value = []
+    counts.count = 0
+    counts.on_sale_count = 0
+    counts.off_sale_count = 0
+    counts.rejected_count = 0
+    loadError.value = err?.message || '加载供应商商品失败'
+    ElMessage.error(loadError.value)
   }
 }
 
@@ -463,12 +491,38 @@ function handleReset() {
   loadSupplierGoods()
 }
 
-function handleImport(cmd: string) {
+async function handleImport(cmd: string) {
   if (cmd === 'group') {
     importModalVisible.value = true
+    importLoadError.value = ''
+    importGoods.value = []
+    try {
+      const { apiRequest } = await import('@/api/dtt/request')
+      const result = await apiRequest<Record<string, any>>({
+        url: '/api/supplier/goods/import-from-group',
+        method: 'GET',
+        params: { keyword: importAppliedSearch.value.trim() || undefined },
+      })
+      const list = Array.isArray(result?.list) ? result.list : Array.isArray(result) ? result : []
+      importGoods.value = list.map((row: any) => ({
+        goods_id: Number(row.goods_id || row.id),
+        goods_name: String(row.goods_name || row.title || ''),
+        goods_desc: String(row.goods_desc || row.description || ''),
+        price: Number(row.price || 0),
+        price_in_yuan: String(row.price_in_yuan || row.price || ''),
+        goods_cover: String(row.goods_cover || row.cover_url || ''),
+        quantity: Number(row.quantity || row.stock || 0),
+        spec_label: String(row.spec_label || '默认规格'),
+        external_sku_id: String(row.external_sku_id || ''),
+      }))
+    } catch (err: any) {
+      importGoods.value = []
+      importLoadError.value = err?.message || '从团购导入暂不可用'
+      ElMessage.error(importLoadError.value)
+    }
     return
   }
-  ElMessage.info('从渠道商品中导入：当前暂无可导入渠道商品')
+  ElMessage.error('从渠道商品中导入失败：渠道商品接口暂不可用')
 }
 
 function handleBatchOp(op: string) {
@@ -491,15 +545,29 @@ function confirmCategory() {
   })
 }
 
-function deleteDraft(draftId: string) {
-  ElMessageBox.confirm('确认删除该草稿商品吗？', '提示', {
+function deleteGoods(row: { draft_id: string }) {
+  ElMessageBox.confirm('确认删除该商品吗？', '提示', {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'warning',
   })
-    .then(() => {
-      draftList.value = draftList.value.filter((d) => d.draft_id !== draftId)
-      ElMessage.success('草稿已删除（演示态）')
+    .then(async () => {
+      if (activeStatus.value === '10') {
+        draftList.value = draftList.value.filter((d) => d.draft_id !== row.draft_id)
+        ElMessage.success('草稿已删除')
+        return
+      }
+      try {
+        const { apiRequest } = await import('@/api/dtt/request')
+        await apiRequest({
+          url: `/api/supplier/goods/${row.draft_id}`,
+          method: 'DELETE',
+        })
+        ElMessage.success('商品已删除')
+        await loadSupplierGoods()
+      } catch (err: any) {
+        ElMessage.error(err?.message || '删除商品失败')
+      }
     })
     .catch(() => {})
 }
@@ -510,6 +578,11 @@ function deleteDraft(draftId: string) {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.sup-gl-error {
+  color: #e64a3b;
+  font-size: 13px;
 }
 
 .sup-gl-banner {

@@ -20,7 +20,7 @@
           </el-select>
         </div>
         <div class="filter-item">
-          <label>搜索</label>
+          <label>商品</label>
           <el-input v-model="filters.goods" placeholder="请输入商品" style="width: 185px" clearable />
         </div>
         <div class="filter-item">
@@ -64,6 +64,8 @@
       </div>
     </div>
 
+    <div v-if="unavailable" class="sup-card refund-unavailable">批量退款暂不可用</div>
+
     <!-- Tab + 列表 -->
     <div class="sup-card">
       <div class="status-tabs">
@@ -80,18 +82,17 @@
       </div>
 
       <div class="toolbar-right">
-        <el-tooltip content="暂无可退款的订单" placement="top" :disabled="rows.length > 0">
-          <el-button type="primary" color="#2d68f2" @click="handleBatchRefund">批量退款</el-button>
-        </el-tooltip>
+        <el-button type="primary" color="#2d68f2" @click="handleBatchRefund">批量退款</el-button>
       </div>
 
       <el-table
         v-loading="loading"
         :data="rows"
         border
-        empty-text="暂无数据"
+        :empty-text="unavailable ? '批量退款暂不可用' : (loadError ? '加载失败' : '暂无数据')"
         class="sup-table"
         header-cell-class-name="sup-th"
+        @selection-change="onSelectionChange"
       >
         <el-table-column type="selection" width="42" />
         <el-table-column prop="orderInfo" label="活动/所属团长/订单号" min-width="190" />
@@ -106,7 +107,7 @@
       </el-table>
 
       <div class="sup-pagination">
-        <span>共有 {{ total }} 条</span>
+        <span>共有 {{ unavailable || loadError ? '-' : total }} 条</span>
         <span class="page-size-label">每页</span>
         <el-select v-model="pageSize" size="small" style="width: 66px" @change="handleSearch">
           <el-option :value="10" label="10" />
@@ -124,14 +125,17 @@
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { WarningFilled } from '@element-plus/icons-vue'
-import { queryBatchRefundOrders } from '@/api/supplierTrackB'
+import { queryBatchRefundOrders, submitSupplierBatchRefund } from '@/api/supplierTrackB'
 
 const TABS = ['全部', '待退款']
 const TIME_PRESETS = ['全部', '今天', '昨天', '近3天', '近7天', '自定义']
 
 const activeTab = ref('全部')
 const loading = ref(false)
+const loadError = ref('')
+const unavailable = ref(false)
 const rows = ref<any[]>([])
+const selectedRows = ref<any[]>([])
 const total = ref(0)
 const pageSize = ref(20)
 
@@ -147,16 +151,53 @@ const createDefaultFilters = () => ({
 
 const filters = reactive(createDefaultFilters())
 
+function presetRange(preset: string): string[] {
+  const fmt = (d: Date) => {
+    const pad = (n: number) => String(n).padStart(2, '0')
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+  }
+  const end = new Date()
+  const start = new Date()
+  if (preset === '今天') return [fmt(end), fmt(end)]
+  if (preset === '昨天') {
+    start.setDate(end.getDate() - 1)
+    return [fmt(start), fmt(start)]
+  }
+  if (preset === '近3天') {
+    start.setDate(end.getDate() - 2)
+    return [fmt(start), fmt(end)]
+  }
+  if (preset === '近7天') {
+    start.setDate(end.getDate() - 6)
+    return [fmt(start), fmt(end)]
+  }
+  return []
+}
+
 const loadData = async () => {
   loading.value = true
+  loadError.value = ''
+  unavailable.value = false
   try {
+    const timeRange = filters.timePreset === '自定义' || filters.timePreset === '全部'
+      ? filters.timeRange
+      : presetRange(filters.timePreset)
     const res = await queryBatchRefundOrders({
       tab: activeTab.value,
       pageSize: pageSize.value,
-      ...filters
+      ...filters,
+      timeRange
     })
     rows.value = res.result.list || []
     total.value = res.result.total || 0
+    selectedRows.value = []
+  } catch (err: any) {
+    rows.value = []
+    total.value = 0
+    selectedRows.value = []
+    loadError.value = err?.message || '批量退款暂不可用'
+    unavailable.value = true
+    ElMessage.error(loadError.value)
   } finally {
     loading.value = false
   }
@@ -174,8 +215,26 @@ const handleReset = () => {
   loadData()
 }
 
-const handleBatchRefund = () => {
-  ElMessage.warning('暂无可退款的订单')
+const onSelectionChange = (selection: any[]) => {
+  selectedRows.value = selection
+}
+
+const handleBatchRefund = async () => {
+  if (unavailable.value || loadError.value) {
+    ElMessage.error(loadError.value || '批量退款暂不可用')
+    return
+  }
+  if (selectedRows.value.length === 0) {
+    ElMessage.warning('请先勾选需要退款的订单')
+    return
+  }
+  try {
+    await submitSupplierBatchRefund(selectedRows.value.map((row) => row.id))
+    ElMessage.success('批量退款已提交')
+    await loadData()
+  } catch (err: any) {
+    ElMessage.error(err?.message || '批量退款暂不可用')
+  }
 }
 
 onMounted(loadData)
@@ -211,6 +270,11 @@ onMounted(loadData)
   background: #fff;
   border-radius: 4px;
   padding: 16px 18px;
+}
+
+.refund-unavailable {
+  color: #e64a3b;
+  font-size: 13px;
 }
 
 .filter-row {
@@ -268,6 +332,7 @@ onMounted(loadData)
   display: flex;
   justify-content: flex-end;
   margin-bottom: 12px;
+  padding-right: 56px;
 }
 
 .sup-table {

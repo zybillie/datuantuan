@@ -33,11 +33,11 @@
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">电话号码</div>
-        <div class="sup-info-val">{{ phoneNumber }}</div>
+        <div class="sup-info-val">{{ account.phoneNumber }}</div>
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">微信账号</div>
-        <div class="sup-info-val">{{ wechatNumber }}</div>
+        <div class="sup-info-val">{{ account.wechatNumber }}</div>
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">1688主页</div>
@@ -115,17 +115,25 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import IdentityTabsBar from './IdentityTabsBar.vue'
-import { SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
+import { loadSupplierAccount, useSupplierAccount } from '@/api/supplier/session'
 
 const router = useRouter()
-const account = SUPPLIER_ACCOUNT
+const account = useSupplierAccount()
 
 const phoneNumber = ref(account.phoneNumber)
 const wechatNumber = ref(account.wechatNumber)
+
+onMounted(async () => {
+  await loadSupplierAccount()
+  phoneNumber.value = account.phoneNumber
+  wechatNumber.value = account.wechatNumber
+  editForm.phoneNumber = account.phoneNumber
+  editForm.wechatNumber = account.wechatNumber
+})
 
 const auditVisible = ref(false)
 const photoRuleVisible = ref(false)

@@ -25,7 +25,7 @@
             type="button"
             class="sup-seg-btn"
             :class="{ active: statusFilter === 'approved' }"
-            @click="statusFilter = 'approved'"
+            @click="changeStatus('approved')"
           >
             已通过
           </button>
@@ -33,15 +33,17 @@
             type="button"
             class="sup-seg-btn"
             :class="{ active: statusFilter === 'pending' }"
-            @click="statusFilter = 'pending'"
+            @click="changeStatus('pending')"
           >
             待审核
           </button>
         </div>
         <el-button type="primary" @click="inviteVisible = true">邀请团长采购</el-button>
       </div>
-      <el-button @click="router.push({ path: '/supplier/data_center', query: { tab: 'follower' } })">查看更多团长数据</el-button>
+      <el-button @click="router.push('/supplier/data_center')">查看更多团长数据</el-button>
     </div>
+
+    <div v-if="unavailable" class="sup-fl-unavailable">团长列表暂不可用</div>
 
     <div class="sup-fl-warn">
       <el-icon color="#fa8c16"><WarningFilled /></el-icon>
@@ -49,10 +51,21 @@
     </div>
 
     <div class="sup-fl-table-wrap">
-      <el-table :data="[]" border empty-text="暂无数据" style="width: 100%" header-cell-class-name="sup-fl-th">
+      <el-table
+        v-loading="loading"
+        :data="rows"
+        border
+        :empty-text="unavailable ? '团长列表暂不可用' : '暂无数据'"
+        style="width: 100%"
+        header-cell-class-name="sup-fl-th"
+      >
         <el-table-column prop="index" label="序号" width="54" />
         <el-table-column prop="name" label="团长名称" min-width="92" />
-        <el-table-column prop="contact" label="联系方式" width="84" />
+        <el-table-column label="联系方式" width="84">
+          <template #default="{ row }">
+            <el-button link type="primary" @click="queryContact(row)">查询</el-button>
+          </template>
+        </el-table-column>
         <el-table-column prop="members" label="成员数" width="68" />
         <el-table-column prop="groupCount" label="跟团次数" width="78" />
         <el-table-column prop="lastSettleTime" label="最近一次结算时间" sortable width="136" />
@@ -93,14 +106,14 @@
       </el-table>
     </div>
 
-    <div class="sup-fl-footer">共有 0 条</div>
+    <div class="sup-fl-footer">共有 {{ unavailable ? '-' : total }} 条</div>
 
     <el-dialog v-model="inviteVisible" title="邀请团长采购" width="440px">
       <div class="sup-invite-body">
         <p>分享您的供货商账号ID给团长，团长可在大团团内申请成为您的合作采购团长：</p>
         <div class="sup-invite-box">
-          <div>供货商名称：<strong>{{ account.nickName }}</strong></div>
-          <div>供货商账号ID：<strong>{{ account.supplierAuthId }}</strong></div>
+          <div>供货商名称：<strong>{{ account.nickName || '当前供货商' }}</strong></div>
+          <div>供货商账号ID：<strong>{{ account.supplierAuthId || '--' }}</strong></div>
         </div>
       </div>
       <template #footer>
@@ -111,26 +124,104 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { FOLLOWER_INITIAL_STATE, SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
+import { FOLLOWER_INITIAL_STATE } from '@/api/supplier/trackAData'
+import { loadSupplierAccount, useSupplierAccount } from '@/api/supplier/session'
+import { apiRequest } from '@/api/dtt/request'
 
 const router = useRouter()
-const account = SUPPLIER_ACCOUNT
+const account = useSupplierAccount()
 
 const auditSwitch = ref(FOLLOWER_INITIAL_STATE.auditSwitch)
 const keyword = ref('')
 const statusFilter = ref<'approved' | 'pending'>('approved')
 const inviteVisible = ref(false)
+const loading = ref(false)
+const unavailable = ref(false)
+const rows = ref<any[]>([])
+const total = ref(0)
+
+function followerUnavailable(err: any): never {
+  const status = Number(err?.status || err?.response?.status || 0)
+  if (status === 404 || status === 501) {
+    throw new Error('团长列表暂不可用')
+  }
+  throw new Error(err?.message || '团长列表暂不可用')
+}
+
+async function loadFollowers() {
+  loading.value = true
+  unavailable.value = false
+  try {
+    const result = await apiRequest<Record<string, any>>({
+      url: '/api/supplier/followers',
+      method: 'GET',
+      params: {
+        status: statusFilter.value,
+        keyword: keyword.value.trim() || undefined,
+      },
+    })
+    const list = Array.isArray(result?.list) ? result.list : Array.isArray(result) ? result : []
+    rows.value = list.map((row: Record<string, any>, idx: number) => ({
+      index: idx + 1,
+      id: row.id || row.captainId || row.captain_id,
+      name: String(row.name || row.captainName || row.nickname || row.shopName || '--'),
+      members: row.members ?? row.memberCount ?? '--',
+      groupCount: row.groupCount ?? row.followCount ?? '--',
+      lastSettleTime: row.lastSettleTime || row.last_settle_time || '--',
+      waitShipOrders: row.waitShipOrders ?? '--',
+      waitPayOrders: row.waitPayOrders ?? '--',
+      settleMethod: row.settleMethod || row.settlement_mode || '--',
+      settleCycle: row.settleCycle || '--',
+      homepage: row.homepage || '--',
+      actions: '',
+    }))
+    total.value = Number(result?.total ?? rows.value.length)
+  } catch (err: any) {
+    rows.value = []
+    total.value = 0
+    unavailable.value = true
+    try {
+      followerUnavailable(err)
+    } catch (wrapped: any) {
+      ElMessage.error(wrapped?.message || '团长列表暂不可用')
+    }
+  } finally {
+    loading.value = false
+  }
+}
 
 function onSwitchChange(val: string | number | boolean) {
-  ElMessage.info(val ? '已开启：团长申请采购需要审核（演示态）' : '已关闭：团长申请采购无需审核（演示态）')
+  auditSwitch.value = !val
+  ElMessage.error('团长审核设置暂不可用')
 }
 
 function handleSearch() {
-  ElMessage.info('已查询：当前合作团长共有 0 条数据')
+  void loadFollowers()
 }
+
+function changeStatus(status: 'approved' | 'pending') {
+  statusFilter.value = status
+  void loadFollowers()
+}
+
+async function queryContact(row: { id?: string | number; name?: string }) {
+  try {
+    await apiRequest({
+      url: `/api/supplier/followers/${row.id || ''}/contact`,
+      method: 'GET',
+    })
+  } catch (err: any) {
+    ElMessage.error(err?.message || '联系方式暂不可用')
+  }
+}
+
+onMounted(() => {
+  void loadSupplierAccount()
+  void loadFollowers()
+})
 </script>
 
 <style scoped>
@@ -207,6 +298,12 @@ function handleSearch() {
   background: #eef4ff;
   color: #3a7afe;
   font-weight: 600;
+}
+
+.sup-fl-unavailable {
+  color: #e64a3b;
+  font-size: 13px;
+  margin-bottom: 12px;
 }
 
 .sup-fl-warn {

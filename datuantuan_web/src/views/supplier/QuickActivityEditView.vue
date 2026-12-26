@@ -150,13 +150,17 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
+import { loadSupplierAccount, useSupplierAccount } from '@/api/supplier/session'
 
 const router = useRouter()
-const account = SUPPLIER_ACCOUNT
+const account = useSupplierAccount()
+
+onMounted(() => {
+  void loadSupplierAccount()
+})
 
 const activeTab = ref<'material' | 'goods'>('material')
 const importModalVisible = ref(false)

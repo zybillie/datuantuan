@@ -1,14 +1,14 @@
 // Internal supplier fixtures. External marketplace URLs have been removed.
 // Zero credentials, tokens, cookies, or secrets.
 
-export const EXTERNAL_WB_LOGISTICS_URL = '/supplier/print/supplier/pendingOrder'
+export const EXTERNAL_WB_LOGISTICS_URL = '/supplier/print/supplier/accountSetting'
 
 export const EXTERNAL_CASHIER_BILLS_URL = '/supplier/funds'
 
 export const EXTERNAL_OFFICIAL_CS_URL = ''
 
 export const SUPPLIER_USER_FIXTURE = {
-    nick_name: '鲜果邻里严选',
+    nick_name: '',
     avatar: '',
     follower_count: 3,
     available_balance: 198, // 单位：分 (1.98 元)
@@ -103,7 +103,7 @@ export const PRINT_USER_INFO_FIXTURE = {
     errorMessage: '成功',
     errorMsg: '成功',
     result: {
-        nickname: '鲜果邻里严选',
+        nickname: '',
         avatar: '',
         wb: false
     },

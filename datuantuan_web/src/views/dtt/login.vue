@@ -57,7 +57,8 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { loginWithAccessToken, loginWithWxCode, manualDevLogin } from '@/api/dtt/request'
+import { fetchCurrentUser, getStoredUser, loginWithAccessToken, loginWithWxCode, manualDevLogin } from '@/api/dtt/request'
+import { clearSupplierAccount, defaultHomePathForStoredUser, isSupplierRole, resolvePostLoginPath } from '@/api/supplier/session'
 
 const router = useRouter()
 const route = useRoute()
@@ -70,11 +71,7 @@ const wxForm = reactive({ code: '' })
 const devForm = reactive({ phone: '', role: 'captain' })
 
 function resolveRedirect(): string {
-    const redirect = String(route.query.redirect || '')
-    if (redirect.startsWith('/') && !redirect.startsWith('/login') && !redirect.startsWith('/platform')) {
-        return redirect
-    }
-    return '/groups'
+    return resolvePostLoginPath(route.query.redirect, defaultHomePathForStoredUser())
 }
 
 function errorText(err: unknown, fallback: string): string {
@@ -83,6 +80,17 @@ function errorText(err: unknown, fallback: string): string {
 }
 
 async function afterLogin() {
+    clearSupplierAccount()
+    try {
+        await fetchCurrentUser()
+    } catch {
+        const stored = getStoredUser<Record<string, unknown>>()
+        if (!stored?.role) {
+            // resolveRedirect 仍按已存用户角色决定落地页
+        } else if (!isSupplierRole(stored.role) && String(stored.role) !== 'captain') {
+            // ignore
+        }
+    }
     await router.replace(resolveRedirect())
 }
 

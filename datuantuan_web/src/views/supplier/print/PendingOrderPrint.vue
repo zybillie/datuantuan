@@ -15,15 +15,15 @@
       </div>
 
       <div class="print-header-right">
-        <span class="print-nav-item active">订单打印</span>
+        <a class="print-nav-item" :class="{ active: activeTab === 'pendingOrder' }" href="javascript:void(0)" @click.prevent="switchTab('pendingOrder')">订单打印</a>
         <span class="print-nav-sep">|</span>
-        <a class="print-nav-item" href="javascript:void(0)" @click="templateTipVisible = true">快递模板设置</a>
+        <a class="print-nav-item" :class="{ active: activeTab === 'expressTemplate' }" href="javascript:void(0)" @click.prevent="switchTab('expressTemplate')">快递模板设置</a>
         <span class="print-nav-sep">|</span>
         <a
           class="print-nav-item"
-          :href="EXTERNAL_WB_LOGISTICS_URL"
-          target="_blank"
-          rel="noopener noreferrer"
+          :class="{ active: activeTab === 'accountSetting' }"
+          href="javascript:void(0)"
+          @click.prevent="switchTab('accountSetting')"
         >
           电子面单账号设置
         </a>
@@ -44,9 +44,8 @@
           <span>您还未绑定电子面单账号，请绑定电子面单账号</span>
           <a
             class="print-green-link"
-            :href="EXTERNAL_WB_LOGISTICS_URL"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="javascript:void(0)"
+            @click.prevent="switchTab('accountSetting')"
           >
             去设置
           </a>
@@ -70,6 +69,7 @@
 
       <!-- 订单打印主视图 -->
       <template v-if="activeTab === 'pendingOrder'">
+      <div v-if="unavailable" class="print-card print-unavailable">打单数据暂不可用</div>
       <!-- 3 列筛选卡片 -->
       <div class="print-card">
         <div class="print-filter-grid">
@@ -223,8 +223,9 @@
           v-loading="loading"
           :data="rows"
           border
-          empty-text="暂无数据"
+          :empty-text="unavailable ? '打单数据暂不可用' : '暂无数据'"
           header-cell-class-name="print-th"
+          @selection-change="onSelectionChange"
         >
           <el-table-column type="selection" width="42" />
           <el-table-column prop="receiverInfo" label="收件信息" min-width="180" />
@@ -286,7 +287,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { UserFilled, WarningFilled, QuestionFilled } from '@element-plus/icons-vue'
@@ -295,10 +296,7 @@ import {
   fetchPrintUserInfo,
   queryPrintOrderList
 } from '@/api/supplierTrackB'
-import {
-  CHINA_PROVINCES,
-  EXTERNAL_WB_LOGISTICS_URL
-} from '@/mock/supplierTrackB/apiFixtures'
+import { CHINA_PROVINCES } from '@/mock/supplierTrackB/apiFixtures'
 
 const route = useRoute()
 const router = useRouter()
@@ -320,11 +318,13 @@ const switchTab = (tab: PrintTab) => {
     router.push(map[tab])
   }
 }
-const userNickname = ref('鲜果邻里严选')
+const userNickname = ref('')
 const loading = ref(false)
+const unavailable = ref(false)
 const rows = ref<any[]>([])
 const templates = ref<any[]>([])
-const selectedCount = ref(0)
+const selectedRows = ref<any[]>([])
+const selectedCount = computed(() => selectedRows.value.length)
 const selectedTemplate = ref('')
 const printMode = ref('按订单打印')
 const sortBy = ref('')
@@ -333,37 +333,80 @@ const mergePrint = ref(false)
 const onlyMergeable = ref(false)
 const componentTipVisible = ref(false)
 
-const createDefaultFilters = () => ({
-  leader: '',
-  printStatus: '未打印',
-  shipStatus: '未发货',
-  payStatus: '',
-  timeType: '下单时间',
-  startDate: '2026-12-21 00:00:00',
-  endDate: '2026-12-23 23:59:59',
-  datePreset: '最近3天',
-  trackingNo: '',
-  orderRemark: '',
-  goodsName: '',
-  wechatName: '',
-  receiverName: '',
-  phone: '',
-  province: ''
-})
+function formatDateTime(d: Date, endOfDay = false) {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+  return endOfDay ? `${date} 23:59:59` : `${date} 00:00:00`
+}
+
+function recentRange(days: number) {
+  const end = new Date()
+  const start = new Date()
+  start.setDate(end.getDate() - (days - 1))
+  return { startDate: formatDateTime(start), endDate: formatDateTime(end, true) }
+}
+
+const createDefaultFilters = () => {
+  const range = recentRange(3)
+  return {
+    leader: '',
+    printStatus: '未打印',
+    shipStatus: '未发货',
+    payStatus: '',
+    timeType: '下单时间',
+    startDate: range.startDate,
+    endDate: range.endDate,
+    datePreset: '最近3天',
+    trackingNo: '',
+    orderRemark: '',
+    goodsName: '',
+    wechatName: '',
+    receiverName: '',
+    phone: '',
+    province: ''
+  }
+}
 
 const filters = reactive(createDefaultFilters())
 
+watch(
+  () => filters.datePreset,
+  (preset) => {
+    if (preset === '今天') Object.assign(filters, recentRange(1), { datePreset: preset })
+    else if (preset === '昨天') {
+      const day = new Date()
+      day.setDate(day.getDate() - 1)
+      filters.startDate = formatDateTime(day)
+      filters.endDate = formatDateTime(day, true)
+    } else if (preset === '最近3天') Object.assign(filters, recentRange(3), { datePreset: preset })
+    else if (preset === '最近7天') Object.assign(filters, recentRange(7), { datePreset: preset })
+  },
+)
+
 const loadData = async () => {
   loading.value = true
+  unavailable.value = false
   try {
-    const [uRes, tRes, oRes] = await Promise.all([
-      fetchPrintUserInfo(),
+    const uRes = await fetchPrintUserInfo()
+    userNickname.value = uRes.result?.nickname || ''
+  } catch (err: any) {
+    userNickname.value = ''
+    ElMessage.error(err?.message || '加载当前供货商信息失败')
+  }
+  try {
+    const [tRes, oRes] = await Promise.all([
       fetchPrintTemplateList(),
       queryPrintOrderList(filters)
     ])
-    userNickname.value = uRes.result?.nickname || '鲜果邻里严选'
     templates.value = Array.isArray(tRes.result) ? tRes.result : []
     rows.value = oRes.result?.list || []
+    selectedRows.value = []
+  } catch (err: any) {
+    templates.value = []
+    rows.value = []
+    selectedRows.value = []
+    unavailable.value = true
+    ElMessage.error(err?.message || '打单数据暂不可用')
   } finally {
     loading.value = false
   }
@@ -376,7 +419,15 @@ const handleReset = () => {
   loadData()
 }
 
+const onSelectionChange = (selection: any[]) => {
+  selectedRows.value = selection
+}
+
 const handlePrint = () => {
+  if (unavailable.value) {
+    ElMessage.error('打单数据暂不可用')
+    return
+  }
   if (selectedCount.value === 0) {
     ElMessage.warning('请先选择需要打印的订单')
     return
@@ -385,7 +436,7 @@ const handlePrint = () => {
 }
 
 const openExternalWb = () => {
-  window.open(EXTERNAL_WB_LOGISTICS_URL, '_blank', 'noopener,noreferrer')
+  switchTab('accountSetting')
 }
 
 onMounted(loadData)
@@ -513,6 +564,11 @@ onMounted(loadData)
   background: #fff;
   border-radius: 4px;
   padding: 16px 20px;
+}
+
+.print-unavailable {
+  color: #e64a3b;
+  font-size: 13px;
 }
 
 .print-filter-grid {
