@@ -51,11 +51,16 @@ const PUBLIC_ACTIVITY_FIELDS = [
 
 const COST_FIELDS = ['cost_price_fen'] as const;
 
+export function isDraftActivityStatus(status: unknown): boolean {
+  const value = Number(status);
+  return value === 0 || value === 3;
+}
+
 export function publicActivitySql(alias = ''): string {
   const p = alias ? `${alias}.` : '';
   return [
     `COALESCE(${p}is_deleted, 0) = 0`,
-    `${p}status != 3`,
+    `${p}status NOT IN (0, 3)`,
     `COALESCE(${p}audit_status, 'approved') = 'approved'`,
     `COALESCE(${p}activity_type, 'normal') != 'evaluation'`,
     `COALESCE(${p}privacy_display_mode, 0) = 0`,
@@ -176,7 +181,7 @@ export function isPublicActivityRow(row: Record<string, unknown>): boolean {
   const title = String(row.title || '');
   return (
     Number(row.is_deleted || 0) === 0 &&
-    Number(row.status) !== 3 &&
+    !isDraftActivityStatus(row.status) &&
     String(row.audit_status || 'approved') === 'approved' &&
     String(row.activity_type || 'normal') !== 'evaluation' &&
     Number(row.privacy_display_mode || 0) === 0 &&
