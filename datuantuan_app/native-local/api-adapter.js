@@ -2,7 +2,7 @@
  * 大团团小程序真实后端请求适配层（feat/mp-real-api-integration）
  * - 核心链路优先对接真实后端（默认 https://pf.ntmanong.cn/api/*，可通过 storage '__dttApiBase' 覆盖）
  * - 自动完成 wx.login -> /api/auth/wx-login 获取 JWT；登录失败不再回退任何开发登录，如实提示登录/网络异常
- * - 真实业务接口失败时如实返回错误；未接后端的边缘辅助接口返回干净结构化空态，不回放任何抓包假数据
+ * - 真实业务接口失败时如实返回错误；未接后端的边缘查询返回干净结构化空态，未映射写接口明确失败，不回放任何抓包假数据
  */
 var DEFAULT_API_BASE = 'https://pf.ntmanong.cn';
 var DEFAULT_TIMEOUT = 5000;
@@ -44,7 +44,8 @@ var DIRECT_NATIVE_PREFIXES = [
   '/api/goods-library/',
   '/api/follows/',
   '/api/feeds/',
-  '/api/payments/'
+  '/api/payments/',
+  '/api/violations'
 ];
 
 function safeParseBody(d) {
@@ -291,17 +292,49 @@ function createApiAdapter(deps) {
     }, 0);
   }
 
-  // 未接后端的边缘辅助接口：返回干净结构化空态
+  // 未接后端的边缘查询：返回干净结构化空态
   function deliverEmptyState(u, opts) {
     recordTrace('__apiEmptyStates', u);
     var result = emptyResultFor(u);
     setTimeout(function () { deliver(opts, kttOk(result), 200); }, 0);
   }
 
+  function requestMethodOf(opts) {
+    return String((opts && opts.method) || 'GET').toUpperCase();
+  }
+
+  function isReadLikePath(u) {
+    return /(query|list|search|\/get|get_|_get|info|detail|page|feeds|count|statistic|check)/i.test(String(u || ''));
+  }
+
+  function isWriteLikePath(u) {
+    return /(create|modify|update|delete|remove|approve|reject|submit|save|\/add|cancel|confirm|commit|operate|appeal|bind|unbind|edit|publish|stop|resume|hide|close|insert)/i.test(String(u || ''));
+  }
+
+  // 未映射写接口不得返回假成功；ktt 查询也常用 POST，读路径仍走空态
+  function isUnmappedWrite(u, opts) {
+    var method = requestMethodOf(opts);
+    if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return false;
+    if (method === 'PUT' || method === 'PATCH' || method === 'DELETE') return true;
+    if (isWriteLikePath(u)) return true;
+    if (isReadLikePath(u)) return false;
+    return method === 'POST';
+  }
+
+  function deliverUnmappedWriteFail(u, opts) {
+    recordTrace('__apiErrors', u + ':unmapped_write');
+    var payload = kttFail('该操作暂未接入后端，请稍后重试', 40400);
+    setTimeout(function () { deliver(opts, payload, 200); }, 0);
+  }
+
   function fallbackToMock(u, opts, reason) {
     if (reason === 'unmapped') {
       if (handleCaptainTools(u, opts)) return;
       if (handleEdgeEndpoint(u, opts)) return;
+      if (isUnmappedWrite(u, opts)) {
+        deliverUnmappedWriteFail(u, opts);
+        return;
+      }
       deliverEmptyState(u, opts);
       return;
     }
@@ -1795,9 +1828,17 @@ function createApiAdapter(deps) {
       if (id) return id;
     }
     var q = String((opts && opts.url) || '').split('?')[1] || '';
-    var m = q.match(/(?:collection_activity_no|activity_no|activityNo)=([^&]+)/);
-    if (m) {
-      try { return parseDttActivityId(decodeURIComponent(m[1])); } catch (e) { return parseDttActivityId(m[1]); }
+    var qKeys = ['collection_activity_no', 'collectionActivityNo', 'activity_no', 'activityNo', 'activity_id', 'activityId'];
+    var parts = q.split('&');
+    for (var qi = 0; qi < parts.length; qi++) {
+      var kv = parts[qi].split('=');
+      var qk = kv[0] || '';
+      try { qk = decodeURIComponent(qk); } catch (e0) {}
+      if (qKeys.indexOf(qk) < 0) continue;
+      var qv = kv.slice(1).join('=');
+      try { qv = decodeURIComponent(qv); } catch (e1) {}
+      var qid = parseDttActivityId(qv);
+      if (qid) return qid;
     }
     return 0;
   }
