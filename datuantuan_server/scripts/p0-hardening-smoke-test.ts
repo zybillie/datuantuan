@@ -92,9 +92,19 @@ async function run() {
 
     // ---------- 冻结账期 ----------
     const before = bal(9101);
+    const frozenBefore = Number((await call('GET', '/api/finance/summary', owner)).result.frozen_balance_fen || 0);
     const created = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9304, qty: 1 });
     assert.equal(created.status, 200, JSON.stringify(created.body));
     const order = created.result.order as Json;
+    assert.equal(Number(order.status), 10, JSON.stringify(order));
+    assert.equal(String(order.paid_at || ''), '');
+    const unpaidFrozen = await call('GET', '/api/finance/summary', owner);
+    assert.equal(unpaidFrozen.status, 200);
+    assert.equal(Number(unpaidFrozen.result.frozen_balance_fen || 0), frozenBefore, JSON.stringify(unpaidFrozen.result));
+    const buyerTokEarly = await devLogin(Number(order.buyer_id));
+    const mockPay = await call('POST', '/api/payments/mock/pay', buyerTokEarly, { order_id: order.id });
+    assert.equal(mockPay.status, 200, JSON.stringify(mockPay.body));
+    assert.equal(Number(mockPay.result.status), 20);
     const summaryFrozen = await call('GET', '/api/finance/summary', owner);
     assert.equal(summaryFrozen.status, 200);
     assert.ok(summaryFrozen.result.frozen_balance_fen > 0, JSON.stringify(summaryFrozen.result));
@@ -144,7 +154,9 @@ async function run() {
 
     const o2 = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9304, qty: 1 });
     assert.equal(o2.status, 200, JSON.stringify(o2.body));
+    assert.equal(Number(o2.result.order.status), 10);
     const buyer2 = await devLogin(Number(o2.result.order.buyer_id));
+    assert.equal((await call('POST', '/api/payments/mock/pay', buyer2, { order_id: o2.result.order.id })).status, 200);
     const rc2 = await call('POST', '/api/platform/orders/' + o2.result.order.id + '/confirm-receipt', admin);
     assert.equal(rc2.status, 200, JSON.stringify(rc2.body));
     void buyer2;
@@ -228,8 +240,16 @@ async function run() {
     assert.equal(secretPut.status, 400);
     step('支付配置不回显密钥，写入密钥字段被拒绝');
 
-    const payOrder = await call('POST', '/api/payments/orders', buyerTok, { order_id: order.id });
+    const unpaidPayProbe = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9304, qty: 1 });
+    assert.equal(unpaidPayProbe.status, 200, JSON.stringify(unpaidPayProbe.body));
+    assert.equal(Number(unpaidPayProbe.result.order.status), 10);
+    const probeBuyer = await devLogin(Number(unpaidPayProbe.result.order.buyer_id));
+    const payOrder = await call('POST', '/api/payments/orders', probeBuyer, { order_id: unpaidPayProbe.result.order.id });
     assert.equal(payOrder.status, 200, JSON.stringify(payOrder.body));
+    assert.equal(payOrder.result.pay_params.paySign, 'MOCK_SIGN');
+    const afterMockSign = db.get<{ status: number; paid_at: string }>('SELECT status, paid_at FROM orders WHERE id = ?', [unpaidPayProbe.result.order.id])!;
+    assert.equal(Number(afterMockSign.status), 10);
+    assert.equal(String(afterMockSign.paid_at || ''), '');
     const outTradeNo = String(payOrder.result.out_trade_no);
     const amount = Number(db.get<{ a: number }>('SELECT amount_fen AS a FROM payment_orders WHERE out_trade_no = ?', [outTradeNo])?.a);
     const mockBadSig = await call('POST', '/api/payments/wechat/notify', undefined, { id: 'evt-bad', out_trade_no: outTradeNo, amount_fen: amount });
@@ -320,6 +340,8 @@ async function run() {
     // 历史订单履约不受休市影响
     const hist = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9304, qty: 1 });
     assert.equal(hist.status, 200, JSON.stringify(hist.body));
+    const histBuyer = await devLogin(Number(hist.result.order.buyer_id));
+    assert.equal((await call('POST', '/api/payments/mock/pay', histBuyer, { order_id: hist.result.order.id })).status, 200);
     await setStatus(9101, 'closed_temp');
     const ship = await call('POST', '/api/orders/batch-ship', owner, { items: [{ orderId: hist.result.order.id, expressCompany: '顺丰', expressNo: 'SF1' }] });
     assert.equal(ship.status, 200, JSON.stringify(ship.body));

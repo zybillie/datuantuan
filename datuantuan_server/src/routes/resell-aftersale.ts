@@ -173,12 +173,12 @@ export function executeRefund(
       const d = deductAvailableOrDebt(db, owner, ownerFrozen.remaining, 'refund_deduct', String(order.order_sn), ownerRemark, force);
       if (d.debt > 0) debtCreated.push({ user_id: owner, debt_fen: d.debt });
     }
-    const payOrder = db.get<Row>('SELECT id FROM payment_orders WHERE order_id = ? ORDER BY id DESC LIMIT 1', [orderId]);
+    const payOrder = db.get<Row>('SELECT id, out_trade_no FROM payment_orders WHERE order_id = ? ORDER BY id DESC LIMIT 1', [orderId]);
     if (payOrder) {
       const outRefundNo = 'RF' + Date.now() + Math.floor(Math.random() * 10000);
       db.run(
-        "INSERT INTO payment_refunds (out_refund_no, payment_order_id, order_id, refund_amount_fen, status, reason) VALUES (?, ?, ?, ?, 'created', ?)",
-        [outRefundNo, num(payOrder.id), orderId, amount, ownerRemark],
+        "INSERT INTO payment_refunds (out_refund_no, payment_order_id, out_trade_no, order_id, after_sale_id, refund_amount_fen, status, reason) VALUES (?, ?, ?, ?, ?, ?, 'created', ?)",
+        [outRefundNo, num(payOrder.id), String(payOrder.out_trade_no || ''), orderId, afterSaleId, amount, ownerRemark],
       );
     }
     // 退款无手续费：已扣通道手续费按「本次退款金额 / 实付金额」比例实时返还

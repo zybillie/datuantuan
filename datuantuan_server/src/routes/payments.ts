@@ -24,6 +24,11 @@ const num = (v: unknown, d = 0) => {
   return Number.isFinite(n) ? n : d;
 };
 
+function payableAmountFen(order: Row): number {
+  const paid = num(order.paid_amount_fen);
+  return paid > 0 ? paid : num(order.total_amount_fen);
+}
+
 const SECRET_KEYS = ['api_v3_key', 'private_key', 'mch_private_key', 'platform_cert', 'platform_public_key', 'secret', 'apiclient_key'];
 
 function wxFail(reply: FastifyReply, http: number, code: number, msg: string) {
@@ -205,7 +210,7 @@ export function registerPaymentRoutes(app: FastifyInstance, db: DatabaseClient):
       const outTradeNo = 'PT' + String(order.order_sn);
       db.run(
         'INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, prepay_id) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [outTradeNo, orderId, String(order.order_sn), Number(order.paid_amount_fen), Number(order.status) === 10 ? 'prepay' : 'paid', mode, 'prepay_' + crypto.randomBytes(6).toString('hex')],
+        [outTradeNo, orderId, String(order.order_sn), payableAmountFen(order), Number(order.status) === 10 ? 'prepay' : 'paid', mode, 'prepay_' + crypto.randomBytes(6).toString('hex')],
       );
       po = db.get<Row>('SELECT * FROM payment_orders WHERE out_trade_no = ?', [outTradeNo]);
     }
@@ -220,6 +225,51 @@ export function registerPaymentRoutes(app: FastifyInstance, db: DatabaseClient):
         signType: 'RSA',
         paySign: mode === 'mock' ? 'MOCK_SIGN' : '',
       },
+    });
+  });
+
+  // 本地演示专用：显式模拟支付成功。MOCK_SIGN 只是占位签名，不能当作微信支付成功。
+  app.post<{ Body: Q }>('/api/payments/mock/pay', { preHandler: requireAuth }, async (request, reply) => {
+    if (process.env.NODE_ENV === 'production') return reply.code(409).send(fail(40963, '生产环境禁止 mock 支付'));
+    if (paymentMode(db) !== 'mock') return reply.code(409).send(fail(40963, '当前支付模式不支持该操作'));
+    const orderId = num((request.body || {}).order_id);
+    const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [orderId]);
+    if (!order) return reply.code(404).send(fail(40404, '订单不存在'));
+    if (Number(order.buyer_id) !== Number(request.authUser!.userId)) return reply.code(403).send(fail(40303, '只能支付自己的订单'));
+    if (Number(order.status) === 50) return reply.code(409).send(fail(40901, '订单已取消'));
+    if (Number(order.status) !== 10) {
+      const paidPo = db.get<Row>('SELECT * FROM payment_orders WHERE order_id = ? ORDER BY id DESC LIMIT 1', [orderId]);
+      return withData({ order_id: orderId, status: Number(order.status), payment_status: String(paidPo?.status || 'paid'), idempotent: true });
+    }
+    let po = db.get<Row>('SELECT * FROM payment_orders WHERE order_id = ? ORDER BY id DESC LIMIT 1', [orderId]);
+    if (!po) {
+      const outTradeNo = 'PT' + String(order.order_sn);
+      db.run(
+        'INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, prepay_id) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [outTradeNo, orderId, String(order.order_sn), payableAmountFen(order), 'prepay', 'mock', 'prepay_' + crypto.randomBytes(6).toString('hex')],
+      );
+      po = db.get<Row>('SELECT * FROM payment_orders WHERE out_trade_no = ?', [outTradeNo]);
+    }
+    const r = applyTransaction(db, {
+      eventId: 'mock-pay-' + orderId,
+      outTradeNo: String(po!.out_trade_no),
+      outRefundNo: '',
+      amountFen: Number(po!.amount_fen),
+      transactionId: 'MOCKPAY' + orderId,
+      refundId: '',
+      raw: JSON.stringify({ source: 'mock_pay', order_id: orderId }),
+      type: 'transaction',
+    });
+    if (r.code !== 0) return reply.code(r.http).send(fail(r.code, r.msg));
+    const settled = db.get<Row>('SELECT * FROM orders WHERE id = ?', [orderId]);
+    return withData({
+      order_id: orderId,
+      status: Number(settled?.status),
+      paid_amount_fen: Number(settled?.paid_amount_fen),
+      paid_at: String(settled?.paid_at || ''),
+      out_trade_no: po!.out_trade_no,
+      payment_status: 'paid',
+      duplicated: !!r.duplicated,
     });
   });
 

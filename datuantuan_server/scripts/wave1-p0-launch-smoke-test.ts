@@ -120,6 +120,17 @@ async function main() {
     const order = ordRes.json().result;
     assert.equal(order.captain_id, 501, 'captain_id must be activity captain 501, not 1');
     assert.equal(order.total_amount_fen, 7980, 'total_amount_fen must use SKU price 3990 * 2');
+    assert.equal(order.status, 10, 'mock 下单必须保持待支付');
+    assert.equal(order.paid_amount_fen, 0);
+    assert.equal(order.paid_at, '');
+    const paid = await app.inject({
+      method: 'POST',
+      url: '/api/payments/mock/pay',
+      headers: hBuyerA,
+      payload: { order_id: order.id },
+    });
+    assert.equal(paid.statusCode, 200, JSON.stringify(paid.json()));
+    assert.equal(paid.json().result.status, 20);
     const skuAfter = db.get<{ stock: number }>('SELECT stock FROM goods_skus WHERE id = ?', [skuRow.id]);
     const agAfter = db.get<{ stock: number; sold_count: number }>(
       'SELECT stock, sold_count FROM activity_goods WHERE activity_id = ? AND goods_id = ?',

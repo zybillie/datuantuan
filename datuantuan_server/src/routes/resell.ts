@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { captainGuard, checkEmpowerment, getSetting, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middleware/platform-rbac.js';
 import { fail } from '../utils/response.js';
-import { creditIncome, freezeEnabled, releaseManualCommission, unfreezeDue } from '../services/wallet-freeze.js';
+import { freezeEnabled, releaseManualCommission, unfreezeDue } from '../services/wallet-freeze.js';
 import { captainBusinessBlock } from '../services/captain-status.js';
 import { paymentMode } from '../services/payments.js';
 import { appendLedger, baseModeSetting, channelFee, computeCommission, nowStr, walletBalance, type CommissionInput } from '../services/commission.js';
@@ -471,7 +471,7 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
     const blockedOwner = captainBusinessBlock(db, num(act.captain_id));
     const blocked = blockedSupply || blockedResell || blockedOwner;
     if (blocked) return reply.code(403).send(fail(blocked.code, blocked.msg));
-    const livePay = paymentMode(db) === 'live';
+    const payMode = paymentMode(db);
     const payout = str(cfg?.payout_mode) || 'realtime';
     const sn = 'RS' + Date.now() + Math.floor(Math.random() * 1000);
     // 支付通道手续费：按平台 channel_fee_rate_bp（默认 60bp = 0.6%）× 实付金额，精确到分；
@@ -490,8 +490,8 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
           buyerId,
           orderAmountFen,
           calc.paid_amount_fen,
-          livePay ? 10 : 20,
-          livePay ? '' : nowStr(),
+          10,
+          '',
           supplyId,
           resellerId,
           referrer,
@@ -531,57 +531,24 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
             [oid, activityId, supplyId, resellerId, 'exclusive_bonus', calc.exclusive_commission_fen, calc.exclusive_commission_fen, payout, status, status === 'settled' ? nowStr() : ''],
           );
         }
-        if (!livePay && status !== 'pending_manual') {
-          const recs = db.all<Row>('SELECT id, commission_kind, amount_fen FROM resell_commission_records WHERE order_id = ? AND beneficiary_user_id = ?', [oid, resellerId]);
-          for (const rc of recs) {
-            creditIncome(db, {
-              userId: resellerId,
-              orderId: oid,
-              orderSn: sn,
-              incomeKind: String(rc.commission_kind) === 'exclusive_bonus' ? 'exclusive_bonus' : 'resell_commission',
-              commissionRecordId: num(rc.id),
-              amountFen: num(rc.amount_fen),
-              bizType: 'commission_income',
-              remark: '帮卖佣金实时发放',
-            });
-          }
-        } else if (!livePay && status === 'pending_manual') {
-          const recs = db.all<Row>('SELECT id, commission_kind, amount_fen FROM resell_commission_records WHERE order_id = ? AND beneficiary_user_id = ?', [oid, resellerId]);
-          for (const rc of recs) {
-            creditIncome(db, {
-              userId: resellerId,
-              orderId: oid,
-              orderSn: sn,
-              incomeKind: String(rc.commission_kind) === 'exclusive_bonus' ? 'exclusive_bonus' : 'resell_commission',
-              commissionRecordId: num(rc.id),
-              amountFen: num(rc.amount_fen),
-              bizType: 'commission_income',
-              remark: '帮卖佣金手动发放',
-              manualPending: true,
-            });
-          }
-        }
         if (referrer && calc.referral_commission_fen > 0) {
           db.run(
             "INSERT INTO resell_commission_records (order_id, activity_id, supply_captain_id, beneficiary_user_id, commission_kind, gross_amount_fen, amount_fen, payout_mode, status, settled_at) VALUES (?, ?, ?, ?, 'referral_bonus', ?, ?, 'realtime', 'settled', ?)",
             [oid, activityId, supplyId, referrer, calc.referral_commission_fen, calc.referral_commission_fen, nowStr()],
           );
-          if (!livePay) {
-            const rr = db.get<Row>("SELECT id FROM resell_commission_records WHERE order_id = ? AND commission_kind = 'referral_bonus'", [oid]);
-            if (frozen) db.run("UPDATE resell_commission_records SET status = 'frozen', settled_at = '' WHERE id = ?", [num(rr?.id)]);
-            creditIncome(db, { userId: referrer, orderId: oid, orderSn: sn, incomeKind: 'referral_bonus', commissionRecordId: num(rr?.id), amountFen: calc.referral_commission_fen, bizType: 'referral_bonus', remark: '推荐团长奖励' });
-          }
         }
-        if (!livePay) creditIncome(db, { userId: supplyId, orderId: oid, orderSn: sn, incomeKind: 'supply_income', amountFen: calc.supply_income_fen, bizType: 'resell_income', remark: '帮卖订单供货收入' });
-      } else {
-        if (!livePay) creditIncome(db, { userId: num(act.captain_id), orderId: oid, orderSn: sn, incomeKind: 'self_order_income', amountFen: calc.paid_amount_fen, bizType: 'order_income', remark: '自卖订单收入' });
       }
-      if (livePay) {
-        db.run(
-          "INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, settlement_json) VALUES (?, ?, ?, ?, 'created', 'live', ?)",
-          ['PT' + sn, oid, sn, calc.paid_amount_fen, JSON.stringify({ kind: 'resell', supply_income_fen: calc.supply_income_fen, supply_id: supplyId, self_income_fen: calc.paid_amount_fen, captain_id: num(act.captain_id), reseller: !!resellerId })],
-        );
-      }
+      db.run(
+        "INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, settlement_json) VALUES (?, ?, ?, ?, 'created', ?, ?)",
+        [
+          'PT' + sn,
+          oid,
+          sn,
+          calc.paid_amount_fen,
+          payMode,
+          JSON.stringify({ kind: 'resell', supply_income_fen: calc.supply_income_fen, supply_id: supplyId, self_income_fen: calc.paid_amount_fen, captain_id: num(act.captain_id), reseller: !!resellerId }),
+        ],
+      );
       return oid;
     });
     const createdOrder = db.get<Row>('SELECT * FROM orders WHERE id = ?', [orderId]);
