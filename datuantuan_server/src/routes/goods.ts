@@ -2,8 +2,16 @@ import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { DEFAULT_UNCATEGORIZED_ID } from '../db/seed.js';
-import { requireAuth, type AuthUser } from '../middleware/auth.js';
+import { extractToken, requireAuth, type AuthUser } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
+import {
+  CATALOG_GOODS_SQL,
+  PUBLIC_GOODS_SQL,
+  canManageCaptain,
+  isPublicGoodsRow,
+  resolveListViewer,
+  sanitizeGoodsRow,
+} from '../services/list-access.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 import { isNonNegativeAmountFen, isPositiveAmountFen, MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 
@@ -90,53 +98,120 @@ function parseStoredImagesJson(raw: unknown): string[] {
   }
 }
 
-export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): void {
-  app.get<{ Querystring: Record<string, unknown> }>('/api/goods', async (request) => {
-    const { page, pageSize, offset } = parsePageParams(request.query);
-    const where: string[] = ['status != 3'];
-    const params: SqlValue[] = [];
+function applyGoodsListFilters(query: Record<string, unknown>, where: string[], params: SqlValue[]): void {
+  if (query.status) {
+    where.push('status = ?');
+    params.push(Number(query.status));
+  }
+  const libCatRaw = query.libraryCategoryId ?? query.library_category_id ?? query.category_id;
+  if (libCatRaw !== undefined && libCatRaw !== '' && Number(libCatRaw) > 0) {
+    where.push('library_category_id = ?');
+    params.push(Number(libCatRaw));
+  }
+  if (query.platformCategoryId) {
+    where.push('platform_category_id = ?');
+    params.push(Number(query.platformCategoryId));
+  }
+  if (query.keyword) {
+    where.push('(title LIKE ? OR subtitle LIKE ?)');
+    const kw = `%${String(query.keyword).trim()}%`;
+    params.push(kw, kw);
+  }
+}
 
-    if (request.query.status) {
-      where.push('status = ?');
-      params.push(Number(request.query.status));
+export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): void {
+  app.get<{ Querystring: Record<string, unknown> }>('/api/goods', async (request, reply) => {
+    const viewer = resolveListViewer(db, request);
+    if (viewer.kind === 'invalid') {
+      return reply.code(401).send(fail(40102, '访问令牌无效或已过期'));
     }
-    const libCatRaw =
-      request.query.libraryCategoryId ??
-      request.query.library_category_id ??
-      request.query.category_id;
-    if (libCatRaw !== undefined && libCatRaw !== '' && Number(libCatRaw) > 0) {
-      where.push('library_category_id = ?');
-      params.push(Number(libCatRaw));
+    const { page, pageSize, offset } = parsePageParams(request.query);
+    const where: string[] = [];
+    const params: SqlValue[] = [];
+    const manage = viewer.kind === 'captain' || viewer.kind === 'platform';
+
+    if (manage) {
+      where.push('status != 3');
+      if (viewer.kind === 'captain') {
+        where.push(`captain_id IN (${viewer.captainIds.map(() => '?').join(', ')})`);
+        params.push(...viewer.captainIds);
+        where.push("COALESCE(source_type, 'captain_self') = 'captain_self'");
+      }
+    } else {
+      where.push(PUBLIC_GOODS_SQL);
     }
-    if (request.query.platformCategoryId) {
-      where.push('platform_category_id = ?');
-      params.push(Number(request.query.platformCategoryId));
-    }
-    if (request.query.keyword) {
-      where.push('(title LIKE ? OR subtitle LIKE ?)');
-      const kw = `%${String(request.query.keyword).trim()}%`;
-      params.push(kw, kw);
-    }
+
+    const listQuery = manage ? request.query : { ...request.query, status: undefined };
+    applyGoodsListFilters(listQuery, where, params);
 
     const whereSql = where.join(' AND ');
     const total = Number(
       db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM goods WHERE ${whereSql}`, params)?.c ?? 0,
     );
-    const list = db.all<Record<string, unknown>>(
+    const rows = db.all<Record<string, unknown>>(
       `SELECT * FROM goods WHERE ${whereSql} ORDER BY id DESC LIMIT ? OFFSET ?`,
       [...params, pageSize, offset],
     );
+    const list = rows.map((row) => sanitizeGoodsRow(row, viewer, manage ? 'manage' : 'public'));
+    return ok({ page, pageSize, total, list });
+  });
+
+  app.get<{ Querystring: Record<string, unknown> }>('/api/goods/catalog', async (request, reply) => {
+    const viewer = resolveListViewer(db, request);
+    if (viewer.kind === 'invalid') {
+      return reply.code(401).send(fail(40102, '访问令牌无效或已过期'));
+    }
+    if (viewer.kind === 'public') {
+      if (!extractToken(request)) {
+        return reply.code(401).send(fail(40101, '未登录或缺少访问令牌'));
+      }
+      return reply.code(403).send(fail(40302, '无权限访问选品列表'));
+    }
+    const { page, pageSize, offset } = parsePageParams(request.query);
+    const where: string[] = [CATALOG_GOODS_SQL];
+    const params: SqlValue[] = [];
+    applyGoodsListFilters(request.query, where, params);
+    if (request.query.sourceType || request.query.source_type) {
+      const source = String(request.query.sourceType || request.query.source_type);
+      if (source === 'platform_supply' || source === 'supplier') {
+        where.push('source_type = ?');
+        params.push(source);
+      }
+    }
+    const whereSql = where.join(' AND ');
+    const total = Number(
+      db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM goods WHERE ${whereSql}`, params)?.c ?? 0,
+    );
+    const rows = db.all<Record<string, unknown>>(
+      `SELECT * FROM goods WHERE ${whereSql} ORDER BY id DESC LIMIT ? OFFSET ?`,
+      [...params, pageSize, offset],
+    );
+    const list = rows.map((row) => sanitizeGoodsRow(row, viewer, 'catalog'));
     return ok({ page, pageSize, total, list });
   });
 
   app.get<{ Params: { id: string } }>('/api/goods/:id', async (request, reply) => {
+    const viewer = resolveListViewer(db, request);
+    if (viewer.kind === 'invalid') {
+      return reply.code(401).send(fail(40102, '访问令牌无效或已过期'));
+    }
     const id = Number(request.params.id);
     const item = db.get<Record<string, unknown>>('SELECT * FROM goods WHERE id = ? AND status != 3', [id]);
     if (!item) {
       return reply.code(404).send(fail(40402, '商品不存在'));
     }
+    const canManage = canManageCaptain(viewer, Number(item.captain_id));
+    const sourceType = String(item.source_type || 'captain_self');
+    const publicReadable =
+      Number(item.status) === 1 &&
+      String(item.audit_status || 'approved') === 'approved' &&
+      (isPublicGoodsRow(item) || sourceType === 'platform_supply' || sourceType === 'supplier');
+    if (!canManage && !publicReadable) {
+      return reply.code(404).send(fail(40402, '商品不存在'));
+    }
     const skus = db.all('SELECT * FROM goods_skus WHERE goods_id = ? ORDER BY id ASC', [id]);
-    return ok({ ...item, skus });
+    const sanitized = sanitizeGoodsRow(item, viewer, canManage ? 'manage' : 'public');
+    return ok({ ...sanitized, skus });
   });
 
   app.post<{

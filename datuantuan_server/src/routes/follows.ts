@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 import { extractToken, requireAuth, type AuthUser } from '../middleware/auth.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+import { PUBLIC_ACTIVITY_SQL, publicActivitySql } from '../services/list-access.js';
 
 function getOptionalAuthUser(request: FastifyRequest): AuthUser | null {
   const rawToken = extractToken(request);
@@ -296,7 +297,7 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
     const tab = String(request.query.tab || 'all').trim(); // all | latest
     const filterCaptainId = Number(request.query.captainId || 0);
 
-    const baseWhere = ['a.status != 3'];
+    const baseWhere = [publicActivitySql('a')];
     const where: string[] = [...baseWhere];
     const params: SqlValue[] = [];
 
@@ -448,7 +449,7 @@ export function registerFollowRoutes(app: FastifyInstance, db: DatabaseClient): 
       `SELECT id, captain_id, title, description, cover_url, status, start_time, end_time,
               order_count, gmv_fen, created_at, updated_at
        FROM activities
-       WHERE captain_id = ? AND status = 1
+       WHERE captain_id = ? AND status = 1 AND ${PUBLIC_ACTIVITY_SQL}
        ORDER BY id DESC`,
       [captainId],
     );
