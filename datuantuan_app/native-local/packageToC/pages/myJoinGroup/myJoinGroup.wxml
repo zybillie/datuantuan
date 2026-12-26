@@ -1,5 +1,5 @@
 <r style="display: contents">
-    <el usePlace title="共{{followingCount}}个社群"></el>
+    <el usePlace title="{{followingCountReady ? '共' + followingCount + '个社群' : '我的社群'}}"></el>
     <view>
         <view class="g5n">
             <view class="g5r" style="top: {{navBarHeight}}px"> 订阅后，团长发布活动时将第一时间通知您 </view>

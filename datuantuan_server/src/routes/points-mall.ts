@@ -136,27 +136,13 @@ export function registerPointsMallRoutes(app: FastifyInstance, db: DatabaseClien
         }
       } else {
         const explicitCaptain = Number(qCaptain);
-        if (Number.isInteger(explicitCaptain) && explicitCaptain > 0) {
-          where.push('captain_id = ? AND status = 1');
-          params.push(explicitCaptain);
-        } else {
-          const cid = resolveBuyerCaptainId(db, uid);
-          const cidHasGoods =
-            cid > 0 &&
-            Number(
-              db.get<{ c: number }>(
-                'SELECT COUNT(*) AS c FROM points_goods WHERE captain_id = ? AND status = 1',
-                [cid],
-              )?.c ?? 0,
-            ) > 0;
-          if (cidHasGoods) {
-            where.push('captain_id = ? AND status = 1');
-            params.push(cid);
-          } else {
-            // 未传 captainId 且关联团长暂无上架积分商品时，回落到平台/全站上架积分商品
-            where.push('status = 1');
-          }
-        }
+        const cid =
+          Number.isInteger(explicitCaptain) && explicitCaptain > 0
+            ? explicitCaptain
+            : resolveBuyerCaptainId(db, uid);
+        // 买家只能看到对应团长的上架积分商品；关联团长无上架商品或无法解析团长时返回空列表，禁止回落到全站商品
+        where.push('captain_id = ? AND status = 1');
+        params.push(cid > 0 ? cid : -1);
       }
 
       if (request.query.keyword) {
@@ -419,6 +405,9 @@ export function registerPointsMallRoutes(app: FastifyInstance, db: DatabaseClien
             .join('');
         }
       }
+      if (fulfillType === 'express' && (!receiverName || !receiverPhone || !receiverAddress)) {
+        return reply.code(400).send(fail(40083, '快递兑换须填写收货人、联系电话和收货地址'));
+      }
       const remark = String(body.remark || '').trim().slice(0, 200);
 
       class MallTxError extends Error {
@@ -620,6 +609,9 @@ export function registerPointsMallRoutes(app: FastifyInstance, db: DatabaseClien
       const body = request.body || {};
       const expressCompany = String(body.expressCompany ?? body.express_company ?? '').trim().slice(0, 60);
       const expressNo = String(body.expressNo ?? body.express_no ?? '').trim().slice(0, 80);
+      if (!expressCompany || !expressNo) {
+        return reply.code(400).send(fail(40082, '发货须填写快递公司和运单号'));
+      }
 
       const upd = db.run(
         `UPDATE points_orders
@@ -664,8 +656,14 @@ export function registerPointsMallRoutes(app: FastifyInstance, db: DatabaseClien
       const body = request.body || {};
       const inputCode = String(body.verifyCode ?? body.verify_code ?? '').trim();
       const expectedCode = String(order.verify_code || '').trim();
-      if (inputCode && expectedCode && inputCode !== expectedCode) {
-        return reply.code(400).send(fail(40080, '核销码不匹配'));
+      const requiresVerifyCode = String(order.fulfill_type || '') === 'verify' || Boolean(expectedCode);
+      if (requiresVerifyCode) {
+        if (!inputCode) {
+          return reply.code(400).send(fail(40081, '请提供核销码'));
+        }
+        if (!expectedCode || inputCode !== expectedCode) {
+          return reply.code(400).send(fail(40080, '核销码不匹配'));
+        }
       }
 
       const upd = db.run(

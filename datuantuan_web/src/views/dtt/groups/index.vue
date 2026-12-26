@@ -356,6 +356,7 @@ import {
   type DttGroupActivity
 } from '@/api/dtt/coreData'
 import { generateQrSvgDataUrl, getGroupCover } from '@/utils/dttMedia'
+import { chinaDateTimeAfterDays, formatChinaDateTime } from '@/utils/dttFormat'
 
 const router = useRouter()
 
@@ -579,8 +580,8 @@ const groupForm = reactive({
   type: '普通团购' as DttGroupActivity['type'],
   category: '水果生鲜',
   status: '进行中' as '进行中' | '未开始' | '已结束',
-  publishTime: '2026-12-23 11:00:00',
-  endTime: '2026-12-30 23:59:59',
+  publishTime: formatChinaDateTime(),
+  endTime: `${chinaDateTimeAfterDays(7).slice(0, 10)} 23:59:59`,
   goodsIds: [] as string[]
 })
 const groupRules = {
@@ -608,8 +609,8 @@ function openGroupDialog(row?: DttGroupActivity, presetType: DttGroupActivity['t
     groupForm.type = presetType
     groupForm.category = '水果生鲜'
     groupForm.status = '进行中'
-    groupForm.publishTime = '2026-12-23 11:00:00'
-    groupForm.endTime = '2026-12-30 23:59:59'
+    groupForm.publishTime = formatChinaDateTime()
+    groupForm.endTime = `${chinaDateTimeAfterDays(7).slice(0, 10)} 23:59:59`
     groupForm.goodsIds = allGoods.value[0] ? [allGoods.value[0].goodsId] : []
   }
   groupDialogVisible.value = true

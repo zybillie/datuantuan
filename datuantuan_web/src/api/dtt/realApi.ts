@@ -230,6 +230,59 @@ export async function fetchGoodsPage(params: Record<string, unknown> = {}): Prom
   }
 }
 
+export interface CatalogGoodsItem {
+  id: string
+  title: string
+  subtitle: string
+  coverUrl: string
+  priceYuan: number
+  originalPriceYuan: number
+  stock: number
+  sourceType: string
+  sourceLabel: string
+  category: string
+}
+
+const CATALOG_SOURCE_LABEL: Record<string, string> = {
+  platform_supply: '总部货盘',
+  supplier: '供货商',
+}
+
+export function mapCatalogGoodsRow(row: Record<string, any>): CatalogGoodsItem {
+  const sourceType = String(row.source_type || row.sourceType || '')
+  return {
+    id: String(row.id),
+    title: String(row.title || ''),
+    subtitle: String(row.subtitle || ''),
+    coverUrl: String(row.cover_url || row.coverUrl || ''),
+    priceYuan: fenToYuan(row.price_fen ?? row.priceFen),
+    originalPriceYuan: fenToYuan(row.original_price_fen ?? row.originalPriceFen ?? row.price_fen ?? row.priceFen),
+    stock: Number(row.stock || 0),
+    sourceType,
+    sourceLabel: CATALOG_SOURCE_LABEL[sourceType] || '选品',
+    category: String(row.platform_category_path || row.platformCategoryPath || row.category || '未分类'),
+  }
+}
+
+export async function fetchGoodsCatalog(params: Record<string, unknown> = {}): Promise<PageResult<CatalogGoodsItem>> {
+  const result = await apiRequest<PageResult<Record<string, any>>>({
+    url: '/api/goods/catalog',
+    method: 'GET',
+    params: { page: 1, pageSize: 20, ...params },
+  })
+  return {
+    page: Number(result.page || 1),
+    pageSize: Number(result.pageSize || 20),
+    total: Number(result.total || 0),
+    list: pickList(result)
+      .filter((row) => {
+        const source = String((row as Record<string, any>).source_type || (row as Record<string, any>).sourceType || '')
+        return source === 'platform_supply' || source === 'supplier'
+      })
+      .map((row) => mapCatalogGoodsRow(row as Record<string, any>)),
+  }
+}
+
 export async function fetchGoodsDetail(id: string | number) {
   const row = await apiRequest<Record<string, any>>({ url: `/api/goods/${id}`, method: 'GET' })
   return { ...mapGoodsRow(row), raw: row }

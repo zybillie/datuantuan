@@ -203,6 +203,7 @@ import {
 } from '@/api/dtt/realApi'
 import { exportCsv } from '@/api/dtt/orders'
 import { fenToYuan } from '@/api/dtt/money'
+import { chinaDateRangeDaysAgo } from '@/utils/dttFormat'
 
 interface SiteItem {
     id: string
@@ -224,7 +225,7 @@ const filters = reactive({
     category: '全部',
     keyword: '',
     status: '可用自提点',
-    dateRange: ['2026-11-22', '2026-12-21'] as string[]
+    dateRange: chinaDateRangeDaysAgo(29) as string[]
 })
 
 const sites = ref<SiteItem[]>([])
@@ -339,7 +340,7 @@ function resetFilters() {
     filters.category = '全部'
     filters.keyword = ''
     filters.status = '可用自提点'
-    filters.dateRange = ['2026-11-22', '2026-12-21']
+    filters.dateRange = chinaDateRangeDaysAgo(29)
     page.value = 1
 }
 

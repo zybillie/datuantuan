@@ -51,13 +51,15 @@
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { exportCsvRows, type LocalLifeStoreItem } from '@/api/dtt/logisticsSupply'
+import { formatChinaMonth } from '@/utils/dttFormat'
 
+const currentMonth = formatChinaMonth()
 const rows = ref<LocalLifeStoreItem[]>([])
 const page = ref(1)
 const pageSize = ref(20)
 
 const query = reactive({
-    month: '2026-12'
+    month: currentMonth
 })
 
 const filteredRows = computed(() =>
@@ -73,7 +75,7 @@ const pagedRows = computed(() => {
 })
 
 function handleReset() {
-    query.month = '2026-12'
+    query.month = currentMonth
     page.value = 1
 }
 

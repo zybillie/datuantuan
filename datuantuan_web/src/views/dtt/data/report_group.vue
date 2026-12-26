@@ -94,7 +94,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
+import { formatChinaDate, formatChinaDateTimeMinute, formatChinaMonth } from '@/utils/dttFormat'
 import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
 
 interface ReportRow {
@@ -114,8 +114,8 @@ const filters = reactive({
   activityName: '',
   dimension: 'leader' as 'leader' | 'logistics',
   timeType: 'day' as 'day' | 'month',
-  dateValue: '',
-  monthValue: ''
+  dateValue: formatChinaDate(),
+  monthValue: formatChinaMonth()
 })
 
 const applied = reactive({ ...filters })

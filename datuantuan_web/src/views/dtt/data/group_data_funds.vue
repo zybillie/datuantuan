@@ -20,7 +20,7 @@
               <div class="breakdown-grid">
                 <div class="breakdown-item">
                   <div class="b-label">总收入(元)</div>
-                  <div class="b-value">+{{ grossIncome }}</div>
+                  <div class="b-value">{{ ledgerReady ? '+' + grossIncome : '--' }}</div>
                 </div>
                 <div class="breakdown-item">
                   <div class="b-label">退款金额(元)</div>
@@ -114,7 +114,12 @@ async function loadActivityLedgers() {
     fetchOrdersPage({ page: 1, pageSize: 100, activityId: current.id }),
     fetchFinanceLedgers({ page: 1, pageSize: 100 })
   ])
-  const orderSns = new Set((ordersPage.list || []).map((row) => String(row.orderNo || '')))
+  const orderSns = new Set((ordersPage.list || []).map((row) => String(row.orderNo || '')).filter(Boolean))
+  if (orderSns.size === 0 && (current.orderCount > 0 || current.gmv > 0)) {
+    ledgerReady.value = false
+    ElMessage.error('未读到该团购的订单，无法按账本汇总收入')
+    return
+  }
   const related = (ledgers.list || []).filter((row: any) => orderSns.has(String(row.biz_id || '')))
   incomeFen.value = related
     .filter((row: any) => String(row.biz_type) === 'order_income')

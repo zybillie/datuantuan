@@ -43,15 +43,20 @@
             <el-tabs v-model="activeTab">
                 <el-tab-pane label="动态" name="dynamic">
                     <el-alert v-if="loadError" :title="loadError" type="error" show-icon :closable="false" style="margin-bottom: 12px" />
-                    <div v-if="orderRecords.length" class="timeline-list">
-                        <div v-for="row in orderRecords" :key="String(row.followNo) + row.orderedAt" class="timeline-node">
-                            <span class="dot" />
-                            <div>
-                                <div class="node-title">跟团下单 {{ row.activityTitle }}</div>
-                                <div class="node-time">{{ row.orderedAt }}</div>
+                    <template v-if="timelineGroups.length">
+                        <div v-for="group in timelineGroups" :key="group.date" class="timeline-group">
+                            <div class="timeline-date">{{ group.date }}</div>
+                            <div class="timeline-list">
+                                <div v-for="item in group.items" :key="item.key" class="timeline-node">
+                                    <span class="dot" />
+                                    <div>
+                                        <div class="node-title">{{ item.title }}</div>
+                                        <div class="node-time">{{ item.time }}</div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </template>
                     <div v-else class="empty-block">暂无动态</div>
                     <div class="timeline-tip">仅保留最近三个月的动态</div>
                 </el-tab-pane>
@@ -115,11 +120,12 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { fetchMemberDetail } from '@/api/dtt/realApi'
 import { fenToYuanText } from '@/api/dtt/money'
+import { formatApiDateTime } from '@/api/dtt/membershipPoints'
 
 const route = useRoute()
 const memberName = ref(String(route.query.name || '团员'))
@@ -132,6 +138,25 @@ const activeTab = ref('dynamic')
 const couponStatus = ref('未使用')
 
 const orderRecords = ref<any[]>([])
+
+const timelineGroups = computed(() => {
+    const groups: Array<{ date: string; items: Array<{ key: string; title: string; time: string }> }> = []
+    for (const order of orderRecords.value) {
+        const time = formatApiDateTime(order.orderedAt)
+        const date = time === '--' ? '--' : time.slice(0, 10)
+        let group = groups.find(item => item.date === date)
+        if (!group) {
+            group = { date, items: [] }
+            groups.push(group)
+        }
+        group.items.push({
+            key: String(order.followNo || order.activityTitle || time),
+            title: `跟团下单 ${order.activityTitle || ''}`.trim(),
+            time
+        })
+    }
+    return groups
+})
 
 onMounted(async () => {
     const id = String(route.query.id || '')

@@ -1,7 +1,7 @@
 <template>
     <view>
         <r style="display: contents">
-            <el usePlace :title="'共' + followingCount + '个社群'"></el>
+            <el usePlace :title="followingCountReady ? '共' + followingCount + '个社群' : '我的社群'"></el>
             <v>
                 <v class="g5n">
                     <v class="g5r" :style="'top: ' + navBarHeight + 'px'">订阅后，团长发布活动时将第一时间通知您</v>
@@ -91,35 +91,14 @@ var s = require('../../../c');
 var i = require('../../$/fb');
 var o = require('../../$/r');
 var a = require('../../c');
-function r(e) {
-    if (void 0 === e) {
-        e = {};
+function extractFollowingList(result) {
+    if (Array.isArray(result)) {
+        return result;
     }
-    return s.b
-        .call(
-            this,
-            t(
-                t(
-                    {
-                        url: '/api/ktt_gateway/user/info/home_page'
-                    },
-                    e
-                ),
-                {},
-                {
-                    $c: true,
-                    $s: true,
-                    $e: true,
-                    logFilter: s.jO
-                }
-            )
-        )
-        .then(function (e) {
-            if (void 0 === e) {
-                e = {};
-            }
-            return e.result;
-        });
+    if (result && Array.isArray(result.list)) {
+        return result.list;
+    }
+    return [];
 }
 var { navBarHeight: n } = (0, s.H)();
 var u = (e) => {
@@ -159,6 +138,7 @@ var u = (e) => {
         hasMore: true,
         searchValue: '',
         followingCount: 0,
+        followingCountReady: false,
         operateList: [],
         $gray: {
             locationSubscribeMessage: false
@@ -173,13 +153,12 @@ var u = (e) => {
     },
     methods: {
         onSignIn() {
-            var { following_count: e = 0 } = this.$query;
             this.s({
-                followingCount: e
+                followingCount: 0,
+                followingCountReady: false
             });
             this.getSubscribeInfo();
             this.initData();
-            this.updateUserInfo();
         },
         onShow() {
             if (this.hasShow) {
@@ -198,15 +177,18 @@ var u = (e) => {
                   }));
             this.loadMoreGroup();
         },
-        updateUserInfo: (0, s._)(function () {
-            var that = this;
-            return (0, s.f)(r.call(that).catch(s.e), function (t) {
-                var { followingCount: s = 0 } = t || {};
-                that.s({
-                    followingCount: s
-                });
+        syncFollowingCountFromList(list) {
+            var rows = Array.isArray(list) ? list : [];
+            this.s({
+                followingCount: rows.length,
+                followingCountReady: true
             });
-        }),
+        },
+        updateUserInfo() {
+            if (!this.searchValue && this.followingCountReady) {
+                this.syncFollowingCountFromList(this.groupList);
+            }
+        },
         Jo(e) {
             var { groupList: t } = this;
             var s = e.currentTarget.dataset.index;
@@ -276,18 +258,24 @@ var u = (e) => {
                                         function (t) {
                                             if (t && t.success) {
                                                 o = o.filter((e) => e.userNo !== i.userNo);
-                                                that.updateUserInfo();
                                             }
                                         }
                                     );
                                 }
                             },
                             function () {
-                                that.s({
+                                var nextState = {
                                     chooseMaskVisible: false,
                                     groupList: o,
                                     selectGroup: null
-                                });
+                                };
+                                if (!that.searchValue) {
+                                    nextState.followingCount = o.length;
+                                    nextState.followingCountReady = true;
+                                } else if (that.followingCountReady) {
+                                    nextState.followingCount = Math.max(0, Number(that.followingCount || 0) - 1);
+                                }
+                                that.s(nextState);
                             }
                         );
                     }
@@ -357,21 +345,36 @@ var u = (e) => {
                     )
                 )
                     .then((t) => {
-                        var s = (t.result || [] || []).map(u);
+                        if (!t || t.success === false) {
+                            return Promise.reject(t || {});
+                        }
+                        var s = extractFollowingList(t.result).map(u);
                         var i = this.listHelper.formatListData(s);
                         this.pageNumber++;
                         this.isFetching = false;
-                        this.s({
+                        var nextList = 1 === e ? i : o.concat(i);
+                        var nextState = {
                             isLoading: false,
                             hasMore: s.length > 0,
-                            groupList: 1 === e ? i : o.concat(i)
-                        });
+                            groupList: nextList
+                        };
+                        if (!this.searchValue) {
+                            nextState.followingCount = nextList.length;
+                            nextState.followingCountReady = true;
+                        }
+                        this.s(nextState);
                     })
                     .catch(() => {
                         this.isFetching = false;
-                        this.s({
+                        var failState = {
                             isLoading: false
-                        });
+                        };
+                        if (1 === e) {
+                            failState.groupList = [];
+                            failState.hasMore = false;
+                            failState.followingCountReady = false;
+                        }
+                        this.s(failState);
                     });
             }
         },

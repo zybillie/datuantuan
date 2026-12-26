@@ -81,7 +81,7 @@
                         <div class="ww-mock-avatar">林</div>
                         <div>
                             <div class="ww-mock-name">林女士 · 核心回头客</div>
-                            <div class="ww-mock-meta">注册时间：2026-06-18 10:12</div>
+                            <div class="ww-mock-meta">注册时间：{{ mockRegisteredAt }}</div>
                         </div>
                         <span class="ww-mock-badge">已绑定大团团</span>
                     </div>

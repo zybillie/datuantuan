@@ -1,19 +1,7 @@
-import type { FastifyInstance, FastifyRequest } from 'fastify';
-import jwt from 'jsonwebtoken';
-import { config } from '../config.js';
+import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
-import { extractToken, requireAuth, type AuthUser } from '../middleware/auth.js';
+import { getOptionalAuthUser, requireAuth, requireCaptain } from '../middleware/auth.js';
 import { fail, ok } from '../utils/response.js';
-
-function getOptionalAuthUser(request: FastifyRequest): AuthUser | null {
-  const rawToken = extractToken(request);
-  if (!rawToken) return null;
-  try {
-    return jwt.verify(rawToken, config.jwtSecret) as AuthUser;
-  } catch {
-    return null;
-  }
-}
 
 function formatAddress(row: Record<string, unknown>) {
   return {
@@ -47,6 +35,36 @@ function formatPickupPoint(row: Record<string, unknown>) {
     createdAt: String(row.created_at || ''),
     updatedAt: String(row.updated_at || ''),
   };
+}
+
+function formatPublicPickupPoint(row: Record<string, unknown>) {
+  return {
+    id: Number(row.id),
+    name: String(row.name || ''),
+    contactName: String(row.contact_name || ''),
+    contactPhone: String(row.contact_phone || ''),
+    province: String(row.province || ''),
+    city: String(row.city || ''),
+    district: String(row.district || ''),
+    address: String(row.address || ''),
+    businessHours: String(row.business_hours || ''),
+  };
+}
+
+function parseRequestedCaptainId(query: { captainId?: string; captain_id?: string }): {
+  provided: boolean;
+  captainId: number;
+} {
+  const raw = query.captainId ?? query.captain_id;
+  if (raw === undefined || String(raw).trim() === '') {
+    return { provided: false, captainId: 0 };
+  }
+  return { provided: true, captainId: Number(raw) };
+}
+
+function isCaptainRole(role: string | undefined): boolean {
+  const normalized = String(role || '').trim().toLowerCase();
+  return normalized === 'captain' || normalized === 'admin';
 }
 
 export function registerAddressRoutes(app: FastifyInstance, db: DatabaseClient): void {
@@ -198,35 +216,60 @@ export function registerAddressRoutes(app: FastifyInstance, db: DatabaseClient):
   );
 
   // ===== 自提点 CRUD（按团长隔离） =====
-  app.get<{ Querystring: { captainId?: string; status?: string } }>(
+  app.get<{ Querystring: { captainId?: string; captain_id?: string; status?: string } }>(
     '/api/pickup-points',
-    async (request) => {
-      const authUser = getOptionalAuthUser(request);
-      const captainId = request.query.captainId
-        ? Number(request.query.captainId)
-        : authUser && authUser.role === 'captain'
-          ? authUser.userId
-          : 1;
+    async (request, reply) => {
+      const optional = getOptionalAuthUser(request);
+      if (optional.invalid) {
+        return reply.code(401).send(fail(40102, '访问令牌无效或已过期'));
+      }
 
-      const where: string[] = ['captain_id = ?'];
-      const params: Array<number | string> = [captainId];
-      if (request.query.status !== undefined && request.query.status !== '') {
-        where.push('status = ?');
-        params.push(Number(request.query.status));
+      const requested = parseRequestedCaptainId(request.query);
+      if (requested.provided && (!Number.isInteger(requested.captainId) || requested.captainId <= 0)) {
+        return reply.code(400).send(fail(40037, 'captainId 不合法'));
+      }
+
+      const authUser = optional.user;
+      if (authUser && isCaptainRole(authUser.role)) {
+        const captainId = Number(authUser.userId);
+        if (requested.provided && requested.captainId !== captainId) {
+          return reply.code(403).send(fail(40301, '无权查看其他团长的自提点'));
+        }
+
+        const where: string[] = ['captain_id = ?'];
+        const params: Array<number | string> = [captainId];
+        if (request.query.status !== undefined && request.query.status !== '') {
+          where.push('status = ?');
+          params.push(Number(request.query.status));
+        }
+
+        const rows = db.all<Record<string, unknown>>(
+          `SELECT * FROM pickup_points WHERE ${where.join(' AND ')} ORDER BY id DESC`,
+          params,
+        );
+        const list = rows.map(formatPickupPoint);
+        return ok({ captainId, total: list.length, list });
+      }
+
+      if (!requested.provided) {
+        if (!authUser) {
+          return reply.code(401).send(fail(40101, '未登录或缺少访问令牌'));
+        }
+        return reply.code(403).send(fail(40302, '无权限访问该管理接口'));
       }
 
       const rows = db.all<Record<string, unknown>>(
-        `SELECT * FROM pickup_points WHERE ${where.join(' AND ')} ORDER BY id DESC`,
-        params,
+        'SELECT * FROM pickup_points WHERE captain_id = ? AND status = 1 ORDER BY id DESC',
+        [requested.captainId],
       );
-      const list = rows.map(formatPickupPoint);
-      return ok({ captainId, total: list.length, list });
+      const list = rows.map(formatPublicPickupPoint);
+      return ok({ captainId: requested.captainId, total: list.length, list });
     },
   );
 
   app.post<{ Body: Record<string, unknown> }>(
     '/api/pickup-points',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const b = request.body || {};
@@ -260,7 +303,7 @@ export function registerAddressRoutes(app: FastifyInstance, db: DatabaseClient):
 
   app.put<{ Params: { id: string }; Body: Record<string, unknown> }>(
     '/api/pickup-points/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const id = Number(request.params.id);
@@ -311,7 +354,7 @@ export function registerAddressRoutes(app: FastifyInstance, db: DatabaseClient):
 
   app.delete<{ Params: { id: string } }>(
     '/api/pickup-points/:id',
-    { preHandler: requireAuth },
+    { preHandler: requireCaptain },
     async (request, reply) => {
       const captainId = request.authUser!.userId;
       const id = Number(request.params.id);

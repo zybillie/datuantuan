@@ -2,12 +2,12 @@ import type { FastifyInstance } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { DEFAULT_UNCATEGORIZED_ID } from '../db/seed.js';
-import { extractToken, requireAuth, type AuthUser } from '../middleware/auth.js';
+import { extractToken, requireAuth, requireCaptain, type AuthUser } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import {
   CATALOG_GOODS_SQL,
   PUBLIC_GOODS_SQL,
-  canManageCaptain,
+  canReadGoodsManageDetail,
   isPublicGoodsRow,
   resolveListViewer,
   sanitizeGoodsRow,
@@ -200,7 +200,7 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
     if (!item) {
       return reply.code(404).send(fail(40402, '商品不存在'));
     }
-    const canManage = canManageCaptain(viewer, Number(item.captain_id));
+    const canManage = canReadGoodsManageDetail(viewer, Number(item.captain_id));
     const sourceType = String(item.source_type || 'captain_self');
     const publicReadable =
       Number(item.status) === 1 &&
@@ -233,7 +233,7 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       status?: number;
       skus?: Array<{ skuName: string; priceFen: number; stock: number; skuCode?: string }>;
     };
-  }>('/api/goods', { preHandler: requireAuth }, async (request, reply) => {
+  }>('/api/goods', { preHandler: requireCaptain }, async (request, reply) => {
     const b = request.body || {};
     const title = String(b.title || '').trim();
     if (!title) {
@@ -309,9 +309,11 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
       return res.lastInsertRowid;
     });
 
-    const created = db.get('SELECT * FROM goods WHERE id = ?', [goodsId]);
+    const created = db.get<Record<string, unknown>>('SELECT * FROM goods WHERE id = ?', [goodsId]);
     const skus = db.all('SELECT * FROM goods_skus WHERE goods_id = ?', [goodsId]);
-    return reply.code(201).send(ok({ ...created, skus }));
+    const viewer = resolveListViewer(db, request);
+    const sanitized = sanitizeGoodsRow(created || {}, viewer, 'manage');
+    return reply.code(201).send(ok({ ...sanitized, skus }));
   });
 
   app.put<{
@@ -374,7 +376,9 @@ export function registerGoodsRoutes(app: FastifyInstance, db: DatabaseClient): v
         id,
       ],
     );
-    return ok(db.get('SELECT * FROM goods WHERE id = ?', [id]));
+    const updated = db.get<Record<string, unknown>>('SELECT * FROM goods WHERE id = ?', [id]);
+    const viewer = resolveListViewer(db, request);
+    return ok(sanitizeGoodsRow(updated || {}, viewer, 'manage'));
   });
 
   app.delete<{ Params: { id: string } }>('/api/goods/:id', { preHandler: requireAuth }, async (request, reply) => {

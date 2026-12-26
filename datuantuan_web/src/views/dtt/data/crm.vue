@@ -13,7 +13,7 @@
                 <div class="crm-banner">
                     <div class="banner-text">
                         <div class="banner-title">批量给潜力团员发券，刺激下单转化</div>
-                        <div class="banner-sub">每个人群总数上限为50000人，人群更新时间：2026-12-23 00:00:00</div>
+                        <div class="banner-sub">每个人群总数上限为50000人，人群更新时间：{{ crowdUpdatedAt }}</div>
                     </div>
                     <div class="banner-intro" aria-hidden="true">
                         <span class="banner-intro-coin coin-left" />
@@ -107,6 +107,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { formatChinaDate } from '@/utils/dttFormat'
 
 interface CrowdCard {
     key: string
@@ -133,6 +134,7 @@ interface CrmPlan {
 
 const router = useRouter()
 const activeTab = ref<'recommended' | 'custom' | 'plans'>('recommended')
+const crowdUpdatedAt = `${formatChinaDate()} 00:00:00`
 
 const recommendedCrowds: CrowdCard[] = [
     { key: 'potential_new', sn: 1, name: '潜在新用户', tag: '拉新客', desc: '近3天浏览团购≥3次，历史未下单', count: 0 },

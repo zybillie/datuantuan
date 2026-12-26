@@ -787,7 +787,7 @@ import { ElMessage } from 'element-plus'
 import { QuestionFilled } from '@element-plus/icons-vue'
 import { fetchStatsOverview } from '@/api/dtt/realApi'
 import { fenToYuanText } from '@/api/dtt/money'
-import { chinaDateRangeDaysAgo, formatChinaDate, formatChinaDateTime } from '@/utils/dttFormat'
+import { chinaDateRangeDaysAgo, chinaLastNDates, chinaMonthDateRange, formatChinaDate, formatChinaDateTime, formatChinaMonth } from '@/utils/dttFormat'
 
 type ModuleKey = 'overview' | 'business' | 'customer' | 'goods' | 'fulfill' | 'marketing'
 
@@ -834,40 +834,73 @@ function switchModule(key: ModuleKey) {
 }
 
 // 通用时间状态
-const updatedAt = ref('2026-12-24 09:31:55')
+const updatedAt = ref(formatChinaDateTime())
 const overviewPeriod = ref('今日')
 const stdPeriod = ref('日')
 const goodsPeriod = ref('日')
 const portraitPeriod = ref('累计')
-const singleDay = ref('2026-12-23')
-const selectedMonth = ref('2026-12')
-const fulfillMonth = ref('2026-12')
-const customDateRange = ref<string[]>(['2026-12-17', '2026-12-23'])
+const singleDay = ref(chinaDateRangeDaysAgo(1)[0])
+const selectedMonth = ref(formatChinaMonth())
+const fulfillMonth = ref(formatChinaMonth())
+const customDateRange = ref<string[]>(chinaDateRangeDaysAgo(6))
+
+function fallbackCustomRange(): [string, string] {
+  const fallback = chinaDateRangeDaysAgo(6)
+  return [customDateRange.value[0] || fallback[0], customDateRange.value[1] || fallback[1]]
+}
 
 const overviewRangeText = computed(() => {
-  if (overviewPeriod.value === '昨日') return '2026-12-23 ~ 2026-12-23'
+  if (overviewPeriod.value === '昨日') {
+    const [d] = chinaDateRangeDaysAgo(1)
+    return `${d} ~ ${d}`
+  }
+  if (overviewPeriod.value === '今日') {
+    const d = formatChinaDate()
+    return `${d} ~ ${d}`
+  }
   if (overviewPeriod.value === '日') return `${singleDay.value} ~ ${singleDay.value}`
-  if (overviewPeriod.value === '月') return `${selectedMonth.value}-01 ~ ${selectedMonth.value}-31`
-  return `${customDateRange.value[0] || '2026-12-17'} ~ ${customDateRange.value[1] || '2026-12-23'}`
+  if (overviewPeriod.value === '月') {
+    const [start, end] = chinaMonthDateRange(selectedMonth.value)
+    return `${start} ~ ${end}`
+  }
+  const [start, end] = fallbackCustomRange()
+  return `${start} ~ ${end}`
 })
 
 const standardRangeText = computed(() => {
   if (stdPeriod.value === '日') return `${singleDay.value} ~ ${singleDay.value}`
-  if (stdPeriod.value === '月') return `${selectedMonth.value}-01 ~ ${selectedMonth.value}-31`
-  return `${customDateRange.value[0] || '2026-12-17'} ~ ${customDateRange.value[1] || '2026-12-23'}`
+  if (stdPeriod.value === '月') {
+    const [start, end] = chinaMonthDateRange(selectedMonth.value)
+    return `${start} ~ ${end}`
+  }
+  const [start, end] = fallbackCustomRange()
+  return `${start} ~ ${end}`
 })
 
 const goodsRangeText = computed(() => {
-  if (goodsPeriod.value === '今日') return '2026-12-24 ~ 2026-12-24'
-  if (goodsPeriod.value === '月') return `${selectedMonth.value}-01 ~ ${selectedMonth.value}-31`
+  if (goodsPeriod.value === '今日') {
+    const d = formatChinaDate()
+    return `${d} ~ ${d}`
+  }
+  if (goodsPeriod.value === '月') {
+    const [start, end] = chinaMonthDateRange(selectedMonth.value)
+    return `${start} ~ ${end}`
+  }
   return `${singleDay.value} ~ ${singleDay.value}`
 })
 
 const portraitRangeText = computed(() => {
   if (portraitPeriod.value === '累计') return '从首次开团截至昨日'
-  if (portraitPeriod.value === '昨天') return '2026-12-23 ~ 2026-12-23'
-  if (portraitPeriod.value === '近7天') return '2026-12-17 ~ 2026-12-23'
-  return '2026-11-24 ~ 2026-12-23'
+  if (portraitPeriod.value === '昨天') {
+    const [d] = chinaDateRangeDaysAgo(1)
+    return `${d} ~ ${d}`
+  }
+  if (portraitPeriod.value === '近7天') {
+    const [start, end] = chinaDateRangeDaysAgo(6)
+    return `${start} ~ ${end}`
+  }
+  const [start, end] = chinaDateRangeDaysAgo(29)
+  return `${start} ~ ${end}`
 })
 
 function resolveOverviewRange(): { startDate?: string; endDate?: string } {
@@ -880,7 +913,10 @@ function resolveOverviewRange(): { startDate?: string; endDate?: string } {
     return { startDate: d, endDate: d }
   }
   if (overviewPeriod.value === '日') return { startDate: singleDay.value, endDate: singleDay.value }
-  if (overviewPeriod.value === '月') return { startDate: `${selectedMonth.value}-01`, endDate: `${selectedMonth.value}-31` }
+  if (overviewPeriod.value === '月') {
+    const [startDate, endDate] = chinaMonthDateRange(selectedMonth.value)
+    return { startDate, endDate }
+  }
   return { startDate: customDateRange.value[0], endDate: customDateRange.value[1] }
 }
 
@@ -916,7 +952,7 @@ watch([overviewPeriod, singleDay, selectedMonth, customDateRange], () => {
 })
 
 const hourlyTicks = ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00', '24:00']
-const weekDates = ['2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23']
+const weekDates = chinaLastNDates(7)
 
 // 1. 概况数据
 const overviewMetric1 = ref('totalIncome')

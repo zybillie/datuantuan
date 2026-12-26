@@ -266,6 +266,32 @@ async function run() {
     assert.ok(types.includes('channel_only'), JSON.stringify(types));
     step('mock 对账 sync 返回 409/40963，导入识别金额差与渠道多余单');
 
+    // 有支付单的已支付订单：平台强退须写入 payment_refunds.refund_amount_fen
+    const paidWithPay = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9304, qty: 1 });
+    assert.equal(paidWithPay.status, 200, JSON.stringify(paidWithPay.body));
+    const paidOrder = paidWithPay.result.order as Json;
+    const paidBuyer = await devLogin(Number(paidOrder.buyer_id));
+    const paidPay = await call('POST', '/api/payments/orders', paidBuyer, { order_id: paidOrder.id });
+    assert.equal(paidPay.status, 200, JSON.stringify(paidPay.body));
+    const paidPayCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM payment_orders WHERE order_id = ?', [paidOrder.id])?.c ?? 0);
+    assert.ok(paidPayCount >= 1, '已支付订单应有支付单');
+    const forceWithPay = await call('POST', '/api/platform/orders/' + paidOrder.id + '/force-refund', finance, {
+      reason: '平台强退-有支付单',
+      refund_mode: 'refund_only',
+      refund_amount_fen: Number(paidOrder.paid_amount_fen),
+    });
+    assert.equal(forceWithPay.status, 200, JSON.stringify(forceWithPay.body));
+    const refundRow = db.get<{ refund_amount_fen: number; order_id: number; payment_order_id: number }>(
+      'SELECT refund_amount_fen, order_id, payment_order_id FROM payment_refunds WHERE order_id = ? ORDER BY id DESC LIMIT 1',
+      [paidOrder.id],
+    );
+    assert.ok(refundRow, '强退应写入 payment_refunds');
+    assert.equal(Number(refundRow?.refund_amount_fen), Number(paidOrder.paid_amount_fen));
+    assert.ok(Number(refundRow?.payment_order_id) > 0);
+    const paidAfter = db.get<{ refund_amount_fen: number; status: number }>('SELECT refund_amount_fen, status FROM orders WHERE id = ?', [paidOrder.id]);
+    assert.equal(Number(paidAfter?.refund_amount_fen), Number(paidOrder.paid_amount_fen));
+    step('有支付单的已支付订单平台强退成功，并写入 payment_refunds.refund_amount_fen');
+
     // ---------- 团长状态 ----------
     const setStatus = async (id: number, status: string) => {
       const r = await call('PATCH', '/api/platform/captains/' + id + '/empower', admin, { business_status: status });
