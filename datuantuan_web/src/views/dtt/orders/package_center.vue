@@ -24,8 +24,10 @@
                         <el-select v-model="query.activityTitle" style="width: 136px">
                             <el-option label="全部团购" value="全部团购" />
                             <el-option
-                                label="（店铺）我的好货 跟团中 2026/12/22 18:32发布"
-                                value="（店铺）我的好货"
+                                v-for="title in activityTitleOptions"
+                                :key="title"
+                                :label="title"
+                                :value="title"
                             />
                             <el-option label="没有更多了" value="__none__" disabled />
                         </el-select>
@@ -312,6 +314,10 @@ const filteredRows = computed(() =>
         if (query.cancelStatus && query.cancelStatus !== '全部' && r.cancelStatus !== query.cancelStatus) return false
         return true
     })
+)
+
+const activityTitleOptions = computed(() =>
+    Array.from(new Set(rows.value.map(r => r.activityTitle).filter(Boolean)))
 )
 
 const pagedRows = computed(() => {

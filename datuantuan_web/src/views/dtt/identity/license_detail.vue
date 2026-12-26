@@ -231,8 +231,8 @@ const addPermitVisible = ref(false)
 const addBrandVisible = ref(false)
 
 const exemptionDraft = ref<string[]>([...(state.exemptionChoices || [])])
-const permitForm = reactive({ name: '', licenseNo: '', expireDate: '2028-12-31' })
-const brandForm = reactive({ brandName: '', authType: '品牌授权书', expireDate: '2027-12-31' })
+const permitForm = reactive({ name: '', licenseNo: '', expireDate: '' })
+const brandForm = reactive({ brandName: '', authType: '品牌授权书', expireDate: '' })
 
 async function persist(msg: string) {
     const firstPermit = state.permits[0]
@@ -299,7 +299,7 @@ async function submitPermit() {
     state.permits.unshift({
         name: permitForm.name.trim(),
         licenseNo: permitForm.licenseNo.trim(),
-        expireDate: permitForm.expireDate || '2028-12-31',
+        expireDate: permitForm.expireDate || '--',
         status: '审核中'
     })
     permitForm.name = ''
@@ -320,7 +320,7 @@ async function submitBrand() {
     state.brands.unshift({
         brandName: brandForm.brandName.trim(),
         authType: brandForm.authType,
-        expireDate: brandForm.expireDate || '2027-12-31',
+        expireDate: brandForm.expireDate || '--',
         status: '审核中'
     })
     brandForm.brandName = ''

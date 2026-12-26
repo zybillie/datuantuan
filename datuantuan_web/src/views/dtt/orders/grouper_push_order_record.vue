@@ -94,6 +94,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { chinaDateTimeRangeDaysAgo } from '@/utils/dttFormat'
 
 const timePresetOptions = ['全部', '今天', '昨天', '近3天', '近7天', '自定义']
 const reasonOptions = ['全部', '已发货', '已核销', '已取消', '售后中']
@@ -104,7 +105,7 @@ const query = reactive({
     orderNo: '',
     timeType: '推单时间',
     timePreset: '全部',
-    timeRange: ['2026-11-22 00:00:00', '2026-12-22 23:59:59'] as [string, string],
+    timeRange: chinaDateTimeRangeDaysAgo(29),
     activity: '全部团购',
     reason: '全部'
 })
@@ -125,7 +126,7 @@ function handleReset() {
     query.orderNo = ''
     query.timeType = '推单时间'
     query.timePreset = '全部'
-    query.timeRange = ['2026-11-22 00:00:00', '2026-12-22 23:59:59']
+    query.timeRange = chinaDateTimeRangeDaysAgo(29)
     query.activity = '全部团购'
     query.reason = '全部'
 }

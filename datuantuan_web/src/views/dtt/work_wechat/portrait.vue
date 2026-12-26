@@ -76,6 +76,11 @@ import { ElMessage } from 'element-plus'
 import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
+import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
+
+function daysAgoMinute(days: number) {
+    return formatChinaDateTimeMinute(new Date(Date.now() - days * 24 * 60 * 60 * 1000))
+}
 
 interface PortraitRow {
     id: string
@@ -91,9 +96,9 @@ interface PortraitRow {
 
 const KEY = 'dtt_work_wechat_portrait_v1'
 const rows = ref<PortraitRow[]>(loadMockData<PortraitRow[]>(KEY, [
-    { id: 'p1', wxName: '林晓梅-碧桂园3期', kttName: '林女士（VIP3）', totalSpend: '4,860.50', groupCount: 44, helpSellCount: 6, tags: ['高复购回头客', '生鲜偏好'], owner: '陈运营', lastOrderAt: '2026-12-22 20:15' },
-    { id: 'p2', wxName: '周太太爱买菜', kttName: '周敏', totalSpend: '3,128.00', groupCount: 29, helpSellCount: 12, tags: ['潜力帮卖团长', '大额团员'], owner: '王客服', lastOrderAt: '2026-12-23 09:40' },
-    { id: 'p3', wxName: '阿杰生鲜采购', kttName: '张杰', totalSpend: '6,490.00', groupCount: 52, helpSellCount: 0, tags: ['大额团员', '生鲜偏好'], owner: '陈运营', lastOrderAt: '2026-12-21 18:05' }
+    { id: 'p1', wxName: '林晓梅-碧桂园3期', kttName: '林女士（VIP3）', totalSpend: '4,860.50', groupCount: 44, helpSellCount: 6, tags: ['高复购回头客', '生鲜偏好'], owner: '陈运营', lastOrderAt: daysAgoMinute(4) },
+    { id: 'p2', wxName: '周太太爱买菜', kttName: '周敏', totalSpend: '3,128.00', groupCount: 29, helpSellCount: 12, tags: ['潜力帮卖团长', '大额团员'], owner: '王客服', lastOrderAt: daysAgoMinute(3) },
+    { id: 'p3', wxName: '阿杰生鲜采购', kttName: '张杰', totalSpend: '6,490.00', groupCount: 52, helpSellCount: 0, tags: ['大额团员', '生鲜偏好'], owner: '陈运营', lastOrderAt: daysAgoMinute(5) }
 ]))
 
 const keyword = ref('')

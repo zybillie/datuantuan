@@ -82,12 +82,13 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { formatChinaDate } from '@/utils/dttFormat'
 
 const granularities = ['日', '月', '自定义']
 const overviewGranularity = ref('日')
-const overviewDate = ref('2026-12-21')
+const overviewDate = ref(formatChinaDate())
 const detailGranularity = ref('日')
-const detailDate = ref('2026-12-21')
+const detailDate = ref(formatChinaDate())
 const staffOptions = ['全部', '鲜果邻里严选']
 const selectedStaff = ref('全部')
 
