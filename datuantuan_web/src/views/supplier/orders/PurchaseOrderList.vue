@@ -166,6 +166,7 @@
       </div>
 
       <el-table
+        ref="tableRef"
         v-loading="loading"
         :data="rows"
         border
@@ -259,7 +260,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref, watch } from 'vue'
+import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { WarningFilled, QuestionFilled } from '@element-plus/icons-vue'
@@ -289,6 +290,7 @@ const loading = ref(false)
 const loadError = ref('')
 const rows = ref<any[]>([])
 const selectedRows = ref<any[]>([])
+const tableRef = ref<{ clearSelection: () => void; toggleRowSelection: (row: any, selected?: boolean) => void } | null>(null)
 const total = ref(0)
 const pageSize = ref(20)
 const phoneNoticeVisible = ref(false)
@@ -389,6 +391,15 @@ const handleBatchShip = () => {
   shipDialogVisible.value = true
 }
 
+async function restoreSelection(orderIds: Array<string | number>) {
+  const keep = new Set(orderIds.map((id) => String(id)))
+  await nextTick()
+  tableRef.value?.clearSelection()
+  for (const row of rows.value) {
+    if (keep.has(String(row.id))) tableRef.value?.toggleRowSelection(row, true)
+  }
+}
+
 const confirmBatchShip = async () => {
   const expressCompany = shipForm.expressCompany.trim()
   const expressNo = shipForm.expressNo.trim()
@@ -399,30 +410,36 @@ const confirmBatchShip = async () => {
   shipping.value = true
   const { shipSupplierPurchaseOrder } = await import('@/api/dtt/remainingOps')
   const failures: string[] = []
-  let shipped = 0
+  const failedIds: Array<string | number> = []
+  const shippedIds: string[] = []
   try {
     for (const row of selectedRows.value) {
       const orderId = row.id
+      const label = String(row.purchaseOrderSn || orderId)
       try {
         const result = await shipSupplierPurchaseOrder(orderId, { expressCompany, expressNo })
         if (Number(result?.status) !== 30) {
-          failures.push(`${row.purchaseOrderSn || orderId} 未确认发货`)
+          failures.push(`${label} 未确认发货`)
+          failedIds.push(orderId)
           continue
         }
-        shipped += 1
+        shippedIds.push(label)
       } catch (err: any) {
-        failures.push(`${row.purchaseOrderSn || orderId}：${err?.message || '发货失败'}`)
+        failures.push(`${label}：${err?.message || '发货失败'}`)
+        failedIds.push(orderId)
       }
     }
-    if (failures.length) {
-      ElMessage.error(`发货失败 ${failures.length} 单。${failures[0]}`)
-    } else if (shipped > 0) {
-      ElMessage.success(`已发货 ${shipped} 单`)
+    await loadData()
+    if (failedIds.length) {
+      await restoreSelection(failedIds)
+      const shippedText = shippedIds.length ? `已发货 ${shippedIds.length} 单（${shippedIds.join('、')}）。` : ''
+      ElMessage.error(`${shippedText}发货失败 ${failures.length} 单。${failures.join('；')}`)
+    } else if (shippedIds.length > 0) {
+      ElMessage.success(`已发货 ${shippedIds.length} 单`)
       shipDialogVisible.value = false
     } else {
       ElMessage.error('发货失败')
     }
-    await loadData()
   } finally {
     shipping.value = false
   }

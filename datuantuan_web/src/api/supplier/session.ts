@@ -99,9 +99,15 @@ export function supplierAccountInitial(): string {
 export function clearSupplierAccount() {
   Object.assign(accountState, emptyAccount())
   inflight = null
+  loadSeq += 1
 }
 
 let inflight: Promise<SupplierAccountState> | null = null
+let loadSeq = 0
+
+function replyUserId(user: Record<string, unknown> | null): string {
+  return user?.id != null && String(user.id) !== '' ? String(user.id) : ''
+}
 
 export async function loadSupplierAccount(force = false): Promise<SupplierAccountState> {
   const currentId = storedUserId()
@@ -111,20 +117,28 @@ export async function loadSupplierAccount(force = false): Promise<SupplierAccoun
   if (!cacheMatchesUser) {
     Object.assign(accountState, emptyAccount())
     inflight = null
+    loadSeq += 1
   }
   if (inflight) return inflight
+  const seq = ++loadSeq
   inflight = (async () => {
     applySupplierUser(asUser(getStoredUser()))
     try {
       const user = await fetchCurrentUser()
+      const latestId = storedUserId()
+      const incomingId = replyUserId(asUser(user))
+      if (seq !== loadSeq || !latestId || (incomingId && incomingId !== latestId)) {
+        return accountState
+      }
       applySupplierUser(asUser(user))
       accountState.loaded = true
       accountState.loadError = ''
     } catch (err: any) {
+      if (seq !== loadSeq || storedUserId() !== currentId) return accountState
       accountState.loadError = err?.message || '加载当前供货商信息失败'
       accountState.loaded = Boolean(accountState.nickName || accountState.supplierAuthId)
     } finally {
-      inflight = null
+      if (seq === loadSeq) inflight = null
     }
     return accountState
   })()

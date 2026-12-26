@@ -155,6 +155,7 @@ import { HOME_FAQ_TABS } from '@/api/supplier/trackAData'
 import { fetchSupplierPurchaseOrders } from '@/api/dtt/remainingOps'
 import { fetchSupplierSettlements } from '@/api/dtt/realApi'
 import { fenToYuanText } from '@/api/dtt/money'
+import { chinaDateRangeDaysAgo, formatChinaDate } from '@/utils/dttFormat'
 
 const router = useRouter()
 
@@ -191,14 +192,31 @@ function helpUrl(question?: string) {
 }
 
 function yesterdayYmd() {
-  const day = new Date()
-  day.setDate(day.getDate() - 1)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`
+  return chinaDateRangeDaysAgo(1)[0]
 }
 
-function orderDay(row: { createdAt?: string }) {
-  return String(row.createdAt || '').slice(0, 10)
+function parseUtcDateTime(raw: unknown): Date | null {
+  const text = String(raw || '').trim()
+  if (!text) return null
+  if (/Z$/i.test(text) || /[+-]\d{2}:?\d{2}$/.test(text)) {
+    const dated = new Date(text)
+    return Number.isNaN(dated.getTime()) ? null : dated
+  }
+  const normalized = text.includes('T') ? text : text.replace(' ', 'T')
+  const dated = new Date(`${normalized}Z`)
+  return Number.isNaN(dated.getTime()) ? null : dated
+}
+
+function orderChinaDay(row: { createdAt?: string }) {
+  const dated = parseUtcDateTime(row.createdAt)
+  return dated ? formatChinaDate(dated) : ''
+}
+
+function isPaidPurchaseOrder(row: { status?: number; refundAmountFen?: number }) {
+  const status = Number(row.status)
+  if (status === 10) return false
+  if (status === 50 && Number(row.refundAmountFen || 0) <= 0) return false
+  return true
 }
 
 async function fetchAllSupplierPurchaseOrders() {
@@ -235,10 +253,10 @@ async function loadHomeOverview() {
       return settleStatus === 'pending' || Number(row.status) === 1
     }).length
     const yesterday = yesterdayYmd()
-    const yesterdayOrders = orderList.filter((row) => orderDay(row) === yesterday)
-    const paidOrders = yesterdayOrders.filter((row) => Number(row.status) !== 10)
+    const yesterdayOrders = orderList.filter((row) => orderChinaDay(row) === yesterday)
+    const paidOrders = yesterdayOrders.filter((row) => isPaidPurchaseOrder(row))
     const refundFen = yesterdayOrders.reduce((sum, row) => sum + Number(row.refundAmountFen || 0), 0)
-    const paidFen = paidOrders.reduce((sum, row) => sum + Number(row.supplyAmountFen || row.retailAmountFen || 0), 0)
+    const paidFen = paidOrders.reduce((sum, row) => sum + Number(row.supplyAmountFen || 0), 0)
     majorMetrics.value = [
       { label: '采购单数(已推单)', value: String(yesterdayOrders.length) },
       { label: '采购单数(已支付)', value: String(paidOrders.length) },
