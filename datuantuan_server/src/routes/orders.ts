@@ -6,9 +6,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { canManageOrder } from '../services/order-access.js';
 import { captainBusinessBlock } from '../services/captain-status.js';
-import { creditIncome } from '../services/wallet-freeze.js';
 import { paymentMode } from '../services/payments.js';
-import { nowStr } from '../services/commission.js';
 import { isPositiveQty, MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 import { awardOrderMembershipRewards } from '../services/membership.js';
@@ -225,7 +223,7 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
 
     const blocked = captainBusinessBlock(db, resolvedCaptainId);
     if (blocked) return reply.code(403).send(fail(blocked.code, blocked.msg));
-    const livePay = paymentMode(db) === 'live';
+    const payMode = paymentMode(db);
 
     try {
       const orderId = db.transaction(() => {
@@ -331,10 +329,10 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
             String(b.receiverPhone || buyer?.phone || ''),
             String(b.receiverAddress || ''),
             totalAmountFen,
-            livePay ? 0 : totalAmountFen,
-            livePay ? 10 : 20,
+            0,
+            10,
             String(b.remark || ''),
-            livePay ? '' : nowStr(),
+            '',
             resellFields.supplyCaptainId,
             resellFields.resellCaptainId,
             resellFields.resellMode,
@@ -349,29 +347,17 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
           );
         }
 
-        if (b.activityId && !livePay) {
-          db.run(
-            "UPDATE activities SET order_count = order_count + 1, gmv_fen = gmv_fen + ?, updated_at = datetime('now') WHERE id = ?",
-            [totalAmountFen, Number(b.activityId)],
-          );
-        }
-
-        if (livePay) {
-          db.run(
-            "INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, settlement_json) VALUES (?, ?, ?, ?, 'created', 'live', ?)",
-            ['PT' + orderSn, res.lastInsertRowid, orderSn, totalAmountFen, JSON.stringify({ kind: 'legacy', captain_id: captainId, amount_fen: totalAmountFen })],
-          );
-        } else {
-          creditIncome(db, {
-            userId: captainId,
-            orderId: res.lastInsertRowid,
+        db.run(
+          "INSERT INTO payment_orders (out_trade_no, order_id, order_sn, amount_fen, status, mode, settlement_json) VALUES (?, ?, ?, ?, 'created', ?, ?)",
+          [
+            'PT' + orderSn,
+            res.lastInsertRowid,
             orderSn,
-            incomeKind: 'self_order_income',
-            amountFen: totalAmountFen,
-            bizType: 'order_income',
-            remark: '团购订单入账',
-          });
-        }
+            totalAmountFen,
+            payMode,
+            JSON.stringify({ kind: 'legacy', captain_id: captainId, amount_fen: totalAmountFen }),
+          ],
+        );
 
         return res.lastInsertRowid;
       });

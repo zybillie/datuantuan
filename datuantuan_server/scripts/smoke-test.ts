@@ -130,7 +130,19 @@ async function run() {
     assert.equal(createActRes.statusCode, 201);
     const newActId = createActRes.json().result.id;
 
-    // 6. Order create -> decrements stock & credits wallet ledger
+    const payOrder = async (headers: Record<string, string>, orderId: number) => {
+      const paid = await app.inject({
+        method: 'POST',
+        url: '/api/payments/mock/pay',
+        headers,
+        payload: { order_id: orderId },
+      });
+      assert.equal(paid.statusCode, 200, JSON.stringify(paid.json()));
+      assert.equal(paid.json().result.status, 20);
+      return paid.json().result;
+    };
+
+    // 6. Order create -> unpaid until explicit mock pay; stock is reserved immediately
     const createOrderRes = await app.inject({
       method: 'POST',
       url: '/api/orders',
@@ -144,11 +156,67 @@ async function run() {
       },
     });
     assert.equal(createOrderRes.statusCode, 201);
-    const orderId1 = createOrderRes.json().result.id;
-    assert.equal(createOrderRes.json().result.total_amount_fen, 7980);
+    const createdOrder = createOrderRes.json().result;
+    const orderId1 = createdOrder.id;
+    assert.equal(createdOrder.total_amount_fen, 7980);
+    assert.equal(createdOrder.status, 10);
+    assert.equal(createdOrder.paid_amount_fen, 0);
+    assert.equal(createdOrder.paid_at, '');
 
     const goodsAfterOrder = await app.inject({ method: 'GET', url: `/api/goods/${newGoodsId}` });
     assert.equal(goodsAfterOrder.json().result.stock, 18);
+
+    const prepayRes = await app.inject({
+      method: 'POST',
+      url: '/api/payments/orders',
+      headers: authHeaders,
+      payload: { order_id: orderId1 },
+    });
+    assert.equal(prepayRes.statusCode, 200, JSON.stringify(prepayRes.json()));
+    assert.equal(prepayRes.json().result.pay_params.paySign, 'MOCK_SIGN');
+    const stillUnpaid = await app.inject({ method: 'GET', url: `/api/orders/${orderId1}`, headers: authHeaders });
+    assert.equal(stillUnpaid.json().result.status, 10);
+    assert.equal(stillUnpaid.json().result.paid_amount_fen, 0);
+    assert.equal(stillUnpaid.json().result.paid_at, '');
+
+    db.run("INSERT OR IGNORE INTO payment_merchant_configs (mode, enabled, updated_at) VALUES ('mock', 1, datetime('now'))");
+    db.run("UPDATE payment_merchant_configs SET mode = 'sandbox'");
+    const sandboxOrderRes = await app.inject({
+      method: 'POST',
+      url: '/api/orders',
+      headers: authHeaders,
+      payload: {
+        activityId: newActId,
+        items: [{ goodsId: newGoodsId, quantity: 1 }],
+      },
+    });
+    assert.equal(sandboxOrderRes.statusCode, 201);
+    assert.equal(sandboxOrderRes.json().result.status, 10);
+    assert.equal(sandboxOrderRes.json().result.paid_amount_fen, 0);
+    assert.equal(sandboxOrderRes.json().result.paid_at, '');
+    const sandboxPay = await app.inject({
+      method: 'POST',
+      url: '/api/payments/mock/pay',
+      headers: authHeaders,
+      payload: { order_id: sandboxOrderRes.json().result.id },
+    });
+    assert.equal(sandboxPay.statusCode, 409);
+    const sandboxOrderId = Number(sandboxOrderRes.json().result.id);
+    db.run('DELETE FROM payment_orders WHERE order_id = ?', [sandboxOrderId]);
+    db.run('DELETE FROM order_items WHERE order_id = ?', [sandboxOrderId]);
+    db.run('DELETE FROM orders WHERE id = ?', [sandboxOrderId]);
+    db.run('UPDATE goods SET stock = stock + 1, sales_count = MAX(0, sales_count - 1) WHERE id = ?', [newGoodsId]);
+    db.run(
+      'UPDATE activity_goods SET stock = stock + 1, sold_count = MAX(0, sold_count - 1) WHERE activity_id = ? AND goods_id = ?',
+      [newActId, newGoodsId],
+    );
+    db.run("UPDATE payment_merchant_configs SET mode = 'mock'");
+
+    await payOrder(authHeaders, orderId1);
+    const paidOrder = await app.inject({ method: 'GET', url: `/api/orders/${orderId1}`, headers: authHeaders });
+    assert.equal(paidOrder.json().result.status, 20);
+    assert.equal(paidOrder.json().result.paid_amount_fen, 7980);
+    assert.ok(String(paidOrder.json().result.paid_at || '').length > 0);
 
     // 7. Members list
     const membersRes = await app.inject({ method: 'GET', url: '/api/members', headers: authHeaders });
@@ -828,6 +896,8 @@ async function run() {
     });
     assert.equal(buyerOrderCreate.statusCode, 201);
     const buyerOrderId = buyerOrderCreate.json().result.id;
+    assert.equal(buyerOrderCreate.json().result.status, 10);
+    await payOrder(memberHeaders, buyerOrderId);
 
     const buyerAsRes = await app.inject({
       method: 'POST',
@@ -984,6 +1054,8 @@ async function run() {
     });
     assert.equal(brtOrderRes.statusCode, 201);
     const brtOrderId = brtOrderRes.json().result.id;
+    assert.equal(brtOrderRes.json().result.status, 10);
+    await payOrder(memberHeaders, brtOrderId);
 
     const brtListBefore = await app.inject({
       method: 'GET',
@@ -1253,7 +1325,11 @@ async function run() {
         },
       });
       assert.equal(orderRes.statusCode, 201, JSON.stringify(orderRes.json()));
-      return { goodsId, orderId: Number(orderRes.json().result.id), paidFen: Number(orderRes.json().result.paid_amount_fen || orderRes.json().result.total_amount_fen) };
+      assert.equal(orderRes.json().result.status, 10);
+      assert.equal(orderRes.json().result.paid_amount_fen, 0);
+      const orderId = Number(orderRes.json().result.id);
+      await payOrder(memberHeaders, orderId);
+      return { goodsId, orderId, paidFen: Number(orderRes.json().result.total_amount_fen) };
     }
 
     const poA = await createSupplierPendingOrder({

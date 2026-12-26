@@ -36,6 +36,13 @@ async function run() {
     assert.equal(r.status, 200, 'dev-login ' + userId);
     return String(r.result.token);
   };
+  const payOrder = async (order: Json) => {
+    const buyerTok = await devLogin(Number(order.buyer_id));
+    const paid = await call('POST', '/api/payments/mock/pay', buyerTok, { order_id: order.id });
+    assert.equal(paid.status, 200, JSON.stringify(paid.body));
+    assert.equal(Number(paid.result.status), 20);
+    return paid.result as Json;
+  };
 
   try {
     // ---------- 种子数据 ----------
@@ -361,10 +368,13 @@ async function run() {
         items: [{ goodsId: 8111, quantity: 1 }],
       });
       assert.equal(copyOrder.status, 201, JSON.stringify(copyOrder.body));
+      assert.equal(Number(copyOrder.result.status), 10);
+      assert.equal(Number(copyOrder.result.paid_amount_fen), 0);
       assert.equal(Number(copyOrder.result.supply_captain_id), 9101);
       assert.equal(Number(copyOrder.result.resell_captain_id), 9201);
       assert.equal(copyOrder.result.resell_mode, 'copy');
-      const copyPaid = Number(copyOrder.result.paid_amount_fen);
+      const copyPaidRes = await payOrder(copyOrder.result as Json);
+      const copyPaid = Number(copyPaidRes.paid_amount_fen);
       assert.ok(copyPaid > 0);
 
       const shareOrder = await call('POST', '/api/orders', buyer, {
@@ -372,10 +382,13 @@ async function run() {
         items: [{ goodsId: 8111, quantity: 1 }],
       });
       assert.equal(shareOrder.status, 201, JSON.stringify(shareOrder.body));
+      assert.equal(Number(shareOrder.result.status), 10);
+      assert.equal(Number(shareOrder.result.paid_amount_fen), 0);
       assert.equal(Number(shareOrder.result.supply_captain_id), 9101);
       assert.equal(Number(shareOrder.result.resell_captain_id), 9202);
       assert.equal(shareOrder.result.resell_mode, 'share');
-      const sharePaid = Number(shareOrder.result.paid_amount_fen);
+      const sharePaidRes = await payOrder(shareOrder.result as Json);
+      const sharePaid = Number(sharePaidRes.paid_amount_fen);
       assert.ok(sharePaid > 0);
 
       const selfOrder = await call('POST', '/api/orders', buyer, {
@@ -383,10 +396,13 @@ async function run() {
         items: [{ goodsId: 8111, quantity: 1 }],
       });
       assert.equal(selfOrder.status, 201, JSON.stringify(selfOrder.body));
+      assert.equal(Number(selfOrder.result.status), 10);
+      assert.equal(Number(selfOrder.result.paid_amount_fen), 0);
       assert.equal(Number(selfOrder.result.supply_captain_id), 9101);
       assert.equal(Number(selfOrder.result.resell_captain_id), 0);
       assert.equal(selfOrder.result.resell_mode, 'none');
-      const selfPaid = Number(selfOrder.result.paid_amount_fen);
+      const selfPaidRes = await payOrder(selfOrder.result as Json);
+      const selfPaid = Number(selfPaidRes.paid_amount_fen);
       assert.ok(selfPaid > 0);
 
       const dashAfter = await call('GET', '/api/platform/dashboard/summary', admin);
@@ -408,6 +424,8 @@ async function run() {
     const mkOrder = async (extra: Json = {}) => {
       const r = await call('POST', '/api/resell/orders', reseller, { activity_id: 8203, buyer_id: 9304, qty: 1, ...extra });
       assert.equal(r.status, 200, JSON.stringify(r.body));
+      assert.equal(Number(r.result.order.status), 10, JSON.stringify(r.result.order));
+      await payOrder(r.result.order as Json);
       return r.result.order as Json;
     };
     const stockOf = (gid: number) => Number(db.get<{ stock: number }>('SELECT stock FROM goods WHERE id = ?', [gid])?.stock ?? 0);
@@ -447,8 +465,10 @@ async function run() {
         activity_id: 8203, buyer_id: 9305, qty: 1, order_amount_fen: 10000, full_reduction_fen: 2000, pay_channel: 'wechat',
       });
       assert.equal(fr.status, 200, JSON.stringify(fr.body));
+      assert.equal(Number(fr.result.order.status), 10);
       assert.equal(fr.result.order.paid_amount_fen, 8000);
       assert.equal(fr.result.channel_fee_fen, 48);
+      await payOrder(fr.result.order as Json);
       const frGet = await call('GET', '/api/orders/' + fr.result.order.id, owner);
       assert.equal(frGet.status, 200);
       assert.equal(frGet.result.channel_fee_fen, 48);
@@ -458,8 +478,10 @@ async function run() {
         activity_id: 8203, buyer_id: 9305, qty: 1, order_amount_fen: 10000, pay_channel: 'wechat',
       });
       assert.equal(nm.status, 200, JSON.stringify(nm.body));
+      assert.equal(Number(nm.result.order.status), 10);
       assert.equal(nm.result.order.paid_amount_fen, 10000);
       assert.equal(nm.result.channel_fee_fen, 60);
+      await payOrder(nm.result.order as Json);
       const nmGet = await call('GET', '/api/orders/' + nm.result.order.id, owner);
       assert.equal(nmGet.result.channel_fee_fen, 60);
 
@@ -468,8 +490,10 @@ async function run() {
         activity_id: 8203, buyer_id: 9305, qty: 1, order_amount_fen: 10000, pay_channel: 'balance',
       });
       assert.equal(bal.status, 200, JSON.stringify(bal.body));
+      assert.equal(Number(bal.result.order.status), 10);
       assert.equal(bal.result.order.pay_channel, 'balance');
       assert.equal(bal.result.order.channel_fee_fen, 0);
+      await payOrder(bal.result.order as Json);
 
       const mid = await recon();
       assert.equal(mid.channel_fee_fen, before.channel_fee_fen + 48 + 60);
