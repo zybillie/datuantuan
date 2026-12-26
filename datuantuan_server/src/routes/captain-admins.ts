@@ -3,7 +3,8 @@ import type { DatabaseClient } from '../db/database.js';
 import { captainGuard, CAPTAIN_ADMIN_PERMS, HARD_ISOLATIONS } from '../middleware/platform-rbac.js';
 import { fail } from '../utils/response.js';
 import { MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
-import { appendLedger, getSettingIntSafe, nowStr, walletBalance } from '../services/commission-extra.js';
+import { getSettingIntSafe, walletBalance } from '../services/commission-extra.js';
+import { paySupplierSettlement, SettlementPayError } from '../services/supplier-settlement.js';
 import { applyWithdraw, assertNoProxyCaptain, parseWithdrawAmount, WithdrawError } from '../services/withdraw.js';
 import { withData } from './platform.js';
 
@@ -179,19 +180,27 @@ export function registerCaptainAdminRoutes(app: FastifyInstance, db: DatabaseCli
     const id = num(request.params.id);
     const s = db.get<Row>('SELECT * FROM supplier_settlements WHERE id = ?', [id]);
     if (!s) return reply.code(404).send(fail(40404, '结算单不存在'));
-    if (s.settle_status === 'frozen') return reply.code(409).send(fail(40902, '结算单异常冻结，暂不可支付'));
-    if (s.settle_status === 'settled') return reply.code(409).send(fail(40903, '结算单已支付'));
     const channel = str((request.body || {}).pay_channel) === 'balance' ? 'balance' : 'wechat';
     const amount = num(s.amount_fen);
     const feeBp = getSettingIntSafe(db, 'channel_fee_rate_bp', 60);
     const subsidyBp = getSettingIntSafe(db, 'balance_pay_subsidy_rate_bp', 60);
     const fee = channel === 'wechat' ? Math.round((amount * feeBp) / 10000) : 0;
     const subsidy = channel === 'balance' ? Math.round((amount * subsidyBp) / 10000) : 0;
-    db.run(
-      "UPDATE supplier_settlements SET settle_status = 'settled', status = 2, pay_channel = ?, fee_fen = ?, platform_subsidy_fen = ?, paid_by_user_id = ?, paid_at = ?, updated_at = datetime('now') WHERE id = ?",
-      [channel, fee, subsidy, ctxOf(request).actorUserId, nowStr(), id],
-    );
-    return withData(db.get<Row>('SELECT * FROM supplier_settlements WHERE id = ?', [id]));
+    try {
+      const paid = paySupplierSettlement(db, {
+        settlementId: id,
+        captainId: ctxOf(request).captainId,
+        requireCaptainMatch: true,
+        actorUserId: ctxOf(request).actorUserId,
+        payChannel: channel,
+        feeFen: fee,
+        subsidyFen: subsidy,
+      });
+      return withData(paid);
+    } catch (err) {
+      if (err instanceof SettlementPayError) return reply.code(err.http).send(fail(err.code, err.message));
+      throw err;
+    }
   });
   app.post<{ Body: Q }>('/api/captain/supplier/batch-refund', { preHandler: captainGuard(db, { hardIsolation: 'supplier_batch_refund' }) }, async (request, reply) => {
     const b = request.body || {};

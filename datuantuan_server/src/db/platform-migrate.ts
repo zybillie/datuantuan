@@ -103,6 +103,15 @@ export function migratePlatformSchema(db: DatabaseClient): void {
   addColumnIfMissing(db, 'supplier_settlements', 'freeze_reason', "TEXT NOT NULL DEFAULT ''");
   addColumnIfMissing(db, 'supplier_settlements', 'paid_by_user_id', 'INTEGER NOT NULL DEFAULT 0');
   addColumnIfMissing(db, 'supplier_settlements', 'paid_at', "TEXT NOT NULL DEFAULT ''");
+  db.run(`CREATE TABLE IF NOT EXISTS supplier_settlement_orders (
+    settlement_id INTEGER NOT NULL,
+    order_id INTEGER NOT NULL,
+    supplier_id INTEGER NOT NULL,
+    captain_id INTEGER NOT NULL DEFAULT 0,
+    amount_fen INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (settlement_id, order_id)
+  )`);
+  db.run('CREATE INDEX IF NOT EXISTS idx_supplier_settlement_orders_order ON supplier_settlement_orders (supplier_id, order_id)');
 
   // platform_admin_users：平台端账密登录密码哈希（既有库无损补列）
   addColumnIfMissing(db, 'platform_admin_users', 'password_hash', "TEXT NOT NULL DEFAULT ''");

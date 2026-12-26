@@ -4,6 +4,13 @@ import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
+import {
+  createSupplierSettlements,
+  paySupplierSettlement,
+  SettlementCreateError,
+  SettlementPayError,
+  supplierSettlementReceivables,
+} from '../services/supplier-settlement.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 const requireSupplierAccount = requireRoles('supplier');
@@ -404,13 +411,15 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
     },
   );
 
-  // 6. 创建供应商结算单（未显式传 orderCount/amountFen 时按周期从真实 orders 聚合）
+  // 6. 创建供应商结算单：金额与笔数一律由服务端按该供应商自己的订单计算，忽略客户端自填
   app.post<{
     Body: {
       periodStart?: string;
       periodEnd?: string;
       orderCount?: number;
       amountFen?: number;
+      captainId?: number;
+      captain_id?: number;
     };
   }>('/api/supplier/settlements', { preHandler: requireSupplierSettlements }, async (request, reply) => {
     const b = request.body || {};
@@ -419,37 +428,33 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
     if (!periodStart || !periodEnd) {
       return reply.code(400).send(fail(40025, '结算周期 periodStart 与 periodEnd 不能为空'));
     }
-
-    let orderCount = b.orderCount !== undefined ? Math.floor(Number(b.orderCount)) : -1;
-    let amountFen = b.amountFen !== undefined ? Math.floor(Number(b.amountFen)) : -1;
-
-    if (orderCount < 0 || amountFen < 0) {
-      const agg = db.get<{ c: number; amt: number }>(
-        `SELECT
-           COUNT(*) AS c,
-           COALESCE(SUM(paid_amount_fen - refund_amount_fen), 0) AS amt
-         FROM orders
-         WHERE status IN (20, 30, 40)
-           AND substr(created_at, 1, 10) >= ?
-           AND substr(created_at, 1, 10) <= ?`,
-        [periodStart, periodEnd],
-      );
-      if (orderCount < 0) orderCount = Number(agg?.c ?? 0);
-      if (amountFen < 0) amountFen = Math.max(0, Number(agg?.amt ?? 0));
+    if (periodStart > periodEnd) {
+      return reply.code(400).send(fail(40026, '结算周期 periodStart 不能晚于 periodEnd'));
     }
 
-    const settlementSn = `SET${Date.now()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-    const res = db.run(
-      `INSERT INTO supplier_settlements
-        (settlement_sn, supplier_id, period_start, period_end, order_count, amount_fen, status)
-       VALUES (?, ?, ?, ?, ?, ?, 1)`,
-      [settlementSn, request.authUser!.userId, periodStart, periodEnd, orderCount, amountFen],
-    );
-    const created = db.get('SELECT * FROM supplier_settlements WHERE id = ?', [res.lastInsertRowid]);
-    return reply.code(201).send(ok(created));
+    const supplierId = request.authUser!.userId;
+    const captainId = Math.max(0, Math.floor(Number(b.captainId ?? b.captain_id ?? 0) || 0));
+    try {
+      const created = db.transaction(() =>
+        createSupplierSettlements(db, {
+          supplierId,
+          periodStart,
+          periodEnd,
+          captainId,
+          settlementSn: () => `SET${Date.now()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
+        }),
+      );
+      if (created.length === 1) return reply.code(201).send(ok(created[0]));
+      return reply.code(201).send(ok({ list: created, total: created.length }));
+    } catch (err) {
+      if (err instanceof SettlementCreateError) {
+        return reply.code(err.http).send(fail(err.code, err.message));
+      }
+      throw err;
+    }
   });
 
-  // 7. 确认供应商结算单已结算
+  // 7. 确认供应商结算单已结算：同步 settle_status，冻结单不可结清，并完成双方入账
   app.put<{ Params: { id: string } }>(
     '/api/supplier/settlements/:id/settle',
     { preHandler: requireSupplierSettlements },
@@ -458,22 +463,32 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
         return reply.code(403).send(fail(40302, '仅平台管理员可确认供应商结算完成'));
       }
       const id = Number(request.params.id);
-      const existing = db.get<Record<string, unknown>>(
-        'SELECT * FROM supplier_settlements WHERE id = ?',
-        [id],
-      );
-      if (!existing) {
-        return reply.code(404).send(fail(40425, '结算单不存在'));
+      try {
+        const settled = paySupplierSettlement(db, {
+          settlementId: id,
+          requireCaptainMatch: false,
+          actorUserId: request.authUser!.userId,
+          payChannel: 'admin',
+        });
+        return ok(settled);
+      } catch (err) {
+        if (err instanceof SettlementPayError) {
+          const code = err.http === 404 ? 40425 : err.http === 409 && err.code === 40903 ? 40925 : err.code;
+          return reply.code(err.http).send(fail(code, err.message));
+        }
+        throw err;
       }
-      if (Number(existing.status) === 2) {
-        return reply.code(409).send(fail(40925, '该结算单已完成结算'));
-      }
-      db.run("UPDATE supplier_settlements SET status = 2, updated_at = datetime('now') WHERE id = ?", [
-        id,
-      ]);
-      return ok(db.get('SELECT * FROM supplier_settlements WHERE id = ?', [id]));
     },
   );
+
+  // 供应商资金中心只读汇总：仅返回当前供应商自己的结算应收
+  app.get('/api/supplier/funds', { preHandler: requireSupplierSettlements }, async (request, reply) => {
+    if (String(request.authUser?.role || '') !== 'supplier') {
+      return reply.code(403).send(fail(40302, '仅供应商可查看结算应收'));
+    }
+    const supplierId = request.authUser!.userId;
+    return ok(supplierSettlementReceivables(db, supplierId));
+  });
 
   // 7. 供应商退货地址 CRUD（按当前供应商隔离 + 默认地址）
   app.get('/api/supplier/return-addresses', { preHandler: requireSupplier }, async (request) => {

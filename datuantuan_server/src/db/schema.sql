@@ -200,6 +200,16 @@ CREATE TABLE IF NOT EXISTS supplier_settlements (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS supplier_settlement_orders (
+  settlement_id INTEGER NOT NULL,
+  order_id INTEGER NOT NULL,
+  supplier_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL DEFAULT 0,
+  amount_fen INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (settlement_id, order_id)
+);
+CREATE INDEX IF NOT EXISTS idx_supplier_settlement_orders_order ON supplier_settlement_orders (supplier_id, order_id);
+
 CREATE TABLE IF NOT EXISTS captain_follows (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   follower_id INTEGER NOT NULL,
