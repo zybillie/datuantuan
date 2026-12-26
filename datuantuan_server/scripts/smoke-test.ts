@@ -53,11 +53,16 @@ async function run() {
     assert.equal(supCatRes.json().result.category_list.length, 25);
     const firstSupplierCatId = supCatRes.json().result.category_list[0].category_id;
 
-    const libCatRes = await app.inject({
+    const libCatUnauthRes = await app.inject({
       method: 'GET',
       url: '/api/ktt_group/goods_library/category/query',
     });
-    assert.equal(libCatRes.json().result.category_name_list.length, 6);
+    assert.equal(libCatUnauthRes.statusCode, 401);
+    const libCatRestUnauthRes = await app.inject({
+      method: 'GET',
+      url: '/api/goods-library/categories',
+    });
+    assert.equal(libCatRestUnauthRes.statusCode, 401);
 
     // 3. Auth guard & dev login
     const unauthRes = await app.inject({ method: 'GET', url: '/api/auth/me' });
@@ -83,6 +88,14 @@ async function run() {
     const meRes = await app.inject({ method: 'GET', url: '/api/auth/me', headers: authHeaders });
     assert.equal(meRes.statusCode, 200);
     assert.equal(meRes.json().result.realName, '尹祥');
+
+    const libCatRes = await app.inject({
+      method: 'GET',
+      url: '/api/ktt_group/goods_library/category/query',
+      headers: authHeaders,
+    });
+    assert.equal(libCatRes.statusCode, 200);
+    assert.equal(libCatRes.json().result.category_name_list.length, 6);
 
     // 4. Goods CRUD + write-then-read
     const createGoodsRes = await app.inject({
@@ -382,6 +395,7 @@ async function run() {
     const kttLibCatRes = await app.inject({
       method: 'GET',
       url: '/api/ktt_group/goods_library/category/query?is_show_goods_count=true',
+      headers: authHeaders,
     });
     assert.equal(kttLibCatRes.statusCode, 200);
     const kttLibBody = kttLibCatRes.json().result;
@@ -717,10 +731,16 @@ async function run() {
     assert.equal(memberAddrAfterDel.json().result.list[0].id, addrId2);
     assert.equal(memberAddrAfterDel.json().result.list[0].isDefault, true);
 
-    // Pickup points: 2 seeded for captain 1
+    // Pickup points: 2 seeded for captain 1. Unauthenticated manage list must not default to captain 1.
+    const pickupAnonManage = await app.inject({ method: 'GET', url: '/api/pickup-points' });
+    assert.equal(pickupAnonManage.statusCode, 401);
     const pickupListRes = await app.inject({ method: 'GET', url: '/api/pickup-points?captainId=1' });
     assert.equal(pickupListRes.statusCode, 200);
     assert.ok(pickupListRes.json().result.total >= 2);
+    const pickupPublicRow = pickupListRes.json().result.list[0];
+    assert.equal(Object.prototype.hasOwnProperty.call(pickupPublicRow, 'status'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(pickupPublicRow, 'createdAt'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(pickupPublicRow, 'captainId'), false);
 
     const pickupCreate = await app.inject({
       method: 'POST',
@@ -747,7 +767,7 @@ async function run() {
       headers: memberHeaders,
       payload: { name: '非法越权修改' },
     });
-    assert.equal(pickupCrossUpdate.statusCode, 404);
+    assert.equal(pickupCrossUpdate.statusCode, 403);
 
     const pickupUpdate = await app.inject({
       method: 'PUT',
