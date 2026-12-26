@@ -70,6 +70,23 @@ async function run() {
     const hiddenActId = Number(hiddenAct.result.id);
     db.run("UPDATE activities SET activity_type = 'evaluation', title = '团长A隐藏测评团（隐藏）' WHERE id = ?", [hiddenActId]);
 
+    const draftAct = await call('POST', '/api/activities', capA, {
+      title: '团长A草稿团',
+      status: 0,
+      goods: [{ goodsId: goodsAId, priceFen: 3990, stock: 20 }],
+    });
+    assert.equal(draftAct.status, 201);
+    const draftActId = Number(draftAct.result.id);
+    assert.equal(Number(draftAct.result.status), 0, '草稿活动创建后 status 应为 0');
+
+    const schemaDraftAct = await call('POST', '/api/activities', capA, {
+      title: '团长A草稿团-status3',
+      status: 3,
+      goods: [{ goodsId: goodsAId, priceFen: 3990, stock: 20 }],
+    });
+    assert.equal(schemaDraftAct.status, 201);
+    const schemaDraftActId = Number(schemaDraftAct.result.id);
+
     const publicAct = await call('POST', '/api/activities', capA, { title: '团长A公开在售团', goods: [{ goodsId: goodsAId, priceFen: 3990, stock: 20 }] });
     assert.equal(publicAct.status, 201);
     const publicActId = Number(publicAct.result.id);
@@ -128,17 +145,36 @@ async function run() {
     assert.ok(anonActIds.includes(publicActId), '公开列表应包含已审核在售团');
     assert.equal(anonActIds.includes(pendingActId), false, '待审核团不得出现在公开列表');
     assert.equal(anonActIds.includes(hiddenActId), false, '隐藏团不得出现在公开列表');
+    assert.equal(anonActIds.includes(draftActId), false, '未登录列表不得包含草稿团');
+    assert.equal(anonActIds.includes(schemaDraftActId), false, '未登录列表不得包含 status=3 草稿团');
     assert.equal(anonActIds.includes(8209), false, '种子待审核团不得出现在公开列表');
     assert.equal(anonActIds.includes(8205), false, '种子隐藏团不得出现在公开列表');
     for (const row of anonActList) {
       assert.notEqual(String(row.audit_status || 'approved'), 'pending');
       assert.equal(String(row.title || '').includes('隐藏'), false);
+      assert.notEqual(Number(row.status), 0, '未登录列表不得返回草稿状态活动');
+      assert.notEqual(Number(row.status), 3, '未登录列表不得返回草稿状态活动');
     }
 
     const pendingDetail = await call('GET', '/api/activities/' + pendingActId);
     assert.equal(pendingDetail.status, 404);
     const hiddenDetail = await call('GET', '/api/activities/' + hiddenActId);
     assert.equal(hiddenDetail.status, 404);
+    const anonDraftDetail = await call('GET', '/api/activities/' + draftActId);
+    assert.equal(anonDraftDetail.status, 404, '未登录不得查看草稿详情');
+    const anonSchemaDraftDetail = await call('GET', '/api/activities/' + schemaDraftActId);
+    assert.equal(anonSchemaDraftDetail.status, 404, '未登录不得查看 status=3 草稿详情');
+
+    const memberActs = await call('GET', '/api/activities?page=1&pageSize=100', member);
+    assert.equal(memberActs.status, 200);
+    const memberActIds = ((memberActs.result.list || []) as Json[]).map((a) => Number(a.id));
+    assert.ok(memberActIds.includes(publicActId), '团员列表应包含已审核在售团');
+    assert.equal(memberActIds.includes(draftActId), false, '团员列表不得包含草稿团');
+    assert.equal(memberActIds.includes(schemaDraftActId), false, '团员列表不得包含 status=3 草稿团');
+    const memberDraftDetail = await call('GET', '/api/activities/' + draftActId, member);
+    assert.equal(memberDraftDetail.status, 404, '团员不得查看草稿详情');
+    const memberSchemaDraftDetail = await call('GET', '/api/activities/' + schemaDraftActId, member);
+    assert.equal(memberSchemaDraftDetail.status, 404, '团员不得查看 status=3 草稿详情');
 
     const capAActs = await call('GET', '/api/activities?page=1&pageSize=100', capA);
     assert.equal(capAActs.status, 200);
@@ -146,15 +182,26 @@ async function run() {
     assert.ok(capAActIds.includes(publicActId));
     assert.ok(capAActIds.includes(pendingActId), '团长管理列表应能看到自己的待审核团');
     assert.ok(capAActIds.includes(hiddenActId), '团长管理列表应能看到自己的隐藏团');
+    assert.ok(capAActIds.includes(draftActId), '所属团长应能看到自己的草稿团');
+    assert.ok(capAActIds.includes(schemaDraftActId), '所属团长应能看到自己的 status=3 草稿团');
     assert.equal(capAActIds.includes(otherActId), false, '团长A不得看到团长B的管理团购');
     for (const row of (capAActs.result.list || []) as Json[]) {
       assert.equal(Number(row.captain_id), 9101);
     }
+    const capADraftDetail = await call('GET', '/api/activities/' + draftActId, capA);
+    assert.equal(capADraftDetail.status, 200, '所属团长应能查看自己的草稿详情');
+    assert.equal(Number(capADraftDetail.result.id), draftActId);
+    assert.equal(Number(capADraftDetail.result.status), 0);
+    const capASchemaDraftDetail = await call('GET', '/api/activities/' + schemaDraftActId, capA);
+    assert.equal(capASchemaDraftDetail.status, 200, '所属团长应能查看自己的 status=3 草稿详情');
 
     const capBActs = await call('GET', '/api/activities?page=1&pageSize=100', capB);
     const capBActIds = ((capBActs.result.list || []) as Json[]).map((a) => Number(a.id));
     assert.ok(capBActIds.includes(otherActId));
     assert.equal(capBActIds.includes(publicActId), false, '团长B不得看到团长A的管理团购');
+    assert.equal(capBActIds.includes(draftActId), false, '团长B不得看到团长A的草稿团');
+    const capBDraftDetail = await call('GET', '/api/activities/' + draftActId, capB);
+    assert.equal(capBDraftDetail.status, 404, '团长B不得查看团长A的草稿详情');
 
     const anonCatalog = await call('GET', '/api/goods/catalog?page=1&pageSize=100');
     assert.equal(anonCatalog.status, 401);
