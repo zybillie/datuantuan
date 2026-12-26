@@ -509,6 +509,146 @@ export async function fetchMembersPage(params: Record<string, unknown> = {}) {
   })
 }
 
+export async function fetchAllMembers(params: Record<string, unknown> = {}) {
+  const pageSize = 100
+  const first = await fetchMembersPage({ ...params, page: 1, pageSize })
+  const list = [...(first.list || [])]
+  const total = Number(first.total || list.length)
+  let page = 2
+  while (list.length < total) {
+    const next = await fetchMembersPage({ ...params, page, pageSize })
+    const chunk = next.list || []
+    if (!chunk.length) break
+    list.push(...chunk)
+    page += 1
+  }
+  return list
+}
+
+export async function fetchCaptainAdmins() {
+  return apiRequest<{ list: Record<string, any>[]; total: number }>({
+    url: '/api/captain/admins',
+    method: 'GET',
+  })
+}
+
+export async function createCaptainAdmin(adminUserId: number) {
+  return apiRequest<Record<string, any>>({
+    url: '/api/captain/admins',
+    method: 'POST',
+    data: { admin_user_id: adminUserId },
+  })
+}
+
+export async function revokeCaptainAdmin(id: number) {
+  return apiRequest<Record<string, any>>({
+    url: `/api/captain/admins/${id}`,
+    method: 'DELETE',
+  })
+}
+
+function pickPageList(result: Record<string, any> | undefined) {
+  if (Array.isArray(result?.list)) return result.list
+  return []
+}
+
+export async function fetchAllSupplyCaptains(params: Record<string, unknown> = {}) {
+  const pageSize = 100
+  const first = await apiRequest<Record<string, any>>({
+    url: '/api/resell/supply/captains',
+    method: 'GET',
+    params: { page: 1, pageSize, ...params },
+  })
+  const list = [...pickPageList(first)]
+  const total = Number(first?.total || list.length)
+  let page = 2
+  while (list.length < total) {
+    const next = await apiRequest<Record<string, any>>({
+      url: '/api/resell/supply/captains',
+      method: 'GET',
+      params: { page, pageSize, ...params },
+    })
+    const chunk = pickPageList(next)
+    if (!chunk.length) break
+    list.push(...chunk)
+    page += 1
+  }
+  return list
+}
+
+export async function fetchResellRelations() {
+  return apiRequest<{ as_supply?: Record<string, any>; as_resell?: Record<string, any>[] }>({
+    url: '/api/resell/relations',
+    method: 'GET',
+    params: { page: 1, pageSize: 100 },
+  })
+}
+
+export async function fetchSupplyCaptainSettings() {
+  return apiRequest<Record<string, any>>({
+    url: '/api/resell/supply/settings',
+    method: 'GET',
+  })
+}
+
+export async function updateSupplyCaptainSettings(payload: Record<string, unknown>) {
+  return apiRequest<Record<string, any>>({
+    url: '/api/resell/supply/settings',
+    method: 'PUT',
+    data: payload,
+  })
+}
+
+export async function auditSupplyCaptain(id: number, action: 'approve' | 'reject' | 'remove') {
+  return apiRequest<Record<string, any>>({
+    url: `/api/resell/supply/captains/${id}/audit`,
+    method: 'POST',
+    data: { action },
+  })
+}
+
+export async function batchExclusiveCommission(payload: {
+  relation_ids: number[]
+  exclusive_commission_rate_bp: number
+  exclusive_commission_fen?: number
+}) {
+  return apiRequest<Record<string, any>>({
+    url: '/api/resell/supply/exclusive-commission/batch',
+    method: 'POST',
+    data: payload,
+  })
+}
+
+export async function fetchSupplyGroups() {
+  return apiRequest<{ list: Record<string, any>[]; total: number }>({
+    url: '/api/resell/supply/groups',
+    method: 'GET',
+  })
+}
+
+export async function fetchResellLeaderboards() {
+  return apiRequest<{ list: Record<string, any>[]; total: number }>({
+    url: '/api/resell/leaderboards',
+    method: 'GET',
+  })
+}
+
+export async function createResellLeaderboard(payload: Record<string, unknown>) {
+  return apiRequest<Record<string, any>>({
+    url: '/api/resell/leaderboards',
+    method: 'POST',
+    data: payload,
+  })
+}
+
+export async function updateResellLeaderboard(id: number, payload: Record<string, unknown>) {
+  return apiRequest<Record<string, any>>({
+    url: `/api/resell/leaderboards/${id}`,
+    method: 'PUT',
+    data: payload,
+  })
+}
+
 export async function fetchMemberDetail(id: string | number) {
   return apiRequest<Record<string, any>>({ url: `/api/members/${id}`, method: 'GET' })
 }

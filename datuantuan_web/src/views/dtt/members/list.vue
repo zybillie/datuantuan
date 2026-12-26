@@ -1,6 +1,14 @@
 <template>
     <div class="dtt-page">
         <div class="dtt-card">
+            <el-alert
+                v-if="pageError"
+                type="error"
+                :title="pageError"
+                show-icon
+                :closable="false"
+                style="margin-bottom: 12px"
+            />
             <el-tabs v-model="activeTab" class="member-tabs" @tab-change="page = 1">
                 <el-tab-pane :label="'全部(' + members.length + ')'" name="all" />
                 <el-tab-pane :label="'已订阅(' + subscribedCount + ')'" name="subscribed" />
@@ -13,7 +21,7 @@
                     <span class="filter-label">微信昵称/备注:</span>
                     <el-input v-model="filters.keyword" placeholder="搜一搜微信昵称/备注" clearable style="width: 240px">
                         <template #append>
-                            <el-button @click="page = 1">查询</el-button>
+                            <el-button @click="searchMembers">查询</el-button>
                         </template>
                     </el-input>
                 </div>
@@ -53,7 +61,7 @@
                     <span class="dash">-</span>
                     <el-input v-model="filters.maxBring" placeholder="最高人数" style="width: 90px" />
                 </div>
-                <el-button type="primary" @click="page = 1">查询</el-button>
+                <el-button type="primary" @click="searchMembers">查询</el-button>
                 <el-button @click="resetFilters">重置</el-button>
             </div>
 
@@ -65,7 +73,7 @@
                 <span class="legend-item"><span class="role-badge quit">退</span> 已退社群</span>
             </div>
 
-            <el-table :data="pagedMembers" border style="width: 100%" empty-text="暂无数据">
+            <el-table v-loading="loading" :data="pagedMembers" border style="width: 100%" empty-text="暂无数据">
                 <el-table-column label="账号信息" min-width="118">
                     <template #default="{ row }">
                         <div class="account-cell">
@@ -205,8 +213,14 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { fetchMembersPage } from '@/api/dtt/realApi'
+import {
+    createCaptainAdmin,
+    fetchAllMembers,
+    fetchCaptainAdmins,
+    revokeCaptainAdmin
+} from '@/api/dtt/realApi'
 import { fenToYuan } from '@/api/dtt/money'
+import { getStoredUser } from '@/api/dtt/request'
 
 interface MemberItem {
     id: string
@@ -248,32 +262,68 @@ const filters = reactive({
 })
 
 const members = ref<MemberItem[]>([])
+const loading = ref(false)
+const pageError = ref('')
+const adminRecordIds = ref<Record<string, number>>({})
+
+function currentCaptainId(): number {
+    const user = getStoredUser<{ id?: number; userId?: number; user_id?: number }>()
+    return Number(user?.id || user?.userId || user?.user_id || 0)
+}
+
+function failUnsupported(action: string) {
+    ElMessage.error(`${action}失败：当前没有可用的真实接口，未做任何修改`)
+}
 
 async function loadMembers() {
+    loading.value = true
+    pageError.value = ''
     try {
-        const page = await fetchMembersPage({ page: 1, pageSize: 100, keyword: filters.keyword.trim() || undefined })
-        members.value = (page.list || []).map((row: any) => ({
-            id: String(row.id),
-            nickname: String(row.nickname || row.real_name || '团员'),
-            remark: '',
-            isOwner: false,
-            isAdmin: false,
-            isHelper: false,
-            subscribed: false,
-            blocked: Number(row.status) === 0,
-            spend: fenToYuan(row.total_spent_fen),
-            refund: 0,
-            groupCount: Number(row.order_count || 0),
-            viewCount: 0,
-            bringCount: 0,
-            lastViewTime: String(row.created_at || ''),
-            lastViewTitle: '',
-            points: 0,
-            customerType: Number(row.order_count || 0) > 0 ? '复购客' : '尝鲜客'
-        }))
+        const captainId = currentCaptainId()
+        const rows = await fetchAllMembers({ keyword: filters.keyword.trim() || undefined })
+        members.value = rows
+            .filter((row: any) => !captainId || !row.captain_id || Number(row.captain_id) === captainId)
+            .map((row: any) => ({
+                id: String(row.id),
+                nickname: String(row.nickname || row.real_name || '团员'),
+                remark: String(row.remark || ''),
+                isOwner: false,
+                isAdmin: Number(row.is_admin) === 1,
+                isHelper: Number(row.is_helper) === 1,
+                subscribed: false,
+                blocked: Number(row.blocked) === 1,
+                spend: fenToYuan(row.total_spent_fen),
+                refund: fenToYuan(row.refund_amount_fen),
+                groupCount: Number(row.order_count || 0),
+                viewCount: Number(row.visit_count || 0),
+                bringCount: 0,
+                lastViewTime: String(row.last_visit_at || ''),
+                lastViewTitle: String(row.last_order_title || ''),
+                points: Number(row.points_balance || 0),
+                customerType: Number(row.order_count || 0) > 0 ? '复购客' : '尝鲜客'
+            }))
+        try {
+            const admins = await fetchCaptainAdmins()
+            const next: Record<string, number> = {}
+            for (const item of admins.list || []) {
+                if (String(item.status) === 'active') next[String(item.admin_user_id)] = Number(item.id)
+            }
+            adminRecordIds.value = next
+        } catch {
+            adminRecordIds.value = {}
+        }
     } catch (err: any) {
-        ElMessage.error(err?.message || '加载团员失败')
+        members.value = []
+        pageError.value = err?.message || '加载团员失败'
+        ElMessage.error(pageError.value)
+    } finally {
+        loading.value = false
     }
+}
+
+function searchMembers() {
+    page.value = 1
+    void loadMembers()
 }
 
 onMounted(() => {
@@ -327,6 +377,7 @@ function resetFilters() {
     filters.minBring = ''
     filters.maxBring = ''
     page.value = 1
+    void loadMembers()
 }
 
 function goDetail(row: MemberItem) {
@@ -338,10 +389,8 @@ function openRemark(row: MemberItem) {
     remarkDraft.value = row.remark
 }
 
-function saveRemark(row: MemberItem) {
-    row.remark = remarkDraft.value.trim()
-    remarkOpenId.value = ''
-    ElMessage.success('备注已保存')
+function saveRemark(_row: MemberItem) {
+    failUnsupported('保存备注')
 }
 
 function openCoupon(row: MemberItem) {
@@ -357,23 +406,35 @@ function sendCoupon() {
         ElMessage.warning('请填写单个金额和有效期')
         return
     }
-    couponVisible.value = false
-    ElMessage.success('已向 ' + (couponTarget.value?.nickname || '') + ' 发送优惠券')
+    failUnsupported('发送优惠券')
 }
 
-function toggleHelper(row: MemberItem) {
-    row.isHelper = !row.isHelper
-    ElMessage.success(row.isHelper ? '已设为帮卖团长' : '已取消帮卖团长')
+function toggleHelper(_row: MemberItem) {
+    failUnsupported('设置帮卖团长')
 }
 
-function toggleAdmin(row: MemberItem) {
-    row.isAdmin = !row.isAdmin
-    ElMessage.success(row.isAdmin ? '已设为管理员' : '已取消管理员')
+async function toggleAdmin(row: MemberItem) {
+    try {
+        if (row.isAdmin) {
+            const adminId = adminRecordIds.value[row.id]
+            if (!adminId) {
+                ElMessage.error('取消管理员失败：未找到该团员的管理员记录')
+                return
+            }
+            await revokeCaptainAdmin(adminId)
+            ElMessage.success('已取消管理员')
+        } else {
+            await createCaptainAdmin(Number(row.id))
+            ElMessage.success('已设为管理员')
+        }
+        await loadMembers()
+    } catch (err: any) {
+        ElMessage.error(err?.message || (row.isAdmin ? '取消管理员失败' : '设为管理员失败'))
+    }
 }
 
-function toggleBlock(row: MemberItem) {
-    row.blocked = !row.blocked
-    ElMessage.success(row.blocked ? '已屏蔽该团员' : '已取消屏蔽')
+function toggleBlock(_row: MemberItem) {
+    failUnsupported('屏蔽团员')
 }
 </script>
 
