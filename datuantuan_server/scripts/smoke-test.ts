@@ -263,10 +263,28 @@ async function run() {
     assert.ok(stats.topGoods.length >= 1);
 
     // 12. Supplier Goods CRUD + category check + audit status update
-    const badCatSupRes = await app.inject({
+    db.run("INSERT OR IGNORE INTO users (id, openid, role, nickname, phone) VALUES (9401, 'supplier_smoke', 'supplier', '冒烟供货商', '13700009401')");
+    const supplierLoginRes = await app.inject({
+      method: 'POST',
+      url: '/api/auth/dev-login',
+      payload: { userId: 9401 },
+    });
+    assert.equal(supplierLoginRes.statusCode, 200);
+    const supplierHeaders = { authorization: `Bearer ${supplierLoginRes.json().result.token}` };
+
+    const captainSupGoodsRes = await app.inject({
       method: 'POST',
       url: '/api/supplier/goods',
       headers: authHeaders,
+      payload: { title: '团长不得写入供应商商品', supplyPriceFen: 1000 },
+    });
+    assert.equal(captainSupGoodsRes.statusCode, 403);
+    assert.equal(captainSupGoodsRes.json().error_code, 40302);
+
+    const badCatSupRes = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/goods',
+      headers: supplierHeaders,
       payload: { categoryId: 99999999, title: '非法品类测试', supplyPriceFen: 1000 },
     });
     assert.equal(badCatSupRes.statusCode, 400);
@@ -274,7 +292,7 @@ async function run() {
     const createSupGoodsRes = await app.inject({
       method: 'POST',
       url: '/api/supplier/goods',
-      headers: authHeaders,
+      headers: supplierHeaders,
       payload: {
         categoryId: firstSupplierCatId,
         title: '产地直供丹东红颜草莓 3斤',
@@ -291,7 +309,7 @@ async function run() {
     const selfAuditRes = await app.inject({
       method: 'PUT',
       url: `/api/supplier/goods/${supGoodsId}`,
-      headers: authHeaders,
+      headers: supplierHeaders,
       payload: { auditStatus: 2, stock: 120 },
     });
     assert.equal(selfAuditRes.statusCode, 403);
@@ -316,21 +334,12 @@ async function run() {
     const listSupGoodsRes = await app.inject({
       method: 'GET',
       url: '/api/supplier/goods?auditStatus=2',
-      headers: authHeaders,
+      headers: supplierHeaders,
     });
     assert.equal(listSupGoodsRes.statusCode, 200);
     assert.equal(listSupGoodsRes.json().result.total, 1);
 
     // 13. Supplier Settlements auto-aggregate + settle lifecycle
-    db.run("INSERT OR IGNORE INTO users (id, openid, role, nickname, phone) VALUES (9401, 'supplier_smoke', 'supplier', '冒烟供货商', '13700009401')");
-    const supplierLoginRes = await app.inject({
-      method: 'POST',
-      url: '/api/auth/dev-login',
-      payload: { userId: 9401 },
-    });
-    assert.equal(supplierLoginRes.statusCode, 200);
-    const supplierHeaders = { authorization: `Bearer ${supplierLoginRes.json().result.token}` };
-
     const captainSettleListRes = await app.inject({
       method: 'GET',
       url: '/api/supplier/settlements',

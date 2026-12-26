@@ -25,6 +25,8 @@ async function main() {
       (502, 'cap_b_openid', 'captain', '团长B', '13800000502'),
       (601, 'buyer_a_openid', 'member', '买家A', '13800000601'),
       (602, 'buyer_b_openid', 'member', '买家B', '13800000602'),
+      (701, 'sup_a_openid', 'supplier', '供货商A', '13800000701'),
+      (702, 'sup_b_openid', 'supplier', '供货商B', '13800000702'),
       (9001, 'admin_openid', 'admin', '平台超管', '13800009001')`);
 
     const login = async (userId: number) => {
@@ -37,6 +39,8 @@ async function main() {
     const hCapB = await login(502);
     const hBuyerA = await login(601);
     const hBuyerB = await login(602);
+    const hSupA = await login(701);
+    const hSupB = await login(702);
     const hAdmin = await login(9001);
 
     // 1. Goods price bounds (POST & PUT)
@@ -190,20 +194,29 @@ async function main() {
     okStep('stats/overview & after-sales IDOR 封口，且售后审核余额不足返回 409 绝不扣负');
 
     // 7. Supplier isolation & anti self-approve/self-settle
-    const supCreate = await app.inject({
+    assert.equal((await app.inject({ method: 'GET', url: '/api/supplier/goods', headers: hCapA })).statusCode, 403);
+    assert.equal((await app.inject({
       method: 'POST',
       url: '/api/supplier/goods',
       headers: hCapA,
+      payload: { title: '团长不得写入供应商商品', supplyPriceFen: 1500, stock: 50 },
+    })).statusCode, 403);
+    const supCreate = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/goods',
+      headers: hSupA,
       payload: { title: '供应商A专属货', supplyPriceFen: 1500, stock: 50 },
     });
     assert.equal(supCreate.statusCode, 201);
     const supGid = supCreate.json().result.id;
-    assert.equal((await app.inject({ method: 'PUT', url: `/api/supplier/goods/${supGid}`, headers: hCapB, payload: { stock: 1 } })).statusCode, 403);
-    assert.equal((await app.inject({ method: 'PUT', url: `/api/supplier/goods/${supGid}`, headers: hCapA, payload: { auditStatus: 2 } })).statusCode, 403);
+    assert.equal((await app.inject({ method: 'PUT', url: `/api/supplier/goods/${supGid}`, headers: hCapA, payload: { stock: 1 } })).statusCode, 403);
+    assert.equal((await app.inject({ method: 'PUT', url: `/api/supplier/goods/${supGid}`, headers: hSupB, payload: { stock: 1 } })).statusCode, 403);
+    assert.equal((await app.inject({ method: 'PUT', url: `/api/supplier/goods/${supGid}`, headers: hSupA, payload: { auditStatus: 2 } })).statusCode, 403);
     assert.equal((await app.inject({ method: 'PUT', url: `/api/supplier/goods/${supGid}`, headers: hAdmin, payload: { auditStatus: 2 } })).statusCode, 200);
-    const supBList = await app.inject({ method: 'GET', url: '/api/supplier/goods', headers: hCapB });
+    const supBList = await app.inject({ method: 'GET', url: '/api/supplier/goods', headers: hSupB });
+    assert.equal(supBList.statusCode, 200);
     assert.equal(supBList.json().result.list.some((g: any) => g.id === supGid), false);
-    okStep('供应商商品隔离 + 禁止供应商自审 auditStatus=2，管理员可审核');
+    okStep('供应商商品隔离 + 禁止供应商自审 auditStatus=2，管理员可审核，团长不可调用供应商商品接口');
 
     // 8. Categories requireCaptain + captain_id ownership
     assert.equal((await app.inject({ method: 'POST', url: '/api/goods-library/categories', headers: hBuyerA, payload: { name: '恶意分类' } })).statusCode, 403);
