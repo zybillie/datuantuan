@@ -177,7 +177,7 @@ export function executeRefund(
     if (payOrder) {
       const outRefundNo = 'RF' + Date.now() + Math.floor(Math.random() * 10000);
       db.run(
-        "INSERT INTO payment_refunds (out_refund_no, payment_order_id, order_id, amount_fen, status, reason) VALUES (?, ?, ?, ?, 'created', ?)",
+        "INSERT INTO payment_refunds (out_refund_no, payment_order_id, order_id, refund_amount_fen, status, reason) VALUES (?, ?, ?, ?, 'created', ?)",
         [outRefundNo, num(payOrder.id), orderId, amount, ownerRemark],
       );
     }
