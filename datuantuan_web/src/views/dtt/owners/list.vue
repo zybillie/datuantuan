@@ -101,7 +101,7 @@
                             <el-option label="全部" value="全部" />
                         </el-select>
                     </div>
-                    <el-button type="primary" @click="ElMessage.success('已查询')">查询</el-button>
+                    <el-button type="primary" @click="ElMessage.error('帮卖团长查询接口尚未接通')">查询</el-button>
                     <el-button @click="exclusiveSort = ''; exclusiveGroup = '全部'">重置</el-button>
                 </div>
             </div>
@@ -307,9 +307,7 @@ function saveCommission() {
         ElMessage.warning('请输入 0~10 之间的佣金比例')
         return
     }
-    recommendRate.value = commissionDraft.value
-    commissionVisible.value = false
-    ElMessage.success('推荐佣金比例已保存')
+    ElMessage.error('推荐佣金保存接口尚未接通，未保存')
 }
 
 function saveRank() {
@@ -317,13 +315,11 @@ function saveRank() {
         ElMessage.warning('请填写领奖微信')
         return
     }
-    rankVisible.value = false
-    ElMessage.success('帮卖龙虎榜设置已保存')
+    ElMessage.error('帮卖龙虎榜保存接口尚未接通，未保存')
 }
 
 function saveExclusive() {
-    ElMessage.success('专属佣金设置已保存')
-    exclusiveMode.value = false
+    ElMessage.error('专属佣金保存接口尚未接通，未保存')
 }
 </script>
 

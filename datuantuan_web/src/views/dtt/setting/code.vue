@@ -12,7 +12,7 @@
                     </div>
                     <div class="code-actions">
                         <el-button link type="primary" @click="openPreview(item)">预览</el-button>
-                        <el-button link type="primary" @click="ElMessage.success('已保存：' + item.title)">保存</el-button>
+                        <el-button link type="primary" @click="ElMessage.error('二维码设置接口尚未接通，未保存')">保存</el-button>
                     </div>
                 </div>
             </div>
@@ -25,7 +25,7 @@
             </div>
             <template #footer>
                 <el-button @click="previewVisible = false">关闭</el-button>
-                <el-button type="primary" @click="ElMessage.success('已保存：' + (previewItem?.title || ''))">保存</el-button>
+                <el-button type="primary" @click="ElMessage.error('二维码设置接口尚未接通，未保存')">保存</el-button>
             </template>
         </el-dialog>
     </div>

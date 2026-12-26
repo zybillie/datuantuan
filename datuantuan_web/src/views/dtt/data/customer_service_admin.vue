@@ -89,7 +89,7 @@ const overviewGranularity = ref('日')
 const overviewDate = ref(formatChinaDate())
 const detailGranularity = ref('日')
 const detailDate = ref(formatChinaDate())
-const staffOptions = ['全部', '鲜果邻里严选']
+const staffOptions = ['全部']
 const selectedStaff = ref('全部')
 
 const kpis = [

@@ -2,6 +2,7 @@
     <div class="dtt-page">
         <div class="dtt-card">
             <div class="setting-section-title">主页设置</div>
+            <el-alert v-if="loadError" :title="loadError" type="error" show-icon :closable="false" style="margin-bottom: 16px" />
 
             <el-form :model="form" label-width="100px" style="max-width: 640px">
                 <el-form-item label="头像">
@@ -23,15 +24,11 @@
                     <el-input v-model="form.contactTime" placeholder="00:00 ~ 00:00" />
                 </el-form-item>
 
-                <el-form-item label="经营地址" required>
+                <el-form-item label="经营地址">
                     <div class="addr-col">
-                        <el-select v-model="form.region" style="width: 100%">
-                            <el-option label="江苏省 / 南通市 / 崇川区" value="江苏省 / 南通市 / 崇川区" />
-                            <el-option label="江苏省 / 南通市 / 通州区" value="江苏省 / 南通市 / 通州区" />
-                            <el-option label="上海市 / 浦东新区" value="上海市 / 浦东新区" />
-                        </el-select>
-                        <el-input v-model="form.detailAddress" />
-                        <div class="field-tip">以上地址将作为经营者相关争议解决的有效送达地址，请认真填写</div>
+                        <el-input v-model="form.region" placeholder="省 / 市 / 区" />
+                        <el-input v-model="form.detailAddress" placeholder="详细地址" />
+                        <div class="field-tip">店铺资料接口当前不保存经营地址。填写后保存不会写入后台。</div>
                     </div>
                 </el-form-item>
 
@@ -90,37 +87,50 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { fetchCurrentUser, manualDevLogin } from '@/api/dtt/request'
+import { fetchCurrentUser } from '@/api/dtt/request'
 import { fetchShopProfile, updateShopProfileApi } from '@/api/dtt/remainingOps'
 
 const form = reactive({
-    name: '鲜果邻里严选',
-    contactTime: '00:00 ~ 00:00',
-    region: '江苏省 / 南通市 / 崇川区',
-    detailAddress: '中南世纪城28幢105室',
-    intro: '深耕崇川3年，每日直采时令鲜果、土鸡蛋及居家日用，支持自提配送。',
+    name: '',
+    contactTime: '',
+    region: '',
+    detailAddress: '',
+    intro: '',
     tagText: ''
 })
 
 const tagDialogVisible = ref(false)
 const tagForm = reactive({
-    location: '江苏省/南通市'
+    location: ''
 })
+const loadError = ref('')
+
+function clearHomeForm() {
+    form.name = ''
+    form.contactTime = ''
+    form.region = ''
+    form.detailAddress = ''
+    form.intro = ''
+    form.tagText = ''
+}
 
 async function handleSave() {
-    if (!form.name.trim() || !form.detailAddress.trim()) {
-        ElMessage.warning('请填写团长名称与经营地址')
+    if (!form.name.trim()) {
+        ElMessage.warning('请填写团长名称')
         return
     }
     try {
-        await manualDevLogin()
         const profile = await updateShopProfileApi({
             shopName: form.name.trim(),
             intro: form.intro.trim(),
         })
         form.name = String(profile.shopName || form.name)
         form.intro = String(profile.intro || form.intro)
-        ElMessage.success('主页设置已保存')
+        if (form.region.trim() || form.detailAddress.trim() || form.contactTime.trim()) {
+            ElMessage.warning('主页名称和简介已保存。经营地址、联系时间接口尚未接通，未保存')
+        } else {
+            ElMessage.success('主页名称和简介已保存')
+        }
     } catch (err: any) {
         ElMessage.error(err?.message || '保存店铺资料失败')
     }
@@ -132,16 +142,21 @@ onMounted(async () => {
             fetchShopProfile(),
             fetchCurrentUser().catch(() => null),
         ])
-        form.name = String(profile.shopName || me?.shopName || me?.nickname || form.name)
-        form.intro = String(profile.intro || form.intro)
-    } catch {
-        // 保持原表单展示，等待手动保存时再登录
+        form.name = String(profile.shopName || me?.shopName || me?.nickname || '')
+        form.intro = String(profile.intro || '')
+        form.region = ''
+        form.detailAddress = ''
+        form.contactTime = ''
+        loadError.value = ''
+    } catch (err: any) {
+        clearHomeForm()
+        loadError.value = err?.message || '加载主页资料失败'
+        ElMessage.error(loadError.value)
     }
 })
 
 function confirmTag() {
-    tagDialogVisible.value = false
-    ElMessage.success('区域排名标签已保存')
+    ElMessage.error('区域排名标签保存接口尚未接通，未保存')
 }
 </script>
 

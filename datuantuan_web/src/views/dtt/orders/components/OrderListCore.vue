@@ -423,12 +423,15 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
     fetchOrders,
-    updateOrdersStore,
     shipOrdersRemote,
+    applyAftersaleRemote,
+    reviewAftersaleRemote,
     exportCsv,
     type OrderChannel,
     type OrderRecord
 } from '@/api/dtt/orders'
+import { fetchVerificationsPage, verifyOrderApi } from '@/api/dtt/remainingOps'
+import { updateOrderStatusApi } from '@/api/dtt/realApi'
 
 const props = defineProps<{
     channel: Exclude<OrderChannel, 'local_life'>
@@ -684,6 +687,9 @@ async function loadData() {
     try {
         const res = await fetchOrders(props.channel)
         list.value = res.data || []
+    } catch (err: any) {
+        list.value = []
+        ElMessage.error(err?.message || '加载订单失败')
     } finally {
         loading.value = false
     }
@@ -783,36 +789,11 @@ function openBatchRemarkDialog() {
 }
 
 async function confirmRemark() {
-    await updateOrdersStore(all =>
-        all.map(item =>
-            remarkDialog.targetIds.includes(item.id) ? { ...item, remark: remarkDialog.text.trim() } : item
-        )
-    )
-    remarkDialog.visible = false
-    ElMessage.success('备注已保存')
-    await loadData()
+    ElMessage.error('订单备注保存接口尚未接通，未保存')
 }
 
 async function handleApplyVirtualPhone() {
-    const targets = selectedRows.value.length ? selectedRows.value : filteredList.value.filter(i => i.virtualPhoneStatus !== '已申请')
-    if (!targets.length) {
-        ElMessage.info('当前无可申请虚拟号的订单')
-        return
-    }
-    const ids = targets.map(t => t.id)
-    await updateOrdersStore(all =>
-        all.map(item =>
-            ids.includes(item.id)
-                ? {
-                      ...item,
-                      virtualPhone: '170****' + String(Math.floor(1000 + Math.random() * 9000)),
-                      virtualPhoneStatus: '已申请'
-                  }
-                : item
-        )
-    )
-    ElMessage.success(`已为 ${ids.length} 笔订单申请虚拟手机号`)
-    await loadData()
+    ElMessage.error('虚拟手机号申请接口尚未接通，未申请')
 }
 
 function handleExport() {
@@ -842,7 +823,7 @@ function handleBatchAction(actionName: string) {
         ElMessage.warning(`请先勾选需要「${actionName}」的订单`)
         return
     }
-    ElMessage.success(`已对 ${selectedRows.value.length} 笔订单提交「${actionName}」任务`)
+    ElMessage.error(`「${actionName}」接口尚未接通，未提交`)
 }
 
 function openReportDialog() {
@@ -899,17 +880,18 @@ async function confirmAddLogistics() {
         ElMessage.warning('请填写快递单号并选择快递公司')
         return
     }
-    const id = logisticsModal.order.id
-    await updateOrdersStore(all =>
-        all.map(o =>
-            o.id === id
-                ? { ...o, expressCompany: logisticsModal.expressCompany, expressNo: logisticsModal.expressNo.trim(), orderStatus: '已发货' }
-                : o
+    try {
+        await shipOrdersRemote(
+            [logisticsModal.order.id],
+            logisticsModal.expressCompany,
+            logisticsModal.expressNo.trim()
         )
-    )
-    logisticsModal.visible = false
-    await loadData()
-    ElMessage.success('物流信息已添加')
+        logisticsModal.visible = false
+        await loadData()
+        ElMessage.success('物流信息已添加')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '发货失败')
+    }
 }
 
 function openVerifyModal(row: OrderRecord) {
@@ -920,18 +902,22 @@ function openVerifyModal(row: OrderRecord) {
 
 async function confirmVerify() {
     if (!verifyModal.order) return
-    const id = verifyModal.order.id
-    const addQty = verifyModal.qty
-    await updateOrdersStore(all =>
-        all.map(o => {
-            if (o.id !== id) return o
-            const nextV = Math.min(o.quantity, o.verifiedQty + addQty)
-            return { ...o, verifiedQty: nextV, orderStatus: nextV >= o.quantity ? '已提货' : '部分提货' }
-        })
-    )
-    verifyModal.visible = false
-    await loadData()
-    ElMessage.success('商品核销成功')
+    try {
+        const page = await fetchVerificationsPage({ page: 1, pageSize: 100, keyword: verifyModal.order.orderNo })
+        const matched = (page.list || []).find((row) =>
+            String(row.orderId) === String(verifyModal.order!.id) || row.orderSn === verifyModal.order!.orderNo
+        )
+        if (!matched) {
+            ElMessage.error('未找到该订单的核销记录，核销失败')
+            return
+        }
+        await verifyOrderApi(matched.id)
+        verifyModal.visible = false
+        await loadData()
+        ElMessage.success('商品核销成功')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '核销失败')
+    }
 }
 
 function openRefundModal(row: OrderRecord, mode: 'only' | 'cancel_goods') {
@@ -950,14 +936,22 @@ async function confirmRefundModal() {
         ElMessage.warning('请先勾选需要退款的商品')
         return
     }
-    const id = refundModal.order.id
-    const amt = refundModal.amount
-    await updateOrdersStore(all =>
-        all.map(o => (o.id === id ? { ...o, refundAmount: amt, aftersaleStatus: '已退款' } : o))
-    )
-    refundModal.visible = false
-    await loadData()
-    ElMessage.success(refundModal.mode === 'cancel_goods' ? '已提交取消商品并退款' : '已提交仅退款')
+    try {
+        const created = await applyAftersaleRemote(
+            refundModal.order.id,
+            refundModal.amount,
+            refundModal.reason || (refundModal.mode === 'cancel_goods' ? '取消商品并退款' : '仅退款'),
+            refundModal.mode === 'cancel_goods' ? 2 : 1
+        )
+        if (created?.id) {
+            await reviewAftersaleRemote(String(created.id), 'approve', refundModal.reason)
+        }
+        refundModal.visible = false
+        await loadData()
+        ElMessage.success(refundModal.mode === 'cancel_goods' ? '已提交取消商品并退款' : '已提交仅退款')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '退款失败')
+    }
 }
 
 async function copyOrderText(row: OrderRecord) {
@@ -979,11 +973,14 @@ function openCancelModal(row: OrderRecord) {
 
 async function confirmCancelOrder() {
     if (!cancelModal.order) return
-    const id = cancelModal.order.id
-    await updateOrdersStore(all => all.map(o => (o.id === id ? { ...o, orderStatus: '已取消' } : o)))
-    cancelModal.visible = false
-    await loadData()
-    ElMessage.success('订单已取消')
+    try {
+        await updateOrderStatusApi(cancelModal.order.id, { status: 50 })
+        cancelModal.visible = false
+        await loadData()
+        ElMessage.success('订单已取消')
+    } catch (err: any) {
+        ElMessage.error(err?.message || '取消订单失败')
+    }
 }
 
 onMounted(loadData)

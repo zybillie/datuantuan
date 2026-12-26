@@ -71,7 +71,7 @@
             </div>
 
             <div class="inform-save">
-                <el-button type="primary" @click="ElMessage.success('通知设置已保存')">保存</el-button>
+                <el-button type="primary" @click="ElMessage.error('通知设置接口尚未接通，未保存')">保存</el-button>
             </div>
         </div>
     </div>

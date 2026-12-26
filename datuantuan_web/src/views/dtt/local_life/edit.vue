@@ -145,12 +145,11 @@ import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Camera, ShoppingBag } from '@element-plus/icons-vue'
-import { defaultLocalLifeStores } from '@/api/dtt/logisticsSupply'
 
 const router = useRouter()
 const categories = ['餐饮美食', '游玩住宿', '休闲娱乐', '丽人美发', '生活服务']
 const serviceOptions = ['随时退', '过期退', '节假日通用', '免预约']
-const storeOptions = defaultLocalLifeStores.map(s => s.name)
+const storeOptions: string[] = []
 const quickSelectDialog = ref(false)
 
 const form = reactive({
@@ -179,14 +178,7 @@ function handleSubmit(createAnother: boolean) {
         ElMessage.warning('请填写商品名称并选择商品分类')
         return
     }
-    ElMessage.success(createAnother ? '已提交，可继续新建下一个商品' : '本地生活商品已提交')
-    if (createAnother) {
-        form.name = ''
-        form.groupPrice = ''
-        form.linePrice = ''
-    } else {
-        router.push('/local_life/list')
-    }
+    ElMessage.error('本地生活商品保存接口尚未接通，未提交')
 }
 </script>
 

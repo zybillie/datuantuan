@@ -73,8 +73,6 @@
 import { reactive, ref } from 'vue'
 import { ElMessage, type UploadUserFile } from 'element-plus'
 import { Camera } from '@element-plus/icons-vue'
-import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
-
 const feedbackTypes = ['功能异常', '优化建议', '新功能建议', '投诉', '其他']
 const fileList = ref<UploadUserFile[]>([])
 const historyDrawerVisible = ref(false)
@@ -92,14 +90,7 @@ function submitFeedback() {
         ElMessage.warning('请输入10个字以上的问题描述或建议')
         return
     }
-    records.value.unshift({
-        createdAt: formatChinaDateTimeMinute(),
-        type: form.type,
-        content: form.content.trim()
-    })
-    form.content = ''
-    fileList.value = []
-    ElMessage.success('反馈已提交，感谢您的建议')
+    ElMessage.error('反馈提交接口尚未接通，未提交')
 }
 </script>
 

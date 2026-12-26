@@ -23,7 +23,7 @@
             </div>
             <div class="metric-item">
                 <div class="metric-label">浏览次数</div>
-                <div class="metric-val">1</div>
+                <div class="metric-val">{{ loadError ? '--' : '0' }}</div>
             </div>
             <div class="metric-item">
                 <div class="metric-label">带来人数</div>
@@ -35,13 +35,14 @@
             </div>
             <div class="metric-item">
                 <div class="metric-label">可用积分</div>
-                <div class="metric-val">1</div>
+                <div class="metric-val">{{ pointsText }}</div>
             </div>
         </div>
 
         <div class="dtt-card">
             <el-tabs v-model="activeTab">
                 <el-tab-pane label="动态" name="dynamic">
+                    <el-alert v-if="loadError" :title="loadError" type="error" show-icon :closable="false" style="margin-bottom: 12px" />
                     <template v-if="timelineGroups.length">
                         <div v-for="group in timelineGroups" :key="group.date" class="timeline-group">
                             <div class="timeline-date">{{ group.date }}</div>
@@ -121,15 +122,18 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { fetchMemberDetail } from '@/api/dtt/realApi'
 import { fenToYuanText } from '@/api/dtt/money'
 import { formatApiDateTime } from '@/api/dtt/membershipPoints'
 
 const route = useRoute()
 const memberName = ref(String(route.query.name || '团员'))
-const spendText = ref('0.00')
-const groupCountText = ref('0')
+const spendText = ref('--')
+const groupCountText = ref('--')
 const lastBuyText = ref('--')
+const pointsText = ref('--')
+const loadError = ref('')
 const activeTab = ref('dynamic')
 const couponStatus = ref('未使用')
 
@@ -156,7 +160,11 @@ const timelineGroups = computed(() => {
 
 onMounted(async () => {
     const id = String(route.query.id || '')
-    if (!id) return
+    if (!id) {
+        loadError.value = '缺少团员 ID，无法加载详情'
+        ElMessage.error(loadError.value)
+        return
+    }
     try {
         const detail = await fetchMemberDetail(id)
         memberName.value = String(detail.nickname || detail.real_name || memberName.value)
@@ -165,23 +173,33 @@ onMounted(async () => {
         spendText.value = fenToYuanText(spentFen)
         groupCountText.value = String(orders.length)
         lastBuyText.value = orders[0]?.created_at ? String(orders[0].created_at).slice(5, 10).replace('-', '/') : '--'
+        pointsText.value = detail.points != null || detail.points_balance != null
+            ? String(detail.points ?? detail.points_balance)
+            : '--'
         orderRecords.value = orders.map((o: any) => ({
-            activityTitle: `订单 ${o.order_sn}`,
-            owner: '团长',
+            activityTitle: String(o.activity_title || o.activityTitle || `订单 ${o.order_sn}`),
+            owner: String(o.owner_name || o.ownerName || ''),
             followNo: o.id,
             nickname: memberName.value,
             receiver: String(detail.real_name || memberName.value),
             phone: String(detail.phone || ''),
-            goods: '团购商品',
+            goods: String(o.goods_name || o.goodsName || ''),
             goodsCalc: `¥${fenToYuanText(o.total_amount_fen)}`,
             amount: `¥${fenToYuanText(o.total_amount_fen)}`,
-            logisticsType: '快递发货',
-            remark: '',
+            logisticsType: String(o.logistics_type || o.logisticsType || ''),
+            remark: String(o.remark || ''),
             orderedAt: o.created_at,
             status: Number(o.status) === 30 ? '已发货' : '已支付'
         }))
-    } catch {
-        // 保留页面原结构，失败时继续展示路由带入的昵称
+        loadError.value = ''
+    } catch (err: any) {
+        orderRecords.value = []
+        spendText.value = '--'
+        groupCountText.value = '--'
+        lastBuyText.value = '--'
+        pointsText.value = '--'
+        loadError.value = err?.message || '加载团员详情失败'
+        ElMessage.error(loadError.value)
     }
 })
 </script>

@@ -216,8 +216,7 @@ async function confirmViolation() {
       cancelButtonText: '取消',
       type: 'warning'
     })
-    ElMessage.success('已确认违规并接受违规处理')
-    router.push('/violation/list')
+    ElMessage.error('确认违规接口尚未接通，未提交')
   } catch {
     // cancelled
   }

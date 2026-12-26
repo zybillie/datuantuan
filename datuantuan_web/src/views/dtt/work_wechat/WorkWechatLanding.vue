@@ -220,10 +220,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { activateWorkWechat } from './workWechatStore'
-import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
-
-const mockRegisteredAt = formatChinaDateTimeMinute(new Date(Date.now() - 180 * 24 * 60 * 60 * 1000))
 
 defineProps<{
     moduleName?: string
@@ -233,10 +229,10 @@ const activateVisible = ref(false)
 const guideVisible = ref(false)
 
 const form = reactive({
-    corpName: '鲜果优选社群团购',
-    corpId: 'ww8a3f9c2b10e48d72',
-    adminPhone: '13800138000',
-    staffScale: '10-50人'
+    corpName: '',
+    corpId: '',
+    adminPhone: '',
+    staffScale: ''
 })
 
 function openActivateDialog() {
@@ -256,14 +252,7 @@ function submitActivate() {
         ElMessage.warning('请输入正确的 11 位管理员手机号')
         return
     }
-    activateWorkWechat({
-        corpName: form.corpName,
-        corpId: form.corpId,
-        adminPhone: form.adminPhone,
-        staffScale: form.staffScale
-    })
-    activateVisible.value = false
-    ElMessage.success('企微助手已开通，已为您解锁全部 8 项管理模块')
+    ElMessage.error('企微助手开通接口尚未接通，未开通')
 }
 </script>
 

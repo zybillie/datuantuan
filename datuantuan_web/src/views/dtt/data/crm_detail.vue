@@ -47,7 +47,6 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
 
 interface CrmUserRow {
     userNo: string
@@ -77,30 +76,14 @@ const SN_MAP: Record<string, { name: string; desc: string }> = {
 const sn = computed(() => String(route.query.user_group_sn || '1'))
 const crowdName = computed(() => String(route.query.name || SN_MAP[sn.value]?.name || '潜在新用户'))
 const crowdDesc = computed(() => String(route.query.desc || SN_MAP[sn.value]?.desc || '近3天浏览团购≥3次，历史未下单'))
-const countNum = computed(() => Number(route.query.count || 0))
-
-const rows = computed<CrmUserRow[]>(() => {
-    if (countNum.value <= 0) return []
-    return [
-        {
-            userNo: 'u_biubiu_01',
-            nickname: 'Biu biu',
-            payAmount: 1.0,
-            groupCount: 1,
-            viewCount: 1,
-            lastView: formatChinaDateTimeMinute(),
-            lastOrder: formatChinaDateTimeMinute(),
-            remark: ''
-        }
-    ]
-})
+const rows = computed<CrmUserRow[]>(() => [])
 
 function handleCreatePlan() {
     if (rows.value.length <= 0) {
         ElMessage.warning('当前人群总数为0，不可创建计划')
         return
     }
-    ElMessage.success(`已为「${crowdName.value}」创建运营计划`)
+    ElMessage.error('运营计划创建接口尚未接通，未保存')
 }
 </script>
 

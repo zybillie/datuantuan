@@ -308,6 +308,7 @@ async function submitPermit() {
     try {
         await persist('经营许可证已提交')
     } catch (err: any) {
+        await loadLicenseProfile().catch(() => {})
         ElMessage.error(err?.message || '保存经营许可证失败')
     }
 }
@@ -328,6 +329,7 @@ async function submitBrand() {
     try {
         await persist('品牌资质已提交')
     } catch (err: any) {
+        await loadLicenseProfile().catch(() => {})
         ElMessage.error(err?.message || '保存品牌资质失败')
     }
 }

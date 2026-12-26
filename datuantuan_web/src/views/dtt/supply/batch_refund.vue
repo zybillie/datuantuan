@@ -148,8 +148,9 @@ async function loadRefundOrders() {
     try {
         const res = await fetchOrders()
         rows.value = (res.data || []).map(mapOrderToSupplyRow)
-    } catch {
+    } catch (err: any) {
         rows.value = []
+        ElMessage.error(err?.message || '加载可退款订单失败')
     }
 }
 const selectedRows = ref<SupplyPurchaseOrder[]>([])

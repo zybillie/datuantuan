@@ -105,6 +105,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
 import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
 import { ArrowDown } from '@element-plus/icons-vue'
 
@@ -204,9 +205,11 @@ const pagedList = computed(() => {
 async function loadData() {
     loading.value = true
     try {
-        // 原站实拍为「暂无数据 / 全部(0)」：本地 mock 中的本地生活演示订单不作为原站数据展示
-        await fetchOrders('local_life')
+        const res = await fetchOrders('local_life')
+        list.value = res.data || []
+    } catch (err: any) {
         list.value = []
+        ElMessage.error(err?.message || '加载本地生活订单失败')
     } finally {
         loading.value = false
     }

@@ -75,7 +75,6 @@ import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import type { KttFormFieldSpec, KttPageSpec } from '@/types/kttSpec'
 import { getKttSpec } from '@/ktt-specs/loader'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 
 const props = withDefaults(defineProps<{
   specKey?: string
@@ -118,17 +117,14 @@ function initModel() {
       defaults[f.key] = f.defaultValue ?? (f.type === 'switch' ? false : '')
     }
   }
-  const saved = loadMockData<Record<string, any>>(storageKey.value, defaults)
   for (const k of Object.keys(formModel)) delete formModel[k]
-  Object.assign(formModel, defaults, saved)
+  Object.assign(formModel, defaults)
 }
 
 watch([storageKey, effectiveFields], initModel, { immediate: true })
 
 function handleSave() {
-  saveMockData(storageKey.value, { ...formModel })
-  emit('save', { ...formModel })
-  ElMessage.success('设置已保存')
+  ElMessage.error('当前页面尚未接通保存接口，设置未保存')
 }
 
 function handleCancel() {

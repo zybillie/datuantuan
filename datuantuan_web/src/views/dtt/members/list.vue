@@ -272,6 +272,7 @@ async function loadMembers() {
             customerType: Number(row.order_count || 0) > 0 ? '复购客' : '尝鲜客'
         }))
     } catch (err: any) {
+        members.value = []
         ElMessage.error(err?.message || '加载团员失败')
     }
 }
@@ -338,10 +339,8 @@ function openRemark(row: MemberItem) {
     remarkDraft.value = row.remark
 }
 
-function saveRemark(row: MemberItem) {
-    row.remark = remarkDraft.value.trim()
-    remarkOpenId.value = ''
-    ElMessage.success('备注已保存')
+function saveRemark(_row: MemberItem) {
+    ElMessage.error('团员备注保存接口尚未接通，未保存')
 }
 
 function openCoupon(row: MemberItem) {
@@ -357,23 +356,19 @@ function sendCoupon() {
         ElMessage.warning('请填写单个金额和有效期')
         return
     }
-    couponVisible.value = false
-    ElMessage.success('已向 ' + (couponTarget.value?.nickname || '') + ' 发送优惠券')
+    ElMessage.error('优惠券发送接口尚未接通，未发送')
 }
 
-function toggleHelper(row: MemberItem) {
-    row.isHelper = !row.isHelper
-    ElMessage.success(row.isHelper ? '已设为帮卖团长' : '已取消帮卖团长')
+function toggleHelper(_row: MemberItem) {
+    ElMessage.error('帮卖团长设置接口尚未接通，未保存')
 }
 
-function toggleAdmin(row: MemberItem) {
-    row.isAdmin = !row.isAdmin
-    ElMessage.success(row.isAdmin ? '已设为管理员' : '已取消管理员')
+function toggleAdmin(_row: MemberItem) {
+    ElMessage.error('团员管理员设置接口尚未接通，未保存')
 }
 
-function toggleBlock(row: MemberItem) {
-    row.blocked = !row.blocked
-    ElMessage.success(row.blocked ? '已屏蔽该团员' : '已取消屏蔽')
+function toggleBlock(_row: MemberItem) {
+    ElMessage.error('团员屏蔽接口尚未接通，未保存')
 }
 </script>
 

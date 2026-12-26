@@ -44,7 +44,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
 
@@ -56,13 +55,8 @@ interface RoleItem {
 }
 
 const ALL_PERMS = ['企微助手', '客户画像', '话术库', '员工活码', '账号管理', '绑定团长', '应用管理', '操作权限']
-const KEY = 'dtt_work_wechat_auth_manage_v1'
 
-const roles = ref<RoleItem[]>(loadMockData<RoleItem[]>(KEY, [
-    { id: 'role1', roleName: '主理人 / 超级管理员', memberCount: 1, perms: [...ALL_PERMS] },
-    { id: 'role2', roleName: '社群运营专员', memberCount: 3, perms: ['企微助手', '客户画像', '话术库', '员工活码'] },
-    { id: 'role3', roleName: '售后客服坐席', memberCount: 2, perms: ['客户画像', '话术库'] }
-]))
+const roles = ref<RoleItem[]>([])
 
 const dialogVisible = ref(false)
 const editingRole = ref<RoleItem | null>(null)
@@ -76,10 +70,7 @@ function openEdit(row: RoleItem) {
 
 function savePerms() {
     if (!editingRole.value) return
-    editingRole.value.perms = [...checkedPerms.value]
-    saveMockData(KEY, roles.value)
-    dialogVisible.value = false
-    ElMessage.success(`已保存「${editingRole.value.roleName}」的操作权限`)
+    ElMessage.error('企微权限保存接口尚未接通，未保存')
 }
 </script>
 

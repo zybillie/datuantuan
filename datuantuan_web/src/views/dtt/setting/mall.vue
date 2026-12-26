@@ -74,7 +74,7 @@
         </div>
 
         <div class="bottom-right-bar">
-            <el-button type="primary" @click="ElMessage.success('店铺设置已保存')">保存设置</el-button>
+            <el-button type="primary" @click="ElMessage.error('店铺设置接口尚未接通，未保存')">保存设置</el-button>
             <el-button @click="ElMessage.info('已取消修改')">取消</el-button>
         </div>
     </div>

@@ -117,7 +117,7 @@ const currentRows = computed(() => (resultTab.value === 'failed' ? failedRows.va
 const pageSize = ref(20)
 
 function handleSearch() {
-    ElMessage.success('已刷新推单记录')
+    ElMessage.error('推单记录查询接口尚未接通')
 }
 
 function handleReset() {

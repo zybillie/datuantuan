@@ -532,7 +532,6 @@ import {
   MINI_QR_SVG,
   saveGoodsRemote,
   saveShopInfoRemote,
-  setGoodsList,
   setShopInfo,
   SHOP_AVATAR_SVG,
   type DttGoodsItem,
@@ -573,9 +572,15 @@ onMounted(async () => {
     shopInfo.value = await loadShopInfo()
     Object.assign(shopForm, shopInfo.value)
   } catch (err: any) {
+    shopInfo.value = { ...getShopInfo(), shopName: '', notice: '' }
     ElMessage.error(err?.message || '加载店铺资料失败')
   }
-  allGoods.value = await loadGoodsList()
+  try {
+    allGoods.value = await loadGoodsList()
+  } catch (err: any) {
+    allGoods.value = []
+    ElMessage.error(err?.message || '加载店铺商品失败')
+  }
 })
 
 const mallGoods = computed(() => allGoods.value.filter(g => g.inMall))
@@ -607,8 +612,15 @@ function resetFilter() {
   applyFilter()
 }
 
-function persistGoods() {
-  setGoodsList(allGoods.value)
+async function reloadMallGoods(): Promise<boolean> {
+  try {
+    allGoods.value = await loadGoodsList()
+    return true
+  } catch (err: any) {
+    allGoods.value = []
+    ElMessage.error(err?.message || '加载店铺商品失败')
+    return false
+  }
 }
 
 function copyId(id: string) {
@@ -616,16 +628,33 @@ function copyId(id: string) {
   ElMessage.success(`已复制商品ID：${id}`)
 }
 
-function toggleTop(row: DttGoodsItem) {
-  row.isTop = !row.isTop
-  persistGoods()
-  ElMessage.success(row.isTop ? '已置顶该商品' : '已取消置顶')
+function toggleTop(_row: DttGoodsItem) {
+  ElMessage.error('商品置顶接口尚未接通，未保存')
 }
 
-function toggleShelf(row: DttGoodsItem) {
-  row.status = row.status === '销售中' ? '已下架' : '销售中'
-  persistGoods()
-  ElMessage.success(row.status === '销售中' ? '商品已上架' : '商品已下架')
+async function toggleShelf(row: DttGoodsItem) {
+  const nextStatus = row.status === '销售中' ? '已下架' : '销售中'
+  try {
+    await saveGoodsRemote({
+      title: row.title,
+      description: row.description,
+      category: row.category,
+      price: row.price,
+      originalPrice: row.originalPrice,
+      stock: row.stock,
+      status: nextStatus,
+      image: row.image,
+      images: row.images
+    }, row.id)
+    const refreshed = await reloadMallGoods()
+    if (!refreshed) {
+      ElMessage.error('商品状态已提交，但刷新列表失败')
+      return
+    }
+    ElMessage.success(nextStatus === '销售中' ? '商品已上架' : '商品已下架')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '更新商品状态失败')
+  }
 }
 
 const batchCatDialogVisible = ref(false)
@@ -640,26 +669,38 @@ function handleBatchCategory() {
 }
 
 function confirmBatchCategory() {
-  const ids = new Set(selectedRows.value.map(r => r.id))
-  allGoods.value.forEach(g => {
-    if (ids.has(g.id)) g.category = batchTargetCat.value
-  })
-  persistGoods()
-  batchCatDialogVisible.value = false
-  ElMessage.success('批量分类成功')
+  ElMessage.error('店铺商品批量分类接口尚未接通，未保存')
 }
 
-function handleBatchOffShelf() {
+async function handleBatchOffShelf() {
   if (selectedRows.value.length === 0) {
     ElMessage.warning('请选择商品')
     return
   }
-  const ids = new Set(selectedRows.value.map(r => r.id))
-  allGoods.value.forEach(g => {
-    if (ids.has(g.id)) g.status = '已下架'
-  })
-  persistGoods()
-  ElMessage.success('批量下架成功')
+  try {
+    for (const row of selectedRows.value) {
+      await saveGoodsRemote({
+        title: row.title,
+        description: row.description,
+        category: row.category,
+        price: row.price,
+        originalPrice: row.originalPrice,
+        stock: row.stock,
+        status: '已下架',
+        image: row.image,
+        images: row.images
+      }, row.id)
+    }
+    const refreshed = await reloadMallGoods()
+    if (!refreshed) {
+      ElMessage.error('批量下架已提交，但刷新列表失败')
+      return
+    }
+    ElMessage.success('批量下架成功')
+  } catch (err: any) {
+    await reloadMallGoods()
+    ElMessage.error(err?.message || '批量下架失败')
+  }
 }
 
 function handleBatchDelete() {
@@ -673,12 +714,7 @@ function handleBatchDelete() {
     type: 'warning'
   })
     .then(() => {
-      const ids = new Set(selectedRows.value.map(r => r.id))
-      allGoods.value.forEach(g => {
-        if (ids.has(g.id)) g.inMall = false
-      })
-      persistGoods()
-      ElMessage.success('已从店铺删除')
+      ElMessage.error('店铺商品移除接口尚未接通，未删除')
     })
     .catch(() => {})
 }
@@ -826,7 +862,12 @@ async function saveMallGoods() {
       image: goodsForm.images[0],
       images: [...goodsForm.images]
     }, editingGoodsId.value)
-    allGoods.value = await loadGoodsList()
+    try {
+      allGoods.value = await loadGoodsList()
+    } catch (loadErr: any) {
+      allGoods.value = []
+      ElMessage.error(loadErr?.message || '加载店铺商品失败')
+    }
     backToList()
     ElMessage.success(editingGoodsId.value ? '商品已更新' : '商品已添加')
   } catch (err: any) {
@@ -878,16 +919,7 @@ function confirmImport() {
     ElMessage.warning('请选择商品')
     return
   }
-  const ids = new Set(importSelected.value.map(r => r.id))
-  allGoods.value.forEach(g => {
-    if (ids.has(g.id)) {
-      g.inMall = true
-      g.status = '销售中'
-    }
-  })
-  persistGoods()
-  importDialogVisible.value = false
-  ElMessage.success(`已导入 ${importSelected.value.length} 件商品到店铺`)
+  ElMessage.error('店铺商品导入接口尚未接通，未保存')
 }
 
 // 分类管理弹窗
@@ -915,9 +947,7 @@ function saveCatEdit(idx: number) {
 }
 
 function confirmCategoryManage() {
-  mallCategories.value = [...editableMallCats.value]
-  categoryDialogVisible.value = false
-  ElMessage.success('分类已保存')
+  ElMessage.error('店铺分类保存接口尚未接通，未保存')
 }
 
 // 设置秒杀时间弹窗（单时间点）
@@ -936,12 +966,7 @@ function saveSeckill() {
     ElMessage.warning('请选择时间')
     return
   }
-  if (seckillTarget.value) {
-    seckillTarget.value.seckillTime = seckillTime.value
-    persistGoods()
-  }
-  seckillDialogVisible.value = false
-  ElMessage.success('秒杀时间已设置')
+  ElMessage.error('秒杀时间保存接口尚未接通，未保存')
 }
 </script>
 

@@ -8,6 +8,13 @@
 
             <template v-if="activeTab === 'address'">
                 <div class="sub-title">退货地址</div>
+                <el-alert
+                    title="团长退货地址接口尚未接通，当前不展示演示地址"
+                    type="warning"
+                    show-icon
+                    :closable="false"
+                    style="margin-bottom: 14px"
+                />
                 <div class="addr-toolbar">
                     <div class="addr-toolbar-left">
                         <span class="label-text">搜索地址</span>
@@ -18,7 +25,7 @@
                     <el-button type="primary" @click="openAddrDialog()">添加地址</el-button>
                 </div>
 
-                <el-table :data="pagedAddresses" border style="width: 100%" empty-text="暂无数据">
+                <el-table :data="pagedAddresses" border style="width: 100%" empty-text="暂无退货地址">
                     <el-table-column prop="receiverName" label="收件人姓名" width="140" />
                     <el-table-column prop="receiverPhone" label="收件人电话" width="150" />
                     <el-table-column prop="address" label="收件地址" min-width="300" />
@@ -68,7 +75,7 @@
                 </div>
 
                 <div style="margin-top: 24px">
-                    <el-button type="primary" @click="ElMessage.success('退货退款设置已保存')">保存</el-button>
+                    <el-button type="primary" @click="ElMessage.error('退货退款设置接口尚未接通，未保存')">保存</el-button>
                 </div>
             </template>
         </div>
@@ -140,17 +147,7 @@ const keyword = ref('')
 const page = ref(1)
 const pageSize = ref(20)
 
-const addresses = ref<ReturnAddr[]>([
-    {
-        id: 'addr_1',
-        receiverName: '陈晓梅',
-        receiverPhone: '13814628890',
-        region: '江苏省/南通市/崇川区',
-        detail: '桃园路中南世纪城东门菜鸟驿站旁105号',
-        address: '江苏省/南通市/崇川区/桃园路中南世纪城东门菜鸟驿站旁105号',
-        lastUsedAt: '-'
-    }
-])
+const addresses = ref<ReturnAddr[]>([])
 
 const filteredAddresses = computed(() => {
     const kw = keyword.value.trim()
@@ -213,35 +210,11 @@ function saveAddress() {
         ElMessage.warning('请填写所有必填项')
         return
     }
-    const full = addrForm.region + '/' + addrForm.detail.trim()
-    if (editingId.value) {
-        const t = addresses.value.find(a => a.id === editingId.value)
-        if (t) {
-            t.receiverName = addrForm.receiverName.trim()
-            t.receiverPhone = addrForm.receiverPhone.trim()
-            t.region = addrForm.region
-            t.detail = addrForm.detail.trim()
-            t.address = full
-        }
-        ElMessage.success('退货地址已更新')
-    } else {
-        addresses.value.unshift({
-            id: 'addr_' + Date.now(),
-            receiverName: addrForm.receiverName.trim(),
-            receiverPhone: addrForm.receiverPhone.trim(),
-            region: addrForm.region,
-            detail: addrForm.detail.trim(),
-            address: full,
-            lastUsedAt: '-'
-        })
-        ElMessage.success('退货地址已添加')
-    }
-    dialogVisible.value = false
+    ElMessage.error('团长退货地址接口尚未接通，未保存')
 }
 
-function deleteAddress(id: string) {
-    addresses.value = addresses.value.filter(a => a.id !== id)
-    ElMessage.success('已删除退货地址')
+function deleteAddress(_id: string) {
+    ElMessage.error('团长退货地址接口尚未接通，未删除')
 }
 </script>
 

@@ -128,8 +128,9 @@ async function loadAddressOrders() {
     try {
         const res = await fetchOrders()
         rows.value = (res.data || []).map(mapOrderToAddressRow)
-    } catch {
+    } catch (err: any) {
         rows.value = []
+        ElMessage.error(err?.message || '加载改地址订单失败')
     }
 }
 const currentRule = ref(ruleOptions[0])
@@ -164,9 +165,7 @@ function openRuleDialog() {
 }
 
 function saveRule() {
-    currentRule.value = draftRule.value
-    ruleDialogVisible.value = false
-    ElMessage.success('团员改地址审核规则已保存')
+    ElMessage.error('改地址审核规则保存接口尚未接通，未保存')
 }
 
 function handleReset() {
@@ -174,9 +173,8 @@ function handleReset() {
     page.value = 1
 }
 
-function auditRow(row: ModifyAddressRecord, status: '已通过' | '已驳回') {
-    row.auditStatus = status
-    ElMessage.success(`订单 ${row.orderNo} 改地址申请${status}`)
+function auditRow(_row: ModifyAddressRecord, _status: '已通过' | '已驳回') {
+    ElMessage.error('改地址审核接口尚未接通，未保存')
 }
 
 onMounted(() => {

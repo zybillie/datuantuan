@@ -604,20 +604,12 @@ export async function fetchOrders(channel?: OrderChannel) {
         return { code: 0, msg: 'ok', data: mock() }
     }
     if (channel && channel !== 'group') {
-        try {
-            const page = await fetchOrdersPage({ page: 1, pageSize: 100, channel })
-            const list = channel ? page.list.filter((item) => item.channel === channel) : page.list
-            return { code: 0, msg: 'ok', data: list }
-        } catch {
-            return { code: 0, msg: 'ok', data: [] }
-        }
+        const page = await fetchOrdersPage({ page: 1, pageSize: 100, channel })
+        const list = channel ? page.list.filter((item) => item.channel === channel) : page.list
+        return { code: 0, msg: 'ok', data: list }
     }
-    try {
-        const page = await fetchOrdersPage({ page: 1, pageSize: 100 })
-        return { code: 0, msg: 'ok', data: page.list }
-    } catch {
-        return { code: 0, msg: 'ok', data: [] }
-    }
+    const page = await fetchOrdersPage({ page: 1, pageSize: 100 })
+    return { code: 0, msg: 'ok', data: page.list }
 }
 
 export async function updateOrdersStore(updater: (list: OrderRecord[]) => OrderRecord[]) {
@@ -721,7 +713,7 @@ export async function fetchGroupOrders() {
     const [orders, activities, pickupPage] = await Promise.all([
         fetchAllPagedRows('/api/orders'),
         fetchAllPagedRows('/api/activities'),
-        fetchPickupPointsPage({ page: 1, pageSize: 100 }).catch(() => ({ list: [] as Record<string, any>[] })),
+        fetchPickupPointsPage({ page: 1, pageSize: 100 }),
     ])
     const activityTitleById = new Map<string, string>()
     for (const activity of activities) {
@@ -832,17 +824,13 @@ export async function fetchSiteCategories() {
     if (USE_MOCK) {
         return { code: 0, msg: 'ok', data: loadMockData<string[]>('pickup_site_categories', DEFAULT_SITE_CATEGORIES) }
     }
-    try {
-        const sites = await fetchPickupSites()
-        const cats = new Set<string>(['未分类'])
-        for (const site of sites.data || []) {
-            const name = String(site.category || '').trim()
-            if (name) cats.add(name)
-        }
-        return { code: 0, msg: 'ok', data: Array.from(cats) }
-    } catch {
-        return { code: 0, msg: 'ok', data: ['未分类'] }
+    const sites = await fetchPickupSites()
+    const cats = new Set<string>(['未分类'])
+    for (const site of sites.data || []) {
+        const name = String(site.category || '').trim()
+        if (name) cats.add(name)
     }
+    return { code: 0, msg: 'ok', data: Array.from(cats) }
 }
 
 export async function saveSiteCategories(list: string[]) {

@@ -102,8 +102,7 @@
 import { computed, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Location } from '@element-plus/icons-vue'
-import { defaultLocalLifeStores, type LocalLifeStoreItem } from '@/api/dtt/logisticsSupply'
-import { formatChinaMonth } from '@/utils/dttFormat'
+import { type LocalLifeStoreItem } from '@/api/dtt/logisticsSupply'
 
 const locationPresets = [
     { label: '江苏省/南通市/崇川区 · 中南城旗舰店', branch: '中南城旗舰店', region: '江苏省/南通市/崇川区' },
@@ -111,8 +110,7 @@ const locationPresets = [
     { label: '浙江省/杭州市/西湖区 · 黄龙商圈店', branch: '黄龙商圈店', region: '浙江省/杭州市/西湖区' }
 ]
 
-const currentMonth = formatChinaMonth()
-const rows = ref<LocalLifeStoreItem[]>(defaultLocalLifeStores.map(item => ({ ...item, month: currentMonth })))
+const rows = ref<LocalLifeStoreItem[]>([])
 const page = ref(1)
 const pageSize = ref(20)
 const dialogVisible = ref(false)
@@ -184,39 +182,13 @@ function saveStore() {
         ElMessage.warning('请完整填写联系电话、位置与详细地址')
         return
     }
-    const branchName = form.name.trim() || '新建分店'
-    if (editingId.value) {
-        const target = rows.value.find(r => r.id === editingId.value)
-        if (target) {
-            Object.assign(target, {
-                name: branchName,
-                region: form.region || target.region,
-                address: form.address.trim(),
-                phone: form.phone.trim()
-            })
-        }
-        ElMessage.success('门店信息已更新')
-    } else {
-        rows.value.unshift({
-            id: `ST${Date.now().toString().slice(-6)}`,
-            name: branchName,
-            region: form.region || '江苏省/南通市/崇川区',
-            address: form.address.trim(),
-            phone: form.phone.trim(),
-            month: currentMonth,
-            verifyOrderCount: 0,
-            verifyAmount: 0
-        })
-        ElMessage.success('门店已添加')
-    }
-    dialogVisible.value = false
+    ElMessage.error('本地生活门店保存接口尚未接通，未保存')
 }
 
 async function removeStore(row: LocalLifeStoreItem) {
     try {
         await ElMessageBox.confirm(`确认删除门店「${row.name}」吗？`, '提示', { type: 'warning' })
-        rows.value = rows.value.filter(r => r.id !== row.id)
-        ElMessage.success('已删除门店')
+        ElMessage.error('本地生活门店删除接口尚未接通，未删除')
     } catch {
         // canceled
     }

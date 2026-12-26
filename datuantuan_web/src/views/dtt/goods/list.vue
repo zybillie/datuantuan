@@ -91,6 +91,7 @@
 
   <!-- 主列表视图：/goods_list -->
   <div v-else class="goods-page">
+    <el-alert v-if="loadError" type="error" :closable="false" show-icon :title="loadError" style="margin-bottom: 12px" />
     <div class="ktt-card">
       <!-- 顶部标题栏 -->
       <div class="card-top-bar">
@@ -166,6 +167,7 @@
         :data="pagedGoods"
         border
         class="ktt-table"
+        :empty-text="loadError || '暂无数据'"
         @selection-change="(rows: DttGoodsItem[]) => (selectedRows = rows)"
       >
         <el-table-column type="selection" width="44" align="center" />
@@ -324,6 +326,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Setting, WarningFilled } from '@element-plus/icons-vue'
 import {
   getCategories,
+  getCategoryRecords,
   getGoodsList,
   getGoodsThumb,
   loadCategories,
@@ -331,8 +334,8 @@ import {
   saveGoodsRemote,
   deleteGoodsRemote,
   loadGoodsDetail,
-  setCategories,
-  setGoodsList,
+  renameLibraryCategoryRemote,
+  updateGoodsLibraryCategoryRemote,
   type DttGoodsItem
 } from '@/api/dtt/coreData'
 import { uploadImageFile } from '@/api/dtt/realApi'
@@ -342,6 +345,8 @@ const router = useRouter()
 const viewMode = ref<'list' | 'editGoods'>('list')
 const allGoods = ref<DttGoodsItem[]>(getGoodsList())
 const categories = ref<string[]>(getCategories())
+const categoryRecords = ref(getCategoryRecords())
+const loadError = ref('')
 const activeCategory = ref('全部')
 
 const priceRangeOptions = ['全部', '0~5元', '5~20元', '20~100元', '100~500元', '大于500元', '自定义']
@@ -420,13 +425,21 @@ function resetFilter() {
   applyFilter()
 }
 
-function persist() {
-  setGoodsList(allGoods.value)
-}
-
-async function reloadGoods() {
-  allGoods.value = await loadGoodsList()
-  categories.value = await loadCategories()
+async function reloadGoods(): Promise<boolean> {
+  try {
+    categories.value = await loadCategories()
+    categoryRecords.value = getCategoryRecords()
+    allGoods.value = await loadGoodsList()
+    loadError.value = ''
+    return true
+  } catch (err: any) {
+    allGoods.value = []
+    categories.value = []
+    categoryRecords.value = []
+    loadError.value = err?.message || '加载商品库失败'
+    ElMessage.error(loadError.value)
+    return false
+  }
 }
 
 function selectAllRows() {
@@ -449,14 +462,27 @@ function handleBatchCategory() {
   batchCatDialogVisible.value = true
 }
 
-function confirmBatchCategory() {
-  const ids = new Set(selectedRows.value.map(r => r.id))
-  allGoods.value.forEach(g => {
-    if (ids.has(g.id)) g.category = batchTargetCat.value
-  })
-  persist()
-  batchCatDialogVisible.value = false
-  ElMessage.success('批量分类成功')
+async function confirmBatchCategory() {
+  const target = categoryRecords.value.find((item) => item.name === batchTargetCat.value)
+  if (!target) {
+    ElMessage.error('未找到目标分类，批量分类失败')
+    return
+  }
+  try {
+    for (const row of selectedRows.value) {
+      await updateGoodsLibraryCategoryRemote(row.id, target.id)
+    }
+    batchCatDialogVisible.value = false
+    const refreshed = await reloadGoods()
+    if (!refreshed) {
+      ElMessage.error('批量分类已提交，但刷新商品列表失败')
+      return
+    }
+    ElMessage.success('批量分类成功')
+  } catch (err: any) {
+    await reloadGoods()
+    ElMessage.error(err?.message || '批量分类失败')
+  }
 }
 
 function handleBatchDelete() {
@@ -489,7 +515,11 @@ async function duplicateGoods(row: DttGoodsItem) {
       image: row.image,
       images: row.images || (row.image ? [row.image] : [])
     })
-    await reloadGoods()
+    const refreshed = await reloadGoods()
+    if (!refreshed) {
+      ElMessage.error('商品已复制，但刷新商品列表失败')
+      return
+    }
     ElMessage.success('已复制商品')
   } catch (err: any) {
     ElMessage.error(err?.message || '复制商品失败')
@@ -505,7 +535,11 @@ function deleteGoods(ids: string[]) {
     .then(async () => {
       try {
         await deleteGoodsRemote(ids)
-        await reloadGoods()
+        const refreshed = await reloadGoods()
+        if (!refreshed) {
+          ElMessage.error('商品已删除，但刷新商品列表失败')
+          return
+        }
         ElMessage.success('删除成功')
       } catch (err: any) {
         ElMessage.error(err?.message || '删除失败')
@@ -627,8 +661,12 @@ async function saveGoods() {
       image: goodsForm.images[0],
       images: [...goodsForm.images]
     }, editingId.value)
-    await reloadGoods()
+    const refreshed = await reloadGoods()
     viewMode.value = 'list'
+    if (!refreshed) {
+      ElMessage.error(editingId.value ? '商品已修改，但刷新商品列表失败' : '商品已添加，但刷新商品列表失败')
+      return
+    }
     ElMessage.success(editingId.value ? '商品已修改' : '商品已添加')
   } catch (err: any) {
     ElMessage.error(err?.message || '保存商品失败')
@@ -652,11 +690,13 @@ function confirmImportFromGroup() {
 // 分类管理
 const categoryDialogVisible = ref(false)
 const editableCategories = ref<string[]>([])
+const originalCategoryRecords = ref<Array<{ id: number; name: string }>>([])
 const editingCatIndex = ref<number | null>(null)
 const editingCatValue = ref('')
 
 function openCategoryManage() {
   editableCategories.value = [...categories.value]
+  originalCategoryRecords.value = categoryRecords.value.map((item) => ({ ...item }))
   editingCatIndex.value = null
   categoryDialogVisible.value = true
 }
@@ -694,11 +734,25 @@ watch(
   }
 )
 
-function confirmCategoryManage() {
-  categories.value = [...editableCategories.value]
-  setCategories(categories.value)
-  categoryDialogVisible.value = false
-  ElMessage.success('分类已保存')
+async function confirmCategoryManage() {
+  try {
+    for (let idx = 0; idx < editableCategories.value.length; idx += 1) {
+      const nextName = String(editableCategories.value[idx] || '').trim()
+      const original = originalCategoryRecords.value[idx]
+      if (!original || !nextName || nextName === original.name) continue
+      await renameLibraryCategoryRemote(original.id, nextName)
+    }
+    categoryDialogVisible.value = false
+    const refreshed = await reloadGoods()
+    if (!refreshed) {
+      ElMessage.error('分类已提交，但刷新分类列表失败')
+      return
+    }
+    ElMessage.success('分类已保存')
+  } catch (err: any) {
+    await reloadGoods()
+    ElMessage.error(err?.message || '分类保存失败')
+  }
 }
 </script>
 

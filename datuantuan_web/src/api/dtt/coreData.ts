@@ -9,6 +9,7 @@ import {
   fetchGoodsDetail,
   fetchGoodsPage,
   fetchLibraryCategories,
+  updateLibraryCategoryApi,
   updateActivityApi,
   updateActivityStatusApi,
   updateGoodsApi,
@@ -24,6 +25,7 @@ export interface DttGoodsItem {
   originalPrice: number
   spec: string
   category: string
+  libraryCategoryId?: number | null
   stock: number
   status: '销售中' | '已下架'
   isTop?: boolean
@@ -44,7 +46,7 @@ export interface DttGroupActivity {
   title: string
   type: '普通团购' | '预售团购' | '报名活动' | '卡券团购' | '帮卖团购' | '秒杀团购' | '报名接龙'
   category: string
-  status: '进行中' | '未开始' | '已结束' | '回收站'
+  status: '进行中' | '未开始' | '已结束' | '回收站' | '待审核' | '隐藏' | '草稿'
   publishTime: string
   endTime: string
   goodsIds: string[]
@@ -309,12 +311,16 @@ const DEFAULT_SHOP_INFO: DttShopInfo = {
 }
 
 let categoriesCache: string[] | null = null
+let categoryRecordsCache: Array<{ id: number; name: string }> | null = null
 let goodsCache: DttGoodsItem[] | null = null
 let groupsCache: DttGroupActivity[] | null = null
 let shopCache: DttShopInfo | null = null
 
 export function getCategories(): string[] {
   return categoriesCache ?? (USE_MOCK ? loadMockData<string[]>('core_categories_v2', DEFAULT_CATEGORIES) : [])
+}
+export function getCategoryRecords(): Array<{ id: number; name: string }> {
+  return categoryRecordsCache ?? []
 }
 export function setCategories(list: string[]): void {
   categoriesCache = list
@@ -324,16 +330,29 @@ export function setCategories(list: string[]): void {
 export async function loadCategories(): Promise<string[]> {
   if (USE_MOCK) {
     categoriesCache = loadMockData<string[]>('core_categories_v2', DEFAULT_CATEGORIES)
+    categoryRecordsCache = categoriesCache.map((name, idx) => ({ id: idx + 1, name }))
     return categoriesCache
   }
   try {
     const list = await fetchLibraryCategories()
+    categoryRecordsCache = list
     categoriesCache = list.map((c) => c.name)
     return categoriesCache
-  } catch {
-    categoriesCache = loadMockData<string[]>('core_categories_v2', DEFAULT_CATEGORIES)
-    return categoriesCache
+  } catch (err) {
+    categoriesCache = []
+    categoryRecordsCache = []
+    throw err
   }
+}
+
+export async function renameLibraryCategoryRemote(id: number, name: string) {
+  if (USE_MOCK) return null
+  return updateLibraryCategoryApi(id, name)
+}
+
+export async function updateGoodsLibraryCategoryRemote(goodsId: string, libraryCategoryId: number) {
+  if (USE_MOCK) return null
+  return updateGoodsApi(goodsId, { libraryCategoryId })
 }
 
 export function getGoodsList(): DttGoodsItem[] {
@@ -351,11 +370,16 @@ export async function loadGoodsList(): Promise<DttGoodsItem[]> {
   }
   try {
     const page = await fetchGoodsPage({ page: 1, pageSize: 100 })
-    goodsCache = page.list
+    const nameById = new Map((categoryRecordsCache || []).map((c) => [c.id, c.name]))
+    goodsCache = page.list.map((item) => {
+      const libId = item.libraryCategoryId
+      const libName = libId != null ? nameById.get(Number(libId)) : ''
+      return libName ? { ...item, category: libName } : item
+    })
     return goodsCache
-  } catch {
-    goodsCache = loadMockData<DttGoodsItem[]>('core_goods_v3', DEFAULT_GOODS)
-    return goodsCache
+  } catch (err) {
+    goodsCache = []
+    throw err
   }
 }
 
@@ -424,9 +448,9 @@ export async function loadGroupList(): Promise<DttGroupActivity[]> {
     const page = await fetchActivitiesPage({ page: 1, pageSize: 100 })
     groupsCache = page.list
     return groupsCache
-  } catch {
-    groupsCache = loadMockData<DttGroupActivity[]>('core_groups', DEFAULT_GROUPS)
-    return groupsCache
+  } catch (err) {
+    groupsCache = []
+    throw err
   }
 }
 
@@ -434,12 +458,8 @@ export async function loadGroupDetail(id: string): Promise<DttGroupActivity | nu
   if (USE_MOCK) {
     return getGroupList().find((g) => g.id === id) || null
   }
-  try {
-    const detail = await fetchActivityDetail(id)
-    return detail.activity
-  } catch {
-    return getGroupList().find((g) => g.id === id) || null
-  }
+  const detail = await fetchActivityDetail(id)
+  return detail.activity
 }
 
 export async function saveGroupRemote(form: {
@@ -451,16 +471,12 @@ export async function saveGroupRemote(form: {
 }, editingId?: string | null) {
   if (USE_MOCK) return null
   if (editingId) {
-    try {
-      await updateActivityApi(editingId, {
-        title: form.title,
-        description: form.category,
-        endTime: form.endTime,
-        status: activityStatusToCode(form.status),
-      })
-    } catch {
-      await updateActivityStatusApi(editingId, activityStatusToCode(form.status))
-    }
+    await updateActivityApi(editingId, {
+      title: form.title,
+      description: form.category,
+      endTime: form.endTime,
+      status: activityStatusToCode(form.status),
+    })
     return loadGroupDetail(editingId)
   }
   const goods = form.goodsIds

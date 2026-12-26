@@ -36,8 +36,8 @@
                     </button>
                 </nav>
                 <div class="shop-user">
-                    <el-avatar :size="24" style="background: rgba(255,255,255,0.28); color: #fff; font-size: 12px">赢</el-avatar>
-                    <span>赢在运气</span>
+                    <el-avatar :size="24" style="background: rgba(255,255,255,0.28); color: #fff; font-size: 12px">{{ shopInitial }}</el-avatar>
+                    <span>{{ shopName || '未登录' }}</span>
                 </div>
             </div>
         </header>
@@ -250,7 +250,7 @@
                 <div class="white-card">
                     <div class="sub-head">
                         <span class="sub-title">快递模板设置</span>
-                        <el-button type="primary" @click="templateConfigured = true; ElMessage.success('已新增默认快递模板')">新增快递模板</el-button>
+                        <el-button type="primary" @click="ElMessage.error('快递模板保存接口尚未接通，未保存')">新增快递模板</el-button>
                     </div>
                     <el-table :data="templateList" border empty-text="暂无快递模板">
                         <el-table-column prop="name" label="模板名称" min-width="180" />
@@ -265,7 +265,7 @@
                 <div class="white-card">
                     <div class="sub-head">
                         <span class="sub-title">电子面单账号设置</span>
-                        <el-button type="primary" @click="accountBound = true; ElMessage.success('已完成电子面单账号绑定')">绑定面单账号</el-button>
+                        <el-button type="primary" @click="ElMessage.error('电子面单账号绑定接口尚未接通，未保存')">绑定面单账号</el-button>
                     </div>
                     <el-table :data="accountList" border empty-text="暂未绑定电子面单账号">
                         <el-table-column prop="company" label="快递公司" width="140" />
@@ -306,12 +306,15 @@ import { ElMessage } from 'element-plus'
 import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
 import { type PrintOrderItem } from '@/api/dtt/logisticsSupply'
 import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
+import { fetchCurrentUser } from '@/api/dtt/request'
 import { chinaDateTimeRangeDaysAgo } from '@/utils/dttFormat'
 
 const router = useRouter()
 const topTab = ref<'print' | 'template' | 'account'>('print')
 const accountBound = ref(false)
 const templateConfigured = ref(false)
+const shopName = ref('')
+const shopInitial = computed(() => (shopName.value ? shopName.value.slice(0, 1) : '团'))
 const tutorialVisible = ref(false)
 const printMode = ref<'order' | 'goods'>('order')
 const sortBy = ref('time')
@@ -355,18 +358,15 @@ async function loadPendingOrders() {
     try {
         const res = await fetchOrders()
         rows.value = (res.data || []).map(mapOrderToPrintRow)
-    } catch {
+    } catch (err: any) {
         rows.value = []
+        ElMessage.error(err?.message || '加载待打印订单失败')
     }
 }
 const selectedRows = ref<PrintOrderItem[]>([])
 
-const templateList = ref([
-    { name: '中通标准一联单（76×130）', company: '中通快递', size: '76×130mm', status: '启用中' }
-])
-const accountList = ref([
-    { company: '中通快递', branch: '南通崇川网点', balance: 500, status: '未绑定' }
-])
+const templateList = ref<Array<{ name: string; company: string; size: string; status: string }>>([])
+const accountList = ref<Array<{ company: string; branch: string; balance: number; status: string }>>([])
 
 const query = reactive({
     activityTitle: '',
@@ -433,8 +433,15 @@ function handleBatchPrint() {
     ElMessage.warning('您还未安装或运行大团团打印组件，请先安装或者运行，然后按F5刷新页面')
 }
 
-onMounted(() => {
+onMounted(async () => {
     void loadPendingOrders()
+    try {
+        const me = await fetchCurrentUser()
+        shopName.value = String(me?.shopName || me?.shop_name || me?.nickname || '')
+    } catch (err: any) {
+        shopName.value = ''
+        ElMessage.error(err?.message || '加载店铺信息失败')
+    }
 })
 </script>
 

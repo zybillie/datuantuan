@@ -29,7 +29,7 @@
                 <el-table-column label="操作" width="150" fixed="right">
                     <template #default="{ row }">
                         <el-button link type="primary" @click="toggleStatus(row)">{{ row.enabled ? '停用' : '启用' }}</el-button>
-                        <el-button link type="success" @click="ElMessage.success(`已复制「${row.name}」活码链接`)">复制链接</el-button>
+                        <el-button link type="success" @click="ElMessage.error(`企微活码链接接口尚未接通，未复制「${row.name}」`)">复制链接</el-button>
                     </template>
                 </el-table-column>
             </el-table>
@@ -61,7 +61,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
 
@@ -75,11 +74,7 @@ interface LiveCodeRow {
     enabled: boolean
 }
 
-const KEY = 'dtt_work_wechat_live_code_v1'
-const rows = ref<LiveCodeRow[]>(loadMockData<LiveCodeRow[]>(KEY, [
-    { id: 'lc1', name: '小程序首页加群活码', channel: '小程序首页', staffs: '陈运营、林助手', autoTag: '首页新客', scanCount: 1284, enabled: true },
-    { id: 'lc2', name: '快递包裹售后卡活码', channel: '包裹随箱卡', staffs: '王客服、赵售后', autoTag: '包裹复购客', scanCount: 862, enabled: true }
-]))
+const rows = ref<LiveCodeRow[]>([])
 
 const keyword = ref('')
 const dialogVisible = ref(false)
@@ -102,24 +97,11 @@ function submitCreate() {
         ElMessage.warning('请填写活码名称与接待员工')
         return
     }
-    rows.value.unshift({
-        id: `lc_${Date.now()}`,
-        name: form.name.trim(),
-        channel: form.channel.trim() || '默认渠道',
-        staffs: form.staffs.trim(),
-        autoTag: form.autoTag.trim() || '企微新客',
-        scanCount: 0,
-        enabled: true
-    })
-    saveMockData(KEY, rows.value)
-    dialogVisible.value = false
-    ElMessage.success('员工活码已创建')
+    ElMessage.error('企微活码创建接口尚未接通，未保存')
 }
 
-function toggleStatus(row: LiveCodeRow) {
-    row.enabled = !row.enabled
-    saveMockData(KEY, rows.value)
-    ElMessage.success(row.enabled ? '已启用活码' : '已停用活码')
+function toggleStatus(_row: LiveCodeRow) {
+    ElMessage.error('企微活码状态保存接口尚未接通，未保存')
 }
 </script>
 

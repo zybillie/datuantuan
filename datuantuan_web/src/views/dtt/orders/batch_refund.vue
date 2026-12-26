@@ -12,14 +12,14 @@
             <div class="refund-filter-row">
                 <div class="refund-filter-item">
                     <span class="refund-label">活动名称</span>
-                    <el-select v-model="filters.activity" style="width: 240px">
-                        <el-option label="（店铺）我的好货" value="（店铺）我的好货" />
+                    <el-select v-model="filters.activity" placeholder="全部活动" clearable style="width: 240px">
+                        <el-option v-for="name in activityOptions" :key="name" :label="name" :value="name" />
                     </el-select>
                 </div>
                 <div class="refund-filter-item">
                     <span class="refund-label">商品名称</span>
                     <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable style="width: 240px">
-                        <el-option label="邻里代取快递服务" value="邻里代取快递服务" />
+                        <el-option v-for="name in goodsOptions" :key="name" :label="name" :value="name" />
                     </el-select>
                 </div>
                 <div class="refund-filter-item">
@@ -34,7 +34,7 @@
                 <div class="refund-filter-item">
                     <span class="refund-label">团长名称</span>
                     <el-select v-model="filters.ownerName" placeholder="请选择团长名称" clearable style="width: 240px">
-                        <el-option label="鲜果邻里严选" value="鲜果邻里严选" />
+                        <el-option v-for="name in ownerOptions" :key="name" :label="name" :value="name" />
                     </el-select>
                 </div>
                 <div class="refund-filter-item">
@@ -190,10 +190,8 @@ const orderStatusOptions = [
     '部分提货',
     '已提货'
 ]
-const siteOptions: string[] = []
-
 const filters = reactive({
-    activity: '（店铺）我的好货',
+    activity: '',
     goodsName: '',
     orderStatus: '',
     ownerName: '',
@@ -217,7 +215,7 @@ async function loadRefundOrders() {
             const unitPrice = qty > 0 ? Number((paid / qty).toFixed(2)) : paid
             return {
                 id: String(item.id),
-                ownerName: item.ownerName || '团长',
+                ownerName: item.ownerName || '',
                 followNo: Number(String(item.followNo || '').replace('#', '')) || 0,
                 nickname: item.nickname || '',
                 activity: item.activityTitle || '',
@@ -241,10 +239,16 @@ async function loadRefundOrders() {
     }
 }
 
+const activityOptions = computed(() => Array.from(new Set(orders.value.map(item => item.activity).filter(Boolean))))
+const goodsOptions = computed(() => Array.from(new Set(orders.value.map(item => item.goodsName).filter(Boolean))))
+const ownerOptions = computed(() => Array.from(new Set(orders.value.map(item => item.ownerName).filter(Boolean))))
+const siteOptions = computed(() => Array.from(new Set(orders.value.map(item => item.pickupSite).filter(Boolean))))
+
 const filteredOrders = computed(() => {
     return orders.value.filter(item => {
         if (activeTab.value === '待退款' && item.refundStatus === '已退款') return false
         if (activeTab.value === '已退款' && item.refundStatus !== '已退款') return false
+        if (filters.activity && item.activity !== filters.activity) return false
         if (filters.goodsName && item.goodsName !== filters.goodsName) return false
         if (filters.ownerName && item.ownerName !== filters.ownerName) return false
         if (filters.pickupSite && item.pickupSite !== filters.pickupSite) return false

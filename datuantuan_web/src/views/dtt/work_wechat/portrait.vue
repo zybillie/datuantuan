@@ -19,7 +19,7 @@
                     <el-option label="潜力帮卖团长" value="潜力帮卖团长" />
                     <el-option label="大额团员" value="大额团员" />
                 </el-select>
-                <el-button type="primary" color="#07c160" @click="ElMessage.success('已同步最新企微客户画像')">同步客户数据</el-button>
+                <el-button type="primary" color="#07c160" @click="ElMessage.error('企微客户画像同步接口尚未接通，未同步')">同步客户数据</el-button>
             </div>
 
             <el-table :data="filteredRows" border stripe style="margin-top: 16px">
@@ -73,14 +73,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
-import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
-
-function daysAgoMinute(days: number) {
-    return formatChinaDateTimeMinute(new Date(Date.now() - days * 24 * 60 * 60 * 1000))
-}
 
 interface PortraitRow {
     id: string
@@ -94,12 +88,7 @@ interface PortraitRow {
     lastOrderAt: string
 }
 
-const KEY = 'dtt_work_wechat_portrait_v1'
-const rows = ref<PortraitRow[]>(loadMockData<PortraitRow[]>(KEY, [
-    { id: 'p1', wxName: '林晓梅-碧桂园3期', kttName: '林女士（VIP3）', totalSpend: '4,860.50', groupCount: 44, helpSellCount: 6, tags: ['高复购回头客', '生鲜偏好'], owner: '陈运营', lastOrderAt: daysAgoMinute(4) },
-    { id: 'p2', wxName: '周太太爱买菜', kttName: '周敏', totalSpend: '3,128.00', groupCount: 29, helpSellCount: 12, tags: ['潜力帮卖团长', '大额团员'], owner: '王客服', lastOrderAt: daysAgoMinute(3) },
-    { id: 'p3', wxName: '阿杰生鲜采购', kttName: '张杰', totalSpend: '6,490.00', groupCount: 52, helpSellCount: 0, tags: ['大额团员', '生鲜偏好'], owner: '陈运营', lastOrderAt: daysAgoMinute(5) }
-]))
+const rows = ref<PortraitRow[]>([])
 
 const keyword = ref('')
 const selectedTag = ref('')
@@ -130,10 +119,7 @@ function openTagEdit(row: PortraitRow) {
 
 function saveTags() {
     if (!currentRow.value) return
-    currentRow.value.tags = [...editingTags.value]
-    saveMockData(KEY, rows.value)
-    tagDialogVisible.value = false
-    ElMessage.success('客户标签已更新')
+    ElMessage.error('企微客户标签保存接口尚未接通，未保存')
 }
 </script>
 

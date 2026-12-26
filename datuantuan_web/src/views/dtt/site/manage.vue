@@ -60,7 +60,8 @@
                 <el-button @click="handleBatchInvalid">批量作废</el-button>
             </div>
 
-            <el-table :data="pagedSites" border style="width: 100%" empty-text="暂无数据" @selection-change="onSelectionChange">
+            <el-alert v-if="loadError" type="error" :closable="false" show-icon :title="loadError" style="margin-bottom: 12px" />
+            <el-table :data="pagedSites" border style="width: 100%" :empty-text="loadError || '暂无数据'" @selection-change="onSelectionChange">
                 <el-table-column type="selection" width="44" />
                 <el-table-column prop="name" label="提货点" min-width="140" />
                 <el-table-column label="详细地址" min-width="170">
@@ -137,7 +138,12 @@
                 </el-form-item>
                 <el-form-item label="分类">
                     <el-select v-model="form.category" placeholder=" " style="width: 100%">
-                        <el-option label="未分类" value="未分类" />
+                        <el-option
+                            v-for="cat in categories.filter(c => c !== '全部')"
+                            :key="cat"
+                            :label="cat"
+                            :value="cat"
+                        />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="自提点团长">
@@ -195,6 +201,7 @@ import {
     updatePickupPointApi,
     uploadImageFile
 } from '@/api/dtt/realApi'
+import { exportCsv } from '@/api/dtt/orders'
 import { fenToYuan } from '@/api/dtt/money'
 import { chinaDateRangeDaysAgo } from '@/utils/dttFormat'
 
@@ -222,6 +229,7 @@ const filters = reactive({
 })
 
 const sites = ref<SiteItem[]>([])
+const loadError = ref('')
 
 const selectedIds = ref<string[]>([])
 const page = ref(1)
@@ -302,34 +310,26 @@ function mapSiteRow(row: Record<string, any>): SiteItem {
     }
 }
 
-async function loadSites() {
+async function loadSites(): Promise<boolean> {
     try {
         const page = await fetchPickupPointsPage()
         sites.value = (page.list || []).map(mapSiteRow)
         const cats = new Set(sites.value.map(s => s.category).filter(Boolean))
         cats.add('未分类')
         categories.value = ['全部', ...Array.from(cats)]
+        loadError.value = ''
+        return true
     } catch (err: any) {
         sites.value = []
-        ElMessage.error(err?.message || '加载自提点失败')
+        categories.value = ['全部', '未分类']
+        loadError.value = err?.message || '加载自提点失败'
+        ElMessage.error(loadError.value)
+        return false
     }
 }
 
 async function saveCategories() {
-    categories.value = ['全部', ...categoryDraft.value]
-    if (!categories.value.includes(filters.category)) filters.category = '全部'
-    try {
-        for (const site of sites.value) {
-            if (!categoryDraft.value.includes(site.category)) {
-                site.category = '未分类'
-            }
-        }
-        await loadSites()
-        categoryDialogVisible.value = false
-        ElMessage.success('分类已保存')
-    } catch (err: any) {
-        ElMessage.error(err?.message || '保存分类失败')
-    }
+    ElMessage.error('自提点分类保存接口尚未接通，未保存')
 }
 
 function onSelectionChange(rows: SiteItem[]) {
@@ -345,6 +345,28 @@ function resetFilters() {
 }
 
 function handleExport() {
+    if (loadError.value) {
+        ElMessage.error('自提点列表加载失败，无法导出')
+        return
+    }
+    if (!filteredSites.value.length) {
+        ElMessage.error('当前没有可导出的自提点数据')
+        return
+    }
+    exportCsv(
+        'datuantuan-pickup-points.csv',
+        ['提货点', '位置', '详细地址', '联系人', '电话', '负责团长', '分类', '状态'],
+        filteredSites.value.map((row) => [
+            row.name,
+            row.location,
+            row.address,
+            row.contact,
+            row.phone,
+            row.leader,
+            row.category,
+            row.status
+        ])
+    )
     ElMessage.success('已导出 ' + filteredSites.value.length + ' 条自提点数据')
 }
 
@@ -389,6 +411,10 @@ async function saveSite() {
         return
     }
     const region = splitPickupLocation(form.location.trim())
+    if (form.category && form.category !== '未分类') {
+        ElMessage.error('自提点分类保存接口尚未接通，未保存')
+        return
+    }
     const payload = {
         name: form.name.trim(),
         address: form.address.trim(),
@@ -401,28 +427,31 @@ async function saveSite() {
     try {
         if (editingId.value) {
             await updatePickupPointApi(editingId.value, payload)
-            ElMessage.success('提货点已修改')
         } else {
             await createPickupPointApi(payload)
-            ElMessage.success('提货点已添加')
         }
         dialogVisible.value = false
-        await loadSites()
+        const refreshed = await loadSites()
+        if (!refreshed) {
+            ElMessage.error(editingId.value ? '提货点已修改，但刷新列表失败' : '提货点已添加，但刷新列表失败')
+            return
+        }
+        ElMessage.success(editingId.value ? '提货点已修改' : '提货点已添加')
     } catch (err: any) {
         ElMessage.error(err?.message || '保存提货点失败')
     }
 }
 
 async function toggleInvalid(row: SiteItem) {
+    const invalidating = row.status === '可用自提点'
     try {
-        if (row.status === '可用自提点') {
-            await updatePickupPointApi(row.id, { status: 0 })
-            ElMessage.success('已作废该提货点')
-        } else {
-            await updatePickupPointApi(row.id, { status: 1 })
-            ElMessage.success('已恢复该提货点')
+        await updatePickupPointApi(row.id, { status: invalidating ? 0 : 1 })
+        const refreshed = await loadSites()
+        if (!refreshed) {
+            ElMessage.error('自提点状态已更新，但刷新列表失败')
+            return
         }
-        await loadSites()
+        ElMessage.success(invalidating ? '已作废该提货点' : '已恢复该提货点')
     } catch (err: any) {
         ElMessage.error(err?.message || '更新自提点状态失败')
     }
@@ -434,13 +463,8 @@ function handleSetLeader(row: SiteItem) {
         confirmButtonText: '确定',
         cancelButtonText: '取消'
     })
-        .then(async ({ value }) => {
-            try {
-                row.leader = value.trim()
-                ElMessage.success('已更新负责团长')
-            } catch (err: any) {
-                ElMessage.error(err?.message || '更新负责团长失败')
-            }
+        .then(async () => {
+            ElMessage.error('设置负责团长接口尚未接通，未保存')
         })
         .catch(() => {})
 }
@@ -450,17 +474,7 @@ async function handleBatchCategory() {
         ElMessage.warning('请先选择自提点')
         return
     }
-    const target = filters.category !== '全部' ? filters.category : '未分类'
-    try {
-        sites.value.forEach(site => {
-            if (selectedIds.value.includes(site.id)) site.category = target
-        })
-        selectedIds.value = []
-        await loadSites()
-        ElMessage.success('已更新所选自提点分类')
-    } catch (err: any) {
-        ElMessage.error(err?.message || '批量修改分类失败')
-    }
+    ElMessage.error('批量修改自提点分类接口尚未接通，未保存')
 }
 
 async function handleBatchInvalid() {
@@ -473,7 +487,11 @@ async function handleBatchInvalid() {
             await updatePickupPointApi(id, { status: 0 })
         }
         selectedIds.value = []
-        await loadSites()
+        const refreshed = await loadSites()
+        if (!refreshed) {
+            ElMessage.error('自提点已作废，但刷新列表失败')
+            return
+        }
         ElMessage.success('已批量作废所选自提点')
     } catch (err: any) {
         ElMessage.error(err?.message || '批量作废失败')

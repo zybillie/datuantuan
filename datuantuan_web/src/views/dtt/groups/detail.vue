@@ -2,9 +2,9 @@
   <div class="group-detail-page">
     <!-- 不存在的团购 ID：明确展示空态/未找到提示并返回 -->
     <el-card v-if="!activity" shadow="never" class="not-found-card">
-      <el-empty description="未找到该团购活动" :image-size="100">
+      <el-empty :description="loadError || '未找到该团购活动'" :image-size="100">
         <p class="not-found-desc">
-          团购活动 ID「{{ routeId }}」不存在或已被删除，请确认链接是否正确。
+          {{ loadError || `团购活动 ID「${routeId}」不存在或已被删除，请确认链接是否正确。` }}
         </p>
         <el-button type="success" @click="router.push('/groups')">返回团购列表</el-button>
       </el-empty>
@@ -156,9 +156,8 @@ import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { getGoodsList, getGroupList, loadGoodsList, loadGroupDetail, loadGroupList, updateGroupStatusRemote, type DttGroupActivity } from '@/api/dtt/coreData'
+import { fetchOrdersPage } from '@/api/dtt/realApi'
 import { getGoodsImage } from '@/utils/dttMedia'
-import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
-
 interface FollowRecord {
   id: string
   buyer: string
@@ -173,6 +172,8 @@ const router = useRouter()
 const groups = ref<DttGroupActivity[]>(getGroupList())
 const allGoods = ref(getGoodsList())
 const goodsTab = ref('goods')
+const loadError = ref('')
+const followRecords = ref<FollowRecord[]>([])
 
 const routeId = computed(() => String(route.params.id || ''))
 
@@ -189,17 +190,38 @@ onMounted(async () => {
   timer = window.setInterval(() => {
     nowTs.value = Date.now()
   }, 1000)
-  allGoods.value = await loadGoodsList()
-  groups.value = await loadGroupList()
-  if (routeId.value) {
-    const detail = await loadGroupDetail(routeId.value)
-    if (detail) {
-      const idx = groups.value.findIndex((g) => g.id === detail.id)
-      if (idx >= 0) groups.value[idx] = detail
-      else groups.value.unshift(detail)
+  try {
+    allGoods.value = await loadGoodsList()
+    groups.value = await loadGroupList()
+    if (routeId.value) {
+      const detail = await loadGroupDetail(routeId.value)
+      if (detail) {
+        const idx = groups.value.findIndex((g) => g.id === detail.id)
+        if (idx >= 0) groups.value[idx] = detail
+        else groups.value.unshift(detail)
+      }
+      await loadFollowRecords(routeId.value)
     }
+    loadError.value = ''
+  } catch (err: any) {
+    allGoods.value = []
+    groups.value = []
+    followRecords.value = []
+    loadError.value = err?.message || '加载团购详情失败'
+    ElMessage.error(loadError.value)
   }
 })
+
+async function loadFollowRecords(activityId: string) {
+  const page = await fetchOrdersPage({ page: 1, pageSize: 100, activityId })
+  followRecords.value = (page.list || []).map((row) => ({
+    id: String(row.id),
+    buyer: String(row.nickname || row.receiverName || '团员'),
+    time: String(row.orderTime || ''),
+    goodsName: String(row.goodsName || ''),
+    qty: Number(row.quantity || 1)
+  }))
+}
 
 onUnmounted(() => {
   if (timer !== undefined) window.clearInterval(timer)
@@ -260,37 +282,6 @@ function getGoodsSoldCount(idx: number) {
   return idx === 0 ? total - share * (len - 1) : share
 }
 
-// 按不同团购 ID 维护对应跟团记录
-const PRESET_FOLLOW_RECORDS: Record<string, FollowRecord[]> = {
-  act_1: [
-    { id: 'f_act1_1', buyer: '林晓雯', time: '今天 14:26', goodsName: '丹东99红颜草莓 现摘大果 2斤礼盒装', qty: 2 },
-    { id: 'f_act1_2', buyer: '陈志强', time: '今天 11:08', goodsName: '四川眉山爱媛38号果冻橙 5斤装', qty: 1 },
-    { id: 'f_act1_3', buyer: '周小雅', time: '昨天 19:42', goodsName: '丹东99红颜草莓 现摘大果 2斤礼盒装', qty: 1 },
-    { id: 'f_act1_4', buyer: '王建国', time: '昨天 16:15', goodsName: '四川眉山爱媛38号果冻橙 5斤装', qty: 2 }
-  ],
-  act_2: [
-    { id: 'f_act2_1', buyer: '赵敏', time: '今天 13:15', goodsName: '黑龙江五常稻花香2号当季新米 10斤真空装', qty: 1 },
-    { id: 'f_act2_2', buyer: '刘海涛', time: '昨天 20:30', goodsName: '维达超韧4层加厚抽纸 24包整箱装', qty: 2 },
-    { id: 'f_act2_3', buyer: '孙丽华', time: '昨天 15:05', goodsName: '黑龙江五常稻花香2号当季新米 10斤真空装', qty: 2 }
-  ]
-}
-
-const followRecords = computed<FollowRecord[]>(() => {
-  if (!activity.value) return []
-  const preset = PRESET_FOLLOW_RECORDS[activity.value.id]
-  if (preset) return preset
-  if (activity.value.orderCount <= 0) return []
-  const primaryGoods = relatedGoods.value[0]?.title || activity.value.title
-  const buyers = ['张伟', '李娜', '王芳']
-  const count = Math.min(activity.value.orderCount, buyers.length)
-  return Array.from({ length: count }, (_, idx) => ({
-    id: `f_${activity.value!.id}_${idx + 1}`,
-    buyer: buyers[idx],
-    time: idx === 0 ? '今天' : '昨天',
-    goodsName: relatedGoods.value[idx % Math.max(1, relatedGoods.value.length)]?.title || primaryGoods,
-    qty: 1
-  }))
-})
 
 const newComment = ref('')
 const commentsByGroup = reactive<Record<string, Array<{ id: string; author: string; time: string; content: string }>>>({})
@@ -307,17 +298,7 @@ function addComment() {
     ElMessage.warning('请输入留言内容')
     return
   }
-  if (!commentsByGroup[activity.value.id]) {
-    commentsByGroup[activity.value.id] = []
-  }
-  commentsByGroup[activity.value.id].unshift({
-    id: `c_${Date.now()}`,
-    author: '团长',
-    time: formatChinaDateTimeMinute(),
-    content: text
-  })
-  newComment.value = ''
-  ElMessage.success('留言已添加')
+  ElMessage.error('团购留言保存接口尚未接通，未保存')
 }
 
 function openOrdersInNewTab() {
@@ -336,8 +317,13 @@ function handleManageCommand(cmd: string) {
   const target = groups.value.find((g) => g.id === activity.value!.id)
   if (cmd === 'end' && target) {
     updateGroupStatusRemote(target.id, '已结束').then(async () => {
-      groups.value = await loadGroupList()
-      ElMessage.success('已结束该团购')
+      try {
+        groups.value = await loadGroupList()
+        ElMessage.success('已结束该团购')
+      } catch (err: any) {
+        groups.value = []
+        ElMessage.error(err?.message || '加载团购详情失败')
+      }
     }).catch((err: any) => ElMessage.error(err?.message || '结束失败'))
     return
   }
@@ -348,15 +334,18 @@ function handleManageCommand(cmd: string) {
     }).catch((err: any) => ElMessage.error(err?.message || '操作失败'))
     return
   }
-  const map: Record<string, string> = {
-    bindSupplier: '已打开关联供货商设置',
-    edit: '请返回团购列表编辑团信息',
-    copy: '已复制团购活动',
-    hide: '已隐藏该团购',
-    mark: '已更新团购标记',
-    logs: '当前团购共有 1 条发布操作记录'
+  if (cmd === 'edit') {
+    ElMessage.info('请返回团购列表编辑团信息')
+    return
   }
-  ElMessage.info(map[cmd] || '操作已执行')
+  const failMap: Record<string, string> = {
+    bindSupplier: '关联供货商接口尚未接通，未保存',
+    copy: '复制团购请在列表页操作，当前页未复制',
+    hide: '隐藏团接口尚未接通，未隐藏',
+    mark: '团购标记保存接口尚未接通，未保存',
+    logs: '团购操作日志接口尚未接通'
+  }
+  ElMessage.error(failMap[cmd] || '当前操作接口尚未接通，未保存')
 }
 </script>
 

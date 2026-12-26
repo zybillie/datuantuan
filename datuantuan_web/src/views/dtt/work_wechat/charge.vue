@@ -56,7 +56,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { loadMockData, saveMockData } from '@/api/dtt/mockStore'
 import WorkWechatLanding from './WorkWechatLanding.vue'
 import { workWechatState, deactivateWorkWechat } from './workWechatStore'
 
@@ -69,13 +68,7 @@ interface StaffSeat {
     active: boolean
 }
 
-const KEY = 'dtt_work_wechat_charge_v1'
-const rows = ref<StaffSeat[]>(loadMockData<StaffSeat[]>(KEY, [
-    { id: 's1', name: '陈运营', dept: '社群运营部', account: 'chen_ops', customerCount: 4820, active: true },
-    { id: 's2', name: '王客服', dept: '售后客服部', account: 'wang_cs', customerCount: 3190, active: true },
-    { id: 's3', name: '林助手', dept: '社群运营部', account: 'lin_helper', customerCount: 2640, active: true },
-    { id: 's4', name: '赵售后', dept: '售后客服部', account: 'zhao_aftersale', customerCount: 1510, active: false }
-]))
+const rows = ref<StaffSeat[]>([])
 
 const keyword = ref('')
 const dialogVisible = ref(false)
@@ -86,10 +79,8 @@ const filtered = computed(() =>
     rows.value.filter(r => !keyword.value.trim() || r.name.includes(keyword.value.trim()) || r.dept.includes(keyword.value.trim()))
 )
 
-function toggleSeat(row: StaffSeat) {
-    row.active = !row.active
-    saveMockData(KEY, rows.value)
-    ElMessage.success(row.active ? `已为 ${row.name} 分配席位` : `已回收 ${row.name} 的席位`)
+function toggleSeat(_row: StaffSeat) {
+    ElMessage.error('企微席位分配接口尚未接通，未保存')
 }
 
 function addSeat() {
@@ -97,19 +88,7 @@ function addSeat() {
         ElMessage.warning('请填写员工姓名与企微账号')
         return
     }
-    rows.value.unshift({
-        id: `s_${Date.now()}`,
-        name: form.name.trim(),
-        dept: form.dept.trim() || '运营团队',
-        account: form.account.trim(),
-        customerCount: 0,
-        active: true
-    })
-    saveMockData(KEY, rows.value)
-    dialogVisible.value = false
-    form.name = ''
-    form.account = ''
-    ElMessage.success('员工席位已添加并分配')
+    ElMessage.error('企微员工席位保存接口尚未接通，未保存')
 }
 </script>
 
