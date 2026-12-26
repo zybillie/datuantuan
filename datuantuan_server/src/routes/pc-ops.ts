@@ -237,7 +237,10 @@ export function registerPcOpsRoutes(app: FastifyInstance, db: DatabaseClient): v
         db.get<{ c: number }>('SELECT COUNT(*) AS c FROM goods WHERE status = 1')?.c ?? 0,
       );
       const ongoingActivitiesCount = Number(
-        db.get<{ c: number }>('SELECT COUNT(*) AS c FROM activities WHERE status = 1')?.c ?? 0,
+        isAdmin
+          ? db.get<{ c: number }>('SELECT COUNT(*) AS c FROM activities WHERE status = 1')?.c ?? 0
+          : db.get<{ c: number }>('SELECT COUNT(*) AS c FROM activities WHERE status = 1 AND captain_id = ?', [userId])
+              ?.c ?? 0,
       );
       const memberCount = Number(
         db.get<{ c: number }>("SELECT COUNT(*) AS c FROM users WHERE role = 'member'")?.c ?? 0,

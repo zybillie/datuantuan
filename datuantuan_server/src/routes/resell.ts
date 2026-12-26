@@ -292,7 +292,7 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
         "(SELECT r.audit_status FROM resell_relations r WHERE r.supply_captain_id = a.supply_captain_id AND r.resell_captain_id = ?) AS my_relation_status, " +
         '(SELECT COUNT(*) FROM activities x WHERE x.parent_activity_id = a.id AND x.captain_id = ? AND x.is_deleted = 0) AS copied_count ' +
         'FROM activities a LEFT JOIN activity_resell_configs c ON c.activity_id = a.id LEFT JOIN users u ON u.id = a.supply_captain_id ' +
-        "WHERE a.is_supply_source = 1 AND a.activity_type != 'evaluation' AND a.status = 1 AND a.is_deleted = 0 AND a.supply_captain_id != ? ORDER BY a.id DESC",
+        "WHERE a.is_supply_source = 1 AND a.activity_type != 'evaluation' AND a.status = 1 AND a.is_deleted = 0 AND COALESCE(a.audit_status, 'approved') = 'approved' AND a.supply_captain_id != ? ORDER BY a.id DESC",
       [id, id, id],
     );
     return withData({ list, total: list.length });
