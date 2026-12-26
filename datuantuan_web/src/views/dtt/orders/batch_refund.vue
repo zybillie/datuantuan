@@ -12,14 +12,14 @@
             <div class="refund-filter-row">
                 <div class="refund-filter-item">
                     <span class="refund-label">活动名称</span>
-                    <el-select v-model="filters.activity" style="width: 240px">
-                        <el-option label="（店铺）我的好货" value="（店铺）我的好货" />
+                    <el-select v-model="filters.activity" placeholder="请选择活动" clearable filterable style="width: 240px">
+                        <el-option v-for="item in activityOptions" :key="item" :label="item" :value="item" />
                     </el-select>
                 </div>
                 <div class="refund-filter-item">
                     <span class="refund-label">商品名称</span>
-                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable style="width: 240px">
-                        <el-option label="邻里代取快递服务" value="邻里代取快递服务" />
+                    <el-select v-model="filters.goodsName" placeholder="请选择商品" clearable filterable style="width: 240px">
+                        <el-option v-for="item in goodsOptions" :key="item" :label="item" :value="item" />
                     </el-select>
                 </div>
                 <div class="refund-filter-item">
@@ -33,8 +33,8 @@
             <div class="refund-filter-row" style="margin-top: 14px">
                 <div class="refund-filter-item">
                     <span class="refund-label">团长名称</span>
-                    <el-select v-model="filters.ownerName" placeholder="请选择团长名称" clearable style="width: 240px">
-                        <el-option label="鲜果邻里严选" value="鲜果邻里严选" />
+                    <el-select v-model="filters.ownerName" placeholder="请选择团长名称" clearable filterable style="width: 240px">
+                        <el-option v-for="item in ownerOptions" :key="item" :label="item" :value="item" />
                     </el-select>
                 </div>
                 <div class="refund-filter-item">
@@ -44,12 +44,12 @@
                             <span class="help-mark">?</span>
                         </el-tooltip>
                     </span>
-                    <el-select v-model="filters.pickupSite" placeholder="请选择自提点(最多20个）" clearable style="width: 240px">
+                    <el-select v-model="filters.pickupSite" placeholder="请选择自提点(最多20个）" clearable filterable style="width: 240px">
                         <el-option v-for="s in siteOptions" :key="s" :label="s" :value="s" />
                     </el-select>
                 </div>
                 <div class="refund-filter-item">
-                    <el-button type="primary" @click="page = 1">查询</el-button>
+                    <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
                 </div>
             </div>
         </div>
@@ -64,36 +64,37 @@
             <div class="refund-toolbar">
                 <span class="selected-count">(已选择{{ selectedIds.length }}单)</span>
                 <div class="refund-toolbar-right">
-                    <el-button type="primary" @click="handleBatchRefund">批量退款</el-button>
+                    <el-button type="primary" :loading="refunding" @click="handleBatchRefund">批量退款</el-button>
                     <el-button @click="goTaskList">查看批量任务</el-button>
                 </div>
             </div>
 
             <el-table
+                v-loading="loading"
                 :data="pagedOrders"
                 border
                 style="width: 100%"
                 empty-text="暂无数据"
                 @selection-change="onSelectionChange"
             >
-                <el-table-column type="selection" width="44" :selectable="row => row.refundStatus !== '已退款'" />
+                <el-table-column type="selection" width="44" :selectable="row => row.refundable" />
                 <el-table-column prop="ownerName" label="所属团长" width="125" />
                 <el-table-column label="跟团号/昵称" width="130">
                     <template #default="{ row }">
                         <div class="member-no">{{ row.followNo }}</div>
                         <div class="member-row">
-                            <span class="member-avatar">{{ row.nickname.slice(0, 1) }}</span>
-                            <span>{{ row.nickname }}</span>
+                            <span class="member-avatar">{{ (row.nickname || '-').slice(0, 1) }}</span>
+                            <span>{{ row.nickname || '-' }}</span>
                         </div>
                     </template>
                 </el-table-column>
                 <el-table-column label="商品信息" min-width="160">
                     <template #default="{ row }">
                         <div class="goods-cell">
-                            <el-checkbox v-model="row.itemChecked" :disabled="row.refundStatus === '已退款'" />
-                            <div class="goods-thumb">{{ row.goodsName.slice(0, 2) }}</div>
+                            <el-checkbox v-model="row.itemChecked" :disabled="!row.refundable" />
+                            <div class="goods-thumb">{{ (row.goodsName || '商品').slice(0, 2) }}</div>
                             <div class="goods-meta">
-                                <div class="goods-name">{{ row.goodsName }}</div>
+                                <div class="goods-name">{{ row.goodsName || '-' }}</div>
                                 <div class="goods-sub">
                                     ¥{{ row.unitPrice }}/件 ×{{ row.qty }}件(已取消<span class="num-accent">{{ row.canceledQty }}</span>件，已退<span class="num-accent">¥{{ row.refundedAmount }}</span>)
                                 </div>
@@ -108,13 +109,13 @@
                             <el-input-number
                                 v-model="row.cancelQty"
                                 :min="1"
-                                :max="row.qty"
+                                :max="Math.max(1, row.qty)"
                                 size="small"
-                                :disabled="row.refundStatus === '已退款'"
+                                :disabled="!row.refundable"
                                 style="width: 108px"
                             />
                         </div>
-                        <div class="refund-amount-line">退款金额 ¥{{ row.unitPrice * row.cancelQty }}</div>
+                        <div class="refund-amount-line">退款金额 ¥{{ refundAmountOf(row) }}</div>
                     </template>
                 </el-table-column>
                 <el-table-column label="订单金额" width="130">
@@ -157,8 +158,10 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { fetchOrders } from '@/api/dtt/orders'
-import { createBatchRefundTaskApi } from '@/api/dtt/remainingOps'
+import { apiRequest } from '@/api/dtt/request'
+import { fetchAuthMe, fetchGoodsPage } from '@/api/dtt/realApi'
+import { createBatchRefundTaskApi, fetchPickupPointOptions } from '@/api/dtt/remainingOps'
+import { fenToYuan } from '@/api/dtt/money'
 
 interface BatchRefundOrder {
     id: string
@@ -171,6 +174,7 @@ interface BatchRefundOrder {
     qty: number
     canceledQty: number
     refundedAmount: number
+    remainingAmount: number
     cancelQty: number
     totalAmount: number
     paidAmount: number
@@ -178,6 +182,7 @@ interface BatchRefundOrder {
     refundStatus: '' | '待退款' | '已退款'
     pickupSite: string
     itemChecked: boolean
+    refundable: boolean
 }
 
 const router = useRouter()
@@ -188,12 +193,14 @@ const orderStatusOptions = [
     '已发货，待收货',
     '已支付，待提货',
     '部分提货',
-    '已提货'
+    '已提货',
+    '已完成',
+    '已取消',
+    '已退款'
 ]
-const siteOptions: string[] = []
 
 const filters = reactive({
-    activity: '（店铺）我的好货',
+    activity: '',
     goodsName: '',
     orderStatus: '',
     ownerName: '',
@@ -204,40 +211,168 @@ const activeTab = ref('全部')
 const page = ref(1)
 const pageSize = ref(20)
 const selectedIds = ref<string[]>([])
+const loading = ref(false)
+const refunding = ref(false)
 
 const orders = ref<BatchRefundOrder[]>([])
+const activityOptions = ref<string[]>([])
+const goodsCatalog = ref<string[]>([])
+const siteOptions = ref<string[]>([])
+const currentCaptainName = ref('')
+
+const goodsOptions = computed(() => uniqueNames([...goodsCatalog.value, ...orders.value.map(item => item.goodsName)]))
+const ownerOptions = computed(() => uniqueNames([currentCaptainName.value, ...orders.value.map(item => item.ownerName)]))
+
+function uniqueNames(values: Array<string | undefined | null>) {
+    return Array.from(new Set(values.map(item => String(item || '').trim()).filter(Boolean)))
+}
+
+function pickList(result: unknown): Record<string, any>[] {
+    if (Array.isArray(result)) return result as Record<string, any>[]
+    if (result && typeof result === 'object' && Array.isArray((result as { list?: unknown }).list)) {
+        return (result as { list: Record<string, any>[] }).list
+    }
+    return []
+}
+
+async function fetchAllPagedRows(url: string, extra: Record<string, unknown> = {}) {
+    const rows: Record<string, any>[] = []
+    let current = 1
+    while (current <= 50) {
+        const result = await apiRequest<Record<string, any>>({
+            url,
+            method: 'GET',
+            params: { page: current, pageSize: 100, ...extra }
+        })
+        const list = pickList(result)
+        rows.push(...list)
+        const total = Number((result as { total?: number })?.total ?? rows.length)
+        if (!list.length || rows.length >= total || list.length < 100) break
+        current += 1
+    }
+    return rows
+}
+
+function captainDisplayName(profile: Record<string, any> | null | undefined) {
+    if (!profile) return ''
+    return String(profile.nickname || profile.realName || profile.real_name || profile.shopName || profile.shop_name || '').trim()
+}
+
+function mapOrderStatus(status: number) {
+    if (status === 10) return '待支付'
+    if (status === 20) return '已支付，待发货'
+    if (status === 30) return '已发货，待收货'
+    if (status === 40) return '已完成'
+    if (status === 50) return '已取消'
+    if (status === 60) return '已退款'
+    return '待发货'
+}
+
+function matchPickupSite(row: Record<string, any>, sites: Array<{ id: number; name: string }>) {
+    const pickupId = Number(row.pickup_point_id || row.pickupPointId || 0)
+    if (pickupId > 0) {
+        const hit = sites.find(site => site.id === pickupId)
+        if (hit?.name) return hit.name
+    }
+    const named = String(row.pickup_point_name || row.pickupPointName || '').trim()
+    if (named) return named
+    const address = String(row.receiver_address || row.receiverAddress || '').trim()
+    const matched = sites.find(site => site.name && (address === site.name || address.includes(site.name)))
+    return matched?.name || ''
+}
+
+function refundAmountOf(row: BatchRefundOrder) {
+    const byQty = Number((row.unitPrice * row.cancelQty).toFixed(2))
+    return Math.min(byQty, row.remainingAmount).toFixed(2)
+}
+
+async function resolveCaptainNames(ids: number[], meId: number) {
+    const names = new Map<number, string>()
+    if (meId > 0 && currentCaptainName.value) names.set(meId, currentCaptainName.value)
+    const missing = ids.filter(id => id > 0 && !names.has(id))
+    await Promise.all(missing.map(async (id) => {
+        try {
+            const profile = await apiRequest<Record<string, any>>({ url: `/api/captains/${id}`, method: 'GET' })
+            const name = captainDisplayName(profile)
+            if (name) names.set(id, name)
+        } catch {
+            // 查不到团长资料时保持空名称，页面不回填占位团长名
+        }
+    }))
+    return names
+}
+
+async function loadFilterSources() {
+    const [activities, goodsPage, sites, me] = await Promise.all([
+        fetchAllPagedRows('/api/activities'),
+        fetchGoodsPage({ page: 1, pageSize: 100 }).catch(() => ({ list: [] as Array<{ title: string }> })),
+        fetchPickupPointOptions().catch(() => [] as Array<{ id: number; name: string }>),
+        fetchAuthMe()
+    ])
+    currentCaptainName.value = captainDisplayName(me as Record<string, any>)
+    activityOptions.value = uniqueNames(activities.map(item => String(item.title || '')))
+    goodsCatalog.value = uniqueNames((goodsPage.list || []).map(item => item.title))
+    siteOptions.value = uniqueNames(sites.map(item => item.name))
+    const activityTitleById = new Map(activities.map(item => [String(item.id), String(item.title || '')]))
+    return { sites, me, activityTitleById }
+}
 
 async function loadRefundOrders() {
+    loading.value = true
     try {
-        const res = await fetchOrders('group')
-        orders.value = (res.data || []).map((item) => {
-            const qty = Number(item.quantity || 1)
-            const paid = Number(item.amount || 0)
-            const refunded = Number(item.refundAmount || 0)
-            const unitPrice = qty > 0 ? Number((paid / qty).toFixed(2)) : paid
+        const [{ sites, me, activityTitleById }, orderRows] = await Promise.all([
+            loadFilterSources(),
+            fetchAllPagedRows('/api/orders')
+        ])
+        const captainIds = uniqueNames(orderRows.flatMap(row => [
+            String(row.resell_captain_id || row.resellCaptainId || ''),
+            String(row.captain_id || row.captainId || '')
+        ])).map(id => Number(id)).filter(id => id > 0)
+        const captainNames = await resolveCaptainNames(captainIds, Number(me.id || 0))
+
+        orders.value = orderRows.map((row) => {
+            const items = Array.isArray(row.items) ? row.items : []
+            const first = items[0] || {}
+            const qty = Number(row.total_quantity || first.quantity || 1) || 1
+            const paidFen = Number(row.paid_amount_fen ?? row.paidAmountFen ?? 0)
+            const refundedFen = Number(row.refund_amount_fen ?? row.refundAmountFen ?? 0)
+            const remainingFen = Math.max(0, paidFen - refundedFen)
+            const unitFen = Number(first.price_fen || first.priceFen || (qty > 0 ? Math.round(paidFen / qty) : paidFen))
+            const status = Number(row.status)
+            const refunded = refundedFen > 0 || status === 60
+            const refundable = !refunded && remainingFen > 0 && status !== 10 && status !== 50
+            const ownerId = Number(row.resell_captain_id || row.resellCaptainId || 0) || Number(row.captain_id || row.captainId || 0)
+            const activityId = String(row.activity_id || row.activityId || '')
             return {
-                id: String(item.id),
-                ownerName: item.ownerName || '团长',
-                followNo: Number(String(item.followNo || '').replace('#', '')) || 0,
-                nickname: item.nickname || '',
-                activity: item.activityTitle || '',
-                goodsName: item.goodsName || '',
-                unitPrice,
+                id: String(row.id),
+                ownerName: captainNames.get(ownerId) || (ownerId === Number(me.id || 0) ? currentCaptainName.value : ''),
+                followNo: Number(row.buyer_id || row.buyerId || row.id) || 0,
+                nickname: String(row.buyer_nickname || row.buyerNickname || ''),
+                activity: String(row.activity_title || row.activityTitle || activityTitleById.get(activityId) || ''),
+                goodsName: String(row.goods_title || first.goods_title || first.title || ''),
+                unitPrice: fenToYuan(unitFen),
                 qty,
                 canceledQty: 0,
-                refundedAmount: refunded,
+                refundedAmount: fenToYuan(refundedFen),
+                remainingAmount: fenToYuan(remainingFen),
                 cancelQty: qty,
-                totalAmount: paid,
-                paidAmount: paid,
-                orderStatus: item.orderStatus,
-                refundStatus: item.aftersaleStatus === '已退款' || refunded > 0 ? '已退款' : '待退款',
-                pickupSite: item.siteName || '',
-                itemChecked: false
+                totalAmount: fenToYuan(row.total_amount_fen ?? row.totalAmountFen ?? paidFen),
+                paidAmount: fenToYuan(paidFen),
+                orderStatus: mapOrderStatus(status),
+                refundStatus: refunded ? '已退款' : (refundable ? '待退款' : ''),
+                pickupSite: matchPickupSite(row, sites),
+                itemChecked: false,
+                refundable
             } as BatchRefundOrder
         })
+        activityOptions.value = uniqueNames([...activityOptions.value, ...orders.value.map(item => item.activity)])
+        siteOptions.value = uniqueNames([...siteOptions.value, ...orders.value.map(item => item.pickupSite)])
+        selectedIds.value = []
     } catch (err: any) {
         orders.value = []
         ElMessage.error(err?.message || '加载可退款订单失败')
+    } finally {
+        loading.value = false
     }
 }
 
@@ -245,7 +380,9 @@ const filteredOrders = computed(() => {
     return orders.value.filter(item => {
         if (activeTab.value === '待退款' && item.refundStatus === '已退款') return false
         if (activeTab.value === '已退款' && item.refundStatus !== '已退款') return false
+        if (filters.activity && item.activity !== filters.activity) return false
         if (filters.goodsName && item.goodsName !== filters.goodsName) return false
+        if (filters.orderStatus && filters.orderStatus !== '全部' && item.orderStatus !== filters.orderStatus) return false
         if (filters.ownerName && item.ownerName !== filters.ownerName) return false
         if (filters.pickupSite && item.pickupSite !== filters.pickupSite) return false
         return true
@@ -261,6 +398,11 @@ function onSelectionChange(rows: BatchRefundOrder[]) {
     selectedIds.value = rows.map(r => r.id)
 }
 
+async function handleQuery() {
+    page.value = 1
+    await loadRefundOrders()
+}
+
 function handleBatchRefund() {
     if (!selectedIds.value.length) {
         ElMessage.warning('请先勾选需要退款的订单')
@@ -272,25 +414,37 @@ function handleBatchRefund() {
         type: 'warning'
     })
         .then(async () => {
+            refunding.value = true
             try {
                 const items = orders.value
-                    .filter(order => selectedIds.value.includes(order.id) && order.refundStatus !== '已退款')
+                    .filter(order => selectedIds.value.includes(order.id) && order.refundable)
                     .map(order => ({
                         orderId: Number(order.id),
-                        amountFen: Math.round(Number((order.unitPrice * order.cancelQty).toFixed(2)) * 100),
+                        amountFen: Math.round(Number(refundAmountOf(order)) * 100),
                         reason: '批量退款'
                     }))
+                    .filter(item => Number.isInteger(item.orderId) && item.orderId > 0 && item.amountFen > 0)
                 if (!items.length) {
                     ElMessage.warning('所选订单均无有效可退金额或状态不可退款')
                     return
                 }
-                await createBatchRefundTaskApi({ items, reason: '批量退款' })
+                const task = await createBatchRefundTaskApi({ items, reason: '批量退款' })
                 selectedIds.value = []
                 await loadRefundOrders()
-                ElMessage.success('批量退款任务已提交')
+                if (!task.succeededCount) {
+                    ElMessage.error('批量退款失败，订单未完成退款')
+                    return
+                }
+                if (task.failedCount) {
+                    ElMessage.warning(`已退款 ${task.succeededCount} 单，失败 ${task.failedCount} 单`)
+                    return
+                }
+                ElMessage.success(`已退款 ${task.succeededCount} 单`)
             } catch (err: any) {
                 ElMessage.error(err?.message || '批量退款失败')
                 await loadRefundOrders()
+            } finally {
+                refunding.value = false
             }
         })
         .catch(() => {})
