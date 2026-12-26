@@ -82,3 +82,4 @@ export function requireRoles(...allowedRoles: string[]) {
 
 export const requireCaptain = requireRoles('captain', 'admin');
 export const requireSupplier = requireRoles('supplier', 'captain', 'admin');
+export const requireSupplierSettlements = requireRoles('supplier', 'admin');
