@@ -6,8 +6,17 @@
             <button type="button" class="notice-link" @click="noticeDialogVisible = true">前往查看</button>
         </div>
 
+        <el-alert
+            v-if="loadError"
+            class="load-error"
+            type="error"
+            :title="loadError"
+            show-icon
+            :closable="false"
+        />
+
         <div class="dtt-card top-card">
-            <el-tabs v-model="activeDirection" class="dir-tabs" @tab-change="page = 1">
+            <el-tabs v-model="activeDirection" class="dir-tabs" @tab-change="handleDirectionChange">
                 <el-tab-pane label="发货包裹" name="发货包裹" />
                 <el-tab-pane label="退货包裹" name="退货包裹" />
             </el-tabs>
@@ -21,13 +30,13 @@
                         </el-select>
                     </el-form-item>
                     <el-form-item label="活动标题">
-                        <el-select v-model="query.activityTitle" style="width: 136px">
+                        <el-select v-model="query.activityTitle" filterable style="width: 180px">
                             <el-option label="全部团购" value="全部团购" />
                             <el-option
-                                v-for="title in activityTitleOptions"
-                                :key="title"
-                                :label="title"
-                                :value="title"
+                                v-for="item in activityOptions"
+                                :key="item.value"
+                                :label="item.label"
+                                :value="item.value"
                             />
                             <el-option label="没有更多了" value="__none__" disabled />
                         </el-select>
@@ -106,7 +115,7 @@
                         />
                     </el-form-item>
                     <el-form-item class="action-item">
-                        <el-button type="primary" @click="page = 1">查询</el-button>
+                        <el-button type="primary" @click="handleQuery">查询</el-button>
                         <el-button @click="handleReset">重置</el-button>
                     </el-form-item>
                 </div>
@@ -126,13 +135,20 @@
                 </div>
             </div>
 
-            <el-table :data="pagedRows" border empty-text="暂无数据" class="pkg-table" @selection-change="onSelectionChange">
+            <el-table
+                v-loading="loading"
+                :data="pagedRows"
+                border
+                :empty-text="loadError ? '包裹列表加载失败' : '暂无数据'"
+                class="pkg-table"
+                @selection-change="onSelectionChange"
+            >
                 <el-table-column type="selection" width="34" />
                 <el-table-column prop="shipTime" label="发货时间" width="82" />
                 <el-table-column prop="orderNo" label="订单号" width="106" />
                 <el-table-column label="收件人信息" min-width="106">
                     <template #default="{ row }">
-                        <div>{{ row.receiverName }} {{ row.receiverPhone }}</div>
+                        <div>{{ row.receiverName }} {{ maskPhone(row.receiverPhone) }}</div>
                         <div class="cell-sub">{{ row.address }}</div>
                     </template>
                 </el-table-column>
@@ -167,12 +183,20 @@
             <div class="pager-row">
                 <span class="total-text">共有 {{ filteredRows.length }} 条</span>
                 <span class="total-text">每页</span>
-                <el-select v-model="pageSize" size="small" style="width: 68px">
+                <el-select v-model="pageSize" size="small" style="width: 68px" @change="page = 1">
                     <el-option :label="10" :value="10" />
                     <el-option :label="20" :value="20" />
                     <el-option :label="40" :value="40" />
                 </el-select>
                 <span class="total-text">条</span>
+                <el-pagination
+                    v-model:current-page="page"
+                    :page-size="pageSize"
+                    :total="filteredRows.length"
+                    layout="prev, pager, next"
+                    small
+                    background
+                />
             </div>
         </div>
 
@@ -208,7 +232,7 @@
             </div>
             <div class="export-summary">
                 <div>活动名称：{{ query.activityTitle || '全部团购' }}</div>
-                <div>发货时间：{{ query.shipTimeRange[0] }}-{{ query.shipTimeRange[1] }}</div>
+                <div>发货时间：{{ shipTimeSummary }}</div>
                 <div>包裹状态：{{ query.packageStatus || '全部' }}</div>
                 <div>异常类型：{{ query.abnormalType }}</div>
                 <div>退款状态：{{ query.refundStatus || '全部' }}</div>
@@ -236,50 +260,18 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
-import { exportCsvRows, type PackageRecord } from '@/api/dtt/logisticsSupply'
-import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
-import { chinaDateRangeDaysAgo, formatChinaDate, formatChinaDateTime } from '@/utils/dttFormat'
+import { type PackageRecord } from '@/api/dtt/logisticsSupply'
+import { apiRequest } from '@/api/dtt/request'
+import { chinaDateRangeDaysAgo, formatChinaDate } from '@/utils/dttFormat'
+
+const PACKAGE_LIST_PATH = '/api/ktt_express/business/package/package_list'
+const PACKAGE_HANDLE_PATH = '/api/ktt_express/business/package/mark_handled'
+const PACKAGE_EXPORT_PATH = '/api/ktt_express/business/package/export'
 
 const rows = ref<PackageRecord[]>([])
 const loading = ref(false)
-
-function mapOrderToPackage(order: OrderRecord): PackageRecord {
-    const shipped = order.orderStatus === '已发货' || order.orderStatus === '已完成' || Boolean(order.expressNo)
-    return {
-        id: order.id,
-        direction: order.aftersaleStatus === '已退款' ? '退货包裹' : '发货包裹',
-        activityType: '我发布的',
-        shipTime: order.orderTime,
-        orderNo: order.orderNo,
-        receiverName: order.receiverName,
-        receiverPhone: order.receiverPhone,
-        address: order.address,
-        goodsName: order.goodsName,
-        skuName: order.skuName,
-        quantity: order.quantity,
-        activityTitle: order.activityTitle,
-        expressCompany: order.expressCompany || '',
-        expressNo: order.expressNo || '',
-        packageStatus: shipped ? '运输中' : '待揽收',
-        abnormalType: '',
-        abnormalDuration: '--',
-        refundStatus: order.aftersaleStatus === '已退款' ? '已退款' : '未退款',
-        handleStatus: '未处理',
-        cancelStatus: order.orderStatus === '已取消' ? '已取消' : '未取消',
-    }
-}
-
-async function loadPackages() {
-    loading.value = true
-    try {
-        const res = await fetchOrders()
-        rows.value = (res.data || []).map(mapOrderToPackage)
-    } catch {
-        rows.value = []
-    } finally {
-        loading.value = false
-    }
-}
+const loadError = ref('')
+const activityOptions = ref<Array<{ label: string; value: string }>>([])
 const selectedRows = ref<PackageRecord[]>([])
 const activeDirection = ref<'发货包裹' | '退货包裹'>('发货包裹')
 const page = ref(1)
@@ -298,8 +290,162 @@ const query = reactive({
     refundStatus: '全部',
     handleStatus: '全部',
     cancelStatus: '全部',
-    shipTimeRange: [`${chinaDateRangeDaysAgo(7)[0]} 00:00:00`, `${formatChinaDate()} 23:59:59`] as [string, string]
+    shipTimeRange: [`${chinaDateRangeDaysAgo(7)[0]} 00:00:00`, `${formatChinaDate()} 23:59:59`] as [string, string] | null
 })
+
+const shipTimeSummary = computed(() => {
+    const range = query.shipTimeRange
+    if (!range?.[0] || !range?.[1]) return '全部'
+    return `${range[0]}-${range[1]}`
+})
+
+function asRecord(value: unknown): Record<string, any> {
+    return value && typeof value === 'object' ? (value as Record<string, any>) : {}
+}
+
+function pickText(...values: unknown[]): string {
+    for (const value of values) {
+        const text = String(value ?? '').trim()
+        if (text) return text
+    }
+    return ''
+}
+
+function maskPhone(phone: string): string {
+    const digits = String(phone || '').replace(/\D/g, '')
+    if (digits.length >= 7) return `${digits.slice(0, 3)}****${digits.slice(-4)}`
+    return phone ? '****' : ''
+}
+
+function errorText(err: unknown, fallback: string): string {
+    if (err instanceof Error && err.message) {
+        if (/status code 404/i.test(err.message) || /not found/i.test(err.message)) {
+            return fallback
+        }
+        return err.message
+    }
+    return fallback
+}
+
+function pickPackageList(result: unknown): Record<string, any>[] | null {
+    if (Array.isArray(result)) return result.map(asRecord)
+    const row = asRecord(result)
+    for (const key of ['list', 'package_list', 'packages', 'records']) {
+        if (Array.isArray(row[key])) return row[key].map(asRecord)
+    }
+    return null
+}
+
+function mapPackageStatus(value: unknown): PackageRecord['packageStatus'] {
+    const text = String(value ?? '').trim()
+    if (text === '待揽收' || text === '已揽收' || text === '运输中' || text === '派送中' || text === '已签收') return text
+    const n = Number(value)
+    if (n === 1) return '已揽收'
+    if (n === 2) return '运输中'
+    if (n === 3) return '派送中'
+    if (n === 4) return '已签收'
+    return '待揽收'
+}
+
+function mapAbnormalType(value: unknown): PackageRecord['abnormalType'] {
+    const text = String(value ?? '').trim()
+    if (text === '揽收超时' || text === '物流停滞' || text === '派签异常') return text
+    return ''
+}
+
+function mapPackageRow(raw: Record<string, any>): PackageRecord | null {
+    const id = pickText(raw.id, raw.package_id, raw.packageId, raw.package_no, raw.packageNo)
+    const orderNo = pickText(raw.order_no, raw.orderNo, raw.order_sn, raw.orderSn)
+    const shipTime = pickText(raw.ship_time, raw.shipTime, raw.shipped_at, raw.shippedAt, raw.delivery_time, raw.deliveryTime)
+    if (!id && !orderNo) return null
+    if (!shipTime) return null
+    const directionText = pickText(raw.direction, raw.package_direction, raw.packageDirection, raw.character)
+    const refunded = pickText(raw.refund_status, raw.refundStatus) === '已退款' || Number(raw.refund_status ?? raw.refundStatus) === 1
+    return {
+        id: id || orderNo,
+        direction: directionText === '退货包裹' || directionText === 'return' || Number(raw.character) === 2 ? '退货包裹' : '发货包裹',
+        activityType: pickText(raw.activity_type, raw.activityType) === '我帮卖的' ? '我帮卖的' : '我发布的',
+        shipTime,
+        orderNo: orderNo || id,
+        receiverName: pickText(raw.receiver_name, raw.receiverName),
+        receiverPhone: pickText(raw.receiver_phone, raw.receiverPhone),
+        address: pickText(raw.address, raw.receiver_address, raw.receiverAddress),
+        goodsName: pickText(raw.goods_name, raw.goodsName, raw.goods_title, raw.goodsTitle),
+        skuName: pickText(raw.sku_name, raw.skuName),
+        quantity: Number(raw.quantity || raw.goods_num || raw.goodsNum || 1),
+        activityTitle: pickText(raw.activity_title, raw.activityTitle, raw.activity_name, raw.activityName) || '--',
+        expressCompany: pickText(raw.express_company, raw.expressCompany, raw.shipping_company, raw.shippingCompany),
+        expressNo: pickText(raw.express_no, raw.expressNo, raw.tracking_no, raw.trackingNo),
+        packageStatus: mapPackageStatus(raw.package_status ?? raw.packageStatus ?? raw.status),
+        abnormalType: mapAbnormalType(raw.abnormal_type ?? raw.abnormalType ?? raw.abnormal_status),
+        abnormalDuration: pickText(raw.abnormal_duration, raw.abnormalDuration) || '--',
+        refundStatus: refunded ? '已退款' : '未退款',
+        handleStatus: pickText(raw.handle_status, raw.handleStatus, raw.process_status, raw.processStatus) === '已处理' ? '已处理' : '未处理',
+        cancelStatus: pickText(raw.cancel_status, raw.cancelStatus) === '已取消' ? '已取消' : '未取消',
+    }
+}
+
+async function loadActivityOptions() {
+    try {
+        const result = await apiRequest<Record<string, any>>({
+            url: '/api/activities',
+            method: 'GET',
+            params: { page: 1, pageSize: 100 },
+        })
+        const list = Array.isArray(result) ? result : Array.isArray(result?.list) ? result.list : []
+        activityOptions.value = list
+            .map((item: Record<string, any>) => {
+                const title = pickText(item.title, item.activity_title, item.activityTitle)
+                return title ? { label: title, value: title } : null
+            })
+            .filter((item: { label: string; value: string } | null): item is { label: string; value: string } => Boolean(item))
+    } catch {
+        activityOptions.value = []
+    }
+}
+
+async function loadPackages() {
+    loading.value = true
+    loadError.value = ''
+    try {
+        const range = query.shipTimeRange
+        const result = await apiRequest<unknown>({
+            url: PACKAGE_LIST_PATH,
+            method: 'POST',
+            data: {
+                page_size: 100,
+                page_number: 1,
+                character: activeDirection.value === '退货包裹' ? 2 : 1,
+                start_date: range?.[0] || '',
+                end_date: range?.[1] || '',
+                startDate: range?.[0] || '',
+                endDate: range?.[1] || '',
+                package_status: query.packageStatus === '全部' ? '' : query.packageStatus,
+                process_status: query.handleStatus === '全部' ? '' : query.handleStatus,
+                refund_status: query.refundStatus === '全部' ? '' : query.refundStatus,
+                activity_type: query.activityType,
+                activity_title: query.activityTitle === '全部团购' ? '' : query.activityTitle,
+                express_no: query.expressNo.trim(),
+                abnormal_status_list: query.abnormalType ? [query.abnormalType] : [],
+            },
+        })
+        const list = pickPackageList(result)
+        if (!list) {
+            throw new Error('包裹列表返回格式无法识别')
+        }
+        const mapped = list.map(mapPackageRow).filter((item): item is PackageRecord => Boolean(item))
+        if (list.length > 0 && mapped.length === 0) {
+            throw new Error('包裹列表缺少发货时间等必要字段')
+        }
+        rows.value = mapped
+    } catch (err) {
+        rows.value = []
+        loadError.value = errorText(err, '包裹列表加载失败，当前没有可用的包裹接口')
+        ElMessage.error(loadError.value)
+    } finally {
+        loading.value = false
+    }
+}
 
 const filteredRows = computed(() =>
     rows.value.filter(r => {
@@ -312,12 +458,12 @@ const filteredRows = computed(() =>
         if (query.refundStatus && query.refundStatus !== '全部' && r.refundStatus !== query.refundStatus) return false
         if (query.handleStatus && query.handleStatus !== '全部' && r.handleStatus !== query.handleStatus) return false
         if (query.cancelStatus && query.cancelStatus !== '全部' && r.cancelStatus !== query.cancelStatus) return false
+        const range = query.shipTimeRange
+        if (range?.[0] && range?.[1]) {
+            if (!r.shipTime || r.shipTime < range[0] || r.shipTime > range[1]) return false
+        }
         return true
     })
-)
-
-const activityTitleOptions = computed(() =>
-    Array.from(new Set(rows.value.map(r => r.activityTitle).filter(Boolean)))
 )
 
 const pagedRows = computed(() => {
@@ -329,7 +475,17 @@ function onSelectionChange(val: PackageRecord[]) {
     selectedRows.value = val
 }
 
-function handleReset() {
+async function handleDirectionChange() {
+    page.value = 1
+    await loadPackages()
+}
+
+async function handleQuery() {
+    page.value = 1
+    await loadPackages()
+}
+
+async function handleReset() {
     query.activityType = '我发布的'
     query.activityTitle = '全部团购'
     query.packageStatus = '全部'
@@ -340,43 +496,72 @@ function handleReset() {
     query.cancelStatus = '全部'
     query.shipTimeRange = [`${chinaDateRangeDaysAgo(7)[0]} 00:00:00`, `${formatChinaDate()} 23:59:59`]
     page.value = 1
+    await loadPackages()
 }
 
-function markHandled(row: PackageRecord) {
-    row.handleStatus = '已处理'
-    ElMessage.success(`包裹 ${row.expressNo} 已标记为已处理`)
+async function markHandled(row: PackageRecord) {
+    try {
+        await apiRequest({
+            url: PACKAGE_HANDLE_PATH,
+            method: 'POST',
+            data: { package_id: row.id, id: row.id },
+        })
+        await loadPackages()
+        ElMessage.success(`包裹 ${row.expressNo || row.orderNo} 已标记为已处理`)
+    } catch (err) {
+        ElMessage.error(errorText(err, '标记已处理失败，当前没有可用的包裹处理接口'))
+    }
 }
 
-function handleBatchProcess() {
-    selectedRows.value.forEach(r => {
-        r.handleStatus = '已处理'
-    })
-    ElMessage.success(`已批量处理 ${selectedRows.value.length} 条包裹记录`)
+async function handleBatchProcess() {
+    if (selectedRows.value.length === 0) {
+        ElMessage.warning('请先选择要处理的包裹')
+        return
+    }
+    try {
+        await apiRequest({
+            url: PACKAGE_HANDLE_PATH,
+            method: 'POST',
+            data: { package_ids: selectedRows.value.map(r => r.id) },
+        })
+        await loadPackages()
+        ElMessage.success(`已批量处理 ${selectedRows.value.length} 条包裹记录`)
+    } catch (err) {
+        ElMessage.error(errorText(err, '批量处理失败，当前没有可用的包裹处理接口'))
+    }
 }
 
-function confirmExport() {
-    const fileName = `${activeDirection.value}运单报表_${formatChinaDate()}.csv`
-    exportCsvRows(
-        fileName,
-        ['发货时间', '订单号', '收件人', '物流单号', '包裹状态', '异常类型', '处理状态'],
-        filteredRows.value.map(r => [r.shipTime, r.orderNo, r.receiverName, r.expressNo, r.packageStatus, r.abnormalType, r.handleStatus])
-    )
-    exportHistory.value.unshift({
-        name: fileName,
-        time: formatChinaDateTime(),
-        count: filteredRows.value.length
-    })
-    exportDialogVisible.value = false
-    ElMessage.success('已生成运单报表')
+async function confirmExport() {
+    try {
+        const range = query.shipTimeRange
+        await apiRequest({
+            url: PACKAGE_EXPORT_PATH,
+            method: 'POST',
+            data: {
+                character: activeDirection.value === '退货包裹' ? 2 : 1,
+                start_date: range?.[0] || '',
+                end_date: range?.[1] || '',
+                package_status: query.packageStatus === '全部' ? '' : query.packageStatus,
+                process_status: query.handleStatus === '全部' ? '' : query.handleStatus,
+                refund_status: query.refundStatus === '全部' ? '' : query.refundStatus,
+            },
+        })
+        exportDialogVisible.value = false
+        ElMessage.success('已生成运单报表')
+    } catch (err) {
+        ElMessage.error(errorText(err, '运单报表生成失败，当前没有可用的包裹导出接口'))
+    }
 }
 
 onMounted(() => {
+    void loadActivityOptions()
     void loadPackages()
 })
 </script>
 
 <style scoped>
 .dtt-page { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.load-error { margin: 0; }
 .notice-banner {
     display: flex;
     align-items: center;
