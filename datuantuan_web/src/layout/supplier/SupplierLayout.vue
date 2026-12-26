@@ -110,13 +110,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   SUPPLIER_SIDEBAR_MENUS,
   SUPPLIER_ACCOUNT,
   type SupplierMenuItem,
 } from '@/api/supplier/trackAData'
+import { loadCurrentSupplierAccount } from '@/api/supplier/quickActivityData'
 
 interface BreadcrumbItem {
   title: string
@@ -127,7 +128,10 @@ const route = useRoute()
 const router = useRouter()
 
 const menus = SUPPLIER_SIDEBAR_MENUS
-const account = SUPPLIER_ACCOUNT
+const account = reactive({
+  nickName: SUPPLIER_ACCOUNT.nickName,
+  supplierAuthId: SUPPLIER_ACCOUNT.supplierAuthId,
+})
 
 const collapsed = ref(false)
 const noticeVisible = ref(false)
@@ -148,6 +152,29 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => {
   }
   return (route.meta?.breadcrumb as BreadcrumbItem[]) || []
 })
+
+async function syncMaterialAccount() {
+  if (!route.path.startsWith('/supplier/quick_activity')) {
+    account.nickName = SUPPLIER_ACCOUNT.nickName
+    account.supplierAuthId = SUPPLIER_ACCOUNT.supplierAuthId
+    return
+  }
+  try {
+    const current = await loadCurrentSupplierAccount()
+    if (current.shopName) account.nickName = current.shopName
+    if (current.id) account.supplierAuthId = String(current.id)
+  } catch {
+    // 素材团页读取当前登录供应商失败时，保留进入页面前的店名
+  }
+}
+
+watch(
+  () => route.path,
+  () => {
+    void syncMaterialAccount()
+  },
+  { immediate: true },
+)
 
 function isMenuActive(item: SupplierMenuItem): boolean {
   const activeMenu = route.meta?.activeMenu as string | undefined

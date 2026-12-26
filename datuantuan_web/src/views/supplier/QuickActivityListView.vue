@@ -1,5 +1,33 @@
 <template>
   <div class="sup-qa-page">
+    <div class="sup-qa-card sup-qa-records">
+      <div class="sup-qa-records-head">
+        <h3 class="sup-qa-records-title">已配置记录</h3>
+        <span class="sup-qa-records-count">共 {{ records.length }} 条</span>
+      </div>
+      <p v-if="shopName" class="sup-qa-shop">当前供货商：{{ shopName }}</p>
+      <el-table
+        v-loading="loading"
+        :data="records"
+        border
+        empty-text="暂无已配置的素材团"
+        style="width: 100%"
+      >
+        <el-table-column prop="title" label="团购标题" min-width="220" />
+        <el-table-column prop="statusText" label="状态" width="100" />
+        <el-table-column prop="publishTime" label="发布时间" min-width="160" />
+        <el-table-column label="操作" width="120">
+          <template #default="{ row }">
+            <a
+              href="javascript:;"
+              class="sup-qa-link"
+              @click.prevent="router.push({ path: '/supplier/quick_activity/edit', query: { activity_id: row.id } })"
+            >用于配置</a>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+
     <div class="sup-qa-card">
       <h2 class="sup-qa-title">“素材团”介绍</h2>
 
@@ -57,14 +85,42 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import {
+  loadCurrentSupplierAccount,
+  loadReadableGroupBuys,
+  type SupplierMaterialGroupBuy,
+} from '@/api/supplier/quickActivityData'
 
 const router = useRouter()
+const loading = ref(false)
+const shopName = ref('')
+const records = ref<SupplierMaterialGroupBuy[]>([])
+
+async function loadRecords() {
+  loading.value = true
+  try {
+    const account = await loadCurrentSupplierAccount()
+    shopName.value = account.shopName
+    records.value = await loadReadableGroupBuys(account)
+  } catch (err: any) {
+    records.value = []
+    ElMessage.error(err?.message || '加载素材团记录失败')
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(() => {
+  loadRecords()
+})
 </script>
 
 <style scoped>
 .sup-qa-page {
-  padding-bottom: 66px;
+  padding-bottom: 96px;
 }
 
 .sup-qa-card {
@@ -75,11 +131,41 @@ const router = useRouter()
   padding: 28px 36px 36px;
 }
 
+.sup-qa-records {
+  margin-bottom: 12px;
+  padding-top: 20px;
+}
+
+.sup-qa-records-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sup-qa-records-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+}
+
+.sup-qa-records-count {
+  font-size: 12px;
+  color: #888;
+}
+
 .sup-qa-title {
   margin: 0 0 20px;
   font-size: 18px;
   font-weight: 600;
   color: #222;
+}
+
+.sup-qa-shop {
+  margin: -8px 0 16px;
+  font-size: 13px;
+  color: #555;
 }
 
 .sup-qa-block {
@@ -162,8 +248,10 @@ const router = useRouter()
   padding-top: 4px;
 }
 
-.sup-blue {
+.sup-blue,
+.sup-qa-link {
   color: #3a7afe;
+  text-decoration: none;
 }
 
 .sup-qa-mock-box {

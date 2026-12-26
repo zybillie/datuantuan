@@ -38,6 +38,7 @@ export interface ReturnAddressItem {
 export const SUPPLIER_SIDEBAR_MENUS: SupplierMenuItem[] = [
   { id: 1300, title: '首页', path: '/supplier/home', iconKey: 'HomeFilled', activePatterns: ['^/supplier/home'] },
   { id: 111, title: '商品库', path: '/supplier/brand_goods/list', iconKey: 'Goods', activePatterns: ['^/supplier/brand_goods'] },
+  { id: 112, title: '素材团', path: '/supplier/quick_activity/list', iconKey: 'Collection', activePatterns: ['^/supplier/quick_activity'] },
   { id: 113, title: '结算单', path: '/supplier/purchase_pay_list', iconKey: 'Tickets', activePatterns: ['^/supplier/purchase_pay_list'] },
   { id: 114, title: '采购订单', path: '/supplier/purchase_order_list', iconKey: 'Document', activePatterns: ['^/supplier/purchase_order_list'] },
   { id: 115, title: '打印电子面单', path: '/supplier/print/supplier/pendingOrder', iconKey: 'Printer', activePatterns: ['^/supplier/print'], openInNewTab: true },
