@@ -717,10 +717,16 @@ async function run() {
     assert.equal(memberAddrAfterDel.json().result.list[0].id, addrId2);
     assert.equal(memberAddrAfterDel.json().result.list[0].isDefault, true);
 
-    // Pickup points: 2 seeded for captain 1
+    // Pickup points: 2 seeded for captain 1. Unauthenticated manage list must not default to captain 1.
+    const pickupAnonManage = await app.inject({ method: 'GET', url: '/api/pickup-points' });
+    assert.equal(pickupAnonManage.statusCode, 401);
     const pickupListRes = await app.inject({ method: 'GET', url: '/api/pickup-points?captainId=1' });
     assert.equal(pickupListRes.statusCode, 200);
     assert.ok(pickupListRes.json().result.total >= 2);
+    const pickupPublicRow = pickupListRes.json().result.list[0];
+    assert.equal(Object.prototype.hasOwnProperty.call(pickupPublicRow, 'status'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(pickupPublicRow, 'createdAt'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(pickupPublicRow, 'captainId'), false);
 
     const pickupCreate = await app.inject({
       method: 'POST',
@@ -747,7 +753,7 @@ async function run() {
       headers: memberHeaders,
       payload: { name: '非法越权修改' },
     });
-    assert.equal(pickupCrossUpdate.statusCode, 404);
+    assert.equal(pickupCrossUpdate.statusCode, 403);
 
     const pickupUpdate = await app.inject({
       method: 'PUT',
