@@ -251,6 +251,64 @@ async function main() {
       (await app.inject({ method: 'DELETE', url: `/api/points-mall/goods/${pg1Id}`, headers: hCapB })).statusCode,
       403,
     );
+
+    // 买家未传 captainId 时只能看到关联团长上架商品；关联团长无上架商品时不得回落到全站商品
+    const buyerGoods = await app.inject({ method: 'GET', url: '/api/points-mall/goods?page=1&pageSize=50', headers: hBuyer1 });
+    assert.equal(buyerGoods.statusCode, 200);
+    const buyerGoodsList = buyerGoods.json().result.list as Array<{ captain_id: number; id: number }>;
+    assert.equal(buyerGoodsList.length > 0, true);
+    assert.equal(buyerGoodsList.every((g) => Number(g.captain_id) === 701), true);
+
+    const pgBRes = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/goods',
+      headers: hCapB,
+      payload: { title: '团长B积分商品', pointsPrice: 10, stock: 3, fulfillType: 'express' },
+    });
+    assert.equal(pgBRes.statusCode, 200);
+    const pgBId = pgBRes.json().result.id;
+
+    db.run(`INSERT OR IGNORE INTO users (id, openid, role, nickname, phone) VALUES
+      (803, 'w2_buyer_iso', 'member', '隔离团员', '13800000803')`);
+    db.run(
+      `INSERT INTO member_accounts (captain_id, user_id, points_balance, growth_value)
+       VALUES (701, 803, 80, 0)`,
+    );
+    const loginIso = await app.inject({ method: 'POST', url: '/api/auth/dev-login', payload: { userId: 803 } });
+    assert.equal(loginIso.statusCode, 200);
+    const hBuyerIso = { authorization: `Bearer ${loginIso.json().result.token}` };
+
+    db.run('UPDATE points_goods SET status = 0 WHERE captain_id = 701');
+    const isoEmpty = await app.inject({
+      method: 'GET',
+      url: '/api/points-mall/goods?page=1&pageSize=50',
+      headers: hBuyerIso,
+    });
+    assert.equal(isoEmpty.statusCode, 200);
+    assert.equal(isoEmpty.json().result.total, 0);
+    assert.equal(
+      (isoEmpty.json().result.list as Array<{ id: number }>).some((g) => Number(g.id) === pgBId),
+      false,
+    );
+    db.run('UPDATE points_goods SET status = 1 WHERE id IN (?, ?)', [pg1Id, pg2Id]);
+
+    const isoOwn = await app.inject({
+      method: 'GET',
+      url: '/api/points-mall/goods?page=1&pageSize=50',
+      headers: hBuyerIso,
+    });
+    assert.equal(isoOwn.statusCode, 200);
+    const isoOwnList = isoOwn.json().result.list as Array<{ captain_id: number; id: number }>;
+    assert.equal(isoOwnList.every((g) => Number(g.captain_id) === 701), true);
+    assert.equal(isoOwnList.some((g) => Number(g.id) === pgBId), false);
+
+    const unboundBuyerGoods = await app.inject({
+      method: 'GET',
+      url: '/api/points-mall/goods?page=1&pageSize=50',
+      headers: hBuyer2,
+    });
+    assert.equal(unboundBuyerGoods.statusCode, 200);
+    assert.equal(unboundBuyerGoods.json().result.total, 0);
     okStep('积分商城商品 CRUD 与跨团长隔离通过');
 
     // 5. 积分兑换原子扣库存与积分：防超兑、防负积分
@@ -264,12 +322,39 @@ async function main() {
     const po1Id = po1Res.json().result.order.id;
     assert.equal(po1Res.json().result.points_balance_after, 70);
 
+    // 快递兑换缺少收货人/电话/地址 -> 400，且不扣库存与积分
+    const missingAddr = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/orders',
+      headers: hBuyer1,
+      payload: { goodsId: pg1Id, quantity: 1 },
+    });
+    assert.equal(missingAddr.statusCode, 400);
+    assert.equal(db.get<{ stock: number }>('SELECT stock FROM points_goods WHERE id = ?', [pg1Id])?.stock, 1);
+    assert.equal(
+      db.get<{ points_balance: number }>('SELECT points_balance FROM member_accounts WHERE captain_id = 701 AND user_id = 801')?.points_balance,
+      70,
+    );
+    const missingPhone = await app.inject({
+      method: 'POST',
+      url: '/api/points-mall/orders',
+      headers: hBuyer1,
+      payload: { goodsId: pg1Id, quantity: 1, receiverName: '团员1', receiverAddress: '上海徐汇区' },
+    });
+    assert.equal(missingPhone.statusCode, 400);
+
     // 库存仅剩 1，尝试兑换 2 -> 409 防超兑，余额仍 70、库存仍 1
     const overStock = await app.inject({
       method: 'POST',
       url: '/api/points-mall/orders',
       headers: hBuyer1,
-      payload: { goodsId: pg1Id, quantity: 2 },
+      payload: {
+        goodsId: pg1Id,
+        quantity: 2,
+        receiverName: '团员1',
+        receiverPhone: '13800000801',
+        receiverAddress: '上海徐汇区',
+      },
     });
     assert.equal(overStock.statusCode, 409);
     assert.equal(db.get<{ stock: number }>('SELECT stock FROM points_goods WHERE id = ?', [pg1Id])?.stock, 1);
@@ -279,7 +364,13 @@ async function main() {
       method: 'POST',
       url: '/api/points-mall/orders',
       headers: hBuyer1,
-      payload: { goodsId: pg1Id, quantity: 1 },
+      payload: {
+        goodsId: pg1Id,
+        quantity: 1,
+        receiverName: '团员1',
+        receiverPhone: '13800000801',
+        receiverAddress: '上海徐汇区',
+      },
     });
     assert.equal(po2Res.statusCode, 200);
     const po2Id = po2Res.json().result.order.id;
@@ -324,6 +415,30 @@ async function main() {
       (await app.inject({ method: 'POST', url: `/api/points-mall/orders/${po2Id}/cancel`, headers: hBuyer2 })).statusCode,
       403,
     );
+
+    // 发货缺少快递公司或运单号 -> 400，订单仍待发货
+    const shipEmpty = await app.inject({
+      method: 'PUT',
+      url: `/api/points-mall/orders/${po1Id}/ship`,
+      headers: hCapA,
+      payload: {},
+    });
+    assert.equal(shipEmpty.statusCode, 400);
+    const shipNoCompany = await app.inject({
+      method: 'PUT',
+      url: `/api/points-mall/orders/${po1Id}/ship`,
+      headers: hCapA,
+      payload: { expressNo: 'SF123456789' },
+    });
+    assert.equal(shipNoCompany.statusCode, 400);
+    const shipNoNo = await app.inject({
+      method: 'PUT',
+      url: `/api/points-mall/orders/${po1Id}/ship`,
+      headers: hCapA,
+      payload: { expressCompany: '顺丰速运' },
+    });
+    assert.equal(shipNoNo.statusCode, 400);
+    assert.equal(db.get<{ status: string }>('SELECT status FROM points_orders WHERE id = ?', [po1Id])?.status, 'pending_ship');
 
     // 团长 A 发货 po1 -> shipped；买家尝试取消已发货订单 -> 409；团长 A 核销 po1 -> verified
     const ship1 = await app.inject({
@@ -385,9 +500,14 @@ async function main() {
     assert.equal(po3Res.json().result.points_balance_after, 30);
 
     assert.equal(
+      (await app.inject({ method: 'PUT', url: `/api/points-mall/orders/${po3.id}/verify`, headers: hCapA, payload: {} })).statusCode,
+      400,
+    );
+    assert.equal(
       (await app.inject({ method: 'PUT', url: `/api/points-mall/orders/${po3.id}/verify`, headers: hCapA, payload: { verifyCode: '00000000' } })).statusCode,
       400,
     );
+    assert.equal(db.get<{ status: string }>('SELECT status FROM points_orders WHERE id = ?', [po3.id])?.status, 'pending_ship');
     const verify3 = await app.inject({
       method: 'PUT',
       url: `/api/points-mall/orders/${po3.id}/verify`,
