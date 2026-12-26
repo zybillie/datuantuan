@@ -16,6 +16,21 @@ export const WITHDRAW_STATUS_LABELS: Record<string, string> = {
     closed: '风控关闭',
 }
 
+export const ORDER_STATUS_LABELS: Record<string, string> = {
+    10: '待支付',
+    20: '已支付待发货',
+    30: '已发货',
+    40: '已完成',
+    50: '已取消',
+    60: '已退款',
+}
+
+export const ORDER_RESELL_MODE_LABELS: Record<string, string> = {
+    none: '自卖',
+    copy: '复制帮卖',
+    share: '分享帮卖',
+}
+
 export const CAPTAIN_STATUS_LABELS: Record<string, string> = {
     pending_audit: '待审核',
     active: '正常营业',
@@ -60,6 +75,26 @@ export function withdrawStatusType(status: string): 'warning' | 'success' | 'inf
     if (status === 'rejected' || status === 'failed' || status === 'closed') return 'danger'
     if (status === 'cancelled') return 'info'
     return 'info'
+}
+
+export function orderStatusText(status: string | number): string {
+    const key = String(status ?? '').trim()
+    return ORDER_STATUS_LABELS[key] || (key ? `未知状态(${key})` : '—')
+}
+
+export function orderStatusType(status: string | number): 'warning' | 'success' | 'info' | 'danger' | '' {
+    const code = Number(status)
+    if (code === 10 || code === 20) return 'warning'
+    if (code === 30) return ''
+    if (code === 40) return 'success'
+    if (code === 50) return 'info'
+    if (code === 60) return 'danger'
+    return 'info'
+}
+
+export function orderResellModeText(mode: string): string {
+    const key = String(mode || '').trim()
+    return ORDER_RESELL_MODE_LABELS[key] || key || '—'
 }
 
 export function captainStatusText(status: string): string {

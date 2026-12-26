@@ -81,6 +81,26 @@ export interface PlatformVerification {
     reverseStatus: number
 }
 
+export interface PlatformOrder {
+    id: string
+    orderSn: string
+    activityId: string
+    activityTitle: string
+    captainId: string
+    buyerNickname: string
+    buyerPhone: string
+    totalAmountFen: number
+    paidAmountFen: number
+    refundAmountFen: number
+    status: number
+    resellMode: string
+    expressNo: string
+    createdAt: string
+    paidAt: string
+    shippedAt: string
+    confirmReceiptAt: string
+}
+
 export interface PlatformDelivery {
     id: string
     orderSn: string

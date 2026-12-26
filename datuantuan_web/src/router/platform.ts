@@ -38,6 +38,7 @@ export const platformRoutes: RouteRecordRaw[] = [
             page('/platform/goods/categories', 'platform_goods_categories', '商品分类', () => import('@/views/platform/goods/categories.vue'), 'goods:read'),
             page('/platform/fulfillment/verifications', 'platform_verifications', '商品核销', () => import('@/views/platform/fulfillment/verifications.vue'), 'fulfillment:read'),
             page('/platform/fulfillment/delivery', 'platform_delivery', '发货与预售履约', () => import('@/views/platform/fulfillment/delivery.vue'), 'fulfillment:read'),
+            page('/platform/orders', 'platform_orders', '订单列表', () => import('@/views/platform/orders/index.vue'), 'finance:read'),
             page('/platform/captains/supply', 'platform_captains_supply', '供货团长', () => import('@/views/platform/captains/supply.vue'), 'captains:read'),
             page('/platform/captains/resell', 'platform_captains_resell', '帮卖团长', () => import('@/views/platform/captains/resell.vue'), 'resell:read'),
             page('/platform/captains/admins', 'platform_captains_admins', '团长管理员', () => import('@/views/platform/captains/admins.vue'), 'captains:read'),

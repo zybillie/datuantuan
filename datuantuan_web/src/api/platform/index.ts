@@ -30,6 +30,7 @@ import type {
     PlatformDelivery,
     PlatformGoods,
     PlatformMember,
+    PlatformOrder,
     PlatformRole,
     PlatformSettings,
     PlatformSupplier,
@@ -553,6 +554,33 @@ export async function verifyPlatformRecord(id: string, quantity = 1) {
 
 export async function reversePlatformVerification(id: string) {
     return platformRequest({ url: `/api/platform/verifications/${id}/reverse`, method: 'POST', data: {} })
+}
+
+function mapOrder(row: Record<string, unknown>): PlatformOrder {
+    return {
+        id: str(row.id),
+        orderSn: str(row.order_sn ?? row.orderSn),
+        activityId: str(row.activity_id ?? row.activityId),
+        activityTitle: str(row.activity_title ?? row.activityTitle),
+        captainId: str(row.captain_id ?? row.captainId),
+        buyerNickname: str(row.buyer_nickname ?? row.buyerNickname),
+        buyerPhone: str(row.buyer_phone ?? row.buyerPhone),
+        totalAmountFen: num(row.total_amount_fen ?? row.totalAmountFen),
+        paidAmountFen: num(row.paid_amount_fen ?? row.paidAmountFen),
+        refundAmountFen: num(row.refund_amount_fen ?? row.refundAmountFen),
+        status: num(row.status),
+        resellMode: str(row.resell_mode ?? row.resellMode, 'none'),
+        expressNo: str(row.express_no ?? row.expressNo),
+        createdAt: str(row.created_at ?? row.createdAt),
+        paidAt: str(row.paid_at ?? row.paidAt),
+        shippedAt: str(row.shipped_at ?? row.shippedAt),
+        confirmReceiptAt: str(row.confirm_receipt_at ?? row.confirmReceiptAt),
+    }
+}
+
+export async function fetchPlatformOrders(params: Record<string, unknown>): Promise<PageResult<PlatformOrder>> {
+    const result = await platformRequest({ url: '/api/platform/orders', params: cleanParams(params) })
+    return pickPage(result, mapOrder)
 }
 
 export async function fetchPlatformDelivery(params: Record<string, unknown>): Promise<PageResult<PlatformDelivery>> {
