@@ -12,6 +12,7 @@ import { nowStr } from '../services/commission.js';
 import { isPositiveQty, MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 import { awardOrderMembershipRewards } from '../services/membership.js';
+import { ensureChannelGoodsForOrder } from '../services/supplier-channel-goods.js';
 
 function isPlatformOrAdmin(db: DatabaseClient, request: FastifyRequest): boolean {
   return request.authUser?.role === 'admin' || Boolean(request.authUser && resolvePlatformActor(db, request.authUser));
@@ -348,6 +349,7 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
             [res.lastInsertRowid, ri.goodsId, ri.skuId, ri.title, ri.skuName, ri.priceFen, ri.quantity, ri.subtotalFen],
           );
         }
+        ensureChannelGoodsForOrder(db, res.lastInsertRowid);
 
         if (b.activityId && !livePay) {
           db.run(

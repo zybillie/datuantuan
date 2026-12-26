@@ -260,6 +260,48 @@ async function run() {
     assert.notEqual(missingRow.channelPriceFen, 2800);
     assertNoCost(missingPrice.body, 'missing supply price');
 
+    db.run(
+      `INSERT INTO users (id, openid, role, nickname, shop_name, phone, status)
+       VALUES
+         (9604, 'sup_channel_9604', 'supplier', '渠道供应商丙', '渠道供应商丙', '13700009604', 1),
+         (9613, 'cap_channel_9613', 'captain', '开团团长丙', '开团团长丙店', '13700009613', 1)`,
+    );
+    db.run(
+      `INSERT INTO goods (id, captain_id, title, price_fen, original_price_fen, stock, status, source_type, supplier_id, audit_status, cost_price_fen, min_price_fen)
+       VALUES (9704, 9613, '供应商丙·运行中新下单苹果', 4590, 5590, 30, 1, 'supplier', 9604, 'approved', 2800, 3990)`,
+    );
+    db.run(
+      `INSERT INTO goods_skus (goods_id, sku_name, price_fen, stock, sku_code)
+       VALUES (9704, '运行中规格', 4590, 30, 'SKU-9704')`,
+    );
+    const sku9704 = db.get<{ id: number }>('SELECT id FROM goods_skus WHERE goods_id = 9704 LIMIT 1');
+    assert.ok(sku9704?.id);
+    const memberOrder = await call('POST', '/api/orders', member, {
+      captainId: 9613,
+      receiverName: '普通团员',
+      receiverPhone: '13700009621',
+      receiverAddress: '测试地址',
+      items: [{ goodsId: 9704, skuId: sku9704!.id, quantity: 1 }],
+    });
+    assert.equal(memberOrder.status, 201, JSON.stringify(memberOrder.body));
+
+    const supplierC = await login(9604);
+    const liveList = await call('GET', '/api/supplier/channel-goods', supplierC);
+    assert.equal(liveList.status, 200, JSON.stringify(liveList.body));
+    assert.equal(liveList.result.total, 1);
+    const liveRow = liveList.result.list[0] as Json;
+    assertChannelGoodsShape(liveRow, 'post-boot order');
+    assert.equal(typeof liveRow.id, 'number');
+    assert.ok(Number(liveRow.id) > 0, '运行中新下单后渠道商品必须立刻有 id');
+    assert.ok(String(liveRow.createdAt || '').length > 0, '运行中新下单后 createdAt 不能为空');
+    assert.equal(liveRow.captainId, 9613);
+    assert.equal(liveRow.spec, '运行中规格');
+    const liveDetail = await call('GET', `/api/supplier/channel-goods/${liveRow.id}`, supplierC);
+    assert.equal(liveDetail.status, 200, JSON.stringify(liveDetail.body));
+    assert.equal(liveDetail.result.id, liveRow.id);
+    assert.equal(liveDetail.result.channelGoods, '供应商丙·运行中新下单苹果');
+    assertNoCost(liveDetail.body, 'post-boot detail');
+
     console.log('CHANNEL GOODS SMOKE TESTS PASSED');
   } finally {
     await app.close();

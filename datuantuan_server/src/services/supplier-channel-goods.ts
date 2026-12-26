@@ -154,65 +154,119 @@ function captainRow(db: DatabaseClient, captainId: number): { nickname?: string;
   );
 }
 
+function channelGoodsTableReady(db: DatabaseClient): boolean {
+  return Boolean(
+    db.get<{ name: string }>(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'supplier_channel_goods'",
+    ),
+  );
+}
+
+function upsertChannelGoodsRow(db: DatabaseClient, row: DerivedChannelGoods): void {
+  const priced = resolveSupplyPriceFen(db, row.supplierId, row.title);
+  const libraryStatus = priced.libraryStatus || libraryStatusLabel(row.status, row.auditStatus);
+  const storedPrice = priced.supplyPriceFen ?? 0;
+  const existing = storedRow(db, row.supplierId, row.captainId, row.libraryGoodsId, row.specName);
+  if (existing) {
+    const same =
+      String(existing.library_title || '') === priced.libraryTitle &&
+      String(existing.library_status || '') === libraryStatus &&
+      Number(existing.supplier_goods_id || 0) === priced.supplierGoodsId &&
+      Number(existing.supply_price_fen || 0) === storedPrice;
+    if (same) return;
+    db.run(
+      `UPDATE supplier_channel_goods
+       SET supplier_goods_id = ?, library_title = ?, library_status = ?, supply_price_fen = ?,
+           channel_title = CASE WHEN channel_title = '' THEN ? ELSE channel_title END,
+           updated_at = datetime('now')
+       WHERE id = ? AND supplier_id = ?`,
+      [
+        priced.supplierGoodsId,
+        priced.libraryTitle,
+        libraryStatus,
+        storedPrice,
+        row.title,
+        Number(existing.id),
+        row.supplierId,
+      ],
+    );
+    return;
+  }
+  db.run(
+    `INSERT INTO supplier_channel_goods
+      (supplier_id, captain_id, library_goods_id, supplier_goods_id, channel_title, channel_code,
+       library_title, library_status, spec_name, supply_price_fen)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      row.supplierId,
+      row.captainId,
+      row.libraryGoodsId,
+      priced.supplierGoodsId,
+      row.title,
+      channelCodeOf(row.supplierId, row.captainId, row.libraryGoodsId, row.specName),
+      priced.libraryTitle,
+      libraryStatus,
+      row.specName,
+      storedPrice,
+    ],
+  );
+}
+
 /**
  * 启动时按采购订单回填/刷新渠道商品。
  * 已有行会按当前商品库供货价刷新，不再把首次同步价永久留下。
  * 传入 supplierId 时只处理该供应商。
  */
 export function syncSupplierChannelGoodsFromOrders(db: DatabaseClient, supplierId?: number): void {
-  const table = db.get<{ name: string }>(
-    "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'supplier_channel_goods'",
-  );
-  if (!table) return;
-
+  if (!channelGoodsTableReady(db)) return;
   for (const row of loadDerivedRows(db, supplierId)) {
-    const priced = resolveSupplyPriceFen(db, row.supplierId, row.title);
-    const libraryStatus = priced.libraryStatus || libraryStatusLabel(row.status, row.auditStatus);
-    const storedPrice = priced.supplyPriceFen ?? 0;
-    const existing = storedRow(db, row.supplierId, row.captainId, row.libraryGoodsId, row.specName);
-    if (existing) {
-      const same =
-        String(existing.library_title || '') === priced.libraryTitle &&
-        String(existing.library_status || '') === libraryStatus &&
-        Number(existing.supplier_goods_id || 0) === priced.supplierGoodsId &&
-        Number(existing.supply_price_fen || 0) === storedPrice;
-      if (same) continue;
-      db.run(
-        `UPDATE supplier_channel_goods
-         SET supplier_goods_id = ?, library_title = ?, library_status = ?, supply_price_fen = ?,
-             channel_title = CASE WHEN channel_title = '' THEN ? ELSE channel_title END,
-             updated_at = datetime('now')
-         WHERE id = ? AND supplier_id = ?`,
-        [
-          priced.supplierGoodsId,
-          priced.libraryTitle,
-          libraryStatus,
-          storedPrice,
-          row.title,
-          Number(existing.id),
-          row.supplierId,
-        ],
-      );
-      continue;
-    }
-    db.run(
-      `INSERT INTO supplier_channel_goods
-        (supplier_id, captain_id, library_goods_id, supplier_goods_id, channel_title, channel_code,
-         library_title, library_status, spec_name, supply_price_fen)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        row.supplierId,
-        row.captainId,
-        row.libraryGoodsId,
-        priced.supplierGoodsId,
-        row.title,
-        channelCodeOf(row.supplierId, row.captainId, row.libraryGoodsId, row.specName),
-        priced.libraryTitle,
-        libraryStatus,
-        row.specName,
-        storedPrice,
-      ],
-    );
+    upsertChannelGoodsRow(db, row);
+  }
+}
+
+/** 下单成功后立即落库渠道商品，避免运行中新订单只能在重启后拿到 id。 */
+export function ensureChannelGoodsForOrder(db: DatabaseClient, orderId: number): void {
+  if (!channelGoodsTableReady(db) || !Number.isFinite(orderId) || orderId <= 0) return;
+  const order = db.get<{ captain_id: number }>('SELECT captain_id FROM orders WHERE id = ?', [orderId]);
+  const captainId = Number(order?.captain_id || 0);
+  if (captainId <= 0) return;
+
+  const items = db.all<{
+    goods_id: number;
+    sku_name: string;
+    supplier_id: number;
+    title: string;
+    status: number;
+    audit_status: string;
+  }>(
+    `SELECT
+       oi.goods_id AS goods_id,
+       oi.sku_name AS sku_name,
+       g.supplier_id AS supplier_id,
+       g.title AS title,
+       g.status AS status,
+       COALESCE(g.audit_status, 'approved') AS audit_status
+     FROM order_items oi
+     JOIN goods g ON g.id = oi.goods_id
+     WHERE oi.order_id = ? AND COALESCE(g.supplier_id, 0) > 0`,
+    [orderId],
+  );
+
+  const seen = new Set<string>();
+  for (const item of items) {
+    const specName = specNameOf(item.sku_name);
+    const key = `${Number(item.supplier_id)}:${captainId}:${Number(item.goods_id)}:${specName}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    upsertChannelGoodsRow(db, {
+      supplierId: Number(item.supplier_id),
+      captainId,
+      libraryGoodsId: Number(item.goods_id),
+      title: String(item.title || ''),
+      status: Number(item.status || 0),
+      auditStatus: String(item.audit_status || 'approved'),
+      specName,
+    });
   }
 }
 
