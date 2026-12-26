@@ -48,3 +48,9 @@
 - `GET/POST /api/after-sales`, `PUT /api/after-sales/:id/review`（售后退款审核与钱包扣减）
 - `GET/POST /api/supplier/goods`, `PUT /api/supplier/goods/:id`（供应商商品管理）
 - `GET/POST /api/supplier/settlements`（供应商结算单）
+- `GET /api/supplier/stats`（当前供应商销售/未支付/售后退款汇总，仅供应商可读）
+- `GET /api/supplier/data-center`（供应商数据中心；`tab=sales|goods|unpaid|aftersale`）
+- `GET /api/supplier/data-center/sales`（按团长/活动/商品/时间汇总销售数量、销售金额、退款金额）
+- `GET /api/supplier/data-center/goods`（商品维度销售与退款）
+- `GET /api/supplier/data-center/unpaid`（未支付采购订单数/金额、未支付且已发货、未设置供货价）
+- `GET /api/supplier/data-center/aftersales`（退款时间、采购订单号、退款金额、结算单号、团长、退款合计）

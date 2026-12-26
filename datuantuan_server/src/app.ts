@@ -31,6 +31,7 @@ import { registerOrderRoutes } from './routes/orders.js';
 import { registerPcOpsRoutes } from './routes/pc-ops.js';
 import { registerPcRemainingRoutes } from './routes/pc-remaining.js';
 import { registerSupplierRoutes } from './routes/supplier.js';
+import { registerSupplierDataCenterRoutes } from './routes/supplier-data-center.js';
 import { registerUploadRoutes } from './routes/uploads.js';
 import { registerCaptainAdminRoutes } from './routes/captain-admins.js';
 import { registerPlatformRoutes } from './routes/platform.js';
@@ -148,6 +149,7 @@ export async function buildApp(options?: {
   registerPcOpsRoutes(app, db);
   registerPcRemainingRoutes(app, db);
   registerSupplierRoutes(app, db);
+  registerSupplierDataCenterRoutes(app, db);
   registerPlatformRoutes(app, db);
   registerPlatformOpsRoutes(app, db);
   registerPlatformCaptainRoutes(app, db);
