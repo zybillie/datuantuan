@@ -1,422 +1,375 @@
 <template>
     <div class="dtt-page">
-        <div class="dtt-card">
-            <div class="dtt-toolbar">
-                <div class="dtt-toolbar-left">
-                    <span class="page-heading">积分商城商品</span>
-                    <span class="summary-text">管理兑换商品、库存、上下架与履约方式</span>
-                </div>
-                <div class="dtt-toolbar-right">
-                    <el-button @click="loadGoods">刷新</el-button>
-                    <el-button type="primary" @click="openGoodsDialog()">新增商品</el-button>
-                </div>
+        <div class="dtt-card status-card">
+            <span class="status-dot unknown">!</span>
+            <div class="status-copy">
+                <span class="status-title">积分商城状态未知</span>
+                <span class="status-hint">后端尚未提供积分商城启停状态，页面不能显示已开启或已停用</span>
             </div>
-
-            <el-alert
-                v-if="pageError"
-                type="error"
-                :title="pageError"
-                show-icon
-                :closable="false"
-                style="margin-bottom: 12px"
-            />
-
-            <el-form :model="query" inline class="filter-form">
-                <el-form-item label="关键词">
-                    <el-input
-                        v-model="query.keyword"
-                        placeholder="商品标题 / 描述"
-                        clearable
-                        style="width: 220px"
-                        @keyup.enter="searchGoods"
-                    />
-                </el-form-item>
-                <el-form-item label="状态">
-                    <el-select v-model="query.status" placeholder="全部" clearable style="width: 140px">
-                        <el-option label="上架" :value="1" />
-                        <el-option label="下架" :value="0" />
-                    </el-select>
-                </el-form-item>
-                <el-form-item>
-                    <el-button type="primary" @click="searchGoods">查询</el-button>
-                    <el-button @click="resetQuery">重置</el-button>
-                </el-form-item>
-            </el-form>
-
-            <el-table v-loading="loading" :data="goodsList" border stripe empty-text="暂无积分商品">
-                <el-table-column label="商品" min-width="220">
-                    <template #default="{ row }">
-                        <div class="goods-cell">
-                            <el-image
-                                v-if="row.coverUrl"
-                                :src="row.coverUrl"
-                                fit="cover"
-                                class="goods-cover"
-                            />
-                            <div v-else class="goods-cover placeholder">无图</div>
-                            <div>
-                                <div>{{ row.title }}</div>
-                                <div class="sub-text">{{ row.description || '暂无描述' }}</div>
-                            </div>
-                        </div>
-                    </template>
-                </el-table-column>
-                <el-table-column prop="pointsPrice" label="兑换积分" width="100" />
-                <el-table-column label="参考价值" width="110">
-                    <template #default="{ row }">{{ formatFenYuan(row.marketPriceFen) }}</template>
-                </el-table-column>
-                <el-table-column prop="stock" label="库存" width="80" />
-                <el-table-column prop="redeemedCount" label="已兑" width="80" />
-                <el-table-column label="限兑" width="80">
-                    <template #default="{ row }">{{ row.limitPerUser > 0 ? row.limitPerUser : '不限' }}</template>
-                </el-table-column>
-                <el-table-column label="履约方式" width="100">
-                    <template #default="{ row }">{{ fulfillTypeLabel(row.fulfillType) }}</template>
-                </el-table-column>
-                <el-table-column prop="sortOrder" label="排序" width="70" />
-                <el-table-column label="状态" width="90">
-                    <template #default="{ row }">
-                        <el-tag :type="row.status === 1 ? 'success' : 'info'" size="small">
-                            {{ row.status === 1 ? '上架' : '下架' }}
-                        </el-tag>
-                    </template>
-                </el-table-column>
-                <el-table-column label="更新时间" width="170">
-                    <template #default="{ row }">{{ formatApiDateTime(row.updatedAt) }}</template>
-                </el-table-column>
-                <el-table-column label="操作" width="210" fixed="right">
-                    <template #default="{ row }">
-                        <el-button link type="primary" @click="openGoodsDialog(row)">编辑</el-button>
-                        <el-button link type="primary" @click="toggleStatus(row)">
-                            {{ row.status === 1 ? '下架' : '上架' }}
-                        </el-button>
-                        <el-button link type="danger" @click="confirmDelete(row)">删除</el-button>
-                    </template>
-                </el-table-column>
-            </el-table>
-
-            <div class="dtt-pagination">
-                <el-pagination
-                    v-model:current-page="page"
-                    v-model:page-size="pageSize"
-                    :page-sizes="[10, 20, 50, 100]"
-                    layout="total, sizes, prev, pager, next"
-                    :total="total"
-                    @current-change="loadGoods"
-                    @size-change="onPageSizeChange"
-                />
-            </div>
+            <el-button type="primary" plain size="small" @click="disableVisible = true">停用积分商城</el-button>
         </div>
 
-        <el-dialog v-model="dialogVisible" :title="editingId ? '编辑积分商品' : '新增积分商品'" width="560px" destroy-on-close>
-            <el-form :model="form" label-width="110px">
-                <el-form-item label="商品标题" required>
-                    <el-input v-model="form.title" maxlength="100" show-word-limit />
-                </el-form-item>
-                <el-form-item label="封面图">
-                    <div class="cover-row">
-                        <el-image v-if="form.coverUrl" :src="form.coverUrl" fit="cover" class="goods-cover" />
-                        <label class="upload-btn">
-                            <input type="file" accept=".jpg,.jpeg,.png,.webp" hidden @change="onCoverSelect" />
-                            {{ form.coverUrl ? '更换图片' : '上传图片' }}
-                        </label>
-                        <el-button v-if="form.coverUrl" link type="danger" @click="form.coverUrl = ''">清除</el-button>
+        <el-alert
+            type="warning"
+            show-icon
+            :closable="false"
+            title="积分商城启停、规则和三类奖品接口尚未提供。相关按钮会明确提示能力缺失，不会假装保存成功，也不会展示写死的假奖品。"
+        />
+
+        <div class="dtt-card">
+            <el-tabs v-model="activeTab" @tab-change="onTabChange">
+                <el-tab-pane label="积分商城规则" name="rules">
+                    <div class="section-block">
+                        <div class="section-head">
+                            <span class="section-title">团员积分获得方式</span>
+                            <el-button link type="primary" @click="promptMissing('无法修改积分规则', '积分商城规则')">修改</el-button>
+                        </div>
+                        <p class="rule-missing">后端尚未提供积分规则，下列项目暂无真实数值。</p>
+                        <ul class="rule-list">
+                            <li>首次订阅，奖励<span class="num-accent">--</span>积分</li>
+                            <li>每消费1元，奖励<span class="num-accent">--</span>积分</li>
+                            <li>跟团后分享至群聊，奖励<span class="num-accent">--</span>积分</li>
+                            <li>
+                                每日打卡团长主页，奖励<span class="num-accent">--</span>积分
+                                <el-button
+                                    link
+                                    type="primary"
+                                    style="margin-left: 6px"
+                                    @click="promptMissing('无法分享到社群', '积分商城分享')"
+                                >
+                                    分享到社群
+                                </el-button>
+                                <div class="rule-sub">(只有从积分商城分享打卡才生效)</div>
+                            </li>
+                            <li>每天每位团员最多兑换<span class="num-accent">--</span>次奖品</li>
+                        </ul>
                     </div>
-                </el-form-item>
-                <el-form-item label="商品描述">
-                    <el-input v-model="form.description" type="textarea" :rows="3" maxlength="1000" show-word-limit />
-                </el-form-item>
-                <el-form-item label="兑换积分" required>
-                    <el-input-number v-model="form.pointsPrice" :min="1" :step="1" controls-position="right" />
-                </el-form-item>
-                <el-form-item label="参考价值">
-                    <el-input-number v-model="form.marketPriceYuan" :min="0" :step="0.01" :precision="2" controls-position="right" />
-                    <span class="unit-text">元</span>
-                </el-form-item>
-                <el-form-item label="库存" required>
-                    <el-input-number v-model="form.stock" :min="0" :step="1" controls-position="right" />
-                </el-form-item>
-                <el-form-item label="单人限兑">
-                    <el-input-number v-model="form.limitPerUser" :min="0" :step="1" controls-position="right" />
-                    <div class="field-hint">0 表示不限兑</div>
-                </el-form-item>
-                <el-form-item label="履约方式">
-                    <el-radio-group v-model="form.fulfillType">
-                        <el-radio label="express">快递发货</el-radio>
-                        <el-radio label="verify">到店核销</el-radio>
-                    </el-radio-group>
-                </el-form-item>
-                <el-form-item label="排序">
-                    <el-input-number v-model="form.sortOrder" :step="1" controls-position="right" />
-                </el-form-item>
-                <el-form-item label="状态">
-                    <el-switch v-model="form.online" active-text="上架" inactive-text="下架" />
-                </el-form-item>
-            </el-form>
+
+                    <div class="section-divider" />
+
+                    <div class="section-block">
+                        <div class="section-title" style="margin-bottom: 14px">商城奖品</div>
+
+                        <div class="prize-sub-title">设置无门槛券</div>
+                        <el-table :data="noThresholdCoupons" border style="width: 100%; margin-bottom: 12px" empty-text="暂无数据">
+                            <el-table-column prop="amountText" label="优惠金额" min-width="140" />
+                            <el-table-column prop="total" label="总数量" width="110" />
+                            <el-table-column prop="exchanged" label="已兑换数量" width="120" />
+                            <el-table-column prop="validText" label="使用期限" width="110" />
+                            <el-table-column prop="points" label="兑换所需积分" width="130" />
+                            <el-table-column prop="onlineAt" label="上架时间" width="165" />
+                            <el-table-column label="操作" width="175">
+                                <template #default>
+                                    <el-button link type="primary" @click="promptMissing('无法置顶无门槛券', '三类奖品')">置顶</el-button>
+                                    <el-button link type="primary" @click="promptMissing('无法修改无门槛券', '三类奖品')">修改</el-button>
+                                    <el-button link type="primary" @click="promptMissing('无法删除无门槛券', '三类奖品')">删除</el-button>
+                                </template>
+                            </el-table-column>
+                        </el-table>
+                        <el-button @click="promptMissing('无法新增无门槛券', '三类奖品')">新增无门槛券</el-button>
+
+                        <div class="prize-sub-title" style="margin-top: 22px">设置满减券</div>
+                        <el-table :data="fullReduceCoupons" border style="width: 100%; margin-bottom: 12px" empty-text="暂无数据">
+                            <el-table-column prop="amountText" label="优惠金额" min-width="140" />
+                            <el-table-column prop="thresholdText" label="使用门槛" width="120" />
+                            <el-table-column prop="total" label="总数量" width="110" />
+                            <el-table-column prop="exchanged" label="已兑换数量" width="120" />
+                            <el-table-column prop="validText" label="使用期限" width="110" />
+                            <el-table-column prop="points" label="兑换所需积分" width="130" />
+                            <el-table-column prop="onlineAt" label="上架时间" width="165" />
+                            <el-table-column label="操作" width="175">
+                                <template #default>
+                                    <el-button link type="primary" @click="promptMissing('无法置顶满减券', '三类奖品')">置顶</el-button>
+                                    <el-button link type="primary" @click="promptMissing('无法修改满减券', '三类奖品')">修改</el-button>
+                                    <el-button link type="primary" @click="promptMissing('无法删除满减券', '三类奖品')">删除</el-button>
+                                </template>
+                            </el-table-column>
+                        </el-table>
+                        <el-button @click="promptMissing('无法新增满减券', '三类奖品')">新增满减券</el-button>
+
+                        <div class="prize-sub-title" style="margin-top: 22px">设置实物奖品</div>
+                        <div class="logistics-tip-pill">
+                            <span>新增实物奖品前请先设置奖品物流方式</span>
+                            <el-button link type="primary" @click="promptMissing('无法设置奖品物流方式', '三类奖品')">去设置</el-button>
+                        </div>
+                        <el-table :data="physicalPrizes" border style="width: 100%; margin-bottom: 12px" empty-text="暂无数据">
+                            <el-table-column prop="name" label="奖品名称" min-width="160" />
+                            <el-table-column prop="total" label="总数量" width="110" />
+                            <el-table-column prop="exchanged" label="已兑换数量" width="120" />
+                            <el-table-column prop="points" label="兑换所需积分" width="130" />
+                            <el-table-column prop="onlineAt" label="上架时间" width="165" />
+                            <el-table-column label="操作" width="175">
+                                <template #default>
+                                    <el-button link type="primary" @click="promptMissing('无法置顶实物奖品', '三类奖品')">置顶</el-button>
+                                    <el-button link type="primary" @click="promptMissing('无法修改实物奖品', '三类奖品')">修改</el-button>
+                                    <el-button link type="primary" @click="promptMissing('无法删除实物奖品', '三类奖品')">删除</el-button>
+                                </template>
+                            </el-table-column>
+                        </el-table>
+                        <el-button @click="promptMissing('无法新增实物奖品', '三类奖品')">新增实物奖品</el-button>
+                    </div>
+                </el-tab-pane>
+
+                <el-tab-pane label="团员积分" name="members">
+                    <el-alert
+                        v-if="memberError"
+                        type="error"
+                        :title="memberError"
+                        show-icon
+                        :closable="false"
+                        style="margin-bottom: 12px"
+                    />
+                    <el-table v-loading="memberLoading" :data="memberScores" border style="width: 100%" empty-text="暂无数据">
+                        <el-table-column prop="nickname" label="团员昵称" min-width="180" />
+                        <el-table-column prop="points" label="可用积分" width="140" />
+                        <el-table-column prop="totalEarned" label="累计获得积分" width="140" />
+                        <el-table-column label="已兑换次数" width="120">
+                            <template #default>--</template>
+                        </el-table-column>
+                    </el-table>
+                    <div class="dtt-pagination">
+                        <el-pagination
+                            v-model:current-page="memberPage"
+                            v-model:page-size="memberPageSize"
+                            :page-sizes="[10, 20, 50]"
+                            layout="total, sizes, prev, pager, next"
+                            :total="memberTotal"
+                            @current-change="loadMembers"
+                            @size-change="onMemberPageSizeChange"
+                        />
+                    </div>
+                </el-tab-pane>
+            </el-tabs>
+        </div>
+
+        <el-dialog v-model="disableVisible" width="420px" :show-close="false">
+            <div class="disable-title">
+                <span class="warn-icon">!</span>
+                <span>确认停用积分商城吗？</span>
+            </div>
+            <ul class="disable-list">
+                <li>停用后团员看不到入口</li>
+                <li>停用期间不累计积分、不能兑奖</li>
+                <li>原有积分不消失</li>
+            </ul>
             <template #footer>
-                <el-button @click="dialogVisible = false">取消</el-button>
-                <el-button type="primary" :loading="saving" @click="saveGoods">保存</el-button>
+                <div class="disable-footer">
+                    <el-button type="primary" @click="confirmDisable">确认停用</el-button>
+                    <el-button @click="disableVisible = false">再想想</el-button>
+                </div>
             </template>
         </el-dialog>
     </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
-import { ElMessage, ElMessageBox } from 'element-plus'
-import { yuanToFen, fenToYuan } from '@/api/dtt/money'
-import { uploadImageFile } from '@/api/dtt/realApi'
-import {
-    createPointsGoods,
-    deletePointsGoods,
-    fetchPointsGoods,
-    formatApiDateTime,
-    formatFenYuan,
-    fulfillTypeLabel,
-    updatePointsGoods,
-    type PointsGoods,
-    type PointsGoodsFulfillType,
-} from '@/api/dtt/membershipPoints'
+import { ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import { fetchMembershipMembers } from '@/api/dtt/membershipPoints'
 
-const loading = ref(false)
-const saving = ref(false)
-const pageError = ref('')
-const goodsList = ref<PointsGoods[]>([])
-const page = ref(1)
-const pageSize = ref(20)
-const total = ref(0)
-const query = reactive<{ keyword: string; status: number | '' }>({
-    keyword: '',
-    status: '',
-})
+interface MemberScoreRow {
+    nickname: string
+    points: number
+    totalEarned: number
+}
 
-const dialogVisible = ref(false)
-const editingId = ref(0)
-const form = reactive({
-    title: '',
-    coverUrl: '',
-    description: '',
-    pointsPrice: 1,
-    marketPriceYuan: 0,
-    stock: 0,
-    limitPerUser: 0,
-    fulfillType: 'express' as PointsGoodsFulfillType,
-    sortOrder: 0,
-    online: true,
-})
+const activeTab = ref('rules')
+const disableVisible = ref(false)
+
+const noThresholdCoupons = ref<Record<string, never>[]>([])
+const fullReduceCoupons = ref<Record<string, never>[]>([])
+const physicalPrizes = ref<Record<string, never>[]>([])
+
+const memberLoading = ref(false)
+const memberError = ref('')
+const memberScores = ref<MemberScoreRow[]>([])
+const memberPage = ref(1)
+const memberPageSize = ref(20)
+const memberTotal = ref(0)
+const membersLoaded = ref(false)
+
+function promptMissing(action: string, capability: string) {
+    ElMessage.warning(`${action}：后端尚未提供${capability}能力，本次没有提交任何变更。`)
+}
+
+function confirmDisable() {
+    disableVisible.value = false
+    promptMissing('无法停用积分商城', '积分商城启停')
+}
 
 function errorMessage(err: unknown, fallback: string): string {
     return err instanceof Error && err.message ? err.message : fallback
 }
 
-async function loadGoods() {
-    loading.value = true
-    pageError.value = ''
+async function loadMembers() {
+    memberLoading.value = true
+    memberError.value = ''
     try {
-        const result = await fetchPointsGoods({
-            page: page.value,
-            pageSize: pageSize.value,
-            keyword: query.keyword.trim(),
-            status: query.status,
+        const result = await fetchMembershipMembers({
+            page: memberPage.value,
+            pageSize: memberPageSize.value,
         })
-        goodsList.value = result.list
-        total.value = result.total
-        page.value = result.page
-        pageSize.value = result.pageSize
+        memberScores.value = result.list.map((row) => ({
+            nickname: row.nickname || '--',
+            points: row.pointsBalance,
+            totalEarned: row.totalPointsEarned,
+        }))
+        memberTotal.value = result.total
+        memberPage.value = result.page
+        memberPageSize.value = result.pageSize
+        membersLoaded.value = true
     } catch (err) {
-        goodsList.value = []
-        total.value = 0
-        pageError.value = errorMessage(err, '积分商品加载失败')
-        ElMessage.error(pageError.value)
+        memberScores.value = []
+        memberTotal.value = 0
+        memberError.value = errorMessage(err, '团员积分加载失败')
+        ElMessage.error(memberError.value)
     } finally {
-        loading.value = false
+        memberLoading.value = false
     }
 }
 
-function searchGoods() {
-    page.value = 1
-    void loadGoods()
+function onMemberPageSizeChange() {
+    memberPage.value = 1
+    void loadMembers()
 }
 
-function resetQuery() {
-    query.keyword = ''
-    query.status = ''
-    page.value = 1
-    void loadGoods()
-}
-
-function onPageSizeChange() {
-    page.value = 1
-    void loadGoods()
-}
-
-function openGoodsDialog(row?: PointsGoods) {
-    editingId.value = row?.id || 0
-    form.title = row?.title || ''
-    form.coverUrl = row?.coverUrl || ''
-    form.description = row?.description || ''
-    form.pointsPrice = row?.pointsPrice || 1
-    form.marketPriceYuan = row ? fenToYuan(row.marketPriceFen) : 0
-    form.stock = row?.stock ?? 0
-    form.limitPerUser = row?.limitPerUser ?? 0
-    form.fulfillType = row?.fulfillType || 'express'
-    form.sortOrder = row?.sortOrder ?? 0
-    form.online = row ? row.status === 1 : true
-    dialogVisible.value = true
-}
-
-async function onCoverSelect(e: Event) {
-    const input = e.target as HTMLInputElement
-    const file = input.files?.[0]
-    input.value = ''
-    if (!file) return
-    try {
-        form.coverUrl = await uploadImageFile(file)
-        ElMessage.success('封面上传成功')
-    } catch (err) {
-        ElMessage.error(errorMessage(err, '封面上传失败'))
+function onTabChange(name: string | number) {
+    if (name === 'members' && !membersLoaded.value) {
+        void loadMembers()
     }
 }
-
-async function saveGoods() {
-    const title = form.title.trim()
-    if (!title) {
-        ElMessage.warning('请填写商品标题')
-        return
-    }
-    if (!Number.isInteger(form.pointsPrice) || form.pointsPrice <= 0) {
-        ElMessage.warning('兑换积分须为正整数')
-        return
-    }
-    if (!Number.isInteger(form.stock) || form.stock < 0) {
-        ElMessage.warning('库存须为非负整数')
-        return
-    }
-    const payload = {
-        title,
-        coverUrl: form.coverUrl,
-        description: form.description.trim(),
-        pointsPrice: form.pointsPrice,
-        marketPriceFen: yuanToFen(form.marketPriceYuan),
-        stock: form.stock,
-        limitPerUser: form.limitPerUser,
-        fulfillType: form.fulfillType,
-        status: form.online ? 1 : 0,
-        sortOrder: form.sortOrder,
-    }
-    saving.value = true
-    try {
-        if (editingId.value) {
-            await updatePointsGoods(editingId.value, payload)
-            ElMessage.success('积分商品已更新')
-        } else {
-            await createPointsGoods(payload)
-            ElMessage.success('积分商品已创建')
-        }
-        dialogVisible.value = false
-        await loadGoods()
-    } catch (err) {
-        ElMessage.error(errorMessage(err, '保存积分商品失败'))
-    } finally {
-        saving.value = false
-    }
-}
-
-async function toggleStatus(row: PointsGoods) {
-    const next = row.status === 1 ? 0 : 1
-    try {
-        await updatePointsGoods(row.id, { status: next })
-        ElMessage.success(next === 1 ? '商品已上架' : '商品已下架')
-        await loadGoods()
-    } catch (err) {
-        ElMessage.error(errorMessage(err, '更新商品状态失败'))
-    }
-}
-
-async function confirmDelete(row: PointsGoods) {
-    try {
-        await ElMessageBox.confirm(`确认删除积分商品「${row.title}」？`, '删除确认', {
-            type: 'warning',
-            confirmButtonText: '删除',
-            cancelButtonText: '取消',
-        })
-    } catch {
-        return
-    }
-    try {
-        await deletePointsGoods(row.id)
-        ElMessage.success('积分商品已删除')
-        await loadGoods()
-    } catch (err) {
-        ElMessage.error(errorMessage(err, '删除积分商品失败'))
-    }
-}
-
-onMounted(() => {
-    void loadGoods()
-})
 </script>
 
 <style scoped lang="scss">
-.page-heading {
-    font-size: 15px;
-    font-weight: 600;
-    color: #1f2329;
-}
-.summary-text {
-    font-size: 13px;
-    color: #606266;
-}
-.filter-form {
-    margin-bottom: 8px;
-}
-.goods-cell {
+.status-card {
     display: flex;
     align-items: center;
     gap: 10px;
 }
-.goods-cover {
-    width: 44px;
-    height: 44px;
-    border-radius: 4px;
-    flex-shrink: 0;
-    background: #f5f7fa;
-}
-.goods-cover.placeholder {
-    display: flex;
+.status-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--el-color-primary);
+    color: #fff;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 12px;
-    color: #909399;
+    font-weight: 700;
+    flex-shrink: 0;
+    &.unknown {
+        background: #e6a23c;
+    }
 }
-.sub-text {
+.status-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-right: 6px;
+}
+.status-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2329;
+}
+.status-hint {
     font-size: 12px;
     color: #909399;
-    margin-top: 2px;
 }
-.cover-row {
+.section-block {
+    padding: 4px 0;
+}
+.section-head {
     display: flex;
     align-items: center;
     gap: 10px;
+    margin-bottom: 10px;
 }
-.upload-btn {
-    display: inline-flex;
-    align-items: center;
-    height: 32px;
-    padding: 0 12px;
-    border: 1px solid #dcdfe6;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 13px;
-    color: #606266;
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2329;
 }
-.unit-text {
-    margin-left: 8px;
-    color: #606266;
-}
-.field-hint {
-    margin-top: 4px;
+.rule-missing {
+    margin: 0 0 8px;
     font-size: 12px;
     color: #909399;
+}
+.rule-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 13px;
+    line-height: 2;
+    color: #303133;
+}
+.num-accent {
+    color: var(--el-color-primary);
+    margin: 0 2px;
+}
+.rule-sub {
+    font-size: 12px;
+    color: #909399;
+    line-height: 1.5;
+}
+.section-divider {
+    height: 1px;
+    background: #f0f2f5;
+    margin: 18px 0;
+}
+.prize-sub-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #303133;
+    margin-bottom: 10px;
+}
+.logistics-tip-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f7fa;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #606266;
+    margin-bottom: 10px;
+}
+.disable-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2329;
+    margin-bottom: 12px;
+}
+.warn-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #faad14;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+.disable-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 2;
+    color: #606266;
+}
+.disable-footer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+.dtt-pagination {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
 }
 </style>
