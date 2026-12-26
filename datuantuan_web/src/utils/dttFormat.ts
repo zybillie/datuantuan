@@ -47,6 +47,24 @@ export function chinaDateRangeDaysAgo(days: number, now: Date = new Date()): [st
     return [formatChinaDate(startInstant), end]
 }
 
+/** Inclusive Asia/Shanghai month range for YYYY-MM. */
+export function chinaMonthRange(yearMonth: string): [string, string] {
+    const matched = /^(\d{4})-(\d{2})$/.exec(String(yearMonth || '').trim())
+    if (!matched) {
+        const today = formatChinaDate()
+        return chinaMonthRange(today.slice(0, 7))
+    }
+    const year = Number(matched[1])
+    const month = Number(matched[2])
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate()
+    const mm = String(month).padStart(2, '0')
+    return [`${year}-${mm}-01`, `${year}-${mm}-${String(lastDay).padStart(2, '0')}`]
+}
+
+export function chinaYesterday(now: Date = new Date()): string {
+    return chinaDateRangeDaysAgo(1, now)[0]
+}
+
 const CSV_FORMULA_PREFIX = /^[=+\-@\t\r]/
 
 /**
