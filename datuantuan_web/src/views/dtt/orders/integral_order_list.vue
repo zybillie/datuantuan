@@ -122,6 +122,14 @@
                 :closable="false"
                 style="margin-bottom: 12px"
             />
+            <el-alert
+                v-if="capabilityHint"
+                type="warning"
+                :title="capabilityHint"
+                show-icon
+                :closable="false"
+                style="margin-bottom: 12px"
+            />
 
             <el-tabs v-model="subTab" class="order-sub-tabs" @tab-change="page = 1">
                 <el-tab-pane label="全部" name="全部" />
@@ -197,30 +205,32 @@
                         <el-tag :type="statusTagType(row.rawStatus)" size="small">{{ row.orderStatus }}</el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" min-width="148" class-name="col-order-actions">
+                <el-table-column label="操作" width="72" class-name="col-order-actions">
                     <template #default="{ row }">
-                        <el-button link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-                        <el-button
-                            v-if="row.rawStatus === 'pending_ship' && row.fulfillType === 'express'"
-                            link
-                            type="primary"
-                            size="small"
-                            @click="openShipDialog(row)"
-                        >
-                            发货
-                        </el-button>
-                        <el-button v-if="canVerify(row)" link type="primary" size="small" @click="openVerifyDialog(row)">
-                            核销
-                        </el-button>
-                        <el-button
-                            v-if="row.rawStatus === 'pending_ship' || row.rawStatus === 'shipped'"
-                            link
-                            type="danger"
-                            size="small"
-                            @click="openCancelDialog(row)"
-                        >
-                            取消
-                        </el-button>
+                        <div class="op-stack">
+                            <el-button link type="primary" size="small" @click="openDetail(row)">详情</el-button>
+                            <el-button
+                                v-if="row.rawStatus === 'pending_ship' && row.fulfillType === 'express'"
+                                link
+                                type="primary"
+                                size="small"
+                                @click="openShipDialog(row)"
+                            >
+                                发货
+                            </el-button>
+                            <el-button v-if="canVerify(row)" link type="primary" size="small" @click="openVerifyDialog(row)">
+                                核销
+                            </el-button>
+                            <el-button
+                                v-if="row.rawStatus === 'pending_ship' || row.rawStatus === 'shipped'"
+                                link
+                                type="danger"
+                                size="small"
+                                @click="openCancelDialog(row)"
+                            >
+                                取消
+                            </el-button>
+                        </div>
                     </template>
                 </el-table-column>
             </el-table>
@@ -257,7 +267,7 @@
             <el-descriptions v-if="activeOrder" :column="1" border>
                 <el-descriptions-item label="订单号">{{ activeOrder.orderNo }}</el-descriptions-item>
                 <el-descriptions-item label="商品">{{ activeOrder.goodsName }} × {{ activeOrder.quantity }}</el-descriptions-item>
-                <el-descriptions-item label="消耗积分">{{ activeOrder.points }}</el-descriptions-item>
+                <el-descriptions-item label="消耗积分">{{ activeOrder.points }}（单价 {{ activeOrder.unitPoints }}）</el-descriptions-item>
                 <el-descriptions-item label="买家">{{ activeOrder.nickname || '--' }} {{ activeOrder.buyerPhoneMasked }}</el-descriptions-item>
                 <el-descriptions-item label="履约方式">{{ activeOrder.logisticsType }}</el-descriptions-item>
                 <el-descriptions-item label="状态">{{ activeOrder.orderStatus }}</el-descriptions-item>
@@ -267,6 +277,10 @@
                 <el-descriptions-item label="核销码">{{ activeOrder.verifyCode || '--' }}</el-descriptions-item>
                 <el-descriptions-item label="备注">{{ activeOrder.remark || '--' }}</el-descriptions-item>
                 <el-descriptions-item label="下单时间">{{ activeOrder.orderTime || '--' }}</el-descriptions-item>
+                <el-descriptions-item label="发货时间">{{ activeOrder.shippedAt || '--' }}</el-descriptions-item>
+                <el-descriptions-item label="核销时间">{{ activeOrder.verifiedAt || '--' }}</el-descriptions-item>
+                <el-descriptions-item label="取消时间">{{ activeOrder.cancelledAt || '--' }}</el-descriptions-item>
+                <el-descriptions-item label="取消原因">{{ activeOrder.cancelReason || '--' }}</el-descriptions-item>
             </el-descriptions>
         </el-dialog>
 
@@ -340,10 +354,12 @@ interface IntegralOrderRow {
     receiverName: string
     receiverPhone: string
     receiverPhoneMasked: string
+    buyerPhone: string
     buyerPhoneMasked: string
     address: string
     goodsName: string
     quantity: number
+    unitPoints: number
     points: number
     logisticsType: string
     fulfillType: PointsOrder['fulfillType']
@@ -359,6 +375,10 @@ interface IntegralOrderRow {
     siteName: string
     orderType: string
     verifyCode: string
+    shippedAt: string
+    verifiedAt: string
+    cancelledAt: string
+    cancelReason: string
     createdAtMs: number
 }
 
@@ -526,10 +546,12 @@ function toRow(order: PointsOrder): IntegralOrderRow {
         receiverName: order.receiverName,
         receiverPhone: order.receiverPhone,
         receiverPhoneMasked: maskPhone(order.receiverPhone || order.buyerPhone),
+        buyerPhone: order.buyerPhone,
         buyerPhoneMasked: maskPhone(order.buyerPhone),
         address: order.receiverAddress,
         goodsName: order.goodsTitle,
         quantity: order.quantity,
+        unitPoints: order.unitPoints,
         points: order.totalPoints,
         logisticsType: fulfillTypeLabel(order.fulfillType),
         fulfillType: order.fulfillType,
@@ -545,8 +567,17 @@ function toRow(order: PointsOrder): IntegralOrderRow {
         siteName: '',
         orderType: '积分兑换',
         verifyCode: order.verifyCode,
+        shippedAt: formatMaybeTime(order.shippedAt),
+        verifiedAt: formatMaybeTime(order.verifiedAt),
+        cancelledAt: formatMaybeTime(order.cancelledAt),
+        cancelReason: order.cancelReason,
         createdAtMs: parseTimeMs(order.createdAt),
     }
+}
+
+function formatMaybeTime(raw: string): string {
+    const text = formatApiDateTime(raw)
+    return !raw || text === '--' ? '' : text
 }
 
 const rows = computed(() => rawOrders.value.map(toRow))
@@ -557,49 +588,55 @@ const goodsOptions = computed(() => {
 })
 const siteOptions = computed(() => siteCatalog.value)
 
-function parseFollowNum(val: string): number | null {
-    const m = String(val || '').match(/\d+/)
-    return m ? Number(m[0]) : null
+const UNSUPPORTED_SHIP_URGENCY = new Set(['即将逾期发货', '已逾期发货'])
+
+function unsupportedCapabilityLabels(): string[] {
+    const labels: string[] = []
+    if (UNSUPPORTED_SHIP_URGENCY.has(quickTab.value)) labels.push(`快速筛选「${quickTab.value}」`)
+    if (subTab.value === '待退款' || subTab.value === '已退款') labels.push(`标签「${subTab.value}」`)
+    if (applied.followNoMin.trim() || applied.followNoMax.trim()) labels.push('自定义跟团号')
+    if (applied.siteNames.length > 0) labels.push('自提点')
+    if (applied.virtualPhoneStatus && applied.virtualPhoneStatus !== '全部') labels.push('虚拟号状态')
+    if (UNSUPPORTED_SHIP_URGENCY.has(applied.shipUrgency)) labels.push(`发货时效「${applied.shipUrgency}」`)
+    return labels
 }
+
+const capabilityHint = computed(() => {
+    const labels = unsupportedCapabilityLabels()
+    if (!labels.length) return ''
+    return `${labels.join('、')}：后端尚未提供对应字段，这项能力目前不可用。页面未按该条件过滤，真实订单仍会显示。`
+})
 
 const filteredList = computed(() => {
     return rows.value.filter((item) => {
         if (quickTab.value === '待发货' && item.rawStatus !== 'pending_ship') return false
         if (quickTab.value === '超过72小时未发货' && item.shipUrgency !== '超过72小时未发货') return false
-        if (quickTab.value === '即将逾期发货' && item.shipUrgency !== '即将逾期发货') return false
-        if (quickTab.value === '已逾期发货' && item.shipUrgency !== '已逾期发货') return false
 
-        if (subTab.value === '待退款') return false
-        if (subTab.value === '已退款') return false
         if (subTab.value === '已取消' && item.rawStatus !== 'cancelled') return false
         if (subTab.value === '备注' && !item.remark) return false
 
         if (applied.activityTitle && item.activityTitle !== applied.activityTitle) return false
         if (applied.orderType && item.orderType !== applied.orderType) return false
         if (applied.orderStatus && applied.orderStatus !== '全部' && item.orderStatus !== applied.orderStatus) return false
-        if (applied.shipUrgency && applied.shipUrgency !== '全部' && item.shipUrgency !== applied.shipUrgency) return false
+        if (applied.shipUrgency === '超过72小时未发货' && item.shipUrgency !== '超过72小时未发货') return false
         if (applied.logisticsType && applied.logisticsType !== '全部' && item.logisticsType !== applied.logisticsType) return false
-        if (applied.followNoMin.trim() || applied.followNoMax.trim()) {
-            const num = parseFollowNum(item.followNo)
-            const minV = parseFollowNum(applied.followNoMin)
-            const maxV = parseFollowNum(applied.followNoMax)
-            if (num === null) return false
-            if (minV !== null && num < minV) return false
-            if (maxV !== null && num > maxV) return false
-        }
         if (applied.keyword.trim()) {
             const kw = applied.keyword.trim().toLowerCase()
-            const hay = [item.followNo, item.receiverPhone, item.nickname, item.receiverName, item.goodsName, item.orderNo]
+            const hay = [
+                item.followNo,
+                item.receiverPhone,
+                item.buyerPhone,
+                item.nickname,
+                item.receiverName,
+                item.goodsName,
+                item.orderNo,
+            ]
                 .join(' ')
                 .toLowerCase()
             if (!hay.includes(kw)) return false
         }
         if (applied.orderNo && !item.orderNo.includes(applied.orderNo.trim())) return false
         if (applied.goodsName && item.goodsName !== applied.goodsName) return false
-        if (applied.siteNames.length > 0 && !applied.siteNames.includes(item.siteName)) return false
-        if (applied.virtualPhoneStatus && applied.virtualPhoneStatus !== '全部' && item.virtualPhoneStatus !== applied.virtualPhoneStatus) {
-            return false
-        }
         if (applied.dateRange && applied.dateRange.length === 2 && item.orderDate) {
             if (item.orderDate < applied.dateRange[0] || item.orderDate > applied.dateRange[1]) return false
         }
@@ -712,7 +749,7 @@ function handleExport() {
 }
 
 function handleApplyVirtualPhone() {
-    ElMessage.warning('积分商城订单接口尚未提供虚拟号申请能力，无法批量申请虚拟号')
+    ElMessage.warning('无法批量申请虚拟号：后端尚未提供积分商城订单的虚拟号申请能力，本次没有提交任何申请。')
 }
 
 function openDetail(row: IntegralOrderRow) {
@@ -856,8 +893,15 @@ onUnmounted(() => {
 .order-compact-table :deep(th.el-table__cell) {
     white-space: nowrap;
 }
-.order-compact-table :deep(.col-order-actions .cell) {
-    white-space: nowrap;
+.op-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+.op-stack .el-button {
+    margin-left: 0;
+    padding: 0;
 }
 .cell-title {
     line-height: 1.4;
