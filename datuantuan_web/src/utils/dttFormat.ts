@@ -83,6 +83,15 @@ export function chinaMonthDateRange(month: string): [string, string] {
     return [`${resolved}-01`, `${resolved}-${String(lastDay).padStart(2, '0')}`]
 }
 
+/** Inclusive Asia/Shanghai month range for YYYY-MM. */
+export function chinaMonthRange(yearMonth: string): [string, string] {
+    return chinaMonthDateRange(yearMonth)
+}
+
+export function chinaYesterday(now: Date = new Date()): string {
+    return chinaDateRangeDaysAgo(1, now)[0]
+}
+
 /** UTC+8 datetime `days` after `now`. */
 export function chinaDateTimeAfterDays(days: number, now: Date = new Date()): string {
     const safeDays = Number.isFinite(days) ? Math.floor(days) : 0

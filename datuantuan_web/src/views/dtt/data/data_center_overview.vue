@@ -1,6 +1,5 @@
 ﻿<template>
   <div class="dc-page">
-    <!-- 顶部 6 个业务模块页签 -->
     <div class="dc-tabs-card">
       <div class="dc-tabs-row">
         <button
@@ -15,14 +14,13 @@
         </button>
       </div>
 
-      <!-- 概况 Tab 头部条（与原站 overview 对齐） -->
       <div v-if="activeModule === 'overview'" class="dc-sub-bar">
         <div class="core-left">
           <span class="core-accent" />
           <span class="core-title">核心数据</span>
           <template v-if="overviewPeriod === '今日'">
-            <span class="core-meta">更新时间：{{ updatedAt }}</span>
-            <button type="button" class="refresh-btn" @click="refreshData">刷新</button>
+            <span class="core-meta">更新时间：{{ updatedAt || '暂无' }}</span>
+            <button type="button" class="refresh-btn" @click="loadCurrentModule">刷新</button>
           </template>
           <template v-else>
             <span class="core-meta">当前统计数据时间：{{ overviewRangeText }}</span>
@@ -69,7 +67,6 @@
         </div>
       </div>
 
-      <!-- 交易 / 营销 Tab 顶部时间栏（日 / 月 / 自定义 + 日期） -->
       <div v-else-if="activeModule === 'business' || activeModule === 'marketing'" class="dc-sub-bar">
         <div class="core-left">
           <span class="core-meta">当前统计数据时间：{{ standardRangeText }}</span>
@@ -115,7 +112,6 @@
         </div>
       </div>
 
-      <!-- 用户 Tab 顶部时间栏（用户画像切换为 累计/昨天/近7天/近30天） -->
       <div v-else-if="activeModule === 'customer'" class="dc-sub-bar">
         <template v-if="customerSubTab === '用户画像'">
           <div class="core-left">
@@ -180,7 +176,6 @@
         </template>
       </div>
 
-      <!-- 团购 Tab 顶部时间栏（日 / 月 / 今日 + 日期） -->
       <div v-else-if="activeModule === 'goods'" class="dc-sub-bar">
         <div class="core-left">
           <span class="core-meta">当前统计数据时间：{{ goodsRangeText }}</span>
@@ -216,7 +211,9 @@
       </div>
     </div>
 
-    <!-- ==================== 1. 概况 Tab ==================== -->
+    <div v-if="loadError" class="dc-status-banner error">{{ loadError }}</div>
+    <div v-else-if="loading" class="dc-status-banner">正在加载真实统计数据…</div>
+
     <template v-if="activeModule === 'overview'">
       <div class="dc-panel">
         <div class="dc-panel-left">
@@ -242,34 +239,16 @@
             <span class="legend-square" />
             <span>{{ overviewSection1Metrics.find(m => m.key === overviewMetric1)?.label }}</span>
           </div>
-
-          <div class="line-chart-wrap">
-            <svg viewBox="0 0 760 220" class="line-chart-svg">
-              <g v-for="(tick, idx) in ['1', '0.8', '0.6', '0.4', '0.2', '0']" :key="tick">
-                <text x="34" :y="20 + idx * 34" text-anchor="end" fill="#8c8c8c" font-size="11">{{ tick }}</text>
-                <line x1="46" :y1="16 + idx * 34" x2="740" :y2="16 + idx * 34" stroke="#f0f2f5" stroke-width="1" />
-              </g>
-              <line x1="46" y1="186" x2="740" y2="186" stroke="var(--el-color-primary)" stroke-width="1.8" />
-              <g v-for="(x, idx) in hourlyTicks" :key="x">
-                <circle :cx="46 + idx * 86.75" cy="186" r="2.5" fill="#fff" stroke="var(--el-color-primary)" stroke-width="1.5" />
-                <text :x="46 + idx * 86.75" y="206" text-anchor="middle" fill="#8c8c8c" font-size="11">{{ x }}</text>
-              </g>
-            </svg>
-          </div>
+          <LineChart :labels="chartLabels" :series="overviewSeries1" :empty-text="chartEmptyText" />
         </div>
 
         <div class="dc-panel-right">
           <div class="donut-title">收入分析</div>
-          <svg viewBox="0 0 220 220" class="donut-svg">
-            <circle cx="110" cy="110" r="76" fill="none" stroke="#1f77b4" stroke-width="34" stroke-dasharray="159.17 318.35" stroke-dashoffset="0" transform="rotate(-90 110 110)" />
-            <circle cx="110" cy="110" r="76" fill="none" stroke="#19a974" stroke-width="34" stroke-dasharray="159.17 318.35" stroke-dashoffset="-159.17" transform="rotate(-90 110 110)" />
-            <circle cx="110" cy="110" r="76" fill="none" stroke="#16b3ac" stroke-width="34" stroke-dasharray="159.17 318.35" stroke-dashoffset="-318.34" transform="rotate(-90 110 110)" />
-            <circle cx="110" cy="110" r="59" fill="#fff" />
-          </svg>
+          <DonutChart :segments="incomeDonutSegments" :empty-text="chartEmptyText" />
           <div class="donut-legend">
-            <span class="donut-legend-item"><i style="background: #1f77b4" />自卖收入</span>
-            <span class="donut-legend-item"><i style="background: #19a974" />帮卖收入</span>
-            <span class="donut-legend-item"><i style="background: #16b3ac" />佣金收入</span>
+            <span v-for="seg in incomeDonutSegments" :key="seg.label" class="donut-legend-item">
+              <i :style="{ background: seg.color }" />{{ seg.label }} {{ formatDonutValue(seg) }}
+            </span>
           </div>
         </div>
       </div>
@@ -298,38 +277,21 @@
             <span class="legend-square" />
             <span>{{ overviewSection2Metrics.find(m => m.key === overviewMetric2)?.label }}</span>
           </div>
-
-          <div class="line-chart-wrap">
-            <svg viewBox="0 0 760 220" class="line-chart-svg">
-              <g v-for="(tick, idx) in ['1', '0.8', '0.6', '0.4', '0.2', '0']" :key="tick">
-                <text x="34" :y="20 + idx * 34" text-anchor="end" fill="#8c8c8c" font-size="11">{{ tick }}</text>
-                <line x1="46" :y1="16 + idx * 34" x2="740" :y2="16 + idx * 34" stroke="#f0f2f5" stroke-width="1" />
-              </g>
-              <line x1="46" y1="186" x2="740" y2="186" stroke="var(--el-color-primary)" stroke-width="1.8" />
-              <g v-for="(x, idx) in hourlyTicks" :key="x">
-                <circle :cx="46 + idx * 86.75" cy="186" r="2.5" fill="#fff" stroke="var(--el-color-primary)" stroke-width="1.5" />
-                <text :x="46 + idx * 86.75" y="206" text-anchor="middle" fill="#8c8c8c" font-size="11">{{ x }}</text>
-              </g>
-            </svg>
-          </div>
+          <LineChart :labels="chartLabels" :series="overviewSeries2" :empty-text="chartEmptyText" />
         </div>
 
         <div class="dc-panel-right">
           <div class="donut-title">新老用户分析</div>
-          <svg viewBox="0 0 220 220" class="donut-svg">
-            <circle cx="110" cy="110" r="76" fill="none" stroke="#1f77b4" stroke-width="34" stroke-dasharray="238.76 238.76" stroke-dashoffset="0" transform="rotate(-90 110 110)" />
-            <circle cx="110" cy="110" r="76" fill="none" stroke="#19a974" stroke-width="34" stroke-dasharray="238.76 238.76" stroke-dashoffset="-238.76" transform="rotate(-90 110 110)" />
-            <circle cx="110" cy="110" r="59" fill="#fff" />
-          </svg>
+          <DonutChart :segments="userDonutSegments" :empty-text="chartEmptyText" />
           <div class="donut-legend">
-            <span class="donut-legend-item"><i style="background: #1f77b4" />新用户</span>
-            <span class="donut-legend-item"><i style="background: #19a974" />老用户</span>
+            <span v-for="seg in userDonutSegments" :key="seg.label" class="donut-legend-item">
+              <i :style="{ background: seg.color }" />{{ seg.label }} {{ formatDonutValue(seg, false) }}
+            </span>
           </div>
         </div>
       </div>
     </template>
 
-    <!-- ==================== 2. 交易 Tab ==================== -->
     <div v-else-if="activeModule === 'business'" class="dc-card-full">
       <div class="subtab-group">
         <button
@@ -344,9 +306,8 @@
         </button>
       </div>
 
-      <!-- 退款原因 6 列表格（严格对齐 03_dc_business_退款原因.png） -->
       <template v-if="businessSubTab === '退款原因'">
-        <el-table :data="refundReasons" border class="dc-table">
+        <el-table :data="refundReasons" border class="dc-table" empty-text="暂无数据">
           <el-table-column prop="rank" label="排名" width="80" />
           <el-table-column prop="reason" label="退款原因" min-width="240" />
           <el-table-column prop="refundAmount" label="退款金额（元）" sortable min-width="150" />
@@ -356,7 +317,6 @@
         </el-table>
       </template>
 
-      <!-- 订单数据 / 收入数据 / 支出数据 / 自提点数据：指标卡 + 7日折线图 -->
       <template v-else>
         <div class="metric-strip">
           <div
@@ -373,7 +333,6 @@
               </el-tooltip>
             </div>
             <div class="metric-value">{{ m.value }}</div>
-            <div v-if="m.sub" class="metric-sub">{{ m.sub }}</div>
           </div>
         </div>
 
@@ -381,24 +340,10 @@
           <span class="legend-square" />
           <span>{{ currentBusinessMetricObj?.label }}</span>
         </div>
-
-        <div class="line-chart-wrap">
-          <svg viewBox="0 0 1120 300" class="line-chart-svg">
-            <g v-for="(tick, idx) in buildYTicks(currentBusinessMetricObj?.series || [0,0,0,0,0,0,0])" :key="idx">
-              <text x="48" :y="24 + idx * 58" text-anchor="end" fill="#8c8c8c" font-size="11">{{ tick }}</text>
-              <line x1="60" :y1="20 + idx * 58" x2="1080" :y2="20 + idx * 58" stroke="#f0f2f5" stroke-width="1" />
-            </g>
-            <path :d="buildSeriesPath(currentBusinessMetricObj?.series || [0,0,0,0,0,0,0], 1120, 252, 60, 1080, 20)" fill="none" stroke="var(--el-color-primary)" stroke-width="2" />
-            <g v-for="(pt, idx) in buildSeriesPoints(currentBusinessMetricObj?.series || [0,0,0,0,0,0,0], 252, 60, 1080, 20)" :key="idx">
-              <circle :cx="pt.x" :cy="pt.y" r="3" fill="#fff" stroke="var(--el-color-primary)" stroke-width="1.8" />
-              <text :x="pt.x" y="278" text-anchor="middle" fill="#8c8c8c" font-size="11">{{ weekDates[idx] }}</text>
-            </g>
-          </svg>
-        </div>
+        <LineChart :labels="chartLabels" :series="currentBusinessMetricObj?.series || []" :empty-text="chartEmptyText" wide />
       </template>
     </div>
 
-    <!-- ==================== 3. 用户 Tab ==================== -->
     <template v-else-if="activeModule === 'customer'">
       <div class="dc-card-full">
         <div class="subtab-group">
@@ -414,61 +359,32 @@
           </button>
         </div>
 
-        <!-- 用户画像：性别分布 + 年龄分布（严格对齐 03_dc_customer_用户画像.png） -->
         <template v-if="customerSubTab === '用户画像'">
           <div class="portrait-block">
             <div class="portrait-title">性别分布</div>
-            <div class="portrait-grid">
-              <div class="portrait-chart">
-                <svg viewBox="0 0 200 200" class="portrait-donut">
-                  <circle cx="100" cy="100" r="68" fill="none" stroke="#1890ff" stroke-width="34" />
-                  <circle cx="100" cy="100" r="51" fill="#fff" />
-                </svg>
-                <div class="portrait-legend">
-                  <span><i style="background: #1890ff" />男</span>
-                  <span><i style="background: #19a974" />女</span>
-                  <span><i style="background: #f97316" />未知</span>
-                </div>
-              </div>
-              <el-table :data="genderRows" border class="dc-table">
-                <el-table-column prop="label" label="性别" min-width="90" />
-                <el-table-column prop="count" label="用户人数(人)" min-width="110" />
-                <el-table-column prop="countRatio" label="用户人数占比" min-width="110" />
-                <el-table-column prop="amount" label="消费总额" min-width="110" />
-                <el-table-column prop="amountRatio" label="消费总额占比" min-width="110" />
-              </el-table>
-            </div>
+            <div class="empty-block">暂无</div>
+            <el-table :data="genderRows" border class="dc-table" empty-text="暂无数据">
+              <el-table-column prop="label" label="性别" min-width="90" />
+              <el-table-column prop="count" label="用户人数(人)" min-width="110" />
+              <el-table-column prop="countRatio" label="用户人数占比" min-width="110" />
+              <el-table-column prop="amount" label="消费总额" min-width="110" />
+              <el-table-column prop="amountRatio" label="消费总额占比" min-width="110" />
+            </el-table>
           </div>
 
           <div class="portrait-block portrait-block-sep">
             <div class="portrait-title">年龄分布</div>
-            <div class="portrait-grid">
-              <div class="portrait-chart">
-                <svg viewBox="0 0 200 200" class="portrait-donut">
-                  <circle cx="100" cy="100" r="68" fill="none" stroke="#a855a7" stroke-width="34" />
-                  <circle cx="100" cy="100" r="51" fill="#fff" />
-                </svg>
-                <div class="portrait-legend">
-                  <span><i style="background: #1890ff" />19岁及以下</span>
-                  <span><i style="background: #19a974" />20~29岁</span>
-                  <span><i style="background: #f97316" />30~39岁</span>
-                  <span><i style="background: #eab308" />40~49岁</span>
-                  <span><i style="background: #ec4899" />50岁以上</span>
-                  <span><i style="background: #a855a7" />未知</span>
-                </div>
-              </div>
-              <el-table :data="ageRows" border class="dc-table">
-                <el-table-column prop="label" label="年龄" min-width="100" />
-                <el-table-column prop="count" label="用户人数(人)" min-width="110" />
-                <el-table-column prop="countRatio" label="用户人数占比" min-width="110" />
-                <el-table-column prop="amount" label="消费总额" min-width="110" />
-                <el-table-column prop="amountRatio" label="消费总额占比" min-width="110" />
-              </el-table>
-            </div>
+            <div class="empty-block">暂无</div>
+            <el-table :data="ageRows" border class="dc-table" empty-text="暂无数据">
+              <el-table-column prop="label" label="年龄" min-width="100" />
+              <el-table-column prop="count" label="用户人数(人)" min-width="110" />
+              <el-table-column prop="countRatio" label="用户人数占比" min-width="110" />
+              <el-table-column prop="amount" label="消费总额" min-width="110" />
+              <el-table-column prop="amountRatio" label="消费总额占比" min-width="110" />
+            </el-table>
           </div>
         </template>
 
-        <!-- 下单用户 / 用户行为 / 用户分析 / 用户属性 -->
         <template v-else>
           <div class="metric-strip">
             <div
@@ -485,7 +401,6 @@
                 </el-tooltip>
               </div>
               <div class="metric-value">{{ m.value }}</div>
-              <div v-if="m.sub" class="metric-sub">{{ m.sub }}</div>
             </div>
           </div>
 
@@ -493,25 +408,11 @@
             <span class="legend-square" />
             <span>{{ currentCustomerMetricObj?.label }}</span>
           </div>
-
-          <div class="line-chart-wrap">
-            <svg viewBox="0 0 1120 300" class="line-chart-svg">
-              <g v-for="(tick, idx) in buildYTicks(currentCustomerMetricObj?.series || [0,0,0,0,0,0,0])" :key="idx">
-                <text x="48" :y="24 + idx * 58" text-anchor="end" fill="#8c8c8c" font-size="11">{{ tick }}</text>
-                <line x1="60" :y1="20 + idx * 58" x2="1080" :y2="20 + idx * 58" stroke="#f0f2f5" stroke-width="1" />
-              </g>
-              <path :d="buildSeriesPath(currentCustomerMetricObj?.series || [0,0,0,0,0,0,0], 1120, 252, 60, 1080, 20)" fill="none" stroke="var(--el-color-primary)" stroke-width="2" />
-              <g v-for="(pt, idx) in buildSeriesPoints(currentCustomerMetricObj?.series || [0,0,0,0,0,0,0], 252, 60, 1080, 20)" :key="idx">
-                <circle :cx="pt.x" :cy="pt.y" r="3" fill="#fff" stroke="var(--el-color-primary)" stroke-width="1.8" />
-                <text :x="pt.x" y="278" text-anchor="middle" fill="#8c8c8c" font-size="11">{{ weekDates[idx] }}</text>
-              </g>
-            </svg>
-          </div>
+          <LineChart :labels="chartLabels" :series="currentCustomerMetricObj?.series || []" :empty-text="chartEmptyText" wide />
         </template>
       </div>
     </template>
 
-    <!-- ==================== 4. 团购 Tab ==================== -->
     <div v-else-if="activeModule === 'goods'" class="dc-card-full">
       <div class="goods-toolbar">
         <div class="subtab-group" style="margin-bottom: 0">
@@ -533,15 +434,14 @@
             placeholder="请输入商品名称关键词"
             clearable
             style="width: 240px"
-            @keyup.enter="appliedGoodsKeyword = goodsKeyword.trim()"
+            @keyup.enter="applyGoodsKeyword"
           />
-          <el-button type="primary" @click="appliedGoodsKeyword = goodsKeyword.trim()">查询</el-button>
+          <el-button type="primary" @click="applyGoodsKeyword">查询</el-button>
         </div>
       </div>
 
-      <!-- 团购数据 8 列表格（严格对齐 03_dc_tab_3_团购.png） -->
       <template v-if="goodsSubTab === '团购数据'">
-        <el-table :data="groupDataRows" border class="dc-table">
+        <el-table :data="groupDataRows" border class="dc-table" empty-text="暂无数据">
           <el-table-column label="团购名称" min-width="220">
             <template #default="{ row }">
               <div class="thumb-cell">
@@ -565,9 +465,8 @@
         <div class="table-count-footer">共有 {{ groupDataRows.length }} 条</div>
       </template>
 
-      <!-- 商品数据 4 列表格（严格对齐 03_dc_goods_商品数据.png） -->
       <template v-else>
-        <el-table :data="filteredGoodsRows" border class="dc-table" empty-text="暂无数据">
+        <el-table :data="goodsDataRows" border class="dc-table" empty-text="暂无数据">
           <el-table-column label="商品名称" min-width="320">
             <template #default="{ row }">
               <div class="thumb-cell">
@@ -580,18 +479,17 @@
           <el-table-column prop="payAmount" label="支付金额(元)" sortable min-width="160" />
           <el-table-column prop="refundAmount" label="退款金额(元)" sortable min-width="160" />
         </el-table>
-        <div class="table-count-footer">共有 {{ filteredGoodsRows.length }} 条</div>
+        <div class="table-count-footer">共有 {{ goodsDataRows.length }} 条</div>
       </template>
     </div>
 
-    <!-- ==================== 5. 履约 Tab ==================== -->
     <div v-else-if="activeModule === 'fulfill'" class="dc-card-full">
       <div class="fulfill-head">
         <span class="fulfill-title">履约数据</span>
         <button type="button" class="guide-link-btn" @click="fulfillGuideVisible = true">提升指南</button>
       </div>
       <div class="fulfill-date-row">
-        <span class="core-meta">当前统计数据时间:</span>
+        <span class="core-meta">当前统计数据时间: {{ fulfillRangeText }}</span>
         <el-date-picker
           v-model="fulfillMonth"
           type="month"
@@ -612,7 +510,7 @@
             </el-tooltip>
           </div>
           <div class="fulfill-stat-val">
-            <span>2</span>
+            <span>{{ fulfillView.expressPendingShip }}</span>
             <button type="button" class="blue-link-btn" @click="router.push('/orders/order_list')">去发货</button>
           </div>
         </div>
@@ -624,8 +522,7 @@
             </el-tooltip>
           </div>
           <div class="fulfill-stat-val">
-            <span>0%</span>
-            <button type="button" class="warn-link-btn" @click="fulfillGuideVisible = true">较低 &gt;</button>
+            <span>{{ fulfillView.expressShipRate }}</span>
           </div>
         </div>
         <div class="fulfill-stat">
@@ -635,7 +532,7 @@
               <el-icon class="metric-q"><QuestionFilled /></el-icon>
             </el-tooltip>
           </div>
-          <div class="fulfill-stat-val"><span>0</span></div>
+          <div class="fulfill-stat-val"><span>{{ fulfillView.expressPendingReceive }}</span></div>
         </div>
         <div class="fulfill-stat">
           <div class="fulfill-stat-label">
@@ -644,7 +541,7 @@
               <el-icon class="metric-q"><QuestionFilled /></el-icon>
             </el-tooltip>
           </div>
-          <div class="fulfill-stat-val"><span>0%</span></div>
+          <div class="fulfill-stat-val"><span>{{ fulfillView.expressReceiveRate }}</span></div>
         </div>
       </div>
 
@@ -657,7 +554,7 @@
               <el-icon class="metric-q"><QuestionFilled /></el-icon>
             </el-tooltip>
           </div>
-          <div class="fulfill-stat-val"><span>0</span></div>
+          <div class="fulfill-stat-val"><span>{{ fulfillView.pickupPendingReceive }}</span></div>
         </div>
         <div class="fulfill-stat">
           <div class="fulfill-stat-label">
@@ -666,12 +563,11 @@
               <el-icon class="metric-q"><QuestionFilled /></el-icon>
             </el-tooltip>
           </div>
-          <div class="fulfill-stat-val"><span>0%</span></div>
+          <div class="fulfill-stat-val"><span>{{ fulfillView.pickupReceiveRate }}</span></div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 6. 营销 Tab ==================== -->
     <template v-else-if="activeModule === 'marketing'">
       <div class="dc-panel">
         <div class="dc-panel-left">
@@ -681,32 +577,16 @@
               <el-icon class="metric-q"><QuestionFilled /></el-icon>
             </el-tooltip>
           </div>
-          <div class="mkt-spend-val">0</div>
-
-          <div class="line-chart-wrap">
-            <svg viewBox="0 0 760 220" class="line-chart-svg">
-              <g v-for="(tick, idx) in ['1', '0.8', '0.6', '0.4', '0.2', '0']" :key="tick">
-                <text x="34" :y="20 + idx * 34" text-anchor="end" fill="#8c8c8c" font-size="11">{{ tick }}</text>
-                <line x1="46" :y1="16 + idx * 34" x2="740" :y2="16 + idx * 34" stroke="#f0f2f5" stroke-width="1" />
-              </g>
-              <line x1="46" y1="186" x2="740" y2="186" stroke="var(--el-color-primary)" stroke-width="1.8" />
-              <g v-for="(d, idx) in weekDates" :key="d">
-                <circle :cx="46 + idx * 115.6" cy="186" r="2.5" fill="#fff" stroke="var(--el-color-primary)" stroke-width="1.5" />
-                <text :x="46 + idx * 115.6" y="206" text-anchor="middle" fill="#8c8c8c" font-size="11">{{ d }}</text>
-              </g>
-            </svg>
-          </div>
+          <div class="mkt-spend-val">{{ marketingSpendText }}</div>
+          <LineChart :labels="chartLabels" :series="marketingSpendSeries" :empty-text="chartEmptyText" />
         </div>
 
         <div class="dc-panel-right">
-          <div class="donut-title mkt-donut-title">会员折扣/满减优惠/积分优惠/转盘优惠/助力优惠/新人首单优惠/多件多折支出</div>
-          <svg viewBox="0 0 220 220" class="donut-svg">
-            <circle v-for="(seg, idx) in marketingDonutSegments" :key="seg.label" cx="110" cy="110" r="76" fill="none" :stroke="seg.color" stroke-width="34" :stroke-dasharray="`${68.2} ${477.52 - 68.2}`" :stroke-dashoffset="`${-idx * 68.2}`" transform="rotate(-90 110 110)" />
-            <circle cx="110" cy="110" r="59" fill="#fff" />
-          </svg>
+          <div class="donut-title mkt-donut-title">会员折扣/满减优惠/优惠券支出</div>
+          <DonutChart :segments="marketingDonutSegments" :empty-text="chartEmptyText" />
           <div class="donut-legend mkt-donut-legend">
             <span v-for="seg in marketingDonutSegments" :key="seg.label" class="donut-legend-item">
-              <i :style="{ background: seg.color }" />{{ seg.label }}
+              <i :style="{ background: seg.color }" />{{ seg.label }} {{ formatDonutValue(seg) }}
             </span>
           </div>
         </div>
@@ -738,24 +618,15 @@
           <span class="legend-square" />
           <span>{{ marketingMetrics.find(m => m.key === marketingActiveMetric)?.label }}</span>
         </div>
-
-        <div class="line-chart-wrap">
-          <svg viewBox="0 0 1120 220" class="line-chart-svg">
-            <g v-for="(tick, idx) in ['1', '0.8', '0.6', '0.4', '0.2', '0']" :key="tick">
-              <text x="38" :y="20 + idx * 34" text-anchor="end" fill="#8c8c8c" font-size="11">{{ tick }}</text>
-              <line x1="50" :y1="16 + idx * 34" x2="1080" :y2="16 + idx * 34" stroke="#f0f2f5" stroke-width="1" />
-            </g>
-            <line x1="50" y1="186" x2="1080" y2="186" stroke="var(--el-color-primary)" stroke-width="1.8" />
-            <g v-for="(d, idx) in weekDates" :key="d">
-              <circle :cx="50 + idx * 171.6" cy="186" r="2.5" fill="#fff" stroke="var(--el-color-primary)" stroke-width="1.5" />
-              <text :x="50 + idx * 171.6" y="206" text-anchor="middle" fill="#8c8c8c" font-size="11">{{ d }}</text>
-            </g>
-          </svg>
-        </div>
+        <LineChart
+          :labels="chartLabels"
+          :series="marketingMetrics.find(m => m.key === marketingActiveMetric)?.series || []"
+          :empty-text="chartEmptyText"
+          wide
+        />
       </div>
     </template>
 
-    <!-- 履约信誉提升指南弹窗（严格对齐 03_dc_tab_4_履约 文案） -->
     <el-dialog v-model="fulfillGuideVisible" title="履约信誉提升指南" width="580px">
       <div class="guide-dialog-body">
         <p class="guide-intro">提高订单发货率和收货率，可以有效建立团长履约信誉，在参与官方活动、资金提现保障等方面更有优势哦~</p>
@@ -781,13 +652,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, defineComponent, h, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { QuestionFilled } from '@element-plus/icons-vue'
-import { fetchStatsOverview } from '@/api/dtt/realApi'
+import { fetchDataCenterStats } from '@/api/dtt/realApi'
 import { fenToYuanText } from '@/api/dtt/money'
-import { chinaDateRangeDaysAgo, chinaLastNDates, chinaMonthDateRange, formatChinaDate, formatChinaDateTime, formatChinaMonth } from '@/utils/dttFormat'
+import {
+  chinaDateRangeDaysAgo,
+  chinaMonthRange,
+  chinaYesterday,
+  formatChinaDate,
+  formatChinaDateTime
+} from '@/utils/dttFormat'
 
 type ModuleKey = 'overview' | 'business' | 'customer' | 'goods' | 'fulfill' | 'marketing'
 
@@ -796,9 +673,112 @@ interface MetricCard {
   label: string
   value: string
   tip: string
-  sub?: string
   series?: number[]
 }
+
+interface DonutSeg {
+  label: string
+  color: string
+  value: number
+  money?: boolean
+}
+
+const MISSING = '暂无'
+const FAIL = '加载失败'
+
+const LineChart = defineComponent({
+  name: 'LineChart',
+  props: {
+    labels: { type: Array as () => string[], default: () => [] },
+    series: { type: Array as () => number[], default: () => [] },
+    emptyText: { type: String, default: '暂无' },
+    wide: { type: Boolean, default: false }
+  },
+  setup(props) {
+    return () => {
+      if (!props.series.length || !props.labels.length) {
+        return h('div', { class: 'empty-block' }, props.emptyText)
+      }
+      const width = props.wide ? 1120 : 760
+      const height = props.wide ? 300 : 220
+      const startX = props.wide ? 60 : 46
+      const endX = props.wide ? 1080 : 740
+      const topY = 20
+      const bottomY = props.wide ? 252 : 186
+      const max = Math.max(...props.series, 0)
+      const scaleMax = max > 0 ? max : 1
+      const spanX = (endX - startX) / Math.max(props.series.length - 1, 1)
+      const spanY = bottomY - topY
+      const points = props.series.map((v, idx) => ({
+        x: startX + idx * spanX,
+        y: bottomY - (v / scaleMax) * spanY
+      }))
+      const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
+      const ticks = [1, 0.75, 0.5, 0.25, 0].map(r => {
+        const v = scaleMax * r
+        return Number.isInteger(v) ? String(v) : v.toFixed(2)
+      })
+      const labelStep = Math.max(1, Math.ceil(props.labels.length / 6))
+      const shortLabel = (label: string) => (/^\d{4}-\d{2}-\d{2}$/.test(label) ? label.slice(5) : label)
+      return h('div', { class: 'line-chart-wrap' }, [
+        h('svg', { viewBox: `0 0 ${width} ${height}`, class: 'line-chart-svg' }, [
+          ...ticks.map((tick, idx) => [
+            h('text', { x: startX - 8, y: topY + 4 + idx * (spanY / 4), 'text-anchor': 'end', fill: '#8c8c8c', 'font-size': 11 }, tick),
+            h('line', { x1: startX, y1: topY + idx * (spanY / 4), x2: endX, y2: topY + idx * (spanY / 4), stroke: '#f0f2f5', 'stroke-width': 1 })
+          ]).flat(),
+          h('path', { d: path, fill: 'none', stroke: 'var(--el-color-primary)', 'stroke-width': 2 }),
+          ...points.map((pt, idx) => [
+            h('circle', { cx: pt.x, cy: pt.y, r: 3, fill: '#fff', stroke: 'var(--el-color-primary)', 'stroke-width': 1.8 }),
+            idx % labelStep === 0 || (idx === points.length - 1 && (points.length - 1) % labelStep > 1)
+              ? h('text', { x: pt.x, y: height - 14, 'text-anchor': 'middle', fill: '#8c8c8c', 'font-size': 11 }, shortLabel(props.labels[idx]))
+              : null
+          ]).flat()
+        ])
+      ])
+    }
+  }
+})
+
+const DonutChart = defineComponent({
+  name: 'DonutChart',
+  props: {
+    segments: { type: Array as () => DonutSeg[], default: () => [] },
+    emptyText: { type: String, default: '暂无' }
+  },
+  setup(props) {
+    return () => {
+      const total = props.segments.reduce((s, seg) => s + Math.max(0, Number(seg.value) || 0), 0)
+      if (total <= 0) {
+        return h('div', { class: 'empty-block donut-empty' }, props.emptyText)
+      }
+      const radius = 76
+      const circ = 2 * Math.PI * radius
+      let offset = 0
+      const circles = props.segments
+        .filter(seg => seg.value > 0)
+        .map(seg => {
+          const len = (seg.value / total) * circ
+          const node = h('circle', {
+            cx: 110,
+            cy: 110,
+            r: radius,
+            fill: 'none',
+            stroke: seg.color,
+            'stroke-width': 34,
+            'stroke-dasharray': `${len} ${circ - len}`,
+            'stroke-dashoffset': String(-offset),
+            transform: 'rotate(-90 110 110)'
+          })
+          offset += len
+          return node
+        })
+      return h('svg', { viewBox: '0 0 220 220', class: 'donut-svg' }, [
+        ...circles,
+        h('circle', { cx: 110, cy: 110, r: 59, fill: '#fff' })
+      ])
+    }
+  }
+})
 
 const route = useRoute()
 const router = useRouter()
@@ -819,7 +799,12 @@ function parseQueryModule(): ModuleKey {
   return validKeys.has(q) ? q : 'overview'
 }
 
+const today = formatChinaDate()
 const activeModule = ref<ModuleKey>(parseQueryModule())
+const loading = ref(false)
+const loadError = ref('')
+const stats = ref<Record<string, any> | null>(null)
+const updatedAt = ref('')
 
 watch(
   () => route.query.dataType,
@@ -833,303 +818,379 @@ function switchModule(key: ModuleKey) {
   router.replace({ path: route.path, query: { ...route.query, dataType: key } })
 }
 
-// 通用时间状态
-const updatedAt = ref(formatChinaDateTime())
 const overviewPeriod = ref('今日')
 const stdPeriod = ref('日')
 const goodsPeriod = ref('日')
 const portraitPeriod = ref('累计')
-const singleDay = ref(chinaDateRangeDaysAgo(1)[0])
-const selectedMonth = ref(formatChinaMonth())
-const fulfillMonth = ref(formatChinaMonth())
+const singleDay = ref(today)
+const selectedMonth = ref(today.slice(0, 7))
+const fulfillMonth = ref(today.slice(0, 7))
 const customDateRange = ref<string[]>(chinaDateRangeDaysAgo(6))
 
-function fallbackCustomRange(): [string, string] {
-  const fallback = chinaDateRangeDaysAgo(6)
-  return [customDateRange.value[0] || fallback[0], customDateRange.value[1] || fallback[1]]
+function rangeText(start?: string, end?: string) {
+  if (!start || !end) return MISSING
+  return `${start} ~ ${end}`
 }
 
-const overviewRangeText = computed(() => {
-  if (overviewPeriod.value === '昨日') {
-    const [d] = chinaDateRangeDaysAgo(1)
-    return `${d} ~ ${d}`
-  }
-  if (overviewPeriod.value === '今日') {
-    const d = formatChinaDate()
-    return `${d} ~ ${d}`
-  }
-  if (overviewPeriod.value === '日') return `${singleDay.value} ~ ${singleDay.value}`
-  if (overviewPeriod.value === '月') {
-    const [start, end] = chinaMonthDateRange(selectedMonth.value)
-    return `${start} ~ ${end}`
-  }
-  const [start, end] = fallbackCustomRange()
-  return `${start} ~ ${end}`
-})
-
-const standardRangeText = computed(() => {
-  if (stdPeriod.value === '日') return `${singleDay.value} ~ ${singleDay.value}`
-  if (stdPeriod.value === '月') {
-    const [start, end] = chinaMonthDateRange(selectedMonth.value)
-    return `${start} ~ ${end}`
-  }
-  const [start, end] = fallbackCustomRange()
-  return `${start} ~ ${end}`
-})
-
-const goodsRangeText = computed(() => {
-  if (goodsPeriod.value === '今日') {
-    const d = formatChinaDate()
-    return `${d} ~ ${d}`
-  }
-  if (goodsPeriod.value === '月') {
-    const [start, end] = chinaMonthDateRange(selectedMonth.value)
-    return `${start} ~ ${end}`
-  }
-  return `${singleDay.value} ~ ${singleDay.value}`
-})
-
+const overviewRange = computed(() => resolveOverviewRange())
+const overviewRangeText = computed(() => rangeText(overviewRange.value.startDate, overviewRange.value.endDate))
+const standardRange = computed(() => resolveStandardRange())
+const standardRangeText = computed(() => rangeText(standardRange.value.startDate, standardRange.value.endDate))
+const goodsRange = computed(() => resolveGoodsRange())
+const goodsRangeText = computed(() => rangeText(goodsRange.value.startDate, goodsRange.value.endDate))
+const portraitRange = computed(() => resolvePortraitRange())
 const portraitRangeText = computed(() => {
   if (portraitPeriod.value === '累计') return '从首次开团截至昨日'
-  if (portraitPeriod.value === '昨天') {
-    const [d] = chinaDateRangeDaysAgo(1)
-    return `${d} ~ ${d}`
-  }
-  if (portraitPeriod.value === '近7天') {
-    const [start, end] = chinaDateRangeDaysAgo(6)
-    return `${start} ~ ${end}`
-  }
-  const [start, end] = chinaDateRangeDaysAgo(29)
-  return `${start} ~ ${end}`
+  return rangeText(portraitRange.value.startDate, portraitRange.value.endDate)
+})
+const fulfillRangeText = computed(() => {
+  const [startDate, endDate] = chinaMonthRange(fulfillMonth.value)
+  return rangeText(startDate, endDate)
 })
 
-function resolveOverviewRange(): { startDate?: string; endDate?: string } {
-  if (overviewPeriod.value === '今日') {
-    const d = formatChinaDate()
-    return { startDate: d, endDate: d }
-  }
+function resolveOverviewRange(): { startDate: string; endDate: string } {
+  if (overviewPeriod.value === '今日') return { startDate: formatChinaDate(), endDate: formatChinaDate() }
   if (overviewPeriod.value === '昨日') {
-    const [d] = chinaDateRangeDaysAgo(1)
+    const d = chinaYesterday()
     return { startDate: d, endDate: d }
   }
   if (overviewPeriod.value === '日') return { startDate: singleDay.value, endDate: singleDay.value }
   if (overviewPeriod.value === '月') {
-    const [startDate, endDate] = chinaMonthDateRange(selectedMonth.value)
+    const [startDate, endDate] = chinaMonthRange(selectedMonth.value)
     return { startDate, endDate }
   }
-  return { startDate: customDateRange.value[0], endDate: customDateRange.value[1] }
-}
-
-async function refreshData() {
-  updatedAt.value = formatChinaDateTime()
-  try {
-    const stats = await fetchStatsOverview(resolveOverviewRange())
-    const orders = stats.orders || {}
-    overviewSection1Metrics.value = [
-      { key: 'totalIncome', label: '总收入', value: fenToYuanText(stats.finance?.totalIncomeFen ?? orders.netRevenueFen), tip: '统计周期内自卖收入、帮卖收入与佣金收入之和' },
-      { key: 'orderAmount', label: '总订单金额', value: orders.gmvYuan || fenToYuanText(orders.gmvFen), tip: '统计周期内所有已支付订单的总金额' },
-      { key: 'orderCount', label: '总订单数', value: String(orders.totalOrders ?? 0), tip: '统计周期内已支付的有效订单总数' },
-      { key: 'refundAmount', label: '退款金额', value: orders.refundAmountYuan || fenToYuanText(orders.refundAmountFen), tip: '统计周期内已成功退款的总金额' }
-    ]
-    overviewSection2Metrics.value = [
-      { key: 'orderUsers', label: '总下单人数', value: String(orders.buyerCount ?? 0), tip: '统计周期内至少支付一笔订单的去重用户数' },
-      { key: 'uv', label: '总浏览人数', value: '0', tip: '统计周期内访问团购页面的去重用户数' },
-      { key: 'pv', label: '总浏览次数', value: '0', tip: '统计周期内团购页面被访问的总次数' },
-      { key: 'newUsers', label: '下单新用户', value: String(orders.buyerCount ?? 0), tip: '首次在本团长处完成下单的新用户数' }
-    ]
-    ElMessage.success('核心数据已刷新')
-  } catch (err: any) {
-    ElMessage.error(err?.message || '加载统计失败')
+  return {
+    startDate: customDateRange.value[0] || chinaDateRangeDaysAgo(6)[0],
+    endDate: customDateRange.value[1] || chinaDateRangeDaysAgo(6)[1]
   }
 }
 
-onMounted(() => {
-  refreshData()
-})
+function resolveStandardRange(): { startDate: string; endDate: string } {
+  if (stdPeriod.value === '日') return { startDate: singleDay.value, endDate: singleDay.value }
+  if (stdPeriod.value === '月') {
+    const [startDate, endDate] = chinaMonthRange(selectedMonth.value)
+    return { startDate, endDate }
+  }
+  return {
+    startDate: customDateRange.value[0] || chinaDateRangeDaysAgo(6)[0],
+    endDate: customDateRange.value[1] || chinaDateRangeDaysAgo(6)[1]
+  }
+}
 
-watch([overviewPeriod, singleDay, selectedMonth, customDateRange], () => {
-  refreshData()
-})
+function resolveGoodsRange(): { startDate: string; endDate: string } {
+  if (goodsPeriod.value === '今日') return { startDate: formatChinaDate(), endDate: formatChinaDate() }
+  if (goodsPeriod.value === '月') {
+    const [startDate, endDate] = chinaMonthRange(selectedMonth.value)
+    return { startDate, endDate }
+  }
+  return { startDate: singleDay.value, endDate: singleDay.value }
+}
 
-const hourlyTicks = ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00', '24:00']
-const weekDates = chinaLastNDates(7)
+function resolvePortraitRange(): { startDate: string; endDate: string } {
+  if (portraitPeriod.value === '昨天') {
+    const d = chinaYesterday()
+    return { startDate: d, endDate: d }
+  }
+  if (portraitPeriod.value === '近7天') {
+    const [startDate, endDate] = chinaDateRangeDaysAgo(6)
+    return { startDate, endDate }
+  }
+  if (portraitPeriod.value === '近30天') {
+    const [startDate, endDate] = chinaDateRangeDaysAgo(29)
+    return { startDate, endDate }
+  }
+  return { startDate: '2000-01-01', endDate: chinaYesterday() }
+}
 
-// 1. 概况数据
+function currentRange() {
+  if (activeModule.value === 'overview') return resolveOverviewRange()
+  if (activeModule.value === 'goods') return resolveGoodsRange()
+  if (activeModule.value === 'fulfill') {
+    const [startDate, endDate] = chinaMonthRange(fulfillMonth.value)
+    return { startDate, endDate }
+  }
+  if (activeModule.value === 'customer' && customerSubTab.value === '用户画像') return resolvePortraitRange()
+  return resolveStandardRange()
+}
+
+function displayValue(ok: boolean, value: string) {
+  if (loadError.value) return FAIL
+  if (!ok) return MISSING
+  return value
+}
+
+function fenText(ok: boolean, fen: unknown) {
+  return displayValue(ok, fenToYuanText(fen ?? 0))
+}
+
+function countText(ok: boolean, value: unknown) {
+  return displayValue(ok, String(Number(value ?? 0)))
+}
+
+function rateText(ok: boolean, value: unknown) {
+  if (!ok || loadError.value) return displayValue(ok, '')
+  return `${(Number(value || 0) * 100).toFixed(0)}%`
+}
+
+const hasStats = computed(() => Boolean(stats.value) && !loadError.value)
+const chartLabels = computed(() => (stats.value?.overview?.series?.labels as string[]) || [])
+const chartEmptyText = computed(() => (loadError.value ? FAIL : MISSING))
+
 const overviewMetric1 = ref('totalIncome')
 const overviewMetric2 = ref('orderUsers')
-const overviewSection1Metrics = ref<MetricCard[]>([
-  { key: 'totalIncome', label: '总收入', value: '0.00', tip: '统计周期内自卖收入、帮卖收入与佣金收入之和' },
-  { key: 'orderAmount', label: '总订单金额', value: '0.00', tip: '统计周期内所有已支付订单的总金额' },
-  { key: 'orderCount', label: '总订单数', value: '0', tip: '统计周期内已支付的有效订单总数' },
-  { key: 'refundAmount', label: '退款金额', value: '0.00', tip: '统计周期内已成功退款的总金额' }
-])
-const overviewSection2Metrics = ref<MetricCard[]>([
-  { key: 'orderUsers', label: '总下单人数', value: '0', tip: '统计周期内至少支付一笔订单的去重用户数' },
-  { key: 'uv', label: '总浏览人数', value: '0', tip: '统计周期内访问团购页面的去重用户数' },
-  { key: 'pv', label: '总浏览次数', value: '0', tip: '统计周期内团购页面被访问的总次数' },
-  { key: 'newUsers', label: '下单新用户', value: '0', tip: '首次在本团长处完成下单的新用户数' }
-])
+const overviewSection1Metrics = computed<MetricCard[]>(() => {
+  const o = stats.value?.overview
+  return [
+    { key: 'totalIncome', label: '总收入', value: fenText(hasStats.value, o?.totalIncomeFen), tip: '统计周期内自卖收入、帮卖收入与佣金收入之和' },
+    { key: 'orderAmount', label: '总订单金额', value: fenText(hasStats.value, o?.orderAmountFen), tip: '统计周期内所有已支付订单的总金额' },
+    { key: 'orderCount', label: '总订单数', value: countText(hasStats.value, o?.orderCount), tip: '统计周期内已支付的有效订单总数' },
+    { key: 'refundAmount', label: '退款金额', value: fenText(hasStats.value, o?.refundAmountFen), tip: '统计周期内已成功退款的总金额' }
+  ]
+})
+const overviewSection2Metrics = computed<MetricCard[]>(() => {
+  const o = stats.value?.overview
+  return [
+    { key: 'orderUsers', label: '总下单人数', value: countText(hasStats.value, o?.orderUsers), tip: '统计周期内至少支付一笔订单的去重用户数' },
+    { key: 'uv', label: '总浏览人数', value: countText(hasStats.value, o?.uv), tip: '统计周期内访问团购页面的去重用户数' },
+    { key: 'pv', label: '总浏览次数', value: countText(hasStats.value, o?.pv), tip: '统计周期内团购页面被访问的总次数' },
+    { key: 'newUsers', label: '下单新用户', value: countText(hasStats.value, o?.newUsers), tip: '首次在本团长处完成下单的新用户数' }
+  ]
+})
 
-// 2. 交易 Tab
+function seriesOf(path: string[], money = false): number[] {
+  if (!hasStats.value) return []
+  let cur: any = stats.value
+  for (const key of path) cur = cur?.[key]
+  if (!Array.isArray(cur)) return []
+  return cur.map((v: unknown) => {
+    const n = Number(v) || 0
+    return money ? Math.round(n) / 100 : n
+  })
+}
+
+function moneySeries(values: unknown): number[] {
+  if (!Array.isArray(values) || !hasStats.value) return []
+  return values.map((v: unknown) => Math.round(Number(v) || 0) / 100)
+}
+
+const overviewSeries1 = computed(() => {
+  const map: Record<string, string> = {
+    totalIncome: 'totalIncomeFen',
+    orderAmount: 'orderAmountFen',
+    orderCount: 'orderCount',
+    refundAmount: 'refundAmountFen'
+  }
+  const key = map[overviewMetric1.value] || 'totalIncomeFen'
+  return seriesOf(['overview', 'series', key], key !== 'orderCount')
+})
+const overviewSeries2 = computed(() => {
+  const map: Record<string, string> = {
+    orderUsers: 'orderUsers',
+    uv: 'uv',
+    pv: 'pv',
+    newUsers: 'newUsers'
+  }
+  return seriesOf(['overview', 'series', map[overviewMetric2.value] || 'orderUsers'])
+})
+
+const incomeDonutSegments = computed<DonutSeg[]>(() => {
+  const b = stats.value?.overview?.incomeBreakdown || {}
+  return [
+    { label: '自卖收入', color: '#1f77b4', value: Number(b.selfSellFen || 0), money: true },
+    { label: '帮卖收入', color: '#19a974', value: Number(b.helpSellFen || 0), money: true },
+    { label: '佣金收入', color: '#16b3ac', value: Number(b.commissionFen || 0), money: true }
+  ]
+})
+const userDonutSegments = computed<DonutSeg[]>(() => {
+  const b = stats.value?.overview?.userBreakdown || {}
+  return [
+    { label: '新用户', color: '#1f77b4', value: Number(b.newUsers || 0) },
+    { label: '老用户', color: '#19a974', value: Number(b.oldUsers || 0) }
+  ]
+})
+
+function formatDonutValue(seg: DonutSeg, money = Boolean(seg.money)) {
+  if (!hasStats.value) return loadError.value ? FAIL : MISSING
+  return money ? `¥${fenToYuanText(seg.value)}` : String(seg.value)
+}
+
 const businessSubTabs = ['订单数据', '收入数据', '支出数据', '自提点数据', '退款原因']
 const businessSubTab = ref('订单数据')
-const businessMetricsMap: Record<string, MetricCard[]> = {
-  订单数据: [
-    { key: 'orderAmount', label: '总订单金额', value: '2', tip: '统计周期内支付成功的总订单金额', series: [0, 0, 0, 0, 0, 0, 2] },
-    { key: 'orderCount', label: '总订单数', value: '2', tip: '统计周期内支付成功的订单数', series: [0, 0, 0, 0, 0, 0, 2] },
-    { key: 'refundAmount', label: '退款金额', value: '0', tip: '统计周期内成功退款的金额', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'refundOrders', label: '退款订单数', value: '0', tip: '统计周期内退款成功的订单数', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'avgPrice', label: '客单价', value: '1.00', sub: '12月23日数据', tip: '总订单金额除以总下单人数', series: [0, 0, 0, 0, 0, 0, 1] }
-  ],
-  收入数据: [
-    { key: 'totalIncome', label: '总收入', value: '1.98', tip: '扣除平台技术服务费后的净收入', series: [0, 0, 0, 0, 0, 0, 1.98] },
-    { key: 'newUserIncome', label: '新用户收入', value: '1.98', tip: '来自新用户的净收入金额', series: [0, 0, 0, 0, 0, 0, 1.98] },
-    { key: 'oldUserIncome', label: '老用户收入', value: '0', tip: '来自老用户的净收入金额', series: [0, 0, 0, 0, 0, 0, 0] }
-  ],
-  支出数据: [
-    { key: 'totalSpend', label: '总支出', value: '0.02', tip: '统计周期内产生的技术服务费等总支出', series: [0, 0, 0, 0, 0, 0, 0.02] },
-    { key: 'serviceFee', label: '服务费', value: '0.02', tip: '平台技术服务费', series: [0, 0, 0, 0, 0, 0, 0.02] }
-  ],
-  自提点数据: [
-    { key: 'pickupCount', label: '自提点数量', value: '0', tip: '当前生效的自提点总数', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'pickupAmount', label: '自提点订单金额', value: '0', tip: '自提点核销订单总金额', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'pickupOrders', label: '自提点订单数', value: '0', tip: '自提点订单总数', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'pickupIncome', label: '自提点收入', value: '0', tip: '自提点相关净收入', series: [0, 0, 0, 0, 0, 0, 0] }
-  ]
-}
 const businessActiveMetric = ref('orderAmount')
-const currentBusinessMetrics = computed(() => businessMetricsMap[businessSubTab.value] || [])
+const currentBusinessMetrics = computed<MetricCard[]>(() => {
+  const b = stats.value?.business
+  const series = b?.series || {}
+  const maps: Record<string, MetricCard[]> = {
+    订单数据: [
+      { key: 'orderAmount', label: '总订单金额', value: fenText(hasStats.value, b?.orderAmountFen), tip: '统计周期内支付成功的总订单金额', series: moneySeries(series.orderAmountFen) },
+      { key: 'orderCount', label: '总订单数', value: countText(hasStats.value, b?.orderCount), tip: '统计周期内支付成功的订单数', series: series.orderCount },
+      { key: 'refundAmount', label: '退款金额', value: fenText(hasStats.value, b?.refundAmountFen), tip: '统计周期内成功退款的金额', series: moneySeries(series.refundAmountFen) },
+      { key: 'refundOrders', label: '退款订单数', value: countText(hasStats.value, b?.refundOrders), tip: '统计周期内退款成功的订单数', series: series.refundOrders },
+      { key: 'avgPrice', label: '客单价', value: fenText(hasStats.value, b?.avgPriceFen), tip: '总订单金额除以总下单人数', series: moneySeries(series.avgPriceFen) }
+    ],
+    收入数据: [
+      { key: 'totalIncome', label: '总收入', value: fenText(hasStats.value, b?.totalIncomeFen), tip: '扣除退款后的净收入', series: moneySeries(series.totalIncomeFen) },
+      { key: 'newUserIncome', label: '新用户收入', value: fenText(hasStats.value, b?.newUserIncomeFen), tip: '来自新用户的净收入金额', series: moneySeries(series.totalIncomeFen) },
+      { key: 'oldUserIncome', label: '老用户收入', value: fenText(hasStats.value, b?.oldUserIncomeFen), tip: '来自老用户的净收入金额', series: moneySeries(series.totalIncomeFen) }
+    ],
+    支出数据: [
+      { key: 'totalSpend', label: '总支出', value: fenText(hasStats.value, b?.totalSpendFen), tip: '统计周期内产生的技术服务费等总支出', series: moneySeries(series.totalSpendFen) },
+      { key: 'serviceFee', label: '服务费', value: fenText(hasStats.value, b?.serviceFeeFen), tip: '平台技术服务费', series: moneySeries(series.serviceFeeFen) }
+    ],
+    自提点数据: [
+      { key: 'pickupCount', label: '自提点数量', value: countText(hasStats.value, b?.pickupCount), tip: '当前生效的自提点总数', series: series.pickupCount },
+      { key: 'pickupAmount', label: '自提点订单金额', value: fenText(hasStats.value, b?.pickupAmountFen), tip: '自提点核销订单总金额', series: moneySeries(series.pickupAmountFen) },
+      { key: 'pickupOrders', label: '自提点订单数', value: countText(hasStats.value, b?.pickupOrders), tip: '自提点订单总数', series: series.pickupOrders },
+      { key: 'pickupIncome', label: '自提点收入', value: fenText(hasStats.value, b?.pickupIncomeFen), tip: '自提点相关净收入', series: moneySeries(series.pickupIncomeFen) }
+    ]
+  }
+  return maps[businessSubTab.value] || []
+})
 const currentBusinessMetricObj = computed(
   () => currentBusinessMetrics.value.find(m => m.key === businessActiveMetric.value) || currentBusinessMetrics.value[0]
 )
 function selectBusinessSubTab(st: string) {
   businessSubTab.value = st
-  const list = businessMetricsMap[st]
-  if (list && list.length > 0) businessActiveMetric.value = list[0].key
+  const list = currentBusinessMetrics.value
+  if (list.length > 0) businessActiveMetric.value = list[0].key
 }
 
-const refundReasons = [
-  '大小尺寸与商品描述不符',
-  '其他',
-  '多拍、错拍、不想要',
-  '质量问题',
-  '没时间去拿',
-  '团长缺货',
-  '团长未发货',
-  '材质、面料与商品描述不符',
-  '颜色、款式、图案与描述不符',
-  '不喜欢、效果不好',
-  '收到商品少件、破损或污渍',
-  '做工粗糙、有瑕疵',
-  '功能故障',
-  '商家发错货',
-  '假冒品牌'
-].map((reason, idx) => ({
-  rank: idx + 1,
-  reason,
-  refundAmount: 0,
-  refundAmountRatio: '0%',
-  refundOrders: 0,
-  refundOrdersRatio: '0%'
-}))
+const refundReasons = computed(() => {
+  const rows = stats.value?.business?.refundReasons
+  if (!Array.isArray(rows)) return []
+  return rows.map((row: any) => ({
+    rank: row.rank,
+    reason: row.reason,
+    refundAmount: row.refundAmountYuan,
+    refundAmountRatio: row.refundAmountRatio,
+    refundOrders: row.refundOrders,
+    refundOrdersRatio: row.refundOrdersRatio
+  }))
+})
 
-// 3. 用户 Tab
 const customerSubTabs = ['下单用户', '用户行为', '用户分析', '用户属性', '用户画像']
 const customerSubTab = ref('下单用户')
-const customerMetricsMap: Record<string, MetricCard[]> = {
-  下单用户: [
-    { key: 'totalOrderUsers', label: '总下单人数', value: '2', tip: '统计周期内成功下单的去重人数', series: [0, 0, 0, 0, 0, 0, 2] }
-  ],
-  用户行为: [
-    { key: 'uv', label: '总浏览人数', value: '3', tip: '访问活动页的去重人数', series: [0, 0, 0, 0, 0, 1, 3] },
-    { key: 'pv', label: '总浏览次数', value: '4', tip: '活动页被访问的总次数', series: [0, 0, 0, 0, 0, 1, 4] },
-    { key: 'sharers', label: '有分享的团员数', value: '0', tip: '转发分享活动的团员人数', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'totalSubs', label: '累计订阅人数', value: '1', sub: '12月23日数据', tip: '累计订阅开团提醒的人数', series: [0, 0, 0, 0, 0, 0, 1] },
-    { key: 'newSubs', label: '新增订阅人数', value: '1', tip: '统计周期内新增订阅的人数', series: [0, 0, 0, 0, 0, 0, 1] }
-  ],
-  用户分析: [
-    { key: 'newBuyers', label: '下单新用户', value: '2', tip: '首次下单的新用户数', series: [0, 0, 0, 0, 0, 0, 2] },
-    { key: 'oldBuyers', label: '下单老用户', value: '0', tip: '复购下单的老用户数', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'returnBuyers', label: '回流下单用户', value: '0', tip: '沉默后再次下单的回流用户数', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'silentUsers', label: '累计沉默用户', value: '0', sub: '12月23日数据', tip: '长期未再下单的累计用户数', series: [0, 0, 0, 0, 0, 0, 0] }
-  ],
-  用户属性: [
-    { key: 'totalMembers', label: '团员总人数', value: '3', sub: '12月23日数据', tip: '截至统计日累计团员总数', series: [1, 1, 1, 1, 1, 1, 3] },
-    { key: 'newMembers', label: '新增团员人数', value: '2', tip: '统计周期内新增的团员人数', series: [0, 0, 0, 0, 0, 0, 2] },
-    { key: 'vipTotal', label: '会员总人数', value: '0', sub: '12月23日数据', tip: '当前有效会员总数', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'nonVipTotal', label: '非会员人数', value: '3', sub: '12月23日数据', tip: '非会员团员人数', series: [1, 1, 1, 1, 1, 1, 3] },
-    { key: 'newVip', label: '新增会员人数', value: '0', tip: '统计周期内新增会员人数', series: [0, 0, 0, 0, 0, 0, 0] },
-    { key: 'upgradeVip', label: '会员升级人数', value: '0', tip: '统计周期内等级提升的会员人数', series: [0, 0, 0, 0, 0, 0, 0] }
-  ]
-}
 const customerActiveMetric = ref('totalOrderUsers')
-const currentCustomerMetrics = computed(() => customerMetricsMap[customerSubTab.value] || [])
+const currentCustomerMetrics = computed<MetricCard[]>(() => {
+  const c = stats.value?.customer
+  const series = c?.series || {}
+  const maps: Record<string, MetricCard[]> = {
+    下单用户: [
+      { key: 'totalOrderUsers', label: '总下单人数', value: countText(hasStats.value, c?.totalOrderUsers), tip: '统计周期内成功下单的去重人数', series: series.totalOrderUsers }
+    ],
+    用户行为: [
+      { key: 'uv', label: '总浏览人数', value: countText(hasStats.value, c?.uv), tip: '访问活动页的去重人数', series: series.uv },
+      { key: 'pv', label: '总浏览次数', value: countText(hasStats.value, c?.pv), tip: '活动页被访问的总次数', series: series.pv },
+      { key: 'sharers', label: '有分享的团员数', value: countText(hasStats.value, c?.sharers), tip: '转发分享活动的团员人数', series: series.sharers },
+      { key: 'totalSubs', label: '累计订阅人数', value: countText(hasStats.value, c?.totalSubs), tip: '累计订阅开团提醒的人数', series: series.totalSubs },
+      { key: 'newSubs', label: '新增订阅人数', value: countText(hasStats.value, c?.newSubs), tip: '统计周期内新增订阅的人数', series: series.newSubs }
+    ],
+    用户分析: [
+      { key: 'newBuyers', label: '下单新用户', value: countText(hasStats.value, c?.newBuyers), tip: '首次下单的新用户数', series: series.newBuyers },
+      { key: 'oldBuyers', label: '下单老用户', value: countText(hasStats.value, c?.oldBuyers), tip: '复购下单的老用户数', series: series.totalOrderUsers },
+      { key: 'returnBuyers', label: '回流下单用户', value: countText(hasStats.value, c?.returnBuyers), tip: '沉默后再次下单的回流用户数', series: series.totalOrderUsers },
+      { key: 'silentUsers', label: '累计沉默用户', value: countText(hasStats.value, c?.silentUsers), tip: '长期未再下单的累计用户数', series: series.totalOrderUsers }
+    ],
+    用户属性: [
+      { key: 'totalMembers', label: '团员总人数', value: countText(hasStats.value, c?.totalMembers), tip: '截至统计日累计团员总数', series: series.newMembers },
+      { key: 'newMembers', label: '新增团员人数', value: countText(hasStats.value, c?.newMembers), tip: '统计周期内新增的团员人数', series: series.newMembers },
+      { key: 'vipTotal', label: '会员总人数', value: countText(hasStats.value, c?.vipTotal), tip: '当前有效会员总数', series: series.newMembers },
+      { key: 'nonVipTotal', label: '非会员人数', value: countText(hasStats.value, c?.nonVipTotal), tip: '非会员团员人数', series: series.newMembers },
+      { key: 'newVip', label: '新增会员人数', value: countText(hasStats.value, c?.newVip), tip: '统计周期内新增会员人数', series: series.newMembers },
+      { key: 'upgradeVip', label: '会员升级人数', value: displayValue(false, ''), tip: '统计周期内等级提升的会员人数' }
+    ]
+  }
+  return maps[customerSubTab.value] || []
+})
 const currentCustomerMetricObj = computed(
   () => currentCustomerMetrics.value.find(m => m.key === customerActiveMetric.value) || currentCustomerMetrics.value[0]
 )
 function selectCustomerSubTab(st: string) {
   customerSubTab.value = st
-  const list = customerMetricsMap[st]
-  if (list && list.length > 0) customerActiveMetric.value = list[0].key
+  const list = currentCustomerMetrics.value
+  if (list.length > 0) customerActiveMetric.value = list[0].key
 }
 
-const genderRows = [
-  { label: '男', count: 2, countRatio: '100.00%', amount: '¥2.00', amountRatio: '100.00%' },
-  { label: '女', count: 0, countRatio: '0.00%', amount: '¥0.00', amountRatio: '0.00%' },
-  { label: '未知', count: 0, countRatio: '0.00%', amount: '¥0.00', amountRatio: '0.00%' }
-]
-const ageRows = [
-  { label: '19岁及以下', count: 0, countRatio: '0.00%', amount: '¥0.00', amountRatio: '0.00%' },
-  { label: '20~29岁', count: 0, countRatio: '0.00%', amount: '¥0.00', amountRatio: '0.00%' },
-  { label: '30~39岁', count: 0, countRatio: '0.00%', amount: '¥0.00', amountRatio: '0.00%' },
-  { label: '40~49岁', count: 0, countRatio: '0.00%', amount: '¥0.00', amountRatio: '0.00%' },
-  { label: '50岁以上', count: 0, countRatio: '0.00%', amount: '¥0.00', amountRatio: '0.00%' },
-  { label: '未知', count: 2, countRatio: '100.00%', amount: '¥2.00', amountRatio: '100.00%' }
-]
+const genderRows = computed(() => [])
+const ageRows = computed(() => [])
 
-// 4. 团购 Tab
 const goodsSubTab = ref('团购数据')
 const goodsKeyword = ref('')
 const appliedGoodsKeyword = ref('')
-const groupDataRows = [
-  { name: '取快递 方便', thumbText: '快', views: 2, joiners: 1, conversion: '50%', payAmountText: '￥1', orderCount: 1, refundAmountText: '￥0' },
-  { name: '我的好货', thumbText: '店', views: 0, joiners: 1, conversion: '-', payAmountText: '￥1', orderCount: 1, refundAmountText: '￥0' }
-]
-const goodsDataRows = [
-  { name: '邻里代取快递服务', thumbText: '快', sales: 1, payAmount: 1, refundAmount: 0 },
-  { name: '邻里代取快递服务', thumbText: '快', sales: 1, payAmount: 1, refundAmount: 0 }
-]
-const filteredGoodsRows = computed(() => {
-  if (!appliedGoodsKeyword.value) return goodsDataRows
-  return goodsDataRows.filter(r => r.name.includes(appliedGoodsKeyword.value))
+const groupDataRows = computed(() => {
+  const rows = stats.value?.goods?.groups
+  if (!Array.isArray(rows)) return []
+  return rows.map((row: any) => ({
+    name: row.name,
+    thumbText: String(row.name || '团').slice(0, 1),
+    views: row.views,
+    joiners: row.joiners,
+    conversion: row.conversion,
+    payAmountText: `￥${row.payAmountYuan}`,
+    orderCount: row.orderCount,
+    refundAmountText: `￥${row.refundAmountYuan}`
+  }))
+})
+const goodsDataRows = computed(() => {
+  const rows = stats.value?.goods?.products
+  if (!Array.isArray(rows)) return []
+  return rows.map((row: any) => ({
+    name: row.name,
+    thumbText: String(row.name || '商').slice(0, 1),
+    sales: row.sales,
+    payAmount: row.payAmountYuan,
+    refundAmount: row.refundAmountYuan
+  }))
+})
+function applyGoodsKeyword() {
+  appliedGoodsKeyword.value = goodsKeyword.value.trim()
+  loadCurrentModule()
+}
+
+const fulfillGuideVisible = ref(false)
+const fulfillView = computed(() => {
+  const f = stats.value?.fulfill
+  const ok = hasStats.value
+  return {
+    expressPendingShip: countText(ok, f?.express?.pendingShipCount),
+    expressShipRate: rateText(ok, f?.express?.shipRate),
+    expressPendingReceive: countText(ok, f?.express?.pendingReceiveCount),
+    expressReceiveRate: rateText(ok, f?.express?.receiveRate),
+    pickupPendingReceive: countText(ok, f?.pickup?.pendingReceiveCount),
+    pickupReceiveRate: rateText(ok, f?.pickup?.receiveRate)
+  }
 })
 
-// 5. 履约 Tab
-const fulfillGuideVisible = ref(false)
-
-// 6. 营销 Tab
-const marketingDonutSegments = [
-  { label: '会员折扣', color: '#10b981' },
-  { label: '满减优惠', color: '#f59e0b' },
-  { label: '积分优惠', color: '#6366f1' },
-  { label: '转盘优惠', color: '#ef4444' },
-  { label: '助力优惠', color: '#a855a7' },
-  { label: '新人首单优惠', color: '#eab308' },
-  { label: '多件多折', color: '#ec4899' }
-]
-const marketingMetrics: MetricCard[] = [
-  { key: 'vipDiscount', label: '会员折扣', value: '0', tip: '会员折扣产生的优惠总额' },
-  { key: 'vipOrders', label: '会员订单数', value: '0', tip: '使用会员权益的订单数' },
-  { key: 'vipOrderAmount', label: '会员订单金额', value: '0', tip: '会员订单总金额' },
-  { key: 'vipIncome', label: '会员收入', value: '0', tip: '会员订单带来的净收入' },
-  { key: 'newFirstDiscount', label: '新人首单优惠', value: '0', tip: '新人首单优惠支出' },
-  { key: 'fullReduction', label: '满减优惠', value: '0', tip: '满减活动优惠支出' },
-  { key: 'pointsDiscount', label: '积分优惠', value: '0', tip: '积分抵扣优惠支出' },
-  { key: 'wheelDiscount', label: '转盘优惠', value: '0', tip: '大转盘活动优惠支出' },
-  { key: 'boostDiscount', label: '助力优惠', value: '0', tip: '助力活动优惠支出' },
-  { key: 'multiDiscount', label: '多件多折', value: '0', tip: '多件多折活动优惠支出' }
-]
 const marketingActiveMetric = ref('vipDiscount')
+const marketingSpendText = computed(() => fenText(hasStats.value, stats.value?.marketing?.spendFen))
+const marketingSpendSeries = computed(() => seriesOf(['marketing', 'series', 'spendFen'], true))
+const marketingDonutSegments = computed<DonutSeg[]>(() => {
+  const rows = stats.value?.marketing?.breakdown
+  const colors = ['#10b981', '#f59e0b', '#6366f1']
+  if (!Array.isArray(rows)) return []
+  return rows.map((row: any, idx: number) => ({
+    label: row.label,
+    color: colors[idx % colors.length],
+    value: Number(row.amountFen || 0),
+    money: true
+  }))
+})
+const marketingMetrics = computed<MetricCard[]>(() => {
+  const m = stats.value?.marketing
+  const series = m?.series || {}
+  return [
+    { key: 'vipDiscount', label: '会员折扣', value: fenText(hasStats.value, m?.memberDiscountFen), tip: '会员折扣产生的优惠总额', series: moneySeries(series.memberDiscountFen) },
+    { key: 'vipOrders', label: '会员订单数', value: countText(hasStats.value, m?.vipOrders), tip: '使用会员权益的订单数', series: series.vipOrders },
+    { key: 'vipOrderAmount', label: '会员订单金额', value: fenText(hasStats.value, m?.vipOrderAmountFen), tip: '会员订单总金额', series: moneySeries(series.vipOrderAmountFen) },
+    { key: 'vipIncome', label: '会员收入', value: fenText(hasStats.value, m?.vipIncomeFen), tip: '会员订单带来的净收入', series: moneySeries(series.vipIncomeFen) },
+    { key: 'newFirstDiscount', label: '新人首单优惠', value: displayValue(false, ''), tip: '新人首单优惠支出' },
+    { key: 'fullReduction', label: '满减优惠', value: fenText(hasStats.value, m?.fullReductionFen), tip: '满减活动优惠支出', series: moneySeries(series.fullReductionFen) },
+    { key: 'pointsDiscount', label: '积分优惠', value: displayValue(false, ''), tip: '积分抵扣优惠支出' },
+    { key: 'wheelDiscount', label: '转盘优惠', value: displayValue(false, ''), tip: '大转盘活动优惠支出' },
+    { key: 'boostDiscount', label: '助力优惠', value: displayValue(false, ''), tip: '助力活动优惠支出' },
+    { key: 'multiDiscount', label: '多件多折', value: displayValue(false, ''), tip: '多件多折活动优惠支出' }
+  ]
+})
 const mktStripRef = ref<HTMLElement | null>(null)
 function scrollMarketingStrip() {
   if (mktStripRef.value) {
@@ -1137,30 +1198,49 @@ function scrollMarketingStrip() {
   }
 }
 
-// 折线图辅助函数
-function getMaxVal(series: number[]) {
-  const m = Math.max(...series, 0)
-  return m > 0 ? m : 1
+async function loadCurrentModule() {
+  loading.value = true
+  loadError.value = ''
+  try {
+    const range = currentRange()
+    const result = await fetchDataCenterStats({
+      ...range,
+      keyword: appliedGoodsKeyword.value || undefined
+    })
+    stats.value = result
+    updatedAt.value = formatChinaDateTime()
+  } catch (err: any) {
+    stats.value = null
+    loadError.value = err?.message || '加载统计失败'
+    ElMessage.error(loadError.value)
+  } finally {
+    loading.value = false
+  }
 }
-function buildYTicks(series: number[]) {
-  const max = getMaxVal(series)
-  const step = max / 4
-  const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(max < 0.1 ? 3 : 2).replace(/\.?0+$/, ''))
-  return [fmt(max), fmt(step * 3), fmt(step * 2), fmt(step), '0']
-}
-function buildSeriesPoints(series: number[], bottomY: number, startX: number, endX: number, topY: number) {
-  const max = getMaxVal(series)
-  const spanX = (endX - startX) / Math.max(series.length - 1, 1)
-  const spanY = bottomY - topY
-  return series.map((v, idx) => ({
-    x: startX + idx * spanX,
-    y: bottomY - (v / max) * spanY
-  }))
-}
-function buildSeriesPath(series: number[], _w: number, bottomY: number, startX: number, endX: number, topY: number) {
-  const pts = buildSeriesPoints(series, bottomY, startX, endX, topY)
-  return pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
-}
+
+onMounted(() => {
+  loadCurrentModule()
+})
+
+watch(
+  [
+    activeModule,
+    overviewPeriod,
+    stdPeriod,
+    goodsPeriod,
+    portraitPeriod,
+    customerSubTab,
+    goodsSubTab,
+    singleDay,
+    selectedMonth,
+    customDateRange,
+    fulfillMonth
+  ],
+  () => {
+    loadCurrentModule()
+  },
+  { deep: true }
+)
 </script>
 
 <style scoped lang="scss">
@@ -1272,6 +1352,21 @@ function buildSeriesPath(series: number[], _w: number, bottomY: number, startX: 
     border-color: var(--el-color-primary);
     color: var(--el-color-primary);
   }
+}
+
+.dc-status-banner {
+  background: #fff;
+  border: 1px solid #f0f2f5;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #8c8c8c;
+}
+
+.dc-status-banner.error {
+  color: #cf1322;
+  border-color: #ffccc7;
+  background: #fff2f0;
 }
 
 .dc-panel {
@@ -1484,42 +1579,22 @@ function buildSeriesPath(series: number[], _w: number, bottomY: number, startX: 
   margin-bottom: 14px;
 }
 
-.portrait-grid {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 24px;
-  align-items: center;
-}
-
-.portrait-chart {
+.empty-block {
+  min-height: 88px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  color: #8c8c8c;
+  font-size: 13px;
+  background: #fafafa;
+  border: 1px dashed #e5e7eb;
+  border-radius: 4px;
+  margin-bottom: 12px;
 }
 
-.portrait-donut {
-  width: 160px;
-  height: 160px;
-  flex-shrink: 0;
-}
-
-.portrait-legend {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 12px;
-  color: #595959;
-  span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  i {
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
-    display: inline-block;
-  }
+.donut-empty {
+  width: 220px;
+  height: 220px;
 }
 
 .goods-toolbar {
@@ -1566,15 +1641,6 @@ function buildSeriesPath(series: number[], _w: number, bottomY: number, startX: 
   &:hover {
     text-decoration: underline;
   }
-}
-
-.warn-link-btn {
-  border: none;
-  background: transparent;
-  color: #ef4444;
-  font-size: 12px;
-  cursor: pointer;
-  padding: 0;
 }
 
 .table-count-footer {

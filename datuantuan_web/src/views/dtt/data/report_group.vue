@@ -1,12 +1,12 @@
 ﻿<template>
   <div class="report-group-page">
-    <!-- 顶部筛选卡片（严格对齐 02_report_subpage.png） -->
     <div class="ktt-card filter-card">
       <div class="filter-bar">
         <div class="filter-item">
           <span class="filter-label">活动名称</span>
-          <el-select v-model="filters.activityName" placeholder="请选择" style="width: 210px">
-            <el-option v-for="act in activityOptions" :key="act.value" :label="act.label" :value="act.value" />
+          <el-select v-model="filters.activityId" placeholder="请选择" style="width: 210px">
+            <el-option label="全部团购" :value="0" />
+            <el-option v-for="act in activityOptions" :key="act.id" :label="act.title" :value="act.id" />
           </el-select>
         </div>
 
@@ -42,18 +42,18 @@
           />
         </div>
 
-        <el-button type="primary" @click="applySearch">查询</el-button>
+        <el-button type="primary" :loading="loading" @click="applySearch">查询</el-button>
       </div>
     </div>
 
-    <!-- 数据表格卡片 -->
     <div class="ktt-card table-card">
+      <div v-if="loadError" class="load-error">{{ loadError }}</div>
       <div class="table-toolbar">
         <el-button plain type="primary" @click="generatedVisible = true">查看已生成报表</el-button>
-        <el-button type="primary" @click="exportReport">导出报表</el-button>
+        <el-button type="primary" :disabled="!rows.length" @click="exportReport">导出报表</el-button>
       </div>
 
-      <el-table :data="pagedRows" border class="report-table" empty-text="暂无数据">
+      <el-table :data="pagedRows" border class="report-table" :empty-text="tableEmptyText">
         <el-table-column prop="activityName" label="活动名称" min-width="110" />
         <el-table-column
           prop="dimensionName"
@@ -76,7 +76,6 @@
       </div>
     </div>
 
-    <!-- 查看已生成报表弹窗 -->
     <el-dialog v-model="generatedVisible" title="已生成报表" width="640px">
       <el-table :data="generatedReports" border empty-text="暂无已生成报表">
         <el-table-column prop="createdAt" label="生成时间" width="165" />
@@ -91,9 +90,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { formatChinaDate, formatChinaDateTimeMinute, formatChinaMonth } from '@/utils/dttFormat'
+import { fetchGroupReport } from '@/api/dtt/realApi'
+import { chinaMonthRange, formatChinaDate, formatChinaDateTimeMinute } from '@/utils/dttFormat'
 
 interface ReportRow {
   activityName: string
@@ -108,109 +108,96 @@ interface ReportRow {
   newFirstRefundAmount: string
 }
 
-const activityOptions = [
-  { label: '(店铺) 我的好货', value: '我的好货' },
-  { label: '取快递 方便', value: '取快递 方便' }
-]
-
+const today = formatChinaDate()
+const activityOptions = ref<Array<{ id: number; title: string }>>([])
 const filters = reactive({
-  activityName: '我的好货',
+  activityId: 0,
   dimension: 'leader' as 'leader' | 'logistics',
   timeType: 'day' as 'day' | 'month',
-  dateValue: formatChinaDate(),
-  monthValue: formatChinaMonth()
+  dateValue: today,
+  monthValue: today.slice(0, 7)
 })
 
 const applied = reactive({ ...filters })
 const page = ref(1)
 const pageSize = 10
+const loading = ref(false)
+const loadError = ref('')
+const rows = ref<ReportRow[]>([])
 const generatedVisible = ref(false)
 const generatedReports = ref<Array<{ createdAt: string; name: string; status: string }>>([])
 
-const leaderRows: ReportRow[] = [
-  {
-    activityName: '我的好货',
-    dimensionName: '赢在运气',
-    totalCustomers: 1,
-    totalPayAmount: '¥1',
-    totalPayOrders: 1,
-    totalRefundAmount: '¥0',
-    newCustomers: 1,
-    newPayOrders: 1,
-    newFirstPayAmount: '¥1',
-    newFirstRefundAmount: '¥0'
-  },
-  {
-    activityName: '取快递 方便',
-    dimensionName: '鲜果邻里严选',
-    totalCustomers: 1,
-    totalPayAmount: '¥1',
-    totalPayOrders: 1,
-    totalRefundAmount: '¥0',
-    newCustomers: 1,
-    newPayOrders: 1,
-    newFirstPayAmount: '¥1',
-    newFirstRefundAmount: '¥0'
-  }
-]
-
-const logisticsRows: ReportRow[] = [
-  {
-    activityName: '我的好货',
-    dimensionName: '快递物流',
-    totalCustomers: 1,
-    totalPayAmount: '¥1',
-    totalPayOrders: 1,
-    totalRefundAmount: '¥0',
-    newCustomers: 1,
-    newPayOrders: 1,
-    newFirstPayAmount: '¥1',
-    newFirstRefundAmount: '¥0'
-  },
-  {
-    activityName: '取快递 方便',
-    dimensionName: '快递物流',
-    totalCustomers: 1,
-    totalPayAmount: '¥1',
-    totalPayOrders: 1,
-    totalRefundAmount: '¥0',
-    newCustomers: 1,
-    newPayOrders: 1,
-    newFirstPayAmount: '¥1',
-    newFirstRefundAmount: '¥0'
-  }
-]
-
-const filteredRows = computed(() => {
-  const src = applied.dimension === 'leader' ? leaderRows : logisticsRows
-  return src.filter(r => !applied.activityName || r.activityName === applied.activityName)
-})
-
 const pagedRows = computed(() => {
   const start = (page.value - 1) * pageSize
-  return filteredRows.value.slice(start, start + pageSize)
+  return rows.value.slice(start, start + pageSize)
 })
+const hasNextPage = computed(() => page.value * pageSize < rows.value.length)
+const tableEmptyText = computed(() => (loadError.value ? '加载失败' : '暂无数据'))
 
-const hasNextPage = computed(() => page.value * pageSize < filteredRows.value.length)
+function resolveRange() {
+  if (applied.timeType === 'month') {
+    const [startDate, endDate] = chinaMonthRange(applied.monthValue)
+    return { startDate, endDate }
+  }
+  return { startDate: applied.dateValue, endDate: applied.dateValue }
+}
+
+async function loadReport() {
+  loading.value = true
+  loadError.value = ''
+  try {
+    const range = resolveRange()
+    const result = await fetchGroupReport({
+      ...range,
+      dimension: applied.dimension,
+      activityId: applied.activityId || undefined
+    })
+    activityOptions.value = Array.isArray(result.activities) ? result.activities : []
+    const list = Array.isArray(result.list) ? result.list : []
+    rows.value = list.map((row: any) => ({
+      activityName: String(row.activityName || ''),
+      dimensionName: String(row.dimensionName || ''),
+      totalCustomers: Number(row.totalCustomers || 0),
+      totalPayAmount: `¥${row.totalPayAmountYuan || '0.00'}`,
+      totalPayOrders: Number(row.totalPayOrders || 0),
+      totalRefundAmount: `¥${row.totalRefundAmountYuan || '0.00'}`,
+      newCustomers: Number(row.newCustomers || 0),
+      newPayOrders: Number(row.newPayOrders || 0),
+      newFirstPayAmount: `¥${row.newFirstPayAmountYuan || '0.00'}`,
+      newFirstRefundAmount: `¥${row.newFirstRefundAmountYuan || '0.00'}`
+    }))
+  } catch (err: any) {
+    rows.value = []
+    activityOptions.value = []
+    loadError.value = err?.message || '加载报表失败'
+    ElMessage.error(loadError.value)
+  } finally {
+    loading.value = false
+  }
+}
 
 function applySearch() {
   Object.assign(applied, filters)
   page.value = 1
+  loadReport()
 }
 
 function nextPage() {
-  if (hasNextPage.value) {
-    page.value += 1
-  }
+  if (hasNextPage.value) page.value += 1
 }
 
 function exportReport() {
+  if (!rows.value.length) {
+    ElMessage.warning('暂无数据可导出')
+    return
+  }
   const dimText = applied.dimension === 'leader' ? '按团长汇总' : '按物流类型汇总'
   const dateText = applied.timeType === 'day' ? applied.dateValue : applied.monthValue
+  const activityText = activityOptions.value.find(a => a.id === applied.activityId)?.title || '全部团购'
   const now = formatChinaDateTimeMinute()
   generatedReports.value.unshift({
     createdAt: now,
-    name: `团经营数据报表_${applied.activityName}_${dimText}_${dateText}.csv`,
+    name: `团经营数据报表_${activityText}_${dimText}_${dateText}.csv`,
     status: '已生成'
   })
   const headers = [
@@ -227,7 +214,7 @@ function exportReport() {
   ]
   const lines = [
     headers.join(','),
-    ...filteredRows.value.map(r =>
+    ...rows.value.map(r =>
       [
         r.activityName,
         r.dimensionName,
@@ -251,6 +238,10 @@ function exportReport() {
   URL.revokeObjectURL(url)
   ElMessage.success('报表已导出并记录至已生成报表')
 }
+
+onMounted(() => {
+  loadReport()
+})
 </script>
 
 <style scoped lang="scss">
@@ -297,6 +288,12 @@ function exportReport() {
   margin-bottom: 14px;
 }
 
+.load-error {
+  margin-bottom: 12px;
+  color: #cf1322;
+  font-size: 13px;
+}
+
 .report-table {
   width: 100%;
   font-size: 12px;
@@ -319,5 +316,3 @@ function exportReport() {
   margin-top: 14px;
 }
 </style>
-
-

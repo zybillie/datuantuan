@@ -726,6 +726,31 @@ export async function fetchStatsOverview(params: { startDate?: string; endDate?:
   })
 }
 
+export async function fetchDataCenterStats(params: {
+  startDate?: string
+  endDate?: string
+  keyword?: string
+} = {}) {
+  return apiRequest<Record<string, any>>({
+    url: '/api/stats/data-center',
+    method: 'GET',
+    params,
+  })
+}
+
+export async function fetchGroupReport(params: {
+  startDate?: string
+  endDate?: string
+  dimension?: 'leader' | 'logistics'
+  activityId?: number
+} = {}) {
+  return apiRequest<Record<string, any>>({
+    url: '/api/stats/group-report',
+    method: 'GET',
+    params,
+  })
+}
+
 export async function fetchSupplierGoodsPage(params: Record<string, unknown> = {}) {
   return apiRequest<PageResult<Record<string, any>>>({
     url: '/api/supplier/goods',
