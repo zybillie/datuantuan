@@ -1,6 +1,10 @@
 import type { FastifyInstance } from 'fastify';
 import type { DatabaseClient } from '../db/database.js';
 import { getOptionalAuthUser, requireAuth, requireCaptain } from '../middleware/auth.js';
+import {
+  DEFAULT_PICKUP_CATEGORY,
+  resolvePickupCategoryForSave,
+} from '../services/pickup-categories.js';
 import { fail, ok } from '../utils/response.js';
 
 function formatAddress(row: Record<string, unknown>) {
@@ -31,6 +35,8 @@ function formatPickupPoint(row: Record<string, unknown>) {
     district: String(row.district || ''),
     address: String(row.address || ''),
     businessHours: String(row.business_hours || ''),
+    category: String(row.category || DEFAULT_PICKUP_CATEGORY),
+    categoryName: String(row.category || DEFAULT_PICKUP_CATEGORY),
     status: Number(row.status ?? 1),
     createdAt: String(row.created_at || ''),
     updatedAt: String(row.updated_at || ''),
@@ -290,11 +296,28 @@ export function registerAddressRoutes(app: FastifyInstance, db: DatabaseClient):
         return reply.code(400).send(fail(40035, '自提点地址不能为空'));
       }
 
+      const categoryRes = resolvePickupCategoryForSave(db, captainId, b);
+      if ('error' in categoryRes) {
+        return reply.code(categoryRes.status).send(categoryRes.error);
+      }
+
       const res = db.run(
         `INSERT INTO pickup_points
-          (captain_id, name, contact_name, contact_phone, province, city, district, address, business_hours, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [captainId, name, contactName, contactPhone, province, city, district, address, businessHours, status],
+          (captain_id, name, contact_name, contact_phone, province, city, district, address, business_hours, category, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          captainId,
+          name,
+          contactName,
+          contactPhone,
+          province,
+          city,
+          district,
+          address,
+          businessHours,
+          categoryRes.name,
+          status,
+        ],
       );
       const created = db.get<Record<string, unknown>>('SELECT * FROM pickup_points WHERE id = ?', [res.lastInsertRowid])!;
       return reply.code(201).send(ok(formatPickupPoint(created)));
@@ -322,10 +345,20 @@ export function registerAddressRoutes(app: FastifyInstance, db: DatabaseClient):
         return reply.code(400).send(fail(40036, '自提点名称和地址不能为空'));
       }
 
+      const categoryRes = resolvePickupCategoryForSave(
+        db,
+        captainId,
+        b,
+        String(existing.category || DEFAULT_PICKUP_CATEGORY),
+      );
+      if ('error' in categoryRes) {
+        return reply.code(categoryRes.status).send(categoryRes.error);
+      }
+
       db.run(
         `UPDATE pickup_points
          SET name = ?, contact_name = ?, contact_phone = ?, province = ?, city = ?, district = ?,
-             address = ?, business_hours = ?, status = ?, updated_at = datetime('now')
+             address = ?, business_hours = ?, category = ?, status = ?, updated_at = datetime('now')
          WHERE id = ? AND captain_id = ?`,
         [
           name,
@@ -342,6 +375,7 @@ export function registerAddressRoutes(app: FastifyInstance, db: DatabaseClient):
           b.businessHours !== undefined || b.business_hours !== undefined
             ? String(b.businessHours ?? b.business_hours ?? '').trim()
             : String(existing.business_hours),
+          categoryRes.name,
           b.status !== undefined ? (Number(b.status) === 0 ? 0 : 1) : Number(existing.status),
           id,
           captainId,
