@@ -39,6 +39,12 @@
 | 商品库 | `GET/POST /api/goods`, `GET/PUT/DELETE /api/goods/:id` | 写需 JWT | 商品列表/详情/新增/编辑/软删 |
 | 团购活动 | `GET/POST /api/activities`, `GET /api/activities/:id`, `PUT /api/activities/:id/status` | 写需 JWT | 团购活动管理 |
 | 订单 | `GET/POST /api/orders`, `GET /api/orders/:id`, `PUT /api/orders/:id/status` | JWT | 下单扣库存、入账流水、发货状态流转 |
+| 改地址审核规则 | `GET/PUT /api/address-audit/rule` | 团长 JWT | 读取/保存本团改地址规则：0 不可改、1 发货前自动通过、2 人工审核 |
+| 团员提交改地址 | `POST /api/orders/:id/address-change` | 下单团员 JWT | 提交新收件人；规则 1 时发货前自动落库改地址 |
+| 改地址申请列表 | `GET /api/address-audit/requests` | 团长 JWT | 按全部/待审核/已通过/已驳回查询本团申请 |
+| 改地址申请详情 | `GET /api/address-audit/requests/:id` | 团长 JWT | 仅本团申请 |
+| 通过改地址 | `POST/PUT /api/address-audit/requests/:id/approve` | 团长 JWT | 通过后更新订单收件人姓名/电话/地址 |
+| 驳回改地址 | `POST/PUT /api/address-audit/requests/:id/reject` | 团长 JWT | 驳回后订单地址保持不变 |
 | 团员 | `GET /api/members`, `GET /api/members/:id` | JWT | 团员列表与消费汇总 |
 | 资金与提现 | `GET /api/finance/summary`, `/ledgers`, `/withdraws`, `POST /api/finance/withdraw` | JWT | 余额汇总、流水明细、原子扣减提现 |
 

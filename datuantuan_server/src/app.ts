@@ -28,6 +28,7 @@ import { registerTrafficRoutes } from './routes/traffic.js';
 import { registerInviteRoutes } from './routes/invite.js';
 import { registerRedPacketRoutes } from './routes/red-packets.js';
 import { registerOrderRoutes } from './routes/orders.js';
+import { registerAddressAuditRoutes } from './routes/address-audit.js';
 import { registerPcOpsRoutes } from './routes/pc-ops.js';
 import { registerPcRemainingRoutes } from './routes/pc-remaining.js';
 import { registerSupplierRoutes } from './routes/supplier.js';
@@ -134,6 +135,7 @@ export async function buildApp(options?: {
   registerGoodsRoutes(app, db);
   registerActivityRoutes(app, db);
   registerOrderRoutes(app, db);
+  registerAddressAuditRoutes(app, db);
   registerMemberRoutes(app, db);
   registerMembershipRoutes(app, db);
   registerPointsMallRoutes(app, db);
