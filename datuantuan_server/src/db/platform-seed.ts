@@ -233,20 +233,20 @@ export function seedPlatformData(db: DatabaseClient): void {
     }
 
     const resellers = [
-      { id: 9201, name: '帮卖团长·阿芳', phone: '13700009201', seg: 'core_top30', biz: 'active' },
-      { id: 9202, name: '帮卖团长·大刘', phone: '13700009202', seg: 'middle_30_70', biz: 'closed_temp' },
-      { id: 9203, name: '帮卖团长·小美', phone: '13700009203', seg: 'rising_star', biz: 'active' },
-      { id: 9204, name: '帮卖团长·老周', phone: '13700009204', seg: 'tail_70_100', biz: 'risk_frozen' },
-      { id: 9205, name: '帮卖团长·待审小陈', phone: '13700009205', seg: '', biz: 'pending_audit' },
+      { id: 9201, name: '帮卖团长·阿芳', phone: '13700009201', seg: 'core_top30' },
+      { id: 9202, name: '帮卖团长·大刘', phone: '13700009202', seg: 'middle_30_70' },
+      { id: 9203, name: '帮卖团长·小美', phone: '13700009203', seg: 'rising_star' },
+      { id: 9204, name: '帮卖团长·老周', phone: '13700009204', seg: 'tail_70_100' },
+      { id: 9205, name: '帮卖团长·待审小陈', phone: '13700009205', seg: '' },
     ];
     const resellIds: number[] = [];
     for (const r of resellers) {
       const uid = ensureUser(db, r.id, `resell_captain_${r.id}`, 'captain', r.name, r.phone, r.name);
       resellIds.push(uid);
       db.run(
-        `INSERT OR IGNORE INTO captain_profiles (user_id, is_supply_captain, is_resell_captain, audit_status, business_status, ops_segment, wechat_id)
-         VALUES (?, 0, 1, 'approved', ?, ?, ?)`,
-        [uid, r.biz, r.seg, `wx_${r.id}`],
+        `INSERT OR IGNORE INTO captain_profiles (user_id, is_supply_captain, is_resell_captain, audit_status, ops_segment, wechat_id)
+         VALUES (?, 0, 1, 'approved', ?, ?)`,
+        [uid, r.seg, `wx_${r.id}`],
       );
     }
 
