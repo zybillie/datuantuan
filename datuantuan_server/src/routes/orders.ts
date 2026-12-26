@@ -17,6 +17,46 @@ function isPlatformOrAdmin(db: DatabaseClient, request: FastifyRequest): boolean
   return request.authUser?.role === 'admin' || Boolean(request.authUser && resolvePlatformActor(db, request.authUser));
 }
 
+function resolveOrderResellFields(
+  db: DatabaseClient,
+  activityId: number | undefined,
+  fallbackCaptainId: number,
+): { supplyCaptainId: number; resellCaptainId: number; resellMode: 'none' | 'copy' | 'share' } {
+  if (!activityId) {
+    return { supplyCaptainId: fallbackCaptainId, resellCaptainId: 0, resellMode: 'none' };
+  }
+  const act = db.get<Record<string, unknown>>(
+    'SELECT captain_id, supply_captain_id, resell_mode, parent_activity_id FROM activities WHERE id = ?',
+    [activityId],
+  );
+  if (!act) {
+    return { supplyCaptainId: fallbackCaptainId, resellCaptainId: 0, resellMode: 'none' };
+  }
+
+  const mode = String(act.resell_mode || 'none');
+  let supplyCaptainId = Number(act.supply_captain_id || 0);
+  const parentId = Number(act.parent_activity_id || 0);
+  if (!supplyCaptainId && parentId > 0) {
+    const parent = db.get<Record<string, unknown>>(
+      'SELECT captain_id, supply_captain_id FROM activities WHERE id = ?',
+      [parentId],
+    );
+    supplyCaptainId = Number(parent?.supply_captain_id || parent?.captain_id || 0);
+  }
+  if (!supplyCaptainId) {
+    supplyCaptainId = Number(act.captain_id || fallbackCaptainId || 0);
+  }
+
+  if (mode === 'copy' || mode === 'share') {
+    return {
+      supplyCaptainId,
+      resellCaptainId: Number(act.captain_id || 0),
+      resellMode: mode,
+    };
+  }
+  return { supplyCaptainId, resellCaptainId: 0, resellMode: 'none' };
+}
+
 function enrichOrdersWithItems(db: DatabaseClient, orders: Record<string, unknown>[]): Record<string, unknown>[] {
   if (orders.length === 0) return orders;
   const ids = orders.map((o) => Number(o.id)).filter((n) => n > 0);
@@ -271,10 +311,15 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
 
         const orderSn = `DTT${Date.now()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
         const captainId = resolvedCaptainId;
+        const resellFields = resolveOrderResellFields(
+          db,
+          b.activityId ? Number(b.activityId) : undefined,
+          captainId,
+        );
         const res = db.run(
           `INSERT INTO orders
-            (order_sn, activity_id, captain_id, buyer_id, buyer_nickname, buyer_phone, receiver_name, receiver_phone, receiver_address, total_amount_fen, paid_amount_fen, status, remark, paid_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            (order_sn, activity_id, captain_id, buyer_id, buyer_nickname, buyer_phone, receiver_name, receiver_phone, receiver_address, total_amount_fen, paid_amount_fen, status, remark, paid_at, supply_captain_id, resell_captain_id, resell_mode)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             orderSn,
             b.activityId ?? null,
@@ -290,6 +335,9 @@ export function registerOrderRoutes(app: FastifyInstance, db: DatabaseClient): v
             livePay ? 10 : 20,
             String(b.remark || ''),
             livePay ? '' : nowStr(),
+            resellFields.supplyCaptainId,
+            resellFields.resellCaptainId,
+            resellFields.resellMode,
           ],
         );
 
