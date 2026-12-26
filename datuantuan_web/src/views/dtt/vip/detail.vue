@@ -1,163 +1,192 @@
 <template>
     <div class="dtt-page">
-        <div class="dtt-card">
-            <el-tabs v-model="activeTab" @tab-change="onTabChange">
-                <el-tab-pane label="会员等级" name="levels" />
-                <el-tab-pane label="团员列表与积分调整" name="members" />
-            </el-tabs>
+        <el-alert
+            v-if="pageError"
+            type="error"
+            :title="pageError"
+            show-icon
+            :closable="false"
+        />
 
+        <template v-if="!adjustMode">
+            <div class="dtt-card">
+                <div class="vip-header-bar">
+                    <span class="vip-summary">{{ summaryText }}</span>
+                    <div class="vip-actions">
+                        <el-button type="primary" :disabled="Boolean(pageError) || loading" @click="openAdjust">调整会员</el-button>
+                        <el-button :disabled="Boolean(pageError) || loading" @click="openRules">修改规则</el-button>
+                    </div>
+                </div>
+
+                <el-table v-loading="loading" :data="levelRows" border style="width: 100%" empty-text="暂无会员等级数据">
+                    <el-table-column prop="level" label="会员等级" width="180" />
+                    <el-table-column prop="growthRange" label="成长值" min-width="200" />
+                    <el-table-column prop="benefit" label="等级权益" min-width="200" />
+                    <el-table-column label="人数" width="140">
+                        <template #default="{ row }">{{ pageError ? '--' : row.count }}</template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="140">
+                        <template #default="{ row }">
+                            <el-button link type="primary" :disabled="Boolean(pageError)" @click="openLevelDetail(row)">查看详情</el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </div>
+        </template>
+
+        <template v-else>
+            <div class="dtt-card">
+                <div class="adjust-top-row">
+                    <span class="adjust-title">当前共有{{ pageError ? '--' : adjustMembers.length }}位成员</span>
+                </div>
+
+                <div class="adjust-filter-row">
+                    <el-select v-model="adjustFilterLevel" placeholder="筛选会员等级" clearable style="width: 190px">
+                        <el-option v-for="lv in levelRows" :key="lv.key" :label="lv.level" :value="lv.key" />
+                    </el-select>
+                    <el-input v-model="adjustKeyword" placeholder="搜索微信昵称/手机号" clearable style="width: 240px">
+                        <template #append>
+                            <el-button @click="adjustKeyword = adjustKeyword.trim()">查询</el-button>
+                        </template>
+                    </el-input>
+                </div>
+
+                <el-table
+                    v-loading="adjustLoading"
+                    :data="filteredAdjustMembers"
+                    border
+                    style="width: 100%"
+                    empty-text="暂无数据"
+                    @selection-change="onAdjustSelectionChange"
+                >
+                    <el-table-column type="selection" width="44" />
+                    <el-table-column label="成员" min-width="200">
+                        <template #default="{ row }">
+                            <el-button link type="primary" @click="openMemberDetail(row)">{{ row.nickname || row.userId }}</el-button>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="phone" label="手机号" width="140" />
+                    <el-table-column label="会员等级" width="140">
+                        <template #default="{ row }">{{ displayLevelName(row) }}</template>
+                    </el-table-column>
+                    <el-table-column prop="growthValue" label="成长值" width="100" />
+                    <el-table-column prop="pointsBalance" label="可用积分" width="100" />
+                    <el-table-column label="操作" width="120">
+                        <template #default="{ row }">
+                            <el-button link type="primary" @click="openMemberDetail(row)">查看详情</el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </div>
+
+            <div class="adjust-bottom-bar">
+                <span>已选{{ selectedAdjustMembers.length }}人，调整至</span>
+                <el-select v-model="targetLevelKey" style="width: 180px">
+                    <el-option v-for="lv in levelRows" :key="lv.key" :label="lv.level" :value="lv.key" />
+                </el-select>
+                <el-button type="primary" :loading="adjustSaving" @click="confirmAdjust">确认调整</el-button>
+                <el-button @click="adjustMode = false">退出调整</el-button>
+            </div>
+        </template>
+
+        <el-dialog v-model="rulesVisible" title="修改规则" width="720px" destroy-on-close>
             <el-alert
-                v-if="pageError"
+                v-if="rulesError"
                 type="error"
-                :title="pageError"
+                :title="rulesError"
                 show-icon
                 :closable="false"
                 style="margin-bottom: 12px"
             />
-
-            <template v-if="activeTab === 'levels'">
-                <div class="dtt-toolbar">
-                    <div class="dtt-toolbar-left">
-                        <span class="summary-text">共 {{ levels.length }} 个会员等级</span>
-                    </div>
-                    <div class="dtt-toolbar-right">
-                        <el-button @click="loadLevels">刷新</el-button>
-                        <el-button type="primary" @click="openLevelDialog()">新增等级</el-button>
-                    </div>
-                </div>
-
-                <el-table v-loading="levelsLoading" :data="levels" border stripe empty-text="暂无会员等级，请先新增">
-                    <el-table-column prop="levelNo" label="序号" width="80" />
-                    <el-table-column prop="name" label="等级名称" min-width="140" />
-                    <el-table-column prop="minGrowth" label="成长值门槛" width="120" />
-                    <el-table-column label="积分倍率" width="110">
-                        <template #default="{ row }">{{ row.pointsRate }}x</template>
-                    </el-table-column>
-                    <el-table-column label="权益折扣" width="110">
-                        <template #default="{ row }">{{ formatDiscountLabel(row.discountRate) }}</template>
-                    </el-table-column>
-                    <el-table-column prop="benefitsDesc" label="等级权益" min-width="200" show-overflow-tooltip />
-                    <el-table-column label="状态" width="90">
-                        <template #default="{ row }">
-                            <el-tag :type="row.status === 1 ? 'success' : 'info'" size="small">
-                                {{ row.status === 1 ? '启用' : '停用' }}
-                            </el-tag>
-                        </template>
-                    </el-table-column>
-                    <el-table-column label="更新时间" width="170">
-                        <template #default="{ row }">{{ formatApiDateTime(row.updatedAt) }}</template>
-                    </el-table-column>
-                    <el-table-column label="操作" width="160" fixed="right">
-                        <template #default="{ row }">
-                            <el-button link type="primary" @click="openLevelDialog(row)">编辑</el-button>
-                            <el-button link type="danger" @click="confirmDeleteLevel(row)">删除</el-button>
-                        </template>
-                    </el-table-column>
-                </el-table>
-            </template>
-
-            <template v-else>
-                <el-form :model="memberQuery" inline class="filter-form">
-                    <el-form-item label="关键词">
-                        <el-input
-                            v-model="memberQuery.keyword"
-                            placeholder="昵称 / 手机号 / 姓名"
-                            clearable
-                            style="width: 220px"
-                            @keyup.enter="searchMembers"
-                        />
-                    </el-form-item>
-                    <el-form-item label="会员等级">
-                        <el-select v-model="memberQuery.levelId" placeholder="全部等级" clearable style="width: 180px">
-                            <el-option
-                                v-for="lv in levels"
-                                :key="lv.id"
-                                :label="lv.name"
-                                :value="lv.id"
-                            />
-                        </el-select>
-                    </el-form-item>
-                    <el-form-item>
-                        <el-button type="primary" @click="searchMembers">查询</el-button>
-                        <el-button @click="resetMemberQuery">重置</el-button>
-                    </el-form-item>
-                </el-form>
-
-                <el-table v-loading="membersLoading" :data="members" border stripe empty-text="暂无团员数据">
-                    <el-table-column label="团员" min-width="180">
-                        <template #default="{ row }">
-                            <div class="member-cell">
-                                <el-avatar :size="32" :src="row.avatarUrl || undefined">{{ (row.nickname || '团').slice(0, 1) }}</el-avatar>
-                                <div>
-                                    <div>{{ row.nickname || '--' }}</div>
-                                    <div class="sub-text">{{ row.realName || '未填写姓名' }}</div>
-                                </div>
-                            </div>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="phone" label="手机号" width="130" />
-                    <el-table-column prop="levelName" label="会员等级" width="120" />
-                    <el-table-column prop="growthValue" label="成长值" width="90" />
-                    <el-table-column prop="pointsBalance" label="可用积分" width="100" />
-                    <el-table-column prop="totalPointsEarned" label="累计获得" width="100" />
-                    <el-table-column prop="totalPointsSpent" label="累计消耗" width="100" />
-                    <el-table-column prop="orderCount" label="订单数" width="80" />
-                    <el-table-column label="消费总额" width="110">
-                        <template #default="{ row }">{{ formatFenYuan(row.totalSpentFen) }}</template>
-                    </el-table-column>
-                    <el-table-column label="更新时间" width="170">
-                        <template #default="{ row }">{{ formatApiDateTime(row.updatedAt) }}</template>
-                    </el-table-column>
-                    <el-table-column label="操作" width="120" fixed="right">
-                        <template #default="{ row }">
-                            <el-button link type="primary" @click="openPointsDialog(row)">调整积分</el-button>
-                        </template>
-                    </el-table-column>
-                </el-table>
-
-                <div class="dtt-pagination">
-                    <el-pagination
-                        v-model:current-page="memberPage"
-                        v-model:page-size="memberPageSize"
-                        :page-sizes="[10, 20, 50, 100]"
-                        layout="total, sizes, prev, pager, next"
-                        :total="memberTotal"
-                        @current-change="loadMembers"
-                        @size-change="onMemberPageSizeChange"
-                    />
-                </div>
-            </template>
-        </div>
-
-        <el-dialog v-model="levelDialogVisible" :title="editingLevelId ? '编辑会员等级' : '新增会员等级'" width="520px" destroy-on-close>
-            <el-form :model="levelForm" label-width="110px">
-                <el-form-item label="等级名称" required>
-                    <el-input v-model="levelForm.name" maxlength="40" show-word-limit placeholder="1~40 字" />
-                </el-form-item>
-                <el-form-item label="等级序号">
-                    <el-input-number v-model="levelForm.levelNo" :min="1" :step="1" controls-position="right" />
-                    <div class="field-hint">不填则自动递增</div>
-                </el-form-item>
-                <el-form-item label="成长值门槛" required>
-                    <el-input-number v-model="levelForm.minGrowth" :min="0" :step="1" controls-position="right" />
-                </el-form-item>
-                <el-form-item label="积分倍率">
-                    <el-input-number v-model="levelForm.pointsRate" :min="0.1" :max="20" :step="0.1" :precision="2" controls-position="right" />
-                </el-form-item>
-                <el-form-item label="权益折扣">
-                    <el-input-number v-model="levelForm.discountRate" :min="0.1" :max="1" :step="0.01" :precision="2" controls-position="right" />
-                    <div class="field-hint">0.1 ~ 1.0，1.0 表示不打折</div>
-                </el-form-item>
-                <el-form-item label="等级权益">
-                    <el-input v-model="levelForm.benefitsDesc" type="textarea" :rows="3" maxlength="300" show-word-limit />
-                </el-form-item>
-                <el-form-item label="状态">
-                    <el-switch v-model="levelForm.enabled" active-text="启用" inactive-text="停用" />
-                </el-form-item>
-            </el-form>
+            <el-table :data="ruleDraft" border empty-text="暂无会员等级，请先新增">
+                <el-table-column label="会员等级" min-width="140">
+                    <template #default="{ row }">
+                        <el-input v-model="row.name" maxlength="40" />
+                    </template>
+                </el-table-column>
+                <el-table-column label="成长值" width="140">
+                    <template #default="{ row }">
+                        <el-input-number v-model="row.minGrowth" :min="0" :step="1" controls-position="right" style="width: 120px" />
+                    </template>
+                </el-table-column>
+                <el-table-column label="等级权益" min-width="180">
+                    <template #default="{ row }">
+                        <el-input v-model="row.benefitsDesc" maxlength="300" placeholder="折扣或权益说明" />
+                    </template>
+                </el-table-column>
+                <el-table-column label="权益折扣" width="140">
+                    <template #default="{ row }">
+                        <el-input-number v-model="row.discountRate" :min="0.1" :max="1" :step="0.01" :precision="2" controls-position="right" style="width: 120px" />
+                    </template>
+                </el-table-column>
+            </el-table>
+            <div class="rules-actions">
+                <el-button @click="addRuleDraft">新增等级</el-button>
+            </div>
             <template #footer>
-                <el-button @click="levelDialogVisible = false">取消</el-button>
-                <el-button type="primary" :loading="levelSaving" @click="saveLevel">保存</el-button>
+                <el-button @click="rulesVisible = false">取消</el-button>
+                <el-button type="primary" :loading="rulesSaving" @click="saveRules">保存</el-button>
+            </template>
+        </el-dialog>
+
+        <el-dialog v-model="detailVisible" :title="`${selectedLevel?.level || ''} 会员详情`" width="760px" destroy-on-close>
+            <el-alert
+                v-if="detailError"
+                type="error"
+                :title="detailError"
+                show-icon
+                :closable="false"
+                style="margin-bottom: 12px"
+            />
+            <el-descriptions v-if="selectedLevel" :column="2" border style="margin-bottom: 14px">
+                <el-descriptions-item label="会员等级">{{ selectedLevel.level }}</el-descriptions-item>
+                <el-descriptions-item label="人数">{{ detailError ? '--' : selectedLevelMembers.length }}</el-descriptions-item>
+                <el-descriptions-item label="成长值">{{ selectedLevel.growthRange }}</el-descriptions-item>
+                <el-descriptions-item label="等级权益">{{ selectedLevel.benefit }}</el-descriptions-item>
+            </el-descriptions>
+            <el-table v-loading="detailLoading" :data="selectedLevelMembers" border empty-text="该等级下暂无会员">
+                <el-table-column label="团员" min-width="140">
+                    <template #default="{ row }">{{ row.nickname || row.userId }}</template>
+                </el-table-column>
+                <el-table-column prop="phone" label="手机号" width="130" />
+                <el-table-column prop="growthValue" label="成长值" width="90" />
+                <el-table-column prop="pointsBalance" label="可用积分" width="100" />
+                <el-table-column label="更新时间" width="170">
+                    <template #default="{ row }">{{ formatApiDateTime(row.updatedAt) }}</template>
+                </el-table-column>
+                <el-table-column label="操作" width="100">
+                    <template #default="{ row }">
+                        <el-button link type="primary" @click="openMemberDetail(row)">查看详情</el-button>
+                    </template>
+                </el-table-column>
+            </el-table>
+        </el-dialog>
+
+        <el-dialog v-model="memberDetailVisible" title="会员详情" width="560px" destroy-on-close>
+            <el-alert
+                v-if="memberDetailError"
+                type="error"
+                :title="memberDetailError"
+                show-icon
+                :closable="false"
+                style="margin-bottom: 12px"
+            />
+            <el-descriptions v-if="activeMember" :column="2" border>
+                <el-descriptions-item label="团员">{{ activeMember.nickname || '--' }}</el-descriptions-item>
+                <el-descriptions-item label="姓名">{{ activeMember.realName || '--' }}</el-descriptions-item>
+                <el-descriptions-item label="手机号">{{ activeMember.phone || '--' }}</el-descriptions-item>
+                <el-descriptions-item label="会员等级">{{ displayLevelName(activeMember) }}</el-descriptions-item>
+                <el-descriptions-item label="成长值">{{ activeMember.growthValue }}</el-descriptions-item>
+                <el-descriptions-item label="可用积分">{{ activeMember.pointsBalance }}</el-descriptions-item>
+                <el-descriptions-item label="累计获得">{{ activeMember.totalPointsEarned }}</el-descriptions-item>
+                <el-descriptions-item label="累计消耗">{{ activeMember.totalPointsSpent }}</el-descriptions-item>
+                <el-descriptions-item label="订单数">{{ activeMember.orderCount }}</el-descriptions-item>
+                <el-descriptions-item label="消费总额">{{ formatFenYuan(activeMember.totalSpentFen) }}</el-descriptions-item>
+                <el-descriptions-item label="更新时间" :span="2">{{ formatApiDateTime(activeMember.updatedAt) }}</el-descriptions-item>
+            </el-descriptions>
+            <template #footer>
+                <el-button @click="memberDetailVisible = false">关闭</el-button>
+                <el-button type="primary" :disabled="!activeMember" @click="openPointsDialog">调整积分</el-button>
             </template>
         </el-dialog>
 
@@ -168,7 +197,6 @@
                 <el-form-item label="当前成长值">{{ activeMember.growthValue }}</el-form-item>
                 <el-form-item label="积分变动" required>
                     <el-input-number v-model="pointsForm.delta" :step="1" controls-position="right" />
-                    <div class="field-hint">正数增加，负数扣减；扣减不可超过可用积分</div>
                 </el-form-item>
                 <el-form-item label="成长值变动">
                     <el-input-number v-model="pointsForm.growthDelta" :step="1" controls-position="right" />
@@ -186,12 +214,12 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { computed, onMounted, reactive, ref } from 'vue'
+import { ElMessage } from 'element-plus'
 import {
     adjustMemberPoints,
     createMembershipLevel,
-    deleteMembershipLevel,
+    fetchAllMembershipMembers,
     fetchMembershipLevels,
     fetchMembershipMembers,
     formatApiDateTime,
@@ -202,38 +230,61 @@ import {
     type MembershipMember,
 } from '@/api/dtt/membershipPoints'
 
-const activeTab = ref<'levels' | 'members'>('levels')
+interface LevelRow {
+    key: string
+    id: number
+    level: string
+    growthRange: string
+    benefit: string
+    count: number
+    minGrowth: number
+    isNonVip: boolean
+}
+
+interface RuleDraft {
+    id: number
+    name: string
+    minGrowth: number
+    discountRate: number
+    benefitsDesc: string
+    pointsRate: number
+    status: number
+    levelNo?: number
+}
+
+const NON_VIP_KEY = 'non-vip'
+const NON_VIP_LABEL = '非VIP'
+
+const loading = ref(false)
 const pageError = ref('')
-
-const levelsLoading = ref(false)
 const levels = ref<MembershipLevel[]>([])
-
-const membersLoading = ref(false)
 const members = ref<MembershipMember[]>([])
-const memberPage = ref(1)
-const memberPageSize = ref(20)
-const memberTotal = ref(0)
-const memberQuery = reactive<{ keyword: string; levelId: number | '' }>({
-    keyword: '',
-    levelId: '',
-})
 
-const levelDialogVisible = ref(false)
-const levelSaving = ref(false)
-const editingLevelId = ref(0)
-const levelForm = reactive({
-    name: '',
-    levelNo: undefined as number | undefined,
-    minGrowth: 0,
-    pointsRate: 1,
-    discountRate: 1,
-    benefitsDesc: '',
-    enabled: true,
-})
+const adjustMode = ref(false)
+const adjustLoading = ref(false)
+const adjustSaving = ref(false)
+const adjustFilterLevel = ref('')
+const adjustKeyword = ref('')
+const selectedAdjustMembers = ref<MembershipMember[]>([])
+const targetLevelKey = ref(NON_VIP_KEY)
+
+const rulesVisible = ref(false)
+const rulesSaving = ref(false)
+const rulesError = ref('')
+const ruleDraft = ref<RuleDraft[]>([])
+
+const detailVisible = ref(false)
+const detailLoading = ref(false)
+const detailError = ref('')
+const selectedLevel = ref<LevelRow | null>(null)
+const selectedLevelMembers = ref<MembershipMember[]>([])
+
+const memberDetailVisible = ref(false)
+const memberDetailError = ref('')
+const activeMember = ref<MembershipMember | null>(null)
 
 const pointsDialogVisible = ref(false)
 const pointsSaving = ref(false)
-const activeMember = ref<MembershipMember | null>(null)
 const pointsForm = reactive({
     delta: 0,
     growthDelta: 0,
@@ -244,141 +295,290 @@ function errorMessage(err: unknown, fallback: string): string {
     return err instanceof Error && err.message ? err.message : fallback
 }
 
-async function loadLevels() {
-    levelsLoading.value = true
+function enabledLevels(): MembershipLevel[] {
+    return levels.value
+        .filter((lv) => lv.status === 1)
+        .slice()
+        .sort((a, b) => a.minGrowth - b.minGrowth || a.levelNo - b.levelNo || a.id - b.id)
+}
+
+function growthRangeOf(level: MembershipLevel, sorted: MembershipLevel[]): string {
+    const idx = sorted.findIndex((item) => item.id === level.id)
+    const next = idx >= 0 ? sorted[idx + 1] : undefined
+    if (!next) return `${level.minGrowth}以上`
+    return `${level.minGrowth} ~ ${next.minGrowth}`
+}
+
+function benefitOf(level: MembershipLevel): string {
+    if (level.benefitsDesc) return level.benefitsDesc
+    return formatDiscountLabel(level.discountRate)
+}
+
+function isVipMember(member: MembershipMember, vipIds: Set<number>): boolean {
+    return member.levelId > 0 && vipIds.has(member.levelId)
+}
+
+const vipLevelIds = computed(() => new Set(enabledLevels().map((lv) => lv.id)))
+
+const vipMemberTotal = computed(() => members.value.filter((m) => isVipMember(m, vipLevelIds.value)).length)
+const nonVipCount = computed(() => members.value.filter((m) => !isVipMember(m, vipLevelIds.value)).length)
+
+const summaryText = computed(() => {
+    if (pageError.value) return '会员数据加载失败'
+    if (loading.value && !levels.value.length && !members.value.length) return '正在加载会员数据'
+    return `当前共有${vipMemberTotal.value}位会员，${nonVipCount.value}位非会员`
+})
+
+const levelRows = computed<LevelRow[]>(() => {
+    if (pageError.value) return []
+    const sorted = enabledLevels()
+    const rows: LevelRow[] = sorted.map((lv) => ({
+        key: String(lv.id),
+        id: lv.id,
+        level: lv.name || `等级${lv.levelNo || lv.id}`,
+        growthRange: growthRangeOf(lv, sorted),
+        benefit: benefitOf(lv),
+        count: members.value.filter((m) => m.levelId === lv.id).length,
+        minGrowth: lv.minGrowth,
+        isNonVip: false,
+    }))
+    rows.push({
+        key: NON_VIP_KEY,
+        id: 0,
+        level: NON_VIP_LABEL,
+        growthRange: '无',
+        benefit: '不享折扣',
+        count: nonVipCount.value,
+        minGrowth: 0,
+        isNonVip: true,
+    })
+    return rows
+})
+
+const adjustMembers = computed(() => members.value)
+
+const filteredAdjustMembers = computed(() => {
+    const kw = adjustKeyword.value.trim().toLowerCase()
+    return adjustMembers.value.filter((row) => {
+        if (adjustFilterLevel.value) {
+            const target = levelRows.value.find((lv) => lv.key === adjustFilterLevel.value)
+            if (target?.isNonVip) {
+                if (isVipMember(row, vipLevelIds.value)) return false
+            } else if (target && row.levelId !== target.id) {
+                return false
+            }
+        }
+        if (!kw) return true
+        return [row.nickname, row.realName, row.phone].some((v) => String(v || '').toLowerCase().includes(kw))
+    })
+})
+
+function displayLevelName(row: MembershipMember): string {
+    if (row.levelName) return row.levelName
+    if (row.levelId > 0) {
+        const hit = levels.value.find((lv) => lv.id === row.levelId)
+        if (hit?.name) return hit.name
+    }
+    return NON_VIP_LABEL
+}
+
+async function loadPage() {
+    loading.value = true
     pageError.value = ''
     try {
-        const result = await fetchMembershipLevels()
-        levels.value = result.list
+        const [levelResult, memberResult] = await Promise.all([
+            fetchMembershipLevels(),
+            fetchAllMembershipMembers(),
+        ])
+        levels.value = levelResult.list
+        members.value = memberResult
     } catch (err) {
         levels.value = []
-        pageError.value = errorMessage(err, '会员等级加载失败')
+        members.value = []
+        pageError.value = errorMessage(err, '会员数据加载失败')
         ElMessage.error(pageError.value)
     } finally {
-        levelsLoading.value = false
+        loading.value = false
     }
 }
 
-async function loadMembers() {
-    membersLoading.value = true
-    pageError.value = ''
+async function openAdjust() {
+    adjustMode.value = true
+    adjustFilterLevel.value = ''
+    adjustKeyword.value = ''
+    selectedAdjustMembers.value = []
+    targetLevelKey.value = levelRows.value[0]?.key || NON_VIP_KEY
+    adjustLoading.value = true
     try {
-        const result = await fetchMembershipMembers({
-            page: memberPage.value,
-            pageSize: memberPageSize.value,
-            keyword: memberQuery.keyword.trim(),
-            levelId: memberQuery.levelId,
-        })
-        members.value = result.list
-        memberTotal.value = result.total
-        memberPage.value = result.page
-        memberPageSize.value = result.pageSize
+        members.value = await fetchAllMembershipMembers()
+        pageError.value = ''
     } catch (err) {
         members.value = []
-        memberTotal.value = 0
         pageError.value = errorMessage(err, '团员列表加载失败')
         ElMessage.error(pageError.value)
     } finally {
-        membersLoading.value = false
+        adjustLoading.value = false
     }
 }
 
-function onTabChange() {
-    pageError.value = ''
-    if (activeTab.value === 'levels') void loadLevels()
-    else {
-        if (!levels.value.length) void loadLevels()
-        void loadMembers()
-    }
+function onAdjustSelectionChange(rows: MembershipMember[]) {
+    selectedAdjustMembers.value = rows
 }
 
-function searchMembers() {
-    memberPage.value = 1
-    void loadMembers()
-}
-
-function resetMemberQuery() {
-    memberQuery.keyword = ''
-    memberQuery.levelId = ''
-    memberPage.value = 1
-    void loadMembers()
-}
-
-function onMemberPageSizeChange() {
-    memberPage.value = 1
-    void loadMembers()
-}
-
-function openLevelDialog(row?: MembershipLevel) {
-    editingLevelId.value = row?.id || 0
-    levelForm.name = row?.name || ''
-    levelForm.levelNo = row?.levelNo
-    levelForm.minGrowth = row?.minGrowth ?? 0
-    levelForm.pointsRate = row?.pointsRate ?? 1
-    levelForm.discountRate = row?.discountRate ?? 1
-    levelForm.benefitsDesc = row?.benefitsDesc || ''
-    levelForm.enabled = row ? row.status === 1 : true
-    levelDialogVisible.value = true
-}
-
-async function saveLevel() {
-    const name = levelForm.name.trim()
-    if (!name) {
-        ElMessage.warning('请填写等级名称')
+async function confirmAdjust() {
+    if (!selectedAdjustMembers.value.length) {
+        ElMessage.warning('请先选择需要调整的成员')
         return
     }
-    if (!Number.isInteger(levelForm.minGrowth) || levelForm.minGrowth < 0) {
-        ElMessage.warning('成长值门槛须为非负整数')
+    const target = levelRows.value.find((lv) => lv.key === targetLevelKey.value)
+    if (!target) {
+        ElMessage.warning('请选择目标会员等级')
         return
     }
-    const payload = {
-        name,
-        minGrowth: levelForm.minGrowth,
-        pointsRate: levelForm.pointsRate,
-        discountRate: levelForm.discountRate,
-        benefitsDesc: levelForm.benefitsDesc.trim(),
-        status: levelForm.enabled ? 1 : 0,
-        ...(levelForm.levelNo ? { levelNo: levelForm.levelNo } : {}),
-    }
-    levelSaving.value = true
+    adjustSaving.value = true
+    const failures: string[] = []
     try {
-        if (editingLevelId.value) {
-            await updateMembershipLevel(editingLevelId.value, payload)
-            ElMessage.success('会员等级已更新')
-        } else {
-            await createMembershipLevel(payload)
-            ElMessage.success('会员等级已创建')
+        for (const member of selectedAdjustMembers.value) {
+            const targetGrowth = target.isNonVip ? 0 : target.minGrowth
+            const growthDelta = targetGrowth - member.growthValue
+            if (growthDelta === 0) continue
+            try {
+                await adjustMemberPoints(member.userId, {
+                    delta: 0,
+                    growthDelta,
+                    remark: `调整会员至${target.level}`,
+                })
+            } catch (err) {
+                failures.push(`${member.nickname || member.userId}：${errorMessage(err, '调整失败')}`)
+            }
         }
-        levelDialogVisible.value = false
-        await loadLevels()
+        members.value = await fetchAllMembershipMembers()
+        if (failures.length) {
+            ElMessage.error(`部分成员调整失败：${failures.join('；')}`)
+        } else {
+            ElMessage.success('会员等级已按成长值规则调整')
+            adjustMode.value = false
+        }
     } catch (err) {
-        ElMessage.error(errorMessage(err, '保存会员等级失败'))
+        members.value = []
+        pageError.value = errorMessage(err, '调整后刷新会员数据失败')
+        ElMessage.error(pageError.value)
     } finally {
-        levelSaving.value = false
+        adjustSaving.value = false
     }
 }
 
-async function confirmDeleteLevel(row: MembershipLevel) {
-    try {
-        await ElMessageBox.confirm(`确认删除会员等级「${row.name}」？删除后将重新计算团员等级。`, '删除确认', {
-            type: 'warning',
-            confirmButtonText: '删除',
-            cancelButtonText: '取消',
-        })
-    } catch {
-        return
+function openRules() {
+    rulesError.value = ''
+    ruleDraft.value = levels.value.map((lv) => ({
+        id: lv.id,
+        name: lv.name,
+        minGrowth: lv.minGrowth,
+        discountRate: lv.discountRate,
+        benefitsDesc: lv.benefitsDesc,
+        pointsRate: lv.pointsRate,
+        status: lv.status,
+        levelNo: lv.levelNo,
+    }))
+    rulesVisible.value = true
+}
+
+function addRuleDraft() {
+    ruleDraft.value.push({
+        id: 0,
+        name: '',
+        minGrowth: 0,
+        discountRate: 1,
+        benefitsDesc: '',
+        pointsRate: 1,
+        status: 1,
+    })
+}
+
+async function saveRules() {
+    rulesError.value = ''
+    for (const row of ruleDraft.value) {
+        if (!row.name.trim()) {
+            ElMessage.warning('请填写等级名称')
+            return
+        }
+        if (!Number.isInteger(row.minGrowth) || row.minGrowth < 0) {
+            ElMessage.warning('成长值门槛须为非负整数')
+            return
+        }
     }
+    rulesSaving.value = true
     try {
-        await deleteMembershipLevel(row.id)
-        ElMessage.success('会员等级已删除')
-        await loadLevels()
+        for (const row of ruleDraft.value) {
+            const payload = {
+                name: row.name.trim(),
+                minGrowth: row.minGrowth,
+                pointsRate: row.pointsRate,
+                discountRate: row.discountRate,
+                benefitsDesc: row.benefitsDesc.trim(),
+                status: row.status,
+                ...(row.levelNo ? { levelNo: row.levelNo } : {}),
+            }
+            if (row.id) await updateMembershipLevel(row.id, payload)
+            else await createMembershipLevel(payload)
+        }
+        rulesVisible.value = false
+        ElMessage.success('会员规则已保存')
+        await loadPage()
     } catch (err) {
-        ElMessage.error(errorMessage(err, '删除会员等级失败'))
+        rulesError.value = errorMessage(err, '保存会员规则失败')
+        ElMessage.error(rulesError.value)
+    } finally {
+        rulesSaving.value = false
     }
 }
 
-function openPointsDialog(row: MembershipMember) {
+async function openLevelDetail(row: LevelRow) {
+    selectedLevel.value = row
+    selectedLevelMembers.value = []
+    detailError.value = ''
+    detailVisible.value = true
+    detailLoading.value = true
+    try {
+        if (row.isNonVip) {
+            const all = await fetchAllMembershipMembers()
+            selectedLevelMembers.value = all.filter((m) => !isVipMember(m, vipLevelIds.value))
+        } else {
+            selectedLevelMembers.value = await fetchAllMembershipMembers({ levelId: row.id })
+        }
+    } catch (err) {
+        selectedLevelMembers.value = []
+        detailError.value = errorMessage(err, '会员详情加载失败')
+        ElMessage.error(detailError.value)
+    } finally {
+        detailLoading.value = false
+    }
+}
+
+async function openMemberDetail(row: MembershipMember) {
+    memberDetailError.value = ''
     activeMember.value = row
+    memberDetailVisible.value = true
+    try {
+        const result = await fetchMembershipMembers({
+            page: 1,
+            pageSize: 20,
+            keyword: row.phone || row.nickname,
+        })
+        const fresh = result.list.find((item) => item.userId === row.userId)
+        if (!fresh) {
+            throw new Error('未在会员接口中找到该团员')
+        }
+        activeMember.value = fresh
+    } catch (err) {
+        activeMember.value = null
+        memberDetailError.value = errorMessage(err, '会员详情加载失败')
+        ElMessage.error(memberDetailError.value)
+    }
+}
+
+function openPointsDialog() {
+    if (!activeMember.value) return
     pointsForm.delta = 0
     pointsForm.growthDelta = 0
     pointsForm.remark = ''
@@ -406,7 +606,10 @@ async function submitPointsAdjust() {
         })
         ElMessage.success(`调整成功，当前积分 ${result.account.pointsBalance}，成长值 ${result.account.growthValue}`)
         pointsDialogVisible.value = false
-        await loadMembers()
+        await loadPage()
+        if (selectedLevel.value) await openLevelDetail(selectedLevel.value)
+        const refreshed = members.value.find((item) => item.userId === activeMember.value?.userId)
+        if (refreshed) activeMember.value = refreshed
     } catch (err: any) {
         const code = Number(err?.error_code || 0)
         if (code === 40921) {
@@ -420,31 +623,55 @@ async function submitPointsAdjust() {
 }
 
 onMounted(() => {
-    void loadLevels()
+    void loadPage()
 })
 </script>
 
 <style scoped lang="scss">
-.summary-text {
-    font-size: 13px;
-    color: #606266;
-}
-.filter-form {
-    margin-bottom: 8px;
-}
-.member-cell {
+.vip-header-bar {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    margin-bottom: 16px;
 }
-.sub-text {
-    font-size: 12px;
-    color: #909399;
+.vip-summary {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2329;
 }
-.field-hint {
-    margin-top: 4px;
-    font-size: 12px;
-    color: #909399;
-    line-height: 1.4;
+.vip-actions {
+    display: flex;
+    gap: 10px;
+}
+.adjust-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.adjust-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2329;
+}
+.adjust-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.adjust-bottom-bar {
+    background: #fff;
+    border-radius: 8px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #303133;
+}
+.rules-actions {
+    margin-top: 12px;
 }
 </style>
