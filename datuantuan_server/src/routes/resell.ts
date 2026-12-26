@@ -9,6 +9,7 @@ import { appendLedger, baseModeSetting, channelFee, computeCommission, nowStr, w
 import { activeLeaderboardConflict, computeLeaderboardRanking, saveTiers, validateTiers } from '../services/leaderboard.js';
 import { pageOf, withData } from './platform.js';
 import { MAX_ORDER_AMOUNT_FEN, checkAllFenFields, checkFenFields, checkRateBpFields, isNonNegativeAmountFen, isPositiveAmountFen, isPositiveQty } from '../utils/money-limits.js';
+import { ensureChannelGoodsForOrder } from '../services/supplier-channel-goods.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -516,6 +517,7 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
         ]);
         db.run('UPDATE goods SET stock = stock - ?, sales_count = sales_count + ? WHERE id = ?', [qty, qty, num(ag.goods_id)]);
       }
+      ensureChannelGoodsForOrder(db, oid);
       if (resellerId) {
         const kind = input.commission_type === 'free_pricing' && mode === 'copy' ? 'free_pricing_diff' : 'base_fixed';
         const frozen = freezeEnabled(db);

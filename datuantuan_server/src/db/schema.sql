@@ -187,6 +187,26 @@ CREATE TABLE IF NOT EXISTS supplier_goods (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- 渠道商品：团长推送采购单后按「供应商 × 开团团长 × 商品库商品 × 规格」生成
+CREATE TABLE IF NOT EXISTS supplier_channel_goods (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  supplier_id INTEGER NOT NULL,
+  captain_id INTEGER NOT NULL,
+  library_goods_id INTEGER NOT NULL DEFAULT 0,
+  supplier_goods_id INTEGER NOT NULL DEFAULT 0,
+  channel_title TEXT NOT NULL DEFAULT '',
+  channel_code TEXT NOT NULL DEFAULT '',
+  library_title TEXT NOT NULL DEFAULT '',
+  library_status TEXT NOT NULL DEFAULT '',
+  spec_name TEXT NOT NULL DEFAULT '',
+  supply_price_fen INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (supplier_id, captain_id, library_goods_id, spec_name)
+);
+CREATE INDEX IF NOT EXISTS idx_supplier_channel_goods_supplier ON supplier_channel_goods (supplier_id, id DESC);
+CREATE INDEX IF NOT EXISTS idx_supplier_channel_goods_captain ON supplier_channel_goods (supplier_id, captain_id);
+
 CREATE TABLE IF NOT EXISTS supplier_settlements (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   settlement_sn TEXT NOT NULL UNIQUE,

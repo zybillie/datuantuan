@@ -115,6 +115,29 @@ export function migratePlatformSchema(db: DatabaseClient): void {
     "UPDATE order_verifications SET verified_times = required_times WHERE status = 1 AND verified_times = 0",
   );
   db.run("UPDATE supplier_settlements SET settle_status = 'settled' WHERE status = 2 AND settle_status = 'pending'");
+
+  db.run(`CREATE TABLE IF NOT EXISTS supplier_channel_goods (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    supplier_id INTEGER NOT NULL,
+    captain_id INTEGER NOT NULL,
+    library_goods_id INTEGER NOT NULL DEFAULT 0,
+    supplier_goods_id INTEGER NOT NULL DEFAULT 0,
+    channel_title TEXT NOT NULL DEFAULT '',
+    channel_code TEXT NOT NULL DEFAULT '',
+    library_title TEXT NOT NULL DEFAULT '',
+    library_status TEXT NOT NULL DEFAULT '',
+    spec_name TEXT NOT NULL DEFAULT '',
+    supply_price_fen INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (supplier_id, captain_id, library_goods_id, spec_name)
+  )`);
+  db.run(
+    'CREATE INDEX IF NOT EXISTS idx_supplier_channel_goods_supplier ON supplier_channel_goods (supplier_id, id DESC)',
+  );
+  db.run(
+    'CREATE INDEX IF NOT EXISTS idx_supplier_channel_goods_captain ON supplier_channel_goods (supplier_id, captain_id)',
+  );
 }
 
 /** 上线前 P0 资金与支付闭环 + 安全加固：增量迁移（只新增表/列，不改既有字段含义） */
