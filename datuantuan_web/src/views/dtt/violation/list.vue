@@ -15,6 +15,7 @@
         <div class="filter-cell">
           <span class="filter-label">团购名称</span>
           <el-select v-model="query.groupName" placeholder="请选择" clearable filterable no-data-text="无结果" style="width: 185px">
+            <el-option v-for="name in groupNameOptions" :key="name" :label="name" :value="name" />
           </el-select>
         </div>
         <div class="filter-cell">
@@ -56,8 +57,8 @@
           </el-select>
         </div>
         <div class="filter-cell filter-actions">
-          <el-button type="primary" @click="applyQuery">查询</el-button>
-          <el-button @click="resetQuery">重置</el-button>
+          <el-button type="primary" :loading="loading" @click="applyQuery">查询</el-button>
+          <el-button :disabled="loading" @click="resetQuery">重置</el-button>
         </div>
       </div>
     </div>
@@ -72,19 +73,27 @@
           type="button"
           class="tab-btn"
           :class="{ active: activeTab === tab }"
-          @click="activeTab = tab"
+          @click="changeTab(tab)"
         >
           {{ tab }}
         </button>
       </div>
 
       <!-- 12 列表格（1440px 与 1920px 均全列可见、表头单行不折行） -->
-      <el-table :data="pagedViolations" border class="ktt-table violation-table" empty-text="暂无数据">
+      <el-table v-loading="loading" :data="pagedViolations" border class="ktt-table violation-table" empty-text="暂无数据">
         <el-table-column prop="violationNo" label="违规编号" width="96" />
         <el-table-column prop="targetType" label="处罚对象" width="68" align="center" />
         <el-table-column label="团购名称" width="76">
           <template #default="{ row }">
-            <button type="button" class="link-btn" @click="router.push('/mall')">{{ row.groupName }}</button>
+            <button
+              v-if="row.groupName && row.groupName !== '--'"
+              type="button"
+              class="link-btn"
+              @click="router.push('/mall')"
+            >
+              {{ row.groupName }}
+            </button>
+            <span v-else>--</span>
           </template>
         </el-table-column>
         <el-table-column min-width="124">
@@ -131,10 +140,10 @@
 
       <!-- 底部分页 -->
       <div class="ktt-pagination">
-        <span>共有 {{ filteredViolations.length }} 条</span>
+        <span>共有 {{ displayTotal }} 条</span>
         <span class="page-size-wrap">
           每页
-          <el-select v-model="pageSize" size="small" style="width: 68px" @change="page = 1">
+          <el-select v-model="pageSize" size="small" style="width: 68px" @change="onPageSizeChange">
             <el-option :value="20" label="20" />
             <el-option :value="50" label="50" />
             <el-option :value="100" label="100" />
@@ -151,13 +160,53 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { QuestionFilled } from '@element-plus/icons-vue'
-import { getViolationList, type DttViolationItem } from '@/api/dtt/coreData'
+import { fetchViolationsPage } from '@/api/dtt/remainingOps'
+
+interface ViolationListRow {
+  id: string
+  violationNo: string
+  targetType: string
+  groupName: string
+  goodsName: string
+  goodsId: string
+  punishContent: string
+  violationType: string
+  suggestion: string
+  limitStartTime: string
+  limitEndTime: string
+  status: string
+  statusCode: number
+}
+
+const STATUS_TEXT: Record<number, string> = {
+  1: '待申诉',
+  2: '处理中',
+  3: '申诉成功',
+  4: '申诉失败'
+}
+
+const TAB_STATUS: Record<string, number | undefined> = {
+  全部: undefined,
+  待申诉: 1,
+  处理中: 2,
+  申诉成功: 3,
+  申诉失败: 4
+}
+
+const FILTER_STATUS: Record<string, number | undefined> = {
+  待申诉: 1,
+  处理中: 2,
+  申诉成功: 3,
+  申诉失败: 4
+}
 
 const router = useRouter()
-const list = ref<DttViolationItem[]>([])
+const list = ref<ViolationListRow[]>([])
+const total = ref(0)
+const loading = ref(false)
 
 const tabs = ['全部', '待申诉', '待完善资料', '处理中', '申诉成功', '申诉失败', '确认违规', '超时未申诉']
-const statusOptions = ['待处理', '生效中', '已结束/已处置']
+const statusOptions = ['待申诉', '处理中', '申诉成功', '申诉失败']
 const activeTab = ref('全部')
 
 const query = reactive({
@@ -174,31 +223,123 @@ const applied = reactive({ ...query })
 const page = ref(1)
 const pageSize = ref(20)
 
+function displayText(value: unknown): string {
+  const text = String(value ?? '').trim()
+  return text || '--'
+}
+
+function formatDisplayTime(raw: unknown): string {
+  const text = String(raw || '').trim()
+  if (!text) return '--'
+  return text.replace(/-/g, '/').replace('T', ' ').slice(0, 19)
+}
+
+function pickGoodsId(row: Record<string, any>): string {
+  const raw = row.goodsId ?? row.goods_id ?? row.goodsID
+  const text = String(raw ?? '').trim()
+  if (!text || text === '0') return ''
+  return text
+}
+
+function mapViolationListRow(row: Record<string, any>): ViolationListRow {
+  const statusCode = Number(row.status ?? 1)
+  const goodsId = pickGoodsId(row)
+  const goodsName = displayText(row.goodsName || row.goods_name || row.title)
+  return {
+    id: String(row.id ?? ''),
+    violationNo: String(row.violationSn || row.violation_sn || row.id || ''),
+    targetType: displayText(row.targetType || row.target_type),
+    groupName: displayText(row.activityTitle || row.activity_title || row.groupName || row.group_name),
+    goodsName,
+    goodsId: goodsId || '--',
+    punishContent: displayText(row.penalty),
+    violationType: displayText(row.type),
+    suggestion: displayText(row.reason),
+    limitStartTime: formatDisplayTime(row.startTime || row.start_time || row.createdAt || row.created_at),
+    limitEndTime: formatDisplayTime(row.endTime || row.end_time || row.realEndTime || row.real_end_time),
+    status: STATUS_TEXT[statusCode] || displayText(row.status),
+    statusCode
+  }
+}
+
+function needsLocalFilter() {
+  return Boolean(
+    applied.targetType ||
+      applied.groupName ||
+      applied.goodsId ||
+      applied.startTime ||
+      applied.endTime ||
+      ['待完善资料', '确认违规', '超时未申诉'].includes(activeTab.value)
+  )
+}
+
 const filteredViolations = computed(() => {
   return list.value.filter(item => {
     if (activeTab.value !== '全部') {
-      if (activeTab.value === '待申诉' && !(item.status === '待申诉' || item.status === '生效中')) return false
-      if (activeTab.value !== '待申诉' && item.status !== activeTab.value) return false
+      if (TAB_STATUS[activeTab.value] !== undefined) {
+        if (item.statusCode !== TAB_STATUS[activeTab.value]) return false
+      } else if (item.status !== activeTab.value) {
+        return false
+      }
     }
     if (applied.targetType && item.targetType !== applied.targetType) return false
-    if (applied.groupName && !item.groupName.includes(applied.groupName)) return false
-    if (applied.goodsName && !item.goodsName.includes(applied.goodsName)) return false
-    if (applied.goodsId && !item.goodsId.includes(applied.goodsId)) return false
-    if (applied.startTime && !item.limitStartTime.startsWith(applied.startTime)) return false
-    if (applied.endTime && !item.limitEndTime.startsWith(applied.endTime)) return false
-    if (applied.status) {
-      if (applied.status === '待处理' && !['待处理', '待申诉', '待完善资料', '处理中'].includes(item.status)) return false
-      if (applied.status === '生效中' && item.status !== '生效中') return false
-      if (applied.status === '已结束/已处置' && !['已结束/已处置', '申诉成功', '申诉失败', '确认违规', '超时未申诉'].includes(item.status)) return false
+    if (applied.groupName && item.groupName !== applied.groupName) return false
+    if (applied.goodsName && !item.goodsName.includes(applied.goodsName) && !item.violationNo.includes(applied.goodsName)) {
+      return false
     }
+    if (applied.goodsId && item.goodsId !== applied.goodsId) return false
+    if (applied.startTime && !item.limitStartTime.startsWith(applied.startTime)) return false
+    if (applied.endTime && (item.limitEndTime === '--' || !item.limitEndTime.startsWith(applied.endTime))) return false
+    if (applied.status && item.status !== applied.status) return false
     return true
   })
 })
 
 const pagedViolations = computed(() => {
+  if (!needsLocalFilter()) return filteredViolations.value
   const start = (page.value - 1) * pageSize.value
   return filteredViolations.value.slice(start, start + pageSize.value)
 })
+
+const displayTotal = computed(() => (needsLocalFilter() ? filteredViolations.value.length : total.value))
+
+const groupNameOptions = computed(() => {
+  return Array.from(new Set(list.value.map(item => item.groupName).filter(name => name && name !== '--')))
+})
+
+function resolveQueryStatus(): number | undefined {
+  if (TAB_STATUS[activeTab.value] !== undefined) return TAB_STATUS[activeTab.value]
+  if (applied.status) return FILTER_STATUS[applied.status]
+  return undefined
+}
+
+function resolveKeyword(): string {
+  return [applied.goodsName, applied.goodsId, applied.groupName].map(item => item.trim()).filter(Boolean).join(' ')
+}
+
+async function loadList() {
+  loading.value = true
+  try {
+    const local = needsLocalFilter()
+    const params: Record<string, unknown> = {
+      page: local ? 1 : page.value,
+      pageSize: local ? 100 : pageSize.value
+    }
+    const status = resolveQueryStatus()
+    const keyword = resolveKeyword()
+    if (status !== undefined) params.status = status
+    if (keyword) params.keyword = keyword
+    const result = await fetchViolationsPage(params)
+    list.value = (result.rawList || []).map(mapViolationListRow)
+    total.value = Number(result.total || 0)
+  } catch (err: any) {
+    list.value = []
+    total.value = 0
+    ElMessage.error(err?.message || '加载违规记录失败')
+  } finally {
+    loading.value = false
+  }
+}
 
 function applyQuery() {
   Object.assign(applied, {
@@ -208,6 +349,7 @@ function applyQuery() {
     goodsId: query.goodsId.trim()
   })
   page.value = 1
+  void loadList()
 }
 
 function resetQuery() {
@@ -221,27 +363,42 @@ function resetQuery() {
   applyQuery()
 }
 
+function changeTab(tab: string) {
+  activeTab.value = tab
+  page.value = 1
+  void loadList()
+}
+
+function onPageSizeChange() {
+  page.value = 1
+  void loadList()
+}
+
 function statusClass(status: string) {
-  if (status === '生效中' || status === '待申诉') return 'is-warn'
+  if (status === '待申诉') return 'is-warn'
   if (status === '申诉成功') return 'is-ok'
   return 'is-muted'
 }
 
-function openAppeal(row: DttViolationItem) {
+function openAppeal(row: ViolationListRow) {
+  if (!row.violationNo) {
+    ElMessage.error('违规记录不存在')
+    return
+  }
   router.push({ path: '/violation/detail', query: { violation_appeal_id: row.violationNo } })
 }
 
-function editGoods(row: DttViolationItem) {
-  router.push({ path: '/goods_list', query: { editGoodsId: row.goodsId } })
+function editGoods(row: ViolationListRow) {
+  const goodsId = String(row.goodsId || '').trim()
+  if (!goodsId || goodsId === '--') {
+    ElMessage.error('该违规记录未关联商品，无法编辑商品')
+    return
+  }
+  router.push({ path: '/goods_list', query: { editGoodsId: goodsId } })
 }
 
-onMounted(async () => {
-  try {
-    list.value = await getViolationList()
-  } catch (err: any) {
-    list.value = []
-    ElMessage.error(err?.message || '加载违规记录失败')
-  }
+onMounted(() => {
+  void loadList()
 })
 </script>
 
@@ -398,4 +555,3 @@ onMounted(async () => {
   gap: 6px;
 }
 </style>
-
