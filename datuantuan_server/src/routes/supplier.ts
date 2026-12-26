@@ -2,8 +2,13 @@ import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
+import { requireAuth, requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
+import {
+  getSupplierChannelGoods,
+  listSupplierChannelGoods,
+  syncSupplierChannelGoodsFromOrders,
+} from '../services/supplier-channel-goods.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 const requireSupplierAccount = requireRoles('supplier');
@@ -125,6 +130,33 @@ function supplierOrderMoney(db: DatabaseClient, supplierId: number, order: Recor
     supplyAmountFen,
     refundAmountFen: refundShareFen,
     totalQuantity,
+  };
+}
+
+async function requireSupplierOnly(request: FastifyRequest, reply: Parameters<typeof requireAuth>[1]): Promise<void> {
+  await requireAuth(request, reply);
+  if (reply.sent || !request.authUser) return;
+  const role = String(request.authUser.role || '').trim().toLowerCase();
+  if (role !== 'supplier') {
+    reply.code(403).send(fail(40302, '仅供应商可查看自己的渠道商品'));
+  }
+}
+
+function parseChannelGoodsQuery(query: Record<string, unknown>) {
+  const { page, pageSize, offset } = parsePageParams(query);
+  const captainRaw = query.captainId ?? query.captain_id ?? query.leader;
+  const captainId = Number(captainRaw);
+  const channelName = String(query.channelName ?? query.channel_name ?? query.channelGoods ?? '').trim();
+  const channelCode = String(query.channelCode ?? query.channel_code ?? '').trim();
+  const libraryGoods = String(query.libraryGoods ?? query.library_goods ?? '').trim();
+  return {
+    page,
+    pageSize,
+    offset,
+    captainId: Number.isFinite(captainId) && captainId > 0 ? captainId : undefined,
+    channelName: channelName || undefined,
+    channelCode: channelCode || undefined,
+    libraryGoods: libraryGoods && libraryGoods !== 'all' ? libraryGoods : undefined,
   };
 }
 
@@ -1005,6 +1037,35 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
         supplyAmountFen: money.supplyAmountFen,
         refundAmountFen: money.refundAmountFen,
       });
+    },
+  );
+
+  // 11. 供应商渠道商品只读列表：仅当前供应商自己的记录，不含成本价
+  app.get<{ Querystring: Record<string, unknown> }>(
+    '/api/supplier/channel-goods',
+    { preHandler: requireSupplierOnly },
+    async (request) => {
+      const supplierId = request.authUser!.userId;
+      syncSupplierChannelGoodsFromOrders(db);
+      return ok(listSupplierChannelGoods(db, supplierId, parseChannelGoodsQuery(request.query)));
+    },
+  );
+
+  app.get<{ Params: { id: string } }>(
+    '/api/supplier/channel-goods/:id',
+    { preHandler: requireSupplierOnly },
+    async (request, reply) => {
+      const supplierId = request.authUser!.userId;
+      const id = Number(request.params.id);
+      if (!Number.isFinite(id) || id <= 0) {
+        return reply.code(404).send(fail(40426, '渠道商品不存在'));
+      }
+      syncSupplierChannelGoodsFromOrders(db);
+      const row = getSupplierChannelGoods(db, supplierId, id);
+      if (!row) {
+        return reply.code(404).send(fail(40426, '渠道商品不存在'));
+      }
+      return ok(row);
     },
   );
 }
