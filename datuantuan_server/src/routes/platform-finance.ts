@@ -427,7 +427,10 @@ export function registerPlatformFinanceRoutes(app: FastifyInstance, db: Database
       where.push('o.resell_mode = ?');
       p.push(str(q.resell_mode));
     }
-    const base = 'SELECT o.*, a.title AS activity_title FROM orders o LEFT JOIN activities a ON a.id = o.activity_id WHERE ' + where.join(' AND ');
+    const base =
+      'SELECT o.*, a.title AS activity_title, u.nickname AS captain_nickname FROM orders o ' +
+      'LEFT JOIN activities a ON a.id = o.activity_id LEFT JOIN users u ON u.id = o.captain_id WHERE ' +
+      where.join(' AND ');
     return withData(pageOf(db, base, p, q, 'ORDER BY o.id DESC'));
   });
 
