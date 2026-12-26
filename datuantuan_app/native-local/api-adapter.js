@@ -170,7 +170,7 @@ function createApiAdapter(deps) {
     } catch (e) {}
   }
 
-  function rawRequest(method, path, data, token, cb) {
+  function rawRequest(method, path, data, token, cb, timeoutMs) {
     var header = { 'content-type': 'application/json' };
     if (token) {
       header.Authorization = 'Bearer ' + token;
@@ -182,7 +182,7 @@ function createApiAdapter(deps) {
       method: method || 'GET',
       data: data === undefined ? ((method === 'POST' || method === 'PUT' || method === 'PATCH') ? {} : undefined) : data,
       header: header,
-      timeout: DEFAULT_TIMEOUT,
+      timeout: timeoutMs || DEFAULT_TIMEOUT,
       success: function (res) {
         cb(null, res);
       },
@@ -936,6 +936,40 @@ function createApiAdapter(deps) {
     return m ? Number(m[1]) : 0;
   }
 
+  function firstNonEmptyString() {
+    for (var i = 0; i < arguments.length; i++) {
+      var v = arguments[i];
+      if (v === undefined || v === null) continue;
+      var s = String(v).trim();
+      if (s) return s;
+    }
+    return '';
+  }
+
+  function readFenValue(obj, keys) {
+    if (!obj) return null;
+    for (var i = 0; i < keys.length; i++) {
+      var v = obj[keys[i]];
+      if (v === undefined || v === null || v === '') continue;
+      var n = Number(v);
+      if (isFinite(n)) return n;
+    }
+    return null;
+  }
+
+  function captainHomeDisplayName(cap) {
+    return firstNonEmptyString(cap && cap.nickname, cap && cap.nick_name, cap && cap.nickName, cap && cap.shopName, cap && cap.shop_name);
+  }
+
+  function captainHomeShopName(cap) {
+    return firstNonEmptyString(cap && cap.shopName, cap && cap.shop_name, cap && cap.nickname, cap && cap.nick_name, cap && cap.nickName);
+  }
+
+  function isCaptainHomeFeedsUrl(u) {
+    return u === '/api/ktt_gateway/activity/feeds/personal_home_page/v3' ||
+      u === '/api/ktt_gateway/activity/feeds/personal_home_page/can_help_v3';
+  }
+
   function parseActivityIdFromNo(actNo) {
     if (!actNo) return 0;
     var s = String(actNo);
@@ -953,17 +987,22 @@ function createApiAdapter(deps) {
       var gc = goods[i] ? (resolveImageUrl(goods[i].cover_url) || findFallbackGoodsCover(goods[i])) : '';
       if (gc) imgs.push({ type: 0, pic_url: gc });
     }
-    var minP = Number(a.min_price_fen || 0);
-    var maxP = Number(a.max_price_fen || minP);
-    if (!minP && goods.length > 0) {
-      minP = Number(goods[0].price_fen || 0);
-      maxP = minP;
-      for (var j = 1; j < goods.length; j++) {
-        var gp = Number(goods[j].price_fen || 0);
-        if (gp > 0 && (minP === 0 || gp < minP)) minP = gp;
-        if (gp > maxP) maxP = gp;
+    var minP = readFenValue(a, ['min_price_fen', 'minPriceFen']);
+    var maxP = readFenValue(a, ['max_price_fen', 'maxPriceFen']);
+    if ((minP === null || maxP === null) && goods.length > 0) {
+      var goodsMin = null;
+      var goodsMax = null;
+      for (var j = 0; j < goods.length; j++) {
+        var gp = readFenValue(goods[j], ['price_fen', 'priceFen']);
+        if (gp === null) continue;
+        if (goodsMin === null || gp < goodsMin) goodsMin = gp;
+        if (goodsMax === null || gp > goodsMax) goodsMax = gp;
       }
+      if (minP === null) minP = goodsMin;
+      if (maxP === null) maxP = goodsMax !== null ? goodsMax : minP;
     }
+    if (minP === null) minP = 0;
+    if (maxP === null) maxP = minP;
     if (imgs.length === 0) {
       imgs.push({ type: 0, pic_url: DEFAULT_COVER_URL });
     }
@@ -1083,6 +1122,7 @@ function createApiAdapter(deps) {
       return;
     }
     var tok = getToken();
+    var homeTimeout = 15000;
     rawRequest('GET', '/api/captains/' + captainId, undefined, tok, function (err, r) {
       if (!err && r && r.statusCode === 200 && r.data && r.data.success && r.data.result) {
         sendCaptain(r.data.result);
@@ -1095,13 +1135,18 @@ function createApiAdapter(deps) {
             return;
           }
           deliverRealError(u, opts, 'captain_home_err');
-        });
+        }, homeTimeout);
         return;
       }
       deliverRealError(u, opts, 'captain_home_err');
-    });
+    }, homeTimeout);
     function sendCaptain(cap) {
       var cid = Number(cap.captainId || cap.captain_id || cap.id || captainId);
+      var displayName = captainHomeDisplayName(cap);
+      if (!displayName) {
+        deliverRealError(u, opts, 'captain_home_missing_name');
+        return;
+      }
       var acts = Array.isArray(cap.activities) ? cap.activities : [];
       var totalOrders = 0;
       for (var i = 0; i < acts.length; i++) {
@@ -1112,8 +1157,8 @@ function createApiAdapter(deps) {
       var res = {
         user_no: 'dtt-captain-' + cid,
         captain_id: cid,
-        nick_name: cap.shopName || cap.shop_name || cap.nickname || '大团团团长',
-        shop_name: cap.shopName || cap.shop_name || cap.nickname || '大团团团长',
+        nick_name: displayName,
+        shop_name: captainHomeShopName(cap),
         avatar: resolveAvatarUrl(cap.avatarUrl || cap.avatar_url || cap.avatar),
         mobile: cap.phone || '',
         introduction: intro,
@@ -1168,10 +1213,19 @@ function createApiAdapter(deps) {
     if (!captainId && rawCapNo) {
       captainId = parseCaptainIdFromUserNo(rawCapNo);
     }
+    var captainHomeFeeds = isCaptainHomeFeedsUrl(u);
+    if (captainHomeFeeds && !(captainId > 0)) {
+      deliverRealError(u, opts, 'captain_home_feeds_missing_id');
+      return;
+    }
     var qs = '?tab=' + tab + '&page=' + page + '&pageSize=' + pageSize;
     if (captainId > 0) qs += '&captainId=' + captainId;
 
     var feedsTok = getToken();
+    var feedsTimeout = captainHomeFeeds ? 15000 : DEFAULT_TIMEOUT;
+    function failCaptainHomeFeeds(reason) {
+      deliverRealError(u, opts, reason || 'captain_home_feeds_err');
+    }
     rawRequest('GET', '/api/feeds/home' + qs, undefined, feedsTok, function (err, r) {
       if (err || !r || r.statusCode !== 200 || !r.data || !r.data.success || !r.data.result) {
         if (feedsTok) {
@@ -1180,19 +1234,58 @@ function createApiAdapter(deps) {
               deliverFeeds(r2.data.result);
               return;
             }
+            if (captainHomeFeeds) {
+              failCaptainHomeFeeds('captain_home_feeds_err');
+              return;
+            }
             handleActivitiesList(u, opts);
-          });
+          }, feedsTimeout);
+          return;
+        }
+        if (captainHomeFeeds) {
+          failCaptainHomeFeeds('captain_home_feeds_err');
           return;
         }
         handleActivitiesList(u, opts);
         return;
       }
       deliverFeeds(r.data.result);
-    });
+    }, feedsTimeout);
+    function expectedCaptainHomeFeedPrices(row) {
+      var goods = Array.isArray(row && row.goods) ? row.goods : [];
+      var minP = readFenValue(row, ['min_price_fen', 'minPriceFen']);
+      var maxP = readFenValue(row, ['max_price_fen', 'maxPriceFen']);
+      if ((minP === null || maxP === null) && goods.length > 0) {
+        var goodsMin = null;
+        var goodsMax = null;
+        for (var i = 0; i < goods.length; i++) {
+          var gp = readFenValue(goods[i], ['price_fen', 'priceFen']);
+          if (gp === null) continue;
+          if (goodsMin === null || gp < goodsMin) goodsMin = gp;
+          if (goodsMax === null || gp > goodsMax) goodsMax = gp;
+        }
+        if (minP === null) minP = goodsMin;
+        if (maxP === null) maxP = goodsMax !== null ? goodsMax : minP;
+      }
+      return { minP: minP, maxP: maxP };
+    }
     function deliverFeeds(res) {
       var rows = Array.isArray(res.list) ? res.list : [];
       var total = Number(res.total || rows.length);
       var mapped = rows.map(mapFeedRow);
+      if (captainHomeFeeds) {
+        for (var ri = 0; ri < rows.length; ri++) {
+          var expected = expectedCaptainHomeFeedPrices(rows[ri]);
+          if (expected.minP !== null && Number(mapped[ri].goods_min_price) !== Number(expected.minP)) {
+            failCaptainHomeFeeds('captain_home_feeds_price_mismatch');
+            return;
+          }
+          if (expected.maxP !== null && Number(mapped[ri].goods_max_price) !== Number(expected.maxP)) {
+            failCaptainHomeFeeds('captain_home_feeds_price_mismatch');
+            return;
+          }
+        }
+      }
       recordTrace('__apiHits', u);
       deliver(opts, kttOk({
         has_more: Boolean(res.hasMore !== undefined ? res.hasMore : (page * pageSize < total)),
