@@ -4,6 +4,13 @@ import type { DatabaseClient } from '../db/database.js';
 import { requireAuth, type AuthUser } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { captainBusinessBlock } from '../services/captain-status.js';
+import {
+  PUBLIC_ACTIVITY_SQL,
+  canManageCaptain,
+  isPublicActivityRow,
+  resolveListViewer,
+  sanitizeActivityRow,
+} from '../services/list-access.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 function checkActivityManagePermission(
@@ -32,10 +39,19 @@ function checkActivityManagePermission(
 }
 
 export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient): void {
-  app.get<{ Querystring: Record<string, unknown> }>('/api/activities', async (request) => {
+  app.get<{ Querystring: Record<string, unknown> }>('/api/activities', async (request, reply) => {
+    const viewer = resolveListViewer(db, request);
+    if (viewer.kind === 'invalid') {
+      return reply.code(401).send(fail(40102, '访问令牌无效或已过期'));
+    }
     const { page, pageSize, offset } = parsePageParams(request.query);
-    const where: string[] = ['1=1'];
+    const manage = viewer.kind === 'captain' || viewer.kind === 'platform';
+    const where: string[] = manage ? ['COALESCE(is_deleted, 0) = 0'] : [PUBLIC_ACTIVITY_SQL];
     const params: SqlValue[] = [];
+    if (viewer.kind === 'captain') {
+      where.push(`captain_id IN (${viewer.captainIds.map(() => '?').join(', ')})`);
+      params.push(...viewer.captainIds);
+    }
     if (request.query.status) {
       where.push('status = ?');
       params.push(Number(request.query.status));
@@ -48,17 +64,26 @@ export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient)
     const total = Number(
       db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM activities WHERE ${whereSql}`, params)?.c ?? 0,
     );
-    const list = db.all(
+    const rows = db.all<Record<string, unknown>>(
       `SELECT * FROM activities WHERE ${whereSql} ORDER BY id DESC LIMIT ? OFFSET ?`,
       [...params, pageSize, offset],
     );
+    const list = rows.map((row) => sanitizeActivityRow(row, manage ? 'manage' : 'public'));
     return ok({ page, pageSize, total, list });
   });
 
   app.get<{ Params: { id: string } }>('/api/activities/:id', async (request, reply) => {
+    const viewer = resolveListViewer(db, request);
+    if (viewer.kind === 'invalid') {
+      return reply.code(401).send(fail(40102, '访问令牌无效或已过期'));
+    }
     const id = Number(request.params.id);
     const activity = db.get<Record<string, unknown>>('SELECT * FROM activities WHERE id = ?', [id]);
     if (!activity) {
+      return reply.code(404).send(fail(40403, '团购活动不存在'));
+    }
+    const canManage = canManageCaptain(viewer, Number(activity.captain_id));
+    if (!canManage && !isPublicActivityRow(activity)) {
       return reply.code(404).send(fail(40403, '团购活动不存在'));
     }
     const goods = db.all(
@@ -69,7 +94,7 @@ export function registerActivityRoutes(app: FastifyInstance, db: DatabaseClient)
        ORDER BY ag.id ASC`,
       [id],
     );
-    return ok({ ...activity, goods });
+    return ok({ ...sanitizeActivityRow(activity, canManage ? 'manage' : 'public'), goods });
   });
 
   app.post<{

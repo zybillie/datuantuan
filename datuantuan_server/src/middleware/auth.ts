@@ -32,6 +32,22 @@ export function extractToken(request: FastifyRequest): string {
   return '';
 }
 
+export function getOptionalAuthUser(request: FastifyRequest): { user: AuthUser | null; invalid: boolean } {
+  const token = extractToken(request);
+  if (!token) {
+    return { user: null, invalid: false };
+  }
+  try {
+    const decoded = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] }) as AuthUser;
+    if (isAuthTokenRevoked(token)) {
+      return { user: null, invalid: true };
+    }
+    return { user: decoded, invalid: false };
+  } catch {
+    return { user: null, invalid: true };
+  }
+}
+
 export async function requireAuth(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const token = extractToken(request);
   if (!token) {
