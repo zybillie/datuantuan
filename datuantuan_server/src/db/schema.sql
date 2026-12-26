@@ -675,6 +675,18 @@ CREATE TABLE IF NOT EXISTS member_blocks (
   UNIQUE (captain_id, member_id)
 );
 
+-- 团长给团员写的备注（按 captain_id + member_id 隔离）
+CREATE TABLE IF NOT EXISTS captain_member_remarks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  captain_id INTEGER NOT NULL,
+  member_id INTEGER NOT NULL,
+  remark TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (captain_id, member_id)
+);
+CREATE INDEX IF NOT EXISTS idx_captain_member_remarks_captain ON captain_member_remarks (captain_id, member_id);
+
 -- 合规风控记录
 CREATE TABLE IF NOT EXISTS compliance_records (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
