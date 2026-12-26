@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireRoles, requireSupplier } from '../middleware/auth.js';
+import { requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
@@ -334,7 +334,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 5. 供应商结算单列表
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/settlements',
-    { preHandler: requireSupplier },
+    { preHandler: requireSupplierSettlements },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
       const admin = isAdminUser(db, request);
@@ -412,7 +412,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       orderCount?: number;
       amountFen?: number;
     };
-  }>('/api/supplier/settlements', { preHandler: requireSupplier }, async (request, reply) => {
+  }>('/api/supplier/settlements', { preHandler: requireSupplierSettlements }, async (request, reply) => {
     const b = request.body || {};
     const periodStart = String(b.periodStart || '').trim();
     const periodEnd = String(b.periodEnd || '').trim();
@@ -452,7 +452,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 7. 确认供应商结算单已结算
   app.put<{ Params: { id: string } }>(
     '/api/supplier/settlements/:id/settle',
-    { preHandler: requireSupplier },
+    { preHandler: requireSupplierSettlements },
     async (request, reply) => {
       if (!isAdminUser(db, request)) {
         return reply.code(403).send(fail(40302, '仅平台管理员可确认供应商结算完成'));

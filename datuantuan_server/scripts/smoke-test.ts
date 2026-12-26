@@ -322,22 +322,48 @@ async function run() {
     assert.equal(listSupGoodsRes.json().result.total, 1);
 
     // 13. Supplier Settlements auto-aggregate + settle lifecycle
-    const createSettleRes = await app.inject({
+    db.run("INSERT OR IGNORE INTO users (id, openid, role, nickname, phone) VALUES (9401, 'supplier_smoke', 'supplier', '冒烟供货商', '13700009401')");
+    const supplierLoginRes = await app.inject({
+      method: 'POST',
+      url: '/api/auth/dev-login',
+      payload: { userId: 9401 },
+    });
+    assert.equal(supplierLoginRes.statusCode, 200);
+    const supplierHeaders = { authorization: `Bearer ${supplierLoginRes.json().result.token}` };
+
+    const captainSettleListRes = await app.inject({
+      method: 'GET',
+      url: '/api/supplier/settlements',
+      headers: authHeaders,
+    });
+    assert.equal(captainSettleListRes.statusCode, 403);
+    assert.equal(captainSettleListRes.json().error_code, 40302);
+    const captainSettleCreateRes = await app.inject({
       method: 'POST',
       url: '/api/supplier/settlements',
       headers: authHeaders,
+      payload: { periodStart: '2026-01-01', periodEnd: '2026-12-31' },
+    });
+    assert.equal(captainSettleCreateRes.statusCode, 403);
+    assert.equal(captainSettleCreateRes.json().error_code, 40302);
+
+    const createSettleRes = await app.inject({
+      method: 'POST',
+      url: '/api/supplier/settlements',
+      headers: supplierHeaders,
       payload: { periodStart: '2026-01-01', periodEnd: '2026-12-31' },
     });
     assert.equal(createSettleRes.statusCode, 201);
     const settleId = createSettleRes.json().result.id;
     assert.equal(createSettleRes.json().result.order_count, 1);
     assert.equal(createSettleRes.json().result.amount_fen, 7480);
+    assert.equal(createSettleRes.json().result.supplier_id, 9401);
 
     // Verify empty body with Content-Type: application/json does not fail with FST_ERR_CTP_EMPTY_JSON_BODY
     const selfSettleRes = await app.inject({
       method: 'PUT',
       url: `/api/supplier/settlements/${settleId}/settle`,
-      headers: { ...authHeaders, 'content-type': 'application/json' },
+      headers: { ...supplierHeaders, 'content-type': 'application/json' },
       payload: '',
     });
     assert.equal(selfSettleRes.statusCode, 403);
@@ -353,10 +379,14 @@ async function run() {
     const listSettleRes = await app.inject({
       method: 'GET',
       url: '/api/supplier/settlements',
-      headers: authHeaders,
+      headers: supplierHeaders,
     });
     assert.equal(listSettleRes.statusCode, 200);
     assert.equal(listSettleRes.json().result.summary.settledAmountFen, 7480);
+    assert.equal(
+      (listSettleRes.json().result.list || []).every((row: { supplier_id: number }) => Number(row.supplier_id) === 9401),
+      true,
+    );
 
     // 14. PUT /api/activities/:id full/partial edit
     const editActRes = await app.inject({
