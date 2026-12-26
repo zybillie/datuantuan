@@ -241,9 +241,16 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
       where.push('r.audit_status = ?');
       p.push(str(q.audit_status));
     }
-    if (str(q.ops_segment)) {
+    const rawSegment = str(q.ops_segment || q.segment);
+    if (rawSegment) {
+      const segmentAlias: Record<string, string> = {
+        core: 'core_top30',
+        middle: 'middle_30_70',
+        tail: 'tail_70_100',
+        rising: 'rising_star',
+      };
       where.push('r.ops_segment = ?');
-      p.push(str(q.ops_segment));
+      p.push(segmentAlias[rawSegment] || rawSegment);
     }
     if (str(q.keyword)) {
       where.push('(ru.nickname LIKE ? OR ru.phone LIKE ?)');
@@ -251,15 +258,26 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
     }
     const base =
       'SELECT r.*, su.nickname AS supply_captain_nickname, ru.nickname AS resell_captain_nickname, ru.phone AS resell_captain_phone, ru.avatar_url AS resell_captain_avatar, g.name AS group_name, ref.nickname AS referrer_nickname, ' +
+      'rp.business_status AS business_status, rp.audit_status AS captain_audit_status, ' +
       '(SELECT COALESCE(SUM(o.paid_amount_fen),0) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id AND ' + PAID + ') AS gross_resell_gmv_fen, ' +
       '(SELECT COALESCE(SUM(o.refund_amount_fen),0) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id AND ' + PAID + ') AS resell_refund_fen, ' +
       '(SELECT COALESCE(SUM(o.paid_amount_fen - o.refund_amount_fen),0) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id AND ' + PAID + ') AS net_resell_gmv_fen, ' +
       '(SELECT COUNT(*) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id AND ' + PAID + ') AS resell_order_count, ' +
       '(SELECT COALESCE(SUM(amount_fen),0) FROM wallet_ledgers w WHERE w.user_id = r.resell_captain_id) AS wallet_balance_fen ' +
       'FROM resell_relations r LEFT JOIN users su ON su.id = r.supply_captain_id LEFT JOIN users ru ON ru.id = r.resell_captain_id ' +
+      'LEFT JOIN captain_profiles rp ON rp.user_id = r.resell_captain_id ' +
       'LEFT JOIN resell_groups g ON g.id = r.group_id LEFT JOIN users ref ON ref.id = r.referrer_captain_id WHERE ' +
       where.join(' AND ');
-    return withData(pageOf(db, base, p, q, 'ORDER BY r.id ASC'));
+    const res = pageOf(db, base, p, q, 'ORDER BY r.id ASC');
+    res.list = res.list.map((row) => ({
+      ...row,
+      business_status: str(row.business_status) || 'active',
+      effective_status: effectiveStatus({
+        audit_status: row.captain_audit_status,
+        business_status: row.business_status,
+      }),
+    }));
+    return withData(res);
   });
 
   app.post<{ Params: { id: string }; Body: Q }>('/api/platform/resell/relations/:id/audit', guard('resell:write'), async (request, reply) => {
@@ -536,13 +554,28 @@ export function registerPlatformCaptainRoutes(app: FastifyInstance, db: Database
       where.push('p.reputation_level = ?');
       p.push(str(q.reputation_level));
     }
+    const reputationKw = str(q.keyword || q.nickname);
+    if (reputationKw) {
+      where.push('(u.nickname LIKE ? OR CAST(u.id AS TEXT) = ?)');
+      p.push(like(reputationKw), reputationKw);
+    }
     const base =
-      'SELECT p.user_id AS supply_captain_id, u.nickname, p.reputation_level, s.snapshot_date, s.resell_total_fen, s.resell_captain_count, s.ship_72h_rate, s.aftersale_rate, s.comment_count, s.bad_comment_rate, s.order_protection_enabled, ' +
+      'SELECT p.user_id AS supply_captain_id, u.nickname, p.reputation_level, p.business_status, p.audit_status, s.snapshot_date, s.resell_total_fen, s.resell_captain_count, s.ship_72h_rate, s.aftersale_rate, s.comment_count, s.bad_comment_rate, s.order_protection_enabled, ' +
       '(SELECT COUNT(*) FROM resell_captain_scores sc WHERE sc.supply_captain_id = p.user_id) AS score_count, ' +
+      '(SELECT COUNT(*) FROM resell_captain_scores sc WHERE sc.supply_captain_id = p.user_id AND sc.score >= 4) AS good_count, ' +
+      '(SELECT COUNT(*) FROM resell_captain_scores sc WHERE sc.supply_captain_id = p.user_id AND sc.score <= 2) AS bad_count, ' +
       '(SELECT ROUND(AVG(sc.score), 2) FROM resell_captain_scores sc WHERE sc.supply_captain_id = p.user_id) AS avg_score ' +
       'FROM captain_profiles p JOIN users u ON u.id = p.user_id LEFT JOIN captain_reputation_snapshots s ON s.id = (SELECT id FROM captain_reputation_snapshots x WHERE x.supply_captain_id = p.user_id ORDER BY snapshot_date DESC LIMIT 1) WHERE ' +
       where.join(' AND ');
     const res = pageOf(db, base, p, q, 'ORDER BY p.user_id');
+    res.list = res.list.map((row) => ({
+      ...row,
+      comment_count: num(row.score_count),
+      good_count: num(row.good_count),
+      bad_count: num(row.bad_count),
+      effective_status: effectiveStatus(row),
+      status: effectiveStatus(row),
+    }));
     return withData({ ...res, levels: ['silver', 'gold', 'platinum', 'black_gold'], note: 'v1 展示口碑数据，4 级自动评级归 v2' });
   });
 
