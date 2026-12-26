@@ -11,7 +11,7 @@
         </div>
 
         <div class="dtt-card">
-            <el-tabs v-model="activeStatus" class="status-tabs" @tab-change="page = 1">
+            <el-tabs v-model="activeStatus" class="status-tabs" @tab-change="handleTabChange">
                 <el-tab-pane label="全部" name="全部" />
                 <el-tab-pane :label="`待审核 (${pendingCount})`" name="待审核" />
                 <el-tab-pane label="已通过" name="已通过" />
@@ -23,12 +23,12 @@
                     <el-input v-model="query.orderNo" placeholder="请输入" clearable style="width: 210px" />
                 </el-form-item>
                 <el-form-item>
-                    <el-button type="primary" @click="page = 1">查询</el-button>
+                    <el-button type="primary" @click="handleQuery">查询</el-button>
                     <el-button @click="handleReset">重置</el-button>
                 </el-form-item>
             </el-form>
 
-            <el-table :data="pagedRows" border empty-text="暂无数据" class="compact-table">
+            <el-table :data="rows" border empty-text="暂无数据" class="compact-table">
                 <el-table-column prop="activityTitle" label="活动标题" min-width="86" />
                 <el-table-column prop="ownerName" label="所属团长" width="68" />
                 <el-table-column label="跟团号/昵称" width="84">
@@ -64,9 +64,9 @@
             </el-table>
 
             <div class="pager-row">
-                <span class="total-text">共有 {{ filteredRows.length }} 条</span>
+                <span class="total-text">共有 {{ total }} 条</span>
                 <span class="total-text">每页</span>
-                <el-select v-model="pageSize" size="small" style="width: 68px">
+                <el-select v-model="pageSize" size="small" style="width: 68px" @change="handlePageSizeChange">
                     <el-option :label="10" :value="10" />
                     <el-option :label="20" :value="20" />
                     <el-option :label="30" :value="30" />
@@ -91,96 +91,122 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { type ModifyAddressRecord } from '@/api/dtt/logisticsSupply'
-import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
+import {
+    ADDRESS_RULE_LABELS,
+    ADDRESS_RULE_MANUAL,
+    addressAuditErrorMessage,
+    approveAddressAuditRequest,
+    fetchAddressAuditRequests,
+    fetchAddressAuditRule,
+    rejectAddressAuditRequest,
+    ruleValueFromLabel,
+    saveAddressAuditRule,
+    type AddressAuditTab
+} from '@/api/dtt/addressAudit'
 
 const ruleOptions = [
-    '团员可修改地址但需要团长人工审核',
-    '团员可修改地址且发货前自动审核通过',
-    '团员不可修改地址'
+    ADDRESS_RULE_LABELS[ADDRESS_RULE_MANUAL],
+    ADDRESS_RULE_LABELS[1],
+    ADDRESS_RULE_LABELS[0]
 ]
 
 const rows = ref<ModifyAddressRecord[]>([])
-
-function mapOrderToAddressRow(order: OrderRecord): ModifyAddressRecord {
-    const receiver = `${order.receiverName} ${order.receiverPhone} ${order.address}`.trim()
-    return {
-        id: order.id,
-        orderNo: order.orderNo,
-        activityTitle: order.activityTitle,
-        ownerName: order.ownerName,
-        followNo: order.followNo,
-        nickname: order.nickname,
-        goodsName: order.goodsName,
-        quantity: order.quantity,
-        orderTime: order.orderTime,
-        beforeInfo: receiver || '--',
-        afterInfo: '--',
-        remark: order.remark || '',
-        orderStatus: order.orderStatus,
-        auditStatus: '待审核',
-    }
-}
-
-async function loadAddressOrders() {
-    try {
-        const res = await fetchOrders()
-        rows.value = (res.data || []).map(mapOrderToAddressRow)
-    } catch {
-        rows.value = []
-    }
-}
 const currentRule = ref(ruleOptions[0])
 const draftRule = ref(ruleOptions[0])
 const ruleDialogVisible = ref(false)
-const activeStatus = ref<'全部' | '待审核' | '已通过' | '已驳回'>('待审核')
+const activeStatus = ref<AddressAuditTab>('待审核')
 const page = ref(1)
 const pageSize = ref(20)
+const total = ref(0)
+const pendingCount = ref(0)
 
 const query = reactive({
     orderNo: ''
 })
 
-const pendingCount = computed(() => rows.value.filter(r => r.auditStatus === '待审核').length)
+async function loadRule() {
+    try {
+        const rule = await fetchAddressAuditRule()
+        currentRule.value = rule.ruleLabel
+    } catch (err) {
+        currentRule.value = ruleOptions[0]
+        ElMessage.warning(addressAuditErrorMessage(err, '改地址审核规则加载失败'))
+    }
+}
 
-const filteredRows = computed(() =>
-    rows.value.filter(r => {
-        if (activeStatus.value !== '全部' && r.auditStatus !== activeStatus.value) return false
-        if (query.orderNo && !r.orderNo.includes(query.orderNo.trim())) return false
-        return true
-    })
-)
-
-const pagedRows = computed(() => {
-    const start = (page.value - 1) * pageSize.value
-    return filteredRows.value.slice(start, start + pageSize.value)
-})
+async function loadRequests() {
+    try {
+        const result = await fetchAddressAuditRequests({
+            tab: activeStatus.value,
+            orderNo: query.orderNo.trim(),
+            page: page.value,
+            pageSize: pageSize.value
+        })
+        rows.value = result.list
+        total.value = result.total
+        pendingCount.value = result.pendingCount
+    } catch (err) {
+        rows.value = []
+        total.value = 0
+        pendingCount.value = 0
+        ElMessage.warning(addressAuditErrorMessage(err, '改地址申请列表加载失败'))
+    }
+}
 
 function openRuleDialog() {
     draftRule.value = currentRule.value
     ruleDialogVisible.value = true
 }
 
-function saveRule() {
-    currentRule.value = draftRule.value
-    ruleDialogVisible.value = false
-    ElMessage.success('团员改地址审核规则已保存')
+async function saveRule() {
+    try {
+        const saved = await saveAddressAuditRule(ruleValueFromLabel(draftRule.value))
+        currentRule.value = saved.ruleLabel
+        ruleDialogVisible.value = false
+        ElMessage.success('团员改地址审核规则已保存')
+    } catch (err) {
+        ElMessage.warning(addressAuditErrorMessage(err, '改地址审核规则保存失败'))
+    }
+}
+
+function handleTabChange() {
+    page.value = 1
+    void loadRequests()
+}
+
+function handleQuery() {
+    page.value = 1
+    void loadRequests()
 }
 
 function handleReset() {
     query.orderNo = ''
     page.value = 1
+    void loadRequests()
 }
 
-function auditRow(row: ModifyAddressRecord, status: '已通过' | '已驳回') {
-    row.auditStatus = status
-    ElMessage.success(`订单 ${row.orderNo} 改地址申请${status}`)
+function handlePageSizeChange() {
+    page.value = 1
+    void loadRequests()
+}
+
+async function auditRow(row: ModifyAddressRecord, status: '已通过' | '已驳回') {
+    try {
+        if (status === '已通过') await approveAddressAuditRequest(row.id)
+        else await rejectAddressAuditRequest(row.id)
+        ElMessage.success(`订单 ${row.orderNo} 改地址申请${status}`)
+        await loadRequests()
+    } catch (err) {
+        ElMessage.warning(addressAuditErrorMessage(err, `改地址申请${status}失败`))
+    }
 }
 
 onMounted(() => {
-    void loadAddressOrders()
+    void loadRule()
+    void loadRequests()
 })
 </script>
 
