@@ -8,7 +8,7 @@ import { fail, ok, parsePageParams } from '../utils/response.js';
 import {
   executeSupplierBatchRefund,
   listSupplierBatchRefundOrders,
-  SupplierBatchRefundError,
+  toPublicSupplierBatchRefundError,
 } from '../services/supplier-batch-refund.js';
 
 async function requireSupplierActor(request: FastifyRequest, reply: FastifyReply): Promise<void> {
@@ -1049,8 +1049,8 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
         const result = executeSupplierBatchRefund(db, supplierId, request.body || {}, operator?.nickname || '供货商');
         return ok(result);
       } catch (err) {
-        if (err instanceof SupplierBatchRefundError) return reply.code(err.http).send(fail(err.code, err.message));
-        throw err;
+        const pub = toPublicSupplierBatchRefundError(err);
+        return reply.code(pub.http).send(fail(pub.code, pub.message));
       }
     },
   );

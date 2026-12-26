@@ -6,7 +6,7 @@ import { MAX_ORDER_AMOUNT_FEN } from '../utils/money-limits.js';
 import { appendLedger, getSettingIntSafe, nowStr, walletBalance } from '../services/commission-extra.js';
 import { applyWithdraw, assertNoProxyCaptain, parseWithdrawAmount, WithdrawError } from '../services/withdraw.js';
 import { withData } from './platform.js';
-import { executeSupplierBatchRefund, SupplierBatchRefundError } from '../services/supplier-batch-refund.js';
+import { executeSupplierBatchRefund, toPublicSupplierBatchRefundError } from '../services/supplier-batch-refund.js';
 
 type Row = Record<string, unknown>;
 type Q = Record<string, unknown>;
@@ -205,8 +205,8 @@ export function registerCaptainAdminRoutes(app: FastifyInstance, db: DatabaseCli
       const result = executeSupplierBatchRefund(db, supplierId, request.body || {}, operator?.nickname || '供货商');
       return withData(result);
     } catch (err) {
-      if (err instanceof SupplierBatchRefundError) return reply.code(err.http).send(fail(err.code, err.message));
-      throw err;
+      const pub = toPublicSupplierBatchRefundError(err);
+      return reply.code(pub.http).send(fail(pub.code, pub.message));
     }
   });
   app.post<{ Body: Q }>('/api/captain/coupons/targeted-sms', { preHandler: captainGuard(db, { hardIsolation: 'targeted_coupon_sms' }) }, async (request) => {

@@ -1527,6 +1527,38 @@ async function run() {
       assert.deepEqual(snapshotOrders(), beforeRejectOrders);
       assert.equal(snapshotTasks(), beforeRejectTasks);
 
+      const beforePartialOrders = snapshotOrders();
+      const beforePartialTasks = snapshotTasks();
+      for (const badAmount of [0, -5, 1.5, '100', 999999]) {
+        const badPartial = await app.inject({
+          method: 'POST',
+          url: '/api/supplier/batch-refund',
+          headers: supplierAHeaders,
+          payload: { confirmed: true, items: [{ orderId: orderA2.id, amountFen: badAmount }] },
+        });
+        assert.ok(badPartial.statusCode >= 400, `invalid amountFen ${JSON.stringify(badAmount)} got ${badPartial.statusCode}`);
+        assert.notEqual(badPartial.json().result?.accepted, true);
+      }
+      assert.deepEqual(snapshotOrders(), beforePartialOrders);
+      assert.equal(snapshotTasks(), beforePartialTasks);
+
+      const partialRefund = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, items: [{ orderId: orderA2.id, amountFen: 100 }], reason: '部分退款' },
+      });
+      assert.equal(partialRefund.statusCode, 200, JSON.stringify(partialRefund.json()));
+      assert.equal(partialRefund.json().result.refunded, true);
+      assert.equal(partialRefund.json().result.total_refund_fen, 100);
+      const partialA2 = db.get<{ refund_amount_fen: number; status: number; paid_amount_fen: number }>(
+        'SELECT refund_amount_fen, status, paid_amount_fen FROM orders WHERE id = ?',
+        [orderA2.id],
+      )!;
+      assert.equal(partialA2.refund_amount_fen, 100);
+      assert.notEqual(partialA2.refund_amount_fen, partialA2.paid_amount_fen);
+      assert.notEqual(partialA2.status, 60);
+
       const captainPathSupplier = await app.inject({
         method: 'POST',
         url: '/api/captain/supplier/batch-refund',
@@ -1552,7 +1584,7 @@ async function run() {
       assert.equal(refundedA1.refund_amount_fen, refundedA1.paid_amount_fen);
       assert.equal(refundedA1.status, 60);
       const untouchedA2 = db.get<{ refund_amount_fen: number }>('SELECT refund_amount_fen FROM orders WHERE id = ?', [orderA2.id])!;
-      assert.equal(untouchedA2.refund_amount_fen, 0);
+      assert.equal(untouchedA2.refund_amount_fen, 100);
       const taskRow = db.get<{ supplier_id: number; succeeded_count: number }>(
         'SELECT supplier_id, succeeded_count FROM batch_refund_tasks WHERE id = ?',
         [successRefund.json().result.task.id],
@@ -1569,6 +1601,16 @@ async function run() {
       assert.equal(alreadyRefunded.statusCode, 400);
       const afterSecond = db.get<{ refund_amount_fen: number }>('SELECT refund_amount_fen FROM orders WHERE id = ?', [orderA1.id])!;
       assert.equal(afterSecond.refund_amount_fen, refundedA1.refund_amount_fen);
+
+      const alreadyPartial = await app.inject({
+        method: 'POST',
+        url: '/api/supplier/batch-refund',
+        headers: supplierAHeaders,
+        payload: { confirmed: true, items: [{ orderId: orderA2.id, amountFen: 100 }] },
+      });
+      assert.equal(alreadyPartial.statusCode, 400);
+      const afterPartialAgain = db.get<{ refund_amount_fen: number }>('SELECT refund_amount_fen FROM orders WHERE id = ?', [orderA2.id])!;
+      assert.equal(afterPartialAgain.refund_amount_fen, 100);
 
       const memberDenied = await app.inject({
         method: 'POST',

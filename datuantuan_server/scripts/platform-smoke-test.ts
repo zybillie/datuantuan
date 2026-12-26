@@ -983,7 +983,43 @@ async function run() {
     assert.equal(Number(task.succeeded_count), 1);
     const refundAgain = await call('POST', '/api/supplier/batch-refund', supplierA, { confirmed: true, order_ids: [freshId] });
     assert.equal(refundAgain.status, 400);
-    step('供货商批量退款：列表隔离、非法订单拒绝且不改单、成功真实退款并写任务');
+
+    const partialOrder = await call('POST', '/api/orders', memberBuyer, {
+      activityId: 8206,
+      buyerNickname: '供货商部分退款买家',
+      items: [{ goodsId: 8121, quantity: 1 }],
+    });
+    assert.equal(partialOrder.status, 201, JSON.stringify(partialOrder.body));
+    const partialId = Number(partialOrder.result.id);
+    const partialPaid = Number(partialOrder.result.paid_amount_fen);
+    const beforePartial = db.get<{ refund_amount_fen: number; status: number }>(
+      'SELECT refund_amount_fen, status FROM orders WHERE id = ?',
+      [partialId],
+    )!;
+    const badPartial = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amountFen: 0 }],
+    });
+    assert.ok(badPartial.status >= 400);
+    assert.deepEqual(
+      db.get<{ refund_amount_fen: number; status: number }>('SELECT refund_amount_fen, status FROM orders WHERE id = ?', [partialId]),
+      beforePartial,
+    );
+    const partialOk = await call('POST', '/api/supplier/batch-refund', supplierA, {
+      confirmed: true,
+      items: [{ orderId: partialId, amountFen: 100 }],
+      reason: '供货商部分退款验收',
+    });
+    assert.equal(partialOk.status, 200, JSON.stringify(partialOk.body));
+    assert.equal(partialOk.result.total_refund_fen, 100);
+    const afterPartial = db.get<{ refund_amount_fen: number; status: number }>(
+      'SELECT refund_amount_fen, status FROM orders WHERE id = ?',
+      [partialId],
+    )!;
+    assert.equal(Number(afterPartial.refund_amount_fen), 100);
+    assert.notEqual(Number(afterPartial.refund_amount_fen), partialPaid);
+    assert.notEqual(Number(afterPartial.status), 60);
+    step('供货商批量退款：列表隔离、非法订单拒绝且不改单、成功真实退款并写任务、部分退款按 amountFen 入账');
 
     console.log('PLATFORM V1 SMOKE PASSED (' + passed + ' groups)');
   } finally {
