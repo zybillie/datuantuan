@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildApp } from '../src/app.js';
+import { syncSupplierChannelGoodsFromOrders } from '../src/services/supplier-channel-goods.js';
 
 process.env.ALLOW_DEV_LOGIN = 'true';
 process.env.RATE_LIMIT_DISABLED = 'true';
@@ -34,8 +35,17 @@ function assertChannelGoodsShape(row: Json, label: string) {
   assert.ok(row.libraryGoods, `${label} 缺少商品库商品`);
   assert.ok(row.libraryStatus, `${label} 缺少商品库状态`);
   assert.ok(row.spec || row.channelSpec, `${label} 缺少规格`);
-  assert.equal(typeof row.channelPriceFen, 'number', `${label} 缺少渠道供货价`);
-  assert.equal(typeof row.supplyPriceFen, 'number', `${label} 缺少 supplyPriceFen`);
+  assert.equal(
+    row.channelPriceFen === null || typeof row.channelPriceFen === 'number',
+    true,
+    `${label} 缺少渠道供货价`,
+  );
+  assert.equal(
+    row.supplyPriceFen === null || typeof row.supplyPriceFen === 'number',
+    true,
+    `${label} 缺少 supplyPriceFen`,
+  );
+  assert.equal(typeof row.supplyPriceAvailable, 'boolean', `${label} 缺少供货价可用标记`);
   assertNoCost(row, label);
 }
 
@@ -142,6 +152,12 @@ async function run() {
     };
     insertOrder('CG-PO-A-1', 9611, 9701, '供应商甲·红富士苹果 10斤', '10斤家庭装', 4590);
     insertOrder('CG-PO-B-1', 9612, 9702, '供应商乙·压榨花生油 5L', '5L桶装', 12900);
+    syncSupplierChannelGoodsFromOrders(db);
+
+    const beforeB = db.all<Record<string, unknown>>(
+      'SELECT id, supplier_id, supply_price_fen, updated_at FROM supplier_channel_goods WHERE supplier_id = 9602 ORDER BY id',
+    );
+    const beforeCount = Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM supplier_channel_goods')?.c ?? 0);
 
     const listA = await call('GET', '/api/supplier/channel-goods', supplierA);
     assert.equal(listA.status, 200, JSON.stringify(listA.body));
@@ -157,8 +173,20 @@ async function run() {
     assert.equal(rowA.libraryStatus, '在售');
     assert.equal(rowA.spec, '10斤家庭装');
     assert.equal(rowA.channelPriceFen, 3600);
+    assert.equal(rowA.supplyPriceAvailable, true);
     assert.notEqual(rowA.channelPriceFen, 2800, '渠道供货价不得回落为成本价');
+    assert.notEqual(rowA.channelPriceFen, 3990, '渠道供货价不得回落为控价');
     assertNoCost(listA.body, 'supplier A list');
+
+    const afterAGetB = db.all<Record<string, unknown>>(
+      'SELECT id, supplier_id, supply_price_fen, updated_at FROM supplier_channel_goods WHERE supplier_id = 9602 ORDER BY id',
+    );
+    assert.deepEqual(afterAGetB, beforeB, '供应商甲读取渠道商品不得改写供应商乙的数据');
+    assert.equal(
+      Number(db.get<{ c: number }>('SELECT COUNT(*) AS c FROM supplier_channel_goods')?.c ?? 0),
+      beforeCount,
+      'GET 渠道商品不得写入数据库',
+    );
 
     const listB = await call('GET', '/api/supplier/channel-goods', supplierB);
     assert.equal(listB.status, 200);
@@ -204,6 +232,33 @@ async function run() {
 
     const captainSteal = await call('GET', `/api/supplier/channel-goods/${rowA.id}`, captain);
     assert.equal(captainSteal.status, 403);
+
+    db.run('UPDATE supplier_goods SET supply_price_fen = 3700 WHERE id = 97011');
+    const refreshed = await call('GET', '/api/supplier/channel-goods', supplierA);
+    assert.equal(refreshed.status, 200);
+    assert.equal(refreshed.result.list[0].channelPriceFen, 3700, '商品库供货价变更后应返回新价格');
+
+    db.run(
+      `INSERT INTO goods (id, captain_id, title, price_fen, original_price_fen, stock, status, source_type, supplier_id, audit_status, cost_price_fen, min_price_fen)
+       VALUES (9703, 9601, '供应商甲·无商品库供货价苹果', 4590, 5590, 40, 1, 'supplier', 9601, 'approved', 2800, 3990)`,
+    );
+    insertOrder('CG-PO-A-2', 9611, 9703, '供应商甲·无商品库供货价苹果', '默认规格', 4590);
+    const missingPrice = await call(
+      'GET',
+      '/api/supplier/channel-goods?channelName=' + encodeURIComponent('无商品库供货价'),
+      supplierA,
+    );
+    assert.equal(missingPrice.status, 200);
+    assert.equal(missingPrice.result.total, 1);
+    const missingRow = missingPrice.result.list[0] as Json;
+    assertChannelGoodsShape(missingRow, 'missing supply price');
+    assert.equal(missingRow.channelPriceFen, null);
+    assert.equal(missingRow.supplyPriceFen, null);
+    assert.equal(missingRow.channelSupplyPriceFen, null);
+    assert.equal(missingRow.supplyPriceAvailable, false);
+    assert.notEqual(missingRow.channelPriceFen, 3990);
+    assert.notEqual(missingRow.channelPriceFen, 2800);
+    assertNoCost(missingPrice.body, 'missing supply price');
 
     console.log('CHANNEL GOODS SMOKE TESTS PASSED');
   } finally {

@@ -4,11 +4,7 @@ import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { requireAuth, requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
-import {
-  getSupplierChannelGoods,
-  listSupplierChannelGoods,
-  syncSupplierChannelGoodsFromOrders,
-} from '../services/supplier-channel-goods.js';
+import { getSupplierChannelGoods, listSupplierChannelGoods } from '../services/supplier-channel-goods.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
 const requireSupplierAccount = requireRoles('supplier');
@@ -1046,7 +1042,6 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
     { preHandler: requireSupplierOnly },
     async (request) => {
       const supplierId = request.authUser!.userId;
-      syncSupplierChannelGoodsFromOrders(db);
       return ok(listSupplierChannelGoods(db, supplierId, parseChannelGoodsQuery(request.query)));
     },
   );
@@ -1060,7 +1055,6 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       if (!Number.isFinite(id) || id <= 0) {
         return reply.code(404).send(fail(40426, '渠道商品不存在'));
       }
-      syncSupplierChannelGoodsFromOrders(db);
       const row = getSupplierChannelGoods(db, supplierId, id);
       if (!row) {
         return reply.code(404).send(fail(40426, '渠道商品不存在'));
