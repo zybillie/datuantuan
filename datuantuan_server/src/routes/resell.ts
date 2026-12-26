@@ -160,11 +160,22 @@ export function registerResellRoutes(app: FastifyInstance, db: DatabaseClient): 
       where.push('r.group_id = ?');
       p.push(num(q.group_id));
     }
+    const nickname = str(q.nickname || q.keyword);
+    if (nickname) {
+      where.push('u.nickname LIKE ?');
+      p.push('%' + nickname + '%');
+    }
     const base =
       'SELECT r.*, u.nickname AS resell_captain_nickname, u.phone AS resell_captain_phone, g.name AS group_name, ' +
       'COALESCE((SELECT SUM(o.paid_amount_fen) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id),0) AS gross_resell_gmv_fen, ' +
       'COALESCE((SELECT SUM(o.refund_amount_fen) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id),0) AS resell_refund_fen, ' +
-      'COALESCE((SELECT SUM(o.paid_amount_fen - o.refund_amount_fen) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id),0) AS net_resell_gmv_fen ' +
+      'COALESCE((SELECT SUM(o.paid_amount_fen - o.refund_amount_fen) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id),0) AS net_resell_gmv_fen, ' +
+      'COALESCE((SELECT SUM(o.paid_amount_fen) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id AND o.created_at >= datetime(\'now\', \'-30 days\')),0) AS recent_help_fen, ' +
+      'COALESCE((SELECT SUM(o.refund_amount_fen) FROM orders o WHERE o.supply_captain_id = r.supply_captain_id AND o.resell_captain_id = r.resell_captain_id AND o.created_at >= datetime(\'now\', \'-30 days\')),0) AS recent_refund_fen, ' +
+      '(SELECT COUNT(*) FROM captain_follows cf WHERE cf.captain_id = r.resell_captain_id) AS member_count, ' +
+      '(SELECT COUNT(*) FROM activities a WHERE a.captain_id = r.resell_captain_id AND COALESCE(a.is_deleted, 0) = 0) AS group_times, ' +
+      'COALESCE((SELECT MAX(a.created_at) FROM activities a WHERE a.captain_id = r.resell_captain_id AND COALESCE(a.is_deleted, 0) = 0), \'\') AS last_group_at, ' +
+      '(SELECT COUNT(*) FROM resell_relations rr WHERE rr.supply_captain_id = r.supply_captain_id AND rr.referrer_captain_id = r.resell_captain_id) AS recommend_count ' +
       'FROM resell_relations r LEFT JOIN users u ON u.id = r.resell_captain_id LEFT JOIN resell_groups g ON g.id = r.group_id WHERE ' +
       where.join(' AND ');
     return pageOf(db, base, p, q, 'ORDER BY r.id');
