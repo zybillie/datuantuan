@@ -26,6 +26,41 @@
     border-radius: 8px;
     padding: 16px 20px;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    overflow-x: auto;
+}
+
+.platform-page .el-table {
+    width: 100%;
+}
+
+.platform-page .platform-fit-table {
+    width: 100%;
+}
+
+.platform-page .platform-fit-table .el-table__header,
+.platform-page .platform-fit-table .el-table__body {
+    width: 100% !important;
+}
+
+.platform-page .platform-fit-table .cell {
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.45;
+}
+
+.platform-page .el-table .cell {
+    line-height: 1.5;
+}
+
+.platform-ops {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+}
+
+.platform-ops .el-button + .el-button {
+    margin-left: 0;
 }
 
 .platform-page-head {

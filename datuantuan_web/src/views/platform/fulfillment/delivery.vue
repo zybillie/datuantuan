@@ -18,37 +18,45 @@
         </div>
         <div class="platform-card">
             <PlatformState :loading="loading" :error="error" :empty="!list.length" empty-text="暂无履约监控数据" @retry="load">
-                <el-table :data="list" border>
-                    <el-table-column prop="orderSn" label="订单号" width="160" />
-                    <el-table-column prop="activityTitle" label="团购" min-width="160" />
-                    <el-table-column prop="captainName" label="团长" width="120" />
-                    <el-table-column prop="expressNo" label="物流单号" width="150" />
-                    <el-table-column prop="shipStatus" label="发货状态" width="100" />
-                    <el-table-column prop="shippedAt" label="发货时间" width="160" />
-                    <el-table-column prop="confirmReceiptAt" label="确认收货" width="160" />
-                    <el-table-column label="核销率 / 确认率" width="140">
+                <el-table :data="list" border class="platform-fit-table">
+                    <el-table-column prop="orderSn" label="订单号" min-width="118" />
+                    <el-table-column prop="activityTitle" label="团购" min-width="120" />
+                    <el-table-column prop="captainName" label="团长" min-width="88" />
+                    <el-table-column prop="expressNo" label="物流单号" min-width="100" />
+                    <el-table-column label="发货状态" width="84">
+                        <template #default="{ row }">{{ shipStatusText(row.shipStatus) }}</template>
+                    </el-table-column>
+                    <el-table-column label="履约时间" min-width="148">
+                        <template #default="{ row }">
+                            <div>发货 {{ row.shippedAt || '—' }}</div>
+                            <div class="platform-muted">确认 {{ row.confirmReceiptAt || '—' }}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="核销率 / 确认率" width="118">
                         <template #default="{ row }">{{ row.verifiedRate }}% / {{ row.confirmRate }}%</template>
                     </el-table-column>
-                    <el-table-column label="风控标识" width="150">
+                    <el-table-column label="风控标识" width="108">
                         <template #default="{ row }">
                             <el-tag v-if="row.riskFlag" type="danger" size="small">{{ row.riskFlag }}</el-tag>
                             <span v-else>正常</span>
                         </template>
                     </el-table-column>
-                    <el-table-column label="团类型" width="100">
-                        <template #default="{ row }">{{ row.activityType === 'presale' ? `预售 ${row.deliveryDays} 天` : '普通团' }}</template>
+                    <el-table-column label="团类型" width="92">
+                        <template #default="{ row }">{{ activityTypeText(row) }}</template>
                     </el-table-column>
-                    <el-table-column v-if="canConfirm" label="操作" width="150" fixed="right">
+                    <el-table-column v-if="canConfirm" label="操作" width="128">
                         <template #default="{ row }">
-                            <el-button
-                                link
-                                type="primary"
-                                :loading="confirmingId === String(row.orderId || row.id)"
-                                :disabled="Boolean(row.confirmReceiptAt) || confirmingId === String(row.orderId || row.id)"
-                                @click="confirmReceipt(row)"
-                            >
-                                {{ row.confirmReceiptAt ? '已确认收货' : '平台代确认收货' }}
-                            </el-button>
+                            <div class="platform-ops">
+                                <el-button
+                                    link
+                                    type="primary"
+                                    :loading="confirmingId === String(row.orderId || row.id)"
+                                    :disabled="Boolean(row.confirmReceiptAt) || confirmingId === String(row.orderId || row.id)"
+                                    @click="confirmReceipt(row)"
+                                >
+                                    {{ row.confirmReceiptAt ? '已确认收货' : '平台代确认收货' }}
+                                </el-button>
+                            </div>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -65,6 +73,7 @@ import { computed, onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
+import { shipStatusText } from '@/api/platform/labels'
 import { getPlatformActor } from '@/api/platform/auth'
 import { canPlatform } from '@/config/platformMenu'
 import { confirmPlatformReceipt, fetchPlatformDelivery } from '@/api/platform'
@@ -79,6 +88,13 @@ const keyword = ref('')
 const riskOnly = ref('')
 const canConfirm = computed(() => canPlatform(getPlatformActor(), 'fulfillment:write'))
 const confirmingId = ref('')
+
+function activityTypeText(row: PlatformDelivery) {
+    if (row.activityType === 'presale') return `预售 ${row.deliveryDays} 天`
+    if (row.activityType === 'pickup') return '自提团'
+    if (row.activityType === 'evaluation') return '测评团'
+    return '普通团'
+}
 
 async function load() {
     loading.value = true

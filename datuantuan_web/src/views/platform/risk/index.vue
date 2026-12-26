@@ -19,18 +19,26 @@
                 empty-text="暂无风控事件"
                 @retry="loadEvents"
             >
-                <el-table :data="events" border>
-                    <el-table-column prop="type" label="类型" width="160" />
-                    <el-table-column prop="title" label="事件" min-width="180" />
-                    <el-table-column prop="captainName" label="团长" width="140" />
-                    <el-table-column prop="severity" label="级别" width="90" />
-                    <el-table-column prop="status" label="状态" width="110" />
-                    <el-table-column prop="createdAt" label="时间" width="170" />
-                    <el-table-column prop="remark" label="说明" min-width="160" />
-                    <el-table-column label="操作" width="180">
+                <el-table :data="events" border class="platform-fit-table">
+                    <el-table-column label="类型" width="96">
+                        <template #default="{ row }">{{ riskCategoryText(row.type) }}</template>
+                    </el-table-column>
+                    <el-table-column prop="title" label="事件" min-width="140" />
+                    <el-table-column prop="captainName" label="团长" min-width="100" />
+                    <el-table-column label="级别" width="64">
+                        <template #default="{ row }">{{ riskSeverityText(row.severity) }}</template>
+                    </el-table-column>
+                    <el-table-column label="状态" width="76">
+                        <template #default="{ row }">{{ riskStatusText(row.status) }}</template>
+                    </el-table-column>
+                    <el-table-column prop="createdAt" label="时间" min-width="132" />
+                    <el-table-column prop="remark" label="说明" min-width="140" />
+                    <el-table-column label="操作" width="132">
                         <template #default="{ row }">
-                            <el-button link type="primary" @click="update(row.id, 'processing')">处理中</el-button>
-                            <el-button link type="success" @click="update(row.id, 'resolved')">已处理</el-button>
+                            <div class="platform-ops">
+                                <el-button link type="primary" @click="update(row.id, 'processing')">处理中</el-button>
+                                <el-button link type="success" @click="update(row.id, 'resolved')">已处理</el-button>
+                            </div>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -49,7 +57,9 @@
                     <el-table-column label="加密" width="90">
                         <template #default="{ row }">{{ row.encrypted ? '已加密' : '未加密' }}</template>
                     </el-table-column>
-                    <el-table-column prop="status" label="状态" width="120" />
+                    <el-table-column label="状态" width="120">
+                        <template #default="{ row }">{{ riskStatusText(row.status) }}</template>
+                    </el-table-column>
                     <el-table-column prop="createdAt" label="时间" width="170" />
                 </el-table>
             </PlatformState>
@@ -62,6 +72,7 @@ import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import PlatformState from '@/components/platform/PlatformState.vue'
 import { errorMessage } from '@/api/platform/http'
+import { riskCategoryText, riskSeverityText, riskStatusText } from '@/api/platform/labels'
 import { fetchRiskEvents, fetchSensitiveExports, updateRiskEvent } from '@/api/platform'
 import type { RiskEvent, SensitiveExport } from '@/api/platform/types'
 

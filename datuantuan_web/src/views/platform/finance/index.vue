@@ -51,7 +51,9 @@
                 @retry="loadLedgers"
             >
                 <el-table :data="ledgers" border>
-                    <el-table-column prop="bizType" label="业务类型" width="140" />
+                    <el-table-column label="业务类型" width="140">
+                        <template #default="{ row }">{{ ledgerBizTypeText(row.bizType) }}</template>
+                    </el-table-column>
                     <el-table-column prop="bizId" label="业务单号" width="160" />
                     <el-table-column prop="userName" label="账户" width="140" />
                     <el-table-column label="金额" width="120">
@@ -70,29 +72,35 @@
                 empty-text="暂无佣金流水"
                 @retry="loadCommissions"
             >
-                <el-table :data="commissions" border>
-                    <el-table-column prop="orderId" label="订单" width="120" />
-                    <el-table-column label="佣金类型" width="150">
+                <el-table :data="commissions" border class="platform-fit-table">
+                    <el-table-column prop="orderId" label="订单" width="72" />
+                    <el-table-column label="佣金类型" min-width="108">
                         <template #default="{ row }">{{ kindText(row.commissionKind) }}</template>
                     </el-table-column>
-                    <el-table-column prop="beneficiaryName" label="受益人" width="140" />
-                    <el-table-column label="金额" width="110">
+                    <el-table-column prop="beneficiaryName" label="受益人" min-width="100" />
+                    <el-table-column label="金额" width="88">
                         <template #default="{ row }">{{ yuanText(row.amountFen) }}</template>
                     </el-table-column>
-                    <el-table-column prop="payoutMode" label="发放方式" width="110" />
-                    <el-table-column label="冻结/结算状态" width="140">
+                    <el-table-column label="发放方式" width="88">
+                        <template #default="{ row }">{{ payoutModeText(row.payoutMode) }}</template>
+                    </el-table-column>
+                    <el-table-column label="冻结/结算状态" width="112">
                         <template #default="{ row }">
                             <el-tag size="small" :type="commissionStatusType(row.status)">{{ commissionStatusText(row.status) }}</el-tag>
                         </template>
                     </el-table-column>
-                    <el-table-column label="退款类型" width="150">
+                    <el-table-column label="退款类型" min-width="100">
                         <template #default="{ row }">{{ refundText(row.refundType) }}</template>
                     </el-table-column>
-                    <el-table-column prop="clawbackStatus" label="回退状态" width="140" />
-                    <el-table-column label="操作" width="180">
+                    <el-table-column label="回退状态" width="88">
+                        <template #default="{ row }">{{ clawbackStatusText(row.clawbackStatus) }}</template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="148">
                         <template #default="{ row }">
-                            <el-button link type="danger" @click="clawback(row)">佣金回退</el-button>
-                            <el-button v-if="canWrite" link type="danger" @click="openForceRefund(row.orderId)">平台强退</el-button>
+                            <div class="platform-ops">
+                                <el-button link type="danger" @click="clawback(row)">佣金回退</el-button>
+                                <el-button v-if="canWrite" link type="danger" @click="openForceRefund(row.orderId)">平台强退</el-button>
+                            </div>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -294,8 +302,11 @@ import {
     yuanText,
 } from '@/api/platform'
 import {
+    clawbackStatusText,
     commissionStatusText,
     commissionStatusType,
+    ledgerBizTypeText,
+    payoutModeText,
     withdrawStatusText,
     withdrawStatusType,
 } from '@/api/platform/labels'
@@ -367,7 +378,7 @@ function kindText(kind: string) {
 function refundText(type: string) {
     if (type === 'cancel_and_refund') return '取消商品并退款'
     if (type === 'refund_only') return '仅退款仍需发货'
-    return type || '—'
+    return type ? type : '—'
 }
 
 function isSelfReviewer(row: PlatformWithdraw) {
