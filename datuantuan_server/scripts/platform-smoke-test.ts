@@ -368,10 +368,13 @@ async function run() {
         items: [{ goodsId: 8111, quantity: 1 }],
       });
       assert.equal(copyOrder.status, 201, JSON.stringify(copyOrder.body));
+      assert.equal(Number(copyOrder.result.status), 10);
+      assert.equal(Number(copyOrder.result.paid_amount_fen), 0);
       assert.equal(Number(copyOrder.result.supply_captain_id), 9101);
       assert.equal(Number(copyOrder.result.resell_captain_id), 9201);
       assert.equal(copyOrder.result.resell_mode, 'copy');
-      const copyPaid = Number(copyOrder.result.paid_amount_fen);
+      const copyPaidRes = await payOrder(copyOrder.result as Json);
+      const copyPaid = Number(copyPaidRes.paid_amount_fen);
       assert.ok(copyPaid > 0);
 
       const shareOrder = await call('POST', '/api/orders', buyer, {
@@ -379,10 +382,13 @@ async function run() {
         items: [{ goodsId: 8111, quantity: 1 }],
       });
       assert.equal(shareOrder.status, 201, JSON.stringify(shareOrder.body));
+      assert.equal(Number(shareOrder.result.status), 10);
+      assert.equal(Number(shareOrder.result.paid_amount_fen), 0);
       assert.equal(Number(shareOrder.result.supply_captain_id), 9101);
       assert.equal(Number(shareOrder.result.resell_captain_id), 9202);
       assert.equal(shareOrder.result.resell_mode, 'share');
-      const sharePaid = Number(shareOrder.result.paid_amount_fen);
+      const sharePaidRes = await payOrder(shareOrder.result as Json);
+      const sharePaid = Number(sharePaidRes.paid_amount_fen);
       assert.ok(sharePaid > 0);
 
       const selfOrder = await call('POST', '/api/orders', buyer, {
@@ -390,10 +396,13 @@ async function run() {
         items: [{ goodsId: 8111, quantity: 1 }],
       });
       assert.equal(selfOrder.status, 201, JSON.stringify(selfOrder.body));
+      assert.equal(Number(selfOrder.result.status), 10);
+      assert.equal(Number(selfOrder.result.paid_amount_fen), 0);
       assert.equal(Number(selfOrder.result.supply_captain_id), 9101);
       assert.equal(Number(selfOrder.result.resell_captain_id), 0);
       assert.equal(selfOrder.result.resell_mode, 'none');
-      const selfPaid = Number(selfOrder.result.paid_amount_fen);
+      const selfPaidRes = await payOrder(selfOrder.result as Json);
+      const selfPaid = Number(selfPaidRes.paid_amount_fen);
       assert.ok(selfPaid > 0);
 
       const dashAfter = await call('GET', '/api/platform/dashboard/summary', admin);

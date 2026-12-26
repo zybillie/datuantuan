@@ -1325,7 +1325,11 @@ async function run() {
         },
       });
       assert.equal(orderRes.statusCode, 201, JSON.stringify(orderRes.json()));
-      return { goodsId, orderId: Number(orderRes.json().result.id), paidFen: Number(orderRes.json().result.paid_amount_fen || orderRes.json().result.total_amount_fen) };
+      assert.equal(orderRes.json().result.status, 10);
+      assert.equal(orderRes.json().result.paid_amount_fen, 0);
+      const orderId = Number(orderRes.json().result.id);
+      await payOrder(memberHeaders, orderId);
+      return { goodsId, orderId, paidFen: Number(orderRes.json().result.total_amount_fen) };
     }
 
     const poA = await createSupplierPendingOrder({
