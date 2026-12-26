@@ -1,8 +1,10 @@
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
 import { DEFAULT_UNCATEGORIZED_ID } from '../db/seed.js';
-import { requireCaptain } from '../middleware/auth.js';
-import { resolvePlatformActor } from '../middleware/platform-rbac.js';
+import { extractToken, requireCaptain } from '../middleware/auth.js';
+import { hasPermission, resolvePlatformActor } from '../middleware/platform-rbac.js';
+import { resolveListViewer } from '../services/list-access.js';
 import { fail, ok } from '../utils/response.js';
 
 interface CatRow {
@@ -39,7 +41,52 @@ const PREDEFINED_CATEGORY_NAMES = [
   '日用品',
 ];
 
-function queryGoodsLibraryCategories(db: DatabaseClient) {
+type CategoryQueryScope =
+  | { ok: true; captainIds: number[] | null }
+  | { ok: false; status: 401 | 403; body: ReturnType<typeof fail> };
+
+function resolveCategoryQueryScope(db: DatabaseClient, request: FastifyRequest): CategoryQueryScope {
+  const viewer = resolveListViewer(db, request);
+  if (viewer.kind === 'invalid') {
+    return { ok: false, status: 401, body: fail(40102, '访问令牌无效或已过期') };
+  }
+  if (viewer.kind === 'public') {
+    if (!extractToken(request)) {
+      return { ok: false, status: 401, body: fail(40101, '未登录或缺少访问令牌') };
+    }
+    return { ok: false, status: 403, body: fail(40302, '无权限访问商品库分类') };
+  }
+  if (viewer.kind === 'platform') {
+    if (!hasPermission(viewer.actor, 'goods:read')) {
+      return { ok: false, status: 403, body: fail(40302, '无权限访问商品库分类') };
+    }
+    return { ok: true, captainIds: null };
+  }
+  return { ok: true, captainIds: viewer.captainIds };
+}
+
+function captainIdsForMutationList(
+  db: DatabaseClient,
+  request: FastifyRequest,
+  actorUserId: number,
+  isAdmin: boolean,
+): number[] | null {
+  if (isAdmin) return null;
+  const viewer = resolveListViewer(db, request);
+  if (viewer.kind === 'captain') return viewer.captainIds;
+  return [actorUserId];
+}
+
+function queryGoodsLibraryCategories(db: DatabaseClient, captainIds: number[] | null = null) {
+  const params: SqlValue[] = [];
+  let goodsCaptainSql = '';
+  let categoryWhereSql = '';
+  if (captainIds) {
+    const placeholders = captainIds.map(() => '?').join(', ');
+    goodsCaptainSql = ` AND captain_id IN (${placeholders})`;
+    categoryWhereSql = ` WHERE (c.captain_id IN (${placeholders}) OR c.is_sys_default = 1 OR c.id = ?)`;
+    params.push(...captainIds, ...captainIds, DEFAULT_UNCATEGORIZED_ID);
+  }
   const rows = db.all<LibCatRow>(
     `SELECT
        c.id,
@@ -52,10 +99,12 @@ function queryGoodsLibraryCategories(db: DatabaseClient) {
      LEFT JOIN (
        SELECT library_category_id, COUNT(*) AS cnt
        FROM goods
-       WHERE status != 3
+       WHERE status != 3${goodsCaptainSql}
        GROUP BY library_category_id
      ) g ON g.library_category_id = c.id
+     ${categoryWhereSql}
      ORDER BY c.is_sys_default ASC, c.sort_order ASC, c.id ASC`,
+    params,
   );
   const total = rows.length;
   return rows.map((r, idx) => {
@@ -118,12 +167,19 @@ function createGoodsLibraryCategory(db: DatabaseClient, captainId: number, rawNa
     [nextId, captainId, name, nextSort],
   );
 
-  const list = queryGoodsLibraryCategories(db);
+  const list = queryGoodsLibraryCategories(db, [captainId]);
   const created = list.find((c) => c.category_id === nextId)!;
   return { status: 200 as const, data: created };
 }
 
-function updateGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, rawName: unknown, actorUserId: number, isAdmin: boolean) {
+function updateGoodsLibraryCategory(
+  db: DatabaseClient,
+  rawId: unknown,
+  rawName: unknown,
+  actorUserId: number,
+  isAdmin: boolean,
+  captainIds: number[] | null,
+) {
   const id = Number(rawId);
   const name = String(rawName ?? '').trim();
   if (!id || Number.isNaN(id)) {
@@ -157,7 +213,7 @@ function updateGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, rawName:
   }
 
   db.run('UPDATE goods_library_categories SET name = ? WHERE id = ?', [name, id]);
-  const list = queryGoodsLibraryCategories(db);
+  const list = queryGoodsLibraryCategories(db, captainIds);
   const updated = list.find((c) => c.category_id === id)!;
   return { status: 200 as const, data: updated };
 }
@@ -194,7 +250,13 @@ function deleteGoodsLibraryCategory(db: DatabaseClient, rawId: unknown, actorUse
   return { status: 200 as const, data: { id, category_id: id, deleted: true } };
 }
 
-function sortGoodsLibraryCategories(db: DatabaseClient, rawIds: unknown, actorUserId: number, isAdmin: boolean) {
+function sortGoodsLibraryCategories(
+  db: DatabaseClient,
+  rawIds: unknown,
+  actorUserId: number,
+  isAdmin: boolean,
+  captainIds: number[] | null,
+) {
   if (!Array.isArray(rawIds) || rawIds.length === 0) {
     return { error: fail(40018, '分类排序列表不能为空'), status: 400 as const };
   }
@@ -232,7 +294,7 @@ function sortGoodsLibraryCategories(db: DatabaseClient, rawIds: unknown, actorUs
     data: {
       sorted: true,
       category_id_list: ids,
-      list: queryGoodsLibraryCategories(db),
+      list: queryGoodsLibraryCategories(db, captainIds),
     },
   };
 }
@@ -347,8 +409,10 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
   );
 
   // 6. KTT-compatible goods library custom categories (query / create / update / delete / sort)
-  const handleKttLibQuery = async () => {
-    const list = queryGoodsLibraryCategories(db);
+  const handleKttLibQuery = async (request: FastifyRequest, reply: FastifyReply) => {
+    const scope = resolveCategoryQueryScope(db, request);
+    if (!scope.ok) return reply.code(scope.status).send(scope.body);
+    const list = queryGoodsLibraryCategories(db, scope.captainIds);
     return ok({
       list,
       total: list.length,
@@ -392,12 +456,14 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
     { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
+      const isAdmin = request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!));
       const res = updateGoodsLibraryCategory(
         db,
         b.category_id ?? b.categoryId ?? b.id,
         b.category_name ?? b.categoryName ?? b.name,
         request.authUser!.userId,
-        request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)),
+        isAdmin,
+        captainIdsForMutationList(db, request, request.authUser!.userId, isAdmin),
       );
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
@@ -422,15 +488,24 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
     { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
-      const res = sortGoodsLibraryCategories(db, b.category_id_list ?? b.categoryIdList ?? b.ids, request.authUser!.userId, request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)));
+      const isAdmin = request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!));
+      const res = sortGoodsLibraryCategories(
+        db,
+        b.category_id_list ?? b.categoryIdList ?? b.ids,
+        request.authUser!.userId,
+        isAdmin,
+        captainIdsForMutationList(db, request, request.authUser!.userId, isAdmin),
+      );
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
     },
   );
 
   // 6b. Unified RESTful goods library custom categories (shared by PC + Mini-program)
-  app.get('/api/goods-library/categories', async () => {
-    const list = queryGoodsLibraryCategories(db);
+  app.get('/api/goods-library/categories', async (request, reply) => {
+    const scope = resolveCategoryQueryScope(db, request);
+    if (!scope.ok) return reply.code(scope.status).send(scope.body);
+    const list = queryGoodsLibraryCategories(db, scope.captainIds);
     return ok({
       list,
       total: list.length,
@@ -461,7 +536,14 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
     { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
-      const res = sortGoodsLibraryCategories(db, b.ids ?? b.categoryIdList ?? b.category_id_list, request.authUser!.userId, request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)));
+      const isAdmin = request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!));
+      const res = sortGoodsLibraryCategories(
+        db,
+        b.ids ?? b.categoryIdList ?? b.category_id_list,
+        request.authUser!.userId,
+        isAdmin,
+        captainIdsForMutationList(db, request, request.authUser!.userId, isAdmin),
+      );
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);
     },
@@ -475,12 +557,14 @@ export function registerCategoryRoutes(app: FastifyInstance, db: DatabaseClient)
     { preHandler: requireCaptain },
     async (request, reply) => {
       const b = request.body || {};
+      const isAdmin = request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!));
       const res = updateGoodsLibraryCategory(
         db,
         request.params.id,
         b.name ?? b.categoryName ?? b.category_name,
         request.authUser!.userId,
-        request.authUser!.role === 'admin' || Boolean(resolvePlatformActor(db, request.authUser!)),
+        isAdmin,
+        captainIdsForMutationList(db, request, request.authUser!.userId, isAdmin),
       );
       if ('error' in res) return reply.code(res.status).send(res.error);
       return ok(res.data);

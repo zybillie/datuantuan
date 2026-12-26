@@ -189,3 +189,11 @@ export function canManageCaptain(viewer: ListViewer, captainId: number): boolean
   if (viewer.kind === 'captain') return viewer.captainIds.includes(Number(captainId));
   return false;
 }
+
+/** 管理详情：所属团长/协管，或具备商品读取权限的平台管理员 */
+export function canReadGoodsManageDetail(viewer: ListViewer, captainId: number): boolean {
+  if (viewer.kind === 'platform') {
+    return hasPermission(viewer.actor, 'goods:read');
+  }
+  return canManageCaptain(viewer, captainId);
+}

@@ -177,6 +177,95 @@ async function run() {
     const adminGoodsIds = ((adminGoods.result.list || []) as Json[]).map((g) => Number(g.id));
     assert.ok(adminGoodsIds.includes(goodsAId) && adminGoodsIds.includes(goodsBId), '平台管理员可看全部管理商品');
 
+    const publicGoodsFields = [
+      'id',
+      'captain_id',
+      'library_category_id',
+      'platform_category_id',
+      'platform_category_path',
+      'title',
+      'subtitle',
+      'cover_url',
+      'images_json',
+      'price_fen',
+      'original_price_fen',
+      'stock',
+      'sales_count',
+      'status',
+      'created_at',
+      'updated_at',
+      'skus',
+    ];
+    const manageOnlyFields = ['audit_status', 'source_type', 'supplier_id', 'min_price_fen', 'audit_remark'];
+    const assertPublicGoodsDetail = (row: Json, label: string) => {
+      assert.equal(hasSensitivePrice(row), false, label + ' 不得返回成本价或最低控价');
+      for (const field of manageOnlyFields) {
+        assert.equal(Object.prototype.hasOwnProperty.call(row, field), false, label + ' 不得返回管理字段 ' + field);
+      }
+      for (const key of Object.keys(row)) {
+        assert.ok(publicGoodsFields.includes(key), label + ' 含非公开字段 ' + key);
+      }
+    };
+
+    const catUnauthRest = await call('GET', '/api/goods-library/categories');
+    assert.equal(catUnauthRest.status, 401, '未登录不得查询商品库分类');
+    const catUnauthKtt = await call('GET', '/api/ktt_group/goods_library/category/query');
+    assert.equal(catUnauthKtt.status, 401, '未登录不得查询 KTT 商品库分类');
+    const catMember = await call('GET', '/api/goods-library/categories', member);
+    assert.equal(catMember.status, 403, '团员不得查询商品库分类');
+
+    const catACreated = await call('POST', '/api/goods-library/categories', capA, { name: '团长A私有分类' });
+    assert.equal(catACreated.status, 201, JSON.stringify(catACreated.body));
+    const catACreatedId = Number(catACreated.result.id || catACreated.result.category_id);
+    const catBCreated = await call('POST', '/api/goods-library/categories', capB, { name: '团长B私有分类' });
+    assert.equal(catBCreated.status, 201, JSON.stringify(catBCreated.body));
+    const catBCreatedId = Number(catBCreated.result.id || catBCreated.result.category_id);
+
+    const catAList = await call('GET', '/api/goods-library/categories', capA);
+    assert.equal(catAList.status, 200, JSON.stringify(catAList.body));
+    const catAIds = ((catAList.result.list || []) as Json[]).map((c) => Number(c.id || c.category_id));
+    assert.ok(catAIds.includes(catACreatedId), '团长A应看到自己的分类');
+    assert.equal(catAIds.includes(catBCreatedId), false, '团长A不得看到团长B的分类');
+    assert.equal(catAIds.includes(28407218), false, '团长A不得看到其他团长的种子分类');
+
+    const catBKtt = await call('GET', '/api/ktt_group/goods_library/category/query', capB);
+    assert.equal(catBKtt.status, 200, JSON.stringify(catBKtt.body));
+    const catBIds = ((catBKtt.result.list || []) as Json[]).map((c) => Number(c.category_id || c.id));
+    assert.ok(catBIds.includes(catBCreatedId), '团长B应看到自己的分类');
+    assert.equal(catBIds.includes(catACreatedId), false, '团长B不得看到团长A的分类');
+
+    const memberCreateGoods = await call('POST', '/api/goods', member, { title: '团员越权建品', priceFen: 1990, stock: 3 });
+    assert.equal(memberCreateGoods.status, 403, JSON.stringify(memberCreateGoods.body));
+
+    assert.equal(Object.prototype.hasOwnProperty.call(goodsA.result, 'cost_price_fen'), false, 'POST /api/goods 回包不得返回成本价');
+    const putA = await call('PUT', '/api/goods/' + goodsAId, capA, { title: '团长A自建苹果改价', priceFen: 3890 });
+    assert.equal(putA.status, 200, JSON.stringify(putA.body));
+    assert.equal(Object.prototype.hasOwnProperty.call(putA.result, 'cost_price_fen'), false, 'PUT /api/goods 回包不得返回成本价');
+    const storedCost = db.get<{ cost_price_fen: number }>('SELECT cost_price_fen FROM goods WHERE id = ?', [goodsAId]);
+    assert.equal(Number(storedCost?.cost_price_fen), 1800, '写接口回包剥离成本价后库内成本价仍保留');
+
+    const capAOwnDetail = await call('GET', '/api/goods/' + goodsAId, capA);
+    assert.equal(capAOwnDetail.status, 200, JSON.stringify(capAOwnDetail.body));
+    assert.equal(Object.prototype.hasOwnProperty.call(capAOwnDetail.result, 'cost_price_fen'), false, '团长管理详情不得返回成本价');
+    assert.equal(String(capAOwnDetail.result.audit_status || ''), 'approved', '所属团长应读到管理详情');
+
+    const capAReadB = await call('GET', '/api/goods/' + goodsBId, capA);
+    assert.equal(capAReadB.status, 200, JSON.stringify(capAReadB.body));
+    assertPublicGoodsDetail(capAReadB.result, '团长读取其他团长已上架商品');
+
+    db.run('UPDATE goods SET status = 2 WHERE id = ?', [goodsBId]);
+    const capAReadBOff = await call('GET', '/api/goods/' + goodsBId, capA);
+    assert.equal(capAReadBOff.status, 404, '团长不得读取其他团长未上架商品的管理详情');
+    db.run('UPDATE goods SET status = 1 WHERE id = ?', [goodsBId]);
+
+    const anonDetail = await call('GET', '/api/goods/' + goodsAId);
+    assert.equal(anonDetail.status, 200);
+    assertPublicGoodsDetail(anonDetail.result, '公开浏览商品详情');
+
+    const adminDetail = await call('GET', '/api/goods/' + goodsAId, admin);
+    assert.equal(adminDetail.status, 200, JSON.stringify(adminDetail.body));
+    assert.equal(Number(adminDetail.result.cost_price_fen), 1800, '有权限的平台管理员可读成本价');
+
     console.log('list-auth smoke tests passed');
   } finally {
     await app.close();

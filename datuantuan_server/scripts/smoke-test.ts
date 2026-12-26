@@ -53,11 +53,16 @@ async function run() {
     assert.equal(supCatRes.json().result.category_list.length, 25);
     const firstSupplierCatId = supCatRes.json().result.category_list[0].category_id;
 
-    const libCatRes = await app.inject({
+    const libCatUnauthRes = await app.inject({
       method: 'GET',
       url: '/api/ktt_group/goods_library/category/query',
     });
-    assert.equal(libCatRes.json().result.category_name_list.length, 6);
+    assert.equal(libCatUnauthRes.statusCode, 401);
+    const libCatRestUnauthRes = await app.inject({
+      method: 'GET',
+      url: '/api/goods-library/categories',
+    });
+    assert.equal(libCatRestUnauthRes.statusCode, 401);
 
     // 3. Auth guard & dev login
     const unauthRes = await app.inject({ method: 'GET', url: '/api/auth/me' });
@@ -83,6 +88,14 @@ async function run() {
     const meRes = await app.inject({ method: 'GET', url: '/api/auth/me', headers: authHeaders });
     assert.equal(meRes.statusCode, 200);
     assert.equal(meRes.json().result.realName, '尹祥');
+
+    const libCatRes = await app.inject({
+      method: 'GET',
+      url: '/api/ktt_group/goods_library/category/query',
+      headers: authHeaders,
+    });
+    assert.equal(libCatRes.statusCode, 200);
+    assert.equal(libCatRes.json().result.category_name_list.length, 6);
 
     // 4. Goods CRUD + write-then-read
     const createGoodsRes = await app.inject({
@@ -382,6 +395,7 @@ async function run() {
     const kttLibCatRes = await app.inject({
       method: 'GET',
       url: '/api/ktt_group/goods_library/category/query?is_show_goods_count=true',
+      headers: authHeaders,
     });
     assert.equal(kttLibCatRes.statusCode, 200);
     const kttLibBody = kttLibCatRes.json().result;
