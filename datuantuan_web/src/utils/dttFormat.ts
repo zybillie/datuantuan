@@ -24,6 +24,11 @@ export function formatChinaDate(date: Date = new Date()): string {
     return `${p.year}-${p.month}-${p.day}`
 }
 
+/** Asia/Shanghai calendar month: YYYY-MM */
+export function formatChinaMonth(date: Date = new Date()): string {
+    return formatChinaDate(date).slice(0, 7)
+}
+
 /** Asia/Shanghai datetime: YYYY-MM-DD HH:mm:ss */
 export function formatChinaDateTime(date: Date = new Date()): string {
     const p = chinaParts(date)
@@ -47,22 +52,50 @@ export function chinaDateRangeDaysAgo(days: number, now: Date = new Date()): [st
     return [formatChinaDate(startInstant), end]
 }
 
+/** Inclusive UTC+8 datetime range covering today and the previous `days` calendar days. */
+export function chinaDateTimeRangeDaysAgo(days: number, now: Date = new Date()): [string, string] {
+    const [start, end] = chinaDateRangeDaysAgo(days, now)
+    return [`${start} 00:00:00`, `${end} 23:59:59`]
+}
+
+/** Inclusive UTC+8 datetime range for the current calendar day. */
+export function chinaTodayDateTimeRange(now: Date = new Date()): [string, string] {
+    return chinaDateTimeRangeDaysAgo(0, now)
+}
+
+/** Last `count` UTC+8 calendar dates, oldest first, ending today. */
+export function chinaLastNDates(count: number, now: Date = new Date()): string[] {
+    const safeCount = Number.isFinite(count) ? Math.max(1, Math.floor(count)) : 1
+    const dates: string[] = []
+    for (let i = safeCount - 1; i >= 0; i--) {
+        dates.push(chinaDateRangeDaysAgo(i, now)[0])
+    }
+    return dates
+}
+
+/** First and last calendar dates of a YYYY-MM month in UTC+8. */
+export function chinaMonthDateRange(month: string): [string, string] {
+    const match = /^(\d{4})-(\d{2})$/.exec(String(month || '').trim())
+    const resolved = match ? `${match[1]}-${match[2]}` : formatChinaMonth()
+    const year = Number(resolved.slice(0, 4))
+    const mon = Number(resolved.slice(5, 7))
+    const lastDay = new Date(year, mon, 0).getDate()
+    return [`${resolved}-01`, `${resolved}-${String(lastDay).padStart(2, '0')}`]
+}
+
 /** Inclusive Asia/Shanghai month range for YYYY-MM. */
 export function chinaMonthRange(yearMonth: string): [string, string] {
-    const matched = /^(\d{4})-(\d{2})$/.exec(String(yearMonth || '').trim())
-    if (!matched) {
-        const today = formatChinaDate()
-        return chinaMonthRange(today.slice(0, 7))
-    }
-    const year = Number(matched[1])
-    const month = Number(matched[2])
-    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate()
-    const mm = String(month).padStart(2, '0')
-    return [`${year}-${mm}-01`, `${year}-${mm}-${String(lastDay).padStart(2, '0')}`]
+    return chinaMonthDateRange(yearMonth)
 }
 
 export function chinaYesterday(now: Date = new Date()): string {
     return chinaDateRangeDaysAgo(1, now)[0]
+}
+
+/** UTC+8 datetime `days` after `now`. */
+export function chinaDateTimeAfterDays(days: number, now: Date = new Date()): string {
+    const safeDays = Number.isFinite(days) ? Math.floor(days) : 0
+    return formatChinaDateTime(new Date(now.getTime() + safeDays * 24 * 60 * 60 * 1000))
 }
 
 const CSV_FORMULA_PREFIX = /^[=+\-@\t\r]/

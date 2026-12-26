@@ -47,6 +47,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { formatChinaDateTimeMinute } from '@/utils/dttFormat'
 
 interface CrmUserRow {
     userNo: string
@@ -87,8 +88,8 @@ const rows = computed<CrmUserRow[]>(() => {
             payAmount: 1.0,
             groupCount: 1,
             viewCount: 1,
-            lastView: '2026-12-23 11:32',
-            lastOrder: '2026-12-23 11:32',
+            lastView: formatChinaDateTimeMinute(),
+            lastOrder: formatChinaDateTimeMinute(),
             remark: ''
         }
     ]

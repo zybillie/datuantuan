@@ -262,7 +262,7 @@ function mapMember(row: Record<string, any>): MembershipMember {
     phone: str(row.phone),
     realName: str(row.real_name ?? row.realName),
     levelId: num(row.level_id ?? row.levelId),
-    levelName: str(row.level_name ?? row.levelName) || '普通会员',
+    levelName: str(row.level_name ?? row.levelName),
     growthValue: num(row.growth_value ?? row.growthValue),
     pointsBalance: num(row.points_balance ?? row.pointsBalance),
     totalPointsEarned: num(row.total_points_earned ?? row.totalPointsEarned),
@@ -341,10 +341,20 @@ function mapPage<T>(result: unknown, mapper: (row: Record<string, any>) => T, fa
   }
 }
 
+function assertListPayload(result: unknown, label: string): Record<string, any> {
+  if (Array.isArray(result)) return { list: result, total: result.length }
+  const rec = asRecord(result)
+  if (!Array.isArray(rec.list)) {
+    throw new Error(`${label}接口返回异常`)
+  }
+  return rec
+}
+
 export async function fetchMembershipLevels(): Promise<{ total: number; list: MembershipLevel[] }> {
   const result = await apiRequest<Record<string, any>>({ url: '/api/membership/levels', method: 'GET' })
-  const list = pickList(result).map((item) => mapLevel(asRecord(item)))
-  return { total: num(asRecord(result).total, list.length), list }
+  const rec = assertListPayload(result, '会员等级')
+  const list = rec.list.map((item: unknown) => mapLevel(asRecord(item)))
+  return { total: num(rec.total, list.length), list }
 }
 
 export async function createMembershipLevel(payload: MembershipLevelPayload): Promise<MembershipLevel> {
@@ -383,7 +393,26 @@ export async function fetchMembershipMembers(query: MembershipMemberQuery = {}):
     method: 'GET',
     params,
   })
-  return mapPage(result, mapMember, Number(params.page), Number(params.pageSize))
+  const rec = assertListPayload(result, '会员列表')
+  return mapPage(rec, mapMember, Number(params.page), Number(params.pageSize))
+}
+
+export async function fetchAllMembershipMembers(
+  query: Omit<MembershipMemberQuery, 'page' | 'pageSize'> = {},
+): Promise<MembershipMember[]> {
+  const pageSize = 100
+  const members: MembershipMember[] = []
+  let page = 1
+  let total = Number.POSITIVE_INFINITY
+  while (members.length < total) {
+    const result = await fetchMembershipMembers({ ...query, page, pageSize })
+    members.push(...result.list)
+    total = result.total
+    if (!result.list.length) break
+    page += 1
+    if (page > 100) break
+  }
+  return members
 }
 
 export async function adjustMemberPoints(userId: number, payload: PointsAdjustPayload): Promise<PointsAdjustResult> {
@@ -400,7 +429,7 @@ export async function adjustMemberPoints(userId: number, payload: PointsAdjustPa
       captainId: num(account.captain_id ?? account.captainId),
       userId: num(account.user_id ?? account.userId),
       levelId: num(account.level_id ?? account.levelId),
-      levelName: str(account.level_name ?? account.levelName) || '普通会员',
+      levelName: str(account.level_name ?? account.levelName),
       growthValue: num(account.growth_value ?? account.growthValue),
       pointsBalance: num(account.points_balance ?? account.pointsBalance),
       totalPointsEarned: num(account.total_points_earned ?? account.totalPointsEarned),
@@ -474,6 +503,22 @@ export async function fetchPointsOrders(query: PointsOrderQuery = {}): Promise<P
     params,
   })
   return mapPage(result, mapOrder, Number(params.page), Number(params.pageSize))
+}
+
+/** 拉取当前团长全部积分商城订单，供本页按原图筛选项做前端过滤。后端单页上限 100。 */
+export async function fetchAllPointsOrders(): Promise<PointsOrder[]> {
+  const pageSize = 100
+  const all: PointsOrder[] = []
+  let page = 1
+  let total = Infinity
+  while (all.length < total && page <= 50) {
+    const result = await fetchPointsOrders({ page, pageSize })
+    all.push(...result.list)
+    total = result.total
+    if (!result.list.length) break
+    page += 1
+  }
+  return all
 }
 
 export async function shipPointsOrder(id: number, payload: { expressCompany?: string; expressNo?: string }): Promise<PointsOrder> {

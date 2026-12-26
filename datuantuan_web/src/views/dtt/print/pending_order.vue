@@ -306,6 +306,7 @@ import { ElMessage } from 'element-plus'
 import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
 import { type PrintOrderItem } from '@/api/dtt/logisticsSupply'
 import { fetchOrders, type OrderRecord } from '@/api/dtt/orders'
+import { chinaDateTimeRangeDaysAgo } from '@/utils/dttFormat'
 
 const router = useRouter()
 const topTab = ref<'print' | 'template' | 'account'>('print')
@@ -371,8 +372,8 @@ const query = reactive({
     activityTitle: '',
     printStatus: '未打印',
     shipStatus: '未发货',
-    startTime: '2026-12-20 00:00:00',
-    endTime: '2026-12-22 23:59:59',
+    startTime: chinaDateTimeRangeDaysAgo(2)[0],
+    endTime: chinaDateTimeRangeDaysAgo(2)[1],
     timePreset: '最近3天',
     orderType: '全部订单',
     orderStatus: '未取消',
@@ -418,6 +419,10 @@ function handleReset() {
     query.province = ''
     query.remarkType = ''
     query.expressNo = ''
+    const [startTime, endTime] = chinaDateTimeRangeDaysAgo(2)
+    query.startTime = startTime
+    query.endTime = endTime
+    query.timePreset = '最近3天'
 }
 
 function handlePrintSingle(_row: PrintOrderItem) {

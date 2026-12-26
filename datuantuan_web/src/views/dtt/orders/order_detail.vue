@@ -239,7 +239,7 @@ import { fetchOrders, updateOrdersStore, applyAftersaleRemote, reviewAftersaleRe
 const route = useRoute()
 
 const allOrders = ref<OrderRecord[]>([])
-const notFound = ref(false)
+const notFound = ref(true)
 const requestedSn = ref('')
 const showFullName = ref(false)
 const showFullAddress = ref(false)
@@ -276,7 +276,7 @@ const fallbackOrder: OrderRecord = {
     refundAmount: 0,
     logisticsType: '团长自提',
     remark: '',
-    orderTime: '2026-12-23 14:22:18',
+    orderTime: '',
     orderStatus: '待发货',
     aftersaleStatus: '无售后',
     shipUrgency: '正常',

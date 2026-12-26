@@ -31,7 +31,7 @@
             <div class="meta-bar">
                 <span class="meta-text">已筛选{{ rows.length }}条</span>
                 <el-checkbox v-model="hideSummary" border size="small">不显示合计值</el-checkbox>
-                <span class="update-hint">数据更新时间：2026-12-21</span>
+                <span class="update-hint">数据更新时间：{{ dataUpdatedAt }}</span>
             </div>
 
             <el-table :data="rows" border :show-summary="!hideSummary && rows.length > 0" empty-text="暂无数据" class="dc-table">
@@ -73,6 +73,7 @@
 import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { QuestionFilled } from '@element-plus/icons-vue'
+import { formatChinaDate } from '@/utils/dttFormat'
 
 const activeTab = ref('overview')
 const timeOptions = ['昨日', '近3天', '近7天', '本月', '自然月']
@@ -98,6 +99,7 @@ const query = reactive({
 const hideSummary = ref(false)
 const rows = ref<any[]>([])
 const pageSize = ref(20)
+const dataUpdatedAt = ref(formatChinaDate())
 
 function handleSearch() {
     ElMessage.success('已按筛选条件查询供货商数据')

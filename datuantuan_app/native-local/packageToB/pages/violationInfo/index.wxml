@@ -1,6 +1,6 @@
 <view style="padding: 24rpx;">
   <view wx:if="{{loading && !list.length}}" style="padding: 80rpx 0; text-align: center; color: #999;">加载中...</view>
-  <view wx:elif="{{error && !list.length}}" style="padding: 80rpx 0; text-align: center; color: #999;">{{error}}</view>
+  <view wx:elif="{{error && !list.length}}" bindtap="retryLoad" style="padding: 80rpx 0; text-align: center; color: #999;">{{error}}</view>
   <view wx:elif="{{empty}}" style="padding: 80rpx 0; text-align: center; color: #999;">暂无违规信息</view>
   <view wx:for="{{list}}" wx:key="id" style="background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx;">
     <view style="display: flex; justify-content: space-between;">
@@ -13,12 +13,15 @@
     <view wx:if="{{item.appealReason}}" style="margin-top: 8rpx; font-size: 26rpx; color: #555;">申诉：{{item.appealReason}}</view>
     <view wx:if="{{item.canAppeal}}" bindtap="openAppeal" data-id="{{item.id}}" style="margin-top: 16rpx; color: #07C160; font-size: 26rpx;">提交申诉</view>
   </view>
-  <view wx:if="{{list.length && !hasMore && !loading}}" style="text-align: center; color: #999; padding: 20rpx;">没有更多了</view>
+  <view wx:if="{{list.length && loading}}" style="text-align: center; color: #999; padding: 20rpx;">加载中...</view>
+  <view wx:if="{{list.length && !hasMore && !loading && !error}}" style="text-align: center; color: #999; padding: 20rpx;">没有更多了</view>
+  <view wx:if="{{error && list.length}}" bindtap="retryLoad" style="text-align: center; color: #d33; padding: 20rpx;">{{error}}，点击重试</view>
   <view wx:if="{{appealId}}" style="position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 24rpx; box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.06);">
-    <textarea value="{{appealReason}}" bindinput="onReason" placeholder="请填写申诉理由" style="width: 100%; height: 160rpx; background: #f7f7f7; padding: 16rpx;"></textarea>
+    <textarea value="{{appealReason}}" bindinput="onReason" placeholder="请填写申诉理由" disabled="{{appealSubmitting}}" style="width: 100%; height: 160rpx; background: #f7f7f7; padding: 16rpx;"></textarea>
+    <view style="margin-top: 12rpx; font-size: 24rpx; color: #888;">当前页面未提供材料上传，本次申诉不附带证据材料。</view>
     <view style="display: flex; margin-top: 16rpx;">
-      <view bindtap="cancelAppeal" style="flex: 1; text-align: center; padding: 18rpx; color: #666;">取消</view>
-      <view bindtap="submitAppeal" style="flex: 1; text-align: center; padding: 18rpx; color: #07C160;">提交</view>
+      <view bindtap="cancelAppeal" style="flex: 1; text-align: center; padding: 18rpx; color: {{appealSubmitting ? '#bbb' : '#666'}};">取消</view>
+      <view bindtap="submitAppeal" style="flex: 1; text-align: center; padding: 18rpx; color: {{appealSubmitting ? '#bbb' : '#07C160'}};">{{appealSubmitting ? '提交中...' : '提交'}}</view>
     </view>
   </view>
 </view>

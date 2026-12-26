@@ -345,6 +345,57 @@ async function run() {
     assert.equal(shareCfg.status, 400);
     step('复制帮卖下单生成分佣流水；分享帮卖禁止自由定价');
 
+    // ---------- 买家 POST /api/orders 帮卖归属与平台自卖/帮卖 GMV ----------
+    {
+      const buyer = await devLogin(9301);
+      const dashBefore = await call('GET', '/api/platform/dashboard/summary', admin);
+      assert.equal(dashBefore.status, 200);
+      const selfBefore = Number(dashBefore.result.gmv.self_gross_gmv_fen);
+      const resellBefore = Number(dashBefore.result.gmv.resell_gross_gmv_fen);
+
+      const copyOrder = await call('POST', '/api/orders', buyer, {
+        activityId: 8203,
+        receiverName: '帮卖买家',
+        receiverPhone: '13900139301',
+        receiverAddress: '上海市浦东新区',
+        items: [{ goodsId: 8111, quantity: 1 }],
+      });
+      assert.equal(copyOrder.status, 201, JSON.stringify(copyOrder.body));
+      assert.equal(Number(copyOrder.result.supply_captain_id), 9101);
+      assert.equal(Number(copyOrder.result.resell_captain_id), 9201);
+      assert.equal(copyOrder.result.resell_mode, 'copy');
+      const copyPaid = Number(copyOrder.result.paid_amount_fen);
+      assert.ok(copyPaid > 0);
+
+      const shareOrder = await call('POST', '/api/orders', buyer, {
+        activityId: 8204,
+        items: [{ goodsId: 8111, quantity: 1 }],
+      });
+      assert.equal(shareOrder.status, 201, JSON.stringify(shareOrder.body));
+      assert.equal(Number(shareOrder.result.supply_captain_id), 9101);
+      assert.equal(Number(shareOrder.result.resell_captain_id), 9202);
+      assert.equal(shareOrder.result.resell_mode, 'share');
+      const sharePaid = Number(shareOrder.result.paid_amount_fen);
+      assert.ok(sharePaid > 0);
+
+      const selfOrder = await call('POST', '/api/orders', buyer, {
+        activityId: 8201,
+        items: [{ goodsId: 8111, quantity: 1 }],
+      });
+      assert.equal(selfOrder.status, 201, JSON.stringify(selfOrder.body));
+      assert.equal(Number(selfOrder.result.supply_captain_id), 9101);
+      assert.equal(Number(selfOrder.result.resell_captain_id), 0);
+      assert.equal(selfOrder.result.resell_mode, 'none');
+      const selfPaid = Number(selfOrder.result.paid_amount_fen);
+      assert.ok(selfPaid > 0);
+
+      const dashAfter = await call('GET', '/api/platform/dashboard/summary', admin);
+      assert.equal(dashAfter.status, 200);
+      assert.equal(Number(dashAfter.result.gmv.self_gross_gmv_fen), selfBefore + selfPaid);
+      assert.equal(Number(dashAfter.result.gmv.resell_gross_gmv_fen), resellBefore + copyPaid + sharePaid);
+      step('POST /api/orders 写入帮卖归属，复制/分享帮卖计入帮卖 GMV，自卖团仍计入自卖 GMV');
+    }
+
     // ---------- 复制帮卖 ----------
     const copy = await call('POST', '/api/resell/activities/8202/copy', reseller, {});
     assert.equal(copy.status, 200, JSON.stringify(copy.body));

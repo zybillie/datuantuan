@@ -2,12 +2,130 @@ import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireSupplier } from '../middleware/auth.js';
+import { requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
+const requireSupplierAccount = requireRoles('supplier');
+
 function isAdminUser(db: DatabaseClient, request: FastifyRequest): boolean {
   return request.authUser?.role === 'admin' || Boolean(request.authUser && resolvePlatformActor(db, request.authUser));
+}
+
+const SUPPLIER_ORDER_OWNED_SQL = `EXISTS (
+  SELECT 1 FROM order_items oi
+  JOIN goods g ON g.id = oi.goods_id
+  WHERE oi.order_id = o.id AND COALESCE(g.supplier_id, 0) = ?
+)`;
+
+function maskReceiverPhone(phone: string): string {
+  const digits = phone.trim();
+  if (!digits) return '';
+  if (digits.length < 7) return '****';
+  return `${digits.slice(0, 3)}****${digits.slice(-4)}`;
+}
+
+function maskReceiverName(name: string): string {
+  const s = name.trim();
+  if (!s) return '';
+  return `${s.slice(0, 1)}${'*'.repeat(Math.max(1, s.length - 1))}`;
+}
+
+function maskReceiverAddress(address: string): string {
+  const s = address.trim();
+  if (!s) return '';
+  if (s.length <= 4) return '****';
+  return `${s.slice(0, 4)}****`;
+}
+
+function receiverFieldsForFulfillment(order: Record<string, unknown>) {
+  const pendingShip = Number(order.status) === 20;
+  const name = String(order.receiver_name || '');
+  const phone = String(order.receiver_phone || '');
+  const address = String(order.receiver_address || '');
+  if (pendingShip) {
+    return { receiverName: name, receiverPhone: phone, receiverAddress: address };
+  }
+  return {
+    receiverName: maskReceiverName(name),
+    receiverPhone: maskReceiverPhone(phone),
+    receiverAddress: maskReceiverAddress(address),
+  };
+}
+
+function resolveGoodsSupplyPriceFen(
+  db: DatabaseClient,
+  supplierId: number,
+  goods: { cost_price_fen?: unknown; title?: unknown; goods_title?: unknown },
+): number {
+  const cost = Number(goods.cost_price_fen || 0);
+  if (cost > 0) return cost;
+  const title = String(goods.title || goods.goods_title || '').trim();
+  if (!title) return 0;
+  const row = db.get<{ supply_price_fen: number }>(
+    'SELECT supply_price_fen FROM supplier_goods WHERE supplier_id = ? AND title = ? ORDER BY id DESC LIMIT 1',
+    [supplierId, title],
+  );
+  return Number(row?.supply_price_fen || 0);
+}
+
+function supplierOwnsOrder(db: DatabaseClient, orderId: number, supplierId: number): boolean {
+  const row = db.get<{ c: number }>(
+    `SELECT COUNT(*) AS c
+     FROM order_items oi
+     JOIN goods g ON g.id = oi.goods_id
+     WHERE oi.order_id = ? AND COALESCE(g.supplier_id, 0) = ?`,
+    [orderId, supplierId],
+  );
+  return Number(row?.c ?? 0) > 0;
+}
+
+function supplierOrderMoney(db: DatabaseClient, supplierId: number, order: Record<string, unknown>) {
+  const items = db.all<Record<string, unknown>>(
+    `SELECT oi.id, oi.goods_id, oi.goods_title, oi.sku_name, oi.price_fen, oi.quantity, oi.subtotal_fen,
+            g.cost_price_fen, g.title AS goods_real_title
+     FROM order_items oi
+     JOIN goods g ON g.id = oi.goods_id
+     WHERE oi.order_id = ? AND COALESCE(g.supplier_id, 0) = ?
+     ORDER BY oi.id ASC`,
+    [Number(order.id), supplierId],
+  );
+  const mapped = items.map((it) => {
+    const quantity = Number(it.quantity || 1);
+    const supplyPriceFen = resolveGoodsSupplyPriceFen(db, supplierId, {
+      cost_price_fen: it.cost_price_fen,
+      title: it.goods_real_title,
+      goods_title: it.goods_title,
+    });
+    return {
+      id: Number(it.id),
+      goodsId: Number(it.goods_id),
+      goodsTitle: String(it.goods_title || ''),
+      skuName: String(it.sku_name || ''),
+      priceFen: Number(it.price_fen || 0),
+      quantity,
+      subtotalFen: Number(it.subtotal_fen || 0),
+      supplyPriceFen,
+      supplySubtotalFen: supplyPriceFen * quantity,
+    };
+  });
+  const retailAmountFen = mapped.reduce((sum, it) => sum + it.subtotalFen, 0);
+  const grossSupplyFen = mapped.reduce((sum, it) => sum + it.supplySubtotalFen, 0);
+  const orderRetailFen = Number(order.paid_amount_fen || order.total_amount_fen || 0);
+  const orderRefundFen = Number(order.refund_amount_fen || 0);
+  const refundShareFen =
+    orderRetailFen > 0 ? Math.round((orderRefundFen * retailAmountFen) / orderRetailFen) : 0;
+  const remainRetailFen = Math.max(0, retailAmountFen - refundShareFen);
+  const supplyAmountFen =
+    retailAmountFen > 0 ? Math.round((grossSupplyFen * remainRetailFen) / retailAmountFen) : Math.max(0, grossSupplyFen);
+  const totalQuantity = mapped.reduce((sum, it) => sum + it.quantity, 0);
+  return {
+    items: mapped,
+    retailAmountFen,
+    supplyAmountFen,
+    refundAmountFen: refundShareFen,
+    totalQuantity,
+  };
 }
 
 function formatSupplierGoods(row: Record<string, unknown> | undefined) {
@@ -216,7 +334,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 5. 供应商结算单列表
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/settlements',
-    { preHandler: requireSupplier },
+    { preHandler: requireSupplierSettlements },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
       const admin = isAdminUser(db, request);
@@ -294,7 +412,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       orderCount?: number;
       amountFen?: number;
     };
-  }>('/api/supplier/settlements', { preHandler: requireSupplier }, async (request, reply) => {
+  }>('/api/supplier/settlements', { preHandler: requireSupplierSettlements }, async (request, reply) => {
     const b = request.body || {};
     const periodStart = String(b.periodStart || '').trim();
     const periodEnd = String(b.periodEnd || '').trim();
@@ -334,7 +452,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 7. 确认供应商结算单已结算
   app.put<{ Params: { id: string } }>(
     '/api/supplier/settlements/:id/settle',
-    { preHandler: requireSupplier },
+    { preHandler: requireSupplierSettlements },
     async (request, reply) => {
       if (!isAdminUser(db, request)) {
         return reply.code(403).send(fail(40302, '仅平台管理员可确认供应商结算完成'));
@@ -733,21 +851,15 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
     },
   );
 
-  // 9. 供应商采购单列表（基于真实订单与商品明细聚合）
+  // 9. 供应商采购单列表（按 goods.supplier_id 隔离，金额取真实供货价并扣减退款）
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/purchase-orders',
-    { preHandler: requireSupplier },
+    { preHandler: requireSupplierAccount },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
-      const where: string[] = ['1=1'];
-      const params: SqlValue[] = [];
-      if (!isAdminUser(db, request)) {
-        const uid = request.authUser!.userId;
-        where.push(
-          '(o.captain_id = ? OR EXISTS (SELECT 1 FROM order_items oi JOIN goods g ON g.id = oi.goods_id WHERE oi.order_id = o.id AND g.captain_id = ?))',
-        );
-        params.push(uid, uid);
-      }
+      const supplierId = request.authUser!.userId;
+      const where: string[] = [SUPPLIER_ORDER_OWNED_SQL];
+      const params: SqlValue[] = [supplierId];
 
       if (request.query.status !== undefined && request.query.status !== '') {
         where.push('o.status = ?');
@@ -776,13 +888,8 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       );
 
       const list = orderRows.map((o) => {
-        const items = db.all<Record<string, unknown>>(
-          'SELECT id, goods_id, goods_title, sku_name, price_fen, quantity, subtotal_fen FROM order_items WHERE order_id = ? ORDER BY id ASC',
-          [Number(o.id)],
-        );
-        const totalQuantity = items.reduce((sum, it) => sum + Number(it.quantity || 0), 0);
-        const retailAmountFen = Number(o.paid_amount_fen || o.total_amount_fen || 0);
-        const supplyAmountFen = Math.round(retailAmountFen * 0.78);
+        const money = supplierOrderMoney(db, supplierId, o);
+        const receiver = receiverFieldsForFulfillment(o);
         return {
           id: Number(o.id),
           purchaseOrderSn: `PO-${String(o.order_sn || o.id)}`,
@@ -791,44 +898,112 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
           captainId: Number(o.captain_id || 1),
           captainName: String(o.captain_shop_name || o.captain_nickname || '大团团精选店'),
           buyerNickname: String(o.buyer_nickname || ''),
-          receiverName: String(o.receiver_name || ''),
-          receiverPhone: String(o.receiver_phone || ''),
-          receiverAddress: String(o.receiver_address || ''),
+          receiverName: receiver.receiverName,
+          receiverPhone: receiver.receiverPhone,
+          receiverAddress: receiver.receiverAddress,
           status: Number(o.status || 20),
           expressCompany: String(o.express_company || ''),
           expressNo: String(o.express_no || ''),
-          totalQuantity,
-          retailAmountFen,
-          supplyAmountFen,
-          refundAmountFen: Number(o.refund_amount_fen || 0),
-          items: items.map((it) => ({
-            id: Number(it.id),
-            goodsId: Number(it.goods_id),
-            goodsTitle: String(it.goods_title || ''),
-            skuName: String(it.sku_name || ''),
-            priceFen: Number(it.price_fen || 0),
-            quantity: Number(it.quantity || 1),
-            subtotalFen: Number(it.subtotal_fen || 0),
+          totalQuantity: money.totalQuantity,
+          retailAmountFen: money.retailAmountFen,
+          supplyAmountFen: money.supplyAmountFen,
+          refundAmountFen: money.refundAmountFen,
+          items: money.items.map((it) => ({
+            id: it.id,
+            goodsId: it.goodsId,
+            goodsTitle: it.goodsTitle,
+            skuName: it.skuName,
+            priceFen: it.priceFen,
+            quantity: it.quantity,
+            subtotalFen: it.subtotalFen,
+            supplyPriceFen: it.supplyPriceFen,
+            supplySubtotalFen: it.supplySubtotalFen,
           })),
           createdAt: String(o.created_at || ''),
           updatedAt: String(o.updated_at || ''),
         };
       });
 
-      const summary = db.get<{ order_count: number; total_retail_fen: number }>(
-        `SELECT COUNT(*) AS order_count, COALESCE(SUM(paid_amount_fen), 0) AS total_retail_fen FROM orders o WHERE ${whereSql}`,
+      const summaryRows = db.all<Record<string, unknown>>(
+        `SELECT o.* FROM orders o WHERE ${whereSql}`,
         params,
       );
+      let totalRetailFen = 0;
+      let totalSupplyFen = 0;
+      for (const row of summaryRows) {
+        const money = supplierOrderMoney(db, supplierId, row);
+        totalRetailFen += money.retailAmountFen;
+        totalSupplyFen += money.supplyAmountFen;
+      }
       return ok({
         page,
         pageSize,
         total,
         summary: {
-          orderCount: Number(summary?.order_count ?? 0),
-          totalRetailFen: Number(summary?.total_retail_fen ?? 0),
-          totalSupplyFen: Math.round(Number(summary?.total_retail_fen ?? 0) * 0.78),
+          orderCount: total,
+          totalRetailFen,
+          totalSupplyFen,
         },
         list,
+      });
+    },
+  );
+
+  // 10. 供应商对自己的待发货采购单发货
+  app.post<{
+    Params: { id: string };
+    Body: {
+      expressCompany?: string;
+      expressNo?: string;
+      express_company?: string;
+      express_no?: string;
+    };
+  }>(
+    '/api/supplier/purchase-orders/:id/ship',
+    { preHandler: requireSupplierAccount },
+    async (request, reply) => {
+      const orderId = Number(request.params.id);
+      const supplierId = request.authUser!.userId;
+      const body = request.body || {};
+      const expressCompany = String(body.expressCompany ?? body.express_company ?? '').trim();
+      const expressNo = String(body.expressNo ?? body.express_no ?? '').trim();
+      if (!expressCompany || !expressNo) {
+        return reply.code(400).send(fail(40008, '快递公司和运单号不能为空'));
+      }
+
+      const order = db.get<Record<string, unknown>>('SELECT * FROM orders WHERE id = ?', [orderId]);
+      if (!order) {
+        return reply.code(404).send(fail(40404, '采购单不存在'));
+      }
+      if (!supplierOwnsOrder(db, orderId, supplierId)) {
+        return reply.code(403).send(fail(40303, '无权操作该采购单'));
+      }
+      if (Number(order.status) !== 20) {
+        return reply.code(400).send(fail(40006, '仅待发货采购单可发货'));
+      }
+
+      db.run(
+        `UPDATE orders
+         SET status = 30, express_company = ?, express_no = ?, shipped_at = datetime('now'), updated_at = datetime('now')
+         WHERE id = ?`,
+        [expressCompany, expressNo, orderId],
+      );
+      const updated = db.get<Record<string, unknown>>('SELECT * FROM orders WHERE id = ?', [orderId])!;
+      const money = supplierOrderMoney(db, supplierId, updated);
+      const receiver = receiverFieldsForFulfillment(updated);
+      return ok({
+        id: Number(updated.id),
+        orderId: Number(updated.id),
+        orderSn: String(updated.order_sn || ''),
+        status: Number(updated.status),
+        expressCompany: String(updated.express_company || ''),
+        expressNo: String(updated.express_no || ''),
+        shippedAt: String(updated.shipped_at || ''),
+        receiverName: receiver.receiverName,
+        receiverPhone: receiver.receiverPhone,
+        receiverAddress: receiver.receiverAddress,
+        supplyAmountFen: money.supplyAmountFen,
+        refundAmountFen: money.refundAmountFen,
       });
     },
   );
