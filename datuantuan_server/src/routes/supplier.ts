@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
+import { requireRoles, requireSupplier, requireSupplierGoods, requireSupplierSettlements } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
 
@@ -143,7 +143,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 1. 供应商商品列表
   app.get<{ Querystring: Record<string, unknown> }>(
     '/api/supplier/goods',
-    { preHandler: requireSupplier },
+    { preHandler: requireSupplierGoods },
     async (request) => {
       const { page, pageSize, offset } = parsePageParams(request.query);
       const where: string[] = ['1=1'];
@@ -182,7 +182,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
   // 2. 供应商商品详情
   app.get<{ Params: { id: string } }>(
     '/api/supplier/goods/:id',
-    { preHandler: requireSupplier },
+    { preHandler: requireSupplierGoods },
     async (request, reply) => {
       const id = Number(request.params.id);
       const row = db.get<Record<string, unknown>>('SELECT * FROM supplier_goods WHERE id = ?', [id]);
@@ -207,7 +207,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       stock?: number;
       properties?: unknown[];
     };
-  }>('/api/supplier/goods', { preHandler: requireSupplier }, async (request, reply) => {
+  }>('/api/supplier/goods', { preHandler: requireSupplierGoods }, async (request, reply) => {
     const b = request.body || {};
     const title = String(b.title || '').trim();
     const categoryId = Number(b.categoryId || 0);
@@ -265,7 +265,7 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
       properties?: unknown[];
       auditStatus?: number;
     };
-  }>('/api/supplier/goods/:id', { preHandler: requireSupplier }, async (request, reply) => {
+  }>('/api/supplier/goods/:id', { preHandler: requireSupplierGoods }, async (request, reply) => {
     const id = Number(request.params.id);
     const existing = db.get<Record<string, unknown>>('SELECT * FROM supplier_goods WHERE id = ?', [
       id,
