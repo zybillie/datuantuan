@@ -1,5 +1,5 @@
 <template>
-  <div class="sup-page-card">
+  <div class="sup-page-card" v-loading="loading">
     <IdentityTabsBar />
 
     <div class="sup-audit-line">
@@ -11,7 +11,7 @@
       <a href="javascript:;" class="sup-link-btn" @click.prevent="auditVisible = true">审核记录</a>
     </div>
 
-    <div class="sup-account-id">供货商账号ID：{{ account.supplierAuthId }}</div>
+    <div class="sup-account-id">供货商账号ID：{{ accountId }}</div>
 
     <div class="sup-section-title">企业基本信息</div>
 
@@ -33,11 +33,11 @@
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">电话号码</div>
-        <div class="sup-info-val">{{ phoneNumber }}</div>
+        <div class="sup-info-val" :class="{ 'sup-muted': !phoneNumber }">{{ phoneNumber || '未添加' }}</div>
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">微信账号</div>
-        <div class="sup-info-val">{{ wechatNumber }}</div>
+        <div class="sup-info-val" :class="{ 'sup-muted': !wechatNumber }">{{ wechatNumber || '未添加' }}</div>
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">1688主页</div>
@@ -107,7 +107,7 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button type="primary" @click="saveEdit">保存</el-button>
+        <el-button type="primary" :loading="saving" @click="saveEdit">保存</el-button>
         <el-button @click="editVisible = false">取消</el-button>
       </template>
     </el-dialog>
@@ -115,17 +115,21 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import IdentityTabsBar from './IdentityTabsBar.vue'
-import { SUPPLIER_ACCOUNT } from '@/api/supplier/trackAData'
+import { fetchAuthMe, type AuthUserInfo } from '@/api/dtt/realApi'
+import { apiRequest, setStoredUser } from '@/api/dtt/request'
 
 const router = useRouter()
-const account = SUPPLIER_ACCOUNT
 
-const phoneNumber = ref(account.phoneNumber)
-const wechatNumber = ref(account.wechatNumber)
+const accountId = ref('--')
+const phoneNumber = ref('')
+const wechatNumber = ref('')
+const profile = ref<AuthUserInfo | null>(null)
+const loading = ref(false)
+const saving = ref(false)
 
 const auditVisible = ref(false)
 const photoRuleVisible = ref(false)
@@ -133,13 +137,57 @@ const editVisible = ref(false)
 const editFormRef = ref<FormInstance>()
 
 const editForm = reactive({
-  phoneNumber: account.phoneNumber,
-  wechatNumber: account.wechatNumber,
+  phoneNumber: '',
+  wechatNumber: '',
 })
 
 const editRules: FormRules = {
   phoneNumber: [{ required: true, message: '请输入电话号码', trigger: 'blur' }],
   wechatNumber: [{ required: true, message: '请输入微信账号', trigger: 'blur' }],
+}
+
+function wechatStorageKey(userId: number) {
+  return `dtt_supplier_identity_wechat_${userId}`
+}
+
+function readStoredWechat(userId: number) {
+  try {
+    return String(localStorage.getItem(wechatStorageKey(userId)) || '').trim()
+  } catch {
+    return ''
+  }
+}
+
+function writeStoredWechat(userId: number, wechat: string) {
+  try {
+    if (wechat) localStorage.setItem(wechatStorageKey(userId), wechat)
+    else localStorage.removeItem(wechatStorageKey(userId))
+  } catch {
+    // ignore quota / private mode
+  }
+}
+
+function applyProfile(me: AuthUserInfo) {
+  profile.value = me
+  accountId.value = me.id ? String(me.id) : '--'
+  phoneNumber.value = String(me.phone || '').trim()
+  wechatNumber.value = me.id ? readStoredWechat(me.id) : ''
+}
+
+async function loadAccount() {
+  loading.value = true
+  try {
+    const me = await fetchAuthMe()
+    applyProfile(me)
+  } catch (err: any) {
+    profile.value = null
+    accountId.value = '--'
+    phoneNumber.value = ''
+    wechatNumber.value = ''
+    ElMessage.error(err?.message || '加载供货商账号失败')
+  } finally {
+    loading.value = false
+  }
 }
 
 function openEdit() {
@@ -150,14 +198,51 @@ function openEdit() {
 
 async function saveEdit() {
   if (!editFormRef.value) return
-  await editFormRef.value.validate((valid) => {
-    if (!valid) return
-    phoneNumber.value = editForm.phoneNumber.trim()
-    wechatNumber.value = editForm.wechatNumber.trim()
+  const valid = await editFormRef.value.validate().catch(() => false)
+  if (!valid) return
+
+  const nextPhone = editForm.phoneNumber.trim()
+  const nextWechat = editForm.wechatNumber.trim()
+  saving.value = true
+  try {
+    const current = profile.value || (await fetchAuthMe())
+    if (!current?.id || !current.nickname) {
+      throw new Error('当前登录账号信息不完整，无法保存')
+    }
+    const updated = await apiRequest<AuthUserInfo>({
+      url: '/api/auth/profile',
+      method: 'PUT',
+      data: {
+        nickname: current.nickname,
+        avatarUrl: current.avatarUrl || '',
+        phone: nextPhone,
+        realName: current.realName || '',
+        shopName: current.shopName || '',
+      },
+    })
+    writeStoredWechat(current.id, nextWechat)
+    const confirmed = await fetchAuthMe()
+    applyProfile({
+      ...confirmed,
+      phone: String(confirmed.phone || updated.phone || nextPhone),
+    })
+    wechatNumber.value = nextWechat
+    setStoredUser(confirmed)
+    if (String(confirmed.phone || '') !== nextPhone) {
+      throw new Error('电话号码未写入账号资料，请重试')
+    }
     editVisible.value = false
-    ElMessage.success('基本信息已更新（本地演示态）')
-  })
+    ElMessage.success('基本信息已更新')
+  } catch (err: any) {
+    ElMessage.error(err?.message || '保存基本信息失败')
+  } finally {
+    saving.value = false
+  }
 }
+
+onMounted(() => {
+  void loadAccount()
+})
 </script>
 
 <style scoped>
