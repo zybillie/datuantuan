@@ -8,7 +8,7 @@
     "start": "tsx src/index.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "smoke": "ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/platform-smoke-test.ts && tsx scripts/p0-hardening-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/wave1-p0-launch-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/wave2-membership-points-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/list-auth-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/pickup-auth-smoke-test.ts"
+    "smoke": "ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/platform-smoke-test.ts && tsx scripts/p0-hardening-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/wave1-p0-launch-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/wave2-membership-points-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/list-auth-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/pickup-auth-smoke-test.ts && ALLOW_DEV_LOGIN=true RATE_LIMIT_DISABLED=true tsx scripts/supplier-data-center-smoke-test.ts"
   },
   "dependencies": {
     "@fastify/cors": "^9.0.1",
