@@ -240,6 +240,21 @@
         </div>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="shipDialogVisible" title="批量发货" width="460px">
+      <el-form label-width="88px">
+        <el-form-item label="快递公司">
+          <el-input v-model="shipForm.expressCompany" placeholder="请输入快递公司" />
+        </el-form-item>
+        <el-form-item label="运单号">
+          <el-input v-model="shipForm.expressNo" placeholder="请输入运单号" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="shipDialogVisible = false">取消</el-button>
+        <el-button type="primary" color="#2d68f2" :loading="shipping" @click="confirmBatchShip">确认发货</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -277,6 +292,12 @@ const selectedRows = ref<any[]>([])
 const total = ref(0)
 const pageSize = ref(20)
 const phoneNoticeVisible = ref(false)
+const shipDialogVisible = ref(false)
+const shipping = ref(false)
+const shipForm = reactive({
+  expressCompany: '',
+  expressNo: '',
+})
 
 const createDefaultFilters = () => ({
   orderSn: '',
@@ -359,7 +380,52 @@ const handleBatchAction = (name: string) => {
 }
 
 const handleBatchShip = () => {
-  ElMessage.error('发货功能暂不可用')
+  if (selectedRows.value.length === 0) {
+    ElMessage.warning('请先选择需要发货的订单')
+    return
+  }
+  shipForm.expressCompany = ''
+  shipForm.expressNo = ''
+  shipDialogVisible.value = true
+}
+
+const confirmBatchShip = async () => {
+  const expressCompany = shipForm.expressCompany.trim()
+  const expressNo = shipForm.expressNo.trim()
+  if (!expressCompany || !expressNo) {
+    ElMessage.error('快递公司和运单号不能为空')
+    return
+  }
+  shipping.value = true
+  const { shipSupplierPurchaseOrder } = await import('@/api/dtt/remainingOps')
+  const failures: string[] = []
+  let shipped = 0
+  try {
+    for (const row of selectedRows.value) {
+      const orderId = row.id
+      try {
+        const result = await shipSupplierPurchaseOrder(orderId, { expressCompany, expressNo })
+        if (Number(result?.status) !== 30) {
+          failures.push(`${row.purchaseOrderSn || orderId} 未确认发货`)
+          continue
+        }
+        shipped += 1
+      } catch (err: any) {
+        failures.push(`${row.purchaseOrderSn || orderId}：${err?.message || '发货失败'}`)
+      }
+    }
+    if (failures.length) {
+      ElMessage.error(`发货失败 ${failures.length} 单。${failures[0]}`)
+    } else if (shipped > 0) {
+      ElMessage.success(`已发货 ${shipped} 单`)
+      shipDialogVisible.value = false
+    } else {
+      ElMessage.error('发货失败')
+    }
+    await loadData()
+  } finally {
+    shipping.value = false
+  }
 }
 
 function applyHomeTab(tab: unknown) {

@@ -10,7 +10,7 @@ import { platformRoutes } from './platform'
 import { getPlatformActor, getPlatformToken, setPlatformAuthFailureHandler } from '@/api/platform/auth'
 import { firstAllowedPlatformPath, hasPlatformPermission } from '@/config/platformMenu'
 import { fetchCurrentUser, getStoredToken, getStoredUser, setDttAuthFailureHandler } from '@/api/dtt/request'
-import { defaultHomePathForStoredUser, isSupplierRole } from '@/api/supplier/session'
+import { defaultHomePathForStoredUser, isSupplierRole, resolvePostLoginPath } from '@/api/supplier/session'
 
 const viewModules = import.meta.glob('@/views/dtt/**/*.vue')
 
@@ -253,11 +253,7 @@ router.beforeEach(async (to, _from, next) => {
                 // 保持已存角色对应首页
             }
         }
-        if (redirect.startsWith('/') && !redirect.startsWith('/login') && !redirect.startsWith('/platform')) {
-            next(home === '/supplier/home' && (redirect === '/groups' || redirect === '/') ? home : redirect)
-            return
-        }
-        next(home)
+        next(resolvePostLoginPath(redirect, home))
         return
     }
     if (isSupplierRoute && getStoredToken()) {

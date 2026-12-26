@@ -33,11 +33,11 @@
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">电话号码</div>
-        <div class="sup-info-val">{{ phoneNumber }}</div>
+        <div class="sup-info-val">{{ account.phoneNumber }}</div>
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">微信账号</div>
-        <div class="sup-info-val">{{ wechatNumber }}</div>
+        <div class="sup-info-val">{{ account.wechatNumber }}</div>
       </div>
       <div class="sup-info-row">
         <div class="sup-info-label">1688主页</div>

@@ -48,6 +48,11 @@ function pickShopName(user: Record<string, unknown> | null): string {
   return String(user.shopName || user.shop_name || user.nickname || '').trim()
 }
 
+function storedUserId(): string {
+  const user = asUser(getStoredUser())
+  return user?.id != null && String(user.id) !== '' ? String(user.id) : ''
+}
+
 export function isSupplierRole(role: unknown): boolean {
   return String(role || '').trim().toLowerCase() === 'supplier'
 }
@@ -55,6 +60,18 @@ export function isSupplierRole(role: unknown): boolean {
 export function defaultHomePathForStoredUser(): string {
   const user = asUser(getStoredUser())
   return isSupplierRole(user?.role) ? '/supplier/home' : '/groups'
+}
+
+export function resolvePostLoginPath(redirect: unknown, home = defaultHomePathForStoredUser()): string {
+  const target = String(redirect || '')
+  if (home === '/supplier/home') {
+    if (target.startsWith('/supplier')) return target
+    return home
+  }
+  if (target.startsWith('/') && !target.startsWith('/login') && !target.startsWith('/platform')) {
+    return target
+  }
+  return home
 }
 
 export function applySupplierUser(user: Record<string, unknown> | null | undefined) {
@@ -79,10 +96,22 @@ export function supplierAccountInitial(): string {
   return name ? name.slice(0, 1) : ''
 }
 
+export function clearSupplierAccount() {
+  Object.assign(accountState, emptyAccount())
+  inflight = null
+}
+
 let inflight: Promise<SupplierAccountState> | null = null
 
 export async function loadSupplierAccount(force = false): Promise<SupplierAccountState> {
-  if (!force && accountState.loaded && !accountState.loadError) return accountState
+  const currentId = storedUserId()
+  const cacheMatchesUser = Boolean(currentId) && accountState.supplierAuthId === currentId
+  if (!force && accountState.loaded && !accountState.loadError && cacheMatchesUser) return accountState
+  if (!force && inflight && cacheMatchesUser) return inflight
+  if (!cacheMatchesUser) {
+    Object.assign(accountState, emptyAccount())
+    inflight = null
+  }
   if (inflight) return inflight
   inflight = (async () => {
     applySupplierUser(asUser(getStoredUser()))

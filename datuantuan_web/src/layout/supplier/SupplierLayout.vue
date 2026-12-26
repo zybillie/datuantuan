@@ -119,7 +119,7 @@ import {
   SUPPLIER_SIDEBAR_MENUS,
   type SupplierMenuItem,
 } from '@/api/supplier/trackAData'
-import { loadSupplierAccount, supplierAccountInitial, useSupplierAccount } from '@/api/supplier/session'
+import { clearSupplierAccount, loadSupplierAccount, supplierAccountInitial, useSupplierAccount } from '@/api/supplier/session'
 
 interface BreadcrumbItem {
   title: string
@@ -179,6 +179,7 @@ async function handleAccountCmd(cmd: string) {
   else if (cmd === 'platform') router.push('/platform/dashboard')
   else if (cmd === 'logout') {
     await logoutCaptainSession()
+    clearSupplierAccount()
     ElMessage.success('已退出登录')
     await router.replace('/login')
   }

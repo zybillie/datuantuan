@@ -190,14 +190,36 @@ function helpUrl(question?: string) {
   }).href
 }
 
+function yesterdayYmd() {
+  const day = new Date()
+  day.setDate(day.getDate() - 1)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`
+}
+
+function orderDay(row: { createdAt?: string }) {
+  return String(row.createdAt || '').slice(0, 10)
+}
+
+async function fetchAllSupplierPurchaseOrders() {
+  const first = await fetchSupplierPurchaseOrders({ page: 1, pageSize: 100 })
+  const list = [...(first.list || [])]
+  const total = Number(first.total || list.length)
+  const pages = Math.max(1, Math.ceil(total / 100))
+  for (let page = 2; page <= pages; page += 1) {
+    const next = await fetchSupplierPurchaseOrders({ page, pageSize: 100 })
+    list.push(...(next.list || []))
+  }
+  return list
+}
+
 async function loadHomeOverview() {
   loadError.value = ''
   try {
-    const [orders, settlements] = await Promise.all([
-      fetchSupplierPurchaseOrders({ page: 1, pageSize: 100 }),
+    const [orderList, settlements] = await Promise.all([
+      fetchAllSupplierPurchaseOrders(),
       fetchSupplierSettlements({ page: 1, pageSize: 100 }),
     ])
-    const orderList = orders.list || []
     parentOrder.wait_pay_num = orderList.filter((row) => Number(row.status) === 10).length
     parentOrder.wait_ship_count = orderList.filter((row) => Number(row.status) === 20).length
     parentOrder.wait_supplier_handle_num = '-'
@@ -212,15 +234,17 @@ async function loadHomeOverview() {
       if (settleStatus === 'frozen' || settleStatus === 'settled') return false
       return settleStatus === 'pending' || Number(row.status) === 1
     }).length
-    const paidOrders = orderList.filter((row) => Number(row.status) !== 10)
-    const refundFen = orderList.reduce((sum, row) => sum + Number(row.refundAmountFen || 0), 0)
+    const yesterday = yesterdayYmd()
+    const yesterdayOrders = orderList.filter((row) => orderDay(row) === yesterday)
+    const paidOrders = yesterdayOrders.filter((row) => Number(row.status) !== 10)
+    const refundFen = yesterdayOrders.reduce((sum, row) => sum + Number(row.refundAmountFen || 0), 0)
     const paidFen = paidOrders.reduce((sum, row) => sum + Number(row.supplyAmountFen || row.retailAmountFen || 0), 0)
     majorMetrics.value = [
-      { label: '采购单数(已推单)', value: String(orderList.length) },
+      { label: '采购单数(已推单)', value: String(yesterdayOrders.length) },
       { label: '采购单数(已支付)', value: String(paidOrders.length) },
       { label: '采购单金额(已支付)', value: fenToYuanText(paidFen) },
       { label: '采购单金额(已退款)', value: fenToYuanText(refundFen) },
-      { label: '退款笔数', value: String(orderList.filter((row) => Number(row.refundAmountFen || 0) > 0 || Number(row.status) === 60).length) },
+      { label: '退款笔数', value: String(yesterdayOrders.filter((row) => Number(row.refundAmountFen || 0) > 0 || Number(row.status) === 60).length) },
     ]
   } catch (err: any) {
     loadError.value = err?.message || '加载首页数据失败'
