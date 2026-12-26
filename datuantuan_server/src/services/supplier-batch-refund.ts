@@ -1,0 +1,337 @@
+import crypto from 'node:crypto';
+import type { DatabaseClient } from '../db/database.js';
+import { executeRefund } from '../routes/resell-aftersale.js';
+import { parsePageParams } from '../utils/response.js';
+
+type Row = Record<string, unknown>;
+type Q = Record<string, unknown>;
+
+export class SupplierBatchRefundError extends Error {
+  http: number;
+  code: number;
+  constructor(http: number, code: number, message: string) {
+    super(message);
+    this.http = http;
+    this.code = code;
+  }
+}
+
+function num(v: unknown, d = 0): number {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : d;
+}
+
+function str(v: unknown): string {
+  return v === undefined || v === null ? '' : String(v).trim();
+}
+
+function isRefundExecuteAvailable(): boolean {
+  return typeof executeRefund === 'function';
+}
+
+/** 订单全部明细都属于当前供应商商品时，才视为该供应商订单 */
+export function orderBelongsToSupplier(db: DatabaseClient, orderId: number, supplierId: number): boolean {
+  const items = db.all<{ goods_id: number; supplier_id: number | null }>(
+    `SELECT oi.goods_id, g.supplier_id
+     FROM order_items oi
+     LEFT JOIN goods g ON g.id = oi.goods_id
+     WHERE oi.order_id = ?`,
+    [orderId],
+  );
+  if (items.length === 0) return false;
+  return items.every((it) => Number(it.supplier_id || 0) === supplierId);
+}
+
+function remainingFen(order: Row): number {
+  return Math.max(0, num(order.paid_amount_fen) - num(order.refund_amount_fen));
+}
+
+function isAlreadyRefunded(order: Row): boolean {
+  return num(order.status) === 60 || num(order.refund_amount_fen) > 0 || remainingFen(order) <= 0;
+}
+
+function isRefundableStatus(order: Row): boolean {
+  const status = num(order.status);
+  return status === 20 || status === 30 || status === 40;
+}
+
+function loadOrderByRef(db: DatabaseClient, ref: unknown): Row | undefined {
+  if (typeof ref === 'number' || (typeof ref === 'string' && /^\d+$/.test(ref.trim()))) {
+    const id = Number(ref);
+    if (Number.isInteger(id) && id > 0) {
+      const byId = db.get<Row>('SELECT * FROM orders WHERE id = ?', [id]);
+      if (byId) return byId;
+    }
+  }
+  const sn = str(ref);
+  if (!sn) return undefined;
+  return db.get<Row>('SELECT * FROM orders WHERE order_sn = ?', [sn]);
+}
+
+export function parseSupplierBatchRefundRefs(body: Q): unknown[] {
+  const refs: unknown[] = [];
+  const pushAll = (arr: unknown) => {
+    if (!Array.isArray(arr)) return;
+    for (const item of arr) refs.push(item);
+  };
+  pushAll(body.order_ids);
+  pushAll(body.orderIds);
+  pushAll(body.order_sns);
+  pushAll(body.orderSns);
+  if (Array.isArray(body.items)) {
+    for (const raw of body.items) {
+      const it = (raw || {}) as Q;
+      refs.push(it.orderId ?? it.order_id ?? it.orderSn ?? it.order_sn ?? it.id);
+    }
+  }
+  return refs;
+}
+
+function formatSupplierRefundOrder(db: DatabaseClient, order: Row, supplierId: number) {
+  const items = db.all<Row>(
+    `SELECT oi.goods_id, oi.goods_title, oi.sku_name, oi.price_fen, oi.quantity, oi.subtotal_fen, g.supplier_id
+     FROM order_items oi
+     LEFT JOIN goods g ON g.id = oi.goods_id
+     WHERE oi.order_id = ?
+     ORDER BY oi.id ASC`,
+    [num(order.id)],
+  );
+  const refundable =
+    orderBelongsToSupplier(db, num(order.id), supplierId) && isRefundableStatus(order) && !isAlreadyRefunded(order);
+  return {
+    id: num(order.id),
+    orderId: num(order.id),
+    orderSn: str(order.order_sn),
+    captainId: num(order.captain_id),
+    buyerId: num(order.buyer_id),
+    buyerNickname: str(order.buyer_nickname),
+    status: num(order.status),
+    paidAmountFen: num(order.paid_amount_fen),
+    refundAmountFen: num(order.refund_amount_fen),
+    remainingFen: remainingFen(order),
+    refundable,
+    supplierId,
+    items: items.map((it) => ({
+      goodsId: num(it.goods_id),
+      goodsTitle: str(it.goods_title),
+      skuName: str(it.sku_name),
+      priceFen: num(it.price_fen),
+      quantity: num(it.quantity),
+      subtotalFen: num(it.subtotal_fen),
+      supplierId: num(it.supplier_id),
+    })),
+    createdAt: str(order.created_at),
+    updatedAt: str(order.updated_at),
+  };
+}
+
+const SUPPLIER_ORDER_FROM = `
+  FROM orders o
+  WHERE EXISTS (
+    SELECT 1 FROM order_items oi
+    JOIN goods g ON g.id = oi.goods_id
+    WHERE oi.order_id = o.id AND g.supplier_id = ?
+  )
+  AND NOT EXISTS (
+    SELECT 1 FROM order_items oi
+    LEFT JOIN goods g ON g.id = oi.goods_id
+    WHERE oi.order_id = o.id AND (g.id IS NULL OR COALESCE(g.supplier_id, 0) != ?)
+  )
+`;
+
+export function listSupplierBatchRefundOrders(db: DatabaseClient, supplierId: number, query: Q) {
+  const { page, pageSize, offset } = parsePageParams(query);
+  const where: string[] = [];
+  const params: Array<string | number> = [supplierId, supplierId];
+  if (query.status !== undefined && query.status !== '') {
+    where.push('o.status = ?');
+    params.push(num(query.status));
+  }
+  if (str(query.keyword)) {
+    where.push('(o.order_sn LIKE ? OR o.buyer_nickname LIKE ?)');
+    const kw = `%${str(query.keyword)}%`;
+    params.push(kw, kw);
+  }
+  if (query.refundable === true || query.refundable === 1 || query.refundable === '1' || query.refundable === 'true') {
+    where.push('o.status IN (20, 30, 40) AND o.refund_amount_fen = 0 AND o.paid_amount_fen > 0');
+  }
+  const extra = where.length ? ' AND ' + where.join(' AND ') : '';
+  const total = num(db.get<{ c: number }>(`SELECT COUNT(*) AS c ${SUPPLIER_ORDER_FROM}${extra}`, params)?.c);
+  const rows = db.all<Row>(
+    `SELECT o.* ${SUPPLIER_ORDER_FROM}${extra} ORDER BY o.id DESC LIMIT ? OFFSET ?`,
+    [...params, pageSize, offset],
+  );
+  return {
+    page,
+    pageSize,
+    total,
+    list: rows.map((row) => formatSupplierRefundOrder(db, row, supplierId)),
+  };
+}
+
+function snapshotOrders(db: DatabaseClient, ids: number[]) {
+  if (ids.length === 0) return [];
+  const placeholders = ids.map(() => '?').join(',');
+  return db.all<Row>(`SELECT id, refund_amount_fen, status FROM orders WHERE id IN (${placeholders}) ORDER BY id`, ids);
+}
+
+export function executeSupplierBatchRefund(
+  db: DatabaseClient,
+  supplierId: number,
+  body: Q,
+  operatorName: string,
+) {
+  if (!isRefundExecuteAvailable()) {
+    throw new SupplierBatchRefundError(503, 50361, '当前环境不具备真实退款能力');
+  }
+  if (body.confirmed !== true && body.confirmed !== 1) {
+    throw new SupplierBatchRefundError(400, 40002, '批量退款须供货商本人扫码二次确认');
+  }
+
+  const refs = parseSupplierBatchRefundRefs(body);
+  if (refs.length === 0) {
+    throw new SupplierBatchRefundError(400, 40054, 'order_ids 不能为空');
+  }
+
+  const missing: string[] = [];
+  const foreign: string[] = [];
+  const refunded: string[] = [];
+  const unrefundable: string[] = [];
+  const orders: Row[] = [];
+  const seen = new Set<number>();
+
+  for (const ref of refs) {
+    const label = str(ref) || String(ref);
+    const order = loadOrderByRef(db, ref);
+    if (!order) {
+      missing.push(label);
+      continue;
+    }
+    const orderId = num(order.id);
+    if (seen.has(orderId)) continue;
+    seen.add(orderId);
+    if (!orderBelongsToSupplier(db, orderId, supplierId)) {
+      foreign.push(str(order.order_sn) || String(orderId));
+      continue;
+    }
+    if (isAlreadyRefunded(order)) {
+      refunded.push(str(order.order_sn) || String(orderId));
+      continue;
+    }
+    if (!isRefundableStatus(order) || remainingFen(order) <= 0) {
+      unrefundable.push(str(order.order_sn) || String(orderId));
+      continue;
+    }
+    orders.push(order);
+  }
+
+  if (missing.length || foreign.length || refunded.length || unrefundable.length) {
+    const parts: string[] = [];
+    if (missing.length) parts.push(`不存在的订单：${missing.join(', ')}`);
+    if (foreign.length) parts.push(`不属于当前供应商的订单：${foreign.join(', ')}`);
+    if (refunded.length) parts.push(`已退款订单：${refunded.join(', ')}`);
+    if (unrefundable.length) parts.push(`不可退订单：${unrefundable.join(', ')}`);
+    throw new SupplierBatchRefundError(400, 40056, parts.join('；'));
+  }
+
+  const orderIds = orders.map((o) => num(o.id));
+  const before = snapshotOrders(db, orderIds);
+  const reason = str(body.reason) || '供货商批量退款';
+
+  try {
+    const task = db.transaction(() => {
+      const resultItems: Array<{
+        orderId: number;
+        orderSn: string;
+        amountFen: number;
+        ok: boolean;
+        message: string;
+      }> = [];
+      let totalRefundFen = 0;
+
+      for (const pending of orders) {
+        const order = db.get<Row>('SELECT * FROM orders WHERE id = ?', [num(pending.id)]);
+        if (!order || !orderBelongsToSupplier(db, num(order.id), supplierId) || isAlreadyRefunded(order) || !isRefundableStatus(order)) {
+          throw new SupplierBatchRefundError(409, 40961, '退款前订单状态已变化，已取消本次批量退款');
+        }
+        const refundFen = remainingFen(order);
+        const refRes = executeRefund(db, order, 'refund_only', refundFen, 0, { force: false });
+        if (!refRes.ok) {
+          throw new SupplierBatchRefundError(refRes.http || 409, refRes.code || 40962, refRes.msg || '真实退款失败');
+        }
+        const after = db.get<Row>('SELECT refund_amount_fen, status FROM orders WHERE id = ?', [num(order.id)]);
+        if (!after || num(after.refund_amount_fen) < num(order.refund_amount_fen) + refundFen) {
+          throw new SupplierBatchRefundError(500, 50061, '退款未写入订单，已取消本次批量退款');
+        }
+        const afterSaleSn = `ASS${Date.now()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
+        db.run(
+          `INSERT INTO after_sales (after_sale_sn, order_id, buyer_id, type, reason, amount_fen, status)
+           VALUES (?, ?, ?, 1, ?, ?, 4)`,
+          [afterSaleSn, num(order.id), num(order.buyer_id), reason, refundFen],
+        );
+        totalRefundFen += refundFen;
+        resultItems.push({
+          orderId: num(order.id),
+          orderSn: str(order.order_sn),
+          amountFen: refundFen,
+          ok: true,
+          message: '退款成功',
+        });
+      }
+
+      const taskSn = `SBR${Date.now()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
+      const captainId = num(orders[0]?.captain_id);
+      const res = db.run(
+        `INSERT INTO batch_refund_tasks
+          (task_sn, captain_id, supplier_id, operator_name, reason, total_count, succeeded_count, failed_count, total_refund_fen, status, items_json)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, 1, ?)`,
+        [
+          taskSn,
+          captainId,
+          supplierId,
+          operatorName || '供货商',
+          reason,
+          resultItems.length,
+          resultItems.length,
+          totalRefundFen,
+          JSON.stringify(resultItems),
+        ],
+      );
+      const created = db.get<Row>('SELECT * FROM batch_refund_tasks WHERE id = ?', [res.lastInsertRowid]);
+      if (!created) {
+        throw new SupplierBatchRefundError(500, 50062, '退款任务写入失败');
+      }
+      return { created, resultItems, totalRefundFen };
+    });
+
+    return {
+      refunded: true,
+      irreversible: true,
+      supplier_id: supplierId,
+      order_ids: orderIds,
+      total_refund_fen: task.totalRefundFen,
+      task: {
+        id: num(task.created.id),
+        taskSn: str(task.created.task_sn),
+        supplierId: num(task.created.supplier_id),
+        captainId: num(task.created.captain_id),
+        succeededCount: num(task.created.succeeded_count),
+        failedCount: num(task.created.failed_count),
+        totalRefundFen: num(task.created.total_refund_fen),
+        status: num(task.created.status),
+        items: task.resultItems,
+      },
+    };
+  } catch (err) {
+    const after = snapshotOrders(db, orderIds);
+    const mutated = before.some((row, i) => {
+      const next = after[i];
+      return !next || num(row.refund_amount_fen) !== num(next.refund_amount_fen) || num(row.status) !== num(next.status);
+    });
+    if (mutated) {
+      throw new SupplierBatchRefundError(500, 50063, '批量退款失败且订单状态异常，请人工核对');
+    }
+    if (err instanceof SupplierBatchRefundError) throw err;
+    throw new SupplierBatchRefundError(500, 50064, err instanceof Error ? err.message : '批量退款失败');
+  }
+}

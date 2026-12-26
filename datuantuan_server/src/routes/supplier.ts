@@ -1,10 +1,24 @@
 import crypto from 'node:crypto';
-import type { FastifyInstance, FastifyRequest } from 'fastify';
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { SqlValue } from 'sql.js';
 import type { DatabaseClient } from '../db/database.js';
-import { requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
+import { requireAuth, requireRoles, requireSupplier, requireSupplierSettlements } from '../middleware/auth.js';
 import { resolvePlatformActor } from '../middleware/platform-rbac.js';
 import { fail, ok, parsePageParams } from '../utils/response.js';
+import {
+  executeSupplierBatchRefund,
+  listSupplierBatchRefundOrders,
+  SupplierBatchRefundError,
+} from '../services/supplier-batch-refund.js';
+
+async function requireSupplierActor(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await requireAuth(request, reply);
+  if (reply.sent || !request.authUser) return;
+  const role = String(request.authUser.role || '').trim().toLowerCase();
+  if (role !== 'supplier') {
+    reply.code(403).send(fail(40302, '仅供货商本人可操作批量退款'));
+  }
+}
 
 const requireSupplierAccount = requireRoles('supplier');
 
@@ -1005,6 +1019,39 @@ export function registerSupplierRoutes(app: FastifyInstance, db: DatabaseClient)
         supplyAmountFen: money.supplyAmountFen,
         refundAmountFen: money.refundAmountFen,
       });
+    },
+  );
+
+  // 11. 供货商批量退款：只读列表 + 真实退款
+  app.get<{ Querystring: Record<string, unknown> }>(
+    '/api/supplier/batch-refund',
+    { preHandler: requireSupplierActor },
+    async (request) => {
+      const supplierId = request.authUser!.userId;
+      return ok(listSupplierBatchRefundOrders(db, supplierId, request.query || {}));
+    },
+  );
+  app.get<{ Querystring: Record<string, unknown> }>(
+    '/api/supplier/batch-refund-orders',
+    { preHandler: requireSupplierActor },
+    async (request) => {
+      const supplierId = request.authUser!.userId;
+      return ok(listSupplierBatchRefundOrders(db, supplierId, request.query || {}));
+    },
+  );
+  app.post<{ Body: Record<string, unknown> }>(
+    '/api/supplier/batch-refund',
+    { preHandler: requireSupplierActor },
+    async (request, reply) => {
+      const supplierId = request.authUser!.userId;
+      const operator = db.get<{ nickname: string }>('SELECT nickname FROM users WHERE id = ?', [supplierId]);
+      try {
+        const result = executeSupplierBatchRefund(db, supplierId, request.body || {}, operator?.nickname || '供货商');
+        return ok(result);
+      } catch (err) {
+        if (err instanceof SupplierBatchRefundError) return reply.code(err.http).send(fail(err.code, err.message));
+        throw err;
+      }
     },
   );
 }
