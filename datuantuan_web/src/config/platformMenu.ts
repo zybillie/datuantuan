@@ -49,6 +49,12 @@ export const PLATFORM_MENUS: PlatformMenuGroup[] = [
         ],
     },
     {
+        key: 'orders',
+        title: '订单管理',
+        icon: 'Tickets',
+        children: [{ path: '/platform/orders', title: '订单列表', permission: 'finance:read' }],
+    },
+    {
         key: 'captains',
         title: '团长管理',
         icon: 'Avatar',
